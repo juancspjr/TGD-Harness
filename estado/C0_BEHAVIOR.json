@@ -1,0 +1,134 @@
+{
+ "metodo": "hash sha256 de cada archivo de sandbox/C0_probe antes/despues; __pycache__ excluido",
+ "copia": "sandbox/C0_probe",
+ "resultados": [
+  {
+   "invocacion": "tgd_validate",
+   "exit": 1,
+   "clasificacion": "ESCRIBE_ANCLADO",
+   "modificados": [
+    "02_Base_Datos/tgd_core.db"
+   ],
+   "agregados": [],
+   "eliminados": [
+    "02_Base_Datos/tgd_core.db-shm",
+    "02_Base_Datos/tgd_core.db-wal"
+   ],
+   "salida_cola": [
+    "==============================================================================",
+    "VEREDICTO: ROJO — 52/54 verificaciones conformes, 2 defecto(s) bloqueante(s)"
+   ]
+  },
+  {
+   "invocacion": "tgd_agents_card --check stale",
+   "exit": 0,
+   "clasificacion": "ESCRIBE_ANCLADO",
+   "modificados": [],
+   "agregados": [
+    "02_Base_Datos/tgd_core.db-shm",
+    "02_Base_Datos/tgd_core.db-wal"
+   ],
+   "eliminados": [],
+   "salida_cola": [
+    "VERDE STALE: tarjeta conforme (ADR-072)"
+   ]
+  },
+  {
+   "invocacion": "tgd_router_intencion <peticion> --json",
+   "exit": 0,
+   "clasificacion": "READ_ONLY",
+   "modificados": [],
+   "agregados": [],
+   "eliminados": [],
+   "salida_cola": [
+    " }",
+    "}"
+   ]
+  },
+  {
+   "invocacion": "tgd_sugeridor_patrones --sugerir",
+   "exit": 0,
+   "clasificacion": "READ_ONLY",
+   "modificados": [],
+   "agregados": [],
+   "eliminados": [],
+   "salida_cola": [
+    " \"alcance_declarado\": \"sugerible: solo patrones con semantic_rules (8 medidos); capa LLM difurada por dictamen c.3\"",
+    "}"
+   ]
+  },
+  {
+   "invocacion": "tgd_scanner_contexto --mostrar",
+   "exit": 0,
+   "clasificacion": "READ_ONLY",
+   "modificados": [],
+   "agregados": [],
+   "eliminados": [],
+   "salida_cola": [
+    "  skill:video-understand                     [skill]",
+    "  skill:xlsx                                 [skill]"
+   ]
+  },
+  {
+   "invocacion": "tgd_trigger_engine --estado",
+   "exit": 0,
+   "clasificacion": "READ_ONLY",
+   "modificados": [],
+   "agregados": [],
+   "eliminados": [],
+   "salida_cola": [
+    "  #522 [TRG-03] sin rachas ≥3 en agentes reales · 77 abortos legacy con agente NULL (excluidos y declarado",
+    "  #522 [TRG-04] 2 evento(s) EMITIDO en broker · registro de herramientas: 29 entradas verificadas"
+   ]
+  },
+  {
+   "invocacion": "tgd_trigger_engine --cotejo-trg01",
+   "exit": 0,
+   "clasificacion": "READ_ONLY",
+   "modificados": [],
+   "agregados": [],
+   "eliminados": [],
+   "salida_cola": [
+    "[TRG-01 · 1-verificacion] 35/35 mutaciones post-#319 cubiertas (battery_proof + log [CONFORME]) · changesets [322, 337, 340, 352, 354, 356, 365, 375, 377, 379, 416, 421, 422, 423, 424, 436, 441, 446, 447, 454, 455, 456, 457, 467, 468, 470, 472, 474, 475, 476, 480, 481, 498, 499, 522]",
+    "  → verificado — la batería la dispara la puerta (ley ADR-051), este motor no re-dispara (c.1)"
+   ]
+  },
+  {
+   "invocacion": "tgd_view_progreso",
+   "exit": 0,
+   "clasificacion": "READ_ONLY",
+   "modificados": [],
+   "agregados": [],
+   "eliminados": [],
+   "salida_cola": [
+    "",
+    "sagas V (madurez comparada): F22-Q-V5.2=14, F22-Q-V7=3, F22-Q-V8=73, F22-Q-V8.1=9, F22-Q-V8.2=6, F22-Q-V8.3=7, F22-Q-V8.4=16, F22-Q-V8.5=13, F22-Q-V9=2"
+   ]
+  },
+  {
+   "invocacion": "tgd_unificar_vistas --verificar",
+   "exit": 0,
+   "clasificacion": "READ_ONLY",
+   "modificados": [],
+   "agregados": [],
+   "eliminados": [],
+   "salida_cola": [
+    "[VISTAS-UNIFICADAS] 16 archivos · sha256 7d96ac9e8aec148a… · verificación"
+   ]
+  },
+  {
+   "invocacion": "tgd_audit --verificar",
+   "exit": 1,
+   "clasificacion": "ESCRIBE_ANCLADO",
+   "modificados": [],
+   "agregados": [],
+   "eliminados": [
+    "02_Base_Datos/tgd_core.db-shm",
+    "02_Base_Datos/tgd_core.db-wal"
+   ],
+   "salida_cola": [
+    "VEREDICTO: ROJO — TEST-F22-Q-V8.1-CS457: log de evidencia ausente: F81_bateria_fundacion.log; TEST-F22-Q-V8.2-CS468: log de evidencia ausente: F82_bateria_anti_hardcodeo.log; TEST-F22-Q-V8.2-CS470: log de evidencia ausente: F82_bateria_anti_hardcodeo.log; TEST-F22-Q-V8.2-CS472: log de evidencia ausente: F82_bateria_anti_hardcodeo.log; TEST-F22-Q-V8.3-CS476: log de evidencia ausente: F83_bateria_funciones.log; TEST-F22-Q-V8.3-CS481: log de evidencia ausente: F83_bateria_funciones.log; TEST-F22-Q-V8.4-CS499: log de evidencia ausente: BATTERY_F84S2_EXTRACTORES.log; TEST-F22-Q-V8.5-CS522: log de evidencia ausente: BATTERY_V86_LOTE.log"
+   ]
+  }
+ ]
+}

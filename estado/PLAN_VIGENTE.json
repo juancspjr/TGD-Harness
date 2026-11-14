@@ -30,10 +30,20 @@
   "veredicto": "NO_REGRESION CONFIRMADA (0 regresiones; interseccion 25/25) + 1 correccion: P25.28",
   "evidencia": "estado/V01_BATERIA_BASELINE.json"
  },
+ "c0_inventario": {
+  "estado": "COMPLETADO (read-only, generado y persistido)",
+  "artefacto": "estado/C0_ELEMENTOS.json (469072 B, sha256 5f02a9b57d71ffd88ee2a3c22be9f9cad77af5e3e768a0cd1b16b5256511a4a2)",
+  "denominador": "626 archivos / 133 .py / 73 en sistema (motor 44 + herramienta 23 + dominio 6)",
+  "adrs": "83; con criterios 54; criterios fallables 6/212; prosa 190; vacuos 5; sin criterios 29",
+  "checks": "54; con denominador 20; sin denominador 34; en copia 52 VERDE/2 ROJO (NEW-02 artefacto B04 + PATTERN real)",
+  "no_verificado": "109 (64 comportamiento + 34 denominador + 11 cotejo no ejecutable)",
+  "sumas": "estado/C0_SHA256SUMS.txt (6 archivos)"
+ },
  "backlog": {
   "B01": "doble prefijo en ids de nodo: crit:CRIT:CRIT-066-1-V2 (5 nodos de la auto-derivacion de #522, graph_derivations fila 16); pre-existente, registrar no ejecutar",
   "B02": "UTF-8 de los logs: VERIFICADO limpio (sin BOM, 0 null, 0 U+FFFD); el mojibake era cp850 de consola",
-  "B03": "sha256 de la BD es de instante (validate escribe entre capturas); el invariante es el GSH"
+  "B03": "sha256 de la BD es de instante (validate escribe entre capturas): C0 midio cc02960c vs 3bd3e2e7; el invariante es el GSH",
+  "B04": "colapso de grafias de evidencia al copiar (LOG_EJECUCION_T11ADV/log_ejecucion_t11adv, log_sandbox_t11adv): 255 firmadas vs 253 en copia Windows normal -> NEW-02 ROJO solo en copia; en taller VERDE. Portabilidad del ancla, no defecto del lote"
  },
  "p12": "DEUDA DECLARADA (junto a F22-S-T01); sin rotacion por decision del Propietario (captura truncada); OPENROUTER_API_KEY = insumo del oraculo JEV (ADR-021), no fuga",
  "paquete": {"ruta": "custodia/TGD_V86_LOTE.zip", "sha256": "ca5e3c95d5cdad87079da26cca42813920755a2c9f73a8a5e2312c773ad07152", "bytes": 5287090, "gsh_zip_igual_vivo": true, "miembros": 606},
