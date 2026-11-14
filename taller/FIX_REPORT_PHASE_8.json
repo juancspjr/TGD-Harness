@@ -1,0 +1,86 @@
+{
+ "informe": "FIX_REPORT_PHASE_8",
+ "declaracion": "Yo, Diseñador 8, acepto el estándar del TGD 3.0. Implementaré la telemetría gobernada y la confianza Bayesiana respetando RI-8, sin entrenar modelos y sin debilitar los 33 checks existentes.",
+ "rol": "Diseñador e Implementador de la Fase 8 — Memoria Instrumentada (TGD 3.0)",
+ "fecha": "2026-11-04",
+ "base": {
+  "paquete_recibido": "TGD_Audit_Package_v7_5_Taller.zip",
+  "sha256": "88c1038205e2c8a019a9a9132dccd2e2ee0d1ee85562339d0fbf3eba9181e3ec",
+  "estado_inicial": "VERDE 33/33 · changeset #79 · GSH 0aefe3cf04b5acb3e31c9af0d36bc46f39c5c83743fba1fa97ed725547cadf0d",
+  "cotejo_canal_externo": "6/6 COINCIDEN (GSH, HMAC f3def0f4…, zip taller, zip evidencia, TGD_Core_Evolution.zip 73855a91…, bóveda 8271a213…) — línea base verificada ANTES de escribir código"
+ },
+ "verificacion_insumos": {
+  "AUDIT_REPORT_PHASE_8.json": "leído completo: VERDE con condiciones (A8-D1, A8-D2, 4 adiciones de esquema obligatorias)",
+  "PLAN_MAESTRO_V8.md": "leído completo: secuencia #80-#89, DDL, guard, Bayes, criterios de aceptación",
+  "PROMPT_DISENADOR_8.md": "leído completo: reglas duras RI-8/ADR-012/fail-closed/cero amnistías/auto-superación",
+  "archivos_adicionales_encontrados": "TGD_Audit_Package_v8.zip (dossier del Auditor 8: audit+plan+prompt+evidencia, NO un taller) y Evidencia_v8.zip (scripts de reproducción del Auditor 8: audit8_ri8.py adaptado como P24.5) — declarados por la nota 'hay más archivos' del Propietario"
+ },
+ "desviaciones_del_plan_maestro": [
+  {
+   "id": "D8-DEV-01",
+   "punto": "PLAN_MAESTRO_V8 §2.1 DDL: CHECK (veredicto_final IN ('COMMIT_VERDE','ABORT_ROJO','ABORT_ESTADO'))",
+   "problema": "el propio plan §3.2 regla 4 exige que la fila nazca PENDING y solo el juez la fije: el CHECK del DDL hacía INEJECUTABLE esa regla (el INSERT con PENDING abortaría)",
+   "resolucion": "el DDL aplicado incluye 'PENDING' en el CHECK (ADR-019 §1c); documentado en la enmienda y en el changeset #83"
+  },
+  {
+   "id": "D8-DEV-02",
+   "punto": "PLAN_MAESTRO_V8 §2.2: 'el inventario pasa de 60 a 63 disparadores y de 20 a 21 tablas'",
+   "problema": "aritmética incompleta: el propio plan §3.3 recomienda la tabla hermana changeset_outcome para el denominador (R3a) y la deja 'como decisión de ADR-019' — con ella son 66 disparadores sobre 22 tablas (17 gobernadas + 5 diarios)",
+   "resolucion": "decisión tomada en ADR-019 §1e (tabla hermana, sin sentinels que contaminen los agregados por patrón); guard e inventario dinámicos desde tgd_common.guard_esperado(); NEW-01 reporta 66/66 sin constantes cableadas que retocar"
+  }
+ ],
+ "changesets": [
+  {"id": "#80 (DB#80)", "tipo": "fix A8-D1", "contenido": "rama YA_SEMBRADA: eliminada C.version_esquema_base (inexistente), memoria_generacion por _meta(), cero conexiones leakadas, JSON puro exit 0", "prueba": "P23.8", "estado": "aplicado"},
+  {"id": "#81 (DB#81)", "tipo": "fix A8-D2", "contenido": "longitud mínima 3 (CONSULTA_CORTA, exit 2), casamiento exacto prioritario, tope EXPLICA_TOPE=10 con --completo consciente, envolvente fail-closed EXPLICA_ERROR", "prueba": "P23.9", "estado": "aplicado"},
+  {"id": "#82 (DB#82)", "tipo": "enmienda ADR-019", "contenido": "decisión completa + 11 criterios verificables + 3 aristas de grafo + deudas H23/H24/H25 — comiteada ANTES que el código (ADR-012)", "prueba": "criterios auditables por NEW-06/P23/P24", "estado": "aplicado"},
+  {"id": "#83 (DB#83)", "tipo": "SCHEMA_V4", "contenido": "system_pattern_usage (gobernada, 4 adiciones A8) + changeset_outcome (diario) + guard 66/22 + SCHEMA_VERSION=4 + columnas severidad/fuente_verificada + PROYECTO_ID anónimo anclado", "prueba": "NEW-06, P24.1", "estado": "aplicado"},
+  {"id": "#84 (DB#84)", "tipo": "op pattern_usage_log", "contenido": "puerta única de telemetría en tgd_telemetry.py (módulo nuevo por límite F13): validación fail-closed completa + primer evento real retroactivo", "prueba": "P24.2, P24.3", "estado": "aplicado"},
+  {"id": "#85 (DB#88)", "tipo": "flag --confirmar-consulta", "contenido": "flag complemento de --pre (solo → CONFIRMA_SIN_PRE exit 2): construye la spec de telemetría de los avisos TOP_N y delega a subproceso tgd_amend — RI-8 intacta; changeset previsto MAX+2 (el real del agente); intentos fallidos quedaron como abortados a la vista con outcome ABORT_ESTADO", "prueba": "P24.5 (RI-8 4/4)", "estado": "aplicado (con un abort STATE_OUTDATED intermedio a la vista, DB#85 y DB#87)"},
+  {"id": "#86 (DB#89)", "tipo": "juez + anclas + NEW-06", "contenido": "veredicto_final por el juez al cerrar cada changeset (COMMIT y ABORT, con clasificación ROJO/ESTADO), ancla changeset_outcome en el manifiesto (OUTCOME_ANCLA_ROTA), contador H09 del 4º diario, NEW-06 USO_GOBERNADO como verificación 34 ADDITIVA", "prueba": "NEW-06, P24.4", "estado": "aplicado"},
+  {"id": "#87 (DB#90)", "tipo": "severidad + fuente_verificada", "contenido": "pattern_upsert valida severidad enum + fuente {changeset_id existente, ref_decision accepted, evidencia_ruta nombre canónico sin barras}; compilador emite ambos; scrub ⑦ extendido (rutas crudas/relativas)", "prueba": "P23.10", "estado": "aplicado"},
+  {"id": "#88 (DB#91)", "tipo": "Bayes en compilación", "contenido": "confianza_estimada_bayes + wilson_95 en tgd_telemetry (cálculo puro); compilador con --telemetria estampa {estimada, wilson_95, n_usos, exitos} junto al prior INTACTO; modo_semilla propaga severidad/fuente; ranking bayesiano|curado con degradación limpia", "prueba": "P23.11 (8/8 unittests)", "estado": "aplicado"},
+  {"id": "#89 (DB#92)", "tipo": "Skill + núcleo + re-publicación", "contenido": "SKILL Paso 2¾½ (idempotencia YA_SEMBRADA + --confirmar-consulta), tgd_evolve: 15 scripts (tgd_telemetry + tgd_battery_f8 permitidos), SCHEMA_VERSION=4 en el núcleo, tablas de uso VACÍAS verificadas, bóveda con --telemetria, NEW-01/02/03/06 en VERDE recién descomprimido, pliego extendido con tgd_telemetry.py bajo firma", "prueba": "chequeos ①-⑦ del vaciador + validador del núcleo", "estado": "aplicado"},
+  {"id": "#89b (DB#94)", "tipo": "batería + auto-superación", "contenido": "batería 16→25 (tgd_battery_f8.py por límite F13, precedente #41) + 3 defectos propios corregidos (ver auto_superacion)", "prueba": "BATERÍA 25/25", "estado": "aplicado"}
+ ],
+ "auto_superacion": {
+  "clausula": "encontrar al menos UN defecto en la propia implementación antes de publicar",
+  "defectos_propios_hallados": [
+   {"id": "D8-01", "hallazgo": "modo_explica medía la longitud mínima sobre la consulta CON strip(): una consulta de solo espacios ('   ') pasaba el filtro de A8-D2 y degeneraba igual que 'A'", "correccion": "longitud bruta Y tras strip en la condición (changeset DB#94)", "prueba": "P23.9 incluye '   ' como caso"},
+   {"id": "D8-02", "hallazgo": "la op pattern_usage_log abortaba con USAGE_CAMPO_INESPERADO en vez de USAGE_VEREDICTO_JUEZ cuando el agente traía veredicto_final: el check genérico de claves corría antes que la regla solo-juez", "correccion": "regla 4 (solo-juez) reordenada PRIMERO (changeset DB#94)", "prueba": "P24.3 exige el código específico"},
+   {"id": "D8-03", "hallazgo": "la PRUEBA P23.11 tenía la aritmética equivocada ((5·0.5+0)/15 = 0.1667, no 0.25; (5·0.5+10)/15 = 0.8333): el unittest validaba la expectativa y no el motor", "correccion": "casos corregidos contra la fórmula (changeset DB#94)", "prueba": "P23.11 8/8"},
+   {"id": "D8-04 (proceso)", "hallazgo": "el primer intento del changeset #83 abortó por FILE_TOO_LARGE(exports) 33>30 en tgd_common (añadí 3 funciones al módulo exacto en el límite) y el hook del juez del path de abort crasheó contra tablas inexistentes dejando un lock de checkpoint", "correccion": "funciones movidas a tgd_telemetry.py; juez_cerrar_changeset blinda tabla_existe (bases pre-V4: omite sin inventar filas); el propio abort quedó a la vista en el diario (DB#85 region)", "prueba": "NEW-06 + P24.4"}
+  ],
+  "nota": "cuatro defectos: tres de código/prueba y uno de proceso (el gate de absorción gobernó al Diseñador — tercera vez en la historia del taller: #41, #42, y ahora tgd_telemetry/tgd_battery_f8)"
+ },
+ "ri8_memoria_query_only": {
+  "veredicto": "INTACTA — re-ejecutada adaptada del Auditor 8 (P24.5): 4/4",
+  "detalle": [
+   "la conexión readonly del motor (query_only) rechaza escrituras directas",
+   "hash de estado invariante tras --pre y --explica (y --confirmar-consulta NO escribe: delega por subproceso)",
+   "tgd_memory.py sin SQL de escritura literal, sin defect_log, sin registrar_defecto",
+   "la única escritura posible es subproceso tgd_amend.py (patrón --semilla, ahora también --confirmar-consulta)"
+  ]
+ },
+ "sin_amnistias": {
+  "checks_previos": "33 de la fase 7.5 INTACTOS (diff de la lista CHECKS: los 33 idénticos + NEW-06 añadido)",
+  "validador": "34 verificaciones ADDITIVAMENTE",
+  "bateria": "P01-P16 intactas y CONFORMES + 9 nuevas"
+ },
+ "no_entrenamiento": "La Fase 8 NO entrena nada: no hay export de dataset, no hay DPO, no hay --push. La telemetría acumula señal para la decisión FUTURA del Propietario (meta: ≥500 patrones, ≥5.000 eventos, ≥3 proyectos — hoy: 30 patrones, 3 filas de uso, 1 proyecto).",
+ "bateria_final": "25/25 CONFORME (P01-P16 + P23.8, P23.9, P23.10, P23.11, P24.1, P24.2, P24.3, P24.4, P24.5)",
+ "aceptacion": {
+  "tgd_validate": "VERDE 34/34 (dos corridas — regla del apéndice vivo)",
+  "tgd_dict_check": "VERDE",
+  "tgd_contract_scan_verificar": "VERDE, 0 drifts",
+  "tgd_package_solo_pruebas": "25/25",
+  "tgd_memory_semilla": "YA_SEMBRADA JSON, exit 0",
+  "tgd_memory_explica_A": "CONSULTA_CORTA estructurado, exit 2 — nunca 30/30",
+  "nucleo": "NEW-01/02/03/06 VERDE recién descomprimido; sin datos del taller, sin telemetría, clave nueva, 15 scripts, SCHEMA_VERSION=4"
+ },
+ "limites_declarados": [
+  "DEUDA-H23: la telemetría no resuelve identidad de operador (⑤b de ADR-014 sigue declarado)",
+  "DEUDA-H24: NEW-06 sustantivo solo tras onboarding (análogo DEUDA-H20)",
+  "DEUDA-H25: piso ε determinista por semilla (reproducibilidad de batería, no aleatoriedad criptográfica)",
+  "DEUDA-H26 (nueva, honestidad): P23.11 ejecuta los unittests sobre COPIAS del paquete (como toda la batería) y no sobre el taller en vivo — la fórmula vive en tgd_telemetry y el compilador la usa en la compilación real verificada por P23.10"
+ ]
+}

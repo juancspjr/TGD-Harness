@@ -1,0 +1,7 @@
+AT-18 re-run sobre COPIA del taller v13 (Diseñador 13, fase 13)
+recalibración D13P-05: corrida y validate sobre copia
+hipótesis: re-corre el comprador el caso onboordeado documentado y el manifiesto NO rompe (A12-N03: EVID_VIVAS excluye por nombre)
+descubierto por glob (cero literales de nombre): ['test_microtest_onboardeado.py']
+corrida (en la copia): exit 0 · CASO ONBOARDEADO: ok:true · contexto onboardeado · veredicto VERDE 35/35
+validate de la COPIA tras la re-corrida: exit 0 · VEREDICTO: VERDE — 36/36 verificaciones conformes, 0 defecto(s) bloqueante(s)
+VEREDICTO AT-18: REPRODUCIDO — A12-N03 cerrada en v13

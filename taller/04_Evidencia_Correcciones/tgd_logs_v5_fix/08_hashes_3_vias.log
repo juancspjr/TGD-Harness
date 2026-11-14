@@ -1,0 +1,7 @@
+ssot_meta.GLOBAL_STATE_HASH : a86989f850fc46a20604792111c1cedecf704a36648c2a58b9b804877fbcc123
+STATE_MANIFEST firmado      : a86989f850fc46a20604792111c1cedecf704a36648c2a58b9b804877fbcc123
+MANIFEST del paquete        : 2c7bc2adb290e686484a53180f9aee8fde016017e2d79304552ce16b1ef42af9 (se regenera al empaquetar)
+COINCIDEN (ssot_meta == firmado): True
+ultimo_veredicto_por_hallazgo.NEW-01: VERDE (esperado: VERDE)
+ancla diarios hasta_id: 921
+ancla evidencia: archivos = 48

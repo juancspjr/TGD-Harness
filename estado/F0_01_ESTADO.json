@@ -1,0 +1,125 @@
+{
+ "corrida": "primera",
+ "gsh": "c5e8ed8dfe1b3f5328cc1af6e8e6e40c5d477a2e8f53b811267e462d7789d112",
+ "db_sha256_baseline": "fa4fee357bfdc13d98e1d910d47fa482f9bc871d0a36fff39033d229a70d9d7b",
+ "db_bytes_baseline": 15351808,
+ "defect_log_baseline": 48930,
+ "eslabones": {
+  "total": 521,
+  "aplicados": 444,
+  "abortados": 77
+ },
+ "contratos": 44,
+ "criterios": 207,
+ "decisiones": [
+  {
+   "estado": "accepted",
+   "n": 82
+  }
+ ],
+ "patrones_activos": 42,
+ "tareas": [
+  {
+   "estado": "completada",
+   "n": 228
+  },
+  {
+   "estado": "pendiente",
+   "n": 17
+  },
+  {
+   "estado": "saltada_con_declaracion",
+   "n": 5
+  }
+ ],
+ "deudas": [
+  {
+   "estado": "cerrada",
+   "n": 15
+  },
+  {
+   "estado": "declarada",
+   "n": 19
+  },
+  {
+   "estado": "revisada",
+   "n": 11
+  }
+ ],
+ "disparadores": {
+  "total_sqlite": 109,
+  "guard": 105,
+  "broker": 3,
+  "jev": 1,
+  "otros": []
+ },
+ "ultimos_12_changesets": [
+  {
+   "id": 521,
+   "estado": "aplicado",
+   "motivo": "F22-Q-V8.5 r3: re-ancla del bloque invariante (9a prohibicion corregida: entrega = recibo externo verificable; sin recibo = NO_VERIFICADO; campo del agente = ROJO AUTOCERTIFICADA) — la ley cambia solo por enmienda"
+  },
+  {
+   "id": 520,
+   "estado": "aplicado",
+   "motivo": "F22-Q-V8.5 r3: enmienda ADR-072 criterio C5 — la prueba de subida es recibo externo verificable (no campo del agente); sin recibo = NO_VERIFICADO jamas VERDE; campo subida autorreferencial = ROJO ENTREGA_AUTOCERTIFICADA (ADR-050 §3)"
+  },
+  {
+   "id": 519,
+   "estado": "aplicado",
+   "motivo": "F22-Q-V8.5 r2 T-13e: anclas de cierre de #516 y #517 — cierre auto-anclado (patron V8 #453): el eslabon #519 que esta spec crea se auto-ancla"
+  },
+  {
+   "id": 518,
+   "estado": "aplicado",
+   "motivo": "F22-Q-V8.5 r2 T-13d: anclas de cierre de #516 y #517 (cierre tardio de las specs de anclaje) — cierra el GATE-PLAN de la fase"
+  },
+  {
+   "id": 517,
+   "estado": "aplicado",
+   "motivo": "F22-Q-V8.5 r2 T-13c: renombrar la tarea F22QV85R2-T01 a la fase canonica F22-Q-V8.5 (la etiqueta -r2 creo una fase fantasma en la ventana CICLO-7) + ancla de cierre de #515"
+  },
+  {
+   "id": 516,
+   "estado": "aplicado",
+   "motivo": "F22-Q-V8.5 r2 T-13b: ancla de cierre del eslabon #511 (cierre tardio de F22QV85R2-T01) — la puerta exigió el ancla tras el abort #510 leído como spec"
+  },
+  {
+   "id": 515,
+   "estado": "aplicado",
+   "motivo": "F22-Q-V8.5 r2 T-13: Parte 0 + T.11/T.12 de la fase en audit_findings + ancla de cierre del eslabon #511 + razonamiento G0-G6 del ciclo (CICLO-7-PUERTAS)"
+  },
+  {
+   "id": 514,
+   "estado": "aplicado",
+   "motivo": "F22-Q-V8.5 r2 T-11/T-12: MAPA_PROYECTO.json (clasificacion de raiz con check que lee cada load-bearing) + LEEME_V8_4.md e INFORME_V8_4.pdf en raiz — 0 sin clasificar"
+  },
+  {
+   "id": 513,
+   "estado": "aplicado",
+   "motivo": "F22-Q-V8.5 r2 T-10: retiro por event sourcing de los 6 residuos del panorama (spec_panorama*.json, battery_v5_panorama.log en kit_dominios/ y 08_Hijo) — ancla de motivo en el diario"
+  },
+  {
+   "id": 512,
+   "estado": "aplicado",
+   "motivo": "F22-Q-V8.5 r2 T-02/T-09: ancla AGENTS_NUCLEO_ANCLA (invariante con 9a prohibicion) en ssot_meta + tarjeta partida en 3 bloques + herramienta tgd_agents_card.py (genera/verifica)"
+  },
+  {
+   "id": 511,
+   "estado": "aplicado",
+   "motivo": "F22-Q-V8.5 r2 T-01b: cierre de F22QV84-T03 — capabilities stdlib json/md/csv contratadas en canary por #499 (251/251 + 3 negativas) + 4 checks de tarjeta nuevos anclados a ADR-072"
+  },
+  {
+   "id": 510,
+   "estado": "abortado",
+   "motivo": "ABORT tgd_amend: GATE_TAREAS_FASE: tareas p1 de fases anteriores sin cerrar (F22QV84-T03 (F22-Q-V8.4)) — completarlas o saltarlas con declaración (F22-L, ADR-039)"
+  }
+ ],
+ "validate": {
+  "ejecutado_en": "sandbox/f0_probe (copia byte-a-byte; DB identica fa4fee35)",
+  "no_ejecutado_sobre_taller_porque": "validate ESCRIBE 54 filas a defect_log (registrar_defecto por check) + UPDATE TX_OWNER; escritura inferida, no ejecutada sobre taller",
+  "veredicto": "ROJO 53/54 · 1 defecto bloqueante",
+  "exit_code": 1,
+  "rojo": "NEW-02 EVIDENCIA_ANCLA_ROTA: la evidencia estable (FIX_REPORTs, changespecs, logs historicos) != firmada — la historia de remediacion se reescribio tras la publicacion (vector NEW-A) sin re-firmar"
+ }
+}

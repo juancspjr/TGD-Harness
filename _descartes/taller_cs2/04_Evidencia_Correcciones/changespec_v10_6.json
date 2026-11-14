@@ -1,0 +1,13 @@
+{
+ "spec_version": "10.0",
+ "motivo": "Fase 10 · registro de evidencia viva de la fase (fricción de protocolo cerrada por la puerta): tgd_logs_v10 se añade a EVID_VIVAS en tgd_checks_v2.py. Causa exacta: el log de cada changeset de fase 10 (04_Evidencia_Correcciones/tgd_logs_v10/csNNN_*.log, escrito por el protocolo de la fase) registra el veredicto del validador de SU PROPIA publicación — ese veredicto solo existe DESPUÉS del manifiesto que debería firmarlo (autoreferencia), de modo que cada changeset dejaba el taller en ROJO EVIDENCIA_ANCLA_ROTA hasta la publicación siguiente. Mismo mecanismo y precedentes que tgd_logs_v6_fix (fase 6) y tgd_logs_v7_5 (fase 7.5, NEW-L): la evidencia viva de la fase en curso queda fuera del ancla por diseño (DEUDA-H18) y se congela al cerrar la fase. La exclusión NO alcanza a las changespecs ni a los FIX_REPORTs (raíz de 04_Evidencia_Correcciones, siguen bajo ancla): la historia firmada no cambia, solo el log vivo regenerable de la fase en curso. contract_sync EN EL MISMO changeset (ADR-012): tgd_checks_v2.py re-anclado aquí. Autoriza: PLAN_MAESTRO_V10 §1 (mecanismo EVID_VIVAS ya establecido por las fases 6/7.5), ADR-015 (NEW-02, anclas), lección #104/#35 (módulo de motor = contract_sync inmediato).",
+ "operations": [
+  {
+   "op": "meta_set",
+   "key": "EVID_VIVA_FASE_10",
+   "value": "Fase 10 · tgd_logs_v10 registrado como evidencia VIVA en EVID_VIVAS (tgd_checks_v2.py): el log del changeset contiene el veredicto del validador de su propia publicación (autoreferencia — no puede firmarse a sí mismo). Precedentes: tgd_logs_v6_fix (fase 6), tgd_logs_v7_5 (fase 7.5). Al cerrar la fase 10 la carpeta se congela y pasa a evidencia estable bajo ancla. Las changespecs y FIX_REPORTs de la raíz de evidencia NO están excluidos."
+  }
+ ],
+ "contract_sync": true,
+ "expect_hash": "72a0ef977fcf909809c45e6611c405d405f6370273d44c757b96bdf5e6cb6086"
+}

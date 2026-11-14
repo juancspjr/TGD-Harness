@@ -1,0 +1,122 @@
+{
+ "sesion": "F22-Q-V8.4-S2",
+ "candidatos": [
+  {
+   "hallazgo": "JEV-ENDPOINT-REGION: el oráculo real inaccesible desde sandbox (401/403)",
+   "evidencia": "jev_evaluations: 7 filas históricas NO_DISPONIBLE + probe HTTP 401 medido",
+   "hipotesis": "la calibración del eje con el endpoint real solo puede cerrarla el Propietario",
+   "prueba_propuesta": "re-corrido del probe Windows con key + 2 llamadas más + registro en jev_evaluations",
+   "coste_estimado": "bajo",
+   "dependencias": {
+    "superior": [
+     "ADR-021",
+     "ADR-065"
+    ],
+    "inferior": [
+     "jev_evaluations"
+    ],
+    "horizontal": [
+     "tgd_jev_api"
+    ]
+   },
+   "prioridad": "alta"
+  },
+  {
+   "hallazgo": "CANAL-ANALOGO-NO-COMPLEMENTARIO: r1 dio 0.75/0.85 (mismo lado)",
+   "evidencia": "JEV_CALIBRACION.json eje: complementariedad_max 0.6 > 0.10",
+   "hipotesis": "el canal chat no es decisions-API: el eje no es ley en ese canal",
+   "prueba_propuesta": "repetir 3 rondas más y medir tasa de complementariedad; si <60%, declarar el canal NO_UTIL para parada",
+   "coste_estimado": "bajo",
+   "dependencias": {
+    "superior": [
+     "ADR-021"
+    ],
+    "inferior": [
+     "probe"
+    ],
+    "horizontal": [
+     "fallback"
+    ]
+   },
+   "prioridad": "alta"
+  },
+  {
+   "hallazgo": "COBERTURA-CONTRATOS-33.8%: 44 de 130 .py con contrato",
+   "evidencia": "COVERAGE_MATRIX.json sin_contrato=86",
+   "hipotesis": "el motor solo contrata su propio código: el resto del árbol .py sigue sin juez AST",
+   "prueba_propuesta": "activar contract_sync dirigido por carpetas en canary + negativas por archivo",
+   "coste_estimado": "medio",
+   "dependencias": {
+    "superior": [
+     "ADR-047"
+    ],
+    "inferior": [
+     "contracts",
+     "contract_scan"
+    ],
+    "horizontal": [
+     "check_54"
+    ]
+   },
+   "prioridad": "media"
+  },
+  {
+   "hallazgo": "EXTRACTORES-EXTERNOS-AUSENTES: tree-sitter/go/rust no viajan",
+   "evidencia": "G0: which → False ×4",
+   "hipotesis": "las capabilities externas deben viajar empaquetadas con hash o quedar NO_VERIFICADO por ley",
+   "prueba_propuesta": "empaquetar .tgd/capacidades/ts con SHA256SUMS + batería en Windows del Propietario",
+   "coste_estimado": "alto",
+   "dependencias": {
+    "superior": [
+     "ADR-026",
+     "ADR-027"
+    ],
+    "inferior": [
+     ".tgd/capacidades"
+    ],
+    "horizontal": [
+     "broker"
+    ]
+   },
+   "prioridad": "media"
+  },
+  {
+   "hallazgo": "VACUOS-RE-COTEO: 7 criterios con cotejos vacuos reales",
+   "evidencia": "COVERAGE_MATRIX.json vacuos.reales=7 (9 detectados − 2 falsos positivos CRIT-083)",
+   "hipotesis": "los criterios declarativos nacieron antes que los runners de dominio",
+   "prueba_propuesta": "re-derivar cotejos ejecutables con runner por tipo + negativa cada uno",
+   "coste_estimado": "medio",
+   "dependencias": {
+    "superior": [
+     "ADR-063"
+    ],
+    "inferior": [
+     "criteria"
+    ],
+    "horizontal": [
+     "tgd_criteria_runner"
+    ]
+   },
+   "prioridad": "media"
+  },
+  {
+   "hallazgo": "INSTALADOR-RESTAURADO-PERO-NO-CORRIDO: INSTALAR.ps1 viaja sin verificación Windows real",
+   "evidencia": "paquete V8_4: instalador/ incluido; VERIFICACION_WINDOWS.ps1 pendiente de ejecutar en Windows 11",
+   "hipotesis": "la instalación Windows es la última frontera no medida",
+   "prueba_propuesta": "el Propietario corre VERIFICACION_WINDOWS.ps1 y reporta los 22 vectores W",
+   "coste_estimado": "bajo",
+   "dependencias": {
+    "superior": [
+     "ADR-057"
+    ],
+    "inferior": [
+     "instalador"
+    ],
+    "horizontal": [
+     "cierre"
+    ]
+   },
+   "prioridad": "alta"
+  }
+ ]
+}

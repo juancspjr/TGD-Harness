@@ -1,0 +1,256 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+# tgd_contract_scan.py — Contract-First: genera el contrato inicial de cada archivo
+# del motor escaneando el código con el AST de Python (ast.parse + ast.walk).
+# Cabecera de conexiones: sqlite3 -> tgd_core.db (escritura de contracts cuando se
+# invoca con --sincronizar; lectura con --verificar); ast -> archivos .py del motor.
+# Autoriza: ADR-003 (contratos por archivo y Ley del Código), ADR-010 (SSoT).
+# Implementa: P3 (Contratos y sincronización) con generación automática de estructura.
+import argparse
+import ast
+import datetime
+import os
+import re
+import sqlite3
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tgd_common as C
+import tgd_telemetry
+
+# Fase 13 (ADR-023, decisión del Propietario): techo de tamaño 48000→53248 B
+# (52 KiB) CON NOTA — un changeset que deje un archivo del motor entre
+# 48000 y 53248 B declara en su motivo por qué (criterio F13-TECHO-52K-
+# NOTA). Los límites de exports y fan-out quedan intactos.
+# F22-L (ADR-039 §4, precedente F13/ADR-023 con declaración): techo
+# 53248→57344 B (56 KiB) y exports 30→34 — la gobernanza de tareas (tabla
+# tasks + op task_upsert + GATE) no cabe en el techo anterior y no admite
+# carve-out sin partir la transacción. Cambio de MOTOR dentro del mismo
+# changeset F22-L, con contrato re-anclado y deuda DEUDA-F22L-TECHO-56K
+# registrada (revisar al próximo cambio de motor).
+LIMITES = {"limite_tamano": 57344, "limite_exports": 34, "limite_fanout": 8}
+REF_RE = re.compile(r"(?:ADR|PDR)-\d{3}")
+
+
+
+
+def ast_sha256(ruta: str) -> str:
+    """V8 (ADR-066, T-039): hash del AST del módulo — comentario o docstring
+    no cambia el contrato; churn del árbitro medido (56/342 = 16,4%)."""
+    import ast as _a
+    with open(ruta, encoding="utf-8") as f:
+        tree = _a.parse(f.read())
+    for nodo in _a.walk(tree):
+        for campo in ("lineno", "end_lineno", "col_offset", "end_col_offset"):
+            if campo in nodo._fields:
+                try:
+                    setattr(nodo, campo, 0)
+                except Exception:
+                    pass
+    import hashlib as _h
+    return _h.sha256(_a.dump(tree).encode()).hexdigest()
+
+
+def extraer_contrato(ruta: str) -> dict:
+    """Extrae símbolos, conexiones y refs al Nivel 1 de un archivo .py vía AST."""
+    with open(ruta, encoding="utf-8") as f:
+        src = f.read()
+    tree = ast.parse(src)
+    simbolos = []
+    for nodo in tree.body:
+        if isinstance(nodo, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            args = [a.arg for a in nodo.args.args]
+            simbolos.append(f"{nodo.name}({', '.join(args)})")
+        elif isinstance(nodo, ast.ClassDef):
+            metodos = sum(1 for m in nodo.body if isinstance(m, ast.FunctionDef))
+            simbolos.append(f"class {nodo.name}" + (f" · {metodos} métodos" if metodos else ""))
+    directorio = os.path.dirname(os.path.abspath(ruta))
+    locales = {os.path.splitext(f)[0] for f in os.listdir(directorio) if f.endswith(".py")}
+    conexiones = set()
+    for nodo in ast.walk(tree):
+        if isinstance(nodo, ast.Import):
+            for a in nodo.names:
+                mod = a.name.split(".")[0]
+                if mod in locales:
+                    conexiones.add(mod + ".py")
+        elif isinstance(nodo, ast.ImportFrom) and nodo.module:
+            mod = nodo.module.split(".")[0]
+            if mod in locales:
+                conexiones.add(mod + ".py")
+    cabecera = "\n".join(src.splitlines()[:15])
+    return {
+        # F22-Q-V8.2 (ADR-068): la clave es IDENTIDAD — canon() POSIX, invariante
+        # al SO. El relpath nativo contaminaba la PK con el sep de quien corría
+        # (H3: en Windows inserta 43 + retira 43 = 86 defectos, GSH cambia).
+        "ruta_archivo": C.canon(os.path.relpath(ruta, os.path.dirname(C.DB_PATH))),
+        "limite_tamano": LIMITES["limite_tamano"],
+        "limite_exports": LIMITES["limite_exports"],
+        "limite_fanout": LIMITES["limite_fanout"],
+        "simbolos": "\n".join(simbolos),
+        "conexiones": "\n".join(sorted(conexiones)),
+        "refs_nivel1": " ".join(sorted(set(REF_RE.findall(cabecera)))),
+        "version": 1,
+        "hash_codigo": ast_sha256(ruta),
+        "generador": "ast",
+        "ts_sincronizado": datetime.date.today().isoformat(),
+        "n_simbolos": len(simbolos),
+        "n_conexiones": len(conexiones),
+        "tiene_cabecera": "Cabecera de conexiones" in cabecera,
+        "tamano": os.path.getsize(ruta),
+    }
+
+
+def archivos_motor(directorio: str):
+    for f in sorted(os.listdir(directorio)):
+        if f.endswith(".py") and f != "__init__.py":
+            yield os.path.join(directorio, f)
+
+
+def validar_limites(contrato: dict):
+    """Cotejo de los límites del contrato (FILE_TOO_LARGE / CONTRACT_FANOUT_EXCEEDED /
+    HEADER_LINE_MISSING). Deviene lista de defectos; vacía = conforme."""
+    defectos = []
+    if contrato["tamano"] > contrato["limite_tamano"]:
+        defectos.append(f"FILE_TOO_LARGE: {contrato['tamano']}B > {contrato['limite_tamano']}B")
+    if contrato["n_simbolos"] > contrato["limite_exports"]:
+        defectos.append(f"FILE_TOO_LARGE(exports): {contrato['n_simbolos']} > {contrato['limite_exports']}")
+    if contrato["n_conexiones"] > contrato["limite_fanout"]:
+        defectos.append(f"CONTRACT_FANOUT_EXCEEDED: {contrato['n_conexiones']} > {contrato['limite_fanout']}")
+    if not contrato["tiene_cabecera"]:
+        defectos.append("HEADER_LINE_MISSING: sin línea de cabecera de conexiones")
+    return defectos
+
+
+def sincronizar(conn, directorio: str, log=print):
+    """Genera/re-genera los contratos dentro de la transacción del caller.
+    Herencia agnóstica (demo comercial v11 → taller): incluye el RETIRO por
+    event sourcing — el contrato de un archivo que ya no vive en el motor se
+    retira en esta misma transacción (la fila muere; la historia queda en el
+    diario de changesets)."""
+    filas = 0
+    vivos = set()
+    for ruta in archivos_motor(directorio):
+        c = extraer_contrato(ruta)
+        defectos = validar_limites(c)
+        if defectos:
+            raise RuntimeError(f"contrato de {c['ruta_archivo']} excede límites: " + "; ".join(defectos))
+        # Fase 9 (A9-D08, changeset #102): al regenerar un contrato se
+        # PRESERVA generador='capability_declare' si la fila almacenada ya lo
+        # tenía — el sync re-ancla el AST, no la procedencia gobernanza del
+        # contrato (la marca del gate de absorción es de la puerta, no del
+        # análisis: normalizarla a 'ast' la perdía).
+        previa = conn.execute(
+            "SELECT generador FROM contracts WHERE ruta_archivo=?",
+            (c["ruta_archivo"],)).fetchone()
+        if previa is not None and previa[0] == "capability_declare":
+            c["generador"] = "capability_declare"
+        conn.execute(
+            "INSERT OR REPLACE INTO contracts (ruta_archivo, limite_tamano, limite_exports, limite_fanout, "
+            "simbolos, conexiones, refs_nivel1, version, hash_codigo, generador, ts_sincronizado) "
+            "VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            (c["ruta_archivo"], c["limite_tamano"], c["limite_exports"], c["limite_fanout"],
+             c["simbolos"], c["conexiones"], c["refs_nivel1"], c["version"], c["hash_codigo"],
+             c["generador"], c["ts_sincronizado"]))
+        filas += 1
+        vivos.add(c["ruta_archivo"])
+        log(f"   [CONTRATO] {c['ruta_archivo']}: {c['n_simbolos']} símbolos, "
+            f"{c['n_conexiones']} conexiones, refs N1: {c['refs_nivel1'] or '(ninguna)'}")
+    # Retiro por event sourcing (herencia agnóstica v11.1): sin ejecutor,
+    # retirar un script del motor dejaría un CONTRACT_ORPHAN eterno y el
+    # manifiesto rehusaría re-firmar (A9-D07) — el drift prometía "retirar por
+    # event sourcing"; ahora el sync lo cumple dentro de la transacción.
+    for (ruta,) in conn.execute("SELECT ruta_archivo FROM contracts").fetchall():
+        if ruta not in vivos:
+            conn.execute("DELETE FROM contracts WHERE ruta_archivo=?", (ruta,))
+            log(f"   [RETIRO] {ruta}: contrato retirado por event sourcing "
+                "(sin archivo vivo en el motor)")
+    return filas
+
+
+def verificar(conn, directorio: str, log=print):
+    """Re-extrae y compara contra lo almacenado: caza CONTRACT_DRIFT (hash de código)."""
+    drifts, ok = [], 0
+    almacenados = {r[0]: r[1] for r in conn.execute("SELECT ruta_archivo, hash_codigo FROM contracts")}
+    for ruta in archivos_motor(directorio):
+        c = extraer_contrato(ruta)
+        if c["ruta_archivo"] not in almacenados:
+            drifts.append(f"CONTRACT_MISSING: {c['ruta_archivo']} sin contrato almacenado")
+        elif almacenados[c["ruta_archivo"]] != c["hash_codigo"]:
+            drifts.append(f"CONTRACT_DRIFT: {c['ruta_archivo']} cambió sin sincronizar contrato "
+                          f"(hash almacenado {almacenados[c['ruta_archivo']][:12]}… ≠ actual {c['hash_codigo'][:12]}…)")
+        else:
+            ok += 1
+    huerfanos = set(almacenados) - {os.path.relpath(r, os.path.dirname(C.DB_PATH))
+                                    for r in archivos_motor(directorio)}
+    for r in sorted(huerfanos):
+        drifts.append(f"CONTRACT_ORPHAN: contrato de {r} sin archivo vivo (retirar por event sourcing)")
+    for d in drifts:
+        log(f"   [DRIFT] {d}")
+    log(f"   contratos verificados conformes: {ok} · drifts: {len(drifts)}")
+    return drifts
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Contract-First TGD: AST → contratos")
+    ap.add_argument("--sincronizar", action="store_true", help="genera contratos dentro de una transacción propia")
+    ap.add_argument("--verificar", action="store_true", help="re-extrae y compara (CONTRACT_DRIFT)")
+    args = ap.parse_args()
+    directorio = os.path.dirname(os.path.abspath(__file__))
+    if not (args.sincronizar or args.verificar):
+        print("[SCAN] uso: --sincronizar | --verificar")
+        return
+    conn = C.connect(readonly=not args.sincronizar)
+    if args.sincronizar:
+        conn.execute("BEGIN IMMEDIATE")
+        # ADR-015: sesión de motor con token nonce:HMAC — el guard total cubre
+        # contracts (gobernada) y changesets (diario).
+        conn.execute("UPDATE ssot_meta SET value=? WHERE key='TX_OWNER'", (C.nuevo_token_tx(),))
+        try:
+            h0 = C.state_hash(conn)
+            n = sincronizar(conn, directorio)
+            h1 = C.state_hash(conn)
+            conn.execute("INSERT INTO changesets (ts, motivo, state_hash_before, state_hash_after, cambios, estado) "
+                         "VALUES (datetime('now'), 'Contract-First: regeneración AST de contratos', ?, ?, ?, 'aplicado')",
+                         (h0, h1, n))
+            # Cierre del juez (ADR-019 R3a): todo changeset cerrado desde V4
+            # lleva su fila changeset_outcome; sin ella el validador marca
+            # USO_DENOMINADOR_HUECO (NEW-06) — el sync standalone también es
+            # telemetría visible.
+            cid = conn.execute("SELECT last_insert_rowid()").fetchone()[0]
+            tgd_telemetry.juez_cerrar_changeset(conn.cursor(), cid, "aplicado", n_ops=1)
+            conn.execute("UPDATE ssot_meta SET value = ? WHERE key = 'GLOBAL_STATE_HASH'", (h1,))
+            conn.execute("UPDATE ssot_meta SET value='' WHERE key='TX_OWNER'")
+            conn.commit()
+            print(f"[SCAN] {n} contratos sincronizados por AST · hash {h0[:12]}… → {h1[:12]}…")
+        except Exception as exc:
+            conn.rollback()
+            print(f"[SCAN][ROLLBACK] {exc}")
+            sys.exit(1)
+        C.checkpoint_cerrado(conn)
+        return
+    if args.verificar:
+        # Fase 6 (S2, handoff del Auditor 6): veredicto ESTRUCTURADO ante un
+        # esquema malformado — la v5 moría con traceback si faltaba la tabla
+        # contracts; ahora el exit 1 lleva causa legible por máquina.
+        try:
+            drifts = verificar(conn, directorio)
+        except sqlite3.Error as exc:
+            print(f"VEREDICTO: ROJO — SCHEMA_ILEGIBLE: la verificación contract-first no puede "
+                  f"leer el esquema del SSoT ({type(exc).__name__}: {exc}) — fail-closed "
+                  "(fase 6, S2)")
+            C.cerrar_lector(conn)
+            sys.exit(1)
+        except Exception as exc:
+            print(f"VEREDICTO: ROJO — COTEJO_IMPOSIBLE: la verificación contract-first abortó "
+                  f"por {type(exc).__name__}: {exc} — fail-closed (fase 6, S2)")
+            C.cerrar_lector(conn)
+            sys.exit(1)
+        print(f"[SCAN] verificación contract-first: {'VERDE' if not drifts else 'ROJO (' + str(len(drifts)) + ' drifts)'}")
+        print(f"VEREDICTO: {'VERDE' if not drifts else 'ROJO'} — contratos AST: "
+              f"{len(drifts)} drift(s) de código del motor contra el ancla firmada")
+        C.cerrar_lector(conn)
+        sys.exit(0 if not drifts else 1)
+
+
+if __name__ == "__main__":
+    main()

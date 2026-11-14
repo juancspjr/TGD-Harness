@@ -1,0 +1,53 @@
+==============================================================================
+TGD · tgd_validate.py — auditoría forense del SSoT (18 hallazgos + 5 filtros DFD)
+GLOBAL_STATE_HASH: 0577e559eb3b72b48e93f6977c30ef148d2ccb9fded442f460969cde2c6a3b99
+==============================================================================
+[ROJO] F01    Matemática del diccionario (65 etiquetas vs 64 entradas)
+         etiquetas activas en figuras: 65 · entradas activas en diccionario: 64 · 65 ≠ 64: declarar 'cotejadas, cero defectos' es matemáticamente imposible (falso verde)
+[ROJO] F02    Átomo huérfano clave_caché usado en C2
+         clave_caché AUSENTE de §7 y usado en: #58 [nivel 3] "qué ya corrió" (registro D4/C2.entrada_herramientas también lo exige como campo)
+[ROJO] F03    Bypass de seguridad MCP vs Skill
+         agujero abierto: ningún registro aceptado obliga a los MCP a pasar el Gate de Absorción (la skill entra por protocolo, el MCP por la puerta de atrás)
+[ROJO] F04    Ceguera de GraphFlow (fail-closed)
+         PDR-003 no declara qué pasa si GraphFlow falla: ante la duda el sistema debe correr más tests, no menos
+[ROJO] F05    D8 reconstruible 100% desde D5
+         D8 no es reconstruible 100% desde D5: falta la declaración recíproca de los esquemas ruta-hash y la arista de derivación en el grafo
+[ROJO] F06    Despliegue N1: quién llena el registro inicial
+         TGD_04 exige el gate de absorción en N1 pero nadie define quién llena el registro de skills/decisiones sobre el que opera: gate sin entrada es lámpara sin enchufe
+[ROJO] F07    Juez independiente (P8) en el DFD
+         proceso P8 (Juez Independiente) en el DFD: 0; el acta la 'firma' el propio gate (P6.3 → D6 directo): autor = juez, AUTHOR_EQUALS_JUDGE estructural
+[ROJO] F08    Escritura ilegal a D1 desde P2.3/P6.2
+         [nivel 2] "RC a enmendar" (P2.3 → D1); [nivel 2] "PAUSA: enmienda primero" (P6.2 → D1) — escritura en D1 fuera del proceso de gobierno documental (DOUBLE_WRITE / LEVEL1_DIRECT_WRITE)
+[ROJO] F09    Caja negra de contratos (generador AST)
+         ADR-003 promete 'contrato generado automáticamente' sin nombrar la herramienta: promesa sin ejecutor es caja negra (0 contratos AST)
+[ROJO] F10    Huérfano README (proceso generador)
+         PDR-005 declara 'un agente dedicado' que regenera el README, pero el DFD no tiene tal proceso: readme_regenerado cae del cielo
+[ROJO] F11    Acta sin hash de la evidencia D5
+         acta = id_acta + ciclo + veredicto + { defecto } + { deuda } + { waiver } + firma_juez + ( disenso ) — sin raíz de la evidencia: un veredicto sin respaldo citado es INDEX_AS_TRUTH
+[ROJO] F12    Cola humana sin almacén D9
+         la cola de revisión humana aparece en prosa pero no tiene almacén: los conflictos no persisten en ningún sitio (HUMAN_REVIEW_PENDING no opera sobre nada)
+[ROJO] F13    Límite de fan-out en ADR-003
+         ADR-003 acota tamaño y exports pero no el fan-out: un archivo puede arrastrar medio taller sin que ningún cotejo lo note
+[ROJO] F14    Pausa invisible (notificación al propietario)
+         el flujo de PAUSA bloquea el commit pero no notifica al propietario: pausa invisible = sistema detenido sin que nadie sepa por qué
+[ROJO] A01    Bucle infinito del test (efímero vs producto)
+         el gate testea código pero nadie define quién testea al testeador: ciclo sin caso base
+[ROJO] A02    Carrera del grafo (bloqueo del Agente B)
+         D7 → P4 se lee sin barrera de sincronización: el Agente B puede consumir un grafo a medio actualizar (carrera de lectura)
+[ROJO] A03    Cuello de botella humano (SLA/fallback)
+         P2.3 detiene el flujo esperando al humano sin plazo ni fallback: un solo conflicto sin respuesta congela el taller entero
+[ROJO] A04    Gate ciego a objeciones de P4.3
+         las objeciones del revisor van a 'P6' genérico y nada obliga al cotejo a leerlas: el gate puede ponerse VERDE sin mirar la oposición
+[ROJO] DFD-1  Filtro ENTRADA: átomo por flecha
+         tokens sin definir en: #16[n1], #25[n1], #27[n1], #33[n1], #43[n2], #58[n3], #64[n3], #7[n0]
+[VERDE] DFD-2  Filtro SALIDA: cero huérfanos
+         todo proceso y todo almacén participa en al menos un flujo activo (cero huérfanos)
+[ROJO] DFD-3  Filtro ESTADO: fail-closed
+         fail-open residual: el grafo puede fallar en silencio y la pausa no notifica — ante la duda el sistema debe detenerse, no seguir
+[VERDE] DFD-4  Filtro SECUENCIA: flechas entre nodos declarados
+         toda flecha activa une nodos declarados (procesos, almacenes o entidades): el orden es verificable
+[ROJO] DFD-5  Filtro RESPONSABILIDAD: sin duplicados, última palabra definida
+         sin procesos duplicados; escritores de D1: P1(1), P2.3(1), P6.2(1); la última palabra la tiene quien calcula
+==============================================================================
+VEREDICTO: ROJO — 2/23 verificaciones conformes, 21 defecto(s) bloqueante(s)
+exit_code=1

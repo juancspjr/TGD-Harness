@@ -1,0 +1,52 @@
+{
+ "fase": "F22-G",
+ "fecha": "2026-11-07",
+ "titulo": "F22-G: enmienda R9 (nodos, no rutas) + mecanismo de auto-derivación del grafo",
+ "encargo": "Cubrir los 4 módulos bloqueados por R9 (tgd_amend, tgd_preflight, tgd_common, tgd_broker) sin abrir el hueco de seguridad, y dotar al grafo de auto-actualización con registro consultable. Sandbox² obligatorio. En el mismo changeset o en dos: se hizo en UNO (#196) porque la enmienda (ADR-034) y el mecanismo (ADR-033) se prueban mutuamente en el dogfooding.",
+ "que_se_hizo": [
+  "G.1 bloqueo de R9 reproducido por comando (spec con entity_upsert de tgd_amend.py → PREFLIGHT_RUTA_PROTEGIDA)",
+  "G.2/G.3 análisis documentados (opción (a) elegida con evidencia; mecanismo con fuentes, registro y no-huérfano)",
+  "G.4 implementado y depurado en sandbox (4 defectos de implementación hallados y corregidos: indentación del hook, cabecera de conexiones del módulo nuevo, cursor clobberado en la iteración de contracts, flag del arbiter)",
+  "G.5 SANDBOX² CERTIFICADO: dos copias frescas, misma secuencia → GSH A==B LITERAL (72035695…), grafo/contratos/derivaciones/motor byte-idénticos, ficticio derivado igual en A y B, 4 negativos R9 rechazados",
+  "G.6 aplicado al ORIGINAL por la puerta: changeset #196 (ADR-033 + ADR-034 + deuda + dependency_add enmienda + meta + contract_sync) + ciclo P31 del arbiter (PAT-FORM re-extraídos) → validate ×2 VERDE 38/38",
+  "G.7 hijo regenerado: motor completo (32 módulos, incluye tgd_graph.py y F22-F), micro-test ok:true (semilla, 9/9), 0 datos del padre, bóveda 6 fundadores",
+  "G.8 batería 95/95 y PAQUETE COMPLETO con R9 enmendado y el mecanismo activos",
+  "Prueba de módulo nuevo EN EL ORIGINAL (changeset #205): tgd_ficticio.py derivado solo (nodo+arista+registro) y retirado por capability_retire (#208) — ciclo de vida completo por la puerta"
+ ],
+ "desviaciones_declaradas": [
+  {
+   "id": "F22G-D1",
+   "tipo": "diario del original ≠ secuencia limpia del sandbox²",
+   "detalle": "El taller real lleva, además del changeset #196 y del ciclo P31 (#197–#204), la prueba del ficticio (#205), un intento de retiro abortado por la propia puerta (#206: spec con claves equivocadas — el rechazo del GATE se persiste como evidencia forense por diseño), una re-corrida de la prueba (#207) y el retiro (#208). El sandbox² certificó la secuencia mínima; el original conserva el rastro forense completo. GSH final f8cce08f… legítimo."
+  },
+  {
+   "id": "F22G-D2",
+   "tipo": "momento de este FIX_REPORT",
+   "detalle": "Escrito después del changeset #196 y antes de la publicación final del paquete (la batería y el empaquetado corrieron con los cambios ya aplicados). Declarado por honestidad; en F22-F se escribió antes del amend."
+  },
+  {
+   "id": "F22G-D3",
+   "tipo": "opción (a) como puente provisional",
+   "detalle": "La enmienda R9 usa lista cerrada (4 módulos × 2 ops × match exacto) en lugar de derivación del contrato AST (opción b) porque CS-C/contract_edges es posterior; la (a) es mínima, auditada por spec y compatible con CS-C (el mecanismo de ADR-033 ya deriva los nodos del contrato). El retiro de la lista cuando llegue CS-C queda como trabajo de CS-C."
+  },
+  {
+   "id": "F22G-D4",
+   "tipo": "la arista de enmienda (ADR-034 → 4 módulos) es manual, no derivada",
+   "detalle": "La dependency_add de la spec crea las aristas ADR-034 -autoriza-> 4 módulos: fue la PRUEBA POSITIVA del carve-out (y evita el huérfano de ADR-034). Los NODOS de los 4 módulos sí los derivó el mecanismo (dogfooding) — la enmienda existe para reparaciones futuras, no para crear cobertura: eso ya es automático."
+  }
+ ],
+ "no_hizo": [
+  "No tocó H1/H2/H4/H5 ni cerró ⑤b (sigue ABIERTO/MITIGADO)",
+  "No implementó CS-B (clausura) ni CS-C (contract_edges); el mecanismo es compatible con ambos",
+  "No relajó R9 más allá del carve-out mínimo (4 negativos verificados)"
+ ],
+ "verificacion": {
+  "sandbox2": "GSH A==B literal en dos copias (fase 1 y post-ficticio) + 4 negativos R9 + ficticio idéntico",
+  "puerta": "preflight seco APROBADO + GATE re-ejecutado + changeset #196 (6 ops) + ciclo P31",
+  "validate": "×2 VERDE 38/38",
+  "bateria": "95/95 · PAQUETE COMPLETO exit 0",
+  "hijo": "32 módulos (tgd_graph.py incluido) · micro-test ok:true 9/9 · 0 datos del padre",
+  "criterio_2": "4 módulos nodos con aristas activas (5/2/6/5) · H07: 300 nodos, 0 huérfanos",
+  "criterio_4_5": "ficticio derivado solo (#205) + registro SELECT-able (graph_derivations: #196 y #205)"
+ }
+}

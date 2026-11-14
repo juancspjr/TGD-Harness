@@ -1,0 +1,7 @@
+{
+ "spec_version": "6.5",
+ "expect_hash": "50f45c8937d4bac221d5ee74876706eaa5b940a0443253c1958ef44d932184b8",
+ "contract_sync": true,
+ "motivo": "Fase 6 · cierre del handoff, parte 1 (S2 + pruebas permanentes): (a) tgd_dict_check.py y tgd_contract_scan.py --verificar emiten VEREDICTO ESTRUCTURADO ante un esquema malformado (SCHEMA_ILEGIBLE / COTEJO_IMPOSIBLE, exit 1 sin traceback) — la v5 moría con traceback y el exit 1 quedaba sin causa legible (S2, Fase D heredada); (b) batería adversarial ampliada de 11 a 16 pruebas: P12 NEW-C (vista falsa publicada: PUERTA_NO_CANONICA en sesión legítima, STALE_PUBLICATION en la puerta, VIEW_PUBLICATION_BIJECTION tras bypass total + re-firma con la clave — vector D1), P13 NEW-D (reprogramar al juez: README_AUDITOR + prueba de aceptación falsificada → INSTRUCCIONES_ANCLA — vector S1), P14 anclas permanentes (META_ANCLA_ROTA / EVIDENCIA_ANCLA_ROTA / VIEWS_ANCLA_ROTA sin re-firmar), P15 auto-superación (colisión de clave canónica 'mermaid/mermaid/' con re-firma), P16 S2 (esquema malformado → veredicto estructurado en los dos cotejos). Autoriza ADR-016 (3)/(4) enmendado en #35. Re-ancla contratos en la misma transacción.",
+ "operations": []
+}

@@ -1,0 +1,7 @@
+{
+ "spec_version": "5.3",
+ "motivo": "Fase 5 · paso 2 (DIARIO-JUEZ-SIN-ANCLA, A4/A10-redo/P3.5 del Auditor 5): el manifiesto firmado gana el bloque anclajes.diarios — defect_log por PREFIJO append-only (hasta_id + sha256 de las filas id <= hasta_id; el apéndice posterior queda como residuo declarado ⑤c/DEUDA-H16), ssot_meta completa excluyendo la fila transitoria TX_OWNER, y la tabla views completa (cierra también el vector F07). NEW-02 coteja las tres anclas y reporta DIARIO_ANCLA_ROTA / META_ANCLA_ROTA / VIEWS_ANCLA_ROTA; el diario del juez ya no puede reescribirse por debajo de la frontera sin re-firmar. tgd_common agrega hash_tabla_where (misma serialización canónica que hash_tabla, que ahora delega); tgd_package agrega la prueba P11-DIARIO-ANCLADO (batería 11/11) y pasa la evidencia a tgd_logs_v5_fix. El hash de ESTADO no cambia por las anclas (viven en el manifiesto, no en el dump canónico — H09 preservado). Autorizada por la enmienda ADR-015 del changeset #27; re-anclaje de contrato en este mismo changeset (ADR-012).",
+ "expect_hash": "1d892e8d6e3d4cf3ea2735e89c6544e058272212dff9feb3a0d5537c93ff753a",
+ "operations": [],
+ "contract_sync": true
+}

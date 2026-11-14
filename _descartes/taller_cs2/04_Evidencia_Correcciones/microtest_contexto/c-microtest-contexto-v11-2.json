@@ -1,0 +1,60 @@
+{
+ "spec_version": "11.0",
+ "motivo": "MICROTEST CONSCIENTE DEL CONTEXTO v11.2: el comprador del núcleo leía ok:false en la fase de veredicto del micro-test corrido sobre la semilla y lo interpretaba como núcleo roto. No era regresión ni defecto: la semilla nace SIN dominio por diseño (el dominio se siembra en el onboarding, no en la fábrica) y la fase exigía VERDE 35/35, que sin dominio es imposible. Corrección de fondo: el veredicto del micro-test se vuelve consciente del contexto con una LÍNEA BASE (validador sobre la copia prístina ANTES de la fundación) — base onboardeada exige VERDE 35/35; semilla/parcial exigen CERO REGRESIÓN de los checks de seguridad/estructura que la base satisface por sí sola, declarando los checks de dominio como fuera de alcance; el scoreboard reporta contexto, línea base, regresión y nota de honestidad. La interpretación viaja documentada en README_MICROTEST.md (raíz del paquete, bajo firma del pliego: reprogramar la lectura del comprador sin re-firmar es el vector S1) y un caso de prueba reproducible demuestra ok:true sobre el taller onboardeado.",
+ "expect_hash": "6749f187f4db6b3ede1a47185923d864be64740a233655afac7943c15aa7b2d6",
+ "operations": [
+  {
+   "op": "decision_upsert",
+   "id": "ADR-MICROTEST-CTX",
+   "domain": "arquitectura",
+   "title": "El micro-test declara su contexto: veredicto consciente de la línea base",
+   "estado": "accepted",
+   "decision_txt": "El veredicto del micro-test (tgd_microtest_f11.py) deja de exigir VERDE 35/35 incondicional e introduce la LINEA BASE: el validador corre sobre la copia prístina del sandbox ANTES de la fundación y lo que la base satisface por sí sola define lo que se le exige al final. Contexto onboardeado (línea base VERDE completa): se exige el juez completo, VERDE 35/35 y exit 0. Contexto semilla (cero decisiones, núcleo evolutivo recién nacido) o parcial: se exige CERO REGRESIÓN de los checks de seguridad/estructura que la base satisface por sí sola; los checks de dominio (bindings de procesos, almacenes, actas, colas humanas) quedan FUERA DE ALCANCE y se declaran por su nombre en el scoreboard, con nota de que exit!=0 y verde=false provienen del contexto, no de un defecto. El scoreboard reporta contexto, decisiones de la base, línea base completa (verde y rojo) y, en semilla/parcial, checks_base_verde, checks_fin_verde, regresion y fuera_de_alcance: el resultado es honesto con lo que realmente se prueba. La interpretación del ok por contexto está documentada para el comprador en README_MICROTEST.md, que viaja en la raíz de taller, núcleo y proyectos derivados y se ancla BAJO FIRMA en el pliego del manifiesto (PLIEGO_ARCHIVOS en tgd_checks_v2.py): reescribir cómo debe leerse la prueba sin re-firmar es ROJO INSTRUCCIONES_ANCLA. El caso de prueba test_microtest_onboardeado.py (evidencia de onboarding/) demuestra en vivo que sobre el taller onboardeado el micro-test da ok:true con VERDE 35/35, contracara del ok:true de semilla con regresion vacía."
+  },
+  {
+   "op": "criteria_insert",
+   "criteria": [
+    {
+     "code": "MT-CONTEXTO-HONESTO",
+     "decision_id": "ADR-MICROTEST-CTX",
+     "criterion": "todo micro-test reporta su contexto y jamás reporta ok:false por diseño de semilla: en semilla, ok certifica no-regresión de seguridad/estructura y verde:false se declara fuera de alcance; en onboardeado, ok exige VERDE 35/35",
+     "severity": "bloqueante",
+     "cotejo": "microtest scoreboard (contexto, regresion, fuera_de_alcance) + README_MICROTEST.md + test_microtest_onboardeado.py"
+    }
+   ]
+  },
+  {
+   "op": "entity_upsert",
+   "entities": [
+    {
+     "id": "README_MICROTEST.md",
+     "kind": "almacen_logico",
+     "name": "readme-microtest",
+     "descripcion": "Documento de lectura del micro-test (raíz del paquete): declara el supuesto de la fase de veredicto por contexto (onboardeado exige VERDE 35/35; semilla/parcial, cero regresión de seguridad/estructura con dominio fuera de alcance) y la tabla de cómo leer ok:false. Viaja en taller, núcleo evolutivo y proyectos derivados, anclado BAJO FIRMA en el pliego del manifiesto (PLIEGO_ARCHIVOS): reprogramar la interpretación del comprador sin re-firmar es el vector S1 cerrado.",
+     "ref_decision": "ADR-MICROTEST-CTX"
+    }
+   ]
+  },
+  {
+   "op": "dependency_add",
+   "edges": [
+    {
+     "origen": "ADR-MICROTEST-CTX",
+     "destino": "tgd_microtest_f11.py",
+     "tipo_arista": "autoriza"
+    },
+    {
+     "origen": "ADR-MICROTEST-CTX",
+     "destino": "README_MICROTEST.md",
+     "tipo_arista": "autoriza"
+    }
+   ]
+  },
+  {
+   "op": "meta_set",
+   "key": "MICROTEST_CONTEXTO_V11_2",
+   "value": "Corrección v11.2: veredicto del micro-test consciente del contexto con línea base pre-fundación (onboardeado → VERDE 35/35; semilla → cero regresión de los checks de seguridad/estructura, dominio declarado fuera de alcance); README_MICROTEST.md anclado bajo firma en el pliego (PLIEGO_ARCHIVOS) y viajando en la raíz de taller y núcleo; caso de prueba onboardeado (test_microtest_onboardeado.py → ok:true VERDE 35/35) y corrida semilla sobre el núcleo regenerado (ok:true, regresion vacía) como evidencia estable en onboarding/."
+  }
+ ],
+ "contract_sync": true
+}

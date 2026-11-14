@@ -1,0 +1,6 @@
+*.ps1 text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.sh text eol=lf
+*.json text
+*.txt text

@@ -1,0 +1,47 @@
+{
+  "fase": "F22-Q-T06 (gate de la LEY P-CONSTRUCCION-PLANES-001 — Nivel 3)",
+  "secciones": 6,
+  "1_medida": {
+    "defecto": "el patrón P-CONSTRUCCION-PLANES-001 (LEY, ADR-046) tenía 2 niveles instalados (práctica narrada + bóveda system_patterns) y el Nivel 3 (gate) NO existía: una fase podía aplicar changesets al real sin Parte 0 medible, sin cerrar sus eslabones con tareas y sin T.11/T.12 exigibles — el gate era ciego al incumplimiento de la LEY",
+    "medicion_parte0": "04_Evidencia_Correcciones/F22QT06_PARTE_0.md (M1-M6, tabla verificación→consecuencia V1-V7): 58/73 changesets post-230 sin ancla de tarea; 1 hallazgo Parte 0 en toda la base; fases no-Q sin T.11/T.12 exigibles",
+    "hallazgo_de_sesion": "F22QT06-P0 (REPRODUCIDO) + F22QT06-T11/T12 (REPRODUCIDO) en audit_findings, sesión F22-SES-020 VERDE, razonamientos registrados"
+  },
+  "2_correccion": {
+    "check_49": "GATE-PLAN en tgd_diagnostic_check.py (límite F13, precedentes 45-48): para toda fase con changesets aplicados >= umbral 311 exige (i) hallazgo 'Parte 0 · <fase>' en audit_findings (I1: el plan nació de lo medido), (ii) cada changeset anclado a tarea completada/saltada_con_declaración de la MISMA fase (I5: prueba de cierre por eslabón), (iii) hallazgos T.11/T.12 de la fase (I7) — ROJO nombra fase y changeset exactos",
+    "registro": "tgd_validate.py: línea de registro del check 49 en CHECKS (misma forma que 45-48)",
+    "spec": "#311 por la puerta (pared APROBADA): ADR-048 accepted + pattern_usage_log P-CONSTRUCCION-PLANES-001 + dependency_add (4 edges ADR-048: autoriza el patrón, deriva de ADR-046, afecta los 2 módulos mutados) + task_upsert F22-Q-T06 completada anclada a #311 + meta_set sello F22QT06_GATE_PLAN + contract_sync re-anclaje de AST",
+    "umbral": "311 — exigibilidad hacia ADELANTE; la historia (20 changesets post-288 de Q-T04/Q-T05/N-T01) NO se exige retroactivamente (precedente 45/46/47 → 289). Con umbral retroactivo el gate sería ROJO hoy (T.12 declarada)"
+  },
+  "3_negativas": {
+    "negativa_1": "sandbox² t9: fase sintética F22-Z-T99 con changeset #311 aplicado SIN hallazgo Parte 0 → check 49 ROJO: \"fase F22-Z-T99: sin hallazgo 'Parte 0 · F22-Z-T99' en audit_findings — el plan no nació de lo medido (I1)\"",
+    "negativa_2": "quitado el hallazgo P0 de la fase corregida → 49 ROJO nombra la fase (misma dirección, en copia fresca)",
+    "negativa_3": "changeset de la fase sin tasks.changeset_id → 49 ROJO: \"changeset(s) [311] sin prueba de cierre\"",
+    "negativa_4": "ancla de OTRA fase → 49 ROJO (la tarea que cierra debe ser de la MISMA fase)",
+    "corregida": "con Parte 0 + ancla + T.11/T.12 → 49 VERDE: 'F22-Z-T99: 1 eslabón(es) · P0=sí · T.11/T.12=2'",
+    "criterio_del_pliego": "ROJO ante spec de plan sin Parte 0 y VERDE con ella — CUMPLIDO (negativa demostrada)"
+  },
+  "4_suma_de_checks": {
+    "gate": "48/48 → 49/49 VERDE ×2 (check 49 GATE-PLAN nace activo; sin regresiones: NEW-02 re-firmado por tgd_manifest tras la corrida)",
+    "corrida": "ÚNICA (I4): changeset #311 · juez COMMIT_VERDE · cadena continua 311 eslabones · GSH d01db908e4417a31…",
+    "a_b": "estado lógico sandbox² == real (diff del dump canónico: SOLO el timestamp de telemetría ultimo_uso/updated_at de la fila 18 de system_pattern_usage — misma fila, mismo patrón, mismo changeset, mismo veredicto; A≠B literal declarado como desviación de reloj de corrida, no de contenido)"
+  },
+  "5_desviaciones": {
+    "t0_restauracion": "el entorno se recicló tras F22-N-T01: el taller en disco quedó en un intermedio huérfano (288 changesets, firma de sesión reciclada) — restaurado desde F22NT01_PROYECTO_COMPLETO.zip del Propietario (01_TALLER_REAL/taller_v13) verificado 48/48 con la clave raíz por canal separado; la restauración no usó la puerta (mismo criterio que el restore de Q-T04, registrado como desviación en su FIX_REPORT)",
+    "sesion_viva_iterada": "los hallazgos T.11/T.12 nacieron NO_VERIFICADO y fueron corregidos a REPRODUCIDO por la API del diario (t8b) con razonamiento registrado — 2 corridas del script de sesión (idempotente), sin changesets involucrados (audit_* es diario)",
+    "a_b_timestamp": "A==B literal imposible por la columna de telemetría ultimo_uso (timestamp de corrida, gobernada): diff lógico medido y declarado arriba"
+  },
+  "6_t11_t12": {
+    "T11": "no se mide si las Partes 0 históricas se ejecutaron antes de planear (solo que existan); ni la calidad del contenido del Parte 0 (mínimo estructural); ni la integridad del sandbox² del pasado; el A==B por GSH literal es sensible al reloj de telemetría",
+    "T12": "umbral <311 (retroactivo) → el gate sería ROJO hoy (58 eslabones sin ancla post-230): la conformidad depende del umbral 311 declarado en el Parte 0 y anclado en el check 49"
+  },
+  "cierre": {
+    "gsh_final": "d01db908e4417a31f03d1f66d267c2ffbeccbce1b3c727d0decab567c9f91f0c",
+    "changesets": "311 (uno: la corrida única de esta fase)",
+    "gate": "49/49 VERDE ×2",
+    "deudas": [
+      "DEUDA-F22QT06-01: F22-S-T01 fuga de clave en historial git — MANTENIDA por decisión del Propietario",
+      "DEUDA-F22QT06-02: check 50 CICLO-BROKER propuesto (F22-Q-T04 deuda DEUDA-F22QT04-02) queda para renumeración 50+",
+      "DEUDA-F22QT06-03: H5 y F23 (backlog) sin cambio"
+    ]
+  }
+}

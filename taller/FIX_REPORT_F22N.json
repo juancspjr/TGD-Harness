@@ -1,0 +1,15 @@
+{
+ "fase": "F22-N-T01",
+ "titulo": "H2: pared dict / puerta lista — hardening de la triada",
+ "fecha": "2026-11-08",
+ "secciones": {
+  "diagnostico": "Medido (t1, sandbox²): A×3 — debts/entities/criteria como dict pasaban la pared y la puerta reventaba con TypeError sin código estable; B×2 — las rutas suffix legítimas de criteria_insert/process_insert eran rechazadas por PREFLIGHT_OP_CLAVES_CERRADAS (ruta muerta: la puerta re-ejecuta la pared); C — control canónico OK.",
+  "correccion": "tgd_preflight.py: FORMAS_POR_OP y RUTAS_POR_OP derivadas por AST de la fuente única (tgd_amend.py/tgd_telemetry.py); _claves_por_operacion relaja a opcionales las claves exclusivas de una ruta cuando hay guardia; R6b rechaza con código estable PREFLIGHT_OP_FORMA_INVALIDA forma y completitud de ruta. tgd_diagnostic_check.py: check 48 PARED-PUERTA-CONFORMES (drift formas+rutas nombrado por op). tgd_validate.py: registro del check 48 (gate 47→48).",
+  "negativas": "8/8 en sandbox²: A1-A3 dict→RECHAZADO tipificado sin traceback; B1/B2 suffix→APROBADO+COMMIT; B3 suffix sin code→RECHAZADO; B4 canónica sin level→RECHAZADO; C1 control→APROBADO+COMMIT. Negativa del check 48: FORMAS mutada (sin debt_insert)→ROJO nombra 'debt_insert'.",
+  "cierre": "Corrida única sobre el real tras pre-vuelo VERDE (patrón P-CONSTRUCCION-PLANES-001, I1-I8): spec con ADR-047 + pattern_usage_log + task_upsert F22-N-T01→completada + contract_sync; views+manifest regenerados; validate 48/48 ×2.",
+  "t11_que_no_se_midio": "T.11 — no se midió: (a) cobertura de formas EXÓTICAS de iteración (comprehension dentro de op_, iteración indirecta vía variable intermedia) — el AST detecta el patrón 'for … in op[\"campo\"]' directo; si una op futura itera así, no queda en FORMAS_POR_OP y el check 48 no la exige ( declarations opcionales, no rechazo); (b) concurrencia real de escritores durante el validate (TOCTOU cubierto por el propio validate, no re-medido aquí); (c) latencia del preflight pre/post parche (R6b es O(1) por op — no se perfiló).",
+  "t12_que_cambiaria_conclusion": "T.12 — cambiaría la conclusión: (a) si existe código de la puerta que itere un payload por comprehensions, la forma quedaría sin declarar → la dirección A quedaría abierta para ESA op (la B no se afecta: sin guardia no hay relax); (b) si una op futura añade una guardia de ruta SIN return temprano, _es_guardia_ruta la ignora (comportamiento actual conservador: la clave sigue requerida — no se abre hueco, solo no se habilita la ruta); (c) si el umbral de OPS_MAX_SPEC o el tamaño de spec cambiaran, el detalle pedagógico de R6b sigue válido (no depende de constantes)."
+ },
+ "gate": "47/47 → 48/48 VERDE ×2 (check 48 PARED-PUERTA-CONFORMES)",
+ "patron": "P-CONSTRUCCION-PLANES-001"
+}

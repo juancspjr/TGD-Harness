@@ -1,0 +1,33 @@
+{
+ "spec_version": "1.0",
+ "contract_sync": false,
+ "expect_hash": "d01db908e4417a31f03d1f66d267c2ffbeccbce1b3c727d0decab567c9f91f0c",
+ "motivo": "F22-Q-T07 (auditoría de cohesión y organización, taller real (aplicación aprobada)): registro de gobernanza de la fase de diagnóstico — inventario de 212 elementos medido, contaminación core/ejemplo medida (café 18.2 KB docs + herencia + Clean.zip + 23 réplicas externas), H5 (adversarial/telemetría) declarado práctica sin ley, graph_derivations sin clasificar; entregados INFORME_ORGANIZACION.md + PLAN_ORGANIZACION.md (changesets CS-P1..CS-P6 propuestos, NO ejecutados) y LOG_EJECUCION_T07.txt como evidencia cruda. Esta spec NO toca código: task_upsert + telemetría del patrón + sello. Cumple la LEY que registra: hallazgos F22QT07-P0/INV/CONT/H5/T11/T12 en audit_findings.",
+ "operations": [
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "F22-Q-T07",
+     "fase": "F22-Q-T07",
+     "objetivo": "Auditoría de Cohesión, Organización y Entrega Simplificada: inventario (>80 confirmado: 212), análisis de contaminación core/ejemplos, informe de organización, plan de changesets (no ejecutados) y ZIP simplificado con LLAVE_RESCATE (excepción aprobada por el Propietario)",
+     "estado": "completada",
+     "prioridad": 2,
+     "changeset_id": 312,
+     "criterio_completitud": "V0.1 gate+GSH confirmados · V0.3 inventario comando+raw (>80) · V0.4 LOG_EJECUCION_T07.txt registrado como tarea · Parte 1 contaminación medida · Parte 2 informe · Parte 3 plan · Parte 4 ZIP sin .git + LLAVE + SHA256SUMS verificado",
+     "evidencia": "04_Evidencia_Correcciones/LOG_EJECUCION_T07.txt (salida cruda t12-t17) + F22QT07_PARTE_0.md + hallazgos F22QT07-P0/INV/CONT/H5/T11/T12 (sesión F22-SES-022 VERDE) + INFORME_ORGANIZACION.md + PLAN_ORGANIZACION.md (02_Documentacion del entregable F22QT07_AUDITORIA.zip)"
+    }
+   ]
+  },
+  {
+   "op": "pattern_usage_log",
+   "patron_id": "P-CONSTRUCCION-PLANES-001",
+   "changeset_id": null
+  },
+  {
+   "op": "meta_set",
+   "key": "F22QT07_AUDITORIA",
+   "value": "2026-11-08 · auditoría de cohesión: 212 elementos · contaminación medida (ejemplo 18.2 KB + histórico 25.3 KB + Clean.zip 118 KB) · H5 sin ley (checks 50/51 propuestos) · plan CS-P1..CS-P6 documentado sin ejecutar · entregable F22QT07_AUDITORIA.zip con LLAVE_RESCATE (tolerancia F22-S-T01 del Propietario)"
+  }
+ ]
+}

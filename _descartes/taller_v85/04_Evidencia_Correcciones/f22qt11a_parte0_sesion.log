@@ -1,0 +1,72 @@
+F22-Q-T11-ADV · FASE A · Parte 0 · sesión viva (I1, ADR-046) — medición sin mutaciones
+Directiva: elevar H5 (adversarialidad práctica sin ley) a LEY — check 51
+ADVERSARIAL-VERIFIED, siguiendo P-CONSTRUCCION-PLANES-001 I1-I8 y bajo la ley
+P-INTEGRIDAD-DECISION-001 (ADR-050, check 50). Gaps H5 confirmados. Procede registro + ley de checks 51 y 52 — Evaluador Distinto (dictamen dado como input de esta fase)
+M1 · GAP MEDIDO (el que la ley cierra): 48 changesets declaran impacto sobre
+     módulos del motor en su spec persistida; 0 — cero — tienen corrida de
+     batería o ataque registrado en audit_findings citándolos. Hoy se puede
+     mutar el motor y publicar sin ninguna prueba adversarial en el estado.
+     (El prompt del Propietario decía 'se puede publicar sin correr baterías
+     y sin verificar coherencia de los 4 diarios': medido y CONFIRMADO para
+     la mitad adversarial; la mitad de telemetría se mide en FASE B.)
+M2 · RECURSOS VALIDADOS (no confiar, medir — pedido explícito):
+     · 10 baterías tgd_battery*.py (f8..f16) ✓ — la raíz P01-P16 + regrupos;
+       f16 (P29-P32) corre 4/4 en ~1 min (re-ejecutada en esta sesión)
+     · 3 hallazgos tipo 'ataque' en audit_findings ✓ con MATIZ: su resultado
+       es REFUTADO (la defensa aguantó — es la semántica correcta del taller:
+       ataque registrado + defensa que resiste)
+     · 4 diarios VIVOS con guard: jev_evaluations=7, changeset_outcome=236,
+       system_pattern_usage=20, broker_events=8 (las cifras 229/18 del
+       directivo están desactualizadas — la realidad avanzó; no afecta el
+       diseño, se declara)
+     · PDR-041 accepted ✓: jev_evaluations y broker_events son auditoría pura
+       (0 lectores de gate) — medido con CONNECTIONS_INDEX
+     · ADR-051/052 LIBRES (máximo numérico existente: ADR-050)
+     · Umbral no retroactivo: precedente #311 (check 49) y #316 (check 50)
+     · Límite F13: contracts declara 57344B por módulo; tgd_validate.py está
+       en 54134B — CABE el wiring del check 51 SIN dividir módulos (la
+       advertencia del directivo sobre tgd_diagnostic_check_b.py no aplica
+       por ahora: diagnostic va en 22168B)
+     · Bloque A: tareas pendientes siguen pendientes con sus evaluadores
+       (F22-M-T05 y F22-M-02-C11 reservadas al Propietario) — esta fase NO
+       las toca ✓ (validado: no hay cierre de tareas del Bloque A en el plan)
+M3 · CONCEPTO CORREGIDO (pedido: 'verifica el concepto y mejóralo'): el
+     disparador NO es contract_sync=true (las specs #317/#318 de DATOS puros
+     también lo declaran — medido: convertirlo en disparador rompería el
+     taller con falsos positivos inmediatos). El disparador correcto es
+     DRIFT REAL DE CONTRATO: existe módulo contratado cuyo hash de disco ≠
+     hash ancla en contracts (la mutación real del motor). Además la regla
+     'toda fase post-umbral con ≥1 ataque' del borrador original fuerza
+     teatro (ataques decorativos para cumplir); la regla corregida exige lo
+     que la batería YA produce: corrida de batería del motor ANTES del
+     commit, con battery_proof {bateria, log, [CONFORME]} en la spec, log
+     bajo ancla NEW-02 y hallazgo de batería en audit_findings.
+M4 · LEY vs MEMORIA (aplicable aquí): la adversarialidad SÍ deja huella
+     verificable en el estado (fila en audit_findings + log anclado con sha
+     + campo battery_proof en la spec persistida) → ES LEY. La telemetría
+     se decide en FASE B con su propia medición.
+M5 · DISEÑO DEL CHECK 51 (arquitectura de los checks 49/50):
+     · vive en tgd_diagnostic_check.py: check_adversarial_verified(conn)
+     · UMBRAL_ADVERSARIAL = #319 (el changeset de la propia ley — el que
+       muta diagnostic/validate/preflight para crearla; exigibilidad hacia
+       ADELANTE, historia protegida)
+     · ROJO si: (a) existe drift real de contrato en disco contra contracts
+       sin changeset aplicado posterior que lo declare, o (b) changeset
+       post-umbral con drift declarado y sin hallazgo de batería
+       tipo='bateria' en audit_findings citándolo, o (c) la spec del
+       changeset post-umbral con drift sin bloque battery_proof
+       {bateria, log} con [CONFORME] re-cotejable (log existe y contiene
+       CONFORME)
+     · la pared (tgd_preflight) gana la clave 'battery_proof' en
+       SOBRE_CERRADO y la EXIGE cuando detecta drift real de contrato
+       (mutación del muro por la puerta, como R13-impacto en F21)
+M6 · PLAN: (1) ADR-051 por decision_upsert con dictamen ya dado (input);
+     (2) sandbox² completo sobre copia fresca con negativas: drift de motor
+     sin battery_proof → la pared ABORTA (PREFLIGHT_BATTERY_EXIGIDA);
+     hallazgo de batería con log sin [CONFORME] → ROJO del 51; (3) corrida
+     real ÚNICA #319: parches de motor (diagnostic+validate+preflight),
+     ADR-051, tarea ancla F22-Q-T11-ADV-A, battery_proof con la corrida de
+     batería f16 PREVIA al commit, re-publicación; (4) validate 51/51 ×2.
+negativa demostrada en sandbox² ANTES del real (I8): mutación de motor sin
+     corrida de batería → ABORTA la pared; con corrida pero log sin
+     CONFORME → ROJO del check. La defensa rechaza de verdad.

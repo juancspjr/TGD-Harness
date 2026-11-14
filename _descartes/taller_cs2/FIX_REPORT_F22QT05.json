@@ -1,0 +1,43 @@
+{
+ "fase": "F22-Q-T05 (bóveda del patrón + hotfix del check 46)",
+ "secciones": 6,
+ "1_hotfix_check46": {
+  "defecto": "check FIX-REPORTED iteraba la lista fija FIJOS_FIX (13 reportes históricos) — todo FIX_REPORT_*.json NUEVO era INVISIBLE: un reporte corrupto dejaba el gate VERDE (punto ciego medido en copia pre-hotfix: FIX_REPORT_F22QT99.json corrupto → 46 VERDE)",
+  "reparacion": "tgd_diagnostic_check.py: el registro pasa a ser el GLOB FIX_REPORT_*.json de la raíz; cada reporte presente debe ser JSON legible y declarar fase/secciones; corrupto → ROJO. Spec por la puerta con contract_sync (AST re-anclado).",
+  "negativa_post_hotfix": "copia fresca: FIX_REPORT_F22QT05.json corrupto → 46 ROJO (AHORA DETECTA); restaurado → VERDE. Variante vacío {} → ROJO 'sin fase ni secciones'.",
+  "decisión_de_gate": "el hotfix REPARA el 46 dentro de sí: el gate queda 47/47 (no se añade check 48 — CICLO-BROKER sigue propuesto para F22-Q-T06, como el pliego)"
+ },
+ "2_boveda_patron": {
+  "patron": "P-CONSTRUCCION-PLANES-001",
+  "nivel": "2 de instalación (bóveda: system_patterns por la puerta)",
+  "invariantes": [
+   "I1 Parte 0 con tabla verificación→consecuencia ANTES del plan",
+   "I2 sandbox² A==B (GSH literal) antes de tocar el real",
+   "I3 toda mutación por la puerta (preflight→amend, expect_hash, impacto R13)",
+   "I4 corrida ÚNICA sobre el real; re-invocación = incidente declarado + restore + re-run",
+   "I5 0 retiradas (REGLA RECTORA: lo saltado se declara)",
+   "I6 negativas ROJO→VERDE por mecanismo nuevo",
+   "I7 T.11/T.12 por fase (qué NO se midió / qué cambiaría)",
+   "I8 FIX_REPORT + docs regeneradas + manifiesto re-firmado antes de cerrar"
+  ],
+  "anexo_evidencia": "04_Evidencia_Correcciones/f22qt05_anexo_patron.log (battery_proof [CONFORME] P-CONSTRUCCION-PLANES)",
+  "autoriza": "ADR-046 (accepted, esta fase)"
+ },
+ "3_desviaciones": "reciclado del entorno (re-aplicación Q-T04 en seq_a); textos del patrón reconstruidos de la sesión — declarado",
+ "4_suma_de_checks": "gate 47/47 VERDE ×2 (el hotfix endurece el 46; sin check nuevo)",
+ "5_deudas": {
+  "DEUDA-F22QT05-01": "F22-S-T01 fuga mantenida (decisión del Propietario)",
+  "DEUDA-F22QT05-02": "F22-Q-T06 gate del patrón (48+) pendiente",
+  "DEUDA-F22QT05-03": "FIJOS_FIX se conserva como mínimo histórico documentado, no exigible como presencia"
+ },
+ "6_capacidades": {
+  "instaladas": [
+   "check 46 con registro dinámico (glob)",
+   "patrón P-CONSTRUCCION-PLANES-001 en la bóveda"
+  ],
+  "conectables": [
+   "F22-Q-T06 gate del patrón",
+   "H2/H5/F23 backlog"
+  ]
+ }
+}

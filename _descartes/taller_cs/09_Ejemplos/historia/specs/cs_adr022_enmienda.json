@@ -1,0 +1,19 @@
+{
+ "spec_version": "1.0",
+ "motivo": "v17 · enmienda de ADR-022 por la puerta (PASO 4): registra la decisión firmada del Propietario — mitigación parcial de ⑤b (la clave raíz en variable de entorno desde v17), trigger T5 (primer cliente pagando o requisito de compliance), ataque bloqueado (leer el zip y encontrar la llave) y ataque que sigue posible (leer el proceso). Re-firma del manifiesto ya aplicada con la clave nueva.",
+ "expect_hash": "c9286815b3787dcecbc9c84a3692e7b8252b4e08b0081f22550f062899c17515",
+ "operations": [
+  {
+   "op": "decision_upsert",
+   "id": "ADR-022",
+   "domain": "arquitectura",
+   "title": "Criptografía de operador diferida: HSM/KMS con triggers de activación (fase 13)",
+   "estado": "accepted",
+   "fecha": "2026-11-06",
+   "decision_txt": "DECISIÓN DEL PROPIETARIO (fase 13, Diseñador 13 por la puerta). La identidad de operador real (H21/H23/H25, techo ⑤b) exige gestión de claves asimétricas fuera del paquete (HSM/KMS). La evaluación de costo/beneficio de fase 13 concluye DIFERIR esa inversión con triggers explícitos, no ignorarla: la criptografía stdlib embebida no resiste a quien controla el filesystem (AT-07: VERDE fabricado 1cd27c33… solo delatable por canal externo — demostrado, no especulado). Mientras tanto la defensa ES el canal separado (los TRES valores + regla del validador JSON). TRIGGERS DE ACTIVACIÓN (cualquiera dispara la enmienda de implementación): T1 — el taller supera ~10^4 filas de defect_log o el diario sin cuotas (H22) cruza el umbral declarado y la pérdida de una publicación impediría reconstruir la cadena de confianza; T2 — un incidente real de falsificación de VERDE detectado solo por canal externo (se materializa ⑤b en producción, no en laboratorio); T3 — el diario de auditoría (audit_*, SCHEMA_V7) supera ~10.000 registros y los hashes de evidencia pasan a usarse para decisiones automáticas (no solo consulta): la atribución se vuelve carga; T4 — un requisito regulatorio o contractual del Propietario exija no-repudio de operador. Fuera de estos triggers, HSM/KMS no es deuda vencida: es inversión diferida con expediente (este ADR). El resto del alcance de ADR-014 queda intacto.",
+   "nota_enmienda": "Fase 13 (Diseñador 13): formaliza la decisión del Propietario como ADR con triggers medibles T1–T4; cierra la discusión 'techo o pereza' con evidencia AT-07/AT-04 citada. · v17 (DECISIÓN DEL PROPIETARIO firmada; changeset #180): ⑤b se mitiga en parte — la clave raíz vive en variable de entorno del proceso, no en el código. El ataque «leer el zip y encontrar la llave» queda bloqueado (verificado: cero apariciones de la clave en el paquete auditado). El ataque «leer el proceso» sigue posible (mismo usuario, root). HSM/KMS sigue diferido, con el nuevo trigger T5: primer cliente pagando o requisito de compliance; hasta entonces el canal externo es la defensa operativa. La clave nueva se generó el 2026-11-06 con secrets.token_hex(32); backup en papel, ubicación declarada por el Propietario. El vaciador evolutivo ya no inyecta la clave del núcleo hijo en el código: se entrega por canal separado.",
+   "supersedes": null,
+   "replaced_by": null
+  }
+ ]
+}

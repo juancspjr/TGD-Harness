@@ -1,0 +1,71 @@
+{
+ "spec_version": "1.0",
+ "motivo": "F18 T-01 (Ejecutor 18): ADR-028 por la puerta — régimen de actualización de la documentación de estado (SOLICITADA, con criterio observable por digest de sección) + criterio F18-REGIMEN + generador tgd_generate_estado.py bajo contrato + digest de la skill v18 registrado en meta",
+ "expect_hash": "8ca90de8f92878cbc01db0d664c2c8db0c3ba0dbe5c2e05a7311ef7820ca6337",
+ "operations": [
+  {
+   "op": "decision_upsert",
+   "id": "ADR-028",
+   "domain": "arquitectura",
+   "title": "Régimen de actualización de la documentación de estado: SOLICITADA con criterio observable por digest de sección",
+   "estado": "accepted",
+   "fecha": "2026-11-07",
+   "decision_txt": "Toda actualización de la documentación de estado (TGD_ESTADO_CAPACIDADES.md, generada por tgd_generate_estado.py) es SOLICITADA, nunca automática. Tradeoffs resueltos: (a) AUTOMÁTICA habría garantizado frescura por reflejo total, pero costaría una regeneración en cada changeset (la actualización total por reflejo es un lujo que el proyecto no necesita), acoplaría el documento al camino de la puerta con riesgo de documentar un estado aún no verificado (violando el orden batería → FIX_REPORT → publicación → validate) y borraría la señal de qué cambió (un diff total es indistinguible de un toque de más). (b) SOLICITADA cuesta un comando explícito tras cada cambio y permite que el documento quede temporalmente desactualizado — costo aceptado y VISIBLE: el documento declara su ancla (GSH, firma del manifiesto, changeset máximo) y --verificar reporta FRESCO/STALE, así nadie confunde un documento viejo con vigente. Principio rector: al regenerar se actualiza SOLO la parte específica afectada por el cambio — criterio observable F18-REGIMEN: cada sección declara digest_fuente (digest de la sección sin esa línea); tras regenerar, solo las secciones con digest cambiado pueden diferir, y --verificar aborta con SE TOCÓ DE MÁS si una sección con digest intacto difiere byte a byte. El determinismo se mide en que lo no afectado no cambia. El régimen se subordina al orden de honestidad: la regeneración se pide DESPUÉS de publicar (lee el manifiesto vigente) y no es en sí una publicación. La asignación de clases epistémicas (CONSTRUIDO · NO CONSTRUIDO · MITIGADO · ABIERTO · DEUDA DECLARADA; ante duda, ABIERTO) es código versionado bajo contrato: cambiar una clase exige changeset. Aprobación: encargo F18 del Propietario."
+  },
+  {
+   "op": "criteria_insert",
+   "criteria": [
+    {
+     "code": "F18-REGIMEN",
+     "decision_id": "ADR-028",
+     "criterion": "la documentación de estado se regenera SOLO bajo solicitud explícita (tgd_generate_estado.py); cada sección declara digest_fuente y --verificar distingue 'se actualizó lo que correspondía' (solo secciones con digest cambiado difieren) de 'se tocó de más' (abort ante sección con digest intacto que difiere) — se actualiza solo la parte afectada por el cambio",
+     "severity": "bloqueante",
+     "cotejo": "correr tgd_generate_estado.py con --verificar desde la raíz del taller: FRESCO si el documento en disco es la renderización del estado vigente; STALE con la lista de secciones de digest cambiado; abort (SE TOCÓ DE MÁS) ante sección con digest intacto que difiera byte a byte"
+    }
+   ]
+  },
+  {
+   "op": "entity_upsert",
+   "entities": [
+    {
+     "id": "tgd_generate_estado.py",
+     "kind": "almacen_logico",
+     "name": "generate-estado",
+     "descripcion": "Generador determinista de la documentación de estado epistémico por capacidad (5 clases cerradas, anclas GSH/firma/changeset máximo, digest por sección, --verificar FRESCO/STALE). Lectura renderizada de la base y del manifiesto vigente; no escribe en la base (no es publicación).",
+     "ref_decision": "ADR-028"
+    }
+   ]
+  },
+  {
+   "op": "dependency_add",
+   "edges": [
+    {
+     "origen": "ADR-028",
+     "destino": "tgd_generate_estado.py",
+     "tipo_arista": "autoriza"
+    },
+    {
+     "origen": "ADR-028",
+     "destino": "tgd_generate_estado.py",
+     "tipo_arista": "implementa"
+    },
+    {
+     "origen": "ADR-028",
+     "destino": "ADR-015",
+     "tipo_arista": "deriva"
+    },
+    {
+     "origen": "ADR-028",
+     "destino": "ADR-010",
+     "tipo_arista": "deriva"
+    }
+   ]
+  },
+  {
+   "op": "meta_set",
+   "key": "SKILL_PROYECTO_V18_HASH",
+   "value": "c74a156c40d1ab52f4b842eecd3867c095cb8da15f66307c982c8221c319c444"
+  }
+ ],
+ "contract_sync": true
+}

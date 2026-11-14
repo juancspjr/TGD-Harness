@@ -1,0 +1,112 @@
+{
+ "spec_version": "11.0",
+ "motivo": "Proyecto demostrador comercial TGD (cafetería) · fundación del dominio POR LA PUERTA: ADR-CAFE-01 (política de inventario y cobro) con criterios bloqueantes CAFE_ESCRITOR_UNICO y CAFE_NADA_SQL_LIBRE; átomos ticket y movimiento; procesos P-CAJA (ventas) y P-BODEGA (inventario) nivel 1; almacenes D-VENTAS y D-STOCK con escritor declarado (CAFE_ESCRITOR_UNICO); flujos P-CAJA→D-VENTAS (cobro del ticket) y P-BODEGA→D-STOCK (actualización de stock). Toda modificación del dominio entra por la puerta con preflight determinista (carril A) y el bóker autoriza herramientas (carril B); NINGÚN SQL libre toca la base. tgd_amend.py INTACTO.",
+ "expect_hash": "b001b183062d2417601cfe6371d08916a4a55813b066915ead122b888a688da5",
+ "operations": [
+  {
+   "op": "decision_upsert",
+   "id": "ADR-CAFE-01",
+   "domain": "proceso",
+   "title": "Política de inventario y cobro de la cafetería",
+   "decision_txt": "El dominio de la cafetería se gobierna igual que todo el taller: toda modificación del stock y todo ticket de venta entra POR LA PUERTA como changespec con motivo, operaciones tipadas y expect_hash; el preflight determinista es la única pared (carril A) y el bóker Zero Trust autoriza herramientas (carril B). D-VENTAS solo lo escribe P-CAJA y D-STOCK solo lo escribe P-BODEGA (escritor único declarado, CAFE_ESCRITOR_UNICO); NINGÚN SQL libre toca la base (CAFE_NADA_SQL_LIBRE); la cuarentena liberable y el fail-open documentado son los únicos desvíos permitidos."
+  },
+  {
+   "op": "criteria_insert",
+   "criteria": [
+    {
+     "code": "CAFE_ESCRITOR_UNICO",
+     "decision_id": "ADR-CAFE-01",
+     "criterion": "D-VENTAS solo lo escribe P-CAJA y D-STOCK solo lo escribe P-BODEGA: escritor único declarado por almacén, sin excepciones",
+     "severity": "bloqueante",
+     "cotejo": "stores.writer + store_writers + flujo origen→destino declarado"
+    },
+    {
+     "code": "CAFE_NADA_SQL_LIBRE",
+     "decision_id": "ADR-CAFE-01",
+     "criterion": "NINGÚN SQL libre toca la base: todo cambio del dominio entra como changespec tipada con preflight determinista; SQL inyectado = PREFLIGHT_SQL_EN_SPEC",
+     "severity": "bloqueante",
+     "cotejo": "preflight (carril A) + diario preflight_rejects"
+    }
+   ]
+  },
+  {
+   "op": "element_insert",
+   "elements": [
+    {
+     "id": "ticket",
+     "formato_dominio": "TICKET-nnnn",
+     "regla": "todo cobro se registra como ticket con sku, cantidad y total",
+     "ref_decision": "ADR-CAFE-01"
+    },
+    {
+     "id": "movimiento",
+     "formato_dominio": "sku ± gramos",
+     "regla": "todo movimiento de stock suma o resta sobre el saldo del sku",
+     "ref_decision": "ADR-CAFE-01"
+    }
+   ]
+  },
+  {
+   "op": "process_insert",
+   "id": "P-CAJA",
+   "level": 1,
+   "name": "Ventas (caja)",
+   "description": "proceso de cobro: registra el ticket de cada venta en D-VENTAS y consulta el saldo de D-STOCK",
+   "rol": "Cajero (Vendedor)"
+  },
+  {
+   "op": "process_insert",
+   "id": "P-BODEGA",
+   "level": 1,
+   "name": "Inventario (bodega)",
+   "description": "proceso de inventario: registra entradas y consumos de granos en D-STOCK",
+   "rol": "Bodeguero (Inventario)"
+  },
+  {
+   "op": "store_insert",
+   "id": "D-VENTAS",
+   "name": "Registro de tickets de venta",
+   "writer": "P-CAJA",
+   "tech": "sqlite-wal",
+   "description": "almacén de tickets de la cafetería (carril A: toda fila entra por changespec con preflight)"
+  },
+  {
+   "op": "store_insert",
+   "id": "D-STOCK",
+   "name": "Registro de granos y stock",
+   "writer": "P-BODEGA",
+   "tech": "sqlite-wal",
+   "description": "almacén de inventario de la cafetería (carril A: toda fila entra por changespec con preflight)"
+  },
+  {
+   "op": "flow_add",
+   "nivel": 0,
+   "etiqueta": "cobro del ticket",
+   "composicion": "{ ticket }",
+   "origen": "P-CAJA",
+   "destino": "D-VENTAS"
+  },
+  {
+   "op": "flow_add",
+   "nivel": 0,
+   "etiqueta": "actualizacion de stock",
+   "composicion": "{ movimiento }",
+   "origen": "P-BODEGA",
+   "destino": "D-STOCK"
+  },
+  {
+   "op": "store_writer_declare",
+   "store_id": "D-VENTAS",
+   "writer": "P-CAJA",
+   "registro": "*",
+   "motivo": "Escritor primario del ticket de venta (CAFE_ESCRITOR_UNICO)"
+  },
+  {
+   "op": "store_writer_declare",
+   "store_id": "D-STOCK",
+   "writer": "P-BODEGA",
+   "registro": "*",
+   "motivo": "Escritor primario del movimiento de stock (CAFE_ESCRITOR_UNICO)"
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+$ python3 01_Motor_SSoT/tgd_contract_scan.py --verificar
+   contratos verificados conformes: 12 · drifts: 0
+[SCAN] verificación contract-first: VERDE
+[exit 0]

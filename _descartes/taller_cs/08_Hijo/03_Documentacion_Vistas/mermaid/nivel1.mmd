@@ -1,0 +1,17 @@
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#EFF6FF","primaryBorderColor":"#3B82F6","primaryTextColor":"#1E293B","lineColor":"#94A3B8","fontSize":"14px","fontFamily":"sans-serif"}}}%%
+flowchart TB
+    ACTA1[("Actas del juez")]
+    GATE1["Gate de cambios"]
+    GOB1["Gobierno documental"]
+    JUEZ1["Juez del veredicto"]
+    REG1[("Registro canónico")]
+
+    JUEZ1 -->|"acta firmada"| ACTA1
+    GATE1 -->|"acta sin firmar"| JUEZ1
+    GOB1 -->|"documentos gobernados"| REG1
+
+    classDef proc fill:#EFF6FF,stroke:#3B82F6,stroke-width:1.5px
+    classDef store fill:#F0FDF4,stroke:#10B981,stroke-width:1.5px
+    classDef ent fill:#FFF7ED,stroke:#F59E0B,stroke-width:1.5px
+    class GATE1,GOB1,JUEZ1 proc;
+    class ACTA1,REG1 store;

@@ -1,0 +1,91 @@
+{
+ "T11": {
+  "evidencia": "los descriptores declaran patrones y tipos como DATOS: nuevo lenguaje/fuente = nuevo patrón en el descriptor, no nuevo mecanismo (extensión data-driven)",
+  "que_no_medi": [
+   "extracción multi-lenguaje sobre código compilable (JS/Rust/Go): no hay fuentes de código en el caso de prueba; M2 se validó sobre documentos Markdown con patrones del descriptor",
+   "fuentes http reales: sin red en el perímetro, la clase http se declara y queda NO_VERIFICADA (fail-closed honesto, no fingido)",
+   "identidad externa del evaluador: sin verificación criptográfica (techo ADR-050 declarado — colusión de firmantes fuera por diseño)",
+   "cotas de escala: la partición de M2 (grupos de 34 símbolos/8 conexiones) no se midió sobre fuentes >1MB"
+  ]
+ },
+ "T12": {
+  "que_cambiaria": [
+   "con código JS/Rust real: M2 mediría patrones por lenguaje y la partición ganaría cotas medidas por clase",
+   "con red real: M1 mediría latencia/reintentos/fallos parciales de fuentes http (hoy: NO_VERIFICADO honesto)",
+   "con verificación criptográfica de identidad (techo ADR-050): el evaluador de dominio firmaría con clave propia verificable",
+   "un juego de pruebas de M3 por tipo de columna (INTEGER/REAL/TEXT) habría cazado el bug TEXT en sandbox (deuda declarada)"
+  ]
+ },
+ "changesets": 342,
+ "estrategia": "E-A (Opción B): mecanismos fuera del core en 06_Herramientas_Auditor; el dominio entra como DESCRIPTOR JSON (datos, no código); E-B (mutar core) y E-C (manual) descartadas con costo/riesgo medidos",
+ "fase": "F22-Q-T14 · MECANISMOS DE ABSORCIÓN DE DOMINIOS EXTERNOS",
+ "gsh_final": "6cbfa041429ac7bc67605e1f2d7900d3d8cfca025b177c07199b5d016b49af52",
+ "hijos_resumen": [
+  {
+   "gsh_hijo": "2c4e8f6886aa3e31b166e6d594086fd743568f6f2197663ec136acd311cb18e7",
+   "id_clave": "c8bb4694fb08e180af9af8c71c5dd1b5a32303c0790913f888b5190d5bc652a2",
+   "nombre": "trading",
+   "validate": "VERDE 51/51 ×2"
+  },
+  {
+   "gsh_hijo": "c01f92fea5bf239604d45ba7c6ee9e99dfbba8589cdedda61fe0e2895f56404b",
+   "id_clave": "b9dbf30f2c5bc81194b04597946933f1c348f8ea83c4ebd6d309379f290d321b",
+   "nombre": "biologia_celular",
+   "validate": "VERDE 51/51 ×2"
+  },
+  {
+   "gsh_hijo": "a3a38ed530a9acd09ab98427a7d0406a9f9b8c4187fa1750fd1fe54fb677c2dd",
+   "id_clave": "d103f29f4a84d6477206ac3092bd02eb35a95e4dce4d55e0b8e9221937a630d0",
+   "nombre": "logistica",
+   "validate": "VERDE 51/51 ×2"
+  },
+  {
+   "gsh_hijo": "b599343f323f36c972402e55f3b9fe1f1f3186c13d08a7ac7742f8e5ea82fb61",
+   "id_clave": "c85b0fcd48aad17ded9af63cf8e1fd01f5d6e079146bfda80f071889496ad7d6",
+   "nombre": "atencion_cliente",
+   "validate": "VERDE 51/51 ×2"
+  },
+  {
+   "gsh_hijo": "2f64a132c3a79030b2c357b68d1e28c58f0f086016a64420ae7df1aa9ecb38b0",
+   "id_clave": "667b0b549700601c91da140798f6701eae1254ebefc393b09bd5110490cca70c",
+   "nombre": "aeronautica",
+   "validate": "VERDE 51/51 ×2"
+  }
+ ],
+ "mecanismos": {
+  "M0_diagnostico_adaptativo": "tgd_domain_diag.py — qué mecanismos requiere cada dominio por PROPIEDADES del descriptor (fuentes/patrones/reglas), NO por nombre; NO_REQUERIDO con razón",
+  "M1_adquisicion": "tgd_domain_adapter.py — adquiere fuentes (archivo/csv/json/inline/markdown; http declarada sin red → NO_VERIFICADO honesto) y las ancla por sha256 como hallazgos",
+  "M2_extraccion_contratos": "tgd_domain_extractor.py — emite el FORMATO UNIVERSAL de fila contracts (símbolos/conexiones/refs/hash/límites) desde patrones DEL DESCRIPTOR; partición determinista que respeta exports<=34 y fanout<=8",
+  "M3_runtime_cotejo": "tgd_criteria_runner.py — EJECUTA las reglas (reglas[].cotejo_sql) contra la ingesta en memoria SQLite con TIPOS declarados por columna; REFUTADO bloqueante = abort",
+  "M4_evaluador": "tgd_domain_evaluator.py — formaliza el evaluador del dominio (≠ proponente, nivel de la jerarquía probatoria ADR-050, instrumentos citados) como entidad/rol del grafo",
+  "RUNNER": "tgd_domain_runner.py — encadena M0→M4 y emite la SPEC CANÓNICA para la puerta (tgd_amend): decisions/criteria/processes/stores/store_writers/elements/domain_literals/flows gramática §6/bindings/store_records/dependency aristas del enum/task anclada al changeset/impacto R13"
+ },
+ "no_requeridos_ejemplo": {
+  "M1_adquisicion": {
+   "razon": "6 fuentes externas medidas con sha256 (documentos de dominio con 250 identificadores únicos)",
+   "requerido": true
+  },
+  "M2_extraccion": {
+   "razon": "estructura auditable: 250 identificadores únicos en 6 documentos (módulos/endpoints/entidades/reglas/riesgos)",
+   "requerido": true
+  },
+  "M3_runtime_cotejo": {
+   "razon": "reglas verificables declaradas (DU/INT/SEG/CAL-nn y módulos MM-nn: cotejos ejecutables sobre la ingesta, p.ej. 'cada módulo MM-01..MM-10 declarado exactamente una vez')",
+   "requerido": true
+  },
+  "M4_evaluador": {
+   "razon": "SIEMPRE: todo dominio exige evaluador de dominio formalizado, distinto del proponente (ADR-050 aplicado a dominios)",
+   "requerido": true
+  }
+ },
+ "precondicion": "Parte 0 medida (F22-SES-039, mini_diag sha256 16d426a7e4ee4219…) + dictamen FAVORABLE CONDICIONADO del evaluador distinto (F22-SES-040, 7 condiciones c.1-c.7)",
+ "pruebas": {
+  "a_eq_b": "6/6 archivos byte-idénticos entre dos corridas del runner sobre el mismo descriptor+contexto",
+  "adaptividad": "dominio declarativo puro → M1/M2/M3 NO_REQUERIDO (M4-only): no se infla",
+  "corrida_real": "USB absorbido por la puerta #341 + remediación #342 (bug TEXT + fase tag medidos en los hijos) + re-cierre: VERDE 51/51 ×2, GSH final 6cbfa041429ac7bc…",
+  "hijos": "5/5 dominios distintos absorbidos por el MISMO runner sin modificar el core (trading, biología celular, logística, atención al cliente, aeronáutica): cada uno con negativa cazada + changeset #343 + re-cierre VERDE 51/51 ×2 + clave propia (fail-closed confirmado)",
+  "motor_byte_identico": "huella sha256 agregada de 01_Motor_SSoT = fd746f61… ANTES == DESPUÉS (c.1)",
+  "negativas": "9/9 CAZADAS con código nombrado: DIAG_DESCRIPTOR_INVALIDO, DOMAIN_SOURCE_UNAVAILABLE, EXTRACT_CLASE_SIN_PATRONES, PLAN_ABORTADO M3 REFUTÓ (×2 dominios), RUNTIME_SQL_INVALIDO, EVALUADOR_AUTORREFERENTE, EVALUADOR_NIVEL_INVALIDO (NEGATIVAS_AB_raw.log)",
+  "sandbox": "USB absorbido #341 (23 ops) + cierre orquestador VERDE 51/51 ×2 (GSH sandbox e6deb4e5…)"
+ }
+}

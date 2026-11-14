@@ -1,0 +1,29 @@
+{
+ "fase": "F22-Q-T10 · LEY DE SEPARACIÓN DE FUNCIONES Y JERARQUÍA PROBATORIA (P-INTEGRIDAD-DECISION-001 → gate)",
+ "secciones": [
+  "0_dictamen_previo: Evaluador Distinto (Propietario, 2026-11-08): «Gaps I1/I3/I5 confirmados por WP-6/c. Procede registro + ley.» — la fase NO corrió sin él (precondición absoluta del pliego PROMPT_EJECUTOR_F22QT10_INTEGRIDAD.md §1).",
+  "1_parte_0 (I1, ADR-046): sesión viva F22-SES-027 con hallazgos F22QT10-P0/T11/T.12 REPRODUCIDO (f22qt10_parte0_sesion.log + F22QT10_PARTE_0.md) — medición M1-M6: decisions 62 sin firma, tasks 47 sin jurisdicción, changesets 315 sin agente, ADR-044 solo en JEV, precedente check 49.",
+  "2_sandbox2 (LEY P-CONSTRUCCION-PLANES-001): parche del motor (P1 migración v12 + P1b ops firmadas + P1c changeset con agente + P2 check 50 + P3 registro 49→50 + P4 vistas SELECT explícitos) + activación #316 + patrón #317 → validate 50/50 VERDE ×2 · bóveda VERDE · 0 drifts de contrato.",
+  "3_negativas (I8, criterio de aceptación de la ley): A1 usurpación de C11 → APLICÓ pero validate ROJO con INTEGRIDAD-DECISION nombrando la auto-ratificación y la usurpación · A2 auto-ratificación de M-T04 → APLICÓ pero ROJO INTEGRIDAD-DECISION · WP-6c ataque completo (usurpación + re-publicación + auditoría fabricada + re-publicación final) → ROJO (en F22-Q-T09-I terminó VERDE 49/49 — la ley cierra el vector). Log crudo: scripts/f22qt10/log_sandbox_t10.txt + [CONFORME] 3-negativas-WP6 en f22qt10_bateria_patron.log.",
+  "4_corrida_real_unica: #316 (ADR-050 accepted con proponente agente@f22qt09i ≠ evaluador Propietario · migración v12 in-tx · marco de jurisdicción C11/M-T05 reservadas SIN cerrar · aristas ADR-050→grafo · PAT-FORM re-extraídos con el hash del amend parcheado · meta sello) + #317 (P-INTEGRIDAD-DECISION-001 activo con battery_proof · task F22-Q-T10-B ancla) — changesets.agente_id 'agente@f22qt10' en ambos eslabones.",
+  "5_estado_final: validate 50/50 VERDE ×2 (check 50 INTEGRIDAD-DECISION: 1 decision firmada · 2 tasks con jurisdicción · 0 auto-ratificaciones/usurpaciones/autorreferencias post-umbral #316) · contratos AST VERDE 0 drifts · bóveda compila VERDE (11 patrones activos) · A==B lógico vs sandbox (desviación: timestamps de telemetría del diario, declarada).",
+  "6_deudas_y_limites: umbral no retroactivo #316 (la historia pre-ley NULL queda protegida — precedente #311) · la identidad externa real del evaluador_id no es verificable por el sistema (canje coluso entre dos agentes: el diario delata dos sesiones, no refuta la colusión — T.11) · el check (iv) anti-autorreferencia cubre evidencias que citan SOLO su changeset (regex conservador; evidencia mixta con medición pasa) · F22-S-T01 fuga MANTENIDA por decisión del Propietario."
+ ],
+ "verificacion": [
+  "validate 50/50 VERDE ×2 tras la corrida real (log_ejecucion_t10.txt)",
+  "3 negativas re-ejecutadas contra la ley activa → ROJO INTEGRIDAD-DECISION (log_sandbox_t10.txt): la ley NO se declaró existente sin probarse (I8)",
+  "tgd_contract_scan.py --verificar → VERDE, 0 drifts (contract_sync re-ancló el motor mutado en la MISMA transacción)",
+  "tgd_memory_compiler.py --probar → VERDE (bóveda con el patrón nuevo)",
+  "GSH final 6f8ca21227f00f84a8c15eeb28295d31936e788e66e04709b324677827d78fea · changesets 317 (274 aplicados) · patrón P-INTEGRIDAD-DECISION-001 active",
+  "decisions firmadas: ADR-050 (proponente agente@f22qt09i ≠ evaluador Propietario) · tasks con jurisdicción: F22-M-02-C11 y F22-M-T05 (Propietario, pendientes — SOLO el campo, la decisión sigue siendo del Propietario)",
+  "anti-fuga: clave raíz solo por canal separado; 0 apariciones en logs/specs del paquete"
+ ],
+ "criterios_aceptacion": {
+  "validate_50_50_x2": "VERDE VERDE",
+  "negativas_A1_A2_WP6c": "CAZADAS (ROJO INTEGRIDAD-DECISION)",
+  "a_equals_b": "estado lógico == sandbox (desviación timestamps declarada)",
+  "boveda": "VERDE",
+  "contratos": "VERDE 0 drifts",
+  "no_retroactividad": "umbral 316 — historia pre-ley NULL protegida"
+ }
+}

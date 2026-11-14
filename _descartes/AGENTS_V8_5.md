@@ -1,0 +1,110 @@
+# AGENTS.md · Taller TGD · tarjeta de arranque (60 segundos)
+
+> Firmada por bloques: invariante (ley) · derivado (vista BD,
+> regenerada en C2) · dominio (schema). ADR-072 · RI-8.
+
+<!-- BLOQUE_INVARIANTE_BEGIN · sha256:<ancla> · enmienda:ADR-072 -->
+# Ley del taller TGD — lo que no cambia sin enmienda
+
+## Las 9 prohibiciones
+
+1. SQL directo sobre tablas gobernadas — todo por `tgd_amend.py`.
+2. Fabricar el artefacto que un check busca.
+3. Amnistiar un ROJO.
+4. Ruta absoluta de máquina en entregables.
+5. Reintento ciego ×3 del mismo code+spec.
+6. `null` como VERDE.
+7. VERDE sin denominador.
+8. Normalizar un score fuera de rango para que pase.
+9. **Llamar «entrega» a una copia en el filesystem del sandbox.**
+   Entrega = recibo externo verificable: identificador de archivo
+   devuelto por la plataforma de subida o ruta de descarga
+   visible, con sha256. Sin recibo → NO_VERIFICADO, jamás VERDE;
+   un campo `subida` escrito por el propio agente es evidencia
+   autorreferencial → ROJO ENTREGA_AUTOCERTIFICADA (ADR-050 §3).
+   `upload/` y `download/` son resguardo interno, no entrega.
+
+## Las 7 puertas (G0–G6)
+
+G0 medir → G1 sandbox² → G2 plan → G3 implementar POR LA PUERTA
+(tgd_preflight → tgd_amend --expect-hash) → G4 re-verificar →
+G5 aborto-leído-como-spec → G6 certeza. Tres cotas de dependencia
+por tarea: superior/inferior/horizontal. Escalera de 3 intentos.
+Taxonomía ROJO D1–D5 (código/ley/medición/límite/entorno).
+
+## Regla de parada (enmienda del Propietario)
+
+ε = 0.02 · JEV con 2 criterios (benigna PRIMERA), piso confidence
+0.60; con 3+ criterios → `JEV_SCORE_EJE_NO_BINARIO` (rechazo, jamás
+normalización). Oráculo caído → `NO_VERIFICADO` + fallback
+determinista: Chao1 `f1=0` AND mutation score 100%.
+
+## RI-8
+
+La tarjeta CONSULTA, no ejecuta.
+<!-- BLOQUE_INVARIANTE_END -->
+
+<!-- BLOQUE_DERIVADO_BEGIN · generado:<C2> · gsh:c5e8ed8dfe1b3f53… -->
+# Estado vivo del taller — VISTA, no snapshot
+
+- **GSH**: `c5e8ed8dfe1b3f5328cc1af6e8e6e40c5d477a2e8f53b811267e462d7789d112`
+- **Eslabones**: 521 (444 aplicados · 77 abortados leídos
+  como spec)
+- **Criterios**: 207 · **Contratos AST**: 44 · **Checks del gate**: 54 · **Disparadores**: 109
+- **Deudas abiertas**: 30 · **Tareas vivas**: 0
+- **Cobertura por check**: VERDE_PARCIAL por diseño — el check 54
+  examina 66 de ~601 archivos (ventana contratable, ADR-069)
+- **Ops por AST** (28 tipadas): absorcion_abrir absorcion_cerrar
+  bindings_upsert capability_declare capability_retire
+  contract_sync criteria_insert debt_insert debt_update
+  decision_upsert dependency_add dependency_deprecate
+  element_insert entity_upsert flow_add flow_route_add flow_set
+  label_deprecate literal_insert meta_set pattern_upsert
+  pattern_usage_log process_insert store_amend store_insert
+  store_record_upsert store_writer_declare task_upsert
+- **Lo que NO existe (medido, no afirmado)**: instalador Windows
+  standalone fuera del durable (viaja en `instalador/` + zip
+  aparte), endpoint JEV real (región 401/403 — ver
+  JEV_CALIBRACION.json), extractores no-Python YA EXISTEN como
+  capabilities (json/md/csv stdlib, #499) con contratos en canary
+  esperando activación por la puerta.
+- Los 5 campos falsos de la tarjeta rancio se corrigen SOLO con la
+  regeneración — jamás a mano.
+<!-- BLOQUE_DERIVADO_END -->
+
+<!-- BLOQUE_DOMINIO_BEGIN · schema:AGENTS_DOMINIO_V1 -->
+# Dominio del taller
+
+- **Nombre**: TGD — gobernanza de datos para talleres auditables
+  (SSoT SQLite + motor Python AST + ley por criterios fallables)
+- **Lenguajes/frameworks**: Python 3 (stdlib puro) · SQLite
+  (WAL) · Markdown de vistas · JSON de specs · PowerShell/sh para
+  el instalador
+- **Tipos de artefacto**: taller (durable zip) · BD SSoT
+  (tgd_core.db) · motor contratado por AST · specs por la puerta
+  · paquete de cierre · evidencias de batería · llaves de
+  rescate (hex64, canal separado)
+- **Criterios propios con runner declarado**:
+  - `AGENTS-STALE-C1/C2` → runner: tgd_agents_card.py --check
+    stale (GSH y contadores del bloque derivado vs BD)
+  - `AGENTS-NUCLEO-C3` → runner: tgd_agents_card.py --check
+    nucleo (sha256 del invariante vs ancla ADR-072)
+  - `AGENTS-DOMINIO-C4` → runner: tgd_agents_card.py --check
+    dominio (schema + runner por criterio)
+- **Extractores activos**: CAP:EXTRACTOR_CSV_STDLIB, CAP:EXTRACTOR_JSON_STDLIB, CAP:EXTRACTOR_MARKDOWN_STDLIB
+  (44 contratos Python; json/md/csv en canary)
+<!-- BLOQUE_DOMINIO_END -->
+
+## Comandos (todos ejecutados o marcados NO_VERIFICADO)
+
+- `python3 -B 01_Motor_SSoT/tgd_validate.py | tail -3` — raíz y GSH
+- `python3 -B 01_Motor_SSoT/tgd_preflight.py <spec.json>` — preflight
+- `python3 -B 01_Motor_SSoT/tgd_amend.py <spec.json> --expect-hash <GSH>` — enmienda
+- `python3 -B 06_Herramientas_Auditor/tgd_cierre_sesion.py --fase <F> --resguardo upload/` — cierre (C2 regenera el bloque derivado)
+- `python3 -B 06_Herramientas_Auditor/tgd_agents_card.py --generar` — regenerar esta tarjeta (bloque derivado)
+
+> Fuente de verdad: la BD (`02_Base_Datos/tgd_core.db`), el motor
+> (`01_Motor_SSoT/`) y el MANIFEST ancla. sha256 del bloque
+> invariante: `a8db680bddc78f20b1b1d95e4502e7f81a1fea90f3b1152213216772223cfdd1` (ssot_meta AGENTS_NUCLEO_ANCLA,
+> ADR-072 — cambiar el bloque sin enmienda = ROJO
+> AGENTS_NUCLEO_DRIFT).

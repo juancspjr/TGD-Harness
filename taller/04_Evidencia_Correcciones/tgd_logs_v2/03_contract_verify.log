@@ -1,0 +1,5 @@
+$ /home/z/.venv/bin/python3 01_Motor_SSoT/tgd_contract_scan.py --verificar
+(exit 0)
+
+   contratos verificados conformes: 11 · drifts: 0
+[SCAN] verificación contract-first: VERDE

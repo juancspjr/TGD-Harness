@@ -1,0 +1,93 @@
+{
+  "spec_version": "4.1",
+  "motivo": "Fase 4 — verdad antes que el código: ADR-014 (límites y alcance declarados del taller) y ADR-015 (raíz de confianza del motor: guard total de 18 tablas, token de sesión TX_OWNER nonce:HMAC-SHA256, sello PRAGMA application_id, manifiesto firmado) redactadas y aplicadas ANTES de editar el código del motor, según el precedente ADR-012. Incluye la enmienda del criterio DELETE_PHYSICAL que habilita el event sourcing del grafo de dependencias.",
+  "expect_hash": "845ffab7be9ffd33b4dd85d6b881eb50026c199d7a001d1dd5a8a4e7e0ec452b",
+  "operations": [
+    {
+      "op": "decision_upsert",
+      "id": "ADR-014",
+      "domain": "arquitectura",
+      "title": "Límites y alcance declarados del taller: qué NO es este sistema",
+      "estado": "accepted",
+      "fecha": "2026-11-03",
+      "decision_txt": "Este taller es una base de gobierno documental: fuente única de verdad relacional (SSoT), motor de validación determinista y evidencia verificable, reutilizable para cualquier proyecto de software. Su alcance termina ahí, y estos límites se declaran para que ningún lector confunda declaración con capacidad (SCOPE_LIMITS_DECLARED). (1) No implementa criptografía real: la firma del manifiesto y el token de sesión usan HMAC-SHA256 con una clave simétrica embebida en el código del motor (ADR-015); no hay gestión de claves, rotación ni firmas asimétricas operativas — Merkle, Ed25519 y el anclaje RFC 3161 siguen siendo prosa declarada (DEUDA-H15). La firma ancla el paquete entregado entre publicación y auditoría; no autentica identidades. (2) No ejecuta tests en un runtime vivo: los cotejos son estructurales y deterministas sobre el SSoT (esquema, grafo, diccionario, hashes, cadenas de transacciones); no corre código de producto, no orquesta agentes reales, y el doble de referencia del gate (PDR-009) es diseño, no implementación. (3) No es un gestor de infraestructura: no despliega, no gestiona entornos N0–N3, secretos, red ni integración continua; el mapa de despliegue es documento, no ejecutor. (4) No arbitra semántica: valida forma, matemática y trazas; no juzga si una decisión es buena ni si un contenido dice la verdad sobre el mundo. (5) No resiste al dueño del sistema de archivos: quien controla el entorno completo puede reescribir el motor y re-firmar; el sistema garantiza que todo cambio deja rastro verificable, no que ningún cambio sea posible (la frontera exacta está en ADR-015). Toda capacidad fuera de este alcance entra por enmienda que lo amplíe de forma explícita (SCOPE_CREEP).",
+      "nota_enmienda": "Responde el mandato de la fase 4: definir y documentar en el propio SSoT el límite de lo que este taller hace y lo que no hace. Se renderiza en el README dinámico (PDR-005) para que ningún auditor deba adivinarlo."
+    },
+    {
+      "op": "criteria_insert",
+      "criteria": [
+        {
+          "code": "SCOPE_LIMITS_DECLARED",
+          "decision_id": "ADR-014",
+          "criterion": "los límites y el alcance del taller están declarados en el SSoT (ADR-014) y se renderizan en el README dinámico",
+          "severity": "bloqueante",
+          "cotejo": "la vista README regenerada debe contener la sección de límites generada desde ADR-014; ausente = ROJO"
+        },
+        {
+          "code": "SCOPE_CREEP",
+          "decision_id": "ADR-014",
+          "criterion": "toda capacidad fuera del alcance declarado entra por enmienda que amplíe este ADR de forma explícita",
+          "severity": "advertencia",
+          "cotejo": "contrastar los changesets aplicados contra el alcance vigente de ADR-014"
+        }
+      ]
+    },
+    {
+      "op": "decision_upsert",
+      "id": "ADR-015",
+      "domain": "arquitectura",
+      "title": "Raíz de confianza del motor: guard total, token de sesión HMAC y manifiesto firmado",
+      "estado": "accepted",
+      "fecha": "2026-11-03",
+      "decision_txt": "La raíz de confianza del taller pasa a ser el código del motor: ninguna verificación de seguridad confía en tablas de la base que un atacante pudiera mutar; el validador recalcula todo desde el motor y desde el manifiesto firmado. (1) Guard total (cierra NEW-01): los disparadores cubren las 14 tablas gobernadas y los 4 diarios y metadatos (ssot_meta, changesets, views, defect_log) — 18 tablas por 3 operaciones, 54 disparadores. La marca TX_OWNER deja de ser una cadena predecible: es un par nonce:HMAC-SHA256 firmado con la clave raíz del motor; los disparadores la verifican llamando a la función tgd_tx_valid, registrada únicamente por las conexiones que abre tgd_common.connect() — una conexión ajena ni siquiera puede evaluar el guard y aborta (fail-closed). El ciclo de vida de la fila TX_OWNER ('' → token válido → '') es la única mutación de ssot_meta permitida fuera de sesión, y solo en esos dos sentidos: poner, commitear y borrar una marca falsa aborta. (2) Sello de procedencia: la base lleva PRAGMA application_id = 1413956659 (0x54474433, 'TGD3'); solo las puertas de escritura del motor (tgd_amend.py, tgd_init.py al sembrar y tgd_apply_change.py en su papel histórico) lo fijan, dentro de su transacción; todo lector del motor lo verifica y se niega a operar una base sin sellar o con sello ajeno. Es un marcador de procedencia y una valla contra bases duplicadas, no un secreto. (3) Manifiesto firmado (cierra NEW-02): STATE_MANIFEST.json se firma con HMAC-SHA256 sobre su JSON canónico sin el campo firma; el validador verifica la firma ANTES de leer cualquier ancla, y luego coteja hash de estado, sello de procedencia, inventario de disparadores, hashes de los contratos del motor, hashes de las vistas, contadores de las tablas gobernadas y la cadena completa de changesets. Adulterar la base y regenerar las vistas sin re-firmar es ROJO; mutar un byte del manifiesto es ROJO. (4) Reparación del event sourcing del grafo: la operación dependency_deprecate existía desde la remediación v2 pero era inejecutable (el CHECK de tipo_arista rechazaba el sufijo 'retirada'; el changeset #14 abortó por eso y el grafo no pudo deprecatar jamás una arista); las columnas estado/motivo de dependencies la hacen funcional (enmienda del criterio DELETE_PHYSICAL de ADR-010). Límite declarado (ADR-014): quien posea el paquete completo puede extraer la clave y re-firmar — eso no es un bypass del sistema, es reemplazarlo; lo que el sistema garantiza es que, sin tocar el motor, ningún cambio pasa sin changeset y ningún paquete mutado valida.",
+      "nota_enmienda": "Cierra NEW-01 y NEW-02 del informe de auditoría de la fase 3. Las ediciones de código del motor que la implementan se hacen DESPUÉS de esta enmienda, en el orden verdad-antes-que-código que estableció ADR-012 (este changeset precede al re-anclaje de contratos)."
+    },
+    {
+      "op": "criteria_insert",
+      "criteria": [
+        {
+          "code": "TRIGGER_INVENTORY_MISMATCH",
+          "decision_id": "ADR-015",
+          "criterion": "el inventario de disparadores de la base es exactamente el que el motor declara (nombres y SQL), sin caídos ni extraños",
+          "severity": "bloqueante",
+          "cotejo": "check NEW-01 del validador: recomputar el inventario esperado desde tgd_common.py y comparar contra sqlite_master"
+        },
+        {
+          "code": "TX_TOKEN_FORGERY",
+          "decision_id": "ADR-015",
+          "criterion": "la marca TX_OWNER solo admite el par nonce:HMAC-SHA256 firmado por el motor; fijarla, inventarla o borrarla por SQL directo aborta",
+          "severity": "bloqueante",
+          "cotejo": "prueba activa: UPDATE directo de ssot_meta.TX_OWNER debe abortar con IMPACT_FLOW_BYPASSED"
+        },
+        {
+          "code": "MANIFEST_SIGNATURE_INVALID",
+          "decision_id": "ADR-015",
+          "criterion": "STATE_MANIFEST.json se firma con HMAC-SHA256 y el validador comprueba la firma antes de leer cualquier ancla del manifiesto",
+          "severity": "bloqueante",
+          "cotejo": "prueba activa: mutar un byte del manifiesto firmado debe dar ROJO en el check NEW-02"
+        },
+        {
+          "code": "APP_ID_UNSEALED",
+          "decision_id": "ADR-015",
+          "criterion": "la base lleva el sello de procedencia PRAGMA application_id del motor; una base sin sello o con sello ajeno es ROJO",
+          "severity": "bloqueante",
+          "cotejo": "check NEW-01: PRAGMA application_id = 1413956659 (0x54474433)"
+        }
+      ]
+    },
+    {
+      "op": "criteria_amend",
+      "code": "DELETE_PHYSICAL",
+      "suffix": " (Enmienda fase 4, autoriza ADR-015: la tabla dependencies gana las columnas estado y motivo para que las aristas del grafo puedan decaer con motivo como flows y figure_labels — la operación dependency_deprecate era inejecutable por el CHECK de tipo_arista y el grafo no podía cumplir esta regla sin caer en el DELETE físico que prohíbe.)"
+    },
+    {
+      "op": "dependency_add",
+      "edges": [
+        {"origen": "ADR-014", "destino": "ADR-010", "tipo_arista": "deriva"},
+        {"origen": "ADR-015", "destino": "ADR-010", "tipo_arista": "deriva"},
+        {"origen": "ADR-015", "destino": "ADR-012", "tipo_arista": "deriva"},
+        {"origen": "ADR-015", "destino": "PDR-011", "tipo_arista": "deriva"}
+      ]
+    }
+  ]
+}

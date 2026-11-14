@@ -1,0 +1,14 @@
+F22-Q-T11-ADV · FASE B · batería de cotejo de los 4 diarios (verificacion de P-TELEMETRIA-COHERENTE-001)
+estado: GSH 57c58225139a2d9472a74b992e432d6c9078e2996db43d9ff5dc0286ca5db0f1 · changesets 320
+
+outcome_huecos_desde_v4: 0 CONFORME
+outcome_nusos_desincronizados: 0 CONFORME
+outcome_veredicto_incoherente: 0 CONFORME
+uso_patron_fantasma: 0 CONFORME
+uso_pendiente_incoherente: 0 CONFORME
+outcome_huerfano: 0 CONFORME
+jev_sin_agente: 0 CONFORME
+broker_sin_ts: 0 CONFORME
+
+outcome_huecos_desde_v4=0 · outcome_nusos_desincronizados=0 · outcome_veredicto_incoherente=0 · uso_patron_fantasma=0 · uso_pendiente_incoherente=0 · outcome_huerfano=0 · jev_sin_agente=0 · broker_sin_ts=0 · diarios: jev=7 outcome=238 uso=20 broker=8
+[CONFORME] telemetria-coherente 8/8 consultas · 0 gap real

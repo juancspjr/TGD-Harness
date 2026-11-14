@@ -1,0 +1,389 @@
+{
+ "raiz": "C:\\Users\\juancarlos\\TGD\\taller",
+ "leyes": {
+  "ADR-071": {
+   "title": "Ley del patrón de 9 etapas con criterio fallable",
+   "texto": "Toda fase del taller recorre L1..L9 y cada etapa tiene criterio fallable con código LEY9_* propio, validado por herramienta de auditoría sobre el expediente de la fase. La parada (L6) exige residual < 0.02 Y piso determinista completo (Chao1 f1=0, mutation score 100%); con oráculo JEV disponible se mide con 2 criterios benigna-primera y piso confidence 0.60; con 3+ criterios el score es E[índice] → rechazo JEV_SCORE_EJE_NO_BINARIO, jamás normalización. Oráculo caído → NO_VERIFICADO y el fallback manda. Fuente: F22-Q-V8.4 S2, medición del Propietario (0.96/0.03/1.56) y calibración análoga 6/6."
+  },
+  "ADR-072": {
+   "title": "Tarjeta AGENTS.md en 3 bloques con regeneracion en el cierre y 9a prohibicion de entrega",
+   "texto": "La tarjeta de arranque AGENTS.md se parte en 3 bloques con marcadores HTML: BLOQUE_INVARIANTE (ley: 9 prohibiciones, 7 puertas G0-G6, 3 cotas, escalera 3 intentos, taxonomia D1-D5, orden de cierre, regla de parada, RI-8 — sha256 anclado por enmienda, cambiar sin enmienda = ROJO AGENTS_NUCLEO_DRIFT), BLOQUE_DERIVADO (estado vivo: GSH, eslabones aplicados/total, criterios, contratos, checks, disparadores, cobertura por check, ops por AST, lo que NO existe medido desde deudas — generado por tgd_agents_derived.py desde la BD en el cierre C2, stale = ROJO AGENTS_STALE) y BLOQUE_DOMINIO (schema AGENTS_DOMINIO_V1: nombre, lenguajes, artefactos, criterios con runner declarado, extractores activos — schema invalido = ROJO AGENTS_DOMINIO_SCHEMA). 9a prohibicion (enmienda de la clase V3/V4/V5/V8.4-S2/r1): llamar 'entrega' a una copia en el filesystem del sandbox ES ROJO ENTREGA_NO_SUBIDA; entrega = herramienta de subida de la plataforma + boton de descarga visible + sha256 confirmado; upload/ y download/ son resguardo interno. Fuente: r1 M4/M5 + 5ta ocurrencia medida."
+  }
+ },
+ "criterios_ley": [
+  [
+   "AGENTS-DOMINIO-C4",
+   "bloqueante",
+   "herramienta:06_Herramientas_Auditor/tgd_agents_card.py --check dominio → 0; negativa: criterio sin runner → ROJO AGENTS_DOMINIO_SCHEMA"
+  ],
+  [
+   "AGENTS-NUCLEO-C3",
+   "bloqueante",
+   "herramienta:06_Herramientas_Auditor/tgd_agents_card.py --check nucleo → 0; negativa: prohibicion editada sin enmienda → ROJO AGENTS_NUCLEO_DRIFT"
+  ],
+  [
+   "AGENTS-STALE-C1",
+   "bloqueante",
+   "herramienta:06_Herramientas_Auditor/tgd_agents_card.py --check stale → 0; negativa: GSH viejo dba8b25e en el bloque → ROJO AGENTS_STALE"
+  ],
+  [
+   "AGENTS-STALE-C2",
+   "bloqueante",
+   "herramienta:06_Herramientas_Auditor/tgd_agents_card.py --check stale → cada contador re-derivado; deriva = ROJO AGENTS_STALE"
+  ],
+  [
+   "ENTREGA-AUTOCERT-C5",
+   "bloqueante",
+   "herramienta:06_Herramientas_Auditor/tgd_agents_card.py --check entrega --cierre <json> → ROJO ENTREGA_AUTOCERTIFICADA si el JSON lleva subida autorreferencial sin recibo; NO_VERIFICADO (exit 2) si entrega declarada sin recibo; VERDE solo con recibo o sin entrega"
+  ],
+  [
+   "LEY9-L1",
+   "advertencia",
+   "herramienta:tgd_ley9_check.py expediente.json → 0 hallazgos L1"
+  ],
+  [
+   "LEY9-L2",
+   "advertencia",
+   "herramienta:tgd_ley9_check.py expediente.json → 0 hallazgos L2"
+  ],
+  [
+   "LEY9-L3",
+   "advertencia",
+   "herramienta:tgd_ley9_check.py expediente.json → 0 hallazgos L3"
+  ],
+  [
+   "LEY9-L4",
+   "advertencia",
+   "herramienta:tgd_ley9_check.py expediente.json → 0 hallazgos L4"
+  ],
+  [
+   "LEY9-L5",
+   "advertencia",
+   "herramienta:tgd_ley9_check.py expediente.json → 0 hallazgos L5"
+  ],
+  [
+   "LEY9-L6",
+   "advertencia",
+   "herramienta:tgd_ley9_check.py expediente.json → 0 hallazgos L6"
+  ],
+  [
+   "LEY9-L7",
+   "advertencia",
+   "herramienta:tgd_ley9_check.py expediente.json → 0 hallazgos L7"
+  ],
+  [
+   "LEY9-L8",
+   "advertencia",
+   "herramienta:tgd_ley9_check.py expediente.json → 0 hallazgos L8"
+  ],
+  [
+   "LEY9-L9",
+   "advertencia",
+   "herramienta:tgd_ley9_check.py expediente.json → 0 hallazgos L9"
+  ]
+ ],
+ "ancla_meta": {
+  "AGENTS_NUCLEO_ANCLA": "a8db680bddc78f20b1b1d95e4502e7f81a1fea90f3b1152213216772223cfdd1"
+ },
+ "agents": {
+  "bytes": 5360,
+  "sha256_total": "335be693fef89bb4dee1d44f2b1948724a16e3f2a5f3da59f058ed53a9a46de6",
+  "sha256_invariante_crudo": "2a455c5eca5f9c30db2ea87b8ea2ba1e893f1b01f7bd7e8e4ea5966a1d7fc498",
+  "sha256_invariante_strip": "0db17d34d7367284ad7756817f704947d981c76ce61c3326761722edeaf9379c",
+  "sha256_invariante_strip_nl": "5ecf26269033ae7d305e37116e1006b054f7869517e55f83e472c7a7ee5d58b7",
+  "denominador_literal": [
+   "66 de ~601 archivos"
+  ]
+ },
+ "pliego": {
+  "sha256": "335be693fef89bb4dee1d44f2b1948724a16e3f2a5f3da59f058ed53a9a46de6",
+  "bytes": 5360,
+  "regla": "reescribir AGENTS.md sin re-firmar = ROJO (ADR-015 §7)",
+  "fecha": "2026-11-13"
+ },
+ "jev_calibracion": {
+  "rutas": []
+ },
+ "tareas_estado": [
+  [
+   "completada",
+   228
+  ],
+  [
+   "pendiente",
+   17
+  ],
+  [
+   "saltada_con_declaracion",
+   5
+  ]
+ ],
+ "tareas_vivas": [
+  [
+   "F22-Q-T01",
+   "F22-Q",
+   2,
+   "5 auto-mecanismos (skill auto-update, auto-derivar impacto, auto-regis"
+  ],
+  [
+   "F22-S-T01",
+   "F22-S",
+   2,
+   "Limpieza de la fuga de la clave raíz (workdir + blobs del historial gi"
+  ],
+  [
+   "F22-M-T04",
+   "F22-M",
+   2,
+   "DEUDA R.1: MEMORIA_GENERACION sin escritor localizable — investigar or"
+  ],
+  [
+   "F22-M-01-T01",
+   "F22-M-01",
+   2,
+   "C01: adoptar el método semántico (diccionario ES/EN + stems + difflib "
+  ],
+  [
+   "F22-M-01-T05",
+   "F22-M-01",
+   2,
+   "C05: rediseñar la batería de preguntas trampa para contrastar spec_jso"
+  ],
+  [
+   "F22-M-01-T10",
+   "F22-M-01",
+   2,
+   "C10: verificación del GSH dbbff422 de F22-H: declarado hash de sandbox"
+  ],
+  [
+   "F22-M-01-T11",
+   "F22-M-01",
+   2,
+   "C11: reclasificar los 6 'auditoría pura' con A.2 (4 alimentan gate: au"
+  ],
+  [
+   "F22-M-02-C11",
+   "F22-M-02",
+   2,
+   "C11-viva: DECISIÓN del Propietario por las 2 auditoría pura (jev_evalu"
+  ],
+  [
+   "F22-R-T01",
+   "F22-R",
+   3,
+   "CS-C: contract_edges (solo si aporta sobre el enum fix)"
+  ],
+  [
+   "F22-M-T05",
+   "F22-M",
+   3,
+   "LÍMITE: zona ciega pre-#156 (19/49 claves sin efecto registrado) — ace"
+  ],
+  [
+   "F22-M-01-T06",
+   "F22-M-01",
+   3,
+   "C06: FIX_REPORT como gate: propuesta con tradeoffs — check 44 candidat"
+  ],
+  [
+   "F22-M-01-T07",
+   "F22-M-01",
+   3,
+   "C07: registrar las 10 capacidades de protocolo (C42–C44, C46, C48–C53)"
+  ],
+  [
+   "F22-M-02-CS-D",
+   "F22-M-02",
+   3,
+   "CS-D: evaluar la absorción del scan por símbolo (propuesta F22-A; impl"
+  ],
+  [
+   "V52-F9-APERTURA",
+   "F22-Q-V9",
+   3,
+   "Apertura F9: batería anti-evasión E1-E14 sobre el paquete final"
+  ],
+  [
+   "T-V81-006",
+   "F22-Q-V8.1",
+   3,
+   "publicación V8.1: paquete del estado final con ANALISIS_GLOBAL + VISTA"
+  ],
+  [
+   "T-V81-007",
+   "F22-Q-V8.1",
+   3,
+   "F2 (rutas de ejecución): HIJO-VERIFIED env→__file__→NO_VERIFICADO sin "
+  ],
+  [
+   "T-V81-008",
+   "F22-Q-V8.1",
+   3,
+   "F3 (check 54 implementado): 12 clases por AST en el módulo de diagnóst"
+  ]
+ ],
+ "deudas_estado": [
+  [
+   "cerrada",
+   15
+  ],
+  [
+   "declarada",
+   19
+  ],
+  [
+   "revisada",
+   11
+  ]
+ ],
+ "denominador": {
+  "arbol_completo": 605,
+  "py": 133,
+  "por_ext": {
+   ".example": 1,
+   ".md": 61,
+   ".json": 188,
+   ".pdf": 4,
+   ".sh": 2,
+   ".txt": 37,
+   ".py": 133,
+   ".db": 2,
+   ".db-shm": 1,
+   ".db-wal": 1,
+   ".log": 138,
+   ".jsonl": 3,
+   ".csv": 1,
+   ".ps1": 2,
+   ".mmd": 28,
+   ".cmd": 1,
+   ".zip": 2
+  }
+ },
+ "capabilities": [
+  [
+   "../01_Motor_SSoT/tgd_amend.py",
+   "ast"
+  ],
+  [
+   "../01_Motor_SSoT/tgd_apply_change.py",
+   "ast"
+  ],
+  [
+   "../01_Motor_SSoT/tgd_audit.py",
+   "ast"
+  ],
+  [
+   "../01_Motor_SSoT/tgd_battery.py",
+   "ast"
+  ],
+  [
+   "../01_Motor_SSoT/tgd_battery_f10.py",
+   "ast"
+  ],
+  [
+   "../01_Motor_SSoT/tgd_battery_f11.py",
+   "ast"
+  ],
+  [
+   "../01_Motor_SSoT/tgd_battery_f11b.py",
+   "ast"
+  ],
+  [
+   "../01_Motor_SSoT/tgd_battery_f11c.py",
+   "ast"
+  ],
+  [
+   "../01_Motor_SSoT/tgd_battery_f11d.py",
+   "ast"
+  ],
+  [
+   "../01_Motor_SSoT/tgd_battery_f15.py",
+   "ast"
+  ],
+  [
+   "../01_Motor_SSoT/tgd_battery_f16.py",
+   "ast"
+  ],
+  [
+   "../01_Motor_SSoT/tgd_battery_f8.py",
+   "ast"
+  ],
+  [
+   "../01_Motor_SSoT/tgd_battery_f9.py",
+   "ast"
+  ],
+  [
+   "../01_Motor_SSoT/tgd_broker.py",
+   "ast"
+  ],
+  [
+   "../01_Motor_SSoT/tgd_check_54.py",
+   "ast"
+  ],
+  [
+   "../01_Motor_SSoT/tgd_checks_v2.py",
+   "ast"
+  ],
+  [
+   "../01_Motor_SSoT/tgd_common.py",
+   "ast"
+  ],
+  [
+   "../01_Motor_SSoT/tgd_connections_check.py",
+   "ast"
+  ],
+  [
+   "../01_Motor_SSoT/tgd_connections_index.py",
+   "ast"
+  ],
+  [
+   "../01_Motor_SSoT/tgd_contract_scan.py",
+   "ast"
+  ],
+  [
+   "../01_Motor_SSoT/tgd_diagnostic_check.py",
+   "capability_declare"
+  ],
+  [
+   "../01_Motor_SSoT/tgd_dict_check.py",
+   "ast"
+  ],
+  [
+   "../01_Motor_SSoT/tgd_evolve.py",
+   "ast"
+  ],
+  [
+   "../01_Motor_SSoT/tgd_generate_estado.py",
+   "ast"
+  ],
+  [
+   "../01_Motor_SSoT/tgd_generate_project_docs.py",
+   "ast"
+  ],
+  [
+   "../01_Motor_SSoT/tgd_generate_views.py",
+   "ast"
+  ],
+  [
+   "../01_Motor_SSoT/tgd_graph.py",
+   "ast"
+  ],
+  [
+   "../01_Motor_SSoT/tgd_init.py",
+   "ast"
+  ],
+  [
+   "../01_Motor_SSoT/tgd_jev_api.py",
+   "capability_declare"
+  ],
+  [
+   "../01_Motor_SSoT/tgd_manifest.py",
+   "ast"
+  ]
+ ],
+ "journal": {
+  "n": 8,
+  "max": 340,
+  "actual": 521
+ }
+}

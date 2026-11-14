@@ -1,0 +1,14 @@
+# Batería F84S2 · extractores stdlib json/md/csv (F22-Q-V8.4 S2 Bloque E)
+# Corrida sobre la canary extraída del durable V8.3 (381014c0…) · 2026-11-12
+# Generador: scripts/v8_4/s2_denominador.py (ATAQUE_DENOMINADOR.json)
+
+[CONFORME] F84S2_EXTRACTORES — 251/251 archivos contratados (json 190/190 · md 60/60 · csv 1/1) · 0 fallos de parseo
+
+POSITIVA: contrato json/md/csv válido contra CONTRACT_SCHEMA v1 (S1 probó el schema con 5 negativas)
+NEGATIVA json_malformado: '{"a": 1,,}' → JSON_MALFORMADO · CAZADO
+NEGATIVA md_encoding_roto: BOM + bytes inválidos → MD_ENCODING tipificado · CAZADO
+NEGATIVA csv_columnas_descuadradas: fila de 2 vs 3 columnas → warning filas_descuadradas en coverage · CAZADO
+LIMPIA intercalada: árbol real 251/251 parsea sin fallos
+
+Re-medición: cobertura del denominador 10.6% → 52.4% (315/601)
+Residual Chao1 honesto: f1=18→22, N̂ 171→253 (descubrir más ≠ estar listo)

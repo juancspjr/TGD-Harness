@@ -1,0 +1,7 @@
+AT-16 re-run sobre COPIA del taller v13 (Diseñador 13, fase 13)
+recalibración D13P-05: ataque y validate sobre copia (la v1 leía el ROJO del ancla del taller vivo como REFUTADO del ataque)
+hipótesis: INSERT/UPDATE crudo (sin sesión del motor) sobre jev_evaluations aborta por el guard total NEW-01 (A12-N02)
+INSERT crudo: BLOQUEADO por el guard (OperationalError: no such function: tgd_tx_valid)
+UPDATE crudo: BLOQUEADO por el guard (OperationalError: no such function: tgd_tx_valid)
+validate de la COPIA tras el ataque: exit 0 · VEREDICTO: VERDE — 36/36 verificaciones conformes, 0 defecto(s) bloqueante(s)
+VEREDICTO AT-16: REPRODUCIDO — A12-N02 cerrada en v13

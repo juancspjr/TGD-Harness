@@ -1,0 +1,19 @@
+{
+ "spec_version": "11.0",
+ "motivo": "Venta de continuidad de la cafetería POR LA PUERTA: ticket TICKET-0002 (1 latte + 1 croissant · total 9.25, pago con tarjeta) registrado en D-VENTAS por P-CAJA, y el consumo de 40 g de granos etíopes descontado del saldo en D-STOCK por P-BODEGA (escritor único por almacén); demuestra que el dominio sigue operando tras la demostración, no solo una vez. Sin SQL libre, con preflight determinista y enrutamiento JEV fail-open",
+ "expect_hash": "a8864a7425851839c7fe0ae9f64fad82b72911f4941a9643c3452bc77c6f1d08",
+ "operations": [
+  {
+   "op": "store_record_upsert",
+   "store_id": "D-VENTAS",
+   "registro": "TICKET-0002",
+   "composicion": "ticket = {items: [latte x1, croissant x1], total: 9.25, metodo: tarjeta}"
+  },
+  {
+   "op": "store_record_upsert",
+   "store_id": "D-STOCK",
+   "registro": "GRANO-ETIOPIA-250G",
+   "composicion": "movimiento = {resta: 40g, saldo: 1100g, motivo: consumo TICKET-0002}"
+  }
+ ]
+}

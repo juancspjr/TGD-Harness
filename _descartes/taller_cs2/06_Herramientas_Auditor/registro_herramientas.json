@@ -1,0 +1,155 @@
+{
+ "version": 1,
+ "escaner": "tgd_scanner_contexto.py",
+ "dictamen": "F22QT12F2_PARTE_0.md §2 c.1 (registro por sonda real)",
+ "raiz_taller": "/home/z/my-project/eval_f16/taller/taller_v13",
+ "n_entradas": 29,
+ "mcp_detectados": 0,
+ "entradas": [
+  {
+   "id": "cli:z-ai:asr",
+   "tipo": "cli",
+   "verificado_por": "sonda: z-ai --help (exit 0, subcomando en ayuda)"
+  },
+  {
+   "id": "cli:z-ai:async-result",
+   "tipo": "cli",
+   "verificado_por": "sonda: z-ai --help (exit 0, subcomando en ayuda)"
+  },
+  {
+   "id": "cli:z-ai:chat",
+   "tipo": "cli",
+   "verificado_por": "sonda: z-ai --help (exit 0, subcomando en ayuda)"
+  },
+  {
+   "id": "cli:z-ai:function",
+   "tipo": "cli",
+   "verificado_por": "sonda: z-ai --help (exit 0, subcomando en ayuda)"
+  },
+  {
+   "id": "cli:z-ai:image",
+   "tipo": "cli",
+   "verificado_por": "sonda: z-ai --help (exit 0, subcomando en ayuda)"
+  },
+  {
+   "id": "cli:z-ai:image-edit",
+   "tipo": "cli",
+   "verificado_por": "sonda: z-ai --help (exit 0, subcomando en ayuda)"
+  },
+  {
+   "id": "cli:z-ai:image-search",
+   "tipo": "cli",
+   "verificado_por": "sonda: z-ai --help (exit 0, subcomando en ayuda)"
+  },
+  {
+   "id": "cli:z-ai:tts",
+   "tipo": "cli",
+   "verificado_por": "sonda: z-ai --help (exit 0, subcomando en ayuda)"
+  },
+  {
+   "id": "cli:z-ai:video",
+   "tipo": "cli",
+   "verificado_por": "sonda: z-ai --help (exit 0, subcomando en ayuda)"
+  },
+  {
+   "id": "cli:z-ai:vision",
+   "tipo": "cli",
+   "verificado_por": "sonda: z-ai --help (exit 0, subcomando en ayuda)"
+  },
+  {
+   "id": "db:tgd_core.db:ro",
+   "tipo": "db",
+   "verificado_por": "sonda: sqlite3 mode=ro SELECT 1 (GSH ab341ddd464d702f…)"
+  },
+  {
+   "id": "skill:ASR",
+   "tipo": "skill",
+   "verificado_por": "sonda: SKILL.md presente"
+  },
+  {
+   "id": "skill:LLM",
+   "tipo": "skill",
+   "verificado_por": "sonda: SKILL.md presente"
+  },
+  {
+   "id": "skill:TTS",
+   "tipo": "skill",
+   "verificado_por": "sonda: SKILL.md presente"
+  },
+  {
+   "id": "skill:VLM",
+   "tipo": "skill",
+   "verificado_por": "sonda: SKILL.md presente"
+  },
+  {
+   "id": "skill:agent-browser",
+   "tipo": "skill",
+   "verificado_por": "sonda: SKILL.md presente"
+  },
+  {
+   "id": "skill:charts",
+   "tipo": "skill",
+   "verificado_por": "sonda: SKILL.md presente"
+  },
+  {
+   "id": "skill:docx",
+   "tipo": "skill",
+   "verificado_por": "sonda: SKILL.md presente"
+  },
+  {
+   "id": "skill:fullstack-dev",
+   "tipo": "skill",
+   "verificado_por": "sonda: SKILL.md presente"
+  },
+  {
+   "id": "skill:image-edit",
+   "tipo": "skill",
+   "verificado_por": "sonda: SKILL.md presente"
+  },
+  {
+   "id": "skill:image-generation",
+   "tipo": "skill",
+   "verificado_por": "sonda: SKILL.md presente"
+  },
+  {
+   "id": "skill:image-search",
+   "tipo": "skill",
+   "verificado_por": "sonda: SKILL.md presente"
+  },
+  {
+   "id": "skill:pdf",
+   "tipo": "skill",
+   "verificado_por": "sonda: SKILL.md presente"
+  },
+  {
+   "id": "skill:pptx",
+   "tipo": "skill",
+   "verificado_por": "sonda: SKILL.md presente"
+  },
+  {
+   "id": "skill:skill-creator",
+   "tipo": "skill",
+   "verificado_por": "sonda: SKILL.md presente"
+  },
+  {
+   "id": "skill:skill-finder-cn",
+   "tipo": "skill",
+   "verificado_por": "sonda: SKILL.md presente"
+  },
+  {
+   "id": "skill:task-review",
+   "tipo": "skill",
+   "verificado_por": "sonda: SKILL.md presente"
+  },
+  {
+   "id": "skill:video-understand",
+   "tipo": "skill",
+   "verificado_por": "sonda: SKILL.md presente"
+  },
+  {
+   "id": "skill:xlsx",
+   "tipo": "skill",
+   "verificado_por": "sonda: SKILL.md presente"
+  }
+ ]
+}

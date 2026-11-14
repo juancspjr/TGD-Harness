@@ -1,0 +1,140 @@
+{
+ "spec_version": "1.0",
+ "contract_sync": true,
+ "battery_proof": {
+  "bateria": "tgd_battery_f16.py",
+  "log": "f22qt12f4_bateria_f16.log"
+ },
+ "motivo": "F22-Q-T12 FASE 4 (dictamen del Propietario 2026-11-09): T.10 ancla extendida — NEW-02 firma 06_Herramientas_Auditor (herramientas + registro + journal), deuda T.11 de FASE 2/3 cerrada (ADR-053: el journal es anclable porque la anti-cascada de FASE 3 lo hace idempotente por changeset) + whitelist NEW-E del orquestador (precedente F22-Q-T08) que desbloquea T.12 (regeneración del hijo) + T.11 docs deterministas verificados por grep. Mutación de motor: tgd_manifest.py (anclaje.herramientas + línea de publicación) + tgd_checks_v2.py (_hash_herramientas + cotejo HERRAMIENTAS_ANCLA_ROTA + detalle) + tgd_evolve.py (whitelist). Batería f16 4/4 previa (hallazgo F22QT12F4-BAT)",
+ "operations": [
+  {
+   "op": "decision_upsert",
+   "decision_txt": "La deuda T.11 (FASE 2 §3, heredada por FASE 3): NEW-02 no anclaba 06_Herramientas_Auditor — un drift de las herramientas de auditor era invisible al manifiesto. DECISIÓN: el manifiesto firma anclajes.herramientas ({ruta: sha256} de 06_Herramientas_Auditor, .pyc excluido) y NEW-02 lo coteja (HERRAMIENTAS_ANCLA_ROTA / HERRAMIENTAS-SIN-ANCLA). El journal de triggers es anclable PORQUE la anti-cascada de FASE 3 (ley c.5) lo hace idempotente por changeset: re-evaluar lo ya registrado no toca el ancla (medido N-F3-1) — la convergencia entre fases no es coincidencia, es precondición. El ancla VACÍA es legítima en el núcleo hijo y el core limpio ({} == {}, precedente del ancla de evidencia). Junto al ancla: la whitelist NEW-E gana la entrada de tgd_orchestrator.py (precedente F22-Q-T08: citas ADR normativas en cabecera), lo que desbloquea la regeneración del hijo (T.12). Ventana honesta declarada: evaluar un changeset nuevo tras un cierre rompe el ancla hasta la re-publicación — igual que toda evidencia del taller, no una excepción.",
+   "domain": "arquitectura",
+   "estado": "accepted",
+   "evaluador_id": "Propietario",
+   "fecha": "2026-11-09",
+   "id": "ADR-053",
+   "nota_enmienda": null,
+   "proponente_id": "agente@f22qt12f4",
+   "replaced_by": null,
+   "supersedes": null,
+   "title": "Perímetro de ancla extendido a las herramientas de auditoría (T.10)"
+  },
+  {
+   "op": "entity_upsert",
+   "entities": [
+    {
+     "id": "tgd_trigger_engine.py",
+     "kind": "almacen_logico",
+     "name": "Herramienta de auditoría del taller (anclada F4)",
+     "descripcion": "Nodo de cobertura del ancla F4 (ADR-053): motor de triggers adversariales con journal anti-cascada (FASE 3, dictamen c.1-c.5); vive en 06_Herramientas_Auditor, fuera del core; ahora bajo firma del manifiesto (HERRAMIENTAS_ANCLA_ROTA)",
+     "ref_decision": "ADR-053"
+    },
+    {
+     "id": "06_Herramientas_Auditor",
+     "kind": "almacen_logico",
+     "name": "Perímetro de herramientas de auditoría (ancla F4)",
+     "descripcion": "Carpeta de herramientas de auditoría del taller: validar_json_v2.py (162), scanner y sugeridor (FASE 2), motor de triggers + journal (FASE 3) y registro de herramientas. Bajo firma desde ADR-053 (T.10)",
+     "ref_decision": "ADR-053"
+    }
+   ]
+  },
+  {
+   "op": "dependency_add",
+   "edges": [
+    {
+     "origen": "ADR-053",
+     "destino": "06_Herramientas_Auditor",
+     "tipo_arista": "afecta",
+     "motivo": "F22-Q-T12 FASE 4: la decisión del ancla extendido gobierna el perímetro 06_ (firmado por el manifiesto y cotejado por NEW-02)"
+    },
+    {
+     "origen": "ADR-053",
+     "destino": "tgd_trigger_engine.py",
+     "tipo_arista": "afecta",
+     "motivo": "F22-Q-T12 FASE 4: el motor de triggers (y su journal idempotente) quedan bajo firma — su drift es ROJO nombrado desde esta decisión"
+    }
+   ]
+  },
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "F22-Q-T12-F4",
+     "fase": "F22-Q-T12",
+     "objetivo": "FASE 4 (dictamen del Propietario): T.10 ancla extendida con battery_proof (ADR-053, mutación de motor con la ley ADR-051 íntegra) + T.11 docs deterministas + T.12 hijo actualizado y ZIP final",
+     "estado": "completada",
+     "prioridad": 2,
+     "changeset_id": 340,
+     "criterio_completitud": "batería f16 4/4 ANTES del commit + changeset #340 por la puerta con contract_sync + negativas N-F4-1/N-F4-2 (journal adulterado/herramienta borrada → ROJO) + T-economía (re-eval → VERDE) + cierre orquestador VERDE ×2 + estabilidad ×2 + hijo regenerado (microtest 9/9)",
+     "evidencia": "F22QT12F4_PARTE_0.md + f22qt12f4_bateria_f16.log + pruebas_f22qt12f4.json + LOG_CIERRE_F22QT12F4.txt"
+    }
+   ]
+  }
+ ],
+ "impacto": {
+  "nodos": [
+   "ADR-002",
+   "ADR-004",
+   "ADR-010",
+   "ADR-012",
+   "ADR-013",
+   "ADR-015",
+   "ADR-016",
+   "ADR-017",
+   "ADR-018",
+   "tgd_checks_v2.py",
+   "tgd_common.py",
+   "tgd_contract_scan.py",
+   "tgd_dict_check.py",
+   "tgd_generate_views.py",
+   "tgd_manifest.py",
+   "tgd_pattern_arbiter.py",
+   "tgd_validate.py"
+  ],
+  "no_visibles": [
+   "ADR-053",
+   "06_Herramientas_Auditor",
+   "tgd_trigger_engine.py"
+  ],
+  "nodos_transitivos": [
+   "tgd_amend.py",
+   "tgd_apply_change.py",
+   "tgd_audit.py",
+   "tgd_battery.py",
+   "tgd_battery_f10.py",
+   "tgd_battery_f11.py",
+   "tgd_battery_f11b.py",
+   "tgd_battery_f11c.py",
+   "tgd_battery_f11d.py",
+   "tgd_battery_f15.py",
+   "tgd_battery_f8.py",
+   "tgd_battery_f9.py",
+   "tgd_broker.py",
+   "tgd_common.py",
+   "tgd_connections_check.py",
+   "tgd_connections_index.py",
+   "tgd_contract_scan.py",
+   "tgd_diagnostic_check.py",
+   "tgd_dict_check.py",
+   "tgd_evolve.py",
+   "tgd_generate_estado.py",
+   "tgd_generate_project_docs.py",
+   "tgd_generate_views.py",
+   "tgd_graph.py",
+   "tgd_init.py",
+   "tgd_jev_api.py",
+   "tgd_memory.py",
+   "tgd_memory_compiler.py",
+   "tgd_obs.py",
+   "tgd_package.py",
+   "tgd_pattern_arbiter.py",
+   "tgd_preflight.py",
+   "tgd_restore.py",
+   "tgd_sanitize.py",
+   "tgd_validate.py"
+  ]
+ },
+ "expect_hash": "cfc262e6891588a6a2bebd953175b59bc68486db348550e9c5063cafa09bd2a9"
+}

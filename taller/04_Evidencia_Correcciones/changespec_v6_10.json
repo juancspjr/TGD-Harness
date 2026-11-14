@@ -1,0 +1,7 @@
+{
+ "spec_version": "6.10",
+ "expect_hash": "4aeacfb2267bded3bf9588cd88008c805962f5661fa01b868d6e2e5efdd6015f",
+ "contract_sync": true,
+ "motivo": "Fase 6 · corrección de la propia batería (tercera corrida del empaquetado, abortada por fail-closed): la capa 1 de P12 imprimía el TIPO de la excepción del abort (IntegrityError) pero no su MENSAJE, de modo que el veredicto 'aborta con PUERTA_NO_CANONICA' no podía confirmarse aunque el abort ocurriera (enmascarado en la segunda corrida por el early-return de la capa 3). Ahora imprime el mensaje truncado del abort. Sin cambios de semántica de checks ni de puertas. Re-ancla contratos en la misma transacción.",
+ "operations": []
+}

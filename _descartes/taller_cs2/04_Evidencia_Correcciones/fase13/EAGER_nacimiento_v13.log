@@ -1,0 +1,6 @@
+Evidencia EAGER (Diseñador 13, fase 13, P2 criterio 5b) — query sobre el taller v13
+$ SELECT count(*) FROM sqlite_master WHERE name LIKE 'audit_%' AND type='table'
+3
+$ SELECT value FROM ssot_meta WHERE key='SCHEMA_VERSION'
+7
+esperado: 3 (nacimiento EAGER: las tablas existen sin esperar evaluación o sesión alguna) · real: 3 · veredicto: CONFORME

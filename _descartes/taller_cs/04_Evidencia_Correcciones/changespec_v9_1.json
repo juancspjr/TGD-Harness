@@ -1,0 +1,46 @@
+{
+ "spec_version": "9.0",
+ "motivo": "Fase 9 · changeset #95 · ENMIENDA ADR-020 «Telemetría Retroactiva Convergente y ciclo de vida de capacidades» (ADR-012: la enmienda ANTES que el código). Enmienda ADR-019 §2c/§2d con las tres reglas del PLAN_MAESTRO_V9 §3.95: (1.1) retroactivo convergente — todo log retroactivo contra changeset cerrado recalcula outcome.n_usus EN LA MISMA TRANSACCIÓN, sin inventar denominador pre-V4 (fail-closed, DEUDA-H24); (1.2) juez dentro del hash — el cierre de telemetría del camino de COMMIT corre ANTES de fijar h1 (eslabón con hash provisional ajustado en la misma tx); (1.3) veredicto retroactivo — el retroactivo contra abortado lee el veredicto_final del outcome, el estado del diario es fallback. Además: §2 ranking bayesiano vivo en --pre (A9-D05), §3 manifiesto rehusa con drift (A9-D07), §4 capability_retire con arista de retiro 'afecta' documentada (A9-D08). Criterio USO_RETROACTIVO_CONVERGENTE con cotejo P24.6; dependencias ADR-020 -autoriza-> P6.3 y ADR-020 -autoriza-> D6 (extremos declarados: H06/H07 verdes). Sin código de motor en este changeset: no lleva contract_sync.",
+ "expect_hash": "52e9eb834b937491ae29b6a48fc0251b1b6bf60c1f2ed52d89caae2cfbbde58d",
+ "operations": [
+  {
+   "op": "decision_upsert",
+   "id": "ADR-020",
+   "domain": "arquitectura",
+   "title": "Telemetría Retroactiva Convergente y ciclo de vida de capacidades",
+   "estado": "accepted",
+   "fecha": "2026-11-04",
+   "decision_txt": "ADR-020 · Telemetría Retroactiva Convergente y ciclo de vida de capacidades. CONTEXTO: el Auditor Forense 9 cerró su auditoría con veredicto ROJO por UN hallazgo bloqueante (A9-B01): la puerta pattern_usage_log acepta por diseño telemetría retroactiva contra un changeset YA cerrado (ADR-019 §2d, «lección ExpeL»: la fila nace con el veredicto histórico del juez) pero no recalcula el changeset_outcome.n_usus del changeset referido; NEW-06 coteja el denominador contra las filas reales de uso y el proyecto queda en ROJO perpetuo sin ruta legítima de reparación (ninguna operación del registro cerrado escribe changeset_outcome, el SQL directo aborta en el guard y reescribir el diario post-publicación es OUTCOME_ANCLA_ROTA). El taller v8 nunca lo disparó por accidente histórico: su único retroactivo apunta al pre-V4 #80, que no tiene fila outcome; todo proyecto nacido del núcleo de Fase 8 nace V4 y pisa la mina en su primera telemetría retroactiva legítima. DECISIÓN (enmienda de ADR-019 §2c/§2d; OPCIÓN A del PLAN_MAESTRO_V9 del Auditor 9 — recalcular, no abortar; la OPCIÓN B queda descartada porque mataría el flujo ExpeL para todo proyecto V4, que es el caso normal de aquí en adelante): (1.1) Retroactivo convergente: todo pattern_usage_log cuyo changeset referido ya esté cerrado recalcula changeset_outcome.n_usus del changeset referido EN LA MISMA TRANSACCIÓN — el motor recalcula, no declara (ADR-019 §2c/ADR-002). Si el changeset es pre-V4 sin fila outcome, no se inventa denominador (fail-closed, DEUDA-H24). (1.2) Juez dentro del hash: el cierre de telemetría del camino de COMMIT corre ANTES de fijar h1 — el eslabón nace con hash_after provisional (h0) que se ajusta a h1 dentro de la MISMA transacción — para que el estado publicado incluya el veredicto del juez (adiós SSOT_META_STALE transitorio tras un commit telemetrizado; la ventana residual del camino de ABORT se documenta en la skill, no se «arregla» rompiendo la cadena). (1.3) Veredicto retroactivo del juez: el retroactivo contra un changeset abortado lee el veredicto_final del outcome cuando existe (el juez ya clasificó ABORT_ESTADO vs ABORT_ROJO); el estado del diario es solo fallback. (2) El ranking de --pre consume la señal de telemetría: el orden bayesiano prometido (confianza_estimada_bayes, α₀=5) ordena los avisos — con 0 usos el prior curado queda intacto (R6a: un patrón bueno no se degrada por mala suerte inicial), con desempate por frecuencia y luego por id — y la etiqueta «ranking: bayesiano» dice la verdad (A9-D05); --explica no se toca (su regla dominante es el casamiento exacto). (3) El manifiesto rehúsa firmar con drift de contrato: además de STALE_PUBLICATION, la puerta de publicación verifica los contratos del motor contra disco y aborta con CONTRACT_DRIFT_PUBLICACION — no se firma una base que no pasa sus propias verificaciones (ADR-015, ahora también para contratos — A9-D07). (4) Ciclo de vida de capacidades: capability_retire retira el par archivo-contrato por la puerta con autorización accepted (ABSORPTION_GATE_BYPASS sin ella), aborta CAPABILITY_STILL_PRESENT si el archivo sigue presente (el par se retira junto), borra la fila de contracts y decae la arista autoriza con motivo (event sourcing). Sin huérfanos (H07): la entidad lógica conserva una arista activa de retiro. El enum de tipo_arista de dependencies es cerrado ('autoriza','implementa','valida','afecta','deriva') y NO se extiende en esta fase: la arista de retiro REUSA 'afecta' — la decisión de retiro AFECTA a la herramienta retirada — con motivo explícito; decisión documentada aquí (A9-D08). Sin amnistías: NEW-06 no se toca (el check es CORRECTO, detectó el defecto; lo roto era el dato). La batería crece de 25 a 30 pruebas (P24.6–P24.9, P23.12); el validador se queda en 34/34 y el guard total sin cambios (66/22). Autoriza: PLAN_MAESTRO_V9 del Auditor 9; ejecutada por el Diseñador 9 (Fase 9).",
+   "nota_enmienda": "Enmienda de Fase 9 emitida por el Diseñador 9 conforme al PLAN_MAESTRO_V9 del Auditor Forense 9 (hallazgo A9-B01 bloqueante + deudas A9-D01..A9-D08); enmienda ADR-019 §2c/§2d, ADR-014 (⑤f, changeset #103) y ADR-015 (puerta de publicación, changeset #101).",
+   "supersedes": null,
+   "replaced_by": null
+  },
+  {
+   "op": "criteria_insert",
+   "criteria": [
+    {
+     "code": "USO_RETROACTIVO_CONVERGENTE",
+     "decision_id": "ADR-020",
+     "criterion": "Todo log retroactivo contra changeset cerrado deja outcome.n_usus == filas reales de uso en la misma transacción (el motor recalcula, no declara); pre-V4 sin outcome no se inventa denominador (fail-closed).",
+     "severity": "bloqueante",
+     "cotejo": "P24.6 compara outcome.n_usus contra COUNT(*) tras el retroactivo; NEW-06 coteja el denominador completo en cada corrida del validador."
+    }
+   ]
+  },
+  {
+   "op": "dependency_add",
+   "edges": [
+    {
+     "origen": "ADR-020",
+     "destino": "P6.3",
+     "tipo_arista": "autoriza"
+    },
+    {
+     "origen": "ADR-020",
+     "destino": "D6",
+     "tipo_arista": "autoriza"
+    }
+   ]
+  }
+ ]
+}

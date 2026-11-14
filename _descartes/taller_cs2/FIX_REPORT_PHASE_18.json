@@ -1,0 +1,43 @@
+{
+ "fase": "F18",
+ "fecha": "2026-11-07",
+ "agente": "ejecutor-f18@tgd",
+ "estado_antes": {
+  "GSH": "8ca90de8f92878cbc01db0d664c2c8db0c3ba0dbe5c2e05a7311ef7820ca6337",
+  "validate": "VERDE 38/38",
+  "bateria": "95/95 (F17)",
+  "changeset_max": 182
+ },
+ "cambios_por_la_puerta": [
+  {"changeset": 184, "motivo": "F18 T-01: ADR-028 (régimen SOLICITADA con tradeoffs) + criterio F18-REGIMEN (bloqueante) + entidad/aristas de tgd_generate_estado.py + meta SKILL_PROYECTO_V18_HASH + contract_sync", "operaciones": 6}
+ ],
+ "desviaciones": [
+  {"id": "D-01", "severidad": "baja",
+   "que": "La primera spec del changeset #184 fue RECHAZADA por la pared (PREFLIGHT_RUTA_PROTEGIDA): el cotejo del criterio F18-REGIMEN citaba la ruta del generador con prefijo de directorio del motor, y la regla R de rutas protegidas lo rechaza en strings de spec. Rechazo registrado en preflight_rejected.jsonl (reject_id 10) — la pared funcionó como debe.",
+   "remedio": "Cotejo re-redactado en prosa (mismo idioma que los criterios F16-*), sin rutas. La regla NO se relajó.",
+   "reabre": "nada"},
+  {"id": "D-02", "severidad": "baja",
+   "que": "La puerta abortó con ROLLBACK TOTAL en el primer intento del changeset #184: el contrato AST del generador nuevo exigía línea de cabecera de conexiones ('Cabecera de conexiones: …') y el archivo no la tenía (HEADER_LINE_MISSING). Transacción atómica: nada quedó a medias.",
+   "remedio": "Cabecera añadida al generador (sqlite3 -> tgd_core.db SOLO LECTURA); changeset re-corrido completo y comiteado como #184.",
+   "reabre": "nada"},
+  {"id": "D-03", "severidad": "informativa",
+   "que": "El primer borrador del generador tenía 6 f-strings con comillas escapadas ilegales y una consulta con columna inexistente (contracts.archivo vs ruta_archivo) — capturados por py_compile y por la primera corrida antes de tocar el original. Ninguna llegó a la base.",
+   "remedio": "Consultas parametrizadas y columna correcta; compilación + render de prueba en salida de prueba antes del changeset.",
+   "reabre": "nada"},
+  {"id": "D-04", "severidad": "informativa",
+   "que": "El aserto del test del régimen (f18t02) esperaba '(ninguna)' sección cambiada tras un changeset meta trivial; el sistema reportó 2 secciones (CAP-PUERTA, CAP-TELEMETRIA) porque sus hechos citan contadores que TODO changeset mueve (changesets/specs/outcomes). El aserto de la PRUEBA era impreciso, no el criterio del régimen: la detección puntual funcionó exactamente como se declara en F18-REGIMEN.",
+   "remedio": "Aserto corregido a las secciones esperadas; la prueba pasó 4/4 (FRESCO → STALE puntual → FRESCO → 'SE TOCÓ DE MÁS' detectado).",
+   "reabre": "nada"},
+  {"id": "D-05", "severidad": "informativa",
+   "que": "validate reporta ROJO 36/38 (H01 + NEW-02) entre el commit del changeset #184 y la publicación final — estado intermedio normal del ciclo (la publicación va DESPUÉS de batería + FIX_REPORT, y en F18 además va con la clave nueva tras la rotación). No es defecto: es el orden de honestidad.",
+   "remedio": "publicación final con re-firma (clave nueva) → validate ×2 esperado VERDE 38/38.",
+   "reabre": "nada"}
+ ],
+ "rotacion_de_claves": {
+  "declarada_antes_de_publicar": true,
+  "nota": "La rotación es material criptográfico, no estado: el GSH debe quedar igual (medido antes/después). Los manifiestos de padre e hijo se re-firman con claves nuevas; los artefactos firmados con las claves viejas quedan inertes. ⑤b sigue ABIERTO: esta rotación cierra el vector del transcript, no el vector del proceso (un atacante con acceso al entorno del proceso sigue leyendo la clave). Lo cierra HSM/KMS (trigger T5: primer cliente pagando o requisito de compliance). Claves nuevas SOLO por canal separado + papel.",
+  "claves_en_este_archivo": "ninguna (anti-fuga: 0 apariciones en FIX_REPORT, por diseño)"
+ },
+ "orden_de_honestidad": "batería (95/95) → este FIX_REPORT → rotación → publicación (views + manifest con clave nueva) → validate ×2 (última palabra)",
+ "criterio_aceptacion_fase": "validate VERDE 38/38 con GSH intacto tras rotación; documentación de estado FRESCO con anclas; batería 95/95; anti-fuga 0; canal externo con GSH/HMAC/hashes."
+}

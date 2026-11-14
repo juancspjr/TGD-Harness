@@ -1,0 +1,7 @@
+{
+ "spec_version": "1.0",
+ "motivo": "v17 · mitigación ⑤b por la puerta (DECISIÓN DEL PROPIETARIO firmada; PASO 2): la clave raíz del motor pasa a variable de entorno del proceso — fail-closed si ausente; HSM/KMS diferido con trigger T5 (primer cliente pagando o requisito de compliance); el canal externo sigue como defensa operativa. Consecuente: el vaciador evolutivo deja de inyectar la clave del núcleo hijo en el código (se entrega por canal separado). Contratos re-anclados (contract_sync).",
+ "expect_hash": "4724c5876d88265cce00fbb55cc876af7bdc2557291c7c981c4743c20bb76e91",
+ "operations": [],
+ "contract_sync": true
+}

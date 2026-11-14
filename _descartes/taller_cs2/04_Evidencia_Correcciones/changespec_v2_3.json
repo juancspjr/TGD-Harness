@@ -1,0 +1,6 @@
+{
+  "spec_version": "2.3",
+  "motivo": "Re-anclaje de contratos tras el ajuste del chequeo 4 de tgd_dict_check.py (fan-out con deuda declarada = advertencia, Regla de Oro 3: no se rompe el Nivel 1 re-enrutando flujos cardinales) y la restauración de import re. Autoriza ADR-012 (changeset #16).",
+  "operations": [],
+  "contract_sync": true
+}

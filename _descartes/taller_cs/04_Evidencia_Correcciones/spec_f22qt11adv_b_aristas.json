@@ -1,0 +1,76 @@
+{
+ "spec_version": "1.0",
+ "motivo": "F22-Q-T11-ADV FASE B (remediación H07, declarada en LOG): aristas de ADR-052 — el validate post-#321 lo nombró huérfano; se declaran sus derivaciones (PDR-041 auditoría pura medida, ADR-051 misma fase). Remediar por la puerta y seguir. · battery_proof: la propia ley ADR-051 exigió el proof para esta spec (demostración viva: la pared aplica al motor YA mutado por #319 — la corrida 4/4 de FASE A lo cubre)",
+ "operations": [
+  {
+   "op": "dependency_add",
+   "edges": [
+    {
+     "origen": "ADR-052",
+     "destino": "PDR-041",
+     "tipo_arista": "deriva",
+     "motivo": "F22-Q-T11-ADV B: la decisión Nivel 2 se sustenta en la clasificación medida de jev/broker como auditoría pura"
+    },
+    {
+     "origen": "ADR-052",
+     "destino": "ADR-051",
+     "tipo_arista": "deriva",
+     "motivo": "F22-Q-T11-ADV B: misma fase — la adversarialidad se legisló; la telemetría se midió y quedó en memoria"
+    }
+   ]
+  }
+ ],
+ "expect_hash": "78ec5fab9d03e2a7f0c1dc5732311c51d02934da5089016668caa761cf075f3e",
+ "impacto": {
+  "nodos": [
+   "ADR-038",
+   "ADR-050",
+   "P-CONSTRUCCION-PLANES-001",
+   "tgd_battery_f16.py",
+   "tgd_diagnostic_check.py",
+   "tgd_preflight.py",
+   "tgd_validate.py"
+  ],
+  "no_visibles": [],
+  "nodos_transitivos": [
+   "ADR-047",
+   "ADR-048",
+   "ADR-050",
+   "tgd_amend.py",
+   "tgd_apply_change.py",
+   "tgd_audit.py",
+   "tgd_battery.py",
+   "tgd_battery_f10.py",
+   "tgd_battery_f11.py",
+   "tgd_battery_f11b.py",
+   "tgd_battery_f11c.py",
+   "tgd_battery_f11d.py",
+   "tgd_battery_f15.py",
+   "tgd_battery_f16.py",
+   "tgd_battery_f8.py",
+   "tgd_battery_f9.py",
+   "tgd_broker.py",
+   "tgd_checks_v2.py",
+   "tgd_common.py",
+   "tgd_connections_check.py",
+   "tgd_connections_index.py",
+   "tgd_contract_scan.py",
+   "tgd_diagnostic_check.py",
+   "tgd_dict_check.py",
+   "tgd_evolve.py",
+   "tgd_generate_estado.py",
+   "tgd_generate_project_docs.py",
+   "tgd_generate_views.py",
+   "tgd_graph.py",
+   "tgd_obs.py",
+   "tgd_pattern_arbiter.py",
+   "tgd_preflight.py",
+   "tgd_tasks_check.py",
+   "tgd_validate.py"
+  ]
+ },
+ "battery_proof": {
+  "bateria": "tgd_battery_f16.py",
+  "log": "f22qt11adv_bateria_f16.log"
+ }
+}

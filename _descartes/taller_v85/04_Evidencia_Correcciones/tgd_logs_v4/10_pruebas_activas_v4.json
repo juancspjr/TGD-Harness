@@ -1,0 +1,77 @@
+{
+ "fecha": "2026-11-03T02:21:17",
+ "conformes": 10,
+ "total": 10,
+ "pruebas": [
+  {
+   "id": "P01",
+   "ataque": "SQL directo sin sesión del motor (INSERT flujo clandestino)",
+   "esperado": "aborta/ROJO fail-closed",
+   "observado": "SQL directo sin sesión → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid); validate tras el intento: VEREDICTO: VERDE — 30/30 verificaciones conformes, 0 defecto(s) bloqueante(s)",
+   "conforme": true
+  },
+  {
+   "id": "P02",
+   "ataque": "Falsificar TX_OWNER con la cadena predecible de la v2",
+   "esperado": "aborta/ROJO fail-closed",
+   "observado": "falsificar TX_OWNER con la cadena predecible de la v2 → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid)",
+   "conforme": true
+  },
+  {
+   "id": "P03",
+   "ataque": "Token inventado: formato válido, HMAC falso",
+   "esperado": "aborta/ROJO fail-closed",
+   "observado": "token con formato válido pero HMAC falso → aborta (sqlite3.IntegrityError: IMPACT_FLOW_BYPASSED: UPDATE en ssot_meta fuer)",
+   "conforme": true
+  },
+  {
+   "id": "P04",
+   "ataque": "Changeset falso por SQL directo",
+   "esperado": "aborta/ROJO fail-closed",
+   "observado": "changeset falso por SQL directo (el del Auditor 3) → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid)",
+   "conforme": true
+  },
+  {
+   "id": "P05",
+   "ataque": "Borrar el diario del juez (defect_log)",
+   "esperado": "aborta/ROJO fail-closed",
+   "observado": "borrar el diario del juez → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid)",
+   "conforme": true
+  },
+  {
+   "id": "P06",
+   "ataque": "DROP TRIGGER + escritura clandestina",
+   "esperado": "aborta/ROJO fail-closed",
+   "observado": "DROP TRIGGER + flujo clandestino: el guard de la base cae, pero el validador recalcula el inventario desde el motor → VEREDICTO: ROJO — 25/30 verificaciones conformes, 5 defecto(s) bloqueante(s) (NEW-01 en ROJO: sí)",
+   "conforme": true
+  },
+  {
+   "id": "P07",
+   "ataque": "Vista editada a mano (.md)",
+   "esperado": "aborta/ROJO fail-closed",
+   "observado": "editar una vista a mano (los .md ya no escapan al cotejo de la tabla views) → VEREDICTO: ROJO — 28/30 verificaciones conformes, 2 defecto(s) bloqueante(s) (H01 en ROJO: sí)",
+   "conforme": true
+  },
+  {
+   "id": "P08",
+   "ataque": "Ataque coordinado NEW-02 con bypass por código propio",
+   "esperado": "aborta/ROJO fail-closed",
+   "observado": "ataque coordinado del Auditor 3 (flujo clandestino con bypass de disparadores + vistas regeneradas): → VEREDICTO: ROJO — 27/30 verificaciones conformes, 3 defecto(s) bloqueante(s) (NEW-02 en ROJO por manifiesto firmado ≠ estado: sí)",
+   "conforme": true
+  },
+  {
+   "id": "P09",
+   "ataque": "Manifiesto firmado mutado sin la clave",
+   "esperado": "aborta/ROJO fail-closed",
+   "observado": "mutar el manifiesto firmado sin la clave → VEREDICTO: ROJO — 29/30 verificaciones conformes, 1 defecto(s) bloqueante(s) (firma HMAC inválida detectada ANTES de leer anclas: sí)",
+   "conforme": true
+  },
+  {
+   "id": "P10",
+   "ataque": "Sello de procedencia roto (application_id)",
+   "esperado": "aborta/ROJO fail-closed",
+   "observado": "romper el sello de procedencia (application_id=0) → VEREDICTO: ROJO — 28/30 verificaciones conformes, 2 defecto(s) bloqueante(s) (APP_ID_UNSEALED: sí)",
+   "conforme": true
+  }
+ ]
+}

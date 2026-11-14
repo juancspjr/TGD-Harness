@@ -1,0 +1,14 @@
+{
+ "fase": "F22-Q-V8.6",
+ "modo": "MODO_AUTONOMO_SEGURO",
+ "corrida": "primera",
+ "gsh": "c5e8ed8dfe1b3f5328cc1af6e8e6e40c5d477a2e8f53b811267e462d7789d112",
+ "db_sha256": "fa4fee357bfdc13d98e1d910d47fa482f9bc871d0a36fff39033d229a70d9d7b",
+ "ancla": {"nucleo": "VERDE", "stale": "VERDE"},
+ "ultima_tarea": "P10",
+ "puerta": "G6 (sandbox VERDE; P10 spec redactada, no aplicada)",
+ "siguiente_accion": "P11 (sandbox global con el lote P01-P10 unido: atacar como sistema, kill/resume, A==B). P06 requiere llave/puerta para re-publicar. La aplicacion real exige la linea AUTORIZO + GIT.",
+ "tareas_listas_para_puerta": ["P01","P02","P03","P04","P05","P07","P08","P09","P10"],
+ "tareas_bloqueadas": {"P06": "requiere llave (re-firma HMAC) + puerta", "P11": "depende de aplicar el lote"},
+ "verificado_taller_intacto": true
+}

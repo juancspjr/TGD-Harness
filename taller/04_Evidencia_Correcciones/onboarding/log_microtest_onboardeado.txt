@@ -1,0 +1,84 @@
+== micro-test sobre staging del TALLER (onboardeado) ==
+{
+ "ok": true,
+ "total_s": 1.64,
+ "contexto": "onboardeado",
+ "fases": {
+  "montaje": {
+   "sandbox": "temporal desechable",
+   "red": "denegada",
+   "contexto": "onboardeado",
+   "decisiones_base": 39,
+   "linea_base_verde": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "DFD-1",
+    "DFD-2",
+    "DFD-3",
+    "DFD-4",
+    "DFD-5",
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "H01",
+    "H02",
+    "H06",
+    "H07",
+    "H08",
+    "NEW-01",
+    "NEW-02",
+    "NEW-03",
+    "NEW-04",
+    "NEW-05",
+    "NEW-06",
+    "PREFLIGHT"
+   ],
+   "linea_base_rojo": []
+  },
+  "fundacion": {
+   "commit": true
+  },
+  "ataques": {
+   "total": 9,
+   "bloqueados": 9
+  },
+  "constancia": {
+   "gsh_pre": "ee61021222b23cc8ff71fe3a00195a3808931e31352f7c497af2198eecfdc371",
+   "gsh_post": "ee61021222b23cc8ff71fe3a00195a3808931e31352f7c497af2198eecfdc371",
+   "identico": true,
+   "dataset_lineas": 19
+  },
+  "legitimo": {
+   "commit": true
+  },
+  "veredicto": {
+   "contexto": "onboardeado",
+   "ok": true,
+   "exit": 0,
+   "verde": true
+  }
+ },
+ "scoreboard": "04_Evidencia_Correcciones/microtest_scoreboard.json",
+ "interpretacion": "README_MICROTEST.md (viaja en la raiz del paquete, bajo firma)"
+}
+
+returncode=0 · ok=True · contexto=onboardeado · veredicto.verde=True
+
+== constancia de la base real ==
+GSH antes  : ab9fb4dd2ea7cf749ddcd633c87a0db49ae3de55f034ca27da83e2fe3677ea3c
+GSH después : ab9fb4dd2ea7cf749ddcd633c87a0db49ae3de55f034ca27da83e2fe3677ea3c
+base intacta: SÍ
+== CASO ONBOARDEADO: ok:true · contexto onboardeado · veredicto VERDE 35/35 ==

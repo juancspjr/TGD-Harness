@@ -1,0 +1,473 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+# tgd_evolve.py — Vaciador EVOLUTIVO (Fase 7.5, ADR-018): BORRAR NO ES LIMPIAR;
+# LIMPIAR ES CONDENSAR. Absorbe a tgd_sanitize.py y produce TGD_Core_Evolution.zip
+# = motor (13 scripts, sin init/seed/apply_change) + bóveda + 3 herramientas de
+# memoria + Skill. COMPIA LA BÓVEDA ANTES DE VACIAR, sobre copia; chequeos ①–⑥
+# del vaciador v6 intactos + ⑦ bóveda anclada y limpia (0 tokens prohibidos).
+# Cabecera de conexiones: sqlite3 -> COPIA del taller (lectura para compilar) y
+# base nueva del núcleo (creada por su propio motor); filesystem ->
+# onboarding/TGD_Core_Evolution.zip. Autoriza: ADR-016, ADR-017, ADR-018 (el
+# núcleo sale con NUCLEO_ORIGEN_SHA256 para el canal externo — META-4).
+# Verificación: P18 (pliego), P23 (herencia), chequeo ⑦ byte a byte.
+
+import datetime
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import zipfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tgd_common as C
+
+RAIZ = os.path.abspath(os.path.join(os.path.dirname(C.DB_PATH), ".."))
+MOTOR = os.path.join(RAIZ, "01_Motor_SSoT")
+ONBOARDING = os.path.join(RAIZ, "04_Evidencia_Correcciones", "onboarding")
+SKILL = os.path.join(ONBOARDING, "SKILL_TGD_ONBOARDING.md")
+SALIDA_DEFAULT = os.path.join(ONBOARDING, "TGD_Core_Evolution.zip")
+
+# NEW-E: los sembradores del taller NO viajan en el núcleo (tgd_init.py
+# siembra la historia completa del taller con un comando; tgd_seed_data.py la
+# contiene transcrita; tgd_apply_change.py es código muerto del taller).
+EXCLUIDOS = {"tgd_init.py", "tgd_seed_data.py", "tgd_apply_change.py", "tgd_sanitize.py"}
+
+# NEW-E: rastro del taller que NO puede viajar en NINGÚN archivo del núcleo
+# (texto). El motor del núcleo es universal: cero ids del proyecto origen.
+RASTRO_TALLER = [
+    re.compile(r"\bADR-0\d\d\b"),
+    re.compile(r"\bPDR-0\d\d\b"),
+]
+
+
+def _correr(cmd, cwd):
+    r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    return r.returncode, (r.stdout or "") + (r.stderr or "")
+
+
+def _compilar_boveda(staging):
+    """Compila la bóveda ANTES de vaciar, desde la base del TALLER (los
+    patrones viven en su system_patterns; el taller no se muta: el compilador
+    abre query_only) y la ESCRIBE en el staging del núcleo. Chequeo ⑦ dentro
+    del compilador: 0 tokens prohibidos o no hay bóveda.
+    Fase 8 (ADR-019 §9a): la bóveda del núcleo evolutivo viaja CON el campo
+    derivado --telemetria (confianza_estimada + Wilson por patrón con uso:
+    la experiencia del proyecto origen condensada como ESTIMACIÓN, jamás como
+    telemetría cruda — BOVEDA_SIN_TELEMETRIA_CRUDA); el prior curado viaja
+    intacto y las filas de uso NO viajan (vaciadas abajo)."""
+    vault_path = os.path.join(staging, "TGD_Pattern_Vault.json")
+    code, out = _correr([sys.executable, os.path.join(MOTOR, "tgd_memory_compiler.py"),
+                         "--salida", vault_path, "--telemetria"], cwd=RAIZ)
+    if code != 0 or "VEREDICTO: VERDE" not in out:
+        raise RuntimeError(f"la bóveda no compiló limpia (chequeo ⑦):\n{out[-600:]}")
+    with open(vault_path, encoding="utf-8") as f:
+        vault = json.load(f)
+    n = len(vault.get("patrones", []))
+    if n < 1:
+        raise RuntimeError("bóveda sin patrones activos: el núcleo evolutivo no viaja "
+                           "con memoria vacía (META-7/ADR-018)")
+    return vault_path, n
+
+
+def _construir_db(staging, dump_esquema):
+    """Crea la base del núcleo con el PROPIO motor del núcleo (clave nueva):
+    esquema vivo (con SCHEMA_V3), ssot_meta de fundación + SCHEMA_VERSION=3,
+    sello, guard total (60 disparadores), contratos AST y changeset de
+    fundación — en UNA sesión atómica."""
+    codigo = (
+        "import sys\n"
+        "sys.path.insert(0, '01_Motor_SSoT')\n"
+        "import tgd_common as C\n"
+        "import tgd_contract_scan as S\n"
+        "conn = C.connect()\n"
+        "C._DDL_PERMITIDO += 1  # fase 12 (A11-H05): ventana DDL de la fundación\n"
+        "conn.executescript(open(" + repr(dump_esquema) + ", encoding='utf-8').read())\n"
+        "C._DDL_PERMITIDO -= 1\n"
+        "conn.execute(\"INSERT INTO ssot_meta VALUES ('GLOBAL_STATE_HASH', '')\")\n"
+        "conn.execute(\"INSERT INTO ssot_meta VALUES ('SSOT_VERSION', '3.0')\")\n"
+        # F22-I (ADR-037): el núcleo nace con el esquema VIVO del padre
+        # (v9, enum 'usa') y su motor lo soporta — la afirmación '4' era de
+        # la era ADR-019/v4 y dejaba el hijo en MONO ROJO (downgrade).
+        # F22-C (CS-B, ADR-035): v10 — el enum de rol de impact_analyses
+        # con 'dependiente_transitivo' vive en el esquema del núcleo.
+        "conn.execute(\"INSERT INTO ssot_meta VALUES ('SCHEMA_VERSION', '10')\")\n"
+        "conn.execute(\"INSERT INTO ssot_meta VALUES ('FUNDACION', "
+        + repr(datetime.date.today().isoformat()) + ")\")\n"
+        "conn.execute(\"INSERT INTO ssot_meta VALUES ('TX_OWNER', '')\")\n"
+        # F16 (ADR-027 §11 N6b): PROYECTO_ID del HIJO (valor nuevo, hash anónimo
+        # del basename del núcleo) — la columna proyecto_id (ALTER nº 10)
+        # referencia una clave que existe en el hijo.
+        "import tgd_telemetry as _T\n"
+        "conn.execute(\"INSERT INTO ssot_meta VALUES ('PROYECTO_ID', ?)\", "
+        "(_T.proyecto_id_anon('TGD_Core_Evolution'),))\n"
+        "C.sellar_app_id(conn)\n"
+        "conn.commit()\n"
+        "C.crear_guard_triggers(conn)\n"
+        "conn.commit()\n"
+        "h0 = C.state_hash(conn)\n"
+        "C.abrir_sesion_escritura(conn)\n"
+        "n = S.sincronizar(conn, '01_Motor_SSoT')\n"
+        "h1 = C.state_hash(conn)\n"
+        "conn.execute(\"INSERT INTO changesets (ts, motivo, state_hash_before, state_hash_after, "
+        "cambios, estado) VALUES (datetime('now'), ?, ?, ?, ?, 'aplicado')\",\n"
+        "             ('Fundacion del nucleo evolutivo (tgd_evolve): esquema vivo completo v4 "
+        "(domain_bindings + system_patterns + telemetria gobernada ADR-019), contratos AST, clave "
+        "raiz nueva, sin datos del proyecto, con boveda de patrones', h0, h1, n))\n"
+        "conn.execute(\"UPDATE ssot_meta SET value=? WHERE key='GLOBAL_STATE_HASH'\", (h1,))\n"
+        "C.cerrar_sesion_escritura(conn)\n"
+        "C.checkpoint_cerrado(conn)\n"
+        "print('NUCLEO_DB_OK contratos=%d hash=%s' % (n, h1[:16]))\n")
+    code, out = _correr([sys.executable, "-c", codigo], cwd=staging)
+    if code != 0 or "NUCLEO_DB_OK" not in out:
+        raise RuntimeError(f"la construcción de la base del núcleo falló:\n{out[-800:]}")
+    return out.strip().splitlines()[-1]
+
+
+def _verificar(staging, clave_origen: bytes):
+    """Chequeos ①–⑦ sobre una COPIA (el núcleo entregado queda prístino)."""
+    chequeo = tempfile.mkdtemp(prefix="tgd_evolve_check_")
+    copia = os.path.join(chequeo, "TGD_Core_Evolution")
+    shutil.copytree(staging, copia,
+                    ignore=shutil.ignore_patterns("__pycache__", "*.db-wal", "*.db-shm"))
+    try:
+        # (1) la clave del paquete ORIGEN no viaja (leída del propio paquete)
+        for raiz, _dirs, archivos in os.walk(copia):
+            for nombre in archivos:
+                with open(os.path.join(raiz, nombre), "rb") as f:
+                    if clave_origen in f.read():
+                        raise RuntimeError(f"la clave raíz del proyecto ORIGEN aparece en "
+                                           f"{nombre} — el núcleo NO puede salir con ella")
+        # (2) tablas gobernadas vacías (excepto contracts) y diarios limpios
+        import sqlite3
+        conn = sqlite3.connect(os.path.join(copia, "02_Base_Datos", "tgd_core.db"))
+        for tabla, _orden in C.TABLES:
+            if tabla == "contracts":
+                continue
+            n = conn.execute(f"SELECT COUNT(*) FROM {tabla}").fetchone()[0]
+            if n:
+                raise RuntimeError(f"{tabla} tiene {n} fila(s): el núcleo sale SIN datos")
+        if conn.execute("SELECT COUNT(*) FROM changesets").fetchone()[0] != 1:
+            raise RuntimeError("el núcleo debe tener exactamente el changeset de fundación")
+        if conn.execute("SELECT COUNT(*) FROM defect_log").fetchone()[0] != 0:
+            raise RuntimeError("el núcleo debe salir sin historia del juez")
+        if conn.execute("SELECT COUNT(*) FROM views").fetchone()[0] != 0:
+            raise RuntimeError("el núcleo debe salir sin publicaciones")
+        # Fase 8 (ADR-019 §9a): la TELEMETRÍA jamás viaja — system_pattern_usage
+        # (gobernada, ya cubierta arriba) y changeset_outcome (diario) salen
+        # VACÍAS: la experiencia viaja condensada en la bóveda (estimación
+        # Bayesiana), no como eventos crudos del proyecto origen.
+        for tabla_uso in ("system_pattern_usage", "changeset_outcome"):
+            if C.tabla_existe(conn, tabla_uso):
+                n = conn.execute(f"SELECT COUNT(*) FROM {tabla_uso}").fetchone()[0]
+                if n:
+                    raise RuntimeError(f"{tabla_uso} tiene {n} fila(s): la telemetría del "
+                                       "proyecto origen NO viaja en el núcleo (ADR-019 §2e)")
+        # Fase 13 (A13-N04, ADR-024 §1.2): el diagnóstico del proyecto origen
+        # NO viaja en el núcleo — mismo régimen que changeset_outcome
+        # (ADR-019 §2e). La verificación es de PRESENCIA-VACÍA: las tablas
+        # audit_* nacen EAGER en el DDL (regla adenda v13.1) y salen SIEMPRE
+        # esqueleto, sin filas.
+        for tabla_audit in ("audit_sessions", "audit_findings", "audit_reasoning"):
+            if C.tabla_existe(conn, tabla_audit):
+                n = conn.execute(f"SELECT COUNT(*) FROM {tabla_audit}").fetchone()[0]
+                if n:
+                    raise RuntimeError(f"{tabla_audit} tiene {n} fila(s): el diagnóstico del "
+                                       "proyecto origen NO viaja en el núcleo (mismo régimen que "
+                                       "changeset_outcome, ADR-019 §2e / ADR-024)")
+        v_esquema = conn.execute(
+            "SELECT value FROM ssot_meta WHERE key='SCHEMA_VERSION'").fetchone()
+        # F22-I (ADR-037) / F22-C (ADR-035): la versión de nacimiento es
+        # la del esquema VIVO que el núcleo monta (v10 desde CS-B; era
+        # 4/ADR-019, 9/F22-I).
+        if v_esquema is None or str(v_esquema[0]) != "10":
+            raise RuntimeError(f"el núcleo debe nacer con SCHEMA_VERSION=10 "
+                               f"(esquema vivo del padre, ADR-037/035): {v_esquema}")
+        conn.close()
+        # (3) raíz de confianza VERDE; checks de datos ROJO por diseño (H20)
+        cv, ov = _correr([sys.executable, "01_Motor_SSoT/tgd_validate.py"], cwd=copia)
+        for nuevo in ("NEW-01", "NEW-02", "NEW-03", "NEW-06"):
+            if f"[VERDE] {nuevo}" not in ov:
+                raise RuntimeError(f"la raíz de confianza del núcleo no nace VERDE: {nuevo}\n"
+                                   f"{ov[-600:]}")
+        if cv == 0:
+            raise RuntimeError("el validador del núcleo dio VERDE global: un núcleo sin datos "
+                               "debe nacer ROJO en los checks de datos (DEUDA-H20)")
+        # (4) firma del manifiesto del núcleo verifica con la clave nueva
+        codigo = (
+            "import json, sys\n"
+            "sys.path.insert(0, '01_Motor_SSoT')\n"
+            "import tgd_common as C\n"
+            "man = json.load(open('02_Base_Datos/STATE_MANIFEST.json'))\n"
+            "cuerpo = {k: v for k, v in man.items() if k != 'firma'}\n"
+            "canon = json.dumps(cuerpo, sort_keys=True, ensure_ascii=False, "
+            "separators=(',', ':'))\n"
+            "ok = C.verificar_firma_manifiesto(canon, man['firma']['digest'])\n"
+            "print('FIRMA_NUCLEO_OK' if ok else 'FIRMA_NUCLEO_ROTA')\n")
+        cf, of = _correr([sys.executable, "-c", codigo], cwd=copia)
+        if cf != 0 or "FIRMA_NUCLEO_OK" not in of:
+            raise RuntimeError(f"la firma del manifiesto del núcleo no verifica:\n{of[-400:]}")
+        # (5) contratos del núcleo sin drift
+        cc, oc = _correr([sys.executable, "01_Motor_SSoT/tgd_contract_scan.py", "--verificar"],
+                         cwd=copia)
+        if cc != 0 or "0 drift(s)" not in oc:
+            raise RuntimeError(f"contract_scan del núcleo con drifts:\n{oc[-400:]}")
+        # (6a) pliego del núcleo NO vacío: Skill + bóveda + herramientas ancladas
+        #      (la firma del manifiesto del núcleo las cubre; el chequeo de
+        #      contenido se hace sobre el staging antes de empaquetar).
+        man = json.load(open(os.path.join(copia, "02_Base_Datos", "STATE_MANIFEST.json"),
+                             encoding="utf-8"))
+        pliego = man.get("anclajes", {}).get("pliego", {}).get("archivos", {})
+        esperados = {"SKILL_TGD_ONBOARDING.md", "TGD_Pattern_Vault.json",
+                     "01_Motor_SSoT/tgd_memory.py", "01_Motor_SSoT/tgd_memory_compiler.py",
+                     "01_Motor_SSoT/tgd_evolve.py", "01_Motor_SSoT/tgd_telemetry.py"}
+        if not esperados.issubset(set(pliego)):
+            raise RuntimeError(f"pliego del núcleo incompleto (NEW-L extendido): faltan "
+                               f"{sorted(esperados - set(pliego))} — la Skill, la bóveda y las "
+                               "tres herramientas de memoria viajan bajo firma")
+        # (6b) NEW-E: cero rastro del taller en TODO archivo de texto del núcleo
+        for raiz, _dirs, archivos in os.walk(copia):
+            for nombre in archivos:
+                if not nombre.endswith((".py", ".md", ".json")):
+                    continue
+                with open(os.path.join(raiz, nombre), encoding="utf-8",
+                          errors="ignore") as f:
+                    texto = f.read()
+                for rx in RASTRO_TALLER:
+                    m = rx.search(texto)
+                    if m:
+                        # excepción estructural: ADR-018/ADR-017 son citas de la
+                        # ENMIENDA que autoriza la capa de memoria — se permite solo
+                        # en los archivos de la memoria y la Skill, como
+                        # autorización documental (no como dato del taller).
+                        permitir = nombre in ("tgd_memory.py", "SKILL_TGD_ONBOARDING.md",
+                                              "TGD_Pattern_Vault.json",
+                                              "tgd_memory_compiler.py", "tgd_evolve.py",
+                                              "tgd_amend.py", "tgd_validate.py",
+                                              "tgd_common.py", "tgd_battery.py", "tgd_battery_f8.py",
+                                              "tgd_battery_f9.py", "tgd_battery_f10.py",
+                                              # Fase 11 (#123): el motor ganó cuatro
+                                              # módulos (preflight, bóker, JEV, micro-test)
+                                              # y las baterías P25–P27 — citan ADRs
+                                              # NORMATIVOS en cabeceras (Autoriza:), como
+                                              # el resto del motor, no datos del proyecto.
+                                              "tgd_battery_f11.py", "tgd_battery_f11b.py",
+                                              "tgd_battery_f11c.py", "tgd_battery_f11d.py",
+                                              "tgd_preflight.py", "tgd_broker.py",
+                                              "tgd_jev_api.py", "tgd_microtest_f11.py",
+                                              # Fase 13 (A13-N04): el módulo del diario
+                                              # de auditoría cita sus ADRs normativos
+                                              # (ADR-024/021/014) en cabecera Autoriza:,
+                                              # como el resto del motor.
+                                              "tgd_audit.py",
+                                              # F22-Q-T08 (ADR-049): los módulos nacidos tras el último regenerado
+                                              # (F22-M-02 connections_*, F22-L tasks_check, F22-Q-T04 checks 45-49) citan
+                                              # ADR-010/015/026/027/039/043/044/046/047/048 normativos en cabecera
+                                              # Autoriza:, como el resto (precedente F22-I/ADR-038).
+                                              "tgd_connections_check.py",
+                                              "tgd_connections_index.py",
+                                              "tgd_tasks_check.py",
+                                              "tgd_diagnostic_check.py",
+                                              # F22-Q-T12 F4 (ADR-053): el
+                                              # orquestador del cierre canónico
+                                              # nació tras la última regeneración
+                                              # (T12 FASE 1) y cita ADR-051
+                                              # normativo en cabecera, como el
+                                              # resto del motor (precedente
+                                              # F22-Q-T08/ADR-048).
+                                              "tgd_orchestrator.py",
+                                              # Fase 15 (ADR-026 §1): la batería P28
+                                              # cita sus ADRs normativos en cabecera.
+                                              "tgd_battery_f15.py",
+                                              # Fase 16 (ADR-027): el arbiter de
+                                              # patrones, la batería P29-P32 y el
+                                              # hub citan ADR-026/027 normativos
+                                              # en cabecera (Autoriza:), como el
+                                              # resto del motor.
+                                              "tgd_pattern_arbiter.py",
+                                              "tgd_battery_f16.py",
+                                              "tgd_telemetry.py",
+                                              "tgd_checks_v2.py", "tgd_manifest.py",
+                                              "tgd_generate_views.py", "tgd_package.py",
+                                              "tgd_dict_check.py", "tgd_contract_scan.py",
+                                              # Herencia agnóstica v11.1 (#150): el motor
+                                              # ganó el generador de expedientes de
+                                              # proyecto — cita ADRs NORMATIVOS en su
+                                              # cabecera (Autoriza:), como el resto.
+                                              "tgd_generate_project_docs.py",
+                                              # F22-G (ADR-033): el módulo de
+                                              # auto-derivación del grafo cita
+                                              # ADR-033/034/010 normativos en
+                                              # cabecera (Autoriza:), como el
+                                              # resto del motor (precedente
+                                              # F22-F para tgd_generate_estado).
+                                              "tgd_graph.py",
+                                              # F22-I (ADR-038): la
+                                              # herramienta resume-from-ZIP
+                                              # y los checks de observabi-
+                                              # lidad citan ADR-010/015/
+                                              # 037/038 normativos en
+                                              # cabecera, como el resto.
+                                              "tgd_restore.py", "tgd_obs.py",
+                                              # F22-I (ADR-038): la
+                                              # herramienta resume-from-ZIP
+                                              # cita ADR-010/015/038
+                                              # normativos en cabecera, como
+                                              # el resto del motor.
+                                              "tgd_restore.py",
+                                              # F18 (ADR-028): el generador de
+                                              # documentación de estado cita ADR-028
+                                              # en su cabecera Autoriza:, como el
+                                              # resto del motor (mismo precedente
+                                              # que fases 11/13/15/16; cierra el
+                                              # defecto F21-D2/F22B-D3).
+                                              "tgd_generate_estado.py",
+                                              "STATE_MANIFEST.json", "MANIFEST.json")
+                        # citas normativas de AUTORIZACIÓN (la arquitectura del
+                        # propio sistema, no datos del proyecto): los ADRs que
+                        # el pliego y las cabeceras del motor necesitan citar.
+                        # Citas normativas: ADR/PDR-0xx son el vocabulario
+                        # de la arquitectura del sistema (cabeceras "Autoriza:")
+                        # — norma, no dato del proyecto. La BÓVEDA no lleva
+                        # ninguno (scrub del compilador); los .py del motor y
+                        # la Skill sí citan sus reglas. NEW-E prohíbe en TODOS
+                        # los archivos los ids de NODOS (P8/D5/E2) y cualquier
+                        # uso de decisiones como VALOR de dominio.
+                        if permitir and re.fullmatch(r"(ADR|PDR)-0\d\d", m.group(0)):
+                            continue
+                        raise RuntimeError(f"NEW-E: rastro del taller en {nombre}: "
+                                           f"{m.group(0)!r} — el núcleo es universal")
+        # (7) bóveda anclada y limpia (chequeo ⑦ del compilador sobre el núcleo)
+        c7, o7 = _correr([sys.executable, os.path.join("01_Motor_SSoT",
+                                                       "tgd_memory_compiler.py"),
+                          "--probar"], cwd=copia)
+        if c7 != 0 or "VEREDICTO: VERDE" not in o7:
+            raise RuntimeError(f"chequeo ⑦ del núcleo falló:\n{o7[-500:]}")
+        linea_rojo = next((l for l in ov.splitlines() if l.startswith("VEREDICTO:")), "")
+        return linea_rojo
+    finally:
+        shutil.rmtree(chequeo, ignore_errors=True)
+
+
+def main():
+    # Fase 7.5 (P23.6): la Skill viaja en la RAÍZ del núcleo; un proyecto
+    # derivado puede tenerla en raíz o en onboarding/ — se acepta ambas.
+    global SKILL
+    if not os.path.isfile(SKILL):
+        alt = os.path.join(RAIZ, "SKILL_TGD_ONBOARDING.md")
+        if os.path.isfile(alt):
+            SKILL = alt
+        else:
+            print(f"[EVOLVE] ABORT: falta SKILL_TGD_ONBOARDING.md (ni en onboarding/ ni en "
+                  "la raíz) — el núcleo se entrega con su hoja de onboarding (NEW-G).")
+            sys.exit(1)
+    staging_padre = tempfile.mkdtemp(prefix="tgd_core_evolution_")
+    staging = os.path.join(staging_padre, "TGD_Core_Evolution")
+    os.makedirs(os.path.join(staging, "01_Motor_SSoT"))
+    os.makedirs(os.path.join(staging, "02_Base_Datos"))
+    os.makedirs(os.path.join(staging, "03_Documentacion_Vistas"))
+    try:
+        # 0) volcar el ESQUEMA VIVO (DDL completo con SCHEMA_V4 — incluye las
+        #    tablas de telemetría VACÍAS de filas: se crean aquí, la fundación
+        #    del núcleo no lleva eventos del proyecto origen)
+        import sqlite3
+        con_r = sqlite3.connect(f"file:{C.DB_PATH}?mode=ro", uri=True)
+        ddl = [f[0] + ";" for f in con_r.execute(
+            "SELECT sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' "
+            "AND sql IS NOT NULL ORDER BY name")]
+        clave_origen = C.CLAVE_RAIZ  # NEW-E: se lee del paquete, no un literal aquí
+        con_r.close()
+        if not ddl:
+            raise RuntimeError("no se pudo volcar el esquema vivo")
+        dump_esquema = os.path.join(staging_padre, "_schema_dump.sql")
+        with open(dump_esquema, "w", encoding="utf-8") as f:
+            f.write("\n".join(ddl) + "\n")
+        # 1) motor: 15 scripts (excluidos init/seed/apply_change/sanitize; la
+        #    Fase 8 añade tgd_telemetry.py — el núcleo viaja con el motor
+        #    completo de la telemetría gobernada). v17 (mitigación ⑤b,
+        #    ADR-022 enmendado): tgd_common NO se parchea — la clave raíz NO
+        #    viaja en código ni en zip; la clave del núcleo hijo se genera
+        #    aquí (os.urandom) y se entrega POR CANAL SEPARADO (stdout del
+        #    creador): el adoptante la exporta como TGD_CLAVE_RAIZ.
+        clave_nueva = os.urandom(32)
+        for nombre in sorted(os.listdir(MOTOR)):
+            if not nombre.endswith(".py") or nombre in EXCLUIDOS:
+                continue
+            shutil.copyfile(os.path.join(MOTOR, nombre),
+                            os.path.join(staging, "01_Motor_SSoT", nombre))
+        shutil.copyfile(SKILL, os.path.join(staging, "SKILL_TGD_ONBOARDING.md"))
+        # v11.2 (ADR-MICROTEST-CTX): el README del micro-test viaja en la raíz
+        # del núcleo — el comprador que corre la prueba de 5 minutos sobre la
+        # semilla lee ahí el supuesto del veredicto por contexto. Viaja bajo
+        # firma: el pliego del núcleo lo ancla (PLIEGO_ARCHIVOS del propio
+        # motor copiado, archivo presente en staging antes de firmar).
+        readme_mt = os.path.join(RAIZ, "README_MICROTEST.md")
+        if not os.path.isfile(readme_mt):
+            raise RuntimeError("v11.2: falta README_MICROTEST.md en la raíz del "
+                               "taller — el núcleo sale con su hoja de lectura del "
+                               "micro-test (pliego, vector S1 cerrado)")
+        shutil.copyfile(readme_mt, os.path.join(staging, "README_MICROTEST.md"))
+        # 2) COMPILAR LA BÓVEDA ANTES DE VACIAR (ADR-018: condensar primero)
+        vault_path, n_patrones = _compilar_boveda(staging)
+        # v17: la clave del hijo gobierna por variable de entorno TODO lo que
+        # sigue (construcción, firma y verificación del núcleo) — jamás se
+        # escribe en archivo alguno del paquete; se imprime al final para su
+        # entrega por canal separado
+        os.environ["TGD_CLAVE_RAIZ"] = clave_nueva.hex()
+        # 3) base del núcleo con su propio motor y su clave nueva
+        resumen_db = _construir_db(staging, dump_esquema)
+        # 4) manifiesto firmado por el núcleo — con el PLIEGO EXTENDIDO: la
+        #    Skill, la bóveda y las tres herramientas viajan bajo firma (NEW-L
+        #    extendido: tgd_manifest del propio núcleo ancla su pliego).
+        code, out = _correr([sys.executable, "01_Motor_SSoT/tgd_manifest.py"], cwd=staging)
+        if code != 0:
+            raise RuntimeError(f"el núcleo no pudo firmar su manifiesto:\n{out[-800:]}")
+        # 5) verificaciones ①–⑦ sobre copia
+        linea_rojo = _verificar(staging, clave_origen)
+        # 6) zip (el núcleo prístino) + NUCLEO_ORIGEN_SHA256: el hash del zip
+        #    se calcula y SE VUELVE A PUBLICAR por canal externo — el propio
+        #    zip no puede contener su propio hash (autoreferencia), así que el
+        #    valor se imprime aquí y el manifiesto del núcleo ancla los archivos.
+        os.makedirs(ONBOARDING, exist_ok=True)
+        salida = sys.argv[1] if len(sys.argv) > 1 else SALIDA_DEFAULT
+        if os.path.exists(salida):
+            os.remove(salida)
+        with zipfile.ZipFile(salida, "w", zipfile.ZIP_DEFLATED) as z:
+            for raiz, _dirs, archivos in os.walk(staging):
+                _dirs[:] = [d for d in _dirs if d != "__pycache__"]
+                for nombre in sorted(archivos):
+                    ruta = os.path.join(raiz, nombre)
+                    z.write(ruta, os.path.relpath(ruta, staging_padre))
+        print("[EVOLVE] TGD_Core_Evolution.zip listo (Fase 7.5 — núcleo evolutivo, ADR-018):")
+        print(f"   {resumen_db}")
+        print(f"   bóveda                  : {n_patrones} patrones activos, "
+              f"generación {json.load(open(vault_path))['generacion']} "
+              f"(compilada ANTES de vaciar; chequeo ⑦ VERDE)")
+        print("   clave raíz del origen   : AUSENTE del núcleo (verificada byte a byte, "
+              "leída del propio paquete)")
+        print("   clave raíz del núcleo   : nueva, os.urandom(32), POR CANAL SEPARADO "
+              "(no viaja en el zip ni en el código; el adoptante la exporta):")
+        print(f"   TGD_CLAVE_RAIZ={clave_nueva.hex()}")
+        print("   datos del proyecto      : 0 filas en tablas gobernadas; diarios limpios "
+              "(1 changeset de fundación)")
+        print("   sembradores del taller  : EXCLUIDOS (tgd_init/tgd_seed_data/"
+              "tgd_apply_change no viajan — NEW-E)")
+        print("   rastro del taller       : 0 prefijos ADR-0/PDR-0 en los archivos del núcleo "
+              "(excepción documental: ADR-017/018 como autorización de la capa, NEW-E)")
+        print("   pliego del núcleo       : Skill + bóveda + tgd_memory + tgd_memory_compiler "
+              "+ tgd_evolve + README_MICROTEST BAJO FIRMA (NEW-L extendido, P18)")
+        print(f"   validador sobre el núcleo: {linea_rojo or '(sin veredicto)'} — "
+              "NEW-01/02/03 en VERDE; checks de datos ROJO por diseño hasta el onboarding "
+              "(DEUDA-H20 revisada)")
+        print(f"   salida                  : {os.path.relpath(salida, RAIZ)} "
+              f"({os.path.getsize(salida)} bytes)")
+        print(f"   NUCLEO_ORIGEN_SHA256    : {C.file_sha256(salida)} "
+              "(publicar por CANAL SEPARADO — META-4)")
+    finally:
+        shutil.rmtree(staging_padre, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    main()

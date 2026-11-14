@@ -1,0 +1,14 @@
+{
+ "derivado_de": "H_cierre/ESTADO_PROGRESO_SESION2.json (bloque parada) — el archivo autónomo no existía en la sesión",
+ "score_residual": 0.96,
+ "epsilon": 0.02,
+ "piso_confidence": 0.6,
+ "veredicto": "PARADA RECHAZADA — residual 0.96 > epsilon 0.02: el fallback determinista gobierna",
+ "ronda": "cierre C7 (2026-11-12T05:49Z)",
+ "fallback": {
+  "gobierna": true,
+  "chao1_f1": 18,
+  "estimacion_desconocidos": "~153-171",
+  "mutation_score": "100% de lo conocido"
+ }
+}

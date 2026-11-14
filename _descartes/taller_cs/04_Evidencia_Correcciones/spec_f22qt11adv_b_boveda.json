@@ -1,0 +1,56 @@
+{
+ "spec_version": "1.0",
+ "contract_sync": true,
+ "battery_proof": {
+  "bateria": "tgd_battery_f16.py",
+  "log": "f22qt11adv_bateria_f16.log"
+ },
+ "motivo": "F22-Q-T11-ADV FASE B (reparación bóveda): el patrón P-TELEMETRIA-COHERENTE-001 citaba un id de decisión del taller en su texto (fuga del chequeo ⑦ del compilador: tokens prohibidos). La referencia estructural vive en las ARISTAS del grafo (deriva de la clasificación de auditoría pura), no en el texto del patrón. La ley ADR-051 exigió battery_proof (las aristas del ADR arrastran módulos al impacto): la batería f16 4/4 de FASE A cubre este mismo motor — spec de datos, el código no cambió tras #319/#320.",
+ "operations": [
+  {
+   "op": "pattern_upsert",
+   "patrones": [
+    {
+     "id": "P-TELEMETRIA-COHERENTE-001",
+     "categoria": "GOBERNANZA",
+     "tipo": "forma_procedimiento",
+     "disparador": "{\"evento\": \"CONSULTA_TELEMETRIA_O_DECISION_DE_GATE\", \"contexto\": {\"umbral\": \"toda fase que evalúe coherencia de los 4 diarios o considere un check de telemetría\"}}",
+     "antipatron": "{\"causa\": \"check de telemetría duplicando lo que NEW-06 ya verifica\", \"efecto\": \"gate inflado con reglas redundantes — el antipatrón que la directiva veta\"}",
+     "solucion": "{\"macro_accion\": \"cotejo_de_4_diarios_por_medicion\", \"pasos\": [\"I1: cotejar changeset_outcome (huecos desde V4, n_usos, veredicto)\", \"I2: cotejar system_pattern_usage (fantasmas, PENDING)\", \"I3: cotejar jev_evaluations y broker_events (coherencia interna; su clasificacion de auditoria pura vive en el grafo como arista desde el ADR)\", \"I4: decidir por medición: 0 gap → Nivel 2 (memoria); gap real → check con negativa demostrada\", \"I5: registrar la decisión con sus números (ADR + hallazgo)\", \"I6: re-medir si los lectores de gate o la cobertura cambian\"], \"verificacion\": \"cotejo SQL ejecutable 8/8 (f22qt11adv_cotejo_diarios.log [CONFORME]); negativa: hueco=1 → NO-CONFORME; NEW-06 rechaza outcome borrado (USO_DENOMINADOR_HUECO, baterías f8/f10 lo demuestran)\"}",
+     "origen": "{\"fuente\": \"F22-Q-T07/T11-ADV (medido)\", \"ref\": \"ADR-052\"}",
+     "severidad": "media",
+     "scope": "universal",
+     "pattern_type": "procedure",
+     "ref_decision": "ADR-052",
+     "confianza": 0.9,
+     "estado": "active",
+     "battery_proof": {
+      "prueba": "telemetria-coherente",
+      "log": "f22qt11adv_cotejo_diarios.log"
+     }
+    }
+   ]
+  },
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "F22-Q-T11-ADV-B4",
+     "fase": "F22-Q-T11-ADV",
+     "objetivo": "FASE B (eslabón): reparación de la bóveda — fuga de token en el patrón Nivel 2",
+     "estado": "completada",
+     "prioridad": 2,
+     "changeset_id": 325,
+     "criterio_completitud": "compilador de la bóveda VERDE con el patrón (chequeo ⑦ sin tokens)",
+     "evidencia": "tgd_memory_compiler.py --probar VERDE tras #325"
+    }
+   ]
+  }
+ ],
+ "expect_hash": "41bccdc98edc4ef2a4c51fb92b711797680b07abd6d690fd5c3f911100ea5511",
+ "impacto": {
+  "nodos": [],
+  "no_visibles": [],
+  "nodos_transitivos": []
+ }
+}

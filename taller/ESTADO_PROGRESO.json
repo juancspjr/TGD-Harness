@@ -1,0 +1,24 @@
+{
+ "fase": "F22-Q-V8.5",
+ "ts": "2026-11-13T00:46:10",
+ "metricas": {
+  "gsh": "c585cabe9d6a83b9e16663d0d4c72323375adf85a69ff41303023ce4e5935c91",
+  "eslabones": 519,
+  "contratos": 44,
+  "ventana": "SELECT ro · mismo instante del paquete"
+ },
+ "cierre": {
+  "veredictos": [
+   {
+    "corrida": 1,
+    "code": 0,
+    "veredicto": "VEREDICTO: VERDE — 54/54 verificaciones conformes, 0 defecto(s) bloqueante(s)"
+   },
+   {
+    "corrida": 2,
+    "code": 0,
+    "veredicto": "VEREDICTO: VERDE — 54/54 verificaciones conformes, 0 defecto(s) bloqueante(s)"
+   }
+  ]
+ }
+}

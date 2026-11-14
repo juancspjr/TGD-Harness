@@ -1,0 +1,7 @@
+{
+ "spec_version": "5.5",
+ "motivo": "Fase 5 · paso 4 (H02-CIEGO-A-ABORTADOS + NEW-01-CIEGO-A-TABLAS-BORRADAS, A2/A13b/P1.4/P2.6 del Auditor 5): (a) H02 verifica además que los ids de changesets son consecutivos desde 1 sin huecos (CHAIN_ID_GAP) — borrar un changeset ABORTADO no rompía la cadena de hashes (before==after) y era invisible hasta re-firmar; la marca de agua AUTOINCREMENT (sqlite_sequence) cubre también el borrado por la cola; (b) NEW-01 construye el inventario esperado SIN filtrar por existencia de tabla y reporta GOVERNED_TABLE_MISSING — DROP TABLE es DDL no guardado y el filtro hacía que faltaran a la vez presentes y esperados, dejando la detección entera en H02. Autorizada por la enmienda ADR-015 del changeset #27 (criterios CHAIN_ID_GAP y GOVERNED_TABLE_MISSING); re-anclaje de contrato en este mismo changeset (ADR-012).",
+ "expect_hash": "01d65bc7ba4ff6baeef9f8845b946f4fce77f80784ec79567c0075eb77d8f3b2",
+ "operations": [],
+ "contract_sync": true
+}

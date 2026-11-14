@@ -1,0 +1,6 @@
+CORRECCIÓN FINAL DE HASHES (D13P-06/D13P-09, Diseñador 13, fase 13)
+causa raíz: los logs de evidencia AT-16/AT-18 se reescriben en cada re-ejecución del verificador de ataques; la sesión SES-001 ancló los hashes de SU corrida y las re-ejecuciones posteriores (incluida una transitoriamente REFUTADA por el fenómeno del archivo fantasma del sandbox, D13P-09) los dejaron muertos.
+reparación: UPDATE por sesión del motor de T03R/T04R al hash vigente; el hash anterior queda citado dentro del texto del hallazgo.
+regla que queda: los generadores de evidencia corren POR ÚLTIMA vez antes de la sesión que los ancla; después, solo publicación.
+A13-T03R: hash previo 528577e8eb3b5d9d…
+A13-T04R: hash previo 9d05865d707f8b12…

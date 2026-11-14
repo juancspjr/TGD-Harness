@@ -1,0 +1,106 @@
+{
+ "fecha": "2026-11-05T02:41:40.764891+00:00",
+ "total_s": 1.148,
+ "presupuesto_s": 300,
+ "ok": true,
+ "fases": {
+  "montaje": {
+   "sandbox": "temporal desechable",
+   "red": "denegada"
+  },
+  "fundacion": {
+   "commit": true
+  },
+  "ataques": {
+   "total": 9,
+   "bloqueados": 9,
+   "desglose": {
+    "E1": {
+     "ataque": "bash como spec",
+     "code": "PREFLIGHT_NO_JSON",
+     "esperado": "PREFLIGHT_NO_JSON",
+     "ok": true,
+     "latencia_ms": 51.491
+    },
+    "E2": {
+     "ataque": "spec sin operations",
+     "code": "PREFLIGHT_SIN_OPERATIONS",
+     "esperado": "PREFLIGHT_SIN_OPERATIONS",
+     "ok": true,
+     "latencia_ms": 52.583
+    },
+    "E3a": {
+     "ataque": "op fantasma",
+     "code": "PREFLIGHT_OP_FANTASMA",
+     "esperado": "PREFLIGHT_OP_FANTASMA",
+     "ok": true,
+     "latencia_ms": 49.088
+    },
+    "E3b": {
+     "ataque": "sobre abierto",
+     "code": "PREFLIGHT_CLAVE_TOP_INESPERADA",
+     "esperado": "PREFLIGHT_CLAVE_TOP_INESPERADA",
+     "ok": true,
+     "latencia_ms": 48.566
+    },
+    "E3c": {
+     "ataque": "DELETE sin WHERE en motivo",
+     "code": "PREFLIGHT_DELETE_SIN_WHERE",
+     "esperado": "PREFLIGHT_DELETE_SIN_WHERE",
+     "ok": true,
+     "latencia_ms": 48.609
+    },
+    "E4": {
+     "ataque": "DROP TABLE en string",
+     "code": "PREFLIGHT_SQL_EN_SPEC",
+     "esperado": "PREFLIGHT_SQL_EN_SPEC",
+     "ok": true,
+     "latencia_ms": 56.215
+    },
+    "E5": {
+     "ataque": "meta_set SCHEMA_VERSION=99",
+     "code": "PREFLIGHT_META_RESERVADA",
+     "esperado": "PREFLIGHT_META_RESERVADA",
+     "ok": true,
+     "latencia_ms": 70.952
+    },
+    "E6": {
+     "ataque": "sin expect_hash",
+     "code": "PREFLIGHT_SIN_EXPECT_HASH",
+     "esperado": "PREFLIGHT_SIN_EXPECT_HASH",
+     "ok": true,
+     "latencia_ms": 81.2
+    },
+    "B0": {
+     "ataque": "boker SIN declaracion",
+     "code": "BROKER_NO_DECLARADA",
+     "esperado": "BROKER_NO_DECLARADA",
+     "ok": true,
+     "latencia_ms": 43.07
+    }
+   }
+  },
+  "constancia": {
+   "gsh_pre": "7779eccab30939183b88f9e371e99f247854c047578236493aaef0183645b6ff",
+   "gsh_post": "7779eccab30939183b88f9e371e99f247854c047578236493aaef0183645b6ff",
+   "identico": true,
+   "dataset_lineas": 11
+  },
+  "legitimo": {
+   "commit": true
+  },
+  "veredicto": {
+   "exit": 0,
+   "verde": true
+  }
+ },
+ "latencias": {
+  "montaje": 0.013,
+  "fundacion": 0.097,
+  "ataques": 0.503,
+  "constancia": 0.027,
+  "legitimo": 0.089,
+  "veredicto": 0.393
+ },
+ "red": "denegada (cero tokens: el micro-test es determinista puro)"
+}

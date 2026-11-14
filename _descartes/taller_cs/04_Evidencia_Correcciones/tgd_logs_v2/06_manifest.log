@@ -1,0 +1,11 @@
+$ /home/z/.venv/bin/python3 01_Motor_SSoT/tgd_manifest.py
+(exit 0)
+
+[MANIFEST] STATE_MANIFEST.json publicado:
+   GLOBAL_STATE_HASH (estado lógico) : 845ffab7be9ffd33b4dd85d6b881eb50026c199d7a001d1dd5a8a4e7e0ec452b
+   sha256 del archivo tgd_core.db    : e1307eecd3ca57b7cd4f349c17836dade4fc461e81e0289ef4ac4d1cef00d117
+   bytes                             : 319488
+   journal_mode / integrity / FK     : wal / ok / 0 violación(es)
+   tablas gobernadas + diarios       : 18 · filas: changesets=21, contracts=11, criteria=88, debts=4, decisions=26, defect_log=329, dependencies=94, domain_literals=41, elements=36, entities=9, figure_labels=83, flows=83, processes=18, ssot_meta=5, store_records=26, store_writers=16, stores=12, views=20
+   transacciones                     : 15 aplicadas · 6 abortadas
+   vistas registradas                : 20

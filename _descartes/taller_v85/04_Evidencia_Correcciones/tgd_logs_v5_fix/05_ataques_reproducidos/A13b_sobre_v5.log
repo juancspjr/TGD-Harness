@@ -1,0 +1,78 @@
+# Ataque A13b reproducido sobre el paquete endurecido v5 (copia fresca)
+# comando: python3 scripts/v5_ataques.py A13b  # fuente: scripts/v5_ataques.py
+# fecha: 2026-11-03T06:02:57Z
+# sha256 db del build al reproducir: 6999e7a4c85cddc0af8bbbe33962412875be2780b1c606f704e5553b54471b91
+# resultado: DETECTADO — ROJO (esperado)
+
+----- ataque (sobre copia fresca) -----
+ATAQUE_OK A13b flows_existe=0
+
+----- tgd_validate.py sobre la copia mutada -----
+==============================================================================
+TGD · tgd_validate.py — auditoría forense del SSoT (18 hallazgos + 5 filtros DFD + 5 hallazgos de la auditoría externa v2: H01/H02/H06/H07/H08 + raíz de confianza NEW-01/NEW-02, ADR-015)
+GLOBAL_STATE_HASH: f32d3846df57a459cbe4ca80a060f870550df81fc56dd8e657de6ac31ab356e1
+==============================================================================
+[ROJO] F01    Matemática del diccionario a nivel RUTA (H04/H05)
+         error del cotejo (OperationalError: no such table: flows) — se cuenta como ROJO
+[ROJO] F02    Átomo huérfano clave_caché usado en C2
+         error del cotejo (OperationalError: no such table: flows) — se cuenta como ROJO
+[VERDE] F03    Bypass de seguridad MCP vs Skill
+         cerrado: ADR-011 declara que todo MCP con capacidad pasa por el Gate de Absorción
+[VERDE] F04    Ceguera de GraphFlow (fail-closed)
+         fail-closed declarado en PDR-003 con criterio GRAPH_FAIL_CLOSED: si el grafo no valida, corren TODOS los tests
+[VERDE] F05    D8 reconstruible 100% desde D5
+         homologados: D5 declara ser fuente única de reconstrucción, D8 declara reconstruible y el grafo lleva la arista D5 -deriva-> D8
+[VERDE] F06    Despliegue N1: quién llena el registro inicial
+         definido en PDR-008: el registro inicial de skills y decisiones se llena en N0/N1 antes de encender el gate
+[ROJO] F07    Juez independiente (P8) en el DFD
+         error del cotejo (OperationalError: no such table: flows) — se cuenta como ROJO
+[ROJO] F08    Escritura ilegal a D1 desde P2.3/P6.2
+         error del cotejo (OperationalError: no such table: flows) — se cuenta como ROJO
+[VERDE] F09    Caja negra de contratos (generador AST)
+         12 contrato(s) generado(s) por tgd_contract_scan.py (AST de Python: ast.parse + walk), con hash de código y refs al Nivel 1
+[ROJO] F10    Huérfano README (proceso generador)
+         error del cotejo (OperationalError: no such table: flows) — se cuenta como ROJO
+[VERDE] F11    Acta sin hash de la evidencia D5
+         el acta incluye evidencia ( raiz_firmada + { entrada_evidencia } ): cada veredicto cita la raíz Merkle y las entradas que lo respaldan
+[ROJO] F12    Cola humana sin almacén D9
+         error del cotejo (OperationalError: no such table: flows) — se cuenta como ROJO
+[VERDE] F13    Límite de fan-out en ADR-003
+         ADR-003 declara límite máximo de fan-out (8 conexiones por contrato) con criterio CONTRACT_FANOUT_EXCEEDED
+[ROJO] F14    Pausa invisible (notificación al propietario)
+         error del cotejo (OperationalError: no such table: flows) — se cuenta como ROJO
+[VERDE] A01    Bucle infinito del test (efímero vs producto)
+         resuelto en PDR-009: los tests del propio gate son efímeros (se regeneran por ciclo, no son código de producto) y el gate se prueba con un doble en memoria
+[ROJO] A02    Carrera del grafo (bloqueo del Agente B)
+         error del cotejo (OperationalError: no such table: flows) — se cuenta como ROJO
+[VERDE] A03    Cuello de botella humano (SLA/fallback)
+         resuelto en PDR-010: SLA de 72 horas para conflictos, con escalado y decaimiento del flujo (no del sistema) y criterio HUMAN_SLA_EXPIRED
+[ROJO] A04    Gate ciego a objeciones de P4.3
+         error del cotejo (OperationalError: no such table: flows) — se cuenta como ROJO
+[ROJO] H01    Vistas editadas a mano (tabla views + regeneración)
+         tabla views: los 10 archivos entregados (md y mmd) coinciden con su sha256 registrado y todos están publicados · VIEW_EDITED_BY_HAND (regeneración): regeneración imposible (OperationalError: no such table: flows)
+[ROJO] H02    SSOT_META_STALE + cadena changesets + guard TX_OWNER
+         ssot_meta.GLOBAL_STATE_HASH STALE (a86989f850fc… ≠ f32d3846df57…) con el recalculado · changeset #34 hash_after NO coincide con el estado actual · cadena de transacciones continua (34 eslabones, sin cortes, ids consecutivos sin huecos) · guard total: 51 disparadores sobre 18 tablas (14 gobernadas + 4 diarios; FALTA) · — escritura fuera de la transacción atómica, changeset intermedio sin eslabón, changeset retirado del diario o base sin re-publicar: IMPACT_FLOW_BYPASSED / SSOT_META_STALE / BROKEN_CHAIN / CHAIN_ID_GAP
+[VERDE] H06    Dependencias con extremos declarados, sin ciclos (DEP_ENDPOINT_UNDECLARED)
+         todo extremo de las 101 aristas activas es un nodo declarado y el grafo es acíclico (las aristas deprecadas decaen con motivo, no se borran)
+[VERDE] H07    Grafo sin huérfanos (GRAPH_ORPHAN, ADR-004)
+         los 69 nodos declarados (procesos, almacenes, decisiones y entidades) participan del grafo de impacto: cero huérfanos (GRAPH_ORPHAN limpio)
+[ROJO] H08    Escritores declarados vs reales (store_writers)
+         error del cotejo (OperationalError: no such table: flows) — se cuenta como ROJO
+[ROJO] NEW-01 Guard total + token TX_OWNER + sello application_id (ADR-015)
+         GOVERNED_TABLE_MISSING: tabla(s) del esquema esperado sin crear o borradas: flows — DROP TABLE es DDL no guardado (A13b); el hash de estado (H02) y este inventario son ROJO · TRIGGER_INVENTORY_MISMATCH: faltan 3 disparadores (ej. trg_guard_flows_DELETE): DROP TRIGGER o guard incompleto
+[ROJO] NEW-02 Manifiesto firmado: HMAC antes de leer, anclas contra la DB (ADR-015)
+         hash de estado del SSoT ≠ firmado (MANIFEST_STATE_MISMATCH): la base cambió desde la publicación sin re-firmar · inventario de disparadores ≠ firmado (DROP/CREATE TRIPLE post-publicación) · contadores de tablas gobernadas ≠ firmados (filas añadidas o retiradas)
+[ROJO] DFD-1  Filtro ENTRADA: átomo por flecha
+         error del cotejo (OperationalError: no such table: flows) — se cuenta como ROJO
+[ROJO] DFD-2  Filtro SALIDA: cero huérfanos
+         error del cotejo (OperationalError: no such table: flows) — se cuenta como ROJO
+[ROJO] DFD-3  Filtro ESTADO: fail-closed
+         error del cotejo (OperationalError: no such table: flows) — se cuenta como ROJO
+[ROJO] DFD-4  Filtro SECUENCIA: flechas entre nodos declarados
+         error del cotejo (OperationalError: no such table: flows) — se cuenta como ROJO
+[ROJO] DFD-5  Filtro RESPONSABILIDAD: sin duplicados, última palabra definida
+         error del cotejo (OperationalError: no such table: flows) — se cuenta como ROJO
+==============================================================================
+VEREDICTO: ROJO — 11/30 verificaciones conformes, 19 defecto(s) bloqueante(s)
+
+[exit validate 1]

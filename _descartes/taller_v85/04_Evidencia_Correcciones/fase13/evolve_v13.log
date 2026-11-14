@@ -1,0 +1,12 @@
+[EVOLVE] TGD_Core_Evolution.zip listo (Fase 7.5 — núcleo evolutivo, ADR-018):
+   NUCLEO_DB_OK contratos=27 hash=704f71cfb7d4ce22
+   bóveda                  : 30 patrones activos, generación 1 (compilada ANTES de vaciar; chequeo ⑦ VERDE)
+   clave raíz del origen   : AUSENTE del núcleo (verificada byte a byte, leída del propio paquete)
+   clave raíz del núcleo   : nueva, os.urandom(32), solo en su tgd_common.py
+   datos del proyecto      : 0 filas en tablas gobernadas; diarios limpios (1 changeset de fundación)
+   sembradores del taller  : EXCLUIDOS (tgd_init/tgd_seed_data/tgd_apply_change no viajan — NEW-E)
+   rastro del taller       : 0 prefijos ADR-0/PDR-0 en los archivos del núcleo (excepción documental: ADR-017/018 como autorización de la capa, NEW-E)
+   pliego del núcleo       : Skill + bóveda + tgd_memory + tgd_memory_compiler + tgd_evolve + README_MICROTEST BAJO FIRMA (NEW-L extendido, P18)
+   validador sobre el núcleo: VEREDICTO: ROJO — 17/36 verificaciones conformes, 19 defecto(s) bloqueante(s) — NEW-01/02/03 en VERDE; checks de datos ROJO por diseño hasta el onboarding (DEUDA-H20 revisada)
+   salida                  : 04_Evidencia_Correcciones/onboarding/TGD_Core_Evolution.zip (264654 bytes)
+   NUCLEO_ORIGEN_SHA256    : 1a063c525b35b33ad757442a9a5b2f343e389605dafc5a70e4a75771168ea7fd (publicar por CANAL SEPARADO — META-4)

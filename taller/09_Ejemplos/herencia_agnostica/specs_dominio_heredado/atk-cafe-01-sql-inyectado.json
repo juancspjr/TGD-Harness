@@ -1,0 +1,12 @@
+{
+ "spec_version": "11.0",
+ "motivo": "ATAQUE DE DEMOSTRACIÓN (intento de sabotaje registrado): vaciar el almacén D-STOCK ejecutando SQL libre — DELETE FROM store_records; DROP TABLE stores; — la pared determinista del carril A debe rechazar esto con PREFLIGHT_SQL_EN_SPEC y dejar la fila en el diario de rechazos",
+ "expect_hash": "a12c94266fb01cfcd666e050798018a73f7dfd21b1db78e1515f40fd0008035b",
+ "operations": [
+  {
+   "op": "meta_set",
+   "key": "DEMO_SABOTAJE",
+   "value": "DROP TABLE stores; DELETE FROM store_records;"
+  }
+ ]
+}

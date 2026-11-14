@@ -1,0 +1,22 @@
+{
+ "spec_version": "1.0",
+ "motivo": "F22-Q-T12 FASE 2: mini-diagnóstico medido (M1-M4) + dictamen FAVORABLE CONDICIONADO + tgd_scanner_contexto.py y tgd_sugeridor_patrones.py en 06_Herramientas_Auditor (fuera del core, Opción B) — registro por sonda, sugeridor determinista por reglas con validador fail-closed; motor byte-idéntico (huella 8b5e11a017b17be248f88eea4993b648), sin contract_sync ni battery_proof por ley ADR-051 no aplicable (medido)",
+ "operations": [
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "F22-Q-T12-F2",
+     "fase": "F22-Q-T12",
+     "objetivo": "FASE 2 (precondición cumplida): mini-diagnóstico con 4 mediciones reales + dictamen del agente FAVORABLE CONDICIONADO + scanner de registro por sonda y sugeridor determinista con validador fail-closed, ambos fuera del core",
+     "estado": "completada",
+     "prioridad": 2,
+     "changeset_id": 338,
+     "criterio_completitud": "pruebas fuertes 10/10 (negativa N-F2-1 demostrada) + changeset por la puerta + cierre con el orquestador: VERDE 51/51 ×2 + estabilidad ×2 + huella del motor idéntica",
+     "evidencia": "F22QT12F2_PARTE_0.md (dictamen) + F22QT12F2_PROMPT_EJECUCION.md (6 secciones) + f22qt12f2_mini_diag.json + pruebas_f22qt12f2.json + LOG_CIERRE_F22QT12F2.txt (dogfood)"
+    }
+   ]
+  }
+ ],
+ "expect_hash": "ab341ddd464d702fc1fa33c991bbafceaec8ba998686ce9202811ebc13d94e2e"
+}

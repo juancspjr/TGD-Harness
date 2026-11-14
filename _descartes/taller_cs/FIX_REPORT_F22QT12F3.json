@@ -1,0 +1,96 @@
+{
+ "fase": "F22-Q-T12 · FASE 3 (triggers adversariales + anti-cascada)",
+ "precondicion": "mini-diagnóstico M1-M4 real + DICTAMEN FAVORABLE CONDICIONADO emitido antes de construir (orden del Propietario 2026-11-09, F22QT12F3_PARTE_0.md §2)",
+ "session_id": "F22-SES-037",
+ "changeset": 339,
+ "gsh_antes": "9603944909aa825e08d17920ebcde5d6f0c559a02e2854a88945f1862e1d43b9",
+ "gsh_despues": "cfc262e6891588a6a2bebd953175b59bc68486db348550e9c5063cafa09bd2a9",
+ "dictamen": {
+  "veredicto": "FAVORABLE CONDICIONADO",
+  "condiciones": [
+   "c.1 TRG-01 Nivel 1 VERIFICACIÓN: la batería la dispara la puerta (ley ADR-051); el motor verifica cobertura (criterio check 51) en 1.6 ms",
+   "c.2 TRG-02 degradado a Nivel 2 (memoria): disparar ante ROJO causa cascada (medido in vivo: el disparo genera el ROJO)",
+   "c.3 TRG-03 Nivel 2 (memoria): rachas ≥3 abortos por agente real (NULL legacy excluido); sin batería",
+   "c.4 TRG-04 Nivel 2 (memoria): vigilancia read-only broker+registro",
+   "c.5 anti-cascada como ley del journal: clave (trigger, changeset); jamás re-evalúa"
+  ],
+  "mediciones": {
+   "M1_disparo": "runner 39 ms silencioso · f15 733 ms · f16 5111 ms + log no anclado → ROJO 50/51 (costo de estado)",
+   "M2_pruebas_reales": 103,
+   "M2_declarado": "105 sin fuente (deriva)",
+   "M3_cotejos": "TRG-01 1.6 ms (2/2) · TRG-02 287 ms · TRG-03 0.3 ms · TRG-04 0.1 ms · tokens 0",
+   "M4_journal": "inexistente antes de la fase; cascada demostrada in vivo"
+  },
+  "economia": "full-auto por changeset: 290 × 5.9 s ≈ 29 min CPU + 290 re-publicaciones para 2 mutaciones (0.7%) ya cubiertas = 99.3% desperdicio"
+ },
+ "herramientas": {
+  "tgd_trigger_engine.py": "evalúa TRG-01..04; jamás dispara baterías; journal anti-cascada determinista"
+ },
+ "pruebas_fuertes": "8/8",
+ "detalle_pruebas": {
+  "T1 · evaluación fresca: 4 triggers registrados, 0 omitidos": {
+   "pasa": true,
+   "detalle": "['TRG-01', 'TRG-02', 'TRG-03', 'TRG-04'] · ninguna batería disparada (c.1-c.4)"
+  },
+  "T1b · TRG-01 con criterio del motor: 2/2 mutaciones cubiertas": {
+   "pasa": true,
+   "detalle": "2/2 mutaciones post-#319 cubiertas (battery_proof + log [CONFORME]) · changesets [322, 337]"
+  },
+  "N-F3-1 · ANTI-CASCADA: re-evaluación → 0 entradas nuevas, journal byte-idéntico": {
+   "pasa": true,
+   "detalle": "la condición de TRG-02 puede seguir cierta: NO por eso se re-evalúa (ley c.5)"
+  },
+  "T2b · journal determinista: sin timestamps ni claves temporales": {
+   "pasa": true,
+   "detalle": "mismo estado → mismo journal byte-idéntico (A==B viable)"
+  },
+  "T3 · cotejo TRG-01 puro: 2/2 cubiertas, exit 0": {
+   "pasa": true,
+   "detalle": "[TRG-01 · 1-verificacion] 2/2 mutaciones post-#319 cubiertas (battery_proof + log [CONFORME]) · changesets [32"
+  },
+  "N-F3-2 · mutación sin proof (copia, log borrado) → ALERTA CRÍTICA, exit != 0": {
+   "pasa": true,
+   "detalle": "exit 1 · [TRG-01 · 1-verificacion] 1/2 mutaciones post-#319 cubiertas (battery_proof + log [CONFORME]) · changesets [322, 337] · GAPS: [337"
+  },
+  "T5 · argparse: sin argumentos → ayuda, exit 0, cero efectos": {
+   "pasa": true,
+   "detalle": "el journal no cambió con la invocación vacía"
+  },
+  "T6 · motor intacto: huella byte-idéntica tras instalar y evaluar": {
+   "pasa": true,
+   "detalle": "8b5e11a017b17be248f88eea4993b648 == 8b5e11a017b17be248f88eea4993b648 (43 contratos sin tocar)"
+  }
+ },
+ "mutacion_de_motor": "NINGUNA: task_upsert puro; sin contract_sync ni battery_proof (ley ADR-051 no aplicable — ninguna spec declara módulos contratados); huella antes/después idéntica",
+ "huella_motor": {
+  "antes": "8b5e11a017b17be248f88eea4993b648",
+  "despues": "8b5e11a017b17be248f88eea4993b648"
+ },
+ "dogfood": "cierre ejecutado por tgd_orchestrator.py (--cerrar-fase --fase F22-Q-T12-F3); re-ancla p29_f16_bateria.log y la evidencia de la fase",
+ "validate_x2_prefirma": [
+  "VERDE 51/51",
+  "VERDE 51/51"
+ ],
+ "estabilidad_postfirma": [
+  "VERDE 51/51 (exit 0)",
+  "VERDE 51/51 (exit 0)"
+ ],
+ "estabilidad_ok": true,
+ "changesets": {
+  "abortado": 48,
+  "aplicado": 291
+ },
+ "tarea_anclada": {
+  "id": "F22-Q-T12-F3",
+  "estado": "completada",
+  "changeset_id": 339
+ },
+ "contratos_motor": 43,
+ "deudas_declaradas": [
+  "trigger_journal.json fuera del perímetro de ancla de NEW-02 (T.11, deuda heredada de FASE 2)",
+  "costo de f16 escala con el tamaño del paquete (tendencia, no constante)",
+  "320 changesets con agente NULL fuera del conteo de rachas (legacy declarado)",
+  "cobertura TRG-01 limitada a specs post-#319 (la ley no es retroactiva)"
+ ],
+ "anti_fuga": "clave raíz: 0 apariciones en logs/specs/informes/journal"
+}

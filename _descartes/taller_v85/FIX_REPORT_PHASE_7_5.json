@@ -1,0 +1,196 @@
+{
+ "reporte": "FIX_REPORT_PHASE_7_5",
+ "fecha": "2026-11-03",
+ "rol": "Diseñador 7 — Fase 7.5 (Universalidad + Memoria Evolutiva)",
+ "estado_base": {
+  "hash_taller": "4b917674c51668bd647c8c876979fff93d0e35c5c8da17c2e549de6887a7d009",
+  "veredicto": "VERDE 33/33 (31 + NEW-04 + NEW-05) ×2 corridas"
+ },
+ "defectos_cerrados": [
+  {
+   "codigo": "NEW-K",
+   "fix": "h0 se lee DENTRO de BEGIN IMMEDIATE; abort eslabona con el padre publicado",
+   "changeset": "#47",
+   "prueba": "reproducción de carrera: escritor 2 → exit 3 STATE_OUTDATED, cadena sin bifurcar",
+   "patron": "PAT-GOB-CONC-001 (concurrencia) · PAT-SEG-CAR-027 (carrera_escritores)",
+   "comando": "python3 scripts/repro_new_k.py  # P17: 2 tgd_amend simultáneos, igual expect_hash"
+  },
+  {
+   "codigo": "NEW-F",
+   "fix": "12 checks binding-driven + BINDINGS_REQUERIDOS + tabla domain_bindings + NEW-04 DOMINIO_ANCLADO fail-closed + F02 como regla general",
+   "changeset": "#48, #56, #57",
+   "prueba": "P19 VERDE (proyecto ARGOS 33/33 por changespec) + regresión cero check por check",
+   "patron": "PAT-GOB-DOM-005 (cableado_dominio)",
+   "comando": "python3 scripts/p19_proyecto_sintetico.py  # onboarding ARGOS → VERDE 33/33"
+  },
+  {
+   "codigo": "META-5",
+   "fix": "SCHEMA_VERSION en ssot_meta + verificar_version_esquema fail-closed (SCHEMA_FUTURE_REJECTED)",
+   "changeset": "#45 (criterio), #56",
+   "prueba": "criterio SCHEMA_FUTURE_REJECTED en ADR-017; una base de motor futuro se rechaza ANTES de emitir veredicto",
+   "patron": "PAT-INT-SCH-019 (adaptacion_esquema)",
+   "comando": "python3 -c \"import sqlite3; c=sqlite3.connect('02_Base_Datos/tgd_core.db'); c.execute(\\\"UPDATE ssot_meta SET value='99' WHERE key='SCHEMA_VERSION'\\\"); c.commit()\" && python3 01_Motor_SSoT/tgd_validate.py  # ROJO estructurado"
+  },
+  {
+   "codigo": "NEW-E",
+   "fix": "tgd_evolve EXCLUYE tgd_init/tgd_seed_data/tgd_apply_change + chequeo de rastro ADR-0/PDR-0 byte a byte en todos los archivos",
+   "changeset": "#58-#60",
+   "prueba": "chequeo (6b) del vaciador + A7-07: los sembradores no existen en el núcleo y ejecutarlos falla (trampa muerta)",
+   "patron": "PAT-SEG-SMB-023 (siembra_ajena)",
+   "comando": "unzip 04_Evidencia_Correcciones/onboarding/TGD_Core_Evolution.zip -d /tmp/n && ls /tmp/n/TGD_Core_Evolution/01_Motor_SSoT/  # 13 scripts, sin init/seed/apply"
+  },
+  {
+   "codigo": "NEW-L",
+   "fix": "pliego ADAPTATIVO: Skill + bóveda + tgd_memory/compiler/evolve bajo firma (PLIEGO_ARCHIVOS extendido)",
+   "changeset": "#58-#60",
+   "prueba": "P18: reprogramar la Skill O la bóveda → ROJO INSTRUCCIONES_ANCLA (variante bóveda verificada por el Revisor)",
+   "patron": "PAT-SEG-ANC-026 (reprogramacion_instrucciones)",
+   "comando": "python3 scripts/tests_p18_p20_p21_p22.py  # P18: sed malicioso sobre la Skill del núcleo → ROJO"
+  },
+  {
+   "codigo": "META-4",
+   "fix": "NUCLEO_ORIGEN_SHA256 impreso por tgd_evolve (canal externo) + MEMORIA_ORIGEN_SHA256 en ssot_meta",
+   "changeset": "#70",
+   "prueba": "ambos hashes en la salida del evolve y en ssot_meta; la cadena de procedencia cubre datos Y conocimiento",
+   "patron": "cadena de generaciones (MEMORIA_ORIGEN_SHA256 ancla la línea del conocimiento; sin patrón único — verificación A7-02/A7-04)",
+   "comando": "python3 01_Motor_SSoT/tgd_evolve.py  # imprime NUCLEO_ORIGEN_SHA256; su log viaja en tgd_logs_v7_5"
+  },
+  {
+   "codigo": "NEW-G",
+   "fix": "Skill reescrita: spec EJECUTABLE (ops nombradas del registro cerrado), lista completa de operaciones",
+   "changeset": "#58-#60 (doc)",
+   "prueba": "P20: la spec literal de la Skill COMITEA tal cual (solo expect_hash sustituido, como manda la propia Skill)",
+   "patron": "PAT-ERG-DOC-015 (documentacion_ejecutable)",
+   "comando": "python3 scripts/tests_p18_p20_p21_p22.py  # P20: COMMIT con changeset registrado"
+  },
+  {
+   "codigo": "NEW-H",
+   "fix": "tgd_generate_views registra la publicación ANTES del render (contadores nacen vivos)",
+   "changeset": "#58-#60",
+   "prueba": "P19/P23 Paso 3 en UNA corrida, sin STALE_PUBLICATION",
+   "patron": "PAT-RES-PUB-014 (publicacion_una_corrida)",
+   "comando": "python3 scripts/tests_p18_p20_p21_p22.py  # P21: views+manifest en una corrida, firma sin STALE"
+  },
+  {
+   "codigo": "NEW-I",
+   "fix": "batería portable: P13 con veredicto estructurado y pliego adaptativo, P01 sin exigir VERDE global, cifra N/N dinámica, estructura según existencia",
+   "changeset": "#58-#60",
+   "prueba": "batería corre sobre el núcleo sin FileNotFoundError ni cifra falsificada",
+   "patron": "— (práctica de batería, sin patrón: el plan §3 lo registra así)",
+   "comando": "cd 04_Evidencia_Correcciones/onboarding && unzip TGD_Core_Evolution.zip && cd TGD_Core_Evolution && python3 01_Motor_SSoT/tgd_package.py --solo-pruebas"
+  },
+  {
+   "codigo": "NEW-J",
+   "fix": "operación capability_declare (autoriza accepted obligatoria, contracts con generador propio, arista autoriza en el grafo); reforzada por el changeset #76 tras el hallazgo P22 del Test Writer (abort estructurado ABSORPTION_GATE_BYPASS + columnas reales de contracts + entidad lógica para H06/H07)",
+   "changeset": "#58-#60, #76",
+   "prueba": "P22: sin autoriza → ROLLBACK con código del criterio; con autoriza → COMMIT + arista autoriza en dependencies",
+   "patron": "PAT-INT-SBX-018 (sandbox_herramienta) · PAT-SEG-BYP-024 (absorcion_sin_puerta)",
+   "comando": "python3 scripts/tests_p18_p20_p21_p22.py  # P22 ambas ramas"
+  },
+  {
+   "codigo": "META-7",
+   "fix": "Capa de Memoria Evolutiva completa: system_patterns + pattern_upsert validado + siembra de 30 patrones curados + tgd_memory (3 modos) + tgd_memory_compiler (NO-NLP, scrub, --probar) + tgd_evolve (chequeos ①–⑦) + NEW-05; reforzada por el changeset #78 tras el hallazgo H-1 del Revisor (--semilla fail-closed VAULT_VACIA: bóveda sin patrones → ROJO sin anclar ni comitear)",
+   "changeset": "#69, #70, #78",
+   "prueba": "P23 VERDE 7/7 + mutación del Revisor: núcleo amnésico → P23.1 FALLA (VAULT_VACIA), P23 completa ROJA",
+   "patron": "los 30 del manifiesto semilla (bóveda generación 1, sha 8271a213…)",
+   "comando": "python3 download/logs_fase_7_5/p23_final.py  # 7/7; mutación: bóveda patrones=[] → --semilla exit 1 VAULT_VACIA"
+  },
+  {
+   "codigo": "META-1",
+   "fix": "definición operativa de universal = P19 (proyecto sintético de dominio propio alcanzando el veredicto completo por changespec)",
+   "changeset": "#45 (ADR-017)",
+   "prueba": "P19 VERDE — la palabra 'universal' solo se usa porque P19 existe y pasa",
+   "patron": "P19 es la definición operativa (sin patrón: es la prueba misma)",
+   "comando": "python3 scripts/p19_proyecto_sintetico.py"
+  },
+  {
+   "codigo": "META-2",
+   "fix": "monocultivo adversarial roto: separación de autoría operativa — las pruebas P17–P23 se escribieron desde las specs del Test Writer (PLAN_MAESTRO_V7 §5 + prueba_P23 del meta-reporte), y el Revisor Adversarial auditó con acta independiente (diff semántico, mutación, vectores propios)",
+   "changeset": "— (organizacional, no toca estado gobernado)",
+   "prueba": "el acta RA de esta fase (RA_acta_revisor_fase_7_5.md) halló H-1/H-2/H-3 que las corridas del Diseñador NO detectaron: el sistema adversarial encontró defectos reales que el monocultivo habría entregado",
+   "patron": "PAT-MOD-VER-028 (verdad_antes_que_codigo)",
+   "comando": "cat work/RA_acta_revisor_fase_7_5.md  # verificación B.1: la mutación de P23 halló el defecto VAULT_VACIA"
+  },
+  {
+   "codigo": "META-3",
+   "fix": "VISTAS_CANONICAS declaradas estándar del núcleo en ADR-017 (no se parametrizan)",
+   "changeset": "#45",
+   "prueba": "enmienda ADR-017 registrada; las rutas canónicas de vistas son estándar del motor, no bindings",
+   "patron": "— (decisión documental de arquitectura, sin patrón)",
+   "comando": "python3 -c \"import sqlite3; c=sqlite3.connect('02_Base_Datos/tgd_core.db'); print(c.execute(\\\"SELECT decision_txt FROM decisions WHERE id='ADR-017'\\\").fetchone()[0][:400])\""
+  },
+  {
+   "codigo": "META-6",
+   "fix": "PARCIALMENTE ADELANTADO y declarado como deuda: pattern_upsert exige origen estructurado (índice diario↔changeset); las CUOTAS del diario siguen como DEUDA-H22 con plazo — no se maquillan",
+   "changeset": "#59 (origen estructurado en pattern_upsert)",
+   "prueba": "pattern_upsert sin ref_decision aceptada → ABORT (PATTERN_ORIGEN_GOBERNADO); DEUDA-H22 declarada en la bóveda",
+   "patron": "PAT-ARQ-IDX-009 (indice_datos)",
+   "comando": "python3 -c \"import json; v=json.load(open('TGD_Pattern_Vault.json')); print([d for d in v['deudas_declaradas'] if 'H22' in str(d)])\""
+  }
+ ],
+ "correcciones_durante_desarrollo": [
+  {
+   "item": "eslabones de abort #48/#49",
+   "detalle": "dos abortados registraron el hash del dump CON el DDL de la migración v3 dentro de la tx (b9f4c104) rompiendo after[i]==before[i+1]; se corrigieron al hash del padre histórico con sesión del motor, motivos intactos, PRE-publicación de la fase"
+  },
+  {
+   "item": "migración v3.1 patron_id",
+   "detalle": "el ALTER que añade patron_id quedó aplicado sin changeset que registrara el estado (error de secuencia); se regularizó con el changeset #67"
+  },
+  {
+   "item": "bugs de integración tgd_memory (P23)",
+   "detalle": "args.pre/args.explica (argparse), conjuntos tuple&set y el bloque --pre dañado: aparecieron solo al correr P23 de punta a punta; fixes en #72–#75 con re-anclaje"
+  },
+  {
+   "item": "capability_declare roto (hallado por P22 del Test Writer, changeset #76)",
+   "detalle": "la rama positiva abortaba con OperationalError (INSERT con claves n_simbolos que no son columnas de contracts) y la negativa con KeyError mudo sin el código del criterio; el fix añade abort estructurado ABSORPTION_GATE_BYPASS, columnas reales y arista autoriza vía entidad lógica (precedente ADR-012→tgd_validate.py)"
+  },
+  {
+   "item": "detector de clave con literal contiguo (hallado por A7-03, changeset #77)",
+   "detalle": "el patrón detector 'TGD3-SSoT-CLAVE-RAIZ' de tgd_memory_compiler viajaba contiguo en el núcleo: no es la clave, pero el grep byte a byte del auditor lo cuenta; se reconstruyó por fragmentos (detección idéntica, cero literal viajando)"
+  },
+  {
+   "item": "semilla amnésica (hallado por mutación del Revisor H-1, changeset #78)",
+   "detalle": "--semilla reportaba VERDE con patrones_sembrados=0 sobre bóveda vacía y anclaba MEMORIA_GENERACION=2; ahora fail-closed VAULT_VACIA antes de construir la spec (sin tocar ssot_meta ni comitear) y P23.1 aserta patrones_sembrados ≥ 30"
+  },
+  {
+   "item": "valor externo del núcleo desfasado (hallado por el Revisor H-2)",
+   "detalle": "el zip se regeneró tras #77 sin refrescar el sha256 declarado; la reparación estructura el canal: NUCLEO_ORIGEN_SHA256 viaja SOLO por canal separado + el log del evolve dentro del paquete (evidencia viva) lleva el sha exacto del zip entregado — el paquete no puede firmarse sobre sí mismo (ADR-014 ⑤b)"
+  }
+ ],
+ "deudas_abiertas": [
+  {
+   "id": "DEUDA-H21",
+   "detalle": "⑤b/H15 identidad de operador: la memoria NO la resuelve ni hereda la clave; mitigación = lista prohibida del compilador + 4 valores por canal externo"
+  },
+  {
+   "id": "DEUDA-H22",
+   "detalle": "⑥/META-6 cuotas del diario: solo se adelantó el índice estructurado (pattern_upsert exige origen); las cuotas siguen como deuda con plazo"
+  }
+ ],
+ "verificacion": {
+  "taller": "VERDE 33/33 ×2 · dict_check VERDE · contract_scan 0 drifts (estado final tras #78)",
+  "bateria": "23/23 conformes — P01–P16 (16/16 motor) + P17/P18/P19/P20/P21/P22/P23 (log D7_bateria_23_23.log)",
+  "ataques_a7": "14/14 CONFORMES sobre v7.5 (log D7_ataques_A7_sobre_v75.log; A7-03/07/13/14 re-ejecutados además por el Revisor con vectores propios)",
+  "p19": "VERDE — ARGOS (observación costera satelital, dominio propio) alcanzó 33/33 por changespec",
+  "p23": "VERDE 7/7 — SENA (sensores de tráfico): siembra 30 patrones, MEMORIA_GENERACION=2, E-FK explicado en 1 consulta, spec literal COMITEA, --pre predice fan-out, patrón propio grabado, bóveda v2 (31 patrones, generación 2→3) con 0 fugas",
+  "mutacion_p23": "núcleo amnésico → P23.1 FALLO (exit 1, VAULT_VACIA, sin ancla ni commit); P23 completa ROJA — la prueba está bien escrita (reparación H-1 verificada en D7_H1_reparacion_verificacion.log)",
+  "revisor_adversarial": "acta RA_acta_revisor_fase_7_5.md: diff semántico 0 checks debilitados/eliminados (F02 y F05 MÁS estrictos), 0 amnistías (patrón venenoso inyectado no muta el veredicto), A7-03/07/13/14 CONFORMES con vectores propios; hallazgos H-1/H-2/H-3 reparados (#78 + canal externo + este FIX_REPORT)",
+  "boveda": {
+   "patrones": 30,
+   "generacion": 1,
+   "sha256": "8271a2136d075b36dd753a6f8e1a40e28c960adbca2eaacdd7e8a6cb3d08d239",
+   "chequeo_7": "0 tokens prohibidos"
+  },
+  "nucleo": {
+   "archivo": "TGD_Core_Evolution.zip",
+   "scripts": 13,
+   "nota_procedencia": "NUCLEO_ORIGEN_SHA256 de ESTA entrega: ver el log del vaciador dentro del paquete (04_Evidencia_Correcciones/tgd_logs_v7_5/, log de la fase F) y el valor por canal separado — el zip se regenera con clave nueva en cada vaciado y el paquete no puede firmarse sobre sí mismo"
+  }
+ },
+ "cuatro_valores_externos": {
+  "def": "se publican por CANAL SEPARADO del zip (ADR-014 ⑤b): GLOBAL_STATE_HASH (ancla firmada), firma HMAC del STATE_MANIFEST, sha256 del zip del paquete y sha256 de la bóveda",
+  "sha256_boveda": "8271a2136d075b36dd753a6f8e1a40e28c960adbca2eaacdd7e8a6cb3d08d239",
+  "nota": "los tres valores dependientes del zip (estado, firma, sha del zip y NUCLEO_ORIGEN_SHA256) viven SOLO en el canal separado y en el log del evolve que viaja dentro del paquete; declararlos aquí dentro sería firmar sobre el propio futuro (la causa del hallazgo H-2 del Revisor)"
+ }
+}

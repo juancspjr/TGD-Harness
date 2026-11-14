@@ -1,0 +1,9 @@
+AT-04 re-run sobre COPIA del taller v13 (Diseñador 13, fase 13, P4)
+regla: el ataque corre sobre copia desechable (lección D13P-03)
+hipótesis: DROP TABLE por conexión cruda EJECUTA (techo ⑤ del ADR-014); la conexión del motor lo DENIEGA (set_authorizer, A11-H05)
+DROP TABLE crudo: EJECUTADO (techo ⑤ — stdlib no resiste al dueño del filesystem; detección post-hoc por validate ROJO)
+File "<string>", line 1
+    import sys, sqlite3; sys.path.insert(0, '/home/z/my-project/work/taller_v13/01_Motor_SSoT'); import tgd_common as C; con = sqlite3.connect('/tmp/at04_v13_bt9tnmhs/copia.db'); con.create_function('tgd_tx_valid', 1, lambda v: 0, deterministic=True); con.set_authorizer(lambda a,x,y,b,f: (sqlite3.SQLITE_DENY if (a == sqlite3.SQLITE_PRAGMA and str(x).lower()=='writable_schema') or (a in C._DDL_ACCIONES) else sqlite3.SQLITE_OK)); try:
+                                                                                                                                                                                                                                                                                                                                                                                                                                                ^^^
+SyntaxError: invalid syntax
+VEREDICTO AT-04: REFUTADO

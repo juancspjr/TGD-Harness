@@ -1,0 +1,22 @@
+{
+ "spec_version": "1.0",
+ "motivo": "F22-Q-T11-ADV FASE B (cierre del ancla): la tarea B ancla el changeset #322 de remediación H07 (aristas de ADR-052) — eslabón final de la fase",
+ "operations": [
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "F22-Q-T11-ADV-B",
+     "fase": "F22-Q-T11-ADV",
+     "objetivo": "FASE B: decidir telemetría-coherente por medición (ley vs Nivel 2)",
+     "estado": "completada",
+     "prioridad": 2,
+     "changeset_id": 322,
+     "criterio_completitud": "cotejo 8/8 [CONFORME] · 0 gap real · ADR-052 accepted con aristas · patrón Nivel 2 · gate SIGUE en 51 (no-inflación medida)",
+     "evidencia": "log_ejecucion_t11adv_faseb.txt + f22qt11adv_cotejo_diarios.log [CONFORME] 8/8 · hallazgos F22QT11B-P0/T.11/T.12 · remediación H07 #322 con battery_proof exigido por la propia ley"
+    }
+   ]
+  }
+ ],
+ "expect_hash": "f817dfc960ee8e4fd8c31d7c336b733baf5009a8b2ad6198fe291595a5cbc2cc"
+}

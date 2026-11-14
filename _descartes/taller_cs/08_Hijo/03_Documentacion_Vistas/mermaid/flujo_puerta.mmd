@@ -1,0 +1,18 @@
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#EFF6FF","primaryBorderColor":"#3B82F6","primaryTextColor":"#1E293B","lineColor":"#94A3B8","fontSize":"14px","fontFamily":"sans-serif"}}}%%
+flowchart TB
+%% Flujo de la puerta G0→G6 (V8 ADR-064)
+    G0["G0 medir"]
+    G1["G1 sandbox2"]
+    G2["G2 plan"]
+    G3["G3 puerta"]
+    G4["G4 revision"]
+    G5["G5 correccion"]
+    G6["G6 certeza"]
+    G0 --> G1
+    G1 --> G2
+    G2 --> G3
+    G3 --> G4
+    G4 --> G5
+    G5 --> G6
+    T["tareas V8: 0 · razonamientos: 0"]
+    G6 --> T

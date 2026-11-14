@@ -1,0 +1,133 @@
+{
+ "spec_version": "5.1",
+ "motivo": "Fase 5 — verdad antes que el código (ADR-012): enmiendas ADR-014 (límite ⑤b SIN-IDENTIDAD-DE-OPERADOR con mitigación de canal externo, ⑤c DIARIO-RESIDUAL, ⑥ sin cuotas) y ADR-015 (ancla de diarios en el manifiesto firmado: prefijo append-only de defect_log + ssot_meta sin TX_OWNER + tabla views; validador sin re-evaluación ni falso ROJO; snapshot TOCTOU; veredicto estructurado ante esquema ilegible; H02 con ids sin huecos; NEW-01 sin filtro de tablas; H01 bidireccional con amnistía acotada). Registra 8 criterios con código estable y 4 deudas nuevas (H16, SIN-CUOTAS, OPS-MUERTAS, SIN-IDENTIDAD-DE-OPERADOR). AUTORIZA las ediciones de motor de los cambiosets #28–#32 (handoff del Auditor 5, plan 06_PLAN_IMPLEMENTACION_PROPUESTO).",
+ "operations": [
+  {
+   "op": "decision_upsert",
+   "id": "ADR-014",
+   "domain": "arquitectura",
+   "title": "Límites y alcance declarados del taller: qué NO es este sistema",
+   "estado": "accepted",
+   "fecha": "2026-11-03",
+   "decision_txt": "Este taller es una base de gobierno documental: fuente única de verdad relacional (SSoT), motor de validación determinista y evidencia verificable, reutilizable para cualquier proyecto de software. Su alcance termina ahí, y estos límites se declaran para que ningún lector confunda declaración con capacidad (SCOPE_LIMITS_DECLARED). (1) No implementa criptografía real: la firma del manifiesto y el token de sesión usan HMAC-SHA256 con una clave simétrica embebida en el código del motor (ADR-015); no hay gestión de claves, rotación ni firmas asimétricas operativas — Merkle, Ed25519 y el anclaje RFC 3161 siguen siendo prosa declarada (DEUDA-H15). La firma ancla el paquete entregado entre publicación y auditoría; no autentica identidades. (2) No ejecuta tests en un runtime vivo: los cotejos son estructurales y deterministas sobre el SSoT (esquema, grafo, diccionario, hashes, cadenas de transacciones); no corre código de producto, no orquesta agentes reales, y el doble de referencia del gate (PDR-009) es diseño, no implementación. (3) No es un gestor de infraestructura: no despliega, no gestiona entornos N0–N3, secretos, red ni integración continua; el mapa de despliegue es documento, no ejecutor. (4) No arbitra semántica: valida forma, matemática y trazas; no juzga si una decisión es buena ni si un contenido dice la verdad sobre el mundo. (5) No resiste al dueño del sistema de archivos: quien controla el entorno completo puede reescribir el motor y re-firmar; el sistema garantiza que todo cambio deja rastro verificable, no que ningún cambio sea posible (la frontera exacta está en ADR-015). Toda capacidad fuera de este alcance entra por enmienda que lo amplíe de forma explícita (SCOPE_CREEP). (5b) SIN-IDENTIDAD-DE-OPERADOR (nombrado en fase 5, ataque A7 del Auditor 5): el motor no distingue un operador legítimo de un atacante — la clave de firma viaja dentro del perímetro que defiende y las puertas legítimas (changespec + amend + views + manifest) fabrican un paquete VERDE completo con contenido arbitrario; cerrarlo exige criptografía asimétrica o gestión de claves externa al paquete, fuera del alcance stdlib del taller (DEUDA-SIN-IDENTIDAD-DE-OPERADOR, junto a DEUDA-H15). Mitigación operativa: el propietario publica el hash del STATE_MANIFEST de cada fase por un canal EXTERNO al paquete — esa cadena de hashes es lo único que un poseedor del paquete no puede falsificar. (5c) DIARIO-RESIDUAL (declarado en fase 5): el ancla de prefijo del diario del juez protege las filas hasta hasta_id; las filas añadidas tras la publicación viven sin ancla hasta la próxima (DEUDA-H16). (6) Sin cuotas de diario: defect_log crece 30 filas por corrida sin compactación ni timeouts — compactar destruiría evidencia; revisar al superar ~10⁴ filas (DEUDA-SIN-CUOTAS).",
+   "nota_enmienda": "Responde el mandato de la fase 4: definir y documentar en el propio SSoT el límite de lo que este taller hace y lo que no hace. Se renderiza en el README dinámico (PDR-005) para que ningún auditor deba adivinarlo. ENMIENDA FASE 5 (Diseñador 5, sobre el handoff del Auditor 5): nombra el límite ⑤b SIN-IDENTIDAD-DE-OPERADOR (antes implícito en ⑤) con su mitigación de canal externo, declara el residuo del ancla de prefijo (⑤c, DEUDA-H16) y el crecimiento sin cuotas (⑥, DEUDA-SIN-CUOTAS). El hash del manifiesto de esta fase se publica fuera del paquete en la entrega de fase 5.",
+   "supersedes": null,
+   "replaced_by": null
+  },
+  {
+   "op": "decision_upsert",
+   "id": "ADR-015",
+   "domain": "arquitectura",
+   "title": "Raíz de confianza del motor: guard total, token de sesión HMAC y manifiesto firmado",
+   "estado": "accepted",
+   "fecha": "2026-11-03",
+   "decision_txt": "La raíz de confianza del taller pasa a ser el código del motor: ninguna verificación de seguridad confía en tablas de la base que un atacante pudiera mutar; el validador recalcula todo desde el motor y desde el manifiesto firmado. (1) Guard total (cierra NEW-01): los disparadores cubren las 14 tablas gobernadas y los 4 diarios y metadatos (ssot_meta, changesets, views, defect_log) — 18 tablas por 3 operaciones, 54 disparadores. La marca TX_OWNER deja de ser una cadena predecible: es un par nonce:HMAC-SHA256 firmado con la clave raíz del motor; los disparadores la verifican llamando a la función tgd_tx_valid, registrada únicamente por las conexiones que abre tgd_common.connect() — una conexión ajena ni siquiera puede evaluar el guard y aborta (fail-closed). El ciclo de vida de la fila TX_OWNER ('' → token válido → '') es la única mutación de ssot_meta permitida fuera de sesión, y solo en esos dos sentidos: poner, commitear y borrar una marca falsa aborta. (2) Sello de procedencia: la base lleva PRAGMA application_id = 1413956659 (0x54474433, 'TGD3'); solo las puertas de escritura del motor (tgd_amend.py, tgd_init.py al sembrar y tgd_apply_change.py en su papel histórico) lo fijan, dentro de su transacción; todo lector del motor lo verifica y se niega a operar una base sin sellar o con sello ajeno. Es un marcador de procedencia y una valla contra bases duplicadas, no un secreto. (3) Manifiesto firmado (cierra NEW-02): STATE_MANIFEST.json se firma con HMAC-SHA256 sobre su JSON canónico sin el campo firma; el validador verifica la firma ANTES de leer cualquier ancla, y luego coteja hash de estado, sello de procedencia, inventario de disparadores, hashes de los contratos del motor, hashes de las vistas, contadores de las tablas gobernadas y la cadena completa de changesets. Adulterar la base y regenerar las vistas sin re-firmar es ROJO; mutar un byte del manifiesto es ROJO. (4) Reparación del event sourcing del grafo: la operación dependency_deprecate existía desde la remediación v2 pero era inejecutable (el CHECK de tipo_arista rechazaba el sufijo 'retirada'; el changeset #14 abortó por eso y el grafo no pudo deprecatar jamás una arista); las columnas estado/motivo de dependencies la hacen funcional (enmienda del criterio DELETE_PHYSICAL de ADR-010). Límite declarado (ADR-014): quien posea el paquete completo puede extraer la clave y re-firmar — eso no es un bypass del sistema, es reemplazarlo; lo que el sistema garantiza es que, sin tocar el motor, ningún cambio pasa sin changeset y ningún paquete mutado valida. (5) Ancla de diarios (enmienda fase 5, cierra DIARIO-JUEZ-SIN-ANCLA de la auditoría 5): el manifiesto firmado ancla además el bloque `diarios` — defect_log por prefijo append-only (hasta_id + sha256 de las filas id ≤ hasta_id; las filas posteriores solo se añaden, residuo ⑤c de ADR-014), ssot_meta completa excluida la fila transitoria TX_OWNER, y la tabla views completa; NEW-02 coteja las tres y reescribir el diario del juez sin re-firmar pasa a ser ROJO (DIARIO_ANCLA_ROTA; ataques A4/A10-redo, prueba P11). (6) El validador no re-evalúa: el diario se escribe con los resultados del pase de solo lectura — ninguna corrida produce un ROJO falso de NEW-01 (DIARIO-JUEZ-FALSO-ROJO, P1.8); los 30 checks comarten un snapshot de lectura (BEGIN…COMMIT en WAL) y el hash de estado se recalcula al final — si el estado mutó durante la corrida, ROJO explícito STATE_CHANGED_MID_VALIDATION (TOCTOU, A8); ante esquema ilegible el validador imprime VEREDICTO ROJO estructurado en vez de un traceback (VALIDADOR-SIN-VEREDICTO-TRAZA, A12); H02 exige además ids de changesets consecutivos sin huecos (CHAIN_ID_GAP, A2) y NEW-01 reporta GOVERNED_TABLE_MISSING sin filtrar el inventario esperado por existencia de tabla (A13b); H01 coteja las claves en ambos sentidos (VIEW_UNPUBLISHED_FILE, A6) y su amnistía de contadores queda acotada a las líneas exactas de contadores de diarios (decisión D3, vector F06).",
+   "nota_enmienda": "Cierra NEW-01 y NEW-02 del informe de auditoría de la fase 3. Las ediciones de código del motor que la implementan se hacen DESPUÉS de esta enmienda, en el orden verdad-antes-que-código que estableció ADR-012 (este changeset precede al re-anclaje de contratos). ENMIENDA FASE 5 (Diseñador 5): extiende la raíz de confianza a los diarios del juez y endurece al propio validador siguiendo el handoff del Auditor 5 (06_PLAN_IMPLEMENTACION_PROPUESTO). Las ediciones de código que la implementan van DESPUÉS de esta enmienda, en los cambiosets #28–#32 con re-anclaje de contrato en el mismo changeset (orden verdad-antes-que-código de ADR-012).",
+   "supersedes": null,
+   "replaced_by": null
+  },
+  {
+   "op": "criteria_insert",
+   "criteria": [
+    {
+     "code": "DIARIO_ANCLA_ROTA",
+     "decision_id": "ADR-015",
+     "criterion": "El manifiesto firmado ancla el prefijo del diario del juez (hasta_id + sha256 de las filas id ≤ hasta_id): reescribir o borrar filas del prefijo sin re-firmar es ROJO (cierra DIARIO-JUEZ-SIN-ANCLA, ataques A4/A10-redo)",
+     "severity": "bloqueante",
+     "cotejo": "check NEW-02 (bloque diarios) + prueba activa P11: reescribir el diario con la API del motor debe dar ROJO"
+    },
+    {
+     "code": "META_ANCLA_ROTA",
+     "decision_id": "ADR-015",
+     "criterion": "ssot_meta completa (excluida la fila transitoria TX_OWNER, que cambia por diseño dentro de las sesiones) está anclada en el manifiesto firmado: mutar REMEDIACION_*/FUNDACION/SSOT_VERSION sin re-firmar es ROJO (vector F07)",
+     "severity": "bloqueante",
+     "cotejo": "check NEW-02 (bloque diarios): hash de ssot_meta sin TX_OWNER ≠ firmado → ROJO"
+    },
+    {
+     "code": "VIEWS_ANCLA_ROTA",
+     "decision_id": "ADR-015",
+     "criterion": "La tabla views completa (registro de publicaciones) está anclada en el manifiesto firmado: reescribir el registro de vistas sin re-firmar es ROJO",
+     "severity": "bloqueante",
+     "cotejo": "check NEW-02 (bloque diarios): hash de la tabla views ≠ firmado → ROJO"
+    },
+    {
+     "code": "CHAIN_ID_GAP",
+     "decision_id": "ADR-015",
+     "criterion": "Los ids de la cadena de changesets son consecutivos desde 1, sin huecos: borrar un changeset (aplicado O abortado) es ROJO aunque el manifiesto se re-firme (cierra H02-CIEGO-A-ABORTADOS, ataque A2)",
+     "severity": "bloqueante",
+     "cotejo": "check H02: ids esperados 1..MAX == filas presentes; hueco → ROJO aunque la cadena de hashes sea continua"
+    },
+    {
+     "code": "GOVERNED_TABLE_MISSING",
+     "decision_id": "ADR-015",
+     "criterion": "El inventario esperado del guard total no se filtra por existencia de tabla: borrar una tabla gobernada o de diarios (DROP TABLE, DDL no guardado) es ROJO en NEW-01, no solo en H02 (cierra NEW-01-CIEGO-A-TABLAS-BORRADAS, ataque A13b)",
+     "severity": "bloqueante",
+     "cotejo": "check NEW-01: tabla del esquema esperado ausente → GOVERNED_TABLE_MISSING en ROJO"
+    },
+    {
+     "code": "VIEW_UNPUBLISHED_FILE",
+     "decision_id": "ADR-015",
+     "criterion": "Todo archivo .md/.mmd del directorio de vistas debe estar publicado en la tabla views: un archivo en disco sin publicación es ROJO en H01, que coteja las claves en ambos sentidos (cierra H01-VISTA-EXTRA-CIEGA, ataque A6)",
+     "severity": "advertencia",
+     "cotejo": "check H01 (parte tabla): archivo extra en 03_Documentacion_Vistas → ROJO"
+    },
+    {
+     "code": "STATE_CHANGED_MID_VALIDATION",
+     "decision_id": "ADR-015",
+     "criterion": "Los 30 checks del validador comparten un único snapshot de lectura (BEGIN…COMMIT) y el hash de estado se recalcula al final: si el estado mutó durante la corrida, el veredicto es ROJO explícito (cierra TOCTOU-SIN-SNAPSHOT, ataque A8)",
+     "severity": "bloqueante",
+     "cotejo": "validador: mutación concurrente durante la corrida → línea STATE_CHANGED_MID_VALIDATION y VEREDICTO ROJO"
+    },
+    {
+     "code": "DIARY_FROM_READONLY_PASS",
+     "decision_id": "ADR-015",
+     "criterion": "El diario del juez se escribe con los resultados YA CALCULADOS del pase de solo lectura; la sesión de escritura solo envuelve los INSERT: ninguna corrida del validador añade un ROJO falso de NEW-01 (cierra DIARIO-JUEZ-FALSO-ROJO, P1.8)",
+     "severity": "bloqueante",
+     "cotejo": "dos corridas de tgd_validate.py → SELECT COUNT(*) FROM defect_log WHERE fallo_id='NEW-01' AND estado='ROJO' AND id > <inicial> = 0"
+    }
+   ]
+  },
+  {
+   "op": "debt_insert",
+   "debts": [
+    {
+     "id": "DEUDA-H16",
+     "hallazgo": "H16",
+     "categoria": "diario_residual",
+     "motivo": "Con el ancla de prefijo del manifiesto firmado (ADR-015 enmienda fase 5), las filas del diario del juez AÑADIDAS tras la publicación (id > hasta_id) siguen siendo borrables sin detección: el event-sourcing vivo exige append posterior a la firma. Mitigación: cada publicación re-ancla hasta el último id (el vector F09 lo demuestra en copia).",
+     "fecha": "2026-11-03",
+     "plazo": "cada publicación re-ancla; cierre real exige firma por bloque",
+     "estado": "declarada"
+    },
+    {
+     "id": "DEUDA-SIN-CUOTAS",
+     "hallazgo": "P9.8",
+     "categoria": "diario_sin_cuotas",
+     "motivo": "defect_log crece 30 filas por corrida del validador sin compactación, cuotas ni timeouts; compactar destruiría evidencia (event sourcing del veredicto). Umbral de revisión declarado: ~10⁴ filas.",
+     "fecha": "2026-11-03",
+     "plazo": "revisar al superar 10^4 filas",
+     "estado": "declarada"
+    },
+    {
+     "id": "DEUDA-OPS-MUERTAS",
+     "hallazgo": "P4.10",
+     "categoria": "operaciones_muertas",
+     "motivo": "Los checks validan estado, no vida de operaciones del amend (lección de dependency_deprecate, changeset #14): una operación puede estar rota sin que ningún check lo note. Mitigación parcial: prueba P12 futura que ejerza cada operación al menos una vez en copia.",
+     "fecha": "2026-11-03",
+     "plazo": "fase 6 (prueba P12)",
+     "estado": "declarada"
+    },
+    {
+     "id": "DEUDA-SIN-IDENTIDAD-DE-OPERADOR",
+     "hallazgo": "A7",
+     "categoria": "identidad_de_operador",
+     "motivo": "El motor no distingue operador legítimo de atacante: la clave de firma viaja dentro del perímetro que defiende y las puertas legítimas (changespec + amend + views + manifest) fabrican un paquete VERDE completo con contenido arbitrario (ataque A7; límite ADR-014⑤b demostrado extremo a extremo). Mitigación operativa: el propietario publica el hash del STATE_MANIFEST de cada fase por un canal EXTERNO al paquete; esa cadena es lo único que un poseedor del paquete no puede falsificar.",
+     "fecha": "2026-11-03",
+     "plazo": "hoja de ruta de producción (junto a DEUDA-H15)",
+     "estado": "declarada"
+    }
+   ]
+  }
+ ],
+ "expect_hash": "2c7bc2adb290e686484a53180f9aee8fde016017e2d79304552ce16b1ef42af9"
+}

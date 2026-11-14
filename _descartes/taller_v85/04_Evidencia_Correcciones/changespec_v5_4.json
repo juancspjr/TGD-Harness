@@ -1,0 +1,7 @@
+{
+ "spec_version": "5.4",
+ "motivo": "Fase 5 · paso 3 (TOCTOU-SIN-SNAPSHOT, A8/P9.7 del Auditor 5): tgd_validate.py abre una transacción de lectura (BEGIN) al iniciar el cotejo y la cierra (COMMIT) al terminar los 30 checks, de modo que todos comparten UN único snapshot de WAL (el lector no bloquea escritores ni ve sus commits), y recalcula el hash de estado al final: si difiere del impreso al inicio, emite ROJO explícito STATE_CHANGED_MID_VALIDATION y registra el evento en el diario (event sourcing). Cierra la clase completa: un commit concurrente ya no puede producir un veredicto que mezcle estados. Autorizada por la enmienda ADR-015 del changeset #27 (criterio STATE_CHANGED_MID_VALIDATION); re-anclaje de contrato en este mismo changeset (ADR-012).",
+ "expect_hash": "2a44871c58d25383dca6cb76f547f9c79cd63d4ae928643d44dd80200e2c6095",
+ "operations": [],
+ "contract_sync": true
+}

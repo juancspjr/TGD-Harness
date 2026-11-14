@@ -1,0 +1,71 @@
+{
+ "G0": {
+  "copias": [
+   {
+    "ruta": "06_Herramientas_Auditor\\kit_dominios\\tgd_domain_runner.py",
+    "sha256": "e5ac226841c4d6c859db062968f8e622104ae1395fd5056338bb6550995dce9e"
+   },
+   {
+    "ruta": "06_Herramientas_Auditor\\tgd_domain_runner.py",
+    "sha256": "e5ac226841c4d6c859db062968f8e622104ae1395fd5056338bb6550995dce9e"
+   },
+   {
+    "ruta": "07_Mecanismos_Dominio\\tgd_domain_runner.py",
+    "sha256": "e5ac226841c4d6c859db062968f8e622104ae1395fd5056338bb6550995dce9e"
+   },
+   {
+    "ruta": "08_Hijo\\07_Mecanismos_Dominio\\tgd_domain_runner.py",
+    "sha256": "e5ac226841c4d6c859db062968f8e622104ae1395fd5056338bb6550995dce9e"
+   }
+  ],
+  "py_compile_exit": 0,
+  "warning": [
+   "C:\\Users\\juancarlos\\TGD\\taller\\06_Herramientas_Auditor\\kit_dominios\\tgd_domain_runner.py:52: SyntaxWarning: \"\\d\" is an invalid escape sequence. Such sequences will not work in the future. Did you mean \"\\\\d\"? A raw string is also an option.",
+   "  (F\\d2[A-Z0-9]*(?:-[A-Z0-9]+)*) NO admite '_'; los guiones bajos se"
+  ]
+ },
+ "G1_parche": {
+  "parcheados": [
+   {
+    "ruta": "06_Herramientas_Auditor\\tgd_domain_runner.py",
+    "py_compile_exit": 0,
+    "warning": [],
+    "sha256": "510308c7db9754743b36d2a7180779efaa5095c89e57421b2d12d9fc2d0d5786"
+   },
+   {
+    "ruta": "07_Mecanismos_Dominio\\tgd_domain_runner.py",
+    "py_compile_exit": 0,
+    "warning": [],
+    "sha256": "510308c7db9754743b36d2a7180779efaa5095c89e57421b2d12d9fc2d0d5786"
+   },
+   {
+    "ruta": "06_Herramientas_Auditor\\kit_dominios\\tgd_domain_runner.py",
+    "py_compile_exit": 0,
+    "warning": [],
+    "sha256": "510308c7db9754743b36d2a7180779efaa5095c89e57421b2d12d9fc2d0d5786"
+   }
+  ],
+  "sha_hijo_antes": "e5ac226841c4d6c859db062968f8e622104ae1395fd5056338bb6550995dce9e",
+  "sha_hijo_despues": "e5ac226841c4d6c859db062968f8e622104ae1395fd5056338bb6550995dce9e",
+  "hijo_intacto": true
+ },
+ "N_armada_A_sin_r": {
+  "py_compile_exit": 0,
+  "warning_vuelve": true,
+  "stderr": [
+   "C:\\Users\\juancarlos\\TGD\\sandbox\\P07\\06_Herramientas_Auditor\\tgd_domain_runner.py:52: SyntaxWarning: \"\\d\" is an invalid escape sequence. Such sequences will not work in the future. Did you mean \"\\\\d\"? A raw string is also an option.",
+   "  (F\\d2[A-Z0-9]*(?:-[A-Z0-9]+)*) NO admite '_'; los guiones bajos se"
+  ]
+ },
+ "N_armada_B_contract_drift": {
+  "exit": 1,
+  "drift_detectado": true,
+  "salida_tail": [
+   "   [DRIFT] CONTRACT_ORPHAN: contrato de ../01_Motor_SSoT/tgd_validate.py sin archivo vivo (retirar por event sourcing)",
+   "   contratos verificados conformes: 0 · drifts: 88",
+   "[SCAN] verificación contract-first: ROJO (88 drifts)",
+   "VEREDICTO: ROJO — contratos AST: 88 drift(s) de código del motor contra el ancla firmada"
+  ]
+ },
+ "veredicto": "VERDE"
+}

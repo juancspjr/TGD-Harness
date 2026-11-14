@@ -1,0 +1,6 @@
+{
+  "spec_version": "4.3",
+  "motivo": "Fase 4 — PDR-011 Paso 3: re-anclaje de los contratos AST tras las ediciones del motor ADR-015 (guard total y token en tgd_common/tgd_amend/tgd_apply_change/tgd_generate_views/tgd_contract_scan, checks H01/H02/H06/H07/H08 reforzados + NEW-01/NEW-02 en tgd_checks_v2, validador con lectura query_only y diario por sesión, manifiesto firmado, lectores query_only en tgd_dict_check, generador sin whitelists con límites ADR-014 en el README, y el empaquetador nuevo tgd_package.py). Las ediciones de código están autorizadas por ADR-014 y ADR-015, redactadas y aplicadas ANTES (changesets #22 y #23).",
+  "operations": [],
+  "contract_sync": true
+}

@@ -1,0 +1,7 @@
+{
+ "spec_version": "5.6",
+ "motivo": "Fase 5 · paso 5 (H01-VISTA-EXTRA-CIEGA + VALIDADOR-SIN-VEREDICTO-TRAZA, A6/A12/P4.4/P2.5 del Auditor 5): (a) H01 coteja las claves en AMBOS sentidos — un archivo .md/.mmd en disco sin publicación en la tabla views es ROJO con código propio VIEW_UNPUBLISHED_FILE (antes solo se comparaban los publicados y un archivo extra era invisible para H01, cubriéndolo únicamente NEW-02); (b) la amnistía de contadores de H01 (_solo_diferencia_contadores) queda ACOTADA a las líneas exactas de contadores de diarios (decisión D3, vector F06: el patrón '| \\d+ |' reconciliaba cualquier celda numérica editada a mano); (c) tgd_validate.py envuelve main() en try/except que imprime 'VEREDICTO: ROJO — esquema ilegible: …' y sale con exit 1 ante un esquema malformado, en vez de un traceback sin veredicto (fail-closed estructurado). Autorizada por la enmienda ADR-015 del changeset #27 (criterios VIEW_UNPUBLISHED_FILE y STATE_CHANGED_MID_VALIDATION); re-anclaje de contrato en este mismo changeset (ADR-012).",
+ "expect_hash": "5cc3738d46e98771a4f57807cbfb1fc184f3e3be5604caee7079b0070b4c7f8f",
+ "operations": [],
+ "contract_sync": true
+}

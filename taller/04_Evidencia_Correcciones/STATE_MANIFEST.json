@@ -1,0 +1,90 @@
+{
+  "generated_at": "2026-11-02T20:27:05",
+  "ssot": {
+    "version": "3.0",
+    "db_file": "download/tgd_core.db",
+    "global_state_hash": "b2a94bb5a90b1c7eea733cf5bf1ad1cbebcaee2303ed938be9f997e421542a34",
+    "global_state_hash_def": "sha256 del dump canónico de las tablas gobernadas (decisions, criteria, processes, stores, elements, store_records, domain_literals, flows, figure_labels, dependencies, contracts) — no del archivo binario",
+    "db_file_sha256": "5ffb163e751d9891f113b184ab3422a6ac28a21d95512bbf6be1d88f158f16c9",
+    "db_file_bytes": 204800,
+    "journal_mode": "wal",
+    "integrity_check": "ok",
+    "foreign_key_violations": 0,
+    "fundacion": "2026-11-02"
+  },
+  "tablas": {
+    "changesets": 8,
+    "contracts": 9,
+    "criteria": 77,
+    "decisions": 24,
+    "defect_log": 115,
+    "dependencies": 50,
+    "domain_literals": 41,
+    "elements": 36,
+    "figure_labels": 82,
+    "flows": 82,
+    "processes": 18,
+    "ssot_meta": 3,
+    "store_records": 26,
+    "stores": 12,
+    "views": 10
+  },
+  "transacciones": {
+    "aplicadas": 6,
+    "abortadas": 2
+  },
+  "vistas": [
+    {
+      "ruta": "vistas/README.md",
+      "sha256": "9dd5ad933924c8bc83d9f52b1b67ae8c196632f425cbb0a2a8d4ae9a85726c97"
+    },
+    {
+      "ruta": "vistas/TGD_01_ADRs.md",
+      "sha256": "86e6ad3fb28594bb1664a09e5761ee34d701520dbac83fca13369b1a3f2489f0"
+    },
+    {
+      "ruta": "vistas/TGD_02_PDRs.md",
+      "sha256": "f075125f1d2f6208b521ef0d4c9cedd361fbefa1ec8d3d92799b368bf330a49c"
+    },
+    {
+      "ruta": "vistas/TGD_03_DFDs.md",
+      "sha256": "2429d3a7c007f9133d2ab323b75044bf51e046f4f2e6b5c975f4c161df95feaf"
+    },
+    {
+      "ruta": "vistas/TGD_07_SSoT_DB.md",
+      "sha256": "74748d9b5d47ae41e423d85e53b9fbc47fbe3c319404a1397ee6451dc5059273"
+    },
+    {
+      "ruta": "vistas/mermaid/er_ssot.mmd",
+      "sha256": "a21fabdce624a58aae8d5631d0ade5d1380ff30349a98fcbf45427e214c88f3f"
+    },
+    {
+      "ruta": "vistas/mermaid/nivel0.mmd",
+      "sha256": "6c06784cc5409e6b7bfc043daa33f833623614c4b1fe0307724c3b679bfab0c0"
+    },
+    {
+      "ruta": "vistas/mermaid/nivel1.mmd",
+      "sha256": "24c4ae92cd60ccbc72d142240e01070cb2f5faa6efc06220c69572c20121ca84"
+    },
+    {
+      "ruta": "vistas/mermaid/nivel2.mmd",
+      "sha256": "18a2a7f9c042ff9f0538ac0d91c38ff414af964379177de70a16d87648a84f4d"
+    },
+    {
+      "ruta": "vistas/mermaid/nivel3.mmd",
+      "sha256": "a5053d73164c2e6e891e2380773ea2d04a6119595a7f8a2d99f9715fe513038a"
+    }
+  ],
+  "ultimo_veredicto_por_hallazgo": {
+    "F01": "VERDE",
+    "F14": "VERDE",
+    "A04": "VERDE",
+    "DFD-3": "VERDE"
+  },
+  "como_verificar": [
+    "python3 tgd_scripts/tgd_validate.py      → debe terminar en VERDE (exit 0)",
+    "python3 tgd_scripts/tgd_dict_check.py    → debe terminar en VERDE (exit 0)",
+    "python3 tgd_scripts/tgd_contract_scan.py --verificar → sin CONTRACT_DRIFT",
+    "python3 tgd_scripts/tgd_generate_views.py → regenera las vistas byte a byte idénticas"
+  ]
+}

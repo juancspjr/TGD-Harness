@@ -1,0 +1,91 @@
+{
+ "spec_version": "1.0",
+ "motivo": "FASE 13 T-07 (Diseñador 13): ADRs de techo por la puerta — formaliza como arquitectura declarada lo que la evidencia de ataque ya demostró que es techo (no pereza). Cada techo cita su ataque con sha256. ADR-025 registra los techos de fase 13: ⑤/⑤b (DDL crudo ejecuta; VERDE fabricable — solo el canal separado delata), H11 (amnistía de 47 tokens del diccionario), H15+H21+H23+H25 (criptografía declarativa e identidad de operador, encadenadas — cerrables solo con HSM/KMS, ver ADR-022 con triggers T1-T4), H16/H18 (diario residual y evidencia viva: crecen por diseño, ancla de prefijo + exclusiones por nombre), H20/H24 (núcleo nace ROJO esperado hasta onboarding), A13-N06 (hueco forense histórico 1-155: 163 changesets vs 8 specs en diario — reinsertar specs históricas sería fabricar evidencia), A13-C01 (holgura del módulo de checks del juez — ya resuelta como techo por ADR-023 de 52 KiB). El ADR lleva su arista de grafo (deriva de ADR-014) y las deudas afectadas pasan a estado revisada (techo formalizado, no deuda vencida). Sin cambios de motor: no requiere contract_sync.",
+ "expect_hash": "8755a281a7ee1ad68a3e7ad9a664a33426f8dafe9c451dc3e9ea1ba985fb8203",
+ "operations": [
+  {
+   "op": "decision_upsert",
+   "id": "ADR-025",
+   "domain": "arquitectura",
+   "title": "Registro de techos formales de fase 13: lo que la evidencia de ataque demostró que no se cierra desde el stdlib",
+   "estado": "accepted",
+   "fecha": "2026-11-06",
+   "decision_txt": "FASE 13 (Diseñador 13, sobre los ataques re-ejecutados de esta fase y los del Auditor 13). TECHOS FORMALES — cada uno con el ataque que lo demuestra y su sha256: (1) TECHO ⑤ DDL CRUDO: quien controla el filesystem ejecuta DDL con la clave del paquete — re-veredado en v13 sobre copia (log fase13/AT-04_rerun_v13.log, sha256 8cc5c0d27539c8ce…): DROP TABLE crudo EJECUTADO; la conexión del motor lo deniega (set_authorizer, defensa en profundidad de las conexiones PROPIAS) y el validador detecta post-hoc. Cierre real: HSM/KMS (ADR-022, triggers T1-T4). (2) TECHO ⑤b VERDE FABRICABLE: con la clave del motor, la puerta legítima fabrica un paquete VERDE completo con GSH arbitrario — demostrado por el Auditor 13 (AT-07, GSH fabricado 1cd27c33… ≠ canal externo; log del handoff AT-07_fabrica_verde.log, sha256 aa1b07b70a2e0766…). Única defensa: canal separado con los TRES valores + regla del validador JSON (ADR-014 ⑤b; mantenido en esta fase). (3) TECHO H11 AMNISTÍA DE TOKENS: 47 tokens de composiciones REG estructurales sin fila en el diccionario — dict_check VERDE con amnistía §9 declarada; cerrar exige reescribir 47 composiciones (costo alto, riesgo nulo declarado). (4) TECHOS H15+H21+H23+H25 (ENCADENADOS): la criptografía del taller es declarativa (H15); sin cripto asimétrica operativa toda identidad de operador es declarativa (H21), la atribución de rechazos es suplantable (H23) y la semilla ε del Buscador es predecible (H25) — todos bloqueados por el mismo padre: HSM/KMS diferido con triggers T1-T4 (ADR-022). (5) TECHOS H16/H18 DIARIOS VIVOS: el diario del juez crece con cada corrida (35 filas) y la evidencia de la fase en curso se escribe tras la firma — ancla de prefijo (H16) y exclusiones EVID_VIVAS por directorio y nombre (H18): por diseño event-sourcing, compactar destruiría evidencia. (6) TECHOS H20/H24 NÚCLEO ROJO-ESPERADO: el núcleo recién nacido no puede demostrar NEW-06 sin filas de uso ni los checks F/A sin dominio sembrado — documentado en README_MICROTEST (interpretación por contexto, v11.2). (7) TECHO A13-N06 HUECO FORENSE 1-155: 163 changesets vs 8 specs persistidas en changeset_spec (la persistencia nació en #156): reinsertar specs históricas sería RECONSTRUCCIÓN (fabricar evidencia), no recuperación — el hueco se declara y la frontera es la fila #156. (8) TECHO A13-C01 (RESUELTO POR ADR-023): la holgura de 12 B del módulo de checks del juez dejó de ser cuello de botella con el techo de 52 KiB; el archivo sigue intocado (47988 B) por disciplina. REGLA COMÚN: un techo sin ataque que lo demuestre no es techo, es pereza — este ADR solo registra lo demostrado.",
+   "nota_enmienda": "Fase 13 (Diseñador 13): formaliza los techos con sus ataques y hashes; P7 del plan. ADR-022 ya cubre el diferimiento HSM/KMS con triggers T1-T4.",
+   "supersedes": null,
+   "replaced_by": null
+  },
+  {
+   "op": "dependency_add",
+   "edges": [
+    {"origen": "ADR-025", "destino": "ADR-014", "tipo_arista": "deriva", "motivo": "el registro de límites declaró ⑤/⑤b/⑤c y los residuales; este ADR los formaliza como techos con ataque y hash"},
+    {"origen": "ADR-025", "destino": "ADR-022", "tipo_arista": "deriva", "motivo": "los techos encadenados H15+H21+H23+H25 comparten el cierre diferido (HSM/KMS con triggers T1-T4)"}
+   ]
+  },
+  {
+   "op": "debt_update",
+   "id": "DEUDA-A13-N06",
+   "estado": "revisada",
+   "nota": " · Techo formalizado por ADR-025 (fase 13, changeset #164): hueco forense 1-155 declarado — 163 changesets vs 8 specs persistidas (la persistencia nació en #156); reinsertar sería fabricar evidencia."
+  },
+  {
+   "op": "debt_update",
+   "id": "DEUDA-H15",
+   "estado": "revisada",
+   "nota": " · Techo formalizado por ADR-025 (fase 13): criptografía declarativa — demostrado por AT-07 (VERDE fabricado, log sha256 aa1b07b7…); cierre real diferido con triggers T1-T4 (ADR-022)."
+  },
+  {
+   "op": "debt_update",
+   "id": "DEUDA-H11",
+   "estado": "revisada",
+   "nota": " · Techo formalizado por ADR-025 (fase 13): amnistía de 47 tokens estructurales — dict_check VERDE con amnistía §9 declarada; cerrar exige reescribir 47 composiciones REG."
+  },
+  {
+   "op": "debt_update",
+   "id": "DEUDA-H16",
+   "estado": "revisada",
+   "nota": " · Techo formalizado por ADR-025 (fase 13): diario residual por diseño event-sourcing — ancla de prefijo del manifiesto; compactar destruiría evidencia."
+  },
+  {
+   "op": "debt_update",
+   "id": "DEUDA-H18",
+   "estado": "revisada",
+   "nota": " · Techo formalizado por ADR-025 (fase 13): evidencia viva de la fase en curso — exclusiones EVID_VIVAS por directorio y nombre (protocolo de publicación)."
+  },
+  {
+   "op": "debt_update",
+   "id": "DEUDA-H20",
+   "estado": "revisada",
+   "nota": " · Techo formalizado por ADR-025 (fase 13): núcleo ROJO-esperado al nacer — documentado en README_MICROTEST (interpretación por contexto, v11.2)."
+  },
+  {
+   "op": "debt_update",
+   "id": "DEUDA-H24",
+   "estado": "revisada",
+   "nota": " · Techo formalizado por ADR-025 (fase 13): NEW-06 sin denominador en núcleo recién nacido — mismo régimen que H20."
+  },
+  {
+   "op": "debt_update",
+   "id": "DEUDA-H21",
+   "estado": "revisada",
+   "nota": " · Techo formalizado por ADR-025 (fase 13): identidad de operador declarativa — bloqueada por H15; cierre diferido con ADR-022 (triggers T1-T4)."
+  },
+  {
+   "op": "debt_update",
+   "id": "DEUDA-H23",
+   "estado": "revisada",
+   "nota": " · Techo formalizado por ADR-025 (fase 13): atribución de rechazos suplantable (AT-06) — bloqueada por H15; ADR-022."
+  },
+  {
+   "op": "debt_update",
+   "id": "DEUDA-H25",
+   "estado": "revisada",
+   "nota": " · Techo formalizado por ADR-025 (fase 13): semilla ε predecible — bloqueada por H15; ADR-022."
+  },
+  {
+   "op": "meta_set",
+   "key": "FASE_13_T07",
+   "value": "Diseñador 13: ADR-025 techos formales con ataque y sha256 + 11 deudas a revisada (techo formalizado) — changeset #164; P7"
+  }
+ ]
+}

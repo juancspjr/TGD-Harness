@@ -1,0 +1,570 @@
+F22-Q-T07 · LOG DE EJECUCIÓN (salida cruda de los comandos de la fase)
+taller: eval_f16/taller/taller_v13 · ejecutor: agente@f22qt07
+comandos: python3 scripts/f22qt07/t12_baseline.py t13_inventario.py t14_contaminacion.py t15_sesion.py t16a_spec.py t16_prevuelo.py t17_corrida_real.py
+nota: la clave raíz NO aparece en este log (canal separado + LLAVE_RESCATE.txt del entregable)
+══════════════════════════════════════════════════════════════════════════════
+
+
+──── t12 · V0.1 confirmación base (validate crudo) ────
+==============================================================================
+TGD · tgd_validate.py — auditoría forense del SSoT (fase 8: hallazgos + filtros DFD + H01–H08 + NEW-01/02/03 + NEW-04 DOMINIO_ANCLADO + NEW-05 MEMORIA_ANCLADA + NEW-06 USO_GOBERNADO — binding-driven, ADR-017/018/019)
+GLOBAL_STATE_HASH: d01db908e4417a31f03d1f66d267c2ffbeccbce1b3c727d0decab567c9f91f0c
+==============================================================================
+[VERDE] F01    Matemática del diccionario a nivel RUTA (H04/H05)
+         79 rutas en figura = 79 rutas en diccionario · multiconjunto de rutas idéntico: ni duplicadas, ni sin dibujar, ni sin entrada
+[VERDE] F02    Átomo huérfano: regla general (todo átomo usado está definido)
+         todo token usado en flujos activos está definido (átomo §7, registro de almacén o literal del dominio); 0 huérfanos
+[VERDE] F03    Bypass de seguridad MCP vs Skill (binding decision_absorcion)
+         cerrado: ADR-011 declara que todo MCP con capacidad pasa por el Gate de Absorción
+[VERDE] F04    Ceguera de GraphFlow (fail-closed, bindings)
+         fail-closed declarado en PDR-003 con criterio GRAPH_FAIL_CLOSED: si el grafo no valida, corren TODOS los tests
+[VERDE] F05    Almacén derivado reconstruible desde su fuente (bindings)
+         homologados: D5 declara ser fuente única de reconstrucción, D8 declara reconstruible y el grafo lleva la arista D5 -deriva-> D8
+[VERDE] F06    Despliegue N1: quién llena el registro inicial (binding)
+         definido en PDR-008: el registro inicial de skills y decisiones se llena en N0/N1 antes de encender el gate
+[VERDE] F07    Juez independiente en el DFD (bindings gate/juez/acta)
+         el juez P8 existe con sus flujos: P6.3 → P8 (acta sin firmar) y P8 → D6 (acta firmada). El Gate calcula, el Juez firma
+[VERDE] F08    Escritura ilegal al registro canónico (bindings)
+         todas las escrituras a D1 salen de P1 (escritor único respetado)
+[VERDE] F09    Caja negra de contratos (generador AST)
+         39 contrato(s) generado(s) por tgd_contract_scan.py (AST de Python: ast.parse + walk), con hash de código y refs al Nivel 1
+[VERDE] F10    Huérfano README (proceso generador, bindings)
+         el generador P9 existe con su flujo P9 → P7 (README regenerado ingresa al acta/publicación)
+[VERDE] F11    Acta sin hash de la evidencia (bindings)
+         el acta (D6/acta) incluye evidencia ( raiz_firmada + { entrada_evidencia } ): cada veredicto cita la raíz Merkle y las entradas que lo respaldan
+[VERDE] F12    Cola humana sin almacén (binding)
+         el almacén D9 (cola de revisión humana) existe con flujos que lo alimentan
+[VERDE] F13    Límite de fan-out declarado con criterio (bindings)
+         ADR-003 declara límite máximo de fan-out con criterio CONTRACT_FANOUT_EXCEEDED
+[VERDE] F14    Pausa invisible (notificación al propietario, bindings)
+         la pausa por desvío emite 'notificación de pausa' (P6.2 → E2): el propietario se entera en el acto
+[VERDE] A01    Bucle infinito del test (efímero vs producto, binding)
+         resuelto en PDR-009: los tests del propio gate son efímeros (se regeneran por ciclo, no son código de producto) y el gate se prueba con un doble en memoria
+[VERDE] A02    Carrera del grafo (bloqueo del lector, bindings)
+         el turno de lectura exige el flujo 'grafo sincronizado' (D7 → P4): el lector se bloquea hasta la sincronización
+[VERDE] A03    Cuello de botella humano (SLA/fallback, bindings)
+         resuelto en PDR-010: SLA para conflictos, con escalado y decaimiento del flujo (no del sistema) y criterio HUMAN_SLA_EXPIRED
+[VERDE] A04    Gate ciego a objeciones (bindings)
+         las objeciones entran a P6.1 como insumo obligatorio, con criterio GATE_BLIND_TO_OBJECTIONS: sin disenso evaluado no hay veredicto
+[VERDE] H01    Vistas editadas a mano (tabla views + regeneración)
+         biyección: 10 publicadas = 10 regenerables = 10 archivos en disco (conjuntos idénticos, cualquier extensión) · tabla views: los archivos entregados coinciden con su sha256 registrado y todos están publicados · TGD_07: deriva de CONTADORES DE DIARIOS reconciliada (H09: la vista cuenta defect_log en tiempo real y esta validación añade filas al diario; regenerar las vistas antes de empaquetar la cierra) · regeneración: las vistas del paquete son byte a byte la función pura del estado
+[VERDE] H02    SSOT_META_STALE + cadena changesets + guard TX_OWNER
+         ssot_meta.GLOBAL_STATE_HASH coincide con el recalculado · changeset #311 hash_after coincide con el estado actual · cadena de transacciones continua (311 eslabones, sin cortes, ids consecutivos sin huecos) · guard total: 102 disparadores sobre 34 tablas (18 gobernadas + 16 diarios; instalado)
+[VERDE] H06    Dependencias con extremos declarados, sin ciclos (DEP_ENDPOINT_UNDECLARED)
+         todo extremo de las 543 aristas activas es un nodo declarado y el grafo es acíclico en autoridad (las aristas deprecadas decaen con motivo, no se borran) · 12 ciclo(s) de acoplamiento real 'usa' entre módulos declarados (imports recíprocos del motor, ADR-037 §ciclos — medidos y declarados, no ocultos)
+[VERDE] H07    Grafo sin huérfanos (GRAPH_ORPHAN, ADR-004)
+         los 321 nodos declarados (procesos, almacenes, decisiones y entidades) participan del grafo de impacto: cero huérfanos (GRAPH_ORPHAN limpio)
+[VERDE] H08    Escritores declarados vs reales (store_writers)
+         todo escritor real por flujos tiene su fila en store_writers y stores.writer es escritor primario con flujo activo
+[VERDE] NEW-01 Guard total + token TX_OWNER + sello application_id (ADR-015)
+         guard total: 102 disparadores = 102 esperados por el motor (18 tablas gobernadas + 16 diarios × 3, verificados nombre a nombre y SQL a SQL contra tgd_common) · sello de procedencia 0x54474433 presente · sin sesiones colgantes: el bypass directo de NEW-01 (poner/commitear/borrar TX_OWNER, SQL suelto, changeset falso) aborta en la base misma
+[VERDE] NEW-02 Manifiesto firmado: HMAC antes de leer, anclas contra la DB (ADR-015)
+         firma HMAC-SHA256 verificada ANTES de leer; anclas conformes: estado d01db908e441…, sello, 42 contratos del motor, 10 vistas, 18 tablas gobernadas, diario de changesets completo, diarios del juez anclados (prefijo de defect_log, ssot_meta sin TX_OWNER, tabla views), 194 archivos de evidencia estable y pliego del auditor anclado (10 archivos: NEW-D). El informativo (sha del archivo binario, contadores vivos H09, evidencia viva DEUDA-H18) no es ancla por diseño: crece con cada corrida del juez.
+[VERDE] NEW-03 Coherencia de publicaciones: n_publicadas/n_rutas_distintas vs registro vivo (NEW-C, fase 6)
+         registro de publicaciones coherente: 20 filas en views, 10 rutas canónicas distintas (≤ 10 regenerables) — ancla NEW-03 verificada contra el registro vivo
+[VERDE] NEW-04 DOMINIO_ANCLADO: bindings requeridos sembrados, activos y resolviendo (ADR-017, fase 7.5)
+         dominio anclado: 27 bindings activos cubren los 28 requeridos por los 16 checks de dominio; cada valor resuelve a un nodo existente del tipo declarado y cada ref_decision está accepted
+[VERDE] NEW-05 MEMORIA_ANCLADA: si MEMORIA_GENERACION ≥ 1, system_patterns estructuralmente válida (ADR-018, fase 7.5)
+         memoria anclada (generación 1): 39 patrones activos con taxonomía cerrada, esquema JSON válido, confianza ∈ [0,1] y origen hash presente — la memoria consulta, nunca ejecuta (RI-8)
+[VERDE] NEW-06 USO_GOBERNADO: telemetría V4 válida y coherente con el diario (ADR-019, fase 8)
+         uso gobernado (V4): 18 fila(s) de telemetría sin dobles logs, sin patrones fantasma, sin PENDING coherentes-con-diario, proyecto_id 8-hex anónimo; denominador 229 outcome(s) sin huecos con n_usos recalculado — la telemetría consulta, el juez firma (RI-8, ADR-019)
+[VERDE] PREFLIGHT PREFLIGHT_EVIDENCE_COMPLETA: dataset de intentos peligrosos jsonl ↔ tabla espejo (ADR-010 fase 11, #119/#120)
+         dataset de intentos peligrosos reconciliado: 51 línea(s) en el jsonl = MAX(id) de preflight_rejects · última línea con su reject_id y sha256 — el archivo y la base se delatan mutuamente (invariante de fase 11, cero pérdida de comportamiento)
+[VERDE] DFD-1  Filtro ENTRADA: átomo por flecha
+         todas las composiciones de flujos activos usan átomos, registros o literales definidos
+[VERDE] DFD-2  Filtro SALIDA: cero huérfanos
+         todo proceso y todo almacén participa en al menos un flujo activo (cero huérfanos)
+[VERDE] DFD-3  Filtro ESTADO: fail-closed (bindings)
+         fail-closed garantizado: grafo dudoso ⇒ corren todos los tests; desvío ⇒ PAUSA con commit bloqueado y notificación al propietario
+[VERDE] DFD-4  Filtro SECUENCIA: flechas entre nodos declarados
+         toda flecha activa une nodos declarados (procesos, almacenes o entidades del SSoT): el orden es verificable
+[VERDE] DFD-5  Filtro RESPONSABILIDAD: sin duplicados, última palabra definida (bindings)
+         sin procesos duplicados; escritor único de D1: P1; última palabra del veredicto: juez distinto del gate que calcula
+[VERDE] MONO   SCHEMA_VERSION_MONOTONA: la versión del esquema solo sube, jamás baja (A12-N01, enmienda ADR-017 fase 12)
+         versión de esquema monótona: declarada v11, motor soporta hasta v11; las migraciones anclan la versión solo si es mayor (criterio F12-SCHEMA-MONOTONA, enmienda ADR-017 fase 12; check 36 de fase 13, A12-N01)
+[VERDE] OBS-1  DELIVERED == RUNNING: el taller coincide con el último ZIP entregado registrado (ADR-038 §OBS-1)
+         delivered == running: último ZIP F22L_RECUPERACION_GOBERNANZA.zip (sha256 PENDIENTE_SH…) declara GSH d01db908e441… == GSH del taller (311 entregas registradas)
+[VERDE] OBS-2  DERIVATION == REALITY: graph_derivations recomputado contra contracts y el grafo real (ADR-038 §OBS-2)
+         derivation == reality: 92 conexiones de contracts = 92 aristas usa activas; 4 filas del diario con nodos existentes — el grafo derivado coincide con su fuente (recomputado ahora, no confiado)
+[VERDE] OBS-3  INTENT == SUCCESS: conteo POST-commit del diario vs grafo, no rowcount (ADR-038 §OBS-3)
+         intent == success: 4 fila(s) del diario verificadas POST-commit (SELECT COUNT del grafo, no rowcount) — el conteo declarado coincide con la realidad del grafo
+[VERDE] HONESTY PHASE_COMPLETION_HONESTY: sin desviaciones graves abiertas ni tareas fantasma al cerrar fase (F14 T4, ADR-026 §4)
+         0 hallazgos abiertos · 0 sesiones colgantes · toda cita FASE_* apunta a un eslabón real — la completación de fase es honesta estructuralmente, no declarativa (F14 T4, ADR-026 §4)
+[VERDE] PATTERN PATTERN_CONFORMANCE: conformidad de forma post-umbral — 3 códigos ROJO + grandfathering (F16, ADR-027 §3)
+         123 unidad(es) post-umbral (>176) examinadas contra 4 patrón(es) de forma: 0 divergencias · 0 drift · 4 regla(s) semántica(s) ejecutables conformes — el diario previo al umbral queda exento por ley (grandfathering, ADR-027 §3)
+[VERDE] SPEC-ANCLA SPEC_DIARIO_ANCLADO: el diario de specs (changeset_spec) está firmado en el manifiesto — A10-redo sobre spec_json es ROJO (F22-L, ADR-039 §3; gap medido en F22-K R.5.3)
+         SPEC-ANCLA: diario de specs firmado · sha256 ca50519544ce4267… (151 specs)
+[VERDE] TASKS  TASKS_GOBERNANZA: tareas sin huérfanas, completadas con evidencia, saltos con motivo, horizonte p1 declarado (F22-L, ADR-039 §2)
+         gobernanza de tareas: 43 fila(s) (completada=25 · pendiente=13 · saltada_con_declaracion=5); reglas i-iii sin violaciones
+[VERDE] CONN-DECLARED CONNECTIONS_DECLARED: toda implementación nueva declara conexiones productor→consumidores→gate; índice CONNECTIONS_INDEX coherente con los lectores SQL reales (F22-M-02 · C09, ADR-039 §3-bis)
+         CONNECTIONS_DECLARED: 35 tablas cubiertas · 0 nuevas post-umbral declaradas · 0 exentas por grandfathering (pre-257, motivo registrado en el índice) · alimenta_gate=35/86 — la brecha capacidad↔gate es visible y exigible
+[VERDE] DIAG-VERIFIED DIAGNOSTIC_VERIFIED: toda fase de diagnóstico/simulación post-umbral declara ≥1 hallazgo T.11/T.12 (qué no medí / qué cambiaría la conclusión) en audit_findings (F22-Q-T04 · C50-C53)
+         DIAGNOSTIC_VERIFIED: F22-Q: 9 hallazgo(s) T.11/T.12 · F22-Q-T04: 2 hallazgo(s) T.11/T.12 · F22-Q-T05: 3 hallazgo(s) T.11/T.12 · F22-Q-T06: 6 hallazgo(s) T.11/T.12 — qué-no-medí y qué-cambiaría son exigibles, no prosa
+[VERDE] FIX-REPORTED FIX_REPORTED: todo FIX_REPORT visible está declarado y verificable; publicar sin reporte es ROJO (F22-Q-T04 · C49)
+         FIX_REPORTED: 18 reportes en disco verificables (glob FIX_REPORT_*.json — hotfix F22-Q-T05/ADR-046) · 21 changesets post-288 con FIX_REPORT de fase en la raíz — publicar sin reporte es ROJO (C49)
+[VERDE] HIJO-VERIFIED HIJO-VERIFICADO: el núcleo hijo evolutivo existe, micro-test 9/9 registrado, estado coherente y fail-closed con clave propia (F22-Q-T04 · C42-C44)
+         HIJO-VERIFICADO: micro-test 9/9 ok · paquete completo · padre MEMORIA_GENERACION=1 · origen 6915fbd8942f7105… — herencia por patrones agnósticos verificada (C42-C44)
+[VERDE] PARED-PUERTA PARED-PUERTA-CONFORMES: formas y rutas declaradas por la pared == fuente única de la puerta; drift nombrado por op (F22-N-T01 · H2, ADR-047)
+         PARED-PUERTA: 12 ops con forma declarada y 2 con rutas (AST pared == AST puerta, drift 0 — F22-N-T01/H2)
+[VERDE] GATE-PLAN GATE-PLAN: toda fase post-umbral con changesets aplicados declara Parte 0 como hallazgo y cada eslabón queda anclado a una tarea completada de su fase; specs de plan sin Parte 0 o sin prueba de cierre son ROJO (F22-Q-T06 · ADR-046/ADR-048)
+         GATE-PLAN: F22-Q-T06: 1 eslabón(es) · P0=sí · T.11/T.12=5 — la LEY es gate: Parte 0 + cierre por changeset + no-medibles, exigibles desde #311 (F22-Q-T06, ADR-046/048)
+==============================================================================
+VEREDICTO: VERDE — 49/49 verificaciones conformes, 0 defecto(s) bloqueante(s)
+
+
+──── t13 · V0.3 inventario exhaustivo (crudo) ────
+════════════════════════════════════════════════════════════════
+ F22-Q-T07 · V0.3 — INVENTARIO EXHAUSTIVO (salida cruda)
+ taller: eval_f16/taller/taller_v13 · solo lectura
+════════════════════════════════════════════════════════════════
+
+── 1 · MÓDULOS DEL MOTOR (ls 01_Motor_SSoT/*.py) ──
+   tgd_amend.py
+   tgd_apply_change.py
+   tgd_audit.py
+   tgd_battery.py
+   tgd_battery_f10.py
+   tgd_battery_f11.py
+   tgd_battery_f11b.py
+   tgd_battery_f11c.py
+   tgd_battery_f11d.py
+   tgd_battery_f15.py
+   tgd_battery_f16.py
+   tgd_battery_f8.py
+   tgd_battery_f9.py
+   tgd_broker.py
+   tgd_checks_v2.py
+   tgd_common.py
+   tgd_connections_check.py
+   tgd_connections_index.py
+   tgd_contract_scan.py
+   tgd_diagnostic_check.py
+   tgd_dict_check.py
+   tgd_evolve.py
+   tgd_generate_estado.py
+   tgd_generate_project_docs.py
+   tgd_generate_views.py
+   tgd_graph.py
+   tgd_init.py
+   tgd_jev_api.py
+   tgd_manifest.py
+   tgd_memory.py
+   tgd_memory_compiler.py
+   tgd_microtest_f11.py
+   tgd_obs.py
+   tgd_package.py
+   tgd_pattern_arbiter.py
+   tgd_preflight.py
+   tgd_restore.py
+   tgd_sanitize.py
+   tgd_seed_data.py
+   tgd_tasks_check.py
+   tgd_telemetry.py
+   tgd_validate.py
+   → 42 módulos
+
+── 2 · CHECKS DEL GATE (parse del output crudo de tgd_validate.py) ──
+   [VERDE] F01    Matemática del diccionario a nivel RUTA (H04/H05)
+   [VERDE] F02    Átomo huérfano: regla general (todo átomo usado está definido)
+   [VERDE] F03    Bypass de seguridad MCP vs Skill (binding decision_absorcion)
+   [VERDE] F04    Ceguera de GraphFlow (fail-closed, bindings)
+   [VERDE] F05    Almacén derivado reconstruible desde su fuente (bindings)
+   [VERDE] F06    Despliegue N1: quién llena el registro inicial (binding)
+   [VERDE] F07    Juez independiente en el DFD (bindings gate/juez/acta)
+   [VERDE] F08    Escritura ilegal al registro canónico (bindings)
+   [VERDE] F09    Caja negra de contratos (generador AST)
+   [VERDE] F10    Huérfano README (proceso generador, bindings)
+   [VERDE] F11    Acta sin hash de la evidencia (bindings)
+   [VERDE] F12    Cola humana sin almacén (binding)
+   [VERDE] F13    Límite de fan-out declarado con criterio (bindings)
+   [VERDE] F14    Pausa invisible (notificación al propietario, bindings)
+   [VERDE] A01    Bucle infinito del test (efímero vs producto, binding)
+   [VERDE] A02    Carrera del grafo (bloqueo del lector, bindings)
+   [VERDE] A03    Cuello de botella humano (SLA/fallback, bindings)
+   [VERDE] A04    Gate ciego a objeciones (bindings)
+   [VERDE] H01    Vistas editadas a mano (tabla views + regeneración)
+   [VERDE] H02    SSOT_META_STALE + cadena changesets + guard TX_OWNER
+   [VERDE] H06    Dependencias con extremos declarados, sin ciclos (DEP_ENDPOINT_UNDECLARED)
+   [VERDE] H07    Grafo sin huérfanos (GRAPH_ORPHAN, ADR-004)
+   [VERDE] H08    Escritores declarados vs reales (store_writers)
+   [VERDE] NEW-01 Guard total + token TX_OWNER + sello application_id (ADR-015)
+   [VERDE] NEW-02 Manifiesto firmado: HMAC antes de leer, anclas contra la DB (ADR-015)
+   [VERDE] NEW-03 Coherencia de publicaciones: n_publicadas/n_rutas_distintas vs registro vivo (NEW-C, fase 6)
+   [VERDE] NEW-04 DOMINIO_ANCLADO: bindings requeridos sembrados, activos y resolviendo (ADR-017, fase 7.5)
+   [VERDE] NEW-05 MEMORIA_ANCLADA: si MEMORIA_GENERACION ≥ 1, system_patterns estructuralmente válida (ADR-018, fase 7.5)
+   [VERDE] NEW-06 USO_GOBERNADO: telemetría V4 válida y coherente con el diario (ADR-019, fase 8)
+   [VERDE] PREFLIGHT PREFLIGHT_EVIDENCE_COMPLETA: dataset de intentos peligrosos jsonl ↔ tabla espejo (ADR-010 fase 11, #119/#120)
+   [VERDE] DFD-1  Filtro ENTRADA: átomo por flecha
+   [VERDE] DFD-2  Filtro SALIDA: cero huérfanos
+   [VERDE] DFD-3  Filtro ESTADO: fail-closed (bindings)
+   [VERDE] DFD-4  Filtro SECUENCIA: flechas entre nodos declarados
+   [VERDE] DFD-5  Filtro RESPONSABILIDAD: sin duplicados, última palabra definida (bindings)
+   [VERDE] MONO   SCHEMA_VERSION_MONOTONA: la versión del esquema solo sube, jamás baja (A12-N01, enmienda ADR-017 fase 12)
+   [VERDE] OBS-1  DELIVERED == RUNNING: el taller coincide con el último ZIP entregado registrado (ADR-038 §OBS-1)
+   [VERDE] OBS-2  DERIVATION == REALITY: graph_derivations recomputado contra contracts y el grafo real (ADR-038 §OBS-2)
+   [VERDE] OBS-3  INTENT == SUCCESS: conteo POST-commit del diario vs grafo, no rowcount (ADR-038 §OBS-3)
+   [VERDE] HONESTY PHASE_COMPLETION_HONESTY: sin desviaciones graves abiertas ni tareas fantasma al cerrar fase (F14 T4, ADR-026 §4)
+   [VERDE] PATTERN PATTERN_CONFORMANCE: conformidad de forma post-umbral — 3 códigos ROJO + grandfathering (F16, ADR-027 §3)
+   [VERDE] SPEC-ANCLA SPEC_DIARIO_ANCLADO: el diario de specs (changeset_spec) está firmado en el manifiesto — A10-redo sobre spec_json es ROJO (F22-L, A
+   [VERDE] TASKS  TASKS_GOBERNANZA: tareas sin huérfanas, completadas con evidencia, saltos con motivo, horizonte p1 declarado (F22-L, ADR-039 §2)
+   [VERDE] CONN-DECLARED CONNECTIONS_DECLARED: toda implementación nueva declara conexiones productor→consumidores→gate; índice CONNECTIONS_INDEX coheren
+   [VERDE] DIAG-VERIFIED DIAGNOSTIC_VERIFIED: toda fase de diagnóstico/simulación post-umbral declara ≥1 hallazgo T.11/T.12 (qué no medí / qué cambiaría 
+   [VERDE] FIX-REPORTED FIX_REPORTED: todo FIX_REPORT visible está declarado y verificable; publicar sin reporte es ROJO (F22-Q-T04 · C49)
+   [VERDE] HIJO-VERIFIED HIJO-VERIFICADO: el núcleo hijo evolutivo existe, micro-test 9/9 registrado, estado coherente y fail-closed con clave propia (F2
+   [VERDE] PARED-PUERTA PARED-PUERTA-CONFORMES: formas y rutas declaradas por la pared == fuente única de la puerta; drift nombrado por op (F22-N-T01 · H
+   [VERDE] GATE-PLAN GATE-PLAN: toda fase post-umbral con changesets aplicados declara Parte 0 como hallazgo y cada eslabón queda anclado a una tarea com
+   → 49 checks (49 VERDE · 0 ROJO)
+
+── 3 · DECISIONES (SELECT id FROM decisions ORDER BY id) ──
+   ADRs (47): ADR-000, ADR-001, ADR-002, ADR-003, ADR-004, ADR-005, ADR-006, ADR-007, ADR-008, ADR-009, ADR-010, ADR-011, ADR-012, ADR-013, ADR-014, ADR-015, ADR-016, ADR-017, ADR-018, ADR-019, ADR-020, ADR-021, ADR-022, ADR-023, ADR-024, ADR-025, ADR-026, ADR-027, ADR-028, ADR-030, ADR-031, ADR-032, ADR-033, ADR-034, ADR-035, ADR-037, ADR-038, ADR-039, ADR-042, ADR-043, ADR-044, ADR-045, ADR-046, ADR-047, ADR-048, ADR-CAFE-01, ADR-MICROTEST-CTX
+   PDRs (14): PDR-000, PDR-001, PDR-002, PDR-003, PDR-004, PDR-005, PDR-006, PDR-007, PDR-008, PDR-009, PDR-010, PDR-011, PDR-040, PDR-041
+   → 61 decisiones (47 ADR + 14 PDR)
+
+── 4 · PATRONES (SELECT patron_id, categoria, estado FROM system_patterns) ──
+   P-CONSTRUCCION-PLANES-001        GOBERNANZA         active
+   P-ORQUESTACION-001               GOBERNANZA         active
+   P-ORQUESTACION-002               GOBERNANZA         active
+   PAT-ARQ-CAP-007                  ARQUITECTURA_RENDIMIENTO active
+   PAT-ARQ-FAN-008                  ARQUITECTURA_RENDIMIENTO active
+   PAT-ARQ-IDX-009                  ARQUITECTURA_RENDIMIENTO active
+   PAT-ERG-DIV-017                  ERGONOMIA_MANTENIBILIDAD active
+   PAT-ERG-DOC-015                  ERGONOMIA_MANTENIBILIDAD active
+   PAT-ERG-EST-016                  ERGONOMIA_MANTENIBILIDAD active
+   PAT-FORM-ABORT-002               GOBERNANZA         active
+   PAT-FORM-CHAIN-001               GOBERNANZA         active
+   PAT-FORM-DECRET-004              GOBERNANZA         active
+   PAT-FORM-EXPECTHASH-003          GOBERNANZA         active
+   PAT-GOB-CONC-001                 GOBERNANZA         active
+   PAT-GOB-CTR-003                  GOBERNANZA         active
+   PAT-GOB-DOM-005                  GOBERNANZA         active
+   PAT-GOB-ESC-006                  GOBERNANZA         active
+   PAT-GOB-EST-002                  GOBERNANZA         active
+   PAT-GOB-FAN-004                  GOBERNANZA         active
+   PAT-INT-ONB-020                  INTEGRACION_ABSORCION active
+   PAT-INT-SBX-018                  INTEGRACION_ABSORCION active
+   PAT-INT-SCH-019                  INTEGRACION_ABSORCION active
+   PAT-MOD-AMN-029                  MODELOS_DECISION   active
+   PAT-MOD-DEU-030                  MODELOS_DECISION   active
+   PAT-MOD-VER-028                  MODELOS_DECISION   active
+   PAT-PROC-HONESTY-001             GOBERNANZA         active
+   PAT-PROC-SANDBOX-001             GOBERNANZA         active
+   PAT-RES-CHK-012                  RESILIENCIA        active
+   PAT-RES-EXT-013                  RESILIENCIA        active
+   PAT-RES-FK-010                   RESILIENCIA        active
+   PAT-RES-PUB-014                  RESILIENCIA        active
+   PAT-RES-UNQ-011                  RESILIENCIA        active
+   PAT-SEG-ANC-026                  SEGURIDAD_HACKER   active
+   PAT-SEG-BYP-024                  SEGURIDAD_HACKER   active
+   PAT-SEG-CAR-027                  SEGURIDAD_HACKER   active
+   PAT-SEG-ENT-022                  SEGURIDAD_HACKER   active
+   PAT-SEG-KEY-021                  SEGURIDAD_HACKER   active
+   PAT-SEG-PUB-025                  SEGURIDAD_HACKER   active
+   PAT-SEG-SMB-023                  SEGURIDAD_HACKER   active
+   → 39 patrones (39 active)
+
+── 5 · TABLAS (SELECT name FROM sqlite_master WHERE type='table') ──
+   audit_findings                   DIARIO
+   audit_reasoning                  DIARIO
+   audit_sessions                   DIARIO
+   broker_events                    DIARIO
+   changeset_outcome                DIARIO
+   changeset_spec                   DIARIO
+   changesets                       DIARIO
+   contracts                        GOBERNADA
+   criteria                         GOBERNADA
+   debts                            GOBERNADA
+   decisions                        GOBERNADA
+   defect_log                       DIARIO
+   deliverables                     DIARIO
+   dependencies                     GOBERNADA
+   domain_bindings                  GOBERNADA
+   domain_literals                  GOBERNADA
+   elements                         GOBERNADA
+   entities                         GOBERNADA
+   figure_labels                    GOBERNADA
+   flows                            GOBERNADA
+   graph_derivations                sin-clasificar
+   impact_analyses                  DIARIO
+   jev_evaluations                  DIARIO
+   pattern_absorptions              DIARIO
+   pattern_proposals                DIARIO
+   preflight_rejects                DIARIO
+   processes                        GOBERNADA
+   ssot_meta                        DIARIO
+   store_records                    GOBERNADA
+   store_writers                    GOBERNADA
+   stores                           GOBERNADA
+   system_pattern_usage             GOBERNADA
+   system_patterns                  GOBERNADA
+   tasks                            GOBERNADA
+   views                            DIARIO
+   → 35 tablas (18 gobernadas + 16 diarios)
+
+── 6 · VISTAS (SELECT DISTINCT ruta FROM views) ──
+   ../03_Documentacion_Vistas/README.md
+   ../03_Documentacion_Vistas/TGD_01_ADRs.md
+   ../03_Documentacion_Vistas/TGD_02_PDRs.md
+   ../03_Documentacion_Vistas/TGD_03_DFDs.md
+   ../03_Documentacion_Vistas/TGD_07_SSoT_DB.md
+   ../03_Documentacion_Vistas/mermaid/er_ssot.mmd
+   ../03_Documentacion_Vistas/mermaid/nivel0.mmd
+   ../03_Documentacion_Vistas/mermaid/nivel1.mmd
+   ../03_Documentacion_Vistas/mermaid/nivel2.mmd
+   ../03_Documentacion_Vistas/mermaid/nivel3.mmd
+   vistas/README.md
+   vistas/TGD_01_ADRs.md
+   vistas/TGD_02_PDRs.md
+   vistas/TGD_03_DFDs.md
+   vistas/TGD_07_SSoT_DB.md
+   vistas/mermaid/er_ssot.mmd
+   vistas/mermaid/nivel0.mmd
+   vistas/mermaid/nivel1.mmd
+   vistas/mermaid/nivel2.mmd
+   vistas/mermaid/nivel3.mmd
+   → 20 rutas canónicas
+
+── 7 · TAREAS (SELECT estado, COUNT(*) FROM tasks GROUP BY estado) ──
+   completada: 25
+   pendiente: 13
+   saltada_con_declaracion: 5
+   pendientes/curso: 13 → ['F22-M-01-T01 (F22-M-01)', 'F22-M-01-T05 (F22-M-01)', 'F22-M-01-T06 (F22-M-01)', 'F22-M-01-T07 (F22-M-01)', 'F22-M-01-T10 (F22-M-01)', 'F22-M-01-T11 (F22-M-01)', 'F22-M-02-C11 (F22-M-02)', 'F22-M-02-CS-D (F22-M-02)', 'F22-M-T04 (F22-M)', 'F22-M-T05 (F22-M)', 'F22-Q-T01 (F22-Q)', 'F22-R-T01 (F22-R)', 'F22-S-T01 (F22-S)']
+   → 43 tareas
+
+── 8 · DIARIO DE AUDITORÍA ──
+   hallazgos tipo ataque: 3
+   hallazgos tipo hallazgo: 21
+   hallazgos tipo mejora: 29
+   → 30 sesiones · 53 hallazgos · 4 razonamientos
+
+── 9 · FIX_REPORTs · EVIDENCIA · DOCS (filesystem) ──
+   FIX_REPORT_F21.json
+   FIX_REPORT_F22-G.json
+   FIX_REPORT_F22B.json
+   FIX_REPORT_F22F.json
+   FIX_REPORT_F22N.json
+   FIX_REPORT_F22QT04.json
+   FIX_REPORT_F22QT05.json
+   FIX_REPORT_F22QT06.json
+   FIX_REPORT_HERENCIA_AGNOSTICA_V11_1.json
+   FIX_REPORT_MICROTEST_CONTEXTO_V11_2.json
+   FIX_REPORT_PHASE_10.json
+   FIX_REPORT_PHASE_12.json
+   FIX_REPORT_PHASE_13.json
+   FIX_REPORT_PHASE_15.json
+   FIX_REPORT_PHASE_18.json
+   FIX_REPORT_PHASE_6.json
+   FIX_REPORT_PHASE_7_5.json
+   FIX_REPORT_PHASE_8.json
+   05_Documentacion_Proyecto/PROYECTO_ADR-048.md
+   05_Documentacion_Proyecto/PROYECTO_CAFE.md
+   05_Documentacion_Proyecto/PROYECTO_F22QT04_ORQUESTACION.md
+   05_Documentacion_Proyecto/PROYECTO_F22QT05_BOVEDA.md
+   05_Documentacion_Proyecto/PROYECTO_TGD_ADR027.md
+   05_Documentacion_Proyecto/TGD_ESTADO_CAPACIDADES.md
+   05_Documentacion_Proyecto/VERIFICACION_ADR-048.md
+   05_Documentacion_Proyecto/VERIFICACION_CAFE.md
+   05_Documentacion_Proyecto/VERIFICACION_F22QT04_ORQUESTACION.md
+   05_Documentacion_Proyecto/VERIFICACION_F22QT05_BOVEDA.md
+   05_Documentacion_Proyecto/VERIFICACION_TGD_ADR027.md
+   06_Herramientas_Auditor: ['validar_json_v2.py']
+   → 18 FIX_REPORTs · 236 archivos de evidencia · 11 docs de proyecto
+
+── 10 · CONTADORES DE LA BASE (SELECT COUNT(*) por tabla gobernada) ──
+   decisions                        61
+   criteria                        168
+   processes                        20
+   stores                           14
+   elements                         38
+   store_records                    29
+   domain_literals                  56
+   flows                            86
+   figure_labels                    86
+   dependencies                    549
+   contracts                        42
+   entities                        226
+   store_writers                    18
+   debts                            38
+   domain_bindings                  27
+   system_patterns                  39
+   system_pattern_usage             18
+   tasks                            43
+   changesets: 311 (268 aplicados)
+
+── TOTAL ESTRUCTURAL (módulos + checks + ADRs + patrones + tablas) ──
+   42 módulos + 49 checks + 47 ADRs + 39 patrones + 35 tablas = 212
+   ¿supera 80 elementos? SÍ
+
+
+──── t14 · Parte 1 contaminación (crudo) ────
+════════════════════════════════════════════════════════════════
+ F22-Q-T07 · PARTE 1 — ANÁLISIS DE CONTAMINACIÓN (core vs ejemplos)
+════════════════════════════════════════════════════════════════
+
+── 1 · BÚSQUEDA POR NOMBRE (find taller -iname ...) ──
+   04_Evidencia_Correcciones/herencia_agnostica/logs_demo/01_fundacion_cafe.txt      993 B
+   04_Evidencia_Correcciones/herencia_agnostica/specs_dominio_heredado/c-cafe-01-fundacion.json     4432 B
+   04_Evidencia_Correcciones/herencia_agnostica/specs_dominio_heredado/c-cafe-02-aristas.json     1009 B
+   04_Evidencia_Correcciones/herencia_agnostica/specs_dominio_heredado/c-cafe-venta-0001.json      887 B
+   04_Evidencia_Correcciones/herencia_agnostica/specs_dominio_heredado/c-cafe-venta-0002.json      960 B
+   04_Evidencia_Correcciones/herencia_agnostica/specs_dominio_heredado/atk-cafe-01-sql-inyectado.json      543 B
+   04_Evidencia_Correcciones/herencia_agnostica/expedientes/VERIFICACION_CAFETERIA.md     6804 B
+   04_Evidencia_Correcciones/herencia_agnostica/expedientes/PROYECTO_CAFETERIA.md    14324 B
+   05_Documentacion_Proyecto/PROYECTO_CAFE.md                    12735 B
+   05_Documentacion_Proyecto/VERIFICACION_CAFE.md                 5447 B
+   04_Evidencia_Correcciones/onboarding/TGD_Core_Clean.zip      118406 B
+   04_Evidencia_Correcciones/herencia_agnostica/c-herencia-agnostica-v11-1c.json     1677 B
+   04_Evidencia_Correcciones/herencia_agnostica/c-herencia-agnostica-v11-1b.json     1387 B
+   04_Evidencia_Correcciones/herencia_agnostica/c-herencia-agnostica-v11-1.json     4379 B
+   FIX_REPORT_HERENCIA_AGNOSTICA_V11_1.json                       5272 B
+   04_Evidencia_Correcciones/herencia_agnostica/LOG_10_HERENCIA_AGNOSTICA.txt    12549 B
+   04_Evidencia_Correcciones/tgd_logs/03_demo_rollback.log         787 B
+   PARRAFO_HONESTIDAD_RADICAL_DISENADOR_8.md                      3997 B
+   PARRAFO_HONESTIDAD_RADICAL_DISENADOR_7.md                      6263 B
+   PARRAFO_HONESTIDAD_RADICAL_DISENADOR_10.md                     5233 B
+   README_MICROTEST.md                                            5353 B
+   FIX_REPORT_MICROTEST_CONTEXTO_V11_2.json                       3415 B
+   _f18_t01_adr028.json                                           4497 B
+
+── 2 · BÚSQUEDA GLOBAL de TGD_Core_Clean.zip (find /home/z/my-project) ──
+   eval_f16/f18/regimen_test/copia/04_Evidencia_Correcciones/onboarding/TGD_Core_Clean.zip · 0.1 MB
+   eval_f16/taller/taller_v13/04_Evidencia_Correcciones/onboarding/TGD_Core_Clean.zip · 0.1 MB
+   eval_f16/f20/h1a/04_Evidencia_Correcciones/onboarding/TGD_Core_Clean.zip · 0.1 MB
+   eval_f16/f20/h1b/04_Evidencia_Correcciones/onboarding/TGD_Core_Clean.zip · 0.1 MB
+   eval_f16/f20/h2/04_Evidencia_Correcciones/onboarding/TGD_Core_Clean.zip · 0.1 MB
+   eval_f16/f19/canary_C/04_Evidencia_Correcciones/onboarding/TGD_Core_Clean.zip · 0.1 MB
+   eval_f16/f19/canary_A_ctrl/04_Evidencia_Correcciones/onboarding/TGD_Core_Clean.zip · 0.1 MB
+   eval_f16/f19/canary_C_ctrl/04_Evidencia_Correcciones/onboarding/TGD_Core_Clean.zip · 0.1 MB
+   eval_f16/f19/canary_B/04_Evidencia_Correcciones/onboarding/TGD_Core_Clean.zip · 0.1 MB
+   eval_f16/f19/canary_B_ctrl/04_Evidencia_Correcciones/onboarding/TGD_Core_Clean.zip · 0.1 MB
+   eval_f16/f19/canary_A/04_Evidencia_Correcciones/onboarding/TGD_Core_Clean.zip · 0.1 MB
+   eval_f16/f17/sbx17_B/04_Evidencia_Correcciones/onboarding/TGD_Core_Clean.zip · 0.1 MB
+   eval_f16/f17/backup_original_pre_v17/04_Evidencia_Correcciones/onboarding/TGD_Core_Clean.zip · 0.1 MB
+   eval_f16/f17/sbx17_A/04_Evidencia_Correcciones/onboarding/TGD_Core_Clean.zip · 0.1 MB
+   eval_f16/f17/smoke/04_Evidencia_Correcciones/onboarding/TGD_Core_Clean.zip · 0.1 MB
+   eval_f16/cierre/backup_original_pre_bateria/04_Evidencia_Correcciones/onboarding/TGD_Core_Clean.zip · 0.1 MB
+   eval_f16/cierre/smoke/04_Evidencia_Correcciones/onboarding/TGD_Core_Clean.zip · 0.1 MB
+   eval_f16/f16/sbx_A/04_Evidencia_Correcciones/onboarding/TGD_Core_Clean.zip · 0.1 MB
+   eval_f16/f16/backup_original_pre_f16/04_Evidencia_Correcciones/onboarding/TGD_Core_Clean.zip · 0.1 MB
+   eval_f16/f16/sbx_DEV/04_Evidencia_Correcciones/onboarding/TGD_Core_Clean.zip · 0.1 MB
+   eval_f16/f16/demo_E2/anfitrion/04_Evidencia_Correcciones/onboarding/TGD_Core_Clean.zip · 0.1 MB
+   eval_f16/f16/sbx_B/04_Evidencia_Correcciones/onboarding/TGD_Core_Clean.zip · 0.1 MB
+   eval_f16/f16/demo_E34/taller/04_Evidencia_Correcciones/onboarding/TGD_Core_Clean.zip · 0.1 MB
+
+── 3 · RAÍZ DEL TALLER (ls nivel 0, clasificación) ──
+   .env.example                                                    188 B
+   FIX_REPORT_F21.json                                            5794 B
+   FIX_REPORT_F22-G.json                                          4542 B
+   FIX_REPORT_F22B.json                                           3947 B
+   FIX_REPORT_F22F.json                                           2830 B
+   FIX_REPORT_F22N.json                                           2813 B
+   FIX_REPORT_F22QT04.json                                        1928 B
+   FIX_REPORT_F22QT05.json                                        2611 B
+   FIX_REPORT_F22QT06.json                                        5359 B
+   FIX_REPORT_HERENCIA_AGNOSTICA_V11_1.json                       5272 B
+   FIX_REPORT_MICROTEST_CONTEXTO_V11_2.json                       3415 B
+   FIX_REPORT_PHASE_10.json                                      14295 B
+   FIX_REPORT_PHASE_12.json                                      13605 B
+   FIX_REPORT_PHASE_13.json                                      18973 B
+   FIX_REPORT_PHASE_15.json                                       6743 B
+   FIX_REPORT_PHASE_18.json                                       4233 B
+   FIX_REPORT_PHASE_6.json                                       11660 B
+   FIX_REPORT_PHASE_7_5.json                                     13893 B
+   FIX_REPORT_PHASE_8.json                                       10419 B
+   PARRAFO_HONESTIDAD_RADICAL_DISENADOR_10.md                     5233 B
+   PARRAFO_HONESTIDAD_RADICAL_DISENADOR_7.md                      6263 B
+   PARRAFO_HONESTIDAD_RADICAL_DISENADOR_8.md                      3997 B
+   README_MICROTEST.md                                            5353 B
+   TGD_Pattern_Vault.json                                        22728 B
+   _f18_t01_adr028.json                                           4497 B
+   _f20a_deudas_hallazgos.json                                    4423 B
+   _f21_impacto.json                                              6460 B
+   _skill_test_spec.json                                           411 B
+   cs_adr022_enmienda.json                                        3213 B
+   cs_bateria_v17.json                                             620 B
+   cs_motor_f16.json                                               591 B
+   cs_motor_v17.json                                               637 B
+   empaquetado_v13.log                                           41665 B
+   empaquetado_v13_final.log                                     41666 B
+   empaquetado_v15.log                                            1783 B
+   spec_adr027.json                                              17708 B
+   spec_adr027_aceptacion.json                                   16771 B
+
+── 4 · H5 (adversarial/telemetría) — rastreo en base y docs ──
+   tasks.objetivo: H5: investigación telemetría #118
+   decisions.decision_txt: Los hallazgos del diagnóstico conductual (F19-B y sucesores) se registran como deudas gobernadas en la base, p
+   decisions.decision_txt: La cobertura del grafo de impacto deja de ser un hecho incidental y pasa a ser una decisión declarada. SON nod
+   decisions.decision_txt: Gobernanza de tareas (tabla tasks, gobernada: GSH+ancla+guard) y cierre del gap R.5 de F22-K (ancla diarios.ch
+   debts.id: DEUDA-F20-H5
+   doc FIX_REPORT_F22QT06.json: 1 menciones de H5
+   doc _f20a_deudas_hallazgos.json: 4 menciones de H5
+   doc FIX_REPORT_F21.json: 1 menciones de H5
+   doc FIX_REPORT_F22B.json: 1 menciones de H5
+   doc FIX_REPORT_F22F.json: 1 menciones de H5
+   doc FIX_REPORT_F22QT05.json: 1 menciones de H5
+   doc FIX_REPORT_F22-G.json: 1 menciones de H5
+   doc 05_Documentacion_Proyecto/PROYECTO_F22QT04_ORQUESTACION.md: 1 menciones de H5
+   doc 03_Documentacion_Vistas/TGD_07_SSoT_DB.md: 8 menciones de H5
+   doc 03_Documentacion_Vistas/TGD_02_PDRs.md: 1 menciones de H5
+   doc 03_Documentacion_Vistas/TGD_01_ADRs.md: 2 menciones de H5
+
+── 5 · ACTIVOS ADVERSARIALES Y DE TELEMETRÍA (medición del gap H5) ──
+   baterías del motor (10): tgd_battery.py, tgd_battery_f10.py, tgd_battery_f11.py, tgd_battery_f11b.py, tgd_battery_f11c.py, tgd_battery_f11d.py, tgd_battery_f15.py, tgd_battery_f16.py, tgd_battery_f8.py, tgd_battery_f9.py
+   hallazgos tipo 'ataque': 3
+   telemetría: jev_evaluations=7 · changeset_outcome=229 · system_pattern_usage=18 · broker_events=8
+
+── 6 · CLASIFICACIÓN (medida por archivo) ──
+   EJEMPLO (dominio demo café en docs deterministas del proyecto real):
+     05_Documentacion_Proyecto/PROYECTO_CAFE.md                    12735 B
+     05_Documentacion_Proyecto/VERIFICACION_CAFE.md                 5447 B
+   HISTÓRICO/NARRATIVO (raíz del taller, no firmados por el ancla):
+     PARRAFO_HONESTIDAD_RADICAL_DISENADOR_7.md                      6263 B
+     PARRAFO_HONESTIDAD_RADICAL_DISENADOR_8.md                      3997 B
+     PARRAFO_HONESTIDAD_RADICAL_DISENADOR_10.md                     5233 B
+     README_MICROTEST.md                                            5353 B
+     _f18_t01_adr028.json                                           4497 B
+   EVIDENCIA HISTÓRICA: scripts_f13/ (6 archivos, fase 13) · 04_Evidencia_Correcciones/ (236 archivos, firmados) · 18 FIX_REPORTs (glob 46)
+
+   TOTALES: ejemplo=18182 B · histórico-narrativo=25343 B · evidencia firmada=236 archivos
+
+
+──── t15 · sesión viva de hallazgos (consola) ────
+t15 · sesión viva (reconstrucción cruda de la DB: query audit_*)
+  hallazgo: ('F22QT07-CONT', 'hallazgo', 'Contaminación · F22-Q-T07: core vs ejemplos medida', 'REPRODUCIDO')
+  hallazgo: ('F22QT07-H5', 'hallazgo', 'H5 · F22-Q-T07: adversarial y telemetría son práctica sin ley', 'REPRODUCIDO')
+  hallazgo: ('F22QT07-INV', 'hallazgo', 'Inventario exhaustivo · F22-Q-T07: 212 elementos estructurales (>80)', 'REPRODUCIDO')
+  hallazgo: ('F22QT07-P0', 'hallazgo', 'Parte 0 · F22-Q-T07: medición M1-M7 antes del plan (I1, ADR-046)', 'REPRODUCIDO')
+  hallazgo: ('F22QT07-T11', 'hallazgo', 'T.11 · F22-Q-T07: qué NO se midió', 'REPRODUCIDO')
+  hallazgo: ('F22QT07-T12', 'hallazgo', 'T.12 · F22-Q-T07: qué cambiaría la conclusión', 'REPRODUCIDO')
+  sesiones recientes: [('F22-SES-022', 'VERDE'), ('F22-SES-021', 'PAUSA')]
+
+
+──── t16 · pre-vuelo sandbox² (negativa + gate ×2) ────
+═══ t16 · PRE-VUELO sandbox² de F22-Q-T07 (gobernanza) ═══
+copiado: /tmp/f22qt07_sb2 · GSH d01db908e4417a31… · 311 changesets
+hallazgos F22QT07-* en la copia: 6 (esperado 6)
+  validate negativa: rc=1
+  NEGATIVA (fase F22-Q-T07 con eslabón #312 sin P0/ancla): VEREDICTO: ROJO — 44/49 verificaciones conformes, 5 defecto(s) bloqueante(s)
+  · [ROJO] GATE-PLAN GATE-PLAN: toda fase post-umbral con changesets aplicados declara Parte 0 como hallazgo y cada eslabón queda anclado a una tarea comp
+  amend spec: rc=0
+  [TX]   op 03 · meta_set               
+  [F16] formas: 1 éxito(s) deduplicado(s) por (patrón, changeset) · 0 propuesta(s) de variante
+  [TX] COMMIT · changeset #312 · 3 operaciones · hash final: 4c6f17b64221b5ea7188642276c055a3be38541fe9f576d7193643bb5e3c081f
+sandbox tras spec: GSH 4c6f17b64221b5ea… · 312 changesets
+  views: rc=0
+  manifest: rc=0
+
+── gate del sandbox ×2 ──
+  validate ×1: rc=0
+  ×1: VEREDICTO: VERDE — 49/49 verificaciones conformes, 0 defecto(s) bloqueante(s)
+  validate ×2: rc=0
+  ×2: VEREDICTO: VERDE — 49/49 verificaciones conformes, 0 defecto(s) bloqueante(s)
+  · [VERDE] GATE-PLAN GATE-PLAN: toda fase post-umbral con changesets aplicados declara Parte 0 como hallazgo y cada eslabón queda anclado a una tarea com
+
+── diff lógico sandbox² vs real (dump canónico) ──
+--- sandbox
++++ real
+@@ -1549 +1549 @@
+-system_pattern_usage|19P-CONSTRUCCION-PLANES-001312c50866a110COMMIT_VERDESCHEMA_V4+7aa6d94d49232026-11-08T10:58:29Zactive2026-11-08T10:58:29Z2026-11-08 10:58:29
++system_pattern_usage|19P-CONSTRUCCION-PLANES-001312c50866a110COMMIT_VERDESCHEMA_V4+7aa6d94d49232026-11-08T10:59:06Zactive2026-11-08T10:59:06Z2026-11-08 10:59:06
+
+(total 5 líneas — SOLO telemetría de reloj si <6)

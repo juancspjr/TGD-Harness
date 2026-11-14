@@ -1,0 +1,13 @@
+{
+ "spec_version": "11.0",
+ "motivo": "MICROTEST LÍNEA BASE PUBLICADA v11.2 (complementario a #151–#153): la medición de la línea base sobre la copia prístina del sandbox exigía que la copia llegue en su ESTADO PUBLICADO — una copia extraída de un zip puede llegar con WAL pendiente de su origen y con el manifiesto que viaja firmado en el paquete; medir sobre ella sin componer la publicación daba un falso NEW-02 (manifiesto estancado) y degradaba el contexto del TALLER onboardeado a 'parcial'. Corrección en tgd_microtest_f11.py: el montaje ejecuta una mini-publicación de línea base (tgd_generate_views + tgd_manifest) sobre el sandbox ANTES de correr el validador que mide — la base mide su estado publicado, no un accidente de transporte; gsh_pre se sigue tomando después de la fundación, así que la fase de constancia no se falsea (la mini-publicación escribe en el sandbox desechable, nunca en el paquete real). En el núcleo semilla el efecto es nulo (nace publicado y firmado por su propio motor: la mini-publicación es idempotente y las decisiones siguen en 0). Re-anclaje de contratos (contract_sync) porque tgd_microtest_f11.py cambió tras el #153: sin este changeset, el manifiesto del taller REHÚSA re-firmar (P24.8, manifiesto-vs-drift) y la línea base de cualquier copia caería a 'parcial' — el propio sistema obliga a cerrar la puerta antes de medir.",
+ "expect_hash": "0384d81f9a698bb09a1c7ef9cd053f6f89843958dccd98bcc0c67e020691b846",
+ "operations": [
+  {
+   "op": "meta_set",
+   "key": "MICROTEST_LINEA_BASE_PUBLICADA_V11_2",
+   "value": "El montaje del micro-test compone la publicación de la copia prístina (mini-publicación: vistas + manifiesto) ANTES de medir la línea base: la base mide su estado publicado, no un accidente de transporte (WAL pendiente o manifiesto del zip). gsh_pre se toma tras la fundación — la constancia no se falsea. En semilla es idempotente (nace publicada); en el taller restaura el contexto 'onboardeado' con línea base VERDE completa."
+  }
+ ],
+ "contract_sync": true
+}

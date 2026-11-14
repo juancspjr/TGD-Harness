@@ -1,0 +1,6 @@
+{
+  "spec_version": "4.4",
+  "motivo": "Fase 4 — re-anclaje de contratos tras reparar dos defectos propios del empaquetador tgd_package.py, detectados por su propia aceptación fail-closed (nada se empaquetó): (1) la construcción del comando unía el script con su flag como ruta (os.path.join con argumentos de línea de comandos) y la corrida de contract_scan abortaba; (2) la batería adversarial escribía el .json pero no el .log que el MANIFEST referencia. Ningún cambio estructural: solo código del motor bajo ADR-015/ADR-014.",
+  "operations": [],
+  "contract_sync": true
+}

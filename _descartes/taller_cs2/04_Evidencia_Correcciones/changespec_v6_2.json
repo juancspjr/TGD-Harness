@@ -1,0 +1,7 @@
+{
+ "spec_version": "6.2",
+ "expect_hash": "f5ebcf333e28f6ce5207281c2869d894e9a72edbc7a577cdfb4def49f0d32863",
+ "contract_sync": true,
+ "motivo": "Fase 6 · NEW-C (VISTA-FALSA-PUBLICADA, prioridad 1 del handoff del Auditor 6): (a) H01 pasa de cotejo archivo a archivo a BIYECCIÓN — el conjunto publicado en views (última publicación por ruta canónica) == conjunto regenerable por generar_contenidos == archivos presentes en disco de CUALQUIER extensión (VIEW_PUBLICATION_BIJECTION: entradas phantom D1/S3, archivos ajenos y canónicas ausentes son ROJO); (b) puerta canónica — el guard de la tabla views exige tgd_vista_ruta_valida(NEW.ruta) en INSERT/UPDATE (PUERTA_NO_CANONICA): fail-closed en la base, no solo en el check; (c) normalización de rutas del motor (C.ruta_publicada_canonica) que NO colapsa rutas anidadas (cierra además la colisión de clave canónica hallada en auto-superación); (d) amnistía aritmética (AMNISTIA_ARITMETICA, C5b): changesets y views exactos disco↔regeneración y defect_log == filas del prefijo anclado en el manifiesto firmado; (e) generar_contenidos aborta si su conjunto ≠ VISTAS_CANONICAS (RUTA_CANONICA_DRIFT). Autoriza ADR-015 (7)/(9) enmendado en #35. Re-ancla contratos en la misma transacción (contract_sync, ADR-012).",
+ "operations": []
+}

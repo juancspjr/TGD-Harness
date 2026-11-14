@@ -1,0 +1,18 @@
+{
+ "spec_version": "1.0",
+ "motivo": "FASE 13 T-05 (Diseñador 13, A13-N03): incorporación del validador JSON v2 al paquete por la puerta — el validador que el Auditor 13 construyó (Misión 3) y entregó en su handoff (05_Herramientas_Auditor) viaja ahora EN el paquete del taller (06_Herramientas_Auditor/), cerrando la deuda de reproducibilidad del prevuelo (el Diseñador 12 citaba un validar_json que no viajaba). REGLA DE CANAL EXTERNO (documentada en el ADR ya registrado por #158 y en VALORES_EXTERNOS_FASE_13): todo JSON publicado por cualquier fase pasa el validador y se cita su corrida. Verificado en vivo sobre v13: selftest 25/25 VERDE (log fase13/validar_json_v2_selftest_v13.log) y las 5 specs de fase 13 + el FIX_REPORT del Auditor 13 → valido:true 6/6. El archivo NO es módulo del motor (directorio 06_Herramientas_Auditor, fuera del escaneo de contratos): no toca el motor ni requiere contract_sync. Cierre de DEUDA-A13-N03 por debt_update con nota de evidencia.",
+ "expect_hash": "ab9fb4dd2ea7cf749ddcd633c87a0db49ae3de55f034ca27da83e2fe3677ea3c",
+ "operations": [
+  {
+   "op": "debt_update",
+   "id": "DEUDA-A13-N03",
+   "estado": "cerrada",
+   "nota": " · Cierre de fase 13 (Diseñador 13, changeset #162): el validador JSON v2 del Auditor 13 viaja EN el paquete (06_Herramientas_Auditor/validar_json_v2.py) — selftest 25/25 VERDE re-verificado sobre v13 (log fase13/validar_json_v2_selftest_v13.log) y regla de canal externo activa: todo JSON publicado pasa el validador (specs de fase 13: 5/5 valido:true; FIX_REPORT_PHASE_13.json del Auditor 13: valido:true)."
+  },
+  {
+   "op": "meta_set",
+   "key": "FASE_13_T05",
+   "value": "Diseñador 13: validar_json_v2 en 06_Herramientas_Auditor (selftest 25/25) + regla de canal externo — changeset #162; A13-N03 cerrada"
+  }
+ ]
+}

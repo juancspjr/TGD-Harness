@@ -1,0 +1,19 @@
+{
+ "binding": {
+  "clave": "dominio_evaluador::meteorologia",
+  "descripcion": "evaluador de dominio meteorologia · nivel medicion_reproducible · instrumentos: sha256 de la ingesta de estaciones e informes METAR, cotejos SQL meteorológicos ejecutados por M3, conteo de violaciones por regla",
+  "tipo_valor": "entidad",
+  "valor": "met-office-evaluador@f22qt20"
+ },
+ "dominio": "meteorologia",
+ "evaluador": "met-office-evaluador@f22qt20",
+ "instrumentos": [
+  "sha256 de la ingesta de estaciones e informes METAR",
+  "cotejos SQL meteorológicos ejecutados por M3",
+  "conteo de violaciones por regla"
+ ],
+ "mecanismo": "M4_evaluador",
+ "nivel_probatorio": "medicion_reproducible",
+ "proponente": "agente@f22qv8-f9",
+ "techo_adr050": "identidad externa sin verificación criptográfica; el motor registra separación + jerarquía; colusión de firmantes fuera por diseño"
+}

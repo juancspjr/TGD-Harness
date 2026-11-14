@@ -1,0 +1,77 @@
+{
+ "fase_origen": "F22-Q-V8.5",
+ "candidatos": [
+  {
+   "hallazgo": "DEUDA-V8-HISTORIA-NULL",
+   "evidencia": {
+    "comando": "SELECT COUNT(*) FROM audit_findings WHERE veredicto IS NULL",
+    "salida_hash": "9bdb2af6799204a299c603994b8e400e4b1fd625efdb74066cc869fee42c9df3"
+   },
+   "hipotesis": "110 hallazgos null heredados de fases pre-gate",
+   "prueba_propuesta": "migración por la puerta con enmienda de historial y límite de umbral",
+   "coste_estimado": "medio",
+   "cotas_dependencia": "SUPERIOR: ADR-063 · INFERIOR: audit_findings · HORIZONTAL: diario",
+   "prioridad": "media"
+  },
+  {
+   "hallazgo": "DEUDA-V82-AVISOS-H7 (88 avisos)",
+   "evidencia": {
+    "comando": "check 54 --avisos",
+    "salida_hash": "8b940be7fb78aaa6b6567dd7a3987996947460df1c668e698eb92ca77e425349"
+   },
+   "hipotesis": "IDs de decisión citados como valores + claves de binding repetidas",
+   "prueba_propuesta": "plan por clase: resolver por domain_bindings en los 3 flujos de semilla",
+   "coste_estimado": "medio",
+   "cotas_dependencia": "SUPERIOR: ADR-069 · INFERIOR: domain_bindings · HORIZONTAL: seed",
+   "prioridad": "media"
+  },
+  {
+   "hallazgo": "CRITERIO-VACUO CRIT-066-1",
+   "evidencia": {
+    "comando": "SELECT cotejo FROM criteria WHERE code=?",
+    "salida_hash": "ad979caa8d96a8c4db9d6cc4d6c658a845855ca763269b4767d0a2108949079b"
+   },
+   "hipotesis": "el cotejo declarado no puede fallar (H-F)",
+   "prueba_propuesta": "re-cotejo fallable + negativa armada en la próxima spec",
+   "coste_estimado": "bajo",
+   "cotas_dependencia": "SUPERIOR: ADR-066/067 · INFERIOR: criteria · HORIZONTAL: gate",
+   "prioridad": "alta"
+  },
+  {
+   "hallazgo": "CRITERIO-VACUO CRIT-066-2",
+   "evidencia": {
+    "comando": "SELECT cotejo FROM criteria WHERE code=?",
+    "salida_hash": "69d9403c30ad8c1c1ae768870999e66ea06ec83414ecf04a5145ca9a270f752f"
+   },
+   "hipotesis": "el cotejo declarado no puede fallar (H-F)",
+   "prueba_propuesta": "re-cotejo fallable + negativa armada en la próxima spec",
+   "coste_estimado": "bajo",
+   "cotas_dependencia": "SUPERIOR: ADR-066/067 · INFERIOR: criteria · HORIZONTAL: gate",
+   "prioridad": "alta"
+  },
+  {
+   "hallazgo": "CRITERIO-VACUO CRIT-067-1",
+   "evidencia": {
+    "comando": "SELECT cotejo FROM criteria WHERE code=?",
+    "salida_hash": "83f6ee5694e08e509a983b540d59b331392a6fae5b10d37bd279750e4cef824c"
+   },
+   "hipotesis": "el cotejo declarado no puede fallar (H-F)",
+   "prueba_propuesta": "re-cotejo fallable + negativa armada en la próxima spec",
+   "coste_estimado": "bajo",
+   "cotas_dependencia": "SUPERIOR: ADR-066/067 · INFERIOR: criteria · HORIZONTAL: gate",
+   "prioridad": "alta"
+  },
+  {
+   "hallazgo": "HASH-AST-311-313-315",
+   "evidencia": {
+    "comando": "python3.X tgd_contract_scan.py --verificar (no ejecutado)",
+    "salida_hash": "9390298f3fb0c5b160498935d79cb139aef28e1c47358b4bbba61862b9c26e59"
+   },
+   "hipotesis": "el hash AST puede variar entre versiones de Python",
+   "prueba_propuesta": "correr el scan en 3.11/3.13/3.15 y comparar hash_codigo",
+   "coste_estimado": "bajo",
+   "cotas_dependencia": "SUPERIOR: ADR-068 · INFERIOR: contracts · HORIZONTAL: scan",
+   "prioridad": "baja"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{
+  "spec_version": "2.2",
+  "motivo": "Re-anclaje de contratos tras las ediciones de remediación del motor v2 (checks H01-H08 en tgd_checks_v2.py, operador de enmienda tgd_amend.py, generador con contadores vivos H09, guard TX_OWNER H02, cotejo de rutas en tgd_dict_check.py): PDR-011 Paso 3 — contratos regenerados por AST dentro de la transacción. Las ediciones de código están autorizadas por ADR-012, redactada y aplicada ANTES (changeset #16).",
+  "operations": [],
+  "contract_sync": true
+}

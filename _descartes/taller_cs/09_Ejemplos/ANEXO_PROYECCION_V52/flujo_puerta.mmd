@@ -1,0 +1,14 @@
+%% flujo_puerta · generado desde la BD · GSH 3f1377452d4db274… (T-022 ancla de frescura)
+flowchart LR
+    SPEC[spec JSON tipada] --> PARED[preflight - pared pedagógica]
+    PARED --> PUERTA[tgd_amend - tx sellada]
+    PUERTA --> GUARD[guards ADR-015 - trigger total]
+    GUARD --> JUEZ[validate - 51 checks]
+    JUEZ --> VISTAS[views regeneradas]
+    VISTAS --> MANIFIESTO[manifiesto firmado HMAC]
+    E1[EVASION E1 - proof sin gsh] -.->|DEUDA cerrada por ancla de estado| PARED
+    E6[EVASION E6 - ancla vacía con historia] -.->|ROJO por ley| MANIFIESTO
+    E9[EVASION E9 - grandfathering] -.->|% cadena cubierta publicado| JUEZ
+    style E1 fill:#f0ad4e
+    style E6 fill:#d9534f
+    style E9 fill:#f0ad4e

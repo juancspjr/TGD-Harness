@@ -1,0 +1,73 @@
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#EFF6FF","primaryBorderColor":"#3B82F6","primaryTextColor":"#1E293B","lineColor":"#94A3B8","fontSize":"14px","fontFamily":"sans-serif"}}}%%
+flowchart LR
+%% Mapa de capacidades (V8 ADR-064)
+    subgraph 1["1"]
+        P_BODEGA["P-BODEGA"]
+        P_CAJA["P-CAJA"]
+        P1["P1"]
+        P2["P2"]
+        P3["P3"]
+        P4["P4"]
+        P5["P5"]
+        P6["P6"]
+        P7["P7"]
+        P8["P8"]
+        P9["P9"]
+        p_modulos["p_modulos"]
+        p_multimedia_usb_fuentes["p_multimedia_usb_fuentes"]
+    end
+    subgraph 2["2"]
+        P2_1["P2.1"]
+        P2_2["P2.2"]
+        P2_3["P2.3"]
+        P6_1["P6.1"]
+        P6_2["P6.2"]
+        P6_3["P6.3"]
+    end
+    subgraph 3["3"]
+        P4_1["P4.1"]
+        P4_2["P4.2"]
+        P4_3["P4.3"]
+    end
+    subgraph P_BODEGA["P-BODEGA"]
+        D_STOCK["D-STOCK"]
+    end
+    subgraph P_CAJA["P-CAJA"]
+        D_VENTAS["D-VENTAS"]
+    end
+    subgraph P1["P1"]
+        D1["D1"]
+    end
+    subgraph P2["P2"]
+        D2["D2"]
+    end
+    subgraph P2_3["P2.3"]
+        D9["D9"]
+    end
+    subgraph P3["P3"]
+        D3["D3"]
+        D7["D7"]
+    end
+    subgraph P4["P4"]
+        D4["D4"]
+    end
+    subgraph P4_1["P4.1"]
+        D4_C1["D4/C1"]
+    end
+    subgraph P4_2["P4.2"]
+        D4_C2["D4/C2"]
+        D4_C3["D4/C3"]
+    end
+    subgraph P5["P5"]
+        D5["D5"]
+        D8["D8"]
+    end
+    subgraph P6_3["P6.3"]
+        D6["D6"]
+    end
+    subgraph p_modulos["p_modulos"]
+        d_modulos["d_modulos"]
+    end
+    subgraph p_multimedia_usb_fuentes["p_multimedia_usb_fuentes"]
+        d_multimedia_usb_fuentes["d_multimedia_usb_fuentes"]
+    end

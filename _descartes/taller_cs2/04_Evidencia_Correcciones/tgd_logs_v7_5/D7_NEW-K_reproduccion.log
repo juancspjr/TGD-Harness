@@ -1,0 +1,10 @@
+== NEW-K · reproducción sobre copia desechable ==
+estado base: d917f9ee68f113f9…
+escritor 1: exit=0 · COMMIT
+escritor 2: exit=0 · COMMIT
+últimos eslabones de la cadena:
+   (46, 'd917f9ee68f113f9767f37eba554f2a433b2b914a5ee4a4ffeaafcace412f2f2', '69f50da700799404f473c9dbcf5a4904f42ea757a46680fbff419a57493671ef', 'aplicado')
+   (45, 'd917f9ee68f113f9767f37eba554f2a433b2b914a5ee4a4ffeaafcace412f2f2', '0f9abd85e5bc9cc235d765224e0e07920f8d4081bf249c93a4f78fe0ded45b89', 'aplicado')
+   (44, '4aeacfb2267bded3bf9588cd88008c805962f5661fa01b868d6e2e5efdd6015f', 'd917f9ee68f113f9767f37eba554f2a433b2b914a5ee4a4ffeaafcace412f2f2', 'aplicado')
+validate tras la carrera: VEREDICTO: ROJO — 28/31 verificaciones conformes, 3 defecto(s) bloqueante(s) · H02 en ROJO (detecta la bifurcación)
+RESULTADO: DEFECTO REPRODUCIDO — la cadena se BIFURCÓ (NEW-K presente en v6)

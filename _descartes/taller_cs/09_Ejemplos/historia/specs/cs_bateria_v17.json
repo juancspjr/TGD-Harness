@@ -1,0 +1,7 @@
+{
+ "spec_version": "1.0",
+ "motivo": "v17 · D-05 (cierre F17): la batería adversarial asertaba el conteo de checks del validador congelado en fases previas (37/37, 36/36); desde F16 son 38 (check 38 registro de formas). Los asertos pasan a dinámicos: VEREDICTO VERDE con N==N y cero defectos — la cifra del validador crece con cada fase y los asertos no deben desfasarse otra vez. Corregidas P24.6 (f8), P24.7 (f10), P25.23 (f11b), P27.13 (f11d). Contratos re-anclados (contract_sync).",
+ "expect_hash": "d316b33660ed86da0fd8ebc1a2228c711161f4aff2c881a938bd142ca6843490",
+ "operations": [],
+ "contract_sync": true
+}

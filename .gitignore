@@ -1,0 +1,13 @@
+# F22-Q-V8.6 · anexo GIT (nunca dentro de taller/)
+llaves/
+sandbox/
+__pycache__/
+*.pyc
+*.db-wal
+*.db-shm
+_desc_b1.txt
+# jamas versionar material de llaves (por nombre, sin leer contenido)
+LLAVE*
+**/LLAVE*
+*_CLAVE*
+**/*_CLAVE*

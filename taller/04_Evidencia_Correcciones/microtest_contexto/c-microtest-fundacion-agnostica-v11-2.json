@@ -1,0 +1,13 @@
+{
+ "spec_version": "11.0",
+ "motivo": "MICROTEST FUNDACIÓN AGNÓSTICA v11.2 (complementario al changeset #151): el veredicto consciente del contexto, corrido sobre el núcleo semilla, cazó una regresión REAL de su propia fundación: la spec tomaba prestada la arista D6 -deriva-> ADR-MT-F11, y D6 es un almacén del dominio del TALLER que la semilla no tiene (H06 DEP_ENDPOINT_UNDECLARED en bases sin dominio sembrado). Corrección: la fundación declara su propio nodo de evidencia (entidad MT-ACTA-EVID, acta con evidencia append-only) y la arista nace MT-ACTA-EVID -deriva-> ADR-MT-F11 — ambos extremos los declara la propia spec, de modo que la fundación del micro-test es válida en CUALQUIER base (semilla, parcial u onboardeada) sin tomar prestado el dominio del paquete origen. En el taller onboardeado el efecto es idéntico: H06 sigue VERDE (extremos declarados). Re-anclaje de contratos (contract_sync) porque tgd_microtest_f11.py cambió tras el #151.",
+ "expect_hash": "1552a37f5e0e4976bddee8a633f491828279f94ad6e82c50ff159910095a2bb5",
+ "operations": [
+  {
+   "op": "meta_set",
+   "key": "MICROTEST_FUNDACION_AGNOSTICA_V11_2",
+   "value": "La fundación del micro-test (tgd_microtest_f11.py) declara su propio nodo de evidencia (entidad MT-ACTA-EVID, acta con evidencia append-only) y la arista MT-ACTA-EVID -deriva-> ADR-MT-F11, en lugar de tomar prestado el almacén D6 del dominio del taller: en una base semilla D6 no existe y H06 disparaba DEP_ENDPOINT_UNDECLARED — regresión real cazada por el veredicto consciente del contexto del changeset #151. Con esto la fundación del micro-test corre igual en semilla, parcial y onboardeado: el juez del sandbox sólo ve extremos que la propia spec declara."
+  }
+ ],
+ "contract_sync": true
+}

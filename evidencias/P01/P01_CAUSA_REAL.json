@@ -1,0 +1,22 @@
+{
+ "tarea": "P01",
+ "hallazgo_original": "H1: STATE_MANIFEST.json se ancla a si mismo (punto fijo imposible) + LOG_EJECUCION_T11.txt reescrito",
+ "veredicto_hipotesis": "REFUTADA (NO_REPRODUCIDO)",
+ "por_que": "El STATE_MANIFEST.json anclado en 04_Evidencia_Correcciones esta INTACTO: su sha256 9c89f54a... coincide con el del manifiesto. El buzon 'self-anchor' pertenece al STATE_MANIFEST vivo de 02_Base_Datos (que se reescribe al publicar), no a la copia historica anclada.",
+ "causa_real_medida": {
+   "funcion": "tgd_checks_v2._hash_evidencia_estable() (llamada REAL en sandbox/P01)",
+   "calculado": 252,
+   "firmado": 254,
+   "solo_en_manifiesto": ["log_ejecucion_t11adv.txt", "log_sandbox_t11adv.txt"],
+   "sha_distinto": [{"clave": "LOG_EJECUCION_T11ADV.txt", "manifest": "6c6e03d488", "disco": "ca7ecd5691"}],
+   "mecanismo": "El manifiesto ancla 254 claves incluyendo variantes de mayusculas (LOG_EJECUCION_T11ADV.txt y log_ejecucion_t11adv.txt) que en Windows colisionan en el MISMO archivo. os.walk entrega una sola forma (252 claves) -> firm_evid != calculado -> EVIDENCIA_ANCLA_ROTA. Ademas el archivo fue reescrito (sha distinto) y log_sandbox_t11adv.txt ya no existe con esa grafia."
+ },
+ "consecuencia": "NEW-02 ROJO 53/54 es REAL, pero la causa no es autofirma del manifiesto: es (a) colision de mayusculas en las claves de evidencia y (b) reescritura/renombrado de LOG_EJECUCION_T11ADV.txt y log_sandbox_t11adv.txt tras publicar.",
+ "spec_propuesta": {
+   "ops": ["contract_sync (tgd_checks_v2.py)", "decision_upsert (ADR de normalizacion de claves)", "meta_set (motivo)"],
+   "criterio": "evidencia.archivos se calcula con claves normalizadas al casing real del disco (dedupe case-insensitive) y re-publicacion con tgd_manifest; NEW-02 VERDE sin excluir evidencia legitima.",
+   "negativa": "reescribir un FIX_REPORT anclado -> NEW-02 ROJO (ya demostrado in vivo por LOG_EJECUCION_T11ADV.txt)",
+   "requiere_llave": true,
+   "nota": "la re-firma HMAC de tgd_manifest.py exige TGD_CLAVE_RAIZ -> en MODO_AUTONOMO_SEGURO queda LISTO_PARA_PUERTA, no ejecutado"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "G0_repro": {
+  "exit": 1,
+  "stdout_tail": [
+   " \"detalle\": \"no clasificable: la petición no casa ningún flujo (U1-U5). Palabras ancla: instalar/software/cambiar/absorber/cerrar\"",
+   "}"
+  ],
+  "stderr_tail": [
+   "                ~^^^^^^^^^^^^^^^^^^^",
+   "KeyError: 'router_conforme'"
+  ],
+  "sha_router": "b03ceeb0f9652a2749941df17fd01ce98f17577b77977fc8ab155c997e93ffd8"
+ },
+ "G1_positiva": {
+  "exit": 0,
+  "ok": true,
+  "sha_router_parcheado": "70216d9c5c028609baec7f036557162ee8a3f4ca86ec1a7008a30ede2fbd380c",
+  "stdout_tail": [
+   "  \"conforme\": true",
+   " }",
+   "}"
+  ]
+ },
+ "N1_peticion_vacia": {
+  "exit": 1,
+  "ok": true,
+  "stdout_tail": [
+   " \"detalle\": \"no clasificable: la petición no casa ningún flujo (U1-U5). Palabras ancla: instalar/software/cambiar/absorber/cerrar\"",
+   "}"
+  ]
+ },
+ "N2_basura": {
+  "exit": 1,
+  "ok": true,
+  "stdout_tail": [
+   " \"detalle\": \"no clasificable: la petición no casa ningún flujo (U1-U5). Palabras ancla: instalar/software/cambiar/absorber/cerrar\"",
+   "}"
+  ]
+ },
+ "N3_op_fantasma_armada": {
+  "exit": 1,
+  "ok": true,
+  "sha_router_armado": "b90b42dc63b36a4ac38555eb005a485cde4bea91cebd437d83178d90d794bd23",
+  "stdout_tail": [
+   "  ],",
+   "  \"conforme\": false",
+   " }",
+   "}"
+  ]
+ },
+ "LIMPIA": {
+  "exit": 0,
+  "ok": true
+ },
+ "A_igual_B": {
+  "sha_a": "70216d9c5c028609baec7f036557162ee8a3f4ca86ec1a7008a30ede2fbd380c",
+  "sha_b": "70216d9c5c028609baec7f036557162ee8a3f4ca86ec1a7008a30ede2fbd380c",
+  "exit_a": 0,
+  "exit_b": 0,
+  "mismo_stdout": true
+ },
+ "veredicto": "VERDE"
+}

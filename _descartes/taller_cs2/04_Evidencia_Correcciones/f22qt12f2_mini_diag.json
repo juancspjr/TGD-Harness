@@ -1,0 +1,300 @@
+{
+ "M1": {
+  "servidores_mcp": 0,
+  "detalle": {
+   "configs": [],
+   "env": [],
+   "procesos": 0
+  },
+  "superficie_verificada": [
+   {
+    "id": "cli:z-ai:asr",
+    "tipo": "cli",
+    "verificado_por": "sonda: z-ai --help (exit 0, 19 ms)"
+   },
+   {
+    "id": "cli:z-ai:async-result",
+    "tipo": "cli",
+    "verificado_por": "sonda: z-ai --help (exit 0, 19 ms)"
+   },
+   {
+    "id": "cli:z-ai:chat",
+    "tipo": "cli",
+    "verificado_por": "sonda: z-ai --help (exit 0, 19 ms)"
+   },
+   {
+    "id": "cli:z-ai:function",
+    "tipo": "cli",
+    "verificado_por": "sonda: z-ai --help (exit 0, 19 ms)"
+   },
+   {
+    "id": "cli:z-ai:image",
+    "tipo": "cli",
+    "verificado_por": "sonda: z-ai --help (exit 0, 19 ms)"
+   },
+   {
+    "id": "cli:z-ai:tts",
+    "tipo": "cli",
+    "verificado_por": "sonda: z-ai --help (exit 0, 19 ms)"
+   },
+   {
+    "id": "cli:z-ai:video",
+    "tipo": "cli",
+    "verificado_por": "sonda: z-ai --help (exit 0, 19 ms)"
+   },
+   {
+    "id": "cli:z-ai:vision",
+    "tipo": "cli",
+    "verificado_por": "sonda: z-ai --help (exit 0, 19 ms)"
+   },
+   {
+    "id": "skill:ASR",
+    "tipo": "skill",
+    "verificado_por": "sonda: os.listdir(skills/) + SKILL.md presente=True"
+   },
+   {
+    "id": "skill:LLM",
+    "tipo": "skill",
+    "verificado_por": "sonda: os.listdir(skills/) + SKILL.md presente=True"
+   },
+   {
+    "id": "skill:TTS",
+    "tipo": "skill",
+    "verificado_por": "sonda: os.listdir(skills/) + SKILL.md presente=True"
+   },
+   {
+    "id": "skill:VLM",
+    "tipo": "skill",
+    "verificado_por": "sonda: os.listdir(skills/) + SKILL.md presente=True"
+   },
+   {
+    "id": "skill:agent-browser",
+    "tipo": "skill",
+    "verificado_por": "sonda: os.listdir(skills/) + SKILL.md presente=True"
+   },
+   {
+    "id": "skill:charts",
+    "tipo": "skill",
+    "verificado_por": "sonda: os.listdir(skills/) + SKILL.md presente=True"
+   },
+   {
+    "id": "skill:docx",
+    "tipo": "skill",
+    "verificado_por": "sonda: os.listdir(skills/) + SKILL.md presente=True"
+   },
+   {
+    "id": "skill:fullstack-dev",
+    "tipo": "skill",
+    "verificado_por": "sonda: os.listdir(skills/) + SKILL.md presente=True"
+   },
+   {
+    "id": "skill:image-edit",
+    "tipo": "skill",
+    "verificado_por": "sonda: os.listdir(skills/) + SKILL.md presente=True"
+   },
+   {
+    "id": "skill:image-generation",
+    "tipo": "skill",
+    "verificado_por": "sonda: os.listdir(skills/) + SKILL.md presente=True"
+   },
+   {
+    "id": "skill:image-search",
+    "tipo": "skill",
+    "verificado_por": "sonda: os.listdir(skills/) + SKILL.md presente=True"
+   },
+   {
+    "id": "skill:pdf",
+    "tipo": "skill",
+    "verificado_por": "sonda: os.listdir(skills/) + SKILL.md presente=True"
+   },
+   {
+    "id": "skill:pptx",
+    "tipo": "skill",
+    "verificado_por": "sonda: os.listdir(skills/) + SKILL.md presente=True"
+   },
+   {
+    "id": "skill:skill-creator",
+    "tipo": "skill",
+    "verificado_por": "sonda: os.listdir(skills/) + SKILL.md presente=True"
+   },
+   {
+    "id": "skill:skill-finder-cn",
+    "tipo": "skill",
+    "verificado_por": "sonda: os.listdir(skills/) + SKILL.md presente=True"
+   },
+   {
+    "id": "skill:task-review",
+    "tipo": "skill",
+    "verificado_por": "sonda: os.listdir(skills/) + SKILL.md presente=True"
+   },
+   {
+    "id": "skill:video-understand",
+    "tipo": "skill",
+    "verificado_por": "sonda: os.listdir(skills/) + SKILL.md presente=True"
+   },
+   {
+    "id": "skill:xlsx",
+    "tipo": "skill",
+    "verificado_por": "sonda: os.listdir(skills/) + SKILL.md presente=True"
+   },
+   {
+    "id": "db:tgd_core.db:ro",
+    "tipo": "db",
+    "verificado_por": "sonda: sqlite3 URI mode=ro (SELECT 1)"
+   }
+  ],
+  "zai_comandos": [
+   "asr",
+   "async-result",
+   "chat",
+   "function",
+   "image",
+   "tts",
+   "video",
+   "vision"
+  ],
+  "skills": [
+   "ASR",
+   "LLM",
+   "TTS",
+   "VLM",
+   "agent-browser",
+   "charts",
+   "docx",
+   "fullstack-dev",
+   "image-edit",
+   "image-generation",
+   "image-search",
+   "pdf",
+   "pptx",
+   "skill-creator",
+   "skill-finder-cn",
+   "task-review",
+   "video-understand",
+   "xlsx"
+  ]
+ },
+ "M2": {
+  "total_patrones": 42,
+  "con_semantic_rules": 8,
+  "consultables_sql_ok": 8,
+  "patrones": [
+   {
+    "patron_id": "P-CONSTRUCCION-PLANES-001",
+    "n_reglas": 2,
+    "cotejos": [
+     {
+      "tipo": "sql",
+      "ok": true,
+      "resultado": "(42,)"
+     },
+     {
+      "tipo": "regex",
+      "ok": null
+     }
+    ]
+   },
+   {
+    "patron_id": "P-ORQUESTACION-001",
+    "n_reglas": 2,
+    "cotejos": [
+     {
+      "tipo": "sql",
+      "ok": true,
+      "resultado": "(0,)"
+     },
+     {
+      "tipo": "sql",
+      "ok": true,
+      "resultado": "(5,)"
+     }
+    ]
+   },
+   {
+    "patron_id": "PAT-FORM-ABORT-002",
+    "n_reglas": 1,
+    "cotejos": [
+     {
+      "tipo": "sql",
+      "ok": true,
+      "resultado": "(1,)"
+     }
+    ]
+   },
+   {
+    "patron_id": "PAT-FORM-CHAIN-001",
+    "n_reglas": 1,
+    "cotejos": [
+     {
+      "tipo": "sql",
+      "ok": true,
+      "resultado": "(1,)"
+     }
+    ]
+   },
+   {
+    "patron_id": "PAT-FORM-DECRET-004",
+    "n_reglas": 1,
+    "cotejos": [
+     {
+      "tipo": "sql",
+      "ok": true,
+      "resultado": "(1,)"
+     }
+    ]
+   },
+   {
+    "patron_id": "PAT-FORM-EXPECTHASH-003",
+    "n_reglas": 1,
+    "cotejos": [
+     {
+      "tipo": "sql",
+      "ok": true,
+      "resultado": "(1,)"
+     }
+    ]
+   },
+   {
+    "patron_id": "PAT-PROC-HONESTY-001",
+    "n_reglas": 1,
+    "cotejos": [
+     {
+      "tipo": "sql",
+      "ok": true,
+      "resultado": "(1,)"
+     }
+    ]
+   },
+   {
+    "patron_id": "PAT-PROC-SANDBOX-001",
+    "n_reglas": 1,
+    "cotejos": [
+     {
+      "tipo": "sql",
+      "ok": true,
+      "resultado": "(1,)"
+     }
+    ]
+   }
+  ]
+ },
+ "M3": {
+  "ciclo_reglas_ms": 1.1,
+  "ciclo_reglas_tokens": 0,
+  "ciclo_llm": {
+   "llamada": "z-ai chat (real)",
+   "latencia_ms": 945,
+   "tokens_entrada": 327,
+   "tokens_salida": 56,
+   "exit": 0,
+   "recorte_respuesta": "```json\n{\"patron\": \"PAT-PROC-SANDBOX-001\", \"herramientas\": [\"agent-browser\", \"vision\"], \"justificacion\": \"Proteger el taller real mientras se aplican cambios mediante un entorno aislado.\"}\n```"
+  }
+ },
+ "M4": {
+  "negativa_rechazada": true,
+  "error": "HERRAMIENTA_NO_REGISTRADA: ['mcp__buscador__herramienta_inexistente'] — fail-closed: el sugeridor solo puede citar ids del registro verificado",
+  "contrapositiva_aceptada": true,
+  "estado_actual_del_taller": "hoy NO existe guarda alguna: nada consume propuestas de herramientas en el taller (ese es el hueco que FASE 2 llena); el prototipo demuestra el comportamiento exigido: rechazo fail-closed con error nombrado"
+ },
+ "huella_motor_43": "8b5e11a017b17be248f88eea4993b648"
+}

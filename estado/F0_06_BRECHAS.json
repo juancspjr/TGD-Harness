@@ -1,0 +1,220 @@
+{
+ "deudas_por_estado": [
+  {
+   "estado": "cerrada",
+   "n": 15
+  },
+  {
+   "estado": "declarada",
+   "n": 19
+  },
+  {
+   "estado": "revisada",
+   "n": 11
+  }
+ ],
+ "n_tareas_pendientes": 17,
+ "tareas_pendientes": [
+  {
+   "id": "F22-M-01-T01",
+   "fase": "F22-M-01",
+   "objetivo": "C01: adoptar el método semántico (diccionario ES/EN + stems + difflib + concepto en DB) como estándar del taller para preguntas de cobertura — prohibido grep/substring solo; documentar en ADR/protocolo",
+   "prioridad": 2,
+   "estado": "pendiente",
+   "changeset_id": null,
+   "criterio_completitud": "ADR/protocolo publicado + re-ejecución del cruce de 29 módulos con el método documentado produce la MISMA clasificación (24 C / 5 DB / 0 ND)"
+  },
+  {
+   "id": "F22-M-01-T05",
+   "fase": "F22-M-01",
+   "objetivo": "C05: rediseñar la batería de preguntas trampa para contrastar spec_json contra el ancla changeset_spec (#247) — nueva batería t_* sobre el diario firmado",
+   "prioridad": 2,
+   "estado": "pendiente",
+   "changeset_id": null,
+   "criterio_completitud": "batería nueva: validate detecta reescritura de spec en sandbox (VERDE→ROJO) y pregunta T.* documentada con comando + raw"
+  },
+  {
+   "id": "F22-M-01-T10",
+   "fase": "F22-M-01",
+   "objetivo": "C10: verificación del GSH dbbff422 de F22-H: declarado hash de sandbox (medido: 0 apariciones en los 512 hashes de la cadena); cerrar la investigación con declaración firmada",
+   "prioridad": 2,
+   "estado": "pendiente",
+   "changeset_id": null,
+   "criterio_completitud": "declaración en decisions citando la medición + informe F22-H como fuente"
+  },
+  {
+   "id": "F22-M-01-T11",
+   "fase": "F22-M-01",
+   "objetivo": "C11: reclasificar los 6 'auditoría pura' con A.2 (4 alimentan gate: audit_*, pattern_proposals, preflight_rejects, MEMORIA_GENERACION-guard; 2 siguen puras: jev_evaluations, broker_events) — conectar las 2 o aceptarlas",
+   "prioridad": 2,
+   "estado": "pendiente",
+   "changeset_id": null,
+   "criterio_completitud": "decisión por capacidad registrada (conectar a check O aceptar como auditoría) con comando + raw del lector"
+  },
+  {
+   "id": "F22-M-02-C11",
+   "fase": "F22-M-02",
+   "objetivo": "C11-viva: DECISIÓN del Propietario por las 2 auditoría pura (jev_evaluations, broker_events)",
+   "prioridad": 2,
+   "estado": "pendiente",
+   "changeset_id": null,
+   "criterio_completitud": "decisión registrada por capacidad en decisions con comando + raw del lector, o check que las valide"
+  },
+  {
+   "id": "F22-M-T04",
+   "fase": "F22-M",
+   "objetivo": "DEUDA R.1: MEMORIA_GENERACION sin escritor localizable — investigar origen histórico; si no se puede, declarar aceptada",
+   "prioridad": 2,
+   "estado": "pendiente",
+   "changeset_id": null,
+   "criterio_completitud": "investigación documentada o aceptación explícita del límite"
+  },
+  {
+   "id": "F22-Q-T01",
+   "fase": "F22-Q",
+   "objetivo": "5 auto-mecanismos (skill auto-update, auto-derivar impacto, auto-registrar consulta+gate, auto-validar post-commit, auto-detectar ciclo de trampa)",
+   "prioridad": 2,
+   "estado": "pendiente",
+   "changeset_id": null,
+   "criterio_completitud": "mecanismos por la puerta + batería extendida"
+  },
+  {
+   "id": "F22-S-T01",
+   "fase": "F22-S",
+   "objetivo": "Limpieza de la fuga de la clave raíz (workdir + blobs del historial git): purge/rotate — decisión del Propietario: NO se limpia en esta fase, la deuda queda DECLARADA",
+   "prioridad": 2,
+   "estado": "pendiente",
+   "changeset_id": null,
+   "criterio_completitud": "0 apariciones de la clave en workdir+git tras la limpieza, con historial verificable"
+  },
+  {
+   "id": "F22-M-01-T06",
+   "fase": "F22-M-01",
+   "objetivo": "C06: FIX_REPORT como gate: propuesta con tradeoffs — check 44 candidato (exigir FIX_REPORT posterior a la última corrección) o práctica declarada",
+   "prioridad": 3,
+   "estado": "pendiente",
+   "changeset_id": null,
+   "criterio_completitud": "decisión registrada (check en validate O ADR de práctica) con medición del impacto en la batería"
+  },
+  {
+   "id": "F22-M-01-T07",
+   "fase": "F22-M-01",
+   "objetivo": "C07: registrar las 10 capacidades de protocolo (C42–C44, C46, C48–C53) como criteria o aceptarlas como práctica declarada (B03 refutado: hay evidencia por concepto)",
+   "prioridad": 3,
+   "estado": "pendiente",
+   "changeset_id": null,
+   "criterio_completitud": "SELECT COUNT(*) FROM criteria ≥ 10 filas nuevas O ADR de práctica accepted"
+  },
+  {
+   "id": "F22-M-02-CS-D",
+   "fase": "F22-M-02",
+   "objetivo": "CS-D: evaluar la absorción del scan por símbolo (propuesta F22-A; implementado hoy por tgd_contract_scan.py como extraer_contrato) como capacidad declarada — solo si aporta al gate: conectarla a un check o declararla con motivo",
+   "prioridad": 3,
+   "estado": "pendiente",
+   "changeset_id": null,
+   "criterio_completitud": "SELECT COUNT(*) FROM tasks WHERE id='F22-M-02-CS-D' = 1 y luego: o bien la capacidad se conecta (check que la valide) o queda declarada con motivo en decisions"
+  },
+  {
+   "id": "F22-M-T05",
+   "fase": "F22-M",
+   "objetivo": "LÍMITE: zona ciega pre-#156 (19/49 claves sin efecto registrado) — aceptar como permanente o proponer mitigación",
+   "prioridad": 3,
+   "estado": "pendiente",
+   "changeset_id": null,
+   "criterio_completitud": "decisión documentada del Propietario con la evidencia de F22-K"
+  },
+  {
+   "id": "F22-R-T01",
+   "fase": "F22-R",
+   "objetivo": "CS-C: contract_edges (solo si aporta sobre el enum fix)",
+   "prioridad": 3,
+   "estado": "pendiente",
+   "changeset_id": null,
+   "criterio_completitud": "diagnóstico de valor antes de implementar"
+  },
+  {
+   "id": "T-V81-006",
+   "fase": "F22-Q-V8.1",
+   "objetivo": "publicación V8.1: paquete del estado final con ANALISIS_GLOBAL + VISTA_PROGRESO + ESTADO_PROGRESO + LEEME de continuidad",
+   "prioridad": 3,
+   "estado": "pendiente",
+   "changeset_id": null,
+   "criterio_completitud": "GSH del zip extraído == GSH vivo al cerrar"
+  },
+  {
+   "id": "T-V81-007",
+   "fase": "F22-Q-V8.1",
+   "objetivo": "F2 (rutas de ejecución): HIJO-VERIFIED env→__file__→NO_VERIFICADO sin dummy; barrido de rutas absolutas con resolución por cada una",
+   "prioridad": 3,
+   "estado": "pendiente",
+   "changeset_id": null,
+   "criterio_completitud": "0 rutas absolutas en código vivo; negativa dummy cazada por EVIDENCIA-FABRICADA"
+  },
+  {
+   "id": "T-V81-008",
+   "fase": "F22-Q-V8.1",
+   "objetivo": "F3 (check 54 implementado): 12 clases por AST en el módulo de diagnóstico + 12 negativas armadas + whitelist con motivo",
+   "prioridad": 3,
+   "estado": "pendiente",
+   "changeset_id": null,
+   "criterio_completitud": "12/12 negativas cazadas por su código + limpieza de H1/H6 del código vivo"
+  },
+  {
+   "id": "V52-F9-APERTURA",
+   "fase": "F22-Q-V9",
+   "objetivo": "Apertura F9: batería anti-evasión E1-E14 sobre el paquete final",
+   "prioridad": 3,
+   "estado": "pendiente",
+   "changeset_id": null,
+   "criterio_completitud": "E1-E14 con ROJO esperado nombrado + limpias intercaladas"
+  }
+ ],
+ "CANDIDATOS_V_NEXT": {
+  "fase_origen": "F22-Q-V8.5",
+  "n_candidatos": 6,
+  "candidatos": [
+   {
+    "hallazgo": "DEUDA-V8-HISTORIA-NULL",
+    "prioridad": "media",
+    "hipotesis": "110 hallazgos null heredados de fases pre-gate"
+   },
+   {
+    "hallazgo": "DEUDA-V82-AVISOS-H7 (88 avisos)",
+    "prioridad": "media",
+    "hipotesis": "IDs de decisión citados como valores + claves de binding repetidas"
+   },
+   {
+    "hallazgo": "CRITERIO-VACUO CRIT-066-1",
+    "prioridad": "alta",
+    "hipotesis": "el cotejo declarado no puede fallar (H-F)"
+   },
+   {
+    "hallazgo": "CRITERIO-VACUO CRIT-066-2",
+    "prioridad": "alta",
+    "hipotesis": "el cotejo declarado no puede fallar (H-F)"
+   },
+   {
+    "hallazgo": "CRITERIO-VACUO CRIT-067-1",
+    "prioridad": "alta",
+    "hipotesis": "el cotejo declarado no puede fallar (H-F)"
+   },
+   {
+    "hallazgo": "HASH-AST-311-313-315",
+    "prioridad": "baja",
+    "hipotesis": "el hash AST puede variar entre versiones de Python"
+   }
+  ]
+ },
+ "contraste_tarjeta": {
+  "tarjeta_dice_tareas_vivas_0": true,
+  "bd_tareas_pendientes": 17,
+  "tarjeta_dice_disparadores_109": true,
+  "bd_disparadores_totales": 109,
+  "tarjeta_cobertura": [
+   "- **Cobertura por check**: VERDE_PARCIAL por diseño — el check 54"
+  ],
+  "tarjeta_eslabones": [
+   "- **Eslabones**: 521 (444 aplicados · 77 abortados leídos"
+  ]
+ }
+}

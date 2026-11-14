@@ -1,0 +1,126 @@
+{
+ "spec_version": "1.0",
+ "motivo": "F22-Q-V8.4 S2: ley 9 etapas ADR-071 + 9 criterios fallables (batería LEY9 [CONFORME] 12/12)",
+ "expect_hash": "dba8b25e84486fabcb6e43b620957437d7abb24f145f58c2746a5df3f0f3b7f2",
+ "operations": [
+  {
+   "op": "decision_upsert",
+   "id": "ADR-071",
+   "domain": "proceso",
+   "estado": "accepted",
+   "title": "Ley del patrón de 9 etapas con criterio fallable",
+   "decision_txt": "Toda fase del taller recorre L1..L9 y cada etapa tiene criterio fallable con código LEY9_* propio, validado por herramienta de auditoría sobre el expediente de la fase. La parada (L6) exige residual < 0.02 Y piso determinista completo (Chao1 f1=0, mutation score 100%); con oráculo JEV disponible se mide con 2 criterios benigna-primera y piso confidence 0.60; con 3+ criterios el score es E[índice] → rechazo JEV_SCORE_EJE_NO_BINARIO, jamás normalización. Oráculo caído → NO_VERIFICADO y el fallback manda. Fuente: F22-Q-V8.4 S2, medición del Propietario (0.96/0.03/1.56) y calibración análoga 6/6.",
+   "fecha": "2026-11-12",
+   "proponente_id": "auditor-f22q-v84-s2",
+   "evaluador_id": "propietario-tgd"
+  },
+  {
+   "op": "criteria_insert",
+   "criteria": [
+    {
+     "code": "LEY9-L1",
+     "decision_id": "ADR-071",
+     "criterion": "Diagnóstico read-only con hipótesis previa (Parte 0)",
+     "severity": "advertencia",
+     "cotejo": "herramienta:tgd_ley9_check.py expediente.json → 0 hallazgos L1"
+    }
+   ]
+  },
+  {
+   "op": "criteria_insert",
+   "criteria": [
+    {
+     "code": "LEY9-L2",
+     "decision_id": "ADR-071",
+     "criterion": "≥2 hipótesis alternativas con descarte medido",
+     "severity": "advertencia",
+     "cotejo": "herramienta:tgd_ley9_check.py expediente.json → 0 hallazgos L2"
+    }
+   ]
+  },
+  {
+   "op": "criteria_insert",
+   "criteria": [
+    {
+     "code": "LEY9-L3",
+     "decision_id": "ADR-071",
+     "criterion": "Sandbox²: dos copias frescas del durable, original intacto",
+     "severity": "advertencia",
+     "cotejo": "herramienta:tgd_ley9_check.py expediente.json → 0 hallazgos L3"
+    }
+   ]
+  },
+  {
+   "op": "criteria_insert",
+   "criteria": [
+    {
+     "code": "LEY9-L4",
+     "decision_id": "ADR-071",
+     "criterion": "Camino feliz: la positiva se ejecuta y pasa",
+     "severity": "advertencia",
+     "cotejo": "herramienta:tgd_ley9_check.py expediente.json → 0 hallazgos L4"
+    }
+   ]
+  },
+  {
+   "op": "criteria_insert",
+   "criteria": [
+    {
+     "code": "LEY9-L5",
+     "decision_id": "ADR-071",
+     "criterion": "Ataques multi-área: ≥1 por cada una de las 7 áreas",
+     "severity": "advertencia",
+     "cotejo": "herramienta:tgd_ley9_check.py expediente.json → 0 hallazgos L5"
+    }
+   ]
+  },
+  {
+   "op": "criteria_insert",
+   "criteria": [
+    {
+     "code": "LEY9-L6",
+     "decision_id": "ADR-071",
+     "criterion": "Parada solo con residual < ε AND piso determinista completo",
+     "severity": "advertencia",
+     "cotejo": "herramienta:tgd_ley9_check.py expediente.json → 0 hallazgos L6"
+    }
+   ]
+  },
+  {
+   "op": "criteria_insert",
+   "criteria": [
+    {
+     "code": "LEY9-L7",
+     "decision_id": "ADR-071",
+     "criterion": "Ejecutor determinista: GSH original == GSH sandbox",
+     "severity": "advertencia",
+     "cotejo": "herramienta:tgd_ley9_check.py expediente.json → 0 hallazgos L7"
+    }
+   ]
+  },
+  {
+   "op": "criteria_insert",
+   "criteria": [
+    {
+     "code": "LEY9-L8",
+     "decision_id": "ADR-071",
+     "criterion": "Alto alcance: componente completo probado, no solo la spec",
+     "severity": "advertencia",
+     "cotejo": "herramienta:tgd_ley9_check.py expediente.json → 0 hallazgos L8"
+    }
+   ]
+  },
+  {
+   "op": "criteria_insert",
+   "criteria": [
+    {
+     "code": "LEY9-L9",
+     "decision_id": "ADR-071",
+     "criterion": "Continuidad: checkpoint reanudable + plan versionado",
+     "severity": "advertencia",
+     "cotejo": "herramienta:tgd_ley9_check.py expediente.json → 0 hallazgos L9"
+    }
+   ]
+  }
+ ]
+}

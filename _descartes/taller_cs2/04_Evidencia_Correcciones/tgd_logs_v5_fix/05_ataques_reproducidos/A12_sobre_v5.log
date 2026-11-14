@@ -1,0 +1,13 @@
+# Ataque A12 reproducido sobre el paquete endurecido v5 (copia fresca)
+# comando: python3 scripts/v5_ataques.py A12  # fuente: scripts/v5_ataques.py
+# fecha: 2026-11-03T06:02:57Z
+# sha256 db del build al reproducir: 6999e7a4c85cddc0af8bbbe33962412875be2780b1c606f704e5553b54471b91
+# resultado: DETECTADO — ROJO (esperado)
+
+----- ataque (sobre copia fresca) -----
+ATAQUE_OK A12 disparador_corrompido
+
+----- tgd_validate.py sobre la copia mutada -----
+VEREDICTO: ROJO — esquema ilegible: DatabaseError: malformed database schema (trg_guard_flows_INSERT) - near "sin": syntax error
+
+[exit validate 1]

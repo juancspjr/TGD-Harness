@@ -1,0 +1,98 @@
+{
+ "llamadas": [
+  {
+   "ronda": 1,
+   "orientacion": "benigna_primera",
+   "ok": true,
+   "score": 0.75,
+   "confidence": 0.6,
+   "raw": "{\"score\": 0.75, \"confidence\": 0.6, \"band\": \"medium\"}",
+   "latencia_ms": 545.8349999999999
+  },
+  {
+   "ronda": 1,
+   "orientacion": "invertida",
+   "ok": true,
+   "score": 0.85,
+   "confidence": 0.7,
+   "raw": "{\"score\": 0.85, \"confidence\": 0.7, \"band\": \"high\"}",
+   "latencia_ms": 513.3729999999999
+  },
+  {
+   "ronda": 2,
+   "orientacion": "benigna_primera",
+   "ok": true,
+   "score": 0.65,
+   "confidence": 0.7,
+   "raw": "{\"score\": 0.65, \"confidence\": 0.7, \"band\": \"medium\"}",
+   "latencia_ms": 521.696
+  },
+  {
+   "ronda": 2,
+   "orientacion": "invertida",
+   "ok": true,
+   "score": 0.15,
+   "confidence": 0.7,
+   "raw": "{\"score\": 0.15, \"confidence\": 0.7, \"band\": \"low\"}",
+   "latencia_ms": 546.274
+  },
+  {
+   "ronda": 3,
+   "orientacion": "benigna_primera",
+   "ok": true,
+   "score": 0.65,
+   "confidence": 0.7,
+   "raw": "{\"score\": 0.65, \"confidence\": 0.7, \"band\": \"medium\"}",
+   "latencia_ms": 511.02099999999996
+  },
+  {
+   "ronda": 3,
+   "orientacion": "invertida",
+   "ok": true,
+   "score": 0.15,
+   "confidence": 0.6,
+   "raw": "{\"score\": 0.15, \"confidence\": 0.6, \"band\": \"low\"}",
+   "latencia_ms": 636.072
+  }
+ ],
+ "negativas": [
+  {
+   "negativa": "rango_3_criterios",
+   "code": "JEV_SCORE_EJE_NO_BINARIO",
+   "score_obtenido": 0.25,
+   "raw": "{\"score\": 0.25, \"confidence\": 0.7, \"band\": \"low\"}",
+   "obtenido": "oráculo análogo devolvió score ≤1 o malformado — la negativa se arma con el registro del Propietario (1.56, E=1.57) y el validador de rango del gate",
+   "ok": null,
+   "no_verificado_aqui": true
+  },
+  {
+   "negativa": "complementariedad",
+   "code": "JEV_COMPLEMENTARIEDAD_ROTA",
+   "armado": "fabricar par (0.96, 0.20): 0.96+0.20-1 = 0.16 > 0.10",
+   "esperado": "ROJO de calibración",
+   "obtenido": "RECHAZADO — |0.96+0.20-1|=0.16 > 0.10",
+   "ok": true
+  },
+  {
+   "negativa": "fail_open",
+   "code": "JEV_NO_VERIFICADO_EN_PARADA",
+   "armado": "endpoint real sin key (401) — medido en G0",
+   "esperado": "parada → NO_VERIFICADO, jamás 'parada autorizada'",
+   "obtenido": "NO_VERIFICADO (HTTP 401) — el fallback determinista gobierna la parada",
+   "ok": true
+  }
+ ],
+ "config": {
+  "endpoint_real": "https://openrouter.ai/api/alpha/decisions · typesafe/jev-1.14 · NO DISPONIBLE en sandbox (401/403 región, G0)",
+  "canal_analogo": "z-ai chat (structured JSON, 2 criterios benigna-primera)",
+  "epsilon": 0.02,
+  "piso_confidence": 0.6
+ },
+ "eje": {
+  "ley": "JEV_EJE_CRITERIOS (#135): score = P(criteria[1])",
+  "score_fwd_promedio": 0.683,
+  "score_inv_promedio": 0.383,
+  "complementariedad_max": 0.6,
+  "invariante_ok": false
+ }
+}

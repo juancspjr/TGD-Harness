@@ -1,0 +1,42 @@
+{
+ "spec_version": "1.0",
+ "motivo": "F22-Q-V8.4: tareas de la fase ancladas a sus changesets (GATE-PLAN)",
+ "expect_hash": "d815e88213b11a8eeffa4471cf93cf84ab73f9aa69a92a0fcca66978509fcd2a",
+ "operations": [
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "F22QV84-T01",
+     "fase": "F22-Q-V8.4",
+     "objetivo": "LEY9: ADR-071 + 9 criterios por la puerta",
+     "estado": "completada",
+     "prioridad": 1,
+     "changeset_id": 490,
+     "criterio_completitud": "changeset aplicado + batería 12/12",
+     "evidencia": "LEY9_BATERIA.json [CONFORME] 12/12"
+    },
+    {
+     "id": "F22QV84-T02",
+     "fase": "F22-Q-V8.4",
+     "objetivo": "ventana historia exenta T-030",
+     "estado": "completada",
+     "prioridad": 2,
+     "changeset_id": 493,
+     "criterio_completitud": "changeset aplicado",
+     "evidencia": "SPEC_VENTANA_T030.json"
+    },
+    {
+     "id": "F22QV84-T03",
+     "fase": "F22-Q-V8.4",
+     "objetivo": "capabilities stdlib json/md/csv",
+     "estado": "en_progreso",
+     "prioridad": 1,
+     "changeset_id": 496,
+     "criterio_completitud": "changeset aplicado + negativas",
+     "evidencia": "ATAQUE_DENOMINADOR.json 251/251 + 3 negativas"
+    }
+   ]
+  }
+ ]
+}

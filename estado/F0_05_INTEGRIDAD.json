@@ -1,0 +1,94 @@
+{
+ "manifest_top_keys": [
+  "generated_at",
+  "ssot",
+  "anclajes",
+  "informativo_no_ancla",
+  "ultimo_veredicto_por_hallazgo",
+  "como_verificar",
+  "firma"
+ ],
+ "manifest_anclajes_keys": [
+  "global_state_hash",
+  "global_state_hash_def",
+  "application_id",
+  "trigger_inventory_sha256",
+  "contratos",
+  "vistas",
+  "tablas_gobernadas",
+  "changesets",
+  "publicaciones",
+  "diarios",
+  "evidencia",
+  "pliego",
+  "herramientas"
+ ],
+ "manifest_generated_at": "2026-11-13T01:03:33",
+ "manifest_ultimo_veredicto": {
+  "F01": "VERDE",
+  "F14": "VERDE",
+  "A04": "VERDE",
+  "DFD-3": "VERDE",
+  "NEW-01": "VERDE",
+  "NEW-02": "ROJO"
+ },
+ "disparadores_desglose": {
+  "total_sqlite": 109,
+  "guard": 105,
+  "broker": 3,
+  "jev": 1,
+  "otros": []
+ },
+ "trigger_journal": {
+  "dictamen": "F22QT12F3_PARTE_0.md §2 (anti-cascada c.5)",
+  "n_entradas": 8,
+  "changeset_ids": [
+   338,
+   338,
+   338,
+   338,
+   340,
+   340,
+   340,
+   340
+  ],
+  "max_evaluado": 340,
+  "eslabon_actual": 521,
+  "brecha": 181
+ },
+ "duplicados": {
+  "AGENTS_md": [
+   {
+    "ruta": "taller\\AGENTS.md",
+    "sha256": "335be693fef89bb4dee1d44f2b1948724a16e3f2a5f3da59f058ed53a9a46de6"
+   }
+  ],
+  "tgd_domain_runner": [
+   {
+    "ruta": "taller\\06_Herramientas_Auditor\\tgd_domain_runner.py",
+    "sha256": "e5ac226841c4d6c859db062968f8e622104ae1395fd5056338bb6550995dce9e"
+   },
+   {
+    "ruta": "taller\\07_Mecanismos_Dominio\\tgd_domain_runner.py",
+    "sha256": "e5ac226841c4d6c859db062968f8e622104ae1395fd5056338bb6550995dce9e"
+   },
+   {
+    "ruta": "taller\\08_Hijo\\07_Mecanismos_Dominio\\tgd_domain_runner.py",
+    "sha256": "e5ac226841c4d6c859db062968f8e622104ae1395fd5056338bb6550995dce9e"
+   },
+   {
+    "ruta": "taller\\06_Herramientas_Auditor\\kit_dominios\\tgd_domain_runner.py",
+    "sha256": "e5ac226841c4d6c859db062968f8e622104ae1395fd5056338bb6550995dce9e"
+   }
+  ]
+ },
+ "sep_nativo": {
+  "contracts": {},
+  "views": {},
+  "dependencies": {}
+ },
+ "evidencia_ancla_claves": [
+  "archivos",
+  "excluye"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "spec_version": "10.0",
+ "motivo": "Fase 10 · changeset #106 · A10-H02 (errata documental del Auditor 10): la sección valores_externos del FIX_REPORT_PHASE_9.json cita los cuatro valores de la línea base PRE-changeset #105 (GSH 66c0b568…, HMAC b28b3b51…, zip 23ae7040… / 1323258 bytes, núcleo 9742c6fc…) en vez de los re-publicados (cbf98b3c…, d052c392…, 7a73f636… / 1332580 bytes, 942b7661…). Nota de errata POR LA PUERTA (el sistema prefiere inmutabilidad de la evidencia): debt_insert DEUDA-A10-H02 + meta_set ERRATA_A10_H02, ambos bajo el hash de estado y la firma del manifiesto. DESVIACIÓN DECLARADA (D10-01): el PLAN_MAESTRO_V10 ubica el archivo en 00_Instrucciones_Auditor/ del taller, pero el zip v9 verificado (sha256 7a73f636…) contiene SOLO README_AUDITOR.md y MANIFEST.json ahí, y el handoff de fase 10 no lo incluye — el archivo no está en posesión del Diseñador 10; la errata se ancla aquí y se completa en la publicación de fase 10 (FIX_REPORT_PHASE_10.json §errata + VALORES_EXTERNOS_FASE_10.txt por canal separado). Cambio DOCUMENTAL puro: sin código de motor, sin contract_sync. Autoriza: PLAN_MAESTRO_V10 §1 changeset #106; AUDIT_REPORT_PHASE_10.json hallazgo A10-H02.",
+ "operations": [
+  {
+   "op": "debt_insert",
+   "debts": [
+    {
+     "id": "DEUDA-A10-H02",
+     "hallazgo": "A10-H02 (Auditor 10): la sección valores_externos del FIX_REPORT_PHASE_9.json cita los 4 valores externos PRE-changeset #105 en vez de los re-publicados",
+     "categoria": "errata_documental",
+     "motivo": "El FIX_REPORT_PHASE_9.json (canal del handoff, FUERA del zip del taller — desviación D10-01: el archivo no viaja en el paquete ni fue recibido) quedó citando GSH 66c0b568…, HMAC b28b3b51…, zip 23ae7040… (1323258 bytes) y núcleo 9742c6fc…, la línea base PRE-#105, en vez de los vigentes cbf98b3c…, d052c392…, 7a73f636… (1332580 bytes) y 942b7661…. Los valores correctos están publicados en VALORES_EXTERNOS_FASE_9.txt (canal separado); el riesgo residual es un cotejo contra el FIX_REPORT (no contra el canal) que reporte un falso no-coincide. Errata declarada por la puerta: meta ERRATA_A10_H02 (ssot_meta, firmada por el manifiesto) + FIX_REPORT_PHASE_10.json §errata_a10_h02 + VALORES_EXTERNOS_FASE_10.txt. Severidad BAJA (cosmetética documental, hallazgo del Auditor 10).",
+     "fecha": "2026-11-04",
+     "estado": "declarada"
+    }
+   ]
+  },
+  {
+   "op": "meta_set",
+   "key": "ERRATA_A10_H02",
+   "value": "ERRATA (fase 10, A10-H02): la sección valores_externos del FIX_REPORT_PHASE_9.json cita la línea base PRE-#105 (66c0b568…/b28b3b51…/23ae7040…/9742c6fc…, 1323258 bytes). Los valores VIGENTES del taller v9: GSH cbf98b3cb144ecf2689f1fc480cd19357f99c0940b57f64eb1d33a63295b1f5b · HMAC d052c3920fa13840ee5a7e2da3b5b041ac45abbe7aeb7881f0bcd95580e73a49 · zip 7a73f636defa632c65f16ce197b0844c182e330e96b4a92c5ead3dc1b63b69e5 (1332580 bytes) · núcleo 942b766168b4f073a475d13aeca8fc14ad52fcde6a735001d604f0cf28cf285d — publicados en VALORES_EXTERNOS_FASE_9.txt (canal separado). Desviación D10-01: el archivo FIX_REPORT_PHASE_9.json no viaja en el zip del taller ni fue recibido en el handoff de fase 10; esta errata vive aquí (firmada) y en la publicación de fase 10."
+  }
+ ],
+ "expect_hash": "b96f2cbd75681147dab8a93b051ea279ff3699f0af3fab98b0f376a93fa70271"
+}

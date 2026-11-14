@@ -1,0 +1,207 @@
+{
+ "casos": 25,
+ "fallidos": 0,
+ "veredicto": "VERDE",
+ "detalle": [
+  {
+   "caso": "json_valido",
+   "esperado": true,
+   "obtenido": true,
+   "codigo": null,
+   "nivel": null,
+   "ok": true
+  },
+  {
+   "caso": "arreglo_valido",
+   "esperado": true,
+   "obtenido": true,
+   "codigo": null,
+   "nivel": null,
+   "ok": true
+  },
+  {
+   "caso": "vacio",
+   "esperado": false,
+   "obtenido": false,
+   "codigo": "VACIO",
+   "nivel": "L1",
+   "ok": true
+  },
+  {
+   "caso": "solo_espacios",
+   "esperado": false,
+   "obtenido": false,
+   "codigo": "VACIO",
+   "nivel": "L1",
+   "ok": true
+  },
+  {
+   "caso": "bom",
+   "esperado": false,
+   "obtenido": false,
+   "codigo": "BOM",
+   "nivel": "L1",
+   "ok": true
+  },
+  {
+   "caso": "texto_plano",
+   "esperado": false,
+   "obtenido": false,
+   "codigo": "PRIMER_CARACTER",
+   "nivel": "L1",
+   "ok": true
+  },
+  {
+   "caso": "html_error",
+   "esperado": false,
+   "obtenido": false,
+   "codigo": "HTML_DE_ERROR",
+   "nivel": "L3",
+   "ok": true
+  },
+  {
+   "caso": "doctype",
+   "esperado": false,
+   "obtenido": false,
+   "codigo": "HTML_DE_ERROR",
+   "nivel": "L3",
+   "ok": true
+  },
+  {
+   "caso": "truncado_objeto",
+   "esperado": false,
+   "obtenido": false,
+   "codigo": "SINTAXIS",
+   "nivel": "L1",
+   "ok": true
+  },
+  {
+   "caso": "truncado_arreglo",
+   "esperado": false,
+   "obtenido": false,
+   "codigo": "SINTAXIS",
+   "nivel": "L1",
+   "ok": true
+  },
+  {
+   "caso": "comentario_js",
+   "esperado": false,
+   "obtenido": false,
+   "codigo": "COMENTARIO_JS",
+   "nivel": "L3",
+   "ok": true
+  },
+  {
+   "caso": "comentario_bloque",
+   "esperado": false,
+   "obtenido": false,
+   "codigo": "COMENTARIO_JS",
+   "nivel": "L3",
+   "ok": true
+  },
+  {
+   "caso": "trailing_comma_obj",
+   "esperado": false,
+   "obtenido": false,
+   "codigo": "TRAILING_COMMA",
+   "nivel": "L3",
+   "ok": true
+  },
+  {
+   "caso": "trailing_comma_arr",
+   "esperado": false,
+   "obtenido": false,
+   "codigo": "TRAILING_COMMA",
+   "nivel": "L3",
+   "ok": true
+  },
+  {
+   "caso": "doble_escape_n",
+   "esperado": false,
+   "obtenido": false,
+   "codigo": "DOBLE_ESCAPE",
+   "nivel": "L3",
+   "ok": true
+  },
+  {
+   "caso": "comillas_simples",
+   "esperado": false,
+   "obtenido": false,
+   "codigo": "SINTAXIS",
+   "nivel": "L1",
+   "ok": true
+  },
+  {
+   "caso": "nan",
+   "esperado": false,
+   "obtenido": false,
+   "codigo": "SINTAXIS",
+   "nivel": "L1",
+   "ok": true
+  },
+  {
+   "caso": "url_en_cadena",
+   "esperado": true,
+   "obtenido": true,
+   "codigo": null,
+   "nivel": null,
+   "ok": true
+  },
+  {
+   "caso": "cadena_con_barra_estrella",
+   "esperado": true,
+   "obtenido": true,
+   "codigo": null,
+   "nivel": null,
+   "ok": true
+  },
+  {
+   "caso": "espec_ok",
+   "esperado": true,
+   "obtenido": true,
+   "codigo": null,
+   "nivel": null,
+   "ok": true
+  },
+  {
+   "caso": "espec_sin_ops_ok",
+   "esperado": true,
+   "obtenido": true,
+   "codigo": null,
+   "nivel": null,
+   "ok": true
+  },
+  {
+   "caso": "espec_sin_expect",
+   "esperado": false,
+   "obtenido": false,
+   "codigo": "CLAVE_FALTANTE",
+   "nivel": "L2",
+   "ok": true
+  },
+  {
+   "caso": "espec_op_fantasma",
+   "esperado": false,
+   "obtenido": false,
+   "codigo": "OP_DESCONOCIDA",
+   "nivel": "L2",
+   "ok": true
+  },
+  {
+   "caso": "espec_ops_no_lista",
+   "esperado": false,
+   "obtenido": false,
+   "codigo": "TIPO_INVALIDO",
+   "nivel": "L2",
+   "ok": true
+  },
+  {
+   "caso": "espec_motivo_numero",
+   "esperado": false,
+   "obtenido": false,
+   "codigo": "TIPO_INVALIDO",
+   "nivel": "L2",
+   "ok": true
+  }
+ ]
+}

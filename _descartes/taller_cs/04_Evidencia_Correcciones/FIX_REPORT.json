@@ -1,0 +1,446 @@
+{
+  "reporte": "FIX_REPORT · Remediación del informe de auditoría externa NOT_CERTIFIED (TGD 3.0)",
+  "fecha": "2026-11-02",
+  "operador": "Nuevo Diseñador e Implementador del Taller 3.0 (TGD)",
+  "punto_de_partida": {
+    "hash_auditado": "81e634eb5ab101c48110d06ae8d2b9ef48ed9801bf16a8d4b4b6c0c1c78ea1ca",
+    "veredicto_auditor": "NOT_CERTIFIED · 16 hallazgos (H01-H16)",
+    "reglas": [
+      "Ninguna vista se editó a mano: todo cambio documental entró por la base vía tgd_amend.py y se regeneró con tgd_generate_views.py",
+      "Ningún SQL directo sobre la base: todos los cambios son transacciones atómicas registradas en changesets (ver cadena completa)",
+      "Las ediciones de CÓDIGO del motor (tgd_validate.py, tgd_dict_check.py, tgd_generate_views.py, tgd_apply_change.py, tgd_contract_scan.py, tgd_common.py, tgd_init.py, tgd_amend.py nuevo) están autorizadas por ADR-012, redactada y aplicada ANTES de tocar el código (changeset #16 precede al re-anclaje #18): verdad antes que código",
+      "Los errores intermedios del propio operador (SCHEMA_MIGRATION_LEAK, sobre-deprecación H04, flujo duplicado H05) quedaron registrados como changesets y se corrigieron con la enmienda v2.1: nada se maquilló"
+    ]
+  },
+  "estado_final": {
+    "global_state_hash": "845ffab7be9ffd33b4dd85d6b881eb50026c199d7a001d1dd5a8a4e7e0ec452b",
+    "db_file_sha256": "e1307eecd3ca57b7cd4f349c17836dade4fc461e81e0289ef4ac4d1cef00d117",
+    "changesets_aplicados": 15,
+    "changesets_abortados": 6,
+    "validador": "VERDE 28/28 (23 checks originales + H01/H02/H06/H07/H08)",
+    "diccionario": "VERDE (rutas figura = rutas diccionario = 77; tokens, escritores y fan-out vigilaos)",
+    "contratos": "VERDE 12/12 archivos del motor con contrato AST, 0 drifts",
+    "pruebas_activas": "10/10 conformes (ver 04_Evidencia_Correcciones/tgd_logs_v2/10_pruebas_activas.log)"
+  },
+  "hallazgos": {
+    "H01": {
+      "titulo": "El gate no detectaba vistas editadas a mano",
+      "severidad_auditor": "ALTA",
+      "accion": "Check H01 VIEW_EDITED_BY_HAND en tgd_checks_v2.py (importado por tgd_validate.py): (1) sha256 de cada archivo de 03_Documentacion_Vistas contra la tabla views; (2) comparación byte a byte contra la regeneración. Doble verificación. La deriva de contadores de diarios de TGD_07 se reconcilia aritméticamente (auto-referencia temporal documentada de H09, no edición). Prueba activa P1: editar vista → ROJO.",
+      "changesets": [
+        {
+          "id": 16,
+          "ts": "2026-11-03 00:02:34",
+          "hash_after": "dd6643c037d41a90…"
+        },
+        {
+          "id": 9,
+          "ts": "2026-11-02 22:26:53",
+          "hash_after": "81e634eb5ab101c4…"
+        },
+        {
+          "id": 18,
+          "ts": "2026-11-03 00:04:14",
+          "hash_after": "20cd81437f7b3da2…"
+        },
+        {
+          "id": 19,
+          "ts": "2026-11-03 00:04:33",
+          "hash_after": "43c7b774aa711bbc…"
+        },
+        {
+          "id": 20,
+          "ts": "2026-11-03 00:05:35",
+          "hash_after": "2e52348f3a00b4f5…"
+        },
+        {
+          "id": 21,
+          "ts": "2026-11-03 00:05:53",
+          "hash_after": "845ffab7be9ffd33…"
+        }
+      ],
+      "estado": "CORREGIDO"
+    },
+    "H02": {
+      "titulo": "El gate no detectaba escrituras que se saltan la transacción atómica",
+      "severidad_auditor": "ALTA",
+      "accion": "Doble remedio: (1) check H02 SSOT_META_STALE en el validador (hash publicado == recalculado == hash_after del último changeset aplicado); (2) guard TX_OWNER: 42 disparadores BEFORE INSERT/UPDATE/DELETE sobre las 14 tablas gobernadas que abortan con IMPACT_FLOW_BYPASSED si no hay transacción registrada (marca en ssot_meta, se fija y limpia dentro de la misma transacción). Además los lectores del motor abren con PRAGMA query_only (tgd_common.connect(readonly=True)). Pruebas activas P2/P3/P4: INSERT/UPDATE/DELETE directos → ABORT, hash sin mutar, gate VERDE.",
+      "changesets": [
+        {
+          "id": 16,
+          "ts": "2026-11-03 00:02:34",
+          "hash_after": "dd6643c037d41a90…"
+        },
+        {
+          "id": 9,
+          "ts": "2026-11-02 22:26:53",
+          "hash_after": "81e634eb5ab101c4…"
+        },
+        {
+          "id": 18,
+          "ts": "2026-11-03 00:04:14",
+          "hash_after": "20cd81437f7b3da2…"
+        },
+        {
+          "id": 19,
+          "ts": "2026-11-03 00:04:33",
+          "hash_after": "43c7b774aa711bbc…"
+        },
+        {
+          "id": 20,
+          "ts": "2026-11-03 00:05:35",
+          "hash_after": "2e52348f3a00b4f5…"
+        },
+        {
+          "id": 21,
+          "ts": "2026-11-03 00:05:53",
+          "hash_after": "845ffab7be9ffd33…"
+        }
+      ],
+      "estado": "CORREGIDO"
+    },
+    "H03": {
+      "titulo": "El VERDE de la remediación anterior se obtuvo editando al validador entre corridas; la corrida 22/23 fue omitida de los logs curados",
+      "severidad_auditor": "ALTA (proceso)",
+      "accion": "ENMIENDA RETROSPECTIVA ADR-012 (decisions, aceptada): documenta el hecho con su cronología exacta (changeset #4 20:11:56 → corrida ROJO 22/23 20:12:03 → edición del validador → VERDE 23/23 20:12:54 → re-anclaje #5 20:13:06), asume la falta de proceso, establece el precedente verdad-antes-que-código (GATE_EDIT_REQUIRES_AMENDMENT, EVIDENCE_CURATION_BIAS, ambos bloqueantes) y autoriza explícitamente TODAS las ediciones de código de esta remediación v2 — que por eso se hicieron en el orden correcto: enmienda aplicada (changeset #16) ANTES del re-anclaje de contratos (#18). Los logs v2 incluyen TODAS las corridas, incluidas las fallidas del propio proceso de remediación.",
+      "changesets": [
+        {
+          "id": 16,
+          "ts": "2026-11-03 00:02:34",
+          "hash_after": "dd6643c037d41a90…"
+        }
+      ],
+      "estado": "CORREGIDO (enmienda documental + precedente)"
+    },
+    "H04": {
+      "titulo": "Flecha duplicada 'enmienda pendiente' (P6.2 → P1) en la figura del nivel 2",
+      "severidad_auditor": "MEDIA",
+      "accion": "La etiqueta duplicada #66 (introducida por la remediación F01 con add_flow) decae con motivo en la fila; la #65 (original de la siembra) queda activa. NOTA DE TRANSPARENCIA: la primera aplicación deprecó ambas filas por error del operador; la enmienda v2.1 (changeset #17) lo corrigió reactivando la #65. El cotejo ahora es a nivel de RUTA (check F01 v2 + chequeo 1 de tgd_dict_check.py con FIGURE_LABEL_DUPLICATE), que habría cazado el defecto original.",
+      "changesets": [
+        {
+          "id": 16,
+          "ts": "2026-11-03 00:02:34",
+          "hash_after": "dd6643c037d41a90…"
+        },
+        {
+          "id": 17,
+          "ts": "2026-11-03 00:04:02",
+          "hash_after": "fcdb7cefe20b646b…"
+        }
+      ],
+      "estado": "CORREGIDO"
+    },
+    "H05": {
+      "titulo": "Ruta del diccionario 'contratos' (D3 → P2.3) no dibujada en la figura del nivel 2",
+      "severidad_auditor": "MEDIA",
+      "accion": "Etiqueta de figura #83 añadida para la ruta D3 → P2.3 (la entrada de diccionario #40 ya existía activa). NOTA DE TRANSPARENCIA: la primera aplicación insertó también un flujo duplicado (#83 en flows) porque la ruta ya existía en el diccionario; la enmienda v2.1 deprecó ese flujo duplicado. Figura y tabla de TGD_03 ahora coinciden a nivel de multiconjunto de rutas (check FIGURE_ROUTE_MISSING).",
+      "changesets": [
+        {
+          "id": 16,
+          "ts": "2026-11-03 00:02:34",
+          "hash_after": "dd6643c037d41a90…"
+        },
+        {
+          "id": 17,
+          "ts": "2026-11-03 00:04:02",
+          "hash_after": "fcdb7cefe20b646b…"
+        }
+      ],
+      "estado": "CORREGIDO"
+    },
+    "H06": {
+      "titulo": "Aristas del grafo con extremos no declarados (vistas/elements/flows como pseudo-nodos)",
+      "severidad_auditor": "MEDIA",
+      "accion": "Los pseudo-nodos se declaran formalmente: nueva tabla gobernada entities (kind=almacen_logico) con vistas, elements, flows, tgd_validate.py y las entidades externas E1-E4; el Arquitecto Jefe (humano, PDR-008) también queda registrado (resuelve la ambigüedad 9.4 del informe). Check H06 DEP_ENDPOINT_UNDECLARED: todo extremo es proceso, almacén, decisión o entidad declarada.",
+      "changesets": [
+        {
+          "id": 16,
+          "ts": "2026-11-03 00:02:34",
+          "hash_after": "dd6643c037d41a90…"
+        }
+      ],
+      "estado": "CORREGIDO"
+    },
+    "H07": {
+      "titulo": "Blast radius ciego para 10 de 18 procesos (P2.x, P5, P6.x, P8, P9 sin aristas)",
+      "severidad_auditor": "MEDIA",
+      "accion": "44 aristas nuevas en dependencies: P2 implementa P2.1/2.2/2.3; P2.x afecta D2/D9/E2; P5 implementa D5/D8 y afecta E3; P6.1 valida D1/D3; P6.2 afecta D6/E2; P6.3 implementa D6; P8 valida D6 y deriva de PDR-002; P9 afecta D3/P7 y deriva de PDR-005; P4.1/4.2/4.3 conectados; D4/C1-C3 derivan de D4; PDR-000 conectado (autoriza P1/P6, deriva de ADR-000 — la auditoría tampoco lo listó). Check H07 GRAPH_ORPHAN: 56 nodos declarados, 0 huérfanos.",
+      "changesets": [
+        {
+          "id": 16,
+          "ts": "2026-11-03 00:02:34",
+          "hash_after": "dd6643c037d41a90…"
+        }
+      ],
+      "estado": "CORREGIDO"
+    },
+    "H08": {
+      "titulo": "D6 con dos escritores reales (P6 y P8) no declarados",
+      "severidad_auditor": "MEDIA",
+      "accion": "ADR-013 (aceptada): stores.writer conserva el escritor primario y la nueva tabla gobernada store_writers declara el multiconjunto exacto (store, writer, registro, motivo). D6: P6.3 (primario, registro) + P6 (veredicto, nivel 1) + P8 (acta firmada). D1 mantiene escritor ÚNICO total P1. Check H08 STORE_WRITER_CONSISTENCY: writers reales por flujos vs declaración. La vista TGD_03 lleva la tabla de escritores declarados.",
+      "changesets": [
+        {
+          "id": 16,
+          "ts": "2026-11-03 00:02:34",
+          "hash_after": "dd6643c037d41a90…"
+        }
+      ],
+      "estado": "CORREGIDO"
+    },
+    "H09": {
+      "titulo": "TGD_07 entregaba contadores que no cuadraban con la base entregada",
+      "severidad_auditor": "MEDIA",
+      "accion": "Doble fix: (1) los contadores de diarios se calculan EN TIEMPO REAL al render (_contadores_diarios) y la sección declara la aritmética; (2) la publicación de vistas YA NO genera changeset (no muta estado gobernado; un changeset de publicación congelaba contadores que la vista acab de calcular). El validador reconcilia la deriva de diarios de TGD_07 aritméticamente (auto-referencia documentada). El empaquetado re-publica las vistas como último paso.",
+      "changesets": [
+        {
+          "id": 16,
+          "ts": "2026-11-03 00:02:34",
+          "hash_after": "dd6643c037d41a90…"
+        },
+        {
+          "id": 9,
+          "ts": "2026-11-02 22:26:53",
+          "hash_after": "81e634eb5ab101c4…"
+        },
+        {
+          "id": 18,
+          "ts": "2026-11-03 00:04:14",
+          "hash_after": "20cd81437f7b3da2…"
+        },
+        {
+          "id": 19,
+          "ts": "2026-11-03 00:04:33",
+          "hash_after": "43c7b774aa711bbc…"
+        },
+        {
+          "id": 20,
+          "ts": "2026-11-03 00:05:35",
+          "hash_after": "2e52348f3a00b4f5…"
+        },
+        {
+          "id": 21,
+          "ts": "2026-11-03 00:05:53",
+          "hash_after": "845ffab7be9ffd33…"
+        }
+      ],
+      "estado": "CORREGIDO"
+    },
+    "H10": {
+      "titulo": "Códigos DICT_*/STORE_* no registrados en criteria; §10 de TGD_03 salía con tabla vacía",
+      "severidad_auditor": "BAJA",
+      "accion": "11 criterios registrados/ampliados: DICT_FLOW_MISSING, DICT_DRIFT, DICT_ATOM_UNDEFINED, FIGURE_LABEL_DUPLICATE, FIGURE_ROUTE_MISSING, STORE_WRITER_UNDECLARED (ampliado a writer-vs-flujos), PROCESS_FANOUT_EXCEEDED (nuevo, ADR-013), VIEW_EDITED_BY_HAND, SSOT_META_STALE, IMPACT_FLOW_BYPASSED (ampliados con su cotejo ejecutable), GRAPH_ORPHAN (ampliado). La §10 del TGD_03 ahora filtra DICT_/STORE_/FIGURE_/PROCESS_ y sale poblada (11 filas).",
+      "changesets": [
+        {
+          "id": 16,
+          "ts": "2026-11-03 00:02:34",
+          "hash_after": "dd6643c037d41a90…"
+        }
+      ],
+      "estado": "CORREGIDO"
+    },
+    "H11": {
+      "titulo": "Amnistía de 47 tokens de registros §9 sin definición como átomos",
+      "severidad_auditor": "BAJA",
+      "accion": "La amnistía pasa de implícita a DECLARADA Y ACOTADA: chequeo 5 de tgd_dict_check.py la lista con su política (campos estructurales internos exigibles solo cuando un FLUJO los usa como componente), la tabla gobernada debts lleva DEUDA-H11 con plazo (cerrar el alfabeto de registros convirtiendo los campos recurrentes en átomos §7) y ADR-012 la cita. El átomo modo_operacion (definido y sin uso) queda anotado como candidato a deprecación en la deuda. Cerrar el alfabeto completo exige re-redactar composiciones de 24 registros: se declara deuda en vez de introducir 47 átomos nuevos de un golpe (Regla de Oro 3: cambio masivo sin enmienda de impacto = riesgo de romper el Nivel 1).",
+      "changesets": [
+        {
+          "id": 16,
+          "ts": "2026-11-03 00:02:34",
+          "hash_after": "dd6643c037d41a90…"
+        }
+      ],
+      "estado": "DEUDA_DECLARADA (DEUDA-H11, amnistía acotada y visible)"
+    },
+    "H12": {
+      "titulo": "P6 acumula 9 flujos, sobre el límite de 8 del propio sistema",
+      "severidad_auditor": "BAJA",
+      "accion": "Check PROCESS_FANOUT_EXCEEDED (chequeo 4 de tgd_dict_check.py, criterio registrado ADR-013) + tabla de fan-out visible en TGD_03 + DEUDA-H12 con plazo (refactor del gate re-enrutando flujos cardinales hacia P6.x). El excedido CON deuda declarada es advertencia; sin deuda sería bloqueante. Re-enrutar hoy los flujos del nivel 1 cambiaría la semántica cardinal del DFD (rompería el Nivel 1): Regla de Oro 3.",
+      "changesets": [
+        {
+          "id": 16,
+          "ts": "2026-11-03 00:02:34",
+          "hash_after": "dd6643c037d41a90…"
+        }
+      ],
+      "estado": "DEUDA_DECLARADA (DEUDA-H12, vigilada por check)"
+    },
+    "H13": {
+      "titulo": "Higiene: TOKEN_RE muerto, rutas vistas/ inexistentes en README y TGD_03, resolutor prefería la base antigua",
+      "severidad_auditor": "BAJA",
+      "accion": "TOKEN_RE eliminado; el generador referencia mermaid/ relativo y 03_Documentacion_Vistas/ absoluta; el README generado lleva las rutas del layout real del paquete y los comandos con 01_Motor_SSoT/; el resolutor de tgd_common prefiere 02_Base_Datos/ (layout del paquete) sobre la base junto al motor; el resolutor de vistas prefiere 03_Documentacion_Vistas/.",
+      "changesets": [
+        {
+          "id": 16,
+          "ts": "2026-11-03 00:02:34",
+          "hash_after": "dd6643c037d41a90…"
+        },
+        {
+          "id": 9,
+          "ts": "2026-11-02 22:26:53",
+          "hash_after": "81e634eb5ab101c4…"
+        },
+        {
+          "id": 18,
+          "ts": "2026-11-03 00:04:14",
+          "hash_after": "20cd81437f7b3da2…"
+        },
+        {
+          "id": 19,
+          "ts": "2026-11-03 00:04:33",
+          "hash_after": "43c7b774aa711bbc…"
+        },
+        {
+          "id": 20,
+          "ts": "2026-11-03 00:05:35",
+          "hash_after": "2e52348f3a00b4f5…"
+        },
+        {
+          "id": 21,
+          "ts": "2026-11-03 00:05:53",
+          "hash_after": "845ffab7be9ffd33…"
+        }
+      ],
+      "estado": "CORREGIDO"
+    },
+    "H14": {
+      "titulo": "ssot_meta.GLOBAL_STATE_HASH jamás se cotejaba contra el recalculado",
+      "severidad_auditor": "OBSERVACIÓN",
+      "accion": "Cerrado junto con H02: check H02 del validador coteja ssot_meta == recalculado == hash_after del último changeset aplicado, y exige el guard TX_OWNER instalado (42 disparadores). Tras el bypass simulado de la prueba P2, ssot_meta ya no puede quedar stale porque la escritura ni siquiera ocurre.",
+      "changesets": [
+        {
+          "id": 16,
+          "ts": "2026-11-03 00:02:34",
+          "hash_after": "dd6643c037d41a90…"
+        }
+      ],
+      "estado": "CORREGIDO"
+    },
+    "H15": {
+      "titulo": "La criptografía declarada (Merkle/Ed25519/anclaje RFC 3161) no existe como código",
+      "severidad_auditor": "OBSERVACIÓN",
+      "accion": "Declarado formalmente en el SSoT: DEUDA-H15 (tabla debts, categoría criptografia_declarativa) con la explicación honesta: el SSoT DOCUMENTA un taller con evidencia firmada, no lo OPERA; los únicos hashes reales son sha256 de archivos y del dump canónico; hasta su implementación, todo texto que cite firmas es especificación, no evidencia. Implementar Ed25519/RFC 3161 exige la skill de encauzamiento (§9.3 del informe) y es trabajo de producción, no de remediación.",
+      "changesets": [
+        {
+          "id": 16,
+          "ts": "2026-11-03 00:02:34",
+          "hash_after": "dd6643c037d41a90…"
+        }
+      ],
+      "estado": "DEUDA_DECLARADA (DEUDA-H15)"
+    },
+    "H16": {
+      "titulo": "Canal de escritura one-shot: sin operador genérico de enmienda",
+      "severidad_auditor": "OBSERVACIÓN",
+      "accion": "tgd_amend.py (nuevo, con contrato AST): operador genérico de enmienda que consume changespecs JSON tipadas (22 operaciones: decision_upsert, criteria_insert/amend, process_insert/amend, store_insert/amend, element_insert, store_record_upsert, literal_insert, flow_add/set/route_add, label_deprecate/reactivate, dependency_add, store_writer_declare, entity_upsert, debt_insert/update, meta_set, contract_sync) con transacción atómica, guard STATE_OUTDATED (expect_hash) y guard TX_OWNER; fail-closed ante operaciones desconocidas. DEMOSTRADO en producción por esta misma remediación: los changesets #16-#21 se aplicaron todos por tgd_amend.py, incluida la corrección de errores propios (v2.1).",
+      "changesets": [
+        {
+          "id": 16,
+          "ts": "2026-11-03 00:02:34",
+          "hash_after": "dd6643c037d41a90…"
+        },
+        {
+          "id": 17,
+          "ts": "2026-11-03 00:04:02",
+          "hash_after": "fcdb7cefe20b646b…"
+        },
+        {
+          "id": 9,
+          "ts": "2026-11-02 22:26:53",
+          "hash_after": "81e634eb5ab101c4…"
+        },
+        {
+          "id": 18,
+          "ts": "2026-11-03 00:04:14",
+          "hash_after": "20cd81437f7b3da2…"
+        },
+        {
+          "id": 19,
+          "ts": "2026-11-03 00:04:33",
+          "hash_after": "43c7b774aa711bbc…"
+        },
+        {
+          "id": 20,
+          "ts": "2026-11-03 00:05:35",
+          "hash_after": "2e52348f3a00b4f5…"
+        },
+        {
+          "id": 21,
+          "ts": "2026-11-03 00:05:53",
+          "hash_after": "845ffab7be9ffd33…"
+        }
+      ],
+      "estado": "CORREGIDO"
+    }
+  },
+  "hallazgos_nuevos_detectados_por_el_implementador": {
+    "nota": "Tarea 9 del encargo: elementos que el auditor no cubrió por completo, dejados en evidencia con la misma consulta.",
+    "N01": {
+      "titulo": "Aristas fantasma adicionales: ADR-008→E4 y PDR-006→E2 (el auditor solo listó vistas/elements/flows)",
+      "evidencia": "SELECT * FROM dependencies WHERE origen IN ('elements','flows','vistas') OR destino IN (...) omite E2/E4 por no ser procesos/almacenes/decisiones: también eran extremos no declarados",
+      "accion": "E1-E4 declaradas en entities (entidad_externa); las aristas quedan legítimas con extremos declarados",
+      "estado": "CORREGIDO (dentro de H06)"
+    },
+    "N02": {
+      "titulo": "Huérfanos adicionales del grafo: P4.1, P4.2, P4.3, PDR-000, D4/C1, D4/C2 (el auditor listó 10 de 16)",
+      "evidencia": "cruce processes ∪ stores ∪ decisions contra orígenes/destinos de dependencies: 13 procesos + 2 particiones + 1 decisión sin aristas",
+      "accion": "aristas de implementación/deriva añadidas (dentro de H07); PDR-000 conectado como raíz de principios",
+      "estado": "CORREGIDO (dentro de H07)"
+    },
+    "N03": {
+      "titulo": "Escritores reales no declarados en D2 (P2.3) y D9 (E2), además del D6 del auditor",
+      "evidencia": "SELECT destino, origen FROM flows WHERE estado='active' GROUP BY destino: D2 declaraba P2 pero P2.3 escribe la matriz; D9 declaraba P2.3 pero E2 escribe la resolución firmada",
+      "accion": "multiconjunto completo declarado en store_writers (ADR-013); DEUDA-N03 registra el hallazgo",
+      "estado": "CORREGIDO (extensión de H08)"
+    },
+    "AUTOCORRECCIONES": {
+      "titulo": "Errores del propio operador durante la remediación, registrados y corregidos a la vista",
+      "detalle": [
+        "SCHEMA_MIGRATION_LEAK: la primera implementación de tgd_amend usaba executescript() (COMMIT implícito en SQLite) y dejó 3 tablas vacías creadas fuera de transacción en dos corridas abortadas (changesets #12-#13 abortados). Se restauró la base al estado exacto auditado (hash 81e634… verificado byte a byte) y se reimplementó con execute() sentencia a sentencia. Los changesets abortados #12-#13 quedan como evidencia.",
+        "H04 sobre-deprecación: la op deprecó ambas filas de 'enmienda pendiente'; changeset #17 (v2.1) reactivó la original #65. El motivo de cada fila cuenta la historia.",
+        "H05 flujo duplicado: flow_route_add insertó un flujo #83 cuando la ruta ya existía en el diccionario; changeset #17 lo deprecó con motivo.",
+        "El validador superó el límite de exports (31 > 30, F13): el propio motor rechazó el contrato y exigió dividir — de ahí nace tgd_checks_v2.py. El sistema auditó a su operador, otra vez."
+      ],
+      "estado": "REGISTRADO (transparencia total)"
+    }
+  },
+  "cadena_de_custodia": {
+    "changesets_remediacion_v2": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "hashes": {
+      "12": "81e634eb5ab101c48110d06ae8d2b9ef48ed9801bf16a8d4b4b6c0c1c78ea1ca",
+      "13": "81e634eb5ab101c48110d06ae8d2b9ef48ed9801bf16a8d4b4b6c0c1c78ea1ca",
+      "14": "81e634eb5ab101c48110d06ae8d2b9ef48ed9801bf16a8d4b4b6c0c1c78ea1ca",
+      "15": "81e634eb5ab101c48110d06ae8d2b9ef48ed9801bf16a8d4b4b6c0c1c78ea1ca",
+      "16": "dd6643c037d41a902453babb1715d23a0a3013dfea3d8a624fe61f836263b9d2",
+      "17": "fcdb7cefe20b646b5a96f4fbb580b9a277ba3568c02bec6150752ccc47087611",
+      "18": "20cd81437f7b3da28b8f7dfda8aa09a216d0205e4c0f2a657acfb5c2fa48fabe",
+      "19": "43c7b774aa711bbc68f90437ba6aa67c494396ef33d39e172ba5f6437046b33c",
+      "20": "2e52348f3a00b4f5ed581bb3cf81602b5e5435757f9ee68caa35b345f090acdf",
+      "21": "845ffab7be9ffd33b4dd85d6b881eb50026c199d7a001d1dd5a8a4e7e0ec452b"
+    },
+    "nota": "La cadena after[i] == before[i+1] es continua y verificable con: SELECT id, state_hash_before, state_hash_after FROM changesets; Los changesets #12-#15 abortados/documentados corresponden a las corridas fallidas del desarrollo de la remediación (EVIDENCE_CURATION_BIAS se respeta: ninguna corrida se oculta)."
+  },
+  "verificacion_recomendada": [
+    "python3 01_Motor_SSoT/tgd_validate.py            # VERDE 28/28",
+    "python3 01_Motor_SSoT/tgd_dict_check.py          # VERDE (rutas, tokens, escritores, fan-out)",
+    "python3 01_Motor_SSoT/tgd_contract_scan.py --verificar   # VERDE, 0 drifts",
+    "sqlite3 02_Base_Datos/tgd_core.db 'SELECT id, motivo, estado FROM changesets;'   # cadena completa a la vista",
+    "cat 04_Evidencia_Correcciones/tgd_logs_v2/10_pruebas_activas.log                 # 10/10"
+  ],
+  "errata_fase_4": {
+    "nota": "Errata añadida por el operador de la fase 4 (2026-11-03) marcando SIN BORRAR los errores de contador de este reporte — incongruencias 3 y 8 del informe de auditoría de la fase 3. El texto original de arriba se conserva tal cual fue entregado.",
+    "diccionario_debia_decir": "76 rutas (no 77): la cifra de 77 era aspiracional; el validador de la propia entrega decía '76 rutas en figura = 76 rutas en diccionario' (F01).",
+    "contratos_debian_decir": "11/11 (no 12/12): el motor tenía 11 scripts y la base 11 contratos; el README_AUDITOR y el MANIFEST del paquete también declaraban 12.",
+    "corregido_en": "FIX_REPORT_PHASE_4.json + MANIFEST del paquete regenerado por el motor (tgd_package.py) con números contados, no declarados. Tras la fase 4 los números reales son 12 contratos (11 + tgd_package.py) y 77 rutas."
+  }
+}

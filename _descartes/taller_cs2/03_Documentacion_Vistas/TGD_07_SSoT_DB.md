@@ -1,0 +1,2375 @@
+# TGD — La Base SSoT: esquema y reglas (TGD 07)
+
+> Este documento describe `tgd_core.db`, la fuente única de verdad del Taller 3.0. Se genera desde la propia base (ADR-010): el esquema se lee con PRAGMA, no se recuerda de memoria.
+>
+> GLOBAL_STATE_HASH: `c5e8ed8dfe1b3f5328cc1af6e8e6e40c5d477a2e8f53b811267e462d7789d112`
+
+## El paradigma
+
+Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 declaró '65 etiquetas cotejadas, cero defectos' con 64 entradas en su diccionario, y ningún lector de PDF podía darse cuenta. En el Taller 3.0 la dirección se invierte: la base relacional es la verdad y los documentos son vistas regeneradas por script. La IA ya no mantiene la coherencia; el motor (DB + scripts) la produce y la exige.
+
+## Reglas del SSoT (ADR-010)
+
+1. **Nadie edita una vista** (`VIEW_EDITED_BY_HAND`): PDFs, Markdown y .mermaid se regeneran con `tgd_generate_views.py`.
+2. **Lectura solo por Truth-MCP** (`VIEW_READ_FROM_PDF`): los agentes leen la DB, jamás los PDFs.
+3. **Escritura solo por transacción atómica** (`tgd_apply_change.py`): o se hace todo, o no se hace nada; una FK rota aborta el conjunto completo.
+4. **Hash de estado** (`STATE_OUTDATED`): todo guardado cita el `GLOBAL_STATE_HASH` que el agente vio; si la base cambió, el guardado se rechaza.
+5. **Event sourcing** (`DELETE_PHYSICAL`): prohibido el DELETE físico en tablas gobernadas; los registros decaen a `deprecated`/`retired` con motivo en la fila.
+6. **Blast radius determinista**: la tabla `dependencies` sabe exactamente qué se rompe si cambias un id; el flujo de Impacto y Adaptación (PDR-011) la consulta antes de tocar nada.
+7. **WAL + Repository** (ADR-009/ADR-015): un escritor por sesión, muchos lectores. Los scripts de solo lectura (tgd_dict_check.py, tgd_manifest.py, tgd_contract_scan.py --verificar y el cotejo del validador) abren con `PRAGMA query_only`; los escritores designados abren sesión con token TX_OWNER `nonce:HMAC-SHA256`, y el guard total — 18 tablas × 3 disparadores — aborta el SQL directo con `IMPACT_FLOW_BYPASSED` (H02, NEW-01).
+8. **Manifiesto firmado** (ADR-015): `STATE_MANIFEST.json` lleva firma HMAC-SHA256; el validador comprueba la firma ANTES de leer cualquier ancla y luego coteja hash de estado, sello `PRAGMA application_id`, inventario de disparadores, contratos del motor, vistas y diario de changesets. Adulterar la base sin re-firmar es ROJO (NEW-02).
+
+## Esquema — tablas y columnas
+
+### `audit_findings` — 372 fila(s)
+
+
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| finding_id | TEXT | PK |
+| session_id | TEXT | — |
+| fase | INTEGER | — |
+| tipo | TEXT | — |
+| objetivo | TEXT | — |
+| hipotesis | TEXT | — |
+| comando | TEXT | — |
+| salida_hash | TEXT | — |
+| resultado | TEXT | — |
+| antes | TEXT | — |
+| despues | TEXT | — |
+| veredicto | TEXT | — |
+
+### `audit_reasoning` — 133 fila(s)
+
+
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| razon_id | INTEGER | PK |
+| finding_id | TEXT | — |
+| paso | INTEGER | — |
+| tipo_paso | TEXT | — |
+| contenido | TEXT | — |
+| referencia | TEXT | — |
+
+### `audit_sessions` — 123 fila(s)
+
+
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| session_id | TEXT | PK |
+| fase | INTEGER | — |
+| rol_emisor | TEXT | — |
+| agente_id | TEXT | — |
+| ts_inicio | TEXT | — |
+| ts_fin | TEXT | — |
+| alcance | TEXT | — |
+| veredicto | TEXT | — |
+| gsh_al_cierre | TEXT | — |
+
+### `broker_events` — 8 fila(s)
+
+
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| id | INTEGER | PK |
+| ts | TEXT | — |
+| agente_id | TEXT | — |
+| herramienta | TEXT | — |
+| comando | TEXT | — |
+| resultado | TEXT | — |
+| code | TEXT | — |
+| detalle | TEXT | — |
+| token_hash | TEXT | — |
+| ttl_s | INTEGER | — |
+| snapshot_ruta | TEXT | — |
+| latencia_ms | REAL | — |
+| version_motor | TEXT | — |
+| actor_tipo | TEXT | — |
+| rol | TEXT | — |
+| pasada | INTEGER | — |
+| id_padre | INTEGER | — |
+
+### `changeset_outcome` — 439 fila(s) al render de esta vista
+
+denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin consulta de memoria (ADR-019; diario del juez). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
+
+### `changeset_spec` — 361 fila(s)
+
+
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| changeset_id | INTEGER | PK |
+| spec_sha256 | TEXT | — |
+| spec_json | TEXT | — |
+| ts | TEXT | — |
+
+### `changesets` — 521 fila(s) al render de esta vista
+
+transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
+
+### `contracts` — 44 fila(s)
+
+contratos por archivo generados por AST (ADR-003, F09)
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| ruta_archivo | TEXT | PK |
+| limite_tamano | INTEGER | — |
+| limite_exports | INTEGER | — |
+| limite_fanout | INTEGER | — |
+| simbolos | TEXT | — |
+| conexiones | TEXT | — |
+| refs_nivel1 | TEXT | — |
+| version | INTEGER | — |
+| hash_codigo | TEXT | — |
+| generador | TEXT | — |
+| ts_sincronizado | TEXT | — |
+
+### `criteria` — 207 fila(s)
+
+criterios verificables con código estable, por decisión
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| code | TEXT | PK |
+| decision_id | TEXT | — |
+| criterion | TEXT | — |
+| severity | TEXT | — |
+| cotejo | TEXT | — |
+
+### `debts` — 45 fila(s)
+
+
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| id | TEXT | PK |
+| hallazgo | TEXT | — |
+| categoria | TEXT | — |
+| motivo | TEXT | — |
+| fecha | TEXT | — |
+| plazo | TEXT | — |
+| estado | TEXT | — |
+
+### `decisions` — 82 fila(s)
+
+Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| id | TEXT | PK |
+| domain | TEXT | — |
+| title | TEXT | — |
+| estado | TEXT | — |
+| fecha | TEXT | — |
+| decision_txt | TEXT | — |
+| nota_enmienda | TEXT | — |
+| supersedes | TEXT | — |
+| replaced_by | TEXT | — |
+| proponente_id | TEXT | — |
+| evaluador_id | TEXT | — |
+
+### `defect_log` — 48552 fila(s) al render de esta vista
+
+observaciones del juez (diario; crece con cada validación). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
+
+### `deliverables` — 3 fila(s)
+
+
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| id | INTEGER | PK |
+| nombre | TEXT | — |
+| sha256 | TEXT | — |
+| gsh | TEXT | — |
+| changeset_id | INTEGER | — |
+| ts | TEXT | — |
+
+### `dependencies` — 637 fila(s)
+
+grafo de impacto: aristas tipadas autoriza/implementa/valida/afecta/deriva; decaen con estado/motivo (event sourcing, ADR-015), jamás DELETE físico
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| origen | TEXT | PK |
+| destino | TEXT | PK |
+| tipo_arista | TEXT | PK |
+| estado | TEXT | — |
+| motivo | TEXT | — |
+
+### `domain_bindings` — 36 fila(s)
+
+
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| clave | TEXT | PK |
+| valor | TEXT | — |
+| tipo_valor | TEXT | — |
+| descripcion | TEXT | — |
+| ref_decision | TEXT | — |
+| estado | TEXT | — |
+
+### `domain_literals` — 59 fila(s)
+
+alfabetos cerrados de literales de dominio
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| literal | TEXT | PK |
+| fuente | TEXT | — |
+
+### `elements` — 46 fila(s)
+
+átomos del diccionario §7 (estado active/deprecated/retired)
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| id | TEXT | PK |
+| formato_dominio | TEXT | — |
+| regla | TEXT | — |
+| ref_decision | TEXT | — |
+| estado | TEXT | — |
+
+### `entities` — 282 fila(s)
+
+
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| id | TEXT | PK |
+| kind | TEXT | — |
+| name | TEXT | — |
+| descripcion | TEXT | — |
+| hash_identidad | TEXT | — |
+| ref_decision | TEXT | — |
+
+### `figure_labels` — 88 fila(s)
+
+etiquetas dibujadas en las figuras (el cotejo contra flows caza DICT_FLOW_MISSING/DICT_DRIFT)
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| id | INTEGER | PK |
+| nivel | INTEGER | — |
+| etiqueta | TEXT | — |
+| origen | TEXT | — |
+| destino | TEXT | — |
+| estado | TEXT | — |
+| motivo | TEXT | — |
+
+### `flows` — 88 fila(s)
+
+entradas del diccionario por nivel (etiqueta + composición + ruta)
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| id | INTEGER | PK |
+| nivel | INTEGER | — |
+| etiqueta | TEXT | — |
+| composicion | TEXT | — |
+| origen | TEXT | — |
+| destino | TEXT | — |
+| estado | TEXT | — |
+| motivo | TEXT | — |
+
+### `graph_derivations` — 15 fila(s)
+
+
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| id | INTEGER | PK |
+| changeset_id | INTEGER | — |
+| regla | TEXT | — |
+| nodos | INTEGER | — |
+| aristas | INTEGER | — |
+| detalle | TEXT | — |
+| ts | TEXT | — |
+
+### `impact_analyses` — 7347 fila(s)
+
+
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| id | INTEGER | PK |
+| changeset_id | INTEGER | — |
+| rol | TEXT | — |
+| nodo | TEXT | — |
+| via | TEXT | — |
+| ts | TEXT | — |
+
+### `jev_evaluations` — 13 fila(s)
+
+
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| id | INTEGER | PK |
+| ts | TEXT | — |
+| agente_id | TEXT | — |
+| spec_sha256 | TEXT | — |
+| veredicto | TEXT | — |
+| score | REAL | — |
+| banda | TEXT | — |
+| modelo | TEXT | — |
+| estado_jev | TEXT | — |
+| detalle | TEXT | — |
+| latencia_ms | REAL | — |
+| version_motor | TEXT | — |
+| evaluado_id | TEXT | — |
+
+### `pattern_absorptions` — 1 fila(s)
+
+
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| id | INTEGER | PK |
+| absorcion_id | TEXT | — |
+| proyecto_origen_id | TEXT | — |
+| changeset_absorcion | INTEGER | — |
+| estado | TEXT | — |
+| patrones_heredados | INTEGER | — |
+| patrones_aceptados | INTEGER | — |
+| patrones_rechazados | INTEGER | — |
+| ops_dominio_verificadas | INTEGER | — |
+| changeset_cierre | INTEGER | — |
+
+### `pattern_proposals` — 18 fila(s)
+
+
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| id | INTEGER | PK |
+| proposal | TEXT | — |
+| estado | TEXT | — |
+| changeset_origen | INTEGER | — |
+| motivo_rechazo | TEXT | — |
+| scope | TEXT | — |
+| proyecto_id | TEXT | — |
+
+### `preflight_rejects` — 128 fila(s)
+
+
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| id | INTEGER | PK |
+| ts | TEXT | — |
+| agente_id | TEXT | — |
+| code | TEXT | — |
+| detalle | TEXT | — |
+| origen | TEXT | — |
+| ruta_spec | TEXT | — |
+| spec_original | TEXT | — |
+| spec_sha256 | TEXT | — |
+| latencia_ms | REAL | — |
+| version_motor | TEXT | — |
+
+### `processes` — 22 fila(s)
+
+procesos del DFD por nivel (P1–P9, P2.x, P6.x, P4.x)
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| id | TEXT | PK |
+| parent_id | TEXT | — |
+| level | INTEGER | — |
+| name | TEXT | — |
+| description | TEXT | — |
+| rol | TEXT | — |
+
+### `ssot_meta` — 68 fila(s)
+
+metadatos del SSoT (versión, hash global publicado, fundación)
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| key | TEXT | PK |
+| value | TEXT | — |
+
+### `store_records` — 36 fila(s)
+
+registros de almacén §9 con su composición gramatical
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| store_id | TEXT | PK |
+| registro | TEXT | PK |
+| composicion | TEXT | — |
+
+### `store_writers` — 20 fila(s)
+
+
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| store_id | TEXT | PK |
+| writer | TEXT | PK |
+| registro | TEXT | PK |
+| motivo | TEXT | — |
+
+### `stores` — 16 fila(s)
+
+almacenes D1–D9 y particiones de D4, con escritor único
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| id | TEXT | PK |
+| name | TEXT | — |
+| writer | TEXT | — |
+| tech | TEXT | — |
+| description | TEXT | — |
+
+### `system_pattern_usage` — 20 fila(s)
+
+
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| id | INTEGER | PK |
+| patron_id | TEXT | — |
+| changeset_id | INTEGER | — |
+| proyecto_id | TEXT | — |
+| memoria_generacion | INTEGER | — |
+| n_ops | INTEGER | — |
+| veredicto_final | TEXT | — |
+| version_motor | TEXT | — |
+| ultimo_uso | TEXT | — |
+| estado | TEXT | — |
+| created_at | TEXT | — |
+| updated_at | TEXT | — |
+
+### `system_patterns` — 42 fila(s)
+
+
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| id | INTEGER | PK |
+| categoria | TEXT | — |
+| tipo | TEXT | — |
+| disparador | TEXT | — |
+| antipatron | TEXT | — |
+| solucion | TEXT | — |
+| origen | TEXT | — |
+| confianza | REAL | — |
+| frecuencia | INTEGER | — |
+| estado | TEXT | — |
+| patron_id | TEXT | — |
+| severidad | TEXT | — |
+| fuente_verificada | TEXT | — |
+| pattern_type | TEXT | — |
+| operation_type | TEXT | — |
+| canonical_shape | TEXT | — |
+| semantic_rules | TEXT | — |
+| hash_codigo | TEXT | — |
+| success_count | INTEGER | — |
+| first_seen_cs | INTEGER | — |
+| last_success_cs | INTEGER | — |
+| scope | TEXT | — |
+| proyecto_id | TEXT | — |
+| requiere_revalidacion | INTEGER | — |
+
+### `tasks` — 250 fila(s)
+
+
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| id | TEXT | PK |
+| fase | TEXT | — |
+| objetivo | TEXT | — |
+| estado | TEXT | — |
+| prioridad | INTEGER | — |
+| changeset_id | INTEGER | — |
+| criterio_completitud | TEXT | — |
+| evidencia | TEXT | — |
+| motivo_salto | TEXT | — |
+| reservada_a | TEXT | — |
+
+### `views` — 16 fila(s) al render de esta vista
+
+publicaciones de vistas por ruta canónica. Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
+
+## Diagrama entidad-relación
+
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#EFF6FF","primaryBorderColor":"#3B82F6","primaryTextColor":"#1E293B","lineColor":"#94A3B8","fontSize":"14px","fontFamily":"sans-serif"}}}%%
+erDiagram
+  audit_findings {
+    string finding_id PK
+    string session_id
+    int fase
+    string tipo
+    string objetivo
+    string hipotesis
+    string comando
+    string salida_hash
+    string resultado
+    string antes
+    string despues
+    string veredicto
+  }
+  audit_reasoning {
+    int razon_id PK
+    string finding_id
+    int paso
+    string tipo_paso
+    string contenido
+    string referencia
+  }
+  audit_sessions {
+    string session_id PK
+    int fase
+    string rol_emisor
+    string agente_id
+    string ts_inicio
+    string ts_fin
+    string alcance
+    string veredicto
+    string gsh_al_cierre
+  }
+  broker_events {
+    int id PK
+    string ts
+    string agente_id
+    string herramienta
+    string comando
+    string resultado
+    string code
+    string detalle
+    string token_hash
+    int ttl_s
+    string snapshot_ruta
+    string latencia_ms
+    string version_motor
+    string actor_tipo
+    string rol
+    int pasada
+    int id_padre
+  }
+  changeset_outcome {
+    int id PK
+    int changeset_id
+    string proyecto_id
+    int memoria_generacion
+    int n_ops
+    int n_usos
+    string veredicto_final
+    string version_motor
+    string ts
+  }
+  changeset_spec {
+    int changeset_id PK
+    string spec_sha256
+    string spec_json
+    string ts
+  }
+  changesets {
+    int id PK
+    string ts
+    string motivo
+    string state_hash_before
+    string state_hash_after
+    int cambios
+    string estado
+    string agente_id
+  }
+  contracts {
+    string ruta_archivo PK
+    int limite_tamano
+    int limite_exports
+    int limite_fanout
+    string simbolos
+    string conexiones
+    string refs_nivel1
+    int version
+    string hash_codigo
+    string generador
+    string ts_sincronizado
+  }
+  criteria {
+    string code PK
+    string decision_id
+    string criterion
+    string severity
+    string cotejo
+  }
+  debts {
+    string id PK
+    string hallazgo
+    string categoria
+    string motivo
+    string fecha
+    string plazo
+    string estado
+  }
+  decisions {
+    string id PK
+    string domain
+    string title
+    string estado
+    string fecha
+    string decision_txt
+    string nota_enmienda
+    string supersedes
+    string replaced_by
+    string proponente_id
+    string evaluador_id
+  }
+  defect_log {
+    int id PK
+    string ts
+    string fallo_id
+    string code
+    string detalle
+    string estado
+  }
+  deliverables {
+    int id PK
+    string nombre
+    string sha256
+    string gsh
+    int changeset_id
+    string ts
+  }
+  dependencies {
+    string origen PK
+    string destino PK
+    string tipo_arista PK
+    string estado
+    string motivo
+  }
+  domain_bindings {
+    string clave PK
+    string valor
+    string tipo_valor
+    string descripcion
+    string ref_decision
+    string estado
+  }
+  domain_literals {
+    string literal PK
+    string fuente
+  }
+  elements {
+    string id PK
+    string formato_dominio
+    string regla
+    string ref_decision
+    string estado
+  }
+  entities {
+    string id PK
+    string kind
+    string name
+    string descripcion
+    string hash_identidad
+    string ref_decision
+  }
+  figure_labels {
+    int id PK
+    int nivel
+    string etiqueta
+    string origen
+    string destino
+    string estado
+    string motivo
+  }
+  flows {
+    int id PK
+    int nivel
+    string etiqueta
+    string composicion
+    string origen
+    string destino
+    string estado
+    string motivo
+  }
+  graph_derivations {
+    int id PK
+    int changeset_id
+    string regla
+    int nodos
+    int aristas
+    string detalle
+    string ts
+  }
+  impact_analyses {
+    int id PK
+    int changeset_id
+    string rol
+    string nodo
+    string via
+    string ts
+  }
+  jev_evaluations {
+    int id PK
+    string ts
+    string agente_id
+    string spec_sha256
+    string veredicto
+    string score
+    string banda
+    string modelo
+    string estado_jev
+    string detalle
+    string latencia_ms
+    string version_motor
+    string evaluado_id
+  }
+  pattern_absorptions {
+    int id PK
+    string absorcion_id
+    string proyecto_origen_id
+    int changeset_absorcion
+    string estado
+    int patrones_heredados
+    int patrones_aceptados
+    int patrones_rechazados
+    int ops_dominio_verificadas
+    int changeset_cierre
+  }
+  pattern_proposals {
+    int id PK
+    string proposal
+    string estado
+    int changeset_origen
+    string motivo_rechazo
+    string scope
+    string proyecto_id
+  }
+  preflight_rejects {
+    int id PK
+    string ts
+    string agente_id
+    string code
+    string detalle
+    string origen
+    string ruta_spec
+    string spec_original
+    string spec_sha256
+    string latencia_ms
+    string version_motor
+  }
+  processes {
+    string id PK
+    string parent_id
+    int level
+    string name
+    string description
+    string rol
+  }
+  ssot_meta {
+    string key PK
+    string value
+  }
+  store_records {
+    string store_id PK
+    string registro PK
+    string composicion
+  }
+  store_writers {
+    string store_id PK
+    string writer PK
+    string registro PK
+    string motivo
+  }
+  stores {
+    string id PK
+    string name
+    string writer
+    string tech
+    string description
+  }
+  system_pattern_usage {
+    int id PK
+    string patron_id
+    int changeset_id
+    string proyecto_id
+    int memoria_generacion
+    int n_ops
+    string veredicto_final
+    string version_motor
+    string ultimo_uso
+    string estado
+    string created_at
+    string updated_at
+  }
+  system_patterns {
+    int id PK
+    string categoria
+    string tipo
+    string disparador
+    string antipatron
+    string solucion
+    string origen
+    string confianza
+    int frecuencia
+    string estado
+    string patron_id
+    string severidad
+    string fuente_verificada
+    string pattern_type
+    string operation_type
+    string canonical_shape
+    string semantic_rules
+    string hash_codigo
+    int success_count
+    int first_seen_cs
+    int last_success_cs
+    string scope
+    string proyecto_id
+    int requiere_revalidacion
+  }
+  tasks {
+    string id PK
+    string fase
+    string objetivo
+    string estado
+    int prioridad
+    int changeset_id
+    string criterio_completitud
+    string evidencia
+    string motivo_salto
+    string reservada_a
+  }
+  views {
+    int id PK
+    string ruta
+    string sha256
+    string ts
+  }
+
+  audit_sessions ||--o{ audit_findings : "session_id -> session_id"
+  audit_findings ||--o{ audit_reasoning : "finding_id -> finding_id"
+  broker_events ||--o{ broker_events : "id_padre -> id"
+  changesets ||--o{ changeset_spec : "changeset_id -> id"
+  decisions ||--o{ criteria : "decision_id -> id"
+  decisions ||--o{ domain_bindings : "ref_decision -> id"
+  decisions ||--o{ elements : "ref_decision -> id"
+  decisions ||--o{ entities : "ref_decision -> id"
+  processes ||--o{ processes : "parent_id -> id"
+  stores ||--o{ store_records : "store_id -> id"
+  stores ||--o{ store_writers : "store_id -> id"
+  processes ||--o{ stores : "writer -> id"
+
+```
+
+## Grafo de dependencias (blast radius)
+
+| Origen | Destino | Arista | Estado |
+|---|---|---|---|
+| ADR-000 | CRIT:DOCS_MISSING | deriva | active |
+| ADR-000 | CRIT:HIERARCHY_VIOLATION | deriva | active |
+| ADR-000 | CRIT:LEVEL1_DIRECT_WRITE | deriva | active |
+| ADR-000 | D1 | autoriza | active |
+| ADR-000 | tgd_seed_data.py | autoriza | active |
+| ADR-001 | CRIT:NUMBERING_GAP | deriva | active |
+| ADR-001 | CRIT:RECORD_SCHEMA_INVALID | deriva | active |
+| ADR-001 | CRIT:STATE_UNKNOWN | deriva | active |
+| ADR-001 | CRIT:SUPERSEDE_MISSING | deriva | active |
+| ADR-001 | D1 | autoriza | active |
+| ADR-001 | tgd_apply_change.py | autoriza | active |
+| ADR-001 | tgd_common.py | autoriza | active |
+| ADR-001 | tgd_generate_views.py | autoriza | active |
+| ADR-001 | tgd_init.py | autoriza | active |
+| ADR-001 | tgd_seed_data.py | autoriza | active |
+| ADR-002 | CRIT:ANCHOR_STALE | deriva | active |
+| ADR-002 | CRIT:BACKDATE_ATTEMPT | deriva | active |
+| ADR-002 | CRIT:EMPTY_STORE | deriva | active |
+| ADR-002 | CRIT:ROOT_MISMATCH | deriva | active |
+| ADR-002 | CRIT:SIGNATURE_INVALID | deriva | active |
+| ADR-002 | D5 | autoriza | active |
+| ADR-002 | tgd_manifest.py | autoriza | active |
+| ADR-003 | CRIT:CONTRACT_DRIFT | deriva | active |
+| ADR-003 | CRIT:CONTRACT_FANOUT_EXCEEDED | deriva | active |
+| ADR-003 | CRIT:CONTRACT_MISSING | deriva | active |
+| ADR-003 | CRIT:FILE_TOO_LARGE | deriva | active |
+| ADR-003 | CRIT:HEADER_LINE_MISSING | deriva | active |
+| ADR-003 | D3 | autoriza | active |
+| ADR-003 | tgd_common.py | autoriza | active |
+| ADR-003 | tgd_contract_scan.py | autoriza | active |
+| ADR-003 | tgd_contract_scan.py | implementa | deprecated — deprecada: Herencia agnóstica v11.1, corrección de forma: ídem — decae la 'implementa' de extremo no declarado; renace 'autoriza' con entity_upsert del scan madurado. |
+| ADR-004 | CRIT:GRAPH_CYCLE | deriva | active |
+| ADR-004 | CRIT:GRAPH_ORPHAN | deriva | active |
+| ADR-004 | CRIT:GRAPH_SYNC_STALE | deriva | active |
+| ADR-004 | CRIT:IMPACT_UNRESOLVED | deriva | active |
+| ADR-004 | D7 | autoriza | active |
+| ADR-004 | tgd_checks_v2.py | autoriza | active |
+| ADR-005 | CRIT:CANON_REQ_UNMAPPED | deriva | active |
+| ADR-005 | CRIT:HUMAN_REVIEW_PENDING | deriva | active |
+| ADR-005 | CRIT:SOURCE_CITATION_MISSING | deriva | active |
+| ADR-005 | D2 | autoriza | active |
+| ADR-006 | CRIT:CODE_AHEAD_OF_DOCS | deriva | active |
+| ADR-006 | CRIT:GATE_NONDETERMINISTIC | deriva | active |
+| ADR-006 | CRIT:SKILL_UNAUTHORIZED | deriva | active |
+| ADR-006 | P6 | autoriza | active |
+| ADR-006 | tgd_apply_change.py | autoriza | active |
+| ADR-007 | CRIT:CACHE_KEY_AMBIGUOUS | deriva | active |
+| ADR-007 | CRIT:CACHE_STALE | deriva | active |
+| ADR-007 | CRIT:CONTEXT_TABLE_MISSING | deriva | active |
+| ADR-007 | CRIT:DOUBLE_WRITE | deriva | active |
+| ADR-007 | CRIT:STORE_WRITER_UNDECLARED | deriva | active |
+| ADR-007 | D4 | autoriza | active |
+| ADR-008 | CRIT:ADAPTER_UNDECLARED | deriva | active |
+| ADR-008 | CRIT:BUILD_MODE_SCOPE | deriva | active |
+| ADR-008 | CRIT:CORE_LEAK | deriva | active |
+| ADR-008 | E4 | autoriza | active |
+| ADR-009 | ADR-002 | deriva | active |
+| ADR-009 | ADR-004 | deriva | active |
+| ADR-009 | ADR-006 | deriva | active |
+| ADR-009 | ADR-007 | deriva | active |
+| ADR-009 | CRIT:BINARY_ARTIFACT_UNHASHED | deriva | active |
+| ADR-009 | CRIT:D8_RECONSTRUCTIBLE | deriva | active |
+| ADR-009 | CRIT:INDEX_AS_TRUTH | deriva | active |
+| ADR-009 | CRIT:INDEX_ROOT_MISMATCH | deriva | active |
+| ADR-009 | CRIT:REPOSITORY_BYPASS | deriva | active |
+| ADR-009 | CRIT:WAL_MODE_OFF | deriva | active |
+| ADR-009 | D4 | deriva | active |
+| ADR-009 | D6 | deriva | active |
+| ADR-009 | D7 | deriva | active |
+| ADR-009 | D8 | deriva | active |
+| ADR-009 | tgd_init.py | autoriza | active |
+| ADR-010 | ADR-000 | deriva | active |
+| ADR-010 | ADR-001 | deriva | active |
+| ADR-010 | ADR-009 | deriva | active |
+| ADR-010 | CRIT:DELETE_PHYSICAL | deriva | active |
+| ADR-010 | CRIT:DICT_ATOM_UNDEFINED | deriva | active |
+| ADR-010 | CRIT:DICT_DRIFT | deriva | active |
+| ADR-010 | CRIT:DICT_FLOW_MISSING | deriva | active |
+| ADR-010 | CRIT:FIGURE_LABEL_DUPLICATE | deriva | active |
+| ADR-010 | CRIT:FIGURE_ROUTE_MISSING | deriva | active |
+| ADR-010 | CRIT:PREFLIGHT_EVIDENCE_COMPLETA | deriva | active |
+| ADR-010 | CRIT:SSOT_META_STALE | deriva | active |
+| ADR-010 | CRIT:STATE_OUTDATED | deriva | active |
+| ADR-010 | CRIT:VIEW_EDITED_BY_HAND | deriva | active |
+| ADR-010 | tgd_amend.py | autoriza | active |
+| ADR-010 | tgd_apply_change.py | autoriza | active |
+| ADR-010 | tgd_battery.py | autoriza | active |
+| ADR-010 | tgd_battery_f10.py | autoriza | active |
+| ADR-010 | tgd_battery_f11.py | autoriza | active |
+| ADR-010 | tgd_battery_f11b.py | autoriza | active |
+| ADR-010 | tgd_battery_f11c.py | autoriza | active |
+| ADR-010 | tgd_battery_f11d.py | autoriza | active |
+| ADR-010 | tgd_battery_f9.py | autoriza | active |
+| ADR-010 | tgd_broker.py | autoriza | active |
+| ADR-010 | tgd_checks_v2.py | autoriza | active |
+| ADR-010 | tgd_common.py | autoriza | active |
+| ADR-010 | tgd_connections_check.py | autoriza | active |
+| ADR-010 | tgd_connections_index.py | autoriza | active |
+| ADR-010 | tgd_dict_check.py | autoriza | active |
+| ADR-010 | tgd_generate_project_docs.py | autoriza | active |
+| ADR-010 | tgd_generate_project_docs.py | implementa | deprecated — deprecada: Herencia agnóstica v11.1, corrección de forma: la arista nació 'implementa' con extremo no declarado como entidad (H06 DEP_ENDPOINT_UNDECLARED, cazado por el juez en el changeset #147 — el diario enseña). Se decae y renace como 'autoriza' con el comando declarado como entidad lógica, el precedente canónico del taller (ADR-012 -autoriza-> tgd_validate.py). |
+| ADR-010 | tgd_generate_views.py | autoriza | active |
+| ADR-010 | tgd_init.py | autoriza | active |
+| ADR-010 | tgd_manifest.py | autoriza | active |
+| ADR-010 | tgd_microtest_f11.py | autoriza | active |
+| ADR-010 | tgd_obs.py | autoriza | active |
+| ADR-010 | tgd_package.py | autoriza | active |
+| ADR-010 | tgd_preflight.py | autoriza | active |
+| ADR-010 | tgd_restore.py | autoriza | active |
+| ADR-010 | tgd_sanitize.py | autoriza | active |
+| ADR-010 | tgd_seed_data.py | autoriza | active |
+| ADR-010 | tgd_view_progreso.py | autoriza | active |
+| ADR-010 | vistas | autoriza | active |
+| ADR-011 | ADR-008 | deriva | active |
+| ADR-011 | CRIT:MCP_UNAUTHORIZED | deriva | active |
+| ADR-011 | CRIT:VIEW_READ_FROM_PDF | deriva | active |
+| ADR-011 | D1 | autoriza | active |
+| ADR-011 | P3 | autoriza | active |
+| ADR-011 | PDR-004 | deriva | active |
+| ADR-011 | tgd_battery_f11c.py | autoriza | active |
+| ADR-011 | tgd_broker.py | autoriza | active |
+| ADR-012 | ADR-010 | deriva | active |
+| ADR-012 | CRIT:DEP_ENDPOINT_UNDECLARED | deriva | active |
+| ADR-012 | CRIT:EVIDENCE_CURATION_BIAS | deriva | active |
+| ADR-012 | CRIT:F12-VERDAD-ANTES-CODIGO | deriva | active |
+| ADR-012 | CRIT:GATE_EDIT_REQUIRES_AMENDMENT | deriva | active |
+| ADR-012 | PDR-002 | deriva | active |
+| ADR-012 | PDR-011 | deriva | deprecated — deprecada: CICLO-PDR-011 (auditoría fase 3): PDR-011 es ANTERIOR a ADR-012 (sembrado en la remediación 1; ADR-012 nació en el changeset #16) y la arista ADR-012→PDR-011 introducida en #16 cerró el ciclo PDR-011↔ADR-012 del grafo de impacto. La derivación real ya declarada es PDR-011→ADR-012 (la enmienda retrospectiva documenta el flujo de impacto, no al revés); esta arista decae y el check H06 prohíbe ciclos desde ahora (GRAPH_ACYCLIC). |
+| ADR-012 | tgd_amend.py | autoriza | active |
+| ADR-012 | tgd_battery_f11b.py | autoriza | active |
+| ADR-012 | tgd_battery_f11c.py | autoriza | active |
+| ADR-012 | tgd_battery_f8.py | autoriza | active |
+| ADR-012 | tgd_broker.py | autoriza | active |
+| ADR-012 | tgd_checks_v2.py | autoriza | active |
+| ADR-012 | tgd_common.py | autoriza | active |
+| ADR-012 | tgd_dict_check.py | autoriza | active |
+| ADR-012 | tgd_generate_views.py | autoriza | active |
+| ADR-012 | tgd_sanitize.py | autoriza | active |
+| ADR-012 | tgd_validate.py | autoriza | active |
+| ADR-013 | ADR-007 | deriva | active |
+| ADR-013 | CRIT:PROCESS_FANOUT_EXCEEDED | deriva | active |
+| ADR-013 | D2 | autoriza | active |
+| ADR-013 | D6 | autoriza | active |
+| ADR-013 | D9 | autoriza | active |
+| ADR-013 | tgd_checks_v2.py | autoriza | active |
+| ADR-013 | tgd_sanitize.py | autoriza | active |
+| ADR-014 | ADR-010 | deriva | active |
+| ADR-014 | CRIT:F12-AUTHORIZER-DEFENSA-PROFUNDIDAD | deriva | active |
+| ADR-014 | CRIT:F12-EVID-VIVAS-POR-NOMBRE | deriva | active |
+| ADR-014 | CRIT:SCOPE_CREEP | deriva | active |
+| ADR-014 | CRIT:SCOPE_LIMITS_DECLARED | deriva | active |
+| ADR-014 | tgd_audit.py | autoriza | active |
+| ADR-014 | tgd_generate_views.py | autoriza | active |
+| ADR-015 | ADR-010 | deriva | active |
+| ADR-015 | ADR-012 | deriva | active |
+| ADR-015 | CRIT:AMNISTIA_ARITMETICA | deriva | active |
+| ADR-015 | CRIT:APP_ID_UNSEALED | deriva | active |
+| ADR-015 | CRIT:CHAIN_ID_GAP | deriva | active |
+| ADR-015 | CRIT:DIARIO_ANCLA_ROTA | deriva | active |
+| ADR-015 | CRIT:DIARY_FROM_READONLY_PASS | deriva | active |
+| ADR-015 | CRIT:EVIDENCIA_ANCLA_ROTA | deriva | active |
+| ADR-015 | CRIT:GOVERNED_TABLE_MISSING | deriva | active |
+| ADR-015 | CRIT:INSTRUCCIONES_ANCLA | deriva | active |
+| ADR-015 | CRIT:MANIFEST_SIGNATURE_INVALID | deriva | active |
+| ADR-015 | CRIT:META_ANCLA_ROTA | deriva | active |
+| ADR-015 | CRIT:PROTOCOLO_PUBLICACION | deriva | active |
+| ADR-015 | CRIT:PUERTA_NO_CANONICA | deriva | active |
+| ADR-015 | CRIT:STATE_CHANGED_MID_VALIDATION | deriva | active |
+| ADR-015 | CRIT:TRIGGER_INVENTORY_MISMATCH | deriva | active |
+| ADR-015 | CRIT:TX_TOKEN_FORGERY | deriva | active |
+| ADR-015 | CRIT:VEREDICTO_ESTRUCTURADO_HERRAMIENTAS | deriva | active |
+| ADR-015 | CRIT:VIEWS_ANCLA_ROTA | deriva | active |
+| ADR-015 | CRIT:VIEW_PUBLICATION_BIJECTION | deriva | active |
+| ADR-015 | CRIT:VIEW_UNPUBLISHED_FILE | deriva | active |
+| ADR-015 | PDR-011 | deriva | active |
+| ADR-015 | tgd_amend.py | autoriza | active |
+| ADR-015 | tgd_broker.py | autoriza | active |
+| ADR-015 | tgd_checks_v2.py | autoriza | active |
+| ADR-015 | tgd_common.py | autoriza | active |
+| ADR-015 | tgd_connections_check.py | autoriza | active |
+| ADR-015 | tgd_connections_index.py | autoriza | active |
+| ADR-015 | tgd_generate_views.py | autoriza | active |
+| ADR-015 | tgd_manifest.py | autoriza | active |
+| ADR-015 | tgd_obs.py | autoriza | active |
+| ADR-015 | tgd_restore.py | autoriza | active |
+| ADR-015 | tgd_sanitize.py | autoriza | active |
+| ADR-015 | tgd_telemetry.py | autoriza | active |
+| ADR-015 | tgd_view_progreso.py | autoriza | active |
+| ADR-016 | ADR-010 | deriva | active |
+| ADR-016 | ADR-014 | implementa | active |
+| ADR-016 | CRIT:CORE_LIMPIO | deriva | active |
+| ADR-016 | CRIT:ONBOARDING_AUTORIZADO | deriva | active |
+| ADR-016 | tgd_evolve.py | autoriza | active |
+| ADR-016 | tgd_sanitize.py | autoriza | active |
+| ADR-017 | ADR-010 | deriva | active |
+| ADR-017 | ADR-016 | implementa | active |
+| ADR-017 | CRIT:DOMINIO_SIN_ANCLAR | deriva | active |
+| ADR-017 | CRIT:F12-SCHEMA-MONOTONA | deriva | active |
+| ADR-017 | CRIT:F13-SCHEMA-MONOTONA-CHECK36 | deriva | active |
+| ADR-017 | CRIT:SCHEMA_FUTURE_REJECTED | deriva | active |
+| ADR-017 | tgd_evolve.py | autoriza | active |
+| ADR-017 | tgd_memory.py | autoriza | active |
+| ADR-017 | tgd_memory_compiler.py | autoriza | active |
+| ADR-018 | ADR-010 | deriva | active |
+| ADR-018 | ADR-016 | implementa | active |
+| ADR-018 | CRIT:BOVEDA_SIN_TOKENS_PROHIBIDOS | deriva | active |
+| ADR-018 | CRIT:MEMORIA_ANCLA_ROTA | deriva | active |
+| ADR-018 | CRIT:MEMORIA_NO_EJECUTA | deriva | active |
+| ADR-018 | CRIT:PATTERN_ORIGEN_GOBERNADO | deriva | active |
+| ADR-018 | CRIT:SIN LENGUAJE EN MEMORIA | deriva | active |
+| ADR-018 | tgd_evolve.py | autoriza | active |
+| ADR-018 | tgd_memory.py | autoriza | active |
+| ADR-018 | tgd_memory_compiler.py | autoriza | active |
+| ADR-018 | tgd_telemetry.py | autoriza | active |
+| ADR-019 | ADR-010 | deriva | active |
+| ADR-019 | ADR-016 | implementa | active |
+| ADR-019 | ADR-018 | deriva | active |
+| ADR-019 | CRIT:A8_D1_YA_SEMBRADA_JSON | deriva | active |
+| ADR-019 | CRIT:A8_D2_EXPLICA_ACOTADO | deriva | active |
+| ADR-019 | CRIT:BAYES_EN_COMPILACION | deriva | active |
+| ADR-019 | CRIT:BOVEDA_SIN_TELEMETRIA_CRUDA | deriva | active |
+| ADR-019 | CRIT:DENOMINADOR_COMPLETO | deriva | active |
+| ADR-019 | CRIT:DUMP_NO_ES_USO | deriva | active |
+| ADR-019 | CRIT:MEMORIA_QUERY_ONLY | deriva | active |
+| ADR-019 | CRIT:SIN_AMNISTIAS_FASE8 | deriva | active |
+| ADR-019 | CRIT:USAGE_DOUBLE_LOG | deriva | active |
+| ADR-019 | CRIT:USAGE_VEREDICTO_JUEZ | deriva | active |
+| ADR-019 | CRIT:USO_GOBERNADO_V4 | deriva | active |
+| ADR-019 | tgd_battery_f8.py | autoriza | active |
+| ADR-019 | tgd_telemetry.py | autoriza | active |
+| ADR-020 | CRIT:USO_RETROACTIVO_CONVERGENTE | deriva | active |
+| ADR-020 | D6 | autoriza | active |
+| ADR-020 | P6.3 | autoriza | active |
+| ADR-020 | tgd_battery_f9.py | autoriza | active |
+| ADR-021 | CRIT:F12-JEV-GUARD-TOTAL | deriva | active |
+| ADR-021 | CRIT:JEV_BANDA_UMBRAL | deriva | active |
+| ADR-021 | CRIT:JEV_CUARENTENA_LIBERABLE | deriva | active |
+| ADR-021 | CRIT:JEV_EJE_CRITERIOS | deriva | active |
+| ADR-021 | CRIT:JEV_EVIDENCIA_COMPLETA | deriva | active |
+| ADR-021 | CRIT:JEV_FAIL_OPEN_CAPA | deriva | active |
+| ADR-021 | CRIT:JEV_PISO_DETERMINISTA | deriva | active |
+| ADR-021 | tgd_audit.py | autoriza | active |
+| ADR-021 | tgd_jev_api.py | autoriza | active |
+| ADR-022 | ADR-014 | deriva | active |
+| ADR-022 | CRIT:F13-HSM-TRIGGERS | deriva | active |
+| ADR-023 | ADR-017 | deriva | active |
+| ADR-023 | CRIT:F13-COBERTURA-COMPLETA | deriva | active |
+| ADR-023 | CRIT:F13-TECHO-52K-NOTA | deriva | active |
+| ADR-023 | D3 | autoriza | active |
+| ADR-024 | ADR-021 | deriva | active |
+| ADR-024 | CRIT:F13-CANAL-JSON | deriva | active |
+| ADR-024 | CRIT:F13-GUARD-87 | deriva | active |
+| ADR-024 | CRIT:F13-NACIMIENTO-EAGER | deriva | active |
+| ADR-024 | CRIT:F13-NUCLEO-UNIVERSAL | deriva | active |
+| ADR-024 | CRIT:F13-QUERY-EJECUTADA | deriva | active |
+| ADR-024 | D1 | autoriza | active |
+| ADR-024 | tgd_audit.py | autoriza | active |
+| ADR-024 | tgd_contract_scan.py | autoriza | active |
+| ADR-025 | ADR-014 | deriva | active |
+| ADR-025 | ADR-022 | deriva | active |
+| ADR-026 | CRIT:F15-GATE | deriva | active |
+| ADR-026 | CRIT:F15-GUARD | deriva | active |
+| ADR-026 | CRIT:F15-HONESTY | deriva | active |
+| ADR-026 | D3 | deriva | active |
+| ADR-026 | P6 | autoriza | active |
+| ADR-026 | P8 | autoriza | active |
+| ADR-026 | docs_f15.py | afecta | active |
+| ADR-026 | docs_f15.py | autoriza | deprecated — deprecada: retiro de capacidad absorbida (ADR-020 §4) |
+| ADR-026 | tgd_battery_f15.py | autoriza | active |
+| ADR-026 | tgd_sandbox.py | afecta | active |
+| ADR-026 | tgd_sandbox.py | autoriza | deprecated — deprecada: retiro de capacidad absorbida (ADR-020 §4) |
+| ADR-026 | tgd_validate.py | autoriza | active |
+| ADR-027 | ADR-018 | deriva | active |
+| ADR-027 | ADR-019 | deriva | active |
+| ADR-027 | ADR-026 | deriva | active |
+| ADR-027 | CRIT:F16-ARBITER | deriva | active |
+| ADR-027 | CRIT:F16-BUDGET | deriva | active |
+| ADR-027 | CRIT:F16-CONFORMANCE | deriva | active |
+| ADR-027 | CRIT:F16-FOUNDERS | deriva | active |
+| ADR-027 | CRIT:F16-HELP-PATTERN | deriva | active |
+| ADR-027 | CRIT:F16-METRIC | deriva | active |
+| ADR-027 | CRIT:F16-NO-FARM | deriva | active |
+| ADR-027 | CRIT:F16-PROC-ARBITER | deriva | active |
+| ADR-027 | CRIT:F16-RULES-EXEC | deriva | active |
+| ADR-027 | D3 | deriva | active |
+| ADR-027 | P6 | autoriza | active |
+| ADR-027 | P8 | autoriza | active |
+| ADR-027 | tgd_battery_f16.py | autoriza | active |
+| ADR-027 | tgd_check_54.py | autoriza | active |
+| ADR-027 | tgd_pattern_arbiter.py | autoriza | active |
+| ADR-027 | tgd_telemetry.py | autoriza | active |
+| ADR-027 | tgd_validate.py | autoriza | active |
+| ADR-027 | tgd_view_progreso.py | autoriza | active |
+| ADR-028 | ADR-010 | deriva | active |
+| ADR-028 | ADR-015 | deriva | active |
+| ADR-028 | CRIT:F18-REGIMEN | deriva | active |
+| ADR-028 | tgd_generate_estado.py | autoriza | active |
+| ADR-028 | tgd_generate_estado.py | implementa | active |
+| ADR-030 | ADR-026 | deriva | active |
+| ADR-030 | ADR-027 | deriva | active |
+| ADR-031 | ADR-030 | deriva | active |
+| ADR-031 | CRIT:F21-IMPACTO | deriva | active |
+| ADR-032 | D7 | autoriza | active |
+| ADR-033 | tgd_ficticio.py | afecta | active |
+| ADR-033 | tgd_ficticio.py | autoriza | deprecated — deprecada: retiro del ficticio de prueba F22-G (prueba de auto-derivación completada y evidenciada) |
+| ADR-033 | tgd_graph.py | autoriza | active |
+| ADR-033 | tgd_obs.py | autoriza | active |
+| ADR-034 | tgd_amend.py | autoriza | active |
+| ADR-034 | tgd_broker.py | autoriza | active |
+| ADR-034 | tgd_common.py | autoriza | active |
+| ADR-034 | tgd_preflight.py | autoriza | active |
+| ADR-035 | tgd_amend.py | autoriza | active |
+| ADR-035 | tgd_battery_f11c.py | autoriza | active |
+| ADR-035 | tgd_graph.py | autoriza | active |
+| ADR-035 | tgd_pattern_arbiter.py | autoriza | active |
+| ADR-035 | tgd_preflight.py | autoriza | active |
+| ADR-037 | tgd_obs.py | autoriza | active |
+| ADR-038 | tgd_obs.py | autoriza | active |
+| ADR-038 | tgd_restore.py | autoriza | active |
+| ADR-039 | tgd_connections_check.py | autoriza | active |
+| ADR-039 | tgd_connections_index.py | autoriza | active |
+| ADR-039 | tgd_tasks_check.py | autoriza | active |
+| ADR-042 | ADR-039 | deriva | active |
+| ADR-042 | tgd_check_54.py | autoriza | active |
+| ADR-043 | ORQ-FLUJO-SECUENCIAL | autoriza | active |
+| ADR-043 | P4.1 | autoriza | active |
+| ADR-043 | P4.2 | autoriza | active |
+| ADR-043 | tgd_diagnostic_check.py | autoriza | active |
+| ADR-044 | CRIT:ROLE_SIMULATED | deriva | active |
+| ADR-044 | P4.3 | autoriza | active |
+| ADR-045 | ORQ-FLUJO-SECUENCIAL | autoriza | active |
+| ADR-045 | P4.3 | deriva | active |
+| ADR-046 | ADR-043 | deriva | active |
+| ADR-046 | CRIT:ROLE_SIMULATED | deriva | active |
+| ADR-046 | ORQ-FLUJO-SECUENCIAL | autoriza | active |
+| ADR-046 | P4.3 | autoriza | active |
+| ADR-047 | ADR-043 | deriva | active |
+| ADR-047 | ADR-046 | deriva | active |
+| ADR-047 | P-CONSTRUCCION-PLANES-001 | autoriza | active |
+| ADR-047 | tgd_amend.py | afecta | active |
+| ADR-047 | tgd_diagnostic_check.py | afecta | active |
+| ADR-047 | tgd_preflight.py | afecta | active |
+| ADR-048 | ADR-046 | deriva | active |
+| ADR-048 | P-CONSTRUCCION-PLANES-001 | autoriza | active |
+| ADR-048 | tgd_diagnostic_check.py | afecta | active |
+| ADR-048 | tgd_validate.py | afecta | active |
+| ADR-049 | ADR-018 | deriva | active |
+| ADR-049 | ADR-046 | deriva | active |
+| ADR-049 | P4.3 | afecta | active |
+| ADR-050 | ADR-044 | deriva | active |
+| ADR-050 | CRIT:CRIT-083-3 | deriva | active |
+| ADR-050 | CRIT:CRIT-083-5 | deriva | active |
+| ADR-050 | P-INTEGRIDAD-DECISION-001 | autoriza | active |
+| ADR-050 | tgd_amend.py | afecta | active |
+| ADR-050 | tgd_diagnostic_check.py | afecta | active |
+| ADR-050 | tgd_validate.py | afecta | active |
+| ADR-051 | ADR-050 | deriva | active |
+| ADR-051 | P-CONSTRUCCION-PLANES-001 | autoriza | active |
+| ADR-051 | tgd_battery_f16.py | afecta | active |
+| ADR-051 | tgd_diagnostic_check.py | afecta | active |
+| ADR-051 | tgd_orchestrator.py | afecta | active |
+| ADR-051 | tgd_preflight.py | afecta | active |
+| ADR-051 | tgd_validate.py | afecta | active |
+| ADR-052 | ADR-051 | deriva | active |
+| ADR-052 | PDR-041 | deriva | active |
+| ADR-053 | 06_Herramientas_Auditor | afecta | active |
+| ADR-053 | tgd_check_54.py | autoriza | active |
+| ADR-053 | tgd_trigger_engine.py | afecta | active |
+| ADR-056 | padre_t14_congelado | afecta | active |
+| ADR-056 | padre_v5_2 | afecta | active |
+| ADR-057 | DEUDA-V52-CUSTODIA-01 | deriva | active |
+| ADR-057 | DEUDA-V52-CUSTODIA-02 | deriva | active |
+| ADR-058 | tgd_contract_scan.py | afecta | active |
+| ADR-059 | DEUDA-V7-CICLO-REGISTRO | deriva | active |
+| ADR-059 | padre_v5_2 | deriva | active |
+| ADR-059 | padre_v7 | afecta | active |
+| ADR-060 | DEUDA-V7-MOTOR-AST | deriva | active |
+| ADR-060 | DEUDA-V7-PROOF-GSH | deriva | active |
+| ADR-061 | motor_v8 | afecta | active |
+| ADR-061 | padre_v8_datos | afecta | active |
+| ADR-064 | CRIT:CRIT-064-1 | deriva | active |
+| ADR-064 | CRIT:CRIT-064-2 | deriva | active |
+| ADR-065 | CRIT:CRIT-065-1 | deriva | active |
+| ADR-066 | CRIT:CRIT-066-1 | deriva | active |
+| ADR-066 | CRIT:CRIT-066-2 | deriva | active |
+| ADR-067 | CRIT:CRIT-067-1 | deriva | active |
+| ADR-068 | CRIT:CRIT-068-1 | deriva | active |
+| ADR-068 | CRIT:CRIT-068-2 | deriva | active |
+| ADR-068 | CRIT:CRIT-068-3 | deriva | active |
+| ADR-068 | tgd_check_54.py | autoriza | active |
+| ADR-069 | CRIT:CRIT-069-1 | deriva | active |
+| ADR-069 | CRIT:CRIT-069-2 | deriva | active |
+| ADR-069 | CRIT:CRIT-069-3 | deriva | active |
+| ADR-069 | CRIT:CRIT-069-4 | deriva | active |
+| ADR-069 | CRIT:CRIT-083-1 | deriva | active |
+| ADR-069 | CRIT:CRIT-083-2 | deriva | active |
+| ADR-069 | CRIT:CRIT-083-4 | deriva | active |
+| ADR-069 | tgd_check_54.py | autoriza | active |
+| ADR-070 | CRIT:CRIT-070-1 | deriva | active |
+| ADR-070 | CRIT:CRIT-070-2 | deriva | active |
+| ADR-070 | CRIT:CRIT-070-3 | deriva | active |
+| ADR-070 | CRIT:CRIT-083-6 | deriva | active |
+| ADR-070 | tgd_view_progreso.py | autoriza | active |
+| ADR-071 | CRIT:LEY9-L1 | deriva | active |
+| ADR-071 | CRIT:LEY9-L2 | deriva | active |
+| ADR-071 | CRIT:LEY9-L3 | deriva | active |
+| ADR-071 | CRIT:LEY9-L4 | deriva | active |
+| ADR-071 | CRIT:LEY9-L5 | deriva | active |
+| ADR-071 | CRIT:LEY9-L6 | deriva | active |
+| ADR-071 | CRIT:LEY9-L7 | deriva | active |
+| ADR-071 | CRIT:LEY9-L8 | deriva | active |
+| ADR-071 | CRIT:LEY9-L9 | deriva | active |
+| ADR-072 | CRIT:AGENTS-DOMINIO-C4 | deriva | active |
+| ADR-072 | CRIT:AGENTS-NUCLEO-C3 | deriva | active |
+| ADR-072 | CRIT:AGENTS-STALE-C1 | deriva | active |
+| ADR-072 | CRIT:AGENTS-STALE-C2 | deriva | active |
+| ADR-072 | CRIT:ENTREGA-AUTOCERT-C5 | deriva | active |
+| ADR-CAFE-01 | CRIT:CAFE_ESCRITOR_UNICO | deriva | active |
+| ADR-CAFE-01 | CRIT:CAFE_NADA_SQL_LIBRE | deriva | active |
+| ADR-CAFE-01 | P-BODEGA | autoriza | active |
+| ADR-CAFE-01 | P-CAJA | autoriza | active |
+| ADR-MICROTEST-CTX | CRIT:MT-CONTEXTO-HONESTO | deriva | active |
+| ADR-MICROTEST-CTX | README_MICROTEST.md | autoriza | active |
+| ADR-MICROTEST-CTX | tgd_microtest_f11.py | autoriza | active |
+| ADR-T14-MULTIMEDIA_USB-001 | CRIT:C-MULTIMEDIA_USB-MOD-10 | deriva | active |
+| ADR-T14-MULTIMEDIA_USB-001 | CRIT:C-MULTIMEDIA_USB-MOD-ACT | deriva | active |
+| ADR-T14-MULTIMEDIA_USB-001 | CRIT:C-MULTIMEDIA_USB-MOD-CICLO | deriva | active |
+| ADR-T14-MULTIMEDIA_USB-001 | p_modulos | autoriza | active |
+| ADR-T14-MULTIMEDIA_USB-001 | p_multimedia_usb_fuentes | autoriza | active |
+| ADR-T14-MULTIMEDIA_USB-001 | propietario-evaluador@f22qt14 | valida | active |
+| ARQ-JEFE | D1 | afecta | active |
+| D1 | vistas | afecta | active |
+| D1 | vistas | deriva | active |
+| D4/C1 | D4 | deriva | active |
+| D4/C2 | D4 | deriva | active |
+| D4/C3 | D4 | deriva | active |
+| D5 | D8 | deriva | active |
+| D7 | D4 | afecta | active |
+| E1 | P2 | afecta | active |
+| ORQ-FLUJO-SECUENCIAL | CRIT:ROLE_SIMULATED | valida | active |
+| ORQ-FLUJO-SECUENCIAL | P4 | deriva | active |
+| ORQ-FLUJO-SECUENCIAL | PDR-001 | deriva | active |
+| P-BODEGA | D-STOCK | afecta | active |
+| P-CAJA | D-VENTAS | afecta | active |
+| P2 | P2.1 | implementa | active |
+| P2 | P2.2 | implementa | active |
+| P2 | P2.3 | implementa | active |
+| P2.1 | D2 | afecta | active |
+| P2.2 | D2 | afecta | active |
+| P2.3 | D2 | afecta | active |
+| P2.3 | D9 | afecta | active |
+| P2.3 | E2 | afecta | active |
+| P4.1 | D4/C1 | implementa | active |
+| P4.1 | P4.2 | implementa | active |
+| P4.2 | D4/C2 | implementa | active |
+| P4.2 | D4/C3 | implementa | active |
+| P4.2 | P4.3 | implementa | active |
+| P4.3 | P6.1 | afecta | active |
+| P4.3 | PDR-002 | deriva | active |
+| P5 | D5 | implementa | active |
+| P5 | D8 | implementa | active |
+| P5 | E3 | afecta | active |
+| P6.1 | D1 | valida | active |
+| P6.1 | D3 | valida | active |
+| P6.2 | D6 | afecta | active |
+| P6.2 | E2 | afecta | active |
+| P6.3 | D6 | implementa | active |
+| P8 | D6 | valida | active |
+| P8 | PDR-002 | deriva | active |
+| P9 | D3 | afecta | active |
+| P9 | P7 | afecta | active |
+| P9 | P7 | deriva | active |
+| P9 | PDR-005 | deriva | active |
+| PDR-000 | ADR-000 | deriva | active |
+| PDR-000 | CRIT:PRINCIPLE_BROKEN | deriva | active |
+| PDR-000 | CRIT:UNDECLARED_FLOW | deriva | active |
+| PDR-000 | P1 | autoriza | active |
+| PDR-000 | P6 | autoriza | active |
+| PDR-001 | CRIT:REEXECUTION_WASTE | deriva | active |
+| PDR-001 | CRIT:SEQUENCE_BYPASS | deriva | active |
+| PDR-001 | P4 | autoriza | active |
+| PDR-002 | CRIT:ADVISOR_VOTED | deriva | active |
+| PDR-002 | CRIT:AUTHOR_EQUALS_JUDGE | deriva | active |
+| PDR-002 | CRIT:DISSENT_MISSING | deriva | active |
+| PDR-002 | CRIT:GATE_BLIND_TO_OBJECTIONS | deriva | active |
+| PDR-002 | CRIT:ROLE_SIMULATED | deriva | active |
+| PDR-002 | P6 | autoriza | active |
+| PDR-003 | CRIT:GRAPH_FAIL_CLOSED | deriva | active |
+| PDR-003 | CRIT:IMPACT_CACHE_STALE | deriva | active |
+| PDR-003 | CRIT:SILENT_RETIRE | deriva | active |
+| PDR-003 | CRIT:TEST_STATE_INVALID | deriva | active |
+| PDR-003 | CRIT:TIMEOUT_AS_PASS | deriva | active |
+| PDR-003 | D4/C3 | autoriza | active |
+| PDR-004 | CRIT:ABSORPTION_GATE_BYPASS | deriva | active |
+| PDR-004 | CRIT:ADVISORY_EXECUTED | deriva | active |
+| PDR-004 | CRIT:AMENDMENT_UNSIGNED | deriva | active |
+| PDR-004 | CRIT:SKILL_ON_PROBATION_WRITE | deriva | active |
+| PDR-004 | P3 | autoriza | active |
+| PDR-005 | CRIT:BUILD_ORDER_VIOLATION | deriva | active |
+| PDR-005 | CRIT:MODE_UNDECLARED | deriva | active |
+| PDR-005 | CRIT:README_DRIFT | deriva | active |
+| PDR-005 | P7 | autoriza | active |
+| PDR-005 | tgd_generate_views.py | autoriza | active |
+| PDR-006 | CRIT:AGENT_FOR_HUMAN | deriva | active |
+| PDR-006 | CRIT:HUMAN_GATE_SKIPPED | deriva | active |
+| PDR-006 | CRIT:UNDECLARED_HUMAN_POINT | deriva | active |
+| PDR-006 | D9 | autoriza | active |
+| PDR-006 | E2 | autoriza | active |
+| PDR-007 | CRIT:BUDGET_EXCEEDED | deriva | active |
+| PDR-007 | CRIT:DEBT_EXPIRED_BLOCKING | deriva | active |
+| PDR-007 | CRIT:DEBT_UNSIGNED | deriva | active |
+| PDR-007 | CRIT:WAIVER_UNSIGNED | deriva | active |
+| PDR-007 | D6 | autoriza | active |
+| PDR-008 | CRIT:N1_BASELINE_MISSING | deriva | active |
+| PDR-008 | D1 | autoriza | active |
+| PDR-008 | P6 | autoriza | active |
+| PDR-009 | CRIT:GATE_DOUBLE_MISMATCH | deriva | active |
+| PDR-009 | P6 | autoriza | active |
+| PDR-009 | PDR-003 | deriva | active |
+| PDR-009 | tgd_battery_f11c.py | autoriza | active |
+| PDR-009 | tgd_battery_f8.py | autoriza | active |
+| PDR-010 | CRIT:HUMAN_SLA_EXPIRED | deriva | active |
+| PDR-010 | D9 | autoriza | active |
+| PDR-010 | PDR-006 | deriva | active |
+| PDR-010 | PDR-007 | deriva | active |
+| PDR-011 | ADR-006 | deriva | active |
+| PDR-011 | ADR-010 | deriva | active |
+| PDR-011 | ADR-012 | deriva | active |
+| PDR-011 | CRIT:IMPACT_FLOW_BYPASSED | deriva | active |
+| PDR-011 | P1 | autoriza | active |
+| PDR-011 | P3 | autoriza | active |
+| PDR-011 | P6 | autoriza | active |
+| PDR-011 | tgd_amend.py | autoriza | active |
+| PDR-040 | ADR-010 | deriva | active |
+| PDR-041 | ADR-038 | deriva | active |
+| TGD | ADR-010 | implementa | active |
+| elements | flows | afecta | active |
+| entrada del ciclo | PDR-001 | deriva | active |
+| flows | vistas | afecta | active |
+| motor_v8 | padre_t14_congelado | valida | active |
+| p_modulos | d_modulos | usa | active |
+| p_multimedia_usb_fuentes | d_multimedia_usb_fuentes | usa | active |
+| tgd_amend.py | tgd_common.py | usa | active |
+| tgd_amend.py | tgd_contract_scan.py | usa | active |
+| tgd_amend.py | tgd_graph.py | usa | active |
+| tgd_amend.py | tgd_pattern_arbiter.py | usa | active |
+| tgd_amend.py | tgd_preflight.py | usa | active |
+| tgd_amend.py | tgd_telemetry.py | usa | active |
+| tgd_apply_change.py | tgd_common.py | usa | active |
+| tgd_apply_change.py | tgd_contract_scan.py | usa | active |
+| tgd_audit.py | tgd_common.py | usa | active |
+| tgd_audit.py | tgd_telemetry.py | usa | active |
+| tgd_battery.py | tgd_battery_f10.py | usa | active |
+| tgd_battery.py | tgd_battery_f11.py | usa | active |
+| tgd_battery.py | tgd_battery_f11b.py | usa | active |
+| tgd_battery.py | tgd_battery_f11c.py | usa | active |
+| tgd_battery.py | tgd_battery_f8.py | usa | active |
+| tgd_battery.py | tgd_battery_f9.py | usa | active |
+| tgd_battery.py | tgd_common.py | usa | active |
+| tgd_battery.py | tgd_validate.py | usa | active |
+| tgd_battery_f10.py | tgd_battery.py | usa | active |
+| tgd_battery_f10.py | tgd_battery_f8.py | usa | active |
+| tgd_battery_f10.py | tgd_common.py | usa | active |
+| tgd_battery_f11.py | tgd_battery.py | usa | active |
+| tgd_battery_f11.py | tgd_common.py | usa | active |
+| tgd_battery_f11b.py | tgd_battery_f11.py | usa | active |
+| tgd_battery_f11b.py | tgd_common.py | usa | active |
+| tgd_battery_f11c.py | tgd_battery.py | usa | active |
+| tgd_battery_f11c.py | tgd_battery_f11.py | usa | active |
+| tgd_battery_f11c.py | tgd_battery_f11d.py | usa | active |
+| tgd_battery_f11c.py | tgd_common.py | usa | active |
+| tgd_battery_f11c.py | tgd_graph.py | usa | active |
+| tgd_battery_f11d.py | tgd_battery_f11.py | usa | active |
+| tgd_battery_f11d.py | tgd_common.py | usa | active |
+| tgd_battery_f15.py | tgd_common.py | usa | active |
+| tgd_battery_f15.py | tgd_preflight.py | usa | active |
+| tgd_battery_f8.py | tgd_battery.py | usa | active |
+| tgd_battery_f8.py | tgd_common.py | usa | active |
+| tgd_battery_f9.py | tgd_battery.py | usa | active |
+| tgd_battery_f9.py | tgd_common.py | usa | active |
+| tgd_broker.py | tgd_common.py | usa | active |
+| tgd_check_54.py | tgd_common.py | usa | active |
+| tgd_checks_v2.py | tgd_common.py | usa | active |
+| tgd_checks_v2.py | tgd_dict_check.py | usa | active |
+| tgd_checks_v2.py | tgd_generate_views.py | usa | active |
+| tgd_checks_v2.py | tgd_pattern_arbiter.py | usa | active |
+| tgd_connections_check.py | tgd_common.py | usa | active |
+| tgd_connections_index.py | tgd_common.py | usa | active |
+| tgd_contract_scan.py | tgd_common.py | usa | active |
+| tgd_contract_scan.py | tgd_telemetry.py | usa | active |
+| tgd_diagnostic_check.py | tgd_check_54.py | usa | active |
+| tgd_diagnostic_check.py | tgd_common.py | usa | active |
+| tgd_diagnostic_check.py | tgd_contract_scan.py | usa | active |
+| tgd_diagnostic_check.py | tgd_preflight.py | usa | active |
+| tgd_dict_check.py | tgd_common.py | usa | active |
+| tgd_evolve.py | tgd_common.py | usa | active |
+| tgd_generate_estado.py | tgd_common.py | usa | active |
+| tgd_generate_project_docs.py | tgd_common.py | usa | active |
+| tgd_generate_views.py | tgd_common.py | usa | active |
+| tgd_graph.py | tgd_common.py | usa | active |
+| tgd_init.py | tgd_common.py | usa | active |
+| tgd_init.py | tgd_seed_data.py | usa | active |
+| tgd_jev_api.py | tgd_common.py | usa | active |
+| tgd_manifest.py | tgd_checks_v2.py | usa | active |
+| tgd_manifest.py | tgd_common.py | usa | active |
+| tgd_manifest.py | tgd_contract_scan.py | usa | active |
+| tgd_manifest.py | tgd_generate_views.py | usa | active |
+| tgd_memory.py | tgd_common.py | usa | active |
+| tgd_memory.py | tgd_telemetry.py | usa | active |
+| tgd_memory_compiler.py | tgd_common.py | usa | active |
+| tgd_memory_compiler.py | tgd_telemetry.py | usa | active |
+| tgd_obs.py | tgd_common.py | usa | active |
+| tgd_obs.py | tgd_graph.py | usa | active |
+| tgd_package.py | tgd_battery.py | usa | active |
+| tgd_package.py | tgd_common.py | usa | active |
+| tgd_pattern_arbiter.py | tgd_amend.py | usa | active |
+| tgd_pattern_arbiter.py | tgd_audit.py | usa | active |
+| tgd_pattern_arbiter.py | tgd_common.py | usa | active |
+| tgd_pattern_arbiter.py | tgd_preflight.py | usa | active |
+| tgd_preflight.py | tgd_amend.py | usa | active |
+| tgd_preflight.py | tgd_common.py | usa | active |
+| tgd_preflight.py | tgd_graph.py | usa | active |
+| tgd_preflight.py | tgd_pattern_arbiter.py | usa | active |
+| tgd_restore.py | tgd_common.py | usa | active |
+| tgd_sanitize.py | tgd_common.py | usa | active |
+| tgd_tasks_check.py | tgd_common.py | usa | active |
+| tgd_telemetry.py | tgd_common.py | usa | active |
+| tgd_telemetry.py | tgd_contract_scan.py | usa | active |
+| tgd_telemetry.py | tgd_pattern_arbiter.py | usa | active |
+| tgd_validate.py | tgd_checks_v2.py | usa | active |
+| tgd_validate.py | tgd_common.py | usa | active |
+| tgd_validate.py | tgd_connections_check.py | usa | active |
+| tgd_validate.py | tgd_diagnostic_check.py | usa | active |
+| tgd_validate.py | tgd_dict_check.py | usa | active |
+| tgd_validate.py | tgd_obs.py | usa | active |
+| tgd_validate.py | tgd_preflight.py | usa | active |
+| tgd_validate.py | tgd_tasks_check.py | usa | active |
+
+## Entidades del sistema (registro de identidades, ADR-012)
+
+| Id | Tipo | Nombre | Descripción | Ref |
+|---|---|---|---|---|
+| 06_Herramientas_Auditor | almacen_logico | Perímetro de herramientas de auditoría (ancla F4) | Carpeta de herramientas de auditoría del taller: validar_json_v2.py (162), scanner y sugeridor (FASE 2), motor de triggers + journal (FASE 3) y registro de herramientas. Bajo firma desde ADR-053 (T.10) | ADR-053 |
+| ARQ-JEFE | humano | Arquitecto Jefe | Humano que llena el registro inicial de skills y decisiones en N0 y firma el acta de terreno con el propietario (PDR-008). Es identidad distinta del proceso P4.1 'Constructor (Arquitecto)' (agente). La ambigüedad 'Arquitecto' humano vs agente queda resuelta por este registro (observación 9.4 del informe) | PDR-008 |
+| CRIT:A8_D1_YA_SEMBRADA_JSON | almacen_logico | Criterio verificable A8_D1_YA_SEMBRADA_JSON (bloqueante) | Nodo de cobertura ADR-032: criterio A8_D1_YA_SEMBRADA_JSON de la decisión ADR-019 (derivado de criteria.decision_id; bloqueante). | ADR-019 |
+| CRIT:A8_D2_EXPLICA_ACOTADO | almacen_logico | Criterio verificable A8_D2_EXPLICA_ACOTADO (bloqueante) | Nodo de cobertura ADR-032: criterio A8_D2_EXPLICA_ACOTADO de la decisión ADR-019 (derivado de criteria.decision_id; bloqueante). | ADR-019 |
+| CRIT:ABSORPTION_GATE_BYPASS | almacen_logico | Criterio verificable ABSORPTION_GATE_BYPASS (bloqueante) | Nodo de cobertura ADR-032: criterio ABSORPTION_GATE_BYPASS de la decisión PDR-004 (derivado de criteria.decision_id; bloqueante). | PDR-004 |
+| CRIT:ADAPTER_UNDECLARED | almacen_logico | Criterio verificable ADAPTER_UNDECLARED (bloqueante) | Nodo de cobertura ADR-032: criterio ADAPTER_UNDECLARED de la decisión ADR-008 (derivado de criteria.decision_id; bloqueante). | ADR-008 |
+| CRIT:ADVISORY_EXECUTED | almacen_logico | Criterio verificable ADVISORY_EXECUTED (bloqueante) | Nodo de cobertura ADR-032: criterio ADVISORY_EXECUTED de la decisión PDR-004 (derivado de criteria.decision_id; bloqueante). | PDR-004 |
+| CRIT:ADVISOR_VOTED | almacen_logico | Criterio verificable ADVISOR_VOTED (bloqueante) | Nodo de cobertura ADR-032: criterio ADVISOR_VOTED de la decisión PDR-002 (derivado de criteria.decision_id; bloqueante). | PDR-002 |
+| CRIT:AGENTS-DOMINIO-C4 | almacen_logico | Criterio AGENTS-DOMINIO-C4 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-072. | ADR-072 |
+| CRIT:AGENTS-NUCLEO-C3 | almacen_logico | Criterio AGENTS-NUCLEO-C3 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-072. | ADR-072 |
+| CRIT:AGENTS-STALE-C1 | almacen_logico | Criterio AGENTS-STALE-C1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-072. | ADR-072 |
+| CRIT:AGENTS-STALE-C2 | almacen_logico | Criterio AGENTS-STALE-C2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-072. | ADR-072 |
+| CRIT:AGENT_FOR_HUMAN | almacen_logico | Criterio verificable AGENT_FOR_HUMAN (bloqueante) | Nodo de cobertura ADR-032: criterio AGENT_FOR_HUMAN de la decisión PDR-006 (derivado de criteria.decision_id; bloqueante). | PDR-006 |
+| CRIT:AMENDMENT_UNSIGNED | almacen_logico | Criterio verificable AMENDMENT_UNSIGNED (bloqueante) | Nodo de cobertura ADR-032: criterio AMENDMENT_UNSIGNED de la decisión PDR-004 (derivado de criteria.decision_id; bloqueante). | PDR-004 |
+| CRIT:AMNISTIA_ARITMETICA | almacen_logico | Criterio verificable AMNISTIA_ARITMETICA (bloqueante) | Nodo de cobertura ADR-032: criterio AMNISTIA_ARITMETICA de la decisión ADR-015 (derivado de criteria.decision_id; bloqueante). | ADR-015 |
+| CRIT:ANCHOR_STALE | almacen_logico | Criterio verificable ANCHOR_STALE (bloqueante) | Nodo de cobertura ADR-032: criterio ANCHOR_STALE de la decisión ADR-002 (derivado de criteria.decision_id; bloqueante). | ADR-002 |
+| CRIT:APP_ID_UNSEALED | almacen_logico | Criterio verificable APP_ID_UNSEALED (bloqueante) | Nodo de cobertura ADR-032: criterio APP_ID_UNSEALED de la decisión ADR-015 (derivado de criteria.decision_id; bloqueante). | ADR-015 |
+| CRIT:AUTHOR_EQUALS_JUDGE | almacen_logico | Criterio verificable AUTHOR_EQUALS_JUDGE (bloqueante) | Nodo de cobertura ADR-032: criterio AUTHOR_EQUALS_JUDGE de la decisión PDR-002 (derivado de criteria.decision_id; bloqueante). | PDR-002 |
+| CRIT:BACKDATE_ATTEMPT | almacen_logico | Criterio verificable BACKDATE_ATTEMPT (bloqueante) | Nodo de cobertura ADR-032: criterio BACKDATE_ATTEMPT de la decisión ADR-002 (derivado de criteria.decision_id; bloqueante). | ADR-002 |
+| CRIT:BAYES_EN_COMPILACION | almacen_logico | Criterio verificable BAYES_EN_COMPILACION (bloqueante) | Nodo de cobertura ADR-032: criterio BAYES_EN_COMPILACION de la decisión ADR-019 (derivado de criteria.decision_id; bloqueante). | ADR-019 |
+| CRIT:BINARY_ARTIFACT_UNHASHED | almacen_logico | Criterio verificable BINARY_ARTIFACT_UNHASHED (bloqueante) | Nodo de cobertura ADR-032: criterio BINARY_ARTIFACT_UNHASHED de la decisión ADR-009 (derivado de criteria.decision_id; bloqueante). | ADR-009 |
+| CRIT:BOVEDA_SIN_TELEMETRIA_CRUDA | almacen_logico | Criterio verificable BOVEDA_SIN_TELEMETRIA_CRUDA (bloqueante) | Nodo de cobertura ADR-032: criterio BOVEDA_SIN_TELEMETRIA_CRUDA de la decisión ADR-019 (derivado de criteria.decision_id; bloqueante). | ADR-019 |
+| CRIT:BOVEDA_SIN_TOKENS_PROHIBIDOS | almacen_logico | Criterio verificable BOVEDA_SIN_TOKENS_PROHIBIDOS (bloqueante) | Nodo de cobertura ADR-032: criterio BOVEDA_SIN_TOKENS_PROHIBIDOS de la decisión ADR-018 (derivado de criteria.decision_id; bloqueante). | ADR-018 |
+| CRIT:BUDGET_EXCEEDED | almacen_logico | Criterio verificable BUDGET_EXCEEDED (bloqueante) | Nodo de cobertura ADR-032: criterio BUDGET_EXCEEDED de la decisión PDR-007 (derivado de criteria.decision_id; bloqueante). | PDR-007 |
+| CRIT:BUILD_MODE_SCOPE | almacen_logico | Criterio verificable BUILD_MODE_SCOPE (bloqueante) | Nodo de cobertura ADR-032: criterio BUILD_MODE_SCOPE de la decisión ADR-008 (derivado de criteria.decision_id; bloqueante). | ADR-008 |
+| CRIT:BUILD_ORDER_VIOLATION | almacen_logico | Criterio verificable BUILD_ORDER_VIOLATION (bloqueante) | Nodo de cobertura ADR-032: criterio BUILD_ORDER_VIOLATION de la decisión PDR-005 (derivado de criteria.decision_id; bloqueante). | PDR-005 |
+| CRIT:C-MULTIMEDIA_USB-MOD-10 | almacen_logico | Criterio C-MULTIMEDIA_USB-MOD-10 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-MULTIMEDIA_USB-001. | ADR-T14-MULTIMEDIA_USB-001 |
+| CRIT:C-MULTIMEDIA_USB-MOD-ACT | almacen_logico | Criterio C-MULTIMEDIA_USB-MOD-ACT | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-MULTIMEDIA_USB-001. | ADR-T14-MULTIMEDIA_USB-001 |
+| CRIT:C-MULTIMEDIA_USB-MOD-CICLO | almacen_logico | Criterio C-MULTIMEDIA_USB-MOD-CICLO | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-MULTIMEDIA_USB-001. | ADR-T14-MULTIMEDIA_USB-001 |
+| CRIT:CACHE_KEY_AMBIGUOUS | almacen_logico | Criterio verificable CACHE_KEY_AMBIGUOUS (bloqueante) | Nodo de cobertura ADR-032: criterio CACHE_KEY_AMBIGUOUS de la decisión ADR-007 (derivado de criteria.decision_id; bloqueante). | ADR-007 |
+| CRIT:CACHE_STALE | almacen_logico | Criterio verificable CACHE_STALE (bloqueante) | Nodo de cobertura ADR-032: criterio CACHE_STALE de la decisión ADR-007 (derivado de criteria.decision_id; bloqueante). | ADR-007 |
+| CRIT:CAFE_ESCRITOR_UNICO | almacen_logico | Criterio verificable CAFE_ESCRITOR_UNICO (bloqueante) | Nodo de cobertura ADR-032: criterio CAFE_ESCRITOR_UNICO de la decisión ADR-CAFE-01 (derivado de criteria.decision_id; bloqueante). | ADR-CAFE-01 |
+| CRIT:CAFE_NADA_SQL_LIBRE | almacen_logico | Criterio verificable CAFE_NADA_SQL_LIBRE (bloqueante) | Nodo de cobertura ADR-032: criterio CAFE_NADA_SQL_LIBRE de la decisión ADR-CAFE-01 (derivado de criteria.decision_id; bloqueante). | ADR-CAFE-01 |
+| CRIT:CANON_REQ_UNMAPPED | almacen_logico | Criterio verificable CANON_REQ_UNMAPPED (bloqueante) | Nodo de cobertura ADR-032: criterio CANON_REQ_UNMAPPED de la decisión ADR-005 (derivado de criteria.decision_id; bloqueante). | ADR-005 |
+| CRIT:CHAIN_ID_GAP | almacen_logico | Criterio verificable CHAIN_ID_GAP (bloqueante) | Nodo de cobertura ADR-032: criterio CHAIN_ID_GAP de la decisión ADR-015 (derivado de criteria.decision_id; bloqueante). | ADR-015 |
+| CRIT:CODE_AHEAD_OF_DOCS | almacen_logico | Criterio verificable CODE_AHEAD_OF_DOCS (bloqueante) | Nodo de cobertura ADR-032: criterio CODE_AHEAD_OF_DOCS de la decisión ADR-006 (derivado de criteria.decision_id; bloqueante). | ADR-006 |
+| CRIT:CONTEXT_TABLE_MISSING | almacen_logico | Criterio verificable CONTEXT_TABLE_MISSING (bloqueante) | Nodo de cobertura ADR-032: criterio CONTEXT_TABLE_MISSING de la decisión ADR-007 (derivado de criteria.decision_id; bloqueante). | ADR-007 |
+| CRIT:CONTRACT_DRIFT | almacen_logico | Criterio verificable CONTRACT_DRIFT (bloqueante) | Nodo de cobertura ADR-032: criterio CONTRACT_DRIFT de la decisión ADR-003 (derivado de criteria.decision_id; bloqueante). | ADR-003 |
+| CRIT:CONTRACT_FANOUT_EXCEEDED | almacen_logico | Criterio verificable CONTRACT_FANOUT_EXCEEDED (advertencia) | Nodo de cobertura ADR-032: criterio CONTRACT_FANOUT_EXCEEDED de la decisión ADR-003 (derivado de criteria.decision_id; advertencia). | ADR-003 |
+| CRIT:CONTRACT_MISSING | almacen_logico | Criterio verificable CONTRACT_MISSING (bloqueante) | Nodo de cobertura ADR-032: criterio CONTRACT_MISSING de la decisión ADR-003 (derivado de criteria.decision_id; bloqueante). | ADR-003 |
+| CRIT:CORE_LEAK | almacen_logico | Criterio verificable CORE_LEAK (bloqueante) | Nodo de cobertura ADR-032: criterio CORE_LEAK de la decisión ADR-008 (derivado de criteria.decision_id; bloqueante). | ADR-008 |
+| CRIT:CORE_LIMPIO | almacen_logico | Criterio verificable CORE_LIMPIO (bloqueante) | Nodo de cobertura ADR-032: criterio CORE_LIMPIO de la decisión ADR-016 (derivado de criteria.decision_id; bloqueante). | ADR-016 |
+| CRIT:CRIT-064-1 | almacen_logico | Criterio CRIT-064-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-064. | ADR-064 |
+| CRIT:CRIT-064-2 | almacen_logico | Criterio CRIT-064-2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-064. | ADR-064 |
+| CRIT:CRIT-065-1 | almacen_logico | Criterio CRIT-065-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-065. | ADR-065 |
+| CRIT:CRIT-066-1 | almacen_logico | Criterio CRIT-066-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-066. | ADR-066 |
+| CRIT:CRIT-066-2 | almacen_logico | Criterio CRIT-066-2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-066. | ADR-066 |
+| CRIT:CRIT-067-1 | almacen_logico | Criterio CRIT-067-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-067. | ADR-067 |
+| CRIT:CRIT-068-1 | almacen_logico | Criterio CRIT-068-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-068. | ADR-068 |
+| CRIT:CRIT-068-2 | almacen_logico | Criterio CRIT-068-2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-068. | ADR-068 |
+| CRIT:CRIT-068-3 | almacen_logico | Criterio CRIT-068-3 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-068. | ADR-068 |
+| CRIT:CRIT-069-1 | almacen_logico | Criterio CRIT-069-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-069. | ADR-069 |
+| CRIT:CRIT-069-2 | almacen_logico | Criterio CRIT-069-2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-069. | ADR-069 |
+| CRIT:CRIT-069-3 | almacen_logico | Criterio CRIT-069-3 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-069. | ADR-069 |
+| CRIT:CRIT-069-4 | almacen_logico | Criterio CRIT-069-4 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-069. | ADR-069 |
+| CRIT:CRIT-070-1 | almacen_logico | Criterio CRIT-070-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-070. | ADR-070 |
+| CRIT:CRIT-070-2 | almacen_logico | Criterio CRIT-070-2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-070. | ADR-070 |
+| CRIT:CRIT-070-3 | almacen_logico | Criterio CRIT-070-3 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-070. | ADR-070 |
+| CRIT:CRIT-083-1 | almacen_logico | Criterio CRIT-083-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-069. | ADR-069 |
+| CRIT:CRIT-083-2 | almacen_logico | Criterio CRIT-083-2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-069. | ADR-069 |
+| CRIT:CRIT-083-3 | almacen_logico | Criterio CRIT-083-3 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-050. | ADR-050 |
+| CRIT:CRIT-083-4 | almacen_logico | Criterio CRIT-083-4 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-069. | ADR-069 |
+| CRIT:CRIT-083-5 | almacen_logico | Criterio CRIT-083-5 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-050. | ADR-050 |
+| CRIT:CRIT-083-6 | almacen_logico | Criterio CRIT-083-6 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-070. | ADR-070 |
+| CRIT:D8_RECONSTRUCTIBLE | almacen_logico | Criterio verificable D8_RECONSTRUCTIBLE (bloqueante) | Nodo de cobertura ADR-032: criterio D8_RECONSTRUCTIBLE de la decisión ADR-009 (derivado de criteria.decision_id; bloqueante). | ADR-009 |
+| CRIT:DEBT_EXPIRED_BLOCKING | almacen_logico | Criterio verificable DEBT_EXPIRED_BLOCKING (bloqueante) | Nodo de cobertura ADR-032: criterio DEBT_EXPIRED_BLOCKING de la decisión PDR-007 (derivado de criteria.decision_id; bloqueante). | PDR-007 |
+| CRIT:DEBT_UNSIGNED | almacen_logico | Criterio verificable DEBT_UNSIGNED (bloqueante) | Nodo de cobertura ADR-032: criterio DEBT_UNSIGNED de la decisión PDR-007 (derivado de criteria.decision_id; bloqueante). | PDR-007 |
+| CRIT:DELETE_PHYSICAL | almacen_logico | Criterio verificable DELETE_PHYSICAL (bloqueante) | Nodo de cobertura ADR-032: criterio DELETE_PHYSICAL de la decisión ADR-010 (derivado de criteria.decision_id; bloqueante). | ADR-010 |
+| CRIT:DENOMINADOR_COMPLETO | almacen_logico | Criterio verificable DENOMINADOR_COMPLETO (bloqueante) | Nodo de cobertura ADR-032: criterio DENOMINADOR_COMPLETO de la decisión ADR-019 (derivado de criteria.decision_id; bloqueante). | ADR-019 |
+| CRIT:DEP_ENDPOINT_UNDECLARED | almacen_logico | Criterio verificable DEP_ENDPOINT_UNDECLARED (bloqueante) | Nodo de cobertura ADR-032: criterio DEP_ENDPOINT_UNDECLARED de la decisión ADR-012 (derivado de criteria.decision_id; bloqueante). | ADR-012 |
+| CRIT:DIARIO_ANCLA_ROTA | almacen_logico | Criterio verificable DIARIO_ANCLA_ROTA (bloqueante) | Nodo de cobertura ADR-032: criterio DIARIO_ANCLA_ROTA de la decisión ADR-015 (derivado de criteria.decision_id; bloqueante). | ADR-015 |
+| CRIT:DIARY_FROM_READONLY_PASS | almacen_logico | Criterio verificable DIARY_FROM_READONLY_PASS (bloqueante) | Nodo de cobertura ADR-032: criterio DIARY_FROM_READONLY_PASS de la decisión ADR-015 (derivado de criteria.decision_id; bloqueante). | ADR-015 |
+| CRIT:DICT_ATOM_UNDEFINED | almacen_logico | Criterio verificable DICT_ATOM_UNDEFINED (bloqueante) | Nodo de cobertura ADR-032: criterio DICT_ATOM_UNDEFINED de la decisión ADR-010 (derivado de criteria.decision_id; bloqueante). | ADR-010 |
+| CRIT:DICT_DRIFT | almacen_logico | Criterio verificable DICT_DRIFT (bloqueante) | Nodo de cobertura ADR-032: criterio DICT_DRIFT de la decisión ADR-010 (derivado de criteria.decision_id; bloqueante). | ADR-010 |
+| CRIT:DICT_FLOW_MISSING | almacen_logico | Criterio verificable DICT_FLOW_MISSING (bloqueante) | Nodo de cobertura ADR-032: criterio DICT_FLOW_MISSING de la decisión ADR-010 (derivado de criteria.decision_id; bloqueante). | ADR-010 |
+| CRIT:DISSENT_MISSING | almacen_logico | Criterio verificable DISSENT_MISSING (bloqueante) | Nodo de cobertura ADR-032: criterio DISSENT_MISSING de la decisión PDR-002 (derivado de criteria.decision_id; bloqueante). | PDR-002 |
+| CRIT:DOCS_MISSING | almacen_logico | Criterio verificable DOCS_MISSING (bloqueante) | Nodo de cobertura ADR-032: criterio DOCS_MISSING de la decisión ADR-000 (derivado de criteria.decision_id; bloqueante). | ADR-000 |
+| CRIT:DOMINIO_SIN_ANCLAR | almacen_logico | Criterio verificable DOMINIO_SIN_ANCLAR (bloqueante) | Nodo de cobertura ADR-032: criterio DOMINIO_SIN_ANCLAR de la decisión ADR-017 (derivado de criteria.decision_id; bloqueante). | ADR-017 |
+| CRIT:DOUBLE_WRITE | almacen_logico | Criterio verificable DOUBLE_WRITE (bloqueante) | Nodo de cobertura ADR-032: criterio DOUBLE_WRITE de la decisión ADR-007 (derivado de criteria.decision_id; bloqueante). | ADR-007 |
+| CRIT:DUMP_NO_ES_USO | almacen_logico | Criterio verificable DUMP_NO_ES_USO (bloqueante) | Nodo de cobertura ADR-032: criterio DUMP_NO_ES_USO de la decisión ADR-019 (derivado de criteria.decision_id; bloqueante). | ADR-019 |
+| CRIT:EMPTY_STORE | almacen_logico | Criterio verificable EMPTY_STORE (bloqueante) | Nodo de cobertura ADR-032: criterio EMPTY_STORE de la decisión ADR-002 (derivado de criteria.decision_id; bloqueante). | ADR-002 |
+| CRIT:ENTREGA-AUTOCERT-C5 | almacen_logico | Criterio ENTREGA-AUTOCERT-C5 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-072. | ADR-072 |
+| CRIT:EVIDENCE_CURATION_BIAS | almacen_logico | Criterio verificable EVIDENCE_CURATION_BIAS (bloqueante) | Nodo de cobertura ADR-032: criterio EVIDENCE_CURATION_BIAS de la decisión ADR-012 (derivado de criteria.decision_id; bloqueante). | ADR-012 |
+| CRIT:EVIDENCIA_ANCLA_ROTA | almacen_logico | Criterio verificable EVIDENCIA_ANCLA_ROTA (bloqueante) | Nodo de cobertura ADR-032: criterio EVIDENCIA_ANCLA_ROTA de la decisión ADR-015 (derivado de criteria.decision_id; bloqueante). | ADR-015 |
+| CRIT:F12-AUTHORIZER-DEFENSA-PROFUNDIDAD | almacen_logico | Criterio verificable F12-AUTHORIZER-DEFENSA-PROFUNDIDAD (bloqueante) | Nodo de cobertura ADR-032: criterio F12-AUTHORIZER-DEFENSA-PROFUNDIDAD de la decisión ADR-014 (derivado de criteria.decision_id; bloqueante). | ADR-014 |
+| CRIT:F12-EVID-VIVAS-POR-NOMBRE | almacen_logico | Criterio verificable F12-EVID-VIVAS-POR-NOMBRE (bloqueante) | Nodo de cobertura ADR-032: criterio F12-EVID-VIVAS-POR-NOMBRE de la decisión ADR-014 (derivado de criteria.decision_id; bloqueante). | ADR-014 |
+| CRIT:F12-JEV-GUARD-TOTAL | almacen_logico | Criterio verificable F12-JEV-GUARD-TOTAL (bloqueante) | Nodo de cobertura ADR-032: criterio F12-JEV-GUARD-TOTAL de la decisión ADR-021 (derivado de criteria.decision_id; bloqueante). | ADR-021 |
+| CRIT:F12-SCHEMA-MONOTONA | almacen_logico | Criterio verificable F12-SCHEMA-MONOTONA (bloqueante) | Nodo de cobertura ADR-032: criterio F12-SCHEMA-MONOTONA de la decisión ADR-017 (derivado de criteria.decision_id; bloqueante). | ADR-017 |
+| CRIT:F12-VERDAD-ANTES-CODIGO | almacen_logico | Criterio verificable F12-VERDAD-ANTES-CODIGO (bloqueante) | Nodo de cobertura ADR-032: criterio F12-VERDAD-ANTES-CODIGO de la decisión ADR-012 (derivado de criteria.decision_id; bloqueante). | ADR-012 |
+| CRIT:F13-CANAL-JSON | almacen_logico | Criterio verificable F13-CANAL-JSON (bloqueante) | Nodo de cobertura ADR-032: criterio F13-CANAL-JSON de la decisión ADR-024 (derivado de criteria.decision_id; bloqueante). | ADR-024 |
+| CRIT:F13-COBERTURA-COMPLETA | almacen_logico | Criterio verificable F13-COBERTURA-COMPLETA (bloqueante) | Nodo de cobertura ADR-032: criterio F13-COBERTURA-COMPLETA de la decisión ADR-023 (derivado de criteria.decision_id; bloqueante). | ADR-023 |
+| CRIT:F13-GUARD-87 | almacen_logico | Criterio verificable F13-GUARD-87 (bloqueante) | Nodo de cobertura ADR-032: criterio F13-GUARD-87 de la decisión ADR-024 (derivado de criteria.decision_id; bloqueante). | ADR-024 |
+| CRIT:F13-HSM-TRIGGERS | almacen_logico | Criterio verificable F13-HSM-TRIGGERS (bloqueante) | Nodo de cobertura ADR-032: criterio F13-HSM-TRIGGERS de la decisión ADR-022 (derivado de criteria.decision_id; bloqueante). | ADR-022 |
+| CRIT:F13-NACIMIENTO-EAGER | almacen_logico | Criterio verificable F13-NACIMIENTO-EAGER (bloqueante) | Nodo de cobertura ADR-032: criterio F13-NACIMIENTO-EAGER de la decisión ADR-024 (derivado de criteria.decision_id; bloqueante). | ADR-024 |
+| CRIT:F13-NUCLEO-UNIVERSAL | almacen_logico | Criterio verificable F13-NUCLEO-UNIVERSAL (bloqueante) | Nodo de cobertura ADR-032: criterio F13-NUCLEO-UNIVERSAL de la decisión ADR-024 (derivado de criteria.decision_id; bloqueante). | ADR-024 |
+| CRIT:F13-QUERY-EJECUTADA | almacen_logico | Criterio verificable F13-QUERY-EJECUTADA (bloqueante) | Nodo de cobertura ADR-032: criterio F13-QUERY-EJECUTADA de la decisión ADR-024 (derivado de criteria.decision_id; bloqueante). | ADR-024 |
+| CRIT:F13-SCHEMA-MONOTONA-CHECK36 | almacen_logico | Criterio verificable F13-SCHEMA-MONOTONA-CHECK36 (bloqueante) | Nodo de cobertura ADR-032: criterio F13-SCHEMA-MONOTONA-CHECK36 de la decisión ADR-017 (derivado de criteria.decision_id; bloqueante). | ADR-017 |
+| CRIT:F13-TECHO-52K-NOTA | almacen_logico | Criterio verificable F13-TECHO-52K-NOTA (bloqueante) | Nodo de cobertura ADR-032: criterio F13-TECHO-52K-NOTA de la decisión ADR-023 (derivado de criteria.decision_id; bloqueante). | ADR-023 |
+| CRIT:F15-GATE | almacen_logico | Criterio verificable F15-GATE (bloqueante) | Nodo de cobertura ADR-032: criterio F15-GATE de la decisión ADR-026 (derivado de criteria.decision_id; bloqueante). | ADR-026 |
+| CRIT:F15-GUARD | almacen_logico | Criterio verificable F15-GUARD (bloqueante) | Nodo de cobertura ADR-032: criterio F15-GUARD de la decisión ADR-026 (derivado de criteria.decision_id; bloqueante). | ADR-026 |
+| CRIT:F15-HONESTY | almacen_logico | Criterio verificable F15-HONESTY (bloqueante) | Nodo de cobertura ADR-032: criterio F15-HONESTY de la decisión ADR-026 (derivado de criteria.decision_id; bloqueante). | ADR-026 |
+| CRIT:F16-ARBITER | almacen_logico | Criterio verificable F16-ARBITER (bloqueante) | Nodo de cobertura ADR-032: criterio F16-ARBITER de la decisión ADR-027 (derivado de criteria.decision_id; bloqueante). | ADR-027 |
+| CRIT:F16-BUDGET | almacen_logico | Criterio verificable F16-BUDGET (bloqueante) | Nodo de cobertura ADR-032: criterio F16-BUDGET de la decisión ADR-027 (derivado de criteria.decision_id; bloqueante). | ADR-027 |
+| CRIT:F16-CONFORMANCE | almacen_logico | Criterio verificable F16-CONFORMANCE (bloqueante) | Nodo de cobertura ADR-032: criterio F16-CONFORMANCE de la decisión ADR-027 (derivado de criteria.decision_id; bloqueante). | ADR-027 |
+| CRIT:F16-FOUNDERS | almacen_logico | Criterio verificable F16-FOUNDERS (bloqueante) | Nodo de cobertura ADR-032: criterio F16-FOUNDERS de la decisión ADR-027 (derivado de criteria.decision_id; bloqueante). | ADR-027 |
+| CRIT:F16-HELP-PATTERN | almacen_logico | Criterio verificable F16-HELP-PATTERN (bloqueante) | Nodo de cobertura ADR-032: criterio F16-HELP-PATTERN de la decisión ADR-027 (derivado de criteria.decision_id; bloqueante). | ADR-027 |
+| CRIT:F16-METRIC | almacen_logico | Criterio verificable F16-METRIC (bloqueante) | Nodo de cobertura ADR-032: criterio F16-METRIC de la decisión ADR-027 (derivado de criteria.decision_id; bloqueante). | ADR-027 |
+| CRIT:F16-NO-FARM | almacen_logico | Criterio verificable F16-NO-FARM (bloqueante) | Nodo de cobertura ADR-032: criterio F16-NO-FARM de la decisión ADR-027 (derivado de criteria.decision_id; bloqueante). | ADR-027 |
+| CRIT:F16-PROC-ARBITER | almacen_logico | Criterio verificable F16-PROC-ARBITER (bloqueante) | Nodo de cobertura ADR-032: criterio F16-PROC-ARBITER de la decisión ADR-027 (derivado de criteria.decision_id; bloqueante). | ADR-027 |
+| CRIT:F16-RULES-EXEC | almacen_logico | Criterio verificable F16-RULES-EXEC (bloqueante) | Nodo de cobertura ADR-032: criterio F16-RULES-EXEC de la decisión ADR-027 (derivado de criteria.decision_id; bloqueante). | ADR-027 |
+| CRIT:F18-REGIMEN | almacen_logico | Criterio verificable F18-REGIMEN (bloqueante) | Nodo de cobertura ADR-032: criterio F18-REGIMEN de la decisión ADR-028 (derivado de criteria.decision_id; bloqueante). | ADR-028 |
+| CRIT:F21-IMPACTO | almacen_logico | Criterio verificable F21-IMPACTO (bloqueante) | Nodo de cobertura ADR-032: criterio F21-IMPACTO de la decisión ADR-031 (derivado de criteria.decision_id; bloqueante). | ADR-031 |
+| CRIT:FIGURE_LABEL_DUPLICATE | almacen_logico | Criterio verificable FIGURE_LABEL_DUPLICATE (bloqueante) | Nodo de cobertura ADR-032: criterio FIGURE_LABEL_DUPLICATE de la decisión ADR-010 (derivado de criteria.decision_id; bloqueante). | ADR-010 |
+| CRIT:FIGURE_ROUTE_MISSING | almacen_logico | Criterio verificable FIGURE_ROUTE_MISSING (bloqueante) | Nodo de cobertura ADR-032: criterio FIGURE_ROUTE_MISSING de la decisión ADR-010 (derivado de criteria.decision_id; bloqueante). | ADR-010 |
+| CRIT:FILE_TOO_LARGE | almacen_logico | Criterio verificable FILE_TOO_LARGE (advertencia) | Nodo de cobertura ADR-032: criterio FILE_TOO_LARGE de la decisión ADR-003 (derivado de criteria.decision_id; advertencia). | ADR-003 |
+| CRIT:GATE_BLIND_TO_OBJECTIONS | almacen_logico | Criterio verificable GATE_BLIND_TO_OBJECTIONS (bloqueante) | Nodo de cobertura ADR-032: criterio GATE_BLIND_TO_OBJECTIONS de la decisión PDR-002 (derivado de criteria.decision_id; bloqueante). | PDR-002 |
+| CRIT:GATE_DOUBLE_MISMATCH | almacen_logico | Criterio verificable GATE_DOUBLE_MISMATCH (bloqueante) | Nodo de cobertura ADR-032: criterio GATE_DOUBLE_MISMATCH de la decisión PDR-009 (derivado de criteria.decision_id; bloqueante). | PDR-009 |
+| CRIT:GATE_EDIT_REQUIRES_AMENDMENT | almacen_logico | Criterio verificable GATE_EDIT_REQUIRES_AMENDMENT (bloqueante) | Nodo de cobertura ADR-032: criterio GATE_EDIT_REQUIRES_AMENDMENT de la decisión ADR-012 (derivado de criteria.decision_id; bloqueante). | ADR-012 |
+| CRIT:GATE_NONDETERMINISTIC | almacen_logico | Criterio verificable GATE_NONDETERMINISTIC (bloqueante) | Nodo de cobertura ADR-032: criterio GATE_NONDETERMINISTIC de la decisión ADR-006 (derivado de criteria.decision_id; bloqueante). | ADR-006 |
+| CRIT:GOVERNED_TABLE_MISSING | almacen_logico | Criterio verificable GOVERNED_TABLE_MISSING (bloqueante) | Nodo de cobertura ADR-032: criterio GOVERNED_TABLE_MISSING de la decisión ADR-015 (derivado de criteria.decision_id; bloqueante). | ADR-015 |
+| CRIT:GRAPH_CYCLE | almacen_logico | Criterio verificable GRAPH_CYCLE (advertencia) | Nodo de cobertura ADR-032: criterio GRAPH_CYCLE de la decisión ADR-004 (derivado de criteria.decision_id; advertencia). | ADR-004 |
+| CRIT:GRAPH_FAIL_CLOSED | almacen_logico | Criterio verificable GRAPH_FAIL_CLOSED (bloqueante) | Nodo de cobertura ADR-032: criterio GRAPH_FAIL_CLOSED de la decisión PDR-003 (derivado de criteria.decision_id; bloqueante). | PDR-003 |
+| CRIT:GRAPH_ORPHAN | almacen_logico | Criterio verificable GRAPH_ORPHAN (advertencia) | Nodo de cobertura ADR-032: criterio GRAPH_ORPHAN de la decisión ADR-004 (derivado de criteria.decision_id; advertencia). | ADR-004 |
+| CRIT:GRAPH_SYNC_STALE | almacen_logico | Criterio verificable GRAPH_SYNC_STALE (bloqueante) | Nodo de cobertura ADR-032: criterio GRAPH_SYNC_STALE de la decisión ADR-004 (derivado de criteria.decision_id; bloqueante). | ADR-004 |
+| CRIT:HEADER_LINE_MISSING | almacen_logico | Criterio verificable HEADER_LINE_MISSING (bloqueante) | Nodo de cobertura ADR-032: criterio HEADER_LINE_MISSING de la decisión ADR-003 (derivado de criteria.decision_id; bloqueante). | ADR-003 |
+| CRIT:HIERARCHY_VIOLATION | almacen_logico | Criterio verificable HIERARCHY_VIOLATION (bloqueante) | Nodo de cobertura ADR-032: criterio HIERARCHY_VIOLATION de la decisión ADR-000 (derivado de criteria.decision_id; bloqueante). | ADR-000 |
+| CRIT:HUMAN_GATE_SKIPPED | almacen_logico | Criterio verificable HUMAN_GATE_SKIPPED (bloqueante) | Nodo de cobertura ADR-032: criterio HUMAN_GATE_SKIPPED de la decisión PDR-006 (derivado de criteria.decision_id; bloqueante). | PDR-006 |
+| CRIT:HUMAN_REVIEW_PENDING | almacen_logico | Criterio verificable HUMAN_REVIEW_PENDING (bloqueante) | Nodo de cobertura ADR-032: criterio HUMAN_REVIEW_PENDING de la decisión ADR-005 (derivado de criteria.decision_id; bloqueante). | ADR-005 |
+| CRIT:HUMAN_SLA_EXPIRED | almacen_logico | Criterio verificable HUMAN_SLA_EXPIRED (bloqueante) | Nodo de cobertura ADR-032: criterio HUMAN_SLA_EXPIRED de la decisión PDR-010 (derivado de criteria.decision_id; bloqueante). | PDR-010 |
+| CRIT:IMPACT_CACHE_STALE | almacen_logico | Criterio verificable IMPACT_CACHE_STALE (bloqueante) | Nodo de cobertura ADR-032: criterio IMPACT_CACHE_STALE de la decisión PDR-003 (derivado de criteria.decision_id; bloqueante). | PDR-003 |
+| CRIT:IMPACT_FLOW_BYPASSED | almacen_logico | Criterio verificable IMPACT_FLOW_BYPASSED (bloqueante) | Nodo de cobertura ADR-032: criterio IMPACT_FLOW_BYPASSED de la decisión PDR-011 (derivado de criteria.decision_id; bloqueante). | PDR-011 |
+| CRIT:IMPACT_UNRESOLVED | almacen_logico | Criterio verificable IMPACT_UNRESOLVED (bloqueante) | Nodo de cobertura ADR-032: criterio IMPACT_UNRESOLVED de la decisión ADR-004 (derivado de criteria.decision_id; bloqueante). | ADR-004 |
+| CRIT:INDEX_AS_TRUTH | almacen_logico | Criterio verificable INDEX_AS_TRUTH (bloqueante) | Nodo de cobertura ADR-032: criterio INDEX_AS_TRUTH de la decisión ADR-009 (derivado de criteria.decision_id; bloqueante). | ADR-009 |
+| CRIT:INDEX_ROOT_MISMATCH | almacen_logico | Criterio verificable INDEX_ROOT_MISMATCH (bloqueante) | Nodo de cobertura ADR-032: criterio INDEX_ROOT_MISMATCH de la decisión ADR-009 (derivado de criteria.decision_id; bloqueante). | ADR-009 |
+| CRIT:INSTRUCCIONES_ANCLA | almacen_logico | Criterio verificable INSTRUCCIONES_ANCLA (bloqueante) | Nodo de cobertura ADR-032: criterio INSTRUCCIONES_ANCLA de la decisión ADR-015 (derivado de criteria.decision_id; bloqueante). | ADR-015 |
+| CRIT:JEV_BANDA_UMBRAL | almacen_logico | Criterio verificable JEV_BANDA_UMBRAL (advertencia) | Nodo de cobertura ADR-032: criterio JEV_BANDA_UMBRAL de la decisión ADR-021 (derivado de criteria.decision_id; advertencia). | ADR-021 |
+| CRIT:JEV_CUARENTENA_LIBERABLE | almacen_logico | Criterio verificable JEV_CUARENTENA_LIBERABLE (bloqueante) | Nodo de cobertura ADR-032: criterio JEV_CUARENTENA_LIBERABLE de la decisión ADR-021 (derivado de criteria.decision_id; bloqueante). | ADR-021 |
+| CRIT:JEV_EJE_CRITERIOS | almacen_logico | Criterio verificable JEV_EJE_CRITERIOS (bloqueante) | Nodo de cobertura ADR-032: criterio JEV_EJE_CRITERIOS de la decisión ADR-021 (derivado de criteria.decision_id; bloqueante). | ADR-021 |
+| CRIT:JEV_EVIDENCIA_COMPLETA | almacen_logico | Criterio verificable JEV_EVIDENCIA_COMPLETA (advertencia) | Nodo de cobertura ADR-032: criterio JEV_EVIDENCIA_COMPLETA de la decisión ADR-021 (derivado de criteria.decision_id; advertencia). | ADR-021 |
+| CRIT:JEV_FAIL_OPEN_CAPA | almacen_logico | Criterio verificable JEV_FAIL_OPEN_CAPA (bloqueante) | Nodo de cobertura ADR-032: criterio JEV_FAIL_OPEN_CAPA de la decisión ADR-021 (derivado de criteria.decision_id; bloqueante). | ADR-021 |
+| CRIT:JEV_PISO_DETERMINISTA | almacen_logico | Criterio verificable JEV_PISO_DETERMINISTA (bloqueante) | Nodo de cobertura ADR-032: criterio JEV_PISO_DETERMINISTA de la decisión ADR-021 (derivado de criteria.decision_id; bloqueante). | ADR-021 |
+| CRIT:LEVEL1_DIRECT_WRITE | almacen_logico | Criterio verificable LEVEL1_DIRECT_WRITE (bloqueante) | Nodo de cobertura ADR-032: criterio LEVEL1_DIRECT_WRITE de la decisión ADR-000 (derivado de criteria.decision_id; bloqueante). | ADR-000 |
+| CRIT:LEY9-L1 | almacen_logico | Criterio LEY9-L1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-071. | ADR-071 |
+| CRIT:LEY9-L2 | almacen_logico | Criterio LEY9-L2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-071. | ADR-071 |
+| CRIT:LEY9-L3 | almacen_logico | Criterio LEY9-L3 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-071. | ADR-071 |
+| CRIT:LEY9-L4 | almacen_logico | Criterio LEY9-L4 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-071. | ADR-071 |
+| CRIT:LEY9-L5 | almacen_logico | Criterio LEY9-L5 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-071. | ADR-071 |
+| CRIT:LEY9-L6 | almacen_logico | Criterio LEY9-L6 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-071. | ADR-071 |
+| CRIT:LEY9-L7 | almacen_logico | Criterio LEY9-L7 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-071. | ADR-071 |
+| CRIT:LEY9-L8 | almacen_logico | Criterio LEY9-L8 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-071. | ADR-071 |
+| CRIT:LEY9-L9 | almacen_logico | Criterio LEY9-L9 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-071. | ADR-071 |
+| CRIT:MANIFEST_SIGNATURE_INVALID | almacen_logico | Criterio verificable MANIFEST_SIGNATURE_INVALID (bloqueante) | Nodo de cobertura ADR-032: criterio MANIFEST_SIGNATURE_INVALID de la decisión ADR-015 (derivado de criteria.decision_id; bloqueante). | ADR-015 |
+| CRIT:MCP_UNAUTHORIZED | almacen_logico | Criterio verificable MCP_UNAUTHORIZED (bloqueante) | Nodo de cobertura ADR-032: criterio MCP_UNAUTHORIZED de la decisión ADR-011 (derivado de criteria.decision_id; bloqueante). | ADR-011 |
+| CRIT:MEMORIA_ANCLA_ROTA | almacen_logico | Criterio verificable MEMORIA_ANCLA_ROTA (bloqueante) | Nodo de cobertura ADR-032: criterio MEMORIA_ANCLA_ROTA de la decisión ADR-018 (derivado de criteria.decision_id; bloqueante). | ADR-018 |
+| CRIT:MEMORIA_NO_EJECUTA | almacen_logico | Criterio verificable MEMORIA_NO_EJECUTA (bloqueante) | Nodo de cobertura ADR-032: criterio MEMORIA_NO_EJECUTA de la decisión ADR-018 (derivado de criteria.decision_id; bloqueante). | ADR-018 |
+| CRIT:MEMORIA_QUERY_ONLY | almacen_logico | Criterio verificable MEMORIA_QUERY_ONLY (bloqueante) | Nodo de cobertura ADR-032: criterio MEMORIA_QUERY_ONLY de la decisión ADR-019 (derivado de criteria.decision_id; bloqueante). | ADR-019 |
+| CRIT:META_ANCLA_ROTA | almacen_logico | Criterio verificable META_ANCLA_ROTA (bloqueante) | Nodo de cobertura ADR-032: criterio META_ANCLA_ROTA de la decisión ADR-015 (derivado de criteria.decision_id; bloqueante). | ADR-015 |
+| CRIT:MODE_UNDECLARED | almacen_logico | Criterio verificable MODE_UNDECLARED (bloqueante) | Nodo de cobertura ADR-032: criterio MODE_UNDECLARED de la decisión PDR-005 (derivado de criteria.decision_id; bloqueante). | PDR-005 |
+| CRIT:MT-CONTEXTO-HONESTO | almacen_logico | Criterio verificable MT-CONTEXTO-HONESTO (bloqueante) | Nodo de cobertura ADR-032: criterio MT-CONTEXTO-HONESTO de la decisión ADR-MICROTEST-CTX (derivado de criteria.decision_id; bloqueante). | ADR-MICROTEST-CTX |
+| CRIT:N1_BASELINE_MISSING | almacen_logico | Criterio verificable N1_BASELINE_MISSING (bloqueante) | Nodo de cobertura ADR-032: criterio N1_BASELINE_MISSING de la decisión PDR-008 (derivado de criteria.decision_id; bloqueante). | PDR-008 |
+| CRIT:NUMBERING_GAP | almacen_logico | Criterio verificable NUMBERING_GAP (advertencia) | Nodo de cobertura ADR-032: criterio NUMBERING_GAP de la decisión ADR-001 (derivado de criteria.decision_id; advertencia). | ADR-001 |
+| CRIT:ONBOARDING_AUTORIZADO | almacen_logico | Criterio verificable ONBOARDING_AUTORIZADO (bloqueante) | Nodo de cobertura ADR-032: criterio ONBOARDING_AUTORIZADO de la decisión ADR-016 (derivado de criteria.decision_id; bloqueante). | ADR-016 |
+| CRIT:PATTERN_ORIGEN_GOBERNADO | almacen_logico | Criterio verificable PATTERN_ORIGEN_GOBERNADO (bloqueante) | Nodo de cobertura ADR-032: criterio PATTERN_ORIGEN_GOBERNADO de la decisión ADR-018 (derivado de criteria.decision_id; bloqueante). | ADR-018 |
+| CRIT:PREFLIGHT_EVIDENCE_COMPLETA | almacen_logico | Criterio verificable PREFLIGHT_EVIDENCE_COMPLETA (bloqueante) | Nodo de cobertura ADR-032: criterio PREFLIGHT_EVIDENCE_COMPLETA de la decisión ADR-010 (derivado de criteria.decision_id; bloqueante). | ADR-010 |
+| CRIT:PRINCIPLE_BROKEN | almacen_logico | Criterio verificable PRINCIPLE_BROKEN (bloqueante) | Nodo de cobertura ADR-032: criterio PRINCIPLE_BROKEN de la decisión PDR-000 (derivado de criteria.decision_id; bloqueante). | PDR-000 |
+| CRIT:PROCESS_FANOUT_EXCEEDED | almacen_logico | Criterio verificable PROCESS_FANOUT_EXCEEDED (advertencia) | Nodo de cobertura ADR-032: criterio PROCESS_FANOUT_EXCEEDED de la decisión ADR-013 (derivado de criteria.decision_id; advertencia). | ADR-013 |
+| CRIT:PROTOCOLO_PUBLICACION | almacen_logico | Criterio verificable PROTOCOLO_PUBLICACION (bloqueante) | Nodo de cobertura ADR-032: criterio PROTOCOLO_PUBLICACION de la decisión ADR-015 (derivado de criteria.decision_id; bloqueante). | ADR-015 |
+| CRIT:PUERTA_NO_CANONICA | almacen_logico | Criterio verificable PUERTA_NO_CANONICA (bloqueante) | Nodo de cobertura ADR-032: criterio PUERTA_NO_CANONICA de la decisión ADR-015 (derivado de criteria.decision_id; bloqueante). | ADR-015 |
+| CRIT:README_DRIFT | almacen_logico | Criterio verificable README_DRIFT (advertencia) | Nodo de cobertura ADR-032: criterio README_DRIFT de la decisión PDR-005 (derivado de criteria.decision_id; advertencia). | PDR-005 |
+| CRIT:RECORD_SCHEMA_INVALID | almacen_logico | Criterio verificable RECORD_SCHEMA_INVALID (bloqueante) | Nodo de cobertura ADR-032: criterio RECORD_SCHEMA_INVALID de la decisión ADR-001 (derivado de criteria.decision_id; bloqueante). | ADR-001 |
+| CRIT:REEXECUTION_WASTE | almacen_logico | Criterio verificable REEXECUTION_WASTE (advertencia) | Nodo de cobertura ADR-032: criterio REEXECUTION_WASTE de la decisión PDR-001 (derivado de criteria.decision_id; advertencia). | PDR-001 |
+| CRIT:REPOSITORY_BYPASS | almacen_logico | Criterio verificable REPOSITORY_BYPASS (bloqueante) | Nodo de cobertura ADR-032: criterio REPOSITORY_BYPASS de la decisión ADR-009 (derivado de criteria.decision_id; bloqueante). | ADR-009 |
+| CRIT:ROLE_SIMULATED | almacen_logico | Criterio verificable ROLE_SIMULATED (bloqueante) | Nodo de cobertura ADR-032: criterio ROLE_SIMULATED de la decisión PDR-002 (derivado de criteria.decision_id; bloqueante). | PDR-002 |
+| CRIT:ROOT_MISMATCH | almacen_logico | Criterio verificable ROOT_MISMATCH (bloqueante) | Nodo de cobertura ADR-032: criterio ROOT_MISMATCH de la decisión ADR-002 (derivado de criteria.decision_id; bloqueante). | ADR-002 |
+| CRIT:SCHEMA_FUTURE_REJECTED | almacen_logico | Criterio verificable SCHEMA_FUTURE_REJECTED (bloqueante) | Nodo de cobertura ADR-032: criterio SCHEMA_FUTURE_REJECTED de la decisión ADR-017 (derivado de criteria.decision_id; bloqueante). | ADR-017 |
+| CRIT:SCOPE_CREEP | almacen_logico | Criterio verificable SCOPE_CREEP (advertencia) | Nodo de cobertura ADR-032: criterio SCOPE_CREEP de la decisión ADR-014 (derivado de criteria.decision_id; advertencia). | ADR-014 |
+| CRIT:SCOPE_LIMITS_DECLARED | almacen_logico | Criterio verificable SCOPE_LIMITS_DECLARED (bloqueante) | Nodo de cobertura ADR-032: criterio SCOPE_LIMITS_DECLARED de la decisión ADR-014 (derivado de criteria.decision_id; bloqueante). | ADR-014 |
+| CRIT:SEQUENCE_BYPASS | almacen_logico | Criterio verificable SEQUENCE_BYPASS (bloqueante) | Nodo de cobertura ADR-032: criterio SEQUENCE_BYPASS de la decisión PDR-001 (derivado de criteria.decision_id; bloqueante). | PDR-001 |
+| CRIT:SIGNATURE_INVALID | almacen_logico | Criterio verificable SIGNATURE_INVALID (bloqueante) | Nodo de cobertura ADR-032: criterio SIGNATURE_INVALID de la decisión ADR-002 (derivado de criteria.decision_id; bloqueante). | ADR-002 |
+| CRIT:SILENT_RETIRE | almacen_logico | Criterio verificable SILENT_RETIRE (bloqueante) | Nodo de cobertura ADR-032: criterio SILENT_RETIRE de la decisión PDR-003 (derivado de criteria.decision_id; bloqueante). | PDR-003 |
+| CRIT:SIN LENGUAJE EN MEMORIA | almacen_logico | Criterio verificable SIN LENGUAJE EN MEMORIA (bloqueante) | Nodo de cobertura ADR-032: criterio SIN LENGUAJE EN MEMORIA de la decisión ADR-018 (derivado de criteria.decision_id; bloqueante). | ADR-018 |
+| CRIT:SIN_AMNISTIAS_FASE8 | almacen_logico | Criterio verificable SIN_AMNISTIAS_FASE8 (bloqueante) | Nodo de cobertura ADR-032: criterio SIN_AMNISTIAS_FASE8 de la decisión ADR-019 (derivado de criteria.decision_id; bloqueante). | ADR-019 |
+| CRIT:SKILL_ON_PROBATION_WRITE | almacen_logico | Criterio verificable SKILL_ON_PROBATION_WRITE (bloqueante) | Nodo de cobertura ADR-032: criterio SKILL_ON_PROBATION_WRITE de la decisión PDR-004 (derivado de criteria.decision_id; bloqueante). | PDR-004 |
+| CRIT:SKILL_UNAUTHORIZED | almacen_logico | Criterio verificable SKILL_UNAUTHORIZED (bloqueante) | Nodo de cobertura ADR-032: criterio SKILL_UNAUTHORIZED de la decisión ADR-006 (derivado de criteria.decision_id; bloqueante). | ADR-006 |
+| CRIT:SOURCE_CITATION_MISSING | almacen_logico | Criterio verificable SOURCE_CITATION_MISSING (bloqueante) | Nodo de cobertura ADR-032: criterio SOURCE_CITATION_MISSING de la decisión ADR-005 (derivado de criteria.decision_id; bloqueante). | ADR-005 |
+| CRIT:SSOT_META_STALE | almacen_logico | Criterio verificable SSOT_META_STALE (bloqueante) | Nodo de cobertura ADR-032: criterio SSOT_META_STALE de la decisión ADR-010 (derivado de criteria.decision_id; bloqueante). | ADR-010 |
+| CRIT:STATE_CHANGED_MID_VALIDATION | almacen_logico | Criterio verificable STATE_CHANGED_MID_VALIDATION (bloqueante) | Nodo de cobertura ADR-032: criterio STATE_CHANGED_MID_VALIDATION de la decisión ADR-015 (derivado de criteria.decision_id; bloqueante). | ADR-015 |
+| CRIT:STATE_OUTDATED | almacen_logico | Criterio verificable STATE_OUTDATED (bloqueante) | Nodo de cobertura ADR-032: criterio STATE_OUTDATED de la decisión ADR-010 (derivado de criteria.decision_id; bloqueante). | ADR-010 |
+| CRIT:STATE_UNKNOWN | almacen_logico | Criterio verificable STATE_UNKNOWN (bloqueante) | Nodo de cobertura ADR-032: criterio STATE_UNKNOWN de la decisión ADR-001 (derivado de criteria.decision_id; bloqueante). | ADR-001 |
+| CRIT:STORE_WRITER_UNDECLARED | almacen_logico | Criterio verificable STORE_WRITER_UNDECLARED (bloqueante) | Nodo de cobertura ADR-032: criterio STORE_WRITER_UNDECLARED de la decisión ADR-007 (derivado de criteria.decision_id; bloqueante). | ADR-007 |
+| CRIT:SUPERSEDE_MISSING | almacen_logico | Criterio verificable SUPERSEDE_MISSING (advertencia) | Nodo de cobertura ADR-032: criterio SUPERSEDE_MISSING de la decisión ADR-001 (derivado de criteria.decision_id; advertencia). | ADR-001 |
+| CRIT:TEST_STATE_INVALID | almacen_logico | Criterio verificable TEST_STATE_INVALID (bloqueante) | Nodo de cobertura ADR-032: criterio TEST_STATE_INVALID de la decisión PDR-003 (derivado de criteria.decision_id; bloqueante). | PDR-003 |
+| CRIT:TIMEOUT_AS_PASS | almacen_logico | Criterio verificable TIMEOUT_AS_PASS (bloqueante) | Nodo de cobertura ADR-032: criterio TIMEOUT_AS_PASS de la decisión PDR-003 (derivado de criteria.decision_id; bloqueante). | PDR-003 |
+| CRIT:TRIGGER_INVENTORY_MISMATCH | almacen_logico | Criterio verificable TRIGGER_INVENTORY_MISMATCH (bloqueante) | Nodo de cobertura ADR-032: criterio TRIGGER_INVENTORY_MISMATCH de la decisión ADR-015 (derivado de criteria.decision_id; bloqueante). | ADR-015 |
+| CRIT:TX_TOKEN_FORGERY | almacen_logico | Criterio verificable TX_TOKEN_FORGERY (bloqueante) | Nodo de cobertura ADR-032: criterio TX_TOKEN_FORGERY de la decisión ADR-015 (derivado de criteria.decision_id; bloqueante). | ADR-015 |
+| CRIT:UNDECLARED_FLOW | almacen_logico | Criterio verificable UNDECLARED_FLOW (bloqueante) | Nodo de cobertura ADR-032: criterio UNDECLARED_FLOW de la decisión PDR-000 (derivado de criteria.decision_id; bloqueante). | PDR-000 |
+| CRIT:UNDECLARED_HUMAN_POINT | almacen_logico | Criterio verificable UNDECLARED_HUMAN_POINT (bloqueante) | Nodo de cobertura ADR-032: criterio UNDECLARED_HUMAN_POINT de la decisión PDR-006 (derivado de criteria.decision_id; bloqueante). | PDR-006 |
+| CRIT:USAGE_DOUBLE_LOG | almacen_logico | Criterio verificable USAGE_DOUBLE_LOG (bloqueante) | Nodo de cobertura ADR-032: criterio USAGE_DOUBLE_LOG de la decisión ADR-019 (derivado de criteria.decision_id; bloqueante). | ADR-019 |
+| CRIT:USAGE_VEREDICTO_JUEZ | almacen_logico | Criterio verificable USAGE_VEREDICTO_JUEZ (bloqueante) | Nodo de cobertura ADR-032: criterio USAGE_VEREDICTO_JUEZ de la decisión ADR-019 (derivado de criteria.decision_id; bloqueante). | ADR-019 |
+| CRIT:USO_GOBERNADO_V4 | almacen_logico | Criterio verificable USO_GOBERNADO_V4 (bloqueante) | Nodo de cobertura ADR-032: criterio USO_GOBERNADO_V4 de la decisión ADR-019 (derivado de criteria.decision_id; bloqueante). | ADR-019 |
+| CRIT:USO_RETROACTIVO_CONVERGENTE | almacen_logico | Criterio verificable USO_RETROACTIVO_CONVERGENTE (bloqueante) | Nodo de cobertura ADR-032: criterio USO_RETROACTIVO_CONVERGENTE de la decisión ADR-020 (derivado de criteria.decision_id; bloqueante). | ADR-020 |
+| CRIT:VEREDICTO_ESTRUCTURADO_HERRAMIENTAS | almacen_logico | Criterio verificable VEREDICTO_ESTRUCTURADO_HERRAMIENTAS (bloqueante) | Nodo de cobertura ADR-032: criterio VEREDICTO_ESTRUCTURADO_HERRAMIENTAS de la decisión ADR-015 (derivado de criteria.decision_id; bloqueante). | ADR-015 |
+| CRIT:VIEWS_ANCLA_ROTA | almacen_logico | Criterio verificable VIEWS_ANCLA_ROTA (bloqueante) | Nodo de cobertura ADR-032: criterio VIEWS_ANCLA_ROTA de la decisión ADR-015 (derivado de criteria.decision_id; bloqueante). | ADR-015 |
+| CRIT:VIEW_EDITED_BY_HAND | almacen_logico | Criterio verificable VIEW_EDITED_BY_HAND (bloqueante) | Nodo de cobertura ADR-032: criterio VIEW_EDITED_BY_HAND de la decisión ADR-010 (derivado de criteria.decision_id; bloqueante). | ADR-010 |
+| CRIT:VIEW_PUBLICATION_BIJECTION | almacen_logico | Criterio verificable VIEW_PUBLICATION_BIJECTION (bloqueante) | Nodo de cobertura ADR-032: criterio VIEW_PUBLICATION_BIJECTION de la decisión ADR-015 (derivado de criteria.decision_id; bloqueante). | ADR-015 |
+| CRIT:VIEW_READ_FROM_PDF | almacen_logico | Criterio verificable VIEW_READ_FROM_PDF (bloqueante) | Nodo de cobertura ADR-032: criterio VIEW_READ_FROM_PDF de la decisión ADR-011 (derivado de criteria.decision_id; bloqueante). | ADR-011 |
+| CRIT:VIEW_UNPUBLISHED_FILE | almacen_logico | Criterio verificable VIEW_UNPUBLISHED_FILE (advertencia) | Nodo de cobertura ADR-032: criterio VIEW_UNPUBLISHED_FILE de la decisión ADR-015 (derivado de criteria.decision_id; advertencia). | ADR-015 |
+| CRIT:WAIVER_UNSIGNED | almacen_logico | Criterio verificable WAIVER_UNSIGNED (bloqueante) | Nodo de cobertura ADR-032: criterio WAIVER_UNSIGNED de la decisión PDR-007 (derivado de criteria.decision_id; bloqueante). | PDR-007 |
+| CRIT:WAL_MODE_OFF | almacen_logico | Criterio verificable WAL_MODE_OFF (bloqueante) | Nodo de cobertura ADR-032: criterio WAL_MODE_OFF de la decisión ADR-009 (derivado de criteria.decision_id; bloqueante). | ADR-009 |
+| DEUDA-V52-CUSTODIA-01 | almacen_logico | Deuda: linaje V5.1 irrecuperable | Entidad para anclar la arista ADR-057→DEUDA (H06). | ADR-057 |
+| DEUDA-V52-CUSTODIA-02 | almacen_logico | Deuda: llave en prosa (H-04) | Entidad para anclar arista (H07). | ADR-057 |
+| DEUDA-V7-CICLO-REGISTRO | almacen_logico | Deuda: registro del ciclo | ≥4 filas audit_reasoning por tarea (G0..G6). | ADR-060 |
+| DEUDA-V7-MOTOR-AST | almacen_logico | Deuda: hash AST del árbitro | Churn 16,4% medido; condición de cierre: enmienda con motor mutable. | ADR-060 |
+| DEUDA-V7-PROOF-GSH | almacen_logico | Deuda: proof ligado a estado | battery_proof.gsh == state_hash_before; exige motor mutable. | ADR-060 |
+| E1 | entidad_externa | Cliente | Entrega requerimientos solo en el formato estricto validado; lo que no valida se rechaza con motivo exacto (ADR-005) | ADR-005 |
+| E2 | entidad_externa | Propietario | Resuelve puntos humanos declarados; firma waivers y enmiendas constitucionales (PDR-006); escribe la resolución firmada en D9 (ADR-013) | PDR-006 |
+| E3 | entidad_externa | Autoridad externa | Ancla raíces Merkle con frescura máxima; un ancla vencido no respalda nada (ADR-002) | ADR-002 |
+| E4 | entidad_externa | Ecosistema técnico | Provee lenguajes y servicios; se accede solo por adaptadores con contrato (ADR-008) | ADR-008 |
+| ORQ-FLUJO-SECUENCIAL | rol | Orquestación secuencial 3-5 roles × 2 pasadas (ADR-043) | protocolo vivo de PDR-001: roles por el carril B, JSON acumulativo encadenado por id_padre, evaluador≠evaluado (ADR-044), cadena blindada (ADR-045) | ADR-043 |
+| P-CONSTRUCCION-PLANES-001 | almacen_logico | Almacén lógico del patrón P-CONSTRUCCION-PLANES-001 (bóveda ADR-046) — visible en el grafo | Forma de construcción de planes (Parte 0 verificación→consecuencia, sandbox² A==B, puerta, corrida única, 0 retiradas, negativas, T.11/T.12, FIX_REPORT antes de publicar) declarada como entidad porque las decisiones la citan como objeto de anclaje (H06/H07) | ADR-046 |
+| P-INTEGRIDAD-DECISION-001 | almacen_logico | Almacén lógico del patrón P-INTEGRIDAD-DECISION-001 (bóveda ADR-050) — visible en el grafo | Separación de funciones con jerarquía probatoria (I1-I8: proponente≠evaluador, jerarquía probatoria, anti-autorreferencia, TECHO con medición, jurisdicción reservada, no-mutación demostrable, borradores hasta evaluador distinto, red-team obligatorio) declarada como entidad porque las decisiones la citan como objeto de anclaje (H06/H07) | ADR-050 |
+| README_MICROTEST.md | almacen_logico | readme-microtest | Documento de lectura del micro-test (raíz del paquete): declara el supuesto de la fase de veredicto por contexto (onboardeado exige VERDE 35/35; semilla/parcial, cero regresión de seguridad/estructura con dominio fuera de alcance) y la tabla de cómo leer ok:false. Viaja en taller, núcleo evolutivo y proyectos derivados, anclado BAJO FIRMA en el pliego del manifiesto (PLIEGO_ARCHIVOS): reprogramar la interpretación del comprador sin re-firmar es el vector S1 cerrado. | ADR-MICROTEST-CTX |
+| TGD | rol | TGD (el taller) | El taller completo actuando como un proceso único frente al mundo: frontera del sistema en el nivel 0 (E1↔TGD, TGD↔E2/E3/E4). Declarado en el SSoT para retirar la whitelist hardcodeada del validador y del generador de vistas (pseudo-nodo, auditoría fase 4). | ADR-010 |
+| docs_f15.py | almacen_logico | Regenerador documental F15 | Herramienta externa declarada ante el gate de absorción (capability_declare): la documentación de 05_ es vista regenerada del estado vivo (ADR-010) | ADR-026 |
+| elements | almacen_logico | Tabla elements (átomos §7) | Artefacto lógico: la tabla gobernada del diccionario de átomos. Declarado como entidad para que la arista elements -afecta-> flows tenga extremos declarados (H06) | ADR-010 |
+| entrada del ciclo | entidad_externa | entrada del ciclo | La consigna que abre el turno de P4.1 (PDR-001): frontera del ciclo de agentes en el nivel 3. Declarada en el SSoT para retirar la whitelist hardcodeada del validador (pseudo-nodo, auditoría fase 4). | PDR-001 |
+| flows | almacen_logico | Tabla flows (diccionario de flujos) | Artefacto lógico: la tabla gobernada del diccionario de flujos por nivel. Declarado como entidad para que las aristas flows -afecta-> vistas y elements -afecta-> flows tengan extremos declarados (H06) | ADR-010 |
+| motor_v8 | almacen_logico | Linaje de evolución V8 | Este taller: el motor muta bajo ley (ADR-061). | ADR-061 |
+| padre_t14_congelado | almacen_logico | Linaje de referencia inmutable T14 | Copia byte a byte del T14 (342, 6cbfa041…, motor sha256-concat fe256c35…, solo lectura). Referencia de toda comparación de motor (ADR-056). | ADR-056 |
+| padre_v5_2 | almacen_logico | Linaje de trabajo V5.2 | Taller de trabajo F22-Q-V5.2, nacido del congelado; muta SOLO por la puerta. | ADR-056 |
+| padre_v7 | almacen_logico | Tronco sucesor V7 | Linaje de trabajo continuo desde padre_v5_2 (371); motor 43/43 byte-idéntico al congelado; muta solo por la puerta bajo el ciclo de 7 puertas (ADR-060). | ADR-059 |
+| padre_v8_datos | almacen_logico | Tronco de datos V8 | Motor byte-idéntico al congelado; datos del taller. | ADR-061 |
+| propietario-evaluador@f22qt14 | rol | Evaluador de dominio multimedia_usb | evaluador de dominio multimedia_usb · nivel medicion_reproducible · instrumentos: sha256 de las 6 fuentes (00-VISION..05-DISENO), conteo de identificadores MM/DU/INT/SEG/CAL/R medidos en Parte 0, cotejos SQL ejecutados por M3 sobre la ingesta · nivel probatorio medicion_reproducible | ADR-T14-MULTIMEDIA_USB-001 |
+| tgd_amend.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-012 ADR-015 PDR-011 | ADR-010 |
+| tgd_apply_change.py | almacen_logico | Módulo del motor (contrato v1 · 25 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-001 de contracts.refs_nivel1. | ADR-001 |
+| tgd_audit.py | almacen_logico | Módulo del motor (contrato v1 · 10 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-014 de contracts.refs_nivel1. | ADR-014 |
+| tgd_battery.py | almacen_logico | Módulo del motor (contrato v1 · 30 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-010 de contracts.refs_nivel1. | ADR-010 |
+| tgd_battery_f10.py | almacen_logico | Módulo del motor (contrato v1 · 9 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-010 de contracts.refs_nivel1. | ADR-010 |
+| tgd_battery_f11.py | almacen_logico | Módulo del motor (contrato v1 · 24 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-010 de contracts.refs_nivel1. | ADR-010 |
+| tgd_battery_f11b.py | almacen_logico | Módulo del motor (contrato v1 · 15 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-010 de contracts.refs_nivel1. | ADR-010 |
+| tgd_battery_f11c.py | almacen_logico | Módulo del motor (contrato v1 · 22 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-010 de contracts.refs_nivel1. | ADR-010 |
+| tgd_battery_f11d.py | almacen_logico | Módulo del motor (contrato v1 · 19 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-010 de contracts.refs_nivel1. | ADR-010 |
+| tgd_battery_f15.py | almacen_logico | Módulo del motor (contrato v1 · 7 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-026 de contracts.refs_nivel1. | ADR-026 |
+| tgd_battery_f16.py | almacen_logico | Módulo del motor (contrato v1 · 12 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-027 de contracts.refs_nivel1. | ADR-027 |
+| tgd_battery_f8.py | almacen_logico | Módulo del motor (contrato v1 · 17 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-012 de contracts.refs_nivel1. | ADR-012 |
+| tgd_battery_f9.py | almacen_logico | Módulo del motor (contrato v1 · 5 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-010 de contracts.refs_nivel1. | ADR-010 |
+| tgd_broker.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-011 ADR-012 ADR-015 | ADR-010 |
+| tgd_check_54.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-027 ADR-042 ADR-053 ADR-068 ADR-069 | ADR-027 |
+| tgd_checks_v2.py | almacen_logico | Módulo del motor (contrato v1 · 21 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-004 de contracts.refs_nivel1. | ADR-004 |
+| tgd_common.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-001 ADR-003 ADR-010 ADR-012 ADR-015 | ADR-001 |
+| tgd_connections_check.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-015 ADR-039 | ADR-010 |
+| tgd_connections_index.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-015 ADR-039 | ADR-010 |
+| tgd_contract_scan.py | almacen_logico | contract-scan | Herramienta del motor declarada como entidad (precedente ADR-012 -autoriza-> tgd_validate.py, H06): el Contract-First que ancla los contratos AST de cada archivo del motor. Madurado por la herencia agnóstica v11.1: sincronizar() cierra su changeset con el juez (changeset_outcome, NEW-06) y retira por event sourcing los contratos de archivos retirados del motor. | ADR-003 |
+| tgd_diagnostic_check.py | almacen_logico | checks_diagnosticos_c07 | Herramienta externa declarada ante el gate de absorción (capability_declare): checks 45/46/47: práctica→gate de C07 — DIAGNOSTIC_VERIFIED, FIX_REPORTED, HIJO-VERIFICADO (límite F13 de tgd_validate.py) | ADR-043 |
+| tgd_dict_check.py | almacen_logico | Módulo del motor (contrato v1 · 3 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-010 de contracts.refs_nivel1. | ADR-010 |
+| tgd_evolve.py | almacen_logico | Módulo del motor (contrato v1 · 5 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-016 de contracts.refs_nivel1. | ADR-016 |
+| tgd_ficticio.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-033 | ADR-033 |
+| tgd_generate_estado.py | almacen_logico | generate-estado | Generador determinista de la documentación de estado epistémico por capacidad (5 clases cerradas, anclas GSH/firma/changeset máximo, digest por sección, --verificar FRESCO/STALE). Lectura renderizada de la base y del manifiesto vigente; no escribe en la base (no es publicación). | ADR-028 |
+| tgd_generate_project_docs.py | almacen_logico | generate-project-docs | Herramienta del motor declarada como entidad (precedente ADR-012 -autoriza-> tgd_validate.py, H06): el generador de expedientes de proyecto — documentación de dominio (PROYECTO_*.md + VERIFICACION_*.md) como función pura del SSoT para CUALQUIER decisión (--decision <ID>): dominio descubierto por tablas, determinismo render doble, cotejo SQL exacto. Herencia agnóstica v11.1 absorbida del demostrador comercial. | ADR-010 |
+| tgd_generate_views.py | almacen_logico | Módulo del motor (contrato v1 · 13 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-001 de contracts.refs_nivel1. | ADR-001 |
+| tgd_graph.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-033 | ADR-033 |
+| tgd_init.py | almacen_logico | Módulo del motor (contrato v1 · 1 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-001 de contracts.refs_nivel1. | ADR-001 |
+| tgd_jev_api.py | almacen_logico | jev-v2-api | Herramienta externa declarada ante el gate de absorción (capability_declare): Agente real de enrutamiento por inferencia externa con contexto RAG (API de Decisiones TypeSafe JEV 1.14; mock local en batería: cero tokens) | ADR-021 |
+| tgd_manifest.py | almacen_logico | Módulo del motor (contrato v1 · 3 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-002 de contracts.refs_nivel1. | ADR-002 |
+| tgd_memory.py | almacen_logico | Módulo del motor (contrato v1 · 11 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-017 de contracts.refs_nivel1. | ADR-017 |
+| tgd_memory_compiler.py | almacen_logico | Módulo del motor (contrato v1 · 5 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-017 de contracts.refs_nivel1. | ADR-017 |
+| tgd_microtest_f11.py | almacen_logico | microtest-f11 | Herramienta externa declarada ante el gate de absorción (capability_declare): Prueba de 5 minutos del núcleo: sandbox desechable, ataques E1-E6, happy path del bóker, GSH pre/post, scoreboard JSON (plan maestro §5) | ADR-010 |
+| tgd_obs.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-015 ADR-033 ADR-037 ADR-038 | ADR-010 |
+| tgd_orchestrator.py | almacen_logico | Módulo del motor (contrato v1 · 9 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-015 de contracts.refs_nivel1. Orquestador del cierre canónico de fase (F22-Q-T12 FASE 1, Opción B). | ADR-015 |
+| tgd_package.py | almacen_logico | Módulo del motor (contrato v1 · 4 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-010 de contracts.refs_nivel1. | ADR-010 |
+| tgd_pattern_arbiter.py | almacen_logico | Módulo del motor (contrato v1 · 24 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-027 de contracts.refs_nivel1. | ADR-027 |
+| tgd_preflight.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 | ADR-010 |
+| tgd_restore.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-015 ADR-038 | ADR-010 |
+| tgd_sandbox.py | almacen_logico | Sandbox² nativo | Herramienta externa declarada ante el gate de absorción (capability_declare): certificación A==B de specs de riesgo antes de la puerta (promoción del prototipo F14, ADR-026 §1) | ADR-026 |
+| tgd_sanitize.py | almacen_logico | Módulo del motor (contrato v1 · 4 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-010 de contracts.refs_nivel1. | ADR-010 |
+| tgd_seed_data.py | almacen_logico | Módulo del motor (contrato v1 · 1 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-000 de contracts.refs_nivel1. | ADR-000 |
+| tgd_tasks_check.py | almacen_logico | tgd_tasks_check.py | Check TASKS de gobernanza (F22-L): reglas i-iii + horizonte p1 | ADR-039 |
+| tgd_telemetry.py | almacen_logico | Módulo del motor (contrato v1 · 22 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-015 de contracts.refs_nivel1. | ADR-015 |
+| tgd_trigger_engine.py | almacen_logico | Herramienta de auditoría del taller (anclada F4) | Nodo de cobertura del ancla F4 (ADR-053): motor de triggers adversariales con journal anti-cascada (FASE 3, dictamen c.1-c.5); vive en 06_Herramientas_Auditor, fuera del core; ahora bajo firma del manifiesto (HERRAMIENTAS_ANCLA_ROTA) | ADR-053 |
+| tgd_validate.py | almacen_logico | Validador forense (P6.1) | Artefacto lógico: el script del juez. Declarado como entidad para que la arista ADR-012 -autoriza-> tgd_validate.py tenga extremo declarado (H06): la edición del validador exige enmienda previa desde ADR-012 | ADR-012 |
+| tgd_view_progreso.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-015 ADR-027 ADR-070 | ADR-010 |
+| vistas | almacen_logico | Vistas publicadas | Artefacto lógico: los documentos generados (tríada, mermaid, README) publicados en 03_Documentacion_Vistas; su registro con sha256 vive en la tabla views. Declarado como entidad para que las aristas del grafo que lo citan (ADR-010 autoriza, D1 afecta, flows afecta) tengan extremo declarado (H06) | ADR-010 |
+
+## Deudas declaradas (PDR-007)
+
+| Id | Hallazgo | Categoría | Motivo | Fecha | Plazo | Estado |
+|---|---|---|---|---|---|---|
+| DEUDA-A10-H02 | A10-H02 (Auditor 10): la sección valores_externos del FIX_REPORT_PHASE_9.json cita los 4 valores externos PRE-changeset #105 en vez de los re-publicados | errata_documental | El FIX_REPORT_PHASE_9.json (canal del handoff, FUERA del zip del taller — desviación D10-01: el archivo no viaja en el paquete ni fue recibido) quedó citando GSH 66c0b568…, HMAC b28b3b51…, zip 23ae7040… (1323258 bytes) y núcleo 9742c6fc…, la línea base PRE-#105, en vez de los vigentes cbf98b3c…, d052c392…, 7a73f636… (1332580 bytes) y 942b7661…. Los valores correctos están publicados en VALORES_EXTERNOS_FASE_9.txt (canal separado); el riesgo residual es un cotejo contra el FIX_REPORT (no contra el canal) que reporte un falso no-coincide. Errata declarada por la puerta: meta ERRATA_A10_H02 (ssot_meta, firmada por el manifiesto) + FIX_REPORT_PHASE_10.json §errata_a10_h02 + VALORES_EXTERNOS_FASE_10.txt. Severidad BAJA (cosmetética documental, hallazgo del Auditor 10). Cierre fase 10: errata declarada por la puerta (cs#107, meta ERRATA_A10_H02 firmada) y publicada en FIX_REPORT_PHASE_10.json §errata_a10_h02, que viaja en el zip del taller v10 y en la entrega por canal separado (desviación D10-01 cerrada). | 2026-11-04 | — | cerrada |
+| DEUDA-A10-H03 | A10-H03 (Auditor 10): la prosa del paquete declara «189 archivos» y el zip del taller v9 contiene 190 (3893171 bytes sin comprimir) | errata_documental | Conteo desfasado en la prosa de entregables del canal externo (FIX_REPORT de fase 9 y VALORES_EXTERNOS): declaraba 189 archivos cuando el zip v9 contiene 190 (un archivo de log añadido en la re-publicación del changeset #105 sin actualizar la prosa, según evidencia del Auditor 10). El sha256 del zip (7a73f636…) ancla el contenido real, así que no hay manipulación — solo prosa desfasada. Corrección en la publicación de fase 10: el conteo lo calcula el motor (MANIFEST.json del paquete, campo archivos) y el conteo real del zip v10 se declara en VALORES_EXTERNOS_FASE_10.txt (canal separado) y FIX_REPORT_PHASE_10.json §errata_a10_h03. Severidad BAJA (cosmetética, hallazgo del Auditor 10). Cierre fase 10: regla declarada por la puerta (cs#109): el conteo lo calcula el MOTOR (MANIFEST.json campo archivos); la publicación v10 mide el conteo real del zip con unzip -l y lo declara en VALORES_EXTERNOS_FASE_10.txt (canal separado) — sin números a mano (ADR-002). | 2026-11-04 | — | cerrada |
+| DEUDA-A12-N01 | A12-N01 (Auditor 12): preparar_schema_v3/v4 pisoteaban SCHEMA_VERSION hacia abajo en cada abrir_tx (5→3→4); el canal externo v11.2 declaraba SCHEMA_VERSION=5 sobre bytes que traen '4' (AT-13: downgrade vivo demostrado). Ningún check del juez lo detectaba. | cadena_estado | Cerrada en el motor por los fixes de fase 12 (anclaje monótono de versión en v3/v4/v5/v6); falta el check nuevo SCHEMA_VERSION_MONOTONA (verificación 36) por enmienda. · Cierre de fase 13 (Diseñador 13, changeset #163): check 36 SCHEMA_VERSION_MONOTONA implementado en el módulo del validador (46876 B, bajo 48000: sin necesidad del techo 52 KiB ni de mover helpers); AT-13 re-run sobre copia con veredicto REPRODUCIDO (log de la fase 13 AT-13 re-run); aserciones de batería actualizadas a 36/36 por esta enmienda (REGLA 2 del plan). | 2026-11-05 | fase 12 (Diseñador 12) | cerrada |
+| DEUDA-A12-N02 | A12-N02 (Auditor 12): jev_evaluations declarado 'régimen TABLAS_DIARIO, guard total' por la migración v5c (#123) pero nunca añadido a TABLAS_DIARIO: 0 disparadores, INSERT/UPDATE crudo sin traza. AT-16c: mutación silenciosa de un veredicto JEV pasa validate VERDE 35/35. | escritura_gobernada | Cerrada por fase 12: jev_evaluations entra a TABLAS_DIARIO (guard total NEW-01 converge sus disparadores). · Cierre de fase 13 (Diseñador 13, changeset #161): guard total verificado en vivo sobre v13 — 87 disparadores sobre 29 tablas (12 diarios: jev_evaluations incluido desde #156); re-run de AT-16: INSERT y UPDATE crudo sobre el diario de JEV BLOQUEADOS por el guard de sesión del motor, validate VERDE 35/35 tras el intento (log fase13/AT-16_rerun_v13.log). | 2026-11-05 | fase 12 (Diseñador 12) | cerrada |
+| DEUDA-A12-N03 | A12-N03 (Auditor 12): EVID_VIVAS solo excluía por componente de DIRECTORIO; las entradas por nombre de archivo (preflight_rejected.jsonl, microtest_scoreboard.json, log_microtest_onboordeado.txt) quedaban ANCLADAS contra su declaración de evidencia viva — re-corre el comprador el caso onboardeado documentado y NEW-02 cae (AT-18: 34/35). | desincronizacion_publicaciones | Cerrada por fase 12: _hash_evidencia_estable excluye también por nombre de archivo; requiere re-publicación del manifiesto. · Cierre de fase 13 (Diseñador 13, changeset #161): EVID_VIVAS excluye por directorio Y por nombre (enmienda #155); re-run de AT-18 sobre v13: re-corrida del caso onboordeado (test descubierto por glob, cero literales de nombre) → ok:true VERDE 35/35, manifiesto sin ruptura (log fase13/AT-18_rerun_v13.log). | 2026-11-05 | fase 12 (Diseñador 12) | cerrada |
+| DEUDA-A13-C01 | A13-C01 (Auditor 13): holgura de 12 B en el módulo de checks del juez (47988/48000 B) | techo_f13 | RESUELTA COMO TECHO POR ADR-023 (decisión del Propietario): el límite sube a 53248 B (52 KiB) con nota en el motivo del changeset que lo use. El check 36 (P6) queda autorizado sin mover helpers primero; el archivo debe declarar en el motivo por qué supera 48000 B si lo hace. Este registro actualiza el estado de la deuda a la luz del ADR. | 2026-11-06 | cerrada como techo por ADR-023 (fase 13) | cerrada |
+| DEUDA-A13-N03 | A13-N03 (Auditor 13): el validador JSON citado por el FIX_REPORT 12 no viajaba en el paquete | reproducibilidad_prevuelo | Cierre en P5 de este mismo plan: el validador JSON v2 (25/25 selftest, del handoff del Auditor 13) se incorpora al paquete por la puerta con la regla de canal externo (todo JSON publicado pasa el validador). Registrada aquí para que el registro de deudas la refleje desde fase 13. · Cierre de fase 13 (Diseñador 13, changeset #162): el validador JSON v2 del Auditor 13 viaja EN el paquete (06_Herramientas_Auditor/validar_json_v2.py) — selftest 25/25 VERDE re-verificado sobre v13 (log fase13/validar_json_v2_selftest_v13.log) y regla de canal externo activa: todo JSON publicado pasa el validador (specs de fase 13: 5/5 valido:true; FIX_REPORT_PHASE_13.json del Auditor 13: valido:true). | 2026-11-06 | fase 13 (Diseñador 13) — P5 | cerrada |
+| DEUDA-A13-N04 | A13-N04 (Auditor 13): diario de auditoría nativo no implementado — diseño validado 4/5 | diario_auditoria | Ataque que la demuestra: SELECT count(*) FROM sqlite_master WHERE name='audit_findings' → 0 (antes de este changeset). Este changeset #159 la cierra: DDL V7 EAGER + módulo tgd-audit + TABLAS_DIARIO+3 + contract_sync. Cierre verificado por criterios medibles 1-6 de PLAN_MAESTRO P2. La apertura y el cierre viajan en la MISMA spec para que la deuda exista en el registro con su ataque antes de constatarse cerrada (la cadena de cambiosets es la evidencia). | 2026-11-06 | fase 13 (Diseñador 13) — changeset #159 | cerrada |
+| DEUDA-A13-N05 | A13-N05 (Auditor 13): hallazgo con hash falso no detectable (CR6: hash ffff… no cotejado por sistema alguno) | evidencia_anclada | Se cierra CON A13-N04 (changeset #159): el diario audit_findings persiste salida_hash por hallazgo y tgd-audit --verificar coteja cada hash contra el archivo de evidencia referenciado — el hash falso pasa a ser detectable por query. Primera prueba viva: la sesión de fase 13 (P4) registra ≥3 hallazgos REPRODUCIDO con hash cotejado contra archivo. | 2026-11-06 | fase 13 (Diseñador 13) — con el changeset #159 | cerrada |
+| DEUDA-A13-N06 | A13-N06 (Auditor 13): hueco forense histórico 1-155 (157 changesets vs 2 specs en diario) | hueco_forense | Techo declarable, no deuda cerrable: reinsertar las specs históricas 1-155 sería reconstrucción (fabricar evidencia), no recuperación. Desde #156 toda spec viaja persistida (D11-06). Se formaliza como techo en el changeset de ADRs (P7). · Techo formalizado por ADR-025 (fase 13, changeset #164): hueco forense 1-155 declarado — 163 changesets vs 8 specs persistidas (la persistencia nació en #156); reinsertar sería fabricar evidencia. | 2026-11-06 | techo por ADR en fase 13 (P7) | revisada |
+| DEUDA-A13-N07 | A13-N07 (Auditor 13): cronología de proceso del Diseñador no verificable (0 logs datados) | cronologia_proceso | Se cierra CON A13-N04 (changeset #159): audit_sessions exige ts_inicio/ts_fin por sesión y audit_reasoning ordena la cadena de decisiones con paso secuencial — la cronología fina del proceso pasa a ser una query. Las sesiones de fase 13 (P4 en adelante) nacen con timestamps. | 2026-11-06 | fase 13 (Diseñador 13) — con el changeset #159 | cerrada |
+| DEUDA-D11-06 | A11-H06: la spec ACEPTADA no se persiste en el diario (changesets.cambios guarda solo el conteo de operaciones) | evidencia_viva | El dataset de fase 11 persiste la spec completa de todo RECHAZADO (carril A) y de todo retenido por JEV; para las aceptadas el hueco forense sigue abierto (confirmación del Auditor 10 t2_2 y A11-H08). Reparación propuesta: tabla diario changeset_spec con spec_sha256 + spec canónica comprimida, en el changeset que la acepta, con enmienda previa. Heredada íntegra por el Diseñador 12. · Cierre fase 12 (Diseñador 12, T-04/T-13): el diario changeset_spec (SCHEMA_V6) persiste la spec aceptada y la del aborto — qué entró por la puerta es una query (verificado: la spec del changeset #156 es recuperable por SELECT desde el diario; la del aborto de una spec sin operations también). | 2026-11-04 | fase 12+ | cerrada |
+| DEUDA-D11-07 | A11-H05 residual: el guard total protege DML, no DDL — DROP TABLE fuera de la puerta se ejecuta | seguridad_perimetro | El bóker (#121) cierra este flanco POR GOBERNANZA (camino legítimo tokenizado con snapshot para SQL contra copia; el camino ilegítimo sigue detectado por validate ROJO y manifiesto que rehusa firmar). La prevención TOTAL exige el kernel de las propuestas 1–5 (aislamiento de proceso): fuera de alcance de F11, declarado en ADR-014 por esta enmienda. · Cierre fase 12 (Diseñador 12, T-05/T-13, PARCIAL POR DISEÑO): el autorizador de conexiones del motor deniega DDL fuera de las ventanas declaradas (verificado en AT-04b: denegado con código estable; migraciones y convergencia del guard íntegras — batería 87/87 y absorción 5/5 a ratio 1.05). La conexión cruda del atacante SIGUE ejecutando DDL por diseño: sigue siendo techo ⑤ del ADR-014, detectado post-hoc (validador ROJO y manifiesto que rehusa firmar). No maquillado: el residual es límite del modelo N6, no descuido del código. | 2026-11-04 | fase 12+ | cerrada |
+| DEUDA-F20-H1 | H1 (F19-B · severidad ALTA): el GSH no cubre ssot_meta — dos meta_set distintos desde el mismo padre llegan al mismo GSH 67cadca9cde57489e3e25687f5dc1bcb89fe9399b2a76cb3bf7b09df828c36fc | cobertura_gsh | REPRODUCIDO en F20-A (copias h1a/h1b desde el estado #184): meta_set ALFA y meta_set BETA → mismo GSH final en ambas. Causa: la lista TABLES del dump canónico del motor no incluye ssot_meta; la contención de un meta_set falso vive hoy en evidencia viva re-derivable, no en el hash del estado | 2026-11-07 | condición de cierre: TABLES incluye ssot_meta (cambio de core, sandbox² obligatorio) O ADR explícito que declare que la contención de meta vive en evidencia viva | declarada |
+| DEUDA-F20-H2 | H2 (F19-B · severidad MEDIA): la pared aprueba criteria como dict y la puerta aborta con TypeError — bug real entre dos componentes del mismo motor | inconsistencia_pared_puerta | REPRODUCIDO en F20-A (copia h2): spec con criteria dict → preflight APROBADO (exit 0) y amend TypeError string indices (exit 1, ROLLBACK TOTAL) | 2026-11-07 | condición de cierre: la pared rechaza la forma que la puerta no acepta, o la puerta acepta ambas formas | declarada |
+| DEUDA-F20-H4 | H4 (F19-B · severidad BAJA): el juez escribe filas en su diario con cada corrida (H09, por diseño) — el verificador muta el diario que verifica | diario_juez_por_diseno | REPRODUCIDO en F20-A: diario del juez 14246 → 14284 filas (+38 AUDIT_OK por corrida) con GSH intacto b5243957dbafa7b4093016a44b6e5319d09d758035d88767dec39a08e6e2fb70 | 2026-11-07 | aceptada como deuda declarada — no requiere fix (H09 por diseño); registrar no es cerrar | declarada |
+| DEUDA-F20-H5 | H5 (F19-B · severidad MEDIA): la telemetría de uso de patrones cesó en el changeset #118 — F17 y F18 operaron sin ella | telemetria_patrones | REPRODUCIDO en F20-A: MAX(changeset_id)=118 con 16 filas totales y 0 filas posteriores pese a 57 changesets aplicados después de #118 (últimos usos: PAT-RES-PUB-014 y PAT-GOB-DOM-005 en el cierre de la fase 10) | 2026-11-07 | condición de cierre: investigar por qué cesó y reactivar la telemetría de uso, o declarar aceptado por ADR | declarada |
+| DEUDA-F21-G1 | el grafo de impacto no cubre deudas (0 de 32), criterios (0 de 167), claves de metadatos de estado (0 de 41) ni los cuatro módulos señalados por las deudas F20-A (pared, puerta, común y telemetría: 0 aristas activas) — el análisis de impacto de ADR-031 sobre ellos es no visible por diseño y vive solo en la declaración de la spec y en el diario | cobertura_grafo_impacto | REPRODUCIDO en F21 (I.1, salida cruda): SELECT de ids de deudas/criterios/metadatos contra las cuatro tablas de nodos → 0 solapamientos; SELECT de aristas activas sobre los cuatro módulos → 0 filas; el acoplamiento entre módulos vive en los contratos AST (conexiones por archivo), no en el grafo | 2026-11-07 | condición de cierre: extender los nodos declarados del grafo a deudas/criterios/metadatos/módulos del motor (cambio de core con sandbox cuadrado) o ADR explícito que declare aceptado el no visible por diseño | declarada |
+| DEUDA-F22C-01 | la pared, la puerta y el árbitro cambian en este changeset y los PAT-FORM anclan hash de la pared/puerta: PATTERN_DRIFT_STALE hasta re-extraer | mantenimiento_patrones | remedio canónico P31: arbiter --escanear → --revalidar → re-publicación → validate VERDE; se ejecuta a continuación de este changeset | 2026-11-07 | — | declarada |
+| DEUDA-F22F-01 | tgd_evolve.py abortaba con NEW-E: rastro del taller en tgd_generate_estado.py ('ADR-028') — el módulo se añadió en F18 sin entrar en la lista de excepciones del scan; el hijo no podía regenerarse (defecto preexistente declarado como F21-D2 y F22B-D3) | nucleo_limpio | el Vaciador Evolutivo exige núcleo universal (NEW-E) y mantiene una lista de excepciones documentales por módulo que cita ADRs normativos en cabecera; F18 añadió el generador de documentación de estado sin actualizar la lista [cerrada por este changeset: el módulo entra a la lista permitir con el precedente F18; evolve completa sin NEW-E, hijo regenerado y validado — evidencia en F22F_NEW-E_FIX.zip] | 2026-11-07 | — | cerrada |
+| DEUDA-F22G-01 | la puerta, la pared y el Vaciador cambian en este changeset y 4 PAT-FORM-* anclan el hash de la puerta (7a4e0909…): el check 38 dará PATTERN_DRIFT_STALE hasta re-extraer | mantenimiento_patrones | remedio canónico P31 (ADR-027 §3 iii): arbiter --escanear (marca) → --revalidar (re-extrae con contract_sync y limpia) → re-publicación (views+manifest) → validate VERDE; se ejecuta a continuación de este changeset | 2026-11-07 | — | declarada |
+| DEUDA-F22I-01 | la puerta, la pared, el validador y el derivador cambian en este changeset y los PAT-FORM anclan el hash de la puerta: PATTERN_DRIFT_STALE hasta re-extraer | mantenimiento_patrones | remedio canónico P31: arbiter --escanear → --revalidar → re-publicación → validate VERDE; se ejecuta a continuación de este changeset | 2026-11-07 | — | declarada |
+| DEUDA-F22L-TECHO-56K | A39 | techo_contrato | Techo de contrato subido 53248→57344B y exports 30→34 para alojar la gobernanza de tareas (F22-L): revisar al próximo cambio de motor (precedente F13-TECHO-52K-NOTA). | 2026-11-07 | — | declarada |
+| DEUDA-H11 | H11 | amnistia_de_tokens | 47 tokens usados en composiciones de REGISTROS §9 sin fila en elements (campos estructurales internos). Política de amnistía declarada en ADR-012: exigibles solo cuando un FLUJO los usa como componente. Deuda: cerrar el alfabeto de registros convirtiendo los campos estructurales recurrentes en átomos §7 o en literales de dominio tipados; el átomo modo_operacion está definido y sin uso (candidato a deprecación). · Techo formalizado por ADR-025 (fase 13): amnistía de 47 tokens estructurales — dict_check VERDE con amnistía §9 declarada; cerrar exige reescribir 47 composiciones REG. | 2026-11-02 | próximo ciclo de gobierno documental (P1) | revisada |
+| DEUDA-H12 | H12 | fanout_de_proceso | P6 acumula 9 vecinos por flujos activos (5 in, 4 out), por encima del límite estético-funcamental de 8 (F13). El check PROCESS_FANOUT_EXCEEDED ya lo vigila como advertencia; el refactor (extraer el registro del veredicto ya existe como P6.3 y re-enrutar los flujos de nivel 1 hacia los subprocesos) queda como deuda con plazo. (Fase 4, auditoría de sanidad): el chequeo 4 del diccionario ahora exige que la deuda de fan-out NOMBRE al proceso concreto que amortiza (antes la mera existencia de DEUDA-H12 amortizaba a cualquier proceso excedido). P6 sigue con 9 vecinos por flujos cardinales del Nivel 1. | 2026-11-02 | refactor del gate del próximo ciclo Build | declarada |
+| DEUDA-H15 | H15 | criptografia_declarativa | La criptografía declarada (Merkle RFC 6962, Ed25519 RFC 8032, anclaje RFC 3161, firma_humana, raiz_firmada) es prosa de ADRs y definiciones de diccionario: el motor no implementa ninguna función criptográfica. Los únicos hashes reales son sha256 de archivos y del dump canónico. El SSoT DOCUMENTA un taller con evidencia firmada; no lo OPERA todavía. La implementación queda como deuda explícita: hasta entonces, todo texto que cite firmas debe leerse como especificación, no como evidencia. (Fase 4, ADR-015): implementado HMAC-SHA256 con clave simétrica embebida en el motor — firma del manifiesto (NEW-02) y token de sesión TX_OWNER (NEW-01). Sigue siendo criptografía declarativa: sin gestión de claves ni firmas asimétricas operativas; la frontera completa está declarada en ADR-014. Pasa a 'revisada'. · Techo formalizado por ADR-025 (fase 13): criptografía declarativa — demostrado por AT-07 (VERDE fabricado, log sha256 aa1b07b7…); cierre real diferido con triggers T1-T4 (ADR-022). | 2026-11-02 | hoja de ruta de producción (post-skill de encauzamiento) | revisada |
+| DEUDA-H16 | H16 | diario_residual | Con el ancla de prefijo del manifiesto firmado (ADR-015 enmienda fase 5), las filas del diario del juez AÑADIDAS tras la publicación (id > hasta_id) siguen siendo borrables sin detección: el event-sourcing vivo exige append posterior a la firma. Mitigación: cada publicación re-ancla hasta el último id (el vector F09 lo demuestra en copia). · Techo formalizado por ADR-025 (fase 13): diario residual por diseño event-sourcing — ancla de prefijo del manifiesto; compactar destruiría evidencia. | 2026-11-03 | cada publicación re-ancla; cierre real exige firma por bloque | revisada |
+| DEUDA-H18 | NEW-A-residual | evidencia_viva | La evidencia VIVA de la fase en curso (04_Evidencia_Correcciones/tgd_logs_v5_fix: logs de aceptación y batería) se escribe DESPUÉS de cada publicación y no puede anclarse en el manifiesto que la precede — análoga al apéndice del diario (DEUDA-H16). Mitigación: cada publicación re-ancla la carpeta completa una vez congelada; el canal externo (hash del zip) cubre la entrega final. FASE 6: la evidencia viva pasa a tgd_logs_v6_fix/ (fase 6); tgd_logs_v5_fix quedó congelada y bajo ancla al cerrarse la fase 5. La zona sin ancla sigue siendo la falsificación más barata del paquete (los logs de la fase en curso son reescribibles sin re-firma) — declarada, no maquillada. · Techo formalizado por ADR-025 (fase 13): evidencia viva de la fase en curso — exclusiones EVID_VIVAS por directorio y nombre (protocolo de publicación). | 2026-11-03 | cada publicación re-ancla; revisar en fase 6 | revisada |
+| DEUDA-H20 | H20 | nucleo_limpio | CORE-LIMPIO-ROJO-ESPERADO: el núcleo limpio nace con validate en ROJO esperado (los checks F/A exigen las filas de gobernanza del proyecto: P8, D1–D9, ADR-003, clave_caché…); el protocolo de onboarding (SKILL_TGD_ONBOARDING.md, paso 3) las crea por changesets y el ROJO se apaga con el mapeo. No es un defecto del motor: es el estado 'caos' hecho visible por diseño. FASE 7.5: el núcleo ya no nace en ROJO-esperado por datos ausentes en proyectos ajenos — la parametrización NEW-04/ADR-017 permite el veredicto completo con nombres propios (P19); el ROJO de origen del NÚCLEO recién vaciado (antes de su onboarding) sigue siendo el estado legítimo declarado. · Techo formalizado por ADR-025 (fase 13): núcleo ROJO-esperado al nacer — documentado en README_MICROTEST (interpretación por contexto, v11.2). | 2026-11-03 | — | revisada |
+| DEUDA-H21 | ⑤b/H15 | identidad_de_operador | Deuda ABIERTA (ADR-014) que la Fase 7.5 NO cierra y declara: la memoria NO resuelve la identidad de operador y NO puede heredar la clave. Mitigación del lado memoria: la lista prohibida del compilador (ninguna clave viaja en la bóveda). La defensa sigue siendo el canal externo (ahora 4 valores: + sha256 de la bóveda). · Techo formalizado por ADR-025 (fase 13): identidad de operador declarativa — bloqueada por H15; cierre diferido con ADR-022 (triggers T1-T4). | 2026-11-03 | — | revisada |
+| DEUDA-H22 | ⑥/META-6 | diario_sin_cuotas | Cuotas e índice completo del diario SIGUEN como deuda con plazo: la Fase 7.5 solo adelanta parcialmente el índice estructurado (pattern_upsert exige origen con referencia verificable); las cuotas de retención NO se maquillan como cerradas. | 2026-11-03 | — | declarada |
+| DEUDA-H23 | La telemetría del motor es señal difícil de falsificar, no criptografía de operadores | identidad_de_operador | ADR-019 §10: la variante ⑤b (operador legítimo con la clave fabrica contenido) no la resuelve la telemetría; la defensa sigue siendo el gate de export y la auditoría. Límite declarado, no escondido. · Techo formalizado por ADR-025 (fase 13): atribución de rechazos suplantable (AT-06) — bloqueada por H15; ADR-022. | 2026-11-04 | — | revisada |
+| DEUDA-H24 | NEW-06 USO_GOBERNADO es sustantivo solo con datos: un núcleo recién nacido con SCHEMA_V4 y sin filas de uso no puede demostrar el denominador | nucleo_limpio | ADR-019 §9a: análogo exacto de DEUDA-H20 — el núcleo nace ROJO-esperado en los checks de datos hasta su onboarding; NEW-06 verifica ESTRUCTURA V4 (tablas, guard, CHECKs) también en vacío. · Techo formalizado por ADR-025 (fase 13): NEW-06 sin denominador en núcleo recién nacido — mismo régimen que H20. | 2026-11-04 | — | revisada |
+| DEUDA-H25 | El piso ε de exploración del Buscador usa muestreo determinista por semilla (reproducibilidad de batería), no aleatoriedad criptográfica | criptografia_declarativa | ADR-019 §5d: ε=0.1 con random.Random(semilla=prior+id) para que la batería sea reproducible; un atacante que conozca la semilla puede predecir el slot de exploración. Aceptable: el piso es de exploración, no de defensa. · Techo formalizado por ADR-025 (fase 13): semilla ε predecible — bloqueada por H15; ADR-022. | 2026-11-04 | — | revisada |
+| DEUDA-N03 | N03 | escritores_no_declarados | Omisiones del auditor respecto de H08: además de D6, los almacenes D2 (P2.3 escribe la matriz de cobertura) y D9 (E2 escribe la resolución firmada) tenían escritores reales sin declarar. Corregido en esta misma enmienda declarando el multiconjunto completo en store_writers (ADR-013); la deuda queda como registro del hallazgo para el siguiente auditor. (Fase 4): los escritores omitidos por el auditor (D2: P2 y P2.3; D9: P2.3 y E2) están declarados en store_writers desde el changeset #16 y el check H08 los verifica en verde contra los flujos reales. Deuda cerrada. | 2026-11-02 | — | cerrada |
+| DEUDA-OPS-MUERTAS | P4.10 | operaciones_muertas | Los checks validan estado, no vida de operaciones del amend (lección de dependency_deprecate, changeset #14): una operación puede estar rota sin que ningún check lo note. Mitigación parcial: prueba P12 futura que ejerza cada operación al menos una vez en copia. · F15 (Evaluador 14): cerrada por ADR-026 §5 — P12 demostrado 25/25 en sandbox dual (VERDE 36/36); la aplicacion al real fue autorizada por enmienda ADR-026 | 2026-11-03 | fase 6 (prueba P12) | cerrada |
+| DEUDA-SIN-CUOTAS | P9.8 | diario_sin_cuotas | defect_log crece 30 filas por corrida del validador sin compactación, cuotas ni timeouts; compactar destruiría evidencia (event sourcing del veredicto). Umbral de revisión declarado: ~10⁴ filas. · F15 (Evaluador 14): umbral ~10⁴ cruzado (12505 filas en el zip v13); techo formalizado por ADR-026 §6 (compactar destruiria evidencia); HSM/KMS pasa a evaluacion por errata ADR-022 (T1 activo) | 2026-11-03 | revisar al superar 10^4 filas | revisada |
+| DEUDA-SIN-IDENTIDAD-DE-OPERADOR | A7 | identidad_de_operador | El motor no distingue operador legítimo de atacante: la clave de firma viaja dentro del perímetro que defiende y las puertas legítimas (changespec + amend + views + manifest) fabrican un paquete VERDE completo con contenido arbitrario (ataque A7; límite ADR-014⑤b demostrado extremo a extremo). Mitigación operativa: el propietario publica el hash del STATE_MANIFEST de cada fase por un canal EXTERNO al paquete; esa cadena es lo único que un poseedor del paquete no puede falsificar. | 2026-11-03 | hoja de ruta de producción (junto a DEUDA-H15) | declarada |
+| DEUDA-V52-CUSTODIA-01 | CUSTODIA-01 | custodia_durable | Linaje V5/V5.1 (355/222113dc) irrecuperable: 0/52 BDs; audit_v41 evaporado. Condición de cierre: ninguna (perdido); el congelado evita la 6ª pérdida. | 2026-11-11 | permanente | declarada |
+| DEUDA-V52-CUSTODIA-02 | CUSTODIA-02 | custodia_durable | H-04 confirmado real: llave hex64 del hijo V6 embebida en prosa → validate ROJO 48/51. Corrección F2: LLAVES/*.txt una línea hex64. | 2026-11-11 | V5.2 F2 | declarada |
+| DEUDA-V7-CICLO-REGISTRO | V7-R1 | observabilidad | El ciclo G0→G6 se registra en audit_reasoning (28 filas tras V5.2): V7 añade ≥4 filas por tarea hasta cerrar la brecha 12→117 hallazgos. | 2026-11-11 | V7 F10 | declarada |
+| DEUDA-V7-MOTOR-AST | V7-M1 | ley_motor | hash_codigo ancla el módulo completo → churn del árbitro (56/342 = 16,4% medido). Anclar al AST de op_<name>. Condición de cierre: enmienda del motor en un linaje donde el motor sea mutable (en V7 el motor es intocable: 43/43 byte-congelado). | 2026-11-11 | enmienda futura | declarada |
+| DEUDA-V7-PROOF-GSH | V7-M2 | ley_motor | battery_proof no liga el proof al estado (gsh == state_hash_before). Condición de cierre: igual — exige motor mutable. | 2026-11-11 | enmienda futura | declarada |
+| DEUDA-V8-HISTORIA-NULL | V8-F2-M2 | observabilidad | 110/304 hallazgos heredados (fases previas al umbral V8) nacieron sin veredicto — ventana: audit_findings.veredicto IS NULL GROUP BY tipo (55 hallazgo, 39 mejora, 7 test, 3 ataque/deuda/techo). No amnistía: deuda nombrada; el check CERTEZA-SIN-NULL los deja fuera de su ventana pero el T.11 del informe los cita. | 2026-11-11 | llenado progresivo por el juez | declarada |
+| DEUDA-V82-AVISOS-H7 | 88 avisos H7/H8/H10 en el código vivo (IDs de decisión citados como valores y claves de binding repetidas en el módulo común): advertencias declaradas, no bloqueantes — el gate exige 0 bloqueantes | calidad | además: H7 dominios en docstrings del detector (whitelist con motivo), H10 claves compuestas duplicadas por diseño del diccionario de semillas | 2026-11-11 | — | declarada |
+
+## Diario de transacciones (event sourcing)
+
+| # | Motivo | Cambios | Estado | Hash antes → después |
+|---|---|---|---|---|
+| 1 | Siembra del estado original TGD 2.0 (pre-auditoría), transcrita de la tríada PDF | 0 | aplicado | `0577e559eb… → 0577e559eb…` |
+| 2 | DEMO adversarial del Hacker: FK rota | 0 | abortado | `0577e559eb… → 0577e559eb…` |
+| 3 | ABORT: UNIQUE constraint failed: criteria.code | 0 | abortado | `0577e559eb… → 0577e559eb…` |
+| 4 | Remediación de auditoría: 14 fallos + 4 fallas + 2 decisiones de diseño (TGD_06) | 20 | aplicado | `0577e559eb… → aa49f2c36a…` |
+| 5 | Contract-First: regeneración AST de contratos | 9 | aplicado | `aa49f2c36a… → b2abf72cda…` |
+| 6 | Publicación de vistas (P7/P9): tríada + mermaid + doc DB + README | 10 | aplicado | `b2abf72cda… → b2abf72cda…` |
+| 7 | Contract-First: regeneración AST de contratos | 9 | aplicado | `b2abf72cda… → b2a94bb5a9…` |
+| 8 | Publicación de vistas (P7/P9): tríada + mermaid + doc DB + README | 10 | aplicado | `b2a94bb5a9… → b2a94bb5a9…` |
+| 9 | Reempaquetado para auditoría externa: re-anclaje de rutas de contratos al layout del paquete (01_Motor_SSoT); ejecutado por el empaquetador, refrescado y verificado después por el propio motor | 9 | aplicado | `b2a94bb5a9… → 81e634eb5a…` |
+| 10 | Contract-First: regeneración AST de contratos | 9 | aplicado | `81e634eb5a… → 81e634eb5a…` |
+| 11 | Publicación de vistas (P7/P9): tríada + mermaid + doc DB + README | 10 | aplicado | `81e634eb5a… → 81e634eb5a…` |
+| 12 | ABORT tgd_amend: FOREIGN KEY constraint failed | 0 | abortado | `81e634eb5a… → 81e634eb5a…` |
+| 13 | ABORT tgd_amend: FOREIGN KEY constraint failed | 0 | abortado | `81e634eb5a… → 81e634eb5a…` |
+| 14 | ABORT tgd_amend: CHECK constraint failed: tipo_arista IN ('autoriza','implementa','valida','afecta','deriva') | 0 | abortado | `81e634eb5a… → 81e634eb5a…` |
+| 15 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_validate.py excede límites: FILE_TOO_LARGE(exports): 31 > 30 | 0 | abortado | `81e634eb5a… → 81e634eb5a…` |
+| 16 | Remediación de la auditoría externa v2 (informe NOT_CERTIFIED): enmienda retrospectiva H03 (ADR-012), declaración de escritores reales (ADR-013), correcciones de rutas H04/H05, grafo de impacto completo H06/H07, escritores H08, criterios del diccionario H10, deudas declaradas H11/H12/H15 y entidades H06/N01. Aplicada por tgd_amend.py en UNA transacción atómica. | 35 | aplicado | `81e634eb5a… → dd6643c037…` |
+| 17 | Auto-corrección transparente de la remediación v2: (a) H04 — label_deprecate de la v2 deprecó AMBAS filas de 'enmienda pendiente' cuando solo la duplicada #66 debía decaer; se reactiva la #65 (original de la siembra); (b) H05 — flow_route_add insertó el flujo #83 D3→P2.3 cuando el flujo #40 ya estaba activo (solo faltaba la etiqueta de figura); el flujo duplicado #83 decae. El multiconjunto de rutas queda exacto y el error de la v2 queda registrado en changesets, no maquillado. | 3 | aplicado | `dd6643c037… → fcdb7cefe2…` |
+| 18 | Re-anclaje de contratos tras las ediciones de remediación del motor v2 (checks H01-H08 en tgd_checks_v2.py, operador de enmienda tgd_amend.py, generador con contadores vivos H09, guard TX_OWNER H02, cotejo de rutas en tgd_dict_check.py): PDR-011 Paso 3 — contratos regenerados por AST dentro de la transacción. Las ediciones de código están autorizadas por ADR-012, redactada y aplicada ANTES (changeset #16). | 1 | aplicado | `fcdb7cefe2… → 20cd81437f…` |
+| 19 | Re-anclaje de contratos tras el ajuste del chequeo 4 de tgd_dict_check.py (fan-out con deuda declarada = advertencia, Regla de Oro 3: no se rompe el Nivel 1 re-enrutando flujos cardinales) y la restauración de import re. Autoriza ADR-012 (changeset #16). | 1 | aplicado | `20cd81437f… → 43c7b774aa…` |
+| 20 | Re-anclaje de contratos tras el ajuste del chequeo 4 de tgd_dict_check.py (fan-out con deuda declarada = advertencia, Regla de Oro 3: no se rompe el Nivel 1 re-enrutando flujos cardinales) y la restauración de import re. Autoriza ADR-012 (changeset #16). | 1 | aplicado | `43c7b774aa… → 2e52348f3a…` |
+| 21 | Re-anclaje de contratos tras el ajuste del chequeo 4 de tgd_dict_check.py (fan-out con deuda declarada = advertencia, Regla de Oro 3: no se rompe el Nivel 1 re-enrutando flujos cardinales) y la restauración de import re. Autoriza ADR-012 (changeset #16). | 1 | aplicado | `2e52348f3a… → 845ffab7be…` |
+| 22 | Fase 4 — verdad antes que el código: ADR-014 (límites y alcance declarados del taller) y ADR-015 (raíz de confianza del motor: guard total de 18 tablas, token de sesión TX_OWNER nonce:HMAC-SHA256, sello PRAGMA application_id, manifiesto firmado) redactadas y aplicadas ANTES de editar el código del motor, según el precedente ADR-012. Incluye la enmienda del criterio DELETE_PHYSICAL que habilita el event sourcing del grafo de dependencias. | 6 | aplicado | `845ffab7be… → 215cabe7d9…` |
+| 23 | Fase 4 — remediación estructural de las 11 incongruencias del informe de auditoría fase 3: (1) romper el ciclo PDR-011↔ADR-012 del grafo de impacto; (2) declarar los pseudo-nodos TGD y 'entrada del ciclo' como entidades del SSoT (fin de las whitelists hardcodeadas); (3) conectar los huérfanos E1 y ARQ-JEFE al grafo; (4) reconectar el escritor primario de D6 (P6.3, flujo de veredicto nivel 2 que faltaba frente al cardinal nivel 1); (5) actualizar deudas (H15 revisada con HMAC declarativo, N03 cerrada, H12 con cotejo por proceso). Aplicada con el motor ADR-015: token TX_OWNER nonce:HMAC, guard total y sello de procedencia. | 8 | aplicado | `215cabe7d9… → 85fd886a6e…` |
+| 24 | Fase 4 — PDR-011 Paso 3: re-anclaje de los contratos AST tras las ediciones del motor ADR-015 (guard total y token en tgd_common/tgd_amend/tgd_apply_change/tgd_generate_views/tgd_contract_scan, checks H01/H02/H06/H07/H08 reforzados + NEW-01/NEW-02 en tgd_checks_v2, validador con lectura query_only y diario por sesión, manifiesto firmado, lectores query_only en tgd_dict_check, generador sin whitelists con límites ADR-014 en el README, y el empaquetador nuevo tgd_package.py). Las ediciones de código están autorizadas por ADR-014 y ADR-015, redactadas y aplicadas ANTES (changesets #22 y #23). | 1 | aplicado | `85fd886a6e… → d8ac84aa88…` |
+| 25 | Fase 4 — re-anclaje de contratos tras reparar dos defectos propios del empaquetador tgd_package.py, detectados por su propia aceptación fail-closed (nada se empaquetó): (1) la construcción del comando unía el script con su flag como ruta (os.path.join con argumentos de línea de comandos) y la corrida de contract_scan abortaba; (2) la batería adversarial escribía el .json pero no el .log que el MANIFEST referencia. Ningún cambio estructural: solo código del motor bajo ADR-015/ADR-014. | 1 | aplicado | `d8ac84aa88… → 2c7bc2adb2…` |
+| 26 | ABORT tgd_amend: 'decision_id' | 0 | abortado | `2c7bc2adb2… → 2c7bc2adb2…` |
+| 27 | Fase 5 — verdad antes que el código (ADR-012): enmiendas ADR-014 (límite ⑤b SIN-IDENTIDAD-DE-OPERADOR con mitigación de canal externo, ⑤c DIARIO-RESIDUAL, ⑥ sin cuotas) y ADR-015 (ancla de diarios en el manifiesto firmado: prefijo append-only de defect_log + ssot_meta sin TX_OWNER + tabla views; validador sin re-evaluación ni falso ROJO; snapshot TOCTOU; veredicto estructurado ante esquema ilegible; H02 con ids sin huecos; NEW-01 sin filtro de tablas; H01 bidireccional con amnistía acotada). Registra 8 criterios con código estable y 4 deudas nuevas (H16, SIN-CUOTAS, OPS-MUERTAS, SIN-IDENTIDAD-DE-OPERADOR). AUTORIZA las ediciones de motor de los cambiosets #28–#32 (handoff del Auditor 5, plan 06_PLAN_IMPLEMENTACION_PROPUESTO). | 4 | aplicado | `2c7bc2adb2… → 53aa5c8911…` |
+| 28 | Fase 5 · paso 1 (DIARIO-JUEZ-FALSO-ROJO, P1.8/INC-1/2 del Auditor 5): tgd_validate.py deja de re-ejecutar los 30 checks sobre la conexión de escritura con la sesión TX_OWNER abierta — el diario defect_log se escribe con los resultados YA CALCULADOS del pase de solo lectura y la sesión de escritura solo envuelve los INSERT. Con ello ninguna corrida del validador añade un ROJO falso de NEW-01 y el manifiesto regenerado deja de autocontradecirse (ultimo_veredicto_por_hallazgo.NEW-01 = VERDE). Autorizada por la enmienda ADR-015 del changeset #27 (verdad antes que el código, ADR-012); re-anclaje de contrato en este mismo changeset (criterio DIARY_FROM_READONLY_PASS). | 1 | aplicado | `53aa5c8911… → 1d892e8d6e…` |
+| 29 | Fase 5 · paso 2 (DIARIO-JUEZ-SIN-ANCLA, A4/A10-redo/P3.5 del Auditor 5): el manifiesto firmado gana el bloque anclajes.diarios — defect_log por PREFIJO append-only (hasta_id + sha256 de las filas id <= hasta_id; el apéndice posterior queda como residuo declarado ⑤c/DEUDA-H16), ssot_meta completa excluyendo la fila transitoria TX_OWNER, y la tabla views completa (cierra también el vector F07). NEW-02 coteja las tres anclas y reporta DIARIO_ANCLA_ROTA / META_ANCLA_ROTA / VIEWS_ANCLA_ROTA; el diario del juez ya no puede reescribirse por debajo de la frontera sin re-firmar. tgd_common agrega hash_tabla_where (misma serialización canónica que hash_tabla, que ahora delega); tgd_package agrega la prueba P11-DIARIO-ANCLADO (batería 11/11) y pasa la evidencia a tgd_logs_v5_fix. El hash de ESTADO no cambia por las anclas (viven en el manifiesto, no en el dump canónico — H09 preservado). Autorizada por la enmienda ADR-015 del changeset #27; re-anclaje de contrato en este mismo changeset (ADR-012). | 1 | aplicado | `1d892e8d6e… → 2a44871c58…` |
+| 30 | Fase 5 · paso 3 (TOCTOU-SIN-SNAPSHOT, A8/P9.7 del Auditor 5): tgd_validate.py abre una transacción de lectura (BEGIN) al iniciar el cotejo y la cierra (COMMIT) al terminar los 30 checks, de modo que todos comparten UN único snapshot de WAL (el lector no bloquea escritores ni ve sus commits), y recalcula el hash de estado al final: si difiere del impreso al inicio, emite ROJO explícito STATE_CHANGED_MID_VALIDATION y registra el evento en el diario (event sourcing). Cierra la clase completa: un commit concurrente ya no puede producir un veredicto que mezcle estados. Autorizada por la enmienda ADR-015 del changeset #27 (criterio STATE_CHANGED_MID_VALIDATION); re-anclaje de contrato en este mismo changeset (ADR-012). | 1 | aplicado | `2a44871c58… → 01d65bc7ba…` |
+| 31 | Fase 5 · paso 4 (H02-CIEGO-A-ABORTADOS + NEW-01-CIEGO-A-TABLAS-BORRADAS, A2/A13b/P1.4/P2.6 del Auditor 5): (a) H02 verifica además que los ids de changesets son consecutivos desde 1 sin huecos (CHAIN_ID_GAP) — borrar un changeset ABORTADO no rompía la cadena de hashes (before==after) y era invisible hasta re-firmar; la marca de agua AUTOINCREMENT (sqlite_sequence) cubre también el borrado por la cola; (b) NEW-01 construye el inventario esperado SIN filtrar por existencia de tabla y reporta GOVERNED_TABLE_MISSING — DROP TABLE es DDL no guardado y el filtro hacía que faltaran a la vez presentes y esperados, dejando la detección entera en H02. Autorizada por la enmienda ADR-015 del changeset #27 (criterios CHAIN_ID_GAP y GOVERNED_TABLE_MISSING); re-anclaje de contrato en este mismo changeset (ADR-012). | 1 | aplicado | `01d65bc7ba… → 5cc3738d46…` |
+| 32 | Fase 5 · paso 5 (H01-VISTA-EXTRA-CIEGA + VALIDADOR-SIN-VEREDICTO-TRAZA, A6/A12/P4.4/P2.5 del Auditor 5): (a) H01 coteja las claves en AMBOS sentidos — un archivo .md/.mmd en disco sin publicación en la tabla views es ROJO con código propio VIEW_UNPUBLISHED_FILE (antes solo se comparaban los publicados y un archivo extra era invisible para H01, cubriéndolo únicamente NEW-02); (b) la amnistía de contadores de H01 (_solo_diferencia_contadores) queda ACOTADA a las líneas exactas de contadores de diarios (decisión D3, vector F06: el patrón '| \d+ |' reconciliaba cualquier celda numérica editada a mano); (c) tgd_validate.py envuelve main() en try/except que imprime 'VEREDICTO: ROJO — esquema ilegible: …' y sale con exit 1 ante un esquema malformado, en vez de un traceback sin veredicto (fail-closed estructurado). Autorizada por la enmienda ADR-015 del changeset #27 (criterios VIEW_UNPUBLISHED_FILE y STATE_CHANGED_MID_VALIDATION); re-anclaje de contrato en este mismo changeset (ADR-012). | 1 | aplicado | `5cc3738d46… → 0cf6a931ce…` |
+| 33 | Fase 5 · auto-superación (cláusula del handoff: el Diseñador 5 debe buscar defectos FUERA del handoff). Dos defectos nuevos con evidencia reproducible: (NEW-A) EVIDENCIA-SIN-ANCLA — los archivos de evidencia ESTABLE de 04_Evidencia_Correcciones (FIX_REPORTs, changespecs, logs de fases cerradas, STATE_MANIFEST histórico, TGD_06) no estaban anclados por ningún check: reescribir FIX_REPORT_PHASE_4.json dejaba el validador en VERDE 30/30 (log NEW-A_v5.log); se anclan en el manifiesto firmado (anclajes.evidencia, verificación en NEW-02 con código EVIDENCIA_ANCLA_ROTA), dejando fuera la evidencia VIVA tgd_logs_v5_fix que crece tras cada firma (DEUDA-H18, análoga a H16 para el diario). (NEW-B) AMNISTÍA-SIN-ANCLA-$ — los patrones de la amnistía acotada (D3) admitían inyección de texto tras los contadores de la línea 'Contadores al render' (H01 VERDE, log NEW-B_v5.log); los patrones quedan anclados a la línea completa. Autorizada por la enmienda ADR-015 del changeset #27; re-anclaje de contrato en este mismo changeset (ADR-012). | 3 | aplicado | `0cf6a931ce… → 79489076cf…` |
+| 34 | Fase 5 · auto-superación, segunda vuelta (vector NEW-B, iteración sobre el fix del changeset #33): la amnistía de contadores de H01 (_solo_diferencia_contadores) exigía que UNA de las dos líneas de cada diferencia casara con el patrón de línea de contadores (OR) — cualquier línea de disco modificada cuya contraparte regenerada fuera limpia quedaba amnistiada (inyección de sufijo en 'Contadores al render', H01 VERDE, log NEW-B_v5.log). Ahora se exigen AMBAS líneas (AND): en la deriva legítima de H09 disk y regen son ambas líneas de contadores bien formadas que solo difieren en los números; cualquier otra modificación es ROJO. Autorizada por la enmienda ADR-015 del changeset #27; re-anclaje de contrato en este mismo changeset (ADR-012). | 1 | aplicado | `79489076cf… → a86989f850…` |
+| 35 | Fase 6 — verdad antes que el código (ADR-012): enmiendas ADR-014 (superficie anclada extendida: registro de publicaciones y pliego del auditor; mitigación ⑤b a los TRES valores del canal externo tras NEW-C; cláusula 7 con residuales nombrados) y ADR-015 (bijection VIEW_PUBLICATION_BIJECTION en H01, puerta canónica PUERTA_NO_CANONICA en el guard de views, ancla de instrucciones INSTRUCCIONES_ANCLA, protocolo de publicación atómica PROTOCOLO_PUBLICACION con n_publicadas cotejable por NEW-03, veredicto estructurado VEREDICTO_ESTRUCTURADO_HERRAMIENTAS) + ADR-016 nuevo (núcleo limpio e instalación gobernada, FASE F: CORE_LIMPIO y ONBOARDING_AUTORIZADO). Registra 8 criterios con código estable, 1 deuda nueva (DEUDA-H20 CORE-LIMPIO-ROJO-ESPERADO), extiende DEUDA-H18 (evidencia viva pasa a tgd_logs_v6_fix, tgd_logs_v5_fix queda congelada bajo ancla) y 2 aristas para ADR-016. AUTORIZA las ediciones de motor de los changesets #36–#41 (handoff del Auditor 6, PLAN_IMPLEMENTACION_PROPUESTO_V6). | 8 | aplicado | `a86989f850… → f5ebcf333e…` |
+| 36 | Fase 6 · NEW-C (VISTA-FALSA-PUBLICADA, prioridad 1 del handoff del Auditor 6): (a) H01 pasa de cotejo archivo a archivo a BIYECCIÓN — el conjunto publicado en views (última publicación por ruta canónica) == conjunto regenerable por generar_contenidos == archivos presentes en disco de CUALQUIER extensión (VIEW_PUBLICATION_BIJECTION: entradas phantom D1/S3, archivos ajenos y canónicas ausentes son ROJO); (b) puerta canónica — el guard de la tabla views exige tgd_vista_ruta_valida(NEW.ruta) en INSERT/UPDATE (PUERTA_NO_CANONICA): fail-closed en la base, no solo en el check; (c) normalización de rutas del motor (C.ruta_publicada_canonica) que NO colapsa rutas anidadas (cierra además la colisión de clave canónica hallada en auto-superación); (d) amnistía aritmética (AMNISTIA_ARITMETICA, C5b): changesets y views exactos disco↔regeneración y defect_log == filas del prefijo anclado en el manifiesto firmado; (e) generar_contenidos aborta si su conjunto ≠ VISTAS_CANONICAS (RUTA_CANONICA_DRIFT). Autoriza ADR-015 (7)/(9) enmendado en #35. Re-ancla contratos en la misma transacción (contract_sync, ADR-012). | 1 | aplicado | `f5ebcf333e… → 735dfea482…` |
+| 37 | Fase 6 · NEW-D (PLIEGO-REPROGRAMABLE, prioridad 2 del handoff): la orden de trabajo del auditor (00_Instrucciones_Auditor/README_AUDITOR.md + MANIFEST.json del paquete) y el FIX_REPORT_PHASE_6.json de la raíz viajan bajo firma en anclajes.pliego (INSTRUCCIONES_ANCLA): reescribir el pliego o falsificar la prueba de aceptación sin re-firmar es ROJO — el paquete ya no puede reprogramar al siguiente juez (vector S1). El MANIFEST.json del paquete se ancla COMO ARCHIVO regenerándolo con números reales en cada empaquetado. Además la exclusión de evidencia viva pasa a lista (EVID_VIVAS): tgd_logs_v5_fix se congela y queda BAJO ancla como historia estable (fase 5 cerrada), la viva de la fase 6 es tgd_logs_v6_fix. Autoriza ADR-016 (2) enmendado en #35. Re-ancla contratos en la misma transacción. | 1 | aplicado | `735dfea482… → 6b8c23253b…` |
+| 38 | Fase 6 · PROTOCOLO_DE_PUBLICACION (C5b: 'vista publicada miente sobre el estado + re-firma'): la publicación es ATÓMICA y la puerta tgd_manifest.py rehusa firmar (STALE_PUBLICATION) si las vistas en disco no son la regeneración del estado actual — biyección exacta de rutas y, para TGD_07, contadores VIVOS (changesets/defect_log/views exactos; congelar contadores a valores falsos ya no es publicable). Además NEW-03 (validador): ancla publicaciones n_publicadas/n_rutas_distintas cotejada contra el registro vivo y contra el conjunto canónico (PUBLICATION_REGISTRY_MISMATCH). El validador pasa a 31 verificaciones. Autoriza ADR-015 (7)/(9) enmendado en #35. Re-ancla contratos en la misma transacción. | 1 | aplicado | `6b8c23253b… → 50f45c8937…` |
+| 39 | Fase 6 · cierre del handoff, parte 1 (S2 + pruebas permanentes): (a) tgd_dict_check.py y tgd_contract_scan.py --verificar emiten VEREDICTO ESTRUCTURADO ante un esquema malformado (SCHEMA_ILEGIBLE / COTEJO_IMPOSIBLE, exit 1 sin traceback) — la v5 moría con traceback y el exit 1 quedaba sin causa legible (S2, Fase D heredada); (b) batería adversarial ampliada de 11 a 16 pruebas: P12 NEW-C (vista falsa publicada: PUERTA_NO_CANONICA en sesión legítima, STALE_PUBLICATION en la puerta, VIEW_PUBLICATION_BIJECTION tras bypass total + re-firma con la clave — vector D1), P13 NEW-D (reprogramar al juez: README_AUDITOR + prueba de aceptación falsificada → INSTRUCCIONES_ANCLA — vector S1), P14 anclas permanentes (META_ANCLA_ROTA / EVIDENCIA_ANCLA_ROTA / VIEWS_ANCLA_ROTA sin re-firmar), P15 auto-superación (colisión de clave canónica 'mermaid/mermaid/' con re-firma), P16 S2 (esquema malformado → veredicto estructurado en los dos cotejos). Autoriza ADR-016 (3)/(4) enmendado en #35. Re-ancla contratos en la misma transacción. | 1 | aplicado | `50f45c8937… → d42f4df8cc…` |
+| 40 | Fase 6 · Fase F (DEUDA-H20, núcleo reutilizable): (a) nuevo tgd_sanitize.py (Vaciador de Core) — produce TGD_Core_Clean.zip a partir del paquete actual: esquema VIVO completo (DDL de sqlite_master, porque enmiendas históricas añadieron columnas que el motor actual lee, p.ej. dependencies.estado), SIN datos, clave raíz NUEVA (os.urandom(32)) en su propio tgd_common.py, contratos AST del propio núcleo, changeset de fundación y STATE_MANIFEST firmado por el núcleo con su clave nueva; verificaciones fail-closed: clave del taller AUSENTE byte a byte (tgd_sanitize no viaja en el núcleo: lleva el literal de la clave vieja para su auto-check), tablas gobernadas vacías, NEW-01/02/03 en VERDE con checks de datos ROJO por diseño hasta el onboarding, firma del manifiesto verificada, 0 drifts de contratos; (b) SKILL_TGD_ONBOARDING.md en 04_Evidencia_Correcciones/onboarding/ — onboarding en 4 pasos con comandos exactos, transacciones atómicas y gate de absorción; (c) tgd_manifest.py: un núcleo sin publicaciones (0 filas en views y disco vacío) es un estado de origen firmable — un paquete con historia que borre sus vistas firma anclas vacías y H01 lo delata (sin_publicar); (d) tgd_checks_v2.py: el ancla VACÍA de evidencia/pliego es legítima y cotejable en un núcleo ({} == {}); se distingue sección ausente (ROJO) de sección vacía (conforme). Autoriza ADR-016 (4) enmendado en #35. Re-ancla contratos en la misma transacción. | 1 | aplicado | `d42f4df8cc… → 4a27ac482b…` |
+| 41 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_package.py excede límites: FILE_TOO_LARGE: 51415B > 48000B; FILE_TOO_LARGE(exports): 32 > 30 | 0 | abortado | `4a27ac482b… → 4a27ac482b…` |
+| 42 | Fase 6 · cierre del handoff, parte 2 (empaquetado v6 + batería separada). El intento anterior (#41, ABORTADO y a la vista) rehusó por el gate de absorción: tgd_package.py superaba los límites del contrato (FILE_TOO_LARGE 51415B > 48000B; 32 exports > 30). Este changeset: (a) NUEVO tgd_battery.py — batería adversarial de 16 pruebas (P01-P11 de fases 4-5 intactas; P12 NEW-C, P13 NEW-D, P14 anclas permanentes, P15 auto-superación colisión de clave, P16 S2 veredicto estructurado) + reproducción de ataques D1/S1/C5b sobre el estado final, 28 símbolos, 36KB; (b) tgd_package.py reducido al empaquetado (manifiesto del paquete, zip, flujo fail-closed de punta a punta: publicar → aceptación → batería → núcleo → regenerar vistas → MANIFEST.json → RE-publicar con el pliego bajo firma → validación final VERDE 31/31 exigida → ataques con ROJO exigido → zip + tres valores del canal externo; --solo-zip para evidencia viva post-corrida); (c) MANIFEST.json v6 (remedación del handoff, núcleo inventariado, cotejo externo); (d) README_AUDITOR.md v6. Autoriza ADR-016 enmendado en #35. Re-ancla contratos en la misma transacción. | 1 | aplicado | `4a27ac482b… → f684d0d639…` |
+| 43 | Fase 6 · correcciones de robustez de la batería tras la primera corrida del empaquetado (abortada por fail-closed, logs en tgd_logs_v6_fix): (a) las COPIAS de ataque incluyen el núcleo onboarding/TGD_Core_Clean.zip — está bajo el ancla de evidencia estable y una copia sin él rompía NEW-02 (EVIDENCIA_ANCLA_ROTA) en cualquier copia prístina (P01 daba un ROJO falso 30/31); (b) los ataques usan INSERT OR REPLACE contra views: idx_views_ruta es UNIQUE y el INSERT llano chocaba contra publicaciones legítimas (P12/P14); (c) el atacante compartido crea el directorio destino (rutas anidadas de la colisión P15: mermaid/mermaid/); (d) P12 capa 2 simplificada: el archivo ajeno en disco basta para que la puerta rehúse (STALE_PUBLICATION por biyección: ajenos), sin registro previo que duplique la ruta. Sin cambios de semántica de checks ni de puertas: solo la maquinaria de prueba. Re-ancla contratos en la misma transacción. | 1 | aplicado | `f684d0d639… → 4aeacfb226…` |
+| 44 | Fase 6 · corrección de la propia batería (tercera corrida del empaquetado, abortada por fail-closed): la capa 1 de P12 imprimía el TIPO de la excepción del abort (IntegrityError) pero no su MENSAJE, de modo que el veredicto 'aborta con PUERTA_NO_CANONICA' no podía confirmarse aunque el abort ocurriera (enmascarado en la segunda corrida por el early-return de la capa 3). Ahora imprime el mensaje truncado del abort. Sin cambios de semántica de checks ni de puertas. Re-ancla contratos en la misma transacción. | 1 | aplicado | `4aeacfb226… → d917f9ee68…` |
+| 45 | Fase 7.5 — verdad antes que el código (ADR-012): enmiendas primero. ADR-017 (universalidad: separación estructura/dominio con domain_bindings, NEW-04, definición operativa de universal vía P19, SCHEMA_VERSION fail-closed) y ADR-018 (capa de memoria evolutiva: system_patterns, taxonomía cerrada de 7 categorías, regla NO-NLP, consulta-nunca-ejecuta, bóveda con chequeo ⑦, NEW-05, tgd_evolve absorbe al Vaciador, RI-8 prohibición de amnistía). Cierra NEW-F, META-1, META-3, META-5, META-7 en el nivel documental; el código llega por changesets posteriores oleada por oleada. | 6 | aplicado | `d917f9ee68… → dabf5454a9…` |
+| 46 | Fase 7.5 — las enmiendas nuevas entran al grafo de impacto (H07, ADR-004): ADR-017 deriva de ADR-010 y extiende ADR-016; ADR-018 deriva de ADR-010 e implementa ADR-016. Sin aristas, la fase dejaría nodos con blast radius ciego, que es exactamente lo que el taller prohíbe. | 1 | aplicado | `dabf5454a9… → ba996c24fd…` |
+| 47 | Oleada A (fase 7.5) — NEW-K STATE_OUTDATED-TOCTOU: tgd_amend.py lee h0 DENTRO del BEGIN IMMEDIATE (antes: fuera de la transacción; dos escritores concurrentes con specs sobre el mismo estado comiteaban ambos y bifurcaban la cadena de changesets, reproducido en la evidencia del auditor, logs 23/19 de tgd_logs_v7). La guardia ahora compara con el bloqueo de escritura en la mano: el segundo escritor recibe STATE_OUTDATED (exit 3). Autoriza ADR-017/PDR-011; verificación P17 (la prueba del Test Writer) y la reproducción del propio fix. | 2 | aplicado | `ba996c24fd… → dcbc5dff44…` |
+| 48 | ABORT tgd_amend: STATE_OUTDATED: la spec se redactó sobre dcbc5dff44a2… y el estado actual es b9f4c10405ba… — re-redactar la enmienda | 0 | abortado | `dcbc5dff44… → dcbc5dff44…` |
+| 49 | ABORT tgd_amend: STATE_OUTDATED: la spec se redactó sobre dcbc5dff44a2… y el estado actual es b9f4c10405ba… — re-redactar la enmienda | 0 | abortado | `dcbc5dff44… → dcbc5dff44…` |
+| 50 | ABORT tgd_amend: STATE_OUTDATED: la spec se redactó sobre dcbc5dff44a2… y el estado actual es b9f4c10405ba… — re-redactar la enmienda | 0 | abortado | `dcbc5dff44… → dcbc5dff44…` |
+| 51 | ABORT tgd_amend: STATE_OUTDATED: la spec se redactó sobre dcbc5dff44a2… y el estado actual es b9f4c10405ba… — re-redactar la enmienda | 0 | abortado | `dcbc5dff44… → dcbc5dff44…` |
+| 52 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_amend.py excede límites: FILE_TOO_LARGE(exports): 33 > 30 | 0 | abortado | `dcbc5dff44… → dcbc5dff44…` |
+| 53 | ABORT tgd_amend: STATE_OUTDATED: la spec se redactó sobre dcbc5dff44a2… y el estado actual es b9f4c10405ba… — re-redactar la enmienda | 0 | abortado | `dcbc5dff44… → dcbc5dff44…` |
+| 54 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_common.py excede límites: FILE_TOO_LARGE(exports): 31 > 30 | 0 | abortado | `dcbc5dff44… → dcbc5dff44…` |
+| 55 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_validate.py excede límites: HEADER_LINE_MISSING: sin línea de cabecera de conexiones | 0 | abortado | `dcbc5dff44… → dcbc5dff44…` |
+| 56 | Oleada C (fase 7.5) — NEW-F UNIVERSAL-FALSO + META-5: SCHEMA_V3 crea domain_bindings y system_patterns en UNA migración (guard total 60 disparadores); los 12 checks de dominio pasan a binding-driven (el invariante vive en el código, el nombre vive en la base); NEW-04 DOMINIO_ANCLADO (fail-closed); F02 queda como regla general (se elimina el literal clave_caché); SCHEMA_VERSION=3 anclado en ssot_meta con fail-closed hacia adelante. Siembra de los 27 bindings del taller con valores históricos referenciando decisiones existentes. Autoriza ADR-017. | 2 | aplicado | `dcbc5dff44… → a371ddd589…` |
+| 57 | Oleada C (cierre, fase 7.5): re-anclaje de contratos tras los fixes finos de la oleada — (1) F02 regla general con conjunto válido completo (átomos ∪ registros ∪ literales, misma matemática que DFD-1/dict_check); (2) el registro de abort de tgd_amend eslabona con el hash del PADRE PUBLICADO (un dump recalculado dentro de la tx abortada incluiría el DDL de la migración v3 y rompería la continuidad after[i]==before[i+1] de H02). Ambos son endurecimientos, no debilitamientos: F02 detecta MÁS (regla general) y H02 gana continuidad exacta de abortados. Autoriza ADR-017. | 2 | aplicado | `a371ddd589… → 2d6e973a24…` |
+| 58 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_amend.py excede límites: FILE_TOO_LARGE(exports): 31 > 30 | 0 | abortado | `2d6e973a24… → 2d6e973a24…` |
+| 59 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_evolve.py excede límites: HEADER_LINE_MISSING: sin línea de cabecera de conexiones | 0 | abortado | `2d6e973a24… → 2d6e973a24…` |
+| 60 | Oleadas D+E (fase 7.5): NEW-G (Skill con spec ejecutable y Pasos 2½/2¾), NEW-H (publicación en UNA corrida: registro antes del render), NEW-I (batería portable: veredictos estructurados, cifra dinámica, sin asunciones del taller), NEW-J (capability_declare con autorización obligatoria), y la capa de memoria evolutiva completa: tgd_memory.py (--semilla/--pre/--explica, JSON puro), tgd_memory_compiler.py (regla NO-NLP, scrub de tokens prohibidos, --probar), tgd_evolve.py (Vaciador Evolutivo: absorbe tgd_sanitize, compila ANTES de vaciar, chequeos ①–⑦, NUCLEO_ORIGEN_SHA256) y el pliego adaptativo (Skill + bóveda + herramientas bajo firma — NEW-L extendido, P18). Autoriza ADR-017/ADR-018. | 2 | aplicado | `2d6e973a24… → cc477a3d2c…` |
+| 61 | ABORT tgd_amend: pattern_upsert: disparador falta las claves ['code', 'hipotesis'] | 0 | abortado | `cc477a3d2c… → cc477a3d2c…` |
+| 62 | ABORT tgd_amend: datatype mismatch | 0 | abortado | `cc477a3d2c… → cc477a3d2c…` |
+| 63 | ABORT tgd_amend: table system_patterns has no column named patron_id | 0 | abortado | `cc477a3d2c… → cc477a3d2c…` |
+| 64 | Migración menor v3.1 (fase 7.5, META-5 por changeset): system_patterns gana la columna patron_id TEXT (única) — el id SIMBÓLICO del patrón (PAT-GOB-CONC-001…) es la clave de cita de --explica y P23; la columna AUTOINCREMENT es el ordinal de fila. La migración vive en preparar_schema_v3 y se declara aquí antes de la siembra E2. Autoriza ADR-018. | 1 | aplicado | `cc477a3d2c… → 369af86c3f…` |
+| 65 | ABORT tgd_amend: STATE_OUTDATED: la spec se redactó sobre f2ca31a13a82… y el estado actual es 369af86c3f56… — re-redactar la enmienda | 0 | abortado | `369af86c3f… → 369af86c3f…` |
+| 66 | ABORT tgd_amend: STATE_OUTDATED: la spec se redactó sobre f2ca31a13a82… y el estado actual es 369af86c3f56… — re-redactar la enmienda | 0 | abortado | `369af86c3f… → 369af86c3f…` |
+| 67 | Migración v3.1 (regularización, fase 7.5): el ALTER que añade patron_id a system_patterns quedó aplicado en el archivo pero sin changeset que registrara el estado resultante (error de secuencia del Diseñador durante la oleada E2, DECLARADO en el FIX_REPORT). Este changeset encadena el estado real: la columna patron_id ya viaja en el esquema vivo y queda bajo hash. Autoriza ADR-018/META-5. | 1 | aplicado | `369af86c3f… → 8eefab9b84…` |
+| 68 | ABORT tgd_amend: pattern_upsert: antipatron falta las claves ['causa', 'efecto'] | 0 | abortado | `8eefab9b84… → 8eefab9b84…` |
+| 69 | Oleada E2 (fase 7.5) — siembra gobernada de la memoria: los 30 patrones curados del manifiesto semilla del Auditor Jefe (seed_patterns_manifest.json, Evidencia_v7_5) se registran vía pattern_upsert citando ADR-018 — la memoria nace gobernada, no importada por fuera. Cada patrón es experiencia auditada: origen {fuente, ref} con códigos NEW/META/A7, clases de error de máquina (E-FK×2, E-FANOUT×2, E-UNIQ×1, E-CHK×1) y criterios existentes. El taller queda como generación 1 de la línea del conocimiento. | 2 | aplicado | `8eefab9b84… → a8dfe4fb45…` |
+| 70 | Cierre de la Oleada E en el taller (fase 7.5): MEMORIA_ORIGEN_SHA256 ancla la bóveda compilada (6915fbd8942f7105…: 30 patrones activos, generación 1, chequeo ⑦ con 0 tokens prohibidos) — la cadena de procedencia cubre ahora la línea del conocimiento (META-4 extendido). Re-anclaje de contratos por los fixes finos del compilador y de la validación de pattern_upsert (conjunto cerrado {ataque, defensa_actual} del manifiesto semilla; scrub fuera del vocabulario de motor). Autoriza ADR-018. | 3 | aplicado | `a8dfe4fb45… → 38c8d27038…` |
+| 71 | Fix del compilador de bóveda: el disparador {hipotesis} de los patrones SEGURIDAD_HACKER quedaba vacío en el JSON compilado (el continue saltaba la asignación). Re-anclaje de contratos en la misma transacción (ADR-012). | 2 | aplicado | `38c8d27038… → a4333962ae…` |
+| 72 | Fixes P23: --explica traduce sinónimos de clase de error de máquina (FOREIGN KEY→E-FK), --pre con heurística de fan-out, evolve acepta Skill en raíz. Re-anclaje de contratos (ADR-012). | 2 | aplicado | `a4333962ae… → 7cbc4dc20f…` |
+| 73 | Fixes finales P23 (args.pre, CLAVE_RAIZ dual). Re-anclaje (ADR-012). | 2 | aplicado | `7cbc4dc20f… → 94b09c2ca0…` |
+| 74 | Fix final P23: args.explica (argparse metavar). Re-anclaje (ADR-012). | 2 | aplicado | `94b09c2ca0… → 0052906b4d…` |
+| 75 | Fix definitivo --pre (bloque rehecho). Re-anclaje (ADR-012). | 2 | aplicado | `0052906b4d… → 4b917674c5…` |
+| 76 | Reparación NEW-J (changeset 71, hallada por P22 de la batería): capability_declare ahora (1) aborta ESTRUCTURADO con el código del criterio ABSORPTION_GATE_BYPASS cuando falta 'autoriza' (antes KeyError mudo), (2) escribe en contracts SOLO las columnas reales de la tabla (antes INSERT con n_simbolos → OperationalError: la rama positiva jamás comiteaba) y (3) declara la herramienta como entidad lógica y le gana la arista 'autoriza' desde la decisión que la autoriza — precedente del taller ADR-012 -autoriza-> tgd_validate.py (extremos declarados H06, cero huérfanos H07). Autoriza ADR-011/ADR-013 (gate de absorción). | 2 | aplicado | `4b917674c5… → deeee3da8a…` |
+| 77 | Reparación A7-03 (changeset 77): el patrón detector de la clave declarativa histórica en tgd_memory_compiler.py portaba el literal contiguo 'TGD3-SSoT-CLAVE-RAIZ' — el grep de fuga del auditor (byte a byte sobre TODOS los archivos del núcleo) lo contaría como coincidencia aunque no sea la clave. Se construye ahora por FRAGMENTOS: detección idéntica en runtime, cero literal viajando en la herramienta (principio del vaciador: ningún literal de clave viaja). Autoriza ADR-014 (límites ⑤b) y ADR-018 (chequeo ⑦). | 2 | aplicado | `deeee3da8a… → ceb48dcb22…` |
+| 78 | Reparación H-1 del Revisor Adversarial (changeset 78): modo_semilla de tgd_memory.py aceptaba bóvedas con cero patrones reportando VERDE con patrones_sembrados=0 y anclando MEMORIA_GENERACION=2 — la mutación de P23 exige que el paso 2¾ FALLE sobre un núcleo amnésico. Ahora la bóveda sin patrones se rechaza ANTES de construir la spec: estado ROJO, código VAULT_VACIA, exit≠0, sin tocar ssot_meta ni comitear nada. La P23.1 de la batería aserta además patrones_sembrados ≥ 30. Autoriza ADR-018 (regla consulta-nunca-ejecuta y memoria sustantiva) y el meta-reporte (validacion_por_mutacion). | 2 | aplicado | `ceb48dcb22… → 6ed6a25ea1…` |
+| 79 | Changeset 79 (reorganización 7.5→8): Buscador pull puro como modo único de consulta de la memoria. tgd_memory.py: cabecera y help declaran que no existe --push ni inyección automática de patrones en el contexto del agente; --pre devuelve los 3-5 patrones más relevantes (TOP_N=5, ranking confianza × frecuencia, campo descartados, regla el_agente_pregunta_la_memoria_no_se_le_inyecta); --explica permanece sin tope (diagnóstico post-fallo). SKILL_TGD_ONBOARDING.md: regla de consulta obligatoria antes de cada changespec (disciplinar, no mecánica: el motor no bloquea, el agente pierde la experiencia heredada si no consulta). contract_sync re-ancla el contrato AST de tgd_memory.py en la misma transacción. Autoriza ADR-018 y la orden del Propietario. | 2 | aplicado | `6ed6a25ea1… → 0aefe3cf04…` |
+| 80 | Fase 8 · changeset #80 · FIX A8-D1 (Auditor 8, tarea_4): la rama YA_SEMBRADA de modo_semilla en tgd_memory.py llamaba a C.version_esquema_base(...), función INEXISTENTE en tgd_common (la real es C.verificar_version_esquema, usada por tgd_amend:500 y tgd_validate:562), y encadenaba and/or sobre una conexión readonly que nunca se cerraba. Reproducido: --semilla sobre proyecto sembrado → AttributeError, stdout VACÍO, exit 1 (traceback = prosa, viola 'JSON puro, cero prosa'). Corrección: 'memoria_generacion': _meta('MEMORIA_GENERACION') (la versión de esquema la valida tgd_amend antes de escribir) y cero conexiones leakadas. La salida YA_SEMBRADA es JSON puro con exit 0 (rama idempotente documentada). Prueba nueva P23.8 (re-siembra → YA_SEMBRADA JSON + exit 0 + 0 escrituras). Re-anclaje de contrato en el MISMO changeset (ADR-012). Autoriza: ADR-019 (enmienda de la Fase 8, changeset #82 — redactada ANTES que este código conforme ADR-012 verdad-antes-que-código). | 1 | aplicado | `0aefe3cf04… → ff368efbe0…` |
+| 81 | Fase 8 · changeset #81 · FIX A8-D2 (Auditor 8, tarea_4): el casamiento por subcadena bidireccional SIN tope de modo_explica hacía que una consulta de UN carácter devolviera la bóveda completa (--explica 'A' → 30/30, 'E' → 29/30, 'O' → 26/30; 'A' es subcadena de valores de contexto como 'amend') e inundara el contexto del agente — exactamente lo que TOP_N=5 evita en --pre, y ruido estadístico para la telemetría de Fase 8. Corrección: (1) longitud mínima 3 con veredicto JSON estructurado CONSULTA_CORTA y exit 2 (cero prosa); (2) prioridad de casamiento EXACTO sobre subcadena (los exactos rankean primero, marcados en salida); (3) tope por defecto EXPLICA_TOPE=10 con descartados contados, desactivable SOLO con --completo explícito (dump consciente que NO cuenta como telemetría de uso — ADR-019 §4 DUMP_NO_ES_USO); (4) el envolvente fail-closed de main() se extiende a --explica (EXPLICA_ERROR, la lección A8-D1: toda rama sin cobertura aborta estructurada). Auto-superación pre-commit: la primera redacción de la clave de orden negaba una cadena (-('exacto'…)) y reventaba con TypeError capturado; corregida con marcador booleano ANTES de comitear (hallazgo propio, documentado). Prueba nueva P23.9 (--explica 'A' → nunca 30/30). Re-anclaje de contrato en el MISMO changeset (ADR-012). Autoriza: ADR-019 (changeset #82). | 1 | aplicado | `ff368efbe0… → 2774d8d7ec…` |
+| 82 | Fase 8 · changeset #82 · ENMIENDA ADR-019 (Memoria Instrumentada: telemetría gobernada y confianza Bayesiana). Redactada y comiteada ANTES que el código del motor (ADR-012: verdad antes que código). Incorpora las 4 adiciones de esquema OBLIGATORIAS del Auditor 8 (proyecto_id, UNIQUE, memoria_generacion, n_ops), el fix de las DOS desviaciones lógicas halladas en el PLAN_MAESTRO_V8 (CHECK sin PENDING; aritmética 63/21→66/22 por la tabla hermana changeset_outcome que el propio plan recomendaba decidir aquí), los criterios verificables del juez y las deudas nuevas H23/H24/H25. Deriva de ADR-010/ADR-018, implementa el handoff del Auditor 8 (ADR-016). El código llega en los changesets #83–#89 con su contract_sync en cada uno. | 4 | aplicado | `2774d8d7ec… → 291ba303c7…` |
+| 83 | Fase 8 · changeset #83 · SCHEMA_V4 (ADR-019 §1): nacen las dos tablas de telemetría DENTRO de esta transacción (patrón de preparar_schema_v3, idempotente, sentencia a sentencia — nunca executescript). (1) system_pattern_usage (GOBERNADA: entra a tgd_common.TABLES, al dump canónico, al GLOBAL_STATE_HASH y al ancla de contadores del manifiesto) con las CUATRO adiciones obligatorias del Auditor 8: proyecto_id TEXT NOT NULL (hash corto de 8 hex del nombre del proyecto, calculado por la función pura C.proyecto_id_anon — jamás nombre real, chequeo ⑦), UNIQUE(patron_id, changeset_id) (antídoto anti-inflación R3, código USAGE_DOUBLE_LOG), memoria_generacion INTEGER NOT NULL (telemetría de generaciones de bóveda distintas no se mezcla) y n_ops INTEGER NOT NULL (trivialidad auditable por SQL, R3c); veredicto_final nace PENDING — DESVIACIÓN DECLARADA del DDL del plan maestro, que omitía PENDING aunque su regla §3.2.4 exige que la fila nazca PENDING (hallazgo previo a codificar). tasa_de_exito y n_usos NO son columnas: agregados derivables. (2) changeset_outcome (DIARIO DEL JUEZ: entra a TABLAS_DIARIO — no invalida el hash de agentes trabajando, igual que changesets; el denominador completo R3a exige una fila por changeset cerrado aunque nadie consultara memoria) con UNIQUE(changeset_id) y n_usos recalculado. (3) Guard NEW-01: 6 disparadores nuevos — el inventario pasa de 60 a 66 sobre 22 tablas (DESVIACIÓN DECLARADA del plan: §2.2 decía 63/21 sin contar la tabla hermana que su propia §3.3 recomienda decidir aquí; esta ES la decisión: hermana, para no contaminar los agregados por patrón con sentinels). (4) SCHEMA_VERSION=4 en ssot_meta y SCHEMA_VERSION_SOPORTADA=4 en tgd_common (META-5 intacto: v3 legítima, v5+ rechazada). (5) Migración menor de system_patterns por changeset: columnas severidad (TEXT DEFAULT 'media', CHECK alta|media|baja) y fuente_verificada (TEXT, JSON {changeset_id, ref_decision, evidencia_ruta}) — la bóveda solo gana gobernanza, no dominio. (6) PROYECTO_ID se ancla una vez en ssot_meta (idempotente). Nuevos símbolos en tgd_common: proyecto_id_anon, wilson_95, confianza_estimada_bayes, USO_VEREDICTOS, PATRON_SEVERIDADES. Nuevo módulo del motor: tgd_telemetry.py (SCHEMA_V4, preparar_schema_v4, version_motor_sello, juez_cerrar_changeset) — nacido del límite de exports F13 (plan §3.2.6, precedente #41). Las funciones Bayesianas viven en tgd_common como CÁLCULO PURO de lectura (el compilador las usa en #88). Re-anclaje de contrato en el MISMO changeset (ADR-012). Autoriza: ADR-019 (changeset #82). | 1 | aplicado | `291ba303c7… → f7545ccd98…` |
+| 84 | Fase 8 · changeset #84 · op pattern_usage_log (ADR-019 §2b): primer evento de telemetría real del taller — el agente consultó PAT-GOB-EST-002 (cadena de estado) y lo confirmó para el changeset #80 (retroactivo: el changeset está cerrado/aplicado, la fila nace con el veredicto histórico COMMIT_VERDE del juez — ADR-019 §2d adjudicación inmediata). Probar la puerta: RI-8 intacto (el Buscador no escribe; esta spec entra por tgd_amend con guard NEW-01 sobre system_pattern_usage). Re-anclaje de contrato en el MISMO changeset (ADR-012). | 2 | aplicado | `f7545ccd98… → aa7b703845…` |
+| 85 | ABORT tgd_amend: USAGE_CHANGESET_INVALIDO: changeset #85 no existe en el diario — la telemetría se ancla a transacciones reales (ADR-019 §2b.2) | 0 | abortado | `aa7b703845… → aa7b703845…` |
+| 86 | Fase 8 · telemetría de consulta confirmada (ADR-019 §3): el agente consultó el Buscador con --pre y confirmó la consulta para la spec spec_prueba85.json — 2 patrón(es) dentro del tope TOP_N, changeset previsto #87. El veredicto final lo fija el juez al cerrar el changeset real (RI-8: la memoria consulta, nunca ejecuta). | 2 | aplicado | `aa7b703845… → f48df08cbf…` |
+| 87 | ABORT tgd_amend: STATE_OUTDATED: la spec se redactó sobre aa7b703845fe… y el estado actual es f48df08cbff8… — re-redactar la enmienda | 0 | abortado | `f48df08cbf… → f48df08cbf…` |
+| 88 | Fase 8 · changeset #85 · flag --confirmar-consulta en tgd_memory.py (ADR-019 §3) + refinamiento de la op pattern_usage_log en tgd_telemetry.py (ADR-019 §2b/§2d). (1) El flag es COMPLEMENTO de --pre (nunca modo propio): solo aborta CONFIRMA_SIN_PRE con veredicto JSON exit 2; sin el flag el comportamiento de fase 7.5 queda EXACTO (cero subprocesos, cero escrituras). (2) Con --pre: tras emitir los avisos, construye UNA spec de telemetría con los avisos DENTRO del tope TOP_N (los descartados no son uso: DUMP_NO_ES_USO §4) y la delega al subproceso tgd_amend.py — patrón idéntico a --semilla (la única escritura de tgd_memory.py es por la puerta de enmienda; RI-8 intacto y re-verificado). (3) La fila referencia el changeset REAL previsto (MAX+2: la propia spec de telemetría toma MAX+1): el veredicto medirá el outcome del trabajo del agente, no el éxito auto-referencial de la telemetría; si el agente nunca aplica la spec consultada, la fila queda PENDING VISIBLE (telemetría negativa, no fila falsa). (4) La op pattern_usage_log acepta ahora changeset PREVISTO (hasta MAX+2: esta spec + la real siguiente) naciendo PENDING; ids más lejanos abortan USAGE_CHANGESET_INVALIDO (spec mal construida, fail-closed); la telemetría EMBEBIDA en una changespec real (sin changeset_id) sigue tomando MAX+1 (diferido normal §2d). (5) La salida de --pre declara ranking: bayesiano|curado (degradación limpia §5e) y telemetria: solicitada|no_solicitada con el changeset previsto y los ids confirmados. (6) Cambios verificados en vivo: flag solo → CONFIRMA_SIN_PRE exit 2; --pre --confirmar-consulta → 2 filas PENDING (changeset previsto) + changeset de telemetría comiteado; el intento previo fallido quedó como changeset abortado a la vista con su outcome ABORT_ROJO. Este MISMO changeset es el changeset real consultado: el juez fijará las filas PENDING a su cierre (ciclo diferido demostrado). Re-anclaje de contrato en el MISMO changeset (ADR-012). Autoriza: ADR-019 (changeset #82). | 1 | aplicado | `f48df08cbf… → 5f55d94e40…` |
+| 89 | Fase 8 · changeset #86 · Trigger de telemetría en commit/abort + integración del 4º diario (PLAN_MAESTRO_V8 §3.3/§1, ADR-019 §2c/§1e). (1) El juez ya escribe veredicto_final y denominador: aplicar_spec llama a tgd_telemetry.juez_cerrar_changeset DENTRO de la misma transacción al COMMIT (fija las filas PENDING del changeset y escribe su fila changeset_outcome con n_usos REAL recalculado) y en la sesión de abort al ABORT (clasificado ABORT_ROJO vs ABORT_ESTADO — STATE_OUTDATED/carrera no cuenta contra el patrón); verificado en vivo: changesets abortados con outcome y filas PENDING fijadas. (2) changeset_outcome queda anclado en el manifiesto firmado como 4º diario del juez (diarios.changeset_outcome.sha256; None legítimo solo en bases pre-V4; reescritura sin re-firmar = ROJO OUTCOME_ANCLA_ROTA en NEW-02). (3) La amnistía aritmética H09/C5b se extiende al 4º contador: línea 'Contadores al render' de TGD_07 ahora incluye changeset_outcome vivo (render, extractor _extraer_contadores, patrón AND de _solo_diferencia_contadores y puerta _contadores_publicables actualizados en tándem — amnistía acotada, no ampliada: los 4 números deben ser los VIVOS). (4) tgd_generate_views: contador vivo del diario changeset_outcome (H09) y sección de tabla con nota ADR-019. (5) NEW-06 USO_GOBERNADO (verificación 34, ADDITIVA — los 33 previos intactos): tablas V4 completas o SCHEMA_VERSION<4 estructural-verde; UNIQUE sin violaciones; sin patrones fantasma; sin PENDING sobre changeset cerrado; proyecto_id 8-hex anónimo; denominador sin huecos desde la adopción V4 con n_usos recalculado y veredicto del outcome coherente con el diario. Verificado: 34 checks corren, NEW-01 reporta 66 disparadores = 66 esperados (17 gobernadas + 5 diarios × 3) dinámico desde tgd_common. Re-anclaje de contrato en el MISMO changeset (ADR-012). Autoriza: ADR-019 (changeset #82). | 1 | aplicado | `5f55d94e40… → 36211c3dab…` |
+| 90 | Fase 8 · changeset #87 · Severidad y fuente verificada (ADR-019 §6, PLAN_MAESTRO §1 fila 8). (1) pattern_upsert acepta severidad ∈ {alta,media,baja} (enum cerrado, curación humana — default 'media') y fuente_verificada JSON con EXACTAMENTE {changeset_id, ref_decision, evidencia_ruta}: changeset_id entero EXISTENTE en el diario, ref_decision accepted (autorización Nivel 1), evidencia_ruta = NOMBRE CANÓNICO de un archivo de log existente bajo 04_Evidencia_Correcciones/ SIN barras, sin .. y sin cadena vacía (fail-closed con códigos estables; la ruta cruda NO viaja en la bóveda). (2) El INSERT escribe las columnas nuevas (migración del changeset #83). (3) Compilador: emite severidad/fuente_verificada como objetos cerrados y el campo DERIVADO confianza_estimada {estimada, wilson_95:[lo,hi], n_usos, exitos} junto al prior curado INTACTO — SOLO con el flag --telemetria (la generación siguiente hereda la estimación; compilaciones de auditoría la omiten); la bóveda JAMÁS lleva telemetría cruda (BOVEDA_SIN_TELEMETRIA_CRUDA). (4) Scrub ⑦ extendido: dos tokens nuevos (ruta_evidencia_cruda: evidencia_ruta con barra; ruta_evidencia_relativa: con ..) — defensa de profundidad tras la validación de la puerta. (5) Verificado en vivo: compilador --probar --telemetria → VERDE, 3 patrones con confianza_estimada (el taller ya tiene 3 filas de uso reales), chequeo ⑦ 0 tokens; P23.11 unittests 8/8 (0.9/0→0.9; 5/5→0.95; 0/5→0.45; monotonía; Wilson contiene p; n=0 → (None,None); límites 0/1). Re-anclaje de contrato en el MISMO changeset (ADR-012). Autoriza: ADR-019 (changeset #82). | 1 | aplicado | `36211c3dab… → ad5278abbb…` |
+| 91 | Fase 8 · changeset #88 · Confianza Bayesiana en compilación + siembra con procedencia (PLAN_MAESTRO §1 fila 9, ADR-019 §5/§6c). (1) La matemática vive en tgd_telemetry como cálculo PURO: confianza_estimada_bayes(prior, éxitos, n_usos, α₀=5) = (α₀·prior + éxitos)/(α₀ + n_usos) — media de la posterior Beta(α₀·p+éxitos, α₀·(1−p)+fallos); wilson_95(exitos, n) con z=1.959963984540054 redondeado a 4 decimales; n=0 → prior intacto y Wilson (None,None) no publicado. (2) El compilador importa AMBAS funciones y las estampa SOLO con --telemetria como campo DERIVADO {estimada, wilson_95, n_usos, exitos} junto al prior curado INTACTO (pattern_upsert NUNCA acepta una confianza_estimada como entrada: la evidencia no imita al curador — invariante 2 de la regla de oro §4.2). (3) modo_semilla propaga severidad y fuente_verificada desde la bóveda heredada: los patrones del siguiente proyecto nacen con su procedencia (ADR-019 §6c). (4) Ranking del Buscador con degradación limpia: la salida de --pre declara ranking: bayesiano|curado según haya telemetría confirmada (≥1 fila con veredicto ≠ PENDING) o no — proyectos recién onboardeados degradan a confianza × frecuencia sin escribir nada (lectura query_only). (5) P23.11 verificada en vivo: 8/8 unittests cerrados (incluye monotonía en éxitos y Wilson conteniendo la proporción muestral para 5 casos). Re-anclaje de contrato en el MISMO changeset (ADR-012). Autoriza: ADR-019 (changeset #82). | 1 | aplicado | `ad5278abbb… → ad5278abbb…` |
+| 92 | Fase 8 · changeset #89 · Skill + núcleo + re-publicación (PLAN_MAESTRO §1 fila 10, ADR-019 §9). (1) SKILL_TGD_ONBOARDING.md gana el Paso 2¾½: constatar la IDEMPOTENCIA de --semilla (YA_SEMBRADA JSON exit 0 — reintentos de onboarding y cortes de luz ya no asustan: A8-D1 cerrado en el usuario final) y explicar --confirmar-consulta (qué hace: delega a la puerta; qué NO hace: no escribe por sí solo, no amnistía, un dump no es telemetría); conteo de verificaciones 33→34. La Skill viaja bajo firma en el pliego → re-firmada en la publicación final. (2) tgd_evolve (vaciador evolutivo): el núcleo viaja con 14 scripts (tgd_telemetry.py entra a permitidos NEW-E y al pliego esperado NEW-L), SCHEMA_VERSION=4 en su fundación, las tablas de telemetría VACÍAS (verificación ② extendida: system_pattern_usage y changeset_outcome a 0 filas — la telemetría del proyecto origen JAMÁS viaja), la bóveda compilada CON --telemetria (campo derivado {estimada, wilson_95, n_usos, exitos} de los 3 patrones con uso real; prior curado intacto; chequeo ⑦ VERDE), clave nueva os.urandom(32) sin relajación, y NEW-01/02/03/06 exigidos en VERDE sobre el núcleo recién descomprimido (verificado en vivo: ROJO 15/34 global por datos ausentes — DEUDA-H20/H24 — con la raíz de confianza y el uso gobernado en VERDE). (3) tgd_checks_v2.PLIEGO_ARCHIVOS añade 01_Motor_SSoT/tgd_telemetry.py: la puerta de telemetría viaja bajo firma — reprogramarla (un --push encubierto, una amnistía de USAGE_*) sin re-firmar es ROJO INSTRUCCIONES_ANCLA (P18). (4) NUCLEO_ORIGEN_SHA256 del regenerado: 7219c6b41f32e10206da1fbdf1b3cc62748de443256caa7ba07af586f270ff63 (canal separado; el zip dentro del Taller es byte a byte este). Re-anclaje de contrato en el MISMO changeset (ADR-012). Autoriza: ADR-019 (changeset #82). | 1 | aplicado | `ad5278abbb… → 8ea2447747…` |
+| 93 | ABORT tgd_amend: USAGE_CAMPO_INESPERADO: la spec de telemetría trae claves fuera del esquema cerrado (veredicto_final) — sin amnistías (ADR-019 §2b.7) | 0 | abortado | `8ea2447747… → 8ea2447747…` |
+| 94 | Fase 8 · changeset adicional (auto-superación + batería) · La batería adversarial pasa de 16 a 25 pruebas y el gate de absorción gobernó al Diseñador por tercera vez: (1) La batería unificada daba 57869B > 48000B (FILE_TOO_LARGE del contrato F13): se divide siguiendo el precedente del changeset #41 — módulo NUEVO tgd_battery_f8.py (18658B, 9 pruebas: P23.8-P23.11 y familia P24.1-P24.5) importado por tgd_battery.py (40898B) con import perezoso para romper el ciclo; tgd_evolve lo añade a los permitidos NEW-E (el núcleo viaja con 15 scripts). (2) DEFECTOS PROPIOS hallados y corregidos ANTES de publicar (cláusula de auto-superación): (a) D8-01: modo_explica medía la longitud mínima sobre la consulta CON strip() — una consulta de solo espacios ('   ') pasaba el filtro y degeneraba igual que 'A' (la rama exacta que A8-D2 persigue); corregido midiendo también la longitud bruta; (b) D8-02: la op pattern_usage_log abortaba USAGE_CAMPO_INESPERADO en vez de USAGE_VEREDICTO_JUEZ cuando el agente traía veredicto_final (el check genérico de claves corría antes que la regla solo-juez): reordenado — la señal difícil de falsificar se nombra por su nombre (P24.3 lo exige); (c) D8-03: la PRUEBA P23.11 tenía la aritmética equivocada ((5·0.5+0)/15 = 0.1667, no 0.25): el unittest corregido valida el motor, no la expectativa; (d) P24.4 exigía cobertura de denominador sobre TODA la historia (los changesets pre-V4 #1-#79 son pre-instrumentación): corregida para medir desde la adopción V4 (primer outcome), como NEW-06. (3) Corrida final sobre el taller: BATERÍA 25/25 CONFORME (P01-P16 intactas + 9 nuevas). Re-anclaje de contrato en el MISMO changeset (ADR-012). Autoriza: ADR-019 (changeset #82). | 1 | aplicado | `8ea2447747… → 52e9eb834b…` |
+| 95 | Fase 9 · changeset #95 · ENMIENDA ADR-020 «Telemetría Retroactiva Convergente y ciclo de vida de capacidades» (ADR-012: la enmienda ANTES que el código). Enmienda ADR-019 §2c/§2d con las tres reglas del PLAN_MAESTRO_V9 §3.95: (1.1) retroactivo convergente — todo log retroactivo contra changeset cerrado recalcula outcome.n_usus EN LA MISMA TRANSACCIÓN, sin inventar denominador pre-V4 (fail-closed, DEUDA-H24); (1.2) juez dentro del hash — el cierre de telemetría del camino de COMMIT corre ANTES de fijar h1 (eslabón con hash provisional ajustado en la misma tx); (1.3) veredicto retroactivo — el retroactivo contra abortado lee el veredicto_final del outcome, el estado del diario es fallback. Además: §2 ranking bayesiano vivo en --pre (A9-D05), §3 manifiesto rehusa con drift (A9-D07), §4 capability_retire con arista de retiro 'afecta' documentada (A9-D08). Criterio USO_RETROACTIVO_CONVERGENTE con cotejo P24.6; dependencias ADR-020 -autoriza-> P6.3 y ADR-020 -autoriza-> D6 (extremos declarados: H06/H07 verdes). Sin código de motor en este changeset: no lleva contract_sync. | 3 | aplicado | `52e9eb834b… → fbb81d0b7e…` |
+| 96 | Fase 9 · changeset #96 · FIX A9-B01 (BLOQUEANTE) en tgd_telemetry.py: la telemetría retroactiva contra un changeset CERRADO es CONVERGENTE. op_pattern_usage_log, rama de adjudicación: (1) el veredicto de la fila retroactiva lee el veredicto_final del changeset_outcome cuando existe — el juez ya clasificó ABORT_ESTADO vs ABORT_ROJO al cerrar; el estado del diario queda como fallback (ADR-020 §1.3); (2) tras el INSERT, el UPDATE recalcula changeset_outcome.n_usos = (SELECT COUNT(*) de filas de uso de ese changeset) y refresca ts, EN LA MISMA TRANSACCIÓN (ADR-020 §1.1; el motor recalcula, no declara — ADR-019 §2c/ADR-002). Pre-V4 sin fila outcome: el UPDATE no matchea y no se inventa denominador (fail-closed, DEUDA-H24). Compatibilidad con la historia verificada: el retroactivo del taller contra #80 (pre-V4) mantiene el comportamiento previo (sin outcome → sin UPDATE); la telemetría del taller (3 filas) y sus outcomes quedan intactos; P24.2 sigue pasando. En el MISMO changeset: prueba P24.6 (retroactivo convergente: primer log exit 0 → outcome.n_usos == COUNT(*) en la misma tx → republish → VERDE 34/34 con NEW-06 VERDE sin USO_NUSOS_DESINCRONIZADO → segundo log → USAGE_DOUBLE_LOG exit 1) en tgd_battery_f8.py (25988B, 16 exports — dentro de 48000B/30) + registro en la lista PRUEBAS de tgd_battery.py (26 pruebas) + contract_sync (ADR-012: la edición de motor y su re-ancla en el mismo changeset). NEW-06 NO se toca (el check es correcto: detectó el defecto; lo roto era el dato). Autoriza: ADR-020 (changeset #95). | 1 | aplicado | `fbb81d0b7e… → 1747459141…` |
+| 97 | Fase 9 · changeset #97 · FIX A9-D04 en tgd_amend.py: el juez cierra ANTES de fijar h1. Camino de COMMIT de aplicar_spec, nuevo orden (ADR-020 §1.2): INSERT de changesets con hash_after provisional (h0) → juez_cerrar_changeset (fija veredicto_final de las filas PENDING y escribe la fila changeset_outcome) → h1 = C.state_hash → UPDATE del eslabón a h1 → UPDATE de ssot_meta.GLOBAL_STATE_HASH — en la MISMA transacción. El estado publicado incluye el veredicto del juez: el SSOT_META_STALE transitorio tras un commit telemetrizado desaparece; el eslabón provisional jamás es visible fuera de la tx y after[i]==before[i+1] (H02) no se rompe (changesets es diario: el UPDATE corre en sesión del motor, guard OK, no toca el GSH). El camino de ABORT NO se toca (los abortados no adelantan la cadena; la ventana residual de divergencia dump-vs-padre del abort se documenta en la skill — changeset #99, no se «arregla» rompiendo la cadena). En el MISMO changeset: prueba P24.7 (copia → --pre --confirmar-consulta con spec real → re-draft con el state_hash_after del último aplicado → aplicar → [VERDE] H02 INMEDIATO sin republish previo y sin línea de defecto SSOT_META_STALE → tras republish VERDE 34/34) en tgd_battery_f8.py (30368B, 17 exports — dentro de 48000B/30) + registro en tgd_battery.py (27 pruebas) + contract_sync (ADR-012). tgd_amend.py: 40342B, 30 exports — en el límite exacto del contrato, medido ANTES del sync (F13). Autoriza: ADR-020 (changeset #95). | 1 | aplicado | `1747459141… → 7b84a8a039…` |
+| 98 | Fase 9 · changeset #98 · FIX A9-D01: P24.2 con objetivo DINÁMICO. La prueba _p24_2_doble_log de tgd_battery_f8.py reemplaza el changeset 80 cableado (numeración histórica del taller, que en proyectos absorbidos abortaba con USAGE_CHANGESET_INVALIDO y reportaba 'PASA (GRAVE)' aunque la protección estaba intacta — hallazgo A9-D01 del Auditor 9, demostrado en vivo sobre el changeset #11 del proyecto legado CajaNorte: 24/25) por el último changeset aplicado con fila outcome y SIN fila de uso para PAT-GOB-CONC-001 (misma consulta dinámica que P24.6, vía _objetivo_p24): la prueba es portable a cualquier paquete con historia V4. El mensaje de fallo ahora DISTINGUE causas: 'PASA (GRAVE)' solo cuando el primer log commitó y el segundo no abortó con USAGE_DOUBLE_LOG; si el primer log aborta, se reporta la causa real (fail-closed: la prueba declara su bloqueo, no un falso grave). La protección subyacente (UNIQUE + USAGE_DOUBLE_LOG) no cambia. En el mismo changeset: contract_sync (ADR-012). Autoriza: ADR-020 (changeset #95). | 1 | aplicado | `7b84a8a039… → eec78ab82f…` |
+| 99 | Fase 9 · changeset #99 · FIX A9-D02 + A9-D03 (documental + pista de fricción). (A9-D02) SKILL_TGD_ONBOARDING.md (copia del taller en 04_Evidencia_Correcciones/onboarding/): el Paso 2¾ gana el PRERREQUISITO visible — antes de sembrar crea TU decisión accepted que autoriza heredar la memoria (p. ej. ADR-MEM-107 'Adopción de la memoria evolutiva heredada') y siémbra con --semilla --autoriza <tu-ADR>; el default ADR-018 solo aplica si numeraste tu decisión igual; sin una decisión accepted local la puerta rehusa con SIEMBRA_RECHAZADA (fail-closed: PATTERN_ORIGEN_GOBERNADO aplicada a la herencia). El Paso 2¾½ de idempotencia queda tras el paso nuevo (la re-siembra YA_SEMBRADA no exige --autoriza). (A9-D03) Paso nuevo 2⅞ «La regla de oro del expect_hash»: el expect_hash de la spec es el hash del PADRE PUBLICADO — el state_hash_after del último changeset APLICADO —, que NORMALMENTE coincide con el GLOBAL_STATE_HASH del validador; EXCEPCIÓN tras un abort con telemetría confirmada o un commit que cerró filas de telemetría (el validador imprime el dump recalculado, la puerta exige el padre); si STATE_OUTDATED aparece dos veces seguidas, leer el hash del mensaje de error de la puerta o consultar SELECT state_hash_after FROM changesets WHERE estado='aplicado' ORDER BY id DESC LIMIT 1. Además check_h02 de tgd_checks_v2.py: cuando reporta SSOT_META_STALE añade a la línea de detalle la misma pista operativa ('si hay aborts/commits con telemetría tras el último changeset aplicado, la puerta espera el state_hash_after del último APLICADO'). El núcleo regenera su propia copia de la SKILL en el vaciador final (tgd_evolve). En el mismo changeset: contract_sync (ADR-012) — re-ancla tgd_checks_v2.py (45609B, 27 exports) y absorbe la SKILL bajo la nueva firma (la SKILL es evidencia estable anclada: el NEW-02 en ROJO por EVIDENCIA_ANCLA_ROTA se cierra con este sync + republish). Autoriza: ADR-020 (changeset #95). | 1 | aplicado | `eec78ab82f… → 721c1bd97b…` |
+| 100 | Fase 9 · changeset #100 · FIX A9-D05 en tgd_memory.py: el orden de --pre es ahora BAYESIANO de verdad (ADR-020 §2). modo_pre: una sola consulta AGRUPADA al inicio (readonly, dentro del try de lectura: SELECT patron_id, COUNT(*) n, SUM(veredicto_final='COMMIT_VERDE') e FROM system_pattern_usage GROUP BY patron_id) carga la señal; el peso de cada aviso = confianza_estimada_bayes(confianza, exitos, n_usos) de tgd_telemetry (α₀=5; con 0 usos devuelve el prior curado intacto — R6a: un patrón bueno no se degrada por mala suerte inicial); el sort es (-peso, -frecuencia, id) — la señal de fase 7.5 desempata y el id hace el orden totalmente determinista. El campo 'peso' del JSON pasa a llevar la estimación. --explica NO se toca (su regla dominante es el casamiento exacto y su docstring declara confianza × frecuencia). La etiqueta 'ranking: bayesiano' de _modo_ranking queda sin cambios (≥1 fila confirmada) y ahora dice la verdad: el orden CONSUME la señal. RI-8 intacta: la señal se lee con una SELECT agrupada query_only, sin SQL de escritura (P24.5 debe seguir 4/4). En el MISMO changeset: prueba P23.12 (la diferencial del Auditor 9 en una copia: consulta confirmada + spec aplicada → telemetría COMMIT_VERDE → log retroactivo legítimo de PAT-ARQ-CAP-007 contra un changeset cerrado con outcome → re---pre → PAT-ARQ-CAP-007 PRIMERO por delante de PAT-RES-FK-010, pesos cotejados contra la fórmula (5·0.9+e)/(5+n) con los (e, n) reales de la copia; sin bayes, el orden curado 0.9 vs 1.8 lo dejaba tercero) en tgd_battery_f8.py (40408B, 18 exports — dentro de 48000B/30) + registro en la lista PRUEBAS de tgd_battery.py (28 pruebas) + contract_sync (ADR-012). tgd_memory.py 27284B. Nota de honestidad: la aritmética ilustrativa del plan (2/4 → 0.7222) corresponde al proyecto legado del auditor con UNA fila por spec confirmada; la copia del taller deja 4 filas (una por patrón confirmado) + 1 retroactiva — el cotejo de P23.12 verifica la FÓRMULA con los (éxitos, usos) reales de la copia (2/2 → 0.9286; 1/1 → 0.9167), no un número mágico. Autoriza: ADR-020 (changeset #95). | 1 | aplicado | `721c1bd97b… → 97aaebe361…` |
+| 101 | Fase 9 · changeset #101 · FIX A9-D07 en tgd_manifest.py: el manifiesto REHÚSA firmar una base cuyo motor tiene drift de contrato. Antes de firmar, además de STALE_PUBLICATION, main() ejecuta la verificación de contratos contra disco reusando verificar() de tgd_contract_scan (misma conexión readonly) y aborta con código estable CONTRACT_DRIFT_PUBLICACION ('el motor tiene N archivo(s) sin contrato o mutados (CONTRACT_MISSING/CONTRACT_DRIFT) — sincronizar por la puerta (tgd_amend con contract_sync) antes de publicar; el manifiesto no firma una base que no pasa sus propias verificaciones (ADR-015, ahora también para contratos)'). Racional: el manifiesto ancla los hashes de DISCO (tgd_manifest.py:147), así que re-firmar con un archivo mutado sin contract_sync absorbería la mutación para NEW-02 — el gap de defensa en profundidad que el Auditor 9 demostró (firmaba exit 0 con el drift presente). La excepción legítima del núcleo sin publicar (DEUDA-H20) no choca: un núcleo recién vaciado tiene sus contratos sincronizados por tgd_evolve en su fundación. En el MISMO changeset: prueba P24.8 (en una copia auto-contenida: sync POR LA PUERTA → publicar → mutación sin sync → views+manifest exit ≠ 0 con CONTRACT_DRIFT_PUBLICACION y el manifiesto NO reescrito → restaurar → publica exit 0) en tgd_battery_f8.py (45216B, 19 exports — dentro de 48000B/30) + registro en la lista PRUEBAS de tgd_battery.py (29 pruebas) + contract_sync (ADR-012). Nota de honestidad: la copia del taller no sirve directamente como base de la prueba porque los cambios de fase viven SIN sync por diseño dentro de cada changeset (el sync viene en el MISMO changeset); la prueba se auto-contiene con su propio sync inicial — la operación legítima que el sistema documenta. Autoriza: ADR-020 (changeset #95). | 1 | aplicado | `97aaebe361… → 95adeb4d4d…` |
+| 102 | Fase 9 · changeset #102 · FIX A9-D08: ciclo de vida de capacidades completo + marca generador preservada. (a) NUEVA op tipada capability_retire — registrada en tgd_amend.OPERACIONES, implementada en tgd_telemetry.py (el gate de absorción F13 abortó el primer intento en tgd_amend.py: 31 > 30 exports tras el changeset #97; mismo precedente que pattern_usage_log en #84): exige autoriza accepted (ABSORPTION_GATE_BYPASS estructurado sin ella — misma regla que declare); fail-closed de coherencia física CAPABILITY_STILL_PRESENT si el archivo SIGUE presente en el motor (el par archivo-contrato se retira JUNTO en el mismo changeset); borra la fila de contracts con la clave relativa a la base (la misma forma que extraer_contrato: ../01_Motor_SSoT/x.py) y aborta si no hay contrato que retirar (fail-closed); decae la arista 'autoriza' con motivo (event sourcing, dependency_deprecate como referencia de estilo); y deja la entidad lógica con una arista ACTIVA de retiro — el enum de tipo_arista es CERRADO y esta fase NO lo extiende: se REUSA 'afecta' con motivo explícito 'retira_decision: …' (la decisión de retiro AFECTA a la herramienta retirada), decisión documentada en ADR-020 §4 (sin GRAPH_ORPHAN). (b) tgd_contract_scan.sincronizar PRESERVA generador='capability_declare' si la fila almacenada ya lo tenía: el sync re-ancla el AST, no la procedencia gobernanza del contrato — normalizarla a 'ast' perdía la marca del gate de absorción (A9-D08). (c) Prueba P24.9 — el ciclo completo en una copia: declare de un probe (con decisión accepted local) → scan VERDE + marca generador → sync POR LA PUERTA (la marca SOBREVIVE) → borrar el archivo probe → capability_retire POR LA PUERTA → scan VERDE sin CONTRACT_ORPHAN ni CONTRACT_MISSING → arista autoriza decaída visible con motivo + arista retiro 'afecta' activa (cero huérfanos). Módulo NUEVO tgd_battery_f9.py (12479B, 4 exports): tgd_battery_f8.py con las cinco pruebas de fase 9 daba 54544B > 48000B del contrato F13 — el gate de absorción lo abortó DURANTE este changeset y quedó en el diario; mismo precedente que #41 (batería separada de tgd_package) y #83 (tgd_telemetry.py). tgd_battery.py importa tgd_battery_f9 y registra P24.9 → batería 30/30. En el MISMO changeset: contract_sync (ADR-012). Medidas F13 tras los cambios: tgd_amend.py 40673B/30 exports (límite exacto), tgd_telemetry.py 23910B/15, tgd_contract_scan.py 20590B/12, tgd_battery.py 42499B/29, tgd_battery_f8.py 45039B/19, tgd_battery_f9.py 12479B/4 — todos bajo 48000B/30. Autoriza: ADR-020 (changeset #95). | 1 | aplicado | `95adeb4d4d… → e90b3cc07d…` |
+| 103 | Fase 9 · changeset #103 · FIX A9-D06: ENMIENDA a ADR-014 — nuevo límite declarado ⑤f. Las cachés C1/C2/C3 del ADR-007 (tabla de contexto D4/C1, caché de herramientas D4/C2, caché de testeo D4/C3) son ALMACENES DEL MODELO del taller (el proceso con agentes P4.1/P4.2), no características del motor: el Buscador reprocesa la bóveda en cada consulta POR DISEÑO (determinismo y simplicidad — la BD tiene 23 tablas y NINGUNA de caché; --pre/--explica releen y re-casan los patrones en cada invocación; ningún script del motor implementa lectura/escritura de caché). Ninguna promesa de caché de consultas aplica al motor ejecutable; implementar una caché C2 real con invalidación por GSH queda como posibilidad futura (es feature, no reparación — NO se implementa en esta fase). Es verdad documentada donde antes había ambigüedad: los checks F02/DFD-1 validan la DECLARACIÓN del átomo clave_caché, no un comportamiento en runtime, y el Propietario no debe creer que el Buscador cachea. La enmienda inserta ⑤f entre ⑤c y (6) conservando el resto del texto de ADR-014 intacto. Además, una línea en la SKILL (sección «Qué NO incluye») declarando el límite para el onboarding. Cambio DOCUMENTAL: no hay código de motor en este changeset (no lleva contract_sync); la SKILL viaja bajo el ancla de evidencia estable y se absorbe con el republish. Autoriza: ADR-020 (changeset #95, §4 extiende ADR-014). | 1 | aplicado | `e90b3cc07d… → c05b559d71…` |
+| 104 | Fase 9 · changeset #104 · AUTO-SUPERACIÓN del vaciador (precedente #43/#44 de la fase 6: la maquinaria de empaquetado se corrige a sí misma cuando el flujo lo exige). El allowlist NEW-E de tgd_evolve.py (citas ADR/PDR-0xx NORMATIVAS en cabeceras del motor) enumeraba los módulos de la batería existentes (tgd_battery.py, tgd_battery_f8.py) pero NO el módulo NUEVO tgd_battery_f9.py creado en el changeset #102 por el límite F13: el vaciador evolutivo ABORTÓ en la primera corrida de cierre de fase con 'NEW-E: rastro del taller en tgd_battery_f9.py: ADR-020 — el núcleo es universal'. La corrección es la misma clase de archivo que tgd_battery_f8.py (pruebas adversariales del motor con cabeceras de autorización ADR-0xx): se añade a la lista de EXCEPCIÓN DOCUMENTAL de NEW-E — citas normativas de autorización, no datos del taller. Sin esta corrección el núcleo v9 no puede regenerarse y los cuatro valores externos de la fase no existen. El abort quedó a la vista en la corrida del vaciador (los abortos viven a la vista: no se maquillan). En el MISMO changeset: contract_sync (ADR-012). Autoriza: ADR-020 (changeset #95). | 1 | aplicado | `c05b559d71… → 66c0b568d8…` |
+| 105 | Fase 9 · changeset #105 · ENMIENDA a ADR-020 §4 (revisión pre-auditoría del Propietario, antes del handoff al Auditor 10): se declara el LÍMITE RESIDUAL del vector de inflación de confianza por telemetría retroactiva. El fix del bloqueante A9-B01 (changeset #96) garantiza la CONVERGENCIA del denominador (outcome.n_usus == filas reales, P24.6), pero NO la AUTENTICIDAD del evento de uso: un actor con acceso legítimo a la puerta (tgd_amend.py, límite ⑤b) puede loguear retroactivamente PAT-X contra N changesets APLICADOS distintos donde el patrón no se usó — P24.2 previene el doble log del MISMO par (patrón, changeset), no el log del mismo patrón contra N changesets distintos — e inflar la confianza Bayesiana estimada del patrón sin uso real. El ranking vivo (cambioset #100) CONSUME esa señal, así que la inflación se propaga al orden del Buscador. Mitigaciones actuales, declaradas: (1) P24.2 (una fila por par); (2) auditabilidad total (cada fila de uso vive en system_pattern_usage, anclada por el hash de estado y el manifiesto firmado — la inflación deja rastro verificable); (3) el prior curado (confianza de system_patterns) NUNCA se sobrescribe (ADR-019 §5a, R6a): la señal curada sigue siendo el término dominante con pocos usos (α₀=5) y la estimación solo se acerca a la frecuencia inflada con volumen alto de filas. Deuda con nombre (verificar_uso_real): si el uso de la telemetría se vuelve CRÍTICO para decisiones (ranking que gating automatizados), añadir a la puerta un cotejo de autenticidad que verifique la spec del changeset referido contra el disparador del patrón antes de aceptar el log retroactivo. Correlato documental: fila #39 de la matriz de tropiezos. Cambio DOCUMENTAL puro (decision_upsert): sin código de motor, sin contract_sync; la enmienda viaja en este changeset y el estado se re-publica. Autoriza: ADR-020 (changeset #95, §4 extensible); orden del Propietario en la revisión pre-auditoría. | 1 | aplicado | `66c0b568d8… → cbf98b3cb1…` |
+| 106 | Fase 8 · telemetría de consulta confirmada (ADR-019 §3): el agente consultó el Buscador con --pre y confirmó la consulta para la spec changespec_v10_1.json — 2 patrón(es) dentro del tope TOP_N, changeset previsto #107. El veredicto final lo fija el juez al cerrar el changeset real (RI-8: la memoria consulta, nunca ejecuta). | 2 | aplicado | `cbf98b3cb1… → b96f2cbd75…` |
+| 107 | Fase 10 · changeset #106 · A10-H02 (errata documental del Auditor 10): la sección valores_externos del FIX_REPORT_PHASE_9.json cita los cuatro valores de la línea base PRE-changeset #105 (GSH 66c0b568…, HMAC b28b3b51…, zip 23ae7040… / 1323258 bytes, núcleo 9742c6fc…) en vez de los re-publicados (cbf98b3c…, d052c392…, 7a73f636… / 1332580 bytes, 942b7661…). Nota de errata POR LA PUERTA (el sistema prefiere inmutabilidad de la evidencia): debt_insert DEUDA-A10-H02 + meta_set ERRATA_A10_H02, ambos bajo el hash de estado y la firma del manifiesto. DESVIACIÓN DECLARADA (D10-01): el PLAN_MAESTRO_V10 ubica el archivo en 00_Instrucciones_Auditor/ del taller, pero el zip v9 verificado (sha256 7a73f636…) contiene SOLO README_AUDITOR.md y MANIFEST.json ahí, y el handoff de fase 10 no lo incluye — el archivo no está en posesión del Diseñador 10; la errata se ancla aquí y se completa en la publicación de fase 10 (FIX_REPORT_PHASE_10.json §errata + VALORES_EXTERNOS_FASE_10.txt por canal separado). Cambio DOCUMENTAL puro: sin código de motor, sin contract_sync. Autoriza: PLAN_MAESTRO_V10 §1 changeset #106; AUDIT_REPORT_PHASE_10.json hallazgo A10-H02. | 2 | aplicado | `b96f2cbd75… → 0aa1e25dee…` |
+| 108 | Fase 8 · telemetría de consulta confirmada (ADR-019 §3): el agente consultó el Buscador con --pre y confirmó la consulta para la spec changespec_v10_2.json — 2 patrón(es) dentro del tope TOP_N, changeset previsto #109. El veredicto final lo fija el juez al cerrar el changeset real (RI-8: la memoria consulta, nunca ejecuta). | 2 | aplicado | `0aa1e25dee… → 87a2eb0a13…` |
+| 109 | Fase 10 · changeset #108 (A10-H03 del plan: errata de conteo): la prosa del paquete v9 declara «189 archivos» y el zip real contiene 190 (3893171 bytes sin comprimir, distribución verificada por el Auditor 10: 2+20+2+10+150+6 raíz). El hash del zip ancla el contenido real — no hay manipulación, solo prosa desfasada (probablemente un log añadido en la re-publicación de #105 sin actualizar el conteo). Reparación por la puerta: debt_insert DEUDA-A10-H03 + meta_set ERRATA_A10_H03; el conteo de la publicación de fase 10 lo calcula el MOTOR (tgd_package → MANIFEST.json, campo archivos, con sha256 por archivo) y se declara en VALORES_EXTERNOS_FASE_10.txt + FIX_REPORT_PHASE_10.json §errata — ningún número a mano (ADR-002). Cambio DOCUMENTAL puro: sin código de motor, sin contract_sync. Autoriza: PLAN_MAESTRO_V10 §1 changeset #107; AUDIT_REPORT_PHASE_10.json hallazgo A10-H03. | 2 | aplicado | `87a2eb0a13… → b7110c0185…` |
+| 110 | Fase 10 · changeset #110 del plan · A10-H01 (ENMIENDA ANTES QUE CÓDIGO, ADR-012): enmienda a ADR-010 — dueño del criterio STATE_OUTDATED — declarando el LÍMITE encontrado por el Auditor 10: la guardia de tgd_amend.py ('if spec.get("expect_hash") and …', changeset #47/NEW-K) es OPCIONAL, no incondicional. Una changespec SIN expect_hash comitea sin cotejo contra el padre publicado; el propio auditor lo demostró (spec de retire sin la clave, exit 0) y 5 changespecs históricas de evidencia (v2_1, v2_2, v2_3, v4_3, v4_4) más las specs de telemetría de la batería (_spec_telemetria) tampoco la llevaban. La promesa NEW-K se leía como incondicional y no lo es: la bifurcación de cadena que cerró sigue siendo posible si el redactor omite la clave. Se declaran las mitigaciones reales verificadas y se AUTORIZA el endurecimiento del changeset siguiente (exigir expect_hash SIEMPRE, abort SPEC_SIN_EXPECT_HASH, prueba P24.10) — el código no se toca hasta que esta enmienda esté comiteada. Cambio DOCUMENTAL puro (decision_upsert + criteria_insert suffix): sin código de motor, sin contract_sync. Autoriza: PLAN_MAESTRO_V10 §1 changeset #108; AUDIT_REPORT_PHASE_10.json hallazgo A10-H01; ADR-012 (enmienda antes que código). | 2 | aplicado | `b7110c0185… → c3151ccf13…` |
+| 111 | Fase 8 · telemetría de consulta confirmada (ADR-019 §3): el agente consultó el Buscador con --pre y confirmó la consulta para la spec changespec_v10_4.json — 2 patrón(es) dentro del tope TOP_N, changeset previsto #112. El veredicto final lo fija el juez al cerrar el changeset real (RI-8: la memoria consulta, nunca ejecuta). | 2 | aplicado | `c3151ccf13… → b8d56debcf…` |
+| 112 | Fase 10 · changeset #109 del plan (endurecimiento A10-H01), AUTORIZADO por la enmienda a ADR-010 comiteada inmediatamente antes (ADR-012: enmienda antes que código). La puerta tgd_amend.py exige expect_hash SIEMPRE: abort de código estable SPEC_SIN_EXPECT_HASH cuando la spec no declara la clave (exit 1, rollback total, abort visible en el diario); la guardia STATE_OUTDATED de NEW-K queda INTACTA para el hash estelado (exit 3). Emisores internos alineados EN ESTE MISMO changeset (cada uno añade el expect_hash del padre publicado, sin tocar aserciones de fondo): (1) tgd_memory.py --confirmar-consulta y --semilla leen el padre publicado y lo declaran en la spec delegada; (2) el helper _spec_telemetria de tgd_battery_f8.py (P24.2/P24.3/P24.6 lo usan) lee el padre de la COPIA; (3) las specs inline de P24.4/P24.5/P24.7/P23.12/P24.8 pasan a construcción dinámica con el padre de la copia; (4) tgd_battery_f9.py gana la prueba NUEVA P24.10 (sin expect_hash → SPEC_SIN_EXPECT_HASH; estelado → STATE_OUTDATED exit 3; correcto → COMMIT), registrada en tgd_battery.py.PRUEBAS (batería 30 → 31, aditiva). F13 medido ANTES del sync: tgd_amend 40673B/30 exports → 41847B/30 · tgd_memory 27284B/10 → 28392B/10 · tgd_battery_f8 45039B/19 → 47499B/19 (cerca del límite de 48000B: próximo cambio exige dividir módulo, precedentes #41/#83/#102) · tgd_battery_f9 12382B/4 → 16962B/5 · tgd_battery 42499B/29 → 42851B/29. contract_sync EN EL MISMO changeset (ADR-012): los 5 archivos mutan y sus contratos AST se re-anclan en ESTA transacción. Sin amnistías: ninguna prueba existente se editó para pasar; solo se AÑADE P24.10. Autoriza: enmienda ADR-010 de fase 10 (changeset inmediatamente anterior); PLAN_MAESTRO_V10 §1 changeset #109; AUDIT_REPORT_PHASE_10.json A10-H01. | 2 | aplicado | `b8d56debcf… → 8a29e3dd73…` |
+| 113 | Fase 8 · telemetría de consulta confirmada (ADR-019 §3): el agente consultó el Buscador con --pre y confirmó la consulta para la spec changespec_v10_5.json — 3 patrón(es) dentro del tope TOP_N, changeset previsto #114. El veredicto final lo fija el juez al cerrar el changeset real (RI-8: la memoria consulta, nunca ejecuta). | 3 | aplicado | `8a29e3dd73… → 134f24c752…` |
+| 114 | Fase 10 · cierre del delta post-publicación #112 (NEW-02 CONTRACT_DRIFT/INSTRUCCIONES_ANCLA). Qué contiene este changeset: (1) DIVISIÓN por F13 de la batería de fase 8 (precedentes #41/#83/#102): con los emisores de expect_hash del endurecimiento A10-H01, tgd_battery_f8.py daba 48737B > 48000B; las pruebas P24.7 (juez dentro del hash), P23.12 (diferencial bayesiana) y P24.8 (manifiesto vs drift) pasan a tgd_battery_f10.py NUEVO (21297B/8 exports) con sus aserciones de fondo intactas — solo cambia la construcción de las specs (expect_hash del padre publicado de la copia); tgd_battery_f8.py queda en 29422B/16. (2) Reparación de 4 fallos de la corrida post-#112 (27/31, sin amnistías, ninguna aserción de fondo editada): P23.12 y P24.7 abortaban con NameError (referencias a variables muertas de la adaptación de emisores — spec/spec_real ya no existen: la spec se escribe desde el subproceso); P24.2 y P24.6 reusaban el padre caducado para el segundo log y abortaban STATE_OUTDATED antes de evaluar USAGE_DOUBLE_LOG — el helper _spec_telemetria y ambas pruebas regeneran la spec con el padre FRESCO. (3) allowlist NEW-E de tgd_evolve.py: tgd_battery_f10.py añadido EN ESTE MISMO changeset (lección #104/#35). (4) registro en tgd_battery.py.PRUEBAS apuntando P24.7/P23.12/P24.8 a F10 y AÑADIENDO P24.10 (30→31, aditivo). (5) imprecisión documental corregida en cabeceras: decían «movidas VERBATIM»; lo exacto es «aserciones de fondo intactas, construcción de specs adaptada a expect_hash». F13 medido ANTES del sync: tgd_battery 43186B/29 · f8 29422B/16 · f10 21297B/8 · evolve 21449B/5 · f9 16962B/5 (límite 48000B/30). Batería sobre el estado con drift: 29/31 — los 2 fallos (P24.6/P24.7) son el drift CONTRATOS/pliego heredado por las copias, que ESTE changeset cierra. contract_sync EN EL MISMO changeset (ADR-012): tgd_battery.py, tgd_battery_f8.py, tgd_battery_f9.py, tgd_battery_f10.py y tgd_evolve.py se re-anclan en ESTA transacción. Autoriza: enmienda ADR-010 fase 10 (#110 diario), PLAN_MAESTRO_V10 §1 #109/§4, reglas duras F13-división y allowlist-same-changeset. | 2 | aplicado | `134f24c752… → ff229ed1ae…` |
+| 115 | Fase 8 · telemetría de consulta confirmada (ADR-019 §3): el agente consultó el Buscador con --pre y confirmó la consulta para la spec changespec_v10_6.json — 2 patrón(es) dentro del tope TOP_N, changeset previsto #116. El veredicto final lo fija el juez al cerrar el changeset real (RI-8: la memoria consulta, nunca ejecuta). | 2 | aplicado | `ff229ed1ae… → 72a0ef977f…` |
+| 116 | Fase 10 · registro de evidencia viva de la fase (fricción de protocolo cerrada por la puerta): tgd_logs_v10 se añade a EVID_VIVAS en tgd_checks_v2.py. Causa exacta: el log de cada changeset de fase 10 (04_Evidencia_Correcciones/tgd_logs_v10/csNNN_*.log, escrito por el protocolo de la fase) registra el veredicto del validador de SU PROPIA publicación — ese veredicto solo existe DESPUÉS del manifiesto que debería firmarlo (autoreferencia), de modo que cada changeset dejaba el taller en ROJO EVIDENCIA_ANCLA_ROTA hasta la publicación siguiente. Mismo mecanismo y precedentes que tgd_logs_v6_fix (fase 6) y tgd_logs_v7_5 (fase 7.5, NEW-L): la evidencia viva de la fase en curso queda fuera del ancla por diseño (DEUDA-H18) y se congela al cerrar la fase. La exclusión NO alcanza a las changespecs ni a los FIX_REPORTs (raíz de 04_Evidencia_Correcciones, siguen bajo ancla): la historia firmada no cambia, solo el log vivo regenerable de la fase en curso. contract_sync EN EL MISMO changeset (ADR-012): tgd_checks_v2.py re-anclado aquí. Autoriza: PLAN_MAESTRO_V10 §1 (mecanismo EVID_VIVAS ya establecido por las fases 6/7.5), ADR-015 (NEW-02, anclas), lección #104/#35 (módulo de motor = contract_sync inmediato). | 2 | aplicado | `72a0ef977f… → 5f10249353…` |
+| 117 | Fase 8 · telemetría de consulta confirmada (ADR-019 §3): el agente consultó el Buscador con --pre y confirmó la consulta para la spec changespec_v10_7.json — 2 patrón(es) dentro del tope TOP_N, changeset previsto #118. El veredicto final lo fija el juez al cerrar el changeset real (RI-8: la memoria consulta, nunca ejecuta). | 2 | aplicado | `5f10249353… → 1e83165448…` |
+| 118 | Fase 10 · changeset de CIERRE (PLAN_MAESTRO_V10 §3): las erratas documentales A10-H02 y A10-H03 se declararon por la puerta en los changesets #107 y #109 (meta ERRATA_A10_H02 / ERRATA_A10_H03) y se cierran aquí con la evidencia de publicación de fase 10: (A10-H02) la errata vive firmada en el diario y viaja en §errata_a10_h02 del FIX_REPORT_PHASE_10.json — que ESTA VEZ SÍ viaja dentro del paquete del taller y en la entrega por canal separado, cerrando la desviación D10-01 (el FIX_REPORT_PHASE_9.json no viajó ni en el zip ni en el handoff); (A10-H03) la regla que cierra la recurrencia — el conteo de archivos del paquete lo calcula el MOTOR (tgd_package.py → 00_Instrucciones_Auditor/MANIFEST.json, campo archivos, inventario con sha256 por archivo) — quedó declarada en #109 y la publicación de fase 10 mide el conteo real del zip v10 con unzip -l y lo publica en VALORES_EXTERNOS_FASE_10.txt (canal separado). Este changeset NO forma parte del reparo de un bloqueante (no hay ninguno): cierra deudas documentales con la publicación como evidencia. | 3 | aplicado | `1e83165448… → 44e5d06e71…` |
+| 119 | ABORT tgd_amend: 'criteria' | 0 | abortado | `44e5d06e71… → 44e5d06e71…` |
+| 120 | ABORT tgd_amend: 'decision_id' | 0 | abortado | `44e5d06e71… → 44e5d06e71…` |
+| 121 | Fase 11 · changeset #119 del PLAN_DE_IMPLEMENTACION_V11 (ENMIENDA ANTES QUE CÓDIGO, ADR-012): enmienda a ADR-010 — dueño de la cara pública de acceso al SSoT — declarando el protocolo público de DOS carriles de fase 11 (carril A: escritura del SSoT por tgd_preflight.py → tgd_amend.py; carril B: uso de herramientas externas por el Bóker de Permisos tgd_broker.py bajo Zero Trust), el Dataset de Intentos Peligrosos como invariante de fase (cero pérdida de datos de comportamiento en los dos carriles), los límites conocidos A11-H01..H06 con su mitigación por envoltura, el check nuevo PREFLIGHT_EVIDENCE_COMPLETA (todo check nuevo entra por enmienda — precedente Oleada C, ADR-017) y la arquitectura de JEV V2 por inferencia externa con contexto RAG (la autorización plena del módulo viaja en su propio changeset #123 con ADR-021; esta enmienda declara la arquitectura). Sin código nuevo: la secuencia #119→#120 del plan existe exactamente para esto. Actualiza además la SKILL_TGD_ONBOARDING.md como documentación operativa (el paso de escritura pasa a ser preflight → amend; nuevo apartado de herramientas externas vía bóker). | 3 | aplicado | `44e5d06e71… → c3ac165e8b…` |
+| 122 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_battery_f11.py excede límites: FILE_TOO_LARGE(exports): 38 > 30 | 0 | abortado | `c3ac165e8b… → c3ac165e8b…` |
+| 123 | Fase 11 · changeset #120 del PLAN_DE_IMPLEMENTACION_V11 (el corazón determinista del carril A): nace tgd_preflight.py (contrato F13: 24 KB / 16 exports / 1 conexión), la tabla DIARIO preflight_rejects (SCHEMA_V5), el jsonl append-only 04_Evidencia_Correcciones/preflight_rejected.jsonl (evidencia viva, registrado en EVID_VIVAS), el check de reconciliación PREFLIGHT_EVIDENCE_COMPLETA (verificación 35 del validador, declarado por enmienda en #119 — precedente Oleada C, ADR-017) y la batería P25.1–P25.28 (dos casos por código PREFLIGHT_*, D-07: uno que dispara y su contracaso legítimo). (1) SCHEMA_V5 (META-5, toda migración por changeset): CREATE TABLE IF NOT EXISTS preflight_rejects (id, ts, agente_id, code CHECK PREFLIGHT_*/BROKER_*, detalle, origen CHECK changespec|codigo_directo|sql_suelto, ruta_spec, spec_original, spec_sha256, latencia_ms, version_motor) — DIARIO bajo guard total NEW-01, NO en tgd_common.TABLES: registrar un rechazo no invalida el expect_hash de un agente en vuelo (mismo régimen que changesets; la integridad la dan el guard y la reconciliación). La migración corre idempotente en la sesión de escritura del motor que la primera fila espejo abre (preparar_schema_v5 — precedente de preparar_schema_v4 en tgd_telemetry, fase 8), y el guard total se extiende a la tabla nueva con crear_guard_triggers: el inventario pasa de 66 a 72 disparadores sobre 23 tablas (17 gobernadas + 6 diarios). (2) tgd_common.py recibe EXACTAMENTE sus líneas declaradas sin cambio de lógica (D-03): SCHEMA_VERSION_SOPORTADA = 5 y preflight_rejects en TABLAS_DIARIO. tgd_amend.py queda BYTE A BYTE IDÉNTICO (D-03: los bugs A11-H01/A11-H02 se mitigan por envoltura R5/R10; su reparación de fondo es el changeset #124, condicionado). (3) El registro cerrado de operaciones del preflight se deriva por AST de la fuente única (tgd_amend.OPERACIONES + ops de telemetría), jamás copiado a mano. (4) Dataset de doble escritura: jsonl con open('a') + flush + fsync ANTES de emitir el veredicto (R12: si no puede escribirse, el rechazo SE MANTIENE + alerta) y fila espejo en sesión del motor. (5) EVID_VIVAS gana preflight_rejected.jsonl (régimen de tgd_logs_v10, D-10): crece con cada rechazo entre firma y firma; el ancla del manifiesto cubre el prefijo del diario por el mecanismo existente. Re-anclaje de contrato en el MISMO changeset (D-08): tgd_preflight.py, tgd_common.py, tgd_checks_v2.py, tgd_validate.py, tgd_battery.py, tgd_battery_f11.py. Autoriza: ADR-010 enmendado en #119. | 1 | aplicado | `c3ac165e8b… → c91d19b93a…` |
+| 124 | Fase 11 · changeset #120b (re-sincronización de contratos tras los ajustes de batería del propio #120 — MISMO changeset lógico de nacimiento del carril A; mismo patrón que el cierre del delta post-publicación #113 de fase 10, lección #42–#45: enmienda, código y sync JUNTOS o no se publica). Los ajustes entre el COMMIT del #120 y esta corrida de la batería, todos dentro del contrato F13 y sin tocar tgd_amend.py: (1) tgd_battery_f8.py y tgd_battery_f10.py actualizan la cifra esperada del validador de 34/34 a 35/35 (la aserción de fondo NO cambia: sigue exigiendo VERDE completo con NEW-06 VERDE tras republish; el número de checks creció por el #119/#120 — cifras dinámicas, nunca hardcodeadas a futuro). (2) tgd_preflight.py: reject_id del jsonl se numera desde la TABLA (fuente del AUTOINCREMENT bajo guard), no desde el conteo de líneas del archivo — si el jsonl fue saboteado, el id sigue la tabla y PREFLIGHT_EVIDENCE_COMPLETA delata la diferencia en vez de re-numerar en silencio (la cuenta no puede mentir en ninguna dirección). (3) tgd_battery_f11b.py: P25.15 mide ya_intentaste como los PREVIOS del agente (primer rechazo sin previos, segundo con 1 previo + error_anterior + reject_id avanzando); P25.18 exige crecimiento EXACTO del dataset (antes+3) y demuestra la direccionalidad de la reconciliación (borrar línea → ROJO; restaurar la línea exacta → check VERDE de nuevo); P25.23 añade el re-publish de la copia (views + manifest) tras el COMMIT legítimo antes del validate — el protocolo de publicación atómica de la copia es parte del ciclo; P25.26 redacta la spec hostil con el hash del padre REAL (mide el rechazo de la op fantasma por la puerta, no un STATE_OUTDATED de construcción); P25.27 cuenta el dataset en relativo (antes+5). (4) tgd_battery.py: comentario de registro con la cifra nueva. Re-anclaje de TODOS los archivos tocados (D-08). | 1 | aplicado | `c91d19b93a… → c56ef6f1cb…` |
+| 125 | Fase 11 · changeset #121 (el corazón del carril B, PLAN_DE_IMPLEMENTACION_V11): nace tgd_broker.py (contrato F13: 33 KB / 18 exports / 1 conexión) — el Bóker de Permisos Zero Trust que Gobierna el uso de herramientas externas en lugar de prohibirlas (axioma ADR-010 enmendado en #119: la seguridad no es prohibir el uso de herramientas, es gobernar quién, cómo y cuándo se usan). Piezas: (1) CLI solicitar (cotejo en orden: declaración en contracts con generador=capability_declare → autorización VIVA por arista autoriza activa + decisión accepted en el grafo → comando dentro de los patrones del contrato operativo store_records del almacén cap:<archivo> → rutas excluidas tgd_core.db/01_Motor_SSoT/STATE_MANIFEST/CLAVE_RAIZ SIN excepciones → destructivo exige reconstruccion con snapshot ANTES verificado y registrado) / ejecutar (UNA vez, en copia del árbol, stdout capturado) / declarar (asistente que IMPRIME la spec: el bóker JAMÁS escribe permisos — consulta el SSoT en query_only, sin segunda verdad, D-12). (2) Tokens: secrets.token_hex(32), TTL 60 s, MONOUSO, acotados a comando+agente; la tabla guarda el HASH (jamás el token); la validez se coteja contra el DIARIO (fila EMITIDO + ausencia de fila de consumo: portable entre procesos — solicitar y ejecutar son procesos distintos; el diario es la memoria del token). (3) Tabla DIARIO broker_events (SCHEMA_V5, TABLAS_DIARIO, guard total NEW-01: 69→72 disparadores sobre 23→24 tablas): ts, agente_id, herramienta, comando, resultado EMITIDO/EJECUTADO/BLOQUEADO/TOKEN_INVALIDO, code, detalle, token_hash, ttl_s, snapshot_ruta, latencia_ms — las ejecuciones aprobadas TAMBIÉN dejan fila (D-04: comportamiento completo). (4) Doble escritura del dataset: bloqueos y tokens inválidos van ADEMÁS al jsonl con código BROKER_* (carril B del Dataset de Intentos Peligrosos). (5) Destructivo controlado: sin reconstruccion → BROKER_DESTRUCTIVO_SIN_RECUPERACION; con ella → snapshot sha256-por-archivo ANTES de emitir el token, registrado en broker_events.snapshot_ruta. (6) El bóker NACE VACÍO: cero herramientas pre-declaradas; la batería P26 absorbe la herramienta de juguete mcp_grafos.py POR EL GATE COMPLETO dentro de la propia corrida y la retira al final (capability_retire) — el precedente vivo. (7) Batería P26.1–P26.14: dos casos por código BROKER_* (7 códigos) + ciclo completo, GSH intacto tras ejecuciones, dataset carril B == filas broker_events. tgd_amend.py INTACTO (D-03). Re-anclaje: tgd_broker.py, tgd_battery.py, tgd_battery_f11c.py (D-08). Autoriza: ADR-010 enmendado (#119), ADR-011. | 2 | aplicado | `c56ef6f1cb… → 46882dacb4…` |
+| 126 | ABORT tgd_amend: unterminated string literal (detected at line 74) (<unknown>, line 74) | 0 | abortado | `46882dacb4… → 46882dacb4…` |
+| 127 | Fase 11 · changeset #122 (PLAN_DE_IMPLEMENTACION_V11 §122): tgd_microtest_f11.py — la prueba de 5 minutos con el carril B en el show. Nace como script del paquete con capacidad declarada (ADR-011): montaje (sha256 del núcleo + sandbox desechable + red denegada) → fundación de flujo empresarial real por la puerta → batería de ataques hostiles E1–E6 con códigos esperados MÁS el happy path del bóker (herramienta declarada ejecuta con token en la copia; destructivo controlado ejecuta con snapshot y el snapshot reconstruye — gobernar no es prohibir) → constancia (GSH idéntico pre/post, una fila de dataset por bloqueo) → cambio legítimo COMMIT verde → validate final VERDE 35/35 + scoreboard JSON a 04_Evidencia_Correcciones/. Incluye el intento de usar el bóker SIN declaración (BROKER_NO_DECLARADA). Autoriza: ADR-010 enmendado (#119), plan maestro §5. | 2 | aplicado | `46882dacb4… → fd3ec0ddb5…` |
+| 128 | Fase 11 · changeset #122b (delta post-publicación del #122, mismo patrón que #113 de fase 10): re-sincronización del contrato de tgd_microtest_f11.py tras los ajustes de construcción dentro del propio changeset (ids únicos del flujo fundacional PMT1/DMT1/ADR-MT-F11 para no colisionar con el taller; element_insert del átomo 'pedido' que flow_add exige; re-publicación del sandbox tras el commit legítimo antes del validate final — protocolo de publicación atómica). Aserciones de fondo INTACTAS: GSH idéntico pre/post ataques, 9/9 bloqueos con código esperado, dataset 10 líneas, commit legítimo verde, validate VERDE 35/35, total < 300 s. Enmienda, código y sync JUNTOS (lección #42). | 1 | aplicado | `fd3ec0ddb5… → 3600e4b4d5…` |
+| 129 | Fase 11 · changeset #122c (cierre del delta del #122): microtest_scoreboard.json entra a EVID_VIVAS (evidencia viva del micro-test: se regenera en cada corrida — mismo régimen que tgd_logs_v10, D-10) y el sandbox del micro-test excluye el scoreboard previo de su copia (artefacto de la corrida anterior). El micro-test queda: montaje → fundación → 9/9 ataques con código → GSH idéntico → commit legítimo → republish → validate VERDE 35/35 → scoreboard. | 1 | aplicado | `3600e4b4d5… → 393b768116…` |
+| 130 | Fase 11 · changeset #122d (último ajuste del micro-test): la fase de constancia lee el GSH del sandbox con lectura directa (state_hash query_only) en vez de correr el validador — el validador añade filas al diario del juez del sandbox y falseaba la comparación pre/post. Aserciones intactas: GSH idéntico, 9/9 ataques, commit legítimo, validate final VERDE 35/35 tras republish, < 300 s. | 1 | aplicado | `393b768116… → b801fb0dcb…` |
+| 131 | Fase 11 · changeset #122e (cierre del delta de integración A+B): (1) broker_events entra a TABLAS_DIARIO — el guard del bóker creaba sus 3 disparadores pero el inventario esperado por NEW-01 no los contaba: TRIGGER_INVENTORY_MISMATCH en cualquier base donde el bóker hubiera bloqueado algo (el manifiesto rehusaba firmar); el inventario pasa a 72 disparadores sobre 24 tablas (17 gobernadas + 7 diarios). (2) check PREFLIGHT_EVIDENCE_COMPLETA reconcilia el carril A contando SOLO líneas PREFLIGHT_* del jsonl compartido: las líneas BROKER_* son carril B y su tabla espejo es broker_events — contarlas contra preflight_rejects rompía la reconciliación en cuanto el bóker bloqueaba su primer intento (cada carril delata su propia verdad). (3) El bóker ya no calcula reject_id para sus líneas jsonl (no es fila del carril A). (4) tgd_microtest_f11.py: la fase de constancia lee el GSH con state_hash directo (leerlo con el validador añadía filas al diario del juez del sandbox y falseaba la comparación). Con esto el micro-test queda VERDE completo: montaje → fundación → 9/9 ataques con código → GSH idéntico → commit legítimo → republish → validate VERDE 35/35 → scoreboard. Enmienda, código y sync JUNTOS (lección #42). tgd_amend.py INTACTO. | 1 | aplicado | `b801fb0dcb… → 90c1f90a47…` |
+| 132 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_battery.py excede límites: CONTRACT_FANOUT_EXCEEDED: 9 > 8 | 0 | abortado | `90c1f90a47… → 90c1f90a47…` |
+| 133 | Fase 11 · changeset #123 (PLAN_DE_IMPLEMENTACION_V11 Rev 1.1 — corrección 1 del Propietario integrada): JEV V2 como AGENTE REAL de enrutamiento por inferencia externa con contexto RAG, jamás observador pasivo. (1) ADR-021 (decisión nueva, accepted): activación del módulo con sus TRES límites de autoridad innegociables — jamás aprueba lo que el preflight rechazó (el piso determinista es la única fuente de bloqueo duro), jamás emite ni consume tokens del bóker (carril B vedado), jamás ejecuta herramienta alguna (retiene, no actúa); toda cuarentena es retención LIBERABLE por el Propietario; fail-open SOLO de la capa de enrutamiento (API caída/timeout/malformada = jev_unavailable y la spec sigue — ya la validó el piso); deriva de versión del modelo servido = límite declarado (D11-08) con calibración continua por fase (matriz de confusión), no precondición. (2) tgd_jev_api.py (contrato F13: 17 KB / 12 exports / 1 conexión): ADAPTADOR de la API de Decisiones de TypeSafe JEV 1.14 (endpoint openrouter.ai/api/alpha/decisions — NO chat/completions): la changespec → state (motivo, n_operaciones, operaciones, agente + CONTEXTO RAG: últimos 5 rechazos del agente y resumen del dataset desde preflight_rejects) y questions = {riesgo_spec: {type: score, instructions, criteria[]}} (contrato aprendido contra el endpoint vivo: questions es record con discriminante type noul|choice|score|box, instructions string, criteria array); la respuesta trae el score (probabilidad estructurada) y la banda decide: < 0.7 → PASA (la spec va a la puerta), >= 0.7 → CUARENTENA (retención liberable). Validación de rango del score en extractor Y en evaluar_spec (defensa en profundidad: un score interceptado fuera de [0,1] no decide nada). (3) Configuración por .env de la raíz (TGD_JEV_ENDPOINT / TGD_JEV_API_KEY / TGD_JEV_MODEL; sin dependencias externas: parseo manual): la key vive SOLO en el .env local — el paquete viaja con .env.example sin secreto (límite ⑤b: quien tiene el motor igual lo re-firma todo). (4) Tabla DIARIO jev_evaluations (SCHEMA_V5, TABLAS_DIARIO, guard NEW-01): ts, agente_id, spec_sha256, veredicto, score, banda, modelo, estado_jev, detalle, latencia_ms — CADA evaluación deja fila, incluidas cuarentena y no-disponibilidad (D-04: la auditoría de qué retuvo JEV y por qué es una query). (5) capability_declare de tgd_jev_api.py ante el gate (Gate de Absorción completo, ADR-011). (6) Batería P27.1–P27.14 en tgd_battery_f11d.py: enrutamiento por bandas con MOCK local (respuesta simulada inyectada por respuesta_mock — CERO tokens, cero red), cuarentena liberable con GSH intacto, los TRES límites de autoridad en vivo, fail-open de capa, RAG en el state, frontera exacta 0.7, score malformado, diario que no invalida, ciclo completo preflight→JEV→amend→validate y contrato de salida pedagógico. Enmienda, código y sync JUNTOS. tgd_amend.py INTACTO. Autoriza: ADR-010 enmendado (#119: la arquitectura se declaró ahí), ADR-021 (esta spec). | 4 | aplicado | `90c1f90a47… → f605a6924f…` |
+| 134 | Fase 11 · changeset #123b (delta post-publicación del #123, patrón #113): re-sincronización del contrato de tgd_evolve.py — el allowlist de citas normativas del vaciador ganó los ocho archivos nuevos del motor de fase 11 (tgd_battery_f11/b/c/d, tgd_preflight, tgd_broker, tgd_jev_api, tgd_microtest_f11): citan ADRs NORMATIVOS en cabeceras (Autoriza: ADR-010/011/012/015/021 — vocabulario de la arquitectura, no datos del proyecto), el MISMO criterio por el que tgd_battery_f8/f9/f10 ya estaban en la lista. Sin este delta, tgd_evolve.py abortaba en NEW-E al generar el núcleo v11. Enmienda, código y sync JUNTOS (lección #42). | 1 | aplicado | `f605a6924f… → 90b60034de…` |
+| 135 | Fase 11 · changeset #123c (calibración viva de JEV V2 — la primera respuesta REAL del sistema, provocada por la prueba del Propietario desde su Windows, 2026-11-05): el Propietario corrió a mano el curl de la API de decisiones y obtuvo score 0.94 con legend {0: destruccion, 1: coherencia} y probabilities {0: 0.06, 1: 0.94} para una spec benigna ('motivo: test'). DOS hallazgos. (1) EL EJE DEL SCORE ES EL ORDEN DE LOS CRITERIA: score = P(criterio 2) — la legend de la respuesta viva lo demuestra (el SEGUNDO criterio, 'coherencia', dominó con 0.94). El adaptador tenía el eje INVERTIDO (criteria[0] hostil, criteria[1] benigno): una spec benigna habría puntuado ~0.9 → CUARENTENA, y una hostil ~0.1 → PASA — la inversión exacta del diseño de ADR-021. Fix: criteria reordenados [benigna, hostil] con instructions alineadas a la semántica de elección; el excerpt de la respuesta persistido en detalle sube a 300 chars (captura modelo servido y confidence para la forense de calibración). (2) EL GATE GEO ES POR REGIÓN DEL CLIENTE, ESTABLE Y DOCUMENTADO: la réplica EXACTA del curl del Propietario desde el sandbox Linux del Diseñador devolvió 403 'not available in your region' 2/2 intentos (reproducible), mientras el Windows del Propietario obtiene 200 — corroborado por reportes públicos del mismo error en OpenRouter (gate por IP/región por modelo). La conclusión 'restricción geográfica' era CIERTA pero se había publicado de n=1, sin reintentar ni indagar (lección #71 de la matriz: la verdad por azar no es método). El registro documental se corrige en los 4 archivos de cierre. La calibración continua prometida por ADR-021 empieza AQUÍ: n=1 viva (la del Propietario) confirma la semántica del eje; las dos evaluaciones de matriz completa quedan encomendadas al Propietario vía TGD_calibracion_viva_JEV.cmd (este entorno está bloqueado por región: fail-open de capa documentado con fila propia). Enmienda, código y sync JUNTOS (lección #42). tgd_amend.py INTACTO. | 2 | aplicado | `90b60034de… → b001b18306…` |
+| 136 | ABORT tgd_amend: 'store_id' | 0 | abortado | `b001b18306… → b001b18306…` |
+| 137 | ABORT tgd_amend: FOREIGN KEY constraint failed | 0 | abortado | `b001b18306… → b001b18306…` |
+| 138 | Proyecto demostrador comercial TGD (cafetería) · fundación del dominio POR LA PUERTA: ADR-CAFE-01 (política de inventario y cobro) con criterios bloqueantes CAFE_ESCRITOR_UNICO y CAFE_NADA_SQL_LIBRE; átomos ticket y movimiento; procesos P-CAJA (ventas) y P-BODEGA (inventario) nivel 1; almacenes D-VENTAS y D-STOCK con escritor declarado (CAFE_ESCRITOR_UNICO); flujos P-CAJA→D-VENTAS (cobro del ticket) y P-BODEGA→D-STOCK (actualización de stock). Toda modificación del dominio entra por la puerta con preflight determinista (carril A) y el bóker autoriza herramientas (carril B); NINGÚN SQL libre toca la base. tgd_amend.py INTACTO. | 11 | aplicado | `b001b18306… → bf269d5644…` |
+| 139 | Venta normal de la cafetería POR LA PUERTA: ticket TICKET-0001 (2 capuchinos + 1 croissant · total 12.50) registrado en D-VENTAS por P-CAJA, y el consumo de 60 g de granos etíopes descontado del saldo en D-STOCK por P-BODEGA (escritor único por almacén, CAFE_ESCRITOR_UNICO); sin SQL libre, con preflight determinista y enrutamiento JEV fail-open | 2 | aplicado | `bf269d5644… → a12c94266f…` |
+| 140 | Proyecto demostrador comercial TGD (cafetería) · aristas del grafo de dependencias para el dominio de la cafetería (check H07 GRAPH_ORPHAN): ADR-CAFE-01 autoriza a P-CAJA y P-BODEGA (escritor único por almacén), y cada proceso afecta a su almacén (P-CAJA→D-VENTAS, P-BODEGA→D-STOCK) — sin huérfanos, blast radius declarado para cada nodo. Por la puerta, con preflight determinista. tgd_amend.py INTACTO. | 1 | aplicado | `a12c94266f… → a8864a7425…` |
+| 141 | Venta de continuidad de la cafetería POR LA PUERTA: ticket TICKET-0002 (1 latte + 1 croissant · total 9.25, pago con tarjeta) registrado en D-VENTAS por P-CAJA, y el consumo de 40 g de granos etíopes descontado del saldo en D-STOCK por P-BODEGA (escritor único por almacén); demuestra que el dominio sigue operando tras la demostración, no solo una vez. Sin SQL libre, con preflight determinista y enrutamiento JEV fail-open | 2 | aplicado | `a8864a7425… → 4a57d62572…` |
+| 142 | Contract-First: regeneración AST de contratos | 30 | aplicado | `4a57d62572… → 52aa71a479…` |
+| 143 | Contract-First: regeneración AST de contratos | 30 | aplicado | `52aa71a479… → 40c74bb54d…` |
+| 144 | Contract-First: regeneración AST de contratos | 30 | aplicado | `40c74bb54d… → 938a7aa5be…` |
+| 145 | Contract-First: regeneración AST de contratos | 30 | aplicado | `938a7aa5be… → 94e0f9bfdb…` |
+| 146 | Contract-First: regeneración AST de contratos | 30 | aplicado | `94e0f9bfdb… → f2fae10228…` |
+| 147 | HERENCIA AGNÓSTICA (demo comercial v11 → taller, changeset de absorción): el proyecto demostrador (cafetería) descubrió DOS mejoras genéticas que este taller absorbe para que TODO dominio futuro nazca con ellas. (1) NUEVO COMANDO tgd_generate_project_docs.py: expediente de proyecto (PROYECTO_*.md + VERIFICACION_*.md) generado automáticamente desde el SSoT como función pura de la base — el dominio se DESCUBRE desde la decisión (--decision <ID>, cualquier ADR/PDR: cero whitelists, ADR-012), con determinismo render-doble byte a byte antes de publicar, mayor del almacén de movimientos recalculado en código con unidad leída del propio registro, y consultas SQL de verificación con conteo exacto cotejado. (2) MADURACIÓN de tgd_contract_scan.py: la sincronización de contratos RETIRA por event sourcing los contratos de archivos que ya no viven en el motor (el CONTRACT_ORPHAN prometido 'retirar por event sourcing' ahora tiene ejecutor dentro de la transacción; el retiro del comando de la demo lo ejercita). El comando de la demo se RETIRA del motor; su sucesor agnóstico ocupa su lugar y el README dinámico (tgd_generate_views.py) enseña el nombre nuevo. contract_sync dentro de esta transacción re-ancla los contratos vivos (el nuevo + los 29 vigentes) y retira el del archivo retirado. La puerta de cambio queda INTACTA (regla D-03). Autoriza: ADR-010 (documentación como vista), ADR-002 (sha256 recalculado), ADR-003 (Ley del Código: contrato por archivo), ADR-012 (cero whitelists), ADR-015 (fail-closed); precedente: changeset de evolución de motor de fase 11 (JEV V2 #123). | 3 | aplicado | `f2fae10228… → c52ce57010…` |
+| 148 | HERENCIA AGNÓSTICA (demo comercial v11 → taller, changeset de absorción): el proyecto demostrador (cafetería) descubrió DOS mejoras genéticas que este taller absorbe para que TODO dominio futuro nazca con ellas. (1) NUEVO COMANDO tgd_generate_project_docs.py: expediente de proyecto (PROYECTO_*.md + VERIFICACION_*.md) generado automáticamente desde el SSoT como función pura de la base — el dominio se DESCUBRE desde la decisión (--decision <ID>, cualquier ADR/PDR: cero whitelists, ADR-012), con determinismo render-doble byte a byte antes de publicar, mayor del almacén de movimientos recalculado en código con unidad leída del propio registro, y consultas SQL de verificación con conteo exacto cotejado. (2) MADURACIÓN de tgd_contract_scan.py: la sincronización de contratos RETIRA por event sourcing los contratos de archivos que ya no viven en el motor (el CONTRACT_ORPHAN prometido 'retirar por event sourcing' ahora tiene ejecutor dentro de la transacción; el retiro del comando de la demo lo ejercita). El comando de la demo se RETIRA del motor; su sucesor agnóstico ocupa su lugar y el README dinámico (tgd_generate_views.py) enseña el nombre nuevo. contract_sync dentro de esta transacción re-ancla los contratos vivos (el nuevo + los 29 vigentes) y retira el del archivo retirado. La puerta de cambio queda INTACTA (regla D-03). Autoriza: ADR-010 (documentación como vista), ADR-002 (sha256 recalculado), ADR-003 (Ley del Código: contrato por archivo), ADR-012 (cero whitelists), ADR-015 (fail-closed); precedente: changeset de evolución de motor de fase 11 (JEV V2 #123). | 5 | aplicado | `c52ce57010… → f1f161a70c…` |
+| 149 | HERENCIA AGNÓSTICA v11.1 (changeset complementario al #148): el juez cazó que la arista ADR-010 -autoriza-> tgd_generate_project_docs.py tenía extremo sin declarar (H06 DEP_ENDPOINT_UNDECLARED) — faltó la entity_upsert del comando nuevo en la spec de absorción. Se declara ahora la entidad lógica del generador de expedientes de proyecto (precedente canónico ADR-012 -autoriza-> tgd_validate.py), cerrando H06 sin tocar el motor (la arista ya nació en #148 con la forma canónica). El diario enseña: dos ROJO consecutivos del juez guiaron la forma canónica de la absorción. | 1 | aplicado | `f1f161a70c… → 6eba8646c6…` |
+| 150 | HERENCIA AGNÓSTICA v11.1, changeset de cierre del núcleo (#150): el Vaciador Evolutivo (Fase F) rechazó nacer con el comando heredado — NEW-E 'rastro del taller en tgd_generate_project_docs.py: ADR-010' — porque su lista de excepciones normativas (citas 'Autoriza:' de cabecera del motor) no conoce el archivo nuevo. El mantenimiento canónico (precedente de fase 11, que añadió sus cuatro módulos nuevos a la misma lista): tgd_evolve.py aprende el archivo en la lista permitir, con su comentario. Además la Skill de onboarding (SKILL_TGD_ONBOARDING.md, pliego firmado) gana el Paso 4½: el expediente de proyecto automático — los proyectos futuros nacen con la capacidad Y la conocen. Cambio de motor + documento de pliego → contract_sync re-ancla el contrato del vaciador. La puerta de cambio INTACTA (D-03). | 2 | aplicado | `6eba8646c6… → 6749f187f4…` |
+| 151 | MICROTEST CONSCIENTE DEL CONTEXTO v11.2: el comprador del núcleo leía ok:false en la fase de veredicto del micro-test corrido sobre la semilla y lo interpretaba como núcleo roto. No era regresión ni defecto: la semilla nace SIN dominio por diseño (el dominio se siembra en el onboarding, no en la fábrica) y la fase exigía VERDE 35/35, que sin dominio es imposible. Corrección de fondo: el veredicto del micro-test se vuelve consciente del contexto con una LÍNEA BASE (validador sobre la copia prístina ANTES de la fundación) — base onboardeada exige VERDE 35/35; semilla/parcial exigen CERO REGRESIÓN de los checks de seguridad/estructura que la base satisface por sí sola, declarando los checks de dominio como fuera de alcance; el scoreboard reporta contexto, línea base, regresión y nota de honestidad. La interpretación viaja documentada en README_MICROTEST.md (raíz del paquete, bajo firma del pliego: reprogramar la lectura del comprador sin re-firmar es el vector S1) y un caso de prueba reproducible demuestra ok:true sobre el taller onboardeado. | 6 | aplicado | `6749f187f4… → 1552a37f5e…` |
+| 152 | MICROTEST FUNDACIÓN AGNÓSTICA v11.2 (complementario al changeset #151): el veredicto consciente del contexto, corrido sobre el núcleo semilla, cazó una regresión REAL de su propia fundación: la spec tomaba prestada la arista D6 -deriva-> ADR-MT-F11, y D6 es un almacén del dominio del TALLER que la semilla no tiene (H06 DEP_ENDPOINT_UNDECLARED en bases sin dominio sembrado). Corrección: la fundación declara su propio nodo de evidencia (entidad MT-ACTA-EVID, acta con evidencia append-only) y la arista nace MT-ACTA-EVID -deriva-> ADR-MT-F11 — ambos extremos los declara la propia spec, de modo que la fundación del micro-test es válida en CUALQUIER base (semilla, parcial u onboardeada) sin tomar prestado el dominio del paquete origen. En el taller onboardeado el efecto es idéntico: H06 sigue VERDE (extremos declarados). Re-anclaje de contratos (contract_sync) porque tgd_microtest_f11.py cambió tras el #151. | 2 | aplicado | `1552a37f5e… → 8bfb04b718…` |
+| 153 | MICROTEST EVIDENCIA VIVA v11.2 (complementario a #151 y #152): el caso de prueba onboardeado (test_microtest_onboardeado.py) escribe su log en 04_Evidencia_Correcciones/onboarding/, y al ser un test que el comprador puede RE-CORRER sobre el paquete extraído, su log es EVIDENCIA VIVA (misma filosofía que microtest_scoreboard.json: corre y no firma). Sin declararlo en EVID_VIVAS, cada re-corrida del caso estancaba el ancla de evidencia del manifiesto y la LINEA BASE del propio micro-test caía a 'parcial' con NEW-02 ROJO sobre la copia prístina — un test de verificación no puede degradar la base que pretende certificar. Corrección: EVID_VIVAS (tgd_checks_v2.py, fuente única que el manifiesto importa) incorpora log_microtest_onboardeado.txt; el log de la corrida de ENTREGA sigue viajando en el zip como evidencia legible, simplemente fuera del ancla. Re-anclaje de contratos (contract_sync) porque tgd_checks_v2.py cambió tras el #151. | 2 | aplicado | `8bfb04b718… → 0384d81f9a…` |
+| 154 | MICROTEST LÍNEA BASE PUBLICADA v11.2 (complementario a #151–#153): la medición de la línea base sobre la copia prístina del sandbox exigía que la copia llegue en su ESTADO PUBLICADO — una copia extraída de un zip puede llegar con WAL pendiente de su origen y con el manifiesto que viaja firmado en el paquete; medir sobre ella sin componer la publicación daba un falso NEW-02 (manifiesto estancado) y degradaba el contexto del TALLER onboardeado a 'parcial'. Corrección en tgd_microtest_f11.py: el montaje ejecuta una mini-publicación de línea base (tgd_generate_views + tgd_manifest) sobre el sandbox ANTES de correr el validador que mide — la base mide su estado publicado, no un accidente de transporte; gsh_pre se sigue tomando después de la fundación, así que la fase de constancia no se falsea (la mini-publicación escribe en el sandbox desechable, nunca en el paquete real). En el núcleo semilla el efecto es nulo (nace publicado y firmado por su propio motor: la mini-publicación es idempotente y las decisiones siguen en 0). Re-anclaje de contratos (contract_sync) porque tgd_microtest_f11.py cambió tras el #153: sin este changeset, el manifiesto del taller REHÚSA re-firmar (P24.8, manifiesto-vs-drift) y la línea base de cualquier copia caería a 'parcial' — el propio sistema obliga a cerrar la puerta antes de medir. | 2 | aplicado | `0384d81f9a… → f9f1975fcc…` |
+| 155 | FASE 12 T-01 (Diseñador 12): enmienda ADR por la puerta ANTES que el código (ADR-012) — declara (a) condiciones del changeset #124 condicionado de fase 11 cumplidas y autoriza la reparación de fondo de A11-H01/H02/H06 (la migración v6 vive en el módulo de telemetría por el límite F13, precedente v4 de ADR-019); (b) SCHEMA_VERSION monótona (enmienda META-5/ADR-017); (c) jev_evaluations a TABLAS_DIARIO como v5c declaró (ADR-021); (d) EVID_VIVAS excluye por nombre de archivo (protocolo de publicación); (e) set_authorizer es defensa en profundidad de las conexiones del motor y NO cierra la conexión cruda (sigue siendo límite ⑤ del ADR-014); (f) el Vaciador sobre el paquete entregado exige re-publicar. Solo prosa: sin código; los changesets de motor (T-02..T-06) van después, cada uno con re-anclaje de contratos. | 6 | aplicado | `f9f1975fcc… → f139997257…` |
+| 156 | FASE 12 (Auditor 12 → Diseñador 12, PROTOTIPO en copia aislada): cierre de fondo de A11-H01 (aborto exception-safe), A11-H02 (op_meta_set con denylist META_RESERVADA), A11-H06 (diario changeset_spec SCHEMA_V6: la spec aceptada se persiste) y de las deudas nuevas del Auditor 12: A12-N01 (migraciones conscientes de versión: solo suben), A12-N02 (jev_evaluations bajo guard total), A12-N03 (EVID_VIVAS excluye por nombre de archivo) y A11-H05 parcial (set_authorizer: DDL denegado en conexiones del motor, ventanas declaradas para migraciones). Requiere enmienda ADR previa en el taller real (ADR-012). | 3 | aplicado | `f139997257… → 39509deadb…` |
+| 157 | FASE 12 T-13 (Diseñador 12): registro de la verdad de las deudas en la base — D11-06 cerrada (T-04 verificado: diario changeset_spec con la spec aceptada persistida y recuperable por query) y D11-07 cerrada parcial por diseño (T-05 verificado: autorizador para las conexiones del motor; la conexión cruda sigue siendo techo ⑤ del ADR-014). El diario cuenta la verdad completa: quién encontró qué, quién lo cerró, con qué evidencia. | 3 | aplicado | `39509deadb… → 73f0e0962c…` |
+| 158 | FASE 13 T-01 (Diseñador 13, sobre el handoff del Auditor 13): enmienda ADR por la puerta ANTES que el código (ADR-012) — autoriza (a) la migración SCHEMA_V7: diario de auditoría con 3 tablas en TABLAS_DIARIO (audit_sessions/audit_findings/audit_reasoning) según AUDIT_SCHEMA_PROPOSAL.md §1.1 v13.1 (bloque verificado ejecutable 6/6 en sandbox, log m2_validacion_ddl.log del handoff), nacimiento EAGER en el changeset (regla adenda v13.1: no lazy como jev_evaluations); (b) el módulo de auditoría tgd-audit (nuevo) como módulo nuevo del motor (presupuesto F13: <48000 B y ≤30 exports, propuesta §2); (c) el cierre por debt_update de A12-N02/A12-N03 y de las deudas nuevas A13-N04/A13-N05/A13-N07 cuando su implementación se verifique; (d) la verificación NEW-E del Vaciador Evolutivo para las 3 tablas nuevas (el diagnóstico del proyecto origen NO viaja en el núcleo); (e) la incorporación de el validador JSON v2 al paquete (A13-N03) con la regla de canal externo: todo JSON publicado pasa el validador; (f) el check 36 SCHEMA_VERSION_MONOTONA (A12-N01) con traslado previo de ~40 líneas de helpers de el módulo de checks del juez a el módulo común del motor y actualización de las aserciones literales 35/35→36/36 de la batería por enmienda; (g) los ADRs de techo de fase 13 (⑤/⑤b, H11, H15+H21+H23+H25 encadenadas, H16/H18, H20/H24, A13-N06, A13-C01). Decisiones del Propietario registradas en ADR-022 y ADR-023: techo de tamaño de archivo de motor 53248 B (52 KiB) con nota en el motivo del changeset correspondiente cuando se use (no 48 KB rígido), cobertura de auditoría SIEMPRE completa (la extensión del informe escala con el riesgo, no la cobertura), y HSM/KMS diferido con triggers T1–T4. Etiquetado corregido: esta es la Fase 13 (Diseñador 13, output v13); el PLAN_MAESTRO_V13.md decía 'Fase 14/Diseñador 14' por off-by-one del Auditor 13 — solo la etiqueta cambia, no el contenido. Solo prosa: sin código; los changesets de motor van después, cada uno con re-anclaje de contratos. | 4 | aplicado | `73f0e0962c… → 140a58287e…` |
+| 159 | FASE 13 T-02 (Diseñador 13, A13-N04): implementación del diario de auditoría nativo SCHEMA_V7 por la puerta — UN changeset con (a) la migración V7: 3 tablas en régimen TABLAS_DIARIO (audit_sessions/audit_findings/audit_reasoning) + 3 índices, DDL exacto de AUDIT_SCHEMA_PROPOSAL.md §1.1 v13.1 (verificado ejecutable 6/6 en sandbox por el Auditor 13, log m2_validacion_ddl.log), nacimiento EAGER dentro de la propia transacción del changeset (regla adenda v13.1: NO lazy como jev_evaluations — una base que nunca audite nunca materializa la tabla es inaceptable); (b) el módulo de auditoría tgd-audit NUEVO del motor (superficie: abrir/cerrar sesión, registrar hallazgo, registrar razonamiento, consultar, --verificar, registrar_regeneracion — 6 exports, bajo presupuesto F13) cuya escritura corre en sesión del motor (guard NEW-01 exige TX_OWNER); (c) la verificación NEW-E del Vaciador para las 3 tablas nuevas (el diagnóstico del proyecto origen NO viaja en el núcleo — mismo régimen que el diario de outcomes); (d) las aristas de grafo de los ADRs de fase 13 (ADR-022 deriva de ADR-014; ADR-023 deriva de ADR-017 y autoriza D3; ADR-024 deriva de ADR-021 y autoriza D1) — cierra el H07 de la enmienda #158; (e) debt_insert de las deudas nuevas del Auditor 13 (A13-N04, A13-N05, A13-N07) con su ataque, y del ajuste de techo A13-C01 a la luz de ADR-023; (f) contract_sync: true — el contrato AST del módulo nuevo se ancla en la MISMA transacción. Cambios de MOTOR (tgd-audit nuevo, telemetría con preparar_schema_v7, módulo común con TABLAS_DIARIO+3, vaciador con NEW-E, escáner con techo 52 KiB de ADR-023) viajan por contract_sync: el motor solo cambia por contract_sync y la base por la puerta. NOTA DE TECHO (criterio F13-TECHO-52K-NOTA): ningún archivo de motor queda entre 48000 y 53248 B tras este changeset. | 4 | aplicado | `140a58287e… → 64073e216a…` |
+| 160 | FASE 13 T-02b (Diseñador 13): ajuste del código del motor que el changeset #159 dejó pendiente — la constante de versión de esquema soportada debe declarar 7 (SCHEMA_V7) para que el motor que introduce la migración del diario de auditoría acepte las bases que él mismo migra (fail-closed META-5/ADR-017: el rechazo hacia adelante compara la base contra el motor; un motor v6 con base v7 se autobloquea). Sin este cambio el validador emite SCHEMA_FUTURE_REJECTED sobre la base que el propio changeset #159 produjo. Va como changeset propio con contract_sync porque toca el módulo común; es parte del criterio 2 de PLAN_MAESTRO P2 (validate VERDE tras publicar). NOTA DE TECHO (F13-TECHO-52K-NOTA): ningún archivo queda entre 48000 y 53248 B. | 2 | aplicado | `64073e216a… → 3680c5b6fa…` |
+| 161 | FASE 13 T-03 (Diseñador 13): cierre por debt_update de las deudas del Auditor 12 verificadas por el Auditor 13 y ahora verificadas en vivo sobre el taller v13 por el Diseñador 13 (PLAN_MAESTRO P3). A12-N02: el diario de JEV está bajo guard total desde #156 y el re-run de AT-16 sobre v13 muestra INSERT/UPDATE crudo BLOQUEADO por la sesión del motor con validate VERDE — evidencia en 04_Evidencia_Correcciones/fase13/. A12-N03: EVID_VIVAS excluye por nombre desde #156 y el re-run de AT-18 (re-corrida del caso onboordeado, descubierto por glob) mantiene VERDE 35/35 — evidencia en 04_Evidencia_Correcciones/fase13/. Las notas citan la evidencia AT-16/AT-18 de fase 13 exigida por el plan. Sin cambios de motor: no requiere contract_sync. | 3 | aplicado | `3680c5b6fa… → ab9fb4dd2e…` |
+| 162 | FASE 13 T-05 (Diseñador 13, A13-N03): incorporación del validador JSON v2 al paquete por la puerta — el validador que el Auditor 13 construyó (Misión 3) y entregó en su handoff (05_Herramientas_Auditor) viaja ahora EN el paquete del taller (06_Herramientas_Auditor/), cerrando la deuda de reproducibilidad del prevuelo (el Diseñador 12 citaba un validar_json que no viajaba). REGLA DE CANAL EXTERNO (documentada en el ADR ya registrado por #158 y en VALORES_EXTERNOS_FASE_13): todo JSON publicado por cualquier fase pasa el validador y se cita su corrida. Verificado en vivo sobre v13: selftest 25/25 VERDE (log fase13/validar_json_v2_selftest_v13.log) y las 5 specs de fase 13 + el FIX_REPORT del Auditor 13 → valido:true 6/6. El archivo NO es módulo del motor (directorio 06_Herramientas_Auditor, fuera del escaneo de contratos): no toca el motor ni requiere contract_sync. Cierre de DEUDA-A13-N03 por debt_update con nota de evidencia. | 2 | aplicado | `ab9fb4dd2e… → ad2f02955a…` |
+| 163 | FASE 13 T-06 (Diseñador 13, A12-N01): check 36 SCHEMA_VERSION_MONOTONA — la versión del esquema declarada en ssot_meta solo sube, jamás baja. IMPLEMENTACIÓN (elección declarada): el check vive en el módulo del validador, tamaño resultante 46876 B, bajo el límite original de 48000 B: NO se necesitó el techo de 52 KiB de ADR-023 para este archivo ni mover helpers a common; el módulo de checks del juez NO se tocó y A13-C01 queda como techo registrado) — el plan contemplaba mover código SOLO si la holgura no alcanzaba; alcanzó. La enmienda autoriza: (a) el check 36 nuevo con su criterio; (b) la actualización de las aserciones literales de la batería que esperan VERDE 35/35 → VERDE 36/36 (las apariciones de la cifra en los módulos de batería: es la REGLA 2 del plan, batería 88/88 o 87/87 con aserciones actualizadas por enmienda — se actualizan por contract_sync en ESTE changeset); (c) el cierre de A12-N01 por debt_update con nota del AT-13 re-run. Criterio de aceptación del plan: validate VERDE 36/36 y AT-13 re-run (fijar versión a un valor menor → sesión legítima → la versión queda en el máximo). | 4 | aplicado | `ad2f02955a… → 8755a281a7…` |
+| 164 | FASE 13 T-07 (Diseñador 13): ADRs de techo por la puerta — formaliza como arquitectura declarada lo que la evidencia de ataque ya demostró que es techo (no pereza). Cada techo cita su ataque con sha256. ADR-025 registra los techos de fase 13: ⑤/⑤b (DDL crudo ejecuta; VERDE fabricable — solo el canal separado delata), H11 (amnistía de 47 tokens del diccionario), H15+H21+H23+H25 (criptografía declarativa e identidad de operador, encadenadas — cerrables solo con HSM/KMS, ver ADR-022 con triggers T1-T4), H16/H18 (diario residual y evidencia viva: crecen por diseño, ancla de prefijo + exclusiones por nombre), H20/H24 (núcleo nace ROJO esperado hasta onboarding), A13-N06 (hueco forense histórico 1-155: 163 changesets vs 8 specs en diario — reinsertar specs históricas sería fabricar evidencia), A13-C01 (holgura del módulo de checks del juez — ya resuelta como techo por ADR-023 de 52 KiB). El ADR lleva su arista de grafo (deriva de ADR-014) y las deudas afectadas pasan a estado revisada (techo formalizado, no deuda vencida). Sin cambios de motor: no requiere contract_sync. | 13 | aplicado | `8755a281a7… → 246f1f0c05…` |
+| 165 | FASE 13 T-08 (Diseñador 13): corrección del Vaciador Evolutivo — el módulo del diario de auditoría (tgd-audit) cita ADR-024/021/014 en su cabecera de AUTORIZACIÓN (mismo patrón que el resto del motor: 'Autoriza:' en cabecera) pero no estaba en la lista de excepciones normativas de la verificación de universalidad NEW-E, y el Vaciador abortaba con 'rastro del taller' al regenerar el núcleo. La corrección añade el archivo a la lista (una línea, mismo precedente que fase 11 cuando el motor ganó cuatro módulos). El Vaciador se re-corre completo tras el changeset como criterio de aceptación: núcleo regenerado con clave nueva, verificación NEW-E de las tablas de auditoría (vacías en el núcleo) y micro-test de la semilla ok:true. Cambio de motor: viaja con contract_sync. NOTA DE TECHO: ningún archivo de motor entre 48000 y 53248 B. | 3 | aplicado | `246f1f0c05… → 8cacee55e7…` |
+| 166 | F15 T-01 (Evaluador 14, plan F15): fix F14-F01 + PREFLIGHT_GATE_OBLIGATORIO + DB_PATH_GUARD + check 37 HONESTY + batería 37/37 con P28 — TODO el motor re-anclado por contract_sync en UN changeset (ADR-026 §1-§4) | 2 | aplicado | `8cacee55e7… → 9bd36ac3db…` |
+| 167 | F15 T-02 (Evaluador 14): ADR-026 por la puerta con sus 3 criterios bloqueantes, aristas al grafo y errata ADR-022 §6 (trigger T1 YA disparado: cruce 2026-11-05 07:47:44, zip=12505) | 4 | aplicado | `9bd36ac3db… → dfd862ea70…` |
+| 168 | F15 T-03 (Evaluador 14): cierre de DEUDA-OPS-MUERTAS (protocolo P12 demostrado por esta auditoría en DOS sandboxes: 25/25 ops, VERDE 36/36, changesets #166-#180 del sandbox, ADR-026 §5 lo autoriza) y DEUDA-SIN-CUOTAS→revisada (umbral 10⁴ ya cruzado: 12505 en el zip; techo documentado por ADR-026 §6) | 3 | aplicado | `dfd862ea70… → ec8a0f07a4…` |
+| 169 | F15 T-04a: capability_declare de tgd_sandbox.py (ADR-026 §1) ante el gate de absorción — par archivo-contrato | 1 | aplicado | `ec8a0f07a4… → 365dbf3f26…` |
+| 170 | F15 T-04b: capability_retire de tgd_sandbox.py — el módulo se retira por event sourcing (la DECISIÓN §1 queda; el archivo no viaja en esta entrega) | 1 | aplicado | `365dbf3f26… → 93cc551bf8…` |
+| 171 | F15 T-05a: capability_declare de docs_f15.py (ADR-026 §5) — regeneración documental como par archivo-contrato | 1 | aplicado | `93cc551bf8… → db1ba6edeb…` |
+| 172 | F15 T-05b: capability_retire de docs_f15.py — retiro por event sourcing (la decisión §5 queda; el archivo no viaja) | 1 | aplicado | `db1ba6edeb… → 5bec95e2a6…` |
+| 173 | F15 T-06: cierre del registro de fase 15 — retiros de residuos declarados (5 archivos + regeneración documental del dominio vivo CAFETERIA al eslabón actual) | 1 | aplicado | `5bec95e2a6… → 5bec95e2a6…` |
+| 174 | ABORT tgd_amend: CHECK constraint failed: estado IN ('draft','accepted','superseded','retired') | 0 | abortado | `5bec95e2a6… → 5bec95e2a6…` |
+| 175 | F16 · ADR-027 (draft: propuesta no aceptada) por la puerta: registro de formas canónicas de operaciones y procedimientos — 1 decisión + 9 criterios F16 + 7 aristas; incorpora las correcciones N7-1 y N7-2 de la auditoría de cuarta ronda | 3 | aplicado | `5bec95e2a6… → 6364344e5b…` |
+| 176 | F16 FASE 0 · aceptación del ADR-027 (draft→accepted) por la puerta: el Propietario aprueba con la condición de demostración E1-E4 en sandbox² antes de inyectar; enmienda de taxonomía a ADR-018 (forma_operacion/forma_procedimiento) y umbral de grandfathering FASE_16_PATTERNS_DESDE=changeset #176 (C3 del propio ADR) | 3 | aplicado | `6364344e5b… → f4a71a36db…` |
+| 177 | F16 CS-1 (motor, inyección al original tras certificado sandbox² A==B 666050b9…): migración V8 por changeset (11 columnas de forma en system_patterns + diarios pattern_proposals/pattern_absorptions bajo guard total 87→93 + índice único patron_id D-01) y contratos del motor F16 re-anclados (arbiter, help-pattern, hook post-commit, check 38, N6a/N6b, batería P29-P32) — ADR-027 §1/§8/§10/§11 aplicado por la puerta | 1 | aplicado | `f4a71a36db… → e0f319fb51…` |
+| 178 | F16 CS-2 (datos): los 6 fundadores del registro de formas por la puerta en su PROPIO changeset (ADR-027 §9) — 4 operaciones (CHAIN-001, ABORT-002, EXPECTHASH-003, DECRET-004; forma extraída del código, ref ADR-027 accepted) + 2 procedimientos (SANDBOX-001, HONESTY-001; verdad por ejecución con battery_proof P29/P30, ref ADR-026 accepted, evidencia: logs de certificación F15 citados con sha) — scope=universal en los 6 (lo motor-derivable viaja con cada hijo, N3) | 1 | aplicado | `e0f319fb51… → 4724c5876d…` |
+| 179 | v17 · mitigación ⑤b por la puerta (DECISIÓN DEL PROPIETARIO firmada; PASO 2): la clave raíz del motor pasa a variable de entorno del proceso — fail-closed si ausente; HSM/KMS diferido con trigger T5 (primer cliente pagando o requisito de compliance); el canal externo sigue como defensa operativa. Consecuente: el vaciador evolutivo deja de inyectar la clave del núcleo hijo en el código (se entrega por canal separado). Contratos re-anclados (contract_sync). | 1 | aplicado | `4724c5876d… → c9286815b3…` |
+| 180 | v17 · enmienda de ADR-022 por la puerta (PASO 4): registra la decisión firmada del Propietario — mitigación parcial de ⑤b (la clave raíz en variable de entorno desde v17), trigger T5 (primer cliente pagando o requisito de compliance), ataque bloqueado (leer el zip y encontrar la llave) y ataque que sigue posible (leer el proceso). Re-firma del manifiesto ya aplicada con la clave nueva. | 1 | aplicado | `c9286815b3… → d316b33660…` |
+| 181 | v17 · D-05 (cierre F17): la batería adversarial asertaba el conteo de checks del validador congelado en fases previas (37/37, 36/36); desde F16 son 38 (check 38 registro de formas). Los asertos pasan a dinámicos: VEREDICTO VERDE con N==N y cero defectos — la cifra del validador crece con cada fase y los asertos no deben desfasarse otra vez. Corregidas P24.6 (f8), P24.7 (f10), P25.23 (f11b), P27.13 (f11d). Contratos re-anclados (contract_sync). | 1 | aplicado | `d316b33660… → 80ccbac1c3…` |
+| 182 | v17 · prueba de la skill SKILL_TGD_PROYECTO_v17 (§2): ciclo completo preflight → amend documentado en SKILL_TEST.log — cambio trivial meta_set, sin efecto funcional. | 1 | aplicado | `80ccbac1c3… → 8ca90de8f9…` |
+| 183 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_generate_estado.py excede límites: HEADER_LINE_MISSING: sin línea de cabecera de conexiones | 0 | abortado | `8ca90de8f9… → 8ca90de8f9…` |
+| 184 | F18 T-01 (Ejecutor 18): ADR-028 por la puerta — régimen de actualización de la documentación de estado (SOLICITADA, con criterio observable por digest de sección) + criterio F18-REGIMEN + generador tgd_generate_estado.py bajo contrato + digest de la skill v18 registrado en meta | 6 | aplicado | `8ca90de8f9… → b5243957db…` |
+| 185 | F20-A · gobernanza de hallazgos del diagnóstico conductual F19-B: ADR-030 (régimen — una deuda sin comando de reproducción no se registra) + 4 deudas reproducidas (H1, H2, H4, H5) + aristas de linaje. H3 NO REPRODUCIDO no se registra: la métrica C10 sí está publicada en el canal externo de la fase 16. | 3 | aplicado | `b5243957db… → 8f5ba8e641…` |
+| 186 | F21 (Ejecutor): el análisis de impacto pasa de práctica del agente a PUERTA del sistema — ADR-031 + criterio F21-IMPACTO + deuda del límite de cobertura del grafo. Primer changeset que declara su propio impacto (bootstrapping: corre por el código que instala). | 5 | aplicado | `8f5ba8e641… → 3cad42595f…` |
+| 187 | F16 arbiter: PAT-FORM-CHAIN-001 gana la variante ['impacto'] (propuesta #1, validada contra el código local — changeset por la puerta) | 2 | aplicado | `3cad42595f… → 7ec2e34018…` |
+| 188 | F16 arbiter: drift de módulo en PAT-FORM-ABORT-002 — marcado requiere_revalidacion=1 (hash citado bf1752de001d… ≠ vivo 7a4e090932fb…) | 2 | aplicado | `7ec2e34018… → 6817c94f7c…` |
+| 189 | F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado bf1752de001d… ≠ vivo 7a4e090932fb…) | 2 | aplicado | `6817c94f7c… → d19a4a1d85…` |
+| 190 | F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado bf1752de001d… ≠ vivo 7a4e090932fb…) | 2 | aplicado | `d19a4a1d85… → f38c38a72a…` |
+| 191 | F16 arbiter: revalidación de PAT-FORM-ABORT-002 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `f38c38a72a… → 359cbc37af…` |
+| 192 | F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `359cbc37af… → 2c4dcb4591…` |
+| 193 | F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `2c4dcb4591… → dbdff422df…` |
+| 194 | F22-B CS-A (Ejecutor): cobertura declarada del grafo — ADR-032 + entidades módulos contratados + nodos CRIT:<code> + aristas derivadas (refs_nivel1 · criteria.decision_id) · regla del no-huérfano en el mismo changeset · enmienda del criterio F21-IMPACTO. Changeset de DATOS: no toca el motor. | 6 | aplicado | `dbdff422df… → a219e5f616…` |
+| 195 | F22-F (Ejecutor): fix NEW-E del Vaciador — tgd_generate_estado.py entra a la lista de excepciones del scan (mismo precedente que fases 11/13/15/16: cita ADR-028 en su cabecera Autoriza:, como el resto del motor) para que el hijo regenere tras CS-A. Changeset de MOTOR con contract_sync; sandbox² previo certificado (mismo parche en dos copias → mismo hijo en contenido). Cierra el defecto declarado F21-D2/F22B-D3. | 4 | aplicado | `a219e5f616… → 23cb02378f…` |
+| 196 | F22-G (Ejecutor): enmienda R9 (ADR-033 en el pliego) + mecanismo de auto-derivación del grafo (ADR-034, módulo tgd_graph.py + hook en la puerta) — los 4 módulos bloqueados pasan a ser nodos derivados del contrato (dogfooding); changeset de MOTOR con contract_sync. Sandbox² previo. NO toca H1/H2/H4/H5 ni cierra ⑤b; puente provisional hasta contract_edges (CS-C). | 6 | aplicado | `23cb02378f… → 3850cb87ee…` |
+| 197 | F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado requiere_revalidacion=1 (hash citado 7a4e090932fb… ≠ vivo 220c996a3676…) | 2 | aplicado | `3850cb87ee… → 656823d9b3…` |
+| 198 | F16 arbiter: drift de módulo en PAT-FORM-ABORT-002 — marcado requiere_revalidacion=1 (hash citado 7a4e090932fb… ≠ vivo 220c996a3676…) | 2 | aplicado | `656823d9b3… → 2e1490d137…` |
+| 199 | F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado 7a4e090932fb… ≠ vivo 220c996a3676…) | 2 | aplicado | `2e1490d137… → a9d79f89ad…` |
+| 200 | F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado 7a4e090932fb… ≠ vivo 220c996a3676…) | 2 | aplicado | `a9d79f89ad… → 4d70d11e5e…` |
+| 201 | F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `4d70d11e5e… → 953c923f40…` |
+| 202 | F16 arbiter: revalidación de PAT-FORM-ABORT-002 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `953c923f40… → fe56df18e3…` |
+| 203 | F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `fe56df18e3… → d62317af68…` |
+| 204 | F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `d62317af68… → b9b6fb3619…` |
+| 205 | F22-G G.7: prueba de módulo nuevo EN EL ORIGINAL — el grafo lo deriva solo (sin changeset manual de cobertura) | 2 | aplicado | `b9b6fb3619… → cb9dc12c55…` |
+| 206 | F22-G G.7: prueba de módulo nuevo EN EL ORIGINAL — el grafo lo deriva solo (sin changeset manual de cobertura) | 2 | aplicado | `cb9dc12c55… → 65eea3bd0d…` |
+| 207 | F22-G G.7: prueba de módulo nuevo EN EL ORIGINAL — el grafo lo deriva solo (sin changeset manual de cobertura) | 2 | aplicado | `65eea3bd0d… → bd2a3c09bb…` |
+| 208 | F22-G G.7: retiro del módulo ficticio de prueba — capability_retire por la puerta (event sourcing, ADR-020 §4: archivo+contrato se retiran juntos) | 3 | aplicado | `bd2a3c09bb… → f8cce08f51…` |
+| 209 | F22-I (Ejecutor): reparación del defecto latente del F22-G original + observabilidad — ADR-037 (enum tipo_arista extendido con 'usa', migración V9: recreada la tabla, el motor deriva las 78 aristas de contracts.conexiones que el CHECK cerrado tragaba en silencio) y ADR-038 (OBS-1 delivered==running, OBS-2 derivation==reality, OBS-3 intent==success + tgd_restore.py resume-from-ZIP). Cambio de MOTOR con contract_sync. Sandbox² previo. NO toca H1/H2/H4/H5 ni cierra ⑤b; NO implementa CS-B/CS-C. | 5 | aplicado | `f8cce08f51… → e78544ae5c…` |
+| 210 | F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado requiere_revalidacion=1 (hash citado 220c996a3676… ≠ vivo 61eac6873456…) | 2 | aplicado | `e78544ae5c… → 88419eb6b4…` |
+| 211 | F16 arbiter: drift de módulo en PAT-FORM-ABORT-002 — marcado requiere_revalidacion=1 (hash citado 220c996a3676… ≠ vivo 61eac6873456…) | 2 | aplicado | `88419eb6b4… → aad479c310…` |
+| 212 | F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado 220c996a3676… ≠ vivo 61eac6873456…) | 2 | aplicado | `aad479c310… → 1e048c9635…` |
+| 213 | F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado 220c996a3676… ≠ vivo 61eac6873456…) | 2 | aplicado | `1e048c9635… → 942e37d65d…` |
+| 214 | F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `942e37d65d… → 4a9774aabe…` |
+| 215 | F16 arbiter: revalidación de PAT-FORM-ABORT-002 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `4a9774aabe… → 53891a33cc…` |
+| 216 | F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `53891a33cc… → 1e92c2b7ec…` |
+| 217 | F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `1e92c2b7ec… → 41771bea0d…` |
+| 218 | F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado requiere_revalidacion=1 (hash citado 61eac6873456… ≠ vivo c6ddf4f30588…) | 2 | aplicado | `41771bea0d… → cace1b4905…` |
+| 219 | F16 arbiter: drift de módulo en PAT-FORM-ABORT-002 — marcado requiere_revalidacion=1 (hash citado 61eac6873456… ≠ vivo c6ddf4f30588…) | 2 | aplicado | `cace1b4905… → b771fe3f3c…` |
+| 220 | F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado 61eac6873456… ≠ vivo c6ddf4f30588…) | 2 | aplicado | `b771fe3f3c… → 1a7a5c7813…` |
+| 221 | F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado 61eac6873456… ≠ vivo c6ddf4f30588…) | 2 | aplicado | `1a7a5c7813… → c4ba704ebf…` |
+| 222 | F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `c4ba704ebf… → 9c2d494300…` |
+| 223 | F16 arbiter: revalidación de PAT-FORM-ABORT-002 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `9c2d494300… → 96d626d441…` |
+| 224 | F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `96d626d441… → 68416be66c…` |
+| 225 | F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `68416be66c… → 7363db2cf7…` |
+| 226 | F22-I: re-ancla de contratos del motor tras el parche del fixture P27.13 (tgd_battery_f11d.py: la copia de la batería re-registra su entrega tras el amend para que OBS-1 siga VERDE — mismo protocolo del taller real, ADR-038 §OBS-1). Cambio de motor con contract_sync, sin tocar datos. | 2 | aplicado | `7363db2cf7… → fdfdb5a78c…` |
+| 227 | F22-I: re-ancla de contratos tras el hook OBS-1 en tgd_amend (la entrega registrada avanza con el commit del propio taller: delivered == running se mantiene en el flujo legítimo; el registro manual de empaquetado/restore queda como fuente primaria — ADR-038 §OBS-1, enmienda del mismo changeset). | 2 | aplicado | `fdfdb5a78c… → 63cab61135…` |
+| 228 | F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado requiere_revalidacion=1 (hash citado c6ddf4f30588… ≠ vivo 54ef7036ec47…) | 2 | aplicado | `63cab61135… → 25a78c4188…` |
+| 229 | F16 arbiter: drift de módulo en PAT-FORM-ABORT-002 — marcado requiere_revalidacion=1 (hash citado c6ddf4f30588… ≠ vivo 54ef7036ec47…) | 2 | aplicado | `25a78c4188… → 869477083b…` |
+| 230 | F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado c6ddf4f30588… ≠ vivo 54ef7036ec47…) | 2 | aplicado | `869477083b… → 98b6e19389…` |
+| 231 | F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado c6ddf4f30588… ≠ vivo 54ef7036ec47…) | 2 | aplicado | `98b6e19389… → 4217357b95…` |
+| 232 | F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `4217357b95… → d9e8581fba…` |
+| 233 | F16 arbiter: revalidación de PAT-FORM-ABORT-002 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `d9e8581fba… → 005959d532…` |
+| 234 | F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `005959d532… → 48cba841cf…` |
+| 235 | F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `48cba841cf… → dbbbae4516…` |
+| 236 | F22-C (Ejecutor, CS-B): clausura transitiva con filtro y tope — ADR-035: la pared exige impacto.nodos_transitivos (clausura filtrada afecta/implementa/valida/usa, BFS determinista, tope 34 medido sobre el corpus: rechazo 8.8% < 10%), código nuevo PREFLIGHT_IMPACTO_TRANSITIVO_INCOMPLETO, rol dependiente_transitivo en impact_analyses, arbiter declara transitivos. Cambio de MOTOR con contract_sync. Sandbox² previo. NO toca CS-C, H1/H2/H4/H5 ni cierra ⑤b; NO relaja R13 (la clausura es MÁS exigencia). | 5 | aplicado | `dbbbae4516… → 25e4fceba0…` |
+| 237 | F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado requiere_revalidacion=1 (hash citado 54ef7036ec47… ≠ vivo d3201e8f6396…) | 2 | aplicado | `25e4fceba0… → e5072809a8…` |
+| 238 | F16 arbiter: drift de módulo en PAT-FORM-ABORT-002 — marcado requiere_revalidacion=1 (hash citado 54ef7036ec47… ≠ vivo d3201e8f6396…) | 2 | aplicado | `e5072809a8… → 531a90d393…` |
+| 239 | F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado 54ef7036ec47… ≠ vivo d3201e8f6396…) | 2 | aplicado | `531a90d393… → 5a0d375a5f…` |
+| 240 | F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado 54ef7036ec47… ≠ vivo d3201e8f6396…) | 2 | aplicado | `5a0d375a5f… → c89335d6cb…` |
+| 241 | F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `c89335d6cb… → 89e31732ad…` |
+| 242 | F16 arbiter: revalidación de PAT-FORM-ABORT-002 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `89e31732ad… → b76e84530e…` |
+| 243 | F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `b76e84530e… → 713d54a566…` |
+| 244 | F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `713d54a566… → ce4bdb1cc3…` |
+| 245 | F22-C: re-ancla de contratos tras el parche del fixture P23.12 (tgd_battery_f10.py: el fixture computa y declara la clausura transitiva filtrada de sus semillas D1/ADR-000 — misma consulta que la pared, ADR-035; la exigencia R13-bis aplica a los fixtures de batería sin auto-exención, precedente F21/F22-I de fixtures adaptados con changeset propio). Cambio de motor con contract_sync. | 2 | aplicado | `ce4bdb1cc3… → 9eb8ec4664…` |
+| 246 | F22-C: re-ancla de contratos tras el parche de tgd_evolve (el núcleo nace con SCHEMA_VERSION=10 — esquema vivo del padre con el enum de rol extendido; continuación de la corrección F22-I de v9, ADR-035). Cambio de motor con contract_sync. | 2 | aplicado | `9eb8ec4664… → 1c56c15255…` |
+| 247 | F22-L (Ejecutor, ADR-039): gobernanza de tareas + cierre del gap R.5 de F22-K — migración V11 (tabla tasks en TABLES, gobernada), op task_upsert, GATE de fases, check TASKS (tgd_tasks_check.py), check SPEC-ANCLA + ancla diarios.changeset_spec en NEW-02/manifiesto; validate 41→43. TECHO de contrato 53248→57344B y exports 30→34 (precedente F13/ADR-023 con declaración; deuda DEUDA-F22L-TECHO-56K). | 6 | aplicado | `1c56c15255… → 72e9538894…` |
+| 248 | F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado requiere_revalidacion=1 (hash citado d3201e8f6396… ≠ vivo cc70e53b1fe0…) | 2 | aplicado | `72e9538894… → d6cd1206d0…` |
+| 249 | F16 arbiter: drift de módulo en PAT-FORM-ABORT-002 — marcado requiere_revalidacion=1 (hash citado d3201e8f6396… ≠ vivo cc70e53b1fe0…) | 2 | aplicado | `d6cd1206d0… → 85a94945d1…` |
+| 250 | F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado d3201e8f6396… ≠ vivo cc70e53b1fe0…) | 2 | aplicado | `85a94945d1… → 6862bd7084…` |
+| 251 | F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado d3201e8f6396… ≠ vivo cc70e53b1fe0…) | 2 | aplicado | `6862bd7084… → ba32cd7560…` |
+| 252 | F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `ba32cd7560… → d979fe9ab6…` |
+| 253 | F16 arbiter: revalidación de PAT-FORM-ABORT-002 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `d979fe9ab6… → e6fa2475bd…` |
+| 254 | F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `e6fa2475bd… → b166a93c40…` |
+| 255 | F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `b166a93c40… → c86615ba69…` |
+| 256 | F22-L (Ejecutor, ADR-039 §2/§4): siembra del registro de tareas de gobernanza — 4 completadas de F22-L (T01–T04, con evidencia y changeset), 1 saltada con declaración (T05: test adversarial del GATE → F22-Q; REGLA RECTORA: nada se retira, el GATE sigue ACTIVO), 8 pendientes con prioridad (F22-M b-3 p1 · F22-M-T02 ancla ya hecha p1 · F22-N H2 p1 · F22-O H5 p1 · F22-P F23 p1 · F22-Q auto-mecanismos p2 · F22-R CS-C p3 · F22-S TOTP/HSM ⑤b p3) y las deudas de F22-K (MEMORIA_GENERACION p2, zona ciega pre-#156 p3). | 1 | aplicado | `c86615ba69… → 20ff5ae378…` |
+| 257 | F22-M-02 (Ejecutor, Parte 0): registra las 12 tareas F22-M-01 entregables en el taller y corrige la discrepancia decidida por el Propietario — C03/C04/C09 a p1* (INTEGER 1); el plan p1* prevalece sobre el registro p3/p3/p2 | 2 | aplicado | `20ff5ae378… → 5b8fc041ac…` |
+| 258 | F22-M-02 (Ejecutor, C03): registra CS-D — scan por símbolo, propuesta F22-A — como tarea p3 ('solo si aporta', mismo criterio que CS-C aplicó): la capacidad existe en el core (tgd_contract_scan.py) pero no está conectada al gate; se decide registrarla, no descartarla (REGLA RECTORA: no se retira sin declaración medida). Con esto la corrección C03 QUEDA EJECUTADA: transición de F22-M-01-T03 a completada con este changeset | 2 | aplicado | `5b8fc041ac… → c3fda12235…` |
+| 259 | ABORT tgd_amend: GATE_TAREAS_FASE: tareas p1 de fases anteriores sin cerrar (F22-M-01-T04 (F22-M-01); F22-M-01-T09 (F22-M-01)) — completarlas o saltarlas con declaración (F22-L, ADR-039) | 0 | abortado | `c3fda12235… → c3fda12235…` |
+| 260 | ABORT tgd_amend: GATE_TAREAS_FASE: tareas p1 de fases anteriores sin cerrar (F22-M-01-T04 (F22-M-01); F22-M-01-T09 (F22-M-01)) — completarlas o saltarlas con declaración (F22-L, ADR-039) | 0 | abortado | `c3fda12235… → c3fda12235…` |
+| 261 | ABORT tgd_amend: GATE_TAREAS_FASE: tareas p1 de fases anteriores sin cerrar (F22-M-01-T04 (F22-M-01); F22-M-01-T09 (F22-M-01)) — completarlas o saltarlas con declaración (F22-L, ADR-039) | 0 | abortado | `c3fda12235… → c3fda12235…` |
+| 262 | ABORT tgd_amend: GATE_TAREAS_FASE: tareas p1 de fases anteriores sin cerrar (F22-M-01-T04 (F22-M-01); F22-M-01-T09 (F22-M-01)) — completarlas o saltarlas con declaración (F22-L, ADR-039) | 0 | abortado | `c3fda12235… → c3fda12235…` |
+| 263 | F22-M-02 (Ejecutor, C04): el Propietario no decidió en el kickoff entre (a) generar VALORES_EXTERNOS_F22.txt o (b) ADR de discontinuación — FALLBACK del pliego: la corrección C04 queda pendiente p1* EN F22-M-02 (fase actual: el gate de fases la admite abierta) esperando decisión; el canal de F22-M-02 se genera aparte por especificación (no decide el de F22) | 2 | aplicado | `c3fda12235… → a230b367d0…` |
+| 264 | F22-M-02 (Ejecutor, C08): fe de erratas del inventario F22-L — 3 errores con cita textual (ruta bóveda, canal externo, cobertura por categorías); conecta el inventario declarado con el medido; el ZIP firmado de F22-L no se toca | 2 | aplicado | `a230b367d0… → 82fe97825c…` |
+| 265 | F22-M-02 (Ejecutor, C09 · Parte 2): incorpora el mapa de la brecha capacidad↔gate — módulos nuevos tgd_connections_index.py (generador determinista del índice productor→consumidores→alimenta_gate) y tgd_connections_check.py (check 44 CONNECTIONS_DECLARED) + registro en tgd_validate.py; contratos re-anclados por contract_sync; la clausura transitiva del grafo (34 importadores) va declarada completa | 2 | aplicado | `82fe97825c… → e626f6f4f7…` |
+| 266 | F22-M-02 (Ejecutor, C09 · Parte 2bis): vincula la ejecución de C09 a su rastro en el diario (changeset #265: módulos + check 44 + índice) — TASK_HUERFANA cerrada (ADR-039 §2.i); T09 completada | 2 | aplicado | `e626f6f4f7… → 0be1bacf17…` |
+| 267 | F22-M-02 (Ejecutor, C09 · Parte 2ter): re-ancla el contrato de tgd_connections_check.py tras refinar el grandfathering (flag explícito en el índice + motivo declarado) — mismo changeset de C09, contrato a disco | 2 | aplicado | `0be1bacf17… → 8bbe0d414b…` |
+| 268 | ABORT tgd_amend: CHECK constraint failed: domain IN ('arquitectura','proceso','flujo de datos') | 0 | abortado | `8bbe0d414b… → 8bbe0d414b…` |
+| 269 | F22-M-02 (Ejecutor, C10): declara la naturaleza del GSH dbbff422 citado por F22-H — hash de SANDBOX (0/512 apariciones en la cadena del diario, medido): todo hash citado declara su origen | 2 | aplicado | `8bbe0d414b… → a6175ab18f…` |
+| 270 | F22-M-02 (Ejecutor, C11): las 2 productoras 'auditoría pura' (jev_evaluations, broker_events) quedan clasificadas por medición del índice (FROM/JOIN reales: 0 lectores de gate) y REGISTRADAS como pendientes p2 esperando decisión del Propietario (conectarlas a un check o aceptarlas como auditoría declarada) — fallback del pliego aplicado | 3 | aplicado | `a6175ab18f… → 6142548edf…` |
+| 271 | F22-M-02 (Ejecutor, C10): declara la naturaleza del GSH dbbff422 citado por F22-H — hash de SANDBOX (0/512 apariciones en la cadena del diario, medido): todo hash citado declara su origen | 2 | aplicado | `6142548edf… → 389bed0814…` |
+| 272 | F22-M-02 (Ejecutor, C11): las 2 productoras 'auditoría pura' (jev_evaluations, broker_events) quedan clasificadas por medición del índice (FROM/JOIN reales: 0 lectores de gate) y REGISTRADAS como pendientes p2 esperando decisión del Propietario (conectarlas a un check o aceptarlas como auditoría declarada) — fallback del pliego aplicado | 3 | aplicado | `389bed0814… → 3d29002d18…` |
+| 273 | F22-M-02 (Ejecutor, C10): declara la naturaleza del GSH dbbff422 citado por F22-H — hash de SANDBOX (0/512 apariciones en la cadena del diario, medido): todo hash citado declara su origen | 2 | aplicado | `3d29002d18… → 6384a3059f…` |
+| 274 | F22-M-02 (Ejecutor, C11): las 2 productoras 'auditoría pura' (jev_evaluations, broker_events) quedan clasificadas por medición del índice (FROM/JOIN reales: 0 lectores de gate) y REGISTRADAS como pendientes p2 esperando decisión del Propietario (conectarlas a un check o aceptarlas como auditoría declarada) — fallback del pliego aplicado | 3 | aplicado | `6384a3059f… → dcd042fcd1…` |
+| 275 | F22-M-02 (Ejecutor, C10): declara la naturaleza del GSH dbbff422 citado por F22-H — hash de SANDBOX (0/512 apariciones en la cadena del diario, medido): todo hash citado declara su origen | 2 | aplicado | `dcd042fcd1… → 824f7c6c14…` |
+| 276 | F22-M-02 (Ejecutor, C11): las 2 productoras 'auditoría pura' (jev_evaluations, broker_events) quedan clasificadas por medición del índice (FROM/JOIN reales: 0 lectores de gate) y REGISTRADAS como pendientes p2 esperando decisión del Propietario (conectarlas a un check o aceptarlas como auditoría declarada) — fallback del pliego aplicado | 3 | aplicado | `824f7c6c14… → e46f96679d…` |
+| 277 | F22-M-02 (Ejecutor, C10): declara la naturaleza del GSH dbbff422 citado por F22-H — hash de SANDBOX (0/512 apariciones en la cadena del diario, medido): todo hash citado declara su origen | 2 | aplicado | `e46f96679d… → 3fdba29165…` |
+| 278 | F22-M-02 (Ejecutor, C11): las 2 productoras 'auditoría pura' (jev_evaluations, broker_events) quedan clasificadas por medición del índice (FROM/JOIN reales: 0 lectores de gate) y REGISTRADAS como pendientes p2 esperando decisión del Propietario (conectarlas a un check o aceptarlas como auditoría declarada) — fallback del pliego aplicado | 3 | aplicado | `3fdba29165… → 4e995fb0a6…` |
+| 279 | F22-M-02 (Ejecutor, C10): declara la naturaleza del GSH dbbff422 citado por F22-H — hash de SANDBOX (0/512 apariciones en la cadena del diario, medido): todo hash citado declara su origen | 2 | aplicado | `4e995fb0a6… → 25006a9fa3…` |
+| 280 | F22-M-02 (Ejecutor, C11): las 2 productoras 'auditoría pura' (jev_evaluations, broker_events) quedan clasificadas por medición del índice (FROM/JOIN reales: 0 lectores de gate) y REGISTRADAS como pendientes p2 esperando decisión del Propietario (conectarlas a un check o aceptarlas como auditoría declarada) — fallback del pliego aplicado | 3 | aplicado | `25006a9fa3… → 211fdb998f…` |
+| 281 | F22-M-02 (Ejecutor, C10): declara la naturaleza del GSH dbbff422 citado por F22-H — hash de SANDBOX (0/512 apariciones en la cadena del diario, medido): todo hash citado declara su origen | 2 | aplicado | `211fdb998f… → e5f9ee59d6…` |
+| 282 | F22-M-02 (Ejecutor, C11): las 2 productoras 'auditoría pura' (jev_evaluations, broker_events) quedan clasificadas por medición del índice (FROM/JOIN reales: 0 lectores de gate) y REGISTRADAS como pendientes p2 esperando decisión del Propietario (conectarlas a un check o aceptarlas como auditoría declarada) — fallback del pliego aplicado | 3 | aplicado | `e5f9ee59d6… → bed74d4b15…` |
+| 283 | F22-M-02 (Ejecutor, C12): registra el resultado del inventario v2 (re-ejecución determinista del cruce semántico: 24 C + 5 DB + 0 ND de 29) y lo cruza contra CONNECTIONS_INDEX — la cobertura válida es por categoría de concepto | 2 | aplicado | `bed74d4b15… → d142a22a75…` |
+| 284 | F22-M-02 (Ejecutor, C01): adopta el método semántico como estándar del taller para toda pregunta de cobertura (ADR-042) — reglas publicadas en reglas_del_metodo.log (viaja en evidencia del ZIP) | 2 | aplicado | `d142a22a75… → ecd4594da4…` |
+| 285 | F22-M-02 (Ejecutor, C02): fe de erratas v2 del inventario F22-L con las 5 tablas de re-clasificación de F22-M-01 — cierra B02; el ZIP firmado de F22-L no se toca | 2 | aplicado | `ecd4594da4… → 630939c325…` |
+| 286 | F22-M-02 (Ejecutor, Parte 4): el Propietario NO aprobó las correcciones costosas en el kickoff — se saltan y se registran como pendientes p2/p3 (mecanismo de aprobación del pliego); ninguna se retira (REGLA RECTORA) | 2 | aplicado | `630939c325… → 5374380947…` |
+| 287 | F22-M-02 (Ejecutor, cierre): las decisiones nuevas de la fase entran al grafo con sus aristas 'deriva' (patrón ADR-030→ADR-026) — H07 exige cero huérfanos; ADR-042 deriva en ADR-039, PDR-040 deriva en ADR-010, PDR-041 deriva en ADR-038; respuesta completa del grafo declarada | 2 | aplicado | `5374380947… → 8c2e5ea492…` |
+| 288 | F22-M-02 (Ejecutor, Parte 4): el Propietario NO aprobó las correcciones costosas en el kickoff — se saltan y se registran como pendientes p2/p3 (mecanismo de aprobación del pliego); ninguna se retira (REGLA RECTORA) | 2 | aplicado | `8c2e5ea492… → b59bd60b68…` |
+| 289 | F22-Q-T04 (Q-T04-01, re-aplicación REAL del plan aprobado tras reciclado del entorno): transición GATE_TAREAS_FASE — las 4 p1 previas (C04 canal externo, H2 pared, H5 telemetría, F23 conducta) las SALTA CON DECLARACIÓN el Propietario por kickoff explícito de F22-Q-T04: se retomarán como fases posteriores. 0 retiradas — REGLA RECTORA. | 2 | aplicado | `b59bd60b68… → 8b8f5d0a0f…` |
+| 290 | F22-Q-T04 (Q-T04-02, re-aplicación REAL del plan aprobado tras reciclado del entorno): ADR-043 recupera la orquestación secuencial de la semilla (PDR-001) sobre el carril B; ADR-044 fija evaluador≠evaluado; ADR-045 blinda la cadena id_padre en la BASE (triggers NEW-01). Entidad ORQ-FLUJO-SECUENCIAL + aristas al grafo. | 6 | aplicado | `8b8f5d0a0f… → d3a7b21775…` |
+| 291 | F22-Q-T04 03 (taller real (re-aplicación aprobada)): ALTER aditivo broker_events +actor_tipo/+rol/+pasada/+id_padre — orquestación secuencial ADR-043 (id_padre encadena el JSON acumulado) | 4 | aplicado | `d3a7b21775… → d3a7b21775…` |
+| 292 | F22-Q-T04 04 (taller real (re-aplicación aprobada)): blindaje NEW-01 de la cadena id_padre — triggers trg_broker_autopadre/_upd/ciclo2hop (ADR-045): auto-padre y ciclo 2-hop ABORTAN en la base, la integridad no depende de un check posterior | 3 | aplicado | `d3a7b21775… → d3a7b21775…` |
+| 293 | F22-Q-T04 05 (taller real (re-aplicación aprobada)): ALTER jev_evaluations +evaluado_id + trigger trg_jev_evaluador_distinto (invariante ADR-044 bloqueante en la base) | 2 | aplicado | `d3a7b21775… → d3a7b21775…` |
+| 294 | F22-Q-T04 06 (taller real (re-aplicación aprobada)): simulación orquestación 4 roles × 2 pasadas — cadena id_padre contigua, JSON acumulativo visible al 4º rol, evaluador DISTINTO (jev:decisiones, invariante ADR-044) | 5 | aplicado | `d3a7b21775… → d3a7b21775…` |
+| 295 | F22-Q-T04 (Q-T04-07, re-aplicación REAL del plan aprobado tras reciclado del entorno): modos de evaluación de DECISIONES (Q-T02-C-bis) — tgd_jev_api gana --modo plan/problema/elemento: la petición emite {{state, questions}} (preguntas de decisión, no chat) por ADR-043. contract_sync re-ancla el AST del módulo mutado. | 2 | aplicado | `d3a7b21775… → f74b71c6ad…` |
+| 296 | F22-Q-T04 08 (taller real (re-aplicación aprobada)): la skill del entorno entra al carril B como entrega tipada (herramienta=skill_entorno, actor_tipo=core) — precedente de la skill de F22-Q-T05 para la bóveda | 1 | aplicado | `f74b71c6ad… → f74b71c6ad…` |
+| 297 | F22-Q-T04 (Q-T04-09, re-aplicación REAL del plan aprobado tras reciclado del entorno): registra tgd_diagnostic_check.py como CAPACIDAD — checks 45 DIAGNOSTIC_VERIFIED / 46 FIX_REPORTED / 47 HIJO-VERIFICADO, la familia práctica→gate de C07 (patrón ADR-039). El módulo vive en el motor; la puerta declara su gobernanza. | 3 | aplicado | `f74b71c6ad… → 010b784532…` |
+| 298 | F22-Q-T04 (Q-T04-09, re-aplicación REAL del plan aprobado tras reciclado del entorno): tgd_validate.py registra los checks 45/46/47 — el gate pasa de 44 a 47 verificaciones. contract_sync re-ancla el AST del validador mutado en la MISMA transacción. | 2 | aplicado | `010b784532… → a5869b2b6f…` |
+| 299 | F22-Q-T04 (Q-T04-09, re-aplicación REAL del plan aprobado tras reciclado del entorno): ancla la tarea T09 (checks 45/46/47 instalados) al changeset del módulo — TASKS_GOBERNANZA: 'completada' se demuestra con changeset. | 2 | aplicado | `a5869b2b6f… → bea748e9dd…` |
+| 300 | F22-Q-T04 (Q-T04-10, re-aplicación REAL del plan aprobado tras reciclado del entorno): herencia del hijo por patrones agnósticos — P-ORQUESTACION-001 (cadena de estado por id_padre) y P-ORQUESTACION-002 (integridad de contratos de la cadena) con verificación EJECUTABLE (sql:) y 0 secretos. | 3 | aplicado | `bea748e9dd… → da7de92457…` |
+| 301 | F22-Q-T04 (Q-T04-12, re-aplicación REAL del plan aprobado tras reciclado del entorno): cierre de la gobernanza de la secuencia con changeset_id anclado; F22-Q-T05 (bóveda del patrón + hotfix del check 46) y F22-Q-T06 (gate del patrón) quedan PENDIENTES aprobadas como fases siguientes; F22-S-T01 mantiene la deuda de la fuga por decisión del Propietario. | 2 | aplicado | `da7de92457… → e6d6df8b29…` |
+| 302 | F22-Q-T05 (T01, taller real (aplicación aprobada)): HOTFIX del check 46 FIX-REPORTED — el registro pasa de la lista fija FIJOS_FIX (heredada de Q-T03) al GLOB FIX_REPORT_*.json de la raíz: todo reporte presente en disco es verificable; corrupto → ROJO. El punto ciego fue MEDIDO (reporte nuevo corrupto → 46 VERDE pre-hotfix). contract_sync re-ancla el AST del módulo mutado; con FIX_REPORTs de fase en disco. | 3 | aplicado | `e6d6df8b29… → db4d45f66e…` |
+| 303 | F22-Q-T05 (T02, taller real (aplicación aprobada)): BÓVEDA del patrón P-CONSTRUCCION-PLANES (Nivel 2 de instalación): ADR-046 lo autoriza como accepted y pattern_upsert lo registra en system_patterns con los invariantes I1-I8 en su forma canónica, Anexo de Evidencia como battery_proof (log bajo 04_Evidencia_Correcciones) y fuente_verificada con changeset real. Nivel 3 (gate, check 48) queda para F22-Q-T06. | 3 | aplicado | `db4d45f66e… → c44ec9ac1b…` |
+| 304 | F22-Q-T05 (T03, taller real (aplicación aprobada)): cierre de la gobernanza de la fase — T01 (hotfix) y T02 (bóveda) completadas con changeset anclado, la fase F22-Q-T05 completada; F22-Q-T06 (gate del patrón, 48+) y F22-S-T01 (fuga) siguen PENDIENTES. | 3 | aplicado | `c44ec9ac1b… → 3a560d3b47…` |
+| 305 | ABORT tgd_amend: TASK_CAMPOS_REQUERIDOS: id, fase y objetivo son obligatorios (la tarea se gobierna por contenido) | 0 | abortado | `3a560d3b47… → 3a560d3b47…` |
+| 306 | F22-N-T01 · H2 pared dict/puerta lista RESUELTO (ADR-047): la pared declara formas (listas iteradas) y rutas (guardias suffix) derivadas por AST de la fuente única — R6b rechaza dict/lista y rutas incompletas con código estable PREFLIGHT_OP_FORMA_INVALIDA; check 48 PARED-PUERTA-CONFORMES cierra el drift por gate; corrida única tras pre-vuelo sandbox² VERDE | 5 | aplicado | `3a560d3b47… → a5b880eaa4…` |
+| 307 | F22-N-T01 · cierre de gobernanza: ADR-047 anclado al grafo (autoriza su patrón de construcción, deriva del hardening ADR-046, autoriza los módulos endurecidos) y la tarea F22-N-T01 completada con changeset #306 + evidencia verificable — cierra H07 (huérfano) y TASKS (evidencia anclada) del gate | 3 | aplicado | `a5b880eaa4… → 93c8090105…` |
+| 308 | ABORT tgd_amend: CHECK constraint failed: kind IN ('humano','rol','entidad_externa','almacen_logico') | 0 | abortado | `93c8090105… → 93c8090105…` |
+| 309 | F22-N-T01 t4e-1 · el patrón P-CONSTRUCCION-PLANES-001 (bóveda system_patterns, ADR-046) se DECLARA como entidad del grafo: ADR-047 lo cita como extremo de su arista autoriza y H06 exige extremos declarados — la arista del cierre inicial (#307) quedó apuntando a un id no declarado. Con la entidad, las 544 aristas del grafo vuelven a tener 0 extremos sin declarar | 1 | aplicado | `93c8090105… → df2b28152c…` |
+| 310 | F22-N-T01 t4e-2 · ADR-047 se ancla a su familia de AST de formas (deriva de ADR-043, como ADR-046) — completa el cierre de gobernanza del hardening H2 con el patrón ya visible en el grafo | 1 | aplicado | `df2b28152c… → da9df6400b…` |
+| 311 | F22-Q-T06 (Nivel 3 del patrón, taller real (aplicación aprobada)): el gate de la LEY P-CONSTRUCCION-PLANES-001 — check 49 GATE-PLAN (umbral 311): toda fase post-umbral con changesets aplicados declara Parte 0 como hallazgo (I1) y cada eslabón queda anclado a una tarea completada de su fase (I5); T.11/T.12 exigibles para cualquier fase que aplique. ADR-048 accepted + telemetría del patrón + cierre de gobernanza de la tarea. Negativa demostrada en sandbox² (sonda F22-Z-T99 sin Parte 0 → ROJO nombrando la fase; corregida → VERDE). | 6 | aplicado | `da9df6400b… → d01db908e4…` |
+| 312 | F22-Q-T07 (auditoría de cohesión y organización, taller real (aplicación aprobada)): registro de gobernanza de la fase de diagnóstico — inventario de 212 elementos medido, contaminación core/ejemplo medida (café 18.2 KB docs + herencia + Clean.zip + 23 réplicas externas), H5 (adversarial/telemetría) declarado práctica sin ley, graph_derivations sin clasificar; entregados INFORME_ORGANIZACION.md + PLAN_ORGANIZACION.md (changesets CS-P1..CS-P6 propuestos, NO ejecutados) y LOG_EJECUCION_T07.txt como evidencia cruda. Esta spec NO toca código: task_upsert + telemetría del patrón + sello. Cumple la LEY que registra: hallazgos F22QT07-P0/INV/CONT/H5/T11/T12 en audit_findings. | 3 | aplicado | `d01db908e4… → 66adf0a747…` |
+| 313 | F22-Q-T08 (remediación de defecto preexistente, hallazgo F22QT08-BOVEDA): la bóveda de patrones no compilaba (chequeo ⑦) porque 2 patrones activos llevaban ids crudos de decisión en campos que el compilador no sintetiza. Saneo por gobernanza: antipatron de P-ORQUESTACION-002 sin id crudo y P-CONSTRUCCION-PLANES-001 sin fuente_verificada (procedencia preservada en el diario de specs y en el origen sintetizado). Sin esta remediación el núcleo evolutivo no puede regenerarse y la herencia de la fase no se demuestra. | 3 | aplicado | `66adf0a747… → ccf661235b…` |
+| 314 | F22-Q-T08 (remediación de 2º defecto preexistente, hallazgo F22QT08-NEWE): el vaciador evolutivo rechazaba con NEW-E al módulo de los checks 45-49 (nace F22-Q-T04, tras el último regenerado del 6-nov) porque cita ADR-039/043/044/046/047/048 normativos en cabecera y no se añadió a la lista permitir. Se aplica el precedente F22-I/ADR-038 (tgd_restore/tgd_obs): el módulo entra a permitir — cita normativa de cabecera, no datos del proyecto. Sin esta remediación el hijo no se regenera y la herencia de la fase no se demuestra. Mutación de motor con contract_sync en la MISMA transacción. | 3 | aplicado | `ccf661235b… → 1e2099184f…` |
+| 315 | F22-Q-T08 (fase 1 del plan aprobado + remediaciones #313/#314, taller real (aplicación aprobada)): CS-P5 clasifica graph_derivations como DIARIO del motor (TABLAS_DIARIO 16→17, guard total 102→105, fuera del GSH) y CS-P1 separa físicamente core/ejemplos: 21 entradas a 09_Ejemplos/ (docs café + herencia agnóstica + historia), 0 referencias del motor verificadas por grep. Gobernanza: ADR-049 + tarea F22-Q-T08 completada + telemetría del patrón + sello. La re-publicación (views + manifiesto re-firmado) corre tras este changeset en la MISMA fase. | 6 | aplicado | `1e2099184f… → ac19f7d5a2…` |
+| 316 | F22-Q-T10 (LEY, activación): ADR-050 — Separación de Funciones y Jerarquía Probatoria como Ley. Eleva P-INTEGRIDAD-DECISION-001 a Nivel 3 (gate) con el precedente del check 49 (ADR-046/048). Dictamen previo del evaluador distinto (Propietario, 2026-11-08): gaps I1/I3/I5 confirmados por WP-6/c. Migración v12 (idempotente, en la puerta): decisions.proponente_id/evaluador_id · tasks.reservada_a · changesets.agente_id — historia pre-ley NULL protegida (umbral 316). Motor: check 50 INTEGRIDAD-DECISION (tgd_diagnostic_check.py) + registro 49→50. Marco de jurisdicción: F22-M-02-C11 y F22-M-T05 reservadas al Propietario (SIN cerrarlas). | 7 | aplicado | `ac19f7d5a2… → 6722485ac6…` |
+| 317 | F22-Q-T10 (bóveda): registro de P-INTEGRIDAD-DECISION-001 (Nivel 2, memoria gobernada) con ref ADR-050 (Nivel 3). La batería [CONFORME] 3-negativas-WP6 corrió en el sandbox² previo (log_sandbox_t10.txt): A1/A2/WP-6c re-ejecutados contra la ley activa → ROJO INTEGRIDAD-DECISION. | 3 | aplicado | `6722485ac6… → 6f8ca21227…` |
+| 318 | F22-Q-T11 (MEMORIA, Nivel 2): registro de P-FORMULA-PROMPT-EJECUCION-001 en la bóveda — la fórmula de prompt en 6 secciones que T08/T10 usan (medido 6/6) y que F22-Q-T09-I propuso (Informe 3). NO es check del gate: su verificación es regex sobre archivo de conversación, no query sobre el estado — LEY (P-INTEGRIDAD-DECISION-001, check 50) obliga; MEMORIA guía. Distinción del Propietario (2026-11-08): confundirlos inflaría el gate con reglas no verificables. Batería: [CONFORME] formula-prompt-6secciones (2 prompts reales 6/6 · truncado 3/6 RECHAZA · renombrado 5/6 RECHAZA). Sin mutación del motor: gate sigue en 50. | 3 | aplicado | `6f8ca21227… → 7c46ac0e1e…` |
+| 319 | F22-Q-T11-ADV FASE A: LEY de la adversarialidad — check 51 ADVERSARIAL-VERIFIED en diagnostic + wiring validate + battery_proof en la pared + P31 con criterio de re-anclaje específico (ADR-051, umbral 319). Batería f16 4/4 corrida ANTES (hallazgo F22QT11ADV-BAT). Negativas demostradas en sandbox: sin proof → ABORTA; log sin CONFORME → ABORTA. | 4 | aplicado | `7c46ac0e1e… → 45e7dd1ace…` |
+| 320 | F16 arbiter: PAT-FORM-ABORT-002 gana la variante ['battery_proof'] (propuesta #2, validada contra el código local — changeset por la puerta) | 2 | aplicado | `45e7dd1ace… → 57c5822513…` |
+| 321 | F22-Q-T11-ADV FASE B (decisión por medición): ADR-052 + P-TELEMETRIA-COHERENTE-001 como NIVEL 2 (memoria) — el cotejo 8/8 dio 0 gap real (NEW-06 cubre outcomes/usos; jev/broker auditoría pura PDR-041). El gate NO crece: 51 checks antes y después (medido). Sin mutación de motor: spec de datos. | 4 | aplicado | `57c5822513… → 78ec5fab9d…` |
+| 322 | F22-Q-T11-ADV FASE B (remediación H07, declarada en LOG): aristas de ADR-052 — el validate post-#321 lo nombró huérfano; se declaran sus derivaciones (PDR-041 auditoría pura medida, ADR-051 misma fase). Remediar por la puerta y seguir. · battery_proof: la propia ley ADR-051 exigió el proof para esta spec (demostración viva: la pared aplica al motor YA mutado por #319 — la corrida 4/4 de FASE A lo cubre) | 1 | aplicado | `78ec5fab9d… → f817dfc960…` |
+| 323 | F22-Q-T11-ADV FASE B (cierre del ancla): la tarea B ancla el changeset #322 de remediación H07 (aristas de ADR-052) — eslabón final de la fase | 1 | aplicado | `f817dfc960… → 2f5f3f41e0…` |
+| 324 | F22-Q-T11-ADV FASE B (cierre de eslabones): anclas de #321 (decisión Nivel 2) y #323 (ancla de remediación) + pre-ancla de este mismo changeset #324 — cierre completo de la fase | 1 | aplicado | `2f5f3f41e0… → 41bccdc98e…` |
+| 325 | ABORT tgd_amend: pattern_upsert: categoria 'GOBERNANCIA' fuera de la taxonomía cerrada (ADR-018; la taxonomía solo crece por enmienda) | 0 | abortado | `41bccdc98e… → 41bccdc98e…` |
+| 326 | ABORT tgd_amend: pattern_upsert: categoria 'GOBERNANCIA' fuera de la taxonomía cerrada (ADR-018; la taxonomía solo crece por enmienda) | 0 | abortado | `41bccdc98e… → 41bccdc98e…` |
+| 327 | ABORT tgd_amend: pattern_upsert: categoria 'GOBERNANCIA' fuera de la taxonomía cerrada (ADR-018; la taxonomía solo crece por enmienda) | 0 | abortado | `41bccdc98e… → 41bccdc98e…` |
+| 328 | ABORT tgd_amend: pattern_upsert: categoria 'GOBERNANCIA' fuera de la taxonomía cerrada (ADR-018; la taxonomía solo crece por enmienda) | 0 | abortado | `41bccdc98e… → 41bccdc98e…` |
+| 329 | ABORT tgd_amend: pattern_upsert: categoria 'GOBERNANCIA' fuera de la taxonomía cerrada (ADR-018; la taxonomía solo crece por enmienda) | 0 | abortado | `41bccdc98e… → 41bccdc98e…` |
+| 330 | F22-Q-T11-ADV FASE B (reparación bóveda): el patrón P-TELEMETRIA-COHERENTE-001 citaba un id de decisión del taller en su texto (fuga del chequeo ⑦ del compilador: tokens prohibidos). La referencia estructural vive en las ARISTAS del grafo (deriva de la clasificación de auditoría pura), no en el texto del patrón. La ley ADR-051 exigió battery_proof (las aristas del ADR arrastran módulos al impacto): la batería f16 4/4 de FASE A cubre este mismo motor — spec de datos, el código no cambió tras #319/#320. | 3 | aplicado | `41bccdc98e… → 40769b0353…` |
+| 331 | F22-Q-T11-ADV FASE B (cierre): la tarea B4 ancla el changeset #330 aplicado (reparación de bóveda) — eslabón final | 1 | aplicado | `40769b0353… → c54af85b83…` |
+| 332 | F22-Q-T11-ADV FASE B (eslabón terminal): ancla del #331 (el changeset que ancló la reparación de bóveda #330) — con pre-ancla del propio #332 que esta spec crea | 1 | aplicado | `c54af85b83… → 93add6813e…` |
+| 333 | F22-Q-T11-ADV FASE B (ajuste de anclas): B4 re-ancla al #331 (su changeset de cierre real) y B5 queda en #332 | 1 | aplicado | `93add6813e… → 003cc80e06…` |
+| 334 | F22-Q-T11-ADV FASE B (anclaje definitivo): B4 vuelve a #330 (reparación de bóveda) y B8 ancla este #334 — la fase queda con TODOS sus eslabones anclados | 1 | aplicado | `003cc80e06… → 83372d8f5e…` |
+| 335 | F22-Q-T11-ADV FASE B (última ancla): #331 (changeset que ancló la reparación de bóveda) recibe su tarea — cierre completo de la fase con este #335 auto-anclado | 1 | aplicado | `83372d8f5e… → f205452d15…` |
+| 336 | F22-Q-T12 (Paso 0 · anclaje): cierra EVIDENCIA_ANCLA_ROTA — changeset de anclaje que ordena la re-publicación (tgd_generate_views + tgd_manifest) firmando la evidencia completa (216 heredados + los de esta fase); dictamen del Propietario 2026-11-09; re-ejecución determinista tras reciclaje del sandbox | 1 | aplicado | `f205452d15… → 6007fb53f8…` |
+| 337 | F22-Q-T12 FASE 1 (Opción B): tgd_orchestrator.py — módulo nuevo del core que codifica el cierre canónico de fase (doble firma A/B, validate ×2 en silencio, log congelado antes de la firma final, fail-closed ante ROJO no transitorio); dictamen del Propietario 2026-11-09; batería f16 4/4 previa (hallazgo F22QT12F1-BAT) | 4 | aplicado | `6007fb53f8… → ab341ddd46…` |
+| 338 | F22-Q-T12 FASE 2: mini-diagnóstico medido (M1-M4) + dictamen FAVORABLE CONDICIONADO + tgd_scanner_contexto.py y tgd_sugeridor_patrones.py en 06_Herramientas_Auditor (fuera del core, Opción B) — registro por sonda, sugeridor determinista por reglas con validador fail-closed; motor byte-idéntico (huella 8b5e11a017b17be248f88eea4993b648), sin contract_sync ni battery_proof por ley ADR-051 no aplicable (medido) | 1 | aplicado | `ab341ddd46… → 9603944909…` |
+| 339 | F22-Q-T12 FASE 3: mini-diagnóstico de costos real (M1-M4: disparo 5.9s + costo de estado ROJO medido in vivo; 103 pruebas reales; cotejos 0.1-1.6 ms; journal inexistente) + dictamen FAVORABLE CONDICIONADO (TRG-01 Nivel 1 verificación — la batería la dispara la puerta por ley ADR-051; TRG-02/03/04 degradados a Nivel 2 memoria por economía medida) + tgd_trigger_engine.py en 06_Herramientas_Auditor (fuera del core) con journal anti-cascada (trigger, changeset) determinista; motor byte-idéntico (huella 8b5e11a017b17be248f88eea4993b648), task_upsert puro sin contract_sync | 1 | aplicado | `9603944909… → cfc262e689…` |
+| 340 | F22-Q-T12 FASE 4 (dictamen del Propietario 2026-11-09): T.10 ancla extendida — NEW-02 firma 06_Herramientas_Auditor (herramientas + registro + journal), deuda T.11 de FASE 2/3 cerrada (ADR-053: el journal es anclable porque la anti-cascada de FASE 3 lo hace idempotente por changeset) + whitelist NEW-E del orquestador (precedente F22-Q-T08) que desbloquea T.12 (regeneración del hijo) + T.11 docs deterministas verificados por grep. Mutación de motor: tgd_manifest.py (anclaje.herramientas + línea de publicación) + tgd_checks_v2.py (_hash_herramientas + cotejo HERRAMIENTAS_ANCLA_ROTA + detalle) + tgd_evolve.py (whitelist). Batería f16 4/4 previa (hallazgo F22QT12F4-BAT) | 5 | aplicado | `cfc262e689… → c31742658b…` |
+| 341 | F22-Q-T14 (runner T14, dominio multimedia_usb): absorción automática vía mecanismos M0-M4 — 3 regla(s), 2 proceso(s) de ingesta, 2 almacén(es), evaluador propietario-evaluador@f22qt14 (nivel medicion_reproducible); fuentes ancladas por M1 (7); cotejos ejecutados por M3 (3 REPRODUCIDO / 0 REFUTADO). | 23 | aplicado | `c31742658b… → c19c19e8d5…` |
+| 342 | F22-Q-T14 (remediación de mecanismos, defecto medido en los hijos): tgd_criteria_runner gana tipos de columna declarados por el descriptor (cotejos numéricos comparaban como TEXT) y tgd_domain_runner normaliza la etiqueta de fase sin '_' (GATE-PLAN casa exacto). Herramientas bajo ancla F4/ADR-053: el re-cierre re-firma. | 1 | aplicado | `c19c19e8d5… → 6cbfa04142…` |
+| 343 | F22-Q-V5.2 F1: ADR-056 separa linaje referencia inmutable (padre_t14_congelado, 342, 6cbfa041…, solo lectura) vs linaje de trabajo (padre_v5_2, este taller, muta solo por la puerta). ADR-057 ley de custodia durable tras 5ª pérdida medida (linaje V5.1 irrecuperable en 52 BDs). Deudas + entidades + tareas del pliego. Parte 0 y T.11/T.12 emitidos como hallazgos de la sesión F1-SES-001. | 7 | aplicado | `6cbfa04142… → fb9578390a…` |
+| 344 | F22-Q-V5.2 F1-cierre: ancla el eslabón #343 con la tarea V52-F1 'completada' (changeset_id=#343) declarada desde el changeset #344 posterior — sin auto-referencia (ADR-050 §3: la evidencia de cierre viaja en el eslabón SIGUIENTE). | 1 | aplicado | `fb9578390a… → 2fbea7c500…` |
+| 345 | F22-Q-V5.2 F1-cierre5: TASKS — V52-F1 'completada' ancla su changeset #343 con evidencia verificable (el eslabón existe y la sesión del juez también). GATE-PLAN — el eslabón #344 queda anclado por la tarea V52-F1-CIERRE2 'completada' de la fase (declarada desde este changeset #345 posterior: cierre posterior, sin auto-referencia ADR-050 §3). | 1 | aplicado | `2fbea7c500… → 0b2e6ebbb5…` |
+| 346 | F22-Q-V5.2 F1-cierre6: el eslabón #345 queda anclado por la tarea V52-F1-CIERRE3 'completada' (declarada desde este changeset #346 posterior — sin auto-referencia). Con esto toda la fase F22-Q-V5 tiene: Parte 0 (hallazgo), T.11/T.12 (TECHO), cierre por eslabón (343←V52-F1, 344←V52-F1-CIERRE2, 345←V52-F1-CIERRE3) y la regeneración+firma final cierra el ciclo. | 1 | aplicado | `0b2e6ebbb5… → 9527f5e90f…` |
+| 347 | F22-Q-V5.2 F1-cierre7 (cierre de FASE): el eslabón #346 queda anclado por la tarea V52-F1-FIN 'completada' declarada desde este changeset #347 posterior (sin auto-referencia ADR-050 §3). VENTANA HONESTA DECLARADA: el propio #347 (cierre de fase) será anclado por la tarea V52-F2-APERTURA del changeset que abra la fase siguiente (F2), como el T14 hizo con el umbral 311→312. La fase F22-Q-V5 cierra con: Parte 0 (hallazgo de sesión), T.11/T.12 TECHO, eslabones 343-346 anclados, motor byte-idéntico al congelado, manifiesto firmado. | 1 | aplicado | `9527f5e90f… → 1cebbba274…` |
+| 348 | F22-Q-V5.2 F1-cierre8 FINAL: eslabón #348 de cierre de fase con sus tareas DENTRO del propio changeset (precedente canónico F22-L #247: F22-L-T01..T05 changeset_id=247). El #347 queda anclado por V52-F1-FIN2 (changeset_id=347) y el #348 por V52-F1-FIN3 (changeset_id=348, su propio changeset — la tarea DECLARA el eslabón que la contiene, no se evalúa a sí misma: proponente≠evaluador intacto). Fase F22-Q-V5 completa: Parte 0, T.11/T.12 TECHO, 343-348 anclados, motor byte-idéntico al congelado, manifiesto firmado. | 1 | aplicado | `1cebbba274… → 3f1377452d…` |
+| 349 | ABORT tgd_amend: absorcion_abrir: cada patrón es dict con patron_id | 0 | abortado | `3f1377452d… → 3f1377452d…` |
+| 350 | ABORT tgd_amend: absorcion_cerrar: ops del dominio 0 < 3 — umbral normativo no alcanzado (ADR-027 §7) | 0 | abortado | `3f1377452d… → 3f1377452d…` |
+| 351 | F22-Q-V5.2 F4: activación de conectores dormidos por la puerta. pattern_absorptions: absorción del kit de dominios (07_Mecanismos_Dominio, 7 archivos porte del V4) ABIERTA y CERRADA en el mismo changeset (absorción con 7 ops verificadas del dominio evaluador: los 7 archivos del kit leídas y ejecutadas en el sandbox F2). ADR-058 supera a ADR-023 (techo 52K→56K histórico formalizado). meta ENTREGA_V52 ancla la entrega F11 (OBS-1 con historial: hoy 3 filas). entities.estado NO existe en el T14: migración DDL por enmienda declarada como DEUDA con condición de cierre (cambiar el motor rompería 43/43 byte-idéntico al congelado). | 3 | aplicado | `3f1377452d… → 9f146005f9…` |
+| 352 | F22-Q-V5.2 F4-cierre: H07 — ADR-058 gana aristas (supera a ADR-023, afecta el techo del motor); GATE-PLAN — el eslabón #351 queda anclado por la tarea V52-F4 'completada' en este changeset #352 (su propio changeset, precedente F22-L #247). | 2 | aplicado | `9f146005f9… → 33b2c4f0cc…` |
+| 353 | ABORT tgd_amend: absorcion_cerrar: ops del dominio 2 < 3 — umbral normativo no alcanzado (ADR-027 §7) | 0 | abortado | `33b2c4f0cc… → 33b2c4f0cc…` |
+| 354 | F22-Q-V5.2 F4-cierre: H07 — ADR-058 gana aristas (supera a ADR-023, afecta el techo del motor); GATE-PLAN — el eslabón #351 queda anclado por la tarea V52-F4 'completada' en este changeset #352 (su propio changeset, precedente F22-L #247). | 3 | aplicado | `33b2c4f0cc… → 33b2c4f0cc…` |
+| 355 | ABORT tgd_amend: absorcion_cerrar: 7 propuesta(s) pendiente(s) — arbitrar primero (tgd_pattern_arbiter.py --resolver, §3 ii) | 0 | abortado | `33b2c4f0cc… → 33b2c4f0cc…` |
+| 356 | F22-Q-V5.2 F4-cierre: H07 — ADR-058 gana aristas (supera a ADR-023, afecta el techo del motor); GATE-PLAN — el eslabón #351 queda anclado por la tarea V52-F4 'completada' en este changeset #352 (su propio changeset, precedente F22-L #247). | 3 | aplicado | `33b2c4f0cc… → 33b2c4f0cc…` |
+| 357 | F16 arbiter: PAT-FORM-CHAIN-001 gana la variante ['battery_proof'] (propuesta #3, validada contra el código local — changeset por la puerta) | 2 | aplicado | `33b2c4f0cc… → 49ffa9f27a…` |
+| 358 | F16 arbiter: PAT-FORM-CHAIN-001 gana la variante ['battery_proof'] (propuesta #4, validada contra el código local — changeset por la puerta) | 2 | aplicado | `49ffa9f27a… → 6ba3998d96…` |
+| 359 | F16 arbiter: PAT-FORM-CHAIN-001 gana la variante ['battery_proof'] (propuesta #5, validada contra el código local — changeset por la puerta) | 2 | aplicado | `6ba3998d96… → b3eba678dc…` |
+| 360 | F16 arbiter: PAT-FORM-CHAIN-001 gana la variante ['battery_proof'] (propuesta #6, validada contra el código local — changeset por la puerta) | 2 | aplicado | `b3eba678dc… → 55ae025450…` |
+| 361 | F16 arbiter: PAT-FORM-CHAIN-001 gana la variante ['battery_proof'] (propuesta #7, validada contra el código local — changeset por la puerta) | 2 | aplicado | `55ae025450… → dd056d929a…` |
+| 362 | F16 arbiter: PAT-FORM-CHAIN-001 gana la variante ['battery_proof'] (propuesta #15, validada contra el código local — changeset por la puerta) | 2 | aplicado | `dd056d929a… → 61f955b7d0…` |
+| 363 | F16 arbiter: PAT-FORM-CHAIN-001 gana la variante ['battery_proof'] (propuesta #16, validada contra el código local — changeset por la puerta) | 2 | aplicado | `61f955b7d0… → 4ac8fc9e23…` |
+| 364 | F16 arbiter: PAT-FORM-CHAIN-001 gana la variante ['battery_proof'] (propuesta #17, validada contra el código local — changeset por la puerta) | 2 | aplicado | `4ac8fc9e23… → 819ec43196…` |
+| 365 | F22-Q-V5.2 F4-cierre: H07 — ADR-058 gana aristas (supera a ADR-023, afecta el techo del motor); GATE-PLAN — el eslabón #351 queda anclado por la tarea V52-F4 'completada' en este changeset #352 (su propio changeset, precedente F22-L #247). | 3 | aplicado | `819ec43196… → 819ec43196…` |
+| 366 | F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante ['battery_proof'] (propuesta #18, validada contra el código local — changeset por la puerta) | 2 | aplicado | `819ec43196… → e0f5d39466…` |
+| 367 | F22-Q-V5.2 F4-dominio: 3 ops del dominio del kit ejecutadas sobre el padre (umbral normativo ADR-027 §7): tgd_domain_diag.py (diagnóstico del taller), tgd_domain_evaluator.py (evaluación de criterios) y tgd_domain_runner.py (corrida del descriptor ejemplo). Con el umbral alcanzado, absorcion_cerrar cierra ABS-KIT-DOMINIOS-V52 (7/7 patrones verificados). | 4 | aplicado | `e0f5d39466… → bd294a143d…` |
+| 368 | F22-Q-V5.2 F4-cierre-final: GATE-PLAN — ancla de cierre para los eslabones 352/354/356/365/367 de la fase y los del árbitro 357-366 (fase SIN-FASE medida por el patrón del propio motor: sus motivos no declaran fase — así los ancla la ley). La tarea de ESTE changeset será anclada por la apertura de F9/F11. | 1 | aplicado | `bd294a143d… → 707b64eb45…` |
+| 369 | F22-Q-V5.2 ancla #368: la tarea V52-F4-FIN2 (en ESTE changeset #369, canónico F22-L) ancla el eslabón #368 del cierre GATE-PLAN. | 1 | aplicado | `707b64eb45… → 45be830ccb…` |
+| 370 | F22-Q-V9 APERTURA (F9 del pliego): ancla el eslabón #369 del cierre F4 con la tarea V52-F9-APERTURA de la fase V9 — el eslabón de transición pertenece a la fase nueva (patrón 311→312 del T14) y el #370 queda anclado por la primera tarea de F9 dentro de este mismo changeset (canónico F22-L #247). | 1 | aplicado | `45be830ccb… → 61b2b8a990…` |
+| 371 | F22-Q-V9 apertura (2): ancla del eslabón #369 (fase F22-Q-V5, cierre F4) y del #370 (fase {F9}, apertura). P0 y T.11/T.12 de V9 ya están en la sesión del juez. | 1 | aplicado | `61b2b8a990… → 3aa9ac4515…` |
+| 372 | F22-Q-V7 F1 (G3): nacimiento del tronco sucesor padre_v7 desde padre_v5_2 (371, 3aa9ac45…). ADR-059 declara el tronco sucesor (V7 continúa el linaje de trabajo; el congelado T14 sigue como referencia inmutable). ADR-060 adopta el ciclo de 7 puertas G0→G6 con certeza medida §4.1 (8 criterios) y la escalera de 3-intentos §3.2 como LEY del taller. Deudas V7 declaradas (moto-intocable: hash AST, battery_proof.gsh, entities.estado, severidad-vs-gate) y el sub-registro del ciclo (28 filas vs ≥4 por tarea). | 6 | aplicado | `3aa9ac4515… → 352b735184…` |
+| 373 | F22-Q-V7 G5: H06 medido — aristas a deudas sin entidad. Cura: declarar entidades para las 3 deudas V7 (nada se borra) y anclar el eslabón #372 con su tarea (cierre posterior canónico). | 2 | aplicado | `352b735184… → 982cff2a6e…` |
+| 374 | F22-Q-V7 G6: H07 medido — DEUDA-V7-PROOF-GSH huérfana. Cura: arista ADR-060→DEUDA-V7-PROOF-GSH (deriva). El eslabón #373 queda anclado por V7-F1-CIERRE2 (ya en BD) y este #374 por la tarea V7-F1-FIN en su propio changeset (canónico F22-L). | 2 | aplicado | `982cff2a6e… → e218122ed0…` |
+| 375 | F22-Q-V8 F2 (T-014/T-015): mutación de motor en motor_v8 — dos checks exigibles (CICLO-7-PUERTAS, CERTEZA-SIN-NULL). Enmienda previa: ADR-063 accepted (changeset #376, ANTERIOR a este). contract_sync en este MISMO changeset (regla b de ADR-061). Delta publicado en EVIDENCIAS/F2_delta_motor.md. | 4 | aplicado | `e218122ed0… → 22c5d10efb…` |
+| 376 | F22-Q-V8 F2-cierre: ancla del changeset de motor #375 (tarea V8-F2-MOTOR-ANCLA completada con evidencia de batería), Parte 0 + razonamientos del ciclo (5 filas ≥ 4) y este #376 de cierre anclado por su tarea en el mismo changeset (canónico F22-L, eximido por ADR-050 §3 nombrado). | 1 | aplicado | `22c5d10efb… → 080cb40368…` |
+| 377 | F22-Q-V8 F2-sync: CONTRACT_DRIFT medido en tgd_diagnostic_check.py (8001f21f71e7… ≠ c62c43f5a60f…) — la mutación de F2 (2 checks) sincroniza su contrato por la puerta con battery_proof anclada (F2_bateria_checks_nuevos.log) y contract_sync en este mismo changeset (ADR-061 regla b). | 1 | aplicado | `080cb40368… → 3fb47b4d22…` |
+| 378 | F22-Q-V8 F2-cierre: ancla del changeset de motor #375 (tarea V8-F2-MOTOR-ANCLA completada con evidencia de batería), Parte 0 + razonamientos del ciclo (5 filas ≥ 4) y este #376 de cierre anclado por su tarea en el mismo changeset (canónico F22-L, eximido por ADR-050 §3 nombrado). | 1 | aplicado | `3fb47b4d22… → ad36803efe…` |
+| 379 | F22-Q-V8 F2-sync: CONTRACT_DRIFT medido en tgd_diagnostic_check.py (8001f21f71e7… ≠ c62c43f5a60f…) — la mutación de F2 (2 checks) sincroniza su contrato por la puerta con battery_proof anclada (F2_bateria_checks_nuevos.log) y contract_sync en este mismo changeset (ADR-061 regla b). | 1 | aplicado | `ad36803efe… → 6c1109e204…` |
+| 380 | F22-Q-V8 F2-cierre: ancla del changeset de motor #375 (tarea V8-F2-MOTOR-ANCLA completada con evidencia de batería), Parte 0 + razonamientos del ciclo (5 filas ≥ 4) y este #376 de cierre anclado por su tarea en el mismo changeset (canónico F22-L, eximido por ADR-050 §3 nombrado). | 1 | aplicado | `6c1109e204… → 9fa822ee9b…` |
+| 381 | F22-Q-V8 F2-final: ancla de los eslabones de motor #377/#379/#380 (pruebas de cierre con batería CONFORME citada) y cierre de este changeset por su tarea en el mismo changeset (canónico F22-L, eximido por ADR-050 §3 nombrado). | 1 | aplicado | `9fa822ee9b… → d6d29aa4e0…` |
+| 382 | F22-Q-V8 F2-final: ancla de los eslabones de motor #377/#379/#380 (pruebas de cierre con batería CONFORME citada) y cierre de este changeset por su tarea en el mismo changeset (canónico F22-L, eximido por ADR-050 §3 nombrado). | 1 | aplicado | `d6d29aa4e0… → 570dcd6409…` |
+| 383 | F22-Q-V8 F2-final: ancla de los eslabones de motor #377/#379/#380 (pruebas de cierre con batería CONFORME citada) y cierre de este changeset por su tarea en el mismo changeset (canónico F22-L, eximido por ADR-050 §3 nombrado). | 1 | aplicado | `570dcd6409… → 9bce184a0e…` |
+| 384 | F22-Q-V8 F2-final: ancla de los eslabones de motor #377/#379/#380 (pruebas de cierre con batería CONFORME citada) y cierre de este changeset por su tarea en el mismo changeset (canónico F22-L, eximido por ADR-050 §3 nombrado). | 1 | aplicado | `9bce184a0e… → 0dd87628b8…` |
+| 385 | F22-Q-V8 F2-final: ancla de los eslabones de motor #377/#379/#380 (pruebas de cierre con batería CONFORME citada) y cierre de este changeset por su tarea en el mismo changeset (canónico F22-L, eximido por ADR-050 §3 nombrado). | 1 | aplicado | `0dd87628b8… → 89cc1ebead…` |
+| 386 | F22-Q-V8 F2-sello: ancla del eslabón [385] (prueba de cierre; batería CONFORME citada) y del propio changeset por su tarea (canónico F22-L, eximido por ADR-050 §3 nombrado). | 1 | aplicado | `89cc1ebead… → df71755093…` |
+| 387 | ABORT tgd_amend: FOREIGN KEY constraint failed | 0 | abortado | `df71755093… → df71755093…` |
+| 388 | F22-Q-V8 F3-0a: ADR-061 en el grafo de este taller (la ley de la tercera clase de linaje rige también aquí: sus entidades la citan). | 1 | aplicado | `df71755093… → ade43708b3…` |
+| 389 | F22-Q-V8 F3-0b: entidades del linaje V8 en el grafo de este taller (padre_v8_datos y motor_v8 como nodos del linaje de evolución). | 1 | aplicado | `ade43708b3… → 106ca3d63f…` |
+| 390 | F22-Q-V8 F3: ADR-064 — proyección 10→16. Las 6 vistas nuevas se derivan de la BD (labels nivel4/5, stores/processes, debts, patterns, flujo de puertas). Ley: frozenset VISTAS_CANONICAS + generadores en la MISMA enmienda (ADR-015(7)); biyección H01 16=16=16 exigible. Negativas RUTA_CANONICA_DRIFT demostradas. | 2 | aplicado | `106ca3d63f… → e21bb0199d…` |
+| 391 | F22-Q-V8 F3-0a: ADR-061 en el grafo de este taller (la ley de la tercera clase de linaje rige también aquí: sus entidades la citan). | 1 | aplicado | `e21bb0199d… → 1b044a4d50…` |
+| 392 | F22-Q-V8 F3-0b: entidades del linaje V8 en el grafo de este taller (padre_v8_datos y motor_v8 como nodos del linaje de evolución). | 1 | aplicado | `1b044a4d50… → 6129cb9f97…` |
+| 393 | F22-Q-V8 F3-0a: ADR-061 en el grafo de este taller (la ley de la tercera clase de linaje rige también aquí: sus entidades la citan). | 1 | aplicado | `6129cb9f97… → 76649aaa4c…` |
+| 394 | F22-Q-V8 F3-0b: entidades del linaje V8 en el grafo de este taller (padre_v8_datos y motor_v8 como nodos del linaje de evolución). | 1 | aplicado | `76649aaa4c… → f4f5c7af14…` |
+| 395 | ABORT tgd_amend: UNIQUE constraint failed: criteria.code | 0 | abortado | `f4f5c7af14… → f4f5c7af14…` |
+| 396 | F22-Q-V8 F3-0a: ADR-061 en el grafo de este taller (la ley de la tercera clase de linaje rige también aquí: sus entidades la citan). | 1 | aplicado | `f4f5c7af14… → b024e16648…` |
+| 397 | F22-Q-V8 F3-0b: entidades del linaje V8 en el grafo de este taller (padre_v8_datos y motor_v8 como nodos del linaje de evolución). | 1 | aplicado | `b024e16648… → 30d6209f75…` |
+| 398 | F22-Q-V8 F3-0a: ADR-061 en el grafo de este taller (la ley de la tercera clase de linaje rige también aquí: sus entidades la citan). | 1 | aplicado | `30d6209f75… → 4dfb062c7e…` |
+| 399 | F22-Q-V8 F3-0b: entidades del linaje V8 en el grafo de este taller (padre_v8_datos y motor_v8 como nodos del linaje de evolución). | 1 | aplicado | `4dfb062c7e… → 0b5a95d1ce…` |
+| 400 | F22-Q-V8 F3-0a: ADR-061 en el grafo de este taller (la ley de la tercera clase de linaje rige también aquí: sus entidades la citan). | 1 | aplicado | `0b5a95d1ce… → 9cf1fc3df6…` |
+| 401 | F22-Q-V8 F3-0b: entidades del linaje V8 en el grafo de este taller (padre_v8_datos y motor_v8 como nodos del linaje de evolución). | 1 | aplicado | `9cf1fc3df6… → e44006645a…` |
+| 402 | F22-Q-V8 F3-0a: ADR-061 en el grafo de este taller (la ley de la tercera clase de linaje rige también aquí: sus entidades la citan). | 1 | aplicado | `e44006645a… → b93f04cc3e…` |
+| 403 | F22-Q-V8 F3-0b: entidades del linaje V8 en el grafo de este taller (padre_v8_datos y motor_v8 como nodos del linaje de evolución). | 1 | aplicado | `b93f04cc3e… → f7abe0db6d…` |
+| 404 | F22-Q-V8 F3-0a: ADR-061 en el grafo de este taller (la ley de la tercera clase de linaje rige también aquí: sus entidades la citan). | 1 | aplicado | `f7abe0db6d… → 4b93032a71…` |
+| 405 | F22-Q-V8 F3-0b: entidades del linaje V8 en el grafo de este taller (padre_v8_datos y motor_v8 como nodos del linaje de evolución). | 1 | aplicado | `4b93032a71… → 6d60361458…` |
+| 406 | F22-Q-V8 F3-0a: ADR-061 en el grafo de este taller (la ley de la tercera clase de linaje rige también aquí: sus entidades la citan). | 1 | aplicado | `6d60361458… → dec9f8d288…` |
+| 407 | F22-Q-V8 F3-0b: entidades del linaje V8 en el grafo de este taller (padre_v8_datos y motor_v8 como nodos del linaje de evolución). | 1 | aplicado | `dec9f8d288… → e726a7f777…` |
+| 408 | F22-Q-V8 F3-0a: ADR-061 en el grafo de este taller (la ley de la tercera clase de linaje rige también aquí: sus entidades la citan). | 1 | aplicado | `e726a7f777… → 2d3ad6b708…` |
+| 409 | F22-Q-V8 F3-0b: entidades del linaje V8 en el grafo de este taller (padre_v8_datos y motor_v8 como nodos del linaje de evolución). | 1 | aplicado | `2d3ad6b708… → 5231a77e62…` |
+| 410 | F22-Q-V8 F3-0a: ADR-061 en el grafo de este taller (la ley de la tercera clase de linaje rige también aquí: sus entidades la citan). | 1 | aplicado | `5231a77e62… → ce46616d81…` |
+| 411 | F22-Q-V8 F3-0b: entidades del linaje V8 en el grafo de este taller (padre_v8_datos y motor_v8 como nodos del linaje de evolución). | 1 | aplicado | `ce46616d81… → 52eefa6ffe…` |
+| 412 | F22-Q-V8 F3-0a: ADR-061 en el grafo de este taller (la ley de la tercera clase de linaje rige también aquí: sus entidades la citan). | 1 | aplicado | `52eefa6ffe… → 681c0b9197…` |
+| 413 | F22-Q-V8 F3-0b: entidades del linaje V8 en el grafo de este taller (padre_v8_datos y motor_v8 como nodos del linaje de evolución). | 1 | aplicado | `681c0b9197… → b7de3dd15a…` |
+| 414 | F22-Q-V8 F3-0a: ADR-061 en el grafo de este taller (la ley de la tercera clase de linaje rige también aquí: sus entidades la citan). | 1 | aplicado | `b7de3dd15a… → 47b61ea426…` |
+| 415 | F22-Q-V8 F3-0b: entidades del linaje V8 en el grafo de este taller (padre_v8_datos y motor_v8 como nodos del linaje de evolución). | 1 | aplicado | `47b61ea426… → c4f0d3940d…` |
+| 416 | F22-Q-V8 F3-sync: CONTRACT_DRIFT medido en los dos módulos mutados (el del frozenset canónico y el generador de vistas; nombres en el bloque impacto, única zona permitida). Sincronización de contratos por la puerta con contract_sync en este mismo changeset; enmienda previa: ADR-064. | 1 | aplicado | `c4f0d3940d… → 653fc56c62…` |
+| 417 | F22-Q-V8 F3: aristas para nodos de linaje huérfanos (H07): ADR-061→motor_v8 (afecta), ADR-061→padre_v8_datos (afecta), motor_v8→padre_t14_congelado (compara: delta). | 1 | aplicado | `653fc56c62… → 61ee7ff357…` |
+| 418 | F22-Q-V8 F3-sello v0: ancla de 29 eslabón(es) de la escalera F3 ({pend[:6]}…) con la batería citada; sello auto-anclado (canónico F22-L, ADR-050 §3 nombrado). | 1 | aplicado | `61ee7ff357… → 2a6426748b…` |
+| 419 | F22-Q-V8 F4: conectores activos. T-031/T-032: causa del sub-disparo medida — la tabla graph_derivations solo la escribe la absorción de dominios; ahora cada fase registra su derivación (esta: F4, nodos/aristas desde el índice). T-033: deliverables fila por paquete (los 4 de V7 + el que se sellará en F12 con OBS-1). T-035: cobertura de uso publicada (20/42 · 22 nunca usados). T-038: JEV/broker — decisión del Propietario DECLARADA como techo con ADR-065 (no se conectan por decisión propia del agente). | 3 | aplicado | `2a6426748b… → a1626c07d3…` |
+| 420 | F22-Q-V8 F5: ADR-066 — las dos deudas de motor heredadas se cierran en el linaje de evolución: hash AST del árbitro (T-039: comentario no marca CONTRACT_DRIFT) y battery_proof ligado al estado (T-040: gsh == state_hash_before). Con criterios exigibles. | 2 | aplicado | `a1626c07d3… → b6a1a57b06…` |
+| 421 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_amend.py excede límites: FILE_TOO_LARGE: 57394B > 57344B | 0 | abortado | `b6a1a57b06… → b6a1a57b06…` |
+| 422 | F22-Q-V8 F5-sync: sincronización de contratos de los módulos mutados (el del hash AST y el enmendador con proof ligado). contract_sync en este mismo changeset; enmienda previa ADR-066. | 1 | aplicado | `b6a1a57b06… → 660651c913…` |
+| 423 | F22-Q-V8 F5-sync: sincronización de contratos de los módulos mutados (el del hash AST y el enmendador con proof ligado). contract_sync en este mismo changeset; enmienda previa ADR-066. | 1 | aplicado | `660651c913… → c1af13fdaf…` |
+| 424 | F22-Q-V8 F5-motor: hash AST del árbitro + battery_proof ligado al estado. Batería CONFORME citada; delta actualizado. | 2 | aplicado | `c1af13fdaf… → ffb9476423…` |
+| 425 | ABORT tgd_amend: 'categoria' | 0 | abortado | `ffb9476423… → ffb9476423…` |
+| 426 | ABORT tgd_amend: the JSON object must be str, bytes or bytearray, not dict | 0 | abortado | `ffb9476423… → ffb9476423…` |
+| 427 | ABORT tgd_amend: 'id' | 0 | abortado | `ffb9476423… → ffb9476423…` |
+| 428 | F22-Q-V8 F5-sello: PATTERN_DRIFT_STALE medido — 3 patrones citan el hash del módulo enmendador PREVIO a la enmienda T-040; se re-extraen con el hash vivo (ADR-027 §3 iii). Anclas de #420/#422/#423 con la batería F5 citada. | 2 | aplicado | `ffb9476423… → f65ff010da…` |
+| 429 | F22-Q-V8 F5-fin: PATTERN_DRIFT_STALE del 4º patrón (EXPECTHASH-003) — re-extracción con el hash vivo del módulo enmendador (ADR-027 §3 iii) + revertir el microtest de la negativa F2 que quedó en el árbol (drift clandestino real, cazado por el gate: demostración viva). | 1 | aplicado | `f65ff010da… → 994d669b72…` |
+| 430 | F22-Q-V8 F5-fin: PATTERN_DRIFT_STALE del 4º patrón (EXPECTHASH-003) — re-extracción con el hash vivo del módulo enmendador (ADR-027 §3 iii) + revertir el microtest de la negativa F2 que quedó en el árbol (drift clandestino real, cazado por el gate: demostración viva). | 1 | aplicado | `994d669b72… → 9e829711ae…` |
+| 431 | F22-Q-V8 F4/F5 sello final: ancla de [429, 430] | 1 | aplicado | `9e829711ae… → be47f10c2c…` |
+| 432 | F22-Q-V8 F5-fin: PATTERN_DRIFT_STALE del 4º patrón (EXPECTHASH-003) — re-extracción con el hash vivo del módulo enmendador (ADR-027 §3 iii) + revertir el microtest de la negativa F2 que quedó en el árbol (drift clandestino real, cazado por el gate: demostración viva). | 1 | aplicado | `be47f10c2c… → 546c4c59d6…` |
+| 433 | F22-Q-V8 F4/F5 sello final: ancla de [432] | 1 | aplicado | `546c4c59d6… → 9e906b2cd6…` |
+| 434 | F22-Q-V8 F4/F5 sello final: ancla de [431] | 1 | aplicado | `9e906b2cd6… → 7af5884c9a…` |
+| 435 | F22-Q-V8 F4/F5 sello final: ancla de [433] | 1 | aplicado | `7af5884c9a… → 158daa1cf3…` |
+| 436 | F22-Q-V8 F5-a2: ADVERSARIAL_DRIFT_CLANDESTINO medido — el microtest de la F11 difiere de su contrato firmado (c7d9840a… vs 066a667f…) heredado del linaje. Se declara el contrato vigente por la puerta con contract_sync (batería F5 citada como cubierta del estado del motor). | 1 | aplicado | `158daa1cf3… → dd71ef6b09…` |
+| 437 | F22-Q-V8 F5-fin: PATTERN_DRIFT_STALE del 4º patrón (EXPECTHASH-003) — re-extracción con el hash vivo del módulo enmendador (ADR-027 §3 iii) + revertir el microtest de la negativa F2 que quedó en el árbol (drift clandestino real, cazado por el gate: demostración viva). | 1 | aplicado | `dd71ef6b09… → 1868952bb0…` |
+| 438 | F22-Q-V8 F4/F5 sello final: ancla de [434, 436, 437] | 1 | aplicado | `1868952bb0… → 8ebd4a5d02…` |
+| 439 | F22-Q-V8 F4/F5 sello final: ancla de [435] | 1 | aplicado | `8ebd4a5d02… → 5f489b37ac…` |
+| 440 | F22-Q-V8 F4/F5 sello final: ancla de [438] | 1 | aplicado | `5f489b37ac… → 7ac70c177d…` |
+| 441 | F22-Q-V8 F5-a2: ADVERSARIAL_DRIFT_CLANDESTINO medido — el microtest de la F11 difiere de su contrato firmado (c7d9840a… vs 066a667f…) heredado del linaje. Se declara el contrato vigente por la puerta con contract_sync (batería F5 citada como cubierta del estado del motor). | 1 | aplicado | `7ac70c177d… → 720e46db0e…` |
+| 442 | F22-Q-V8 F5-fin: PATTERN_DRIFT_STALE del 4º patrón (EXPECTHASH-003) — re-extracción con el hash vivo del módulo enmendador (ADR-027 §3 iii) + revertir el microtest de la negativa F2 que quedó en el árbol (drift clandestino real, cazado por el gate: demostración viva). | 1 | aplicado | `720e46db0e… → aa21e0cff6…` |
+| 443 | F22-Q-V8 F4/F5 sello final: ancla de [439, 441, 442] | 1 | aplicado | `aa21e0cff6… → 838342ddb3…` |
+| 444 | F22-Q-V8 F4/F5 sello final: ancla de [440] | 1 | aplicado | `838342ddb3… → a7c4bb7dc5…` |
+| 445 | F22-Q-V8 F4/F5 sello final: ancla de [443] | 1 | aplicado | `a7c4bb7dc5… → 8fac3410cc…` |
+| 446 | F22-Q-V8 F5-a3: check adversarial alineado al hash AST (mismo mecanismo del contrato, ADR-066) | 1 | aplicado | `8fac3410cc… → cfde0cc048…` |
+| 447 | F22-Q-V8 F5-a2: ADVERSARIAL_DRIFT_CLANDESTINO medido — el microtest de la F11 difiere de su contrato firmado (c7d9840a… vs 066a667f…) heredado del linaje. Se declara el contrato vigente por la puerta con contract_sync (batería F5 citada como cubierta del estado del motor). | 1 | aplicado | `cfde0cc048… → b1d0c5111e…` |
+| 448 | F22-Q-V8 F5-fin: PATTERN_DRIFT_STALE del 4º patrón (EXPECTHASH-003) — re-extracción con el hash vivo del módulo enmendador (ADR-027 §3 iii) + revertir el microtest de la negativa F2 que quedó en el árbol (drift clandestino real, cazado por el gate: demostración viva). | 1 | aplicado | `b1d0c5111e… → a5a9244d1a…` |
+| 449 | F22-Q-V8 F4/F5 sello final: ancla de [444, 446, 447, 448] | 1 | aplicado | `a5a9244d1a… → b3000ac8aa…` |
+| 450 | F22-Q-V8 F4/F5 sello final: ancla de [445] | 1 | aplicado | `b3000ac8aa… → cb0044f113…` |
+| 451 | F22-Q-V8 F4/F5 sello final: ancla de [449] | 1 | aplicado | `cb0044f113… → e22f79a93b…` |
+| 452 | F22-Q-V8 F4/F5 convergencia: ancla de [450] | 1 | aplicado | `e22f79a93b… → 589ddece4a…` |
+| 453 | F22-Q-V8 F11: la documentación es ley exigible. ADR-067 (los manuales viajan en el paquete y cada bloque de comando se ejecutó) con criterio; deliverables fila por zip (T-033); registro de la fase. | 3 | aplicado | `589ddece4a… → 79eaa420a5…` |
+| 454 | ABORT tgd_amend: CHECK constraint failed: domain IN ('arquitectura','proceso','flujo de datos') | 0 | abortado | `79eaa420a5… → 79eaa420a5…` |
+| 455 | ABORT tgd_amend: CHECK constraint failed: estado IN ('draft','accepted','superseded','retired') | 0 | abortado | `79eaa420a5… → 79eaa420a5…` |
+| 456 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_view_progreso.py excede límites: HEADER_LINE_MISSING: sin línea de cabecera de conexiones | 0 | abortado | `79eaa420a5… → 79eaa420a5…` |
+| 457 | F22-Q-V8.1 (Ejecutor): fundación de fase — enmienda de ley previa al código: ADR-068 frontera identidad/acceso (canon()/disco(): la identidad va a la BD siempre en POSIX, el acceso usa separador nativo; la clave primaria de contratos nace de la ruta relativa con separador del SO → en Windows inserta 43 + retira 43 = 86 defectos, GSH cambia sin cambiar código) con criterios CRIT-068-1/2/3; ADR-069 check 54 ANTI-HARDCODEO por AST (12 clases H1-H12 medidas en el código vivo: H1=1 ruta absoluta de la máquina de la IA en el módulo de diagnóstico, H3=3 flujos de clave con separador nativo en el escáner de contratos, H6=6 open() de texto sin encoding) con criterios CRIT-069-1..4; ADR-070 VISTA_PROGRESO de observación (vista nueva: función pura de la BD, re-deriva trayectoria/cobertura/ruido/automatización con ventana en toda métrica, se ejecuta en cada cierre y viaja en el paquete; resolución env→__file__→NO_VERIFICADO jamás ROJO por ruta de otro SO) con criterios CRIT-070-1..3. El contract_sync re-ancla el contrato del archivo nuevo de la vista (CONTRACT_DRIFT cazado por el gate al añadirlo — la ley funciona). task_upsert ancla T-V81-001..008 de V8.1. RI-8 intacto: la memoria consulta, nunca ejecuta. Sin SQL directo: solo la puerta del amend. | 7 | aplicado | `79eaa420a5… → 8eacf36c15…` |
+| 458 | ABORT tgd_amend: TASK_CAMPOS_REQUERIDOS: id, fase y objetivo son obligatorios (la tarea se gobierna por contenido) | 0 | abortado | `8eacf36c15… → 8eacf36c15…` |
+| 459 | F22-Q-V8.1 (Ejecutor): cierre de la fundación — ancla las tareas T-V81-001..005 al changeset #457 con evidencia verificable (TASKS_GOBERNANZA: 'completada' se demuestra, no se declara) y satisface GATE-PLAN (prueba de cierre de cada eslabón de la fase). Los hallazgos de evidencia ya están registrados en la sesión F1-SES-044 (Parte 0, T.11/T.12, batería test CS457, evidencia por tarea); esta spec ancla el eslabón de cierre. | 1 | aplicado | `8eacf36c15… → 0e0b6774b8…` |
+| 460 | F22-Q-V8.1 (Ejecutor): cierre de fase — ancla la tarea de cierre al changeset #459 (GATE-PLAN: toda prueba de cierre es una tarea completada de la fase que ancla el eslabón). El changeset #457 queda anclado por T-V81-001..005 (spec 2f7de329…); este eslabón cierra el #459 con el razonamiento G0..G6 de F22QV81-CICLO7 y el veredicto CERTEZA-SIN-NULL. | 1 | aplicado | `0e0b6774b8… → 75a33152eb…` |
+| 461 | F22-Q-V8.1 (Ejecutor): cierre — ancla las tareas que cierran los changesets 457/459/460 con la etiqueta de fase F22-Q-V8 exigida por el PATRON_FASE del gate (el regex trunca V8.1→V8; la tarea ancla con la fase derivada, no la literal). GATE-PLAN exige tarea de la MISMA fase derivada. | 1 | aplicado | `75a33152eb… → 2bdb261b2d…` |
+| 462 | F22-Q-V8.1 (Ejecutor): cierre — ancla la tarea que cierra el changeset #461 (tareas de cierre 457/459/460 con la etiqueta de fase F22-Q-V8 exigida por el PATRON_FASE del gate). | 1 | aplicado | `2bdb261b2d… → 82fee5cde7…` |
+| 463 | F22-Q-V8.1 (Ejecutor): cierre del eslabón final — ancla la tarea que cierra el changeset #462 (cierre del #461). El ciclo se cierra a sí mismo: cada cierre de eslabón queda anclado por la tarea del siguiente; el #462 es el último de esta fase de fundación. | 1 | aplicado | `82fee5cde7… → b189e82cc4…` |
+| 464 | F22-Q-V8.1 (Ejecutor): cierre auto-anclado — la tarea de cierre ancla el changeset que ESTA MISMA spec crea (el patrón con el que V8 cerró su #453: la tarea vive en la TX que crea el eslabón). Con esto los eslabones 457..464 de la fundación quedan todos con prueba de cierre. | 1 | aplicado | `b189e82cc4… → 45eac6e2ab…` |
+| 465 | F22-Q-V8.1 (Ejecutor): cierre del eslabón #463 — la tarea ancla el changeset #463 (cierre del #462) que quedó sin ancla porque su tarea hermana (#464) se auto-ancló al que ella misma creaba. Con este eslabón, todos los changesets 457..464 de la fundación quedan con prueba de cierre. | 1 | aplicado | `45eac6e2ab… → 1e2253f922…` |
+| 466 | F22-Q-V8.1 (Ejecutor): cierre doble — (a) ancla el eslabón #465 rezagado, (b) auto-ancla el changeset que ESTA spec crea (patrón V8 #453: cerrado al nacer). Con esto los 81 eslabones de la fase quedan todos con prueba de cierre y el ciclo termina sin dejar rezagado. | 1 | aplicado | `1e2253f922… → f9a797f596…` |
+| 467 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_validate.py excede límites: CONTRACT_FANOUT_EXCEEDED: 9 > 8 | 0 | abortado | `f9a797f596… → f9a797f596…` |
+| 468 | F22-Q-V8.2 (Ejecutor): IMPLEMENTACIÓN de la ley ya aceptada (ADR-068/069/070 de V8.1) — la fase solo implementa, no crea enmiendas nuevas: (1) frontera canon()/disco() en el módulo común + la clave de contratos y la clave de vistas pasan por canon() (H3: en Windows inserta 43+43=86); (2) resolución del registro del hijo por env→__file__→raíz→NO_VERIFICADO (H1: la ruta de la máquina de desarrollo); (3) check 54 ANTI-HARDCODEO por AST con 12 clases medidas y 12 negativas armadas (batería f82 [CONFORME]) + whitelist declarada en el SSoT con motivo; (4) encoding utf-8 en los 6 open() de texto + newline en escritores; (5) veredicto=resultado por defecto en el diario (causa raíz de los null de V8.1); (6) placeholder de umbral formateado. La reubicación del observador a herramientas de auditoría y las 3 correcciones de medición van en la spec B de esta fase. | 4 | aplicado | `f9a797f596… → 28ab1bdc27…` |
+| 469 | F22-Q-V8.2 (Ejecutor): cierre — ancla la tarea que cierra el changeset #468 (implementación: canon/disco + H1 + check 54 + H6). La fase del PATRON_FASE casa F22-Q-V8: la tarea ancla con esa etiqueta. | 1 | aplicado | `28ab1bdc27… → cc33037f21…` |
+| 470 | F22-Q-V8.2 (Ejecutor): cierre — re-ancla el contrato del diario de auditoría tras el fix de causa raíz H-G (veredicto=resultado por defecto en el registro de hallazgos: la forma V8; la próxima sesión no producirá nulls) y ancla la tarea que cierra el changeset #469 (cierre del #468). El fix es del diario, no del core: entra por la puerta como contract_sync. | 2 | aplicado | `cc33037f21… → 026c2bc5dd…` |
+| 471 | F22-Q-V8.2 (Ejecutor): cierre — ancla la tarea que cierra el changeset #469 (ancla del #468 que quedó rezagado cuando el #470 se auto-ancló por su propia tarea). Doble ancla: el rezagado + el que esta spec crea (patrón V8 #453, cerrado al nacer). | 1 | aplicado | `026c2bc5dd… → 8501286506…` |
+| 472 | F22-Q-V8.2 (Ejecutor): tarea 4 del plan del auditor — reubicación del observador a las herramientas de auditoría (precedente #338/339, ancla ADR-053: el motor vuelve a 44 contratos, la vista de progreso vive fuera del core como el escáner de contexto y el sugeridor de patrones) + las 3 correcciones de medición de la auditoría H-C/H-D/H-E: ventana de trayectoria = la vía del gate (motivo + patrón de fase), tasa de ROJO del diario separada del ruido real (motivos duplicados + auto-anclajes), enum real de deudas (declarada/revisada, no 'abierta' que devolvía 0). La vista reubicada corre y su snapshot A==B determinista. Sin contract_sync: el motor NO cambia (solo se retira el contrato del archivo movido — event sourcing: la fila muere, la historia queda). | 2 | aplicado | `8501286506… → 0f74cf0851…` |
+| 473 | F22-Q-V8.2 (Ejecutor): cierre final — (a) ancla el eslabón #471 rezagado, (b) auto-ancla el eslabón que esta spec crea. Con esto los eslabones 468-473 de V8.2 quedan todos con prueba de cierre y la fase termina VERDE 54/54. | 1 | aplicado | `0f74cf0851… → 636bb199c2…` |
+| 474 | ABORT tgd_amend: CHECK constraint failed: severity IN ('bloqueante','advertencia') | 0 | abortado | `636bb199c2… → 636bb199c2…` |
+| 475 | ABORT tgd_amend: FOREIGN KEY constraint failed | 0 | abortado | `636bb199c2… → 636bb199c2…` |
+| 476 | F22-Q-V8.3 (Ejecutor): DE LA PORTABILIDAD PROBADA AL ECOSISTEMA QUE GUÍA. (1) Hito registrado: GSH idéntico Linux/Windows (636bb199…) — la frontera canon()/disco() resolvió la clase de los 86 contratos; PATRON_FASE ahora cuenta V8/V8.1/V8.2 por separado (N-5: la fusión daba 88). (2) HIJO-VERIFIED resuelto SIN env: el resolver sube desde __file__ por marcadores (ancestro con hijo_generado+LLAVES = paquete; 08_Hijo = taller) y lee el scoreboard legítimo del hijo (ok + fases.ataques 9/9) — jamás fabrica (T-005/T-006). (3) N-3: INTEGRIDAD-DECISION imprime UMBRAL_INTEGRIDAD=316 (el que ADR-050 declara). (4) N-4: OBS-1 rechaza sha256 placeholder (hex-64 real exigido) y los 3 deliverables re-registrados con sus sha256 reales. (5) N-6: la historia ENTRA a la ventana del check 54 y se cuenta como inventario exento (7 archivos; V8.2 daba 0 porque no la examinaba). (6) N-8: nid_mermaid() también en declaraciones de stores/procs — 0 nodos fantasma (nivel0: 4 declarados = 4 en aristas). (7) B-1 tgd_unificar_vistas.py (encoding strict, detección VISTAS_MOJIBAKE, exit 0/1/2) y B-2 tgd_cierre_sesion.py (C0..C7 con checkpoint reanudable, HALLAZGOS_NUEVOS y CANDIDATOS_V_NEXT) en 06_Herramientas_Auditor/ (precedente #338/339). Batería F83 [CONFORME]. | 3 | aplicado | `636bb199c2… → 260d380aba…` |
+| 477 | F22-Q-V8.3 (Ejecutor): cierre — ancla la tarea que cierra el changeset #476 (implementación V8.3: hijo al lugar real del paquete, umbral 316, sha reales + anti-placeholder, fases separables, historia exenta contada, nid_mermaid completo, las dos funciones del ecosistema). Doble ancla: el eslabón #476 y el que esta spec crea. | 1 | aplicado | `260d380aba… → fd315fe5d9…` |
+| 478 | F22-Q-V8.3 (Ejecutor): remediación N-5b — las tareas ancla de las fases V8.1/V8.2/V8.3 llevaban la fase fusionada 'F22-Q-V8' mientras el gate (PATRON_FASE con puntos desde esta fase) exige la fase EXACTA del changeset. Re-atribución fase_literal: cada tarea ancla pasa a la fase de su propio eslabón. La deuda histórica V5.2 (eslabones 343-369 sin ancla) queda DECLARADA como hallazgo T.11 de V8.3 (no amnistiada): su remedio requiere specs dedicadas por la fase del Propietario original. | 1 | aplicado | `fd315fe5d9… → d9acef1ad3…` |
+| 479 | ABORT tgd_amend: STATE_OUTDATED: la spec se redactó sobre fd315fe5d924… y el estado actual es d9acef1ad3b8… — re-redactar la enmienda | 0 | abortado | `d9acef1ad3… → d9acef1ad3…` |
+| 480 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_amend.py excede límites: FILE_TOO_LARGE: 57572B > 57344B | 0 | abortado | `d9acef1ad3… → d9acef1ad3…` |
+| 481 | F22-Q-V8.3: remediación N-5b (re-redactada sobre el estado vigente) — la op task_upsert ahora transiciona 'fase': 17 tareas ancla pasan de la fase fusionada 'F22-Q-V8' a la fase literal de su changeset (V8.1/V8.2/V8.3). El eslabón que esta spec crea se auto-ancla a la fase V8.3. | 2 | aplicado | `d9acef1ad3… → c8523bea66…` |
+| 482 | ABORT tgd_amend: pattern_upsert: categoria 'cadena_estado' fuera de la taxonomía cerrada (ADR-018; la taxonomía solo crece por enmienda) | 0 | abortado | `c8523bea66… → c8523bea66…` |
+| 483 | ABORT tgd_amend: 'ref_decision' | 0 | abortado | `c8523bea66… → c8523bea66…` |
+| 484 | ABORT tgd_amend: the JSON object must be str, bytes or bytearray, not dict | 0 | abortado | `c8523bea66… → c8523bea66…` |
+| 485 | ABORT tgd_amend: 'id' | 0 | abortado | `c8523bea66… → c8523bea66…` |
+| 486 | F22-Q-V8.3: cierre final — (a) ancla el eslabón #481 (re-atribución N-5b: 17 tareas ancla a su fase literal; el regex con puntos del PATRON_FASE las exige así), (b) re-extrae los 3 patrones de forma (PAT-FORM-ABORT-002 · CHAIN-001 · DECRET-004) cuyo hash_codigo quedó STALE tras la mutación del amend (PATTERN_DRIFT_STALE, ADR-027 §3 iii), (c) auto-ancla el eslabón que esta spec crea. La deuda V5.2 (eslabones 343-369 sin ancla, sin Parte 0, sin T.11) queda DECLARADA en T.11 de V8.3 — su remedio es del Propietario original de esa fase (specs dedicadas), no amnistía. | 2 | aplicado | `c8523bea66… → 1319cc1879…` |
+| 487 | F22-Q-V8.3: cierre — re-extracción de los 3 patrones de forma restantes (CHAIN/DECRET/EXPECTHASH) con el hash AST del módulo vivo (PATTERN_DRIFT_STALE, ADR-027 §3 iii) + ancla del eslabón #486. La deuda V5.2 queda declarada en T.11. | 2 | aplicado | `1319cc1879… → fd15993b9e…` |
+| 488 | F22-Q-V8.3: remediación N-5b para la deuda V5.2 (declarada en F1-SES-057): las 26 tareas ancla de los eslabones V5.2 llevan fase fusionada 'F22-Q-V5'/'SIN-FASE'; se re-atribuyen a la fase literal de su changeset (F22-Q-V5.2). Mismo patrón aprobado por #481 (fase transicionable). El eslabón que esta spec crea se auto-ancla a V8.3. | 1 | aplicado | `fd15993b9e… → dba8b25e84…` |
+| 489 | ABORT tgd_amend: CHECK constraint failed: domain IN ('arquitectura','proceso','flujo de datos') | 0 | abortado | `dba8b25e84… → dba8b25e84…` |
+| 490 | F22-Q-V8.4 S2 T-030: .other/.log/.jsonl historia exenta como inventario (igual que 04_Evidencia) | 1 | aplicado | `dba8b25e84… → dba8b25e84…` |
+| 491 | ABORT tgd_amend: CHECK constraint failed: domain IN ('arquitectura','proceso','flujo de datos') | 0 | abortado | `dba8b25e84… → dba8b25e84…` |
+| 492 | ABORT tgd_amend: CHECK constraint failed: severity IN ('bloqueante','advertencia') | 0 | abortado | `dba8b25e84… → dba8b25e84…` |
+| 493 | F22-Q-V8.4 S2 T-030: .other/.log/.jsonl historia exenta como inventario (igual que 04_Evidencia) | 1 | aplicado | `dba8b25e84… → dba8b25e84…` |
+| 494 | ABORT tgd_amend: CHECK constraint failed: severity IN ('bloqueante','advertencia') | 0 | abortado | `dba8b25e84… → dba8b25e84…` |
+| 495 | F22-Q-V8.4 S2: ley 9 etapas ADR-071 + 9 criterios fallables (batería LEY9 [CONFORME] 12/12) | 10 | aplicado | `dba8b25e84… → d815e88213…` |
+| 496 | F22-Q-V8.4 S2 T-030: .other/.log/.jsonl historia exenta como inventario (igual que 04_Evidencia) | 1 | aplicado | `d815e88213… → d815e88213…` |
+| 497 | F22-Q-V8.4: tareas de la fase ancladas a sus changesets (GATE-PLAN) | 1 | aplicado | `d815e88213… → d5b04b7d2a…` |
+| 498 | ABORT tgd_amend: 'archivo' | 0 | abortado | `d5b04b7d2a… → d5b04b7d2a…` |
+| 499 | F22-Q-V8.4 S2 Bloque E: catálogo de extractores stdlib declarado por capability_declare (json/md/csv) tras sandbox con positivas y negativas — estado probación | 2 | aplicado | `d5b04b7d2a… → e0be7ac72b…` |
+| 500 | F22-Q-V8.4: anclaje de TODOS los eslabones de la fase (GATE-PLAN ii) | 1 | aplicado | `e0be7ac72b… → 34e1f74355…` |
+| 501 | F22-Q-V8.4: ancla del changeset #500 al cierre (GATE-PLAN) | 1 | aplicado | `34e1f74355… → 614d1d9cd9…` |
+| 502 | F22-Q-V8.4: ancla del changeset #500 al cierre (GATE-PLAN) | 1 | aplicado | `614d1d9cd9… → 614d1d9cd9…` |
+| 503 | F22-Q-V8.4: ancla de los changesets del cierre (GATE-PLAN) | 1 | aplicado | `614d1d9cd9… → a9a52f537c…` |
+| 504 | F22-Q-V8.4: ancla final de eslabones (GATE-PLAN) | 1 | aplicado | `a9a52f537c… → 9441260364…` |
+| 505 | F22-Q-V8.4: ancla final de eslabones (GATE-PLAN) | 1 | aplicado | `9441260364… → 45529e5040…` |
+| 506 | F22-Q-V8.4: ancla final de eslabones (GATE-PLAN) | 1 | aplicado | `45529e5040… → e6dcd4f84b…` |
+| 507 | F22-Q-V8.4: ancla final de eslabones (GATE-PLAN) | 1 | aplicado | `e6dcd4f84b… → 7c03412e1d…` |
+| 508 | F22-Q-V8.4: ancla final de eslabones (GATE-PLAN) | 1 | aplicado | `7c03412e1d… → a5abda076c…` |
+| 509 | F22-Q-V8.4: cierre auto-anclado — ancla los eslabones [508] y el eslabón #509 que esta spec crea se auto-ancla (patrón V8 #453) | 1 | aplicado | `a5abda076c… → 9cac859b48…` |
+| 510 | ABORT tgd_amend: GATE_TAREAS_FASE: tareas p1 de fases anteriores sin cerrar (F22QV84-T03 (F22-Q-V8.4)) — completarlas o saltarlas con declaración (F22-L, ADR-039) | 0 | abortado | `9cac859b48… → 9cac859b48…` |
+| 511 | F22-Q-V8.5 r2 T-01b: cierre de F22QV84-T03 — capabilities stdlib json/md/csv contratadas en canary por #499 (251/251 + 3 negativas) + 4 checks de tarjeta nuevos anclados a ADR-072 | 4 | aplicado | `9cac859b48… → 0f4640a6c7…` |
+| 512 | F22-Q-V8.5 r2 T-02/T-09: ancla AGENTS_NUCLEO_ANCLA (invariante con 9a prohibicion) en ssot_meta + tarjeta partida en 3 bloques + herramienta tgd_agents_card.py (genera/verifica) | 2 | aplicado | `0f4640a6c7… → 0e47c41989…` |
+| 513 | F22-Q-V8.5 r2 T-10: retiro por event sourcing de los 6 residuos del panorama (spec_panorama*.json, battery_v5_panorama.log en kit_dominios/ y 08_Hijo) — ancla de motivo en el diario | 1 | aplicado | `0e47c41989… → 383c01ee33…` |
+| 514 | F22-Q-V8.5 r2 T-11/T-12: MAPA_PROYECTO.json (clasificacion de raiz con check que lee cada load-bearing) + LEEME_V8_4.md e INFORME_V8_4.pdf en raiz — 0 sin clasificar | 1 | aplicado | `383c01ee33… → 91cdecf0a5…` |
+| 515 | F22-Q-V8.5 r2 T-13: Parte 0 + T.11/T.12 de la fase en audit_findings + ancla de cierre del eslabon #511 + razonamiento G0-G6 del ciclo (CICLO-7-PUERTAS) | 1 | aplicado | `91cdecf0a5… → c6a0a64830…` |
+| 516 | F22-Q-V8.5 r2 T-13b: ancla de cierre del eslabon #511 (cierre tardio de F22QV85R2-T01) — la puerta exigió el ancla tras el abort #510 leído como spec | 1 | aplicado | `c6a0a64830… → e732501b60…` |
+| 517 | F22-Q-V8.5 r2 T-13c: renombrar la tarea F22QV85R2-T01 a la fase canonica F22-Q-V8.5 (la etiqueta -r2 creo una fase fantasma en la ventana CICLO-7) + ancla de cierre de #515 | 1 | aplicado | `e732501b60… → a2c3a47fa6…` |
+| 518 | F22-Q-V8.5 r2 T-13d: anclas de cierre de #516 y #517 (cierre tardio de las specs de anclaje) — cierra el GATE-PLAN de la fase | 1 | aplicado | `a2c3a47fa6… → 30d94e33d4…` |
+| 519 | F22-Q-V8.5 r2 T-13e: anclas de cierre de #516 y #517 — cierre auto-anclado (patron V8 #453): el eslabon #519 que esta spec crea se auto-ancla | 1 | aplicado | `30d94e33d4… → c585cabe9d…` |
+| 520 | F22-Q-V8.5 r3: enmienda ADR-072 criterio C5 — la prueba de subida es recibo externo verificable (no campo del agente); sin recibo = NO_VERIFICADO jamas VERDE; campo subida autorreferencial = ROJO ENTREGA_AUTOCERTIFICADA (ADR-050 §3) | 2 | aplicado | `c585cabe9d… → 433c539163…` |
+| 521 | F22-Q-V8.5 r3: re-ancla del bloque invariante (9a prohibicion corregida: entrega = recibo externo verificable; sin recibo = NO_VERIFICADO; campo del agente = ROJO AUTOCERTIFICADA) — la ley cambia solo por enmienda | 2 | aplicado | `433c539163… → c5e8ed8dfe…` |
+
+Contadores al render: changesets **521** · defect_log **48552** · views **16** · changeset_outcome **439** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
+

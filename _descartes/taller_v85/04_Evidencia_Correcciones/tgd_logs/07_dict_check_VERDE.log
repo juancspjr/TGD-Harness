@@ -1,0 +1,18 @@
+==============================================================================
+TGD · tgd_dict_check.py — cotejo del diccionario contra figuras y átomos
+==============================================================================
+figure_labels activas (etiquetas únicas por nivel): 75
+flows activos (entradas únicas por nivel)         : 75
+
+── Chequeo 1 · correspondencia figura ↔ diccionario (DICT_FLOW_MISSING / DICT_DRIFT)
+   VERDE: 75 etiquetas = 75 entradas, diferencia simétrica vacía.
+
+── Chequeo 2 · composiciones contra átomos §7 / registros §9 / alfabetos (DICT_ATOM_UNDEFINED)
+   VERDE: todo token de toda composición activa está definido (elemento, registro o literal).
+
+── Chequeo 3 · escritores declarados (STORE_WRITER_UNDECLARED)
+   VERDE: los 12 almacenes/particiones declaran escritor único.
+
+==============================================================================
+VEREDICTO: VERDE — diccionario matemáticamente limpio: etiquetas = entradas y todo token definido.
+exit_code=0

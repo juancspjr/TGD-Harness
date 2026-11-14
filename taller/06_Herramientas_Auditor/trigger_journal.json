@@ -1,0 +1,79 @@
+{
+ "dictamen": "F22QT12F3_PARTE_0.md §2 (anti-cascada c.5)",
+ "entradas": [
+  {
+   "accion": "verificado — la batería la dispara la puerta (ley ADR-051), este motor no re-dispara (c.1)",
+   "bateria_disparada": false,
+   "changeset_id": 338,
+   "condicion": "2/2 mutaciones post-#319 cubiertas (battery_proof + log [CONFORME]) · changesets [322, 337]",
+   "critico": false,
+   "nivel": "1-verificacion",
+   "trigger": "TRG-01"
+  },
+  {
+   "accion": "memoria (Nivel 2): registrado y notificado; batería NO disparada — cada disparo escribe evidencia no anclada y genera MÁS ROJO (cascada medida in vivo, c.2); el ROJO transitorio lo resuelve la re-publicación del cierre",
+   "bateria_disparada": false,
+   "changeset_id": 338,
+   "condicion": "gate ROJO 50/51 · defectos: ['NEW-02']",
+   "critico": false,
+   "nivel": "2-memoria",
+   "trigger": "TRG-02"
+  },
+  {
+   "accion": "memoria (Nivel 2): sin alerta",
+   "bateria_disparada": false,
+   "changeset_id": 338,
+   "condicion": "sin rachas ≥3 en agentes reales · 48 abortos legacy con agente NULL (excluidos y declarados)",
+   "critico": false,
+   "nivel": "2-memoria",
+   "trigger": "TRG-03"
+  },
+  {
+   "accion": "memoria (Nivel 2): vigilancia read-only; la cobertura del motor ante herramientas nuevas la garantiza TRG-01 en el siguiente contract_sync (c.4)",
+   "bateria_disparada": false,
+   "changeset_id": 338,
+   "condicion": "2 evento(s) EMITIDO en broker · registro de herramientas: 29 entradas verificadas",
+   "critico": false,
+   "nivel": "2-memoria",
+   "trigger": "TRG-04"
+  },
+  {
+   "accion": "verificado — la batería la dispara la puerta (ley ADR-051), este motor no re-dispara (c.1)",
+   "bateria_disparada": false,
+   "changeset_id": 340,
+   "condicion": "3/3 mutaciones post-#319 cubiertas (battery_proof + log [CONFORME]) · changesets [322, 337, 340]",
+   "critico": false,
+   "nivel": "1-verificacion",
+   "trigger": "TRG-01"
+  },
+  {
+   "accion": "memoria (Nivel 2): registrado y notificado; batería NO disparada — cada disparo escribe evidencia no anclada y genera MÁS ROJO (cascada medida in vivo, c.2); el ROJO transitorio lo resuelve la re-publicación del cierre",
+   "bateria_disparada": false,
+   "changeset_id": 340,
+   "condicion": "gate ROJO 48/51 · defectos: ['H01', 'NEW-02', 'SPEC-ANCLA']",
+   "critico": false,
+   "nivel": "2-memoria",
+   "trigger": "TRG-02"
+  },
+  {
+   "accion": "memoria (Nivel 2): sin alerta",
+   "bateria_disparada": false,
+   "changeset_id": 340,
+   "condicion": "sin rachas ≥3 en agentes reales · 48 abortos legacy con agente NULL (excluidos y declarados)",
+   "critico": false,
+   "nivel": "2-memoria",
+   "trigger": "TRG-03"
+  },
+  {
+   "accion": "memoria (Nivel 2): vigilancia read-only; la cobertura del motor ante herramientas nuevas la garantiza TRG-01 en el siguiente contract_sync (c.4)",
+   "bateria_disparada": false,
+   "changeset_id": 340,
+   "condicion": "2 evento(s) EMITIDO en broker · registro de herramientas: 29 entradas verificadas",
+   "critico": false,
+   "nivel": "2-memoria",
+   "trigger": "TRG-04"
+  }
+ ],
+ "motor": "tgd_trigger_engine.py",
+ "version": 1
+}

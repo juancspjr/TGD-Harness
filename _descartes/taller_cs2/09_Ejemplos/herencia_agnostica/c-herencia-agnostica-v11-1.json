@@ -1,0 +1,57 @@
+{
+ "spec_version": "11.0",
+ "motivo": "HERENCIA AGNÓSTICA (demo comercial v11 → taller, changeset de absorción): el proyecto demostrador (cafetería) descubrió DOS mejoras genéticas que este taller absorbe para que TODO dominio futuro nazca con ellas. (1) NUEVO COMANDO tgd_generate_project_docs.py: expediente de proyecto (PROYECTO_*.md + VERIFICACION_*.md) generado automáticamente desde el SSoT como función pura de la base — el dominio se DESCUBRE desde la decisión (--decision <ID>, cualquier ADR/PDR: cero whitelists, ADR-012), con determinismo render-doble byte a byte antes de publicar, mayor del almacén de movimientos recalculado en código con unidad leída del propio registro, y consultas SQL de verificación con conteo exacto cotejado. (2) MADURACIÓN de tgd_contract_scan.py: la sincronización de contratos RETIRA por event sourcing los contratos de archivos que ya no viven en el motor (el CONTRACT_ORPHAN prometido 'retirar por event sourcing' ahora tiene ejecutor dentro de la transacción; el retiro del comando de la demo lo ejercita). El comando de la demo se RETIRA del motor; su sucesor agnóstico ocupa su lugar y el README dinámico (tgd_generate_views.py) enseña el nombre nuevo. contract_sync dentro de esta transacción re-ancla los contratos vivos (el nuevo + los 29 vigentes) y retira el del archivo retirado. La puerta de cambio queda INTACTA (regla D-03). Autoriza: ADR-010 (documentación como vista), ADR-002 (sha256 recalculado), ADR-003 (Ley del Código: contrato por archivo), ADR-012 (cero whitelists), ADR-015 (fail-closed); precedente: changeset de evolución de motor de fase 11 (JEV V2 #123).",
+ "expect_hash": "c52ce57010528b6e12b0eaded3d0c9a18d62b437707b61df321f5453c3bb4044",
+ "operations": [
+  {
+   "op": "dependency_deprecate",
+   "edges": [
+    {
+     "origen": "ADR-010",
+     "destino": "tgd_generate_project_docs.py",
+     "tipo_arista": "implementa",
+     "motivo": "Herencia agnóstica v11.1, corrección de forma: la arista nació 'implementa' con extremo no declarado como entidad (H06 DEP_ENDPOINT_UNDECLARED, cazado por el juez en el changeset #147 — el diario enseña). Se decae y renace como 'autoriza' con el comando declarado como entidad lógica, el precedente canónico del taller (ADR-012 -autoriza-> tgd_validate.py)."
+    },
+    {
+     "origen": "ADR-003",
+     "destino": "tgd_contract_scan.py",
+     "tipo_arista": "implementa",
+     "motivo": "Herencia agnóstica v11.1, corrección de forma: ídem — decae la 'implementa' de extremo no declarado; renace 'autoriza' con entity_upsert del scan madurado."
+    }
+   ]
+  },
+  {
+   "op": "entity_upsert",
+   "entities": [
+    {
+     "id": "tgd_contract_scan.py",
+     "kind": "almacen_logico",
+     "name": "contract-scan",
+     "descripcion": "Herramienta del motor declarada como entidad (precedente ADR-012 -autoriza-> tgd_validate.py, H06): el Contract-First que ancla los contratos AST de cada archivo del motor. Madurado por la herencia agnóstica v11.1: sincronizar() cierra su changeset con el juez (changeset_outcome, NEW-06) y retira por event sourcing los contratos de archivos retirados del motor.",
+     "ref_decision": "ADR-003"
+    }
+   ]
+  },
+  {
+   "op": "meta_set",
+   "key": "HERENCIA_AGNOSTICA_V11_1",
+   "value": "Absorción de la mutación exitosa del proyecto demostrador (TGD_Demo_Comercial_v11) por el taller: (a) comando tgd_generate_project_docs.py — expediente de proyecto generada automáticamente para CUALQUIER decisión del SSoT (dominio descubierto por tablas: aristas autoriza→procesos, afecta+flujos→almacenes, diarios por agente o contenido; determinismo render doble; cotejo SQL exacto); (b) tgd_contract_scan.sincronizar ahora cierra su changeset con el juez (fila changeset_outcome, NEW-06) Y retira por event sourcing los contratos huérfanos. Origen: LOG_09_DOCUMENTACION_AUTOMATICA.txt de la demo (incluido el ROJO 34/35 USO_DENOMINADOR_HUECO que el motor aprendió a cerrar). Evidencia de la herencia: 04_Evidencia_Correcciones/herencia_agnostica/ + LOG_10_HERENCIA_AGNOSTICA.txt."
+  },
+  {
+   "op": "dependency_add",
+   "edges": [
+    {
+     "origen": "ADR-010",
+     "destino": "tgd_generate_project_docs.py",
+     "tipo_arista": "autoriza"
+    },
+    {
+     "origen": "ADR-003",
+     "destino": "tgd_contract_scan.py",
+     "tipo_arista": "autoriza"
+    }
+   ]
+  }
+ ],
+ "contract_sync": true
+}

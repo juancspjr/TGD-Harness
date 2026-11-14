@@ -1,0 +1,48 @@
+{
+  "fase": "F22-Q-T07 (auditoría de cohesión, organización y entrega simplificada)",
+  "secciones": 6,
+  "1_medida": {
+    "v01_gate": "VERDE 49/49 ×1 · GSH d01db908e4417a31… · 311 changesets — premisa del pliego (da9df640/48-48) era PRE-T06: drift declarado, no corregido hacia atrás",
+    "v03_inventario": "212 elementos estructurales (42 módulos + 49 checks + 47 ADRs + 39 patrones + 35 tablas) — SUPERA 80 · raw: t13_inventario_raw.log · además 14 PDRs, 10 vistas, 43 tareas, 53 hallazgos, 18 FIX_REPORTs, 236 archivos de evidencia, 226 entidades, 549 aristas",
+    "parte1_contaminacion": "EJEMPLO medido: docs café 18.2 KB + herencia_agnostica (~21 KB, 7 specs c-cafe/atk-cafe) + onboarding/TGD_Core_Clean.zip 118 KB + tgd_logs/03_demo_rollback.log · Clean.zip con 23 réplicas en el workspace · HISTÓRICO raíz 25.3 KB (3 PARRAFO + README_MICROTEST + _f18_t01_adr028.json) · base gobernada contiene el dominio demo (226 entidades): el generador determinista absorbió el demo por herencia v11, no por bug",
+    "h5_gap": "adversarial (10 baterías, 3 hallazgos ataque) y telemetría (jev=7, outcome=229, usage=18, broker=8) son práctica SIN check del gate → checks 50 ADVERSARIAL-VERIFIED y 51 TELEMETRÍA-COHERENTE propuestos (el 49 ya lo ocupa GATE-PLAN desde T06)",
+    "sesion_viva": "F22-SES-022 VERDE · hallazgos F22QT07-P0/INV/CONT/H5/T11/T12 (REPRODUCIDO, sha256 de logs crudos) + 2 razonamientos · diario íntegro (--verificar OK)"
+  },
+  "2_entregables_de_fase": {
+    "informe": "INFORME_ORGANIZACION.md (Parte 2: Ley 49 checks / Práctica 39 patrones+H5 / Ejemplo medido / Falta 7 huecos)",
+    "plan": "PLAN_ORGANIZACION.md (Parte 3: CS-P1 separación 09_Ejemplos · CS-P2 docs deterministas ampliados sin LLM · CS-P3 check 50 · CS-P4 check 51 · CS-P5 graph_derivations a TABLAS_DIARIO · CS-P6 purge F22-S-T01 condicionado — cada uno con spec bosquejada y PRUEBA DE CIERRE, NO ejecutados)",
+    "parte0": "04_Evidencia_Correcciones/F22QT07_PARTE_0.md (M1-M7 + tabla verificación→consecuencia)",
+    "log_ejecucion": "04_Evidencia_Correcciones/LOG_EJECUCION_T07.txt — salida cruda t12-t17 + corrida real + diff lógico"
+  },
+  "3_registro_de_gobernanza": {
+    "changeset": "#312 (corrida única, 3 ops: task_upsert F22-Q-T07 completada anclada a #312 + pattern_usage_log + meta_set sello) — governance-only, SIN tocar código",
+    "sin_mutacion_de_motor": "sha de 01_Motor_SSoT antes == después (0 cambios de código en esta fase)",
+    "negativa_check49": "re-demostrada para ESTA fase en sandbox²: eslabón #312 sin P0/ancla → GATE-PLAN ROJO nombrando F22-Q-T07; con la spec → VERDE",
+    "prevuelo": "sandbox² 49/49 ×2 (GSH 4c6f17b6…) · pared APROBADA (spec sin impacto exigido: no toca nodos con dependientes)"
+  },
+  "4_cierre": {
+    "gsh_final": "66adf0a747d80b3981c935ecc32cd0edfada62702a4ed4deb05ab04c71441c26",
+    "changesets": "312 (uno: registro de gobernanza)",
+    "gate": "49/49 VERDE ×2 · manifiesto re-firmado · views regeneradas deterministas",
+    "a_b": "diff lógico sandbox² vs real: 1 fila (system_pattern_usage #19, timestamp ultimo_uso/updated_at) — A==B de contenido; desviación de reloj declarada"
+  },
+  "5_desviaciones": {
+    "premisa_pliego": "el pliego llegó con estado pre-T06 (da9df640/48-48) y numeración 49 libre: se auditó el estado real (post-T06) y el 49 se respetó como existente — gates nuevos propuestos 50/51",
+    "t15_reinicia": "la sesión viva se corrió 2 veces (bug de aridad en el script, hallazgos idempotentes): sesión 021 quedó PAUSA, la 022 VERDE con los 6 hallazgos",
+    "t17_diff_env": "el diff lógico falló in-line por env sin clave (fail-closed del motor) — se midió en paso aparte y se añadió al LOG"
+  },
+  "6_t11_t12": {
+    "T11": "no se midió calidad semántica de 39 patrones ni vigencia de 13 tareas pendientes; contaminación contada por nombre/dominio, no línea a línea (236 archivos); interior de TGD_Core_Clean.zip y sus 22 réplicas externas sin auditar",
+    "T12": "si el Propietario retira la tolerancia F22-S-T01, LLAVE_RESCATE.txt sale del ZIP y el canal separado vuelve a ser obligatorio; umbral del check 49 <311 haría ROJO por los 58 eslabones pre-T06 sin ancla"
+  },
+  "entregable": {
+    "zip": "F22QT07_AUDITORIA.zip (01_TALLER_REAL + 02_Documentacion + 03_Evidencia + LLAVE_RESCATE.txt + SHA256SUMS.txt)",
+    "sin_git": "sin .git ni bundles (decisión del Propietario: ligereza de descarga)",
+    "llave_rescate": "clave raíz en texto plano EXCEPCIÓN APROBADA por el Propietario (tolerancia temporal de F22-S-T01) — ÚNICO archivo del paquete que la contiene (barrido anti-fuga: 0 apariciones fuera de LLAVE_RESCATE.txt)",
+    "deudas": [
+      "DEUDA-F22QT07-01: F22-S-T01 (fuga en historial git) tolerada — LLAVE_RESCATE.txt viaja mientras dure la tolerancia; purge propuesto CS-P6",
+      "DEUDA-F22QT07-02: checks 50/51 (H5) propuestos en PLAN_ORGANIZACION sin ejecutar",
+      "DEUDA-F22QT07-03: CS-P1..CS-P5 documentados y NO ejecutados (fases futuras)"
+    ]
+  }
+}

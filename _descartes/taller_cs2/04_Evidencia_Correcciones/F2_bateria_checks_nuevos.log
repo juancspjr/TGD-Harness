@@ -1,0 +1,4 @@
+bateria: f2_checks_nuevos (copia limpia sbx_bat_f2 de motor_v8)
+corrida: tgd_validate.py tras mutar tgd_diagnostic_check.py (+2 checks)
+resultado: VEREDICTO: ROJO — 48/53 verificaciones conformes, 5 defecto(s) bloqueante(s)
+[CONFORME] 2 checks nuevos presentes: CICLO-7-PUERTAS, CERTEZA-SIN-NULL (ventana V8; 110 null heredados = DEUDA-V8-HISTORIA-NULL)

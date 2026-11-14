@@ -1,0 +1,56 @@
+{
+ "ventana": {
+  "numerador": "archivos con extractor activo o contratos (Python AST + json/md/csv stdlib tras Bloque E)",
+  "denominador": "601 archivos totales del árbol (excluye __pycache__)",
+  "metodo": "conteo rglob por extensión + contracts de la BD",
+  "exclusiones": [
+   ".other 150 · .log 139 · .jsonl 3 → historia exenta por enmienda T-030 (inventario, no lenguajes)"
+  ]
+ },
+ "metricas": {
+  "cuota_python_ventana": {
+   "valor": 10.6,
+   "nota": "71/418: cuota de Python en la ventana — NO es cobertura"
+  },
+  "cuota_python_arbol": {
+   "valor": 21.6,
+   "nota": "130/601"
+  },
+  "cobertura_real": {
+   "valor": 7.3,
+   "nota": "44 contratos AST de 601 archivos: el titular coincide con el cálculo"
+  },
+  "cobertura_post_bloqueE": {
+   "valor": 52.4,
+   "nota": "315/601 con extractor json/md/csv contratados en canary (esperando activación por la puerta en V8.4)"
+  }
+ },
+ "sin_extractor_vs_sin_contrato": {
+  "sin_extractor": "lenguaje sin extractor (todos menos .py pre-E; post-E: .other/.log/.jsonl exentos por ley)",
+  "sin_contrato": "archivo .py SIN contrato en la BD: 86 de 130 (44 del motor tienen) — VERDE_TOTAL imposible con 33.8% de contratos"
+ },
+ "vacuos": {
+  "detectados_s1": 10,
+  "reales": 6,
+  "falsos_positivos": [
+   "CRIT-083-1",
+   "CRIT-083-2"
+  ],
+  "lista": [
+   "C-MULTIMEDIA_USB-MOD-10",
+   "C-MULTIMEDIA_USB-MOD-CICLO",
+   "CRIT-064-1",
+   "CRIT-066-1",
+   "CRIT-067-1",
+   "CRIT-068-1"
+  ],
+  "metodo": "el detector lee el campo cotejo completo; los CRIT-083 declaran ventana y negativa en texto"
+ },
+ "cotejos": {
+  "sql": 12,
+  "híbridos": 5,
+  "no_ejecutables": 185,
+  "nota": "tercera categoría: cotejos híbridos (sql: + glob + log) → runner de cotejo compuesto (no solo sql_simple)"
+ },
+ "regla": "veredicto_cobertura ≠ veredicto_gate · VERDE sin denominador prohibido · cuota ≠ cobertura"
+}

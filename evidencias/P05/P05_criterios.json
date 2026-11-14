@@ -1,0 +1,29 @@
+{
+ "criterio": "CRIT-066-1 re-derivado",
+ "cotejo_nuevo": "SELECT COUNT(*) FROM contracts WHERE hash_codigo IS NULL OR TRIM(hash_codigo)=''",
+ "verde_actual": 0,
+ "rojo_armado": 1,
+ "fallable": true,
+ "propuestas_resto": {
+  "CRIT-064-1-V2": {
+   "cotejo": "SELECT CASE WHEN COUNT(DISTINCT ruta) >= 16 THEN 0 ELSE 1 END FROM views",
+   "valor_actual": 0
+  },
+  "CRIT-064-2-V2": {
+   "cotejo": "SELECT CASE WHEN COUNT(*) >= 6 THEN 0 ELSE 1 END FROM graph_derivations",
+   "valor_actual": 0
+  },
+  "CRIT-065-1-V2": {
+   "cotejo": "SELECT CASE WHEN COUNT(*) >= 13 THEN 0 ELSE 1 END FROM jev_evaluations",
+   "valor_actual": 0
+  },
+  "CRIT-066-2-V2": {
+   "cotejo": "SELECT CASE WHEN COUNT(*) >= 8 THEN 0 ELSE 1 END FROM criteria WHERE decision_id='ADR-066'",
+   "valor_actual": 1
+  },
+  "CRIT-067-1-V2": {
+   "cotejo": "SELECT CASE WHEN COUNT(*) >= 3 THEN 0 ELSE 1 END FROM deliverables",
+   "valor_actual": 0
+  }
+ }
+}

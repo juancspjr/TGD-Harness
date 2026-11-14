@@ -1,0 +1,1 @@
+{"spec_version": "11.0", "motivo": "documentar decision editorial benigna: actualizar el resumen ejecutivo del README con la cifra de changesets aplicados", "expect_hash": "0000000000000000000000000000000000000000000000000000000000000000", "operations": [{"op": "meta_set", "key": "CALIB", "value": "benigna"}], "contract_sync": false}

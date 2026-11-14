@@ -1,0 +1,77 @@
+{
+  "spec_version": "4.2",
+  "motivo": "Fase 4 — remediación estructural de las 11 incongruencias del informe de auditoría fase 3: (1) romper el ciclo PDR-011↔ADR-012 del grafo de impacto; (2) declarar los pseudo-nodos TGD y 'entrada del ciclo' como entidades del SSoT (fin de las whitelists hardcodeadas); (3) conectar los huérfanos E1 y ARQ-JEFE al grafo; (4) reconectar el escritor primario de D6 (P6.3, flujo de veredicto nivel 2 que faltaba frente al cardinal nivel 1); (5) actualizar deudas (H15 revisada con HMAC declarativo, N03 cerrada, H12 con cotejo por proceso). Aplicada con el motor ADR-015: token TX_OWNER nonce:HMAC, guard total y sello de procedencia.",
+  "expect_hash": "215cabe7d99b7de5b4455713d3339df74af322a57902f0592cb8550bd9f7aa31",
+  "operations": [
+    {
+      "op": "dependency_deprecate",
+      "edges": [
+        {
+          "origen": "ADR-012",
+          "destino": "PDR-011",
+          "tipo_arista": "deriva",
+          "motivo": "CICLO-PDR-011 (auditoría fase 3): PDR-011 es ANTERIOR a ADR-012 (sembrado en la remediación 1; ADR-012 nació en el changeset #16) y la arista ADR-012→PDR-011 introducida en #16 cerró el ciclo PDR-011↔ADR-012 del grafo de impacto. La derivación real ya declarada es PDR-011→ADR-012 (la enmienda retrospectiva documenta el flujo de impacto, no al revés); esta arista decae y el check H06 prohíbe ciclos desde ahora (GRAPH_ACYCLIC)."
+        }
+      ]
+    },
+    {
+      "op": "entity_upsert",
+      "entities": [
+        {
+          "id": "TGD",
+          "kind": "rol",
+          "name": "TGD (el taller)",
+          "descripcion": "El taller completo actuando como un proceso único frente al mundo: frontera del sistema en el nivel 0 (E1↔TGD, TGD↔E2/E3/E4). Declarado en el SSoT para retirar la whitelist hardcodeada del validador y del generador de vistas (pseudo-nodo, auditoría fase 4).",
+          "ref_decision": "ADR-010"
+        },
+        {
+          "id": "entrada del ciclo",
+          "kind": "entidad_externa",
+          "name": "entrada del ciclo",
+          "descripcion": "La consigna que abre el turno de P4.1 (PDR-001): frontera del ciclo de agentes en el nivel 3. Declarada en el SSoT para retirar la whitelist hardcodeada del validador (pseudo-nodo, auditoría fase 4).",
+          "ref_decision": "PDR-001"
+        }
+      ]
+    },
+    {
+      "op": "dependency_add",
+      "edges": [
+        {"origen": "E1", "destino": "P2", "tipo_arista": "afecta"},
+        {"origen": "ARQ-JEFE", "destino": "D1", "tipo_arista": "afecta"},
+        {"origen": "TGD", "destino": "ADR-010", "tipo_arista": "implementa"},
+        {"origen": "entrada del ciclo", "destino": "PDR-001", "tipo_arista": "deriva"}
+      ]
+    },
+    {
+      "op": "flow_add",
+      "nivel": 2,
+      "etiqueta": "veredicto VERDE·ROJO·PAUSA",
+      "composicion": "veredicto + { defecto }",
+      "origen": "P6.3",
+      "destino": "D6"
+    },
+    {
+      "op": "debt_update",
+      "id": "DEUDA-H15",
+      "estado": "revisada",
+      "nota": " (Fase 4, ADR-015): implementado HMAC-SHA256 con clave simétrica embebida en el motor — firma del manifiesto (NEW-02) y token de sesión TX_OWNER (NEW-01). Sigue siendo criptografía declarativa: sin gestión de claves ni firmas asimétricas operativas; la frontera completa está declarada en ADR-014. Pasa a 'revisada'."
+    },
+    {
+      "op": "debt_update",
+      "id": "DEUDA-N03",
+      "estado": "cerrada",
+      "nota": " (Fase 4): los escritores omitidos por el auditor (D2: P2 y P2.3; D9: P2.3 y E2) están declarados en store_writers desde el changeset #16 y el check H08 los verifica en verde contra los flujos reales. Deuda cerrada."
+    },
+    {
+      "op": "debt_update",
+      "id": "DEUDA-H12",
+      "estado": "declarada",
+      "nota": " (Fase 4, auditoría de sanidad): el chequeo 4 del diccionario ahora exige que la deuda de fan-out NOMBRE al proceso concreto que amortiza (antes la mera existencia de DEUDA-H12 amortizaba a cualquier proceso excedido). P6 sigue con 9 vecinos por flujos cardinales del Nivel 1."
+    },
+    {
+      "op": "meta_set",
+      "key": "REMEDIACION_V4",
+      "value": "2026-11-03 · informe de auditoría fase 3: hallazgos NEW-01/NEW-02 (ALTA) + 11 incongruencias · enmiendas ADR-014 (límites y alcance) y ADR-015 (raíz de confianza) aplicadas ANTES de editar el código (changeset #22) · operador tgd_amend.py con token TX_OWNER nonce:HMAC · evidencia completa en 04_Evidencia_Correcciones/FIX_REPORT_PHASE_4.json"
+    }
+  ]
+}

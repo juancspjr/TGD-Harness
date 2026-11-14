@@ -1,0 +1,38 @@
+{
+ "T1a · scanner: registro ≥27 entradas y MCP=0 medido": {
+  "pasa": true,
+  "detalle": "29 entradas · MCP 0"
+ },
+ "T1b · registro determinista: re-escaneo → bytes idénticos": {
+  "pasa": true,
+  "detalle": "mismo entorno → mismo registro (sin timestamps)"
+ },
+ "T2a · sugeridor: propone un patrón del conjunto con reglas": {
+  "pasa": true,
+  "detalle": "patrón: P-CONSTRUCCION-PLANES-001 · 2 reglas verificadas"
+ },
+ "T2b · determinismo A==B: dos corridas → stdout idéntico": {
+  "pasa": true,
+  "detalle": "1175 chars idénticos · ciclo por reglas (0 tokens)"
+ },
+ "N-F2-1 · herramienta no registrada → ABORT con error nombrado, exit != 0": {
+  "pasa": true,
+  "detalle": "exit 1 · !! HERRAMIENTA_NO_REGISTRADA: ['mcp__buscador__herramienta_inexistente'] — fail-closed: el sugeridor solo puede citar ids del regi"
+ },
+ "N-F2-1b · contrapositiva: propuesta válida → aceptada, exit 0": {
+  "pasa": true,
+  "detalle": "PROPUESTA VALIDA: 3 herramientas registradas · patrón: P-CONSTRUCCION-PLANES-001"
+ },
+ "N-F2-2 · sonda DB fallida → db NO registrada (fail-closed documental)": {
+  "pasa": true,
+  "detalle": "registro con 28 entradas; db ausente=True"
+ },
+ "T5 · argparse: ambas herramientas sin argumentos → ayuda, exit 0": {
+  "pasa": true,
+  "detalle": "scanner y sugeridor nacen con argparse obligatorio (remediación CAL)"
+ },
+ "T6 · motor intacto: huella byte-idéntica tras instalar y probar": {
+  "pasa": true,
+  "detalle": "8b5e11a017b17be248f88eea4993b648 == 8b5e11a017b17be248f88eea4993b648 (43 contratos sin tocar)"
+ }
+}

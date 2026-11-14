@@ -1,0 +1,24 @@
+{
+ "spec_version": "1.0",
+ "motivo": "FASE 12 T-13 (Diseñador 12): registro de la verdad de las deudas en la base — D11-06 cerrada (T-04 verificado: diario changeset_spec con la spec aceptada persistida y recuperable por query) y D11-07 cerrada parcial por diseño (T-05 verificado: autorizador para las conexiones del motor; la conexión cruda sigue siendo techo ⑤ del ADR-014). El diario cuenta la verdad completa: quién encontró qué, quién lo cerró, con qué evidencia.",
+ "expect_hash": "39509deadbaf4abdfdde78ac27df6fd8da259c45042157ce1bacac57552aeaac",
+ "operations": [
+  {
+   "op": "debt_update",
+   "id": "DEUDA-D11-06",
+   "estado": "cerrada",
+   "nota": " · Cierre fase 12 (Diseñador 12, T-04/T-13): el diario changeset_spec (SCHEMA_V6) persiste la spec aceptada y la del aborto — qué entró por la puerta es una query (verificado: la spec del changeset #156 es recuperable por SELECT desde el diario; la del aborto de una spec sin operations también)."
+  },
+  {
+   "op": "debt_update",
+   "id": "DEUDA-D11-07",
+   "estado": "cerrada",
+   "nota": " · Cierre fase 12 (Diseñador 12, T-05/T-13, PARCIAL POR DISEÑO): el autorizador de conexiones del motor deniega DDL fuera de las ventanas declaradas (verificado en AT-04b: denegado con código estable; migraciones y convergencia del guard íntegras — batería 87/87 y absorción 5/5 a ratio 1.05). La conexión cruda del atacante SIGUE ejecutando DDL por diseño: sigue siendo techo ⑤ del ADR-014, detectado post-hoc (validador ROJO y manifiesto que rehusa firmar). No maquillado: el residual es límite del modelo N6, no descuido del código."
+  },
+  {
+   "op": "meta_set",
+   "key": "FASE_12_T13",
+   "value": "T-13 (Diseñador 12): D11-06 cerrada (diario changeset_spec: la spec aceptada se persiste y es recuperable por query) y D11-07 cerrada parcial por diseño (autorizador para las conexiones del motor; la conexión cruda sigue siendo techo ⑤ del ADR-014, detección post-hoc). El diario cuenta la verdad completa: quién encontró qué (Auditor 12), quién lo cerró (Diseñador 12), con qué evidencia (AT re-ejecutados sobre copias)."
+  }
+ ]
+}

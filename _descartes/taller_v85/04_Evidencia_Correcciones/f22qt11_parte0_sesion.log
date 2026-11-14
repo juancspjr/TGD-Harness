@@ -1,0 +1,37 @@
+F22-Q-T11 · Parte 0 · sesión viva (I1, ADR-046) — medición sin mutaciones de estado
+Directiva del Propietario: registrar P-FORMULA-PROMPT-EJECUCION-001 como
+MEMORIA (Nivel 2, bóveda), no como check del gate.
+Gaps I1/I3/I5 confirmados por WP-6/c. Procede registro + ley. — Evaluador Distinto (Propietario), 2026-11-08 (input de T10; esta fase hereda su separación: el Ejecutor
+propone el patrón, el Propietario dictaminó su registro).
+M1 · bóveda: P-FORMULA-PROMPT-EJECUCION-001 NO existe (0 filas) — la fórmula
+     de 6 secciones es práctica tácita: vive en los prompts de fase
+     (PROMPT_EJECUTOR_F22QT08.md y PROMPT_EJECUTOR_F22QT10_INTEGRIDAD.md la
+     usan) pero NO en la memoria gobernada
+M2 · prompts reales medidos con el regex I1-I6 (la verificacion del patrón):
+     PROMPT_EJECUTOR_F22QT08.md → 6/6 secciones
+     PROMPT_EJECUTOR_F22QT10_INTEGRIDAD.md → 6/6 secciones
+M3 · LEY vs MEMORIA (la distinción que esta fase preserva):
+     P-INTEGRIDAD-DECISION-001 (T10) = LEY: check 50 INTEGRIDAD-DECISION en
+     el gate, columnas en el esquema (v12), umbral 316, exigible con ROJO
+     P-FORMULA-PROMPT-EJECUCION-001 (esta) = MEMORIA: Nivel 2 en la bóveda,
+     guía al agente que redacta prompts, SIN check — la verificacion
+     'regex:6 secciones' viaja en el CAMPO verificacion del patrón
+     (cotejo EJECUTABLE documentado), no como verificación del gate
+     Inflar el gate con reglas no verificables por el estado sería el mismo
+     antipatrón que PREFLIGHT_OP_CLAVES_CERRADAS rechaza en las specs
+M4 · precedentes de MEMORIA en la bóveda: 40 patrones activos tras T10
+     (GOBERNANZA/RESILIENCIA/ARQUITECTURA_RENDIMIENTO/ERGONOMIA_MANTENIBILIDAD)
+     — pattern_upsert con ref_decision accepted es el canal probado (59 usos)
+M5 · motor: NO se muta en esta fase (0 parches — el registro es puro dato):
+     tgd_diagnostic_check.py, tgd_validate.py, tgd_amend.py, tgd_generate_views.py
+     quedan como quedaron en T10; el gate SIGUE en 50 checks
+M6 · plan nacido de M1-M5: changeset único #318 con (a) pattern_upsert del
+     patrón con ref ADR-050 + battery_proof sobre los 2 prompts reales
+     (6/6 cada uno, log [CONFORME]) + (b) task F22-Q-T11 completada anclada
+     a #318 (cierre por changeset, idioma del 49) + contract_sync — el
+     patrón viaja al HIJO en la próxima regeneración (el compilador de la
+     bóveda lee system_patterns del taller)
+negativa demostrada (sandbox²): batería regex re-ejecutada sobre un prompt
+     SIN las 6 secciones → [NO-CONFORME] (la verificación del patrón RECHAZA
+     de verdad); y spec con ref_decision inexistente → la puerta ABORTA
+     (PATTERN_ORIGEN_GOBERNADO). La LEY no crece: validate sigue 50/50.

@@ -1,0 +1,151 @@
+{
+ "spec_version": "8.0",
+ "motivo": "Fase 8 · changeset #82 · ENMIENDA ADR-019 (Memoria Instrumentada: telemetría gobernada y confianza Bayesiana). Redactada y comiteada ANTES que el código del motor (ADR-012: verdad antes que código). Incorpora las 4 adiciones de esquema OBLIGATORIAS del Auditor 8 (proyecto_id, UNIQUE, memoria_generacion, n_ops), el fix de las DOS desviaciones lógicas halladas en el PLAN_MAESTRO_V8 (CHECK sin PENDING; aritmética 63/21→66/22 por la tabla hermana changeset_outcome que el propio plan recomendaba decidir aquí), los criterios verificables del juez y las deudas nuevas H23/H24/H25. Deriva de ADR-010/ADR-018, implementa el handoff del Auditor 8 (ADR-016). El código llega en los changesets #83–#89 con su contract_sync en cada uno.",
+ "expect_hash": "2774d8d7ec15a2b5b02403ec40a98e63a2a7a77f7ba18cd2a4e24fd194c6ff30",
+ "operations": [
+  {
+   "op": "decision_upsert",
+   "id": "ADR-019",
+   "domain": "arquitectura",
+   "title": "Memoria Instrumentada: telemetría gobernada y confianza Bayesiana",
+   "estado": "accepted",
+   "fecha": "2026-11-04",
+   "decision_txt": "ADR-019 · Memoria Instrumentada: telemetría gobernada y confianza Bayesiana. CONTEXTO: la Fase 7.5 entregó la memoria evolutiva con Buscador pull puro (RI-8) y bóveda de 30 patrones con confianza y frecuencia CURADAS por humano; el Auditor 8 endosó la propuesta de dataset con condiciones: la memoria aún no sabe CUÁNDO sus patrones ayudan y la meta de masa crítica (R4: ≥500 patrones, ≥5.000 eventos, ≥3 proyectos) es incalculable sin telemetría. DECISIÓN: (1) Tabla de telemetría gobernada system_pattern_usage (SCHEMA_V4): un evento de uso es UNA fila por (patrón, changeset) con las CUATRO adiciones obligatorias del Auditor 8 — proyecto_id (hash corto de 8 hex del nombre, calculado por función pura, jamás nombre real: chequeo ⑦), UNIQUE(patron_id, changeset_id) con código estable USAGE_DOUBLE_LOG, memoria_generacion (leída de ssot_meta al insertar: telemetría de generaciones distintas no se mezcla) y n_ops (trivialidad auditable por SQL, R3c). tasa_de_exito y n_usos NO son columnas: son agregados derivables (SUM(veredicto_final='COMMIT_VERDE')/COUNT(*), COUNT(*)) — guardarlos invitaría a desincronizarlos. veredicto_final nace PENDING (DESVIACIÓN DECLARADA del PLAN_MAESTRO_V8: su DDL omitía PENDING aunque su propia regla §3.2.4 exige que la fila nazca PENDING — hallazgo previo a codificar, cláusula de auto-superación) y SOLO el juez lo fija en ('COMMIT_VERDE','ABORT_ROJO','ABORT_ESTADO'). (2) Tabla hermana changeset_outcome (denominador completo R3a): una fila por changeset CERRADO aunque el agente no consultara memoria (telemetría negativa); con UNIQUE(changeset_id), n_usos cotejable por JOIN y memoria_generacion/n_ops/version_motor. system_pattern_usage entra en TABLES (gobernada, al hash de estado); changeset_outcome entra en TABLAS_DIARIO (diario del juez: no invalida el hash de agentes trabajando, igual que changesets). El guard NEW-01 cubre las dos: el inventario pasa de 60 a 66 disparadores sobre 22 tablas (DESVIACIÓN DECLARADA del plan: §2.2 decía 63/21 sin contar la tabla hermana que su propia §3.3 recomienda — la decisión aquí tomada es la hermana, por no contaminar los agregados por patrón con sentinels). SCHEMA_VERSION=4; META-5 intacto (v3 legítima, v5+ rechazada). (3) Puerta de escritura (RI-8 sin excepciones): tgd_memory.py sigue SIN SQL de escritura y query_only en TODAS sus lecturas; el flag --confirmar-consulta NO escribe: construye una spec de telemetría y la delega al subproceso tgd_amend.py (patrón idéntico a --semilla, probado RI-8 8/8). La op pattern_usage_log vive en el módulo NUEVO tgd_telemetry.py (los contratos F13 fijan 48000B/30 exports/8 fanout; tgd_amend está a 29 y tgd_common a 30: no cabe — el plan §3.2.6 anticipa la división, precedente #41). Validación fail-closed: patron_id active en system_patterns (USAGE_PATRON_INVALIDO); changeset_id existente o el changeset de la propia spec en curso (USAGE_CHANGESET_INVALIDO); segundo log del mismo par ABORTA (USAGE_DOUBLE_LOG); veredicto_final NUNCA viaja en el INSERT del agente (USAGE_VEREDICTO_JUEZ: columna solo-juez, señal difícil de falsificar R3b); proyecto_id calculado por función pura (jamás literal del agente); n_ops entero ≥0; version_motor = SCHEMA_V4+hash corto del inventario de disparadores recalculado; claves fuera de esquema abortan (USAGE_CAMPO_INESPERADO). (4) El juez fija veredicto_final al cerrar cada transacción: aplicar_spec escribe la fila changeset_outcome y hace UPDATE de las filas de uso PENDING de ese changeset (COMMIT_VERDE / ABORT_ROJO / ABORT_ESTADO), en sesión del motor dentro de la misma transacción (o de la sesión de abort ya existente). Adjudicación INMEDIATA para telemetría retroactiva sobre changesets ya cerrados (--explica post-fallo, lección ExpeL: el fallo es telemetría, no vergüenza): la op lee el estado real del changeset y lo estampa; NEW-06 coteja que ninguna fila contradiga el diario. La telemetría NO toca defect_log, NO reescribe system_patterns (la memoria no reescribe su propia sabiduría) y NO viaja en el núcleo (tgd_evolve la excluye; solo sale como agregado anónimo en la generación siguiente). (5) Dumps amplios NO cuentan como uso (DUMP_NO_ES_USO): --confirmar-consulta solo viaja con --pre y sus TOP_N avisos rankeados; --explica no confirma telemetría en esta fase. (6) Confianza Bayesiana (recompute SOLO en compilación): confianza_estimada = (α₀·prior_curado + éxitos)/(α₀ + n_usos) con α₀=5 — media de la posterior Beta(α₀·p+éxitos, α₀·(1−p)+fallos): prior domina con n chico (R6a), tasa empírica domina con n grande; intervalo de Wilson 95% publicado SIEMPRE junto. prior_curado = system_patterns.confianza NUNCA sobrescrito; confianza_estimada+Wilson viven SOLO en la salida del compilador (--telemetria) como campo aparte {estimada, wilson:[lo,hi], n_usos}; la bóveda no gana telemetría cruda. Unittests cerrados (P23.11): 0.9 con 0 usos→0.9; 5/5→0.95; 0/5→0.45; monotonía en éxitos; Wilson contiene la proporción muestral; n=0→estimada=prior. Piso ε=0.1 de exploración (R6c) vive en la LECTURA del Buscador (muestreo determinista por semilla reproducible de batería — DEUDA-H25: no es aleatoriedad criptográfica). Degradación limpia del ranking: confianza_estimada × n_usos con telemetría; confianza × frecuencia sin ella (proyectos recién onboardeados); la salida declara ranking: bayesiano|curado. (7) Severidad y fuente verificada (la bóveda solo gana GOBERNANZA): pattern_upsert acepta severidad ∈ {alta,media,baja} (curación humana) y fuente_verificada JSON {changeset_id, ref_decision, evidencia_ruta} con claves cerradas: changeset_id entero existente, ref_decision accepted, evidencia_ruta SOLO nombre canónico de log existente bajo 04_Evidencia_Correcciones/ (sin barras ni ..: la ruta cruda no viaja, chequeo ⑦ extendido). Migración menor: columnas severidad TEXT DEFAULT 'media' y fuente_verificada TEXT en system_patterns. El compilador emite ambas; la siembra las propaga. (8) Fixes de robustza del Buscador: A8-D1 (rama YA_SEMBRADA: _meta('MEMORIA_GENERACION'), cero conexiones leakadas, JSON puro exit 0 — changeset #80, prueba P23.8) y A8-D2 (longitud mínima 3 CONSULTA_CORTA, casamiento exacto prioritario, tope 10 con --completo consciente — changeset #81, prueba P23.9). Cero prosa: toda rama nueva aborta con JSON estructurado y código estable. (9) Validador 34 verificaciones ADDITIVAS: NEW-06 USO_GOBERNADO verifica tablas V4 completas, UNIQUE sin violaciones, patron_id activo/retired, cero PENDING sobre changeset ya cerrado, proyecto_id 8-hex sin tokens prohibidos, y denominador changeset_outcome sin huecos desde la adopción de V4 con n_usos cotejable. Los 33 checks existentes quedan INTACTOS (cero amnistías). (10) Núcleo y publicación: tgd_telemetry.py entra a los permitidos del vaciador; system_pattern_usage y changeset_outcome viajan VACÍAS; clave nueva os.urandom(32) sin relajación; SKILL_TGD_ONBOARDING.md gana el Paso 2¾½ (YA_SEMBRADA JSON + --confirmar-consulta) y se re-firma (pliego); publicación atómica completa y cuatro valores externos por canal separado (GSH, HMAC, sha256 del zip, NUCLEO_ORIGEN_SHA256 + bóveda). CONSECUENCIAS: +1 módulo (tgd_telemetry.py), +2 tablas (1 gobernada + 1 diario), +6 disparadores (66 total/22 tablas), +1 op (pattern_usage_log), +1 flag (--confirmar-consulta), +1 check (NEW-06: 34 verificaciones), +7 pruebas de batería (P23.8/9/10/11 + P24.1–P24.4) y la RI-8 re-ejecutada adaptada. La Fase 8 NO entrena nada, NO exporta dataset de DPO, NO instala --push ni nada parecido. Deudas nuevas: DEUDA-H23 (telemetría no resuelve identidad de operador: señal difícil de falsificar, no criptografía — ⑤b sigue declarado), DEUDA-H24 (NEW-06 sustantivo solo tras onboarding, análogo a DEUDA-H20), DEUDA-H25 (ε determinista por semilla: reproducibilidad de batería, no aleatoriedad criptográfica).",
+   "nota_enmienda": "Enmienda de Fase 8 emitida por el Diseñador 8 conforme al PLAN_MAESTRO_V8 del Auditor 8 y la Orden del Propietario. Dos desviaciones del plan declaradas en el propio texto (PENDING en el CHECK; 66/22 por changeset_outcome). Los 33 checks previos quedan intactos; el validador sube a 34 aditivamente.",
+   "supersedes": null,
+   "replaced_by": null
+  },
+  {
+   "op": "criteria_insert",
+   "criteria": [
+    {
+     "code": "USO_GOBERNADO_V4",
+     "decision_id": "ADR-019",
+     "criterion": "La tabla system_pattern_usage nace con las 4 adiciones A8 (proyecto_id hash 8-hex anónimo, UNIQUE(patron_id,changeset_id), memoria_generacion, n_ops) + guard de 3 disparadores y SCHEMA_VERSION=4; changeset_outcome como tabla hermana del denominador (UNIQUE changeset_id).",
+     "severity": "bloqueante",
+     "cotejo": "NEW-06 USO_GOBERNADO + pruebas P24.1–P24.4: DDL por spec de enmienda, jamás SQL suelto; inventario 66/22 dinámico desde tgd_common.guard_esperado()."
+    },
+    {
+     "code": "USAGE_DOUBLE_LOG",
+     "decision_id": "ADR-019",
+     "criterion": "Un segundo log del mismo (patron_id, changeset_id) aborta con código estable — sin amnistías ni INSERT OR REPLACE.",
+     "severity": "bloqueante",
+     "cotejo": "P24.2: segundo pattern_usage_log del mismo par → abort USAGE_DOUBLE_LOG, cero filas nuevas."
+    },
+    {
+     "code": "USAGE_VEREDICTO_JUEZ",
+     "decision_id": "ADR-019",
+     "criterion": "veredicto_final solo lo fija el juez: una spec de agente que lo traiga aborta; la columna nace PENDING y el juez la fija al cerrar el changeset (o la adjudicación inmediata retroactiva lee el estado real).",
+     "severity": "bloqueante",
+     "cotejo": "P24.3: INSERT con veredicto_final del agente → abort USAGE_VEREDICTO_JUEZ; NEW-06 coteja coherencia con changesets."
+    },
+    {
+     "code": "DENOMINADOR_COMPLETO",
+     "decision_id": "ADR-019",
+     "criterion": "Todo changeset cerrado (COMMIT o ABORT) tiene fila changeset_outcome aunque nadie consultara memoria: la no-consulta es telemetría negativa y la tasa de consulta por changeset es visible.",
+     "severity": "bloqueante",
+     "cotejo": "P24.4 + NEW-06: changeset sin consulta → fila de control presente; n_usos del outcome == filas de uso del changeset."
+    },
+    {
+     "code": "MEMORIA_QUERY_ONLY",
+     "decision_id": "ADR-019",
+     "criterion": "tgd_memory.py sigue SIN SQL de escritura literal, query_only en TODAS sus lecturas y con la única escritura delegada a subproceso tgd_amend (--semilla y --confirmar-consulta).",
+     "severity": "bloqueante",
+     "cotejo": "RI-8 re-ejecutada adaptada (8 pasos del Auditor 8): escritura directa en readonly aborta; hash invariante tras --pre/--explica/--confirmar-consulta; análisis estático sin INSERT/UPDATE/DELETE/DROP/REPLACE literales."
+    },
+    {
+     "code": "BAYES_EN_COMPILACION",
+     "decision_id": "ADR-019",
+     "criterion": "confianza_estimada = (α₀·prior_curado + éxitos)/(α₀ + n_usos) con α₀=5 y Wilson 95% publicado siempre; recompute SOLO en compilación; el prior curado NUNCA se sobrescribe.",
+     "severity": "bloqueante",
+     "cotejo": "P23.11 unittests cerrados: 0.9/0→0.9; 5/5→0.95; 0/5→0.45; monotonía en éxitos; Wilson contiene la proporción muestral; pattern_upsert rechaza confianza_estimada como entrada."
+    },
+    {
+     "code": "DUMP_NO_ES_USO",
+     "decision_id": "ADR-019",
+     "criterion": "Consultas degeneradas y dumps amplios no generan telemetría: solo cuentan los avisos TOP_N confirmados por --confirmar-consulta con --pre.",
+     "severity": "bloqueante",
+     "cotejo": "P23.9 (--explica 'A' nunca 30/30) + código: la spec de telemetría se construye SOLO de avisos dentro del tope; --completo no genera telemetría."
+    },
+    {
+     "code": "BOVEDA_SIN_TELEMETRIA_CRUDA",
+     "decision_id": "ADR-019",
+     "criterion": "La bóveda jamás lleva filas de uso ni telemetría cruda: solo severidad, fuente_verificada y el campo DERIVADO {estimada, wilson, n_usos} aparte del prior intacto, con scrub ⑦ extendido.",
+     "severity": "bloqueante",
+     "cotejo": "Chequeo ⑦ del compilador + P23.10: bóveda con campos nuevos → 0 tokens prohibidos; evidencia_ruta sin barras ni ..."
+    },
+    {
+     "code": "SIN_AMNISTIAS_FASE8",
+     "decision_id": "ADR-019",
+     "criterion": "Los 33 checks existentes quedan intactos: el validador pasa a 34 ADDITIVAMENTE (NEW-06); ningún dato nuevo relaja un check existente.",
+     "severity": "bloqueante",
+     "cotejo": "Diff de la lista CHECKS (33 previos idénticos + 1 nuevo) + batería 16/16 + P23/P24 completas."
+    },
+    {
+     "code": "A8_D1_YA_SEMBRADA_JSON",
+     "decision_id": "ADR-019",
+     "criterion": "La re-siembra responde YA_SEMBRADA en JSON puro con exit 0 y cero escrituras (rama idempotente sin tracebacks ni conexiones leakadas).",
+     "severity": "bloqueante",
+     "cotejo": "P23.8: --semilla sobre proyecto sembrado → JSON + exit 0 + hash de estado invariante."
+    },
+    {
+     "code": "A8_D2_EXPLICA_ACOTADO",
+     "decision_id": "ADR-019",
+     "criterion": "--explica con consulta degenerada aborta con veredicto estructurado CONSULTA_CORTA (exit 2) o devuelve acotado (tope 10): nunca la bóveda completa 30/30; --completo es dump consciente explícito.",
+     "severity": "bloqueante",
+     "cotejo": "P23.9: --explica 'A' → CONSULTA_CORTA; consultas reales → exactos prioritarios; tope contado en descartados."
+    }
+   ]
+  },
+  {
+   "op": "dependency_add",
+   "edges": [
+    {
+     "origen": "ADR-019",
+     "destino": "ADR-010",
+     "tipo_arista": "deriva"
+    },
+    {
+     "origen": "ADR-019",
+     "destino": "ADR-018",
+     "tipo_arista": "deriva"
+    },
+    {
+     "origen": "ADR-019",
+     "destino": "ADR-016",
+     "tipo_arista": "implementa"
+    }
+   ]
+  },
+  {
+   "op": "debt_insert",
+   "debts": [
+    {
+     "id": "DEUDA-H23",
+     "hallazgo": "La telemetría del motor es señal difícil de falsificar, no criptografía de operadores",
+     "categoria": "identidad_de_operador",
+     "motivo": "ADR-019 §10: la variante ⑤b (operador legítimo con la clave fabrica contenido) no la resuelve la telemetría; la defensa sigue siendo el gate de export y la auditoría. Límite declarado, no escondido.",
+     "fecha": "2026-11-04",
+     "estado": "declarada"
+    },
+    {
+     "id": "DEUDA-H24",
+     "hallazgo": "NEW-06 USO_GOBERNADO es sustantivo solo con datos: un núcleo recién nacido con SCHEMA_V4 y sin filas de uso no puede demostrar el denominador",
+     "categoria": "nucleo_limpio",
+     "motivo": "ADR-019 §9a: análogo exacto de DEUDA-H20 — el núcleo nace ROJO-esperado en los checks de datos hasta su onboarding; NEW-06 verifica ESTRUCTURA V4 (tablas, guard, CHECKs) también en vacío.",
+     "fecha": "2026-11-04",
+     "estado": "declarada"
+    },
+    {
+     "id": "DEUDA-H25",
+     "hallazgo": "El piso ε de exploración del Buscador usa muestreo determinista por semilla (reproducibilidad de batería), no aleatoriedad criptográfica",
+     "categoria": "criptografia_declarativa",
+     "motivo": "ADR-019 §5d: ε=0.1 con random.Random(semilla=prior+id) para que la batería sea reproducible; un atacante que conozca la semilla puede predecir el slot de exploración. Aceptable: el piso es de exploración, no de defensa.",
+     "fecha": "2026-11-04",
+     "estado": "declarada"
+    }
+   ]
+  }
+ ],
+ "contract_sync": false
+}

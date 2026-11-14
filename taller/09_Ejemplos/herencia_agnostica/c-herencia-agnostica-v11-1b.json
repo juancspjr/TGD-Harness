@@ -1,0 +1,19 @@
+{
+ "spec_version": "11.0",
+ "motivo": "HERENCIA AGNÓSTICA v11.1 (changeset complementario al #148): el juez cazó que la arista ADR-010 -autoriza-> tgd_generate_project_docs.py tenía extremo sin declarar (H06 DEP_ENDPOINT_UNDECLARED) — faltó la entity_upsert del comando nuevo en la spec de absorción. Se declara ahora la entidad lógica del generador de expedientes de proyecto (precedente canónico ADR-012 -autoriza-> tgd_validate.py), cerrando H06 sin tocar el motor (la arista ya nació en #148 con la forma canónica). El diario enseña: dos ROJO consecutivos del juez guiaron la forma canónica de la absorción.",
+ "expect_hash": "f1f161a70c9013760413a97e07f257141da86e905d5acf79e957409bb3daae54",
+ "operations": [
+  {
+   "op": "entity_upsert",
+   "entities": [
+    {
+     "id": "tgd_generate_project_docs.py",
+     "kind": "almacen_logico",
+     "name": "generate-project-docs",
+     "descripcion": "Herramienta del motor declarada como entidad (precedente ADR-012 -autoriza-> tgd_validate.py, H06): el generador de expedientes de proyecto — documentación de dominio (PROYECTO_*.md + VERIFICACION_*.md) como función pura del SSoT para CUALQUIER decisión (--decision <ID>): dominio descubierto por tablas, determinismo render doble, cotejo SQL exacto. Herencia agnóstica v11.1 absorbida del demostrador comercial.",
+     "ref_decision": "ADR-010"
+    }
+   ]
+  }
+ ]
+}

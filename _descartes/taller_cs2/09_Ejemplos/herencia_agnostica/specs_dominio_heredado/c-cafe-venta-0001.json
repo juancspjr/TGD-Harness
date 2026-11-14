@@ -1,0 +1,19 @@
+{
+ "spec_version": "11.0",
+ "motivo": "Venta normal de la cafetería POR LA PUERTA: ticket TICKET-0001 (2 capuchinos + 1 croissant · total 12.50) registrado en D-VENTAS por P-CAJA, y el consumo de 60 g de granos etíopes descontado del saldo en D-STOCK por P-BODEGA (escritor único por almacén, CAFE_ESCRITOR_UNICO); sin SQL libre, con preflight determinista y enrutamiento JEV fail-open",
+ "expect_hash": "bf269d56441a93f43bb457e77df975f4cc2997ecfb227e2e5604690401a9c6f6",
+ "operations": [
+  {
+   "op": "store_record_upsert",
+   "store_id": "D-VENTAS",
+   "registro": "TICKET-0001",
+   "composicion": "ticket = {items: [capuchino x2, croissant x1], total: 12.50, metodo: efectivo}"
+  },
+  {
+   "op": "store_record_upsert",
+   "store_id": "D-STOCK",
+   "registro": "GRANO-ETIOPIA-250G",
+   "composicion": "movimiento = {resta: 60g, saldo: 1140g, motivo: consumo TICKET-0001}"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "spec_version": "8.0",
+ "motivo": "Fase 8 · changeset #80 · FIX A8-D1 (Auditor 8, tarea_4): la rama YA_SEMBRADA de modo_semilla en tgd_memory.py llamaba a C.version_esquema_base(...), función INEXISTENTE en tgd_common (la real es C.verificar_version_esquema, usada por tgd_amend:500 y tgd_validate:562), y encadenaba and/or sobre una conexión readonly que nunca se cerraba. Reproducido: --semilla sobre proyecto sembrado → AttributeError, stdout VACÍO, exit 1 (traceback = prosa, viola 'JSON puro, cero prosa'). Corrección: 'memoria_generacion': _meta('MEMORIA_GENERACION') (la versión de esquema la valida tgd_amend antes de escribir) y cero conexiones leakadas. La salida YA_SEMBRADA es JSON puro con exit 0 (rama idempotente documentada). Prueba nueva P23.8 (re-siembra → YA_SEMBRADA JSON + exit 0 + 0 escrituras). Re-anclaje de contrato en el MISMO changeset (ADR-012). Autoriza: ADR-019 (enmienda de la Fase 8, changeset #82 — redactada ANTES que este código conforme ADR-012 verdad-antes-que-código).",
+ "expect_hash": "0aefe3cf04b5acb3e31c9af0d36bc46f39c5c83743fba1fa97ed725547cadf0d",
+ "operations": [],
+ "contract_sync": true
+}

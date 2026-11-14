@@ -1,0 +1,31 @@
+{
+ "spec_version": "1.0",
+ "motivo": "FASE 13 T-06 (Diseñador 13, A12-N01): check 36 SCHEMA_VERSION_MONOTONA — la versión del esquema declarada en ssot_meta solo sube, jamás baja. IMPLEMENTACIÓN (elección declarada): el check vive en el módulo del validador, tamaño resultante 46876 B, bajo el límite original de 48000 B: NO se necesitó el techo de 52 KiB de ADR-023 para este archivo ni mover helpers a common; el módulo de checks del juez NO se tocó y A13-C01 queda como techo registrado) — el plan contemplaba mover código SOLO si la holgura no alcanzaba; alcanzó. La enmienda autoriza: (a) el check 36 nuevo con su criterio; (b) la actualización de las aserciones literales de la batería que esperan VERDE 35/35 → VERDE 36/36 (las apariciones de la cifra en los módulos de batería: es la REGLA 2 del plan, batería 88/88 o 87/87 con aserciones actualizadas por enmienda — se actualizan por contract_sync en ESTE changeset); (c) el cierre de A12-N01 por debt_update con nota del AT-13 re-run. Criterio de aceptación del plan: validate VERDE 36/36 y AT-13 re-run (fijar versión a un valor menor → sesión legítima → la versión queda en el máximo).",
+ "expect_hash": "ad2f02955a25b6f3d0fbce92c360ee165b82278d54d25e173ac29d22014dd931",
+ "operations": [
+  {
+   "op": "criteria_insert",
+   "criteria": [
+    {
+     "code": "F13-SCHEMA-MONOTONA-CHECK36",
+     "decision_id": "ADR-017",
+     "criterion": "el validador emite 36 checks: el check 36 SCHEMA_VERSION_MONOTONA da ROJO ante una versión declarada menor que la que el motor soporta (downgrade pisoteado, AT-13) y VERDE cuando la versión es monótona; las aserciones literales de la batería esperan 36/36",
+     "severity": "bloqueante",
+     "cotejo": "python3 <validador del motor> → VERDE 36/36 sobre el taller; AT-13 re-run sobre copia: fijar SCHEMA_VERSION a valor menor → ROJO por el check 36; sesión legítima → versión queda en el máximo y VERDE"
+    }
+   ]
+  },
+  {
+   "op": "debt_update",
+   "id": "DEUDA-A12-N01",
+   "estado": "cerrada",
+   "nota": " · Cierre de fase 13 (Diseñador 13, changeset #163): check 36 SCHEMA_VERSION_MONOTONA implementado en el módulo del validador (46876 B, bajo 48000: sin necesidad del techo 52 KiB ni de mover helpers); AT-13 re-run sobre copia con veredicto REPRODUCIDO (log de la fase 13 AT-13 re-run); aserciones de batería actualizadas a 36/36 por esta enmienda (REGLA 2 del plan)."
+  },
+  {
+   "op": "meta_set",
+   "key": "FASE_13_T06",
+   "value": "Diseñador 13: check 36 SCHEMA_VERSION_MONOTONA en el validador (46876 B < 48000) + batería 36/36 + AT-13 re-run REPRODUCIDO — changeset #163; A12-N01 cerrada"
+  }
+ ],
+ "contract_sync": true
+}

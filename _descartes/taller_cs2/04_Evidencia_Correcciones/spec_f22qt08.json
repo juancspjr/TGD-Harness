@@ -1,0 +1,169 @@
+{
+ "spec_version": "1.0",
+ "contract_sync": true,
+ "expect_hash": "1e2099184fb7f2da917019bd95f9ba207c26a8cbacce0df1ee0d8382b3a64d76",
+ "motivo": "F22-Q-T08 (fase 1 del plan aprobado + remediaciones #313/#314, taller real (aplicación aprobada)): CS-P5 clasifica graph_derivations como DIARIO del motor (TABLAS_DIARIO 16→17, guard total 102→105, fuera del GSH) y CS-P1 separa físicamente core/ejemplos: 21 entradas a 09_Ejemplos/ (docs café + herencia agnóstica + historia), 0 referencias del motor verificadas por grep. Gobernanza: ADR-049 + tarea F22-Q-T08 completada + telemetría del patrón + sello. La re-publicación (views + manifiesto re-firmado) corre tras este changeset en la MISMA fase.",
+ "operations": [
+  {
+   "op": "decision_upsert",
+   "id": "ADR-049",
+   "domain": "arquitectura",
+   "title": "Separación core/ejemplo del taller y régimen diario de graph_derivations",
+   "estado": "accepted",
+   "fecha": "2026-11-08",
+   "decision_txt": "La raíz del taller contiene SOLO el core operativo y sus archivos de gobernanza (anclas NEW-D, pliego del juez, insumos del motor). El material de ejemplo (dominio demo café, herencia agnóstica v11, historia pre-v13) vive en 09_Ejemplos/, conservado como material de onboarding: la regla inmunológica de movimiento es cero referencias del código del motor (grep por archivo, raw en el log de la fase) + no anclado en el pliego del juez + no bajo la carpeta de onboarding + no evidencia viva. La clasificación de tabla es de gobernanza: graph_derivations pasa a TABLAS_DIARIO (régimen de diario: guard total sí, GSH no — registrar la auto-derivación del grafo no invalida el expect_hash de un agente en vuelo). El motor sigue agnóstico: ninguna ruta de ejemplo aparece en el código."
+  },
+  {
+   "op": "dependency_add",
+   "edges": [
+    {
+     "origen": "ADR-049",
+     "destino": "ADR-046",
+     "tipo_arista": "deriva"
+    },
+    {
+     "origen": "ADR-049",
+     "destino": "ADR-018",
+     "tipo_arista": "deriva"
+    },
+    {
+     "origen": "ADR-049",
+     "destino": "P4.3",
+     "tipo_arista": "afecta"
+    }
+   ]
+  },
+  {
+   "op": "pattern_usage_log",
+   "patron_id": "P-CONSTRUCCION-PLANES-001",
+   "changeset_id": null
+  },
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "F22-Q-T08",
+     "fase": "F22-Q-T08",
+     "objetivo": "Limpieza, separación core/ejemplos y organización de la raíz: CS-P5 (graph_derivations a TABLAS_DIARIO) + CS-P1 (09_Ejemplos/, 21 entradas movidas con checksums) con re-publicación atómica y ZIP con LLAVE_RESCATE (padre + hijo, tolerancia F22-S-T01 ampliada por nota del Propietario)",
+     "estado": "completada",
+     "prioridad": 2,
+     "changeset_id": 315,
+     "criterio_completitud": "V0.1 49/49×2 + GSH 66adf0a7… · Parte 0 medida (21 movibles, 0 conflictos) · remediaciones #313 bóveda y #314 NEW-E (compilador VERDE, hijo regenerable) · sandbox² flujo completo + 3 negativas · corrida real única · re-publicación · validate 49/49×2 · micro-test hijo 9/9 · ZIP verificado",
+     "evidencia": "04_Evidencia_Correcciones/F22QT08_PARTE_0.md + LOG_EJECUCION_T08.txt + arbol_antes/despues.txt + TABLA_MOVIMIENTOS.csv + sesión F22-SES-023 (hallazgos F22QT08-P0/SEP/GUARD/HIJO/T11/T12) + F22-SES-025 (F22QT08-BOVEDA)"
+    }
+   ]
+  },
+  {
+   "op": "meta_set",
+   "key": "F22QT08_LIMPIEZA",
+   "value": "2026-11-08 · CS-P5: graph_derivations a TABLAS_DIARIO (guards 102→105, diarios 16→17) · CS-P1: 21 entradas a 09_Ejemplos/ (413 KB) · ADR-049 · remediaciones #313 (bóveda) y #314 (NEW-E) · changeset #315 por la puerta con contract_sync · re-publicación atómica tras la spec · ZIP con LLAVE_RESCATE padre+hijo (nota del Propietario: sin la clave del hijo no sería operativo — brecha controlada monolito)"
+  }
+ ],
+ "impacto": {
+  "nodos": [
+   "ADR-001",
+   "ADR-003",
+   "ADR-010",
+   "ADR-012",
+   "ADR-015",
+   "ADR-016",
+   "ADR-019",
+   "ADR-027",
+   "ADR-034",
+   "ADR-043",
+   "ADR-044",
+   "ADR-045",
+   "ADR-046",
+   "ADR-047",
+   "ADR-048",
+   "CRIT:BOVEDA_SIN_TOKENS_PROHIBIDOS",
+   "CRIT:MEMORIA_ANCLA_ROTA",
+   "CRIT:MEMORIA_NO_EJECUTA",
+   "CRIT:PATTERN_ORIGEN_GOBERNADO",
+   "CRIT:ROLE_SIMULATED",
+   "CRIT:SIN LENGUAJE EN MEMORIA",
+   "ORQ-FLUJO-SECUENCIAL",
+   "P4.2",
+   "P4.3",
+   "P6.1",
+   "PDR-002",
+   "tgd_amend.py",
+   "tgd_apply_change.py",
+   "tgd_audit.py",
+   "tgd_battery.py",
+   "tgd_battery_f10.py",
+   "tgd_battery_f11.py",
+   "tgd_battery_f11b.py",
+   "tgd_battery_f11c.py",
+   "tgd_battery_f11d.py",
+   "tgd_battery_f15.py",
+   "tgd_battery_f8.py",
+   "tgd_battery_f9.py",
+   "tgd_broker.py",
+   "tgd_checks_v2.py",
+   "tgd_common.py",
+   "tgd_connections_check.py",
+   "tgd_connections_index.py",
+   "tgd_contract_scan.py",
+   "tgd_diagnostic_check.py",
+   "tgd_dict_check.py",
+   "tgd_evolve.py",
+   "tgd_generate_estado.py",
+   "tgd_generate_project_docs.py",
+   "tgd_generate_views.py",
+   "tgd_graph.py",
+   "tgd_init.py",
+   "tgd_jev_api.py",
+   "tgd_manifest.py",
+   "tgd_memory.py",
+   "tgd_memory_compiler.py",
+   "tgd_obs.py",
+   "tgd_package.py",
+   "tgd_pattern_arbiter.py",
+   "tgd_preflight.py",
+   "tgd_restore.py",
+   "tgd_sanitize.py",
+   "tgd_tasks_check.py",
+   "tgd_telemetry.py",
+   "tgd_validate.py"
+  ],
+  "no_visibles": [],
+  "nodos_transitivos": [
+   "ADR-016",
+   "P4.2",
+   "P6.1",
+   "tgd_amend.py",
+   "tgd_apply_change.py",
+   "tgd_audit.py",
+   "tgd_battery.py",
+   "tgd_battery_f10.py",
+   "tgd_battery_f11.py",
+   "tgd_battery_f11b.py",
+   "tgd_battery_f11c.py",
+   "tgd_battery_f11d.py",
+   "tgd_battery_f15.py",
+   "tgd_battery_f8.py",
+   "tgd_battery_f9.py",
+   "tgd_broker.py",
+   "tgd_checks_v2.py",
+   "tgd_common.py",
+   "tgd_connections_check.py",
+   "tgd_connections_index.py",
+   "tgd_contract_scan.py",
+   "tgd_diagnostic_check.py",
+   "tgd_dict_check.py",
+   "tgd_evolve.py",
+   "tgd_generate_estado.py",
+   "tgd_generate_project_docs.py",
+   "tgd_generate_views.py",
+   "tgd_graph.py",
+   "tgd_init.py",
+   "tgd_jev_api.py",
+   "tgd_manifest.py",
+   "tgd_memory.py",
+   "tgd_memory_compiler.py",
+   "tgd_obs.py",
+   "tgd_package.py"
+  ]
+ }
+}

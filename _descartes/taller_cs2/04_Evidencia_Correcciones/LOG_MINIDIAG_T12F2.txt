@@ -1,0 +1,30 @@
+═══ M1 · inventario real de herramientas MCP del entorno ═══
+configs MCP encontrados: ninguno
+variables de entorno MCP: ninguna
+procesos MCP vivos: 0
+>>> M1: 0 servidor(es) MCP detectables en el entorno actual
+superficie verificada por sondas reales: 27 entradas (8 comandos z-ai · 18 skills · 1 DB ro · 0 MCP)
+
+═══ M2 · patrones con semantic_rules (existen y son consultables) ═══
+· P-CONSTRUCCION-PLANES-001: 2 reglas · cotejos ✓~
+· P-ORQUESTACION-001: 2 reglas · cotejos ✓✓
+· PAT-FORM-ABORT-002: 1 reglas · cotejos ✓
+· PAT-FORM-CHAIN-001: 1 reglas · cotejos ✓
+· PAT-FORM-DECRET-004: 1 reglas · cotejos ✓
+· PAT-FORM-EXPECTHASH-003: 1 reglas · cotejos ✓
+· PAT-PROC-HONESTY-001: 1 reglas · cotejos ✓
+· PAT-PROC-SANDBOX-001: 1 reglas · cotejos ✓
+>>> M2: 8/42 patrones con semantic_rules; 8/8 con TODOS sus cotejos SQL ejecutables contra la DB
+
+═══ M3 · costo estimado de un ciclo de sugerencia ═══
+(a) ciclo por REGLAS (prototipo real: registro+8 patrones+cotejos+orden): 1.1 ms/ciclo (media de 20) · 0 tokens · determinista
+(b) ciclo con LLM (UNA llamada real z-ai chat, carga representativa ~873 chars de entrada): 945 ms · tokens in/out: 327/56 · exit 0
+    respuesta (recorte): ```json
+{"patron": "PAT-PROC-SANDBOX-001", "herramientas": ["agent-browser", "vision"], "justificacion": "Proteger el taller real mientras se aplican cambios me
+
+═══ M4 · negativa obligatoria: herramienta no registrada ═══
+negativa (cita 'mcp__buscador__herramienta_inexistente'): RECHAZADA · HERRAMIENTA_NO_REGISTRADA: ['mcp__buscador__herramienta_inexistente'] — fail-closed: el sugeridor solo puede c
+contrapositiva (3 herramientas reales): ACEPTADA
+>>> M4: hoy NO existe guarda alguna: nada consume propuestas de herramientas en el taller (ese es el hueco que FASE 2 llena); el prototipo demuestra el comportamiento exigido: rechazo fail-closed con error nombrado
+
+huella del motor (línea base de «motor intacto»): 8b5e11a017b17be248f88eea4993b648…

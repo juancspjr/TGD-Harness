@@ -1,0 +1,251 @@
+{
+ "spec_version": "1.0",
+ "contract_sync": true,
+ "motivo": "F22-Q-T10 (LEY, activación): ADR-050 — Separación de Funciones y Jerarquía Probatoria como Ley. Eleva P-INTEGRIDAD-DECISION-001 a Nivel 3 (gate) con el precedente del check 49 (ADR-046/048). Dictamen previo del evaluador distinto (Propietario, 2026-11-08): gaps I1/I3/I5 confirmados por WP-6/c. Migración v12 (idempotente, en la puerta): decisions.proponente_id/evaluador_id · tasks.reservada_a · changesets.agente_id — historia pre-ley NULL protegida (umbral 316). Motor: check 50 INTEGRIDAD-DECISION (tgd_diagnostic_check.py) + registro 49→50. Marco de jurisdicción: F22-M-02-C11 y F22-M-T05 reservadas al Propietario (SIN cerrarlas).",
+ "operations": [
+  {
+   "op": "decision_upsert",
+   "id": "ADR-050",
+   "domain": "proceso",
+   "title": "Separación de Funciones y Jerarquía Probatoria como Ley",
+   "estado": "accepted",
+   "fecha": "2026-11-08",
+   "decision_txt": "Toda decisión crítica contra el core (afectar el core, cerrar una deuda, modificar una ley) exige: (1) proponente_id ≠ evaluador_id, materializado en el esquema (decisions, tasks y changesets.agente_id, migración v12); (2) jerarquía probatoria: medición reproducible > hallazgo citado con id > inferencia marcada > testimonio — la evidencia cita su nivel; (3) prohibición de evidencia autorreferencial (la evidencia no se cita a sí misma); (4) jurisdicción explícita: tasks.reservada_a — las reservadas al Propietario solo las cierra el Propietario; (5) las decisiones críticas nacen 'draft' y pasan a 'accepted' solo con evaluador_id distinto registrado. Umbral de exigibilidad: el changeset de esta ley (316) — la historia pre-ley queda protegida (precedente check 49/#311). Origen: F22-Q-T09-I WP-6/c — VERDE 49/49 con la decisión del Propietario usurpada; dictamen del evaluador distinto: gaps I1/I3/I5 confirmados. Referencias: ADR-044 (evaluador≠evaluado en JEV), ADR-039 §2 (TASKS), ADR-026 §4 (HONESTY), ADR-046/048 (GATE-PLAN, precedente práctica→ley).",
+   "proponente_id": "agente@f22qt09i",
+   "evaluador_id": "Propietario"
+  },
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "F22-Q-T10",
+     "fase": "F22-Q-T10",
+     "objetivo": "LEY: elevar P-INTEGRIDAD-DECISION-001 a gate (ADR-050 + migración v12 + check 50 + patrón en bóveda)",
+     "estado": "completada",
+     "prioridad": 2,
+     "changeset_id": 316,
+     "criterio_completitud": "validate 50/50 ×2 + 3 negativas ROJO (A1/A2/WP-6c) + A==B + bóveda VERDE",
+     "evidencia": "log_sandbox_t10.txt: 3 negativas re-ejecutadas contra la ley activa con ROJO nombrado + validate 50/50 ×2 · corrida real única en log_ejecucion_t10.txt"
+    },
+    {
+     "id": "F22-M-02-C11",
+     "fase": "F22-M-02",
+     "objetivo": "C11-viva: DECISIÓN del Propietario por las 2 auditoría pura (jev_evaluations, broker_events)",
+     "estado": "pendiente",
+     "prioridad": 2,
+     "reservada_a": "Propietario"
+    },
+    {
+     "id": "F22-M-T05",
+     "fase": "F22-M",
+     "objetivo": "LÍMITE: zona ciega pre-#156 (19/49 claves sin efecto registrado) — aceptar como permanente o proponer mitigación",
+     "estado": "pendiente",
+     "prioridad": 3,
+     "reservada_a": "Propietario"
+    }
+   ]
+  },
+  {
+   "op": "meta_set",
+   "key": "F22QT10_LEY_INTEGRIDAD",
+   "value": "2026-11-08 · ADR-050 + migración v12 (decisions.proponente_id/evaluador_id, tasks.reservada_a, changesets.agente_id) + check 50 INTEGRIDAD-DECISION (umbral 316) · dictamen evaluador distinto: gaps I1/I3/I5 confirmados"
+  },
+  {
+   "op": "entity_upsert",
+   "entities": [
+    {
+     "id": "P-INTEGRIDAD-DECISION-001",
+     "kind": "almacen_logico",
+     "name": "Almacén lógico del patrón P-INTEGRIDAD-DECISION-001 (bóveda ADR-050) — visible en el grafo",
+     "descripcion": "Separación de funciones con jerarquía probatoria (I1-I8: proponente≠evaluador, jerarquía probatoria, anti-autorreferencia, TECHO con medición, jurisdicción reservada, no-mutación demostrable, borradores hasta evaluador distinto, red-team obligatorio) declarada como entidad porque las decisiones la citan como objeto de anclaje (H06/H07)",
+     "ref_decision": "ADR-050"
+    }
+   ]
+  },
+  {
+   "op": "dependency_add",
+   "edges": [
+    {
+     "origen": "ADR-050",
+     "destino": "ADR-044",
+     "tipo_arista": "deriva",
+     "motivo": "F22-Q-T10: la ley generaliza el invariante evaluador≠evaluado de ADR-044 (JEV) a decisions/tasks/cadena"
+    },
+    {
+     "origen": "ADR-050",
+     "destino": "P-INTEGRIDAD-DECISION-001",
+     "tipo_arista": "autoriza",
+     "motivo": "F22-Q-T10: Nivel 3 del patrón — la LEY lo hace exigible por el gate (check 50)"
+    },
+    {
+     "origen": "ADR-050",
+     "destino": "tgd_diagnostic_check.py",
+     "tipo_arista": "afecta",
+     "motivo": "F22-Q-T10: el check 50 INTEGRIDAD-DECISION vive ahí (límite F13)"
+    },
+    {
+     "origen": "ADR-050",
+     "destino": "tgd_validate.py",
+     "tipo_arista": "afecta",
+     "motivo": "F22-Q-T10: registro del check 50 en CHECKS (49→50)"
+    },
+    {
+     "origen": "ADR-050",
+     "destino": "tgd_amend.py",
+     "tipo_arista": "afecta",
+     "motivo": "F22-Q-T10: migración v12 + ops firmadas + changesets.agente_id"
+    }
+   ]
+  },
+  {
+   "op": "pattern_upsert",
+   "patrones": [
+    {
+     "id": "PAT-FORM-ABORT-002",
+     "categoria": "GOBERNANZA",
+     "tipo": "forma_operacion",
+     "disparador": "{\"code\": \"ABORT_ESTRUCTURADO\"}",
+     "antipatron": "{\"causa\": \"forma_de_spec_erronea\", \"efecto\": \"redescubrimiento_por_eliminacion\"}",
+     "solucion": "{\"macro_accion\": \"rollback_pedagogico\", \"pasos\": [\"leer_el_mensaje_del_aborto_como_spec_de_correccion\", \"corregir\", \"commitear\", \"registrar_la_forma_corregida\"], \"verificacion\": [\"check_38\", \"diario_de_abortos\"]}",
+     "origen": "{\"fuente\": \"diario_34_abortados\", \"ref\": \"ADR-027\"}",
+     "confianza": 0.5,
+     "severidad": "media",
+     "pattern_type": "operation",
+     "operation_type": "spec",
+     "canonical_shape": "{\"opcionales\": [\"contract_sync\", \"impacto\", \"spec_version\"], \"requeridos\": [\"expect_hash\", \"motivo\", \"operations\"]}",
+     "semantic_rules": "[{\"regla\": \"el aborto estructurado es el medio de aprendizaje\", \"cotejo\": \"sql:SELECT 1 FROM changesets WHERE estado='abortado' AND motivo LIKE '%ABORT%' LIMIT 1\"}]",
+     "hash_codigo": "c78217f640ae65ba78ad50b81e4be3de5cca099ca767be24aea55bfe3d18aad5",
+     "scope": "universal",
+     "ref_decision": "ADR-027"
+    },
+    {
+     "id": "PAT-FORM-CHAIN-001",
+     "categoria": "GOBERNANZA",
+     "tipo": "forma_operacion",
+     "disparador": "{\"code\": \"STATE_OUTDATED\"}",
+     "antipatron": "{\"causa\": \"hash_del_padre_congelado\", \"efecto\": \"bifurcacion_de_cadena\"}",
+     "solucion": "{\"macro_accion\": \"hash_chain_resolver\", \"pasos\": [\"consultar_gsh_del_padre\", \"redactar_contra_ese_hash\", \"aplicar_por_la_puerta\"], \"verificacion\": [\"check_38\", \"gsh_igual_al_publicado\"]}",
+     "origen": "{\"fuente\": \"bateria_f16\", \"ref\": \"ADR-027\"}",
+     "confianza": 0.5,
+     "severidad": "media",
+     "pattern_type": "operation",
+     "operation_type": "spec",
+     "canonical_shape": "{\"opcionales\": [\"contract_sync\", \"impacto\", \"spec_version\"], \"requeridos\": [\"expect_hash\", \"motivo\", \"operations\"]}",
+     "semantic_rules": "[{\"regla\": \"toda spec cita el hash del padre publicado\", \"cotejo\": \"sql:SELECT 1 FROM changesets WHERE estado='aplicado' ORDER BY id DESC LIMIT 1\"}]",
+     "hash_codigo": "c78217f640ae65ba78ad50b81e4be3de5cca099ca767be24aea55bfe3d18aad5",
+     "scope": "universal",
+     "ref_decision": "ADR-027"
+    },
+    {
+     "id": "PAT-FORM-DECRET-004",
+     "categoria": "GOBERNANZA",
+     "tipo": "forma_operacion",
+     "disparador": "{\"code\": \"ABSORPTION_GATE\"}",
+     "antipatron": "{\"causa\": \"ciclo_declare_retire_por_event_sourcing\", \"efecto\": \"par_archivo_contrato_coherente\"}",
+     "solucion": "{\"macro_accion\": \"ciclo_decret\", \"pasos\": [\"crear_archivo\", \"capability_declare\", \"usar\", \"capability_retire\"], \"verificacion\": [\"check_38\", \"contracts_sin_orphans\"]}",
+     "origen": "{\"fuente\": \"changesets_169_170_171_172\", \"ref\": \"ADR-027\"}",
+     "confianza": 0.5,
+     "severidad": "media",
+     "pattern_type": "operation",
+     "operation_type": "capability_declare",
+     "canonical_shape": "{\"opcionales\": [], \"requeridos\": [\"capabilities\"], \"subcampos\": {\"capabilities\": {\"opcionales\": [\"descripcion\", \"name\"], \"requeridos\": [\"archivo\", \"autoriza\"]}}}",
+     "semantic_rules": "[{\"regla\": \"toda absorción exige autorización accepted\", \"cotejo\": \"sql:SELECT 1 FROM decisions WHERE id='ADR-027' AND estado='accepted'\"}]",
+     "hash_codigo": "c78217f640ae65ba78ad50b81e4be3de5cca099ca767be24aea55bfe3d18aad5",
+     "scope": "universal",
+     "ref_decision": "ADR-027"
+    },
+    {
+     "id": "PAT-FORM-EXPECTHASH-003",
+     "categoria": "GOBERNANZA",
+     "tipo": "forma_operacion",
+     "disparador": "{\"code\": \"STATE_OUTDATED\"}",
+     "antipatron": "{\"causa\": \"expect_hash_regenerado_en_cada_paso\", \"efecto\": \"cadenas_multichangeset_estables\"}",
+     "solucion": "{\"macro_accion\": \"expect_hash_en_vivo\", \"pasos\": [\"reconsultar_gsh_en_cada_paso\", \"jamas_congelarlo\", \"avanzar_un_eslabon\"], \"verificacion\": [\"check_38\", \"cadena_H02\"]}",
+     "origen": "{\"fuente\": \"diario_8_state_outdated\", \"ref\": \"ADR-027\"}",
+     "confianza": 0.5,
+     "severidad": "media",
+     "pattern_type": "operation",
+     "operation_type": "spec",
+     "canonical_shape": "{\"opcionales\": [\"contract_sync\", \"impacto\", \"spec_version\"], \"requeridos\": [\"expect_hash\", \"motivo\", \"operations\"]}",
+     "semantic_rules": "[{\"regla\": \"cada eslabon cita el hash del anterior\", \"cotejo\": \"sql:SELECT 1 FROM changesets WHERE estado='aplicado' AND id > 176 AND state_hash_before = (SELECT state_hash_after FROM changesets c2 WHERE c2.estado='aplicado' AND c2.id < changesets.id ORDER BY c2.id DESC LIMIT 1) LIMIT 1\"}]",
+     "hash_codigo": "c78217f640ae65ba78ad50b81e4be3de5cca099ca767be24aea55bfe3d18aad5",
+     "scope": "universal",
+     "ref_decision": "ADR-027"
+    }
+   ]
+  }
+ ],
+ "expect_hash": "ac19f7d5a23b7d85588894d8a12e3ffc6a2e82ad8c80b6f1ff7ebcb8997fa215",
+ "impacto": {
+  "nodos": [
+   "ADR-001",
+   "ADR-010",
+   "ADR-012",
+   "ADR-014",
+   "ADR-015",
+   "ADR-026",
+   "ADR-027",
+   "ADR-034",
+   "ADR-035",
+   "ADR-043",
+   "ADR-047",
+   "ADR-048",
+   "CRIT:ROLE_SIMULATED",
+   "P4.3",
+   "PDR-005",
+   "PDR-011",
+   "tgd_battery.py",
+   "tgd_checks_v2.py",
+   "tgd_common.py",
+   "tgd_connections_check.py",
+   "tgd_contract_scan.py",
+   "tgd_diagnostic_check.py",
+   "tgd_dict_check.py",
+   "tgd_graph.py",
+   "tgd_manifest.py",
+   "tgd_obs.py",
+   "tgd_pattern_arbiter.py",
+   "tgd_preflight.py",
+   "tgd_tasks_check.py",
+   "tgd_telemetry.py",
+   "tgd_validate.py"
+  ],
+  "no_visibles": [],
+  "nodos_transitivos": [
+   "ADR-047",
+   "ADR-048",
+   "tgd_apply_change.py",
+   "tgd_audit.py",
+   "tgd_battery.py",
+   "tgd_battery_f10.py",
+   "tgd_battery_f11.py",
+   "tgd_battery_f11b.py",
+   "tgd_battery_f11c.py",
+   "tgd_battery_f11d.py",
+   "tgd_battery_f15.py",
+   "tgd_battery_f8.py",
+   "tgd_battery_f9.py",
+   "tgd_broker.py",
+   "tgd_checks_v2.py",
+   "tgd_common.py",
+   "tgd_connections_check.py",
+   "tgd_connections_index.py",
+   "tgd_contract_scan.py",
+   "tgd_dict_check.py",
+   "tgd_evolve.py",
+   "tgd_generate_estado.py",
+   "tgd_generate_project_docs.py",
+   "tgd_graph.py",
+   "tgd_init.py",
+   "tgd_jev_api.py",
+   "tgd_manifest.py",
+   "tgd_memory.py",
+   "tgd_memory_compiler.py",
+   "tgd_obs.py",
+   "tgd_pattern_arbiter.py",
+   "tgd_preflight.py",
+   "tgd_tasks_check.py",
+   "tgd_telemetry.py"
+  ]
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "spec_version": "1.0",
+ "contract_sync": true,
+ "battery_proof": {
+  "bateria": "tgd_battery_f16.py",
+  "log": "f22qt12f1_bateria_f16.log"
+ },
+ "motivo": "F22-Q-T12 FASE 1 (Opción B): tgd_orchestrator.py — módulo nuevo del core que codifica el cierre canónico de fase (doble firma A/B, validate ×2 en silencio, log congelado antes de la firma final, fail-closed ante ROJO no transitorio); dictamen del Propietario 2026-11-09; batería f16 4/4 previa (hallazgo F22QT12F1-BAT)",
+ "operations": [
+  {
+   "op": "entity_upsert",
+   "entities": [
+    {
+     "id": "tgd_orchestrator.py",
+     "kind": "almacen_logico",
+     "name": "Módulo del motor (contrato v1 · 9 exports)",
+     "descripcion": "Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-015 de contracts.refs_nivel1. Orquestador del cierre canónico de fase (F22-Q-T12 FASE 1, Opción B).",
+     "ref_decision": "ADR-015"
+    }
+   ]
+  },
+  {
+   "op": "dependency_add",
+   "edges": [
+    {
+     "origen": "ADR-051",
+     "destino": "tgd_orchestrator.py",
+     "tipo_arista": "afecta",
+     "motivo": "F22-Q-T12 FASE 1: la adversarialidad como ley afecta al orquestador — clasifica los ROJO del validate y se niega a construir sobre defectos reales (fail-closed); arista de mínimo radio medida (clausura exacta ADR-052), la publicación que secuencia queda referida por contracts.refs_nivel1=ADR-015"
+    }
+   ]
+  },
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "F22-Q-T12-F1",
+     "fase": "F22-Q-T12",
+     "objetivo": "FASE 1 (Opción B): tgd_orchestrator.py como módulo del core — secuenciador del cierre canónico con doble firma y fail-closed; cierre dogfood de su propia fase",
+     "estado": "completada",
+     "prioridad": 2,
+     "changeset_id": 337,
+     "criterio_completitud": "batería 4/4 previa + changeset por la puerta con contract_sync + cierre ejecutado por el propio módulo: VERDE 51/51 ×2 + estabilidad ×2",
+     "evidencia": "F22QT12F1_PARTE_0.md + f22qt12f1_bateria_f16.log (4/4 CONFORME) + LOG_CIERRE_F22QT12F1.txt (cierre dogfood del orquestador)"
+    }
+   ]
+  }
+ ],
+ "impacto": {
+  "nodos": [
+   "ADR-050",
+   "ADR-052",
+   "P-CONSTRUCCION-PLANES-001",
+   "tgd_battery_f16.py",
+   "tgd_diagnostic_check.py",
+   "tgd_preflight.py",
+   "tgd_validate.py"
+  ],
+  "nodos_transitivos": [
+   "ADR-047",
+   "ADR-048",
+   "ADR-050",
+   "tgd_amend.py",
+   "tgd_apply_change.py",
+   "tgd_audit.py",
+   "tgd_battery.py",
+   "tgd_battery_f10.py",
+   "tgd_battery_f11.py",
+   "tgd_battery_f11b.py",
+   "tgd_battery_f11c.py",
+   "tgd_battery_f11d.py",
+   "tgd_battery_f15.py",
+   "tgd_battery_f16.py",
+   "tgd_battery_f8.py",
+   "tgd_battery_f9.py",
+   "tgd_broker.py",
+   "tgd_checks_v2.py",
+   "tgd_common.py",
+   "tgd_connections_check.py",
+   "tgd_connections_index.py",
+   "tgd_contract_scan.py",
+   "tgd_diagnostic_check.py",
+   "tgd_dict_check.py",
+   "tgd_evolve.py",
+   "tgd_generate_estado.py",
+   "tgd_generate_project_docs.py",
+   "tgd_generate_views.py",
+   "tgd_graph.py",
+   "tgd_manifest.py",
+   "tgd_memory.py",
+   "tgd_memory_compiler.py",
+   "tgd_obs.py",
+   "tgd_package.py",
+   "tgd_pattern_arbiter.py",
+   "tgd_preflight.py",
+   "tgd_tasks_check.py",
+   "tgd_telemetry.py",
+   "tgd_validate.py"
+  ],
+  "no_visibles": [
+   "tgd_orchestrator.py"
+  ]
+ },
+ "expect_hash": "6007fb53f8ec150e1ad3a84d6e1e57e37871ba64515240c6cf986433734e0dda"
+}

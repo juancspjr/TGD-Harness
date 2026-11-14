@@ -1,0 +1,7 @@
+{
+ "spec_version": "6.7",
+ "expect_hash": "4a27ac482b8a84588833b762b5f9263c50fd53fee892eae5ef8397cdb62dbfef",
+ "contract_sync": true,
+ "motivo": "Fase 6 · cierre del handoff, parte 2 (empaquetado v6): (a) flujo fail-closed de punta a punta en tgd_package.py — publicar → aceptación → batería 16 → núcleo (tgd_sanitize) → regenerar vistas → MANIFEST.json del paquete con números reales → RE-publicar (el manifiesto firma el pliego nuevo: sin esto, el ancla NEW-D dejaría el paquete en ROJO al auditar) → validación final VERDE 31/31 exigida → reproducción de los ataques D1/S1/C5b sobre el estado final con ROJO exigido → zip + los tres valores del canal externo; --solo-zip para incluir evidencia viva post-corrida; (b) MANIFEST.json v6 (remedación del handoff del Auditor 6, núcleo reutilizable inventariado, cotejo externo en como_verificar); (c) README_AUDITOR.md v6 — orden de trabajo del juez sobre la fase 6 (31/31, batería 16/16, ataques D1/S1/C5b, núcleo, auto-superación); (d) evidencia viva de la fase en tgd_logs_v6_fix (tgd_logs_v5_fix congelada bajo ancla). Autoriza ADR-016 enmendado en #35. Re-ancla contratos en la misma transacción.",
+ "operations": []
+}

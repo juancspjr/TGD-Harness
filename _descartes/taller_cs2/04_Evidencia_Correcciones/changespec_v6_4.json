@@ -1,0 +1,7 @@
+{
+ "spec_version": "6.4",
+ "expect_hash": "6b8c23253bf678a3d69c0734bfa307c3a245fb447c633fcbca833083032c21c2",
+ "contract_sync": true,
+ "motivo": "Fase 6 · PROTOCOLO_DE_PUBLICACION (C5b: 'vista publicada miente sobre el estado + re-firma'): la publicación es ATÓMICA y la puerta tgd_manifest.py rehusa firmar (STALE_PUBLICATION) si las vistas en disco no son la regeneración del estado actual — biyección exacta de rutas y, para TGD_07, contadores VIVOS (changesets/defect_log/views exactos; congelar contadores a valores falsos ya no es publicable). Además NEW-03 (validador): ancla publicaciones n_publicadas/n_rutas_distintas cotejada contra el registro vivo y contra el conjunto canónico (PUBLICATION_REGISTRY_MISMATCH). El validador pasa a 31 verificaciones. Autoriza ADR-015 (7)/(9) enmendado en #35. Re-ancla contratos en la misma transacción.",
+ "operations": []
+}

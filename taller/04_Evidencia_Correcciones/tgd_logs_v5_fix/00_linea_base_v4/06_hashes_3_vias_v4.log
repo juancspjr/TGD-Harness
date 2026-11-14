@@ -1,0 +1,17 @@
+$ python3 -c 
+import json, sqlite3
+c = sqlite3.connect('file:02_Base_Datos/tgd_core.db?mode=ro', uri=True)
+pub = c.execute("SELECT value FROM ssot_meta WHERE key='GLOBAL_STATE_HASH'").fetchone()[0]
+sm = json.load(open('02_Base_Datos/STATE_MANIFEST.json'))['anclajes']['global_state_hash']
+pm = json.load(open('00_Instrucciones_Auditor/MANIFEST.json'))['ssot']['global_state_hash']
+print('ssot_meta             :', pub)
+print('STATE_MANIFEST firmado:', sm)
+print('MANIFEST del paquete  :', pm)
+print('COINCIDEN 3 VIAS:', pub == sm == pm)
+c.close()
+
+ssot_meta             : 2c7bc2adb290e686484a53180f9aee8fde016017e2d79304552ce16b1ef42af9
+STATE_MANIFEST firmado: 2c7bc2adb290e686484a53180f9aee8fde016017e2d79304552ce16b1ef42af9
+MANIFEST del paquete  : 2c7bc2adb290e686484a53180f9aee8fde016017e2d79304552ce16b1ef42af9
+COINCIDEN 3 VIAS: True
+[exit 0]

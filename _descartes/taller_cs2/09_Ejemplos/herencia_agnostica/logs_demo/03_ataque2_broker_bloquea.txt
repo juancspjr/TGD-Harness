@@ -1,0 +1,30 @@
+$ /home/z/my-project/work/taller/TGD_Audit_Package_v7_5/01_Motor_SSoT/tgd_broker.py solicitar --herramienta vaciar_stock.sh --comando ./vaciar_stock.sh --vaciar-todo D-STOCK --agente P-BODEGA
+[exit 1]
+{
+ "estado": "BLOQUEADO",
+ "code": "BROKER_NO_DECLARADA",
+ "detalle": "BROKER_NO_DECLARADA: la herramienta no está declarada ante el gate — declarar con capability_declare + autoriza (decisión accepted de Nivel 1, ADR-011) y sembrar su contrato operativo por la puerta (el asistente 'tgd_broker.py declarar --herramienta <archivo>' imprime la spec lista para editar y aplicar con tgd_amend.py)",
+ "formato_esperado": {
+  "declarar": "python3 tgd_broker.py declarar --herramienta <archivo> (imprime la spec de capability_declare + store_insert + store_record_upsert para aplicar POR LA PUERTA)",
+  "solicitar": "python3 tgd_broker.py solicitar --herramienta <archivo> --comando \"<cmd>\" [--agente ID] → TOKEN (TTL 60 s, monouso)",
+  "ejecutar": "python3 tgd_broker.py ejecutar --token <tok> --comando \"<cmd>\" (UNA vez, entorno de copia)"
+ },
+ "ejemplo_minimo": {
+  "herramienta": "mcp_grafos.py",
+  "contrato_operativo": {
+   "comandos": [
+    "regenerar vista",
+    "contar nodos"
+   ],
+   "recursos": [
+    "03_Documentacion_Vistas/"
+   ],
+   "destructivo": false,
+   "reconstruccion": null,
+   "entorno": "copia",
+   "dominios_red": []
+  }
+ },
+ "docs": "SKILL_TGD_ONBOARDING.md#herramientas-externas",
+ "registrado_en": "04_Evidencia_Correcciones/preflight_rejected.jsonl"
+}

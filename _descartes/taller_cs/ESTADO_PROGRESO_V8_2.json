@@ -1,0 +1,150 @@
+{
+ "vista": "VISTA_PROGRESO · F22-Q-V8.1",
+ "regla": "re-derivado del diario, no copiado de informes",
+ "fuente_bd": "/tmp/v82/work/02_Base_Datos/tgd_core.db",
+ "metricas": {
+  "eslabones_totales": 473,
+  "trayectoria": [
+   {
+    "fase": "SIN-FASE",
+    "eslabones": 212
+   },
+   {
+    "fase": "F22-Q-V8",
+    "eslabones": 88
+   },
+   {
+    "fase": "F22-M-02",
+    "eslabones": 27
+   },
+   {
+    "fase": "F22-Q-V5",
+    "eslabones": 14
+   },
+   {
+    "fase": "F22-Q-T04",
+    "eslabones": 13
+   },
+   {
+    "fase": "F22-Q-T11-ADV",
+    "eslabones": 11
+   },
+   {
+    "fase": "F22-G",
+    "eslabones": 5
+   },
+   {
+    "fase": "F22-Q-T12",
+    "eslabones": 5
+   },
+   {
+    "fase": "F22-N-T01",
+    "eslabones": 4
+   },
+   {
+    "fase": "F02",
+    "eslabones": 3
+   },
+   {
+    "fase": "F22-I",
+    "eslabones": 3
+   },
+   {
+    "fase": "F22-C",
+    "eslabones": 3
+   },
+   {
+    "fase": "F22-Q-T05",
+    "eslabones": 3
+   },
+   {
+    "fase": "F22-Q-T08",
+    "eslabones": 3
+   },
+   {
+    "fase": "F22-Q-V7",
+    "eslabones": 3
+   },
+   {
+    "fase": "F22-L",
+    "eslabones": 2
+   },
+   {
+    "fase": "F22-Q-T10",
+    "eslabones": 2
+   },
+   {
+    "fase": "F22-Q-T14",
+    "eslabones": 2
+   },
+   {
+    "fase": "F22-Q-V9",
+    "eslabones": 2
+   },
+   {
+    "fase": "F22-B",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-F",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-Q-T06",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-Q-T07",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-Q-T11",
+    "eslabones": 1
+   }
+  ],
+  "ventana_eslabones": "changesets JOIN tasks.changeset_id · 473 eslabones del diario",
+  "criteria": 187,
+  "criteria_con_adr": 187,
+  "cobertura_criteria_adr": {
+   "numerador": 187,
+   "denominador": 187,
+   "valor": 1.0,
+   "ventana": "criteria con decision_id / total criteria (SELECT ro)"
+  },
+  "contratos": 44,
+  "adr": 80,
+  "tasks": 204,
+  "tasks_completadas": 182,
+  "deudas": 45,
+  "deudas_abiertas": 30,
+  "tasa_rojo_diario": {
+   "rojo": 781,
+   "verde": 41021,
+   "valor": 0.018683,
+   "ventana": "defect_log ROJO/(ROJO+VERDE) · 41802 filas · histórico completo"
+  },
+  "ruido_cadena": {
+   "motivos_duplicados": 30,
+   "autoanclajes": 8,
+   "ventana": "changesets.motivo · 473 eslabones · duplicados = mismo texto exacto"
+  },
+  "preflight_rejects": 98,
+  "audit_findings": 348,
+  "audit_sessions": 108,
+  "automatizacion": {
+   "checks_por_corrida": 53,
+   "hallazgos_manuales_acumulados": 348,
+   "ventana_checks": "los 53 que ejecuta tgd_validate.py por corrida (VERDE ×2 en V8)",
+   "ventana_hallazgos": "audit_findings · 348 filas acumuladas"
+  },
+  "gsh": "636bb199c250733d39168f6e80d2ccbfc585fb4e68f73af6fbc720026abe71ed",
+  "sagas_V": {
+   "F22-Q-V5": 15,
+   "F22-Q-V7": 4,
+   "F22-Q-V8": 88,
+   "F22-Q-V8.1": 6,
+   "F22-Q-V8.2": 5,
+   "F22-Q-V9": 3
+  }
+ }
+}

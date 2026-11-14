@@ -1,0 +1,68 @@
+{
+ "spec_version": "1.0",
+ "expect_hash": "66adf0a747d80b3981c935ecc32cd0edfada62702a4ed4deb05ab04c71441c26",
+ "motivo": "F22-Q-T08 (remediación de defecto preexistente, hallazgo F22QT08-BOVEDA): la bóveda de patrones no compilaba (chequeo ⑦) porque 2 patrones activos llevaban ids crudos de decisión en campos que el compilador no sintetiza. Saneo por gobernanza: antipatron de P-ORQUESTACION-002 sin id crudo y P-CONSTRUCCION-PLANES-001 sin fuente_verificada (procedencia preservada en el diario de specs y en el origen sintetizado). Sin esta remediación el núcleo evolutivo no puede regenerarse y la herencia de la fase no se demuestra.",
+ "operations": [
+  {
+   "op": "pattern_upsert",
+   "patrones": [
+    {
+     "antipatron": "{\"ataque\": \"agente que cierra un ciclo A→B→A en id_padre para simular acumulación\", \"defensa_actual\": \"trigger BEFORE UPDATE ABORTA (invariante de la fase Q-T04)\"}",
+     "categoria": "GOBERNANZA",
+     "confianza": 0.9,
+     "disparador": "{\"code\": \"BROKER_CICLO_2HOP\", \"contexto\": {\"tabla\": \"broker_events\", \"trigger\": \"trg_broker_ciclo2hop\"}}",
+     "id": "P-ORQUESTACION-002",
+     "origen": "{\"fuente\": \"F22-Q-T04 (re-aplicaci\\u00f3n)\", \"ref\": \"ADR-045\"}",
+     "pattern_type": "operation",
+     "ref_decision": "ADR-045",
+     "scope": "universal",
+     "severidad": "alta",
+     "solucion": "{\"macro_accion\": \"invariante_en_la_base\", \"pasos\": [\"trigger auto-padre INSERT\", \"trigger auto-padre UPDATE\", \"trigger ciclo 2-hop UPDATE\"], \"verificacion\": \"sql:SELECT COUNT(*) FROM sqlite_master WHERE type='trigger' AND name LIKE 'trg_broker%'\"}",
+     "tipo": "integridad_contratos"
+    },
+    {
+     "antipatron": "{\"causa\": \"plan escrito por intuici\\u00f3n sin Parte 0 ni pre-vuelo, aplicado directo al real\", \"efecto\": \"ABORTs del gate, re-runs no declarados, documentaci\\u00f3n desincronizada, gate ciego (fuga de honestidad)\"}",
+     "battery_proof": {
+      "log": "f22qt05_anexo_patron.log",
+      "prueba": "P-CONSTRUCCION-PLANES"
+     },
+     "canonical_shape": "{\"requeridos\": [\"spec_version\", \"expect_hash\", \"motivo\", \"operations\"], \"opcionales\": [\"contract_sync\", \"impacto\"]}",
+     "categoria": "GOBERNANZA",
+     "confianza": 0.9,
+     "disparador": "{\"evento\": \"CONSTRUCCION_DE_PLAN\", \"contexto\": {\"fase\": \"F22-Q-T05\", \"umbral\": \"toda fase que aplique changesets al taller real\"}}",
+     "estado": "active",
+     "id": "P-CONSTRUCCION-PLANES-001",
+     "origen": "{\"fuente\": \"F22-Q-T03/Q-T04/Q-T05 (sesi\\u00f3n medida)\", \"ref\": \"ADR-046\"}",
+     "pattern_type": "procedure",
+     "ref_decision": "ADR-046",
+     "requiere_revalidacion": 0,
+     "scope": "universal",
+     "semantic_rules": "[{\"regla\": \"toda fase aplicada tras el umbral 288 dej\\u00f3 FIX_REPORT_*.json en la ra\\u00edz\", \"cotejo\": \"sql:SELECT COUNT(*) FROM changesets WHERE id > 288 AND estado = 'aplicado'\"}, {\"regla\": \"el patr\\u00f3n se cita como P-CONSTRUCCION-PLANES en el registro\", \"cotejo\": \"regex:P-CONSTRUCCION-PLANES(-[0-9]+)?\"}]",
+     "severidad": "alta",
+     "solucion": "{\"macro_accion\": \"construir_plan_con_parte0_y_prevuelo\", \"pasos\": [\"I1 Parte 0 con tabla verificaci\\u00f3n\\u2192consecuencia ANTES del plan (el plan nace de lo medido)\", \"I2 sandbox\\u00b2 A==B del real (GSH literal) antes de tocar; nada se hereda sin re-medir\", \"I3 toda mutaci\\u00f3n por la puerta: preflight\\u2192amend con expect_hash e impacto R13/R13-bis\", \"I4 corrida \\u00daNICA sobre el real; re-invocaci\\u00f3n = incidente declarado (Patr\\u00f3n B) + restore verificado + re-run\", \"I5 0 retiradas (REGLA RECTORA): lo saltado se declara con autorizaci\\u00f3n, no se retira\", \"I6 negativas ROJO\\u2192VERDE por cada mecanismo nuevo (blindaje, checks, gate, hotfix)\", \"I7 T.11/T.12 declaradas por fase: qu\\u00e9 NO se midi\\u00f3 / qu\\u00e9 cambiar\\u00eda la conclusi\\u00f3n\", \"I8 FIX_REPORT de fase + documentaci\\u00f3n regenerada + manifiesto re-firmado antes de cerrar\"], \"verificacion\": \"sql:SELECT COUNT(*) FROM changesets WHERE id > 288 AND estado = 'aplicado'\"}",
+     "tipo": "forma_procedimiento"
+    }
+   ]
+  },
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "F22-Q-T08-T01",
+     "fase": "F22-Q-T08",
+     "objetivo": "Remediación del defecto preexistente de la bóveda (FUGA ids crudos ADR-045/ADR-046 en campos no sintetizados por el compilador): pattern_upsert ×2 saneado, bóveda compila VERDE, tgd_evolve desbloqueado",
+     "estado": "completada",
+     "prioridad": 2,
+     "changeset_id": 313,
+     "criterio_completitud": "compilador --probar ROJA (2 fugas) medido en real y en copia prístina · saneo por la puerta · compilador --probar VERDE post-remediación",
+     "evidencia": "hallazgo F22QT08-BOVEDA (sesión F22-SES-025) · log_boveda_roja.txt · log_sandbox.txt (raw)"
+    }
+   ]
+  },
+  {
+   "op": "meta_set",
+   "key": "F22QT08_REMEDIACION_BOVEDA",
+   "value": "2026-11-08 · defecto preexistente (entrad cs#300/#303, fases Q-T04/T05): ids crudos en antipatron y fuente_verificada no sintetizados por el compilador → bóveda ROJA · saneado por changeset #313 · compilador VERDE · hijo desbloqueado"
+  }
+ ]
+}

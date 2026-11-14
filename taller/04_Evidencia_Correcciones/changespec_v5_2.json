@@ -1,0 +1,7 @@
+{
+ "spec_version": "5.2",
+ "motivo": "Fase 5 · paso 1 (DIARIO-JUEZ-FALSO-ROJO, P1.8/INC-1/2 del Auditor 5): tgd_validate.py deja de re-ejecutar los 30 checks sobre la conexión de escritura con la sesión TX_OWNER abierta — el diario defect_log se escribe con los resultados YA CALCULADOS del pase de solo lectura y la sesión de escritura solo envuelve los INSERT. Con ello ninguna corrida del validador añade un ROJO falso de NEW-01 y el manifiesto regenerado deja de autocontradecirse (ultimo_veredicto_por_hallazgo.NEW-01 = VERDE). Autorizada por la enmienda ADR-015 del changeset #27 (verdad antes que el código, ADR-012); re-anclaje de contrato en este mismo changeset (criterio DIARY_FROM_READONLY_PASS).",
+ "expect_hash": "53aa5c89118413fd4658cb2ffd2b257efba424257d5b64e92d4ebc5385a9b629",
+ "operations": [],
+ "contract_sync": true
+}

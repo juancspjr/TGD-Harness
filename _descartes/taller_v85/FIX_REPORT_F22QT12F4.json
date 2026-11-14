@@ -1,0 +1,131 @@
+{
+ "fase": "F22-Q-T12 · FASE 4 (T.10 ancla extendida + T.11 docs deterministas + T.12 hijo y ZIP final)",
+ "dictamen_propietario": "«Dictamen: procede la FASE 4 (T.10 ancla extendida con battery_proof, T.11 docs deterministas, T.12 hijo actualizado y ZIP final). Ejecutar PROMPT_FASE4_F22QT12.» (2026-11-09)",
+ "session_id": "F22-SES-038",
+ "changeset": 340,
+ "gsh_antes": "cfc262e6891588a6a2bebd953175b59bc68486db348550e9c5063cafa09bd2a9",
+ "gsh_despues": "c31742658b8207ea66cb5f18c6e8c1135e9b1c172cbab063ad2dbf1613e3f939",
+ "mutacion_de_motor": {
+  "modulos": [
+   "tgd_checks_v2.py",
+   "tgd_manifest.py",
+   "tgd_evolve.py"
+  ],
+  "ley_adr051": "batería f16 4/4 ANTES del commit (hallazgo F22QT12F4-BAT) + contract_sync:true + battery_proof {tgd_battery_f16.py, f22qt12f4_bateria_f16.log} en la spec",
+  "huella_antes": "8b5e11a017b17be248f88eea4993b648",
+  "huella_despues": "24fa10aea2e9b08e731bfb880c65e7ea",
+  "adr": {
+   "id": "ADR-053",
+   "estado": "accepted"
+  }
+ },
+ "ancla_extendido": {
+  "archivos_firmados": [
+   "registro_herramientas.json",
+   "tgd_scanner_contexto.py",
+   "tgd_sugeridor_patrones.py",
+   "tgd_trigger_engine.py",
+   "trigger_journal.json",
+   "validar_json_v2.py"
+  ],
+  "n": 6,
+  "check": "HERRAMIENTAS_ANCLA_ROTA / HERRAMIENTAS-SIN-ANCLA en NEW-02",
+  "deuda_t11_cerrada": true
+ },
+ "pruebas_fuertes": "6/6",
+ "detalle_pruebas": {
+  "T11-a · artifacts de 06_ sin timestamps (docs deterministas)": {
+   "pasa": true,
+   "detalle": "grep ts/timestamp/fecha/time: 0 hallazgos en 2 JSONs de 06_"
+  },
+  "T10-a · seat instalado: 3 módulos, techos respetados": {
+   "pasa": true,
+   "detalle": "tgd_checks_v2 56239/57344 · tgd_manifest 22261/57344 · tgd_evolve 30085/57344 B"
+  },
+  "T10-b · batería f16 4/4 CONFORME con el motor mutado (battery_proof)": {
+   "pasa": true,
+   "detalle": "log: f22qt12f4_bateria_f16.log (1012 B) — corrida ANTES del commit, será anclada por el cierre"
+  },
+  "N-F4-1 · journal anclado adulterado → ROJO HERRAMIENTAS_ANCLA_ROTA": {
+   "pasa": true,
+   "detalle": "la deuda T.11 queda CERRADA: el drift del journal ya no es invisible al manifiesto"
+  },
+  "N-F4-2 · herramienta firmada borrada → ROJO": {
+   "pasa": true,
+   "detalle": "el borrado de una herramienta anclada también se caza"
+  },
+  "T-eco · re-evaluar changeset ya registrado → journal byte-idéntico, validate VERDE": {
+   "pasa": true,
+   "detalle": "la anti-cascada de FASE 3 hace económico el ancla extendido de FASE 4 (medido)"
+  }
+ },
+ "estabilidad_postfirma": [
+  "VERDE 51/51 (exit 0)",
+  "VERDE 51/51 (exit 0)",
+  "validate fresco: VERDE",
+  "validate fresco: VERDE"
+ ],
+ "estabilidad_ok": true,
+ "dogfood": "--evaluar @340 (TRG-01 verifica el proof del propio #340) + cierre orquestador que re-ancla el journal evaluado",
+ "changesets": {
+  "abortado": 48,
+  "aplicado": 292
+ },
+ "tarea_anclada": {
+  "id": "F22-Q-T12-F4",
+  "estado": "completada",
+  "changeset_id": 340
+ },
+ "contratos_motor": 43,
+ "hijo": {
+  "regenerado": true,
+  "estado": {
+   "hijo": "TGD_Core_Evolution (núcleo evolutivo del taller, ADR-018)",
+   "zip_sha256_nucleo_origen": "cf1c0a0f9a17d3d6af4b7f0ce04a6cd9e9491a6df03436731b5afaaf0b2f1b32",
+   "regenerado_por": "F22-Q-T12 FASE 4 (2026-11-09): motor post-#340 con el ancla extendida a herramientas (ADR-053/T.10) + whitelist del orquestador (precedente F22-Q-T08) + checks 50/51",
+   "nucleo_pristino": {
+    "tablas_gobernadas_filas": 0,
+    "contracts": 39,
+    "changesets_fundacion": 1,
+    "bóveda": "12 patrones universales (TGD_Pattern_Vault.json viaja bajo firma)",
+    "validador_sobre_nucleo": "ROJO por diseño (checks de datos hasta el onboarding, DEUDA-H20); NEW-01/02/03 VERDE",
+    "ancla_herramientas": "VACÍA legítima ({} == {}, ADR-053) — el núcleo no tiene carpeta 06_Herramientas_Auditor"
+   },
+   "clave_hijo": {
+    "distinta_del_padre": true,
+    "identificador_sha256": "e95bdc4558052bb090be52dd2a0c6a63f932de74099dbee32415780623d0e926",
+    "entrega": "SOLO por canal separado (conversación con el Propietario) — NO viaja en zip/BD/código",
+    "backup": "papel, ubicación que declare el Propietario"
+   },
+   "microtest": {
+    "ok": true,
+    "ataques": "9/9",
+    "fuera_de_alcance": "18/18",
+    "log": "cierre/hijo_microtest.log",
+    "costo_ms": 2089
+   },
+   "manifiesto": {
+    "firma_hmac": "verificado con la clave del hijo en la corrida",
+    "verifica_con_clave_hijo": true,
+    "verifica_con_clave_padre": false
+   },
+   "costo_regeneracion_ms": 1146
+  }
+ },
+ "deudas_declaradas": [
+  "__pycache__ de 06_ fuera del ancla (regenerable; vector residual declarado)",
+  "evaluar un changeset nuevo tras el cierre rompe el ancla hasta la re-publicación (ventana honesta)",
+  "resto del árbol (09_Ejemplos etc.) fuera del perímetro — declarado",
+  "identidad del evaluador distinto sin verificación criptográfica (techo ADR-050)"
+ ],
+ "anti_fuga": "clave raíz: 0 apariciones en logs/specs/informes/journal",
+ "desviaciones_declaradas": [
+  {
+   "id": "D-F4-01",
+   "que": "pruebas_f22qt12f4.json se escribió 2 s DESPUÉS de la firma final B del cierre (las negativas N-F4-1/N-F4-2 exigen el taller CERRADO para adulterar copias, y el JSON de pruebas se escribió tras ellas)",
+   "quien_lo_cazo": "el propio gate: ROJO 50/51 NEW-02 EVIDENCIA_ANCLA_ROTA — la anti-trampa T11-ADV funcionó como fue diseñada (ningún falso VERDE)",
+   "remediacion": "re-cierre del orquestador (re-publicación) que re-ancla TODA la evidencia con el pruebas JSON dentro",
+   "estado": "cerrada y verificada: validate ×2 fresco VERDE VERDE"
+  }
+ ]
+}

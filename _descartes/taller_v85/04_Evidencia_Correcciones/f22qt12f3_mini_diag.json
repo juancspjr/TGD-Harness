@@ -1,0 +1,62 @@
+{
+ "M1": {
+  "runner_ms": 39,
+  "f15_ms": 733,
+  "f16_ms": 5111,
+  "validate_ms": 287,
+  "tokens": 0,
+  "archivos_no_anclados_tras_disparo": [],
+  "gate_tras_disparo": "ROJO 50/51",
+  "defectos": [
+   "NEW-02"
+  ],
+  "p29_sha256_16": "6ff0f1d5d6b5f5c5",
+  "suite_completa_ms": 5883
+ },
+ "M2": {
+  "runner": 95,
+  "f15": 4,
+  "f16": 4,
+  "total_real": 103,
+  "declarado": 105,
+  "dictamen": "deriva declarada sin fuente medible"
+ },
+ "M3": {
+  "trg01": {
+   "ms": 1.6,
+   "mutaciones": [
+    322,
+    337
+   ],
+   "cubiertas": 2,
+   "gaps": []
+  },
+  "trg02": {
+   "ms": 287,
+   "veredicto": "ROJO 50/51"
+  },
+  "trg03": {
+   "ms": 0.3,
+   "alerta": {},
+   "null_legacy": 320
+  },
+  "trg04": {
+   "ms": 0.1,
+   "emitido": 2,
+   "registro": 29
+  },
+  "tokens": 0
+ },
+ "M4": {
+  "journal_existe": false,
+  "cascada_demostrada": {
+   "disparo": "f16",
+   "gate": "ROJO 50/51",
+   "defectos": [
+    "NEW-02"
+   ],
+   "archivos": []
+  },
+  "conclusion": "sin journal: re-evaluación ilimitada posible (hueco FASE 3)"
+ }
+}

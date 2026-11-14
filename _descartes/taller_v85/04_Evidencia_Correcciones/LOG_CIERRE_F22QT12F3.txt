@@ -1,0 +1,18 @@
+════════════════════════════════════════════════════════════════════════════════
+CIERRE CANÓNICO DE FASE · F22-Q-T12-F3 · orquestado por tgd_orchestrator.py
+GSH al inicio: cfc262e6891588a6a2bebd953175b59bc68486db348550e9c5063cafa09bd2a9 · agente: agente@f22qt12f3
+
+── 1 · validate inicial (transición pendiente o estado limpio) ──
+>>> NEGATIVA N0: ROJO 48/51 — transitorios ['H01', 'NEW-02', 'SPEC-ANCLA']: el estado se movió y el manifiesto quedó añejo; la re-publicación es exigida, no decorativa
+
+── 2 · regeneración de vistas (contadores vivos) → firma A ──
+[generate_views] 10 vistas regeneradas (deterministas, funciones puras de la DB)
+[firma A] manifiesto publicado — ancló el log hasta la línea anterior
+
+── 3 · validate ×2 tras la firma A (capturados en silencio) ──
+>>> validate #1: VERDE 51/51
+>>> validate #2: VERDE 51/51
+>>> VERDE ×2 — condición del dictamen cumplida y registrada EN el log
+
+── 4 · vistas re-frescadas → log congelado → firma FINAL B ──
+>>> GSH al cierre: cfc262e6891588a6a2bebd953175b59bc68486db348550e9c5063cafa09bd2a9 · log congelado ahora (anti-trampa-T11-ADV)

@@ -1,0 +1,40 @@
+$ /home/z/.venv/bin/python3 01_Motor_SSoT/tgd_dict_check.py
+(exit 0)
+
+==============================================================================
+TGD · tgd_dict_check.py — cotejo del diccionario contra figuras y átomos
+==============================================================================
+figure_labels activas (rutas)          : 76
+flows activos (rutas)                  : 76
+
+── Chequeo 1 · correspondencia figura ↔ diccionario a nivel de RUTA (DICT_FLOW_MISSING / DICT_DRIFT / FIGURE_LABEL_DUPLICATE / FIGURE_ROUTE_MISSING)
+   VERDE: 76 rutas = 76 rutas, multiconjunto idéntico.
+
+── Chequeo 2 · composiciones contra átomos §7 / registros §9 / alfabetos (DICT_ATOM_UNDEFINED)
+   VERDE: todo token de toda composición activa está definido (elemento, registro o literal).
+
+── Chequeo 3 · escritores declarados (STORE_WRITER_UNDECLARED) y completos (H08)
+   VERDE: los 12 almacenes/particiones declaran escritor y los 16 escritores reales por flujos están declarados en store_writers.
+
+── Chequeo 4 · fan-out de flujos por proceso (PROCESS_FANOUT_EXCEEDED, límite 8)
+   · P6: 9 vecinos > 8 (DEUDA-H12 declarada)   ← PROCESS_FANOUT_EXCEEDED con deuda declarada (advertencia)
+   VERDE: ningún proceso supera 8 vecinos sin deuda declarada (1 con deuda declarada, ADR-012).
+
+── Chequeo 5 · campos estructurales de registros §9 sin definición (H11, amnistía acotada)
+   ADVERTENCIA: 47 tokens usados en composiciones de REGISTROS sin fila en elements:
+   (política de amnistía ADR-012: los campos estructurales internos de §9 son
+    exigibles solo cuando un FLUJO los usa como componente — ver debts DEUDA-H11)
+   · alcance (1 registros)
+   · alternativa (1 registros)
+   · archivo_afectado (1 registros)
+   · autoridad (1 registros)
+   · bandera_obsoleta (1 registros)
+   · caducidad (1 registros)
+   · ciclo (1 registros)
+   · consecuencias (1 registros)
+   · contexto (1 registros)
+   · cotejo_por_script (1 registros)
+   · … y 37 más
+
+==============================================================================
+VEREDICTO: VERDE — diccionario matemáticamente limpio: rutas figura = rutas diccionario, todo token de flujos definido, escritores declarados y completos, fan-out de procesos ≤ 8 (amnistía §9: 47 tokens, deuda declarada).

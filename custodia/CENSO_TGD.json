@@ -1,0 +1,118 @@
+{
+ "ts": "2026-11-13T21:05:55.995010+00:00",
+ "gsh": "c5e8ed8dfe1b3f5328cc1af6e8e6e40c5d477a2e8f53b811267e462d7789d112",
+ "tablas": {
+  "audit_findings": 372,
+  "audit_reasoning": 133,
+  "audit_sessions": 123,
+  "broker_events": 8,
+  "changeset_outcome": 439,
+  "changeset_spec": 361,
+  "changesets": 521,
+  "contracts": 44,
+  "criteria": 207,
+  "debts": 45,
+  "decisions": 82,
+  "defect_log": 48714,
+  "deliverables": 3,
+  "dependencies": 637,
+  "domain_bindings": 36,
+  "domain_literals": 59,
+  "elements": 46,
+  "entities": 282,
+  "figure_labels": 88,
+  "flows": 88,
+  "graph_derivations": 15,
+  "impact_analyses": 7347,
+  "jev_evaluations": 13,
+  "pattern_absorptions": 1,
+  "pattern_proposals": 18,
+  "preflight_rejects": 128,
+  "processes": 22,
+  "sqlite_sequence": 16,
+  "ssot_meta": 68,
+  "store_records": 36,
+  "store_writers": 20,
+  "stores": 16,
+  "system_pattern_usage": 20,
+  "system_patterns": 42,
+  "tasks": 250,
+  "views": 26
+ },
+ "criterios": {
+  "total": 207,
+  "con_sql": 17,
+  "sin_juez": 190,
+  "bloqueantes": 175
+ },
+ "patrones": {
+  "total": 42,
+  "por_tipo": {
+   "operation": 36,
+   "procedure": 6
+  },
+  "con_uso": 5
+ },
+ "contratos": {
+  "total": 44,
+  "por_generador": {
+   "ast": 41,
+   "capability_declare": 3
+  }
+ },
+ "deudas": {
+  "cerrada": 15,
+  "declarada": 19,
+  "revisada": 11
+ },
+ "grafo": {
+  "activas": 631,
+  "por_tipo": {
+   "afecta": 44,
+   "autoriza": 179,
+   "deriva": 288,
+   "implementa": 17,
+   "usa": 97,
+   "valida": 6
+  },
+  "nodos": {
+   "processes": 22,
+   "stores": 16,
+   "decisions": 82,
+   "entities": 282
+  }
+ },
+ "automatizacion": {
+  "graph_derivations": 15,
+  "deliverables": 3,
+  "audit_reasoning": 133,
+  "audit_findings": 372,
+  "pattern_absorptions": 1,
+  "jev_evaluations": 13,
+  "broker_events": 8,
+  "impact_analyses": 7347,
+  "preflight_rejects": 128
+ },
+ "archivos": {
+  "total": 605,
+  "por_extension": {
+   ".json": 188,
+   ".log": 138,
+   ".py": 133,
+   ".md": 61,
+   ".txt": 37,
+   ".mmd": 28,
+   ".pdf": 4,
+   ".jsonl": 3,
+   ".sh": 2,
+   ".db": 2,
+   ".ps1": 2,
+   ".zip": 2,
+   ".example": 1,
+   ".db-shm": 1,
+   ".db-wal": 1,
+   ".csv": 1,
+   ".cmd": 1
+  }
+ }
+}

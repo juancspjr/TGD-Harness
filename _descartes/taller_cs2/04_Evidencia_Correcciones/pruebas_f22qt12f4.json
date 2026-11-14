@@ -1,0 +1,26 @@
+{
+ "T11-a · artifacts de 06_ sin timestamps (docs deterministas)": {
+  "pasa": true,
+  "detalle": "grep ts/timestamp/fecha/time: 0 hallazgos en 2 JSONs de 06_"
+ },
+ "T10-a · seat instalado: 3 módulos, techos respetados": {
+  "pasa": true,
+  "detalle": "tgd_checks_v2 56239/57344 · tgd_manifest 22261/57344 · tgd_evolve 30085/57344 B"
+ },
+ "T10-b · batería f16 4/4 CONFORME con el motor mutado (battery_proof)": {
+  "pasa": true,
+  "detalle": "log: f22qt12f4_bateria_f16.log (1012 B) — corrida ANTES del commit, será anclada por el cierre"
+ },
+ "N-F4-1 · journal anclado adulterado → ROJO HERRAMIENTAS_ANCLA_ROTA": {
+  "pasa": true,
+  "detalle": "la deuda T.11 queda CERRADA: el drift del journal ya no es invisible al manifiesto"
+ },
+ "N-F4-2 · herramienta firmada borrada → ROJO": {
+  "pasa": true,
+  "detalle": "el borrado de una herramienta anclada también se caza"
+ },
+ "T-eco · re-evaluar changeset ya registrado → journal byte-idéntico, validate VERDE": {
+  "pasa": true,
+  "detalle": "la anti-cascada de FASE 3 hace económico el ancla extendido de FASE 4 (medido)"
+ }
+}

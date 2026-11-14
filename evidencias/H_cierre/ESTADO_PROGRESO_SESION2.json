@@ -1,0 +1,58 @@
+{
+ "fase": "F22-Q-V8.4",
+ "sesion": "2 (ejecutor determinista)",
+ "ts": "2026-11-12T05:49:54",
+ "gsh": "9cac859b4833969e555a052d5ccdd021663ed5c8337e23024e85bafeed28fac3",
+ "eslabones": 509,
+ "checks": 54,
+ "contratos": 44,
+ "criterios": 202,
+ "changesets_de_fase": [
+  490,
+  493,
+  495,
+  496,
+  497,
+  499,
+  500,
+  501,
+  502,
+  503,
+  504,
+  505,
+  506,
+  507,
+  508,
+  509
+ ],
+ "baterias": {
+  "LEY9": "[CONFORME] 12/12",
+  "AGENTS": "[CONFORME] 7/7",
+  "EXTRACTORES": "[CONFORME] 251/251 + 3 negativas",
+  "PROBE_JEV": "6/6 llamadas reales"
+ },
+ "jev": {
+  "filas_diario": 13,
+  "endpoint_real": "NO_VERIFICADO aquí (401/403 región)",
+  "canal_analogo": "6 llamadas",
+  "eje": "JEV_EJE_CRITERIOS (#135): score = P(criteria[1])"
+ },
+ "parada": {
+  "declarada": false,
+  "residual": 0.96,
+  "epsilon": 0.02,
+  "fallback": "gobierna (Chao1 f1=18 → ~153 desconocidos)"
+ },
+ "cobertura": {
+  "real_pct": 7.3,
+  "post_bloqueE_pct": 52.4,
+  "cuota_python_pct": 10.6,
+  "nota": "cuota ≠ cobertura (Bloque F reconciliado)"
+ },
+ "paquete": {
+  "nombre": "PAQUETE_COMPLETO_V8_4.zip",
+  "sha256": "8153ba7595af261d…",
+  "gsh_extraido_igual_vivo": true
+ },
+ "siguiente_accion": "Sesión 3 solo con: re-corrido Windows del Propietario (GSH 9cac859b… esperado) + key JEV operativa o fallback manda + extractores no-stdlib como capabilities externas"
+}

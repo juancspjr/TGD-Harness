@@ -1,0 +1,51 @@
+{
+ "parches": {
+  "P01_contract_scan": "4d02a35e73c76f022dbc2bd24e03af5d619058d2f2f480986761b8ae0f0884be",
+  "P02_router": "70216d9c5c028609baec7f036557162ee8a3f4ca86ec1a7008a30ede2fbd380c",
+  "P03_validate": "28a65641d83e24128478fa62f1c334482162db47d9dcc738552a769fe19348dd",
+  "P04_arbiter_a": "a01304d5b90830963fb38a77217676c2b27e06e3f0415613c79c739dbfae06f1",
+  "P04_arbiter_b": "afbb4cab6209bf3488ac7cdb40f600d3f27a1a618d1fbd8ca1623ebae8a45dbe",
+  "P04_arbiter_c": "73a6a0bcf5555c580e9e58fb0badd689ed1661c48b8a71245b54cd75619d9757",
+  "P06_card_q": "f5e74a7925c1b1464343e6862c6af5ad609fcf9e3ac97ec88e6fe896293595ea",
+  "P06_card_lbl": "93fd8a56bf6808b7e851212b71cc6ecadcece19a3502f04fe5c084d59043bda8",
+  "P07_06_Herramientas_Auditor_tgd_domain_runner.py": "510308c7db9754743b36d2a7180779efaa5095c89e57421b2d12d9fc2d0d5786",
+  "P07_07_Mecanismos_Dominio_tgd_domain_runner.py": "510308c7db9754743b36d2a7180779efaa5095c89e57421b2d12d9fc2d0d5786",
+  "P09_view_progreso": "d0c04dbaceb6bd2d77797b9dd8b0f93528c15cac82c59d39b91b5f253015e435"
+ },
+ "secuencia": {
+  "sincronizar": 0,
+  "views": 0,
+  "card": 0,
+  "manifest": 0
+ },
+ "A_igual_B": {
+  "exit_a": 1,
+  "exit_b": 1,
+  "veredicto_a": [
+   "VEREDICTO: ROJO — 51/54 verificaciones conformes, 3 defecto(s) bloqueante(s)"
+  ],
+  "veredicto_b": [
+   "VEREDICTO: ROJO — 51/54 verificaciones conformes, 3 defecto(s) bloqueante(s)"
+  ],
+  "iguales": true
+ },
+ "kill_resume": {
+  "defect_log_antes": 49038,
+  "defect_log_tras_kill": 49038,
+  "sin_escritura_parcial": true,
+  "veredicto_resume": [
+   "VEREDICTO: ROJO — 51/54 verificaciones conformes, 3 defecto(s) bloqueante(s)"
+  ],
+  "resume_igual": true
+ },
+ "ataque_sistema": {
+  "fix_report_rojo": true,
+  "restaurado_igual": true
+ },
+ "tarjeta": [
+  "- **Deudas abiertas**: 30 · **Tareas pendientes**: 17"
+ ],
+ "new02_verde": true,
+ "contract_verde": true,
+ "veredicto": "VERDE"
+}

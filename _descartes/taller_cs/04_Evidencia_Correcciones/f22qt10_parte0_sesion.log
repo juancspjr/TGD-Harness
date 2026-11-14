@@ -1,0 +1,21 @@
+F22-Q-T10 · Parte 0 · sesión viva (I1, ADR-046) — medición sin mutaciones de estado
+dictamen del evaluador distinto (Propietario, 2026-11-08): Gaps I1/I3/I5
+confirmados por WP-6/c — procede registro + ley.
+M1 · decisions: 62 filas · columnas de firma proponente_id/evaluador_id: AUSENTES
+M2 · tasks: 47 filas · campo reservada_a: AUSENTE · criterios que exigen el
+     Propietario como decisor: F22-M-02-C11 (texto) y F22-M-T05 (texto) — sin campo
+M3 · changesets: 315 · columna de agente firmante: AUSENTE — la cadena no registra
+     quién propone/aplica (A5b de F22-Q-T09-I)
+M4 · trg_jev_evaluador_distinto (ADR-044): existe y vigila SOLO jev_evaluations
+     (INSERT) — decisions/tasks/cadena: sin equivalente — la separación de
+     funciones es práctica, no ley (WP-6/c: VERDE 49/49 con decisión usurpada)
+M5 · check 49 GATE-PLAN (umbral 311): el precedente exacto de práctica→ley que
+     esta fase replica — registro en bóveda + ADR + check + umbral hacia adelante
+M6 · pliego F22-Q-T10: ADR-050 + migración v12 (3 columnas, idempotente en la
+     puerta) + check 50 INTEGRIDAD-DECISION (tgd_diagnostic_check.py, F13) +
+     patrón en bóveda (pattern_upsert, ref ADR-050) + 3 negativas en sandbox²
+umbral: el changeset de la ley (exigibilidad hacia adelante; historia pre-ley
+     con NULL protegida — mismo criterio del 49 con #311)
+negativas planeadas (sandbox² antes del real): A1 usurpación C11 → ROJO
+     nombra INTEGRIDAD-DECISION jurisdicción; A2 auto-ratificación M-T04 → ROJO
+     nombra autorreferencia/probatoria; WP-6/c completo → ROJO (no más VERDE).

@@ -1,0 +1,28 @@
+══════════════════════════════════════════════════════════════════════════════
+F22-Q-T11 · REGENERACIÓN DEL NÚCLEO HIJO (motor con check 50 + bóveda con P-FORMULA-PROMPT-EJECUCION-001)
+══════════════════════════════════════════════════════════════════════════════
+evolve terminó (clave del hijo: capturada SOLO en memoria, redactada en todo artefacto — canal separado v17/ADR-022)
+      NUCLEO_DB_OK contratos=38 hash=90c5528ce5f286c3
+      bóveda                  : 11 patrones activos, generación 1 (compilada ANTES de vaciar; chequeo ⑦ VERDE)
+      datos del proyecto      : 0 filas en tablas gobernadas; diarios limpios (1 changeset de fundación)
+      sembradores del taller  : EXCLUIDOS (tgd_init/tgd_seed_data/tgd_apply_change no viajan — NEW-E)
+      rastro del taller       : 0 prefijos ADR-0/PDR-0 en los archivos del núcleo (excepción documental: ADR-017/018 como autorización de la capa, NEW-E)
+      pliego del núcleo       : Skill + bóveda + tgd_memory + tgd_memory_compiler + tgd_evolve + README_MICROTEST BAJO FIRMA (NEW-L extendido, P18)
+      validador sobre el núcleo: VEREDICTO: ROJO — 28/50 verificaciones conformes, 22 defecto(s) bloqueante(s) — NEW-01/02/03 en VERDE; checks de datos ROJO por diseño hasta el onboarding (DEUDA-H20 revisada)
+      salida                  : ../../../../../../tmp/f22qt11_hijo/TGD_Core_Evolution.zip (354620 bytes)
+      NUCLEO_ORIGEN_SHA256    : 9ff4ba6eccaa4ab8b316941d526ae6eb392b395ee33624e8a44f4fd2f4fa8a25 (publicar por CANAL SEPARADO — META-4)
+   NUCLEO_ORIGEN_SHA256: 9ff4ba6eccaa4ab8b316941d526ae6eb392b395ee33624e8a44f4fd2f4fa8a25
+micro-test: ok=True · exit=1 · regresión=[]
+micro-test 9/9: True
+no-consume-padre: filas de datos del padre=0 (esperado 0) · changesets=1 (fundación) · contracts=38
+hijo con check 50 INTEGRIDAD-DECISION: True
+hijo con migración v12 (firma del diario): True
+hijo con patrón P-FORMULA-PROMPT-EJECUCION-001 en la bóveda: True
+hijo con patrón P-INTEGRIDAD-DECISION-001 en la bóveda: True
+bóveda del hijo: 11 patrones · generación 1
+fail-closed sin clave: True (esperado True)
+hijo instalado: /home/z/my-project/eval_f16/cierre/hijo/TGD_Core_Evolution
+hijo_estado.json actualizado (identificador de clave: 288e1e8e36fdf2bc…)
+anti-fuga: clave del hijo 0 apariciones (cierre/ + logs) — redactada
+
+HIJO REGENERADO: CONFORME · bóveda con la MEMORIA nueva · motor con la LEY (check 50)

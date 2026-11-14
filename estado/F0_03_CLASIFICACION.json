@@ -1,0 +1,114 @@
+{
+ "corrida": "primera",
+ "metodo": "hash sha256 de cada archivo de sandbox/f0_probe antes/despues de cada flag (copia desechable byte-a-byte de taller). __pycache__ excluido.",
+ "resultados": [
+  {
+   "herramienta": "tgd_agents_card --check stale",
+   "exit_code": 0,
+   "clasificacion": "READ_ONLY",
+   "modificados": [],
+   "agregados": [],
+   "eliminados": [],
+   "salida_cola": [
+    "VERDE STALE: tarjeta conforme (ADR-072)"
+   ]
+  },
+  {
+   "herramienta": "tgd_router_intencion <peticion> --json",
+   "exit_code": 1,
+   "clasificacion": "READ_ONLY",
+   "modificados": [],
+   "agregados": [],
+   "eliminados": [],
+   "salida_cola": [
+    "    return 0 if r[\"router_conforme\"][\"conforme\"] else 1",
+    "                ~^^^^^^^^^^^^^^^^^^^",
+    "KeyError: 'router_conforme'"
+   ]
+  },
+  {
+   "herramienta": "tgd_sugeridor_patrones --sugerir",
+   "exit_code": 0,
+   "clasificacion": "READ_ONLY",
+   "modificados": [],
+   "agregados": [],
+   "eliminados": [],
+   "salida_cola": [
+    " \"justificacion\": \"patrón con reglas de cotejo SQL verificadas contra la DB en modo lectura; herramientas = sustrato de verificación (DB ro); toda otra herramienta debe venir del registro por sonda y pasar el validador\",",
+    " \"alcance_declarado\": \"sugerible: solo patrones con semantic_rules (8 medidos); capa LLM difurada por dictamen c.3\"",
+    "}"
+   ]
+  },
+  {
+   "herramienta": "tgd_scanner_contexto --mostrar",
+   "exit_code": 0,
+   "clasificacion": "READ_ONLY",
+   "modificados": [],
+   "agregados": [],
+   "eliminados": [],
+   "salida_cola": [
+    "  skill:task-review                          [skill]",
+    "  skill:video-understand                     [skill]",
+    "  skill:xlsx                                 [skill]"
+   ]
+  },
+  {
+   "herramienta": "tgd_trigger_engine --estado",
+   "exit_code": 0,
+   "clasificacion": "READ_ONLY",
+   "modificados": [],
+   "agregados": [],
+   "eliminados": [],
+   "salida_cola": [
+    "  #340 [TRG-02] gate ROJO 48/51 · defectos: ['H01', 'NEW-02', 'SPEC-ANCLA']",
+    "  #340 [TRG-03] sin rachas ≥3 en agentes reales · 48 abortos legacy con agente NULL (excluidos y declarado",
+    "  #340 [TRG-04] 2 evento(s) EMITIDO en broker · registro de herramientas: 29 entradas verificadas"
+   ]
+  },
+  {
+   "herramienta": "tgd_trigger_engine --cotejo-trg01",
+   "exit_code": 0,
+   "clasificacion": "READ_ONLY",
+   "modificados": [],
+   "agregados": [],
+   "eliminados": [],
+   "salida_cola": [
+    "[TRG-01 · 1-verificacion] 34/34 mutaciones post-#319 cubiertas (battery_proof + log [CONFORME]) · changesets [322, 337, 340, 352, 354, 356, 365, 375, 377, 379, 416, 421, 422, 423, 424, 436, 441, 446, 447, 454, 455, 456, 457, 467, 468, 470, 472, 474, 475, 476, 480, 481, 498, 499]",
+    "  → verificado — la batería la dispara la puerta (ley ADR-051), este motor no re-dispara (c.1)"
+   ]
+  },
+  {
+   "herramienta": "tgd_view_progreso (sin --json)",
+   "exit_code": 0,
+   "clasificacion": "READ_ONLY",
+   "modificados": [],
+   "agregados": [],
+   "eliminados": [],
+   "salida_cola": [
+    "  F22-Q-T11                 1",
+    "",
+    "sagas V (madurez comparada): F22-Q-V5.2=15, F22-Q-V7=4, F22-Q-V8=74, F22-Q-V8.1=15, F22-Q-V8.2=11, F22-Q-V8.3=13, F22-Q-V8.4=19, F22-Q-V8.5=13, F22-Q-V9=3"
+   ]
+  },
+  {
+   "herramienta": "tgd_unificar_vistas --verificar",
+   "exit_code": 0,
+   "clasificacion": "READ_ONLY",
+   "modificados": [],
+   "agregados": [],
+   "eliminados": [],
+   "salida_cola": [
+    "[VISTAS-UNIFICADAS] 16 archivos · sha256 c5dfe406c47b26cf… · verificación"
+   ]
+  },
+  {
+   "herramienta": "tgd_validate (medido en F0-01)",
+   "exit_code": 1,
+   "clasificacion": "ESCRIBE_ANCLADO",
+   "modificados": [
+    "02_Base_Datos/tgd_core.db (defect_log +54 filas, TX_OWNER)"
+   ],
+   "nota": "no re-ejecutado aqui para no re-mutar la copia; veredicto ROJO 53/54 capturado en F0-01"
+  }
+ ]
+}

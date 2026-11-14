@@ -1,0 +1,7 @@
+TEST VERSIÓN ANTERIOR sobre COPIA (Diseñador 13, fase 13, P8)
+hipótesis: una base V6 (sin tablas audit_*) asimila la migración v7 por sesión legítima; las 3 tablas nacen EAGER en el MISMO commit (criterio F13-NACIMIENTO-EAGER); validate sin 'no such table' (ROJO solo por no-publicación mientras no se publique)
+base fabricada V6: 0 tablas audit_*, SCHEMA_VERSION=6
+amend sobre base V6: exit 0 (COMMIT)
+tras el commit: 3 tablas audit_* (EAGER), SCHEMA_VERSION=7, 0 fila(s) en audit_sessions, 87 disparadores
+validate tras publicar: exit 0 · VEREDICTO: VERDE — 36/36 verificaciones conformes, 0 defecto(s) bloqueante(s) · SIN no-such-table
+VEREDICTO: ASIMILADA — base V6 migrada a V7 con tablas audit_* EAGER (presencia inmediata, 0 filas), guard 87, validate VERDE 36/36

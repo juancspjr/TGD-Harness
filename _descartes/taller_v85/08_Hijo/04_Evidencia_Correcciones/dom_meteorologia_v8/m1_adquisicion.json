@@ -1,0 +1,28 @@
+{
+ "adquiridas": 2,
+ "dominio": "meteorologia",
+ "fallidas": 0,
+ "fuentes": [
+  {
+   "clase": "inline",
+   "detalle": "fuente inline leída",
+   "fuente": "estaciones",
+   "ok": true,
+   "resumen": {
+    "bytes": 101
+   },
+   "sha256": "891619b9a16e2d90bd919155f299028df4e606d43d2749b57382dffbfc2d7267"
+  },
+  {
+   "clase": "inline",
+   "detalle": "fuente inline leída",
+   "fuente": "informes",
+   "ok": true,
+   "resumen": {
+    "bytes": 106
+   },
+   "sha256": "7ff8bcb7a416aa570034de6201e519f2361a946bfc98a46fcb90e682f4ad8f85"
+  }
+ ],
+ "mecanismo": "M1_adquisicion"
+}

@@ -1,0 +1,146 @@
+{
+ "fase": 10,
+ "rol": "Diseñador e Implementador de Fase 10 (TGD 3.0)",
+ "fecha": "2026-11-04",
+ "veredicto_global": "CUMPLIDA — taller v10 empaquetado VERDE 34/34 · batería 31/31 · dict_check VERDE · contract_scan 0 drifts · guard 66/22 · ataques D1/S1/C5b cerrados",
+ "linea_base_verificada": {
+  "canal_externo": "VALORES_EXTERNOS_FASE_9.txt cotejado ANTES de escribir una sola línea (PROMPT §TAREA 0)",
+  "gsh": "cbf98b3cb144ecf2689f1fc480cd19357f99c0940b57f64eb1d33a63295b1f5b — 2 corridas de tgd_validate.py",
+  "hmac_manifest": "d052c3920fa13840ee5a7e2da3b5b041ac45abbe7aeb7881f0bcd95580e73a49",
+  "zip_v9": "7a73f636defa632c65f16ce197b0844c182e330e96b4a92c5ead3dc1b63b69e5 (1332580 bytes)",
+  "nucleo_v9": "942b766168b4f073a475d13aeca8fc14ad52fcde6a735001d604f0cf28cf285d (cmp contra ejemplar de 04_Evidencia_Correcciones/onboarding/)",
+  "aceptacion_base": "tgd_validate.py ×2 VERDE 34/34 · tgd_dict_check.py VERDE · tgd_contract_scan.py --verificar 0 drifts · tgd_package.py --solo-pruebas 30/30 exit 0 · base intacta tras todo (la batería opera sobre copias)"
+ },
+ "hallazgos_auditoria_declarados": {
+  "A10-H02": {
+   "tipo": "errata documental (cosmética)",
+   "que": "la sección valores_externos del FIX_REPORT_PHASE_9.json citaba los 4 valores PRE-#105 (66c0b568…/b28b3b51…/23ae7040…/9742c6fc…, 1323258 bytes) en vez de los vigentes",
+   "cierre": "changeset #107 (meta ERRATA_A10_H02 firmada) + cierre de deuda DEUDA-A10-H02 en #118; la errata viaja firmada en el diario y en este documento §errata_a10_h02"
+  },
+  "A10-H03": {
+   "tipo": "errata documental (cosmética)",
+   "que": "la prosa declaraba «189 archivos» y el zip v9 contiene 190 (3893171 bytes)",
+   "cierre": "changeset #109 (meta ERRATA_A10_H03: el conteo lo calcula el MOTOR en MANIFEST.json, nunca la mano) + cierre de deuda DEUDA-A10-H03 en #118; la publicación v10 declara el conteo real del zip en VALORES_EXTERNOS_FASE_10.txt (canal separado)"
+  },
+  "A10-H01": {
+   "tipo": "deuda no declarada (guardia STATE_OUTDATED opcional)",
+   "que": "una spec SIN expect_hash comiteaba sin cotejo contra el padre publicado; NINGUNA decisión lo declaraba",
+   "cierre": "ENMIENDA ANTES QUE CÓDIGO (ADR-012): changeset #110 enmienda ADR-010 declarando el límite con sus mitigaciones; changeset #112 (AUTORIZADO por la enmienda) endurece la puerta: SPEC_SIN_EXPECT_HASH (exit 1, rollback, abort visible en el diario) + emisores internos con expect_hash del padre publicado + prueba P24.10; delta post-publicación de #112 cerrado por la puerta en #114 (división F13: tgd_battery_f10.py, f8 daba 48737B > 48000B, precedentes #41/#83/#102 + allowlist NEW-E en el mismo changeset) y #116 (tgd_logs_v10 en EVID_VIVAS)"
+  }
+ },
+ "piloto_tgd_dogfood_10": {
+  "origen": "núcleo v9 verificado contra canal externo (NUCLEO 942b7661…) antes de descomprimir; Paso 1: nace ROJO 15/34 con NEW-01/02/03 VERDE (raíz de confianza intacta, DEUDA-H20)",
+  "sistema": "gestión de biblioteca BIBLIOTECA-10: 11 decisiones (BIB-DEC-100…110), 10 procesos, 6 almacenes, 30 flujos, 3 entidades, 16 elementos, 2 literales, 12 registros de almacén, 5 criterios, 27 bindings de dominio, grafo de impacto acíclico",
+  "protocolo": "SKILL al pie de la letra: Paso 1 (constatar origen) → Paso 2 (fundación por la puerta, 63 ops) → Paso 2½ (27 bindings) → Paso 2¾ (--semilla --autoriza BIB-DEC-110, 30 patrones, generación 2) → Paso 2⅞ (expect_hash del padre publicado en cada spec) → Paso 3/4 (publicación views→manifest + validate)",
+  "ciclos_reales": [
+   "ciclo E (cs#9): alta de proceso BIB-SALA + flujos + aristas — COMMIT",
+   "reparación H08 (cs#12): BIB-SALA escritor del índice tras el ciclo E — COMMIT",
+   "ciclo G (cs#11): alta de flujo 'devolución de ejemplar' — COMMIT",
+   "ciclo F (cs#14): alta DUPLICADA del flujo 'consulta del índice' — la puerta NO aborta duplicados de flow_add (no hay UNIQUE de ruta): se comiteó y el VALIDADOR lo detectó (F01 FIGURE_LABEL_DUPLICATE); reparación quirúrgica por event sourcing en cs#15 (deprecación only_id 30)",
+   "ciclo H (cs#17): escritor sobre almacén inexistente (BIB-IDXX) — ABORT FOREIGN KEY con rollback total; cierre del estado en cs#19 (la base avanzó con los writes evidenciales del aborto y la re-publicación rehusó firmar — pista A9-D03)"
+  ],
+  "telemetria": {
+   "filas": 9,
+   "veredictos_mixtos": "8 COMMIT_VERDE + 1 ABORT_ROJO (PAT-RES-FK-010: éxito en cs#9, fallo en cs#17 — el ranking bayesiano puede castigar el fallo)",
+   "denominador": "17 outcomes (cada changeset con su fila; n_usos recalculado por el motor)",
+   "fabricacion": "CERO filas fabricadas: cada fila corresponde a una consulta confirmada (--pre --confirmar-consulta) con avisos leídos ANTES de aplicar; los cambios sin consulta quedaron como filas de control n_usos=0 (denominador R3a)"
+  },
+  "veredicto_final": "VERDE 34/34 (validado dos veces tras re-publicación)"
+ },
+ "autotelemetria_del_taller": {
+  "filas_de_uso": "16 (cs#80–#118): PAT-GOB-EST-002, PAT-GOB-DOM-005, PAT-RES-PUB-014, PAT-GOB-CTR-003 — todas de consultas confirmadas reales de la fase 10",
+  "denominador": "36 outcomes sin huecos desde la adopción V4 (#83)",
+  "nota": "la masa crítica declarada (≥500 patrones, ≥5000 eventos, ≥3 proyectos) NO se alcanzó: la fase produjo señal honesta (25 filas de uso entre taller y piloto: 16 + 9), no inflada — PROHIBIDO fabricar (ADR-020 §4, PLAN §2 reglas duras)"
+ },
+ "cambios_de_motor": [
+  {
+   "changeset": 112,
+   "archivos": "tgd_amend.py, tgd_memory.py, tgd_battery.py, tgd_battery_f8.py, tgd_battery_f9.py",
+   "f13_antes_del_sync": "tgd_amend 40673B/30 → 41847B/30 · tgd_memory 27284B/10 → 28392B/10 · tgd_battery_f8 45039B/19 → 47499B/19 · tgd_battery_f9 12382B/4 → 16962B/5 · tgd_battery 42499B/29 → 42851B/29",
+   "contract_sync": "en el mismo changeset (5 contratos re-anclados)"
+  },
+  {
+   "changeset": 114,
+   "archivos": "tgd_battery.py, tgd_battery_f8.py, tgd_battery_f9.py, tgd_battery_f10.py (NUEVO), tgd_evolve.py",
+   "f13_antes_del_sync": "tgd_battery 43186B/29 · f8 29422B/16 · f10 21297B/8 · evolve 21449B/5 · f9 16962B/5 (límite 48000B/30)",
+   "contract_sync": "en el mismo changeset (21 contratos re-anclados, incluido f10 nuevo)"
+  },
+  {
+   "changeset": 116,
+   "archivos": "tgd_checks_v2.py",
+   "cambio": "EVID_VIVAS += tgd_logs_v10 (evidencia viva de la fase: el log del changeset contiene el veredicto de su propia publicación — autoreferencia, precedentes tgd_logs_v6_fix/tgd_logs_v7_5)",
+   "contract_sync": "en el mismo changeset"
+  }
+ ],
+ "pruebas_aditivas": {
+  "P24.10": "spec sin expect_hash → SPEC_SIN_EXPECT_HASH (exit 1); estelado → STATE_OUTDATED (exit 3, NEW-K intacto); correcto → COMMIT",
+  "bateria": "30 → 31 pruebas (solo se AÑADE; ninguna prueba existente editada para pasar; las 4 reparadas post-#112 conservan su aserción de fondo — lo editado fue la CONSTRUCCIÓN de las specs, documentado en las cabeceras)"
+ },
+ "desviaciones_declaradas": [
+  {
+   "id": "D10-01",
+   "que": "el FIX_REPORT_PHASE_9.json no viaja en el zip del taller v9 ni fue recibido en el handoff de fase 10",
+   "consecuencia": "la errata A10-H02 no pudo corregirse en el propio archivo; se declaró por la puerta (meta firmada) y se publica aquí",
+   "cierre": "FIX_REPORT_PHASE_10.json SÍ viaja dentro del zip v10 y por canal separado"
+  },
+  {
+   "id": "D10-02",
+   "que": "flujo de empaquetado: la primera corrida del vaciador en esta sesión se disparó accidentalmente con --help (el vaciador no implementa argparse y trata cualquier argv como ruta de salida)",
+   "efecto": "nulo sobre el taller (verificado: VERDE 34/34 tras el incidente); el archivo espuria se renombró y fue REEMPLAZADO por la generación canónica del paso 4 de tgd_package.py en la corrida final",
+   "declarada": "después de detectarla, antes de la publicación final del zip"
+  },
+  {
+   "id": "D10-03",
+   "que": "el dogfood requería un changeset de cierre (cs#19) tras el aborto del ciclo H: los writes evidenciales del aborto + la re-publicación rehusada dejaban la base adelante del último changeset aplicado",
+   "como_se_resolvio": "por la puerta, con expect_hash = state_hash_after del último APLICADO (pista A9-D03 del Auditor 9) — no se tocó la base por fuera de la puerta en ningún momento"
+  },
+  {
+   "id": "D10-04",
+   "que": "flow_add no impone unicidad de ruta (nivel/etiqueta/origen/destino): el ciclo F duplicó un flujo activo y comiteó",
+   "deteccion": "F01 FIGURE_LABEL_DUPLICATE en el validador (ROJO) — el sistema detectó el defecto",
+   "reparacion": "event sourcing (cs#15, deprecación quirúrgica only_id)",
+   "deuda": "sin NEW check «FLOW_ROUTE_DUPLICATE» en esta fase: la aditividad exige enmienda antes que código para un check nuevo; queda como candidato para fase 11 — el validador YA lo detecta por F01, la puerta es el único eslabón sin guardia"
+  },
+  {
+   "id": "D10-05",
+   "que": "el zip v10 publicado en la primera entrega llevaba el MANIFEST.json con el inventario de la corrida completa (204 entradas) SIN los documentos de fase 10 añadidos después (FIX_REPORT y PARRAFO en la raíz; la MATRIZ ni siquiera estaba en el árbol): el zip contenía archivos que el inventario del MANIFEST no declaraba — el mismo patrón que A10-H03 prohibió, esta vez por documento añadido tras la corrida y no por cifra a mano",
+   "deteccion": "reorganización del handoff (orden del Propietario): unzip -l vs inventario del MANIFEST.json",
+   "cierre": "MANIFEST.json regenerado con construir_manifiesto_paquete del propio motor (inventario completo, aceptación y batería re-corridas en fresco) + STATE_MANIFEST.json re-firmado (tgd_manifest.py); regla para fase 11: los documentos de fase se colocan en el árbol del taller ANTES de la corrida final de empaquetado, nunca después"
+  }
+ ],
+ "valores_externos_v10": {
+  "nota_de_roles": "YO (Diseñador 10) publico los valores por canal separado; el Auditor 11 los verifica. Yo no verifico mi propia publicación (ADR-014 ⑤b).",
+  "global_state_hash": "44e5d06e716778621d300d04cb825d27d78858912a6020cbe5abaa1659aa4663 — estable durante toda la fase y la reorganización del handoff (verificado en cada paso del reempaquetado; 2 corridas del validador)",
+  "hmac_state_manifest": "AUTOREFERENCIA (regla de fase 10): el STATE_MANIFEST firma el pliego — incluido el MANIFEST.json del paquete, regenerado en la reorganización del handoff para inventariar los documentos de fase 10 —; el HMAC vigente se publica ÚNICAMENTE en VALORES_EXTERNOS_FASE_10.txt. Este documento viaja dentro del paquete que ese manifiesto firma: citar el HMAC aquí lo caducaría en el acto.",
+  "sha256_zip_v10": "AUTOREFERENCIA: el zip contiene este FIX_REPORT; el sha256 del zip se publica ÚNICAMENTE en VALORES_EXTERNOS_FASE_10.txt (canal separado) — este documento no puede citar el hash de su propio contenedor",
+  "sha256_nucleo_v10": "6b8ae04c1ca126209eb81c4f0ec7cdb7077d001cceb2fbb74f809a9031192503 — build estable: el vaciador NO se re-corrió en la reorganización (el núcleo es el de la corrida completa de fase 10)",
+  "bytes_nucleo_v10": 172768
+ },
+ "entregables": [
+  "TGD_Audit_Package_v10_Taller.zip — el taller: MANIFEST.json y STATE_MANIFEST.json regenerados (inventario completo), sin archivos de runtime (.pyc/__pycache__/wal/shm), aceptación 3/3 y batería 31/31 embebidas en el MANIFEST, núcleo v10 en onboarding/",
+  "TGD_Core_Evolution_v10.zip — el núcleo evolutivo v10 por canal separado (idéntico byte a byte al que viaja dentro del taller)",
+  "TGD_Dogfood_10_Evidencia.zip — evidencia del piloto TGD-Dogfood-10: specs de los changesets, logs de los ciclos y la base de datos del dogfood con su STATE_MANIFEST (sin motor: evidencia pura)",
+  "DOCUMENTOS_FASE_10/ — FIX_REPORT_PHASE_10.json, PARRAFO_HONESTIDAD_RADICAL_DISENADOR_10.md, MATRIZ_DE_TROPIEZOS_FASE_10.md y NOTA_DE_LECTURA_FASE_10.md (orden de lectura y verificación para el Auditor 11)",
+  "VALORES_EXTERNOS_FASE_10.txt — los 4 valores por canal separado (GSH, HMAC del STATE_MANIFEST, sha256 del zip del taller, sha256 del núcleo)"
+ ],
+ "errata_a10_h03": "el conteo real del paquete lo calcula el MOTOR (MANIFEST.json: inventario archivos con sha256 por archivo) y lo publica VALORES_EXTERNOS_FASE_10.txt; el zip contiene exactamente ese inventario más el propio MANIFEST.json, que no puede inventariarse a sí mismo. La prosa del v9 declaraba 189 contra 190 reales (A10-H03); la regla que cierra la recurrencia vive en el changeset #109 del diario.",
+ "reorganizacion_para_handoff": {
+  "fecha": "2026-11-04",
+  "orden": "Propietario: limpiar y organizar el workspace para el handoff al Auditor 11 (patrón de 5 elementos), sin modificar código ni bases de datos",
+  "que_cambio": [
+   "MANIFEST.json del paquete regenerado por el motor para inventariar los documentos de fase 10 (D10-05)",
+   "STATE_MANIFEST.json re-firmado sobre el pliego regenerado",
+   "aceptación 3/3 y batería 31/31 re-corridas en fresco (logs 01/02/03 y 11_pruebas_activas_v7_5 reescritos en 04_Evidencia_Correcciones/)",
+   "zip del taller re-empaquetado (reglas del motor: excluye .pyc/__pycache__ y zips de trabajo) y renombrado TGD_Audit_Package_v10_Taller.zip",
+   "evidencia del piloto separada en TGD_Dogfood_10_Evidencia.zip (specs + logs + db, sin runtime)",
+   "documentos de fase agrupados en DOCUMENTOS_FASE_10/ con NOTA_DE_LECTURA_FASE_10.md nueva"
+  ],
+  "que_NO_cambio": [
+   "cero líneas de código del motor editadas (contract_scan 0 drifts tras la reorganización)",
+   "cero escrituras en la base del taller fuera de la publicación idempotente: GLOBAL_STATE_HASH estable en 44e5d06e71677862… antes, durante y después del reempaquetado (verificado en cada paso)",
+   "el núcleo onboarding/TGD_Core_Evolution.zip es el build de la corrida completa de fase 10 (6b8ae04c1ca12620…): el vaciador NO se re-corrió",
+   "la base del dogfood no se tocó (solo se empaquetó su evidencia)"
+  ],
+  "nota": "los únicos valores externos que cambian respecto de la publicación previa son el HMAC del STATE_MANIFEST (re-firma sobre el MANIFEST regenerado) y el sha256 del zip del taller; ambos se publican en VALORES_EXTERNOS_FASE_10.txt"
+ }
+}

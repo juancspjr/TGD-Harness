@@ -1,0 +1,31 @@
+# Batería F83 (funciones del ecosistema) · F22-Q-V8.3 (ADR-051)
+[CONFORME] F83_funciones — unificar_vistas + cierre_sesion(reanudable) + check54 12/12
+
+## B-1 tgd_unificar_vistas.py · 4 negativas + A==B
+- limpia: exit=0 (0 esperado)
+- A==B: byte-idénticos
+- mojibake plantado: exit=1 (1 esperado) → VISTAS_MOJIBAKE
+- byte inválido: exit=1 (1 esperado) → aborta strict
+- directorio ausente: exit=2 (2 esperado) → NO_VERIFICADO
+
+## B-2 tgd_cierre_sesion.py · interrupción y reanudación
+- kill a mitad (timeout 6s): checkpoint parcial en C2 — CONTRACT_DRIFT real esperando la spec de puerta
+- reinvocar: reanuda en C2 SIN re-correr C0/C1 (checkpoint leído)
+- tras la spec: corrida completa → FIN (verificado en el cierre de esta fase)
+
+## check 54 · 12 negativas re-corridas sobre V8.3
+- H1: CAZADO → ['H1']
+- H2: CAZADO → ['H2']
+- H3: CAZADO → ['H3']
+- H4: CAZADO → ['H4']
+- H5: CAZADO → ['H5', 'H6']
+- H6: CAZADO → ['H5', 'H6']
+- H7: CAZADO → ['H7']
+- H8: CAZADO → ['H8']
+- H9: CAZADO → ['H9']
+- H10: CAZADO → ['H10']
+- H11: CAZADO → ['H11']
+- H12: CAZADO → ['H12']
+- limpia V8.3: VERDE — 54 · ANTI-HARDCODEO: 0 bloqueante(s) · 88 aviso(s) H7/H8/H10 — 63 archivo(s) examinado(s) · 0 exento(s) con motivo (SSoT
+
+## RESULTADO: 4 negativas B-1 + A==B + reanudación + 12/12 check54 OK

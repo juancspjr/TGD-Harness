@@ -1,0 +1,25 @@
+{
+ "spec_version": "1.0",
+ "motivo": "FASE 13 T-08 (Diseñador 13): corrección del Vaciador Evolutivo — el módulo del diario de auditoría (tgd-audit) cita ADR-024/021/014 en su cabecera de AUTORIZACIÓN (mismo patrón que el resto del motor: 'Autoriza:' en cabecera) pero no estaba en la lista de excepciones normativas de la verificación de universalidad NEW-E, y el Vaciador abortaba con 'rastro del taller' al regenerar el núcleo. La corrección añade el archivo a la lista (una línea, mismo precedente que fase 11 cuando el motor ganó cuatro módulos). El Vaciador se re-corre completo tras el changeset como criterio de aceptación: núcleo regenerado con clave nueva, verificación NEW-E de las tablas de auditoría (vacías en el núcleo) y micro-test de la semilla ok:true. Cambio de motor: viaja con contract_sync. NOTA DE TECHO: ningún archivo de motor entre 48000 y 53248 B.",
+ "expect_hash": "246f1f0c05773a054e0548352bb9ddfd41e0df5aefe7f2e57fbd97fcb3f71304",
+ "operations": [
+  {
+   "op": "criteria_insert",
+   "criteria": [
+    {
+     "code": "F13-NUCLEO-UNIVERSAL",
+     "decision_id": "ADR-024",
+     "criterion": "el Vaciador Evolutivo regenera el núcleo con el módulo de auditoría citando sus ADRs normativos en cabecera (excepción NEW-E) y verifica que las 3 tablas audit_* salgan VACÍAS (el diagnóstico del proyecto origen NO viaja)",
+     "severity": "bloqueante",
+     "cotejo": "python3 <vaciador> exit 0 sobre el taller v13 + query al núcleo regenerado: audit_sessions/audit_findings/audit_reasoning = 0 filas"
+    }
+   ]
+  },
+  {
+   "op": "meta_set",
+   "key": "FASE_13_T08",
+   "value": "Diseñador 13: excepción NEW-E para el módulo de auditoría (cita ADRs normativos en cabecera) — changeset #165; el Vaciador re-corrido exit 0"
+  }
+ ],
+ "contract_sync": true
+}

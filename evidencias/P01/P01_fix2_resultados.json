@@ -1,0 +1,51 @@
+{
+ "patch_separador_sha": "4d02a35e73c76f022dbc2bd24e03af5d619058d2f2f480986761b8ae0f0884be",
+ "sincronizar": {
+  "exit": 0,
+  "salida_tail": [
+   "   [CONTRATO] ../01_Motor_SSoT/tgd_telemetry.py: 22 símbolos, 3 conexiones, refs N1: ADR-015 ADR-018 ADR-019 ADR-027",
+   "   [CONTRATO] ../01_Motor_SSoT/tgd_validate.py: 32 símbolos, 8 conexiones, refs N1: ADR-010 ADR-015 ADR-017 ADR-018",
+   "[SCAN] 44 contratos sincronizados por AST · hash c5e8ed8dfe1b… → 1e9f0ad2f5b4…"
+  ]
+ },
+ "verificar": {
+  "exit": 0,
+  "salida_tail": [
+   "contratos verificados conformes: 44 · drifts: 0",
+   "[SCAN] verificación contract-first: VERDE",
+   "VEREDICTO: VERDE — contratos AST: 0 drift(s) de código del motor contra el ancla firmada"
+  ]
+ },
+ "views": {
+  "exit": 0,
+  "salida_tail": [
+   "[VIEWS] DETERMINISMO: las 16 vistas son funciones puras de la DB (regeneradas dos veces, byte a byte idénticas).",
+   "[VIEWS] publicación registrada ANTES del render y anclada (16 rutas con sha256; una sola corrida — NEW-H cerrado, H09: contadores vivos)."
+  ]
+ },
+ "manifest": {
+  "exit": 0,
+  "salida_tail": [
+   "   herramientas de auditoría (ancla F4) : 26 archivos de 06_Herramientas_Auditor firmados (ADR-053: registro y journal bajo firma)",
+   "   pliego del auditor (ancla NEW-D)   : 10 archivos firmados (README_AUDITOR.md, MANIFEST.json del paquete, FIX_REPORT de la fase — reescribirlos sin re-firmar es ROJO, INSTRUCCIONES_ANCLA)",
+   "   informativo NO ancla (H09)          : sha archivo df6a3c78c603e0bd… · 15351808 bytes",
+   "   firma HMAC-SHA256                   : 462fe6c37ab4783a…"
+  ]
+ },
+ "validate_post": {
+  "exit": 1,
+  "new02": "[VERDE] NEW-02 Manifiesto firmado: HMAC antes de leer, anclas contra la DB (ADR-015) || firma HMAC-SHA256 verificada ANTES de leer; anclas conformes: estado 1e9f0ad2f5b4…, sello, 44 contratos del motor, 16 vistas, 18 tablas gobernadas, diario de changesets c",
+  "veredicto": [
+   "VEREDICTO: ROJO — 52/54 verificaciones conformes, 2 defecto(s) bloqueante(s)"
+  ]
+ },
+ "N_FIX_REPORT": {
+  "exit": 1,
+  "new02": "[ROJO] NEW-02 Manifiesto firmado: HMAC antes de leer, anclas contra la DB (ADR-015) || INSTRUCCIONES_ANCLA: el pliego del auditor (README_AUDITOR.md / MANIFEST.json) o el FIX_REPORT_PHASE_6.json de la raíz ≠ firmados — la orden de trabajo del juez o la prue"
+ },
+ "limpia": {
+  "exit": 1,
+  "new02": "[VERDE] NEW-02 Manifiesto firmado: HMAC antes de leer, anclas contra la DB (ADR-015) || firma HMAC-SHA256 verificada ANTES de leer; anclas conformes: estado 1e9f0ad2f5b4…, sello, 44 contratos del motor, 16 vistas, 18 tablas gobernadas, diario de changesets c"
+ },
+ "veredicto": "ROJO"
+}

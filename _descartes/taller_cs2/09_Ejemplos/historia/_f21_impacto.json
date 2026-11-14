@@ -1,0 +1,67 @@
+{
+ "spec_version": "1.0",
+ "motivo": "F21 (Ejecutor): el análisis de impacto pasa de práctica del agente a PUERTA del sistema — ADR-031 + criterio F21-IMPACTO + deuda del límite de cobertura del grafo. Primer changeset que declara su propio impacto (bootstrapping: corre por el código que instala).",
+ "expect_hash": "8f5ba8e641061479de32c3efb7ff8ea55e63d3177bbd867a21964a952e41bb74",
+ "operations": [
+  {
+   "op": "decision_upsert",
+   "id": "ADR-031",
+   "domain": "proceso",
+   "title": "Análisis de impacto como puerta: el cambio que toca el grafo o el motor declara su impacto y la pared lo coteja",
+   "estado": "accepted",
+   "fecha": "2026-11-07",
+   "decision_txt": "El análisis de impacto deja de ser práctica del agente y pasa a ser puerta del sistema: si un cambio toca un nodo del grafo con dependientes activos o un módulo del motor con drift de contrato, y la spec no declara el impacto, la pared lo rechaza y la puerta no abre (amend re-ejecuta la pared, D13P-07). QUÉ SE CONSULTA: el grafo de impacto (nodos declarados: procesos, almacenes, decisiones y entidades; aristas activas de la tabla de dependencias) y, cuando la spec declara contract_sync, la tabla de contratos (hash de disco contra hash anclado, por módulo contratado). CUÁNDO SE EXIGE: (1) toda spec con contract_sync cuyos módulos contratados driftaron — cada módulo driftado se declara: si es nodo del grafo, sus dependientes activos van en impacto.nodos; si no lo es, el módulo va en impacto.no_visibles; (2) toda operación que toca nodos cubiertos (decisiones, procesos, almacenes, entidades y extremos de aristas) — los dependientes activos del grafo van en impacto.nodos. QUÉ SE RECHAZA: PREFLIGHT_IMPACTO_NO_VISIBLE (módulo driftado sin declarar), PREFLIGHT_IMPACTO_INCOMPLETO (dependiente del grafo ausente de la declaración), PREFLIGHT_IMPACTO_INVISIBLE (nodo declarado que no es nodo del grafo) y PREFLIGHT_IMPACTO_MALFORMADO. FAIL-CLOSED DOCUMENTAL — tradeoff decidido: cuando lo tocado NO es nodo del grafo (deudas, criterios, metadatos de estado, filas de contenido, módulos sin entidad), el cambio NO se rechaza: se declara no visible y pasa con esa declaración. Rechazar bloquearía todo trabajo sobre la mitad del estado que el grafo no modela (parálisis del taller); declarar mantiene el flujo, deja huella auditable en el diario y convierte la ceguera en deuda visible (DEUDA-F21-G1). Costo aceptado y declarado: la puerta exige DECLARAR; no puede probar que el análisis de lo no visible sea completo — es una puerta de exigencia, no una garantía. CÓMO SE REGISTRA: el diario impact_analyses (guard total, fuera del hash de estado) recibe por changeset las filas tocado, dependiente, no visible y no visible por tipo CALCULADAS POR EL MOTOR — el registro guarda la respuesta del grafo, no la afirmación de la spec; consultable por SELECT. LATENCIA: solo las specs con contract_sync pagan el hash de los módulos contratados; las specs ordinarias no hashean nada (coste adicional cero) — umbral medido y declarado en el FIX_REPORT de F21. LÍMITES: el grafo no cubre deudas (0 de 32), criterios (0 de 167), claves de metadatos de estado (0 de 41) ni los cuatro módulos señalados por las deudas F20-A (0 aristas activas); el acoplamiento real entre módulos vive en los contratos AST, no en el grafo — el análisis de impacto sobre todo ello es no visible por diseño y así se declara. La exención de R9 para el bloque impacto es deliberada: sus valores se cotejan contra nombres de módulos anclados, jamás se usan como rutas. Quinto b sigue ABIERTO/MITIGADO. Deriva de ADR-030 (deuda sin reproducción no se registra), ADR-026 (pared y puerta), ADR-015 (guard total de diarios). Aprobación: encargo F21 del Propietario."
+  },
+  {
+   "op": "criteria_insert",
+   "criteria": [
+    {
+     "code": "F21-IMPACTO",
+     "decision_id": "ADR-031",
+     "criterion": "una spec con contract_sync y módulo contratado driftado que no declara impacto.no_visibles es RECHAZADA por la pared (PREFLIGHT_IMPACTO_NO_VISIBLE) y la puerta no abre; la misma spec con el impacto declarado aplica y deja filas consultables en el diario; una spec que toca un nodo cubierto con dependientes activos sin citarlos completos en impacto.nodos es RECHAZADA (PREFLIGHT_IMPACTO_INCOMPLETO); una spec que cita en impacto.nodos nodos que no son del grafo es RECHAZADA (PREFLIGHT_IMPACTO_INVISIBLE)",
+     "cotejo": "en copia desechable: (a) mutar los módulos de la pared y la puerta y correr la pared con spec contract_sync sin impacto → exit 1 con PREFLIGHT_IMPACTO_NO_VISIBLE; (b) la misma spec con impacto declarado → la puerta comitea y SELECT rol, nodo FROM impact_analyses WHERE changeset_id = <n> devuelve filas tocado/dependiente/no_visible; (c) SELECT de aristas activas sobre los módulos mutados → cero: el análisis declarado coincide con la respuesta del grafo",
+     "severity": "bloqueante"
+    }
+   ]
+  },
+  {
+   "op": "debt_insert",
+   "debts": [
+    {
+     "id": "DEUDA-F21-G1",
+     "hallazgo": "el grafo de impacto no cubre deudas (0 de 32), criterios (0 de 167), claves de metadatos de estado (0 de 41) ni los cuatro módulos señalados por las deudas F20-A (pared, puerta, común y telemetría: 0 aristas activas) — el análisis de impacto de ADR-031 sobre ellos es no visible por diseño y vive solo en la declaración de la spec y en el diario",
+     "categoria": "cobertura_grafo_impacto",
+     "motivo": "REPRODUCIDO en F21 (I.1, salida cruda): SELECT de ids de deudas/criterios/metadatos contra las cuatro tablas de nodos → 0 solapamientos; SELECT de aristas activas sobre los cuatro módulos → 0 filas; el acoplamiento entre módulos vive en los contratos AST (conexiones por archivo), no en el grafo",
+     "fecha": "2026-11-07",
+     "plazo": "condición de cierre: extender los nodos declarados del grafo a deudas/criterios/metadatos/módulos del motor (cambio de core con sandbox cuadrado) o ADR explícito que declare aceptado el no visible por diseño",
+     "estado": "declarada"
+    }
+   ]
+  },
+  {
+   "op": "dependency_add",
+   "edges": [
+    {
+     "origen": "ADR-031",
+     "destino": "ADR-030",
+     "tipo_arista": "deriva"
+    }
+   ]
+  }
+ ],
+ "contract_sync": true,
+ "impacto": {
+  "nodos": [
+   "ADR-026",
+   "ADR-027"
+  ],
+  "no_visibles": [
+   "tgd_amend.py",
+   "tgd_battery_f10.py",
+   "tgd_battery_f11c.py",
+   "tgd_common.py",
+   "tgd_pattern_arbiter.py",
+   "tgd_preflight.py"
+  ]
+ }
+}

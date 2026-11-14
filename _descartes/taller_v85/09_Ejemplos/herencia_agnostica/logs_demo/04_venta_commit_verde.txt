@@ -1,0 +1,24 @@
+$ /home/z/my-project/work/taller/TGD_Audit_Package_v7_5/01_Motor_SSoT/tgd_amend.py /home/z/my-project/work/specs/c-cafe-venta-0001.json
+[exit 0]
+[TX] BEGIN IMMEDIATE · guardia NEW-K: el hash se lee DENTRO del bloqueo de escritura
+[TX] hash del padre bajo bloqueo: bf269d56441a93f43bb457e77df975f4cc2997ecfb227e2e5604690401a9c6f6
+[TX]   op 01 · store_record_upsert    D-VENTAS
+[TX]   op 02 · store_record_upsert    D-STOCK
+[TX] COMMIT · changeset #139 · 2 operaciones · hash final: a12c94266fb01cfcd666e050798018a73f7dfd21b1db78e1515f40fd0008035b
+
+[etapa preflight exit 0]
+{
+ "estado": "APROBADO",
+ "avisos": [],
+ "spec_sha256": "2ed296d250183e03a1af5356614df821f1ea257d9b4613101b1f0908ccbb4d97",
+ "latencia_ms": 0.749,
+ "agente_id": "desconocido:z@x",
+ "docs": "SKILL_TGD_ONBOARDING.md#paso-2"
+}
+[etapa JEV exit 0 · fail-open local]
+ "estado_jev": "jev_sin_configurar",
+ "detalle": "modo local sin --api: JEV no consume inferencia (cero tokens); fail-open de la capa de enrutamiento, la spec sigue",
+ "spec_sha256": "2ed296d250183e03a1af5356614df821f1ea257d9b4613101b1f0908ccbb4d97",
+ "accion": "la spec SIGUE hacia la puerta: fail-open solo de esta capa (el preflight determinista ya la validó; ADR-021 §3)",
+ "latencia_ms": 0.823
+}

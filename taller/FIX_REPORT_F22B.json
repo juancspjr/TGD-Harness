@@ -1,0 +1,44 @@
+{
+ "fase": "F22-B (CS-A)",
+ "fecha": "2026-11-07",
+ "titulo": "CS-A: cobertura declarada del grafo — ADR-032, nodos y aristas derivables por la puerta",
+ "encargo": "Changeset de DATOS (no toca el motor): ADR-032 + entidades para los módulos contratados que faltan + aristas derivadas (refs_nivel1, criteria.decision_id) + enmienda del criterio F21-IMPACTO. Regla del no-huérfano: todo nodo añadido recibe arista EN EL MISMO changeset. Luego regenerar el hijo (tgd_evolve) y entregar proyecto+backup+hijo+bóveda en UN zip.",
+ "que_se_hizo": [
+  "spec cs_a derivada por script de la base en modo lectura (resumen_derivacion.json: qué se derivó y de dónde)",
+  "bloque impacto computado con la MISMA SQL de la pared (43 decisiones tocadas → 71 dependientes 1-salto citados completos)",
+  "preflight seco → amend → re-publicación (vistas+manifiesto) → validate ×2 → batería",
+  "backup pre-CS-A completo con sha256 ANTES de la puerta",
+  "regeneración del hijo con tgd_evolve.py DESPUÉS del changeset + validaciones de aislamiento"
+ ],
+ "desviaciones_declaradas": [
+  {
+   "id": "F22B-D1",
+   "tipo": "límite preexistente de la pared (declarado, no arreglado)",
+   "detalle": "Criterio 3 pedía ≥29 módulos nuevos como entidades; se añaden 25 de 29. CUATRO módulos (tgd_amend, tgd_preflight, tgd_common, tgd_broker) NO pueden ser nombrados en operations: R9 RUTA_PROTEGIDA (fase 11, preexistente) rechaza toda spec cuyos strings contengan esos nombres — fuera de impacto.no_visibles, que no crea entidades. La cobertura de esos 4 queda explícitamente diferida a CS-B/CS-C (enmienda de la pared o tabla puente) y está declarada como exclusión en el propio texto de ADR-032. El bloqueo se reprodujo por comando en el preflight seco de control (especulativo, en copia) antes de decidir la exclusión."
+  },
+  {
+   "id": "F22B-D2",
+   "tipo": "decisión de diseño dentro del encargo (derivación, no invención)",
+   "detalle": "Las 168 aristas criterio→decisión exigen su extremo CRIT:<code> como nodo (H06 DEP_ENDPOINT_UNDECLARED). Se añaden como entidades kind=almacen_logico — el único kind que el CHECK del esquema permite para artefactos gobernados (precedente: elements, flows, tgd_*.py). 167 criterios existentes + F21-IMPACTO = 168 nodos CRIT."
+  },
+  {
+   "id": "F22B-D3",
+   "tipo": "aborto PREEXISTENTE del Vaciador Evolutivo (heredado F21-D2)",
+   "detalle": "tgd_evolve.py aborta con NEW-E: rastro del taller en tgd_generate_estado.py ('ADR-028'). Defecto preexistente de F18 (el módulo se añadió sin entrar en la lista de excepciones del scan NEW-E), declarado por F21 como F21-D2. Este changeset es de DATOS y no toca el motor: el aborte NO se arregla aquí. La regeneración del hijo se ejecuta igual (comando requerido por C.6) y se declara su resultado completo en la evidencia, con el zip previo válido (23:37 del 6-nov, pre-F18) preservado como respaldo del hijo."
+  }
+ ],
+ "no_hizo": [
+  "No tocó el motor (ni clausura transitiva ni contract_edges — CS-B/CS-C)",
+  "No arregló H1/H2/H4/H5 ni cerró ⑤b (sigue ABIERTO/MITIGADO)",
+  "No cubrió deudas (33) ni claves ssot_meta (41): exclusión explícita de ADR-032 (sin aristas derivables)",
+  "No añadió las 76 aristas módulo→módulo de contracts.conexiones: su destino es contract_edges (CS-C, ADR-034) — derivarlas dos veces crearía dos verdades",
+  "No relajó H07: se cumple por diseño (nodos y aristas en la misma transacción)"
+ ],
+ "verificacion": {
+  "puerta": "preflight seco APROBADO + amend aplicado (changeset #194) + re-publicación",
+  "validate": "×2 VERDE (cifra dinámica del validador)",
+  "bateria": "95/95 conformes (aborto de empaquetado NEW-E preexistente declarado F22B-D3/F21-D2)",
+  "h07": "VERDE antes (98 nodos, 0 huérfanos) y después (0 huérfanos con los nodos nuevos)",
+  "hijo": "regenerado post-CS-A; base sin datos del padre; bóveda con patrones universales; micro-test ok:true"
+ }
+}

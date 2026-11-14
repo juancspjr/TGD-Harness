@@ -1,0 +1,8 @@
+F22-Q-T11 · batería del patrón P-FORMULA-PROMPT-EJECUCION-001 (verificacion regex:6 secciones, I8 sobre la memoria)
+PROMPT_EJECUTOR_F22QT08.md: 6/6 · CONFORME (Contexto-Rol, Consulta-Tarea, Ordenamiento, Especificaciones, Criterios de Calidad, Formato de Respuesta)
+PROMPT_EJECUTOR_F22QT10_INTEGRIDAD.md: 6/6 · CONFORME (Contexto-Rol, Consulta-Tarea, Ordenamiento, Especificaciones, Criterios de Calidad, Formato de Respuesta)
+NEGATIVA (prompt truncado sin I4/I5/I6): 3/6 · RECHAZA (NO-CONFORME)
+NEGATIVA (sección 2 renombrada): 5/6 · RECHAZA (NO-CONFORME)
+
+prompts reales 6/6: True · negativas rechazadas: True
+[CONFORME] formula-prompt-6secciones

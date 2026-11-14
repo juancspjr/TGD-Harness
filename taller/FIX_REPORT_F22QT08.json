@@ -1,0 +1,33 @@
+{
+ "fase": "F22-Q-T08 (limpieza, separación core/ejemplos y organización de la raíz)",
+ "secciones": 6,
+ "1_medida": {
+  "v01_gate": "VERDE 49/49 ×2 · GSH base 66adf0a747d80b39… · 312 changesets",
+  "parte0": "F22QT08_PARTE_0.md (M1-M9, 21 movibles / 422 KB / 0 conflictos de referencia) · sesión F22-SES-023 con 6 hallazgos",
+  "inventario": "356 archivos antes → 361 después (09_Ejemplos/ + README + evidencia de fase)"
+ },
+ "2_remediaciones_preexistentes": {
+  "boveda": "FUGA ids crudos ADR-045/046 en antipatron.defensa_actual y fuente_verificada.ref_decision (campos NO sintetizados por el compilador) — changeset #313 pattern_upsert ×2 saneado · hallazgo F22QT08-BOVEDA (F22-SES-025)",
+  "newe": "4 módulos nacidos tras el último regenerado (connections_check/index, tasks_check, diagnostic_check) citan ADRs normativos en cabecera pero faltaban en la lista permitir del vaciador — changeset #314 con contract_sync (precedente F22-I/ADR-038) · hallazgo F22QT08-NEWE (F22-SES-026)",
+  "nota": "ambos defectos bloqueaban tgd_evolve y por tanto la herencia del hijo; reproducidos sobre copia prístina SIN cambios de T08"
+ },
+ "3_fase_1_del_plan": {
+  "cs_p5": "graph_derivations a TABLAS_DIARIO (changeset #315, contract_sync): guards 102→105, diarios 16→17, fuera del dump canónico → GSH cambia por diseño",
+  "cs_p1": "09_Ejemplos/: 21 entradas movidas con checksums íntegros (docs_cafe 2, herencia_agnostica 16, logs_demo 1, historia 17+) · ADR-049 accepted · criterio inmunológico: 0 refs del motor + no ancla pliego + no onboarding + no viva",
+  "se_quedan": "FIX_REPORT_HERENCIA_AGNOSTICA_V11_1.json y FIX_REPORT_MICROTEST_CONTEXTO_V11_2.json (referenciados por tgd_diagnostic_check.py), 00_Instrucciones_Auditor/, FIX_REPORT_PHASE_6/7_5, TGD_Pattern_Vault.json, README_MICROTEST.md, onboarding/"
+ },
+ "4_negativas_inmunologicas": "sandbox²: N1 mover ancla sin re-firmar → ROJO EVIDENCIA_ANCLA_ROTA (+restore VERDE) · N2/N3 motor mutado sin contract_sync o fuera de la puerta → manifiesto REHÚSA (TRIGGER_INVENTORY_MISMATCH 102≠105) — raw en logs/log_sandbox.txt",
+ "5_hijo": {
+  "herencia": "tgd_evolve regenera el núcleo desde el padre mutado: graph_derivations EN TABLAS_DIARIO del hijo (grep crudo) + 4 módulos nuevos en permitir · micro-test 9/9 (ok true, 9 ataques bloqueados) sobre copia extraída",
+  "clave": "nueva (os.urandom), demostrada: sin clave el motor no arranca (fail-closed); con clave micro-test 9/9 — viaja en LLAVE_RESCATE.txt por NOTA del Propietario (brecha controlada, tolerancia F22-S-T01)",
+  "hijo_existente": "cierre/hijo NO tocado (clave propia por canal separado) — deuda de sincronización interna declarada"
+ },
+ "6_estado_final": {
+  "gsh": "ac19f7d5a23b7d85588894d8a12e3ffc6a2e82ad8c80b6f1ff7ebcb8997fa215 (antes 66adf0a7…)",
+  "guards": "105 (graph_derivations +3) · changesets 315 (272 aplicados) · tareas 47",
+  "validate": "VERDE 49/49 ×2 (taller real) + VERDE 49/49 del paquete extraído con la clave del rescate",
+  "t11": "no se midió latencia de I/O de los mv ni el estado de las 23 réplicas sandbox externas (no tocadas)",
+  "t12": "una referencia dinámica invisible al grep anularía el criterio de movible; contramedida: sandbox² + validate VERDE post-movimiento",
+  "deudas": "CS-P2/P3/P4/P6 pendientes · fuga F22-S-T01 tolerada (bundle la contiene, viaja separado) · sincronización interna del hijo existente · 13 tareas de backlog"
+ }
+}

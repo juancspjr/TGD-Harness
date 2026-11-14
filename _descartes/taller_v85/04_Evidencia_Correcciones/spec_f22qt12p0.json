@@ -1,0 +1,22 @@
+{
+ "spec_version": "1.0",
+ "motivo": "F22-Q-T12 (Paso 0 · anclaje): cierra EVIDENCIA_ANCLA_ROTA — changeset de anclaje que ordena la re-publicación (tgd_generate_views + tgd_manifest) firmando la evidencia completa (216 heredados + los de esta fase); dictamen del Propietario 2026-11-09; re-ejecución determinista tras reciclaje del sandbox",
+ "operations": [
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "F22-Q-T12-P0",
+     "fase": "F22-Q-T12",
+     "objetivo": "PASO 0: cerrar EVIDENCIA_ANCLA_ROTA con changeset de anclaje + re-publicación del manifiesto (dictamen: construir sobre ROJO está prohibido)",
+     "estado": "completada",
+     "prioridad": 2,
+     "changeset_id": 336,
+     "criterio_completitud": "validate VERDE 51/51 ×2 antes de la firma final y ×2 de estabilidad tras ella, sin escribir evidencia después de la última firma",
+     "evidencia": "F22QT12_PARTE_0.md + LOG_EJECUCION_T12P0.txt (calibración histórica, reciclaje+recuperación declarados, VERDE ×2 pre-firma y estabilidad post-firma en FIX_REPORT)"
+    }
+   ]
+  }
+ ],
+ "expect_hash": "f205452d155de64c4b038b51e5cfd75d33d05616cd5db10e3e1b3cbe5551f5e8"
+}

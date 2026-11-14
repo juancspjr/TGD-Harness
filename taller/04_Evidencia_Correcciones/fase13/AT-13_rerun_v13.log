@@ -1,0 +1,8 @@
+AT-13 re-run sobre COPIA del taller v13 (Diseñador 13, fase 13, P6)
+hipótesis: fijar SCHEMA_VERSION a 5 (downgrade) → el validate delata con el check 36 MONO en ROJO; una sesión legítima del motor sobre esa base deja la versión en el MÁXIMO (7) y el validate vuelve a VERDE
+downgrade pisoteado: SCHEMA_VERSION 7→5 (SQL crudo, techo ⑤)
+validate tras el downgrade: exit 1 · VEREDICTO: ROJO — 34/36 verificaciones conformes, 2 defecto(s) bloqueante(s)
+check 36 MONO: ROJO (detecta el downgrade)
+sesión legítima (amend COMMIT: sí) → SCHEMA_VERSION queda en 7 (el MÁXIMO: monótona)
+validate final tras re-publicar: exit 0 · VEREDICTO: VERDE — 36/36 verificaciones conformes, 0 defecto(s) bloqueante(s)
+VEREDICTO AT-13: REPRODUCIDO — A12-N01 cerrada: el check 36 delata el downgrade y la migración legítima solo sube

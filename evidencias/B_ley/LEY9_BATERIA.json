@@ -1,0 +1,95 @@
+[
+ {
+  "prueba": "POSITIVA expediente 9/9",
+  "rc": 0,
+  "esperado": 0,
+  "ok": true,
+  "salida": "VERDE: 9/9 etapas conformes"
+ },
+ {
+  "prueba": "EXPEDIENTE REAL S2 → solo L6 (rechazo correcto)",
+  "rc": 1,
+  "esperado": 1,
+  "ok": true,
+  "salida": "ROJO\n - L6_PARADA_MEDIDA LEY9_L6_PARADA_PREMATURA"
+ },
+ {
+  "prueba": "NEGATIVA L1",
+  "rc": 1,
+  "esperado": 1,
+  "ok": true,
+  "code_esperado": "L1",
+  "salida": "ROJO\n - L1_DIAGNOSTICO LEY9_L1_SIN_PARTE0"
+ },
+ {
+  "prueba": "NEGATIVA L2",
+  "rc": 1,
+  "esperado": 1,
+  "ok": true,
+  "code_esperado": "L2",
+  "salida": "ROJO\n - L2_ALTERNATIVAS LEY9_L2_MONOHIPOTESIS"
+ },
+ {
+  "prueba": "NEGATIVA L3",
+  "rc": 1,
+  "esperado": 1,
+  "ok": true,
+  "code_esperado": "L3",
+  "salida": "ROJO\n - L3_SANDBOX2 LEY9_L3_ORIGINAL_TOCADO"
+ },
+ {
+  "prueba": "NEGATIVA L4",
+  "rc": 1,
+  "esperado": 1,
+  "ok": true,
+  "code_esperado": "L4",
+  "salida": "ROJO\n - L4_CAMINO_FELIZ LEY9_L4_POSITIVA_FALLA"
+ },
+ {
+  "prueba": "NEGATIVA L5",
+  "rc": 1,
+  "esperado": 1,
+  "ok": true,
+  "code_esperado": "L5",
+  "salida": "ROJO\n - L5_ATAQUES_MULTIAREA LEY9_L5_AREA_DESCUBIERTA"
+ },
+ {
+  "prueba": "NEGATIVA L6",
+  "rc": 1,
+  "esperado": 1,
+  "ok": true,
+  "code_esperado": "L6",
+  "salida": "ROJO\n - L6_PARADA_MEDIDA LEY9_L6_PARADA_PREMATURA"
+ },
+ {
+  "prueba": "NEGATIVA L7",
+  "rc": 1,
+  "esperado": 1,
+  "ok": true,
+  "code_esperado": "L7",
+  "salida": "ROJO\n - L7_EJECUTOR_DETERMINISTA LEY9_L7_GSH_DIVERGENTE"
+ },
+ {
+  "prueba": "NEGATIVA L8",
+  "rc": 1,
+  "esperado": 1,
+  "ok": true,
+  "code_esperado": "L8",
+  "salida": "ROJO\n - L8_ALTO_ALCANCE LEY9_L8_SOLO_SPEC"
+ },
+ {
+  "prueba": "NEGATIVA L9",
+  "rc": 1,
+  "esperado": 1,
+  "ok": true,
+  "code_esperado": "L9",
+  "salida": "ROJO\n - L9_CONTINUIDAD LEY9_L9_SIN_CONTINUIDAD"
+ },
+ {
+  "prueba": "LIMPIA intercalada",
+  "rc": 0,
+  "esperado": 0,
+  "ok": true,
+  "salida": "VERDE: 9/9 etapas conformes"
+ }
+]

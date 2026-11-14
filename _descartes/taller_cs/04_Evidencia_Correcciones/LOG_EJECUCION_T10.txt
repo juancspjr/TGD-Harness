@@ -1,0 +1,418 @@
+══════════════════════════════════════════════════════════════════════════════
+F22-Q-T10 · CORRIDA REAL ÚNICA — la LEY de separación de funciones
+DICTAMEN PREVIO (evaluador distinto): Gaps I1/I3/I5 confirmados por WP-6/c. Procede registro + ley. — Evaluador Distinto (Propietario), 2026-11-08
+══════════════════════════════════════════════════════════════════════════════
+GSH base: ac19f7d5a23b7d85588894d8a12e3ffc6a2e82ad8c80b6f1ff7ebcb8997fa215
+
+── 1 · parche del motor (mismos bytes probados en sandbox²) ──
+parche del REAL aplicado (P1+P1b+P1c+P2+P3+P4 — mismos bytes del sandbox)
+hash tgd_amend.py parcheado: c78217f640ae65ba… (== sandbox: c78217f640ae65ba…)
+PAT-FORM a re-extraer: 4
+log de batería escrito: f22qt10_bateria_patron.log [CONFORME] 3-negativas-WP6
+
+── 2 · ACTIVACIÓN de la ley en el REAL (#316) ──
+
+$ python3 01_Motor_SSoT/tgd_preflight.py /home/z/my-project/eval_f16/taller/taller_v13/04_Evidencia_Correcciones/spec_f22qt10_activacion.json --agente agente@f22qt10   [pared spec_f22qt10_activacion.json]
+{
+ "estado": "APROBADO",
+ "avisos": [],
+ "spec_sha256": "a5aba1f4e65e0137f9930a57499d58f01c8ed917ff855b1141a07c908a1e8117",
+ "latencia_ms": 5.285,
+ "agente_id": "agente@f22qt10",
+ "docs": "SKILL_TGD_ONBOARDING.md#paso-2",
+ "impacto": {
+  "nodos_del_grafo": [
+   "ADR-000",
+   "ADR-001",
+   "ADR-002",
+   "ADR-003",
+   "ADR-004",
+   "ADR-005",
+   "ADR-006",
+   "ADR-007",
+   "ADR-008",
+   "ADR-009",
+   "ADR-010",
+   "ADR-011",
+   "ADR-012",
+   "ADR-013",
+   "ADR-014",
+   "ADR-015",
+   "ADR-016",
+   "ADR-017",
+   "ADR-018",
+   "ADR-019",
+   "ADR-020",
+   "ADR-021",
+   "ADR-022",
+   "ADR-023",
+   "ADR-024",
+   "ADR-025",
+   "ADR-026",
+   "ADR-027",
+   "ADR-028",
+   "ADR-030",
+   "ADR-031",
+   "ADR-032",
+   "ADR-033",
+   "ADR-034",
+   "ADR-035",
+   "ADR-037",
+   "ADR-038",
+   "ADR-039",
+   "ADR-042",
+   "ADR-043",
+   "ADR-044",
+   "ADR-045",
+   "ADR-046",
+   "ADR-047",
+   "ADR-048",
+   "ADR-049",
+   "ADR-CAFE-01",
+   "ADR-MICROTEST-CTX",
+   "ARQ-JEFE",
+   "CRIT:A8_D1_YA_SEMBRADA_JSON",
+   "CRIT:A8_D2_EXPLICA_ACOTADO",
+   "CRIT:ABSORPTION_GATE_BYPASS",
+   "CRIT:ADAPTER_UNDECLARED",
+   "CRIT:
+…[10850 chars]…
+y"
+   ],
+   "tgd_validate.py": [
+    "ADR-012",
+    "ADR-026",
+    "ADR-027",
+    "ADR-048",
+    "tgd_battery.py",
+    "tgd_checks_v2.py",
+    "tgd_common.py",
+    "tgd_connections_check.py",
+    "tgd_diagnostic_check.py",
+    "tgd_dict_check.py",
+    "tgd_obs.py",
+    "tgd_preflight.py",
+    "tgd_tasks_check.py"
+   ]
+  },
+  "requeridos": [
+   "ADR-001",
+   "ADR-010",
+   "ADR-012",
+   "ADR-014",
+   "ADR-015",
+   "ADR-026",
+   "ADR-027",
+   "ADR-034",
+   "ADR-035",
+   "ADR-043",
+   "ADR-047",
+   "ADR-048",
+   "CRIT:ROLE_SIMULATED",
+   "P4.3",
+   "PDR-005",
+   "PDR-011",
+   "tgd_battery.py",
+   "tgd_checks_v2.py",
+   "tgd_common.py",
+   "tgd_connections_check.py",
+   "tgd_contract_scan.py",
+   "tgd_diagnostic_check.py",
+   "tgd_dict_check.py",
+   "tgd_graph.py",
+   "tgd_manifest.py",
+   "tgd_obs.py",
+   "tgd_pattern_arbiter.py",
+   "tgd_preflight.py",
+   "tgd_tasks_check.py",
+   "tgd_telemetry.py",
+   "tgd_validate.py"
+  ],
+  "no_visibles_requeridos": [],
+  "no_visibles_por_tipo": [
+   [
+    "ssot_meta:F22QT10_LEY_INTEGRIDAD",
+    "tipo:meta_set"
+   ]
+  ],
+  "contract_sync": true
+ }
+}
+
+
+$ python3 01_Motor_SSoT/tgd_amend.py /home/z/my-project/eval_f16/taller/taller_v13/04_Evidencia_Correcciones/spec_f22qt10_activacion.json   [puerta spec_f22qt10_activacion.json]
+[GATE] preflight re-ejecutado sobre la MISMA spec: APROBADO — la puerta no abre sin pared (D13P-07, ADR-026 §2)
+[TX] BEGIN IMMEDIATE · guardia NEW-K: el hash se lee DENTRO del bloqueo de escritura
+[TX] hash del padre bajo bloqueo: ac19f7d5a23b7d85588894d8a12e3ffc6a2e82ad8c80b6f1ff7ebcb8997fa215
+[TX]   op 01 · decision_upsert        ADR-050
+[TX]   op 02 · task_upsert            
+[TX]   op 03 · meta_set               
+[TX]   op 04 · entity_upsert          
+[TX]   op 05 · dependency_add         ADR-050
+[TX]   op 06 · pattern_upsert         
+   [CONTRATO] ../01_Motor_SSoT/tgd_amend.py: 31 símbolos, 6 conexiones, refs N1: ADR-010 ADR-012 ADR-015 PDR-011
+   [CONTRATO] ../01_Motor_SSoT/tgd_apply_change.py: 25 símbolos, 2 conexiones, refs N1: ADR-001 ADR-006 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_audit.py: 10 símbolos, 2 conexiones, refs N1: ADR-014 ADR-021 ADR-024
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery.py: 30 símbolos, 8 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f10.py: 9 símbolos, 3 conexiones, refs N1: ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_batt
+…[5341 chars]…
+pattern_arbiter.py: 24 símbolos, 4 conexiones, refs N1: ADR-027
+   [CONTRATO] ../01_Motor_SSoT/tgd_preflight.py: 22 símbolos, 4 conexiones, refs N1: ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_restore.py: 5 símbolos, 1 conexiones, refs N1: ADR-010 ADR-015 ADR-038
+   [CONTRATO] ../01_Motor_SSoT/tgd_sanitize.py: 4 símbolos, 1 conexiones, refs N1: ADR-010 ADR-012 ADR-013 ADR-015 ADR-016
+   [CONTRATO] ../01_Motor_SSoT/tgd_seed_data.py: 0 símbolos, 0 conexiones, refs N1: ADR-000 ADR-001 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_tasks_check.py: 1 símbolos, 1 conexiones, refs N1: ADR-010 ADR-015 ADR-039
+   [CONTRATO] ../01_Motor_SSoT/tgd_telemetry.py: 22 símbolos, 3 conexiones, refs N1: ADR-015 ADR-018 ADR-019 ADR-027
+   [CONTRATO] ../01_Motor_SSoT/tgd_validate.py: 32 símbolos, 8 conexiones, refs N1: ADR-010 ADR-015 ADR-017 ADR-018
+[TX]   op 07 · contract_sync (AST re-anclado)
+[F16] formas: 1 éxito(s) deduplicado(s) por (patrón, changeset) · 0 propuesta(s) de variante
+[TX] COMMIT · changeset #316 · 7 operaciones · hash final: 6722485ac6b958df7d2cf636cfd47a1a306af4312fc845346b11a88dbcbdb6a3
+
+>>> LEY APLICADA en el REAL · changesets=316 · agente_id: 'agente@f22qt10'
+>>> GSH tras la ley: 6722485ac6b958df7d2cf636cfd47a1a306af4312fc845346b11a88dbcbdb6a3
+
+── 3 · PATRÓN en la bóveda del REAL (#317) ──
+
+$ python3 01_Motor_SSoT/tgd_preflight.py /home/z/my-project/eval_f16/taller/taller_v13/04_Evidencia_Correcciones/spec_f22qt10_patron.json --agente agente@f22qt10   [pared spec_f22qt10_patron.json]
+{
+ "estado": "APROBADO",
+ "avisos": [],
+ "spec_sha256": "e97dfafb20478ae0d0cf7fcba8377bf09b2164edb7a90821f3a7bbf69a5e26c4",
+ "latencia_ms": 3.721,
+ "agente_id": "agente@f22qt10",
+ "docs": "SKILL_TGD_ONBOARDING.md#paso-2",
+ "impacto": {
+  "nodos_del_grafo": [
+   "ADR-000",
+   "ADR-001",
+   "ADR-002",
+   "ADR-003",
+   "ADR-004",
+   "ADR-005",
+   "ADR-006",
+   "ADR-007",
+   "ADR-008",
+   "ADR-009",
+   "ADR-010",
+   "ADR-011",
+   "ADR-012",
+   "ADR-013",
+   "ADR-014",
+   "ADR-015",
+   "ADR-016",
+   "ADR-017",
+   "ADR-018",
+   "ADR-019",
+   "ADR-020",
+   "ADR-021",
+   "ADR-022",
+   "ADR-023",
+   "ADR-024",
+   "ADR-025",
+   "ADR-026",
+   "ADR-027",
+   "ADR-028",
+   "ADR-030",
+   "ADR-031",
+   "ADR-032",
+   "ADR-033",
+   "ADR-034",
+   "ADR-035",
+   "ADR-037",
+   "ADR-038",
+   "ADR-039",
+   "ADR-042",
+   "ADR-043",
+   "ADR-044",
+   "ADR-045",
+   "ADR-046",
+   "ADR-047",
+   "ADR-048",
+   "ADR-049",
+   "ADR-050",
+   "ADR-CAFE-01",
+   "ADR-MICROTEST-CTX",
+   "ARQ-JEFE",
+   "CRIT:A8_D1_YA_SEMBRADA_JSON",
+   "CRIT:A8_D2_EXPLICA_ACOTADO",
+   "CRIT:ABSORPTION_GATE_BYPASS",
+   "CRIT:ADAPTER_UNDECLAR
+…[8069 chars]…
+c.py",
+   "tgd_battery_f11d.py",
+   "tgd_battery_f15.py",
+   "tgd_battery_f16.py",
+   "tgd_battery_f8.py",
+   "tgd_battery_f9.py",
+   "tgd_broker.py",
+   "tgd_checks_v2.py",
+   "tgd_common.py",
+   "tgd_connections_check.py",
+   "tgd_connections_index.py",
+   "tgd_contract_scan.py",
+   "tgd_diagnostic_check.py",
+   "tgd_dict_check.py",
+   "tgd_evolve.py",
+   "tgd_ficticio.py",
+   "tgd_generate_estado.py",
+   "tgd_generate_project_docs.py",
+   "tgd_generate_views.py",
+   "tgd_graph.py",
+   "tgd_init.py",
+   "tgd_jev_api.py",
+   "tgd_manifest.py",
+   "tgd_memory.py",
+   "tgd_memory_compiler.py",
+   "tgd_microtest_f11.py",
+   "tgd_obs.py",
+   "tgd_package.py",
+   "tgd_pattern_arbiter.py",
+   "tgd_preflight.py",
+   "tgd_restore.py",
+   "tgd_sandbox.py",
+   "tgd_sanitize.py",
+   "tgd_seed_data.py",
+   "tgd_tasks_check.py",
+   "tgd_telemetry.py",
+   "tgd_validate.py",
+   "vistas"
+  ],
+  "nodos_transitivos": [],
+  "nodos_transitivos_total": 0,
+  "tocados": {},
+  "dependientes": {},
+  "requeridos": [],
+  "no_visibles_requeridos": [],
+  "no_visibles_por_tipo": [],
+  "contract_sync": true
+ }
+}
+
+
+$ python3 01_Motor_SSoT/tgd_amend.py /home/z/my-project/eval_f16/taller/taller_v13/04_Evidencia_Correcciones/spec_f22qt10_patron.json   [puerta spec_f22qt10_patron.json]
+[GATE] preflight re-ejecutado sobre la MISMA spec: APROBADO — la puerta no abre sin pared (D13P-07, ADR-026 §2)
+[TX] BEGIN IMMEDIATE · guardia NEW-K: el hash se lee DENTRO del bloqueo de escritura
+[TX] hash del padre bajo bloqueo: 6722485ac6b958df7d2cf636cfd47a1a306af4312fc845346b11a88dbcbdb6a3
+[TX]   op 01 · pattern_upsert         
+[TX]   op 02 · task_upsert            
+   [CONTRATO] ../01_Motor_SSoT/tgd_amend.py: 31 símbolos, 6 conexiones, refs N1: ADR-010 ADR-012 ADR-015 PDR-011
+   [CONTRATO] ../01_Motor_SSoT/tgd_apply_change.py: 25 símbolos, 2 conexiones, refs N1: ADR-001 ADR-006 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_audit.py: 10 símbolos, 2 conexiones, refs N1: ADR-014 ADR-021 ADR-024
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery.py: 30 símbolos, 8 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f10.py: 9 símbolos, 3 conexiones, refs N1: ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f11.py: 24 símbolos, 2 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f11b.py: 15 símbolos, 2 conexiones, refs N1: ADR-010 ADR-012
+   [CONT
+…[5171 chars]…
+pattern_arbiter.py: 24 símbolos, 4 conexiones, refs N1: ADR-027
+   [CONTRATO] ../01_Motor_SSoT/tgd_preflight.py: 22 símbolos, 4 conexiones, refs N1: ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_restore.py: 5 símbolos, 1 conexiones, refs N1: ADR-010 ADR-015 ADR-038
+   [CONTRATO] ../01_Motor_SSoT/tgd_sanitize.py: 4 símbolos, 1 conexiones, refs N1: ADR-010 ADR-012 ADR-013 ADR-015 ADR-016
+   [CONTRATO] ../01_Motor_SSoT/tgd_seed_data.py: 0 símbolos, 0 conexiones, refs N1: ADR-000 ADR-001 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_tasks_check.py: 1 símbolos, 1 conexiones, refs N1: ADR-010 ADR-015 ADR-039
+   [CONTRATO] ../01_Motor_SSoT/tgd_telemetry.py: 22 símbolos, 3 conexiones, refs N1: ADR-015 ADR-018 ADR-019 ADR-027
+   [CONTRATO] ../01_Motor_SSoT/tgd_validate.py: 32 símbolos, 8 conexiones, refs N1: ADR-010 ADR-015 ADR-017 ADR-018
+[TX]   op 03 · contract_sync (AST re-anclado)
+[F16] formas: 1 éxito(s) deduplicado(s) por (patrón, changeset) · 0 propuesta(s) de variante
+[TX] COMMIT · changeset #317 · 3 operaciones · hash final: 6f8ca21227f00f84a8c15eeb28295d31936e788e66e04709b324677827d78fea
+
+>>> PATRÓN REGISTRADO · GSH: 6f8ca21227f00f84a8c15eeb28295d31936e788e66e04709b324677827d78fea
+
+── 4 · re-publicación (views + manifiesto) y cierre ──
+
+$ python3 01_Motor_SSoT/tgd_generate_views.py   [views]
+[VIEWS] 10 vistas regeneradas desde el SSoT en /home/z/my-project/eval_f16/taller/taller_v13/03_Documentacion_Vistas
+   [VISTA] TGD_01_ADRs.md           151272 B  sha256 ed730dd9980c7270…
+   [VISTA] TGD_02_PDRs.md            32263 B  sha256 fb306285a39509fa…
+   [VISTA] TGD_03_DFDs.md            38301 B  sha256 6a20e3080949665c…
+   [VISTA] TGD_07_SSoT_DB.md        299602 B  sha256 93ddf4edc1ed0a5d…
+   [VISTA] README.md                 11261 B  sha256 93dcdb922a7db19c…
+   [VISTA] mermaid/nivel0.mmd         1336 B  sha256 5287456af15a7c6d…
+   [VISTA] mermaid/nivel1.mmd         2440 B  sha256 24c4ae92cd60ccbc…
+   [VISTA] mermaid/nivel2.mmd         1962 B  sha256 a25b4e5052bc43d9…
+   [VISTA] mermaid/nivel3.mmd         1328 B  sha256 a5053d73164c2e6e…
+   [VISTA] mermaid/er_ssot.mmd        7069 B  sha256 e442751adc6b01f2…
+[VIEWS] DETERMINISMO: las 10 vistas son funciones puras de la DB (regeneradas dos veces, byte a byte idénticas).
+[VIEWS] publicación registrada ANTES del render y anclada (10 rutas con sha256; una sola corrida — NEW-H cerrado, H09: contadores vivos).
+
+
+$ python3 01_Motor_SSoT/tgd_manifest.py   [manifiesto re-firmado]
+[MANIFEST] STATE_MANIFEST.json publicado y FIRMADO (ADR-015, NEW-02):
+   GLOBAL_STATE_HASH (ancla firmada)   : 6f8ca21227f00f84a8c15eeb28295d31936e788e66e04709b324677827d78fea
+   application_id (sello)              : 1413956659 (0x54474433)
+   inventario de disparadores (sha256) : 7888f1ee4cb88143… (105 disparadores)
+   contratos del motor firmados        : 42
+   vistas firmadas                     : 10
+   transacciones (ancla changesets)    : 274 aplicadas · 43 abortadas
+   publicaciones (ancla NEW-03)        : 20 filas en views · 10 rutas canónicas distintas (de 10 regenerables por el motor)
+   diario del juez (ancla de prefijo) : hasta_id 24994 · sha256 62a46ed4bd02a2d5… (+ ssot_meta sin TX_OWNER y tabla views ancladas — fase 5, ADR-015 enmendado)
+   evidencia estable (ancla)           : 188 archivos de 04_Evidencia_Correcciones firmados (auto-superación NEW-A; tgd_logs_v6_fix queda fuera: evidencia viva)
+   pliego del auditor (ancla NEW-D)   : 10 archivos firmados (README_AUDITOR.md, MANIFEST.json del paquete, FIX_REPORT de la fase — reescribirlos sin re-firmar es ROJO, INSTRUCCIONES_ANCLA)
+   informativo NO ancla (H09)          : sha archivo 81e6186983b53e53… · 7680000 bytes
+   firma HMAC-SHA256                   : f7a73395214966a1…
+
+
+$ python3 01_Motor_SSoT/tgd_validate.py   [validate final REAL #1]
+==============================================================================
+TGD · tgd_validate.py — auditoría forense del SSoT (fase 8: hallazgos + filtros DFD + H01–H08 + NEW-01/02/03 + NEW-04 DOMINIO_ANCLADO + NEW-05 MEMORIA_ANCLADA + NEW-06 USO_GOBERNADO — binding-driven, ADR-017/018/019)
+GLOBAL_STATE_HASH: 6f8ca21227f00f84a8c15eeb28295d31936e788e66e04709b324677827d78fea
+==============================================================================
+[VERDE] F01    Matemática del diccionario a nivel RUTA (H04/H05)
+         79 rutas en figura = 79 rutas en diccionario · multiconjunto de rutas idéntico: ni duplicadas, ni sin dibujar, ni sin entrada
+[VERDE] F02    Átomo huérfano: regla general (todo átomo usado está definido)
+         todo token usado en flujos activos está definido (átomo §7, registro de almacén o literal del dominio); 0 huérfanos
+[VERDE] F03    Bypass de seguridad MCP vs Skill (binding decision_absorcion)
+         cerrado: ADR-011 declara que todo MCP con capacidad pasa por el Gate de Absorción
+[VERDE] F04    Ceguera de GraphFlow (fail-closed, bindings)
+         f
+…[14337 chars]…
+ INTEGRIDAD-DECISION: toda decisión crítica post-umbral con proponente≠evaluador, tareas reservadas no cerradas por el agente y evidencia no autorreferencial (F22-Q-T10 · ADR-050)
+         INTEGRIDAD-DECISION: 1 decision(es) con firma · 2 task(s) con jurisdicción · 0 auto-ratificaciones/usurpaciones/autorreferencias post-umbral #{umbral} (F22-Q-T10, ADR-050)
+[VERDE] GATE-PLAN GATE-PLAN: toda fase post-umbral con changesets aplicados declara Parte 0 como hallazgo y cada eslabón queda anclado a una tarea completada de su fase; specs de plan sin Parte 0 o sin prueba de cierre son ROJO (F22-Q-T06 · ADR-046/ADR-048)
+         GATE-PLAN: F22-Q-T06: 1 eslabón(es) · P0=sí · T.11/T.12=5 · F22-Q-T07: 1 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-T08: 3 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-T10: 2 eslabón(es) · P0=sí · T.11/T.12=2 — la LEY es gate: Parte 0 + cierre por changeset + no-medibles, exigibles desde #311 (F22-Q-T06, ADR-046/048)
+==============================================================================
+VEREDICTO: VERDE — 50/50 verificaciones conformes, 0 defecto(s) bloqueante(s)
+
+>>> validate final #1: VEREDICTO: VERDE — 50/50 verificaciones conformes, 0 defecto(s) bloqueante(s)
+
+$ python3 01_Motor_SSoT/tgd_validate.py   [validate final REAL #2]
+==============================================================================
+TGD · tgd_validate.py — auditoría forense del SSoT (fase 8: hallazgos + filtros DFD + H01–H08 + NEW-01/02/03 + NEW-04 DOMINIO_ANCLADO + NEW-05 MEMORIA_ANCLADA + NEW-06 USO_GOBERNADO — binding-driven, ADR-017/018/019)
+GLOBAL_STATE_HASH: 6f8ca21227f00f84a8c15eeb28295d31936e788e66e04709b324677827d78fea
+==============================================================================
+[VERDE] F01    Matemática del diccionario a nivel RUTA (H04/H05)
+         79 rutas en figura = 79 rutas en diccionario · multiconjunto de rutas idéntico: ni duplicadas, ni sin dibujar, ni sin entrada
+[VERDE] F02    Átomo huérfano: regla general (todo átomo usado está definido)
+         todo token usado en flujos activos está definido (átomo §7, registro de almacén o literal del dominio); 0 huérfanos
+[VERDE] F03    Bypass de seguridad MCP vs Skill (binding decision_absorcion)
+         cerrado: ADR-011 declara que todo MCP con capacidad pasa por el Gate de Absorción
+[VERDE] F04    Ceguera de GraphFlow (fail-closed, bindings)
+         f
+…[14533 chars]…
+ INTEGRIDAD-DECISION: toda decisión crítica post-umbral con proponente≠evaluador, tareas reservadas no cerradas por el agente y evidencia no autorreferencial (F22-Q-T10 · ADR-050)
+         INTEGRIDAD-DECISION: 1 decision(es) con firma · 2 task(s) con jurisdicción · 0 auto-ratificaciones/usurpaciones/autorreferencias post-umbral #{umbral} (F22-Q-T10, ADR-050)
+[VERDE] GATE-PLAN GATE-PLAN: toda fase post-umbral con changesets aplicados declara Parte 0 como hallazgo y cada eslabón queda anclado a una tarea completada de su fase; specs de plan sin Parte 0 o sin prueba de cierre son ROJO (F22-Q-T06 · ADR-046/ADR-048)
+         GATE-PLAN: F22-Q-T06: 1 eslabón(es) · P0=sí · T.11/T.12=5 · F22-Q-T07: 1 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-T08: 3 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-T10: 2 eslabón(es) · P0=sí · T.11/T.12=2 — la LEY es gate: Parte 0 + cierre por changeset + no-medibles, exigibles desde #311 (F22-Q-T06, ADR-046/048)
+==============================================================================
+VEREDICTO: VERDE — 50/50 verificaciones conformes, 0 defecto(s) bloqueante(s)
+
+>>> validate final #2: VEREDICTO: VERDE — 50/50 verificaciones conformes, 0 defecto(s) bloqueante(s)
+
+$ python3 01_Motor_SSoT/tgd_memory_compiler.py --probar   [bóveda compila]
+[COMPILER] patrones activos : 10
+[COMPILER] deudas agregadas : 32 grupos (categoria, estado)
+[COMPILER] generación       : 1
+[COMPILER] tamaño           : 16176 chars ≈ 4044 tokens
+[COMPILER] chequeo ⑦       : 0 tokens prohibidos (claves, hashes 64-hex, ids ADR/PDR-0xx, ids P/D/E, rutas de evidencia crudas — Fase 8) — bóveda portable y segura
+VEREDICTO: VERDE — bóveda conforme al esquema y a la taxonomía cerrada
+
+>>> bóveda: 0xx, ids P/D/E, rutas de evidencia crudas — Fase 8) — bóveda portable y segura
+VEREDICTO: VERDE — bóveda conforme al esquema y a la taxonomía cerrada
+
+
+>>> GSH FINAL del REAL: 6f8ca21227f00f84a8c15eeb28295d31936e788e66e04709b324677827d78fea
+>>> A==B: el estado lógico del REAL == sandbox (GSH sandbox: f52c3e1f411b1371a89f4e01ee5e999e5cf5696451794b4bf60b9ceaea5bab67 — desviación esperada: timestamps de telemetría del diario, declarada)
+>>> resumen: changesets=317 · patrón P-INTEGRIDAD-DECISION-001 activo: True
+
+CORRIDA REAL COMPLETA — la LEY es exigible por el gate (check 50).

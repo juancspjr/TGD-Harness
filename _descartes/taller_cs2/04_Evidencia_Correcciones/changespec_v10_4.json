@@ -1,0 +1,13 @@
+{
+ "spec_version": "10.0",
+ "motivo": "Fase 10 · changeset #109 del plan (endurecimiento A10-H01), AUTORIZADO por la enmienda a ADR-010 comiteada inmediatamente antes (ADR-012: enmienda antes que código). La puerta tgd_amend.py exige expect_hash SIEMPRE: abort de código estable SPEC_SIN_EXPECT_HASH cuando la spec no declara la clave (exit 1, rollback total, abort visible en el diario); la guardia STATE_OUTDATED de NEW-K queda INTACTA para el hash estelado (exit 3). Emisores internos alineados EN ESTE MISMO changeset (cada uno añade el expect_hash del padre publicado, sin tocar aserciones de fondo): (1) tgd_memory.py --confirmar-consulta y --semilla leen el padre publicado y lo declaran en la spec delegada; (2) el helper _spec_telemetria de tgd_battery_f8.py (P24.2/P24.3/P24.6 lo usan) lee el padre de la COPIA; (3) las specs inline de P24.4/P24.5/P24.7/P23.12/P24.8 pasan a construcción dinámica con el padre de la copia; (4) tgd_battery_f9.py gana la prueba NUEVA P24.10 (sin expect_hash → SPEC_SIN_EXPECT_HASH; estelado → STATE_OUTDATED exit 3; correcto → COMMIT), registrada en tgd_battery.py.PRUEBAS (batería 30 → 31, aditiva). F13 medido ANTES del sync: tgd_amend 40673B/30 exports → 41847B/30 · tgd_memory 27284B/10 → 28392B/10 · tgd_battery_f8 45039B/19 → 47499B/19 (cerca del límite de 48000B: próximo cambio exige dividir módulo, precedentes #41/#83/#102) · tgd_battery_f9 12382B/4 → 16962B/5 · tgd_battery 42499B/29 → 42851B/29. contract_sync EN EL MISMO changeset (ADR-012): los 5 archivos mutan y sus contratos AST se re-anclan en ESTA transacción. Sin amnistías: ninguna prueba existente se editó para pasar; solo se AÑADE P24.10. Autoriza: enmienda ADR-010 de fase 10 (changeset inmediatamente anterior); PLAN_MAESTRO_V10 §1 changeset #109; AUDIT_REPORT_PHASE_10.json A10-H01.",
+ "operations": [
+  {
+   "op": "meta_set",
+   "key": "ENDURECIMIENTO_A10_H01",
+   "value": "Fase 10 · A10-H01 endurecido: la puerta tgd_amend.py exige expect_hash SIEMPRE (abort SPEC_SIN_EXPECT_HASH, exit 1). Guardia STATE_OUTDATED (NEW-K) intacta para hash estelado (exit 3). Prueba P24.10 añadida (batería 31). Emisores internos con expect_hash del padre publicado: tgd_memory (--semilla, --confirmar-consulta), _spec_telemetria y specs P24.4/P24.5/P24.7/P23.12/P24.8 de la batería. Enmienda previa: ADR-010 (changeset anterior). contract_sync en el mismo changeset: tgd_amend.py, tgd_memory.py, tgd_battery.py, tgd_battery_f8.py, tgd_battery_f9.py."
+  }
+ ],
+ "contract_sync": true,
+ "expect_hash": "b8d56debcf91e91ed17d23a8c3413ac4177924ff4b3d45f711f7770d7c15025b"
+}

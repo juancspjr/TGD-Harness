@@ -1,0 +1,10 @@
+== P23 · proyecto semilla con memoria heredada (SENA — sensores de tráfico) ==
+  [OK] Fundación SENA
+P23.1 --semilla: exit=0 :: {"modo":"semilla","estado":"VERDE","patrones_sembrados":30,"memoria_generacion":2,"memoria_origen_sha256":"8271a2136d075b36dd753a6f8e1a40e28c960adbca2eaacdd7e8a6cb3d08d239","regla":"la_memoria_consult
+P23.2 FK→aborta(sí) · --explica 'FOREIGN KEY…' → PAT-RES-FK-010(sí)
+P23.3 spec literal de la Skill: COMMIT
+P23.4 --pre (9 aristas): exit=0 · aviso PAT-GOB-FAN-004 sí :: {"modo":"pre","estado":"VERDE","n_patrones_activos":30,"avisos":[{"id":"PAT-RES-FK-010","disparador":{"code":"E-FK","contexto":{"fase":"amend"}},"antipatron":{"
+  [OK] P23.5 patrón propio de SENA
+P23.6 tgd_evolve sobre SENA: exit=0 · bóveda v2 (heredados+propios)
+P23.7 bóveda v2: 31 patrones · fugas prohibidas=0 · sha256 6a969351da91d592ecc4…
+P23 VERDE — memoria hereditaria demostrada (P23.1–P23.7 completos)

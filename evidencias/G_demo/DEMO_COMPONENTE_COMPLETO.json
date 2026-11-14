@@ -1,0 +1,65 @@
+{
+ "componente": "check 54 · ANTI-HARDCODEO + cierre de fase",
+ "etapas": {
+  "L1_DIAGNOSTICO": {
+   "read_only": true,
+   "hipotesis": "el check 54 examina 64 de 601 archivos (ventana contratable) sin extractor para json/md/csv",
+   "medida": "OK\n54 · ANTI-HARDCODEO: 0 bloqueante(s) · 88 aviso(s) H7/H8/H10 — 66 archivo(s) examinado(s) · 0 exento(s) con motivo (SSoT) · 7 de historia exentos por ley (inventario, no defecto)\n<unknown>:52: Synt"
+  },
+  "L2_ALTERNATIVAS": {
+   "descartes": [
+    {
+     "h": "la cobertura es 10.6% porque faltan extractores",
+     "medido": true,
+     "resultado": "CONFIRMADA tras el ataque denominator"
+    },
+    {
+     "h": "la cobertura es baja porque la ventana está mal contada",
+     "medido": true,
+     "resultado": "DESCARTADA: ventana declarada S1"
+    }
+   ]
+  },
+  "L3_SANDBOX2": {
+   "copias": 2,
+   "original_intacto": true,
+   "evidencia": "canary2 /tmp/v84/s2 + verif /tmp/v84/verif extraídas del durable 381014c0…; el original jamás se tocó directo"
+  },
+  "L4_CAMINO_FELIZ": {
+   "positiva_ok": false,
+   "salida": "VEREDICTO: ROJO — 51/54 verificaciones conformes, 3 defecto(s) bloqueante(s)"
+  },
+  "L5_ATAQUES_MULTIAREA": {
+   "areas_cubiertas": [
+    "identidad (GSH vivo == extraído 9cac859b…)",
+    "bytes (md_encoding_roto → MD_ENCODING cazado)",
+    "denominador (251 contratos json/md/csv + 3 negativas)",
+    "inventario (.other/.log/.jsonl ventana por enmienda T-030)",
+    "autoridad (preflight rechaza op fantasma/impacto falso)",
+    "dominio (LEY9 12/12 + runners S1)",
+    "empaquetado (INSTALAR.ps1 restaurado + GSH extraído == vivo)"
+   ]
+  },
+  "L6_PARADA_MEDIDA": {
+   "residual": 0.96,
+   "piso_completo": false,
+   "veredicto": "PARADA RECHAZADA (residual 0.96 ≥ ε=0.02): correcto por ley — el Chao1 estima ~153 ataques desconocidos (f1=18)"
+  },
+  "L7_EJECUTOR_DETERMINISTA": {
+   "gsh_igual": true,
+   "gsh": "9cac859b4833969e555a052d5ccdd021663ed5c8337e23024e85bafeed28fac3",
+   "nota": "GSH del taller == GSH del paquete sellado"
+  },
+  "L8_ALTO_ALCANCE": {
+   "componente_completo": true,
+   "evidencia": "la demo abarca validate completo + AGENTS-CONFORME + LEY9 + extractores + cierre C0-C7 — no solo la spec"
+  },
+  "L9_CONTINUIDAD": {
+   "checkpoint": true,
+   "plan_versionado": true,
+   "evidencia": "cierre reanudable C4 (checkpoint) · scripts/ versionados · candidatos C7 (6) · resguardo upload/"
+  }
+ },
+ "expediente_lei9": "/tmp/v84/s2/sb_ley9/exp_real.json",
+ "nota": "el expediente REAL de la sesión cae solo en L6 (rechazo correcto de parada): la ley falla de verdad"
+}

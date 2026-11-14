@@ -1,0 +1,10 @@
+$ python3 tgd_manifest.py   (re-publicación definitiva: nada toca la DB después)
+[MANIFEST] STATE_MANIFEST.json publicado:
+   GLOBAL_STATE_HASH (estado lógico) : b2a94bb5a90b1c7eea733cf5bf1ad1cbebcaee2303ed938be9f997e421542a34
+   sha256 del archivo tgd_core.db    : 5ffb163e751d9891f113b184ab3422a6ac28a21d95512bbf6be1d88f158f16c9
+   bytes                             : 204800
+   journal_mode / integrity / FK     : wal / ok / 0 violación(es)
+   tablas gobernadas + diarios       : 15 · filas: changesets=8, contracts=9, criteria=77, decisions=24, defect_log=115, dependencies=50, domain_literals=41, elements=36, figure_labels=82, flows=82, processes=18, ssot_meta=3, store_records=26, stores=12, views=10
+   transacciones                     : 6 aplicadas · 2 abortadas
+   vistas registradas                : 10
+exit_code=0

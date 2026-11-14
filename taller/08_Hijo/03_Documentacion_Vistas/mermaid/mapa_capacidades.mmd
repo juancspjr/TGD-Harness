@@ -1,0 +1,39 @@
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#EFF6FF","primaryBorderColor":"#3B82F6","primaryTextColor":"#1E293B","lineColor":"#94A3B8","fontSize":"14px","fontFamily":"sans-serif"}}}%%
+flowchart LR
+%% Mapa de capacidades (V8 ADR-064)
+    subgraph 1["1"]
+        GATE1["GATE1"]
+        GOB1["GOB1"]
+        JUEZ1["JUEZ1"]
+    end
+    subgraph 2["2"]
+        COT1["COT1"]
+        GEN1["GEN1"]
+        MUL1["MUL1"]
+        NOT1["NOT1"]
+        OPS1["OPS1"]
+        PUB1["PUB1"]
+        SIN1["SIN1"]
+    end
+    subgraph COT1["COT1"]
+        COLA1["COLA1"]
+    end
+    subgraph GOB1["GOB1"]
+        EVI1["EVI1"]
+        REG1["REG1"]
+    end
+    subgraph JUEZ1["JUEZ1"]
+        ACTA1["ACTA1"]
+    end
+    subgraph MUL1["MUL1"]
+        REG3["REG3"]
+    end
+    subgraph OPS1["OPS1"]
+        REG2["REG2"]
+    end
+    subgraph PUB1["PUB1"]
+        DER1["DER1"]
+    end
+    subgraph SIN1["SIN1"]
+        GRAF1["GRAF1"]
+    end

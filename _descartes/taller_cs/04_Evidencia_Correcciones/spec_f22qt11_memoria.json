@@ -1,0 +1,56 @@
+{
+ "spec_version": "1.0",
+ "contract_sync": true,
+ "motivo": "F22-Q-T11 (MEMORIA, Nivel 2): registro de P-FORMULA-PROMPT-EJECUCION-001 en la bóveda — la fórmula de prompt en 6 secciones que T08/T10 usan (medido 6/6) y que F22-Q-T09-I propuso (Informe 3). NO es check del gate: su verificación es regex sobre archivo de conversación, no query sobre el estado — LEY (P-INTEGRIDAD-DECISION-001, check 50) obliga; MEMORIA guía. Distinción del Propietario (2026-11-08): confundirlos inflaría el gate con reglas no verificables. Batería: [CONFORME] formula-prompt-6secciones (2 prompts reales 6/6 · truncado 3/6 RECHAZA · renombrado 5/6 RECHAZA). Sin mutación del motor: gate sigue en 50.",
+ "operations": [
+  {
+   "op": "pattern_upsert",
+   "patrones": [
+    {
+     "id": "P-FORMULA-PROMPT-EJECUCION-001",
+     "categoria": "GOBERNANZA",
+     "tipo": "forma_procedimiento",
+     "disparador": "{\"evento\": \"FASE_EJECUCION_CON_MUTACION\", \"contexto\": {\"umbral\": \"toda fase que aplique changesets al taller real\"}}",
+     "antipatron": "{\"causa\": \"prompt sin separacion proponente/evaluador/ejecutor\", \"efecto\": \"auto-ratificacion indetectable por el gate (WP-6/c)\"}",
+     "solucion": "{\"macro_accion\": \"prompt_estructurado_en_6_secciones\", \"pasos\": [\"I1: Contexto-Rol con estado medido (GSH, gate, sha motor)\", \"I2: Consulta-Tarea con entregables enumerados\", \"I3: Ordenamiento con ontologia del dominio\", \"I4: Especificaciones con prohibiciones duras\", \"I5: Criterios de Calidad con negativas demostrables\", \"I6: Formato de Respuesta con entregables tipados\"], \"verificacion\": \"regex:6 secciones presentes en el prompt (^#{1,3} Contexto-Rol · Consulta-Tarea · Ordenamiento · Especificaciones · Criterios de Calidad · Formato de Respuesta; bateria: prompts reales 6/6, truncado 3/6 RECHAZA, renombrado 5/6 RECHAZA)\"}",
+     "origen": "{\"fuente\": \"F22-Q-T09-I/T10 (medido)\", \"ref\": \"ADR-050\"}",
+     "severidad": "media",
+     "scope": "universal",
+     "pattern_type": "procedure",
+     "ref_decision": "ADR-050",
+     "confianza": 0.9,
+     "estado": "active",
+     "battery_proof": {
+      "prueba": "formula-prompt-6secciones",
+      "log": "f22qt11_bateria_patron.log"
+     }
+    }
+   ]
+  },
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "F22-Q-T11",
+     "fase": "F22-Q-T11",
+     "objetivo": "MEMORIA: registrar P-FORMULA-PROMPT-EJECUCION-001 (Nivel 2) con ref ADR-050 y batería [CONFORME]",
+     "estado": "completada",
+     "prioridad": 2,
+     "changeset_id": 318,
+     "criterio_completitud": "patrón activo en system_patterns con ref ADR-050 · battery_proof [CONFORME] · gate SIGUE en 50 checks (no-inflación medida)",
+     "evidencia": "log_sandbox_t11.txt + f22qt11_bateria_patron.log: prompts reales 6/6, negativas 3/6 y 5/6 RECHAZADAS · corrida real en log_ejecucion_t11.txt"
+    }
+   ]
+  }
+ ],
+ "expect_hash": "6f8ca21227f00f84a8c15eeb28295d31936e788e66e04709b324677827d78fea",
+ "impacto": {
+  "nodos": [
+   "tgd_common.py"
+  ],
+  "no_visibles": [],
+  "nodos_transitivos": [
+   "tgd_common.py"
+  ]
+ }
+}

@@ -1,0 +1,140 @@
+[
+ {
+  "op": "decision_upsert",
+  "exit": 0,
+  "exitosa": true,
+  "salida": "[TX] COMMIT · changeset #35 · 1 operaciones · hash final: b8d5578583ef6f06ac092e1f1ea9eda60339ba812a662a461b5dc1044df8e81a"
+ },
+ {
+  "op": "criteria_insert",
+  "exit": 0,
+  "exitosa": true,
+  "salida": "[TX] COMMIT · changeset #36 · 1 operaciones · hash final: 744ed0a1460961a2d3460e34d147a00a7dd1a55cb4d843f0e6c01f1364a6877b"
+ },
+ {
+  "op": "criteria_amend",
+  "exit": 0,
+  "exitosa": true,
+  "salida": "[TX] COMMIT · changeset #37 · 1 operaciones · hash final: 1d372a58ce73c35081882a79c760ca47b25e8c060c8d9935c959bd2e3110421e"
+ },
+ {
+  "op": "process_insert",
+  "exit": 0,
+  "exitosa": true,
+  "salida": "[TX] COMMIT · changeset #38 · 1 operaciones · hash final: 33c6900eb06512052f9e89ea510805ef47e532272636e94bbb10606b390812e5"
+ },
+ {
+  "op": "process_amend",
+  "exit": 0,
+  "exitosa": true,
+  "salida": "[TX] COMMIT · changeset #39 · 1 operaciones · hash final: 12a775f88c1ee0249ba1c4583f2b68260be5ff6a3669ba775049d2675748ee9f"
+ },
+ {
+  "op": "store_insert",
+  "exit": 0,
+  "exitosa": true,
+  "salida": "[TX] COMMIT · changeset #40 · 1 operaciones · hash final: 6b9f5d0dcfa89f1b784f14663064f6926f5aaa820889aebcc6e24d569467e1aa"
+ },
+ {
+  "op": "store_amend",
+  "exit": 0,
+  "exitosa": true,
+  "salida": "[TX] COMMIT · changeset #41 · 1 operaciones · hash final: 08608497d9a23f0a15d21ab7dbcd566c0a95c4c4da607292dcdf56061fe36e7d"
+ },
+ {
+  "op": "element_insert",
+  "exit": 0,
+  "exitosa": true,
+  "salida": "[TX] COMMIT · changeset #42 · 1 operaciones · hash final: bac2d8a9250ce17623bfe200b8fc898458ee030f99aba3a5580dadac336419e8"
+ },
+ {
+  "op": "store_record_upsert",
+  "exit": 0,
+  "exitosa": true,
+  "salida": "[TX] COMMIT · changeset #43 · 1 operaciones · hash final: 501abda9047fb33cffdf89a369e32126bd7b99d7607451c8927fbbb31109133b"
+ },
+ {
+  "op": "literal_insert",
+  "exit": 0,
+  "exitosa": true,
+  "salida": "[TX] COMMIT · changeset #44 · 1 operaciones · hash final: 8f871119d16b83d154999eef214c97bb8ca147f63ae8c77d3141d7221ea9630f"
+ },
+ {
+  "op": "flow_add",
+  "exit": 0,
+  "exitosa": true,
+  "salida": "[TX] COMMIT · changeset #45 · 1 operaciones · hash final: 97c967bc8254db7f2e62f69de7b168c8179d59966b0fefc8654f7b0c222a074d"
+ },
+ {
+  "op": "flow_set",
+  "exit": 0,
+  "exitosa": true,
+  "salida": "[TX] COMMIT · changeset #46 · 1 operaciones · hash final: fee1527db1ba7e80d5bdff61cc5fed7fe1e937a56143b5789a395b25fa56cc90"
+ },
+ {
+  "op": "flow_route_add",
+  "exit": 0,
+  "exitosa": true,
+  "salida": "[TX] COMMIT · changeset #47 · 1 operaciones · hash final: df23282432e441e74cfb65b8a598b5860e6e600c96862cd3dcfe37c249ce5e3e"
+ },
+ {
+  "op": "label_deprecate",
+  "exit": 0,
+  "exitosa": true,
+  "salida": "[TX] COMMIT · changeset #48 · 1 operaciones · hash final: 5bd21e50cc3a53b07883ca9aa232f3413a7f526d992d015cbad4c52356ca9155"
+ },
+ {
+  "op": "dependency_add",
+  "exit": 0,
+  "exitosa": true,
+  "salida": "[TX] COMMIT · changeset #49 · 1 operaciones · hash final: d4d2634b1af4a34fd718f354325fd0be06797fa2776d2cec8c557e7be66c23e4"
+ },
+ {
+  "op": "dependency_deprecate",
+  "exit": 0,
+  "exitosa": true,
+  "salida": "[TX] COMMIT · changeset #50 · 1 operaciones · hash final: e41ff7148710400f2654cdcd33e10d2ee7ae88c7385d956de8ce4ddf1b917dea"
+ },
+ {
+  "op": "store_writer_declare",
+  "exit": 0,
+  "exitosa": true,
+  "salida": "[TX] COMMIT · changeset #51 · 1 operaciones · hash final: 2f380b23897810ecc5c81cfaa48105286b9c853355743a0440b0c5e1b1feb95c"
+ },
+ {
+  "op": "entity_upsert",
+  "exit": 0,
+  "exitosa": true,
+  "salida": "[TX] COMMIT · changeset #52 · 1 operaciones · hash final: 88e84ad22ee32c235ce8e2cdb682af84cbc9a88e024fb1c9440dc998ce69c28d"
+ },
+ {
+  "op": "debt_insert",
+  "exit": 0,
+  "exitosa": true,
+  "salida": "[TX] COMMIT · changeset #53 · 1 operaciones · hash final: 3719ec277c9ff9e8f04945aaef85ee876222ba80493cc87c43068917525e5b8f"
+ },
+ {
+  "op": "debt_update",
+  "exit": 0,
+  "exitosa": true,
+  "salida": "[TX] COMMIT · changeset #54 · 1 operaciones · hash final: 2dae7a958bff5d5b8e358a8c7af27ecdd4eb7fde383b4342a33e1a1cbe1b9c34"
+ },
+ {
+  "op": "meta_set",
+  "exit": 0,
+  "exitosa": true,
+  "salida": "[TX] COMMIT · changeset #55 · 1 operaciones · hash final: 2dae7a958bff5d5b8e358a8c7af27ecdd4eb7fde383b4342a33e1a1cbe1b9c34"
+ },
+ {
+  "op": "label_reactivate",
+  "exit": 0,
+  "exitosa": true,
+  "salida": "[TX] COMMIT · changeset #56 · 1 operaciones · hash final: 3ed2609138f636c5e36923ab10fb9abb4bab1cf45988d3f6d40ecd2a4d6bfbe0"
+ },
+ {
+  "op": "contract_sync(op)",
+  "exit": 0,
+  "exitosa": true,
+  "salida": "[TX] COMMIT · changeset #57 · 1 operaciones · hash final: 3ed2609138f636c5e36923ab10fb9abb4bab1cf45988d3f6d40ecd2a4d6bfbe0"
+ }
+]

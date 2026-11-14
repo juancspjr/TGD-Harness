@@ -1,0 +1,12 @@
+{
+ "spec_version": "1.0",
+ "motivo": "F22-Q-V8.4 S2 T-030: .other/.log/.jsonl historia exenta como inventario (igual que 04_Evidencia)",
+ "expect_hash": "dba8b25e84486fabcb6e43b620957437d7abb24f145f58c2746a5df3f0f3b7f2",
+ "operations": [
+  {
+   "op": "meta_set",
+   "key": "VENTANA_HISTORIA_EXENTA",
+   "value": ".other:.log:.jsonl — inventario exento"
+  }
+ ]
+}

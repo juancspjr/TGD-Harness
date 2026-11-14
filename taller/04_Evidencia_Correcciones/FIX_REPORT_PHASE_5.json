@@ -1,0 +1,228 @@
+{
+ "reporte": "FIX_REPORT_PHASE_5 — endurecimiento del paquete v4 siguiendo el handoff del Auditor 5",
+ "fecha": "2026-11-03",
+ "operador": "Diseñador e Implementador de Fase 5 (instancia GLM/zgo, rol separado del Auditor 5)",
+ "declaracion_independencia": "Yo, Diseñador e Implementador de Fase 5, declaro lealtad al SSoT, acepto la metodología del handoff, y me comprometo a entregar evidencia reproducible de cada paso. Hash de estado de partida auditado por el Auditor 5: 2c7bc2adb290e686484a53180f9aee8fde016017e2d79304552ce16b1ef42af9. Fecha: 2026-11-03.",
+ "punto_de_partida": {
+  "paquete": "TGD_Audit_Package_v4 (hash de estado 2c7bc2ad…)",
+  "veredicto_auditor_5": "ROJO (reparable) — ver HANDOFF_AUDITOR5_A_DISENADOR5",
+  "linea_base_verificada": "validate ×2 → VERDE 30/30 (exit 0); dict_check VERDE; contract_scan 12 contratos / 0 drifts; 3 hashes coincidentes — logs en tgd_logs_v5_fix/00_linea_base_v4/. El falso ROJO de NEW-01 quedó reproducido a la vista: cada corrida del validador v4 añadía una fila NEW-01 ROJO al diario (ids 645/675 en la copia de línea base).",
+  "protocolo": "ADR-012 estricto: enmiendas aceptadas ANTES del código (changeset #27), cada edición de motor con changespec + expect_hash + contract_sync en el MISMO changeset, y cada changeset verificado en COPIA (validate ×2, dict, contracts, batería) ANTES de aplicarse a la base viva. El changeset #26 abortó (KeyError: 'decision_id' en mi primera spec) y queda en el diario: fail-closed documentando su propia historia."
+ },
+ "cambios_por_paso": [
+  {
+   "paso": 1,
+   "changeset": 28,
+   "defecto": "DIARIO-JUEZ-FALSO-ROJO (P1.8, INC-1/2)",
+   "cambio": "tgd_validate.py escribe el diario con los resultados YA CALCULADOS del pase de solo lectura; la sesión de escritura solo envuelve los INSERT (antes re-ejecutaba los 30 checks con la sesión TX_OWNER abierta y registraba un NEW-01 ROJO falso por corrida).",
+   "criterio_estable": "DIARY_FROM_READONLY_PASS",
+   "evidencia": "tgd_logs_v5_fix/07_validate_x2_sin_falso_rojo.log (dos corridas exit 0, 0 filas NEW-01 ROJO nuevas) y manifiesto regenerado con NEW-01: VERDE"
+  },
+  {
+   "paso": 2,
+   "changeset": 29,
+   "defecto": "DIARIO-JUEZ-SIN-ANCLA (A4/A10-redo, P3.5)",
+   "cambio": "El manifiesto firmado gana el bloque anclajes.diarios: defect_log por PREFIJO append-only (hasta_id + sha256 de las filas id ≤ hasta_id), ssot_meta completa excluida la fila transitoria TX_OWNER, y la tabla views completa. NEW-02 coteja las tres (DIARIO_ANCLA_ROTA / META_ANCLA_ROTA / VIEWS_ANCLA_ROTA). El hash de ESTADO no cambia por las anclas (H09 preservado). tgd_common agrega hash_tabla_where (misma serialización canónica). Batería: prueba P11-DIARIO-ANCLADO (11/11) con autoverificación de mutación.",
+   "criterio_estable": "DIARIO_ANCLA_ROTA, META_ANCLA_ROTA, VIEWS_ANCLA_ROTA",
+   "evidencia": "tgd_logs_v5_fix/05_ataques_reproducidos/A4_sobre_v5.log y A10-redo_sobre_v5.log (ambos ROJO); 11_pruebas_activas_v5.log (P11 conforme)"
+  },
+  {
+   "paso": 3,
+   "changeset": 30,
+   "defecto": "TOCTOU-SIN-SNAPSHOT (A8, P9.7)",
+   "cambio": "tgd_validate.py abre transacción de lectura (BEGIN) al iniciar el cotejo y la cierra (COMMIT) al terminar los 30 checks: comparten UN snapshot de WAL; el hash se recalcula al final y si difiere del impreso el veredicto es ROJO explícito STATE_CHANGED_MID_VALIDATION (registrado en el diario).",
+   "criterio_estable": "STATE_CHANGED_MID_VALIDATION",
+   "evidencia": "tgd_logs_v5_fix/05_ataques_reproducidos/A8_sobre_v5.log (parte 1: snapshot retenido h2==h1 y visible tras COMMIT; parte 2: validador ROJO con STATE_CHANGED_MID_VALIDATION bajo escritor concurrente)"
+  },
+  {
+   "paso": 4,
+   "changeset": 31,
+   "defecto": "H02-CIEGO-A-ABORTADOS (A2) + NEW-01-CIEGO-A-TABLAS-BORRADAS (A13b)",
+   "cambio": "H02 exige ids de changesets consecutivos desde 1 sin huecos (CHAIN_ID_GAP), usando además la marca de agua AUTOINCREMENT (sqlite_sequence) para delatar borrados por la cola; NEW-01 construye el inventario esperado SIN filtrar por existencia de tabla y reporta GOVERNED_TABLE_MISSING (DROP TABLE es DDL no guardado).",
+   "criterio_estable": "CHAIN_ID_GAP, GOVERNED_TABLE_MISSING",
+   "evidencia": "tgd_logs_v5_fix/05_ataques_reproducidos/A2_sobre_v5.log (ROJO aunque el manifiesto se RE-FIRMA en la copia: hueco id 13) y A13b_sobre_v5.log (NEW-01 ROJO con GOVERNED_TABLE_MISSING: flows)"
+  },
+  {
+   "paso": 5,
+   "changeset": 32,
+   "defecto": "H01-VISTA-EXTRA-CIEGA (A6) + VALIDADOR-SIN-VEREDICTO-TRAZA (A12) + decisión D3",
+   "cambio": "H01 coteja las claves en AMBOS sentidos (archivo en disco sin publicación en views → VIEW_UNPUBLISHED_FILE); la amnistía de contadores queda acotada a las líneas exactas de contadores (D3, vector F06); tgd_validate.py envuelve main() en try/except que imprime 'VEREDICTO: ROJO — esquema ilegible: …' y sale con exit 1 ante esquema malformado.",
+   "criterio_estable": "VIEW_UNPUBLISHED_FILE",
+   "evidencia": "tgd_logs_v5_fix/05_ataques_reproducidos/A6_sobre_v5.log (H01 ROJO) y A12_sobre_v5.log (línea VEREDICTO impresa, sin traceback)"
+  },
+  {
+   "paso": 6,
+   "changeset": 27,
+   "defecto": "PAQUETE-VERDE-FALSIFICABLE (A7) — decisión documental",
+   "cambio": "ADR-014 enmendado: límite ⑤b SIN-IDENTIDAD-DE-OPERADOR con nombre propio y mitigación operativa (el propietario publica el hash del manifiesto de cada fase por un canal EXTERNO al paquete); ⑤c DIARIO-RESIDUAL y ⑥ sin cuotas declarados. Deuda DEUDA-SIN-IDENTIDAD-DE-OPERADOR junto a DEUDA-H15. No se cerró con código: exigiría criptografía asimétrica o clave externa, fuera del alcance stdlib (ADR-014). Los vectores F01/F03/F05 lo confirman por reprodución: VERDE 30/30 con contenido falsificado tras re-firmar (límite, no regresión).",
+   "criterio_estable": "(límite declarado en ADR-014 ⑤b; sin check nuevo)",
+   "evidencia": "tgd_logs_v5_fix/06_vectores_f01_f10/F01_v5.log, F03_v5.log, F05_v5.log (VERDE 30/30 tras re-firmar: la frontera declarada), ADR-014 en TGD_01_ADRs.md"
+  }
+ ],
+ "clausula_auto_superacion": {
+  "mandato": "El Diseñador 5 tiene el deber de encontrar al menos un defecto que el Auditor 5 no vió, con evidencia reproducible (handoff, 08_DETECCION_FALLAS_OCULTAS.md §4).",
+  "hallazgos_nuevos": [
+   {
+    "codigo": "EVIDENCIA-SIN-ANCLA",
+    "severidad": "ALTA (falso verde reproducible sin re-firmar)",
+    "defecto": "La evidencia ESTABLE del paquete (FIX_REPORTs, changespecs, logs de fases cerradas, STATE_MANIFEST histórico, TGD_06) no estaba anclada por ningún check: reescribir FIX_REPORT_PHASE_4.json — la historia de remediación — dejaba el validador en VERDE 30/30 (log NEW-A_v5.log sobre el estado v5 con los pasos 1-5 aplicados). La misma familia que DIARIO-JUEZ-SIN-ANCLA, en archivos en vez de tablas.",
+    "reparacion": "Changeset #33: ancla evidencia en el manifiesto firmado (anclajes.evidencia, verificación en NEW-02 con código EVIDENCIA_ANCLA_ROTA, criterio estable); la evidencia VIVA (tgd_logs_v5_fix) queda fuera del ancla por diseño y se declara DEUDA-H18 (análoga a H16).",
+    "evidencia": "tgd_logs_v5_fix/06_vectores_f01_f10/NEW-A_v5.log (antes: VERDE 30/30; tras el fix: ROJO con EVIDENCIA_ANCLA_ROTA)"
+   },
+   {
+    "codigo": "AMNISTIA-SIN-ANCLA",
+    "severidad": "MEDIA (ceguera de H01 cubierta por NEW-02 hasta re-firmar)",
+    "defecto": "La amnistía de contadores de H01, incluso acotada (D3), reconciliaba (a) cualquier celda numérica del documento en v4 (vector F06 del propio handoff: H01 VERDE) y, ya en mi fix, (b) texto inyectado tras los contadores de la línea 'Contadores al render' (patrón sin ancla $, NEW-B 1.ª versión) y (c) cualquier línea disco modificada cuya contraparte regenerada fuera limpia (semántica OR, NEW-B 2.ª versión). Tres vueltas del mismo defecto de precisión.",
+    "reparacion": "Changesets #33 y #34: patrones anclados a la línea COMPLETA (^…$) y reconciliación solo si AMBAS líneas (disk y regen) son líneas de contadores bien formadas (AND). La deriva legítima H09 sigue reconciliada (validate ×2 VERDE).",
+    "evidencia": "tgd_logs_v5_fix/06_vectores_f01_f10/F06_v4.log (hueco original), NEW-B_v5.log (hueco del fix propio, H01 VERDE) y F06_v5.log + re-verificación post-#34 (H01 ROJO en ambos vectores)"
+   }
+  ],
+  "vectores_f01_f10": [
+   {
+    "vector": "F01",
+    "resultado": "VERDE 30/30 tras re-firmar — límite ⑤b CONFIRMADO (no era cerrable: la firma no conoce al firmante)",
+    "log": "06_vectores_f01_f10/F01_v5.log"
+   },
+   {
+    "vector": "F02",
+    "resultado": "8 kills -9 durante escritura+checkpoint: integrity ok y validate con VEREDICTO — WAL recupera (como predijo el Auditor); el fail-closed estructurado de paso 5 cubre el caso corrupción",
+    "log": "06_vectores_f01_f10/F02_v5.log"
+   },
+   {
+    "vector": "F03",
+    "resultado": "VERDE 30/30 con NEW-02 neutralizado + contrato re-anclado + re-firmado — límite ⑤b CONFIRMADO (el changeset de re-anclaje es indistinguible de uno legítimo)",
+    "log": "06_vectores_f01_f10/F03_v5.log"
+   },
+   {
+    "vector": "F04",
+    "resultado": "Cubierto por el ataque A8 end-to-end (parte 2): STATE_CHANGED_MID_VALIDATION reproduce el interleaving con escritor en bucle",
+    "log": "05_ataques_reproducidos/A8_sobre_v5.log"
+   },
+   {
+    "vector": "F05",
+    "resultado": "VERDE 30/30 (diario reescrito + contenido clandestino + re-firma) — límite ⑤b CONFIRMADO: el paquete del mentiroso existe exactamente como lo describió el Auditor",
+    "log": "06_vectores_f01_f10/F05_v5.log"
+   },
+   {
+    "vector": "F06",
+    "resultado": "v4: H01 VERDE (hueco real, solo NEW-02 lo veía) → v5: H01 ROJO (amnistía acotada D3 + NEW-B) — CERRADO",
+    "log": "06_vectores_f01_f10/F06_v4.log y F06_v5.log"
+   },
+   {
+    "vector": "F07",
+    "resultado": "v4: VERDE 30/30 TOTAL (ssot_meta falsificado invisible) → v5: ROJO con META_ANCLA_ROTA — CERRADO por el ancla de diarios",
+    "log": "06_vectores_f01_f10/F07_v4.log y F07_v5.log"
+   },
+   {
+    "vector": "F08",
+    "resultado": "23/23 operaciones del amend ejecutables en copia (changespecs una a una): NO hay operaciones muertas — la predicción del Auditor NO se cumplió (dependency_deprecate fue reparada en fase 4); la deuda OPS-MUERTAS se mantiene porque los checks siguen validando estado, no vida",
+    "log": "06_vectores_f01_f10/F08_operaciones.json"
+   },
+   {
+    "vector": "F09",
+    "resultado": "VERDE 30/30 borrando filas id > hasta_id — el RESIDUAL H16 es real y queda DECLARADO (no maquillado): el apéndice del diario vive sin ancla hasta la próxima publicación",
+    "log": "06_vectores_f01_f10/F09_v5.log"
+   },
+   {
+    "vector": "F10",
+    "resultado": "El canal de entrega sigue siendo el eslabón débil: la mitigación operativa (hash publicado fuera del paquete) se aplica en ESTA entrega — ver campo canal_externo",
+    "log": "—"
+   }
+  ],
+  "busqueda_adicional": "Además del banco F01-F10 se cazaron: (a) borrado de changesets POR LA COLA con re-firma — cerrado con la marca de agua sqlite_sequence en H02 (changeset #31); (b) la segunda conexión de H01 (regeneración fuera del snapshot) — observada en vivo en la corrida A8: produce ROJO (fail-closed), no falso verde; queda como nota de robustez, no defecto; (c) tgd_dict_check.py y tgd_contract_scan.py siguen sin veredicto estructurado ante esquema ilegible (misma clase que A12, fuera del alcance del paso 5 que solo cubría al validador) — declarado como deuda menor en este reporte."
+ },
+ "deudas_declaradas": [
+  {
+   "id": "DEUDA-H15",
+   "estado": "revisada (fase 4; se mantiene)",
+   "texto": "Criptografía declarativa: clave simétrica embebida, sin gestión ni rotación. Cerrarla exige clave externa/asimétrica, fuera del alcance stdlib."
+  },
+  {
+   "id": "DEUDA-SIN-IDENTIDAD-DE-OPERADOR",
+   "estado": "declarada (nueva, límite ADR-014⑤b)",
+   "texto": "El motor no distingue operador legítimo de atacante; cualquier poseedor del paquete produce VERDEs completos por las puertas legítimas (A7/F01/F03/F05). Mitigación: hash del manifiesto publicado por canal externo."
+  },
+  {
+   "id": "DEUDA-H16",
+   "estado": "declarada (nueva, límite ADR-014⑤c)",
+   "texto": "Con el ancla de prefijo, las filas del diario AÑADIDAS tras la publicación son borrables sin detección (F09 lo demuestra). Cada publicación re-ancla hasta el último id."
+  },
+  {
+   "id": "DEUDA-H18",
+   "estado": "declarada (nueva, auto-superación)",
+   "texto": "La evidencia viva (tgd_logs_v5_fix) se escribe tras cada firma y no puede anclarse en el manifiesto que la precede; análoga a H16. El canal externo cubre la entrega final."
+  },
+  {
+   "id": "DEUDA-SIN-CUOTAS",
+   "estado": "declarada (nueva, límite ADR-014⑥)",
+   "texto": "defect_log crece 30 filas por corrida sin compactación ni timeouts; compactar destruiría evidencia. Revisar al superar ~10⁴ filas."
+  },
+  {
+   "id": "DEUDA-OPS-MUERTAS",
+   "estado": "declarada (nueva)",
+   "texto": "Los checks validan estado, no vida de operaciones (lección de dependency_deprecate). F08 no encontró operaciones muertas HOY (23/23), pero nada impide que una nazca rota: prueba P12 en fase 6."
+  }
+ ],
+ "criterios_aceptacion_fase_5": [
+  {
+   "criterio": "1 · validate dos veces → VERDE 30/30 y 0 filas NEW-01 ROJO nuevas",
+   "estado": "CUMPLE",
+   "evidencia": "tgd_logs_v5_fix/07_validate_x2_sin_falso_rojo.log"
+  },
+  {
+   "criterio": "2 · dict_check → VERDE",
+   "estado": "CUMPLE (2 advertencias declaradas de fase 4)",
+   "evidencia": "tgd_logs_v5_fix/02_dict_check_VERDE.log (generado al empaquetar)"
+  },
+  {
+   "criterio": "3 · contract_scan --verificar → 0 drifts",
+   "estado": "CUMPLE",
+   "evidencia": "tgd_logs_v5_fix/03_contract_verify.log (generado al empaquetar)"
+  },
+  {
+   "criterio": "4 · package --solo-pruebas → 11/11 (P11-DIARIO-ANCLADO nueva)",
+   "estado": "CUMPLE",
+   "evidencia": "tgd_logs_v5_fix/11_pruebas_activas_v5.log (generado al empaquetar)"
+  },
+  {
+   "criterio": "5 · 3 hashes coinciden y ultimo_veredicto_por_hallazgo.NEW-01 == VERDE",
+   "estado": "CUMPLE",
+   "evidencia": "tgd_logs_v5_fix/08_hashes_3_vias.log + manifiesto firmado"
+  },
+  {
+   "criterio": "6 · cadena de changesets continua y sin huecos de id",
+   "estado": "CUMPLE (H02 extendido: ids 1..34 consecutivos, #26 abortado a la vista)",
+   "evidencia": "salida de validate (check H02) y 08_hashes_3_vias.log"
+  },
+  {
+   "criterio": "7 · A4, A10-redo, A2, A6, A8, A13b reproducidos sobre el paquete endurecido → TODOS ROJO",
+   "estado": "CUMPLE (los 7, incluido A12 como extra del paso 5)",
+   "evidencia": "tgd_logs_v5_fix/05_ataques_reproducidos/*.log"
+  },
+  {
+   "criterio": "8 · ADR-014 enmendado declarando SIN-IDENTIDAD-DE-OPERADOR + hash del manifiesto publicado por canal externo",
+   "estado": "CUMPLE",
+   "evidencia": "ADR-014 en TGD_01_ADRs.md; canal citado en campo canal_externo"
+  }
+ ],
+ "no_tocado": [
+  "Los 54 disparadores del guard (funcionan: P01-P06 conformes)",
+  "CLAVE_RAIZ en tgd_common.py (DEUDA-H15: moverla no ayuda mientras viaje en el paquete)",
+  "La lista TABLES de 14 gobernadas del hash de estado (re-basalinearía toda la cadena)",
+  "Los 28 checks previos (P8.4 del Auditor 5: ninguno se debilitó; los 30/30 conservan el denominador)",
+  "El crecimiento del diario (30 filas/corrida, diseño H09) y el changeset abortado #26 (evidencia)",
+  "tgd_apply_change.py y las rutas históricas de views (evidencia ejecutable e historial)"
+ ],
+ "estado_final": {
+  "hash_estado": "a86989f850fc46a20604792111c1cedecf704a36648c2a58b9b804877fbcc123",
+  "changesets": {
+   "aplicadas": 27,
+   "abortadas": 7
+  },
+  "defect_log_filas": 1071,
+  "ancla_diarios_hasta_id_al_ultimo_firmado": 921,
+  "bateria": "11/11 (P01-P10 previas intactas + P11-DIARIO-ANCLADO nueva)",
+  "notas": "El veredicto VERDE de esta fase es una HIPÓTESIS hasta que el Auditor 6 intente romperla (PDR-002). Los límites ⑤b (SIN-IDENTIDAD-DE-OPERADOR), ⑤c (residuo del ancla de prefijo) y ⑥ (sin cuotas) están declarados con nombre propio, no maquillados."
+ },
+ "canal_externo": "El hash SHA-256 del STATE_MANIFEST.json firmado de esta fase, el hash de estado gobernado (a86989f850fc46a20604792111c1cedecf704a36648c2a58b9b804877fbcc123) y el SHA-256 del zip TGD_Audit_Package_v5.zip se publican FUERA del paquete en la entrega de Fase 5 del Diseñador 5 (mensaje de entrega al propietario y archivo PARRAFO_HONESTIDAD_RADICAL_DISENADOR_5.md entregado junto al zip, no dentro). Esa cadena de hashes — y solo esa — es inaccesible para un atacante que posea únicamente el paquete."
+}

@@ -1,0 +1,462 @@
+{
+ "so": "Windows",
+ "python": "3.15.0",
+ "raiz": "C:\\Users\\juancarlos\\TGD\\taller",
+ "estado": {
+  "gsh": "c5e8ed8dfe1b3f5328cc1af6e8e6e40c5d477a2e8f53b811267e462d7789d112",
+  "eslabones": 521,
+  "aplicados": 444,
+  "contratos": 44,
+  "criterios": 207,
+  "decisiones": 82,
+  "patrones": 42,
+  "tareas": 250,
+  "disparadores": 109
+ },
+ "ultimos": [
+  [
+   521,
+   "aplicado",
+   "F22-Q-V8.5 r3: re-ancla del bloque invariante (9a prohibicion corregida: en"
+  ],
+  [
+   520,
+   "aplicado",
+   "F22-Q-V8.5 r3: enmienda ADR-072 criterio C5 — la prueba de subida es recibo"
+  ],
+  [
+   519,
+   "aplicado",
+   "F22-Q-V8.5 r2 T-13e: anclas de cierre de #516 y #517 — cierre auto-anclado "
+  ],
+  [
+   518,
+   "aplicado",
+   "F22-Q-V8.5 r2 T-13d: anclas de cierre de #516 y #517 (cierre tardio de las "
+  ],
+  [
+   517,
+   "aplicado",
+   "F22-Q-V8.5 r2 T-13c: renombrar la tarea F22QV85R2-T01 a la fase canonica F2"
+  ],
+  [
+   516,
+   "aplicado",
+   "F22-Q-V8.5 r2 T-13b: ancla de cierre del eslabon #511 (cierre tardio de F22"
+  ],
+  [
+   515,
+   "aplicado",
+   "F22-Q-V8.5 r2 T-13: Parte 0 + T.11/T.12 de la fase en audit_findings + ancl"
+  ],
+  [
+   514,
+   "aplicado",
+   "F22-Q-V8.5 r2 T-11/T-12: MAPA_PROYECTO.json (clasificacion de raiz con chec"
+  ],
+  [
+   513,
+   "aplicado",
+   "F22-Q-V8.5 r2 T-10: retiro por event sourcing de los 6 residuos del panoram"
+  ],
+  [
+   512,
+   "aplicado",
+   "F22-Q-V8.5 r2 T-02/T-09: ancla AGENTS_NUCLEO_ANCLA (invariante con 9a prohi"
+  ],
+  [
+   511,
+   "aplicado",
+   "F22-Q-V8.5 r2 T-01b: cierre de F22QV84-T03 — capabilities stdlib json/md/cs"
+  ],
+  [
+   510,
+   "abortado",
+   "ABORT tgd_amend: GATE_TAREAS_FASE: tareas p1 de fases anteriores sin cerrar"
+  ]
+ ],
+ "leyes_recientes": [
+  [
+   "ADR-064",
+   "accepted",
+   "Proyección completa: 16 vistas canónicas derivadas de la BD"
+  ],
+  [
+   "ADR-065",
+   "accepted",
+   "Conectores JEV/broker: techo con decisión del Propietario"
+  ],
+  [
+   "ADR-066",
+   "accepted",
+   "Hash AST del árbitro y proof ligado al estado"
+  ],
+  [
+   "ADR-067",
+   "accepted",
+   "Los manuales viajan y prueban lo que enseñan"
+  ],
+  [
+   "ADR-068",
+   "accepted",
+   "Frontera identidad/acceso: canon() POSIX para la BD, disco() nativo pa"
+  ],
+  [
+   "ADR-069",
+   "accepted",
+   "Check 54 · ANTI-HARDCODEO por AST: 12 clases medidas, no grep ciego (A"
+  ],
+  [
+   "ADR-070",
+   "accepted",
+   "VISTA_PROGRESO: observación de progreso del taller en cada cierre (fun"
+  ],
+  [
+   "ADR-071",
+   "accepted",
+   "Ley del patrón de 9 etapas con criterio fallable"
+  ],
+  [
+   "ADR-072",
+   "accepted",
+   "Tarjeta AGENTS.md en 3 bloques con regeneracion en el cierre y 9a proh"
+  ],
+  [
+   "ADR-CAFE-01",
+   "accepted",
+   "Política de inventario y cobro de la cafetería"
+  ],
+  [
+   "ADR-MICROTEST-CTX",
+   "accepted",
+   "El micro-test declara su contexto: veredicto consciente de la línea ba"
+  ],
+  [
+   "ADR-T14-MULTIMEDIA_USB-001",
+   "accepted",
+   "Norma rectora del sistema de Multimedia USB Sede del Litoral"
+  ],
+  [
+   "PDR-000",
+   "accepted",
+   "Principios operativos del taller"
+  ],
+  [
+   "PDR-001",
+   "accepted",
+   "Flujo secuencial de subagentes con caché compartida"
+  ],
+  [
+   "PDR-002",
+   "accepted",
+   "Equilibrio adversarial: cinco roles, juez y asesores"
+  ],
+  [
+   "PDR-003",
+   "accepted",
+   "Ciclo de vida de tests, poda y timeouts honestos"
+  ],
+  [
+   "PDR-004",
+   "accepted",
+   "Naturalización de skills y Modo Asesor"
+  ],
+  [
+   "PDR-005",
+   "accepted",
+   "Auto-mejora, Modo Build y README dinámico"
+  ],
+  [
+   "PDR-006",
+   "accepted",
+   "Puntos de revisión humana"
+  ],
+  [
+   "PDR-007",
+   "accepted",
+   "Presupuesto, timeouts y deuda declarada"
+  ],
+  [
+   "PDR-008",
+   "accepted",
+   "Despliegue N1: registro inicial y arranque del gate de absorción"
+  ],
+  [
+   "PDR-009",
+   "accepted",
+   "Tests del propio gate: efímeros, regenerados y con doble de prueba"
+  ],
+  [
+   "PDR-010",
+   "accepted",
+   "SLA de revisión humana: 72 horas, escalado y decaimiento del flujo"
+  ],
+  [
+   "PDR-011",
+   "accepted",
+   "Flujo de Impacto y Adaptación de cambios no documentados"
+  ],
+  [
+   "PDR-040",
+   "accepted",
+   "dbbff422 = hash de sandbox de F22-H (declaración de naturaleza)"
+  ],
+  [
+   "PDR-041",
+   "accepted",
+   "jev_evaluations y broker_events: auditoría pura medida (0 lectores de "
+  ]
+ ],
+ "criterios_detalle": {
+  "total": 207,
+  "sql": 12,
+  "prosa_hibrido": 195,
+  "vacuos": [
+   "USO_RETROACTIVO_CONVERGENTE",
+   "CRIT-064-1",
+   "CRIT-064-2",
+   "CRIT-065-1",
+   "CRIT-066-1",
+   "CRIT-067-1"
+  ],
+  "muestra_prosa": [
+   "DOCS_MISSING",
+   "LEVEL1_DIRECT_WRITE",
+   "HIERARCHY_VIOLATION",
+   "RECORD_SCHEMA_INVALID",
+   "NUMBERING_GAP",
+   "STATE_UNKNOWN",
+   "SUPERSEDE_MISSING",
+   "ROOT_MISMATCH",
+   "SIGNATURE_INVALID",
+   "ANCHOR_STALE",
+   "BACKDATE_ATTEMPT",
+   "EMPTY_STORE"
+  ]
+ },
+ "patrones_detalle": {
+  "por_categoria": [
+   [
+    "GOBERNANZA",
+    18
+   ],
+   [
+    "SEGURIDAD_HACKER",
+    7
+   ],
+   [
+    "RESILIENCIA",
+    5
+   ],
+   [
+    "MODELOS_DECISION",
+    3
+   ],
+   [
+    "INTEGRACION_ABSORCION",
+    3
+   ],
+   [
+    "ERGONOMIA_MANTENIBILIDAD",
+    3
+   ],
+   [
+    "ARQUITECTURA_RENDIMIENTO",
+    3
+   ]
+  ],
+  "con_semantic_rules": 8,
+  "por_tipo": [
+   [
+    "operation",
+    36
+   ],
+   [
+    "procedure",
+    6
+   ]
+  ]
+ },
+ "registro": {
+  "n": 0,
+  "ids": [],
+  "foraneos": [],
+  "sonda_so": "NO_DECLARADO",
+  "ts": "NO_DECLARADO"
+ },
+ "journal": {
+  "n": 8,
+  "changesets": [
+   338,
+   340
+  ],
+  "max": 340,
+  "eslabon_actual": 521,
+  "brecha": 181
+ },
+ "manifiesto": {
+  "claves": [
+   "global_state_hash",
+   "global_state_hash_def",
+   "application_id",
+   "trigger_inventory_sha256",
+   "contratos",
+   "vistas",
+   "tablas_gobernadas",
+   "changesets",
+   "publicaciones",
+   "diarios",
+   "evidencia",
+   "pliego",
+   "herramientas"
+  ],
+  "gsh": null,
+  "agents_en_ancla": false
+ },
+ "agents": [
+  {
+   "ruta": "C:\\Users\\juancarlos\\TGD\\taller\\AGENTS.md",
+   "bytes": 5360,
+   "sha256": "335be693fef89bb4"
+  },
+  {
+   "ruta": "C:\\Users\\juancarlos\\TGD\\AGENTS.md",
+   "bytes": 5360,
+   "sha256": "335be693fef89bb4"
+  },
+  {
+   "ruta": "C:\\Users\\juancarlos\\TGD\\AGENTS_V8_5.md",
+   "bytes": 5360,
+   "sha256": "335be693fef89bb4"
+  }
+ ],
+ "kit_copias": {
+  "06_Herramientas_Auditor\\tgd_domain_runner.py": "e5ac226841c4d6c8",
+  "07_Mecanismos_Dominio\\tgd_domain_runner.py": "e5ac226841c4d6c8",
+  "08_Hijo\\07_Mecanismos_Dominio\\tgd_domain_runner.py": "e5ac226841c4d6c8",
+  "06_Herramientas_Auditor\\kit_dominios\\tgd_domain_runner.py": "e5ac226841c4d6c8"
+ },
+ "deudas": [
+  [
+   "cerrada",
+   15
+  ],
+  [
+   "declarada",
+   19
+  ],
+  [
+   "revisada",
+   11
+  ]
+ ],
+ "tareas_pendientes": [
+  [
+   "F22-Q-T01",
+   "F22-Q",
+   2,
+   "5 auto-mecanismos (skill auto-update, auto-derivar impacto, "
+  ],
+  [
+   "F22-S-T01",
+   "F22-S",
+   2,
+   "Limpieza de la fuga de la clave raíz (workdir + blobs del hi"
+  ],
+  [
+   "F22-M-T04",
+   "F22-M",
+   2,
+   "DEUDA R.1: MEMORIA_GENERACION sin escritor localizable — inv"
+  ],
+  [
+   "F22-M-01-T01",
+   "F22-M-01",
+   2,
+   "C01: adoptar el método semántico (diccionario ES/EN + stems "
+  ],
+  [
+   "F22-M-01-T05",
+   "F22-M-01",
+   2,
+   "C05: rediseñar la batería de preguntas trampa para contrasta"
+  ],
+  [
+   "F22-M-01-T10",
+   "F22-M-01",
+   2,
+   "C10: verificación del GSH dbbff422 de F22-H: declarado hash "
+  ],
+  [
+   "F22-M-01-T11",
+   "F22-M-01",
+   2,
+   "C11: reclasificar los 6 'auditoría pura' con A.2 (4 alimenta"
+  ],
+  [
+   "F22-M-02-C11",
+   "F22-M-02",
+   2,
+   "C11-viva: DECISIÓN del Propietario por las 2 auditoría pura "
+  ],
+  [
+   "F22-R-T01",
+   "F22-R",
+   3,
+   "CS-C: contract_edges (solo si aporta sobre el enum fix)"
+  ],
+  [
+   "F22-M-T05",
+   "F22-M",
+   3,
+   "LÍMITE: zona ciega pre-#156 (19/49 claves sin efecto registr"
+  ],
+  [
+   "F22-M-01-T06",
+   "F22-M-01",
+   3,
+   "C06: FIX_REPORT como gate: propuesta con tradeoffs — check 4"
+  ],
+  [
+   "F22-M-01-T07",
+   "F22-M-01",
+   3,
+   "C07: registrar las 10 capacidades de protocolo (C42–C44, C46"
+  ],
+  [
+   "F22-M-02-CS-D",
+   "F22-M-02",
+   3,
+   "CS-D: evaluar la absorción del scan por símbolo (propuesta F"
+  ],
+  [
+   "V52-F9-APERTURA",
+   "F22-Q-V9",
+   3,
+   "Apertura F9: batería anti-evasión E1-E14 sobre el paquete fi"
+  ],
+  [
+   "T-V81-006",
+   "F22-Q-V8.1",
+   3,
+   "publicación V8.1: paquete del estado final con ANALISIS_GLOB"
+  ],
+  [
+   "T-V81-007",
+   "F22-Q-V8.1",
+   3,
+   "F2 (rutas de ejecución): HIJO-VERIFIED env→__file__→NO_VERIF"
+  ],
+  [
+   "T-V81-008",
+   "F22-Q-V8.1",
+   3,
+   "F3 (check 54 implementado): 12 clases por AST en el módulo d"
+  ]
+ ],
+ "frontera": {
+  "contracts": 0,
+  "views": 0,
+  "dependencies": 0
+ }
+}

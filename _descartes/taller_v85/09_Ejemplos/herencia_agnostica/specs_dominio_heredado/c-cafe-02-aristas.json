@@ -1,0 +1,32 @@
+{
+ "spec_version": "11.0",
+ "motivo": "Proyecto demostrador comercial TGD (cafetería) · aristas del grafo de dependencias para el dominio de la cafetería (check H07 GRAPH_ORPHAN): ADR-CAFE-01 autoriza a P-CAJA y P-BODEGA (escritor único por almacén), y cada proceso afecta a su almacén (P-CAJA→D-VENTAS, P-BODEGA→D-STOCK) — sin huérfanos, blast radius declarado para cada nodo. Por la puerta, con preflight determinista. tgd_amend.py INTACTO.",
+ "expect_hash": "a12c94266fb01cfcd666e050798018a73f7dfd21b1db78e1515f40fd0008035b",
+ "operations": [
+  {
+   "op": "dependency_add",
+   "edges": [
+    {
+     "origen": "ADR-CAFE-01",
+     "destino": "P-CAJA",
+     "tipo_arista": "autoriza"
+    },
+    {
+     "origen": "ADR-CAFE-01",
+     "destino": "P-BODEGA",
+     "tipo_arista": "autoriza"
+    },
+    {
+     "origen": "P-CAJA",
+     "destino": "D-VENTAS",
+     "tipo_arista": "afecta"
+    },
+    {
+     "origen": "P-BODEGA",
+     "destino": "D-STOCK",
+     "tipo_arista": "afecta"
+    }
+   ]
+  }
+ ]
+}

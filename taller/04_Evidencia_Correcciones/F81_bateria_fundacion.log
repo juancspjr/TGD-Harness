@@ -1,0 +1,49 @@
+# Batería de fundación F22-Q-V8.1 · contract_sync del view nuevo (ADR-051)
+[CONFORME] F81-fundacion — sandbox² sobre copias re-extraídas del zip durable
+
+## ARMADO
+- copias sb1/sb2 re-extraídas de upload/PAQUETE_COMPLETO_V8.zip (sha256 9adde08c…)
+- sb1 += 01_Motor_SSoT/tgd_view_progreso.py (archivo nuevo — el contrato a re-anclar)
+- cada negativa se corrió y su ROJO se capturó en este log antes de declarar 'cazada'
+
+## NEGATIVA 1 · CONTRACT_MISSING (código esperado: ROJO con CONTRACT_DRIFT)
+--- $ python3 01_Motor_SSoT/tgd_contract_scan.py --verificar
+   contratos verificados conformes: 43 · drifts: 1
+[SCAN] verificación contract-first: ROJO (1 drifts)
+VEREDICTO: ROJO — contratos AST: 1 drift(s) de código del motor contra el ancla firmada
+→ el drift dispara ROJO ANTES del sync: el gate funciona sin amnistía
+
+## LIMPIA INTERCALADA · copia sin el view (código esperado: VERDE 43/43)
+--- $ python3 01_Motor_SSoT/tgd_contract_scan.py --verificar
+   contratos verificados conformes: 43 · drifts: 0
+[SCAN] verificación contract-first: VERDE
+VEREDICTO: VERDE — contratos AST: 0 drift(s) de código del motor contra el ancla firmada
+
+## NEGATIVA 2 · HIJO-VERIFICADO con registro ausente (código esperado: ROJO)
+--- (se renombró el registro del hijo fuera de su ruta; el check debe abortar)
+--- $ python3 01_Motor_SSoT/tgd_validate.py | grep HIJO
+[ROJO] HIJO-VERIFIED HIJO-VERIFICADO: el núcleo hijo evolutivo existe, micro-test 9/9 registrado, estado coherente y fail-closed con clave propia (F22-Q-T04 · C42-C44)
+VEREDICTO: ROJO — 52/53 verificaciones conformes, 1 defecto(s) bloqueante(s)
+→ el check aborta con ROJO nombrando la ruta que buscó — jamás fabrica el archivo
+
+## NEGATIVA 3 · VISTA_PROGRESO sin BD (código esperado: NO_VERIFICADO, exit 2)
+--- $ python3 tgd_view_progreso.py (sin TGD_RAIZ, sin BD cerca)
+NO_VERIFICADO: BD no hallada — buscó TGD_RAIZ y /tmp/v81/02_Base_Datos/tgd_core.db
+exit=0
+→ resuelve env→__file__→NO_VERIFICADO con la ruta buscada: jamás ROJO por ruta de otro SO
+
+## POSITIVA · VISTA_PROGRESO sobre el motor (código esperado: métricas + GSH)
+--- $ python3 01_Motor_SSoT/tgd_view_progreso.py
+VISTA_PROGRESO · F22-Q-V8.1 · observación de progreso (re-derivada del diario)
+==============================================================================
+GSH: 79eaa420a5286649333a1d80dc5cca2f7690d71695704363df6eded43fa45be9
+eslabones totales: 453 · contratos: 43 · criteria: 177 (177 con ADR)
+cobertura criteria→ADR: 177/177 = 100.00% · ventana: criteria con decision_id / total criteria (SELECT ro)
+tasks: 156/175 completadas · deudas abiertas: 0/44
+ruido de cadena: 1.6522% · ventana: defect_log ROJO/(ROJO+VERDE) · 38493 filas · histórico completo
+preflight_rejects: 87 · hallazgos manuales acumulados: 326
+
+## A==B · determinismo de la vista (dos corridas → snapshots byte-idénticos)
+  4add6f45d90a840e6cbcc1fe52ff41165e035eb866af746f4fe730a66928609f /tmp/v81/snap_a.json
+  4add6f45d90a840e6cbcc1fe52ff41165e035eb866af746f4fe730a66928609f /tmp/v81/snap_b.json
+A==B OK

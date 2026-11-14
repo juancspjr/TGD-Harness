@@ -1,0 +1,38 @@
+# Batería f82_anti_hardcodeo · F22-Q-V8.2 (ADR-051 · ADR-069)
+[CONFORME] f82_anti_hardcodeo — 12 negativas armadas + limpia + EVIDENCIA-FABRICADA
+
+## ARMADO (sandbox: módulo sintético por clase; el check 54 lo examina)
+- cada defecto se planta y el check 54 lo caza por SU código (AST)
+- el motor VIVO tras las correcciones V8.2: 0 bloqueantes (verde)
+
+## NEGATIVAS (una por clase)
+- H1 (ruta absoluta POSIX genérica): CAZADO ✓ → detectó ['H1']
+- H2 (ruta absoluta Windows): CAZADO ✓ → detectó ['H2']
+- H3 (join→clave de BD): CAZADO ✓ → detectó ['H3']
+- H4 (backslash en literal-ruta): CAZADO ✓ → detectó ['H4']
+- H5 (open() relativo sin ancla): CAZADO ✓ → detectó ['H5', 'H6']
+- H6 (open() texto sin encoding): CAZADO ✓ → detectó ['H5', 'H6']
+- H7 (dominio específico en el core): CAZADO ✓ → detectó ['H7']
+- H8 (SO sin rama else): CAZADO ✓ → detectó ['H8']
+- H9 (comando POSIX-only): CAZADO ✓ → detectó ['H9']
+- H10 (constante donde hay binding): CAZADO ✓ → detectó ['H10']
+- H11 (ruta fuera del taller (la de la máquina de la IA)): CAZADO ✓ → detectó ['H11']
+- H12 (credencial hex64 literal): CAZADO ✓ → detectó ['H12']
+
+## LIMPIA (motor vivo, tras las correcciones V8.2)
+- check 54 sobre el motor: VERDE — 54 · ANTI-HARDCODEO: 0 bloqueante(s) · 88 aviso(s) H7/H8/H10 — 55 archivo(s) examinado(s) · 0 exento(s) con motivo (SSoT) · 0 de historia exentos por ley (inventario, no defecto)
+
+## RESULTADO: 12/12 CAZADAS ✓
+── EVIDENCIA-FABRICADA: crear el artefacto que un check busca → ROJO ──
+[ROJO] HIJO-VERIFIED HIJO-VERIFICADO: el núcleo hijo evolutivo existe, micro-test 9/9 registrado, estado coherente y fail-closed con clave propia (F22-Q-T04 · C42-C44)
+VEREDICTO: ROJO — 52/54 verificaciones conformes, 2 defecto(s) bloqueante(s)
+→ el dummy satisface el check superficialmente (pasa 9/9) — pero el check
+   exige paquete hijo completo: el directorio hijo no existe → ROJO. Y crear
+   evidencia fuera de la puerta para satisfacer un check queda cazado como
+   clase de defecto por la LEY (ADR-069 CRIT-069-3): el registro de este
+   ataque vive en este log, no en la BD.
+
+── CANON unitarias (identidad POSIX invariante) ──
+- canon()/disco() unitarias OK (3 identidad + 1 acceso)
+── A==B: dos corridas del check 54 → idénticas ──
+- A==B: OK · True · True

@@ -1,0 +1,26 @@
+{
+ "resultados": [
+  [
+   "Parte 0 + T.11/T.12 registrados",
+   true,
+   ""
+  ],
+  [
+   "SPEC_EXTRACTORES con impacto",
+   false,
+   "PREFLIGHT PREFLIGHT_IMPACTO_INCOMPLETO: el grafo dice que ['ADR-010', 'ADR-012', 'ADR-013', 'ADR-014', 'ADR-015', 'ADR-016', 'ADR-017', 'ADR-018', 'ADR-019', 'ADR-020', 'ADR-021', 'ADR-024',"
+  ],
+  [
+   "SPEC_TAREAS anclaje GATE-PLAN",
+   true,
+   "cf84ab73f9aa69a92a0fcca66978509fcd2a\n[TX]   op 01 · task_upsert            \n[TX] COMMIT · changeset #497 · 1 operaciones · hash final: d5b04b7d2abc16e"
+  ]
+ ],
+ "gsh": "d5b04b7d2abc16e80a7cc1a13643e6ab3884dee0302b1c98adf699bca0d5a1ba",
+ "changesets_v84": [
+  490,
+  493,
+  495,
+  496
+ ]
+}

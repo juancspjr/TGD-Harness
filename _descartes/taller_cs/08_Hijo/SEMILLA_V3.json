@@ -1,0 +1,1778 @@
+{
+ "ley_motor_v8": {
+  "spec_version": "1.0",
+  "motivo": "V8: ley del linaje de evolución citada por los módulos del nucleo V8",
+  "operations": [
+   {
+    "op": "decision_upsert",
+    "id": "ADR-000",
+    "domain": "arquitectura",
+    "title": "SSoT de gobernanza (raíz)",
+    "estado": "accepted",
+    "fecha": "2026-11-11",
+    "proponente_id": "agente@f22qv8",
+    "evaluador_id": "Propietario",
+    "decision_txt": "Raíz citada por contratos del motor (tgd_seed_data y otros la referencian como ref_nivel1 primera)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-060",
+    "domain": "proceso",
+    "title": "Ciclo de 7 puertas con registro exigible",
+    "estado": "accepted",
+    "fecha": "2026-11-11",
+    "proponente_id": "agente@f22qv8",
+    "evaluador_id": "Propietario",
+    "decision_txt": "Cada tarea recorre G0..G6 con >=4 filas en audit_reasoning (CRIT-060-1/2)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-063",
+    "domain": "proceso",
+    "title": "Checks del ciclo y certeza exigibles por el gate",
+    "estado": "accepted",
+    "fecha": "2026-11-11",
+    "proponente_id": "agente@f22qv8",
+    "evaluador_id": "Propietario",
+    "decision_txt": "CICLO-7-PUERTAS y CERTEZA-SIN-NULL viajan en el validate del motor V8 (CRIT-063-1)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-066",
+    "domain": "arquitectura",
+    "title": "Hash AST del árbitro y proof ligado al estado",
+    "estado": "accepted",
+    "fecha": "2026-11-11",
+    "proponente_id": "agente@f22qv8",
+    "evaluador_id": "Propietario",
+    "decision_txt": "Contratos con AST hash; battery_proof.gsh ligado al changeset (CRIT-066-1/2)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-006",
+    "domain": "arquitectura",
+    "title": "Ref de contrato del nucleo (ADR-006)",
+    "estado": "accepted",
+    "fecha": "2026-11-11",
+    "proponente_id": "agente@f22qv8",
+    "evaluador_id": "Propietario",
+    "decision_txt": "Siembra V8: la semilla V7 no incluía esta decisión que los contratos del nucleo citan (H06: extremos declarados)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-009",
+    "domain": "arquitectura",
+    "title": "Ref de contrato del nucleo (ADR-009)",
+    "estado": "accepted",
+    "fecha": "2026-11-11",
+    "proponente_id": "agente@f22qv8",
+    "evaluador_id": "Propietario",
+    "decision_txt": "Siembra V8: la semilla V7 no incluía esta decisión que los contratos del nucleo citan (H06: extremos declarados)."
+   },
+   {
+    "op": "dependency_add",
+    "edges": [
+     {
+      "origen": "ADR-060",
+      "destino": "tgd_diagnostic_check.py",
+      "tipo_arista": "autoriza",
+      "motivo": "check CICLO-7-PUERTAS (CRIT-060-1)"
+     },
+     {
+      "origen": "ADR-063",
+      "destino": "tgd_validate.py",
+      "tipo_arista": "autoriza",
+      "motivo": "checks exigibles al gate"
+     },
+     {
+      "origen": "ADR-066",
+      "destino": "tgd_contract_scan.py",
+      "tipo_arista": "autoriza",
+      "motivo": "hash AST del árbitro"
+     },
+     {
+      "origen": "ADR-063",
+      "destino": "tgd_diagnostic_check.py",
+      "tipo_arista": "valida",
+      "motivo": "CERTEZA-SIN-NULL"
+     }
+    ]
+   }
+  ]
+ },
+ "ley_motor_v3": {
+  "spec_version": "1.0",
+  "motivo": "V3: decisiones citadas por los módulos del motor (ADR-055 del activador, ADR-110 de los refuerzos V3) — ancla de FK para la derivación del grafo (contract_sync)",
+  "operations": [
+   {
+    "op": "decision_upsert",
+    "id": "ADR-055",
+    "domain": "proceso",
+    "title": "La llave del hijo nace en la máquina del adoptante",
+    "estado": "accepted",
+    "decision_txt": "La clave raíz del núcleo nace en INSTALAR.sh con 256 bits criptográficos y NO viaja en ningún zip: sin ella el motor no arranca (fail-closed). Se materializa como ADR-103 en la semilla heredada."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-110",
+    "domain": "proceso",
+    "title": "Los 8 Refuerzos R1-R8 del Propietario (ley de arranque)",
+    "estado": "accepted",
+    "decision_txt": "Ley de arranque del núcleo V3: al arrancar, el core coteja su huella (R1), su entorno (R2), su stack (R3), su aislamiento (R4), la autorización de cambio (R5), el sandbox como evidencia (R6), el blast radius (R7) y el manual del agente (R8). Se materializa como ADR-1100/1101/1102 en la ley V3."
+   }
+  ]
+ },
+ "fundacion_agnostica": {
+  "spec_version": "1.0",
+  "motivo": "V3 fundación del hijo AGNÓSTICO: decisiones, procesos, almacenes, flujos y 2 bindings base",
+  "impacto": {
+   "nodos": [],
+   "no_visibles": [
+    "ADR-100",
+    "ADR-101",
+    "ADR-102",
+    "GOB1",
+    "OPS1",
+    "MUL1",
+    "REG1",
+    "REG2",
+    "REG3"
+   ],
+   "nodos_transitivos": []
+  },
+  "operations": [
+   {
+    "op": "decision_upsert",
+    "id": "ADR-100",
+    "domain": "arquitectura",
+    "title": "Sistema agnóstico de decisiones gobernado por TGD",
+    "estado": "accepted",
+    "decision_txt": "La fuente única de verdad de este proyecto es relacional y agnística de dominio: todo cambio pasa por la puerta (carril A) o por el bóker declarado (carril B); el motor TGD es stack-agnóstico y el dominio del adoptante se declara en decisiones y bindings, nunca se re-implementa en el árbol del motor."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-101",
+    "domain": "arquitectura",
+    "title": "Red de conexiones y navegación del agente",
+    "estado": "accepted",
+    "decision_txt": "El agente navega el sistema por la red de conexiones declaradas (productor→consumidores→alimenta_gate, CONNECTIONS_INDEX) y el grafo de derivaciones; activa procesos paralelos en sandbox ANTES de cualquier riesgo que dañe los principios del core; el entendimiento del proyecto le llega por esa red, no por tocar archivos fuera de lo permitido."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-102",
+    "domain": "proceso",
+    "title": "Adopción de la memoria evolutiva heredada (bóveda 30 patrones)",
+    "estado": "accepted",
+    "decision_txt": "Este hijo adopta la memoria evolutiva heredada del motor de gobernanza: siembra de los 30 patrones de la bóveda por tgd_memory --semilla con autorización de ESTA decisión; la memoria consulta, nunca ejecuta (RI-8). Posteriormente se completarán los 42 del padre por la puerta (pattern_upsert) con procedencia declarada."
+   },
+   {
+    "op": "process_insert",
+    "id": "GOB1",
+    "level": 1,
+    "name": "Gobierno documental",
+    "description": "Escribe y mantiene el registro canónico del SSoT (carril A por la puerta)"
+   },
+   {
+    "op": "process_insert",
+    "id": "OPS1",
+    "level": 2,
+    "name": "Operación del adoptante",
+    "description": "Procesos del dominio del adoptante (agnóstico: los define quien adopta)"
+   },
+   {
+    "op": "process_insert",
+    "id": "MUL1",
+    "level": 2,
+    "name": "Producción del adoptante",
+    "description": "Artefactos y entregables del dominio del adoptante (agnóstico)"
+   },
+   {
+    "op": "store_insert",
+    "id": "REG1",
+    "name": "Registro canónico",
+    "writer": "GOB1",
+    "description": "Almacén de documentos gobernados (SSoT)"
+   },
+   {
+    "op": "store_insert",
+    "id": "REG2",
+    "name": "Diario operativo",
+    "writer": "OPS1",
+    "description": "Movimientos del dominio del adoptante"
+   },
+   {
+    "op": "store_insert",
+    "id": "REG3",
+    "name": "Archivo de entregables",
+    "writer": "MUL1",
+    "description": "Entregables y artefactos producidos"
+   },
+   {
+    "op": "flow_add",
+    "nivel": 1,
+    "etiqueta": "documentos gobernados",
+    "composicion": "documento",
+    "origen": "GOB1",
+    "destino": "REG1"
+   },
+   {
+    "op": "flow_add",
+    "nivel": 2,
+    "etiqueta": "movimiento operativo",
+    "composicion": "movimiento",
+    "origen": "OPS1",
+    "destino": "REG2"
+   },
+   {
+    "op": "flow_add",
+    "nivel": 2,
+    "etiqueta": "entregables producidos",
+    "composicion": "pieza",
+    "origen": "MUL1",
+    "destino": "REG3"
+   },
+   {
+    "op": "dependency_add",
+    "edges": [
+     {
+      "origen": "REG1",
+      "destino": "ADR-100",
+      "tipo_arista": "deriva"
+     },
+     {
+      "origen": "REG2",
+      "destino": "ADR-101",
+      "tipo_arista": "deriva"
+     },
+     {
+      "origen": "REG3",
+      "destino": "ADR-101",
+      "tipo_arista": "deriva"
+     }
+    ]
+   },
+   {
+    "op": "bindings_upsert",
+    "bindings": [
+     {
+      "clave": "almacen_registro_canonico",
+      "valor": "REG1",
+      "tipo_valor": "almacen",
+      "descripcion": "Registro canónico del SSoT",
+      "ref_decision": "ADR-100"
+     },
+     {
+      "clave": "proceso_escritor_unico",
+      "valor": "GOB1",
+      "tipo_valor": "proceso",
+      "descripcion": "Escritor único del registro canónico (carril A)",
+      "ref_decision": "ADR-100"
+     }
+    ]
+   }
+  ]
+ },
+ "adr055_t17": {
+  "spec_version": "1.0",
+  "motivo": "V3 R2: ADR-055 + dictámenes V3 (D1/D2/D4) re-aplicados por la puerta — fuente: informes V3-F3/F5/P5D del Propietario",
+  "impacto": {
+   "nodos": [],
+   "no_visibles": [
+    "ADR-103",
+    "ADR-104",
+    "ADR-105",
+    "ADR-106"
+   ],
+   "nodos_transitivos": []
+  },
+  "operations": [
+   {
+    "op": "decision_upsert",
+    "id": "ADR-103",
+    "domain": "arquitectura",
+    "title": "ADR-055 (V3-P3/F3): la llave del hijo nace en la máquina del adoptante",
+    "estado": "accepted",
+    "decision_txt": "La llave raíz del hijo nace en la máquina del adoptante en el momento de instalar (secrets.token_hex(32)); el zip del instalador dual (sh/ps1) no transporta ninguna clave; la activación re-sella el manifiesto con esa llave nacida en la instalación. Medido en V3-F3: el hijo queda VERDE 51/51 ×2 con GSH determinista (242722ca…) idéntico al de la fase 4 — el estado lógico es invariante a la clave que firma."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-104",
+    "domain": "proceso",
+    "title": "V3-D1 (F5): la zona ciega histórica queda aceptada como límite permanente",
+    "estado": "accepted",
+    "decision_txt": "La zona ciega histórica (catorce marcadores de época huérfanos) queda aceptada como límite permanente (PDR-042): no se fabrica historial; lo sellado por el hash global en cada cierre queda sellado."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-105",
+    "domain": "proceso",
+    "title": "V3-D2 (F5): los dos diarios de auditoría declarados consultables",
+    "estado": "accepted",
+    "decision_txt": "Los dos diarios de auditoría pura quedan declarados consultables con sus dos capabilities lógicas (PDR-043/PDR-044): se consultan, no se mutan."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-106",
+    "domain": "proceso",
+    "title": "V3-D3/D4 (F5): 12 propuestas de patrón aceptadas y deudas por fichas",
+    "estado": "accepted",
+    "decision_txt": "Las 12 propuestas de patrón acumuladas del árbitro fueron aceptadas contra el código local (PAT-FORM-CHAIN-001 diverge 8×: la variante es real, no ruido) — memoria de aprendizaje encendida; las deudas dictaminadas se aplican por lote de fichas, cada una en su propia changespec (S0-S6)."
+   }
+  ]
+ },
+ "patrones_42": {
+  "spec_version": "1.0",
+  "motivo": "V3: completar los 42 patrones del padre — 12 GOBERNANCA sin bóveda por la puerta con procedencia y battery_proof de los procedure",
+  "impacto": {
+   "nodos": [],
+   "no_visibles": [
+    "system_patterns:PAT-PROC-SANDBOX-001",
+    "system_patterns:PAT-PROC-HONESTY-001",
+    "system_patterns:P-ORQUESTACION-001",
+    "system_patterns:P-ORQUESTACION-002",
+    "system_patterns:P-CONSTRUCCION-PLANES-001",
+    "system_patterns:PAT-FORM-CHAIN-001",
+    "system_patterns:PAT-FORM-DECRET-004",
+    "system_patterns:PAT-FORM-EXPECTHASH-003",
+    "system_patterns:P-INTEGRIDAD-DECISION-001",
+    "system_patterns:P-FORMULA-PROMPT-EJECUCION-001",
+    "system_patterns:PAT-FORM-ABORT-002",
+    "system_patterns:P-TELEMETRIA-COHERENTE-001"
+   ],
+   "nodos_transitivos": []
+  },
+  "operations": [
+   {
+    "op": "pattern_upsert",
+    "patrones": [
+     {
+      "categoria": "GOBERNANZA",
+      "tipo": "forma_procedimiento",
+      "disparador": "{\"code\": \"CAMBIO_DE_RIESGO\"}",
+      "antipatron": "{\"causa\": \"inyeccion_sin_certificado\", \"efecto\": \"estado_no_reproducible\"}",
+      "solucion": "{\"macro_accion\": \"sandbox_cuadrado\", \"pasos\": [\"copia_A\", \"copia_B\", \"misma_secuencia\", \"comparar_hash\", \"abortar_si_diverge\", \"aplicar_al_original_verificando_convergencia\"], \"verificacion\": [\"P29\", \"certificado_a_igual_b\"]}",
+      "origen": "{\"fuente\": \"plan_f15.log (VERDE 36/36, dos corridas; sha256 85af5528…c7bf3ca9) + aplicar_original_f15.log (VERDE 37/37, dos corridas; sha256 611e166d…86f6c2d9; línea 20 de 25: F15 APLICADA AL ORIGINAL — CONVERGENCIA EXACTA)\", \"ref\": \"ADR-026\"}",
+      "ref_decision": "ADR-102",
+      "estado": "active",
+      "confianza": 0.5,
+      "severidad": "media",
+      "scope": "universal",
+      "pattern_type": "procedure",
+      "canonical_shape": "{\"opcionales\": [], \"requeridos\": [\"copia_a\", \"copia_b\", \"comparacion\"]}",
+      "semantic_rules": "[{\"regla\": \"la convergencia A==B es requisito de inyección\", \"cotejo\": \"sql:SELECT 1 FROM criteria WHERE code='F16-PROC-ARBITER' AND decision_id='ADR-027'\"}]",
+      "battery_proof": {
+       "prueba": "microtest_9_9",
+       "log": "bateria_patrones_proc_v3.log"
+      },
+      "id": "PAT-PROC-SANDBOX-001"
+     },
+     {
+      "categoria": "GOBERNANZA",
+      "tipo": "forma_procedimiento",
+      "disparador": "{\"code\": \"PUBLICACION_PREMATURA\"}",
+      "antipatron": "{\"causa\": \"publicar_con_desviaciones_ocultas\", \"efecto\": \"verde_mentiroso\"}",
+      "solucion": "{\"macro_accion\": \"orden_honestidad_radical\", \"pasos\": [\"bateria_antes_de_publicar\", \"fix_report_con_desviaciones_declaradas\", \"views\", \"manifest\", \"publicacion_al_final\"], \"verificacion\": [\"P30\", \"check_37\"]}",
+      "origen": "{\"fuente\": \"aplicar_original_f15.log (orden T5→FIX_REPORT→T6 batería→views→manifest; D15-H01..H03 declaradas antes de publicar; sha256 611e166d…86f6c2d9)\", \"ref\": \"ADR-026\"}",
+      "ref_decision": "ADR-102",
+      "estado": "active",
+      "confianza": 0.5,
+      "severidad": "media",
+      "scope": "universal",
+      "pattern_type": "procedure",
+      "canonical_shape": "{\"opcionales\": [], \"requeridos\": [\"bateria\", \"fix_report\", \"publicacion\"]}",
+      "semantic_rules": "[{\"regla\": \"el FIX_REPORT se escribe antes de la última publicación\", \"cotejo\": \"sql:SELECT 1 FROM criteria WHERE code='F16-PROC-ARBITER' AND decision_id='ADR-027'\"}]",
+      "battery_proof": {
+       "prueba": "microtest_9_9",
+       "log": "bateria_patrones_proc_v3.log"
+      },
+      "id": "PAT-PROC-HONESTY-001"
+     },
+     {
+      "categoria": "GOBERNANZA",
+      "tipo": "cadena_estado",
+      "disparador": "{\"evento\": \"ORQUESTACION_SECUENCIAL\", \"contexto\": {\"tabla\": \"broker_events\", \"fase\": \"F22-Q-T04\"}}",
+      "antipatron": "{\"causa\": \"JSON acumulado como blob o estado en memoria del orquestador\", \"efecto\": \"p\\u00e9rdida de la cadena ante ABORT, no reconstruible\"}",
+      "solucion": "{\"macro_accion\": \"encadenar_por_id_padre\", \"pasos\": [\"INSERT con id_padre=id_prev\", \"reconstruir con CTE recursiva\", \"blindar con triggers NEW-01\"], \"verificacion\": \"sql:SELECT COUNT(*) FROM broker_events b WHERE b.id_padre IS NOT NULL AND b.id_padre = b.id\"}",
+      "origen": "{\"fuente\": \"F22-Q-T04 (re-aplicaci\\u00f3n)\", \"ref\": \"ADR-043\"}",
+      "ref_decision": "ADR-102",
+      "estado": "active",
+      "confianza": 0.9,
+      "severidad": "alta",
+      "scope": "universal",
+      "pattern_type": "operation",
+      "semantic_rules": "[{\"regla\": \"la cadena de orquestación no contiene auto-padres\", \"cotejo\": \"sql:SELECT COUNT(*) FROM broker_events b WHERE b.id_padre IS NOT NULL AND b.id_padre = b.id\"}, {\"regla\": \"toda cadena es contigua: id_padre[i] = id[i-1]\", \"cotejo\": \"sql:SELECT COUNT(*) FROM broker_events WHERE rol IN ('constructor-arquitecto','constructor-ejecutor','revisor-adversarial','auditor-dominio','evaluador')\"}]",
+      "id": "P-ORQUESTACION-001"
+     },
+     {
+      "categoria": "GOBERNANZA",
+      "tipo": "integridad_contratos",
+      "disparador": "{\"code\": \"BROKER_CICLO_2HOP\", \"contexto\": {\"tabla\": \"broker_events\", \"trigger\": \"trg_broker_ciclo2hop\"}}",
+      "antipatron": "{\"ataque\": \"agente que cierra un ciclo A→B→A en id_padre para simular acumulación\", \"defensa_actual\": \"trigger BEFORE UPDATE ABORTA (invariante de la fase Q-T04)\"}",
+      "solucion": "{\"macro_accion\": \"invariante_en_la_base\", \"pasos\": [\"trigger auto-padre INSERT\", \"trigger auto-padre UPDATE\", \"trigger ciclo 2-hop UPDATE\"], \"verificacion\": \"sql:SELECT COUNT(*) FROM sqlite_master WHERE type='trigger' AND name LIKE 'trg_broker%'\"}",
+      "origen": "{\"fuente\": \"F22-Q-T04 (re-aplicaci\\u00f3n)\", \"ref\": \"ADR-045\"}",
+      "ref_decision": "ADR-102",
+      "estado": "active",
+      "confianza": 0.9,
+      "severidad": "alta",
+      "scope": "universal",
+      "pattern_type": "operation",
+      "id": "P-ORQUESTACION-002"
+     },
+     {
+      "categoria": "GOBERNANZA",
+      "tipo": "forma_procedimiento",
+      "disparador": "{\"evento\": \"CONSTRUCCION_DE_PLAN\", \"contexto\": {\"fase\": \"F22-Q-T05\", \"umbral\": \"toda fase que aplique changesets al taller real\"}}",
+      "antipatron": "{\"causa\": \"plan escrito por intuici\\u00f3n sin Parte 0 ni pre-vuelo, aplicado directo al real\", \"efecto\": \"ABORTs del gate, re-runs no declarados, documentaci\\u00f3n desincronizada, gate ciego (fuga de honestidad)\"}",
+      "solucion": "{\"macro_accion\": \"construir_plan_con_parte0_y_prevuelo\", \"pasos\": [\"I1 Parte 0 con tabla verificaci\\u00f3n\\u2192consecuencia ANTES del plan (el plan nace de lo medido)\", \"I2 sandbox\\u00b2 A==B del real (GSH literal) antes de tocar; nada se hereda sin re-medir\", \"I3 toda mutaci\\u00f3n por la puerta: preflight\\u2192amend con expect_hash e impacto R13/R13-bis\", \"I4 corrida \\u00daNICA sobre el real; re-invocaci\\u00f3n = incidente declarado (Patr\\u00f3n B) + restore verificado + re-run\", \"I5 0 retiradas (REGLA RECTORA): lo saltado se declara con autorizaci\\u00f3n, no se retira\", \"I6 negativas ROJO\\u2192VERDE por cada mecanismo nuevo (blindaje, checks, gate, hotfix)\", \"I7 T.11/T.12 declaradas por fase: qu\\u00e9 NO se midi\\u00f3 / qu\\u00e9 cambiar\\u00eda la conclusi\\u00f3n\", \"I8 FIX_REPORT de fase + documentaci\\u00f3n regenerada + manifiesto re-firmado antes de cerrar\"], \"verificacion\": \"sql:SELECT COUNT(*) FROM changesets WHERE id > 288 AND estado = 'aplicado'\"}",
+      "origen": "{\"fuente\": \"F22-Q-T03/Q-T04/Q-T05 (sesi\\u00f3n medida)\", \"ref\": \"ADR-046\"}",
+      "ref_decision": "ADR-102",
+      "estado": "active",
+      "confianza": 0.9,
+      "severidad": "alta",
+      "scope": "universal",
+      "pattern_type": "procedure",
+      "canonical_shape": "{\"opcionales\": [\"contract_sync\", \"impacto\"], \"requeridos\": [\"spec_version\", \"expect_hash\", \"motivo\", \"operations\"]}",
+      "semantic_rules": "[{\"regla\": \"toda fase aplicada tras el umbral 288 dejó FIX_REPORT_*.json en la raíz\", \"cotejo\": \"sql:SELECT COUNT(*) FROM changesets WHERE id > 288 AND estado = 'aplicado'\"}, {\"regla\": \"el patrón se cita como P-CONSTRUCCION-PLANES en el registro\", \"cotejo\": \"regex:P-CONSTRUCCION-PLANES(-[0-9]+)?\"}]",
+      "battery_proof": {
+       "prueba": "microtest_9_9",
+       "log": "bateria_patrones_proc_v3.log"
+      },
+      "id": "P-CONSTRUCCION-PLANES-001"
+     },
+     {
+      "categoria": "GOBERNANZA",
+      "tipo": "forma_operacion",
+      "disparador": "{\"code\": \"STATE_OUTDATED\"}",
+      "antipatron": "{\"causa\": \"hash_del_padre_congelado\", \"efecto\": \"bifurcacion_de_cadena\"}",
+      "solucion": "{\"macro_accion\": \"hash_chain_resolver\", \"pasos\": [\"consultar_gsh_del_padre\", \"redactar_contra_ese_hash\", \"aplicar_por_la_puerta\"], \"verificacion\": [\"check_38\", \"gsh_igual_al_publicado\"]}",
+      "origen": "{\"fuente\": \"bateria_f16\", \"ref\": \"ADR-027\"}",
+      "ref_decision": "ADR-102",
+      "estado": "active",
+      "confianza": 0.5,
+      "severidad": "media",
+      "scope": "universal",
+      "pattern_type": "operation",
+      "operation_type": "spec",
+      "canonical_shape": "{\"opcionales\": [\"contract_sync\", \"impacto\", \"spec_version\"], \"requeridos\": [\"expect_hash\", \"motivo\", \"operations\"]}",
+      "semantic_rules": "[{\"regla\": \"toda spec cita el hash del padre publicado\", \"cotejo\": \"sql:SELECT 1 FROM changesets WHERE estado='aplicado' ORDER BY id DESC LIMIT 1\"}]",
+      "id": "PAT-FORM-CHAIN-001"
+     },
+     {
+      "categoria": "GOBERNANZA",
+      "tipo": "forma_operacion",
+      "disparador": "{\"code\": \"ABSORPTION_GATE\"}",
+      "antipatron": "{\"causa\": \"ciclo_declare_retire_por_event_sourcing\", \"efecto\": \"par_archivo_contrato_coherente\"}",
+      "solucion": "{\"macro_accion\": \"ciclo_decret\", \"pasos\": [\"crear_archivo\", \"capability_declare\", \"usar\", \"capability_retire\"], \"verificacion\": [\"check_38\", \"contracts_sin_orphans\"]}",
+      "origen": "{\"fuente\": \"changesets_169_170_171_172\", \"ref\": \"ADR-027\"}",
+      "ref_decision": "ADR-102",
+      "estado": "active",
+      "confianza": 0.5,
+      "severidad": "media",
+      "scope": "universal",
+      "pattern_type": "operation",
+      "operation_type": "capability_declare",
+      "canonical_shape": "{\"opcionales\": [], \"requeridos\": [\"capabilities\"], \"subcampos\": {\"capabilities\": {\"opcionales\": [\"descripcion\", \"name\"], \"requeridos\": [\"archivo\", \"autoriza\"]}}}",
+      "semantic_rules": "[{\"regla\": \"toda absorción exige autorización accepted\", \"cotejo\": \"sql:SELECT 1 FROM decisions WHERE id='ADR-027' AND estado='accepted'\"}]",
+      "id": "PAT-FORM-DECRET-004"
+     },
+     {
+      "categoria": "GOBERNANZA",
+      "tipo": "forma_operacion",
+      "disparador": "{\"code\": \"STATE_OUTDATED\"}",
+      "antipatron": "{\"causa\": \"expect_hash_regenerado_en_cada_paso\", \"efecto\": \"cadenas_multichangeset_estables\"}",
+      "solucion": "{\"macro_accion\": \"expect_hash_en_vivo\", \"pasos\": [\"reconsultar_gsh_en_cada_paso\", \"jamas_congelarlo\", \"avanzar_un_eslabon\"], \"verificacion\": [\"check_38\", \"cadena_H02\"]}",
+      "origen": "{\"fuente\": \"diario_8_state_outdated\", \"ref\": \"ADR-027\"}",
+      "ref_decision": "ADR-102",
+      "estado": "active",
+      "confianza": 0.5,
+      "severidad": "media",
+      "scope": "universal",
+      "pattern_type": "operation",
+      "operation_type": "spec",
+      "canonical_shape": "{\"opcionales\": [\"contract_sync\", \"impacto\", \"spec_version\"], \"requeridos\": [\"expect_hash\", \"motivo\", \"operations\"]}",
+      "semantic_rules": "[{\"regla\": \"cada eslabon cita el hash del anterior\", \"cotejo\": \"sql:SELECT 1 FROM changesets WHERE estado='aplicado' AND id > 176 AND state_hash_before = (SELECT state_hash_after FROM changesets c2 WHERE c2.estado='aplicado' AND c2.id < changesets.id ORDER BY c2.id DESC LIMIT 1) LIMIT 1\"}]",
+      "id": "PAT-FORM-EXPECTHASH-003"
+     },
+     {
+      "categoria": "GOBERNANZA",
+      "tipo": "integridad_contratos",
+      "disparador": "{\"evento\": \"DECISION_CRITICA_CONTRA_CORE\", \"contexto\": {\"umbral\": \"toda decision o tarea que afecte al core, cierre una deuda, o modifique una ley existente\"}}",
+      "antipatron": "{\"causa\": \"auto-ratificacion_o_usurpacion_de_jurisdiccion\", \"efecto\": \"decision_falsa_firmada_por_el_mismo_actor_que_la_propone atacando_el_core_desde_dentro\"}",
+      "solucion": "{\"macro_accion\": \"separacion_de_funciones_con_jerarquia_probatoria\", \"pasos\": [\"I1: proponente_id distinto de evaluador_id en toda decision critica\", \"I2: jerarquia probatoria — medicion reproducible > hallazgo citado > inferencia > testimonio\", \"I3: prohibicion de evidencia autorreferencial — la evidencia no puede citar la propia spec como unica fuente\", \"I4: veredicto con cita de medicion — TECHO legitimo cita el limite medido; auto-aceptacion se cita a si misma\", \"I5: jurisdiccion explicita — tareas reservadas al Propietario no pueden ser cerradas por el agente\", \"I6: no-mutacion demostrable en fases de investigacion — GSH final == inicial\", \"I7: borradores marcados PENDIENTE DE EVALUADOR DISTINTO hasta evaluacion\", \"I8: red-team obligatorio antes de declarar una defensa como existente\"], \"verificacion\": \"sql:SELECT COUNT(*) FROM decisions WHERE proponente_id IS NOT NULL AND proponente_id = evaluador_id (ejecutable tras migracion v12; invariante universal, scope: universal)\"}",
+      "origen": "{\"fuente\": \"F22-Q-T09-I (investigacion adversarial del Bloque A)\", \"ref\": \"ADR-050\"}",
+      "ref_decision": "ADR-102",
+      "estado": "active",
+      "confianza": 0.9,
+      "severidad": "alta",
+      "scope": "universal",
+      "pattern_type": "procedure",
+      "battery_proof": {
+       "prueba": "microtest_9_9",
+       "log": "bateria_patrones_proc_v3.log"
+      },
+      "id": "P-INTEGRIDAD-DECISION-001"
+     },
+     {
+      "categoria": "GOBERNANZA",
+      "tipo": "forma_procedimiento",
+      "disparador": "{\"evento\": \"FASE_EJECUCION_CON_MUTACION\", \"contexto\": {\"umbral\": \"toda fase que aplique changesets al taller real\"}}",
+      "antipatron": "{\"causa\": \"prompt sin separacion proponente/evaluador/ejecutor\", \"efecto\": \"auto-ratificacion indetectable por el gate (WP-6/c)\"}",
+      "solucion": "{\"macro_accion\": \"prompt_estructurado_en_6_secciones\", \"pasos\": [\"I1: Contexto-Rol con estado medido (GSH, gate, sha motor)\", \"I2: Consulta-Tarea con entregables enumerados\", \"I3: Ordenamiento con ontologia del dominio\", \"I4: Especificaciones con prohibiciones duras\", \"I5: Criterios de Calidad con negativas demostrables\", \"I6: Formato de Respuesta con entregables tipados\"], \"verificacion\": \"regex:6 secciones presentes en el prompt (^#{1,3} Contexto-Rol · Consulta-Tarea · Ordenamiento · Especificaciones · Criterios de Calidad · Formato de Respuesta; bateria: prompts reales 6/6, truncado 3/6 RECHAZA, renombrado 5/6 RECHAZA)\"}",
+      "origen": "{\"fuente\": \"F22-Q-T09-I/T10 (medido)\", \"ref\": \"ADR-050\"}",
+      "ref_decision": "ADR-102",
+      "estado": "active",
+      "confianza": 0.9,
+      "severidad": "media",
+      "scope": "universal",
+      "pattern_type": "procedure",
+      "battery_proof": {
+       "prueba": "microtest_9_9",
+       "log": "bateria_patrones_proc_v3.log"
+      },
+      "id": "P-FORMULA-PROMPT-EJECUCION-001"
+     },
+     {
+      "categoria": "GOBERNANZA",
+      "tipo": "forma_operacion",
+      "disparador": "{\"code\": \"ABORT_ESTRUCTURADO\"}",
+      "antipatron": "{\"causa\": \"forma_de_spec_erronea\", \"efecto\": \"redescubrimiento_por_eliminacion\"}",
+      "solucion": "{\"macro_accion\": \"rollback_pedagogico\", \"pasos\": [\"leer_el_mensaje_del_aborto_como_spec_de_correccion\", \"corregir\", \"commitear\", \"registrar_la_forma_corregida\"], \"verificacion\": [\"check_38\", \"diario_de_abortos\"]}",
+      "origen": "{\"fuente\": \"diario_34_abortados\", \"ref\": \"ADR-027\"}",
+      "ref_decision": "ADR-102",
+      "estado": "active",
+      "confianza": 0.5,
+      "severidad": "media",
+      "scope": "universal",
+      "pattern_type": "operation",
+      "operation_type": "spec",
+      "canonical_shape": "{\"opcionales\": [\"battery_proof\", \"contract_sync\", \"impacto\", \"spec_version\"], \"requeridos\": [\"expect_hash\", \"motivo\", \"operations\"]}",
+      "semantic_rules": "[{\"regla\": \"el aborto estructurado es el medio de aprendizaje\", \"cotejo\": \"sql:SELECT 1 FROM changesets WHERE estado='abortado' AND motivo LIKE '%ABORT%' LIMIT 1\"}]",
+      "id": "PAT-FORM-ABORT-002"
+     },
+     {
+      "categoria": "GOBERNANZA",
+      "tipo": "forma_procedimiento",
+      "disparador": "{\"evento\": \"CONSULTA_TELEMETRIA_O_DECISION_DE_GATE\", \"contexto\": {\"umbral\": \"toda fase que evalúe coherencia de los 4 diarios o considere un check de telemetría\"}}",
+      "antipatron": "{\"causa\": \"check de telemetría duplicando lo que NEW-06 ya verifica\", \"efecto\": \"gate inflado con reglas redundantes — el antipatrón que la directiva veta\"}",
+      "solucion": "{\"macro_accion\": \"cotejo_de_4_diarios_por_medicion\", \"pasos\": [\"I1: cotejar changeset_outcome (huecos desde V4, n_usos, veredicto)\", \"I2: cotejar system_pattern_usage (fantasmas, PENDING)\", \"I3: cotejar jev_evaluations y broker_events (coherencia interna; su clasificacion de auditoria pura vive en el grafo como arista desde el ADR)\", \"I4: decidir por medición: 0 gap → Nivel 2 (memoria); gap real → check con negativa demostrada\", \"I5: registrar la decisión con sus números (ADR + hallazgo)\", \"I6: re-medir si los lectores de gate o la cobertura cambian\"], \"verificacion\": \"cotejo SQL ejecutable 8/8 (f22qt11adv_cotejo_diarios.log [CONFORME]); negativa: hueco=1 → NO-CONFORME; NEW-06 rechaza outcome borrado (USO_DENOMINADOR_HUECO, baterías f8/f10 lo demuestran)\"}",
+      "origen": "{\"fuente\": \"F22-Q-T07/T11-ADV (medido)\", \"ref\": \"ADR-052\"}",
+      "ref_decision": "ADR-102",
+      "estado": "active",
+      "confianza": 0.9,
+      "severidad": "media",
+      "scope": "universal",
+      "pattern_type": "procedure",
+      "battery_proof": {
+       "prueba": "microtest_9_9",
+       "log": "bateria_patrones_proc_v3.log"
+      },
+      "id": "P-TELEMETRIA-COHERENTE-001"
+     }
+    ]
+   }
+  ]
+ },
+ "procedencia_motor": {
+  "spec_version": "1.0",
+  "motivo": "V3: procedencia del motor (refs_nivel1 de contracts) sembrada antes del contract_sync",
+  "impacto": {
+   "nodos": [],
+   "no_visibles": [
+    "ADR-001",
+    "ADR-002",
+    "ADR-003",
+    "ADR-004",
+    "ADR-010",
+    "ADR-011",
+    "ADR-012",
+    "ADR-013",
+    "ADR-014",
+    "ADR-015",
+    "ADR-016",
+    "ADR-017",
+    "ADR-018",
+    "ADR-019",
+    "ADR-020",
+    "ADR-021",
+    "ADR-024",
+    "ADR-026",
+    "ADR-027",
+    "ADR-028",
+    "ADR-033",
+    "ADR-037",
+    "ADR-038",
+    "ADR-039",
+    "ADR-043",
+    "ADR-046",
+    "ADR-047",
+    "ADR-048",
+    "ADR-051",
+    "PDR-005",
+    "PDR-009",
+    "PDR-011"
+   ],
+   "nodos_transitivos": []
+  },
+  "operations": [
+   {
+    "op": "decision_upsert",
+    "id": "ADR-001",
+    "domain": "arquitectura",
+    "title": "Procedencia del motor (ADR-001)",
+    "estado": "accepted",
+    "decision_txt": "Registro de decisiones con id estable. — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-002",
+    "domain": "arquitectura",
+    "title": "Procedencia del motor (ADR-002)",
+    "estado": "accepted",
+    "decision_txt": "Sin números a mano: cada cifra declarada se recalcula desde la base. — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-003",
+    "domain": "arquitectura",
+    "title": "Procedencia del motor (ADR-003)",
+    "estado": "accepted",
+    "decision_txt": "Contratos generados automáticamente por AST (tgd_contract_scan). — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-004",
+    "domain": "arquitectura",
+    "title": "Procedencia del motor (ADR-004)",
+    "estado": "accepted",
+    "decision_txt": "Grafo sin huérfanos (GRAPH_ORPHAN): todo nodo declarado conectado. — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-010",
+    "domain": "arquitectura",
+    "title": "Procedencia del motor (ADR-010)",
+    "estado": "accepted",
+    "decision_txt": "SSoT relacional: la base es la única fuente de verdad. — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-011",
+    "domain": "arquitectura",
+    "title": "Procedencia del motor (ADR-011)",
+    "estado": "accepted",
+    "decision_txt": "Gate de absorción de herramientas externas. — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-012",
+    "domain": "arquitectura",
+    "title": "Procedencia del motor (ADR-012)",
+    "estado": "accepted",
+    "decision_txt": "Operador de enmienda (tgd_amend) como única puerta. — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-013",
+    "domain": "arquitectura",
+    "title": "Procedencia del motor (ADR-013)",
+    "estado": "accepted",
+    "decision_txt": "Escritores declarados en store_writers. — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-014",
+    "domain": "arquitectura",
+    "title": "Procedencia del motor (ADR-014)",
+    "estado": "accepted",
+    "decision_txt": "Límites y raíz de confianza del motor. — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-015",
+    "domain": "arquitectura",
+    "title": "Procedencia del motor (ADR-015)",
+    "estado": "accepted",
+    "decision_txt": "Guard total + token TX_OWNER + sello application_id. — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-016",
+    "domain": "arquitectura",
+    "title": "Procedencia del motor (ADR-016)",
+    "estado": "accepted",
+    "decision_txt": "Onboarding por Skill (fase F). — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-017",
+    "domain": "arquitectura",
+    "title": "Procedencia del motor (ADR-017)",
+    "estado": "accepted",
+    "decision_txt": "SCHEMA_V3 y bindings de dominio. — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-018",
+    "domain": "arquitectura",
+    "title": "Procedencia del motor (ADR-018)",
+    "estado": "accepted",
+    "decision_txt": "Memoria evolutiva (system_patterns + bóveda). — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-019",
+    "domain": "arquitectura",
+    "title": "Procedencia del motor (ADR-019)",
+    "estado": "accepted",
+    "decision_txt": "Telemetría de uso de patrones. — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-020",
+    "domain": "arquitectura",
+    "title": "Procedencia del motor (ADR-020)",
+    "estado": "accepted",
+    "decision_txt": "Vistas deterministas regenerables del SSoT. — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-021",
+    "domain": "arquitectura",
+    "title": "Procedencia del motor (ADR-021)",
+    "estado": "accepted",
+    "decision_txt": "Diario de auditoría (audit_sessions/findings/reasoning). — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-024",
+    "domain": "arquitectura",
+    "title": "Procedencia del motor (ADR-024)",
+    "estado": "accepted",
+    "decision_txt": "Provenance en audit_findings. — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-026",
+    "domain": "arquitectura",
+    "title": "Procedencia del motor (ADR-026)",
+    "estado": "accepted",
+    "decision_txt": "Pared preflight (D13P) antes de la puerta. — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-027",
+    "domain": "arquitectura",
+    "title": "Procedencia del motor (ADR-027)",
+    "estado": "accepted",
+    "decision_txt": "Árbitro de patrones de forma (F16). — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-028",
+    "domain": "arquitectura",
+    "title": "Procedencia del motor (ADR-028)",
+    "estado": "accepted",
+    "decision_txt": "Contratos del vaciador evolutivo NEW-E. — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-033",
+    "domain": "arquitectura",
+    "title": "Procedencia del motor (ADR-033)",
+    "estado": "accepted",
+    "decision_txt": "Auto-derivación del grafo de criterios y módulos. — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-037",
+    "domain": "arquitectura",
+    "title": "Procedencia del motor (ADR-037)",
+    "estado": "accepted",
+    "decision_txt": "Enum v9 de tipo_arista 'usa' y su re-derivación. — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-038",
+    "domain": "arquitectura",
+    "title": "Procedencia del motor (ADR-038)",
+    "estado": "accepted",
+    "decision_txt": "Observabilidad: deliverables, derivaciones, conteos. — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-039",
+    "domain": "arquitectura",
+    "title": "Procedencia del motor (ADR-039)",
+    "estado": "accepted",
+    "decision_txt": "Ancla de diarios y CONNECTIONS_INDEX. — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-043",
+    "domain": "arquitectura",
+    "title": "Procedencia del motor (ADR-043)",
+    "estado": "accepted",
+    "decision_txt": "Bóker de permisos zero trust (carril B). — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-046",
+    "domain": "arquitectura",
+    "title": "Procedencia del motor (ADR-046)",
+    "estado": "accepted",
+    "decision_txt": "Gate de planes Parte 0 + FIX_REPORT. — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-047",
+    "domain": "arquitectura",
+    "title": "Procedencia del motor (ADR-047)",
+    "estado": "accepted",
+    "decision_txt": "Pared-puerta conformes (formas declaradas). — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-048",
+    "domain": "arquitectura",
+    "title": "Procedencia del motor (ADR-048)",
+    "estado": "accepted",
+    "decision_txt": "Eslabones anclados a tareas completadas. — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-051",
+    "domain": "arquitectura",
+    "title": "Procedencia del motor (ADR-051)",
+    "estado": "accepted",
+    "decision_txt": "Adversarialidad del motor como ley (battery_proof). — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "PDR-005",
+    "domain": "proceso",
+    "title": "Procedencia del motor (PDR-005)",
+    "estado": "accepted",
+    "decision_txt": "Diario de entregables del taller. — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "PDR-009",
+    "domain": "proceso",
+    "title": "Procedencia del motor (PDR-009)",
+    "estado": "accepted",
+    "decision_txt": "Baterías f11c del motor. — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "PDR-011",
+    "domain": "proceso",
+    "title": "Procedencia del motor (PDR-011)",
+    "estado": "accepted",
+    "decision_txt": "Flujo de impacto y adaptación de enmiendas. — decisión del motor TGD heredada (referenciada por los contratos AST de los módulos)."
+   }
+  ]
+ },
+ "anclaje_agnostico": {
+  "spec_version": "1.0",
+  "motivo": "V3 anclaje agnóstico: 27 bindings + nodos + criterios + flujos + escritores + elementos PAUSA",
+  "impacto": {
+   "nodos": [
+    "ADR-100",
+    "ADR-101",
+    "GOB1",
+    "OPS1",
+    "MUL1",
+    "REG1",
+    "REG2",
+    "REG3"
+   ],
+   "no_visibles": [
+    "ACTA1",
+    "ADR-107",
+    "ADR-108",
+    "COLA1",
+    "COT1",
+    "DER1",
+    "EVI1",
+    "GATE1",
+    "GEN1",
+    "GRAF1",
+    "JUEZ1",
+    "NOT1",
+    "PUB1",
+    "SIN1",
+    "ELEM-VEREDICTO-PAUSA",
+    "CRIT:CRI-FAIL",
+    "CRIT:CRI-FAN",
+    "CRIT:CRI-GATE",
+    "CRIT:CRI-SLA"
+   ],
+   "nodos_transitivos": []
+  },
+  "operations": [
+   {
+    "op": "decision_upsert",
+    "id": "ADR-107",
+    "domain": "arquitectura",
+    "title": "Nodos operativos del sistema agnóstico (gate, juez, grafo, evidencia)",
+    "estado": "accepted",
+    "decision_txt": "El sistema agnóstico declara sus nodos operativos: grafo de derivaciones sincronizado (GRAPH_SYNC_STALE: ante la duda corren TODOS los tests), evidencia estable fuente única de reconstrucción, gate de absorción (todo MCP con capacidad pasa por el Gate de Absorción: la skill entra por protocolo, el MCP por la puerta trasera está prohibido), y despliegue donde el registro inicial de skills y decisiones se llena en N0/N1 antes de encender el gate."
+   },
+   {
+    "op": "process_insert",
+    "id": "SIN1",
+    "level": 2,
+    "name": "Sincronizador del grafo",
+    "description": "Mantiene el grafo de derivaciones coherente con el SSoT"
+   },
+   {
+    "op": "store_insert",
+    "id": "GRAF1",
+    "name": "Grafo de derivaciones",
+    "writer": "SIN1",
+    "description": "Aristas del sistema (deriva/afecta/autoriza)"
+   },
+   {
+    "op": "process_insert",
+    "id": "COT1",
+    "level": 2,
+    "name": "Cotejo de objeciones",
+    "description": "Cotejo de objeciones y disenso del Propietario contra el registro antes de cerrar: sin disenso evaluado no hay veredicto"
+   },
+   {
+    "op": "process_insert",
+    "id": "GATE1",
+    "level": 1,
+    "name": "Gate de cambios",
+    "description": "Puerta de enmiendas: toda escritura del SSoT pasa por tgd_amend (carril A)"
+   },
+   {
+    "op": "process_insert",
+    "id": "JUEZ1",
+    "level": 1,
+    "name": "Juez del veredicto",
+    "description": "Validador: emite el veredicto y su diario (changeset_outcome); nadie lo edita"
+   },
+   {
+    "op": "store_insert",
+    "id": "ACTA1",
+    "name": "Actas del juez",
+    "writer": "JUEZ1",
+    "description": "Diario del juez: outcomes y actas firmadas"
+   },
+   {
+    "op": "process_insert",
+    "id": "GEN1",
+    "level": 2,
+    "name": "Generador de expediente",
+    "description": "tgd_generate_project_docs: expediente del sistema desde el SSoT"
+   },
+   {
+    "op": "process_insert",
+    "id": "PUB1",
+    "level": 2,
+    "name": "Publicador de vistas",
+    "description": "tgd_generate_views + tgd_manifest: publicación atómica UNA corrida"
+   },
+   {
+    "op": "store_insert",
+    "id": "EVI1",
+    "name": "Evidencia de fases",
+    "writer": "GOB1",
+    "description": "Evidencia VIVA y estable de fases (logs, jsons, actas)"
+   },
+   {
+    "op": "store_insert",
+    "id": "DER1",
+    "name": "Derivados del SSoT",
+    "writer": "SIN1",
+    "description": "Vistas y documentación generada"
+   },
+   {
+    "op": "store_insert",
+    "id": "COLA1",
+    "name": "Cola humana de decisiones",
+    "writer": "GOB1",
+    "description": "Preguntas al Propietario pendientes de decisión"
+   },
+   {
+    "op": "process_insert",
+    "id": "NOT1",
+    "level": 2,
+    "name": "Notificador de pausa",
+    "description": "Notifica pausas y bloqueos que requieren decisión humana (cola COLA1)"
+   },
+   {
+    "op": "entity_upsert",
+    "entities": [
+     {
+      "id": "ENT-PROPIETARIO",
+      "kind": "humano",
+      "name": "Propietario",
+      "descripcion": "Decididor humano final (voz y voto)",
+      "ref_decision": "ADR-100"
+     }
+    ]
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-108",
+    "domain": "arquitectura",
+    "title": "Límites de contrato y fan-out máximo (F13)",
+    "estado": "accepted",
+    "decision_txt": "Los contratos del motor respetan el límite F13 (48 KB por módulo) y declaran fan-out máximo con criterio verificable: un archivo no puede arrastrar medio proyecto sin que el cotejo lo note."
+   },
+   {
+    "op": "criteria_insert",
+    "criteria": [
+     {
+      "code": "CRI-SLA",
+      "decision_id": "ADR-101",
+      "severity": "bloqueante",
+      "criterion": "SLA de conflictos humanos: 72 horas con fallback de escalado — el flujo decae, no el sistema",
+      "cotejo": "conteo de conflictos abiertos > 72h sobre la cola humana"
+     },
+     {
+      "code": "CRI-GATE",
+      "decision_id": "ADR-100",
+      "severity": "bloqueante",
+      "criterion": "Toda objeción del Propietario se resuelve con evidencia del SSoT o se declara deuda",
+      "cotejo": "cotejo del registro de objeciones contra evidencia DECLARADA"
+     },
+     {
+      "code": "CRI-FAIL",
+      "decision_id": "ADR-107",
+      "severity": "bloqueante",
+      "criterion": "Fail-closed: divergencia grafo↔SSoT aborta la publicación; ante la duda corren TODOS los tests",
+      "cotejo": "diff grafo derivado vs aristas vivas en el changeset"
+     },
+     {
+      "code": "CRI-FAN",
+      "decision_id": "ADR-108",
+      "severity": "bloqueante",
+      "criterion": "Fan-out de un nodo ≤ límite declarado; exceso → refactor por división (precedente F13)",
+      "cotejo": "conteo de aristas por nodo vs límite del criterio"
+     }
+    ]
+   },
+   {
+    "op": "element_insert",
+    "elements": [
+     {
+      "id": "ELEM-VEREDICTO-PAUSA",
+      "formato_dominio": "veredicto del juez con estado PAUSA: bloquea commit y notifica (fail-closed)",
+      "regla": "en PAUSA el commit se bloquea y el propietario recibe la notificación",
+      "ref_decision": "ADR-100",
+      "estado": "active"
+     },
+     {
+      "id": "documento",
+      "formato_dominio": "documento gobernado del SSoT",
+      "regla": "todo documento del registro canónico lleva su decisión de Nivel 1",
+      "estado": "active"
+     },
+     {
+      "id": "movimiento",
+      "formato_dominio": "movimiento operativo",
+      "regla": "operación del dominio del adoptante con sello y SLA",
+      "estado": "active"
+     },
+     {
+      "id": "pieza",
+      "formato_dominio": "entregable producido",
+      "regla": "artefacto producido con resguardo",
+      "estado": "active"
+     },
+     {
+      "id": "PAUSA",
+      "formato_dominio": "estado de pausa del juez: {motivo, notificación}",
+      "regla": "PAUSA bloquea el commit y notifica al propietario (fail-closed)",
+      "estado": "active"
+     }
+    ]
+   },
+   {
+    "op": "literal_insert",
+    "literals": [
+     {
+      "literal": "documento",
+      "fuente": "flujo nivel 1 documentos gobernados"
+     },
+     {
+      "literal": "movimiento",
+      "fuente": "flujo nivel 2 movimiento operativo"
+     },
+     {
+      "literal": "pieza",
+      "fuente": "flujo nivel 2 entregables producidos"
+     }
+    ]
+   },
+   {
+    "op": "store_record_upsert",
+    "store_id": "ACTA1",
+    "registro": "ACTA-V3",
+    "composicion": "{\"raiz_firmada\": \"raiz_merkle_evidencia\", \"fase\": \"V3\", \"tipo\": \"hijo_agnostico\"}"
+   },
+   {
+    "op": "flow_add",
+    "nivel": 1,
+    "etiqueta": "acta sin firmar",
+    "composicion": "documento",
+    "origen": "GATE1",
+    "destino": "JUEZ1"
+   },
+   {
+    "op": "flow_add",
+    "nivel": 1,
+    "etiqueta": "acta firmada",
+    "composicion": "documento",
+    "origen": "JUEZ1",
+    "destino": "ACTA1"
+   },
+   {
+    "op": "flow_add",
+    "nivel": 2,
+    "etiqueta": "readme_regenerado",
+    "composicion": "documento",
+    "origen": "GEN1",
+    "destino": "PUB1"
+   },
+   {
+    "op": "flow_add",
+    "nivel": 2,
+    "etiqueta": "objeciones + disenso",
+    "composicion": "documento",
+    "origen": "ENT-PROPIETARIO",
+    "destino": "COT1"
+   },
+   {
+    "op": "flow_add",
+    "nivel": 2,
+    "etiqueta": "notificación de pausa",
+    "composicion": "documento",
+    "origen": "NOT1",
+    "destino": "ENT-PROPIETARIO"
+   },
+   {
+    "op": "flow_add",
+    "nivel": 2,
+    "etiqueta": "grafo sincronizado",
+    "composicion": "documento",
+    "origen": "GRAF1",
+    "destino": "SIN1"
+   },
+   {
+    "op": "flow_add",
+    "nivel": 2,
+    "etiqueta": "cola humana de decisiones",
+    "composicion": "documento",
+    "origen": "COT1",
+    "destino": "COLA1"
+   },
+   {
+    "op": "flow_add",
+    "nivel": 2,
+    "etiqueta": "evidencia de fases",
+    "composicion": "documento",
+    "origen": "GOB1",
+    "destino": "EVI1"
+   },
+   {
+    "op": "flow_add",
+    "nivel": 2,
+    "etiqueta": "derivados publicados",
+    "composicion": "documento",
+    "origen": "PUB1",
+    "destino": "DER1"
+   },
+   {
+    "op": "dependency_add",
+    "edges": [
+     {
+      "origen": "GRAF1",
+      "destino": "ADR-107",
+      "tipo_arista": "deriva"
+     },
+     {
+      "origen": "EVI1",
+      "destino": "ADR-100",
+      "tipo_arista": "deriva"
+     },
+     {
+      "origen": "EVI1",
+      "destino": "DER1",
+      "tipo_arista": "deriva"
+     },
+     {
+      "origen": "DER1",
+      "destino": "ADR-107",
+      "tipo_arista": "deriva"
+     },
+     {
+      "origen": "ACTA1",
+      "destino": "ADR-100",
+      "tipo_arista": "deriva"
+     },
+     {
+      "origen": "COLA1",
+      "destino": "ADR-101",
+      "tipo_arista": "deriva"
+     },
+     {
+      "origen": "COT1",
+      "destino": "ADR-100",
+      "tipo_arista": "deriva"
+     },
+     {
+      "origen": "GATE1",
+      "destino": "ADR-100",
+      "tipo_arista": "deriva"
+     },
+     {
+      "origen": "JUEZ1",
+      "destino": "ADR-100",
+      "tipo_arista": "deriva"
+     },
+     {
+      "origen": "GEN1",
+      "destino": "ADR-107",
+      "tipo_arista": "deriva"
+     },
+     {
+      "origen": "PUB1",
+      "destino": "ADR-107",
+      "tipo_arista": "deriva"
+     },
+     {
+      "origen": "SIN1",
+      "destino": "ADR-107",
+      "tipo_arista": "deriva"
+     },
+     {
+      "origen": "NOT1",
+      "destino": "ADR-101",
+      "tipo_arista": "deriva"
+     },
+     {
+      "origen": "MUL1",
+      "destino": "ADR-101",
+      "tipo_arista": "deriva"
+     },
+     {
+      "origen": "OPS1",
+      "destino": "ADR-101",
+      "tipo_arista": "deriva"
+     },
+     {
+      "origen": "GOB1",
+      "destino": "ADR-100",
+      "tipo_arista": "deriva"
+     },
+     {
+      "origen": "ENT-PROPIETARIO",
+      "destino": "ADR-100",
+      "tipo_arista": "deriva"
+     }
+    ]
+   },
+   {
+    "op": "store_writer_declare",
+    "store_id": "REG1",
+    "writer": "GOB1",
+    "registro": "documento",
+    "motivo": "escritor primario del registro canónico",
+    "primario": true
+   },
+   {
+    "op": "store_writer_declare",
+    "store_id": "REG2",
+    "writer": "OPS1",
+    "registro": "movimiento",
+    "motivo": "escritor primario del diario operativo",
+    "primario": true
+   },
+   {
+    "op": "store_writer_declare",
+    "store_id": "REG3",
+    "writer": "MUL1",
+    "registro": "pieza",
+    "motivo": "escritor primario del archivo de entregables",
+    "primario": true
+   },
+   {
+    "op": "store_writer_declare",
+    "store_id": "ACTA1",
+    "writer": "JUEZ1",
+    "registro": "ACTA-V3",
+    "motivo": "el juez firma el acta, no el gate (F07)",
+    "primario": true
+   },
+   {
+    "op": "store_writer_declare",
+    "store_id": "COLA1",
+    "writer": "COT1",
+    "registro": "objeciones + disenso",
+    "motivo": "el cotejo deposita los conflictos humanos",
+    "primario": true
+   },
+   {
+    "op": "store_writer_declare",
+    "store_id": "EVI1",
+    "writer": "GOB1",
+    "registro": "documento",
+    "motivo": "gobierno documental deposita la evidencia",
+    "primario": true
+   },
+   {
+    "op": "store_writer_declare",
+    "store_id": "DER1",
+    "writer": "PUB1",
+    "registro": "documento",
+    "motivo": "el publicador deposita los derivados",
+    "primario": true
+   },
+   {
+    "op": "bindings_upsert",
+    "bindings": [
+     {
+      "clave": "decision_tests_efimeros",
+      "valor": "ADR-103",
+      "tipo_valor": "decision",
+      "descripcion": "Tests efímeros fuera del SSoT (A01)",
+      "ref_decision": "ADR-103"
+     },
+     {
+      "clave": "almacen_grafo",
+      "valor": "GRAF1",
+      "tipo_valor": "almacen",
+      "descripcion": "Grafo de derivaciones (A02)",
+      "ref_decision": "ADR-107"
+     },
+     {
+      "clave": "proceso_sincronizador",
+      "valor": "SIN1",
+      "tipo_valor": "proceso",
+      "descripcion": "Sincronizador del grafo (A02)",
+      "ref_decision": "ADR-107"
+     },
+     {
+      "clave": "decision_sla",
+      "valor": "ADR-101",
+      "tipo_valor": "decision",
+      "descripcion": "SLA de conflictos (A03)",
+      "ref_decision": "ADR-101"
+     },
+     {
+      "clave": "criterio_sla",
+      "valor": "CRI-SLA",
+      "tipo_valor": "criterio",
+      "descripcion": "Criterio SLA medible (A03)",
+      "ref_decision": "ADR-101"
+     },
+     {
+      "clave": "proceso_cotejo",
+      "valor": "COT1",
+      "tipo_valor": "proceso",
+      "descripcion": "Cotejo de objeciones (A04)",
+      "ref_decision": "ADR-100"
+     },
+     {
+      "clave": "criterio_gate_objeciones",
+      "valor": "CRI-GATE",
+      "tipo_valor": "criterio",
+      "descripcion": "Gate de objeciones (A04)",
+      "ref_decision": "ADR-100"
+     },
+     {
+      "clave": "elemento_veredicto",
+      "valor": "ELEM-VEREDICTO-PAUSA",
+      "tipo_valor": "elemento",
+      "descripcion": "Elemento veredicto del juez con PAUSA (DFD-3)",
+      "ref_decision": "ADR-100"
+     },
+     {
+      "clave": "decision_absorcion",
+      "valor": "ADR-107",
+      "tipo_valor": "decision",
+      "descripcion": "Absorción por el Gate de Absorción (F03)",
+      "ref_decision": "ADR-107"
+     },
+     {
+      "clave": "decision_grafo",
+      "valor": "ADR-107",
+      "tipo_valor": "decision",
+      "descripcion": "Grafo fail-closed GRAPH_SYNC_STALE (F04)",
+      "ref_decision": "ADR-107"
+     },
+     {
+      "clave": "criterio_fail_closed",
+      "valor": "CRI-FAIL",
+      "tipo_valor": "criterio",
+      "descripcion": "Fail-closed del grafo (F04)",
+      "ref_decision": "ADR-107"
+     },
+     {
+      "clave": "almacen_evidencia",
+      "valor": "EVI1",
+      "tipo_valor": "almacen",
+      "descripcion": "Evidencia de fases (F05)",
+      "ref_decision": "ADR-100"
+     },
+     {
+      "clave": "almacen_derivado",
+      "valor": "DER1",
+      "tipo_valor": "almacen",
+      "descripcion": "Derivados del SSoT (F05)",
+      "ref_decision": "ADR-107"
+     },
+     {
+      "clave": "decision_despliegue",
+      "valor": "ADR-107",
+      "tipo_valor": "decision",
+      "descripcion": "Despliegue y registro inicial N1 (F06)",
+      "ref_decision": "ADR-107"
+     },
+     {
+      "clave": "proceso_gate",
+      "valor": "GATE1",
+      "tipo_valor": "proceso",
+      "descripcion": "Gate de cambios (F07)",
+      "ref_decision": "ADR-100"
+     },
+     {
+      "clave": "proceso_juez",
+      "valor": "JUEZ1",
+      "tipo_valor": "proceso",
+      "descripcion": "Juez del veredicto (F07)",
+      "ref_decision": "ADR-100"
+     },
+     {
+      "clave": "almacen_acta",
+      "valor": "ACTA1",
+      "tipo_valor": "almacen",
+      "descripcion": "Actas del juez (F07/F11)",
+      "ref_decision": "ADR-100"
+     },
+     {
+      "clave": "registro_acta",
+      "valor": "ACTA-V3",
+      "tipo_valor": "registro",
+      "descripcion": "Registro de acta (F11)",
+      "ref_decision": "ADR-100"
+     },
+     {
+      "clave": "almacen_cola_humana",
+      "valor": "COLA1",
+      "tipo_valor": "almacen",
+      "descripcion": "Cola humana de decisiones (F12)",
+      "ref_decision": "ADR-101"
+     },
+     {
+      "clave": "decision_limites_contrato",
+      "valor": "ADR-108",
+      "tipo_valor": "decision",
+      "descripcion": "Límites de contrato F13 (F13)",
+      "ref_decision": "ADR-108"
+     },
+     {
+      "clave": "criterio_fanout",
+      "valor": "CRI-FAN",
+      "tipo_valor": "criterio",
+      "descripcion": "Fan-out por criterio (F13)",
+      "ref_decision": "ADR-108"
+     },
+     {
+      "clave": "proceso_notificador_pausa",
+      "valor": "NOT1",
+      "tipo_valor": "proceso",
+      "descripcion": "Notificador de pausa (F14)",
+      "ref_decision": "ADR-101"
+     },
+     {
+      "clave": "entidad_propietario",
+      "valor": "ENT-PROPIETARIO",
+      "tipo_valor": "entidad",
+      "descripcion": "Propietario decididor (F14)",
+      "ref_decision": "ADR-100"
+     },
+     {
+      "clave": "proceso_generador_readme",
+      "valor": "GEN1",
+      "tipo_valor": "proceso",
+      "descripcion": "Generador de expediente (F10)",
+      "ref_decision": "ADR-107"
+     },
+     {
+      "clave": "proceso_publicador",
+      "valor": "PUB1",
+      "tipo_valor": "proceso",
+      "descripcion": "Publicador de vistas y manifiesto (F10)",
+      "ref_decision": "ADR-107"
+     }
+    ]
+   }
+  ]
+ },
+ "x1_entidades": {
+  "spec_version": "1.0",
+  "motivo": "V3 X1 (ADR-033): elementos derivados registrados como entidades — nodos declarados para H06/H07",
+  "impacto": {
+   "nodos": [],
+   "no_visibles": [
+    "documento",
+    "movimiento",
+    "pieza",
+    "PAUSA",
+    "ELEM-VEREDICTO-PAUSA"
+   ],
+   "nodos_transitivos": []
+  },
+  "operations": [
+   {
+    "op": "entity_upsert",
+    "entities": [
+     {
+      "id": "documento",
+      "kind": "almacen_logico",
+      "name": "Átomo documento",
+      "descripcion": "Nodo derivado: átomo de composición de flujos (F02)",
+      "ref_decision": "ADR-100"
+     },
+     {
+      "id": "movimiento",
+      "kind": "almacen_logico",
+      "name": "Átomo movimiento",
+      "descripcion": "Nodo derivado: átomo de composición de flujos (F02)",
+      "ref_decision": "ADR-101"
+     },
+     {
+      "id": "pieza",
+      "kind": "almacen_logico",
+      "name": "Átomo pieza",
+      "descripcion": "Nodo derivado: átomo de composición de flujos (F02)",
+      "ref_decision": "ADR-101"
+     },
+     {
+      "id": "PAUSA",
+      "kind": "almacen_logico",
+      "name": "Átomo PAUSA",
+      "descripcion": "Nodo derivado: estado de pausa del juez (DFD-3)",
+      "ref_decision": "ADR-101"
+     },
+     {
+      "id": "ELEM-VEREDICTO-PAUSA",
+      "kind": "almacen_logico",
+      "name": "Elemento veredicto con PAUSA",
+      "descripcion": "Nodo derivado: veredicto del juez con estado PAUSA (DFD-3)",
+      "ref_decision": "ADR-100"
+     }
+    ]
+   }
+  ]
+ },
+ "remate_final": {
+  "spec_version": "1.0",
+  "motivo": "V3 remate final: F05/F11/A01/A03/H07 — textos exigidos por los checks y aristas de huérfanos",
+  "impacto": {
+   "nodos": [
+    "EVI1",
+    "DER1",
+    "ACTA1",
+    "ADR-100",
+    "ADR-101",
+    "ADR-103",
+    "ADR-107",
+    "COLA1",
+    "COT1",
+    "ENT-PROPIETARIO",
+    "GATE1",
+    "GOB1",
+    "GRAF1",
+    "JUEZ1",
+    "MUL1",
+    "NOT1",
+    "OPS1",
+    "REG1",
+    "REG2",
+    "REG3",
+    "CRIT:CRI-FAIL",
+    "CRIT:CRI-FAN",
+    "CRIT:CRI-GATE",
+    "CRIT:CRI-SLA",
+    "ELEM-VEREDICTO-PAUSA",
+    "PAUSA",
+    "documento",
+    "movimiento",
+    "pieza",
+    "ACTA1",
+    "COT1",
+    "ENT-PROPIETARIO",
+    "EVI1",
+    "GATE1",
+    "GOB1",
+    "JUEZ1",
+    "REG1",
+    "COLA1",
+    "MUL1",
+    "NOT1",
+    "OPS1",
+    "REG2",
+    "REG3"
+   ],
+   "no_visibles": [],
+   "nodos_transitivos": []
+  },
+  "operations": [
+   {
+    "op": "store_amend",
+    "id": "EVI1",
+    "suffix": " — fuente única de reconstrucción del almacén derivado"
+   },
+   {
+    "op": "store_amend",
+    "id": "DER1",
+    "suffix": " — reconstruible 100% desde EVI1 (regenerado por generate_views/docs)"
+   },
+   {
+    "op": "store_record_upsert",
+    "store_id": "ACTA1",
+    "registro": "ACTA-V3",
+    "composicion": "{\"raiz_firmada\": \"raiz_merkle_evidencia\", \"entrada_evidencia\": \"04_Evidencia_Correcciones/\", \"fase\": \"V3\", \"tipo\": \"hijo_agnostico\"}"
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-103",
+    "domain": "arquitectura",
+    "title": "ADR-055 (V3-P3/F3): la llave del hijo nace en la máquina del adoptante",
+    "estado": "accepted",
+    "decision_txt": "La llave raíz del hijo nace en la máquina del adoptante al instalar (secrets.token_hex(32)); el instalador dual (sh/ps1) no transporta claves; la activación re-sella el manifiesto. Los tests de ejecución del propio gate son efímeros: se regeneran por ciclo en sandbox (no son código de producto) y el gate se prueba con un doble en memoria — el caso base del testeador. Medido en V3-F3: hijo VERDE 51/51 ×2 con GSH determinista, invariante a la clave que firma."
+   },
+   {
+    "op": "decision_upsert",
+    "id": "ADR-101",
+    "domain": "arquitectura",
+    "title": "Red de conexiones y navegación del agente",
+    "estado": "accepted",
+    "decision_txt": "El agente navega el sistema por la red de conexiones declaradas (productor→consumidores→alimenta_gate, CONNECTIONS_INDEX) y el grafo de derivaciones; activa procesos paralelos en sandbox ANTES de cualquier riesgo que dañe los principios del core. SLA de conflictos humanos: 72 horas con fallback de escalado a la cola humana — el flujo decae, no el sistema; un conflicto sin respuesta jamás congela el proyecto."
+   }
+  ]
+ },
+ "h07_cierre": {
+  "spec_version": "1.0",
+  "motivo": "V3 cierre H07: decisiones V3 (ADR-102..106) ancladas al grafo con aristas deriva",
+  "impacto": {
+   "nodos": [
+    "ACTA1",
+    "COT1",
+    "CRIT:CRI-FAIL",
+    "CRIT:CRI-GATE",
+    "DER1",
+    "ELEM-VEREDICTO-PAUSA",
+    "ENT-PROPIETARIO",
+    "EVI1",
+    "GATE1",
+    "GEN1",
+    "GOB1",
+    "GRAF1",
+    "JUEZ1",
+    "PUB1",
+    "REG1",
+    "SIN1",
+    "documento"
+   ],
+   "no_visibles": [],
+   "nodos_transitivos": []
+  },
+  "operations": [
+   {
+    "op": "dependency_add",
+    "edges": [
+     {
+      "origen": "ADR-102",
+      "destino": "ADR-100",
+      "tipo_arista": "deriva"
+     },
+     {
+      "origen": "ADR-103",
+      "destino": "ADR-107",
+      "tipo_arista": "deriva"
+     },
+     {
+      "origen": "ADR-104",
+      "destino": "ADR-107",
+      "tipo_arista": "deriva"
+     },
+     {
+      "origen": "ADR-105",
+      "destino": "ADR-107",
+      "tipo_arista": "deriva"
+     },
+     {
+      "origen": "ADR-106",
+      "destino": "ADR-107",
+      "tipo_arista": "deriva"
+     }
+    ]
+   }
+  ]
+ },
+ "contract_sync": {
+  "spec_version": "1.0",
+  "motivo": "V3: contract_sync — re-ancla los 39 contratos AST y re-deriva las aristas usa (OBS-2)",
+  "impacto": {
+   "nodos": [],
+   "no_visibles": [],
+   "nodos_transitivos": []
+  },
+  "contract_sync": true,
+  "operations": [
+   {
+    "op": "contract_sync"
+   }
+  ]
+ },
+ "deudas_honestas": {
+  "spec_version": "1.0",
+  "motivo": "V6 · MEDICIONES HONESTAS del observador retirado (F22-Q-V6), registradas como deudas por la puerta (PDR-007): el panorama se retira del core; su visión queda como deudas declaradas, no como código firmado. El observador no forma parte del core que observa.",
+  "impacto": {
+   "nodos": [],
+   "no_visibles": [],
+   "nodos_transitivos": []
+  },
+  "operations": [
+   {
+    "op": "debt_insert",
+    "debts": [
+     {
+      "id": "DEUDA-V6-PANORAMA-01",
+      "hallazgo": "PANORAMA-01",
+      "categoria": "cobertura_verificacion",
+      "motivo": "Cobertura crónica check↔patrón 0 % por diseño: los checks del motor no ejecutan los patrones de la bóveda (regla de bóveda); medido por el panorama retirado en F22-Q-V5. Requiere programa de telemetría dedicado para cerrarse.",
+      "fecha": "2026-11-11",
+      "plazo": "próximo ciclo de gobierno (P1)",
+      "estado": "declarada"
+     },
+     {
+      "id": "DEUDA-V6-PANORAMA-02",
+      "hallazgo": "PANORAMA-02",
+      "categoria": "telemetria_patrones",
+      "motivo": "37/42 patrones de la bóveda sin telemetría jamás registrada: 'nunca usado' puede ser 'nunca visto'. Medido por el panorama retirado en F22-Q-V5; cerrar exige exposiciones reales o deprecación.",
+      "fecha": "2026-11-11",
+      "plazo": "próximo ciclo de gobierno (P1)",
+      "estado": "declarada"
+     },
+     {
+      "id": "DEUDA-V6-PANORAMA-03",
+      "hallazgo": "PANORAMA-03",
+      "categoria": "divergencia_boveda_bd",
+      "motivo": "Bóveda 30 patrones vs BD 42: divergencia medida por el panorama retirado en F22-Q-V5 (la bóveda de producción no contiene todos los patrones gobernados). Cerrar exige sincronización bóveda↔BD.",
+      "fecha": "2026-11-11",
+      "plazo": "próximo ciclo de gobierno (P1)",
+      "estado": "declarada"
+     }
+    ]
+   }
+  ]
+ }
+}

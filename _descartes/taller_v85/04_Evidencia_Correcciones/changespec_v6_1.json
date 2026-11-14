@@ -1,0 +1,138 @@
+{
+ "spec_version": "6.1",
+ "expect_hash": "a86989f850fc46a20604792111c1cedecf704a36648c2a58b9b804877fbcc123",
+ "motivo": "Fase 6 — verdad antes que el código (ADR-012): enmiendas ADR-014 (superficie anclada extendida: registro de publicaciones y pliego del auditor; mitigación ⑤b a los TRES valores del canal externo tras NEW-C; cláusula 7 con residuales nombrados) y ADR-015 (bijection VIEW_PUBLICATION_BIJECTION en H01, puerta canónica PUERTA_NO_CANONICA en el guard de views, ancla de instrucciones INSTRUCCIONES_ANCLA, protocolo de publicación atómica PROTOCOLO_PUBLICACION con n_publicadas cotejable por NEW-03, veredicto estructurado VEREDICTO_ESTRUCTURADO_HERRAMIENTAS) + ADR-016 nuevo (núcleo limpio e instalación gobernada, FASE F: CORE_LIMPIO y ONBOARDING_AUTORIZADO). Registra 8 criterios con código estable, 1 deuda nueva (DEUDA-H20 CORE-LIMPIO-ROJO-ESPERADO), extiende DEUDA-H18 (evidencia viva pasa a tgd_logs_v6_fix, tgd_logs_v5_fix queda congelada bajo ancla) y 2 aristas para ADR-016. AUTORIZA las ediciones de motor de los changesets #36–#41 (handoff del Auditor 6, PLAN_IMPLEMENTACION_PROPUESTO_V6).",
+ "operations": [
+  {
+   "op": "decision_upsert",
+   "id": "ADR-014",
+   "domain": "arquitectura",
+   "title": "Límites y alcance declarados del taller: qué NO es este sistema",
+   "estado": "accepted",
+   "fecha": "2026-11-03",
+   "decision_txt": "Este taller es una base de gobierno documental: fuente única de verdad relacional (SSoT), motor de validación determinista y evidencia verificable, reutilizable para cualquier proyecto de software. Su alcance termina ahí, y estos límites se declaran para que ningún lector confunda declaración con capacidad (SCOPE_LIMITS_DECLARED). (1) No implementa criptografía real: la firma del manifiesto y el token de sesión usan HMAC-SHA256 con una clave simétrica embebida en el código del motor (ADR-015); no hay gestión de claves, rotación ni firmas asimétricas operativas — Merkle, Ed25519 y el anclaje RFC 3161 siguen siendo prosa declarada (DEUDA-H15). La firma ancla el paquete entregado entre publicación y auditoría; no autentica identidades. (2) No ejecuta tests en un runtime vivo: los cotejos son estructurales y deterministas sobre el SSoT (esquema, grafo, diccionario, hashes, cadenas de transacciones); no corre código de producto, no orquesta agentes reales, y el doble de referencia del gate (PDR-009) es diseño, no implementación. (3) No es un gestor de infraestructura: no despliega, no gestiona entornos N0–N3, secretos, red ni integración continua; el mapa de despliegue es documento, no ejecutor. (4) No arbitra semántica: valida forma, matemática y trazas; no juzga si una decisión es buena ni si un contenido dice la verdad sobre el mundo. (5) No resiste al dueño del sistema de archivos: quien controla el entorno completo puede reescribir el motor y re-firmar; el sistema garantiza que todo cambio deja rastro verificable, no que ningún cambio sea posible (la frontera exacta está en ADR-015). Toda capacidad fuera de este alcance entra por enmienda que lo amplíe de forma explícita (SCOPE_CREEP). (5b) SIN-IDENTIDAD-DE-OPERADOR (nombrado en fase 5, ataque A7 del Auditor 5): el motor no distingue un operador legítimo de un atacante — la clave de firma viaja dentro del perímetro que defiende y las puertas legítimas (changespec + amend + views + manifest) fabrican un paquete VERDE completo con contenido arbitrario; cerrarlo exige criptografía asimétrica o gestión de claves externa al paquete, fuera del alcance stdlib del taller (DEUDA-SIN-IDENTIDAD-DE-OPERADOR, junto a DEUDA-H15). Mitigación operativa (endurecida en fase 6 tras el vector NEW-C del Auditor 6): el propietario verifica los TRES valores del canal externo — hash de estado, firma HMAC del manifiesto y sha256 del zip —; verificar SOLO el hash de estado es insuficiente: NEW-C demostró que la falsificación de documentación publicada no toca estado gobernado y deja el hash de estado idéntico byte a byte (la firma del manifiesto y el hash del zip sí detectan esa clase). (5c) DIARIO-RESIDUAL (declarado en fase 5): el ancla de prefijo del diario del juez protege las filas hasta hasta_id; las filas añadidas tras la publicación viven sin ancla hasta la próxima (DEUDA-H16). (6) Sin cuotas de diario: defect_log crece 30 filas por corrida sin compactación ni timeouts — compactar destruiría evidencia; revisar al superar ~10⁴ filas (DEUDA-SIN-CUOTAS). (7) SUPERFICIE-ANCLADA-EXTENDIDA (enmienda fase 6, cierra NEW-C y NEW-D del Auditor 6): la superficie bajo firma se extiende al registro de publicaciones (la tabla views es el diario de vistas: H01 exige la BIYECCIÓN exacta entre lo publicado, lo regenerable por el motor y los archivos en disco, de cualquier extensión — VIEW_PUBLICATION_BIJECTION) y al pliego del auditor (00_Instrucciones_Auditor/ viaja bajo el ancla de evidencia: reescribir el README_AUDITOR o el MANIFEST.json del paquete sin re-firmar es ROJO — cierra NEW-D, el paquete ya no puede reprogramar al siguiente juez). La amnistía de contadores de TGD_07 queda acotada aritméticamente (AMNISTIA_ARITMETICA): changesets y views EXACTOS entre disco y regeneración, defect_log igual al prefijo anclado — congelar contadores a valores falsos es ROJO incluso tras re-firmar por la puerta legítima, porque el manifiesto se niega a firmar vistas rancias (PROTOCOLO_PUBLICACION). Residuales que quedan abiertos CON NOMBRE: ⑤b no se reduce (una firma hand-craft con la clave extraída sigue fabricando VERDEs completos — frontera de atribución, no de integridad), ⑤c/DEUDA-H16 siguen (apéndice del diario sin ancla hasta la próxima publicación) y la evidencia viva de la fase en curso (tgd_logs_v6_fix) sigue siendo la zona de falsificación barata declarada (DEUDA-H18).",
+   "nota_enmienda": "Responde el mandato de la fase 4: definir y documentar en el propio SSoT el límite de lo que este taller hace y lo que no hace. Se renderiza en el README dinámico (PDR-005) para que ningún auditor deba adivinarlo. ENMIENDA FASE 5 (Diseñador 5, sobre el handoff del Auditor 5): nombra el límite ⑤b SIN-IDENTIDAD-DE-OPERADOR (antes implícito en ⑤) con su mitigación de canal externo, declara el residuo del ancla de prefijo (⑤c, DEUDA-H16) y el crecimiento sin cuotas (⑥, DEUDA-SIN-CUOTAS). El hash del manifiesto de esta fase se publica fuera del paquete en la entrega de fase 5. ENMIENDA FASE 6 (Diseñador 6, sobre el handoff del Auditor 6, PLAN_IMPLEMENTACION_PROPUESTO_V6): declara cerrados en fase 6 NEW-C (VISTA-FALSA-PUBLICADA: biyección registro-disco-regeneración en H01 + puerta canónica en el guard de views + protocolo de publicación atómica) y NEW-D (INSTRUCCIONES-SIN-ANCLA: pliego del auditor bajo ancla de evidencia), endurece la mitigación ⑤b a los TRES valores del canal externo, acota aritméticamente la amnistía de contadores (C5b) y deja los residuales con nombre propio. AUTORIZA las ediciones de motor de los changesets #36–#41."
+  },
+  {
+   "op": "decision_upsert",
+   "id": "ADR-015",
+   "domain": "arquitectura",
+   "title": "Raíz de confianza del motor: guard total, token de sesión HMAC y manifiesto firmado",
+   "estado": "accepted",
+   "fecha": "2026-11-03",
+   "decision_txt": "La raíz de confianza del taller pasa a ser el código del motor: ninguna verificación de seguridad confía en tablas de la base que un atacante pudiera mutar; el validador recalcula todo desde el motor y desde el manifiesto firmado. (1) Guard total (cierra NEW-01): los disparadores cubren las 14 tablas gobernadas y los 4 diarios y metadatos (ssot_meta, changesets, views, defect_log) — 18 tablas por 3 operaciones, 54 disparadores. La marca TX_OWNER deja de ser una cadena predecible: es un par nonce:HMAC-SHA256 firmado con la clave raíz del motor; los disparadores la verifican llamando a la función tgd_tx_valid, registrada únicamente por las conexiones que abre tgd_common.connect() — una conexión ajena ni siquiera puede evaluar el guard y aborta (fail-closed). El ciclo de vida de la fila TX_OWNER ('' → token válido → '') es la única mutación de ssot_meta permitida fuera de sesión, y solo en esos dos sentidos: poner, commitear y borrar una marca falsa aborta. (2) Sello de procedencia: la base lleva PRAGMA application_id = 1413956659 (0x54474433, 'TGD3'); solo las puertas de escritura del motor (tgd_amend.py, tgd_init.py al sembrar y tgd_apply_change.py en su papel histórico) lo fijan, dentro de su transacción; todo lector del motor lo verifica y se niega a operar una base sin sellar o con sello ajeno. Es un marcador de procedencia y una valla contra bases duplicadas, no un secreto. (3) Manifiesto firmado (cierra NEW-02): STATE_MANIFEST.json se firma con HMAC-SHA256 sobre su JSON canónico sin el campo firma; el validador verifica la firma ANTES de leer cualquier ancla, y luego coteja hash de estado, sello de procedencia, inventario de disparadores, hashes de los contratos del motor, hashes de las vistas, contadores de las tablas gobernadas y la cadena completa de changesets. Adulterar la base y regenerar las vistas sin re-firmar es ROJO; mutar un byte del manifiesto es ROJO. (4) Reparación del event sourcing del grafo: la operación dependency_deprecate existía desde la remediación v2 pero era inejecutable (el CHECK de tipo_arista rechazaba el sufijo 'retirada'; el changeset #14 abortó por eso y el grafo no pudo deprecatar jamás una arista); las columnas estado/motivo de dependencies la hacen funcional (enmienda del criterio DELETE_PHYSICAL de ADR-010). Límite declarado (ADR-014): quien posea el paquete completo puede extraer la clave y re-firmar — eso no es un bypass del sistema, es reemplazarlo; lo que el sistema garantiza es que, sin tocar el motor, ningún cambio pasa sin changeset y ningún paquete mutado valida. (5) Ancla de diarios (enmienda fase 5, cierra DIARIO-JUEZ-SIN-ANCLA de la auditoría 5): el manifiesto firmado ancla además el bloque `diarios` — defect_log por prefijo append-only (hasta_id + sha256 de las filas id ≤ hasta_id; las filas posteriores solo se añaden, residuo ⑤c de ADR-014), ssot_meta completa excluida la fila transitoria TX_OWNER, y la tabla views completa; NEW-02 coteja las tres y reescribir el diario del juez sin re-firmar pasa a ser ROJO (DIARIO_ANCLA_ROTA; ataques A4/A10-redo, prueba P11). (6) El validador no re-evalúa: el diario se escribe con los resultados del pase de solo lectura — ninguna corrida produce un ROJO falso de NEW-01 (DIARIO-JUEZ-FALSO-ROJO, P1.8); los 30 checks comarten un snapshot de lectura (BEGIN…COMMIT en WAL) y el hash de estado se recalcula al final — si el estado mutó durante la corrida, ROJO explícito STATE_CHANGED_MID_VALIDATION (TOCTOU, A8); ante esquema ilegible el validador imprime VEREDICTO ROJO estructurado en vez de un traceback (VALIDADOR-SIN-VEREDICTO-TRAZA, A12); H02 exige además ids de changesets consecutivos sin huecos (CHAIN_ID_GAP, A2) y NEW-01 reporta GOVERNED_TABLE_MISSING sin filtrar el inventario esperado por existencia de tabla (A13b); H01 coteja las claves en ambos sentidos (VIEW_UNPUBLISHED_FILE, A6) y su amnistía de contadores queda acotada a las líneas exactas de contadores de diarios (decisión D3, vector F06). (7) Biyección de publicaciones (enmienda fase 6, cierra NEW-C): H01 no itera las canónicas — COMPUTA la biyección: el conjunto de claves publicadas en views (última publicación por clave) debe ser EXACTAMENTE el conjunto regenerable por tgd_generate_views.generar_contenidos y EXACTAMENTE el conjunto de archivos presentes en 03_Documentacion_Vistas, de cualquier extensión (un archivo ajeno al conjunto canónico es documentación no publicada: VIEW_PUBLICATION_BIJECTION). La puerta además es canónica: el guard de la tabla views (trg_guard_views_INSERT/UPDATE) exige tgd_vista_ruta_valida(NEW.ruta) — función registrada solo por tgd_common.connect() — de modo que insertar o actualizar una publicación de ruta no canónica aborta en la base misma (PUERTA_NO_CANONICA): fail-closed en la puerta, no solo en el check. (8) Ancla del pliego del auditor (enmienda fase 6, cierra NEW-D): el ancla de evidencia cubre 04_Evidencia_Correcciones excepto la evidencia VIVA de la fase en curso (lista explícita; tgd_logs_v5_fix quedó congelada y anclada al cerrarse la fase 5), 00_Instrucciones_Auditor/ (README_AUDITOR.md y MANIFEST.json del paquete) y los archivos JSON de la raíz del paquete (FIX_REPORT_PHASE_6.json): reescribir cualquiera de ellos sin re-firmar es ROJO (INSTRUCCIONES_ANCLA / EVIDENCIA_ANCLA_ROTA). (9) Amnistía aritmética y protocolo de publicación (enmienda fase 6, cierra C5b): la reconciliación de contadores de TGD_07 exige changesets y views EXACTOS entre disco y regeneración, y defect_log igual al número de filas del prefijo anclado (id ≤ hasta_id): congelar contadores a valores falsos ya no es amnistiable. La publicación es ATÓMICA: tgd_manifest.py rehúsa firmar si algún archivo de vista difiere de su regeneración byte a byte (STALE_PUBLICATION) y ancla junto al registro de views los contadores n_publicadas y n_rutas_distintas, cotejados por el check NEW-03 contra el registro vivo y el conjunto canónico del motor. (10) Veredicto estructurado en todas las herramientas (enmienda fase 6, deuda S2 del Auditor 6): tgd_dict_check.py y tgd_contract_scan.py imprimen SIEMPRE una línea VEREDICTO: ROJO estructurada ante esquema o archivo ilegible, en vez de un traceback: un pipeline que grepea 'VEREDICTO:' no depende de qué herramienta falló.",
+   "nota_enmienda": "Cierra NEW-01 y NEW-02 del informe de auditoría de la fase 3. Las ediciones de código del motor que la implementan se hacen DESPUÉS de esta enmienda, en el orden verdad-antes-que-código que estableció ADR-012 (este changeset precede al re-anclaje de contratos). ENMIENDA FASE 5 (Diseñador 5): extiende la raíz de confianza a los diarios del juez y endurece al propio validador siguiendo el handoff del Auditor 5 (06_PLAN_IMPLEMENTACION_PROPUESTO). Las ediciones de código que la implementan van DESPUÉS de esta enmienda, en los cambiosets #28–#32 con re-anclaje de contrato en el mismo changeset (orden verdad-antes-que-código de ADR-012). ENMIENDA FASE 6 (Diseñador 6): bijección de publicaciones + puerta canónica en el guard de views (NEW-C), ancla del pliego del auditor (NEW-D), amnistía aritmética y protocolo de publicación atómica con n_publicadas cotejable (C5b, NEW-03), y veredicto estructurado en dict_check/contract_scan (S2). Las ediciones de código que lo implementan van DESPUÉS de esta enmienda, en los changesets #36–#41 con contract_sync en el MISMO changeset (orden verdad-antes-que-código de ADR-012)."
+  },
+  {
+   "op": "decision_upsert",
+   "id": "ADR-016",
+   "domain": "arquitectura",
+   "title": "Preparación para proyectos reales: núcleo limpio (vaciador) e instalación gobernada (onboarding)",
+   "estado": "accepted",
+   "fecha": "2026-11-03",
+   "decision_txt": "La reutilización del taller exige dos herramientas que no mutan el taller mismo. (1) tgd_sanitize.py (el vaciador): produce un TGD_Core_Clean.zip a partir del paquete — esquema relacional INTACTO (las 18 tablas con su guard total y sello de procedencia), SIN los datos del taller (decisiones, criterios, procesos, almacenes D1–D9, flujos, etiquetas, dependencias, registros, literales, entidades, escritores, deudas y contratos del taller), con CLAVE_RAIZ NUEVA generada por os.urandom(32) e incrustada en el tgd_common.py del núcleo (la clave del taller NO viaja), contratos AST re-anclados para los hashes del núcleo y un STATE_MANIFEST.json firmado con la clave nueva. La limpieza es por RECONSTRUCCIÓN (esquema fresco), no por DELETE: un núcleo saneado con DELETE dejaría restos del taller en las páginas libres del archivo SQLite. (2) SKILL_TGD_ONBOARDING.md (el instalador): protocolo de instalación del núcleo en un proyecto nuevo o existente — auditoría cero (leer el proyecto sin modificar nada y detectar documentación ausente o desactualizada), autorización explícita del propietario antes de absorber cualquier MCP, plugin o skill detectado en el entorno (Gate de Absorción, ADR-011), mapeo del caos al SSoT por enmiendas (los primeros ADRs documentan lo que YA existe en el código del proyecto) y migración en transacciones atómicas (el proyecto original no se rompe: cada paso es un changeset o nada). LÍMITE DECLARADO (DEUDA-H20): el núcleo limpio nace con validate en ROJO ESPERADO — los checks F/A exigen las filas de gobernanza (P8, D1–D9, ADR-003, clave_caché…) que el onboarding crea por changesets; ese ROJO es el estado 'caos' hecho visible, no un defecto del motor. La primera publicación del núcleo es su propia raíz de confianza: no hereda cadena ni historia del taller.",
+   "nota_enmienda": "Creado en fase 6 por mandato del propietario (FASE F del encargo): preparar el motor para proyectos reales manteniendo la seguridad de las claves y facilitando la adopción. Autoriza el changeset #41 (tgd_sanitize.py en el motor) y la entrega de SKILL_TGD_ONBOARDING.md junto al TGD_Core_Clean.zip."
+  },
+  {
+   "op": "criteria_insert",
+   "criteria": [
+    {
+     "code": "VIEW_PUBLICATION_BIJECTION",
+     "decision_id": "ADR-015",
+     "severity": "bloqueante",
+     "criterion": "La publicación de vistas es una biyección: conjunto publicado en views (última publicación por clave) == conjunto regenerable por generar_contenidos == archivos presentes en 03_Documentacion_Vistas (cualquier extensión). Entradas phantom (publicadas sin regeneración), archivos extra o archivos ajenos al conjunto canónico son ROJO (cierra NEW-C: vectores D1 y S3 del Auditor 6).",
+     "cotejo": "check H01 (biyección) + prueba activa P12: publicar una vista falsa por bypass completo del guard debe dar ROJO por VIEW_PUBLICATION_BIJECTION"
+    },
+    {
+     "code": "PUERTA_NO_CANONICA",
+     "decision_id": "ADR-015",
+     "severity": "bloqueante",
+     "criterion": "El guard de la tabla views exige tgd_vista_ruta_valida(NEW.ruta) (registrada solo por tgd_common.connect()): INSERT o UPDATE de una publicación con ruta fuera del conjunto canónico aborta en la base misma — fail-closed en la puerta, no solo en el check.",
+     "cotejo": "check NEW-01 (SQL a SQL del guard de views) + prueba activa P12: el INSERT phantom por sesión legítima del motor aborta"
+    },
+    {
+     "code": "AMNISTIA_ARITMETICA",
+     "decision_id": "ADR-015",
+     "severity": "bloqueante",
+     "criterion": "La amnistía de contadores de TGD_07 queda acotada aritméticamente: changesets y views EXACTOS entre disco y regeneración; defect_log == filas del prefijo anclado (id ≤ hasta_id). Congelar contadores a valores falsos (C5b) es ROJO incluso con re-firma por la puerta legítima.",
+     "cotejo": "check H01 (reconciliación aritmética) + ataque C5b reproducido sobre el paquete v6 (log en tgd_logs_v6_fix)"
+    },
+    {
+     "code": "PROTOCOLO_PUBLICACION",
+     "decision_id": "ADR-015",
+     "severity": "bloqueante",
+     "criterion": "La publicación es atómica: tgd_manifest.py rehúsa firmar (STALE_PUBLICATION) si algún archivo de vista difiere de su regeneración byte a byte, y ancla n_publicadas/n_rutas_distintas del registro de publicaciones, cotejados por NEW-03 contra el registro vivo y el conjunto canónico del motor.",
+     "cotejo": "puerta fail-closed de tgd_manifest.py + check NEW-03 + ataque C5b (la re-firma legítima de vistas congeladas aborta)"
+    },
+    {
+     "code": "INSTRUCCIONES_ANCLA",
+     "decision_id": "ADR-015",
+     "severity": "bloqueante",
+     "criterion": "El pliego del auditor (00_Instrucciones_Auditor/README_AUDITOR.md y MANIFEST.json) viaja bajo el ancla de evidencia del manifiesto firmado: reescribirlo sin re-firmar es ROJO (cierra NEW-D: vector S1 del Auditor 6 — el paquete ya no puede reprogramar al siguiente juez).",
+     "cotejo": "check NEW-02 (ancla de evidencia extendida) + prueba activa P13: reescribir el README_AUDITOR.md debe dar ROJO"
+    },
+    {
+     "code": "VEREDICTO_ESTRUCTURADO_HERRAMIENTAS",
+     "decision_id": "ADR-015",
+     "severity": "bloqueante",
+     "criterion": "Ante esquema o archivo ilegible, tgd_dict_check.py y tgd_contract_scan.py emiten una línea VEREDICTO: ROJO estructurada con el motivo, en vez de un traceback (deuda S2 del Auditor 6: un pipeline que grepea 'VEREDICTO:' no debe depender de qué herramienta falló).",
+     "cotejo": "ataque S2 reproducido: esquema malformado → VEREDICTO: ROJO en ambas herramientas (log en tgd_logs_v6_fix)"
+    },
+    {
+     "code": "CORE_LIMPIO",
+     "decision_id": "ADR-016",
+     "severity": "bloqueante",
+     "criterion": "tgd_sanitize.py produce un núcleo reutilizable: esquema intacto y sin datos del taller (reconstrucción fresca, no DELETE), CLAVE_RAIZ nueva por os.urandom(32) — la del taller no viaja —, contratos AST re-anclados y manifiesto firmado con la clave nueva.",
+     "cotejo": "verificación del núcleo: grepear la clave vieja en el TGD_Core_Clean.zip da 0 coincidencias; la cadena de changesets del núcleo empieza en su propio #1 y su manifiesto verifica con la clave nueva"
+    },
+    {
+     "code": "ONBOARDING_AUTORIZADO",
+     "decision_id": "ADR-016",
+     "severity": "bloqueante",
+     "criterion": "La instalación en un proyecto exige: auditoría cero sin modificar nada, listado de herramientas detectadas y autorización EXPLÍCITA antes de absorberlas (Gate de Absorción, ADR-011), mapeo al SSoT por enmiendas y migración en transacciones atómicas.",
+     "cotejo": "SKILL_TGD_ONBOARDING.md viaja junto al núcleo limpio y declara los cuatro pasos con sus comandos exactos"
+    }
+   ]
+  },
+  {
+   "op": "debt_update",
+   "id": "DEUDA-H18",
+   "estado": "declarada",
+   "nota": " FASE 6: la evidencia viva pasa a tgd_logs_v6_fix/ (fase 6); tgd_logs_v5_fix quedó congelada y bajo ancla al cerrarse la fase 5. La zona sin ancla sigue siendo la falsificación más barata del paquete (los logs de la fase en curso son reescribibles sin re-firma) — declarada, no maquillada."
+  },
+  {
+   "op": "debt_insert",
+   "debts": [
+    {
+     "id": "DEUDA-H20",
+     "hallazgo": "H20",
+     "categoria": "nucleo_limpio",
+     "motivo": "CORE-LIMPIO-ROJO-ESPERADO: el núcleo limpio nace con validate en ROJO esperado (los checks F/A exigen las filas de gobernanza del proyecto: P8, D1–D9, ADR-003, clave_caché…); el protocolo de onboarding (SKILL_TGD_ONBOARDING.md, paso 3) las crea por changesets y el ROJO se apaga con el mapeo. No es un defecto del motor: es el estado 'caos' hecho visible por diseño.",
+     "fecha": "2026-11-03",
+     "plazo": null,
+     "estado": "declarada"
+    }
+   ]
+  },
+  {
+   "op": "dependency_add",
+   "edges": [
+    {
+     "origen": "ADR-016",
+     "destino": "ADR-010",
+     "tipo_arista": "deriva"
+    },
+    {
+     "origen": "ADR-016",
+     "destino": "ADR-014",
+     "tipo_arista": "implementa"
+    }
+   ]
+  },
+  {
+   "op": "meta_set",
+   "key": "REMEDIACION_V6",
+   "value": "2026-11-03 · handoff del Auditor 6 (VERDE con NEW-C/NEW-D): bijección de publicaciones + puerta canónica (NEW-C), ancla del pliego del auditor (NEW-D), amnistía aritmética (C5b), NEW-03 coherencia de publicaciones, veredicto estructurado en dict/contract (S2), batería 16/16 y núcleo limpio + onboarding (ADR-016, FASE F)."
+  }
+ ]
+}

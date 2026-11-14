@@ -1,0 +1,98 @@
+{
+ "estimadores": {
+  "chao1": {
+   "positiva": {
+    "S_obs": 18,
+    "f1": 18,
+    "f2": 0,
+    "N_hat": 171.0,
+    "forma": "f2=0: f1(f1-1)/2",
+    "faltantes_estimados": 153.0
+   },
+   "negativa": {
+    "S_obs": 19,
+    "f1": 19,
+    "f2": 0,
+    "N_hat": 190.0,
+    "forma": "f2=0: f1(f1-1)/2",
+    "faltantes_estimados": 171.0
+   },
+   "limpia": {
+    "S_obs": 18,
+    "f1": 18,
+    "f2": 0,
+    "N_hat": 171.0,
+    "forma": "f2=0: f1(f1-1)/2",
+    "faltantes_estimados": 153.0
+   },
+   "negativa_esperada": "N_hat sube de 171.0 a 190.0 con 1 ataque nuevo no cazado → parada RECHAZADA",
+   "negativa_ok": true
+  },
+  "captura_recaptura": {
+   "positiva": {
+    "a": 6,
+    "b": 7,
+    "c": 3,
+    "N_hat": 14.0,
+    "varianza": 28.0
+   },
+   "negativa": {
+    "a": 6,
+    "b": 7,
+    "c": 1,
+    "N_hat": 42.0,
+    "varianza": null
+   },
+   "limpia": {
+    "a": 6,
+    "b": 7,
+    "c": 4,
+    "N_hat": 10.5,
+    "varianza": 5.25
+   },
+   "negativa_esperada": "c=1 → N̂=42.0 ≫ unión (13) → parada RECHAZADA",
+   "negativa_ok": true
+  },
+  "mutation_score": {
+   "positiva": {
+    "generados": 31,
+    "matados": 31,
+    "supervivientes": 0,
+    "score": 1.0,
+    "residual": 0.0
+   },
+   "negativa": {
+    "generados": 31,
+    "matados": 30,
+    "supervivientes": 1,
+    "score": 0.9677,
+    "residual": 0.0323
+   },
+   "limpia": {
+    "generados": 31,
+    "matados": 31,
+    "supervivientes": 0,
+    "score": 1.0,
+    "residual": 0.0
+   },
+   "negativa_esperada": "1 mutante vivo de 31 → 3.2% residual > ε=0.02 → parada RECHAZADA",
+   "negativa_ok": true
+  }
+ },
+ "veredicto_parada": {
+  "parada_autorizada": false,
+  "regla": "AND determinista: f1=0 AND mutation score=100% AND captura-recaptura coherente (N̂ ≤ unión+2)",
+  "obtenido": {
+   "chao1_f1": 18,
+   "chao1_f1_ok": false,
+   "mutation_score_pct": 100.0,
+   "mutation_score_ok": true,
+   "captura_piso": false
+  },
+  "declaracion_honesta": "Chao1 asume detección homogénea: es cota inferior, no garantía",
+  "jev": "NO_VERIFICADO aquí (endpoint 401/403 región) — el eje quedó medido en canal análogo (6 llamadas, complementariedad parcial r1: 0.75/0.85 mismo lado) → consejo, no gate",
+  "residual_determinista": 0.0,
+  "residual_estimado_chao1": 153.0,
+  "nota": "mutation score 100% dice que TODOS los ataques CONOCIDOS se cazan; Chao1 dice que quedan ~153 desconocidos: el residual total = desconocidos + supervivientes. La parada requiere f1=0 (ningún singleton) Y 100% — hoy f1=18 → NO SE PARA. Coherente con el 0.96 del Propietario y el 0.79 del denominador: dos métodos independientes convergen."
+ }
+}

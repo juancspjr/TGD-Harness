@@ -1,0 +1,9 @@
+RECUPERACIÓN D13P-03 (Diseñador 13, fase 13)
+incidente: la primera corrida de AT-04 (sesión viva, corrida 1) ejecutó DROP TABLE store_records sobre el TALLER VIVO por error del verificador (mi script): la 'restauración' con la migración v2 recreó la tabla VACÍA y el validate cayó a ROJO 27/35 (8 checks: F02/F11/H01/H02/NEW-01/NEW-02/NEW-04/DFD-1). Violación de la regla 'ataques sobre copias'.
+recuperación: DB prístina del zip v12 verificado (sha256 3c5f12e3…) + replay determinista de la cadena #158→#161 con los estados de motor de cada época (tgd_common con SOPORTADA=6 para #159, =7 para #160)
+changeset #158: hash_after replay 140a58287e45522a… == original OK
+changeset #159: hash_after replay 64073e216a96b7a5… == original OK
+changeset #160: hash_after replay 3680c5b6fa22379f… == original OK
+changeset #161: hash_after replay ab9fb4dd2ea7cf74… == original OK
+store_records tras recuperación: 29 filas (prístinas del v12)
+veredicto: RECUPERACIÓN EXACTA — la cadena y las filas gobernadas son idénticas a las de antes del incidente; el taller NO quedó dañado

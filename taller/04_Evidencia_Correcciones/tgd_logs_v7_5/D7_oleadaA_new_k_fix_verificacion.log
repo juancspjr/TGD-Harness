@@ -1,0 +1,11 @@
+== NEW-K · reproducción sobre copia desechable ==
+estado base: dcbc5dff44a29c4f…
+escritor 1: exit=0 · COMMIT
+escritor 2: exit=3 · ABORT/ROLLBACK
+   [TX] ROLLBACK TOTAL (RuntimeError: STATE_OUTDATED: la spec se redactó sobre dcbc5dff44a2… y el estado actual es 68214161f74e… — re-redactar 
+últimos eslabones de la cadena:
+   (49, '68214161f74e8a4235ff8612312b129698059e2f3cae83c860297b549dfb1cad', '68214161f74e8a4235ff8612312b129698059e2f3cae83c860297b549dfb1cad', 'abortado')
+   (48, 'dcbc5dff44a29c4f6736f39468b530c510f68fed7cc60d07cb66db55a0348c96', '68214161f74e8a4235ff8612312b129698059e2f3cae83c860297b549dfb1cad', 'aplicado')
+   (47, 'ba996c24fd219481a521d52ad5a5199db8f6d7e16c49873cadc34a53e9209e17', 'dcbc5dff44a29c4f6736f39468b530c510f68fed7cc60d07cb66db55a0348c96', 'aplicado')
+validate tras la carrera: VEREDICTO: ROJO — 29/31 verificaciones conformes, 2 defecto(s) bloqueante(s) · H02 en VERDE
+RESULTADO: DEFECTO NO REPRODUCIDO — un escritor fue rechazado (guardia dentro de la transacción)

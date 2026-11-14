@@ -1,0 +1,30 @@
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#EFF6FF","primaryBorderColor":"#3B82F6","primaryTextColor":"#1E293B","lineColor":"#94A3B8","fontSize":"14px","fontFamily":"sans-serif"}}}%%
+flowchart TB
+    D_STOCK[("Registro de granos y stock")]
+    D_VENTAS[("Registro de tickets de venta")]
+    E1(["Cliente"])
+    E2(["Propietario"])
+    E3(["Autoridad externa"])
+    E4(["Ecosistema técnico"])
+    P_BODEGA["Inventario (bodega)"]
+    P_CAJA["Ventas (caja)"]
+    TGD(["TGD (el taller)"])
+
+    TGD -->|"actas · reportes de conflicto · deudas y waivers"| E2
+    P_BODEGA -->|"actualizacion de stock"| D_STOCK
+    E3 -->|"ancla con frescura"| TGD
+    E4 -->|"artefactos capturados con hash"| TGD
+    P_CAJA -->|"cobro del ticket"| D_VENTAS
+    TGD -->|"contratos y grafo vía adaptadores"| E4
+    TGD -->|"código + documentación deterministas"| E1
+    E2 -->|"decisiones firmadas · enmiendas aprobadas"| TGD
+    TGD -->|"raíz Merkle a anclar"| E3
+    TGD -->|"rechazo con motivo exacto"| E1
+    E1 -->|"requerimientos validados"| TGD
+
+    classDef proc fill:#EFF6FF,stroke:#3B82F6,stroke-width:1.5px
+    classDef store fill:#F0FDF4,stroke:#10B981,stroke-width:1.5px
+    classDef ent fill:#FFF7ED,stroke:#F59E0B,stroke-width:1.5px
+    class P_BODEGA,P_CAJA,TGD proc;
+    class D_STOCK,D_VENTAS store;
+    class E1,E2,E3,E4 ent;

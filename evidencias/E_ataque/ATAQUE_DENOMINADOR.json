@@ -1,0 +1,73 @@
+{
+ "resumen": {
+  "json": [
+   190,
+   190
+  ],
+  "md": [
+   60,
+   60
+  ],
+  "csv": [
+   1,
+   1
+  ]
+ },
+ "fallos_parseo": [],
+ "negativas": [
+  {
+   "negativa": "json_malformado",
+   "code": "JSON_MALFORMADO",
+   "esperado": "JSON_MALFORMADO",
+   "ok": true
+  },
+  {
+   "negativa": "md_encoding_roto",
+   "code": "MD_ENCODING",
+   "ok": true,
+   "esperado": "UnicodeDecodeError tipificado"
+  },
+  {
+   "negativa": "csv_columnas_descuadradas",
+   "code": "CSV_DESCUADRE",
+   "esperado": "warning filas_descuadradas en coverage",
+   "ok": true
+  },
+  {
+   "negativa": "LIMPIA: árbol real parsea",
+   "ok": true
+  }
+ ],
+ "re_medicion": {
+  "residual_chao1_antes": {
+   "S_obs": 18,
+   "f1": 18,
+   "N_hat": 171.0,
+   "faltantes": 153.0
+  },
+  "residual_chao1_despues": {
+   "S_obs": 22,
+   "f1": 22,
+   "N_hat": 253.0,
+   "faltantes": 231.0
+  },
+  "cobertura_archivos": {
+   "antes": {
+    "num": 64,
+    "den": 601,
+    "pct": 10.6
+   },
+   "despues": {
+    "num": 315,
+    "den": 601,
+    "pct": 52.4
+   }
+  },
+  "lectura": "el residual de DESCUBRIMIENTO sube al cazar más (f1 crece: los ataques nuevos se ven 1 vez) — la honestidad del Chao1: descubrir más ≠ estar listo. La cobertura del DENOMINADOR sube de 10.6% a 52.4%: la falsa-vista 'sin_extractor' se cerró para json/md/csv.",
+  "next_family": "inventario (.other 150, .log 139, .jsonl 3) — ventana por enmienda propuesta en T-030"
+ },
+ "ataques": {
+  "antes": 18,
+  "despues": 22
+ }
+}

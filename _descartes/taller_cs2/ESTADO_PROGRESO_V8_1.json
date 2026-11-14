@@ -1,0 +1,132 @@
+{
+ "vista": "VISTA_PROGRESO · F22-Q-V8.1",
+ "regla": "re-derivado del diario, no copiado de informes",
+ "fuente_bd": "/tmp/v81/motor_v8_1/02_Base_Datos/tgd_core.db",
+ "metricas": {
+  "eslabones_totales": 466,
+  "trayectoria": [
+   {
+    "fase": "SIN-TAREA",
+    "eslabones": 314
+   },
+   {
+    "fase": "F22-Q-V8",
+    "eslabones": 82
+   },
+   {
+    "fase": "F22-Q-V5",
+    "eslabones": 15
+   },
+   {
+    "fase": "F22-Q-T11-ADV",
+    "eslabones": 12
+   },
+   {
+    "fase": "SIN-FASE",
+    "eslabones": 10
+   },
+   {
+    "fase": "F22-Q-T04",
+    "eslabones": 9
+   },
+   {
+    "fase": "F22-Q-V8.1",
+    "eslabones": 6
+   },
+   {
+    "fase": "F22-M-01",
+    "eslabones": 6
+   },
+   {
+    "fase": "F22-Q-T12",
+    "eslabones": 5
+   },
+   {
+    "fase": "F22-L",
+    "eslabones": 5
+   },
+   {
+    "fase": "F22-Q-V7",
+    "eslabones": 4
+   },
+   {
+    "fase": "F22-Q-V9",
+    "eslabones": 3
+   },
+   {
+    "fase": "F22-Q-T08",
+    "eslabones": 3
+   },
+   {
+    "fase": "F22-Q-T05",
+    "eslabones": 3
+   },
+   {
+    "fase": "F22-Q-T14",
+    "eslabones": 2
+   },
+   {
+    "fase": "F22-Q-T10",
+    "eslabones": 2
+   },
+   {
+    "fase": "F22-Q-T11",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-Q-T07",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-Q-T06",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-N",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-M",
+    "eslabones": 1
+   }
+  ],
+  "ventana_eslabones": "changesets JOIN tasks.changeset_id · 466 eslabones del diario",
+  "criteria": 187,
+  "criteria_con_adr": 187,
+  "cobertura_criteria_adr": {
+   "numerador": 187,
+   "denominador": 187,
+   "valor": 1.0,
+   "ventana": "criteria con decision_id / total criteria (SELECT ro)"
+  },
+  "contratos": 44,
+  "adr": 80,
+  "tasks": 193,
+  "tasks_completadas": 171,
+  "deudas": 44,
+  "deudas_abiertas": 0,
+  "ruido_cadena": {
+   "rojo": 721,
+   "verde": 39627,
+   "valor": 0.01787,
+   "ventana": "defect_log ROJO/(ROJO+VERDE) · 40348 filas · histórico completo"
+  },
+  "preflight_rejects": 90,
+  "audit_findings": 340,
+  "audit_sessions": 103,
+  "automatizacion": {
+   "checks_por_corrida": 53,
+   "hallazgos_manuales_acumulados": 340,
+   "ventana_checks": "los 53 que ejecuta tgd_validate.py por corrida (VERDE ×2 en V8)",
+   "ventana_hallazgos": "audit_findings · 340 filas acumuladas"
+  },
+  "gsh": "f9a797f596f17a3b3f72b69f1fe5f830f8938ebba308a2e84b0bdb11db82bd68",
+  "sagas_V": {
+   "F22-Q-V5": 15,
+   "F22-Q-V7": 4,
+   "F22-Q-V8": 82,
+   "F22-Q-V8.1": 6,
+   "F22-Q-V9": 3
+  }
+ }
+}

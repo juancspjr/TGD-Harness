@@ -1,0 +1,195 @@
+{
+ "reporte": "FIX_REPORT_PHASE_6",
+ "fecha": "2026-11-03",
+ "disenador": "Diseñador 6",
+ "remedacion_de": "Handoff del Auditor 6 (AUDIT_REPORT fase 6 sobre la v5, ROJO reparable)",
+ "linea_base": {
+  "hash": "a86989f850fc46a20604792111c1cedecf704a36648c2a58b9b804877fbcc123",
+  "estado": "VERDE 30/30 de la v5 — con NEW-C, NEW-D, C5b y S2 abiertos"
+ },
+ "estado_final": {
+  "hash": "d917f9ee68f113f9767f37eba554f2a433b2b914a5ee4a4ffeaafcace412f2f2",
+  "changesets_totales": 44,
+  "defect_log": 1406,
+  "publicaciones_views": 20,
+  "contratos_motor": 14,
+  "nota": "cifras al momento de redactar este reporte; el diario del juez y el registro de publicaciones crecen con cada corrida (H09) — el hash y la cadena de changesets son los valores que no cambian"
+ },
+ "defectos_cerrados": [
+  {
+   "codigo": "NEW-C",
+   "nombre": "VISTA-FALSA-PUBLICADA",
+   "prioridad": 1,
+   "vector": "D1/S3 del Auditor 6: publicar una vista falsa por la puerta legítima (sesión del motor + INSERT en views + re-firma con tgd_manifest) dejaba el registro de publicaciones mintiendo sobre el conjunto regenerable; H01 iteraba las canónicas y la vista fantasma era invisible. En la v5 el ataque completo daba VERDE 30/30.",
+   "cierre": "Biyección en H01 (VIEW_PUBLICATION_BIJECTION: publicado == regenerable == disco, cualquier extensión) + puerta canónica EN LA BASE (tgd_vista_ruta_valida en el guard de views: PUERTA_NO_CANONICA aborta INSERT/UPDATE de rutas no canónicas incluso en sesión legítima) + STALE_PUBLICATION en la puerta del manifiesto + normalización de rutas del motor (C.ruta_publicada_canonica) que no colapsa rutas anidadas.",
+   "changesets": [
+    36
+   ],
+   "pruebas": [
+    "P12"
+   ],
+   "ataque_reproducido": "D1",
+   "verificacion": "01_Motor_SSoT/tgd_package.py --solo-pruebas (P12) y tgd_logs_v6_fix/03_ataques_cerrados_D1_NEW-C.log"
+  },
+  {
+   "codigo": "NEW-D",
+   "nombre": "PLIEGO-REPROGRAMABLE",
+   "prioridad": 2,
+   "vector": "S1 del Auditor 6: README_AUDITOR.md y el MANIFEST.json del paquete (prueba de aceptación incluida) no estaban anclados; el paquete podía reprogramar al siguiente juez reescribiendo la orden de trabajo o falsificando los veredictos de aceptación sin re-firmar.",
+   "cierre": "Ancla 'pliego' en el STATE_MANIFEST (README_AUDITOR.md + MANIFEST.json del paquete + FIX_REPORT_PHASE_6.json en la raíz); NEW-02 coteja (INSTRUCCIONES_ANCLA). El MANIFEST.json del paquete se regenera con números reales y se ancla COMO ARCHIVO en la re-publicación del empaquetado (el flujo v6 lo exige: no se empaqueta un manifiesto firmado sobre un pliego viejo).",
+   "changesets": [
+    37
+   ],
+   "pruebas": [
+    "P13"
+   ],
+   "ataque_reproducido": "S1",
+   "verificacion": "tgd_logs_v6_fix/03_ataques_cerrados_S1_NEW-D.log"
+  },
+  {
+   "codigo": "PROTOCOLO_DE_PUBLICACION",
+   "nombre": "C5b — VISTA-QUE-MIENTE + RE-FIRMA",
+   "prioridad": 3,
+   "vector": "C5b del Auditor 6: congelar los contadores de TGD_07_SSoT_DB.md a valores falsos y re-firmar por la puerta legítima: la amnistía de la v5 solo miraba el PATRÓN de las líneas, no los números, y la vista mentirosa quedaba publicada con VERDE.",
+   "cierre": "Amnistía ARITMÉTICA en dos niveles: la puerta tgd_manifest.py rehusa firmar (STALE_PUBLICATION) si TGD_07 difiere de la regeneración salvo deriva de contadores VIVOS (changesets/defect_log/views exactos contra la base); y H01 solo amnistía si defect_log(disco) == filas del prefijo anclado firmado (id <= hasta_id). El flujo de empaquetado regenera las vistas INMEDIATAMENTE antes de cada firma (publicación atómica).",
+   "changesets": [
+    36,
+    38
+   ],
+   "pruebas": [
+    "P12 (capa 2)"
+   ],
+   "ataque_reproducido": "C5b",
+   "verificacion": "tgd_logs_v6_fix/03_ataques_cerrados_C5b_PROTOCOLO.log"
+  },
+  {
+   "codigo": "S2",
+   "nombre": "COTEO-SIN-VEREDICTO-ESTRUCTURADO",
+   "prioridad": 4,
+   "vector": "S2 del Auditor 6: tgd_dict_check.py y tgd_contract_scan.py --verificar morían con traceback (exit 1 sin veredicto) ante un esquema malformado; el juez no distinguía 'paquete roto' de 'esquema ilegible'.",
+   "cierre": "Veredicto estructurado en ambos cotejos: VEREDICTO: ROJO — SCHEMA_ILEGIBLE / COTEJO_IMPOSIBLE, exit 1, sin traceback. El validador ya lo tenía (A12, fase 5).",
+   "changesets": [
+    39
+   ],
+   "pruebas": [
+    "P16"
+   ],
+   "verificacion": "batería P16 (DROP TABLE figure_labels / contracts)"
+  },
+  {
+   "codigo": "FASE_F",
+   "nombre": "DEUDA-H20 — NADA REUTILIZABLE",
+   "prioridad": 5,
+   "vector": "Límite ⑤d SIN-REUTILIZACIÓN (declarado en #35): el motor solo existía dentro del paquete de auditoría con sus datos, su historia y su clave; reutilizarlo exigía desmontar el taller a mano.",
+   "cierre": "tgd_sanitize.py (Vaciador de Core): produce onboarding/TGD_Core_Clean.zip — motor completo (12 scripts), esquema VIVO del taller (DDL de sqlite_master: las constantes históricas no bastan, enmiendas posteriores añadieron columnas que el motor actual lee), SIN datos, clave raíz NUEVA (os.urandom(32)) escrita en su propio tgd_common.py, contratos AST del propio núcleo, changeset de fundación y manifiesto firmado POR EL NÚCLEO con su clave nueva. Fail-closed: la clave del taller se verifica AUSENTE byte a byte (tgd_sanitize.py no viaja en el núcleo: lleva el literal de la clave vieja), tablas gobernadas vacías, NEW-01/02/03 en VERDE con checks de datos ROJO por diseño hasta el onboarding, firma del manifiesto verificada, 0 drifts. Con SKILL_TGD_ONBOARDING.md (4 pasos, transacciones atómicas, gate de absorción).",
+   "changesets": [
+    40
+   ],
+   "verificacion": "tgd_logs_v6_fix/05_fase_f_vaciador_core.log"
+  },
+  {
+   "codigo": "AUTO-SUPERACION",
+   "nombre": "COLISIÓN-DE-CLAVE-CANÓNICA + ARCHIVO-AJENO-INVISIBLE",
+   "prioridad": "cláusula del handoff",
+   "vector": "Defectos NUEVOS que el Auditor 6 no vio, encontrados por el Diseñador 6 al re-trabajar la biyección: (1) _clave_vista colapsaba CUALQUIER ruta terminada en 'mermaid/x.mmd' a la clave canónica 'mermaid/x.mmd' — una vista fantasma anidada (mermaid/mermaid/nivel0.mmd) publicaba contenido falso BAJO clave canónica con los tres cotejos en VERDE (la clave colisionaba con la real y el hash publicado casaba con el archivo falso); (2) _hash_vistas_archivos solo enumeraba .md/.mmd — un archivo ajeno con otra extensión (AVISO.html, notas.txt) era invisible para H01 Y para el ancla de vistas del manifiesto.",
+   "cierre": "La normalización v6 (C.ruta_publicada_canonica) no colapsa rutas anidadas ('mermaid/mermaid/x.mmd' queda fuera del conjunto canónico) y _hash_vistas_archivos enumera TODAS las extensiones por ruta relativa exacta. Ambos vectores dan ROJO por biyección incluso con re-firma.",
+   "changesets": [
+    36
+   ],
+   "pruebas": [
+    "P15"
+   ],
+   "verificacion": "batería P15 (colisión con re-firma usando la clave del motor)"
+  }
+ ],
+ "changesets_aplicados": [
+  {
+   "id": 35,
+   "motivo": "Fase 6 — verdad antes que el código (ADR-012): enmiendas ADR-014 (superficie anclada extendida: registro de publicaciones y pliego del auditor; mitigación ⑤b a ",
+   "hash_before": "a86989f850fc46a2…",
+   "hash_after": "f5ebcf333e28f6ce…",
+   "operaciones": 8,
+   "estado": "aplicado"
+  },
+  {
+   "id": 36,
+   "motivo": "Fase 6 · NEW-C (VISTA-FALSA-PUBLICADA, prioridad 1 del handoff del Auditor 6): (a) H01 pasa de cotejo archivo a archivo a BIYECCIÓN — el conjunto publicado en v",
+   "hash_before": "f5ebcf333e28f6ce…",
+   "hash_after": "735dfea482d65a43…",
+   "operaciones": 1,
+   "estado": "aplicado"
+  },
+  {
+   "id": 37,
+   "motivo": "Fase 6 · NEW-D (PLIEGO-REPROGRAMABLE, prioridad 2 del handoff): la orden de trabajo del auditor (00_Instrucciones_Auditor/README_AUDITOR.md + MANIFEST.json del ",
+   "hash_before": "735dfea482d65a43…",
+   "hash_after": "6b8c23253bf678a3…",
+   "operaciones": 1,
+   "estado": "aplicado"
+  },
+  {
+   "id": 38,
+   "motivo": "Fase 6 · PROTOCOLO_DE_PUBLICACION (C5b: 'vista publicada miente sobre el estado + re-firma'): la publicación es ATÓMICA y la puerta tgd_manifest.py rehusa firma",
+   "hash_before": "6b8c23253bf678a3…",
+   "hash_after": "50f45c8937d4bac2…",
+   "operaciones": 1,
+   "estado": "aplicado"
+  },
+  {
+   "id": 39,
+   "motivo": "Fase 6 · cierre del handoff, parte 1 (S2 + pruebas permanentes): (a) tgd_dict_check.py y tgd_contract_scan.py --verificar emiten VEREDICTO ESTRUCTURADO ante un ",
+   "hash_before": "50f45c8937d4bac2…",
+   "hash_after": "d42f4df8ccf000e4…",
+   "operaciones": 1,
+   "estado": "aplicado"
+  },
+  {
+   "id": 40,
+   "motivo": "Fase 6 · Fase F (DEUDA-H20, núcleo reutilizable): (a) nuevo tgd_sanitize.py (Vaciador de Core) — produce TGD_Core_Clean.zip a partir del paquete actual: esquema",
+   "hash_before": "d42f4df8ccf000e4…",
+   "hash_after": "4a27ac482b8a8458…",
+   "operaciones": 1,
+   "estado": "aplicado"
+  },
+  {
+   "id": 41,
+   "motivo": "ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_package.py excede límites: FILE_TOO_LARGE: 51415B > 48000B; FILE_TOO_LARGE(exports): 32 > 30",
+   "hash_before": "4a27ac482b8a8458…",
+   "hash_after": "4a27ac482b8a8458…",
+   "operaciones": 0,
+   "estado": "abortado"
+  },
+  {
+   "id": 42,
+   "motivo": "Fase 6 · cierre del handoff, parte 2 (empaquetado v6 + batería separada). El intento anterior (#41, ABORTADO y a la vista) rehusó por el gate de absorción: tgd_",
+   "hash_before": "4a27ac482b8a8458…",
+   "hash_after": "f684d0d639cb2716…",
+   "operaciones": 1,
+   "estado": "aplicado"
+  },
+  {
+   "id": 43,
+   "motivo": "Fase 6 · correcciones de robustez de la batería tras la primera corrida del empaquetado (abortada por fail-closed, logs en tgd_logs_v6_fix): (a) las COPIAS de a",
+   "hash_before": "f684d0d639cb2716…",
+   "hash_after": "4aeacfb2267bded3…",
+   "operaciones": 1,
+   "estado": "aplicado"
+  },
+  {
+   "id": 44,
+   "motivo": "Fase 6 · corrección de la propia batería (tercera corrida del empaquetado, abortada por fail-closed): la capa 1 de P12 imprimía el TIPO de la excepción del abor",
+   "hash_before": "4aeacfb2267bded3…",
+   "hash_after": "d917f9ee68f113f9…",
+   "operaciones": 1,
+   "estado": "aplicado"
+  }
+ ],
+ "protocolo_empaquetado_v6": "publicar (vistas frescas + manifiesto) → aceptación (validate/dict/contract sobre el paquete real) → batería 16 sobre copias → núcleo (tgd_sanitize) → regenerar vistas → MANIFEST.json del paquete con números reales → RE-publicar (el manifiesto firma el pliego nuevo y las vistas definitivas) → validación final VERDE 31/31 exigida → reproducción de ataques D1/S1/C5b con ROJO exigido → zip + tres valores externos. Todo fail-closed: cualquier paso en rojo aborta y no se empaqueta nada.",
+ "valores_canal_externo": {
+  "nota": "Estos tres valores se entregan por un canal SEPARADO del zip (ADR-014 ⑤b); los imprime tgd_package.py al final del empaquetado.",
+  "global_state_hash": "d917f9ee68f113f9767f37eba554f2a433b2b914a5ee4a4ffeaafcace412f2f2",
+  "firma_state_manifest": "se imprime al empaquetar (HMAC-SHA256 con la clave del motor)",
+  "sha256_zip": "se imprime al empaquetar"
+ },
+ "deudas_y_limites": "⑤b SIN-IDENTIDAD-DE-OPERADOR sigue declarado (la clave viaja en el paquete; mitigación: canal externo); la biyección NEW-C reduce la frontera: una vista no regenerable ya no pasa ni re-firmada. ⑤c apéndice del diario y evidencia viva (tgd_logs_v6_fix) sin ancla hasta la próxima publicación (DEUDA-H16/H18). ⑥ sin cuotas del diario. DEUDA-H15 criptografía declarativa. DEUDA-H20: el núcleo nace ROJO en checks de datos por diseño (NEW-01/02/03 en VERDE) hasta su primer onboarding."
+}

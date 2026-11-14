@@ -1,0 +1,5 @@
+$ python3 tgd_contract_scan.py --verificar
+   [DRIFT] CONTRACT_DRIFT: tgd_scripts/tgd_validate.py cambió sin sincronizar contrato (hash almacenado e70beb95603e… ≠ actual a32995f10a16…)
+   contratos verificados conformes: 8 · drifts: 1
+[SCAN] verificación contract-first: ROJO (1 drifts)
+exit_code=1

@@ -1,0 +1,42 @@
+{
+ "spec_version": "1.0",
+ "motivo": "F22-Q-T11-ADV FASE B (cierre de eslabones): anclas de #321 (decisión Nivel 2) y #323 (ancla de remediación) + pre-ancla de este mismo changeset #324 — cierre completo de la fase",
+ "operations": [
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "F22-Q-T11-ADV-B1",
+     "fase": "F22-Q-T11-ADV",
+     "objetivo": "FASE B (eslabón): decisión por medición #321 — ADR-052 + patrón Nivel 2",
+     "estado": "completada",
+     "prioridad": 2,
+     "changeset_id": 321,
+     "criterio_completitud": "cotejo 8/8 CONFORME · 0 gap · Nivel 2",
+     "evidencia": "f22qt11adv_cotejo_diarios.log [CONFORME]"
+    },
+    {
+     "id": "F22-Q-T11-ADV-B2",
+     "fase": "F22-Q-T11-ADV",
+     "objetivo": "FASE B (eslabón): tarea ancla de la remediación #323",
+     "estado": "completada",
+     "prioridad": 2,
+     "changeset_id": 323,
+     "criterio_completitud": "eslabón de remediación H07 anclado",
+     "evidencia": "spec_f22qt11adv_b_ancla.json aplicada"
+    },
+    {
+     "id": "F22-Q-T11-ADV-B3",
+     "fase": "F22-Q-T11-ADV",
+     "objetivo": "FASE B (eslabón): cierre final #324 — anclas de eslabones",
+     "estado": "completada",
+     "prioridad": 2,
+     "changeset_id": 324,
+     "criterio_completitud": "toda la fase F22-Q-T11-ADV anclada por eslabón",
+     "evidencia": "espec de cierre: anclas #321/#323 + pre-ancla #324"
+    }
+   ]
+  }
+ ],
+ "expect_hash": "2f5f3f41e0c404df8e8d09595fa24ffa21a235290b9b5b7cc337ee08fe2d221c"
+}

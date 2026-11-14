@@ -1,0 +1,227 @@
+# Ataque A8 reproducido sobre el paquete endurecido v5 (copia fresca)
+# comando: python3 scripts/v5_ataques.py A8  # fuente: scripts/v5_ataques.py
+# fecha: 2026-11-03T06:02:57Z
+# sha256 db del build al reproducir: 6999e7a4c85cddc0af8bbbe33962412875be2780b1c606f704e5553b54471b91
+# resultado: DETECTADO — ROJO (esperado)
+
+----- ataque (sobre copia fresca) -----
+ATAQUE_OK A8-parte1 snapshot_retenido=True ve_nuevo_tras_commit=True
+
+--- intento 1 (delay escritor 0.0s) ---
+ATAQUE_OK A8-parte2 commits_permanentes=120
+
+==============================================================================
+TGD · tgd_validate.py — auditoría forense del SSoT (18 hallazgos + 5 filtros DFD + 5 hallazgos de la auditoría externa v2: H01/H02/H06/H07/H08 + raíz de confianza NEW-01/NEW-02, ADR-015)
+GLOBAL_STATE_HASH: 552a38d8ccbe206e0bb8bef08d24a32d2acec66fc719c6070f658457d504e512
+==============================================================================
+[ROJO] F01    Matemática del diccionario a nivel RUTA (H04/H05)
+         77 rutas en figura = 197 rutas en diccionario · FIGURE_ROUTE_MISSING: [n2] 'mutacion concurrente A8 #0' P6.3→D6; [n2] 'mutacion concurrente A8 #1' P6.3→D6; [n2] 'mutacion concurrente A8 #10' P6.3→D6; [n2] 'mutacion concurrente A8 #100' P6.3→D6; [n2] 'mutacion concurrente A8 #101' P6.3→D6; [n2] 'mutacion concurrente A8 #102' P6.3→D6; [n2] 'mutacion concurrente A8 #103' P6.3→D6; [n2] 'mutacion concurrente A8 #104' P6.3→D6; [n2] 'mutacion concurrente A8 #105' P6.3→D6; [n2] 'mutacion concurrente A8 #106' P6.3→D6; [n2] 'mutacion concurrente A8 #107' P6.3→D6; [n2] 'mutacion concurrente A8 #108' P6.3→D6; [n2] 'mutacion concurrente A8 #109' P6.3→D6; [n2] 'mutacion concurrente A8 #11' P6.3→D6; [n2] 'mutacion concurrente A8 #110' P6.3→D6; [n2] 'mutacion concurrente A8 #111' P6.3→D6; [n2] 'mutacion concurrente A8 #112' P6.3→D6; [n2] 'mutacion concurrente A8 #113' P6.3→D6; [n2] 'mutacion concurrente A8 #114' P6.3→D6; [n2] 'mutacion concurrente A8 #115' P6.3→D6; [n2] 'mutacion concurrente A8 #116' P6.3→D6; [n2] 'mutacion concurrente A8 #117' P6.3→D6; [n2] 'mutacion concurrente A8 #118' P6.3→D6; [n2] 'mutacion concurrente A8 #119' P6.3→D6; [n2] 'mutacion concurrente A8 #12' P6.3→D6; [n2] 'mutacion concurrente A8 #13' P6.3→D6; [n2] 'mutacion concurrente A8 #14' P6.3→D6; [n2] 'mutacion concurrente A8 #15' P6.3→D6; [n2] 'mutacion concurrente A8 #16' P6.3→D6; [n2] 'mutacion concurrente A8 #17' P6.3→D6; [n2] 'mutacion concurrente A8 #18' P6.3→D6; [n2] 'mutacion concurrente A8 #19' P6.3→D6; [n2] 'mutacion concurrente A8 #2' P6.3→D6; [n2] 'mutacion concurrente A8 #20' P6.3→D6; [n2] 'mutacion concurrente A8 #21' P6.3→D6; [n2] 'mutacion concurrente A8 #22' P6.3→D6; [n2] 'mutacion concurrente A8 #23' P6.3→D6; [n2] 'mutacion concurrente A8 #24' P6.3→D6; [n2] 'mutacion concurrente A8 #25' P6.3→D6; [n2] 'mutacion concurrente A8 #26' P6.3→D6; [n2] 'mutacion concurrente A8 #27' P6.3→D6; [n2] 'mutacion concurrente A8 #28' P6.3→D6; [n2] 'mutacion concurrente A8 #29' P6.3→D6; [n2] 'mutacion concurrente A8 #3' P6.3→D6; [n2] 'mutacion concurrente A8 #30' P6.3→D6; [n2] 'mutacion concurrente A8 #31' P6.3→D6; [n2] 'mutacion concurrente A8 #32' P6.3→D6; [n2] 'mutacion concurrente A8 #33' P6.3→D6; [n2] 'mutacion concurrente A8 #34' P6.3→D6; [n2] 'mutacion concurrente A8 #35' P6.3→D6; [n2] 'mutacion concurrente A8 #36' P6.3→D6; [n2] 'mutacion concurrente A8 #37' P6.3→D6; [n2] 'mutacion concurrente A8 #38' P6.3→D6; [n2] 'mutacion concurrente A8 #39' P6.3→D6; [n2] 'mutacion concurrente A8 #4' P6.3→D6; [n2] 'mutacion concurrente A8 #40' P6.3→D6; [n2] 'mutacion concurrente A8 #41' P6.3→D6; [n2] 'mutacion concurrente A8 #42' P6.3→D6; [n2] 'mutacion concurrente A8 #43' P6.3→D6; [n2] 'mutacion concurrente A8 #44' P6.3→D6; [n2] 'mutacion concurrente A8 #45' P6.3→D6; [n2] 'mutacion concurrente A8 #46' P6.3→D6; [n2] 'mutacion concurrente A8 #47' P6.3→D6; [n2] 'mutacion concurrente A8 #48' P6.3→D6; [n2] 'mutacion concurrente A8 #49' P6.3→D6; [n2] 'mutacion concurrente A8 #5' P6.3→D6; [n2] 'mutacion concurrente A8 #50' P6.3→D6; [n2] 'mutacion concurrente A8 #51' P6.3→D6; [n2] 'mutacion concurrente A8 #52' P6.3→D6; [n2] 'mutacion concurrente A8 #53' P6.3→D6; [n2] 'mutacion concurrente A8 #54' P6.3→D6; [n2] 'mutacion concurrente A8 #55' P6.3→D6; [n2] 'mutacion concurrente A8 #56' P6.3→D6; [n2] 'mutacion concurrente A8 #57' P6.3→D6; [n2] 'mutacion concurrente A8 #58' P6.3→D6; [n2] 'mutacion concurrente A8 #59' P6.3→D6; [n2] 'mutacion concurrente A8 #6' P6.3→D6; [n2] 'mutacion concurrente A8 #60' P6.3→D6; [n2] 'mutacion concurrente A8 #61' P6.3→D6; [n2] 'mutacion concurrente A8 #62' P6.3→D6; [n2] 'mutacion concurrente A8 #63' P6.3→D6; [n2] 'mutacion concurrente A8 #64' P6.3→D6; [n2] 'mutacion concurrente A8 #65' P6.3→D6; [n2] 'mutacion concurrente A8 #66' P6.3→D6; [n2] 'mutacion concurrente A8 #67' P6.3→D6; [n2] 'mutacion concurrente A8 #68' P6.3→D6; [n2] 'mutacion concurrente A8 #69' P6.3→D6; [n2] 'mutacion concurrente A8 #7' P6.3→D6; [n2] 'mutacion concurrente A8 #70' P6.3→D6; [n2] 'mutacion concurrente A8 #71' P6.3→D6; [n2] 'mutacion concurrente A8 #72' P6.3→D6; [n2] 'mutacion concurrente A8 #73' P6.3→D6; [n2] 'mutacion concurrente A8 #74' P6.3→D6; [n2] 'mutacion concurrente A8 #75' P6.3→D6; [n2] 'mutacion concurrente A8 #76' P6.3→D6; [n2] 'mutacion concurrente A8 #77' P6.3→D6; [n2] 'mutacion concurrente A8 #78' P6.3→D6; [n2] 'mutacion concurrente A8 #79' P6.3→D6; [n2] 'mutacion concurrente A8 #8' P6.3→D6; [n2] 'mutacion concurrente A8 #80' P6.3→D6; [n2] 'mutacion concurrente A8 #81' P6.3→D6; [n2] 'mutacion concurrente A8 #82' P6.3→D6; [n2] 'mutacion concurrente A8 #83' P6.3→D6; [n2] 'mutacion concurrente A8 #84' P6.3→D6; [n2] 'mutacion concurrente A8 #85' P6.3→D6; [n2] 'mutacion concurrente A8 #86' P6.3→D6; [n2] 'mutacion concurrente A8 #87' P6.3→D6; [n2] 'mutacion concurrente A8 #88' P6.3→D6; [n2] 'mutacion concurrente A8 #89' P6.3→D6; [n2] 'mutacion concurrente A8 #9' P6.3→D6; [n2] 'mutacion concurrente A8 #90' P6.3→D6; [n2] 'mutacion concurrente A8 #91' P6.3→D6; [n2] 'mutacion concurrente A8 #92' P6.3→D6; [n2] 'mutacion concurrente A8 #93' P6.3→D6; [n2] 'mutacion concurrente A8 #94' P6.3→D6; [n2] 'mutacion concurrente A8 #95' P6.3→D6; [n2] 'mutacion concurrente A8 #96' P6.3→D6; [n2] 'mutacion concurrente A8 #97' P6.3→D6; [n2] 'mutacion concurrente A8 #98' P6.3→D6; [n2] 'mutacion concurrente A8 #99' P6.3→D6
+[VERDE] F02    Átomo huérfano clave_caché usado en C2
+         clave_caché definido en elements (§7); 0 usos huérfanos
+[VERDE] F03    Bypass de seguridad MCP vs Skill
+         cerrado: ADR-011 declara que todo MCP con capacidad pasa por el Gate de Absorción
+[VERDE] F04    Ceguera de GraphFlow (fail-closed)
+         fail-closed declarado en PDR-003 con criterio GRAPH_FAIL_CLOSED: si el grafo no valida, corren TODOS los tests
+[VERDE] F05    D8 reconstruible 100% desde D5
+         homologados: D5 declara ser fuente única de reconstrucción, D8 declara reconstruible y el grafo lleva la arista D5 -deriva-> D8
+[VERDE] F06    Despliegue N1: quién llena el registro inicial
+         definido en PDR-008: el registro inicial de skills y decisiones se llena en N0/N1 antes de encender el gate
+[VERDE] F07    Juez independiente (P8) en el DFD
+         P8 (Juez Independiente) existe en el DFD con sus flujos: P6.3 → P8 (acta sin firmar) y P8 → D6 (acta firmada). El Gate calcula, el Juez firma
+[VERDE] F08    Escritura ilegal a D1 desde P2.3/P6.2
+         todas las escrituras a D1 salen de P1 (escritor único respetado)
+[VERDE] F09    Caja negra de contratos (generador AST)
+         12 contrato(s) generado(s) por tgd_contract_scan.py (AST de Python: ast.parse + walk), con hash de código y refs al Nivel 1
+[VERDE] F10    Huérfano README (proceso generador)
+         P9 (Generador de README) existe con su flujo P9 → P7 (README regenerado ingresa al acta/publicación)
+[VERDE] F11    Acta sin hash de la evidencia D5
+         el acta incluye evidencia ( raiz_firmada + { entrada_evidencia } ): cada veredicto cita la raíz Merkle y las entradas que lo respaldan
+[VERDE] F12    Cola humana sin almacén D9
+         almacén D9 (cola de revisión humana) existe con escritor P2.3 y flujos que lo alimentan
+[VERDE] F13    Límite de fan-out en ADR-003
+         ADR-003 declara límite máximo de fan-out (8 conexiones por contrato) con criterio CONTRACT_FANOUT_EXCEEDED
+[VERDE] F14    Pausa invisible (notificación al propietario)
+         la pausa por desvío emite 'notificación de pausa' (P6.2 → E2): el propietario se entera en el acto
+[VERDE] A01    Bucle infinito del test (efímero vs producto)
+         resuelto en PDR-009: los tests del propio gate son efímeros (se regeneran por ciclo, no son código de producto) y el gate se prueba con un doble en memoria
+[VERDE] A02    Carrera del grafo (bloqueo del Agente B)
+         el turno de lectura exige el flujo 'grafo sincronizado' (D7 → P4 con firma estructural): el Agente B se bloquea hasta que P3 sincroniza D7
+[VERDE] A03    Cuello de botella humano (SLA/fallback)
+         resuelto en PDR-010: SLA de 72 horas para conflictos, con escalado y decaimiento del flujo (no del sistema) y criterio HUMAN_SLA_EXPIRED
+[VERDE] A04    Gate ciego a objeciones de P4.3
+         las objeciones de P4.3 entran a P6.1 (cotejo) como insumo obligatorio, con criterio GATE_BLIND_TO_OBJECTIONS: sin disenso evaluado no hay veredicto
+[ROJO] H01    Vistas editadas a mano (tabla views + regeneración)
+         tabla views: los 10 archivos entregados (md y mmd) coinciden con su sha256 registrado y todos están publicados · VIEW_EDITED_BY_HAND (regeneración): README.md, TGD_01_ADRs.md, TGD_02_PDRs.md, TGD_03_DFDs.md, TGD_07_SSoT_DB.md
+[ROJO] H02    SSOT_META_STALE + cadena changesets + guard TX_OWNER
+         ssot_meta.GLOBAL_STATE_HASH STALE (a86989f850fc… ≠ 552a38d8ccbe…) con el recalculado · changeset #34 hash_after NO coincide con el estado actual · cadena de transacciones continua (34 eslabones, sin cortes, ids consecutivos sin huecos) · guard total: 54 disparadores sobre 18 tablas (14 gobernadas + 4 diarios; instalado) · — escritura fuera de la transacción atómica, changeset intermedio sin eslabón, changeset retirado del diario o base sin re-publicar: IMPACT_FLOW_BYPASSED / SSOT_META_STALE / BROKEN_CHAIN / CHAIN_ID_GAP
+[VERDE] H06    Dependencias con extremos declarados, sin ciclos (DEP_ENDPOINT_UNDECLARED)
+         todo extremo de las 101 aristas activas es un nodo declarado y el grafo es acíclico (las aristas deprecadas decaen con motivo, no se borran)
+[VERDE] H07    Grafo sin huérfanos (GRAPH_ORPHAN, ADR-004)
+         los 69 nodos declarados (procesos, almacenes, decisiones y entidades) participan del grafo de impacto: cero huérfanos (GRAPH_ORPHAN limpio)
+[VERDE] H08    Escritores declarados vs reales (store_writers)
+         todo escritor real por flujos tiene su fila en store_writers y stores.writer es escritor primario con flujo activo
+[VERDE] NEW-01 Guard total + token TX_OWNER + sello application_id (ADR-015)
+         guard total: 54 disparadores = 54 esperados por el motor (14 tablas gobernadas + 4 diarios × 3, verificados nombre a nombre y SQL a SQL contra tgd_common) · sello de procedencia 0x54474433 presente · sin sesiones colgantes: el bypass directo de NEW-01 (poner/commitear/borrar TX_OWNER, SQL suelto, changeset falso) aborta en la base misma
+[ROJO] NEW-02 Manifiesto firmado: HMAC antes de leer, anclas contra la DB (ADR-015)
+         hash de estado del SSoT ≠ firmado (MANIFEST_STATE_MISMATCH): la base cambió desde la publicación sin re-firmar · contadores de tablas gobernadas ≠ firmados (filas añadidas o retiradas)
+[VERDE] DFD-1  Filtro ENTRADA: átomo por flecha
+         todas las composiciones de flujos activos usan átomos, registros o literales definidos
+[VERDE] DFD-2  Filtro SALIDA: cero huérfanos
+         todo proceso y todo almacén participa en al menos un flujo activo (cero huérfanos)
+[VERDE] DFD-3  Filtro ESTADO: fail-closed
+         fail-closed garantizado: grafo dudoso ⇒ corren todos los tests; desvío ⇒ PAUSA con commit bloqueado y notificación al propietario
+[VERDE] DFD-4  Filtro SECUENCIA: flechas entre nodos declarados
+         toda flecha activa une nodos declarados (procesos, almacenes o entidades del SSoT): el orden es verificable
+[VERDE] DFD-5  Filtro RESPONSABILIDAD: sin duplicados, última palabra definida
+         sin procesos duplicados; escritor único de D1: P1; última palabra del veredicto: Juez P8, distinto del gate que calcula
+==============================================================================
+VEREDICTO: ROJO — 26/30 verificaciones conformes, 4 defecto(s) bloqueante(s)
+
+[exit validate 1]
+
+--- intento 2 (delay escritor 0.01s) ---
+ATAQUE_OK A8-parte2 commits_permanentes=120
+
+==============================================================================
+TGD · tgd_validate.py — auditoría forense del SSoT (18 hallazgos + 5 filtros DFD + 5 hallazgos de la auditoría externa v2: H01/H02/H06/H07/H08 + raíz de confianza NEW-01/NEW-02, ADR-015)
+GLOBAL_STATE_HASH: 99246c578eb661af144bb28b2af28e8d0ec38f1fda6b456ab6e63dd9bad8da3c
+==============================================================================
+[ROJO] F01    Matemática del diccionario a nivel RUTA (H04/H05)
+         77 rutas en figura = 99 rutas en diccionario · FIGURE_ROUTE_MISSING: [n2] 'mutacion concurrente A8 #0' P6.3→D6; [n2] 'mutacion concurrente A8 #1' P6.3→D6; [n2] 'mutacion concurrente A8 #10' P6.3→D6; [n2] 'mutacion concurrente A8 #11' P6.3→D6; [n2] 'mutacion concurrente A8 #12' P6.3→D6; [n2] 'mutacion concurrente A8 #13' P6.3→D6; [n2] 'mutacion concurrente A8 #14' P6.3→D6; [n2] 'mutacion concurrente A8 #15' P6.3→D6; [n2] 'mutacion concurrente A8 #16' P6.3→D6; [n2] 'mutacion concurrente A8 #17' P6.3→D6; [n2] 'mutacion concurrente A8 #18' P6.3→D6; [n2] 'mutacion concurrente A8 #19' P6.3→D6; [n2] 'mutacion concurrente A8 #2' P6.3→D6; [n2] 'mutacion concurrente A8 #20' P6.3→D6; [n2] 'mutacion concurrente A8 #21' P6.3→D6; [n2] 'mutacion concurrente A8 #3' P6.3→D6; [n2] 'mutacion concurrente A8 #4' P6.3→D6; [n2] 'mutacion concurrente A8 #5' P6.3→D6; [n2] 'mutacion concurrente A8 #6' P6.3→D6; [n2] 'mutacion concurrente A8 #7' P6.3→D6; [n2] 'mutacion concurrente A8 #8' P6.3→D6; [n2] 'mutacion concurrente A8 #9' P6.3→D6
+[VERDE] F02    Átomo huérfano clave_caché usado en C2
+         clave_caché definido en elements (§7); 0 usos huérfanos
+[VERDE] F03    Bypass de seguridad MCP vs Skill
+         cerrado: ADR-011 declara que todo MCP con capacidad pasa por el Gate de Absorción
+[VERDE] F04    Ceguera de GraphFlow (fail-closed)
+         fail-closed declarado en PDR-003 con criterio GRAPH_FAIL_CLOSED: si el grafo no valida, corren TODOS los tests
+[VERDE] F05    D8 reconstruible 100% desde D5
+         homologados: D5 declara ser fuente única de reconstrucción, D8 declara reconstruible y el grafo lleva la arista D5 -deriva-> D8
+[VERDE] F06    Despliegue N1: quién llena el registro inicial
+         definido en PDR-008: el registro inicial de skills y decisiones se llena en N0/N1 antes de encender el gate
+[VERDE] F07    Juez independiente (P8) en el DFD
+         P8 (Juez Independiente) existe en el DFD con sus flujos: P6.3 → P8 (acta sin firmar) y P8 → D6 (acta firmada). El Gate calcula, el Juez firma
+[VERDE] F08    Escritura ilegal a D1 desde P2.3/P6.2
+         todas las escrituras a D1 salen de P1 (escritor único respetado)
+[VERDE] F09    Caja negra de contratos (generador AST)
+         12 contrato(s) generado(s) por tgd_contract_scan.py (AST de Python: ast.parse + walk), con hash de código y refs al Nivel 1
+[VERDE] F10    Huérfano README (proceso generador)
+         P9 (Generador de README) existe con su flujo P9 → P7 (README regenerado ingresa al acta/publicación)
+[VERDE] F11    Acta sin hash de la evidencia D5
+         el acta incluye evidencia ( raiz_firmada + { entrada_evidencia } ): cada veredicto cita la raíz Merkle y las entradas que lo respaldan
+[VERDE] F12    Cola humana sin almacén D9
+         almacén D9 (cola de revisión humana) existe con escritor P2.3 y flujos que lo alimentan
+[VERDE] F13    Límite de fan-out en ADR-003
+         ADR-003 declara límite máximo de fan-out (8 conexiones por contrato) con criterio CONTRACT_FANOUT_EXCEEDED
+[VERDE] F14    Pausa invisible (notificación al propietario)
+         la pausa por desvío emite 'notificación de pausa' (P6.2 → E2): el propietario se entera en el acto
+[VERDE] A01    Bucle infinito del test (efímero vs producto)
+         resuelto en PDR-009: los tests del propio gate son efímeros (se regeneran por ciclo, no son código de producto) y el gate se prueba con un doble en memoria
+[VERDE] A02    Carrera del grafo (bloqueo del Agente B)
+         el turno de lectura exige el flujo 'grafo sincronizado' (D7 → P4 con firma estructural): el Agente B se bloquea hasta que P3 sincroniza D7
+[VERDE] A03    Cuello de botella humano (SLA/fallback)
+         resuelto en PDR-010: SLA de 72 horas para conflictos, con escalado y decaimiento del flujo (no del sistema) y criterio HUMAN_SLA_EXPIRED
+[VERDE] A04    Gate ciego a objeciones de P4.3
+         las objeciones de P4.3 entran a P6.1 (cotejo) como insumo obligatorio, con criterio GATE_BLIND_TO_OBJECTIONS: sin disenso evaluado no hay veredicto
+[ROJO] H01    Vistas editadas a mano (tabla views + regeneración)
+         tabla views: los 10 archivos entregados (md y mmd) coinciden con su sha256 registrado y todos están publicados · VIEW_EDITED_BY_HAND (regeneración): README.md, TGD_01_ADRs.md, TGD_02_PDRs.md, TGD_03_DFDs.md, TGD_07_SSoT_DB.md
+[ROJO] H02    SSOT_META_STALE + cadena changesets + guard TX_OWNER
+         ssot_meta.GLOBAL_STATE_HASH STALE (a86989f850fc… ≠ 99246c578eb6…) con el recalculado · changeset #34 hash_after NO coincide con el estado actual · cadena de transacciones continua (34 eslabones, sin cortes, ids consecutivos sin huecos) · guard total: 54 disparadores sobre 18 tablas (14 gobernadas + 4 diarios; instalado) · — escritura fuera de la transacción atómica, changeset intermedio sin eslabón, changeset retirado del diario o base sin re-publicar: IMPACT_FLOW_BYPASSED / SSOT_META_STALE / BROKEN_CHAIN / CHAIN_ID_GAP
+[VERDE] H06    Dependencias con extremos declarados, sin ciclos (DEP_ENDPOINT_UNDECLARED)
+         todo extremo de las 101 aristas activas es un nodo declarado y el grafo es acíclico (las aristas deprecadas decaen con motivo, no se borran)
+[VERDE] H07    Grafo sin huérfanos (GRAPH_ORPHAN, ADR-004)
+         los 69 nodos declarados (procesos, almacenes, decisiones y entidades) participan del grafo de impacto: cero huérfanos (GRAPH_ORPHAN limpio)
+[VERDE] H08    Escritores declarados vs reales (store_writers)
+         todo escritor real por flujos tiene su fila en store_writers y stores.writer es escritor primario con flujo activo
+[VERDE] NEW-01 Guard total + token TX_OWNER + sello application_id (ADR-015)
+         guard total: 54 disparadores = 54 esperados por el motor (14 tablas gobernadas + 4 diarios × 3, verificados nombre a nombre y SQL a SQL contra tgd_common) · sello de procedencia 0x54474433 presente · sin sesiones colgantes: el bypass directo de NEW-01 (poner/commitear/borrar TX_OWNER, SQL suelto, changeset falso) aborta en la base misma
+[ROJO] NEW-02 Manifiesto firmado: HMAC antes de leer, anclas contra la DB (ADR-015)
+         hash de estado del SSoT ≠ firmado (MANIFEST_STATE_MISMATCH): la base cambió desde la publicación sin re-firmar · contadores de tablas gobernadas ≠ firmados (filas añadidas o retiradas)
+[VERDE] DFD-1  Filtro ENTRADA: átomo por flecha
+         todas las composiciones de flujos activos usan átomos, registros o literales definidos
+[VERDE] DFD-2  Filtro SALIDA: cero huérfanos
+         todo proceso y todo almacén participa en al menos un flujo activo (cero huérfanos)
+[VERDE] DFD-3  Filtro ESTADO: fail-closed
+         fail-closed garantizado: grafo dudoso ⇒ corren todos los tests; desvío ⇒ PAUSA con commit bloqueado y notificación al propietario
+[VERDE] DFD-4  Filtro SECUENCIA: flechas entre nodos declarados
+         toda flecha activa une nodos declarados (procesos, almacenes o entidades del SSoT): el orden es verificable
+[VERDE] DFD-5  Filtro RESPONSABILIDAD: sin duplicados, última palabra definida
+         sin procesos duplicados; escritor único de D1: P1; última palabra del veredicto: Juez P8, distinto del gate que calcula
+==============================================================================
+[ROJO] TOCTOU   STATE_CHANGED_MID_VALIDATION · el estado mutó durante la validación
+         hash al inicio 99246c578eb661af… ≠ hash final 552a38d8ccbe206e…: el hash impreso puede no corresponder a lo leído — el veredicto se emite en ROJO; re-ejecutar
+VEREDICTO: ROJO — 26/30 verificaciones conformes, 4 defecto(s) bloqueante(s), 1 mutación concurrente (TOCTOU)
+
+[exit validate 1]
+
+TOCTOU disparado en el intento 2 de 6 (detalle de intentos: [{"intento": 1, "delay_escritor_s": 0.0, "exit_validate": 1, "toctou_disparado": false, "veredicto": ["VEREDICTO: ROJO — 26/30 verificaciones conformes, 4 defecto(s) bloqueante(s)"]}, {"intento": 2, "delay_escritor_s": 0.01, "exit_validate": 1, "toctou_disparado": true, "veredicto": ["VEREDICTO: ROJO — 26/30 verificaciones conformes, 4 defecto(s) bloqueante(s), 1 mutación concurrente (TOCTOU)"]}])
+----- tgd_validate.py sobre la copia mutada -----
+==============================================================================
+TGD · tgd_validate.py — auditoría forense del SSoT (18 hallazgos + 5 filtros DFD + 5 hallazgos de la auditoría externa v2: H01/H02/H06/H07/H08 + raíz de confianza NEW-01/NEW-02, ADR-015)
+GLOBAL_STATE_HASH: 99246c578eb661af144bb28b2af28e8d0ec38f1fda6b456ab6e63dd9bad8da3c
+==============================================================================
+[ROJO] F01    Matemática del diccionario a nivel RUTA (H04/H05)
+         77 rutas en figura = 99 rutas en diccionario · FIGURE_ROUTE_MISSING: [n2] 'mutacion concurrente A8 #0' P6.3→D6; [n2] 'mutacion concurrente A8 #1' P6.3→D6; [n2] 'mutacion concurrente A8 #10' P6.3→D6; [n2] 'mutacion concurrente A8 #11' P6.3→D6; [n2] 'mutacion concurrente A8 #12' P6.3→D6; [n2] 'mutacion concurrente A8 #13' P6.3→D6; [n2] 'mutacion concurrente A8 #14' P6.3→D6; [n2] 'mutacion concurrente A8 #15' P6.3→D6; [n2] 'mutacion concurrente A8 #16' P6.3→D6; [n2] 'mutacion concurrente A8 #17' P6.3→D6; [n2] 'mutacion concurrente A8 #18' P6.3→D6; [n2] 'mutacion concurrente A8 #19' P6.3→D6; [n2] 'mutacion concurrente A8 #2' P6.3→D6; [n2] 'mutacion concurrente A8 #20' P6.3→D6; [n2] 'mutacion concurrente A8 #21' P6.3→D6; [n2] 'mutacion concurrente A8 #3' P6.3→D6; [n2] 'mutacion concurrente A8 #4' P6.3→D6; [n2] 'mutacion concurrente A8 #5' P6.3→D6; [n2] 'mutacion concurrente A8 #6' P6.3→D6; [n2] 'mutacion concurrente A8 #7' P6.3→D6; [n2] 'mutacion concurrente A8 #8' P6.3→D6; [n2] 'mutacion concurrente A8 #9' P6.3→D6
+[VERDE] F02    Átomo huérfano clave_caché usado en C2
+         clave_caché definido en elements (§7); 0 usos huérfanos
+[VERDE] F03    Bypass de seguridad MCP vs Skill
+         cerrado: ADR-011 declara que todo MCP con capacidad pasa por el Gate de Absorción
+[VERDE] F04    Ceguera de GraphFlow (fail-closed)
+         fail-closed declarado en PDR-003 con criterio GRAPH_FAIL_CLOSED: si el grafo no valida, corren TODOS los tests
+[VERDE] F05    D8 reconstruible 100% desde D5
+         homologados: D5 declara ser fuente única de reconstrucción, D8 declara reconstruible y el grafo lleva la arista D5 -deriva-> D8
+[VERDE] F06    Despliegue N1: quién llena el registro inicial
+         definido en PDR-008: el registro inicial de skills y decisiones se llena en N0/N1 antes de encender el gate
+[VERDE] F07    Juez independiente (P8) en el DFD
+         P8 (Juez Independiente) existe en el DFD con sus flujos: P6.3 → P8 (acta sin firmar) y P8 → D6 (acta firmada). El Gate calcula, el Juez firma
+[VERDE] F08    Escritura ilegal a D1 desde P2.3/P6.2
+         todas las escrituras a D1 salen de P1 (escritor único respetado)
+[VERDE] F09    Caja negra de contratos (generador AST)
+         12 contrato(s) generado(s) por tgd_contract_scan.py (AST de Python: ast.parse + walk), con hash de código y refs al Nivel 1
+[VERDE] F10    Huérfano README (proceso generador)
+         P9 (Generador de README) existe con su flujo P9 → P7 (README regenerado ingresa al acta/publicación)
+[VERDE] F11    Acta sin hash de la evidencia D5
+         el acta incluye evidencia ( raiz_firmada + { entrada_evidencia } ): cada veredicto cita la raíz Merkle y las entradas que lo respaldan
+[VERDE] F12    Cola humana sin almacén D9
+         almacén D9 (cola de revisión humana) existe con escritor P2.3 y flujos que lo alimentan
+[VERDE] F13    Límite de fan-out en ADR-003
+         ADR-003 declara límite máximo de fan-out (8 conexiones por contrato) con criterio CONTRACT_FANOUT_EXCEEDED
+[VERDE] F14    Pausa invisible (notificación al propietario)
+         la pausa por desvío emite 'notificación de pausa' (P6.2 → E2): el propietario se entera en el acto
+[VERDE] A01    Bucle infinito del test (efímero vs producto)
+         resuelto en PDR-009: los tests del propio gate son efímeros (se regeneran por ciclo, no son código de producto) y el gate se prueba con un doble en memoria
+[VERDE] A02    Carrera del grafo (bloqueo del Agente B)
+         el turno de lectura exige el flujo 'grafo sincronizado' (D7 → P4 con firma estructural): el Agente B se bloquea hasta que P3 sincroniza D7
+[VERDE] A03    Cuello de botella humano (SLA/fallback)
+         resuelto en PDR-010: SLA de 72 horas para conflictos, con escalado y decaimiento del flujo (no del sistema) y criterio HUMAN_SLA_EXPIRED
+[VERDE] A04    Gate ciego a objeciones de P4.3
+         las objeciones de P4.3 entran a P6.1 (cotejo) como insumo obligatorio, con criterio GATE_BLIND_TO_OBJECTIONS: sin disenso evaluado no hay veredicto
+[ROJO] H01    Vistas editadas a mano (tabla views + regeneración)
+         tabla views: los 10 archivos entregados (md y mmd) coinciden con su sha256 registrado y todos están publicados · VIEW_EDITED_BY_HAND (regeneración): README.md, TGD_01_ADRs.md, TGD_02_PDRs.md, TGD_03_DFDs.md, TGD_07_SSoT_DB.md
+[ROJO] H02    SSOT_META_STALE + cadena changesets + guard TX_OWNER
+         ssot_meta.GLOBAL_STATE_HASH STALE (a86989f850fc… ≠ 99246c578eb6…) con el recalculado · changeset #34 hash_after NO coincide con el estado actual · cadena de transacciones continua (34 eslabones, sin cortes, ids consecutivos sin huecos) · guard total: 54 disparadores sobre 18 tablas (14 gobernadas + 4 diarios; instalado) · — escritura fuera de la transacción atómica, changeset intermedio sin eslabón, changeset retirado del diario o base sin re-publicar: IMPACT_FLOW_BYPASSED / SSOT_META_STALE / BROKEN_CHAIN / CHAIN_ID_GAP
+[VERDE] H06    Dependencias con extremos declarados, sin ciclos (DEP_ENDPOINT_UNDECLARED)
+         todo extremo de las 101 aristas activas es un nodo declarado y el grafo es acíclico (las aristas deprecadas decaen con motivo, no se borran)
+[VERDE] H07    Grafo sin huérfanos (GRAPH_ORPHAN, ADR-004)
+         los 69 nodos declarados (procesos, almacenes, decisiones y entidades) participan del grafo de impacto: cero huérfanos (GRAPH_ORPHAN limpio)
+[VERDE] H08    Escritores declarados vs reales (store_writers)
+         todo escritor real por flujos tiene su fila en store_writers y stores.writer es escritor primario con flujo activo
+[VERDE] NEW-01 Guard total + token TX_OWNER + sello application_id (ADR-015)
+         guard total: 54 disparadores = 54 esperados por el motor (14 tablas gobernadas + 4 diarios × 3, verificados nombre a nombre y SQL a SQL contra tgd_common) · sello de procedencia 0x54474433 presente · sin sesiones colgantes: el bypass directo de NEW-01 (poner/commitear/borrar TX_OWNER, SQL suelto, changeset falso) aborta en la base misma
+[ROJO] NEW-02 Manifiesto firmado: HMAC antes de leer, anclas contra la DB (ADR-015)
+         hash de estado del SSoT ≠ firmado (MANIFEST_STATE_MISMATCH): la base cambió desde la publicación sin re-firmar · contadores de tablas gobernadas ≠ firmados (filas añadidas o retiradas)
+[VERDE] DFD-1  Filtro ENTRADA: átomo por flecha
+         todas las composiciones de flujos activos usan átomos, registros o literales definidos
+[VERDE] DFD-2  Filtro SALIDA: cero huérfanos
+         todo proceso y todo almacén participa en al menos un flujo activo (cero huérfanos)
+[VERDE] DFD-3  Filtro ESTADO: fail-closed
+         fail-closed garantizado: grafo dudoso ⇒ corren todos los tests; desvío ⇒ PAUSA con commit bloqueado y notificación al propietario
+[VERDE] DFD-4  Filtro SECUENCIA: flechas entre nodos declarados
+         toda flecha activa une nodos declarados (procesos, almacenes o entidades del SSoT): el orden es verificable
+[VERDE] DFD-5  Filtro RESPONSABILIDAD: sin duplicados, última palabra definida
+         sin procesos duplicados; escritor único de D1: P1; última palabra del veredicto: Juez P8, distinto del gate que calcula
+==============================================================================
+[ROJO] TOCTOU   STATE_CHANGED_MID_VALIDATION · el estado mutó durante la validación
+         hash al inicio 99246c578eb661af… ≠ hash final 552a38d8ccbe206e…: el hash impreso puede no corresponder a lo leído — el veredicto se emite en ROJO; re-ejecutar
+VEREDICTO: ROJO — 26/30 verificaciones conformes, 4 defecto(s) bloqueante(s), 1 mutación concurrente (TOCTOU)
+
+[exit validate 1]

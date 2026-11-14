@@ -1,0 +1,436 @@
+══════════════════════════════════════════════════════════════════════════════
+F22-Q-T11-ADV · FASE A · CORRIDA REAL ÚNICA — check 51 ADVERSARIAL-VERIFIED
+══════════════════════════════════════════════════════════════════════════════
+GSH base: 7c46ac0e1e1c85303a38beaa4f7dafbc14f491c16174505113af6ee1104d8795
+
+── 1 · parches del motor (check 51 + wiring + pared + P31) ──
+
+── 2 · batería f16 PREVIA al commit ──
+
+$ python3 01_Motor_SSoT/tgd_battery_f16.py   [batería f16 PREVIA]
+[CONFORME] P29 · F16-PROC-ARBITER: PAT-PROC-SANDBOX-001 re-ejecutado — dos copias, la misma spec, A==B o aborta (§9)
+          PAT-PROC-SANDBOX-001 re-ejecutado: A==B (a9a8497f83793ec3… == a9a8497f83793ec3…)
+[CONFORME] P30 · F16-PROC-ARBITER: PAT-PROC-HONESTY-001 re-ejecutado — NO_VERIFICADO abierta bloquea el VERDE (orden batería→FIX_REPORT→publicación)
+          PAT-PROC-HONESTY-001 re-ejecutado: hallazgo NO_VERIFICADO → validate ROJO por HONESTY — el orden batería→FIX_REPORT→publicación es estructural (la publicación queda bloqueada)
+[CONFORME] P31 · C3: drift de op_* → PATTERN_DRIFT_STALE → arbiter marca, re-extrae y limpia
+          drift: ROJO PATTERN_DRIFT_STALE → marca (1) → re-extrae (1) → validate vuelve a su base (2 ROJO = 5 previos)
+[CONFORME] P32 · C8/F16-NO-FARM: 3 ops conformes en un changeset → success_count +1, no +3
+          3 ops triviales conformes en UN changeset → success_count 0→1 (+1, esperado +1): el farming de éxitos está cerrado (C8, F16-NO-FARM)
+P29-P32: 4/4 conformes
+
+>>> batería f16: 4/4 CONFORME
+
+── 3 · hallazgo de batería (tipo test) + hallazgos SIN-FASE ──
+hallazgos registrados: F22QT11ADV-BAT (test) + P0SF + T12SF
+
+── 4 · spec #319 ÚNICA (ADR-051 + aristas + tareas + proof) ──
+
+$ python3 01_Motor_SSoT/tgd_preflight.py /home/z/my-project/eval_f16/taller/taller_v13/04_Evidencia_Correcciones/spec_f22qt11adv_a.json --agente agente@f22qt11adv   [pared #319 (battery_proof válido)]
+{
+ "estado": "APROBADO",
+ "avisos": [],
+ "spec_sha256": "b130ba753ef0ef1dde3b7620a05a0aedccf39bb5e77ef3ca50ab804acc2c619e",
+ "latencia_ms": 4.515,
+ "agente_id": "agente@f22qt11adv",
+ "docs": "SKILL_TGD_ONBOARDING.md#paso-2",
+ "impacto": {
+  "nodos_del_grafo": [
+   "ADR-000",
+   "ADR-001",
+   "ADR-002",
+   "ADR-003",
+   "ADR-004",
+   "ADR-005",
+   "ADR-006",
+   "ADR-007",
+   "ADR-008",
+   "ADR-009",
+   "ADR-010",
+   "ADR-011",
+   "ADR-012",
+   "ADR-013",
+   "ADR-014",
+   "ADR-015",
+   "ADR-016",
+   "ADR-017",
+   "ADR-018",
+   "ADR-019",
+   "ADR-020",
+   "ADR-021",
+   "ADR-022",
+   "ADR-023",
+   "ADR-024",
+   "ADR-025",
+   "ADR-026",
+   "ADR-027",
+   "ADR-028",
+   "ADR-030",
+   "ADR-031",
+   "ADR-032",
+   "ADR-033",
+   "ADR-034",
+   "ADR-035",
+   "ADR-037",
+   "ADR-038",
+   "ADR-039",
+   "ADR-042",
+   "ADR-043",
+   "ADR-044",
+   "ADR-045",
+   "ADR-046",
+   "ADR-047",
+   "ADR-048",
+   "ADR-
+…[10761 chars]…
+"tgd_obs.py",
+    "tgd_preflight.py",
+    "tgd_tasks_check.py"
+   ]
+  },
+  "requeridos": [
+   "ADR-010",
+   "ADR-012",
+   "ADR-026",
+   "ADR-027",
+   "ADR-034",
+   "ADR-035",
+   "ADR-043",
+   "ADR-044",
+   "ADR-047",
+   "ADR-048",
+   "ADR-050",
+   "P-INTEGRIDAD-DECISION-001",
+   "tgd_amend.py",
+   "tgd_battery.py",
+   "tgd_battery_f15.py",
+   "tgd_checks_v2.py",
+   "tgd_common.py",
+   "tgd_connections_check.py",
+   "tgd_diagnostic_check.py",
+   "tgd_dict_check.py",
+   "tgd_graph.py",
+   "tgd_obs.py",
+   "tgd_pattern_arbiter.py",
+   "tgd_preflight.py",
+   "tgd_tasks_check.py",
+   "tgd_validate.py"
+  ],
+  "no_visibles_requeridos": [],
+  "no_visibles_por_tipo": [],
+  "contract_sync": true
+ }
+}
+
+
+$ python3 01_Motor_SSoT/tgd_amend.py /home/z/my-project/eval_f16/taller/taller_v13/04_Evidencia_Correcciones/spec_f22qt11adv_a.json   [puerta #319]
+[GATE] preflight re-ejecutado sobre la MISMA spec: APROBADO — la puerta no abre sin pared (D13P-07, ADR-026 §2)
+[TX] BEGIN IMMEDIATE · guardia NEW-K: el hash se lee DENTRO del bloqueo de escritura
+[TX] hash del padre bajo bloqueo: 7c46ac0e1e1c85303a38beaa4f7dafbc14f491c16174505113af6ee1104d8795
+[TX]   op 01 · decision_upsert        ADR-051
+[TX]   op 02 · dependency_add         ADR-051
+[TX]   op 03 · task_upsert            
+   [CONTRATO] ../01_Motor_SSoT/tgd_amend.py: 31 símbolos, 6 conexiones, refs N1: ADR-010 ADR-012 ADR-015 PDR-011
+   [CONTRATO] ../01_Motor_SSoT/tgd_apply_change.py: 25 símbolos, 2 conexiones, refs N1: ADR-001 ADR-006 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_audit.py: 10 símbolos, 2 conexiones, refs N1: ADR-014 ADR-021 ADR-024
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery.py: 30 símbolos, 8 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f10.py:
+…[5224 chars]…
+../01_Motor_SSoT/tgd_seed_data.py: 0 símbolos, 0 conexiones, refs N1: ADR-000 ADR-001 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_tasks_check.py: 1 símbolos, 1 conexiones, refs N1: ADR-010 ADR-015 ADR-039
+   [CONTRATO] ../01_Motor_SSoT/tgd_telemetry.py: 22 símbolos, 3 conexiones, refs N1: ADR-015 ADR-018 ADR-019 ADR-027
+   [CONTRATO] ../01_Motor_SSoT/tgd_validate.py: 32 símbolos, 8 conexiones, refs N1: ADR-010 ADR-015 ADR-017 ADR-018
+[TX]   op 04 · contract_sync (AST re-anclado)
+[F16] formas: 0 éxito(s) deduplicado(s) por (patrón, changeset) · 1 propuesta(s) de variante
+[TX] COMMIT · changeset #319 · 4 operaciones · hash final: 45e7dd1aceb16394ec2d848a3e134c2c7be323d17461440473d27cb2ef4ee2ae
+
+>>> #319 APLICADO (motor mutado BAJO la ley que crea) · GSH: 45e7dd1aceb16394ec2d848a3e134c2c7be323d17461440473d27cb2ef4ee2ae
+
+── 5 · cierre: resolver variante + revalidar + re-publicación ──
+
+$ python3 01_Motor_SSoT/tgd_pattern_arbiter.py --resolver   [resolver variante battery_proof]
+[GATE] preflight re-ejecutado sobre la MISMA spec: APROBADO — la puerta no abre sin pared (D13P-07, ADR-026 §2)
+[TX] BEGIN IMMEDIATE · guardia NEW-K: el hash se lee DENTRO del bloqueo de escritura
+[TX] hash del padre bajo bloqueo: 45e7dd1aceb16394ec2d848a3e134c2c7be323d17461440473d27cb2ef4ee2ae
+[TX]   op 01 · pattern_upsert         
+   [CONTRATO] ../01_Motor_SSoT/tgd_amend.py: 31 símbolos, 6 conexiones, refs N1: ADR-010 ADR-012 ADR-015 PDR-011
+   [CONTRATO] ../01_Motor_SSoT/tgd_apply_change.py: 25 símbolos, 2 conexiones, refs N1: ADR-001 ADR-006 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_audit.py: 10 símbolos, 2 conexiones, refs N1: ADR-014 ADR-021 ADR-024
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery.py: 30 símbolos, 8 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f10.py: 9 símbolos, 3 conexiones, refs N1: ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f11.p
+…[5284 chars]…
+los, 1 conexiones, refs N1: ADR-010 ADR-015 ADR-039
+   [CONTRATO] ../01_Motor_SSoT/tgd_telemetry.py: 22 símbolos, 3 conexiones, refs N1: ADR-015 ADR-018 ADR-019 ADR-027
+   [CONTRATO] ../01_Motor_SSoT/tgd_validate.py: 32 símbolos, 8 conexiones, refs N1: ADR-010 ADR-015 ADR-017 ADR-018
+[TX]   op 02 · contract_sync (AST re-anclado)
+[F16] formas: 1 éxito(s) deduplicado(s) por (patrón, changeset) · 0 propuesta(s) de variante
+[TX] COMMIT · changeset #320 · 2 operaciones · hash final: 57c58225139a2d9472a74b992e432d6c9078e2996db43d9ff5dc0286ca5db0f1
+[ARBITER] propuesta #2 (PAT-FORM-ABORT-002) ACEPTADA: gana ['battery_proof'] (por la puerta)
+[ARBITER] arbitraje cerrado: 1 aceptada(s), 0 rechazada(s)
+
+>>> resolver: variante ACEPTADA (gana battery_proof)
+
+$ python3 01_Motor_SSoT/tgd_pattern_arbiter.py --revalidar   [revalidar formas de módulos mutados]
+[ARBITER] 0 patrones marcados — nada que revalidar
+
+
+$ python3 01_Motor_SSoT/tgd_generate_views.py   [views]
+[VIEWS] 10 vistas regeneradas desde el SSoT en /home/z/my-project/eval_f16/taller/taller_v13/03_Documentacion_Vistas
+   [VISTA] TGD_01_ADRs.md           152285 B  sha256 475656478e82c811…
+   [VISTA] TGD_02_PDRs.md            32263 B  sha256 a66e4c4d51cead68…
+   [VISTA] TGD_03_DFDs.md            38301 B  sha256 78513264eed9e370…
+   [VISTA] TGD_07_SSoT_DB.md        301179 B  sha256 917c7d883d9a03cc…
+   [VISTA] README.md                 11261 B  sha256 b5b6999d8e8d9390…
+   [VISTA] mermaid/nivel0.mmd         1336 B  sha256 5287456af15a7c6d…
+   [VISTA] mermaid/nivel1.mmd         2440 B  sha256 24c4ae92cd60ccbc…
+   [VISTA] mermaid/nivel2.mmd         1962 B  sha256 a25b4e5052bc43d9…
+   [VISTA] mermaid/nivel3.mmd         1328 B  sha256 a5053d73164c2e6e…
+   [VISTA] mermaid/er_ssot.mmd        7069 B  sha256 e442751adc6b01f2…
+[VIEWS] DETERMINISMO: las 10 vistas son funciones puras de la DB (regeneradas dos veces, byte a byte idénticas).
+[VIEWS] publicación registrada ANTES del render y anclada (10 rutas con sha256; una sola corrida — NEW-H cerrado, H09: contadores vivos).
+
+
+$ python3 01_Motor_SSoT/tgd_manifest.py   [manifiesto re-firmado]
+[MANIFEST] STATE_MANIFEST.json publicado y FIRMADO (ADR-015, NEW-02):
+   GLOBAL_STATE_HASH (ancla firmada)   : 57c58225139a2d9472a74b992e432d6c9078e2996db43d9ff5dc0286ca5db0f1
+   application_id (sello)              : 1413956659 (0x54474433)
+   inventario de disparadores (sha256) : 7888f1ee4cb88143… (105 disparadores)
+   contratos del motor firmados        : 42
+   vistas firmadas                     : 10
+   transacciones (ancla changesets)    : 277 aplicadas · 43 abortadas
+   publicaciones (ancla NEW-03)        : 20 filas en views · 10 rutas canónicas distintas (de 10 regenerables por el motor)
+   diario del juez (ancla de prefijo) : hasta_id 25994 · sha256 2f995fea6e0c5de5… (+ ssot_meta sin TX_OWNER y tabla views ancladas — fase 5, ADR-015 enmendado)
+   evidencia estable (ancla)           : 199 archivos de 04_Evidencia_Correcciones firmados (auto-superación NEW-A; tgd_logs_v6_fix queda fuera: evidencia viva)
+   pliego del auditor (ancla NEW-D)   : 10 archivos firmados (README_AUDITOR.md, MANIFEST.json del paquete, FIX_REPORT de la fase — reescribirlos sin re-firmar es ROJO, INSTRUCCIONES_ANCLA)
+   informativo NO ancla (H09)          : sha archivo 530eded3e6716fdd… · 7929856 bytes
+   firma HMAC-SHA256                   : 4ec6c1145e5998ec…
+
+
+── 6 · validate final ×2 (CIERRE DE FASE A) ──
+
+$ python3 01_Motor_SSoT/tgd_validate.py   [validate final REAL #1]
+==============================================================================
+TGD · tgd_validate.py — auditoría forense del SSoT (fase 8: hallazgos + filtros DFD + H01–H08 + NEW-01/02/03 + NEW-04 DOMINIO_ANCLADO + NEW-05 MEMORIA_ANCLADA + NEW-06 USO_GOBERNADO — binding-driven, ADR-017/018/019)
+GLOBAL_STATE_HASH: 57c58225139a2d9472a74b992e432d6c9078e2996db43d9ff5dc0286ca5db0f1
+==============================================================================
+[VERDE] F01    Matemática del diccionario a nivel RUTA (H04/H05)
+         79 rutas en figura = 79 rutas en diccionario · multiconjunto de rutas idéntico: ni duplicadas, ni sin dibujar, ni sin entrada
+[VERDE] F02    Átomo huérfano: regla general (todo átomo usado está definido)
+         todo token usado en flujos activos está definido (átomo §7, registro de almacén o literal del dominio); 0 huérfanos
+[VERDE] F03    Bypass de seguridad MCP
+…[15046 chars]…
+ + no-medibles, exigibles desde #311 (F22-Q-T06, ADR-046/048)
+[VERDE] ADVERSARIAL-VERIFIED ADVERSARIAL-VERIFIED: toda mutación de motor post-umbral (drift de contrato declarado) tiene corrida de batería registrada en audit_findings con battery_proof {bateria, log} anclado y CONFORME; drift real sin changeset que lo declare = ROJO (F22-Q-T11-ADV · ADR-051)
+         ADVERSARIAL-VERIFIED: adversarialidad del motor como LEY — 1 mutacion(es) post-umbral #319 con batería registrada y proof anclado; 0 drift clandestino (F22-Q-T11-ADV, ADR-051)
+==============================================================================
+VEREDICTO: VERDE — 51/51 verificaciones conformes, 0 defecto(s) bloqueante(s)
+
+>>> validate #1: VEREDICTO: VERDE — 51/51
+
+$ python3 01_Motor_SSoT/tgd_validate.py   [validate final REAL #2]
+==============================================================================
+TGD · tgd_validate.py — auditoría forense del SSoT (fase 8: hallazgos + filtros DFD + H01–H08 + NEW-01/02/03 + NEW-04 DOMINIO_ANCLADO + NEW-05 MEMORIA_ANCLADA + NEW-06 USO_GOBERNADO — binding-driven, ADR-017/018/019)
+GLOBAL_STATE_HASH: 57c58225139a2d9472a74b992e432d6c9078e2996db43d9ff5dc0286ca5db0f1
+==============================================================================
+[VERDE] F01    Matemática del diccionario a nivel RUTA (H04/H05)
+         79 rutas en figura = 79 rutas en diccionario · multiconjunto de rutas idéntico: ni duplicadas, ni sin dibujar, ni sin entrada
+[VERDE] F02    Átomo huérfano: regla general (todo átomo usado está definido)
+         todo token usado en flujos activos está definido (átomo §7, registro de almacén o literal del dominio); 0 huérfanos
+[VERDE] F03    Bypass de seguridad MCP
+…[15242 chars]…
+ + no-medibles, exigibles desde #311 (F22-Q-T06, ADR-046/048)
+[VERDE] ADVERSARIAL-VERIFIED ADVERSARIAL-VERIFIED: toda mutación de motor post-umbral (drift de contrato declarado) tiene corrida de batería registrada en audit_findings con battery_proof {bateria, log} anclado y CONFORME; drift real sin changeset que lo declare = ROJO (F22-Q-T11-ADV · ADR-051)
+         ADVERSARIAL-VERIFIED: adversarialidad del motor como LEY — 1 mutacion(es) post-umbral #319 con batería registrada y proof anclado; 0 drift clandestino (F22-Q-T11-ADV, ADR-051)
+==============================================================================
+VEREDICTO: VERDE — 51/51 verificaciones conformes, 0 defecto(s) bloqueante(s)
+
+>>> validate #2: VEREDICTO: VERDE — 51/51
+>>> FASE A CERRADA: gate 51 checks · ADVERSARIAL-VERIFIED VERDE ×2
+
+>>> estado final: changesets=320 · ADR-051 accepted (prop agente@f22qt11adv / eval Propietario) · hallazgos tipo test=1
+>>> GSH FINAL DEL REAL: 57c58225139a2d9472a74b992e432d6c9078e2996db43d9ff5dc0286ca5db0f1
+>>> A==B con sandbox (GSH sandbox 45887bc2…): estado lógico equivalente — misma secuencia #319/#320, desviación de timestamps de telemetría declarada
+
+CORRIDA REAL DE FASE A COMPLETA — la adversarialidad es LEY (check 51).
+══════════════════════════════════════════════════════════════════════════════
+F22-Q-T11-ADV · FASE B · TELEMETRÍA-COHERENTE — decisión por medición
+══════════════════════════════════════════════════════════════════════════════
+GSH base (post-FASE A): 57c58225139a2d9472a74b992e432d6c9078e2996db43d9ff5dc0286ca5db0f1
+
+── 1 · medición de coherencia de los 4 diarios (estado actual) ──
+>>> cotejo: [CONFORME]
+    outcome_huecos_desde_v4=0 · outcome_nusos_desincronizados=0 · outcome_veredicto_incoherente=0 · uso_patron_fantasma=0 · uso_pendiente_incoherente=0 · outcome_huerfano=0 · jev_sin_agente=0 · broker_sin_ts=0 · diarios: jev=7 outcome=238 uso=20 broker=8
+    outcome_huecos_desde_v4: 0 ✓
+    outcome_nusos_desincronizados: 0 ✓
+    outcome_veredicto_incoherente: 0 ✓
+    uso_patron_fantasma: 0 ✓
+    uso_pendiente_incoherente: 0 ✓
+    outcome_huerfano: 0 ✓
+    jev_sin_agente: 0 ✓
+    broker_sin_ts: 0 ✓
+    log de cotejo anclado: f22qt11adv_cotejo_diarios.log (sha eff24408ed0b3012…)
+
+── 2 · NEGATIVA: la verificación rechaza (outcome huérfano simulado) ──
+>>> NEGATIVA: cotejo con hueco=1 → RECHAZA (NO-CONFORME)
+
+── 3 · DECISIÓN por medición ──
+>>> 0 gap real en los 4 diarios: NEW-06 ya cubre outcomes/usos completo (denominador sin huecos desde V4, n_usos recalculado, veredicto coherente) y jev/broker son auditoría pura (PDR-041 accepted: 0 lectores de gate, coherencia interna medida).
+>>> DECISIÓN: TELEMETRÍA-COHERENTE se registra como NIVEL 2 (memoria gobernada) — el gate NO se infla (directiva del Propietario). El check 52 solo será exigible si una re-medición futura demuestra gap real.
+
+── 4 · sesión de auditoría (hallazgos B con números) ──
+hallazgos F22QT11B-P0/T.11/T.12 registrados (REPRODUCIDO)
+
+── 5 · spec #321: ADR-052 + P-TELEMETRIA-COHERENTE-001 (Nivel 2) ──
+
+$ python3 01_Motor_SSoT/tgd_preflight.py /home/z/my-project/eval_f16/taller/taller_v13/04_Evidencia_Correcciones/spec_f22qt11adv_b.json --agente agente@f22qt11adv   [pared #321 (datos: ADR-052 + patrón + tarea)]
+{
+ "estado": "APROBADO",
+ "avisos": [],
+ "spec_sha256": "f21a35b14fc3f88e485daeee6d050edfe5ac6e154fae1dab568ddde0f6d277cc",
+ "latencia_ms": 3.698,
+ "agente_id": "agente@f22qt11adv",
+ "docs": "SKILL_TGD_ONBOARDING.md#paso-2",
+ "impacto": {
+  "nodos_del_grafo": [
+   "ADR-000",
+   "ADR-001",
+   "ADR-002",
+   "ADR-003",
+   "ADR-004",
+   "ADR-005",
+   "ADR-006",
+   "ADR-007",
+   "ADR-008",
+   "ADR-009",
+   "ADR-010",
+   "ADR-011",
+   "ADR-012",
+   "ADR-013",
+   "ADR-014",
+   "ADR-015",
+   "ADR-016",
+   "ADR-017",
+   "ADR-018",
+   "ADR-019",
+   "ADR-020",
+   "ADR-021",
+   "ADR-022",
+   "ADR-023",
+   "ADR-024",
+   "ADR-025",
+   "ADR-026",
+   "ADR-027",
+   "ADR-028",
+   "ADR-030",
+   "ADR-031",
+   "ADR-032",
+   "ADR-033",
+   "ADR-034",
+   "ADR-035",
+   "ADR-037",
+   "ADR-038",
+   "ADR-039",
+   "AD
+…[8124 chars]…
+anifest.py",
+   "tgd_memory.py",
+   "tgd_memory_compiler.py",
+   "tgd_microtest_f11.py",
+   "tgd_obs.py",
+   "tgd_package.py",
+   "tgd_pattern_arbiter.py",
+   "tgd_preflight.py",
+   "tgd_restore.py",
+   "tgd_sandbox.py",
+   "tgd_sanitize.py",
+   "tgd_seed_data.py",
+   "tgd_tasks_check.py",
+   "tgd_telemetry.py",
+   "tgd_validate.py",
+   "vistas"
+  ],
+  "nodos_transitivos": [],
+  "nodos_transitivos_total": 0,
+  "tocados": {
+   "ADR-052": "op:decision_upsert"
+  },
+  "dependientes": {},
+  "requeridos": [],
+  "no_visibles_requeridos": [],
+  "no_visibles_por_tipo": [],
+  "contract_sync": true
+ }
+}
+
+
+$ python3 01_Motor_SSoT/tgd_amend.py /home/z/my-project/eval_f16/taller/taller_v13/04_Evidencia_Correcciones/spec_f22qt11adv_b.json   [puerta #321]
+[GATE] preflight re-ejecutado sobre la MISMA spec: APROBADO — la puerta no abre sin pared (D13P-07, ADR-026 §2)
+[TX] BEGIN IMMEDIATE · guardia NEW-K: el hash se lee DENTRO del bloqueo de escritura
+[TX] hash del padre bajo bloqueo: 57c58225139a2d9472a74b992e432d6c9078e2996db43d9ff5dc0286ca5db0f1
+[TX]   op 01 · decision_upsert        ADR-052
+[TX]   op 02 · pattern_upsert         
+[TX]   op 03 · task_upsert            
+   [CONTRATO] ../01_Motor_SSoT/tgd_amend.py: 31 símbolos, 6 conexiones, refs N1: ADR-010 ADR-012 ADR-015 PDR-011
+   [CONTRATO] ../01_Motor_SSoT/tgd_apply_change.py: 25 símbolos, 2 conexiones, refs N1: ADR-001 ADR-006 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_audit.py: 10 símbolos, 2 conexiones, refs N1: ADR-014 ADR-021 ADR-024
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery.py: 30 
+…[5217 chars]…
+NTRATO] ../01_Motor_SSoT/tgd_tasks_check.py: 1 símbolos, 1 conexiones, refs N1: ADR-010 ADR-015 ADR-039
+   [CONTRATO] ../01_Motor_SSoT/tgd_telemetry.py: 22 símbolos, 3 conexiones, refs N1: ADR-015 ADR-018 ADR-019 ADR-027
+   [CONTRATO] ../01_Motor_SSoT/tgd_validate.py: 32 símbolos, 8 conexiones, refs N1: ADR-010 ADR-015 ADR-017 ADR-018
+[TX]   op 04 · contract_sync (AST re-anclado)
+[F16] formas: 1 éxito(s) deduplicado(s) por (patrón, changeset) · 0 propuesta(s) de variante
+[TX] COMMIT · changeset #321 · 4 operaciones · hash final: 78ec5fab9d03e2a7f0c1dc5732311c51d02934da5089016668caa761cf075f3e
+
+>>> #321 APLICADO · GSH: 78ec5fab9d03e2a7f0c1dc5732311c51d02934da5089016668caa761cf075f3e
+
+── 6 · re-publicación + validate ×2 (gate NO crece) ──
+
+$ python3 01_Motor_SSoT/tgd_generate_views.py   [views]
+[VIEWS] 10 vistas regeneradas desde el SSoT en /home/z/my-project/eval_f16/taller/taller_v13/03_Documentacion_Vistas
+   [VISTA] TGD_01_ADRs.md           153406 B  sha256 c401ad0e28ad9f33…
+   [VISTA] TGD_02_PDRs.md            32263 B  sha256 58ff9c7aa3bfc5a2…
+   [VISTA] TGD_03_DFDs.md            38301 B  sha256 c4182a3528906769…
+   [VISTA] TGD_07_SSoT_DB.md        301528 B  sha256 bd0838eb79cefed9…
+   [VISTA] README.md                 11261 B  sha256 d73ab76c930375a3…
+   [VISTA] mermaid/nivel0.mmd         1336 B  sha256 5287456af15a7c6d…
+   [VISTA] mermaid/nivel1.mmd         2440 B  sha256 24c4ae92cd60ccbc…
+   [VISTA] mermaid/nivel2.mmd         1962 B  sha256 a25b4e5052bc43d9…
+   [VISTA] mermaid/nivel3.mmd         1328 B  sha256 a5053d73164c2e6e…
+   [VISTA] mermaid/er_ssot.mmd        7069 B  sha256 e442751adc6b01f2…
+[VIEWS] DETERMINISMO: las 10 vistas son funciones puras de la DB (regeneradas dos veces, byte a byte idénticas).
+[VIEWS] publicación registrada ANTES del render y anclada (10 rutas con sha256; una sola corrida — NEW-H cerrado, H09: contadores vivos).
+
+
+$ python3 01_Motor_SSoT/tgd_manifest.py   [manifiesto re-firmado]
+[MANIFEST] STATE_MANIFEST.json publicado y FIRMADO (ADR-015, NEW-02):
+   GLOBAL_STATE_HASH (ancla firmada)   : 78ec5fab9d03e2a7f0c1dc5732311c51d02934da5089016668caa761cf075f3e
+   application_id (sello)              : 1413956659 (0x54474433)
+   inventario de disparadores (sha256) : 7888f1ee4cb88143… (105 disparadores)
+   contratos del motor firmados        : 42
+   vistas firmadas                     : 10
+   transacciones (ancla changesets)    : 278 aplicadas · 43 abortadas
+   publicaciones (ancla NEW-03)        : 20 filas en views · 10 rutas canónicas distintas (de 10 regenerables por el motor)
+   diario del juez (ancla de prefijo) : hasta_id 26096 · sha256 c94775637fac984f… (+ ssot_meta sin TX_OWNER y tabla views ancladas — fase 5, ADR-015 enmendado)
+   evidencia estable (ancla)           : 201 archivos de 04_Evidencia_Correcciones firmados (auto-superación NEW-A; tgd_logs_v6_fix queda fuera: evidencia viva)
+   pliego del auditor (ancla NEW-D)   : 10 archivos firmados (README_AUDITOR.md, MANIFEST.json del paquete, FIX_REPORT de la fase — reescribirlos sin re-firmar es ROJO, INSTRUCCIONES_ANCLA)
+   informativo NO ancla (H09)          : sha archivo 4e39812ad99352c5… · 7970816 bytes
+   firma HMAC-SHA256                   : de29b1cb7ee52422…
+
+
+$ python3 01_Motor_SSoT/tgd_validate.py   [validate final FASE B #1]
+==============================================================================
+TGD · tgd_validate.py — auditoría forense del SSoT (fase 8: hallazgos + filtros DFD + H01–H08 + NEW-01/02/03 + NEW-04 DOMINIO_ANCLADO + NEW-05 MEMORIA_ANCLADA + NEW-06 USO_GOBERNADO — binding-driven, ADR-017/018/019)
+GLOBAL_STATE_HASH: 78ec5fab9d03e2a7f0c1dc5732311c51d02934da5089016668caa761cf075f3e
+==============================================================================
+[VERDE] F01    Matemática del diccionario a nivel RUTA (H04/H05)
+         79 rutas en figura = 79 rutas en diccionario · multiconjunto de rutas idéntico: ni duplicadas, ni sin dibujar, ni sin entrada
+[VERDE] F02    Átomo huérfano: regla general (todo átomo usado está definido)
+         todo token usado en flujos activos está definido (átom
+…[14969 chars]…
+IAL-VERIFIED: toda mutación de motor post-umbral (drift de contrato declarado) tiene corrida de batería registrada en audit_findings con battery_proof {bateria, log} anclado y CONFORME; drift real sin changeset que lo declare = ROJO (F22-Q-T11-ADV · ADR-051)
+         ADVERSARIAL-VERIFIED: adversarialidad del motor como LEY — 1 mutacion(es) post-umbral #319 con batería registrada y proof anclado; 0 drift clandestino (F22-Q-T11-ADV, ADR-051)
+==============================================================================
+VEREDICTO: ROJO — 50/51 verificaciones conformes, 1 defecto(s) bloqueante(s)
+
+>>> validate #1: VEREDICTO: ROJO — 50/51

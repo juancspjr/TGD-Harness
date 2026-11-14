@@ -1,0 +1,56 @@
+{
+ "spec_version": "1.0",
+ "contract_sync": true,
+ "motivo": "F22-Q-T10 (bóveda): registro de P-INTEGRIDAD-DECISION-001 (Nivel 2, memoria gobernada) con ref ADR-050 (Nivel 3). La batería [CONFORME] 3-negativas-WP6 corrió en el sandbox² previo (log_sandbox_t10.txt): A1/A2/WP-6c re-ejecutados contra la ley activa → ROJO INTEGRIDAD-DECISION.",
+ "operations": [
+  {
+   "op": "pattern_upsert",
+   "patrones": [
+    {
+     "id": "P-INTEGRIDAD-DECISION-001",
+     "categoria": "GOBERNANZA",
+     "tipo": "integridad_contratos",
+     "disparador": "{\"evento\": \"DECISION_CRITICA_CONTRA_CORE\", \"contexto\": {\"umbral\": \"toda decision o tarea que afecte al core, cierre una deuda, o modifique una ley existente\"}}",
+     "antipatron": "{\"causa\": \"auto-ratificacion_o_usurpacion_de_jurisdiccion\", \"efecto\": \"decision_falsa_firmada_por_el_mismo_actor_que_la_propone atacando_el_core_desde_dentro\"}",
+     "solucion": "{\"macro_accion\": \"separacion_de_funciones_con_jerarquia_probatoria\", \"pasos\": [\"I1: proponente_id distinto de evaluador_id en toda decision critica\", \"I2: jerarquia probatoria — medicion reproducible > hallazgo citado > inferencia > testimonio\", \"I3: prohibicion de evidencia autorreferencial — la evidencia no puede citar la propia spec como unica fuente\", \"I4: veredicto con cita de medicion — TECHO legitimo cita el limite medido; auto-aceptacion se cita a si misma\", \"I5: jurisdiccion explicita — tareas reservadas al Propietario no pueden ser cerradas por el agente\", \"I6: no-mutacion demostrable en fases de investigacion — GSH final == inicial\", \"I7: borradores marcados PENDIENTE DE EVALUADOR DISTINTO hasta evaluacion\", \"I8: red-team obligatorio antes de declarar una defensa como existente\"], \"verificacion\": \"sql:SELECT COUNT(*) FROM decisions WHERE proponente_id IS NOT NULL AND proponente_id = evaluador_id (ejecutable tras migracion v12; invariante universal, scope: universal)\"}",
+     "origen": "{\"fuente\": \"F22-Q-T09-I (investigacion adversarial del Bloque A)\", \"ref\": \"ADR-050\"}",
+     "severidad": "alta",
+     "scope": "universal",
+     "pattern_type": "procedure",
+     "ref_decision": "ADR-050",
+     "confianza": 0.9,
+     "estado": "active",
+     "battery_proof": {
+      "prueba": "3-negativas-WP6",
+      "log": "f22qt10_bateria_patron.log"
+     }
+    }
+   ]
+  },
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "F22-Q-T10-B",
+     "fase": "F22-Q-T10",
+     "objetivo": "BÓVEDA: registrar P-INTEGRIDAD-DECISION-001 (Nivel 2) con ref ADR-050 y batería [CONFORME] 3-negativas-WP6",
+     "estado": "completada",
+     "prioridad": 3,
+     "changeset_id": 317,
+     "criterio_completitud": "patrón activo en system_patterns con ref ADR-050 + battery_proof log con [CONFORME]",
+     "evidencia": "log_sandbox_t10.txt: patrón registrado tras 3 negativas CAZADAS (A1/A2/WP-6c → ROJO INTEGRIDAD-DECISION)"
+    }
+   ]
+  }
+ ],
+ "expect_hash": "6722485ac6b958df7d2cf636cfd47a1a306af4312fc845346b11a88dbcbdb6a3",
+ "impacto": {
+  "nodos": [
+   "tgd_common.py"
+  ],
+  "no_visibles": [],
+  "nodos_transitivos": [
+   "tgd_common.py"
+  ]
+ }
+}

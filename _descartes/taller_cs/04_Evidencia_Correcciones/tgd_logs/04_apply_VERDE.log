@@ -1,0 +1,33 @@
+$ python3 tgd_apply_change.py --expect-hash 0577e559eb3b72b48e93f6977c30ef148d2ccb9fded442f460969cde2c6a3b99   (reintento tras corregir F03: refuerzo de criterio en vez de duplicado)
+[TX] BEGIN IMMEDIATE · hash de estado inicial: 0577e559eb3b72b48e93f6977c30ef148d2ccb9fded442f460969cde2c6a3b99
+[TX]   remediación F00 aplicada · F00 · La transmutación misma: ADR-010, Documentación como Código y SSoT.
+[TX]   remediación F01 aplicada · F01 · Matemática: la etiqueta 'enmienda pendiente' (nivel 2) gana su entrada.
+[TX]   remediación F02 aplicada · F02 · Átomo huérfano: clave_caché + los 4 colaterales de su clase entran a §7.
+[TX]   remediación F03 aplicada · F03 · Bypass MCP vs Skill: enmienda ADR-011 que cierra el agujero.
+[TX]   remediación F04 aplicada · F04 · GraphFlow fail-closed: regla en PDR-003 + criterio GRAPH_FAIL_CLOSED.
+[TX]   remediación F05 aplicada · F05 · D8 reconstruible desde D5: homologación ruta-hash + arista deriva.
+[TX]   remediación F06 aplicada · F06 · N1: quién llena el registro inicial para el gate de absorción.
+[TX]   remediación F07 aplicada · F07 · Juez independiente P8 en el DFD: el gate calcula, el juez firma.
+[TX]   remediación F08 aplicada · F08 · Escritura ilegal: P2.3 y P6.2 no tocan D1; todo pasa por P1.
+   [CONTRATO] tgd_scripts/tgd_apply_change.py: 25 símbolos, 2 conexiones, refs N1: ADR-001 ADR-006 ADR-010
+   [CONTRATO] tgd_scripts/tgd_common.py: 6 símbolos, 0 conexiones, refs N1: ADR-001 ADR-003 ADR-010
+   [CONTRATO] tgd_scripts/tgd_contract_scan.py: 6 símbolos, 1 conexiones, refs N1: ADR-003 ADR-010
+   [CONTRATO] tgd_scripts/tgd_dict_check.py: 2 símbolos, 1 conexiones, refs N1: ADR-010
+   [CONTRATO] tgd_scripts/tgd_generate_views.py: 11 símbolos, 1 conexiones, refs N1: ADR-001 ADR-010 PDR-005
+   [CONTRATO] tgd_scripts/tgd_init.py: 1 símbolos, 2 conexiones, refs N1: ADR-001 ADR-009 ADR-010
+   [CONTRATO] tgd_scripts/tgd_manifest.py: 1 símbolos, 1 conexiones, refs N1: ADR-002 ADR-010
+   [CONTRATO] tgd_scripts/tgd_seed_data.py: 0 símbolos, 0 conexiones, refs N1: ADR-000 ADR-001 ADR-010
+   [CONTRATO] tgd_scripts/tgd_validate.py: 25 símbolos, 2 conexiones, refs N1: ADR-006 ADR-010 PDR-002
+[TX]   remediación F09 aplicada · F09 · Caja negra de contratos: herramienta exacta = AST. Genera los contratos.
+[TX]   remediación F10 aplicada · F10 · Huérfano README: P9, el agente generador del README dinámico, entra al DFD.
+[TX]   remediación F11 aplicada · F11 · Acta con evidencia: el acta cita la raíz firmada y las entradas que la respaldan.
+[TX]   remediación F12 aplicada · F12 · Cola humana con almacén propio: D9, con flujos completos de ida y vuelta.
+[TX]   remediación F13 aplicada · F13 · Límite de fan-out en ADR-003.
+[TX]   remediación F14 aplicada · F14 · Pausa visible: la PAUSA notifica al propietario.
+[TX]   remediación A01 aplicada · A01 · Bucle infinito del test: test efímero + doble de referencia del gate.
+[TX]   remediación A02 aplicada · A02 · Carrera del grafo: barrera de lectura D7 → P4 con firma estructural.
+[TX]   remediación A03 aplicada · A03 · Cuello de botella humano: SLA de 72 h con decaimiento del flujo, no del sistema.
+[TX]   remediación A04 aplicada · A04 · Gate ciego a objeciones: las objeciones entran a P6.1 como insumo obligatorio.
+[TX]   remediación IA aplicada · IA · Flujo de Impacto y Adaptación para cambios fuera de la documentación.
+[TX] COMMIT · 20 remediaciones · hash de estado final: aa49f2c36aea39eb7365df528af3fabb4f56f69da5900190e11e48518311a60e
+exit_code=0

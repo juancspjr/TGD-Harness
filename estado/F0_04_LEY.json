@@ -1,0 +1,292 @@
+{
+ "criterios_total": 207,
+ "contienen_select": 17,
+ "contienen_count": 13,
+ "con_caracter_comparador": 23,
+ "con_like_pct": 1,
+ "sql_ejecutable": {
+  "contienen_select": 17,
+  "ejecutables_ok": [
+   "CRIT-064-1",
+   "CRIT-064-2",
+   "CRIT-065-1",
+   "CRIT-066-1",
+   "CRIT-066-2",
+   "CRIT-067-1"
+  ],
+  "no_ejecutables": [
+   {
+    "code": "DIARY_FROM_READONLY_PASS",
+    "error": "OperationalError: near \"dos\": syntax error"
+   },
+   {
+    "code": "F21-IMPACTO",
+    "error": "OperationalError: near \"en\": syntax error"
+   },
+   {
+    "code": "C-MULTIMEDIA_USB-MOD-10",
+    "error": "OperationalError: no such table: modulos"
+   },
+   {
+    "code": "C-MULTIMEDIA_USB-MOD-ACT",
+    "error": "OperationalError: no such table: modulos"
+   },
+   {
+    "code": "C-MULTIMEDIA_USB-MOD-CICLO",
+    "error": "OperationalError: no such table: modulos"
+   },
+   {
+    "code": "CRIT-068-1",
+    "error": "OperationalError: near \"con\": syntax error"
+   },
+   {
+    "code": "CRIT-068-2",
+    "error": "OperationalError: near \"prueba\": syntax error"
+   },
+   {
+    "code": "CRIT-070-1",
+    "error": "OperationalError: near \"correr\": syntax error"
+   },
+   {
+    "code": "CRIT-083-1",
+    "error": "OperationalError: near \"sql\": syntax error"
+   },
+   {
+    "code": "CRIT-083-2",
+    "error": "OperationalError: near \"sql\": syntax error"
+   },
+   {
+    "code": "CRIT-083-5",
+    "error": "OperationalError: near \"re\": syntax error"
+   }
+  ]
+ },
+ "nota": "contiene SELECT (17) != SQL ejecutable (6): los 6 ejecutables son COUNT(*) SIN umbral (vacuos); 11 contienen SELECT solo en prosa/hibrido; 3 referencian tabla inexistente 'modulos'.",
+ "vacuos": {
+  "LIKE_pct_sin_sentido": [
+   {
+    "code": "CRIT-066-1",
+    "cotejo": "SELECT COUNT(*) FROM contracts WHERE hash_codigo LIKE '%'"
+   }
+  ],
+  "COUNT_sin_umbral_ejecutable": [
+   {
+    "code": "CRIT-064-1",
+    "cotejo": "SELECT COUNT(*) FROM views WHERE ruta LIKE 'vistas/%' OR ruta LIKE '../03_%'"
+   },
+   {
+    "code": "CRIT-064-2",
+    "cotejo": "SELECT COUNT(*) FROM graph_derivations"
+   },
+   {
+    "code": "CRIT-065-1",
+    "cotejo": "SELECT COUNT(*) FROM jev_evaluations"
+   },
+   {
+    "code": "CRIT-066-2",
+    "cotejo": "SELECT COUNT(*) FROM criteria WHERE decision_id='ADR-066'"
+   },
+   {
+    "code": "CRIT-067-1",
+    "cotejo": "SELECT COUNT(*) FROM deliverables"
+   }
+  ],
+  "prosa_o_hibrido_no_ejecutable": [
+   {
+    "code": "USO_RETROACTIVO_CONVERGENTE",
+    "cotejo": "prosa: P24.6 compara outcome.n_usus contra COUNT(*)... NEW-06 coteja..."
+   },
+   {
+    "code": "F16-NO-FARM",
+    "cotejo": "prosa: agrupar... contar incrementos... esperado 0"
+   },
+   {
+    "code": "CRIT-068-1",
+    "cotejo": "prosa: SELECT de claves con LIKE '%\\%' ... + revision de upserts"
+   },
+   {
+    "code": "CRIT-068-2",
+    "cotejo": "hibrido: prueba cruzada ... -> SELECT COUNT(*) contracts = 43 en ambos"
+   },
+   {
+    "code": "CRIT-070-1",
+    "cotejo": "prosa: correr la vista y comparar cada numero contra SELECT directo"
+   },
+   {
+    "code": "CRIT-083-1",
+    "cotejo": "hibrido: sql:SELECT COUNT(*) ... = 0 y glob ..."
+   },
+   {
+    "code": "CRIT-083-2",
+    "cotejo": "hibrido: sql:SELECT COUNT(*) ... = 0 y la negativa demostrada..."
+   },
+   {
+    "code": "CRIT-083-5",
+    "cotejo": "prosa: re-derivacion SELECT: fases por regex ... negativa: regex sin puntos"
+   },
+   {
+    "code": "DIARY_FROM_READONLY_PASS",
+    "cotejo": "prosa: dos corridas de tgd_validate.py -> SELECT COUNT(*) ... = 0"
+   },
+   {
+    "code": "F21-IMPACTO",
+    "cotejo": "prosa: en copia desechable (a) mutar ... (b) la misma spec con impacto"
+   }
+  ],
+  "referencia_tabla_inexistente": [
+   {
+    "code": "C-MULTIMEDIA_USB-MOD-10",
+    "cotejo": "SELECT COUNT(*) AS total FROM modulos WHERE modulo LIKE 'MM-%' HAVING COUNT(*) <> 10"
+   },
+   {
+    "code": "C-MULTIMEDIA_USB-MOD-ACT",
+    "cotejo": "SELECT modulo, estado FROM modulos WHERE estado != 'activo'"
+   },
+   {
+    "code": "C-MULTIMEDIA_USB-MOD-CICLO",
+    "cotejo": "SELECT modulo FROM modulos WHERE modulo LIKE 'MM-%' AND CAST(substr(modulo,4,2) AS INTEGER) NOT BETWEEN 1 AND 10"
+   }
+  ]
+ },
+ "ancla": {
+  "sha_bloque_invariante_con_marcadores": "a8db680bddc78f20b1b1d95e4502e7f81a1fea90f3b1152213216772223cfdd1",
+  "AGENTS_NUCLEO_ANCLA_bd": "a8db680bddc78f20b1b1d95e4502e7f81a1fea90f3b1152213216772223cfdd1",
+  "coincide": true
+ },
+ "leyes_recientes": [
+  {
+   "id": "ADR-072",
+   "domain": "proceso",
+   "title": "Tarjeta AGENTS.md en 3 bloques con regeneracion en el cierre y 9a prohibicion de entrega",
+   "estado": "accepted",
+   "fecha": "2026-11-13",
+   "n_criterios": 5,
+   "criterios": [
+    "AGENTS-STALE-C1",
+    "AGENTS-STALE-C2",
+    "AGENTS-NUCLEO-C3",
+    "AGENTS-DOMINIO-C4",
+    "ENTREGA-AUTOCERT-C5"
+   ]
+  },
+  {
+   "id": "ADR-071",
+   "domain": "proceso",
+   "title": "Ley del patrón de 9 etapas con criterio fallable",
+   "estado": "accepted",
+   "fecha": "2026-11-12",
+   "n_criterios": 9,
+   "criterios": [
+    "LEY9-L1",
+    "LEY9-L2",
+    "LEY9-L3",
+    "LEY9-L4",
+    "LEY9-L5",
+    "LEY9-L6",
+    "LEY9-L7",
+    "LEY9-L8",
+    "LEY9-L9"
+   ]
+  },
+  {
+   "id": "ADR-056",
+   "domain": "arquitectura",
+   "title": "Separación de linajes: referencia inmutable vs. trabajo",
+   "estado": "accepted",
+   "fecha": "2026-11-11",
+   "n_criterios": 0,
+   "criterios": []
+  },
+  {
+   "id": "ADR-057",
+   "domain": "proceso",
+   "title": "Custodia durable al inicio y cierre de cada solicitud",
+   "estado": "accepted",
+   "fecha": "2026-11-11",
+   "n_criterios": 0,
+   "criterios": []
+  },
+  {
+   "id": "ADR-058",
+   "domain": "arquitectura",
+   "title": "Formaliza la superación histórica del techo (52K→56K→57344)",
+   "estado": "accepted",
+   "fecha": "2026-11-11",
+   "n_criterios": 0,
+   "criterios": []
+  },
+  {
+   "id": "ADR-059",
+   "domain": "arquitectura",
+   "title": "Tronco sucesor: padre_v7 continúa el linaje de trabajo V5.2",
+   "estado": "accepted",
+   "fecha": "2026-11-11",
+   "n_criterios": 0,
+   "criterios": []
+  },
+  {
+   "id": "ADR-060",
+   "domain": "proceso",
+   "title": "Ciclo de 7 puertas G0→G6 y certeza medida (8 criterios)",
+   "estado": "accepted",
+   "fecha": "2026-11-11",
+   "n_criterios": 0,
+   "criterios": []
+  },
+  {
+   "id": "ADR-064",
+   "domain": "arquitectura",
+   "title": "Proyección completa: 16 vistas canónicas derivadas de la BD",
+   "estado": "accepted",
+   "fecha": "2026-11-11",
+   "n_criterios": 2,
+   "criterios": [
+    "CRIT-064-1",
+    "CRIT-064-2"
+   ]
+  },
+  {
+   "id": "ADR-061",
+   "domain": "arquitectura",
+   "title": "Tercera clase de linaje: motor_v8, el motor mutable bajo ley",
+   "estado": "accepted",
+   "fecha": "2026-11-11",
+   "n_criterios": 0,
+   "criterios": []
+  },
+  {
+   "id": "ADR-065",
+   "domain": "arquitectura",
+   "title": "Conectores JEV/broker: techo con decisión del Propietario",
+   "estado": "accepted",
+   "fecha": "2026-11-11",
+   "n_criterios": 1,
+   "criterios": [
+    "CRIT-065-1"
+   ]
+  },
+  {
+   "id": "ADR-066",
+   "domain": "arquitectura",
+   "title": "Hash AST del árbitro y proof ligado al estado",
+   "estado": "accepted",
+   "fecha": "2026-11-11",
+   "n_criterios": 2,
+   "criterios": [
+    "CRIT-066-1",
+    "CRIT-066-2"
+   ]
+  },
+  {
+   "id": "ADR-067",
+   "domain": "proceso",
+   "title": "Los manuales viajan y prueban lo que enseñan",
+   "estado": "accepted",
+   "fecha": "2026-11-11",
+   "n_criterios": 1,
+   "criterios": [
+    "CRIT-067-1"
+   ]
+  }
+ ]
+}

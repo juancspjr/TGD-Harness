@@ -1,0 +1,24 @@
+{
+ "spec_version": "1.0",
+ "motivo": "FASE 13 T-03 (Diseñador 13): cierre por debt_update de las deudas del Auditor 12 verificadas por el Auditor 13 y ahora verificadas en vivo sobre el taller v13 por el Diseñador 13 (PLAN_MAESTRO P3). A12-N02: el diario de JEV está bajo guard total desde #156 y el re-run de AT-16 sobre v13 muestra INSERT/UPDATE crudo BLOQUEADO por la sesión del motor con validate VERDE — evidencia en 04_Evidencia_Correcciones/fase13/. A12-N03: EVID_VIVAS excluye por nombre desde #156 y el re-run de AT-18 (re-corrida del caso onboordeado, descubierto por glob) mantiene VERDE 35/35 — evidencia en 04_Evidencia_Correcciones/fase13/. Las notas citan la evidencia AT-16/AT-18 de fase 13 exigida por el plan. Sin cambios de motor: no requiere contract_sync.",
+ "expect_hash": "3680c5b6fa22379f00ce43a10d059b4212538cf0d82941f2a414e31f2c6b674a",
+ "operations": [
+  {
+   "op": "debt_update",
+   "id": "DEUDA-A12-N02",
+   "estado": "cerrada",
+   "nota": " · Cierre de fase 13 (Diseñador 13, changeset #161): guard total verificado en vivo sobre v13 — 87 disparadores sobre 29 tablas (12 diarios: jev_evaluations incluido desde #156); re-run de AT-16: INSERT y UPDATE crudo sobre el diario de JEV BLOQUEADOS por el guard de sesión del motor, validate VERDE 35/35 tras el intento (log fase13/AT-16_rerun_v13.log)."
+  },
+  {
+   "op": "debt_update",
+   "id": "DEUDA-A12-N03",
+   "estado": "cerrada",
+   "nota": " · Cierre de fase 13 (Diseñador 13, changeset #161): EVID_VIVAS excluye por directorio Y por nombre (enmienda #155); re-run de AT-18 sobre v13: re-corrida del caso onboordeado (test descubierto por glob, cero literales de nombre) → ok:true VERDE 35/35, manifiesto sin ruptura (log fase13/AT-18_rerun_v13.log)."
+  },
+  {
+   "op": "meta_set",
+   "key": "FASE_13_T03",
+   "value": "Diseñador 13: A12-N02 y A12-N03 cerradas con evidencia AT-16/AT-18 re-ejecutada sobre v13 — changeset #161"
+  }
+ ]
+}

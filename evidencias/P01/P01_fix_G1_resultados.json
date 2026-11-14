@@ -1,0 +1,35 @@
+{
+ "G0_antes": {
+  "exit": 1,
+  "new02": "[ROJO] NEW-02 Manifiesto firmado: HMAC antes de leer, anclas contra la DB (ADR-015) || EVIDENCIA_ANCLA_ROTA: la evidencia estable (FIX_REPORTs, changespecs, logs históricos) ≠ firmada — la historia de remediación se reescribió tras la publicación (vector NEW-A) sin r"
+ },
+ "G1_views": {
+  "exit": 0,
+  "salida_tail": [
+   "   [VISTA] mermaid/mapa_patrones.mmd    325 B  sha256 cf4324bd95c842dc…",
+   "   [VISTA] mermaid/flujo_puerta.mmd    541 B  sha256 683adbc678b355f8…",
+   "[VIEWS] DETERMINISMO: las 16 vistas son funciones puras de la DB (regeneradas dos veces, byte a byte idénticas).",
+   "[VIEWS] publicación registrada ANTES del render y anclada (16 rutas con sha256; una sola corrida — NEW-H cerrado, H09: contadores vivos)."
+  ]
+ },
+ "G1_manifest": {
+  "exit": 1,
+  "salida_tail": [
+   "[MANIFEST] ABORT: CONTRACT_DRIFT_PUBLICACION: el motor tiene 88 archivo(s) sin contrato o mutados (CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_DRIFT; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN; CONTRACT_ORPHAN) — sincronizar por la puerta (tgd_amend con contract_sync) antes de publicar; el manifiesto no firma una base que no pasa sus propias verificaciones (ADR-015, ahora también para contratos)",
+   "[MANIFEST] no se firma una base que no pasa sus propias verificaciones (fail-closed, ADR-015)."
+  ]
+ },
+ "G1_despues": {
+  "exit": 1,
+  "new02": "[ROJO] NEW-02 Manifiesto firmado: HMAC antes de leer, anclas contra la DB (ADR-015) || vistas ≠ firmadas: archivo de vista mutado, ausente o extra tras la publicación (VIEW_EDITED_BY_HAND anclado por firma) · VIEWS_ANCLA_ROTA: la tabla views (registro de publicacione"
+ },
+ "N_FIX_REPORT_reescrito": {
+  "exit": 1,
+  "new02": "[ROJO] NEW-02 Manifiesto firmado: HMAC antes de leer, anclas contra la DB (ADR-015) || vistas ≠ firmadas: archivo de vista mutado, ausente o extra tras la publicación (VIEW_EDITED_BY_HAND anclado por firma) · VIEWS_ANCLA_ROTA: la tabla views (registro de publicacione"
+ },
+ "LIMPIA_restaurada": {
+  "exit": 1,
+  "new02": "[ROJO] NEW-02 Manifiesto firmado: HMAC antes de leer, anclas contra la DB (ADR-015) || vistas ≠ firmadas: archivo de vista mutado, ausente o extra tras la publicación (VIEW_EDITED_BY_HAND anclado por firma) · VIEWS_ANCLA_ROTA: la tabla views (registro de publicacione"
+ },
+ "veredicto": "ROJO"
+}

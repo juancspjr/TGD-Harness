@@ -1,0 +1,157 @@
+{
+ "reporte": "FIX_REPORT_PHASE_4 · Endurecimiento del TGD 3.0: cierre de NEW-01/NEW-02, resolución de las 11 incongruencias, auditoría de sanidad y límites declarados",
+ "fecha": "2026-11-03",
+ "operador": "Diseñador e Implementador del TGD (Fase 4) · operador tgd_amend.py bajo ADR-014/ADR-015",
+ "punto_de_partida": {
+  "hash_auditado": "845ffab7be9ffd33b4dd85d6b881eb50026c199d7a001d1dd5a8a4e7e0ec452b",
+  "veredicto_auditor_fase_3": "NOT_CERTIFIED con convergencia real · 2 hallazgos ALTA (NEW-01, NEW-02) + 11 incongruencias",
+  "reglas_respetadas": [
+   "Verdad antes que el código: ADR-014 (límites) y ADR-015 (raíz de confianza) se redactaron y aplicaron ANTES de tocar el motor (changeset #22 precede a las ediciones y a los re-anclajes #24 y #25), siguiendo el precedente ADR-012",
+   "Cero maquillaje: la vulnerabilidad de raíz se cerró en la base (guard total + token) y en el motor (inventario recalculado + firma), no ocultando evidencia; los errores del operador de la fase anterior quedaron marcados como errata sin reescribirse, y los propios también (ver auto_correccion)",
+   "No inflar: 2 decisiones nuevas, 6 criterios, 2 entidades, 4 aristas, 1 flujo, 0 nodos de relleno, 1 tabla y 1 operación REPARADAS en vez de esquemas nuevos",
+   "Todo cambio por tgd_amend.py en transacción atómica: changesets #22, #23, #24 y #25 con cadena before/after continua verificada por el check H02",
+   "La única BD: no se duplicó la base; la entregada es 02_Base_Datos/tgd_core.db con sello de procedencia"
+  ],
+  "auto_correccion": {
+   "que_paso": "La primera corrida completa de empaquetado abortó por diseño (fail-closed) en su propia aceptación: tgd_package.py construía mal el comando de contract_scan (unía script y flag como si fueran una ruta) y la batería adversarial escribía el .json pero no el .log que el MANIFEST referencia. Nada se empaquetó: el empaquetador se niega a producir un zip con la aceptación rota.",
+   "reparacion": "Corregido el empaquetador y re-anclados los contratos en el changeset #25 (changespec_v4_4.json). El episodio queda registrado como evidencia de que el gate castiga también a su propio operador — el mismo principio que ADR-012 estableció en la fase anterior."
+  }
+ },
+ "seguridad_cerrada": [
+  {
+   "id": "NEW-01",
+   "accion": "Guard total y token de sesión: 54 disparadores BEFORE INSERT/UPDATE/DELETE sobre las 18 tablas (14 gobernadas + los 4 diarios/metadatos ssot_meta, changesets, views, defect_log que el Auditor demostró desprotegidos). La marca TX_OWNER dejó de ser la cadena predecible 'tgd_amend': es un par nonce:HMAC-SHA256 firmado con la clave raíz del motor, verificado por los disparadores mediante la función tgd_tx_valid que SOLO registran las conexiones de tgd_common.connect() — una conexión ajena ni siquiera puede evaluar el guard y aborta (fail-closed). El ciclo de vida de la fila TX_OWNER ('' → token válido → '') es la única mutación de ssot_meta permitida fuera de sesión: poner, commitear y borrar una marca falsa aborta. Además, sello de procedencia PRAGMA application_id = 1413956659 (0x54474433 'TGD3'), fijado solo por las puertas de escritura dentro de su transacción y verificado por todo lector del motor (APP_ID_UNSEALED). El check NEW-01 del validador recalcula el inventario de disparadores desde el código del motor (nombre a nombre, SQL a SQL): un DROP TRIGGER o un disparador ajeno es ROJO aunque la base parezca sana.",
+   "estado": "CORREGIDO",
+   "changesets": [22, 23],
+   "pruebas_activas": ["P01", "P02", "P03", "P04", "P05", "P06", "P10"],
+   "verificacion_en_vivo": "Sobre la base entregada: 6 ataques directos (flujo clandestino, TX_OWNER plano, poner/commitear/borrar, changeset falso, borrar defect_log, borrar la marca) abortan y el GLOBAL_STATE_HASH queda bit a bit idéntico (d8ac84aa… → d8ac84aa…)"
+  },
+  {
+   "id": "NEW-02",
+   "accion": "Manifiesto firmado: STATE_MANIFEST.json se publica con firma HMAC-SHA256 sobre su JSON canónico (sin el campo firma); tgd_manifest.py se niega a firmar una base sin sello, con guard incompleto, con sesión colgante o con cadena de changesets rota. El validador verifica la firma ANTES de leer cualquier ancla (MANIFEST_SIGNATURE_INVALID) y luego coteja contra la base real: hash de estado, sello application_id, inventario de disparadores (sha256), hashes de los 12 contratos del motor, hashes de las 10 vistas, contadores de las 14 tablas gobernadas y diario COMPLETO de changesets (recuento + sha256 del contenido). El ataque coordinado del Auditor 3 (flujo clandestino + changeset falso + vistas regeneradas) ahora choca contra el ancla firmada: sin la clave del motor no hay manifiesto válido.",
+   "estado": "CORREGIDO",
+   "changesets": [22, 24],
+   "pruebas_activas": ["P08", "P09"],
+   "verificacion_en_vivo": "P08 reproduce el ataque coordinado con un bypass de disparadores por código propio (función tgd_tx_valid falsa) y regeneración de vistas con el motor: el validador da ROJO en NEW-02 porque el hash firmado ≠ estado adulterado. Límite declarado (ADR-014/DEUDA-H15): quien posea el paquete completo puede extraer la clave y re-firmar — eso es reemplazar el sistema, no bypassarlo; la firma ancla el paquete entregado entre publicación y auditoría"
+  }
+ ],
+ "incongruencias_resueltas": [
+  {
+   "id": "CICLO-PDR-011",
+   "accion": "Arista ADR-012 -deriva-> PDR-011 deprecada en la tabla dependencies con motivo (PDR-011 es ANTERIOR a ADR-012; la arista se añadió en el changeset #16 cerrando el ciclo PDR-011↔ADR-012). El check H06 ahora además prohíbe ciclos (GRAPH_ACYCLIC, DFS): el grafo queda con 101 aristas activas y acíclico, y la recurrencia es imposible",
+   "estado": "CORREGIDO",
+   "changesets": [23]
+  },
+  {
+   "id": "HUERFANOS-ARQ-JEFE-E1",
+   "accion": "Conectados al grafo de impacto: E1 -afecta-> P2 (flujo nivel 1 'docs externos', el requerimiento del cliente impacta a la aduana) y ARQ-JEFE -afecta-> D1 (llena el registro inicial de N0, PDR-008). Además el check H07 extiende el conteo de huérfanos a las entidades: 69 nodos declarados (procesos, almacenes, decisiones Y entidades), cero huérfanos — los huérfanos de entidades ya no son invisibles al check",
+   "estado": "CORREGIDO",
+   "changesets": [23]
+  },
+  {
+   "id": "CONTADORES-12-VS-11",
+   "accion": "Los contadores del MANIFEST de la fase anterior declaraban 12 contratos y 77 rutas cuando la base tenía 11 y 76 (y el README_AUDITOR decía '12 scripts'). Corregido de raíz: el MANIFEST del paquete (00_Instrucciones_Auditor/MANIFEST.json) lo genera ahora el motor (tgd_package.py) con números REALES contados desde la base y los archivos, nunca escritos a mano. Tras la fase 4 el número real de contratos es 12 (11 + el empaquetador) y el de rutas 77 — y ambos cuadran en base, manifiesto firmado, manifiesto del paquete y FIX_REPORT. La declaración errónea del FIX_REPORT v2 queda marcada en su campo errata_fase_4, sin reescribir la historia",
+   "estado": "CORREGIDO",
+   "changesets": [24]
+  },
+  {
+   "id": "H01-DOBLE-VERIFICACION",
+   "accion": "La 'doble verificación' era simple para los Markdown: la clave canónica de la tabla views ('vistas/TGD_01_ADRs.md', '../03_Documentacion_Vistas/…') jamás casaba con la del archivo ('TGD_01_ADRs.md'), así que los 5 .md jamás se comparaban contra la tabla (solo los .mmd). Corregido: clave canónica por nombre relativo (mermaid/x.mmd para las fuentes), gana la publicación más reciente (mayor id) ante rutas históricas; ahora los 10 archivos se cotejan contra la tabla views Y contra la regeneración byte a byte, y además contra el manifiesto firmado (tercera pata, NEW-02)",
+   "estado": "CORREGIDO",
+   "changesets": [24],
+   "pruebas_activas": ["P07"]
+  },
+  {
+   "id": "PSEUDO-NODOS-TGD-ENTRADA",
+   "accion": "Fin de las whitelists hardcodeadas: la lista {'E1'…'E4','TGD','entrada del ciclo'} de tgd_validate.py (filtro_salida/filtro_secuencia) y los diccionarios REGLAS_ENTIDAD/entidades de tgd_generate_views.py se reemplazaron por la tabla entities del SSoT: TGD declarada como rol ('el taller completo actuando como un proceso único frente al mundo, nivel 0', ADR-010) y 'entrada del ciclo' como entidad externa (frontera del ciclo de agentes, PDR-001). El código ya no sabe nada que la base no sepa",
+   "estado": "CORREGIDO",
+   "changesets": [23]
+  },
+  {
+   "id": "PRIMARIO-D6-P6.3",
+   "accion": "Reconectado: flujo nivel 2 'veredicto VERDE·ROJO·PAUSA' (veredicto + { defecto }) P6.3 → D6, espejo del cardinal nivel 1 P6 → D6 (el patrón del sistema: flujo cardinal nivel 1 ↔ detalle nivel 2, como 'acta sin firmar' P6→P8 / P6.3→P8). P6.3 vuelve a tener flujo activo hacia D6 y el registro store_writers ('D6', 'P6.3', '*') es verdad de nuevo. Además el check H08 dejó de aceptar primarios de bolsillo: stores.writer debe tener flujo activo, no basta con estar declarado",
+   "estado": "CORREGIDO",
+   "changesets": [23]
+  },
+  {
+   "id": "PRAGMA-QUERY-ONLY",
+   "accion": "La mención era cierta solo a medias (un único lector interno lo usaba). Ahora es verdad literal: los lectores puros del motor abren con PRAGMA query_only vía tgd_common.connect(readonly=True) — tgd_dict_check.py, tgd_manifest.py, tgd_contract_scan.py --verificar y la fase de cotejo de tgd_validate.py — y los escritores designados (validate→defect_log, generate_views→views, amend/apply→todo) abren sesión con token TX_OWNER. La regla 7 de TGD_07 se reescribió para decir exactamente eso",
+   "estado": "CORREGIDO",
+   "changesets": [24]
+  },
+  {
+   "id": "RUTAS-77-VS-76",
+   "accion": "El FIX_REPORT v2 declaraba 77 rutas siendo la realidad 76 (la cifra era aspiracional). Corregido en dos sentidos: la errata queda marcada en el propio FIX_REPORT v2 (campo errata_fase_4) y los números vivos los calculan los checks y manifiestos desde la base. Tras añadir el flujo de veredicto nivel 2 (primario D6) el número real es 77 = 77 en figura y diccionario, verificado por F01 v2 a nivel de multiconjunto de rutas",
+   "estado": "CORREGIDO",
+   "changesets": [23]
+  },
+  {
+   "id": "DEUDA-H15-CRIPTOGRAFIA",
+   "accion": "Deuda actualizada a 'revisada' con nota: implementado HMAC-SHA256 con clave simétrica embebida en el motor (firma del manifiesto NEW-02 y token TX_OWNER NEW-01). Sigue siendo criptografía declarativa — sin gestión de claves ni firmas asimétricas operativas — y esa frontera exacta está declarada en ADR-014, no escondida en el código",
+   "estado": "CORREGIDO",
+   "changesets": [23]
+  },
+  {
+   "id": "DEUDA-H12-FANOUT",
+   "accion": "La deuda se conservó (P6 sigue con 9 vecinos por los flujos cardinales del Nivel 1; re-enrutarlos rompería la semántica del DFD) pero el cotejo dejó de ser indulgente: el chequeo 4 del diccionario exige que la deuda de fan-out NOMBRE al proceso concreto que amortiza — antes la mera existencia de DEUDA-H12 amortizaba a cualquier proceso excedido (falso verde potencial)",
+   "estado": "CORREGIDO",
+   "changesets": [23]
+  },
+  {
+   "id": "DEUDA-N03-Y-DEPENDENCY_DEPRECATE",
+   "accion": "DEUDA-N03 cerrada: los escritores omitidos por el auditor (D2: P2 y P2.3; D9: P2.3 y E2) están declarados en store_writers desde el changeset #16 y H08 los verifica en verde contra los flujos reales. En la misma pasada se reparó la operación tipada dependency_deprecate, que era INEJECUTABLE desde su nacimiento (apilaba ' (retirada: …)' sobre tipo_arista y el CHECK de la columna lo abortaba — el changeset #14 lo demostró; 0 aristas retiradas en toda la historia): ahora usa las columnas estado/motivo de dependencies, añadidas por enmienda del criterio DELETE_PHYSICAL de ADR-010 (la regla 5 del SSoT era incumplible para el grafo sin DELETE físico)",
+   "estado": "CORREGIDO",
+   "changesets": [22, 23]
+  }
+ ],
+ "auditoria_de_sanidad": {
+  "falsos_positivos_eliminados": [
+   {
+    "id": "H01-cosmetico",
+    "razon": "La 'doble verificación' de vistas no comparaba hashes reales para los .md: la clave de la tabla views nunca casaba con la del archivo, así que el cotejo contra la tabla se saltaba 5 de los 10 archivos (un includes() de claves que no intersectaban). Se hizo real: clave canónica + publicación más reciente + manifiesto firmado"
+   },
+   {
+    "id": "FANOUT-DEUDA-GLOBAL",
+    "razon": "Chequeo 4 del diccionario: la existencia de DEUDA-H12 amortizaba el exceso de fan-out de cualquier proceso; ahora la deuda debe nombrar al proceso. Regla que no discrimina = regla cosmética"
+   },
+   {
+    "id": "H08-PRIMARIO-DE-BOLSILLO",
+    "razon": "El check aceptaba un escritor primario sin flujo activo si tenía fila en store_writers — exactamente el caso D6/P6.3 que la auditoría señaló: el check decía 'es escritor primario' de un registro que ningún flujo respaldaba. Ahora exige flujo activo"
+   }
+  ],
+  "elementos_innecesarios_removidos": [
+   {
+    "id": "Pseudo-nodos TGD y 'entrada del ciclo' hardcodeados",
+    "razon": "Tres copias del mismo conocimiento fuera del SSoT (whitelist del validador, REGLAS_ENTIDAD y diccionario entidades del generador): reemplazadas por la tabla entities. Menos código, una sola verdad"
+   },
+   {
+    "id": "op_dependency_deprecate inejecutable",
+    "razon": "Operación tipada muerta desde la v2 (0 ejecuciones exitosas en toda la historia por el CHECK de tipo_arista): reparada en vez de eliminada — el event sourcing del grafo la necesita y la enmienda del criterio DELETE_PHYSICAL la autoriza"
+   },
+   {
+    "id": "Rutas fantasma y contadores a mano",
+    "razon": "El STATE_MANIFEST v2 citaba 'python3 tgd_scripts/…' (directorio que no existe en el layout) y quedó desfasado respecto de la última publicación de vistas (00:06 vs 00:12); el MANIFEST del paquete declaraba 12 contratos siendo 11. La generación de toda esta evidencia pasó al motor (tgd_manifest.py firma; tgd_package.py cuenta)"
+   }
+  ],
+  "revisados_y_conservados": [
+   {"id": "DEUDA-H11 (amnistía de 47 tokens §9)", "razon": "política viva y verificada (chequeo 5 del diccionario), no código muerto: se conserva declarada"},
+   {"id": "Diarios históricos en views (layout vistas/ antiguo)", "razon": "event sourcing: el registro histórico no se borra; la clave canónica con último-id-vale hace que decaen solos"},
+   {"id": "tgd_apply_change.py", "razon": "puerta histórica de la remediación 1: se conserva ejecutable (con token y sello) como evidencia reproducible del cambio original y del demo adversarial de atomicidad"},
+   {"id": "tgd_seed_data.py (39 KB)", "razon": "necesario para reproducir bit a bit la siembra original (changeset #1); no es peso muerto"}
+  ]
+ },
+ "limite_y_alcance": "Documentado en ADR-014 (dentro del SSoT, changeset #22) y renderizado en el README dinámico para que ningún lector deba adivinarlo: el taller NO implementa criptografía real (HMAC-SHA256 con clave simétrica embebida; sin gestión de claves ni firmas asimétricas operativas — DEUDA-H15 revisada), NO ejecuta tests en un runtime vivo (los cotejos son estructurales y deterministas; el doble del gate de PDR-009 es diseño), NO es un gestor de infraestructura (no despliega ni gestiona N0–N3, secretos, red ni CI), NO arbitra semántica (valida forma, matemática y trazas, no la calidad de las decisiones) y NO resiste al dueño del sistema de archivos (quien posea el motor completo puede extraer la clave y re-firmar — la raíz de confianza es el código del motor entregado, ADR-015). Toda capacidad fuera de ese alcance entra por enmienda que amplíe ADR-014 (SCOPE_CREEP).",
+ "estado_final": {
+  "global_state_hash": "2c7bc2adb290e686484a53180f9aee8fde016017e2d79304552ce16b1ef42af9",
+  "changesets_aplicados": 19,
+  "changesets_abortados": 6,
+  "validador": "VERDE 30/30 (28 checks previos intactos + NEW-01 + NEW-02)",
+  "diccionario": "VERDE · rutas figura = rutas diccionario = 77 · todo token de flujos definido · escritores declarados y completos · fan-out amortizado solo por deuda que nombra al proceso",
+  "contratos": "VERDE 12/12 archivos del motor con contrato AST (11 previos + tgd_package.py), 0 drifts",
+  "guard_total": "54 disparadores (14 tablas gobernadas + 4 diarios × 3) · token TX_OWNER nonce:HMAC-SHA256 · sello PRAGMA application_id = 1413956659 (0x54474433)",
+  "grafo": "69 nodos declarados · 101 aristas activas · acíclico (GRAPH_ACYCLIC) · cero huérfanos incluidas las entidades",
+  "manifiesto": "STATE_MANIFEST.json firmado (HMAC-SHA256); el validador verifica la firma antes de leer anclas",
+  "pruebas_activas": "10/10 conformes — batería adversarial sobre copias desechables (04_Evidencia_Correcciones/tgd_logs_v4/10_pruebas_activas_v4.log y .json); P08 reproduce el ataque coordinado del Auditor 3 con bypass por código propio y solo el manifiesto firmado lo detecta"
+ },
+ "hash_estado_final": "2c7bc2adb290e686484a53180f9aee8fde016017e2d79304552ce16b1ef42af9"
+}

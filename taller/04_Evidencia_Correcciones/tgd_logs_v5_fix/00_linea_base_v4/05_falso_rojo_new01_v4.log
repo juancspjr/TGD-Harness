@@ -1,0 +1,17 @@
+$ python3 -c 
+import sqlite3
+c = sqlite3.connect('file:02_Base_Datos/tgd_core.db?mode=ro', uri=True)
+filas = c.execute("SELECT id, fallo_id, estado, substr(detalle,1,70) FROM defect_log WHERE fallo_id='NEW-01' AND estado='ROJO' ORDER BY id").fetchall()
+print('filas NEW-01 ROJO en el diario (ids):', [f[0] for f in filas])
+for f in filas[-4:]:
+    print(' ', f)
+print('total NEW-01 ROJO:', len(filas))
+c.close()
+
+filas NEW-01 ROJO en el diario (ids): [465, 495, 525, 555, 585, 615, 645, 675]
+  (585, 'NEW-01', 'ROJO', 'sesión TX_OWNER colgante al validar: fb3e4eee1f4f0d04a12b2f0e… — el mo')
+  (615, 'NEW-01', 'ROJO', 'sesión TX_OWNER colgante al validar: adbd5eb688e606b017ac5d26… — el mo')
+  (645, 'NEW-01', 'ROJO', 'sesión TX_OWNER colgante al validar: ac8b9d354f7bb167e1a9a394… — el mo')
+  (675, 'NEW-01', 'ROJO', 'sesión TX_OWNER colgante al validar: c5db5c37e1a0d17a2d307923… — el mo')
+total NEW-01 ROJO: 8
+[exit 0]

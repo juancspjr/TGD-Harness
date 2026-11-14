@@ -1,0 +1,32 @@
+{
+ "spec_version": "1.0",
+ "motivo": "F22-Q-T11-ADV FASE B (eslabón terminal): ancla del #331 (el changeset que ancló la reparación de bóveda #330) — con pre-ancla del propio #332 que esta spec crea",
+ "operations": [
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "F22-Q-T11-ADV-B5",
+     "fase": "F22-Q-T11-ADV",
+     "objetivo": "FASE B (eslabón): ancla del changeset #331 (cierre de B4) — eslabón terminal de la fase",
+     "estado": "completada",
+     "prioridad": 2,
+     "changeset_id": 332,
+     "criterio_completitud": "el #331 (ancla de B4→#330) queda anclado a su vez",
+     "evidencia": "spec_f22qt11adv_b_fin2.json — ancla terminal"
+    },
+    {
+     "id": "F22-Q-T11-ADV-B6",
+     "fase": "F22-Q-T11-ADV",
+     "objetivo": "FASE B (eslabón): pre-ancla del #332 — esta spec",
+     "estado": "completada",
+     "prioridad": 2,
+     "changeset_id": 332,
+     "criterio_completitud": "el #332 queda auto-anclado al aplicarse",
+     "evidencia": "auto-referencia estructural del cierre"
+    }
+   ]
+  }
+ ],
+ "expect_hash": "c54af85b83956f018905b75a642932348091cf93c009689920fc21a95170d2a9"
+}

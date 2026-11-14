@@ -1,0 +1,27 @@
+{
+ "G0_escribe": {
+  "exit": 1,
+  "veredicto": "VEREDICTO: ROJO — 53/54 verificaciones conformes, 1 defecto(s) bloqueante(s)",
+  "defect_log_antes": 48930,
+  "defect_log_despues": 48984,
+  "delta": 54,
+  "db_sha_cambia": true
+ },
+ "patch_sha256": "28a65641d83e24128478fa62f1c334482162db47d9dcc738552a769fe19348dd",
+ "G1_sin_diario": {
+  "exit": 1,
+  "veredicto": "VEREDICTO: ROJO — 53/54 verificaciones conformes, 1 defecto(s) bloqueante(s)",
+  "defect_log_antes": 48984,
+  "defect_log_despues": 48984,
+  "delta": 0,
+  "db_sha_igual": true,
+  "medicion_linea": true
+ },
+ "A_igual_B": {
+  "veredicto_a": "VEREDICTO: ROJO — 53/54 verificaciones conformes, 1 defecto(s) bloqueante(s)",
+  "veredicto_b": "VEREDICTO: ROJO — 53/54 verificaciones conformes, 1 defecto(s) bloqueante(s)",
+  "mismo_veredicto": true,
+  "db_intacta": true
+ },
+ "veredicto": "VERDE"
+}

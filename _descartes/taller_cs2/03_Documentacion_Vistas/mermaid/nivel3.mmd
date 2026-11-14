@@ -1,0 +1,38 @@
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#EFF6FF","primaryBorderColor":"#3B82F6","primaryTextColor":"#1E293B","lineColor":"#94A3B8","fontSize":"14px","fontFamily":"sans-serif"}}}%%
+flowchart TB
+    C1[("C1 — tabla de contexto")]
+    C2[("C2 — caché de herramientas")]
+    C3[("C3 — caché de testeo")]
+    P4_1["Constructor (Arquitecto)"]
+    P4_2["Constructor ejecutor"]
+    P4_3["Revisor adversarial"]
+    P5["Evidencia y anclaje"]
+    P6["Gate determinista"]
+    P6_1["Cotejo"]
+    d_modulos[("modulos")]
+    d_multimedia_usb_fuentes[("fuentes_multimedia_usb")]
+    entrada_del_ciclo(["entrada del ciclo"])
+    p_modulos["modulos"]
+    p_multimedia_usb_fuentes["fuentes_multimedia_usb"]
+
+    p_multimedia_usb_fuentes -->|"F-MULTIMEDIA_USB-FUENTES"| d_multimedia_usb_fuentes
+    p_modulos -->|"F-MULTIMEDIA_USB-modulos"| d_modulos
+    P4_1 -->|"búsquedas + consulta exacta"| C1
+    P4_2 -->|"cambios de código"| P6
+    P4_3 -->|"claims + artefactos"| P5
+    entrada_del_ciclo -->|"consigna"| P4_1
+    C1 -->|"contexto absorbido"| P4_2
+    P4_2 -->|"diagnósticos nuevos"| C2
+    P4_2 -->|"diseño del test"| P4_3
+    P4_3 -->|"objeciones + disenso"| P6_1
+    C2 -->|"qué ya corrió"| P4_1
+    P4_2 -->|"registra impacto del test"| C3
+    C3 -->|"selección de qué re-ejecutar"| P4_2
+    P6 -->|"veredicto del turno"| P4_1
+
+    classDef proc fill:#EFF6FF,stroke:#3B82F6,stroke-width:1.5px
+    classDef store fill:#F0FDF4,stroke:#10B981,stroke-width:1.5px
+    classDef ent fill:#FFF7ED,stroke:#F59E0B,stroke-width:1.5px
+    class P4_1,P4_2,P4_3,P5,P6,P6_1,p_modulos,p_multimedia_usb_fuentes proc;
+    class C1,C2,C3,d_modulos,d_multimedia_usb_fuentes store;
+    class entrada_del_ciclo ent;

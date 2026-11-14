@@ -1,0 +1,75 @@
+{
+ "dominio": "meteorologia",
+ "titulo": "Norma de vigilancia meteorológica aeroportuaria (dominio meteorología)",
+ "descripcion": "Vigilancia operacional de un aeropuerto: el viento racheado debe cumplir los mínimos de pista, la temperatura es válida en [-60,55] °C y la humedad relativa en [0,100]%.",
+ "fecha": "2026-11-11",
+ "proponente": "investigador@f22qt20",
+ "evaluador": {
+  "id": "met-office-evaluador@f22qt20",
+  "nivel_probatorio": "medicion_reproducible",
+  "instrumentos": [
+   "sha256 de la ingesta de estaciones e informes METAR",
+   "cotejos SQL meteorológicos ejecutados por M3",
+   "conteo de violaciones por regla"
+  ]
+ },
+ "fuentes": [
+  {
+   "nombre": "estaciones",
+   "clase": "inline",
+   "contenido": "estacion,viento_racheado_kt,minimo_pista_kt\nNORTE,18,15\nSUR,16,15\nESTE,15,15\nOESTE,22,15\nCENTRO,15,15"
+  },
+  {
+   "nombre": "informes",
+   "clase": "inline",
+   "contenido": "estacion,temperatura_c,humedad_rel_pct\nNORTE,-6.5,72\nSUR,18.0,58\nESTE,32.5,47\nOESTE,41.0,63\nCENTRO,10.5,95"
+  }
+ ],
+ "patrones_contrato": {
+  "inline": {
+   "simbolos": {
+    "estacion": "\\b[A-Z]{3,8}\\b"
+   },
+   "refs": []
+  }
+ },
+ "ingesta": {
+  "primera_fila_es_datos": false,
+  "tablas": [
+   {
+    "tabla": "estaciones",
+    "fuente": "estaciones",
+    "columnas": ["estacion", "viento_racheado_kt", "minimo_pista_kt"],
+    "tech": "sqlite",
+    "tipos": ["TEXT", "REAL", "REAL"]
+   },
+   {
+    "tabla": "informes",
+    "fuente": "informes",
+    "columnas": ["estacion", "temperatura_c", "humedad_rel_pct"],
+    "tech": "sqlite",
+    "tipos": ["TEXT", "REAL", "REAL"]
+   }
+  ]
+ },
+ "reglas": [
+  {
+   "codigo": "GUST-MIN",
+   "severidad": "bloqueante",
+   "regla": "ninguna estación opera con viento racheado por debajo de los mínimos de pista: viento_racheado_kt >= minimo_pista_kt",
+   "cotejo_sql": "SELECT estacion, viento_racheado_kt, minimo_pista_kt FROM estaciones WHERE viento_racheado_kt < minimo_pista_kt"
+  },
+  {
+   "codigo": "TEMP-RANGO",
+   "severidad": "bloqueante",
+   "regla": "la temperatura del termómetro del aeropuerto es válida en [-60, 55] °C",
+   "cotejo_sql": "SELECT estacion, temperatura_c FROM informes WHERE temperatura_c < -60 OR temperatura_c > 55"
+  },
+  {
+   "codigo": "RH-RANGO",
+   "severidad": "advertencia",
+   "regla": "la humedad relativa es un oscilador válido en [0,100]%",
+   "cotejo_sql": "SELECT estacion, humedad_rel_pct FROM informes WHERE humedad_rel_pct < 0 OR humedad_rel_pct > 100"
+  }
+ ]
+}

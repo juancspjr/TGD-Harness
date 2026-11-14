@@ -1,0 +1,32 @@
+{
+ "reporte": "FIX_REPORT_MICROTEST_CONTEXTO_V11_2",
+ "fecha": "2026-11-05",
+ "autor": "Diseñador e Implementador del Núcleo TGD",
+ "exigencia": "Propietario: el micro-test debe reconocer el contexto en que corre; sobre semilla el veredicto verifica solo los checks de seguridad, no los de dominio, y reporta un resultado honesto; el supuesto se documenta en el README del micro-test; un caso de prueba demuestra ok:true sobre un proyecto ya onboardeado. 'No se acepta y por diseño' como respuesta.",
+ "defecto": {
+  "id": "MICROTEST-CTX-01",
+  "hallazgo": "La fase de veredicto de tgd_microtest_f11.py exigía VERDE 35/35 incondicional: sobre el núcleo semilla (0 decisiones, dominio por sembrar en onboarding) 19 checks de dominio son ROJO por construcción, y el scoreboard reportaba ok:false que el comprador interpretaba como núcleo roto.",
+  "categoria": "honestidad del reporte / prueba consciente del contexto",
+  "severidad": "bloqueante"
+ },
+ "correccion": {
+  "cambiosets": ["#151", "#152", "#153", "#154"],
+  "motor": [
+   "tgd_microtest_f11.py — veredicto consciente del contexto: línea base medida sobre la copia prístina (tras mini-publicación vistas+manifiesto para no falsear por WAL de transporte) ANTES de la fundación; onboardeado exige VERDE 35/35; semilla/parcial exigen cero regresión de los checks de seguridad/estructura que la base satisface por sí sola, con dominio declarado fuera de alcance; scoreboard reporta contexto, decisiones base, línea base completa, regresión y nota de honestidad",
+   "tgd_microtest_f11.py — fundación agnóstica: la spec declara su propio nodo de evidencia (entidad MT-ACTA-EVID) en lugar de tomar prestado el almacén D6 del dominio del taller; sin esto H06 DEP_ENDPOINT_UNDECLARED dispara en bases sin dominio (regresión real que el veredicto nuevo cazó en vivo)",
+   "tgd_checks_v2.py — README_MICROTEST.md anclado bajo firma en PLIEGO_ARCHIVOS (vector S1: reprogramar la interpretación del comprador sin re-firmar) y log_microtest_onboardeado.txt declarado evidencia VIVA en EVID_VIVAS (un test re-corrible por el comprador no puede estar anclado)",
+   "tgd_evolve.py — el README_MICROTEST.md viaja en la raíz del núcleo y queda cubierto por el pliego firmado del propio núcleo"
+  ],
+  "documentos": [
+   "README_MICROTEST.md (raíz del paquete, bajo firma): supuesto del veredicto por contexto y tabla de lectura de ok:false",
+   "04_Evidencia_Correcciones/onboarding/test_microtest_onboardeado.py: caso de prueba reproducible (staging del taller + checkpoint WAL + constancia GSH de la base real)",
+   "04_Evidencia_Correcciones/microtest_contexto/: las 4 specs aplicadas (c-microtest-contexto / -fundacion-agnostica / -evidencia-viva / -linea-base-publicada)"
+  ]
+ },
+ "verificacion": {
+  "semilla": "ok:true · contexto semilla · 9/9 ataques · constancia GSH idéntica · regresión [] · 16/16 checks de seguridad/estructura sin caída · 19 checks de dominio declarados fuera de alcance (evidencia: onboarding/microtest_scoreboard_semilla.json)",
+  "onboardeado": "ok:true · contexto onboardeado · veredicto VERDE 35/35 · base real intacta (evidencia: onboarding/log_microtest_onboardeado.txt, viva)",
+  "juez": "validate ×2 VERDE 35/35 con GSH estable · dict_check VERDE · contract_scan 0 drifts · 154 changesets · batería y aceptación re-verificadas por el empaquetado completo"
+ },
+ "estado": "CERRADO"
+}

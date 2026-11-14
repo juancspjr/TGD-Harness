@@ -1,0 +1,7 @@
+{
+ "spec_version": "9.0",
+ "motivo": "Fase 9 · changeset #104 · AUTO-SUPERACIÓN del vaciador (precedente #43/#44 de la fase 6: la maquinaria de empaquetado se corrige a sí misma cuando el flujo lo exige). El allowlist NEW-E de tgd_evolve.py (citas ADR/PDR-0xx NORMATIVAS en cabeceras del motor) enumeraba los módulos de la batería existentes (tgd_battery.py, tgd_battery_f8.py) pero NO el módulo NUEVO tgd_battery_f9.py creado en el changeset #102 por el límite F13: el vaciador evolutivo ABORTÓ en la primera corrida de cierre de fase con 'NEW-E: rastro del taller en tgd_battery_f9.py: ADR-020 — el núcleo es universal'. La corrección es la misma clase de archivo que tgd_battery_f8.py (pruebas adversariales del motor con cabeceras de autorización ADR-0xx): se añade a la lista de EXCEPCIÓN DOCUMENTAL de NEW-E — citas normativas de autorización, no datos del taller. Sin esta corrección el núcleo v9 no puede regenerarse y los cuatro valores externos de la fase no existen. El abort quedó a la vista en la corrida del vaciador (los abortos viven a la vista: no se maquillan). En el MISMO changeset: contract_sync (ADR-012). Autoriza: ADR-020 (changeset #95).",
+ "expect_hash": "c05b559d715abaa58f8d97490aec406c161cc864348f92a937d6f14c7469c104",
+ "operations": [],
+ "contract_sync": true
+}

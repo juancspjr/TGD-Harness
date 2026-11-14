@@ -1,0 +1,16 @@
+$ /home/z/my-project/work/taller/TGD_Audit_Package_v7_5/01_Motor_SSoT/tgd_amend.py /home/z/my-project/work/specs/c-cafe-01-fundacion.json
+[exit 0]
+[TX] BEGIN IMMEDIATE · guardia NEW-K: el hash se lee DENTRO del bloqueo de escritura
+[TX] hash del padre bajo bloqueo: b001b183062d2417601cfe6371d08916a4a55813b066915ead122b888a688da5
+[TX]   op 01 · decision_upsert        ADR-CAFE-01
+[TX]   op 02 · criteria_insert        
+[TX]   op 03 · element_insert         
+[TX]   op 04 · process_insert         P-CAJA
+[TX]   op 05 · process_insert         P-BODEGA
+[TX]   op 06 · store_insert           D-VENTAS
+[TX]   op 07 · store_insert           D-STOCK
+[TX]   op 08 · flow_add               cobro del ticket
+[TX]   op 09 · flow_add               actualizacion de stock
+[TX]   op 10 · store_writer_declare   D-VENTAS
+[TX]   op 11 · store_writer_declare   D-STOCK
+[TX] COMMIT · changeset #138 · 11 operaciones · hash final: bf269d56441a93f43bb457e77df975f4cc2997ecfb227e2e5604690401a9c6f6

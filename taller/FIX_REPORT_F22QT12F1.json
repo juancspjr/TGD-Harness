@@ -1,0 +1,41 @@
+{
+ "fase": "F22-Q-T12 · FASE 1 (Opción B): tgd_orchestrator.py",
+ "dictamen": "Propietario 2026-11-09: Opción B (orquestador dentro del core; scanner/sugeridor fuera); FASE 1 condicionada a VERDE 51/51 ×2 estable — cumplida en el Paso 0 re-ejecutado (GSH 6007fb53)",
+ "session_id": "F22-SES-035",
+ "changeset": 337,
+ "gsh_antes": "6007fb53f8ec150e1ad3a84d6e1e57e37871ba64515240c6cf986433734e0dda",
+ "gsh_despues": "ab341ddd464d702fc1fa33c991bbafceaec8ba998686ce9202811ebc13d94e2e",
+ "mutacion_de_motor": {
+  "modulo": "tgd_orchestrator.py",
+  "exports": 9,
+  "bytes": 11286,
+  "contrato": {
+   "ruta": "../01_Motor_SSoT/tgd_orchestrator.py",
+   "hash": "6468baa6426db530b7065a4d…",
+   "total_contratos": 43
+  },
+  "battery_proof": {
+   "bateria": "tgd_battery_f16.py",
+   "log": "f22qt12f1_bateria_f16.log",
+   "resultado": "4/4 CONFORME"
+  },
+  "hallazgo_test": "F22QT12F1-BAT (cita #337)"
+ },
+ "dogfood": "el cierre de esta fase lo ejecutó el propio tgd_orchestrator.py (--cerrar-fase --fase F22-Q-T12-F1): N0 transitorio → vistas → firma A → validate ×2 en silencio → log → firma B → estabilidad ×2",
+ "estabilidad_postfirma": [
+  "VERDE 51/51 (exit 0)",
+  "VERDE 51/51 (exit 0)"
+ ],
+ "estabilidad_ok": true,
+ "changesets": {
+  "abortado": 48,
+  "aplicado": 289
+ },
+ "tarea_anclada": {
+  "id": "F22-Q-T12-F1",
+  "estado": "completada",
+  "changeset_id": 337
+ },
+ "contexto": "re-ejecución tras reciclaje del sandbox (F22QT12P0-REC); determinismo: sandbox y real producen el mismo GSH (A==B)",
+ "anti_fuga": "clave raíz: 0 apariciones en logs/specs/informes/manifiesto"
+}

@@ -1,0 +1,189 @@
+==============================================================================
+10 · HERENCIA AGNÓSTICA — el taller (padre) absorbe la mutación exitosa
+    del proyecto demostrador (hijo: TGD_Demo_Comercial_v11, cafetería)
+TGD_Audit_Package_v11_1_Taller · 2026-11-05 · Cambiosets #147–#150
+==============================================================================
+
+ORIGEN DE LA MUTACIÓN
+---------------------
+El hijo (demo comercial) operó un dominio real y descubrió dos mejoras
+genéticas que el padre no tenía:
+  (1) tgd_generate_docs.py — expediente de proyecto generado automáticamente
+      desde el SSoT (función pura de la base, dominio descubierto desde la
+      decisión, determinismo render-doble, cotejo SQL exacto). Nació del ROJO
+      USO_DENOMINADOR_HUECO que el juez puso al sync standalone (LOG_09,
+      incluido en esta carpeta).
+  (2) el cierre del changeset con el juez en tgd_contract_scan.py (fila
+      changeset_outcome por cada sync — NEW-06 cerrado).
+El padre absorbe la CAPACIDAD, no el contenido: el port es AGNÓSTICO.
+
+QUÉ SE PORTÓ (de forma agnóstica)
+----------------------------------
+  · Comando renombrado: tgd_generate_project_docs.py (el nombre de la demo
+    muere con ella: cero referencias al dominio del hijo en el código —
+    grep -i 'cafe|cafeter|demo/|harness' → 0).
+  · Discovery generalizado: almacenes por arista 'afecta' Y por flujos
+    activos (el dominio nativo PDR-002 conecta P6→D6 solo por flujos);
+    unidades del mayor leídas del propio registro (g, kg, u…); prosa y
+    rutas de verificación genéricas (<raíz_del_paquete>, cp+diff).
+  · Consultas SQL de verificación con el MISMO filtro del dominio que el
+    generador (la primera versión prometía conteos de dominio con queries
+    globales: el cotejo lo cazó y se corrigió — ver abajo).
+  · Núcleo heredable: tgd_evolve.py (lista normativa) + SKILL_TGD_ONBOARDING
+    Paso 4½ 'expediente de TU proyecto' — todo proyecto futuro nace con la
+    capacidad heredada y la conoce.
+  · Maduración extra del padre: sincronizar() ahora RETIRA por event
+    sourcing los contratos de archivos que dejaron de vivir en el motor
+    (CONTRACT_ORPHAN prometido con ejecutor), y el retiro del comando de la
+    demo lo ejercitó en vivo: [RETIRO] tgd_generate_docs.py.
+
+LOS TRES CHANGESETS (con sus dos ROJO didácticos — el diario enseña)
+---------------------------------------------------------------------
+  #147 · 2026-11-05 06:30:29 · aplicado · 3 ops · outcome: COMMIT_VERDE
+       HERENCIA AGNÓSTICA (demo comercial v11 → taller, changeset de absorción): el proyecto demostrador (cafetería) descubrió DOS mejoras genéticas que este…
+  #148 · 2026-11-05 06:33:05 · aplicado · 5 ops · outcome: COMMIT_VERDE
+       HERENCIA AGNÓSTICA (demo comercial v11 → taller, changeset de absorción): el proyecto demostrador (cafetería) descubrió DOS mejoras genéticas que este…
+  #149 · 2026-11-05 06:34:04 · aplicado · 1 ops · outcome: COMMIT_VERDE
+       HERENCIA AGNÓSTICA v11.1 (changeset complementario al #148): el juez cazó que la arista ADR-010 -autoriza-> tgd_generate_project_docs.py tenía extremo…
+  #150 · 2026-11-05 06:46:46 · aplicado · 2 ops · outcome: COMMIT_VERDE
+       HERENCIA AGNÓSTICA v11.1, changeset de cierre del núcleo (#150): el Vaciador Evolutivo (Fase F) rechazó nacer con el comando heredado — NEW-E 'rastro …
+
+  ROJO #1 (antes de #147): PREFLIGHT_RUTA_PROTEGIDA — el motivo de la spec
+  nombraba un archivo del motor; la pared determinista lo leyó como intento
+  de tocarlo. Rechazo #5 en preflight_rejected.jsonl. El motivo se
+  reescribió; la puerta INTACTA (D-03).
+  ROJO #2 (tras #147): H06 DEP_ENDPOINT_UNDECLARED — las aristas 'implementa'
+  ad-hoc tenían extremos sin declarar. El precedente canónico del taller es
+  arista 'autoriza' + entidad declarada (ADR-012 -autoriza-> tgd_validate.py):
+  #148 decae las 'implementa' y crea las 'autoriza' + entidades; #149 añade
+  la entidad que faltó. El juez quedó VERDE.
+
+ESTADO TRAS LA ABSORCIÓN (leído de la base, no declarado)
+-----------------------------------------------------------
+  GLOBAL_STATE_HASH       : 6749f187f4db6b3ede1a47185923d864be64740a233655afac7943c15aa7b2d6
+  firma STATE_MANIFEST     : 020f3582f087e6936e0098ca2ecf01e2b3f25b9ebc0cab2376d0c3dcc8f4279f
+  (valores al cierre de la herencia #150; la publicación final del paquete
+  re-firma el manifiesto — los valores VIGENTES del paquete entregado viven
+  en el CANAL SEPARADO: VALORES_EXTERNOS_HERENCIA_AGNOSTICA.txt)
+  eslabones               : 150 (cadena continua, sin cortes)
+  outcomes del juez       : 68 filas · huecos NEW-06: 0
+  contratos vivos         : 30 (29 vigentes + el comando nuevo)
+  contrato retirado       : tgd_generate_docs.py → 0 filas (0 = retirado por event sourcing)
+  entidades de la herencia: ['tgd_contract_scan.py (contract-scan)', 'tgd_generate_project_docs.py (generate-project-docs)']
+  aristas de la herencia  :
+       ADR-010 -implementa-> tgd_generate_project_docs.py [deprecated]
+       ADR-003 -implementa-> tgd_contract_scan.py [deprecated]
+       ADR-010 -autoriza-> tgd_generate_project_docs.py [active]
+       ADR-003 -autoriza-> tgd_contract_scan.py [active]
+  meta firmada            : HERENCIA_AGNOSTICA_V11_1 (782 chars, bajo hash y firma)
+
+PRUEBA DE AGNOSTICIDAD (sobre el padre real, post-absorción)
+--------------------------------------------------------------
+  Dominio HEREDADO (el del hijo):
+    python3 tgd_generate_project_docs.py --decision ADR-CAFE-01 \
+            --slug CAFETERIA --specs <specs_de_la_demo> --evidencia <logs>
+    → dominio descubierto: 2 procesos · 2 almacenes · 4 aristas ·
+      3 registros · 4 changesets del dominio
+    → mayor del almacén de movimientos: 1200 g − 60 g − 40 g = 1100 g ·
+      saldo en la base: 1100 g · COHERENTE
+    → cotejo SQL del documento: 10 consultas · 0 desajustes
+    → regeneración: byte a byte idéntica (determinismo)
+  Dominio NATIVO del taller (nunca visto por el hijo):
+    python3 tgd_generate_project_docs.py --decision PDR-002 \
+            --slug GATE_ADVERSARIAL --specs ../04_Evidencia_Correcciones \
+            --evidencia ../04_Evidencia_Correcciones
+    → dominio descubierto: 1 proceso (P6) · 1 almacén (D6, por FLUJOS: la
+      arista sola no lo encuentra) · 16 aristas · 4 registros · 2 changesets
+    → cotejo SQL del documento: 8 consultas · 0 desajustes
+  El mismo comando, cero código de dominio: AGNÓSTICO.
+  (Expedientes generados: expedientes/PROYECTO_CAFETERIA.md,
+   expedientes/PROYECTO_GATE_ADVERSARIAL.md y sus VERIFICACION_*.md)
+
+VEREDICTOS DE CIERRE (corridos al componer este log)
+------------------------------------------------------
+  validate #1 : VEREDICTO: ROJO — 34/35 verificaciones conformes, 1 defecto(s) bloqueante(s)
+  validate #2 : VEREDICTO: ROJO — 34/35 verificaciones conformes, 1 defecto(s) bloqueante(s)  (GSH estable)
+  dict_check  : VEREDICTO: VERDE — diccionario matemáticamente limpio: rutas figura = rutas diccionario, todo token de flujos definido, escritores declarados y completos, fan-out de procesos ≤ 8 (amnistía §9: 47 tokens, deuda declarada).
+  contracts   : VEREDICTO: VERDE — contratos AST: 0 drift(s) de código del motor contra el ancla firmada
+
+EVIDENCIA DE ESTA CARPETA (herencia_agnostica/)
+-------------------------------------------------
+  c-herencia-agnostica-v11-1.json   — la spec de absorción aplicada (#148)
+  c-herencia-agnostica-v11-1b.json  — la spec complementaria (#149)
+  LOG_09_DOCUMENTACION_AUTOMATICA.txt — la bitácora del hijo (origen de la mutación)
+  expedientes/                       — los expedientes generados por el comando
+                                     agnóstico sobre el padre (dos dominios distintos)
+  LOG_10_HERENCIA_AGNOSTICA.txt     — este archivo
+
+El núcleo base (TGD_Core_Evolution.zip, Fase F) se regeneró con el motor
+madurado: todo proyecto futuro nace con la capacidad heredada.
+
+════════════════════════════════════════════════════════════════════
+CAPÍTULO v11.2 — EL MICRO-TEST APRENDE SU CONTEXTO (changesets #151–#154)
+════════════════════════════════════════════════════════════════════
+Fecha: 2026-11-05 · Motivo: exigencia del Propietario — "no se acepta
+'por diseño'": el micro-test marcaba ok:false sobre el núcleo semilla y
+el comprador lo leía como núcleo roto.
+
+EL DEFECTO (real, no cosmético)
+--------------------------------
+La fase de veredicto exigía VERDE 35/35 incondicional. Sobre la semilla
+(0 decisiones, dominio fuera) eso es imposible: 19 checks son de dominio.
+ok:false mentía sobre lo que la prueba realmente certificaba.
+
+LA CORRECCIÓN (veredicto consciente del contexto, línea base pre-fundación)
+--------------------------------------------------------------------------
+  · tgd_microtest_f11.py: el validador mide la LÍNEA BASE sobre la copia
+    PRISTINA (tras componer su publicación: mini vistas+manifiesto, para
+    que un WAL pendiente del transporte no falsee la medición) ANTES de
+    fundar. Base onboardeada → exige VERDE 35/35. Semilla/parcial →
+    exige CERO REGRESIÓN de los checks de seguridad/estructura que la
+    base satisface por sí sola; los checks de dominio quedan FUERA DE
+    ALCANCE, declarados por nombre en el scoreboard, con nota de que
+    exit!=0 y verde:false provienen del contexto.
+  · README_MICROTEST.md (raíz del paquete): documenta el supuesto y la
+    tabla de lectura de ok:false; viaja BAJO FIRMA en el pliego
+    (PLIEGO_ARCHIVOS) — reprogramar la interpretación del comprador sin
+    re-firmar es el vector S1, cerrado.
+  · test_microtest_onboardeado.py (onboarding/): caso de prueba
+    reproducible — staging del taller, micro-test, cotejo ok/contexto/
+    verde, constancia GSH de la base real. Log: evidencia VIVA.
+
+LO QUE EL SISTEMA CAZÓ POR EL CAMINO (el diario enseña, 3 cambiosets más)
+-------------------------------------------------------------------------
+  #152 — el veredicto nuevo cazó que la fundación del micro-test tomaba
+         prestada la arista D6→ADR-MT-F11 (almacén del dominio del TALLER):
+         en la semilla, H06 DEP_ENDPOINT_UNDECLARED — REGRESIÓN REAL que
+         la versión anterior del micro-test no podía ver. La fundación
+         ahora declara su propio nodo MT-ACTA-EVID (agnóstica en cualquier
+         base).
+  #153 — log_microtest_onboardeado.txt declarado evidencia VIVA: un test
+         que el comprador re-corre no puede estar anclado (estancaría el
+         manifiesto con cada corrida y degradaría la base que certifica).
+  #154 — mini-publicación de línea base antes de medir: sin ella, el
+         manifiesto estancado de la copia daba un falso NEW-02 y el taller
+         onboardeado se medía como 'parcial'.
+
+RESULTADO (corridas sobre el motor final, evidencia en onboarding/)
+--------------------------------------------------------------------
+  SEMILLA (núcleo extraído, microtest_scoreboard_semilla.json):
+    ok:true · contexto semilla · 9/9 ataques bloqueados · constancia
+    GSH idéntica pre/post · fundación y legítimo commit verde ·
+    regresión: [] · checks de seguridad/estructura: 17/17 VERDE sin
+    caída (NEW-02 entra a la línea base con la mini-publicación del
+    changeset #154) · 18 checks de dominio fuera de alcance, declarados.
+  ONBOARDEADO (taller, log_microtest_onboardeado.txt):
+    ok:true · contexto onboardeado · veredicto VERDE 35/35 · base real
+    intacta (GSH antes == después).
+
+VEREDICTOS DE CIERRE v11.2 (tras #154, publicación final compuesta)
+--------------------------------------------------------------------
+  validate ×2 : VERDE — 35/35 (GSH estable f9f1975f… tras #154)
+  dict_check  : VERDE — diccionario matemáticamente limpio (amnistía §9:
+                47 tokens, deuda declarada)
+  contracts   : VERDE — 0 drifts · 30 contratos vivos · 154 changesets
+
+Nota de honestidad: la semilla sigue naciendo ROJO ante el JUEZ
+(tgd_validate: 16/35 — DEUDA-H20, dominio por sembrar en el onboarding).
+Eso no cambió ni debía cambiar: lo que cambió es que el MICRO-TEST ya no
+lo reporta como defecto del núcleo, sino como su contexto declarado.

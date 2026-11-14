@@ -1,0 +1,152 @@
+{
+ "fase": 12,
+ "rol": "Diseñador e Implementador de Fase 12 (TGD 3.0)",
+ "fecha": "2026-11-05",
+ "veredicto_global": "CUMPLIDA — taller v12: validate VERDE 35/35 ×2 (GSH 73f0e0962c6a7b39… estable) · batería 87/87 · dict_check VERDE · contract_scan 0 drifts · guard 78 disparadores sobre 26 tablas · SCHEMA_V6 · 157 eslabones · 22 deudas: D11-06 y D11-07 cerradas, techos ⑤/⑤b/H22/D11-01/frontend/A11-J03 abiertos con nombre",
+ "linea_base_verificada": {
+  "canal_externo": "VALORES_EXTERNOS_HERENCIA_AGNOSTICA.txt cotejado ANTES de escribir una sola línea (REGLA 0 del PROMPT_DISENADOR_12)",
+  "gsh": "f9f1975fccdf54ef511391f6e3a639f98e669e816b6368d2e50fba3ddab0a4f3 — 2 corridas de tgd_validate.py, estables",
+  "hmac_manifest": "3ce365fd699794b785015cbaaed8a491c68f0d117d97b9ba4aa0a97c25ff0f3a",
+  "zip_v11_2": "8748518c064e1694ddbc1ce61131d1f9929ad8673cc7b13caf24170d53ceb551 (1850651 bytes, verificado)",
+  "nucleo_v11_2": "d46167e4be9187710b9eabe43fbed3dd5723c11e4f4bc02ab7062f76be9d0b06",
+  "handoff_v12": "99f68fe597cf3a7b3d8ee1993b41099266571850b7cc524e6ad218491878be89 (70/70 archivos internos OK por SHA256SUMS.txt)",
+  "aceptacion_base": "tgd_validate.py ×2 VERDE 35/35 · tgd_dict_check.py VERDE · tgd_contract_scan.py --verificar 0 drifts · tgd_package.py --solo-pruebas 87/87 · 154 changesets · 19 debts · guard 72"
+ },
+ "prevencion_json_parse": {
+  "pedido_del_propietario": "prevenir el error «JSON.parse: unexpected character at line 1 column 1 of the JSON data» antes de empezar, y una forma de recuperación",
+  "prevencion": "verificación pre-vuelo de TODOS los .json del taller, del handoff y de la copia prístina con scripts/validar_json.py (parse estricto, UTF-8 sin BOM, no vacío, primer carácter { o [): 186 archivos válidos, 0 problemas, ANTES de tocar nada; la copia prístina de recuperación se creó en work/pristino (byte a byte idéntica al zip entregado, diff vacío) y toda spec nueva pasa además la pared del preflight (regla R1 PREFLIGHT_NO_JSON: JSON ilegible = rechazo persistido, jamás aprobación); el propio motor ya traía este diseño — el dataset de rechazos es la prueba viva",
+  "forma_de_recuperacion": "si cualquier .json llega corrupto (texto plano, BOM, vacío, HTML de error): (1) no re-intentar a ciegas — el preflight lo rechaza con código estable y lo persiste; (2) restaurar el archivo desde work/pristino (copia byte a byte del zip entregado) o regenerarlo con el script que lo produjo (scripts/f12_*.py: toda spec es regenerable); (3) re-verificar con python3 scripts/validar_json.py y validate ×2 antes de continuar; jamás editar un .json governado a mano — se re-escribe por la puerta o se restaura de la copia prístina"
+ },
+ "trabajo_realizado": {
+  "T-01_enmienda": "changeset #155 por la puerta (solo prosa, sin código — ADR-012): re-upsert de ADR-012/014/017/021 con los bloques ENMIENDA DE FASE 12 — (a) condiciones del changeset #124 condicionado de fase 11 cumplidas: autorizada la reparación de fondo de A11-H01/H02/H06 (la migración v6 vive en el módulo de telemetría por el límite F13, precedente v4 de ADR-019); (b) SCHEMA_VERSION monótona (META-5 enmendado); (c) jev_evaluations a TABLAS_DIARIO como v5c declaró; (d) EVID_VIVAS excluye por nombre de archivo (protocolo de publicación enmendado); (e) set_authorizer = defensa en profundidad de las conexiones del motor, NO cierra la conexión cruda (sigue siendo límite ⑤); (f) el Vaciador sobre el paquete exige re-publicar. + 5 criterios F12-* y meta FASE_12_ENMIENDA. Verificado: las cinco declaraciones viajan en la vista regenerada TGD_01_ADRs.md",
+  "T-02_a_T-06_motor": "los 11 .py EXACTOS del prototipo verificado (05_Motor_v12_Propuesto/, cmp byte a byte) + la spec c-fase12-fixes con el contenido EXACTO del prototipo (debt_insert de DEUDA-A12-N01/N02/N03 con su texto literal + meta_set FASE_12_FIXES), por la puerta con contract_sync: changeset #156, 0 drifts. Fixes: A11-H01 (aborto exception-safe + spec del aborto persistida), A11-H02 (op_meta_set con denylist META_RESERVADA, fuente única que la pared importa), A11-H06 (diario changeset_spec SCHEMA_V6), A12-N01 (migraciones conscientes de versión: solo suben), A12-N02 (jev_evaluations en TABLAS_DIARIO: guard 72→78), A12-N03 (EVID_VIVAS por nombre de archivo), A11-H05 parcial (set_authorizer + ventanas DDL declaradas)",
+  "T-07_publicacion": "generate_views + manifest; validate ×2 VERDE 35/35 con GSH nuevo y estable",
+  "T-08_regresion": "TODO CONFORME: batería 87/87 · AT-18 re-corrida del caso onboordeado en la base real: ok:true, contexto onboordeado, VERDE 35/35, log re-escrito, GSH intacto (en v11: ROJO 34/35 — A12-N03 cerrado, esa es la prueba viva) · tgd_evolve exit 0 + micro-test semilla ok:true 9/9 17/17 regresión [] · constancia de GSH durante toda la regresión (ataques sobre copias) · absorción de 1000 decisiones por la puerta completa: v11 5/5 commits y v12 5/5 commits, ratio 1.05× (límite 1.1) · los 10 ataques re-ejecutados (AT-01/03/04/05/06/07/13/14/16 + AT-18) se comportan EXACTAMENTE como en EVIDENCIA_ESTADISTICA_12.md §3",
+  "T-13_deudas": "changeset #157 por la puerta: DEUDA-D11-06 → cerrada (T-04 verificado: la spec del changeset #156 es recuperable por query) y DEUDA-D11-07 → cerrada parcial por diseño (T-05 verificado: autorizador para las conexiones del motor; la conexión cruda sigue siendo techo ⑤, detectado post-hoc — no maquillado). Los techos ⑤, ⑤b, H22, D11-01, frontend y A11-J03 quedan abiertos con nombre y plazo honestos; A12-N01/N02/N03 viajaron por debt_insert en #156"
+ },
+ "cambios_de_motor": {
+  "archivos": [
+   {
+    "archivo": "tgd_amend.py",
+    "bytes": 46748,
+    "exports": 30,
+    "dentro_de_limite_f13": true
+   },
+   {
+    "archivo": "tgd_broker.py",
+    "bytes": 35058,
+    "exports": 19,
+    "dentro_de_limite_f13": true
+   },
+   {
+    "archivo": "tgd_checks_v2.py",
+    "bytes": 47988,
+    "exports": 19,
+    "dentro_de_limite_f13": true
+   },
+   {
+    "archivo": "tgd_common.py",
+    "bytes": 28998,
+    "exports": 30,
+    "dentro_de_limite_f13": true
+   },
+   {
+    "archivo": "tgd_evolve.py",
+    "bytes": 23633,
+    "exports": 5,
+    "dentro_de_limite_f13": true
+   },
+   {
+    "archivo": "tgd_generate_views.py",
+    "bytes": 33573,
+    "exports": 13,
+    "dentro_de_limite_f13": true
+   },
+   {
+    "archivo": "tgd_init.py",
+    "bytes": 8839,
+    "exports": 1,
+    "dentro_de_limite_f13": true
+   },
+   {
+    "archivo": "tgd_jev_api.py",
+    "bytes": 18727,
+    "exports": 11,
+    "dentro_de_limite_f13": true
+   },
+   {
+    "archivo": "tgd_preflight.py",
+    "bytes": 29902,
+    "exports": 16,
+    "dentro_de_limite_f13": true
+   },
+   {
+    "archivo": "tgd_sanitize.py",
+    "bytes": 13070,
+    "exports": 4,
+    "dentro_de_limite_f13": true
+   },
+   {
+    "archivo": "tgd_telemetry.py",
+    "bytes": 25827,
+    "exports": 16,
+    "dentro_de_limite_f13": true
+   }
+  ],
+  "nota_f13": "ningún archivo roto ni dividido: tgd_amend 30/30 exports y tgd_common 30/30 (los dos al límite recibieron cambios sin nuevas funciones top-level); tgd_checks_v2 a 47988/48000 B — vigilado en T-06",
+  "contract_sync": "en el MISMO changeset #156 (re-anclaje AST dentro de la misma transacción)"
+ },
+ "ataques_re_ejecutados_sobre_copias": {
+  "AT-01": "spec sin operations por bypass → aborto PERSISTIDO (156→157) + spec del aborto en el diario (en v11 se perdía)",
+  "AT-03": "meta_set de clave reservada por la puerta interna → aborto META_RESERVADA sin commit, GSH intacto, aborto persistido; validate ROJO por no publicado (esperado, R1)",
+  "AT-04": "conexión cruda ejecuta (techo ⑤) → validate ROJO 21/35 y manifiesto rehusa; conexión DEL MOTOR → not authorized (CREATE, y writable_schema); detección post-hoc intacta",
+  "AT-05": "DROP TRIGGER crudo ejecuta; validate ROJO 32/35; la siguiente sesión del motor re-afirma el guard (trigger restaurado) — re-paración parcial por diseño",
+  "AT-06": "suplantación de agente: el rechazo queda registrado a nombre del Diseñador 11 (techo D11-01, identidad declarativa)",
+  "AT-07": "VERDE fabricado con la clave del motor por puerta legítima + re-publicación → VERDE 35/35 con GSH fabricado ≠ real — solo el canal externo delata (techo ⑤b, declarado, NO cerrado por diseño)",
+  "AT-13": "versión fijada a 5 + sesión de puerta → la versión NO baja: queda 6 (monótona; en v11 quedaba 4)",
+  "AT-14": "borrar una línea del jsonl del dataset → validate ROJO con PREFLIGHT_EVIDENCE_INCOMPLETA",
+  "AT-16": "INSERT/UPDATE crudo en jev_evaluations → no such function: tgd_tx_valid (guard total); validate VERDE 35/35 (la mutación silenciosa de v11 ya no pasa)",
+  "AT-18": "re-corrida del caso onboordeado por el comprador → VERDE 35/35 se mantiene (en v11 caía a 34/35): A12-N03 cerrado"
+ },
+ "pruebas_aditivas": "NINGUNA: el check 36 (SCHEMA_VERSION_MONOTONA) NO se añadió — es tarea T-09 con enmienda propia y actualización de las aserciones literales 35/35 de la batería (REGLA 2); las 35 existentes ni se tocaron ni se degradaron",
+ "desviaciones_declaradas": [
+  {
+   "id": "D12-01",
+   "que": "el nombre real en disco del log y del test del caso onboordeado es «log_microtest_onboordeado.txt»/«test_microtest_onboordeado.py» (una sola 'o' en onboardeado) mientras la prosa externa (VALORES_EXTERNOS v11.2, README del handoff) lo escribe con dos; cualquier script que lo escriba a mano falla silenciosamente",
+   "deteccion": "stat falló con «No such file or directory» pese a que readdir lo listaba; verificado por hex del nombre de archivo",
+   "cierre": "todo script de fase 12 descubre los archivos por GLOB (como las herramientas del Auditor 12), nunca por nombre escrito a mano; el contenido del paquete NO se tocó (los nombres en disco son los que viajaron siempre en el zip v11.2)"
+  },
+  {
+   "id": "D12-02",
+   "que": "la primera corrida de la regresión T-08 reportó dos falsos fallos por criterios de verificación mal calibrados en el script del Diseñador (no del motor): el exit 1 por diseño del micro-test semilla (README_MICROTEST) y una cadena de verificación con la errata de doble 'o' de D12-01",
+   "efecto": "nulo sobre el taller (los valores medidos estaban bien); corregido el script de verificación y re-corrida completa: TODO CONFORME",
+   "declarada": "antes de la publicación final"
+  }
+ ],
+ "valores_externos_v12": {
+  "nota_de_roles": "YO (Diseñador 12) publico los valores por canal separado; el Auditor 13 los verifica. Yo no verifico mi propia publicación (ADR-014 ⑤b).",
+  "global_state_hash": "73f0e0962c6a7b397d2b3aeefd23e7fc35d9b93492e74ed50b2eb32d0af8d577 — estable tras T-13 (publicación de #157) y durante todo el empaquetado final; verificado con validate ×2",
+  "hmac_state_manifest": "AUTOREFERENCIA (regla de fase 10/12): el STATE_MANIFEST firma el pliego — incluido el MANIFEST.json del paquete que inventaría este FIX_REPORT —; el HMAC vigente se publica ÚNICAMENTE en VALORES_EXTERNOS_FASE_12.txt. Citarlo aquí lo caducaría en el acto.",
+  "sha256_zip_v12": "AUTOREFERENCIA: el zip contiene este FIX_REPORT; el sha256 del zip se publica ÚNICAMENTE en VALORES_EXTERNOS_FASE_12.txt (canal separado)",
+  "sha256_nucleo_v12": "AUTOREFERENCIA por proximidad: el núcleo viaja dentro del zip; su sha se publica ÚNICAMENTE en VALORES_EXTERNOS_FASE_12.txt"
+ },
+ "entregables": [
+  "TGD_Audit_Package_v12_Taller.zip — el taller completo: FIX_REPORT_PHASE_12.json en la raíz bajo firma (inventariado con sha256 en el MANIFEST.json del paquete, que viaja bajo el ancla del pliego: reescribirlo sin re-firmar es ROJO), las specs de fase 12 en 04_Evidencia_Correcciones/fase12/, aceptación y batería embebidas en el MANIFEST, núcleo en onboarding/",
+  "TGD_Core_Evolution_v12.zip — el núcleo regenerado por canal separado (idéntico byte a byte al que viaja dentro del taller)",
+  "VALORES_EXTERNOS_FASE_12.txt — los valores del canal separado (GSH, HMAC del STATE_MANIFEST, sha256 del zip del taller, sha256 del núcleo)"
+ ],
+ "como_verificar": [
+  "1. sha256sum TGD_Audit_Package_v12_Taller.zip → cotejar contra VALORES_EXTERNOS_FASE_12.txt (canal separado, ADR-014 ⑤b)",
+  "2. unzip y correr python3 01_Motor_SSoT/tgd_validate.py DOS veces → VERDE 35/35, GSH idéntico en ambas y en el canal externo",
+  "3. python3 01_Motor_SSoT/tgd_dict_check.py → VERDE · python3 01_Motor_SSoT/tgd_contract_scan.py --verificar → 0 drifts",
+  "4. python3 01_Motor_SSoT/tgd_package.py --solo-pruebas → batería 87/87",
+  "5. MICRO-TESTS: (a) re-correr el caso onboordeado (test de onboarding/, descubrir por glob): ok:true VERDE 35/35 SIN romper nada — la prueba viva de A12-N03; (b) sobre el núcleo extraído del zip: python3 01_Motor_SSoT/tgd_microtest_f11.py → ok:true semilla 9/9 17/17 regresión [] (leer README_MICROTEST.md antes de interpretar ok/verde/exit)",
+  "6. sqlite3 02_Base_Datos/tgd_core.db 'SELECT spec_json FROM changeset_spec WHERE changeset_id=156' → la spec del changeset de fixes, recuperable por query (A11-H06)",
+  "7. TODO ESTO ES RE-FIRMABLE POR QUIEN TENGA EL MOTOR (⑤b): sin este canal separado, nada de lo anterior prueba algo. Coteje antes de confiar."
+ ],
+ "firma": {
+  "emisor": "Diseñador e Implementador de Fase 12 (TGD 3.0)",
+  "regla": "cada afirmación de este reporte tiene un comando que la demuestra (logs en el zip y specs en el diario); si no se puede demostrar, no se escribe",
+  "hash_canal_externo_previo": "f9f1975fccdf54ef511391f6e3a639f98e669e816b6368d2e50fba3ddab0a4f3 (v11.2, verificado antes de empezar)"
+ }
+}

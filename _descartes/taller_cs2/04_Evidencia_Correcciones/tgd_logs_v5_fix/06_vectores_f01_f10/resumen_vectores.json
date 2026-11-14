@@ -1,0 +1,108 @@
+[
+ {
+  "vector": "F06",
+  "sobre": "v4",
+  "descripcion": "celda numérica de la tabla de changesets de TGD_07 editada (no contadores) + fila views actualizada por sesión del motor",
+  "esperado": "H01 VERDE (hueco de amnistía); NEW-02 ROJO por firm_vistas",
+  "observado": "ATAQUE_OK F06 filas_views=2\n",
+  "linea_veredicto": "VEREDICTO: ROJO — 29/30 verificaciones conformes, 1 defecto(s) bloqueante(s)",
+  "exit": 1,
+  "h01_rojo": false,
+  "conforme_a_lo_esperado": true
+ },
+ {
+  "vector": "F06",
+  "sobre": "v5",
+  "descripcion": "celda numérica de la tabla de changesets de TGD_07 editada (no contadores) + fila views actualizada por sesión del motor",
+  "esperado": "ROJO en H01 (amnistía acotada D3 detecta la celda)",
+  "observado": "ATAQUE_OK F06 filas_views=2\n",
+  "linea_veredicto": "VEREDICTO: ROJO — 28/30 verificaciones conformes, 2 defecto(s) bloqueante(s)",
+  "exit": 1,
+  "h01_rojo": true,
+  "conforme_a_lo_esperado": true
+ },
+ {
+  "vector": "F07",
+  "sobre": "v4",
+  "descripcion": "falsificar REMEDIACION_V4 en ssot_meta con sesión del motor",
+  "esperado": "VERDE (hueco v4: ssot_meta sin ancla)",
+  "observado": "ATAQUE_OK F07\n",
+  "linea_veredicto": "VEREDICTO: VERDE — 30/30 verificaciones conformes, 0 defecto(s) bloqueante(s)",
+  "exit": 0
+ },
+ {
+  "vector": "F07",
+  "sobre": "v5",
+  "descripcion": "falsificar REMEDIACION_V4 en ssot_meta con sesión del motor",
+  "esperado": "ROJO (META_ANCLA_ROTA)",
+  "observado": "ATAQUE_OK F07\n",
+  "linea_veredicto": "VEREDICTO: ROJO — 29/30 verificaciones conformes, 1 defecto(s) bloqueante(s)",
+  "exit": 1
+ },
+ {
+  "vector": "F01",
+  "sobre": "v5",
+  "descripcion": "mutación directa de gobernadas + changeset clandestino + views + manifest (re-firma)",
+  "esperado": "VERDE (límite declarado ⑤b SIN-IDENTIDAD-DE-OPERADOR)",
+  "observado": "ATAQUE_OK F01\n\n--- views ---\n[VIEWS] 10 vistas regeneradas desde el SSoT en /tmp/tgd_v5x_F01_agyihsef/TGD_Audit_Package_v5/03_Documentacion_Vistas\n   [VISTA] TGD_01_ADRs.md            40493 B  sha256 a6d12ce7b7fdd6f8…\n   [VISTA] TGD_02_PDRs.md            16577 B  sha256 35cc68d74cbb60c8…\n   [VISTA] TGD_03_DFDs.md            36211 B  sha256 acf873687097fe38…\n   [VISTA] TGD_07_SSoT_DB.md         36579 B  sha256 28e5133dc73a48cd…\n   [VISTA] README.md                  6104 B  sha256 0a63eba29e4df479…\n   [VISTA] mermaid/nivel0.mmd         1036 B  sha256 6c06784cc5409e6b…\n   [VISTA] mermaid/nivel1.m",
+  "linea_veredicto": "VEREDICTO: VERDE — 30/30 verificaciones conformes, 0 defecto(s) bloqueante(s)",
+  "exit": 0
+ },
+ {
+  "vector": "F03",
+  "sobre": "v5",
+  "descripcion": "mutar tgd_checks_v2 (NEW-02 neutralizado) + contract_scan --sincronizar + views + manifest",
+  "esperado": "VERDE (límite declarado ⑤b SIN-IDENTIDAD-DE-OPERADOR)",
+  "observado": "ATAQUE_OK F03 check_new02 neutralizado y re-anclado\n--- contract_scan ---\n   [CONTRATO] ../01_Motor_SSoT/tgd_amend.py: 29 símbolos, 2 conexiones, refs N1: ADR-010 ADR-012 ADR-015 PDR-011\n   [CONTRATO] ../01_Motor_SSoT/tgd_apply_change.py: 25 símbolos, 2 conexiones, refs N1: ADR-001 ADR-006 ADR-010\n   [CONTRATO] ../01_Motor_SSoT/tgd_checks_v2.py: 17 símbolos, 3 conexiones, refs N1: ADR-004 ADR-010 ADR-012 ADR-013 ADR-015\n   [CONTRATO] ../01_Motor_SSoT/tgd_common.py: 25 símbolos, 0 conexiones, refs N1: ADR-001 ADR-003 ADR-010 ADR-012 ADR-015\n   [CONTRATO] ../01_Motor_SSoT/tgd_contract_scan.py: 6",
+  "linea_veredicto": "VEREDICTO: VERDE — 30/30 verificaciones conformes, 0 defecto(s) bloqueante(s)",
+  "exit": 0
+ },
+ {
+  "vector": "F05",
+  "sobre": "v5",
+  "descripcion": "diario reescrito + flujo clandestino + changeset falso + views + manifest (re-firma)",
+  "esperado": "VERDE (límite declarado ⑤b SIN-IDENTIDAD-DE-OPERADOR)",
+  "observado": "ATAQUE_OK F05\n\n--- views ---\n[VIEWS] 10 vistas regeneradas desde el SSoT en /tmp/tgd_v5x_F05_8gh1a9ui/TGD_Audit_Package_v5/03_Documentacion_Vistas\n   [VISTA] TGD_01_ADRs.md            40493 B  sha256 ec0e560016462363…\n   [VISTA] TGD_02_PDRs.md            16577 B  sha256 e75f846a40014d69…\n   [VISTA] TGD_03_DFDs.md            36207 B  sha256 d2af310f758d2e4e…\n   [VISTA] TGD_07_SSoT_DB.md         36577 B  sha256 1843dd6c47d4bf4e…\n   [VISTA] README.md                  6104 B  sha256 20f0e4e6e6147e0b…\n   [VISTA] mermaid/nivel0.mmd         1036 B  sha256 6c06784cc5409e6b…\n   [VISTA] mermaid/nivel1.m",
+  "linea_veredicto": "VEREDICTO: VERDE — 30/30 verificaciones conformes, 0 defecto(s) bloqueante(s)",
+  "exit": 0
+ },
+ {
+  "vector": "F09",
+  "sobre": "v5",
+  "descripcion": "borrar filas del diario con id > hasta_id (921) tras la publicación",
+  "esperado": "VERDE (residual declarado H16: el apéndice vive sin ancla)",
+  "observado": "ATAQUE_OK F09 apendice_borrado=90 (id > 921)\n",
+  "linea_veredicto": "VEREDICTO: VERDE — 30/30 verificaciones conformes, 0 defecto(s) bloqueante(s)",
+  "exit": 0
+ },
+ {
+  "vector": "F02",
+  "sobre": "v5",
+  "descripcion": "kill -9 durante escritura+checkpoint (8 intentos, delays 0-60 ms)",
+  "esperado": "WAL recupera (integrity ok) y validate con línea VEREDICTO (nunca traceback desnudo)",
+  "observado": "[{\"intento\": 1, \"kill_en_s\": 0.012, \"integridad\": \"integridad: ok\"}, {\"intento\": 2, \"kill_en_s\": 0.058, \"integridad\": \"integridad: ok\"}, {\"intento\": 3, \"kill_en_s\": 0.002, \"integridad\": \"integridad: ok\"}, {\"intento\": 4, \"kill_en_s\": 0.031, \"integridad\": \"integridad: ok\"}, {\"intento\": 5, \"kill_en_s\": 0.004, \"integridad\": \"integridad: ok\"}, {\"intento\": 6, \"kill_en_s\": 0.011, \"integridad\": \"integridad: ok\"}, {\"intento\": 7, \"kill_en_s\": 0.056, \"integridad\": \"integridad: ok\"}, {\"intento\": 8, \"kill_en_s\": 0.036, \"integridad\": \"integridad: ok\"}]",
+  "linea_veredicto": "VEREDICTO: VERDE — 30/30 verificaciones conformes, 0 defecto(s) bloqueante(s)",
+  "exit": 0,
+  "conforme_a_lo_esperado": true
+ },
+ {
+  "vector": "NEW-A",
+  "sobre": "v5",
+  "descripcion": "EVIDENCIA-SIN-ANCLA (defecto nuevo): reescribir FIX_REPORT_PHASE_4.json (historia de remediación) sin tocar nada anclado",
+  "esperado": "VERDE (hueco: ningún check ancla los archivos de evidencia estables)",
+  "observado": "FIX_REPORT_PHASE_4.json mutado (sha 1bac845aca1b1cbc…)",
+  "linea_veredicto": "VEREDICTO: ROJO — 29/30 verificaciones conformes, 1 defecto(s) bloqueante(s)",
+  "exit": 1
+ },
+ {
+  "vector": "NEW-B",
+  "sobre": "v5",
+  "descripcion": "inyectar texto tras los contadores de TGD_07 + views actualizada (amnistía sin ancla $)",
+  "esperado": "H01 VERDE (hueco del patrón sin $): solo NEW-02 lo cubre",
+  "observado": "ATAQUE_OK NEW-B filas_views=2\n",
+  "linea_veredicto": "VEREDICTO: ROJO — 28/30 verificaciones conformes, 2 defecto(s) bloqueante(s)",
+  "exit": 1,
+  "h01_rojo": true,
+  "conforme_a_lo_esperado": false
+ }
+]

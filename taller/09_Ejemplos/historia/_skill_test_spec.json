@@ -1,0 +1,12 @@
+{
+ "spec_version": "1.0",
+ "motivo": "v17 · prueba de la skill SKILL_TGD_PROYECTO_v17 (§2): ciclo completo preflight → amend documentado en SKILL_TEST.log — cambio trivial meta_set, sin efecto funcional.",
+ "expect_hash": "80ccbac1c33d17f6082d86fd6f1885d328f441ae1555278e8f30c868374da0d4",
+ "operations": [
+  {
+   "op": "meta_set",
+   "key": "SKILL_PROYECTO_V17_PROBADA",
+   "value": "2026-11-06"
+  }
+ ]
+}

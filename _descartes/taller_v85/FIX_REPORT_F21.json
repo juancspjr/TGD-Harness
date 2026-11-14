@@ -1,0 +1,50 @@
+{
+ "fase": "F21",
+ "fecha": "2026-11-07",
+ "titulo": "El análisis de impacto como PUERTA del sistema (ADR-031)",
+ "encargo": "Convertir el análisis de impacto en puerta: si un cambio toca un nodo con dependencias activas o un módulo contratado con drift y no declara el impacto, el sistema lo rechaza. La disciplina no depende del agente: depende de la puerta.",
+ "que_se_hizo": [
+  "I.1 · verificación cruda de qué cubre el grafo HOY: 97 nodos declarados en 4 tablas (procesos 20, almacenes 14, decisiones 44, entidades 19); 9 módulos del motor son entidades (tgd_validate.py, tgd_contract_scan.py, tgd_sandbox.py, ...); 0 aristas activas sobre los 4 módulos señalados por F20-A (pared, puerta, común, telemetría); 0 de 32 deudas, 0 de 167 criterios y 0 de 41 claves ssot_meta son nodos — confirmado por comando, no por prosa",
+  "I.2 · ADR-031 accepted por la puerta (changeset #186): definición operativa completa (qué se consulta, cuándo se exige, qué se rechaza, fail-closed documental con tradeoffs, cómo se registra, latencia, límites)",
+  "I.3 · implementación como puerta en la PARED (tgd_preflight.py, chequeo R13) con registro por la PUERTA (tgd_amend.py, diario impact_analyses bajo guard total 96 disparadores/32 tablas) y tabla en TABLAS_DIARIO (tgd_common.py); sandbox² A==B certificado ANTES de tocar el original (dos copias: changeset #186 GSH 3cad4259… idéntico, secuencia completa → GSH final idéntico, validate ×2 VERDE en ambas)",
+  "I.4 · latencia medida N=20: rechazo por impacto media 2.343 ms vs aprobación 2.365 ms — diferencial −0.022 ms, umbral declarado 5.000 ms CONFORME (medido, no estimado); las specs ordinarias sin contract_sync no hashean módulos (coste cero)",
+  "I.5 · demostración con el caso real H2 (F20-A) en copia desechable: (a) re-anclaje del fix SIN impacto → RECHAZADO PREFLIGHT_IMPACTO_EXIGIDO exit 1; (b) impacto incompleto → RECHAZADO PREFLIGHT_IMPACTO_NO_VISIBLE exit 1; (c) impacto completo → APROBADO exit 0, COMMIT changeset #196; (d) el análisis declarado coincide con la respuesta del grafo (0 aristas activas sobre la pared → nodos=[] es la respuesta exacta); el registro queda consultable por SELECT",
+  "Registro del análisis: el diario impact_analyses (fuera del GSH, mismo régimen que los diarios de fase 16) recibe por changeset filas tocado/dependiente/no_visible/no_visible_por_tipo CALCULADAS POR EL MOTOR — la respuesta del grafo, no la afirmación de la spec",
+  "La batería adversarial pasa 95/95 CON la puerta estricta activa (sandbox y taller real)"
+ ],
+ "desviaciones_declaradas": [
+  {
+   "id": "F21-D1",
+   "tipo": "adaptación de fixtures al régimen nuevo (con precedente)",
+   "detalle": "La puerta estricta rompía 3 pruebas (P23.12, P26.2, P31) porque sus specs tocaban nodos cubiertos (D1/ADR-000; ADR-P26) o el árbitro re-anclaba drift SIN declarar impacto. Se adaptaron los fixtures (P23.12 y P26.2 computan y declaran su impacto real; el árbitro declara el suyo computándolo con la misma consulta de la pared — sin auto-exención) siguiendo el precedente de cs_bateria_v17.json (la batería ya se adaptó a regímenes nuevos por changeset). Verificado: 95/95 con la puerta activa."
+  },
+  {
+   "id": "F21-D2",
+   "tipo": "aborto PREEXISTENTE del Vaciador Evolutivo (no de este cambio)",
+   "detalle": "tgd_package.py aborta tras la batería en el empaque del núcleo: NEW-E: rastro del taller en tgd_generate_estado.py ('ADR-028' — el núcleo es universal). Reproducido en copia de control LIMPIA sin los parches de F21 (mismo aborte): es un estado preexistente heredado de F18 (el generador se añadió en F18 citando ADR-028), no una regresión de F21. La batería en sí: 95/95 conformes en sandbox y en el taller real."
+  },
+  {
+   "id": "F21-D3",
+   "tipo": "límites de la puerta (declarados, no arreglados aquí)",
+   "detalle": "DEUDA-F21-G1 (declarada, changeset #186): el grafo no cubre deudas (0/32), criterios (0/167), claves ssot_meta (0/41) ni los 4 módulos F20-A (0 aristas) — el análisis de impacto sobre ellos es 'no visible' por diseño y vive en la declaración de la spec y en el diario. La puerta EXIGE declarar; NO puede probar que el análisis de lo no visible sea completo: es una puerta de exigencia, no una garantía."
+  },
+  {
+   "id": "F21-D4",
+   "tipo": "ruido determinista durante la migración de patrones",
+   "detalle": "Tras el changeset #186, validate dio ROJO transitorio (PATTERN_DRIFT_STALE: 4 patrones de forma citaban el hash viejo de la puerta mutada). Remedio canónico ADR-027 §3 iii aplicado por la puerta: arbiter --escanar (marca) → --revalidar (re-extrae, hash nuevo) → --resolver (propuesta de variante 'impacto' aceptada). Estado final: validate ×2 VERDE 38/38. El typo del operador (--escanear vs --escanar) costó una corrida fuera de orden, corregida re-corriendo la secuencia en orden."
+  }
+ ],
+ "no_hizo": [
+  "No arregló H1, H2, H4 ni H5 — solo hizo obligatorio el análisis de impacto que esos fixes necesitarán",
+  "No añadió deudas/criterios/ssot_meta al grafo (límite declarado como DEUDA-F21-G1)",
+  "No cerró ⑤b: sigue ABIERTO/MITIGADO",
+  "No acumuló fixes: UN changeset de registro (#186) + los changesets del árbitro (remedio canónico del drift que el propio #186 produjo)"
+ ],
+ "verificacion": [
+  "validate ×2 VERDE 38/38 tras el cambio (corrida final posterior a la batería)",
+  "batería 95/95 conformes con la puerta estricta activa",
+  "GSH final dbbff422df4889a99a77a9dcb46cb0bd1321216341646df66e9629c742d56a14 · manifiesto firmado HMAC f1ab0f5c529e9fc8…",
+  "criterios de aceptación 2/3/4 reproducidos con salida cruda en la demo H2 (rechazo, aplicación, corrección vs grafo)"
+ ],
+ "quinto_b": "ABIERTO/MITIGADO — nunca cerrado en este encargo"
+}

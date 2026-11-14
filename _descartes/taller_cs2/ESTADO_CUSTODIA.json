@@ -1,0 +1,94 @@
+{
+ "fecha": "2026-11-11",
+ "fase": "F22-Q-V8",
+ "regla": "restaurar por GSH/eslabones medidos, jamás por nombre",
+ "durable": {
+  "paquete": {
+   "ruta": "upload/PAQUETE_COMPLETO_V8.zip",
+   "sha256": "9adde08c4f9aa51001b6211896d9e86072f7e33eb1aa4041541d809884f48efa",
+   "bytes": 15904143,
+   "sumas": 2059
+  },
+  "bundle": {
+   "ruta": "upload/V8_REPO.bundle",
+   "bytes": 239354392
+  },
+  "git": "commits F0..F12 (ver git log)",
+  "checkpoint": {
+   "ruta": "upload/CHECKPOINT_V8_EN_CURSO.zip",
+   "sha256": "5db99f6e4548fd64c78d4a6f022355f2b99b7d0bfb88454ecbb3d6f042bac634"
+  }
+ },
+ "identidad_8_componentes": {
+  "fecha": "2026-11-11",
+  "fase": "F22-Q-V8",
+  "componentes": {
+   "padre_t14_congelado": {
+    "sha256_bd": "d61f391e1aa2671e…",
+    "bytes_bd": 9728000,
+    "eslabones": 342,
+    "max_id": 342,
+    "integrity": "ok",
+    "gsh": "6cbfa041429a…"
+   },
+   "padre_v8_datos": {
+    "sha256_bd": "4db9b3e8e12252d0…",
+    "bytes_bd": 10866688,
+    "eslabones": 378,
+    "max_id": 378,
+    "integrity": "ok",
+    "gsh": "29cafb211ec3…"
+   },
+   "motor_v8": {
+    "sha256_bd": "abc19658926bcfab…",
+    "bytes_bd": 11915264,
+    "eslabones": 453,
+    "max_id": 453,
+    "integrity": "ok",
+    "gsh": "79eaa420a528…"
+   },
+   "motor_v8_congelado": {
+    "sha256_bd": "abc19658926bcfab…",
+    "bytes_bd": 11915264,
+    "eslabones": 453,
+    "max_id": 453,
+    "integrity": "ok",
+    "gsh": "79eaa420a528…"
+   },
+   "hijo_generado": {
+    "sha256_bd": "ccd29abc92a8cbb0…",
+    "bytes_bd": 487424,
+    "eslabones": 17,
+    "max_id": 17,
+    "integrity": "ok",
+    "gsh": "a53f14a9d59e…"
+   },
+   "instalador": {
+    "sha256": "170294bbdcdc9a97…",
+    "bytes": 7225
+   },
+   "llaves": {
+    "sha256": "398a09d2abc04eac…",
+    "bytes": 65
+   },
+   "evidencias+doc": {
+    "archivos": 2053
+   }
+  }
+ },
+ "gsh_final": "79eaa420a5286649333a1d80dc5cca2f7690d71695704363df6eded43fa45be9",
+ "lecciones_V8": [
+  "validate escribe telemetría tras la firma → copias prístinas re-extraídas (H-V7-1)",
+  "checks del gate devuelven (ok, detalle); audit_findings.fase es INTEGER → etiquetas textuales",
+  "R9: solo el bloque impacto nombra módulos; criteria nuevos van a no_visibles",
+  "pattern_upsert: id + campos JSON como strings + ref_decision accepted",
+  "techo 57344: compactar comentarios, no subir el techo",
+  "semilla V7 no sembraba ADR-000/006/009/060/063/066 (FK+H06/H07) — la semilla V8 sí",
+  "W07 REAL: getstatusoutput sin citar rompe rutas con espacios/ñ — shlex.join",
+  "A==B del diario vivo: el validate escribe outcomes; la igualdad firme es la del GSH firmado",
+  "drift clandestino heredado del V7 (microtest F11) cazado por el gate y declarado"
+ ],
+ "comandos_verificados": [
+  "unzip upload/PAQUETE_COMPLETO_V8.zip motor_v8/* -d <tmp> && TGD_CLAVE_RAIZ=$K python3 -B 01_Motor_SSoT/tgd_validate.py  # VERDE 53/53 medido"
+ ]
+}

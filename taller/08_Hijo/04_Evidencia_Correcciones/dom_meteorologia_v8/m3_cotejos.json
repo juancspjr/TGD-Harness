@@ -1,0 +1,40 @@
+{
+ "dominio": "meteorologia",
+ "mecanismo": "M3_runtime_cotejo",
+ "refutadas": 0,
+ "refutadas_bloqueantes": [],
+ "reglas": [
+  {
+   "codigo": "GUST-MIN",
+   "cotejo_sql": "SELECT estacion, viento_racheado_kt, minimo_pista_kt FROM estaciones WHERE viento_racheado_kt < minimo_pista_kt",
+   "evidencia": [],
+   "regla": "ninguna estación opera con viento racheado por debajo de los mínimos de pista: viento_racheado_kt >= minimo_pista_kt",
+   "severidad": "bloqueante",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  },
+  {
+   "codigo": "TEMP-RANGO",
+   "cotejo_sql": "SELECT estacion, temperatura_c FROM informes WHERE temperatura_c < -60 OR temperatura_c > 55",
+   "evidencia": [],
+   "regla": "la temperatura del termómetro del aeropuerto es válida en [-60, 55] °C",
+   "severidad": "bloqueante",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  },
+  {
+   "codigo": "RH-RANGO",
+   "cotejo_sql": "SELECT estacion, humedad_rel_pct FROM informes WHERE humedad_rel_pct < 0 OR humedad_rel_pct > 100",
+   "evidencia": [],
+   "regla": "la humedad relativa es un oscilador válido en [0,100]%",
+   "severidad": "advertencia",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  }
+ ],
+ "reproducidas": 3,
+ "tablas_cargadas": {
+  "estaciones": 5,
+  "informes": 5
+ }
+}

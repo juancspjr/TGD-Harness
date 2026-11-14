@@ -1,0 +1,22 @@
+{
+ "spec_version": "1.0",
+ "motivo": "F22-Q-T11-ADV FASE B (cierre): la tarea B4 ancla el changeset #330 aplicado (reparación de bóveda) — eslabón final",
+ "operations": [
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "F22-Q-T11-ADV-B4",
+     "fase": "F22-Q-T11-ADV",
+     "objetivo": "FASE B (eslabón): reparación de la bóveda — fuga de token en el patrón Nivel 2 + typo corregido",
+     "estado": "completada",
+     "prioridad": 2,
+     "changeset_id": 330,
+     "criterio_completitud": "compilador VERDE (chequeo ⑦ sin tokens) · #330 aplicado con battery_proof",
+     "evidencia": "tgd_memory_compiler.py --probar VERDE · F22QT11ADV-BAT330 (test) citando #330"
+    }
+   ]
+  }
+ ],
+ "expect_hash": "40769b03530e567f1f7e703244120e7819f1bd2d6b89ce10c72e483a9e235fb5"
+}

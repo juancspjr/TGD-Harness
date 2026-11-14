@@ -1,0 +1,11 @@
+$ python3 tgd_apply_change.py --demo-rollback
+[DEMO] Intento de corrupción: mutar D1, deprecar el átomo 'veredicto', crear proceso fantasma
+       e insertar un criterio colgando de ADR-999 (decisión que no existe).
+[DEMO] hash antes del intento: 0577e559eb3b72b48e93f6977c30ef148d2ccb9fded442f460969cde2c6a3b99
+[DEMO] El motor abortó el cambio completo: IntegrityError: FOREIGN KEY constraint failed
+[DEMO] hash tras rollback : 0577e559eb3b72b48e93f6977c30ef148d2ccb9fded442f460969cde2c6a3b99
+[DEMO] ¿estado intacto (hash idéntico al original)? SÍ — transacción atómica demostrada
+[DEMO]   D1.name          = 'Tríada documental' (sin ' — MUTADO')
+[DEMO]   elements.veredicto = 'active' (sigue active)
+[DEMO]   procesos fantasma  = 0 · criterios 'FK_ROTA' = 0
+exit_code=0

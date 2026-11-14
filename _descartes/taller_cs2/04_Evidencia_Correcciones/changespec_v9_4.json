@@ -1,0 +1,7 @@
+{
+ "spec_version": "9.0",
+ "motivo": "Fase 9 · changeset #98 · FIX A9-D01: P24.2 con objetivo DINÁMICO. La prueba _p24_2_doble_log de tgd_battery_f8.py reemplaza el changeset 80 cableado (numeración histórica del taller, que en proyectos absorbidos abortaba con USAGE_CHANGESET_INVALIDO y reportaba 'PASA (GRAVE)' aunque la protección estaba intacta — hallazgo A9-D01 del Auditor 9, demostrado en vivo sobre el changeset #11 del proyecto legado CajaNorte: 24/25) por el último changeset aplicado con fila outcome y SIN fila de uso para PAT-GOB-CONC-001 (misma consulta dinámica que P24.6, vía _objetivo_p24): la prueba es portable a cualquier paquete con historia V4. El mensaje de fallo ahora DISTINGUE causas: 'PASA (GRAVE)' solo cuando el primer log commitó y el segundo no abortó con USAGE_DOUBLE_LOG; si el primer log aborta, se reporta la causa real (fail-closed: la prueba declara su bloqueo, no un falso grave). La protección subyacente (UNIQUE + USAGE_DOUBLE_LOG) no cambia. En el mismo changeset: contract_sync (ADR-012). Autoriza: ADR-020 (changeset #95).",
+ "expect_hash": "7b84a8a03967f513a59487ce267d11f59fc5ee09fe0a983616f2d9a644d2cfa3",
+ "operations": [],
+ "contract_sync": true
+}

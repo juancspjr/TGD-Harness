@@ -1,0 +1,34 @@
+{
+ "spec_version": "5.7",
+ "motivo": "Fase 5 · auto-superación (cláusula del handoff: el Diseñador 5 debe buscar defectos FUERA del handoff). Dos defectos nuevos con evidencia reproducible: (NEW-A) EVIDENCIA-SIN-ANCLA — los archivos de evidencia ESTABLE de 04_Evidencia_Correcciones (FIX_REPORTs, changespecs, logs de fases cerradas, STATE_MANIFEST histórico, TGD_06) no estaban anclados por ningún check: reescribir FIX_REPORT_PHASE_4.json dejaba el validador en VERDE 30/30 (log NEW-A_v5.log); se anclan en el manifiesto firmado (anclajes.evidencia, verificación en NEW-02 con código EVIDENCIA_ANCLA_ROTA), dejando fuera la evidencia VIVA tgd_logs_v5_fix que crece tras cada firma (DEUDA-H18, análoga a H16 para el diario). (NEW-B) AMNISTÍA-SIN-ANCLA-$ — los patrones de la amnistía acotada (D3) admitían inyección de texto tras los contadores de la línea 'Contadores al render' (H01 VERDE, log NEW-B_v5.log); los patrones quedan anclados a la línea completa. Autorizada por la enmienda ADR-015 del changeset #27; re-anclaje de contrato en este mismo changeset (ADR-012).",
+ "expect_hash": "0cf6a931ce66e314ee7ff2919b9b241ddfff34eb2841524a945fe7e99d7fcf68",
+ "operations": [
+  {
+   "op": "criteria_insert",
+   "criteria": [
+    {
+     "code": "EVIDENCIA_ANCLA_ROTA",
+     "decision_id": "ADR-015",
+     "criterion": "La evidencia ESTABLE del paquete (FIX_REPORTs, changespecs, logs de fases cerradas, STATE_MANIFEST histórico) está anclada en el manifiesto firmado: reescribir la historia de remediación sin re-firmar es ROJO (defecto nuevo EVIDENCIA-SIN-ANCLA, vector NEW-A de la auto-superación de fase 5)",
+     "severity": "bloqueante",
+     "cotejo": "check NEW-02 (ancla evidencia): archivo estable de 04_Evidencia_Correcciones mutado/extra/faltante ≠ firmado → ROJO"
+    }
+   ]
+  },
+  {
+   "op": "debt_insert",
+   "debts": [
+    {
+     "id": "DEUDA-H18",
+     "hallazgo": "NEW-A-residual",
+     "categoria": "evidencia_viva",
+     "motivo": "La evidencia VIVA de la fase en curso (04_Evidencia_Correcciones/tgd_logs_v5_fix: logs de aceptación y batería) se escribe DESPUÉS de cada publicación y no puede anclarse en el manifiesto que la precede — análoga al apéndice del diario (DEUDA-H16). Mitigación: cada publicación re-ancla la carpeta completa una vez congelada; el canal externo (hash del zip) cubre la entrega final.",
+     "fecha": "2026-11-03",
+     "plazo": "cada publicación re-ancla; revisar en fase 6",
+     "estado": "declarada"
+    }
+   ]
+  }
+ ],
+ "contract_sync": true
+}

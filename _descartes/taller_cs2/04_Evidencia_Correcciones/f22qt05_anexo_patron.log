@@ -1,0 +1,26 @@
+# Anexo de Evidencia · P-CONSTRUCCION-PLANES (F22-Q-T05, bóveda)
+[CONFORME] P-CONSTRUCCION-PLANES
+
+Evidencia medida del patrón tal como se practicó (Q-T03 pre-vuelo → Q-T04
+aplicación original → reciclado → re-aplicación → Q-T05 hotfix+bóveda):
+
+- sandbox² A==B (I2): Q-T03 montó copia byte a byte (GSH literal b59bd60b…);
+  esta fase lo repitió (seq_a sandbox2) antes de tocar el real.
+- pre-vuelo completo (I1/I3): 13 changesets simulados + 16 ajustes Patrón B
+  declarados en el pre-vuelo original (ZIP c4f800f8…, reciclado — citado de
+  la sesión); toda mutación por la puerta (preflight→amend, expect_hash).
+- corrida única (I4): la aplicación original Q-T04 corrió #289-#301 VERDE
+  47/47 ×2 (GSH a2dabf1c…); un incidente de re-invocación duplicó 2
+  changesets y se reparó con restore verificado + re-run único (r1b,
+  Patrón B declarado entonces).
+- reciclado del entorno (Patrón B, esta fase): el sandbox del entorno volvió
+  al estado Q-T03 y borró la aplicación; re-aplicación seq_a con sandbox²
+  previo y corrida única #289-#301 (GSH e6d6df8b… en sandbox²).
+- 0 retiradas (I5): C04/H2/H5/F23 saltadas CON DECLARACIÓN por autorización
+  del Propietario; ninguna tarea retirada.
+- negativas (I6): auto-padre/ciclo-2hop/autoevaluación RECHAZADOS con ABORT
+  limpio; checks 45/46/47 ROJO→VERDE; hotfix del 46 con punto ciego medido
+  pre-hotfix y negativa post-hotfix (corrupto → ROJO).
+- T.11/T.12 (I7): 4 hallazgos por la re-aplicación + 2 de esta fase.
+- FIX_REPORT + docs + manifiesto (I8): FIX_REPORT_F22QT04/F22QT05 en la raíz;
+  documentación regenerada y manifiesto re-firmado al cierre de cada fase.

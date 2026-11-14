@@ -1,0 +1,13 @@
+F22-Q-T06 · sesión viva de Parte 0 (I1, ADR-046) — medición sin mutaciones
+baseline restaurado: GSH da9df6400ba5aaba… · 310 changesets · gate 48/48 VERDE ×1
+M1 · changesets aplicados post-230: 73 · con tarea ancla: 15 · SIN ancla: 58
+M2 · hallazgos 'Parte 0' en audit_findings: 1 (como T.11 de Q-T05) — el gate NO ve la práctica I1
+M3 · T.11/T.12 por fase: Q-T04 (re-aplicación) y Q-T05 cubiertas; Q-T06 (diferida) solo T.11
+M4 · SOBRE_CERRADO (R3) sin campo Parte 0 → la declaración vive en findings (idioma 45/49)
+M5 · eslabón prueba = tasks.changeset_id (no el finding)
+M6 · pliego F22-Q-T06: check que rechace specs de plan sin Parte 0 o sin prueba de cierre
+     por changeset — Nivel 3; el 48 lo tomó N-T01 → este check es el 49 GATE-PLAN
+umbral 311 (exigibilidad hacia adelante; historia protegida)
+negativa demostrada (sandbox², memory-DB): fase F22-Z-T99 sin Parte 0 → 49 ROJO
+nombra la fase; con Parte 0+ancla+T.11 → VERDE; sin ancla → ROJO nombra el changeset;
+ancla de otra fase → ROJO. 4 direcciones medidas antes de tocar el real.

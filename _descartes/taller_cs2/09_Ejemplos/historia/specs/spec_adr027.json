@@ -1,0 +1,127 @@
+{
+ "spec_version": "1.0",
+ "motivo": "F16 · ADR-027 (draft: propuesta no aceptada) por la puerta: registro de formas canónicas de operaciones y procedimientos — 1 decisión + 9 criterios F16 + 7 aristas; incorpora las correcciones N7-1 y N7-2 de la auditoría de cuarta ronda",
+ "expect_hash": "5bec95e2a6df51697596644d2277c4c6d0ff6fbaa6f1b67886f0d8f8126aac44",
+ "operations": [
+  {
+   "op": "decision_upsert",
+   "id": "ADR-027",
+   "domain": "arquitectura",
+   "title": "Registro de formas canónicas de operaciones y procedimientos (memoria estructural del motor)",
+   "estado": "draft",
+   "fecha": "2026-11-06",
+   "decision_txt": "DECISIÓN DEL PROPIETARIO (fase 16; estado draft — propuesta redactada, NO aceptada: el dominio cerrado de la tabla de decisiones no tiene 'proposed'; su término es 'draft'. Redactada sobre las propuestas R1–R4 aceptadas y la auditoría de cuarta ronda, con las correcciones N7-1 y N7-2 incorporadas al texto). Nada de esta decisión se ejecuta hasta su aceptación: el check 38 no se activa, ningún fundador se inserta, la migración V8 no corre y el umbral no se fija.\n\n§1 C1 — Extensión de system_patterns, no registro paralelo. La tabla success_patterns de la R1 queda retirada del diseño; todo vive en la memoria existente (ADR-018/ADR-019). La migración V8 extiende system_patterns con 11 columnas nuevas (forma declarativa completa; la sentencia ejecutable de extensión entra por su propio changeset de migración al construir F16, porque la pared pedagógica prohíbe SQL en los strings de una spec): 1) pattern_type TEXT NOT NULL DEFAULT 'operation' CHECK (pattern_type IN ('operation','procedure')); 2) operation_type TEXT (NULL si pattern_type='procedure'); 3) canonical_shape TEXT (JSON puro: requeridos, opcionales, subcampos); 4) semantic_rules TEXT (JSON puro: lista de {regla, cotejo}, ejecutables — C5); 5) hash_codigo TEXT (sha256 del módulo donde vive op_<name>; drift — C3); 6) success_count INTEGER NOT NULL DEFAULT 0 (deduplicado por (patrón, changeset) — C8); 7) first_seen_cs INTEGER (id de changeset, NUNCA datetime — C4); 8) last_success_cs INTEGER (id de changeset, NUNCA datetime — C4); 9) scope TEXT NOT NULL DEFAULT 'proyecto' CHECK (scope IN ('universal','proyecto')) — N3; 10) proyecto_id TEXT (trazabilidad contra el PROYECTO_ID del ssot_meta local — N3); 11) requiere_revalidacion INTEGER NOT NULL DEFAULT 0 CHECK (requiere_revalidacion IN (0,1)) — N1.\n\n§2 C2 — Patrón B refundado (PAT-FORM-ABORT-002): ante un abort estructurado, leer el mensaje del aborto como spec de corrección; corregir; commitear; registrar la forma corregida. Fundamento: la clasificación verificada de los 34 abortados del diario (9 forma / 9 límites / 8 STATE_OUTDATED / 4 constraints / 2 USAGE / 1 sintaxis / 1 demo), de los cuales 17 tuvieron commit inmediato siguiente. Las cifras no verificables de la R1 quedan retiradas.\n\n§3 C3 — Check 38 PATTERN_CONFORMANCE (bloqueante; protocolo binario del validador, sin tercer estado). Tres códigos ROJO: (i) PATTERN_STRUCTURAL_DIVERGENCE — la op usa un campo que el código de op_<name> no lee, omite un campo requerido o viola una semantic_rule con cotejo; remedio: corregir la spec o extender el código por su propia puerta. (ii) PATTERN_VARIANTE_PENDIENTE — variante legítima detectable (solo campos que el código lee, forma distinta); es ROJO mientras pende y su remedio canónico es un solo paso: presentar la pattern_proposal y dejar que el arbiter resuelva. (iii) PATTERN_DRIFT_STALE — el hash_codigo citado por un patrón activo difiere del módulo en contracts; el patrón queda requiere_revalidacion=1 hasta que el arbiter re-extraiga la forma, y las semantic_rules con ref_decision se re-cotejan con SQL vivo. Grandfathering: el check examina solo ops de changesets con id mayor que el umbral (clave FASE_16_PATTERNS_DESDE del ssot_meta del PROPIO proyecto, fijada por el changeset que instale la aceptación); el diario previo queda exento por ley.\n\n§4 C4 — Sin reloj: ninguna columna de system_patterns ni de las tablas diarias nuevas lleva timestamps; el orden temporal es el orden de la cadena de changesets. system_pattern_usage clásica queda fuera del alcance (deuda F14-AUD-04: no se toca).\n\n§5 C5–C10 — Seis criterios con cotejo, instalados por esta misma spec como códigos estables: F16-RULES-EXEC (semantic_rules ejecutables), F16-FOUNDERS (referencias y evidencia correctas), F16-PROC-ARBITER (procedimientos aceptados solo por ejecución), F16-NO-FARM (un changeset no fabrica éxitos múltiples), F16-BUDGET (holguras medidas contra el techo de 53248 B de ADR-025), F16-METRIC (iteraciones_hasta_primer_commit por op_type en el archivo del canal: la hipótesis central queda comprometida a su propia posible refutación con datos de F17). Junto a F16-HELP-PATTERN, F16-CONFORMANCE (este §3) y F16-ARBITER (validación contra el código), son los nueve criterios del registro; el diseño aceptado no añade ningún código más.\n\n§6 N1 — requiere_revalidacion marca el drift sin tocar el dominio de estado (la frontera de tres mundos de C1 queda intacta); el único camino de vuelta a 0 es el remedio canónico: re-extraer la forma contra el código.\n\n§7 N3 — Alcance universal. scope distingue lo derivable del motor (universal: viaja con cada hijo y es re-derivable del código que el hijo lleva; los 6 fundadores entran así) de lo aprendido operando un proyecto (proyecto: fail-safe por defecto; solo el arbiter promociona a universal re-derivando la forma contra el código). La consulta de patrones admite la bandera de filtro por clase epistémica (universal / proyecto / ambos, default ambos). pattern_absorptions gobierna la absorción de proyectos legacy: cada patrón heredado entra como pattern_proposal en estado pendiente, NUNCA como aceptado (la confianza se re-deriva, no se copia); la absorción no cierra sin 3 ops tipadas mínimas del dominio del proyecto origen, registradas en el diario del anfitrión (umbral normativo); el precedente real de herencia son los changesets #147/#148.\n\n§8 Migración V8 — régimen (decisión N5 de la R4). pattern_proposals y pattern_absorptions son tablas DIARIAS: entran a la tupla de tablas diarias del módulo común del motor (+1 línea, dos entradas), quedan cubiertas por el guard total ADR-015/NEW-01 (sus 3 disparadores por tabla) y FUERA del dump canónico y del GSH; TABLES no se toca. Guard: 87 → 93 disparadores / 29 → 31 tablas. Por la misma razón de fondo que el motor aplicó a changeset_spec y jev_evaluations en la Fase 12 (changeset #156: registrar trabajo en curso no invalida el expect_hash de un agente en vuelo; precedente #131, broker_events) — el registro de ese régimen es obra del motor, no de una propuesta. DDL completo de las dos tablas diarias:\n\n-- Tabla DIARIA (decisión N5 de la R4): entra a la tupla de tablas diarias del\n-- módulo común del motor (+1 línea, dos entradas); guard total ADR-015/NEW-01 con\n-- sus 3 disparadores por tabla; FUERA del dump canónico y del GSH (TABLES sin\n-- tocar). Precedentes: #156 (changeset_spec y jev_evaluations entraron juntas en\n-- un changeset) y #131 (broker_events). El motor aplicó ese régimen en la Fase 12\n-- (changeset #156) — no una propuesta. Guard: 87 -> 93 disparadores / 29 -> 31 tablas.\nCREATE TABLE pattern_proposals (\n  id               INTEGER PRIMARY KEY AUTOINCREMENT,\n  proposal         TEXT NOT NULL,   -- JSON canónico: patron_id, pattern_type,\n                                   -- operation_type, canonical_shape,\n                                   -- semantic_rules, ref_decision\n  estado           TEXT NOT NULL DEFAULT 'pendiente'\n                   CHECK (estado IN ('pendiente','aceptada','rechazada')),\n  changeset_origen INTEGER NOT NULL,-- changeset que abrió la propuesta (sin reloj)\n  motivo_rechazo   TEXT,            -- veredicto textual del arbiter si 'rechazada'\n  scope            TEXT NOT NULL DEFAULT 'proyecto'\n                   CHECK (scope IN ('universal','proyecto')),\n  proyecto_id      TEXT             -- referencia a ssot_meta.PROYECTO_ID\n);\n\n-- Tabla DIARIA (misma declaración de régimen que pattern_proposals: decisión N5\n-- de la R4 — TABLAS_DIARIO, guard total, fuera del dump canónico y del GSH).\nCREATE TABLE pattern_absorptions (\n  id                      INTEGER PRIMARY KEY AUTOINCREMENT,\n  absorcion_id            TEXT NOT NULL UNIQUE,\n  proyecto_origen_id      TEXT NOT NULL,   -- PROYECTO_ID del proyecto legacy absorbido\n  changeset_absorcion     INTEGER NOT NULL,-- changeset que ABRE la absorción (sin reloj)\n  estado                  TEXT NOT NULL DEFAULT 'abierta'\n                          CHECK (estado IN ('abierta','cerrada')),\n  patrones_heredados      INTEGER NOT NULL DEFAULT 0,\n  patrones_aceptados      INTEGER NOT NULL DEFAULT 0,\n  patrones_rechazados     INTEGER NOT NULL DEFAULT 0,\n  ops_dominio_verificadas INTEGER NOT NULL DEFAULT 0,\n  changeset_cierre        INTEGER,         -- NULL mientras 'abierta' (sin reloj)\n  CHECK (patrones_aceptados + patrones_rechazados <= patrones_heredados)\n);\n\n§9 Fundadores — tras la aceptación, en un changeset de datos PROPIO (nunca dentro del changeset de este ADR): cuatro operaciones (PAT-FORM-CHAIN-001, PAT-FORM-ABORT-002, PAT-FORM-EXPECTHASH-003, PAT-FORM-DECRET-004; ref_decision ADR-027) y dos procedimientos (PAT-PROC-SANDBOX-001, ref ADR-026 §1; PAT-PROC-HONESTY-001, ref ADR-026 §4), todos por la op tipada pattern_upsert (que exige origen con fuente y ref_decision). Evidencia de los procedimientos — verdad por ejecución: plan_f15.log (VERDE 36/36, dos corridas) y aplicar_original_f15.log (VERDE 37/37, dos corridas; línea 20 de 25: «F15 APLICADA AL ORIGINAL — CONVERGENCIA EXACTA», que abre el cierre del log — líneas 21 a 25: GSH final 5bec95e2…, hash verificado A==B, HMAC del manifiesto nuevo, cadena de 173 eslabones, diario defect_log de 12688 filas — la última línea). El sandbox cita los logs de certificación con sus hashes, no los changesets de aplicación.\n\n§10 Presupuesto (C9, medido contra el techo de 53248 B de ADR-025): tgd_telemetry.py +24.279 B; la pared pedagógica +23.309 B (CLI de consulta); la puerta de enmienda +4.909 B con 30/30 exports (hook inline, no función nueva); tgd_contract_scan.py +41.537 B (6/30 exports); tgd_checks_v2.py +2.709 B (cabe justo; remedio si no cabe: división F13 de módulo, precedentes #41/#83/#102); módulo nuevo tgd_pattern_arbiter.py (~6 KB, ≤30 exports); batería 91 → 95 (P29–P32).\n\n§11 Exigencias de construcción (N6, no bloqueantes): (a) el compilador de la bóveda filtra por scope — hoy consulta estado='active' sin filtro de scope (tgd_memory_compiler.py, 15082 B, holgura +38.166 B); (b) la fundación del núcleo instala también PROYECTO_ID — hoy instala 5 claves, no 6 (tgd_evolve.py, 24.898 B, holgura +28.350 B); (c) criterio de universalidad por tipo: las operaciones, forma derivable del código (extracción AST + arbiter); los procedimientos, verdad por ejecución (la evidencia de §9).\n\n§12 Taxonomía — la categoría GOBERNANZA con tipo 'forma_operacion' y 'forma_procedimiento' crece la taxonomía cerrada de ADR-018 solo por enmienda a ADR-018; esa enmienda viaja con la aceptación de este ADR (no se da por supuesta y no forma parte de esta spec proposed).",
+   "nota_enmienda": "Primera instalación (estado draft: propuesta no aceptada — el dominio cerrado de decisions es draft/accepted/superseded/retired; el encargo decía 'proposed' y ese valor no existe en el dominio). Texto conforme a las propuestas R1–R4 aceptadas; incorpora las correcciones N7-1 (línea 20 de 25) y N7-2 (el motor aplicó el régimen diario, changeset #156) de la cuarta auditoría.",
+   "supersedes": null,
+   "replaced_by": null
+  },
+  {
+   "op": "criteria_insert",
+   "criteria": [
+    {
+     "code": "F16-HELP-PATTERN",
+     "decision_id": "ADR-027",
+     "criterion": "--help-pattern <op> --scope universal|proyecto|ambos (default ambos): consulta advisory pura — cambia la salida, jamás el veredicto; en el mismo JSON de respuesta, sección patrones_pre con los patron_id que casan la spec consultada",
+     "severity": "bloqueante",
+     "cotejo": "ejecutar la consulta con y sin patrones cargados y verificar que el veredicto no cambia y que la sección patrones_pre aparece con la bandera de consulta"
+    },
+    {
+     "code": "F16-CONFORMANCE",
+     "decision_id": "ADR-027",
+     "criterion": "check 38 PATTERN_CONFORMANCE (bloqueante): veredicto binario con tres códigos ROJO (PATTERN_STRUCTURAL_DIVERGENCE, PATTERN_VARIANTE_PENDIENTE, PATTERN_DRIFT_STALE) y grandfathering — examina solo ops de changesets con id mayor que FASE_16_PATTERNS_DESDE (clave del ssot_meta del propio proyecto, fijada al changeset que instale la aceptación)",
+     "severity": "bloqueante",
+     "cotejo": "correr el validador post-umbral: el check existe, devuelve solo VERDE/ROJO con los tres códigos estructurados y no examina eslabones previos al umbral"
+    },
+    {
+     "code": "F16-ARBITER",
+     "decision_id": "ADR-027",
+     "criterion": "el arbiter de patrones valida contra el código, no contra el éxito: extrae por AST la forma que op_<name> lee (sintaxis de acceso, no semántica), acepta o rechaza cada pattern_proposal con motivo textual, y el Propietario audita cada aceptación con provenance en audit_findings",
+     "severity": "bloqueante",
+     "cotejo": "verificar que cada aceptación cita la forma extraída del código local (hash_codigo del módulo) y que cada rechazo deja motivo textual en la propuesta"
+    },
+    {
+     "code": "F16-RULES-EXEC",
+     "decision_id": "ADR-027",
+     "criterion": "toda semantic_rule de un patrón activo declara {regla, cotejo} donde cotejo es una expresión ejecutable (SQL o regex con sintaxis declarada); una regla sin cotejo rechaza el alta del patrón (fail-closed); la regla 'descripcion auditable' de la R1 sin definición operativa queda retirada",
+     "severity": "bloqueante",
+     "cotejo": "recorrer los patrones activos, parsear semantic_rules y ejecutar cada cotejo contra la fila (regex sobre campos o SQL vivo); reglas sin cotejo: esperado 0"
+    },
+    {
+     "code": "F16-FOUNDERS",
+     "decision_id": "ADR-027",
+     "criterion": "los 6 fundadores citan ref_decision existente y accepted (ADR-027 para A–D; ADR-026 §1/§4 para los procedimientos) y evidencia verificable en el canal (ids de changesets o logs con sha citado en origen.ref); el sandbox cita los logs de certificación, no los changesets de aplicación",
+     "severity": "bloqueante",
+     "cotejo": "join de los fundadores contra decisions por ref_decision (estado accepted) y verificación de cada origen.ref: id presente en la cadena o sha del log del canal"
+    },
+    {
+     "code": "F16-PROC-ARBITER",
+     "decision_id": "ADR-027",
+     "criterion": "un pattern_type='procedure' solo se acepta con prueba de batería que re-ejecute el procedimiento y verifique sus postcondiciones (SANDBOX-001: A y B con el mismo hash o aborta; HONESTY-001: orden batería→FIX_REPORT→publicación verificado en el diario); sin prueba, el alta del procedimiento aborta",
+     "severity": "bloqueante",
+     "cotejo": "re-ejecutar el procedimiento en sandbox² (dos copias) y verificar las postcondiciones declaradas: convergencia de hash y orden en el diario"
+    },
+    {
+     "code": "F16-NO-FARM",
+     "decision_id": "ADR-027",
+     "criterion": "success_count incrementa a lo sumo una vez por (patrón, changeset); pattern_usage registra n_ops por uso y la confianza pondera por n_ops (extensión del Bayes de ADR-019): un changeset con ops triviales conformes no fabrica éxitos múltiples",
+     "severity": "bloqueante",
+     "cotejo": "agrupar el diario de uso por (patron_id, changeset) y contar incrementos de success_count mayores que 1: esperado 0"
+    },
+    {
+     "code": "F16-BUDGET",
+     "decision_id": "ADR-027",
+     "criterion": "el ADR declara las holguras reales medidas contra el techo 53248 B (ADR-025): checks_v2 +2.709 B, la puerta de enmienda +4.909 B con 30/30 exports (hook inline, no función nueva), y el remedio de división de módulo F13 si algo no cabe",
+     "severity": "bloqueante",
+     "cotejo": "medir el tamaño de cada módulo tocado contra 53248 B y los exports contra el techo de 30 (F13); el remedio citado debe ser un precedente real de división"
+    },
+    {
+     "code": "F16-METRIC",
+     "decision_id": "ADR-027",
+     "criterion": "el archivo del canal VALORES_EXTERNOS_F16.txt declara iteraciones_hasta_primer_commit por op_type (abortos estructurales del diario clasificados por op, antes vs. después del umbral F16): sin esta métrica la hipótesis central no es falsable",
+     "severity": "bloqueante",
+     "cotejo": "verificar que el archivo declara la métrica por op_type y que su conteo re-deriva del diario de abortos"
+    }
+   ]
+  },
+  {
+   "op": "dependency_add",
+   "edges": [
+    {
+     "origen": "ADR-027",
+     "destino": "ADR-018",
+     "tipo_arista": "deriva"
+    },
+    {
+     "origen": "ADR-027",
+     "destino": "ADR-019",
+     "tipo_arista": "deriva"
+    },
+    {
+     "origen": "ADR-027",
+     "destino": "ADR-026",
+     "tipo_arista": "deriva"
+    },
+    {
+     "origen": "ADR-027",
+     "destino": "D3",
+     "tipo_arista": "deriva"
+    },
+    {
+     "origen": "ADR-027",
+     "destino": "P6",
+     "tipo_arista": "autoriza"
+    },
+    {
+     "origen": "ADR-027",
+     "destino": "P8",
+     "tipo_arista": "autoriza"
+    },
+    {
+     "origen": "ADR-027",
+     "destino": "tgd_validate.py",
+     "tipo_arista": "autoriza"
+    }
+   ]
+  }
+ ]
+}

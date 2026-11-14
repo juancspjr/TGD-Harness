@@ -1,0 +1,37 @@
+[
+ {
+  "prueba": "POSITIVA firma+ops+comandos",
+  "ok": true,
+  "salida": "VERDE: AGENTS-CONFORME (firma, ops por AST, checks y comandos reales)"
+ },
+ {
+  "prueba": "N1 BORRADA → AGENTS_BORRADA",
+  "ok": true,
+  "salida": "ROJO: AGENTS_BORRADA"
+ },
+ {
+  "prueba": "N2 EDITADA SIN RE-FIRMAR → FIRMA_ROTA",
+  "ok": true,
+  "salida": "ROJO\n - AGENTS_FIRMA_ROTA: editada sin re-firmar"
+ },
+ {
+  "prueba": "N3 OP INVENTADA → OP_INVENTADA",
+  "ok": true,
+  "salida": "ROJO\n - AGENTS_FIRMA_ROTA: editada sin re-firmar\n - AGENTS_OP_INVENTADA: op_fantasma_total"
+ },
+ {
+  "prueba": "N4 CHECK INVENTADO (54 sin archivo)",
+  "ok": true,
+  "salida": "ROJO\n - AGENTS_CHECK_INVENTADO: 54 sin tgd_check_54.py"
+ },
+ {
+  "prueba": "N5 COMANDO ROTO → COMANDO_ROTO",
+  "ok": true,
+  "salida": "ROJO\n - AGENTS_FIRMA_ROTA: editada sin re-firmar\n - AGENTS_COMANDO_ROTO: 06_Herramientas_A"
+ },
+ {
+  "prueba": "LIMPIA intercalada",
+  "ok": true,
+  "salida": "VERDE: AGENTS-CONFORME (firma, ops por AST, checks y comandos reales)"
+ }
+]

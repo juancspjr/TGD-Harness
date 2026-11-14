@@ -1,0 +1,2 @@
+$ tgd_memory.py --pre changespec_v10_3.json --confirmar-consulta  (exit 2)
+{"modo":"pre","estado":"ROJO","codigo":"CONFIRMA_SIN_AVISOS","detalle":"--confirmar-consulta sin avisos que confirmar: la spec no casó ningún patrón (no hay uso que telemetrizar)"}

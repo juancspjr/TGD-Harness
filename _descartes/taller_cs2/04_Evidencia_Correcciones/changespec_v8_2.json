@@ -1,0 +1,7 @@
+{
+ "spec_version": "8.0",
+ "motivo": "Fase 8 · changeset #81 · FIX A8-D2 (Auditor 8, tarea_4): el casamiento por subcadena bidireccional SIN tope de modo_explica hacía que una consulta de UN carácter devolviera la bóveda completa (--explica 'A' → 30/30, 'E' → 29/30, 'O' → 26/30; 'A' es subcadena de valores de contexto como 'amend') e inundara el contexto del agente — exactamente lo que TOP_N=5 evita en --pre, y ruido estadístico para la telemetría de Fase 8. Corrección: (1) longitud mínima 3 con veredicto JSON estructurado CONSULTA_CORTA y exit 2 (cero prosa); (2) prioridad de casamiento EXACTO sobre subcadena (los exactos rankean primero, marcados en salida); (3) tope por defecto EXPLICA_TOPE=10 con descartados contados, desactivable SOLO con --completo explícito (dump consciente que NO cuenta como telemetría de uso — ADR-019 §4 DUMP_NO_ES_USO); (4) el envolvente fail-closed de main() se extiende a --explica (EXPLICA_ERROR, la lección A8-D1: toda rama sin cobertura aborta estructurada). Auto-superación pre-commit: la primera redacción de la clave de orden negaba una cadena (-('exacto'…)) y reventaba con TypeError capturado; corregida con marcador booleano ANTES de comitear (hallazgo propio, documentado). Prueba nueva P23.9 (--explica 'A' → nunca 30/30). Re-anclaje de contrato en el MISMO changeset (ADR-012). Autoriza: ADR-019 (changeset #82).",
+ "expect_hash": "ff368efbe068e4eddd62cee4b461743de5e3758d8548d58d3e458d47c4afa1c0",
+ "operations": [],
+ "contract_sync": true
+}

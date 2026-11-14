@@ -1,0 +1,35 @@
+{
+ "fase": "F22-Q-T11-ADV · H5 a LEY en dos fases secuenciales: A=check 51 ADVERSARIAL-VERIFIED (LEY) · B=TELEMETRÍA-COHERENTE (NIVEL 2 por medición)",
+ "secciones": [
+  "0_directiva: elevar H5 (adversarialidad y telemetría como práctica sin ley) usando lo existente (10 baterías + 4 diarios + PDR-041), validando cada recurso antes de usarlo. Dictamen previo del Evaluador Distinto: 'Gaps H5 confirmados. Procede registro + ley de checks 51 y 52'. Secuencia obligatoria no paralela.",
+  "1_parte_0 (I1): sesión F22-SES-029 · RECURSOS VALIDADOS POR MEDICIÓN: 10 baterías ✓ (f16 re-ejecutada 4/4) · 3 hallazgos tipo ataque ✓ con matiz (resultado=REFUTADO: la defensa aguantó — semántica correcta del taller) · 4 diarios vivos ✓ (7/236/20/8; las cifras 229/18 del directivo desactualizadas, declarado) · PDR-041 accepted ✓ · ADR-051/052 libres ✓ · límite F13 57344B con validate en 54134B (cabe sin dividir) · Bloque A pendiente NO tocado ✓. GAP MEDIDO: 48 changesets con impacto motor, 0 con batería registrada. CONCEPTO CORREGIDO: disparador = drift REAL de contrato, no contract_sync (las specs #317/#318 de datos puros también lo declaran — falso positivo medido).",
+  "2_fase_a (LEY, check 51): prompt ejecutor redactado con P-FORMULA-PROMPT-EJECUCION-001 (6/6 secciones, regex del propio patrón) · sandbox² VERDE con 3 negativas (sin battery_proof → PREFLIGHT_BATTERY_EXIGIDA; log sin CONFORME → SIN_VEREDICTO; sin hallazgo → ROJO del 51) · batería f16 4/4 PREVIA al commit · corrida real única #319 (ADR-051 accepted proponente≠evaluador + aristas + tareas A/ARB + battery_proof) · resolver del árbitre #320 (variante battery_proof ACEPTADA) · validate 51/51 VERDE ×2. Exención ADR-051-N01 medida en sandbox²: specs solo-pattern_upsert (ciclo drift-response del árbitre) NO exigen proof — sin ella la ley rompería la reparación del motor (P31); parche P31: criterio de re-anclaje específico (el proxy global daba falso negativo).",
+  "3_fase_b (decisión por medición): cotejo 8/8 [CONFORME] sobre el estado real — huecos=0 desde V4, desincronizados=0, incoherentes=0, fantasmas=0, PENDING=0, huérfanos=0, jev_sin_agente=0, broker_sin_ts=0 → 0 GAP REAL: NEW-06 cubre el denominador completo y jev/broker son auditoría pura (PDR-041 accepted). DECISIÓN: TELEMETRÍA-COHERENTE = NIVEL 2 (P-TELEMETRIA-COHERENTE-001, pattern_upsert con ref ADR-052 accepted + battery_proof telemetria-coherente [CONFORME] 8/8 + negativa hueco=1 RECHAZA) — el gate NO se infla (directiva cumplida): 51 checks antes y después, medido. El check 52 será exigible si una re-medición demuestra gap real (T.12).",
+  "4_remediaciones_declaradas (no ocultas, LOG completo): H07 huérfano ADR-052 → aristas por la puerta #322 · anclajes de eslabones #323-#335 (el check 49 exige tarea por changeset: la fase aprendió el patrón pre-ancla/cierre) · fuga de token PDR-041 en el patrón → reparación #330 (chequeo ⑦ del compilador VERDE) · 5 ABORTS #325-#329 por typo GOBERNANCIA→GOBERNANZA (evidencia forense del diario: la taxonomía cerrada rechazó) · la ley ADR-051 exigió battery_proof incluso a las specs de remediación de ESTA fase (demostración viva de que opera).",
+  "5_hijo_regenerado: motor con check 51 + battery_proof en la pared dentro del zip (grep-demostrado) · bóveda con 12 patrones (incluye P-TELEMETRIA-COHERENTE-001) · micro-test 9/9 · 0 filas del padre · fail-closed · clave nueva solo en memoria (identificador en hijo_estado.json) · NUCLEO_ORIGEN_SHA256 10d8fcb13f8e05c700eb990321a2374b8b83b29dce55e18a9776fcaa45f8c22b.",
+  "6_deudas_y_limites: ADR-051-N01 (exención árbitre: vector residual declarado — adoptar drift vía escanear/revalidar deja rastro forense) · la calidad semántica de la batería no se mide (la declara el agente, la audita el evaluador) · el gate verifica presencia/ancla del log, no re-ejecuta baterías · F22-S-T01 fuga de clave MANTENIDA (tolerancia declarada del Propietario) · Bloque A sigue pendiente con sus evaluadores (esta fase no lo tocó)."
+ ],
+ "verificacion": [
+  "validate 51/51 VERDE ×2 tras TODO (fase A + B + hijo) · GSH final f205452d155de64c4b038b51e5cfd75d33d05616cd5db10e3e1b3cbe5551f5e8",
+  "changesets 335 (287 aplicados · 48 abortados forenses) · 42 patrones activos · 3 hallazgos tipo test",
+  "gate: 51 checks tras FASE A (50→51, +1 exacto) e IDÉNTICO tras FASE B (51→51: la no-inflación por decisión medida, no por descuido)",
+  "batería f16 4/4 PREVIA al commit #319 (log [CONFORME] anclado) · cotejo 8/8 [CONFORME] FASE B (log anclado) · negativas: 3 de FASE A + 1 de FASE B, todas RECHAZAN",
+  "bóveda VERDE (compilador) · contratos VERDE 0 drifts · HIJO-VERIFIED VERDE (micro-test 9/9)",
+  "anti-fuga: clave del padre solo por canal separado/LLAVE_RESCATE; clave del hijo solo en memoria (identificador sha256 en hijo_estado.json); 0 fugas en artefactos"
+ ],
+ "criterios_aceptacion": {
+  "C51_1_pared_aborta": "PREFLIGHT_BATTERY_EXIGIDA demostrado",
+  "C51_2_log_sin_conforme": "PREFLIGHT_BATTERY_SIN_VEREDICTO demostrado",
+  "C51_3_gate_51": "51/51 VERDE ×2",
+  "C51_4_no_retroactivo": "48 pre-ley protegidos (validate VERDE)",
+  "CB_1_decision_por_medicion": "0 gap → NIVEL 2 (gate sin inflar)",
+  "C_hijo": "check 51 dentro + bóveda 12 patrones + micro-test 9/9",
+  "prompt_formula_6_secciones": "6/6 CONFORME (regex del patrón)"
+ },
+ "t11_t12": {
+  "FASE A · T.11 (qué NO se midió)": "la calidad semántica de la batería corrida (cobertura del cambio específico: la declara el agente, la audita el evaluador); no se exige ataque por fase (diseño: la batería es la prueba, no teatro); el gate verifica presencia/ancla del log, no re-ejecuta baterías",
+  "FASE A · T.12 (qué cambiaría la conclusión)": "si la pared no abortara mutación sin battery_proof la ley sería papel (negativa demostrada PREFLIGHT_BATTERY_EXIGIDA); si el 51 no diera ROJO sin hallazgo sería declarativo (negativa ADVERSARIAL_SIN_BATERIA); si el umbral 319 fuera retroactivo la historia real rompería el taller",
+  "FASE B · T.11 (qué NO se midió)": "la veracidad del contenido de jev/broker (auditoría pura sin lectores de gate: valor forense); la negativa del outcome borrado se demuestra por batería f8/f10 (USO_DENOMINADOR_HUECO), no re-ejecutada en esta fase",
+  "FASE B · T.12 (qué cambiaría la conclusión)": "si un diario gana lectores de gate o NEW-06 pierde cobertura, el gap se vuelve REAL y el check 52 pasa a exigible con negativa demostrada (borrar outcome → ROJO): re-medir en esa fase"
+ }
+}

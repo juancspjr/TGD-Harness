@@ -1,0 +1,160 @@
+{
+ "spec_version": "1.0",
+ "contract_sync": true,
+ "battery_proof": {
+  "bateria": "tgd_battery_f16.py",
+  "log": "f22qt11adv_bateria_f16.log"
+ },
+ "motivo": "F22-Q-T11-ADV FASE A: LEY de la adversarialidad — check 51 ADVERSARIAL-VERIFIED en diagnostic + wiring validate + battery_proof en la pared + P31 con criterio de re-anclaje específico (ADR-051, umbral 319). Batería f16 4/4 corrida ANTES (hallazgo F22QT11ADV-BAT). Negativas demostradas en sandbox: sin proof → ABORTA; log sin CONFORME → ABORTA.",
+ "operations": [
+  {
+   "op": "decision_upsert",
+   "id": "ADR-051",
+   "domain": "arquitectura",
+   "title": "Adversarialidad del Motor como Ley (check 51 ADVERSARIAL-VERIFIED)",
+   "decision_txt": "La práctica de correr baterías del motor antes de publicar mutaciones es LEY exigible por el gate: (i) cero drift real de contrato sin changeset aplicado que lo declare; (ii) todo changeset post-umbral 319 que aterrice mutación de módulos contratados tiene hallazgo tipo 'test' en audit_findings que lo cite; (iii) su spec persistida trae battery_proof {bateria, log} con log anclado y [CONFORME]. Disparador: drift REAL de contrato (no contract_sync). Exención ADR-051-N01 (medida en sandbox²): specs solo-pattern_upsert (ciclo drift-response del árbitro) no exigen proof — sin ella la ley rompería la reparación del motor (P31); vector residual declarado como deuda. No retroactivo: 48 changesets pre-ley quedan protegidos (medido F22QT11A-P0).",
+   "estado": "accepted",
+   "proponente_id": "agente@f22qt11adv",
+   "evaluador_id": "Propietario"
+  },
+  {
+   "op": "dependency_add",
+   "edges": [
+    {
+     "origen": "ADR-051",
+     "destino": "ADR-050",
+     "tipo_arista": "deriva",
+     "motivo": "F22-Q-T11-ADV: la adversarialidad como ley sigue a la separación de funciones (misma familia práctica→ley)"
+    },
+    {
+     "origen": "ADR-051",
+     "destino": "P-CONSTRUCCION-PLANES-001",
+     "tipo_arista": "autoriza",
+     "motivo": "F22-Q-T11-ADV: el patrón de planes exige sandbox² con negativas — esta ley nace de su propio cumplimiento"
+    },
+    {
+     "origen": "ADR-051",
+     "destino": "tgd_diagnostic_check.py",
+     "tipo_arista": "afecta",
+     "motivo": "check 51 ADVERSARIAL-VERIFIED vive en el módulo de diagnóstico (límite F13 de validate)"
+    },
+    {
+     "origen": "ADR-051",
+     "destino": "tgd_validate.py",
+     "tipo_arista": "afecta",
+     "motivo": "wiring del check 51 en el CHECKS del validador"
+    },
+    {
+     "origen": "ADR-051",
+     "destino": "tgd_preflight.py",
+     "tipo_arista": "afecta",
+     "motivo": "R14: battery_proof exigible en la pared ante drift de contrato"
+    },
+    {
+     "origen": "ADR-051",
+     "destino": "tgd_battery_f16.py",
+     "tipo_arista": "afecta",
+     "motivo": "P31 con criterio de re-anclaje específico (medido en sandbox²: el proxy global daba falso negativo)"
+    }
+   ]
+  },
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "F22-Q-T11-ADV-A",
+     "fase": "F22-Q-T11-ADV",
+     "objetivo": "FASE A: elevar H5-adversarial a LEY (check 51, ADR-051)",
+     "estado": "completada",
+     "prioridad": 2,
+     "changeset_id": 319,
+     "criterio_completitud": "check 51 en el gate (51 checks) · ADR-051 accepted · batería f16 4/4 PREVIA con hallazgo tipo test · battery_proof en spec · negativas ABORTAN de verdad",
+     "evidencia": "log_sandbox_t11adv.txt + log_ejecucion_t11adv.txt: NEGATIVA1 PREFLIGHT_BATTERY_EXIGIDA · NEGATIVA2 SIN_VEREDICTO · NEGATIVA3 ROJO · validate 51/51 ×2 · f22qt11adv_bateria_f16.log [CONFORME]"
+    },
+    {
+     "id": "F22-Q-T11-ADV-ARB",
+     "fase": "SIN-FASE",
+     "objetivo": "FASE A (cierre): eslabón del árbitre — variante battery_proof aceptada contra el código local",
+     "estado": "completada",
+     "prioridad": 2,
+     "changeset_id": 320,
+     "criterio_completitud": "el changeset del árbitre #320 queda anclado (check 49): remedio canónico de la divergencia de forma que la ley crea",
+     "evidencia": "log_ejecucion_t11adv.txt: [ARBITER] propuesta ACEPTADA gana ['battery_proof'] (por la puerta)"
+    }
+   ]
+  }
+ ],
+ "expect_hash": "7c46ac0e1e1c85303a38beaa4f7dafbc14f491c16174505113af6ee1104d8795",
+ "impacto": {
+  "nodos": [
+   "ADR-010",
+   "ADR-012",
+   "ADR-026",
+   "ADR-027",
+   "ADR-034",
+   "ADR-035",
+   "ADR-043",
+   "ADR-044",
+   "ADR-047",
+   "ADR-048",
+   "ADR-050",
+   "P-INTEGRIDAD-DECISION-001",
+   "tgd_amend.py",
+   "tgd_battery.py",
+   "tgd_battery_f15.py",
+   "tgd_battery_f16.py",
+   "tgd_checks_v2.py",
+   "tgd_common.py",
+   "tgd_connections_check.py",
+   "tgd_diagnostic_check.py",
+   "tgd_dict_check.py",
+   "tgd_graph.py",
+   "tgd_obs.py",
+   "tgd_pattern_arbiter.py",
+   "tgd_preflight.py",
+   "tgd_tasks_check.py",
+   "tgd_validate.py"
+  ],
+  "no_visibles": [],
+  "nodos_transitivos": [
+   "ADR-047",
+   "ADR-048",
+   "tgd_amend.py",
+   "tgd_apply_change.py",
+   "tgd_audit.py",
+   "tgd_battery.py",
+   "tgd_battery_f10.py",
+   "tgd_battery_f11.py",
+   "tgd_battery_f11b.py",
+   "tgd_battery_f11c.py",
+   "tgd_battery_f11d.py",
+   "tgd_battery_f15.py",
+   "tgd_battery_f16.py",
+   "tgd_battery_f8.py",
+   "tgd_battery_f9.py",
+   "tgd_broker.py",
+   "tgd_checks_v2.py",
+   "tgd_common.py",
+   "tgd_connections_check.py",
+   "tgd_connections_index.py",
+   "tgd_contract_scan.py",
+   "tgd_diagnostic_check.py",
+   "tgd_dict_check.py",
+   "tgd_evolve.py",
+   "tgd_generate_estado.py",
+   "tgd_generate_project_docs.py",
+   "tgd_generate_views.py",
+   "tgd_graph.py",
+   "tgd_init.py",
+   "tgd_jev_api.py",
+   "tgd_manifest.py",
+   "tgd_memory.py",
+   "tgd_obs.py",
+   "tgd_pattern_arbiter.py",
+   "tgd_preflight.py",
+   "tgd_tasks_check.py",
+   "tgd_telemetry.py",
+   "tgd_validate.py"
+  ]
+ }
+}

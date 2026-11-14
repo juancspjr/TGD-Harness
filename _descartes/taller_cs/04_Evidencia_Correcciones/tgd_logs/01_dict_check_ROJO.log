@@ -1,0 +1,35 @@
+==============================================================================
+TGD · tgd_dict_check.py — cotejo del diccionario contra figuras y átomos
+==============================================================================
+figure_labels activas (etiquetas únicas por nivel): 65
+flows activos (entradas únicas por nivel)         : 64
+
+── Chequeo 1 · correspondencia figura ↔ diccionario (DICT_FLOW_MISSING / DICT_DRIFT)
+   MATEMÁTICA: 65 etiquetas ≠ 64 entradas → declarar 'cotejadas, cero defectos' es imposible (falso verde).
+   --- figure_labels (etiquetas en figuras vigentes)
+   +++ flows (entradas del diccionario)
+   - [nivel 2] "enmienda pendiente"  (P6.2 → P1)   ← etiqueta SIN entrada: DICT_FLOW_MISSING
+
+── Chequeo 2 · composiciones contra átomos §7 / registros §9 / alfabetos (DICT_ATOM_UNDEFINED)
+   tokens usados en composiciones de FLUJOS sin definición: 5
+   - claim  ← colateral: la auditoría externa NO lo listó
+       usado en: flujo #25 [nivel 1] "claims + artefactos"
+       usado en: flujo #33 [nivel 1] "claims al acta"
+       usado en: flujo #64 [nivel 3] "claims + artefactos"
+   - clave_caché  ← listado por la auditoría (F02)
+       usado en: flujo #58 [nivel 3] "qué ya corrió"
+   - max_age  ← colateral: la auditoría externa NO lo listó
+       usado en: flujo #7 [nivel 0] "ancla con frescura"
+       usado en: flujo #27 [nivel 1] "ancla con frescura"
+   - opcion_resolucion  ← colateral: la auditoría externa NO lo listó
+       usado en: flujo #43 [nivel 2] "conflictos + opciones"
+   - ref_nivel1  ← colateral: la auditoría externa NO lo listó
+       usado en: flujo #16 [nivel 1] "autorizan"
+   (nota: campos estructurales internos de registros §9, exigibles solo si un FLUJO los usa como componente — no contados como defecto: alcance, alternativa, archivo_afectado, autoridad, bandera_obsoleta, caducidad, ciclo, consecuencias, contexto, cotejo_por_script, decision, disenso, dueño, evidencia, firma, firma_juez, herramienta, id_acta, id_entrada, id_nodo_destino, id_nodo_origen, id_test, invalidacion, limite_exports, limite_tamano, nombre, parametro, plazo, reemplaza_a, reemplazado_por, remediacion, resultado, ruta_destino, salida, texto_del_criterio, tipo, tipo_de_conexion, tipo_media, ts_sincronizado, turno, ubicacion_en_fuente, ultima_ejecucion_vigente)
+
+── Chequeo 3 · escritores declarados (STORE_WRITER_UNDECLARED)
+   VERDE: los 11 almacenes/particiones declaran escritor único.
+
+==============================================================================
+VEREDICTO: ROJO — 6 defecto(s) de diccionario (1 DICT_FLOW_MISSING, 0 DICT_DRIFT, 5 DICT_ATOM_UNDEFINED, 0 STORE_WRITER_UNDECLARED)
+exit_code=1

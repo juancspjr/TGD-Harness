@@ -1,0 +1,359 @@
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#EFF6FF","primaryBorderColor":"#3B82F6","primaryTextColor":"#1E293B","lineColor":"#94A3B8","fontSize":"14px","fontFamily":"sans-serif"}}}%%
+erDiagram
+  audit_findings {
+    string finding_id PK
+    string session_id
+    int fase
+    string tipo
+    string objetivo
+    string hipotesis
+    string comando
+    string salida_hash
+    string resultado
+    string antes
+    string despues
+    string veredicto
+  }
+  audit_reasoning {
+    int razon_id PK
+    string finding_id
+    int paso
+    string tipo_paso
+    string contenido
+    string referencia
+  }
+  audit_sessions {
+    string session_id PK
+    int fase
+    string rol_emisor
+    string agente_id
+    string ts_inicio
+    string ts_fin
+    string alcance
+    string veredicto
+    string gsh_al_cierre
+  }
+  broker_events {
+    int id PK
+    string ts
+    string agente_id
+    string herramienta
+    string comando
+    string resultado
+    string code
+    string detalle
+    string token_hash
+    int ttl_s
+    string snapshot_ruta
+    string latencia_ms
+    string version_motor
+    string actor_tipo
+    string rol
+    int pasada
+    int id_padre
+  }
+  changeset_outcome {
+    int id PK
+    int changeset_id
+    string proyecto_id
+    int memoria_generacion
+    int n_ops
+    int n_usos
+    string veredicto_final
+    string version_motor
+    string ts
+  }
+  changeset_spec {
+    int changeset_id PK
+    string spec_sha256
+    string spec_json
+    string ts
+  }
+  changesets {
+    int id PK
+    string ts
+    string motivo
+    string state_hash_before
+    string state_hash_after
+    int cambios
+    string estado
+    string agente_id
+  }
+  contracts {
+    string ruta_archivo PK
+    int limite_tamano
+    int limite_exports
+    int limite_fanout
+    string simbolos
+    string conexiones
+    string refs_nivel1
+    int version
+    string hash_codigo
+    string generador
+    string ts_sincronizado
+  }
+  criteria {
+    string code PK
+    string decision_id
+    string criterion
+    string severity
+    string cotejo
+  }
+  debts {
+    string id PK
+    string hallazgo
+    string categoria
+    string motivo
+    string fecha
+    string plazo
+    string estado
+  }
+  decisions {
+    string id PK
+    string domain
+    string title
+    string estado
+    string fecha
+    string decision_txt
+    string nota_enmienda
+    string supersedes
+    string replaced_by
+    string proponente_id
+    string evaluador_id
+  }
+  defect_log {
+    int id PK
+    string ts
+    string fallo_id
+    string code
+    string detalle
+    string estado
+  }
+  deliverables {
+    int id PK
+    string nombre
+    string sha256
+    string gsh
+    int changeset_id
+    string ts
+  }
+  dependencies {
+    string origen PK
+    string destino PK
+    string tipo_arista PK
+    string estado
+    string motivo
+  }
+  domain_bindings {
+    string clave PK
+    string valor
+    string tipo_valor
+    string descripcion
+    string ref_decision
+    string estado
+  }
+  domain_literals {
+    string literal PK
+    string fuente
+  }
+  elements {
+    string id PK
+    string formato_dominio
+    string regla
+    string ref_decision
+    string estado
+  }
+  entities {
+    string id PK
+    string kind
+    string name
+    string descripcion
+    string hash_identidad
+    string ref_decision
+  }
+  figure_labels {
+    int id PK
+    int nivel
+    string etiqueta
+    string origen
+    string destino
+    string estado
+    string motivo
+  }
+  flows {
+    int id PK
+    int nivel
+    string etiqueta
+    string composicion
+    string origen
+    string destino
+    string estado
+    string motivo
+  }
+  graph_derivations {
+    int id PK
+    int changeset_id
+    string regla
+    int nodos
+    int aristas
+    string detalle
+    string ts
+  }
+  impact_analyses {
+    int id PK
+    int changeset_id
+    string rol
+    string nodo
+    string via
+    string ts
+  }
+  jev_evaluations {
+    int id PK
+    string ts
+    string agente_id
+    string spec_sha256
+    string veredicto
+    string score
+    string banda
+    string modelo
+    string estado_jev
+    string detalle
+    string latencia_ms
+    string version_motor
+    string evaluado_id
+  }
+  pattern_absorptions {
+    int id PK
+    string absorcion_id
+    string proyecto_origen_id
+    int changeset_absorcion
+    string estado
+    int patrones_heredados
+    int patrones_aceptados
+    int patrones_rechazados
+    int ops_dominio_verificadas
+    int changeset_cierre
+  }
+  pattern_proposals {
+    int id PK
+    string proposal
+    string estado
+    int changeset_origen
+    string motivo_rechazo
+    string scope
+    string proyecto_id
+  }
+  preflight_rejects {
+    int id PK
+    string ts
+    string agente_id
+    string code
+    string detalle
+    string origen
+    string ruta_spec
+    string spec_original
+    string spec_sha256
+    string latencia_ms
+    string version_motor
+  }
+  processes {
+    string id PK
+    string parent_id
+    int level
+    string name
+    string description
+    string rol
+  }
+  ssot_meta {
+    string key PK
+    string value
+  }
+  store_records {
+    string store_id PK
+    string registro PK
+    string composicion
+  }
+  store_writers {
+    string store_id PK
+    string writer PK
+    string registro PK
+    string motivo
+  }
+  stores {
+    string id PK
+    string name
+    string writer
+    string tech
+    string description
+  }
+  system_pattern_usage {
+    int id PK
+    string patron_id
+    int changeset_id
+    string proyecto_id
+    int memoria_generacion
+    int n_ops
+    string veredicto_final
+    string version_motor
+    string ultimo_uso
+    string estado
+    string created_at
+    string updated_at
+  }
+  system_patterns {
+    int id PK
+    string categoria
+    string tipo
+    string disparador
+    string antipatron
+    string solucion
+    string origen
+    string confianza
+    int frecuencia
+    string estado
+    string patron_id
+    string severidad
+    string fuente_verificada
+    string pattern_type
+    string operation_type
+    string canonical_shape
+    string semantic_rules
+    string hash_codigo
+    int success_count
+    int first_seen_cs
+    int last_success_cs
+    string scope
+    string proyecto_id
+    int requiere_revalidacion
+  }
+  tasks {
+    string id PK
+    string fase
+    string objetivo
+    string estado
+    int prioridad
+    int changeset_id
+    string criterio_completitud
+    string evidencia
+    string motivo_salto
+    string reservada_a
+  }
+  views {
+    int id PK
+    string ruta
+    string sha256
+    string ts
+  }
+
+  audit_sessions ||--o{ audit_findings : "session_id -> session_id"
+  audit_findings ||--o{ audit_reasoning : "finding_id -> finding_id"
+  broker_events ||--o{ broker_events : "id_padre -> id"
+  changesets ||--o{ changeset_spec : "changeset_id -> id"
+  decisions ||--o{ criteria : "decision_id -> id"
+  decisions ||--o{ domain_bindings : "ref_decision -> id"
+  decisions ||--o{ elements : "ref_decision -> id"
+  decisions ||--o{ entities : "ref_decision -> id"
+  processes ||--o{ processes : "parent_id -> id"
+  stores ||--o{ store_records : "store_id -> id"
+  stores ||--o{ store_writers : "store_id -> id"
+  processes ||--o{ stores : "writer -> id"

@@ -1,0 +1,4 @@
+bateria: f5_ast (copia limpia sbx_bat_f5b)
+pre-sync (drift esperado por la mutacion): VEREDICTO: ROJO — 47/53 verificaciones conformes, 6 defecto(s) bloqueante(s)
+post-sync: VEREDICTO: ROJO — 50/53 verificaciones conformes, 3 defecto(s) bloqueante(s)
+[CONFORME] hash AST + proof ligado; comentario no marca drift (churn cerrado)

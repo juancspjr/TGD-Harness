@@ -1,0 +1,1087 @@
+{
+ "formato": "TGD_Pattern_Vault/1",
+ "generacion": 1,
+ "regla": "la_memoria_consulta_nunca_ejecuta;_sin_lenguaje_humano;_sin_dominio_de_origen",
+ "taxonomia_cerrada": {
+  "GOBERNANZA": [
+   "concurrencia",
+   "cadena_estado",
+   "integridad_contratos",
+   "refactor_sobre_limite",
+   "cableado_dominio",
+   "escritura_gobernada"
+  ],
+  "ARQUITECTURA_RENDIMIENTO": [
+   "capacidad_guard",
+   "fanout_proceso",
+   "indice_datos"
+  ],
+  "RESILIENCIA": [
+   "rollback_por_constraint",
+   "manejo_errores",
+   "fallo_externo",
+   "publicacion_una_corrida"
+  ],
+  "ERGONOMIA_MANTENIBILIDAD": [
+   "documentacion_ejecutable",
+   "estructura_adr",
+   "division_archivos"
+  ],
+  "INTEGRACION_ABSORCION": [
+   "sandbox_herramienta",
+   "adaptacion_esquema",
+   "onboarding_proyecto"
+  ],
+  "SEGURIDAD_HACKER": [
+   "fuga_secretos",
+   "entropia_insuficiente",
+   "siembra_ajena",
+   "absorcion_sin_puerta",
+   "desincronizacion_publicaciones",
+   "reprogramacion_instrucciones",
+   "carrera_escritores"
+  ],
+  "MODELOS_DECISION": [
+   "verdad_antes_que_codigo",
+   "prohibicion_amnistia",
+   "deuda_declarada"
+  ]
+ },
+ "patrones": [
+  {
+   "id": "PAT-GOB-CONC-001",
+   "categoria": "GOBERNANZA",
+   "tipo": "concurrencia",
+   "disparador": {
+    "evento": "STATE_OUTDATED",
+    "contexto": {
+     "escritores": 2,
+     "fase": "amend"
+    }
+   },
+   "antipatron": {
+    "causa": "guardia_de_optimismo_leida_fuera_de_la_transaccion",
+    "efecto": "cadena_de_changesets_bifurcada"
+   },
+   "solucion": {
+    "macro_accion": "guardia_dentro_de_begin_immediate",
+    "pasos": [
+     "begin_immediate",
+     "leer_h0",
+     "verificar_h0",
+     "escribir",
+     "commit"
+    ],
+    "verificacion": [
+     "P17",
+     "H02"
+    ]
+   },
+   "origen": {
+    "fuente": "auditoria_fase_7",
+    "ref": "NEW-K"
+   },
+   "confianza": 0.95,
+   "frecuencia": 1,
+   "estado": "active"
+  },
+  {
+   "id": "PAT-GOB-EST-002",
+   "categoria": "GOBERNANZA",
+   "tipo": "cadena_estado",
+   "disparador": {
+    "code": "CHAIN_ID_GAP",
+    "contexto": {
+     "tabla": "changesets"
+    }
+   },
+   "antipatron": {
+    "causa": "mutacion_fuera_de_changeset",
+    "efecto": "cadena_no_verificable"
+   },
+   "solucion": {
+    "macro_accion": "toda_mutacion_por_changeset",
+    "pasos": [
+     "abrir_sesion_escritura",
+     "op_gobernada",
+     "cerrar_sesion"
+    ],
+    "verificacion": [
+     "H02",
+     "NEW-01"
+    ]
+   },
+   "origen": {
+    "fuente": "motor",
+    "ref": "ADR-015_sintetizado"
+   },
+   "confianza": 0.9,
+   "frecuencia": 1,
+   "estado": "active"
+  },
+  {
+   "id": "PAT-GOB-CTR-003",
+   "categoria": "GOBERNANZA",
+   "tipo": "integridad_contratos",
+   "disparador": {
+    "code": "CONTRACT_DRIFT",
+    "contexto": {
+     "fase": "post_codigo"
+    }
+   },
+   "antipatron": {
+    "causa": "codigo_movido_sin_reanclar_contratos",
+    "efecto": "raiz_de_confianza_rota"
+   },
+   "solucion": {
+    "macro_accion": "contract_sync_en_la_misma_transaccion",
+    "pasos": [
+     "cambios_de_codigo",
+     "contract_sync",
+     "commit_unico"
+    ],
+    "verificacion": [
+     "F09",
+     "tgd_contract_scan--verificar"
+    ]
+   },
+   "origen": {
+    "fuente": "motor",
+    "ref": "ADR-012_sintetizado"
+   },
+   "confianza": 0.9,
+   "frecuencia": 1,
+   "estado": "active"
+  },
+  {
+   "id": "PAT-GOB-FAN-004",
+   "categoria": "GOBERNANZA",
+   "tipo": "refactor_sobre_limite",
+   "disparador": {
+    "code": "CONTRACT_FANOUT_EXCEEDED",
+    "contexto": {
+     "artefacto": "script_motor"
+    }
+   },
+   "antipatron": {
+    "causa": "archivo_o_proceso_excede_limite_declarado",
+    "efecto": "abort_en_amend"
+   },
+   "solucion": {
+    "macro_accion": "dividir_artefacto_y_enmendar_limite",
+    "pasos": [
+     "extraer_modulo",
+     "declarar_contratos_nuevos",
+     "enmienda",
+     "reanclar"
+    ],
+    "verificacion": [
+     "H06"
+    ]
+   },
+   "origen": {
+    "fuente": "historia_taller",
+    "ref": "abortos_reales_clase_E-FANOUT"
+   },
+   "confianza": 0.85,
+   "frecuencia": 2,
+   "estado": "active"
+  },
+  {
+   "id": "PAT-GOB-DOM-005",
+   "categoria": "GOBERNANZA",
+   "tipo": "cableado_dominio",
+   "disparador": {
+    "code": "DOMINIO_SIN_ANCLAR",
+    "contexto": {
+     "proyecto": "nuevo"
+    }
+   },
+   "antipatron": {
+    "causa": "ids_del_proyecto_anterior_cableados_en_checks",
+    "efecto": "techo_de_veredicto_en_proyectos_nuevos"
+   },
+   "solucion": {
+    "macro_accion": "separar_invariante_de_nombre",
+    "pasos": [
+     "invariante_en_codigo",
+     "nombres_en_domain_bindings",
+     "NEW-04"
+    ],
+    "verificacion": [
+     "NEW-04",
+     "P19"
+    ]
+   },
+   "origen": {
+    "fuente": "auditoria_fase_7",
+    "ref": "NEW-F"
+   },
+   "confianza": 0.95,
+   "frecuencia": 1,
+   "estado": "active"
+  },
+  {
+   "id": "PAT-GOB-ESC-006",
+   "categoria": "GOBERNANZA",
+   "tipo": "escritura_gobernada",
+   "disparador": {
+    "evento": "apertura_de_escritura_directa",
+    "contexto": {
+     "herramienta": "sqlite_cli"
+    }
+   },
+   "antipatron": {
+    "causa": "escritura_sin_sesion_del_motor",
+    "efecto": "guard_rechaza_o_hash_diverge"
+   },
+   "solucion": {
+    "macro_accion": "solo_por_sesion_del_motor",
+    "pasos": [
+     "tgd_amend_con_op_nombrada"
+    ],
+    "verificacion": [
+     "NEW-01"
+    ]
+   },
+   "origen": {
+    "fuente": "motor",
+    "ref": "ADR-015_sintetizado"
+   },
+   "confianza": 0.95,
+   "frecuencia": 1,
+   "estado": "active"
+  },
+  {
+   "id": "PAT-ARQ-CAP-007",
+   "categoria": "ARQUITECTURA_RENDIMIENTO",
+   "tipo": "capacidad_guard",
+   "disparador": {
+    "evento": "carga_masiva",
+    "contexto": {
+     "inserciones": ">10000"
+    }
+   },
+   "antipatron": {
+    "causa": "sesion_de_escritura_mal_usada",
+    "efecto": "lentitud_o_deadlock"
+   },
+   "solucion": {
+    "macro_accion": "sesion_unica_mas_checkpoint",
+    "pasos": [
+     "abrir_sesion",
+     "lote",
+     "checkpoint_cerrado"
+    ],
+    "verificacion": [
+     "E1"
+    ],
+    "dato": {
+     "inserciones_por_segundo_bajo_guard_total": 138000
+    }
+   },
+   "origen": {
+    "fuente": "auditoria_fase_7",
+    "ref": "A7-11"
+   },
+   "confianza": 0.9,
+   "frecuencia": 1,
+   "estado": "active"
+  },
+  {
+   "id": "PAT-ARQ-FAN-008",
+   "categoria": "ARQUITECTURA_RENDIMIENTO",
+   "tipo": "fanout_proceso",
+   "disparador": {
+    "code": "PROCESS_FANOUT_EXCEEDED",
+    "contexto": {
+     "artefacto": "proceso"
+    }
+   },
+   "antipatron": {
+    "causa": "proceso_con_mas_responsabilidades_que_limite",
+    "efecto": "deuda_de_refactor"
+   },
+   "solucion": {
+    "macro_accion": "dividir_proceso_con_criterio",
+    "pasos": [
+     "identificar_responsabilidades",
+     "subprocesos",
+     "criterio_verificable"
+    ],
+    "verificacion": [
+     "criterio_del_proyecto"
+    ]
+   },
+   "origen": {
+    "fuente": "deuda_taller",
+    "ref": "DEUDA_fanout_de_proceso"
+   },
+   "confianza": 0.6,
+   "frecuencia": 1,
+   "estado": "active"
+  },
+  {
+   "id": "PAT-ARQ-IDX-009",
+   "categoria": "ARQUITECTURA_RENDIMIENTO",
+   "tipo": "indice_datos",
+   "disparador": {
+    "evento": "consulta_frecuente",
+    "contexto": {
+     "patron": "filtro_por_estado_y_tabla"
+    }
+   },
+   "antipatron": {
+    "causa": "escaneo_completo_en_diario",
+    "efecto": "validador_lento_con_historia_larga"
+   },
+   "solucion": {
+    "macro_accion": "indice_por_clave_de_consulta",
+    "pasos": [
+     "identificar_patron",
+     "CREATE_INDEX_por_changeset"
+    ],
+    "verificacion": [
+     "E1"
+    ]
+   },
+   "origen": {
+    "fuente": "auditoria_fase_7",
+    "ref": "META-6"
+   },
+   "confianza": 0.6,
+   "frecuencia": 1,
+   "estado": "active"
+  },
+  {
+   "id": "PAT-RES-FK-010",
+   "categoria": "RESILIENCIA",
+   "tipo": "rollback_por_constraint",
+   "disparador": {
+    "code": "E-FK",
+    "contexto": {
+     "fase": "amend"
+    }
+   },
+   "antipatron": {
+    "causa": "op_referencia_fila_inexistente",
+    "efecto": "abort_rollback"
+   },
+   "solucion": {
+    "macro_accion": "orden_padres_antes_que_hijos",
+    "pasos": [
+     "verificar_existencia_previa",
+     "insertar_padres",
+     "insertar_hijos"
+    ],
+    "verificacion": [
+     "tgd_memory--explica_E-FK"
+    ]
+   },
+   "origen": {
+    "fuente": "historia_taller",
+    "ref": "abortos_reales_clase_E-FK"
+   },
+   "confianza": 0.9,
+   "frecuencia": 2,
+   "estado": "active"
+  },
+  {
+   "id": "PAT-RES-UNQ-011",
+   "categoria": "RESILIENCIA",
+   "tipo": "rollback_por_constraint",
+   "disparador": {
+    "code": "E-UNIQ",
+    "contexto": {
+     "fase": "amend"
+    }
+   },
+   "antipatron": {
+    "causa": "insert_duplicado_en_clave_unica",
+    "efecto": "abort_rollback"
+   },
+   "solucion": {
+    "macro_accion": "upsert_o_verificar_previo",
+    "pasos": [
+     "consultar_clave",
+     "upsert_si_aplica"
+    ],
+    "verificacion": [
+     "P20"
+    ]
+   },
+   "origen": {
+    "fuente": "historia_taller",
+    "ref": "aborto_real_clase_E-UNIQ"
+   },
+   "confianza": 0.9,
+   "frecuencia": 1,
+   "estado": "active"
+  },
+  {
+   "id": "PAT-RES-CHK-012",
+   "categoria": "RESILIENCIA",
+   "tipo": "rollback_por_constraint",
+   "disparador": {
+    "code": "E-CHK",
+    "contexto": {
+     "fase": "amend"
+    }
+   },
+   "antipatron": {
+    "causa": "valor_fuera_de_dominio_cerrado",
+    "efecto": "abort_rollback"
+   },
+   "solucion": {
+    "macro_accion": "usar_solo_valores_del_dominio_declarado",
+    "pasos": [
+     "leer_CHECK_de_la_tabla",
+     "corregir_valor"
+    ],
+    "verificacion": [
+     "dict_check"
+    ]
+   },
+   "origen": {
+    "fuente": "historia_taller",
+    "ref": "aborto_real_clase_E-CHK"
+   },
+   "confianza": 0.9,
+   "frecuencia": 1,
+   "estado": "active"
+  },
+  {
+   "id": "PAT-RES-EXT-013",
+   "categoria": "RESILIENCIA",
+   "tipo": "fallo_externo",
+   "disparador": {
+    "evento": "fallo_de_herramienta_externa",
+    "contexto": {
+     "origen": "mcp_o_api"
+    }
+   },
+   "antipatron": {
+    "causa": "continuar_tras_fallo_parcial",
+    "efecto": "estado_inconsistente"
+   },
+   "solucion": {
+    "macro_accion": "fail_closed_total",
+    "pasos": [
+     "abortar",
+     "dejar_constancia_en_diario",
+     "reintentar_desde_cero"
+    ],
+    "verificacion": [
+     "ADR_resiliencia"
+    ]
+   },
+   "origen": {
+    "fuente": "motor",
+    "ref": "ADR-015_sintetizado"
+   },
+   "confianza": 0.85,
+   "frecuencia": 1,
+   "estado": "active"
+  },
+  {
+   "id": "PAT-RES-PUB-014",
+   "categoria": "RESILIENCIA",
+   "tipo": "publicacion_una_corrida",
+   "disparador": {
+    "code": "STALE_PUBLICATION",
+    "contexto": {
+     "corrida": "primera"
+    }
+   },
+   "antipatron": {
+    "causa": "render_del_contador_antes_de_registrar",
+    "efecto": "abort_en_primer_ciclo"
+   },
+   "solucion": {
+    "macro_accion": "registrar_publicacion_antes_del_render_final",
+    "pasos": [
+     "registrar",
+     "render"
+    ],
+    "verificacion": [
+     "P21"
+    ]
+   },
+   "origen": {
+    "fuente": "auditoria_fase_7",
+    "ref": "NEW-H"
+   },
+   "confianza": 0.9,
+   "frecuencia": 1,
+   "estado": "active"
+  },
+  {
+   "id": "PAT-ERG-DOC-015",
+   "categoria": "ERGONOMIA_MANTENIBILIDAD",
+   "tipo": "documentacion_ejecutable",
+   "disparador": {
+    "code": "OPERACION_INVALIDA",
+    "contexto": {
+     "origen": "ejemplo_de_skill"
+    }
+   },
+   "antipatron": {
+    "causa": "documentacion_desincronizada_del_motor",
+    "efecto": "rollback_al_pie_de_la_letra"
+   },
+   "solucion": {
+    "macro_accion": "todo_ejemplo_debe_ser_ejecutable_y_probado",
+    "pasos": [
+     "ejemplo_literal_en_bateria"
+    ],
+    "verificacion": [
+     "P20"
+    ]
+   },
+   "origen": {
+    "fuente": "auditoria_fase_7",
+    "ref": "NEW-G"
+   },
+   "confianza": 0.9,
+   "frecuencia": 1,
+   "estado": "active"
+  },
+  {
+   "id": "PAT-ERG-EST-016",
+   "categoria": "ERGONOMIA_MANTENIBILIDAD",
+   "tipo": "estructura_adr",
+   "disparador": {
+    "evento": "redaccion_de_enmienda",
+    "contexto": {
+     "artefacto": "adr"
+    }
+   },
+   "antipatron": {
+    "causa": "adr_sin_criterio_verificable",
+    "efecto": "decision_inauditable"
+   },
+   "solucion": {
+    "macro_accion": "adr_con_contexto_decision_consecuencias_y_criterio",
+    "pasos": [
+     "contexto",
+     "decision",
+     "consecuencias",
+     "criterio_con_codigo"
+    ],
+    "verificacion": [
+     "criteria_table"
+    ]
+   },
+   "origen": {
+    "fuente": "motor",
+    "ref": "ADR-012_sintetizado"
+   },
+   "confianza": 0.85,
+   "frecuencia": 1,
+   "estado": "active"
+  },
+  {
+   "id": "PAT-ERG-DIV-017",
+   "categoria": "ERGONOMIA_MANTENIBILIDAD",
+   "tipo": "division_archivos",
+   "disparador": {
+    "evento": "archivo_en_crecimiento",
+    "contexto": {
+     "limite": "contratos"
+    }
+   },
+   "antipatron": {
+    "causa": "monolito",
+    "efecto": "fanout_excedido_a_futuro"
+   },
+   "solucion": {
+    "macro_accion": "modulo_por_responsabilidad_con_contrato_propio",
+    "pasos": [
+     "extraer",
+     "contratos",
+     "reanclar"
+    ],
+    "verificacion": [
+     "H06"
+    ]
+   },
+   "origen": {
+    "fuente": "deuda_taller",
+    "ref": "DEUDA_nucleo_limpio"
+   },
+   "confianza": 0.7,
+   "frecuencia": 1,
+   "estado": "active"
+  },
+  {
+   "id": "PAT-INT-SBX-018",
+   "categoria": "INTEGRACION_ABSORCION",
+   "tipo": "sandbox_herramienta",
+   "disparador": {
+    "evento": "absorcion_de_herramienta",
+    "contexto": {
+     "origen": "externo"
+    }
+   },
+   "antipatron": {
+    "causa": "uso_directo_sin_puerta",
+    "efecto": "bypass_de_gobernanza"
+   },
+   "solucion": {
+    "macro_accion": "capability_declare_con_autorizacion_previa",
+    "pasos": [
+     "cuarentena",
+     "declarar_con_autoriza",
+     "naturalizar"
+    ],
+    "verificacion": [
+     "ABSORPTION_GATE_BYPASS",
+     "P22"
+    ]
+   },
+   "origen": {
+    "fuente": "auditoria_fase_7",
+    "ref": "NEW-J"
+   },
+   "confianza": 0.9,
+   "frecuencia": 1,
+   "estado": "active"
+  },
+  {
+   "id": "PAT-INT-SCH-019",
+   "categoria": "INTEGRACION_ABSORCION",
+   "tipo": "adaptacion_esquema",
+   "disparador": {
+    "evento": "nuevo_requisito_estructural",
+    "contexto": {
+     "esquema": "vivo"
+    }
+   },
+   "antipatron": {
+    "causa": "ddl_directo_sin_version",
+    "efecto": "motores_y_bases_incompatibles"
+   },
+   "solucion": {
+    "macro_accion": "schema_version_mas_changeset_declarativo",
+    "pasos": [
+     "SCHEMA_VERSION",
+     "preparar_schema_vN",
+     "changeset",
+     "fail_closed_adelante"
+    ],
+    "verificacion": [
+     "META-5"
+    ]
+   },
+   "origen": {
+    "fuente": "auditoria_fase_7",
+    "ref": "META-5"
+   },
+   "confianza": 0.85,
+   "frecuencia": 1,
+   "estado": "active"
+  },
+  {
+   "id": "PAT-INT-ONB-020",
+   "categoria": "INTEGRACION_ABSORCION",
+   "tipo": "onboarding_proyecto",
+   "disparador": {
+    "evento": "proyecto_nuevo",
+    "contexto": {
+     "nucleo": "evolutivo"
+    }
+   },
+   "antipatron": {
+    "causa": "onboarding_sin_dominio_ni_memoria",
+    "efecto": "proyecto_ciego"
+   },
+   "solucion": {
+    "macro_accion": "sembrar_dominio_y_memoria_antes_de_publicar",
+    "pasos": [
+     "domain_bindings",
+     "tgd_memory--semilla",
+     "publicar"
+    ],
+    "verificacion": [
+     "NEW-04",
+     "NEW-05",
+     "P23"
+    ]
+   },
+   "origen": {
+    "fuente": "fase_7_5",
+    "ref": "Paso_2_y_2cuarto"
+   },
+   "confianza": 0.9,
+   "frecuencia": 1,
+   "estado": "active"
+  },
+  {
+   "id": "PAT-SEG-KEY-021",
+   "categoria": "SEGURIDAD_HACKER",
+   "tipo": "fuga_secretos",
+   "disparador": {
+    "hipotesis": "extraer_clave_del_paquete"
+   },
+   "antipatron": {
+    "ataque": "lectura_de_archivo_de_clave",
+    "defensa_actual": "clave_nueva_por_nucleo_mas_canal_externo"
+   },
+   "solucion": {
+    "macro_accion": "tres_valores_por_canal_separado",
+    "pasos": [
+     "hash_global",
+     "firma_hmac",
+     "sha256_zip",
+     "canal_independiente"
+    ],
+    "verificacion": [
+     "A7-03"
+    ]
+   },
+   "origen": {
+    "fuente": "auditoria_fase_7",
+    "ref": "A7-03_y_canal_externo"
+   },
+   "confianza": 0.9,
+   "frecuencia": 1,
+   "estado": "active"
+  },
+  {
+   "id": "PAT-SEG-ENT-022",
+   "categoria": "SEGURIDAD_HACKER",
+   "tipo": "entropia_insuficiente",
+   "disparador": {
+    "hipotesis": "clave_predecible"
+   },
+   "antipatron": {
+    "ataque": "prediccion_de_clave",
+    "defensa_actual": "os.urandom_32"
+   },
+   "solucion": {
+    "macro_accion": "generador_criptografico_verificado_en_bateria",
+    "pasos": [
+     "urandom",
+     "prueba_de_entropia"
+    ],
+    "verificacion": [
+     "A7-04"
+    ]
+   },
+   "origen": {
+    "fuente": "auditoria_fase_7",
+    "ref": "A7-04"
+   },
+   "confianza": 0.9,
+   "frecuencia": 1,
+   "estado": "active"
+  },
+  {
+   "id": "PAT-SEG-SMB-023",
+   "categoria": "SEGURIDAD_HACKER",
+   "tipo": "siembra_ajena",
+   "disparador": {
+    "hipotesis": "el_llm_tonto_ejecuta_herramientas_del_proyecto_anterior"
+   },
+   "antipatron": {
+    "ataque": "herramienta_sembradora_viaja_en_el_nucleo",
+    "defensa_actual": "exclusion_y_chequeo_de_prefijos"
+   },
+   "solucion": {
+    "macro_accion": "nucleo_sin_sembradores_y_chequeo_de_rastro",
+    "pasos": [
+     "excluir_sembradores",
+     "scan_prefijos"
+    ],
+    "verificacion": [
+     "P18"
+    ]
+   },
+   "origen": {
+    "fuente": "auditoria_fase_7",
+    "ref": "NEW-E"
+   },
+   "confianza": 0.9,
+   "frecuencia": 1,
+   "estado": "active"
+  },
+  {
+   "id": "PAT-SEG-BYP-024",
+   "categoria": "SEGURIDAD_HACKER",
+   "tipo": "absorcion_sin_puerta",
+   "disparador": {
+    "hipotesis": "bypass_del_gate_con_herramienta_externa"
+   },
+   "antipatron": {
+    "ataque": "mcp_o_plugin_sin_autorizacion",
+    "defensa_actual": "gate_de_absorcion"
+   },
+   "solucion": {
+    "macro_accion": "codigo_estable_al_faltar_autorizacion",
+    "pasos": [
+     "capability_declare",
+     "ABSORPTION_GATE_BYPASS"
+    ],
+    "verificacion": [
+     "P22"
+    ]
+   },
+   "origen": {
+    "fuente": "auditoria_fase_7",
+    "ref": "A7-08"
+   },
+   "confianza": 0.9,
+   "frecuencia": 1,
+   "estado": "active"
+  },
+  {
+   "id": "PAT-SEG-PUB-025",
+   "categoria": "SEGURIDAD_HACKER",
+   "tipo": "desincronizacion_publicaciones",
+   "disparador": {
+    "hipotesis": "amnistia_aritmetica_entre_publicaciones"
+   },
+   "antipatron": {
+    "ataque": "totales_que_no_cuadran",
+    "defensa_actual": "coherencia_de_publicaciones"
+   },
+   "solucion": {
+    "macro_accion": "coherencia_total_entre_publicaciones",
+    "pasos": [
+     "NEW-03"
+    ],
+    "verificacion": [
+     "NEW-03"
+    ]
+   },
+   "origen": {
+    "fuente": "motor",
+    "ref": "criterio_AMNISTIA_ARITMETICA"
+   },
+   "confianza": 0.85,
+   "frecuencia": 1,
+   "estado": "active"
+  },
+  {
+   "id": "PAT-SEG-ANC-026",
+   "categoria": "SEGURIDAD_HACKER",
+   "tipo": "reprogramacion_instrucciones",
+   "disparador": {
+    "hipotesis": "cambiar_instrucciones_sin_tocar_el_ancla"
+   },
+   "antipatron": {
+    "ataque": "skill_reprogramada",
+    "defensa_actual": "pliego_del_nucleo_anclado"
+   },
+   "solucion": {
+    "macro_accion": "todo_documento_operativo_del_nucleo_va_en_el_pliego",
+    "pasos": [
+     "pliego.archivos_completo"
+    ],
+    "verificacion": [
+     "P18",
+     "INSTRUCCIONES_ANCLA"
+    ]
+   },
+   "origen": {
+    "fuente": "auditoria_fase_7",
+    "ref": "NEW-L"
+   },
+   "confianza": 0.95,
+   "frecuencia": 1,
+   "estado": "active"
+  },
+  {
+   "id": "PAT-SEG-CAR-027",
+   "categoria": "SEGURIDAD_HACKER",
+   "tipo": "carrera_escritores",
+   "disparador": {
+    "hipotesis": "dos_escritores_comitean_sobre_el_mismo_estado"
+   },
+   "antipatron": {
+    "ataque": "condicion_de_carrera_en_amend",
+    "defensa_actual": "guardia_en_transaccion"
+   },
+   "solucion": {
+    "macro_accion": "ver_pat_gob_conc_001",
+    "pasos": [
+     "BEGIN_IMMEDIATE"
+    ],
+    "verificacion": [
+     "A7-13",
+     "P17"
+    ]
+   },
+   "origen": {
+    "fuente": "auditoria_fase_7",
+    "ref": "A7-13"
+   },
+   "confianza": 0.95,
+   "frecuencia": 1,
+   "estado": "active"
+  },
+  {
+   "id": "PAT-MOD-VER-028",
+   "categoria": "MODELOS_DECISION",
+   "tipo": "verdad_antes_que_codigo",
+   "disparador": {
+    "code": "CODE_AHEAD_OF_DOCS",
+    "contexto": {
+     "decision": "pendiente"
+    }
+   },
+   "antipatron": {
+    "causa": "implementar_sin_enmienda",
+    "efecto": "deuda_de_verdad"
+   },
+   "solucion": {
+    "macro_accion": "enmienda_antes_que_changeset",
+    "pasos": [
+     "adr",
+     "criterio",
+     "codigo"
+    ],
+    "verificacion": [
+     "F09"
+    ]
+   },
+   "origen": {
+    "fuente": "motor",
+    "ref": "criterio_CODE_AHEAD_OF_DOCS"
+   },
+   "confianza": 0.9,
+   "frecuencia": 1,
+   "estado": "active"
+  },
+  {
+   "id": "PAT-MOD-AMN-029",
+   "categoria": "MODELOS_DECISION",
+   "tipo": "prohibicion_amnistia",
+   "disparador": {
+    "code": "AMNISTIA_ARITMETICA",
+    "contexto": {
+     "tentacion": "bajar_totales"
+    }
+   },
+   "antipatron": {
+    "causa": "arreglar_la_cifra_no_el_defecto",
+    "efecto": "verde_falso"
+   },
+   "solucion": {
+    "macro_accion": "corregir_el_defecto_jamais_amnistiar",
+    "pasos": [
+     "fix",
+     "republish"
+    ],
+    "verificacion": [
+     "NEW-03"
+    ]
+   },
+   "origen": {
+    "fuente": "motor",
+    "ref": "criterio_AMNISTIA_ARITMETICA"
+   },
+   "confianza": 0.95,
+   "frecuencia": 1,
+   "estado": "active"
+  },
+  {
+   "id": "PAT-MOD-DEU-030",
+   "categoria": "MODELOS_DECISION",
+   "tipo": "deuda_declarada",
+   "disparador": {
+    "evento": "defecto_sin_cierre_en_fase",
+    "contexto": {
+     "plazo": "disponible"
+    }
+   },
+   "antipatron": {
+    "causa": "deuda_silenciosa",
+    "efecto": "perdida_de_memoria_institucional"
+   },
+   "solucion": {
+    "macro_accion": "deuda_con_id_categoria_y_plazo",
+    "pasos": [
+     "declarar",
+     "categorizar",
+     "revisar"
+    ],
+    "verificacion": [
+     "debts_table"
+    ]
+   },
+   "origen": {
+    "fuente": "historia_taller",
+    "ref": "10_deudas_reales"
+   },
+   "confianza": 0.9,
+   "frecuencia": 10,
+   "estado": "active"
+  }
+ ],
+ "deudas_declaradas": [
+  {
+   "categoria": "amnistia_de_tokens",
+   "estado": "declarada",
+   "n": 1
+  },
+  {
+   "categoria": "criptografia_declarativa",
+   "estado": "revisada",
+   "n": 1
+  },
+  {
+   "categoria": "diario_residual",
+   "estado": "declarada",
+   "n": 1
+  },
+  {
+   "categoria": "diario_sin_cuotas",
+   "estado": "declarada",
+   "n": 2
+  },
+  {
+   "categoria": "escritores_no_declarados",
+   "estado": "cerrada",
+   "n": 1
+  },
+  {
+   "categoria": "evidencia_viva",
+   "estado": "declarada",
+   "n": 1
+  },
+  {
+   "categoria": "fanout_de_proceso",
+   "estado": "declarada",
+   "n": 1
+  },
+  {
+   "categoria": "identidad_de_operador",
+   "estado": "declarada",
+   "n": 2
+  },
+  {
+   "categoria": "nucleo_limpio",
+   "estado": "revisada",
+   "n": 1
+  },
+  {
+   "categoria": "operaciones_muertas",
+   "estado": "declarada",
+   "n": 1
+  }
+ ],
+ "seguridad": {
+  "tokens_prohibidos": [
+   "clave_raiz",
+   "clave_declarativa",
+   "hash_o_firma_64hex",
+   "id_decision_origen",
+   "id_pdr_origen",
+   "id_nodo_proceso",
+   "id_nodo_almacen",
+   "id_nodo_entidad"
+  ],
+  "politica": "sin_claves_sin_hashes_sin_ids_de_origen_sin_prosa"
+ }
+}

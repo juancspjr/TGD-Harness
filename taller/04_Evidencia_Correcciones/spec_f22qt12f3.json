@@ -1,0 +1,22 @@
+{
+ "spec_version": "1.0",
+ "motivo": "F22-Q-T12 FASE 3: mini-diagnóstico de costos real (M1-M4: disparo 5.9s + costo de estado ROJO medido in vivo; 103 pruebas reales; cotejos 0.1-1.6 ms; journal inexistente) + dictamen FAVORABLE CONDICIONADO (TRG-01 Nivel 1 verificación — la batería la dispara la puerta por ley ADR-051; TRG-02/03/04 degradados a Nivel 2 memoria por economía medida) + tgd_trigger_engine.py en 06_Herramientas_Auditor (fuera del core) con journal anti-cascada (trigger, changeset) determinista; motor byte-idéntico (huella 8b5e11a017b17be248f88eea4993b648), task_upsert puro sin contract_sync",
+ "operations": [
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "F22-Q-T12-F3",
+     "fase": "F22-Q-T12",
+     "objetivo": "FASE 3 (Triggers Adversariales Automáticos): mini-diagnóstico de costo real por disparo + dictamen + motor de triggers con journal anti-cascada fuera del core; degradaciones a Nivel 2 justificadas por economía medida",
+     "estado": "completada",
+     "prioridad": 2,
+     "changeset_id": 339,
+     "criterio_completitud": "pruebas fuertes con negativas (anti-cascada journal byte-idéntico; gap de proof detectado) + changeset por la puerta + cierre con el orquestador: VERDE 51/51 ×2 + estabilidad ×2 + huella del motor idéntica",
+     "evidencia": "F22QT12F3_PARTE_0.md (dictamen) + F22QT12F3_PROMPT_EJECUCION.md (6 secciones) + f22qt12f3_mini_diag.json + pruebas_f22qt12f3.json + LOG_CIERRE_F22QT12F3.txt (dogfood)"
+    }
+   ]
+  }
+ ],
+ "expect_hash": "9603944909aa825e08d17920ebcde5d6f0c559a02e2854a88945f1862e1d43b9"
+}

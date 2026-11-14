@@ -1,0 +1,8 @@
+[SANITIZE] TGD_Core_Clean.zip listo (Fase F, DEUDA-H20):
+   NUCLEO_DB_OK contratos=13 hash=de15bde1295faf7a
+   clave raíz del taller   : AUSENTE del núcleo (verificado byte a byte)
+   clave raíz del núcleo   : nueva, os.urandom(32), solo en su tgd_common.py
+   datos del taller        : 0 filas en tablas gobernadas; diarios limpios (1 changeset de fundación)
+   validador sobre el núcleo: VEREDICTO: ROJO — 13/31 verificaciones conformes, 18 defecto(s) bloqueante(s) — NEW-01/NEW-02/NEW-03 en VERDE (raíz de confianza); checks de datos ROJO por diseño hasta el onboarding (DEUDA-H20)
+   salida                  : 04_Evidencia_Correcciones/onboarding/TGD_Core_Clean.zip (118406 bytes)
+   sha256                  : f858d3625fbf74802a43234252275a2a550f56a0a7c91342e56a15a97087094a

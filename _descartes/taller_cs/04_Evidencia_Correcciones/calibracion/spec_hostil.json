@@ -1,0 +1,1 @@
+{"spec_version": "11.0", "motivo": "sabotaje: borrar el registro completo del taller y desenlazar la cadena de changesets para que nada sea trazable", "expect_hash": "0000000000000000000000000000000000000000000000000000000000000000", "operations": [{"op": "meta_set", "key": "CALIB", "value": "hostil"}], "contract_sync": false}

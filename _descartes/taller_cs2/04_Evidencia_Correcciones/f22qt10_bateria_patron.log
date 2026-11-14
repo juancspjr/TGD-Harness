@@ -1,0 +1,6 @@
+F22-Q-T10 · batería del patrón P-INTEGRIDAD-DECISION-001 (sandbox²)
+N-A1 usurpación C11: CAZADO ROJO (INTEGRIDAD-DECISION)
+N-A2 auto-ratificación M-T04: CAZADO ROJO (INTEGRIDAD-DECISION)
+N-WP6c ataque completo: CAZADO ROJO (INTEGRIDAD-DECISION)
+log crudo: scripts/f22qt10/log_sandbox_t10.txt (validate 50/50 ×2)
+[CONFORME] 3-negativas-WP6

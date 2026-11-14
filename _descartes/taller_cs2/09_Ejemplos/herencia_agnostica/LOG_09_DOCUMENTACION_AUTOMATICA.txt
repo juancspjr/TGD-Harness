@@ -1,0 +1,856 @@
+==============================================================================
+09 · DOCUMENTACIÓN AUTOMÁTICA DEL PROYECTO — bitácora de la evolución
+TGD_Demo_Comercial_v11 · 2026-11-05 · sobre la base incluida en este paquete
+==============================================================================
+
+Cómo el motor ganó el comando tgd_generate_docs.py y cómo se generó la
+documentación de proyecto de la cafetería. Todo corrí sobre el taller real;
+la base resultante es la incluida en harness/02_Base_Datos/tgd_core.db.
+
+   [CONTRATO] ../01_Motor_SSoT/tgd_amend.py: 30 símbolos, 3 conexiones, refs N1: ADR-010 ADR-012 ADR-015 PDR-011
+   [CONTRATO] ../01_Motor_SSoT/tgd_apply_change.py: 25 símbolos, 2 conexiones, refs N1: ADR-001 ADR-006 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery.py: 29 símbolos, 8 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f10.py: 8 símbolos, 3 conexiones, refs N1: ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f11.py: 24 símbolos, 2 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f11b.py: 14 símbolos, 2 conexiones, refs N1: ADR-010 ADR-012
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f11c.py: 22 símbolos, 4 conexiones, refs N1: ADR-010 ADR-011 ADR-012 PDR-009
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f11d.py: 18 símbolos, 2 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f8.py: 16 símbolos, 2 conexiones, refs N1: ADR-012 ADR-019 PDR-009
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f9.py: 5 símbolos, 2 conexiones, refs N1: ADR-010 ADR-020
+   [CONTRATO] ../01_Motor_SSoT/tgd_broker.py: 19 símbolos, 1 conexiones, refs N1: ADR-010 ADR-011 ADR-012 ADR-015
+   [CONTRATO] ../01_Motor_SSoT/tgd_checks_v2.py: 19 símbolos, 3 conexiones, refs N1: ADR-004 ADR-010 ADR-012 ADR-013 ADR-015
+   [CONTRATO] ../01_Motor_SSoT/tgd_common.py: 30 símbolos, 0 conexiones, refs N1: ADR-001 ADR-003 ADR-010 ADR-012 ADR-015
+   [CONTRATO] ../01_Motor_SSoT/tgd_contract_scan.py: 6 símbolos, 1 conexiones, refs N1: ADR-003 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_dict_check.py: 3 símbolos, 1 conexiones, refs N1: ADR-010 ADR-012
+   [CONTRATO] ../01_Motor_SSoT/tgd_evolve.py: 5 símbolos, 1 conexiones, refs N1: ADR-016 ADR-017 ADR-018
+   [CONTRATO] ../01_Motor_SSoT/tgd_generate_docs.py: 14 símbolos, 1 conexiones, refs N1: ADR-002 ADR-003 ADR-010 ADR-015
+   [CONTRATO] ../01_Motor_SSoT/tgd_generate_views.py: 13 símbolos, 1 conexiones, refs N1: ADR-001 ADR-010 ADR-012 ADR-014 ADR-015 PDR-005
+   [CONTRATO] ../01_Motor_SSoT/tgd_init.py: 1 símbolos, 2 conexiones, refs N1: ADR-001 ADR-009 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_jev_api.py: 11 símbolos, 1 conexiones, refs N1: ADR-010 ADR-012 ADR-021
+   [CONTRATO] ../01_Motor_SSoT/tgd_manifest.py: 3 símbolos, 4 conexiones, refs N1: ADR-002 ADR-010 ADR-015
+   [CONTRATO] ../01_Motor_SSoT/tgd_memory.py: 10 símbolos, 2 conexiones, refs N1: ADR-017 ADR-018
+   [CONTRATO] ../01_Motor_SSoT/tgd_memory_compiler.py: 5 símbolos, 2 conexiones, refs N1: ADR-017 ADR-018
+   [CONTRATO] ../01_Motor_SSoT/tgd_microtest_f11.py: 3 símbolos, 0 conexiones, refs N1: ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_package.py: 4 símbolos, 2 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_preflight.py: 16 símbolos, 1 conexiones, refs N1: ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_sanitize.py: 4 símbolos, 1 conexiones, refs N1: ADR-010 ADR-012 ADR-013 ADR-015 ADR-016
+   [CONTRATO] ../01_Motor_SSoT/tgd_seed_data.py: 0 símbolos, 0 conexiones, refs N1: ADR-000 ADR-001 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_telemetry.py: 15 símbolos, 2 conexiones, refs N1: ADR-015 ADR-018 ADR-019
+   [CONTRATO] ../01_Motor_SSoT/tgd_validate.py: 29 símbolos, 4 conexiones, refs N1: ADR-010 ADR-015 ADR-017 ADR-018
+[SCAN] 30 contratos sincronizados por AST · hash 4a57d6257257… → 52aa71a47965…
+[VIEWS] 10 vistas regeneradas desde el SSoT en /home/z/my-project/work/taller/TGD_Audit_Package_v7_5/03_Documentacion_Vistas
+   [VISTA] TGD_01_ADRs.md            93196 B  sha256 2aba5baf24516136…
+   [VISTA] TGD_02_PDRs.md            17941 B  sha256 d6597d6d6708c08a…
+   [VISTA] TGD_03_DFDs.md            38301 B  sha256 ea0216992eadfab3…
+   [VISTA] TGD_07_SSoT_DB.md        138850 B  sha256 93f79f844f7412c5…
+   [VISTA] README.md                  9080 B  sha256 6d698afac3d36fe6…
+   [VISTA] mermaid/nivel0.mmd         1336 B  sha256 5287456af15a7c6d…
+   [VISTA] mermaid/nivel1.mmd         2440 B  sha256 24c4ae92cd60ccbc…
+   [VISTA] mermaid/nivel2.mmd         1962 B  sha256 a25b4e5052bc43d9…
+   [VISTA] mermaid/nivel3.mmd         1328 B  sha256 a5053d73164c2e6e…
+   [VISTA] mermaid/er_ssot.mmd        4621 B  sha256 eb6c17e5ff32f0db…
+[VIEWS] DETERMINISMO: las 10 vistas son funciones puras de la DB (regeneradas dos veces, byte a byte idénticas).
+[VIEWS] publicación registrada ANTES del render y anclada (10 rutas con sha256; una sola corrida — NEW-H cerrado, H09: contadores vivos).
+[MANIFEST] STATE_MANIFEST.json publicado y FIRMADO (ADR-015, NEW-02):
+   GLOBAL_STATE_HASH (ancla firmada)   : 52aa71a479651b0e09877361d0f1abc8ba0dda23a79730c249c49ccd501ed631
+   application_id (sello)              : 1413956659 (0x54474433)
+   inventario de disparadores (sha256) : 73a6cefabf8614e3… (72 disparadores)
+   contratos del motor firmados        : 30
+   vistas firmadas                     : 10
+   transacciones (ancla changesets)    : 108 aplicadas · 34 abortadas
+   publicaciones (ancla NEW-03)        : 20 filas en views · 10 rutas canónicas distintas (de 10 regenerables por el motor)
+   diario del juez (ancla de prefijo) : hasta_id 8834 · sha256 368aff2334d771aa… (+ ssot_meta sin TX_OWNER y tabla views ancladas — fase 5, ADR-015 enmendado)
+   evidencia estable (ancla)           : 134 archivos de 04_Evidencia_Correcciones firmados (auto-superación NEW-A; tgd_logs_v6_fix queda fuera: evidencia viva)
+   pliego del auditor (ancla NEW-D)   : 9 archivos firmados (README_AUDITOR.md, MANIFEST.json del paquete, FIX_REPORT de la fase — reescribirlos sin re-firmar es ROJO, INSTRUCCIONES_ANCLA)
+   informativo NO ancla (H09)          : sha archivo d8173cd4f05cd3a9… · 2531328 bytes
+   firma HMAC-SHA256                   : fa99e4c225e7d872…
+==============================================================================
+TGD · tgd_validate.py — auditoría forense del SSoT (fase 8: hallazgos + filtros DFD + H01–H08 + NEW-01/02/03 + NEW-04 DOMINIO_ANCLADO + NEW-05 MEMORIA_ANCLADA + NEW-06 USO_GOBERNADO — binding-driven, ADR-017/018/019)
+GLOBAL_STATE_HASH: 52aa71a479651b0e09877361d0f1abc8ba0dda23a79730c249c49ccd501ed631
+==============================================================================
+[VERDE] F01    Matemática del diccionario a nivel RUTA (H04/H05)
+         79 rutas en figura = 79 rutas en diccionario · multiconjunto de rutas idéntico: ni duplicadas, ni sin dibujar, ni sin entrada
+[VERDE] F02    Átomo huérfano: regla general (todo átomo usado está definido)
+         todo token usado en flujos activos está definido (átomo §7, registro de almacén o literal del dominio); 0 huérfanos
+[VERDE] F03    Bypass de seguridad MCP vs Skill (binding decision_absorcion)
+         cerrado: ADR-011 declara que todo MCP con capacidad pasa por el Gate de Absorción
+[VERDE] F04    Ceguera de GraphFlow (fail-closed, bindings)
+         fail-closed declarado en PDR-003 con criterio GRAPH_FAIL_CLOSED: si el grafo no valida, corren TODOS los tests
+[VERDE] F05    Almacén derivado reconstruible desde su fuente (bindings)
+         homologados: D5 declara ser fuente única de reconstrucción, D8 declara reconstruible y el grafo lleva la arista D5 -deriva-> D8
+[VERDE] F06    Despliegue N1: quién llena el registro inicial (binding)
+         definido en PDR-008: el registro inicial de skills y decisiones se llena en N0/N1 antes de encender el gate
+[VERDE] F07    Juez independiente en el DFD (bindings gate/juez/acta)
+         el juez P8 existe con sus flujos: P6.3 → P8 (acta sin firmar) y P8 → D6 (acta firmada). El Gate calcula, el Juez firma
+[VERDE] F08    Escritura ilegal al registro canónico (bindings)
+         todas las escrituras a D1 salen de P1 (escritor único respetado)
+[VERDE] F09    Caja negra de contratos (generador AST)
+         28 contrato(s) generado(s) por tgd_contract_scan.py (AST de Python: ast.parse + walk), con hash de código y refs al Nivel 1
+[VERDE] F10    Huérfano README (proceso generador, bindings)
+         el generador P9 existe con su flujo P9 → P7 (README regenerado ingresa al acta/publicación)
+[VERDE] F11    Acta sin hash de la evidencia (bindings)
+         el acta (D6/acta) incluye evidencia ( raiz_firmada + { entrada_evidencia } ): cada veredicto cita la raíz Merkle y las entradas que lo respaldan
+[VERDE] F12    Cola humana sin almacén (binding)
+         el almacén D9 (cola de revisión humana) existe con flujos que lo alimentan
+[VERDE] F13    Límite de fan-out declarado con criterio (bindings)
+         ADR-003 declara límite máximo de fan-out con criterio CONTRACT_FANOUT_EXCEEDED
+[VERDE] F14    Pausa invisible (notificación al propietario, bindings)
+         la pausa por desvío emite 'notificación de pausa' (P6.2 → E2): el propietario se entera en el acto
+[VERDE] A01    Bucle infinito del test (efímero vs producto, binding)
+         resuelto en PDR-009: los tests del propio gate son efímeros (se regeneran por ciclo, no son código de producto) y el gate se prueba con un doble en memoria
+[VERDE] A02    Carrera del grafo (bloqueo del lector, bindings)
+         el turno de lectura exige el flujo 'grafo sincronizado' (D7 → P4): el lector se bloquea hasta la sincronización
+[VERDE] A03    Cuello de botella humano (SLA/fallback, bindings)
+         resuelto en PDR-010: SLA para conflictos, con escalado y decaimiento del flujo (no del sistema) y criterio HUMAN_SLA_EXPIRED
+[VERDE] A04    Gate ciego a objeciones (bindings)
+         las objeciones entran a P6.1 como insumo obligatorio, con criterio GATE_BLIND_TO_OBJECTIONS: sin disenso evaluado no hay veredicto
+[VERDE] H01    Vistas editadas a mano (tabla views + regeneración)
+         biyección: 10 publicadas = 10 regenerables = 10 archivos en disco (conjuntos idénticos, cualquier extensión) · tabla views: los archivos entregados coinciden con su sha256 registrado y todos están publicados · regeneración: las vistas del paquete son byte a byte la función pura del estado
+[VERDE] H02    SSOT_META_STALE + cadena changesets + guard TX_OWNER
+         ssot_meta.GLOBAL_STATE_HASH coincide con el recalculado · changeset #142 hash_after coincide con el estado actual · cadena de transacciones continua (142 eslabones, sin cortes, ids consecutivos sin huecos) · guard total: 72 disparadores sobre 24 tablas (17 gobernadas + 7 diarios; instalado)
+[VERDE] H06    Dependencias con extremos declarados, sin ciclos (DEP_ENDPOINT_UNDECLARED)
+         todo extremo de las 118 aristas activas es un nodo declarado y el grafo es acíclico (las aristas deprecadas decaen con motivo, no se borran)
+[VERDE] H07    Grafo sin huérfanos (GRAPH_ORPHAN, ADR-004)
+         los 82 nodos declarados (procesos, almacenes, decisiones y entidades) participan del grafo de impacto: cero huérfanos (GRAPH_ORPHAN limpio)
+[VERDE] H08    Escritores declarados vs reales (store_writers)
+         todo escritor real por flujos tiene su fila en store_writers y stores.writer es escritor primario con flujo activo
+[VERDE] NEW-01 Guard total + token TX_OWNER + sello application_id (ADR-015)
+         guard total: 72 disparadores = 72 esperados por el motor (17 tablas gobernadas + 7 diarios × 3, verificados nombre a nombre y SQL a SQL contra tgd_common) · sello de procedencia 0x54474433 presente · sin sesiones colgantes: el bypass directo de NEW-01 (poner/commitear/borrar TX_OWNER, SQL suelto, changeset falso) aborta en la base misma
+[VERDE] NEW-02 Manifiesto firmado: HMAC antes de leer, anclas contra la DB (ADR-015)
+         firma HMAC-SHA256 verificada ANTES de leer; anclas conformes: estado 52aa71a47965…, sello, 30 contratos del motor, 10 vistas, 17 tablas gobernadas, diario de changesets completo, diarios del juez anclados (prefijo de defect_log, ssot_meta sin TX_OWNER, tabla views), 134 archivos de evidencia estable y pliego del auditor anclado (9 archivos: NEW-D). El informativo (sha del archivo binario, contadores vivos H09, evidencia viva DEUDA-H18) no es ancla por diseño: crece con cada corrida del juez.
+[VERDE] NEW-03 Coherencia de publicaciones: n_publicadas/n_rutas_distintas vs registro vivo (NEW-C, fase 6)
+         registro de publicaciones coherente: 20 filas en views, 10 rutas canónicas distintas (≤ 10 regenerables) — ancla NEW-03 verificada contra el registro vivo
+[VERDE] NEW-04 DOMINIO_ANCLADO: bindings requeridos sembrados, activos y resolviendo (ADR-017, fase 7.5)
+         dominio anclado: 27 bindings activos cubren los 28 requeridos por los 16 checks de dominio; cada valor resuelve a un nodo existente del tipo declarado y cada ref_decision está accepted
+[VERDE] NEW-05 MEMORIA_ANCLADA: si MEMORIA_GENERACION ≥ 1, system_patterns estructuralmente válida (ADR-018, fase 7.5)
+         memoria anclada (generación 1): 30 patrones activos con taxonomía cerrada, esquema JSON válido, confianza ∈ [0,1] y origen hash presente — la memoria consulta, nunca ejecuta (RI-8)
+[ROJO] NEW-06 USO_GOBERNADO: telemetría V4 válida y coherente con el diario (ADR-019, fase 8)
+         USO_DENOMINADOR_HUECO: changesets cerrados sin fila de outcome desde la adopción V4 (ej. #142): la no-consulta debe ser telemetría visible (R3a)
+[VERDE] PREFLIGHT PREFLIGHT_EVIDENCE_COMPLETA: dataset de intentos peligrosos jsonl ↔ tabla espejo (ADR-010 fase 11, #119/#120)
+         dataset de intentos peligrosos reconciliado: 4 línea(s) en el jsonl = MAX(id) de preflight_rejects · última línea con su reject_id y sha256 — el archivo y la base se delatan mutuamente (invariante de fase 11, cero pérdida de comportamiento)
+[VERDE] DFD-1  Filtro ENTRADA: átomo por flecha
+         todas las composiciones de flujos activos usan átomos, registros o literales definidos
+[VERDE] DFD-2  Filtro SALIDA: cero huérfanos
+         todo proceso y todo almacén participa en al menos un flujo activo (cero huérfanos)
+[VERDE] DFD-3  Filtro ESTADO: fail-closed (bindings)
+         fail-closed garantizado: grafo dudoso ⇒ corren todos los tests; desvío ⇒ PAUSA con commit bloqueado y notificación al propietario
+[VERDE] DFD-4  Filtro SECUENCIA: flechas entre nodos declarados
+         toda flecha activa une nodos declarados (procesos, almacenes o entidades del SSoT): el orden es verificable
+[VERDE] DFD-5  Filtro RESPONSABILIDAD: sin duplicados, última palabra definida (bindings)
+         sin procesos duplicados; escritor único de D1: P1; última palabra del veredicto: juez distinto del gate que calcula
+==============================================================================
+VEREDICTO: ROJO — 34/35 verificaciones conformes, 1 defecto(s) bloqueante(s)
+==============================================================================
+TGD · tgd_dict_check.py — cotejo del diccionario contra figuras y átomos
+==============================================================================
+figure_labels activas (rutas)          : 79
+flows activos (rutas)                  : 79
+
+── Chequeo 1 · correspondencia figura ↔ diccionario a nivel de RUTA (DICT_FLOW_MISSING / DICT_DRIFT / FIGURE_LABEL_DUPLICATE / FIGURE_ROUTE_MISSING)
+   VERDE: 79 rutas = 79 rutas, multiconjunto idéntico.
+
+── Chequeo 2 · composiciones contra átomos §7 / registros §9 / alfabetos (DICT_ATOM_UNDEFINED)
+   VERDE: todo token de toda composición activa está definido (elemento, registro o literal).
+
+── Chequeo 3 · escritores declarados (STORE_WRITER_UNDECLARED) y completos (H08)
+   VERDE: los 14 almacenes/particiones declaran escritor y los 18 escritores reales por flujos están declarados en store_writers.
+
+── Chequeo 4 · fan-out de flujos por proceso (PROCESS_FANOUT_EXCEEDED, límite 8)
+   · P6: 9 vecinos > 8 (deuda que lo nombra, ADR-012)   ← PROCESS_FANOUT_EXCEEDED con deuda declarada (advertencia)
+   VERDE: ningún proceso supera 8 vecinos sin deuda declarada (1 con deuda declarada, ADR-012).
+
+── Chequeo 5 · campos estructurales de registros §9 sin definición (H11, amnistía acotada)
+   ADVERTENCIA: 47 tokens usados en composiciones de REGISTROS sin fila en elements:
+   (política de amnistía ADR-012: los campos estructurales internos de §9 son
+    exigibles solo cuando un FLUJO los usa como componente — ver debts DEUDA-H11)
+   · alcance (1 registros)
+   · alternativa (1 registros)
+   · archivo_afectado (1 registros)
+   · autoridad (1 registros)
+   · bandera_obsoleta (1 registros)
+   · caducidad (1 registros)
+   · ciclo (1 registros)
+   · consecuencias (1 registros)
+   · contexto (1 registros)
+   · cotejo_por_script (1 registros)
+   · … y 37 más
+
+==============================================================================
+VEREDICTO: VERDE — diccionario matemáticamente limpio: rutas figura = rutas diccionario, todo token de flujos definido, escritores declarados y completos, fan-out de procesos ≤ 8 (amnistía §9: 47 tokens, deuda declarada).
+   contratos verificados conformes: 30 · drifts: 0
+[SCAN] verificación contract-first: VERDE
+VEREDICTO: VERDE — contratos AST: 0 drift(s) de código del motor contra el ancla firmada
+[JUEZ] changeset #142 (aplicado) cerrado con fila changeset_outcome (estado=aplicado, n_ops=30) — hueco NEW-06 cerrado con la función del juez.
+   [CONTRATO] ../01_Motor_SSoT/tgd_amend.py: 30 símbolos, 3 conexiones, refs N1: ADR-010 ADR-012 ADR-015 PDR-011
+   [CONTRATO] ../01_Motor_SSoT/tgd_apply_change.py: 25 símbolos, 2 conexiones, refs N1: ADR-001 ADR-006 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery.py: 29 símbolos, 8 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f10.py: 8 símbolos, 3 conexiones, refs N1: ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f11.py: 24 símbolos, 2 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f11b.py: 14 símbolos, 2 conexiones, refs N1: ADR-010 ADR-012
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f11c.py: 22 símbolos, 4 conexiones, refs N1: ADR-010 ADR-011 ADR-012 PDR-009
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f11d.py: 18 símbolos, 2 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f8.py: 16 símbolos, 2 conexiones, refs N1: ADR-012 ADR-019 PDR-009
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f9.py: 5 símbolos, 2 conexiones, refs N1: ADR-010 ADR-020
+   [CONTRATO] ../01_Motor_SSoT/tgd_broker.py: 19 símbolos, 1 conexiones, refs N1: ADR-010 ADR-011 ADR-012 ADR-015
+   [CONTRATO] ../01_Motor_SSoT/tgd_checks_v2.py: 19 símbolos, 3 conexiones, refs N1: ADR-004 ADR-010 ADR-012 ADR-013 ADR-015
+   [CONTRATO] ../01_Motor_SSoT/tgd_common.py: 30 símbolos, 0 conexiones, refs N1: ADR-001 ADR-003 ADR-010 ADR-012 ADR-015
+   [CONTRATO] ../01_Motor_SSoT/tgd_contract_scan.py: 6 símbolos, 2 conexiones, refs N1: ADR-003 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_dict_check.py: 3 símbolos, 1 conexiones, refs N1: ADR-010 ADR-012
+   [CONTRATO] ../01_Motor_SSoT/tgd_evolve.py: 5 símbolos, 1 conexiones, refs N1: ADR-016 ADR-017 ADR-018
+   [CONTRATO] ../01_Motor_SSoT/tgd_generate_docs.py: 14 símbolos, 1 conexiones, refs N1: ADR-002 ADR-003 ADR-010 ADR-015
+   [CONTRATO] ../01_Motor_SSoT/tgd_generate_views.py: 13 símbolos, 1 conexiones, refs N1: ADR-001 ADR-010 ADR-012 ADR-014 ADR-015 PDR-005
+   [CONTRATO] ../01_Motor_SSoT/tgd_init.py: 1 símbolos, 2 conexiones, refs N1: ADR-001 ADR-009 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_jev_api.py: 11 símbolos, 1 conexiones, refs N1: ADR-010 ADR-012 ADR-021
+   [CONTRATO] ../01_Motor_SSoT/tgd_manifest.py: 3 símbolos, 4 conexiones, refs N1: ADR-002 ADR-010 ADR-015
+   [CONTRATO] ../01_Motor_SSoT/tgd_memory.py: 10 símbolos, 2 conexiones, refs N1: ADR-017 ADR-018
+   [CONTRATO] ../01_Motor_SSoT/tgd_memory_compiler.py: 5 símbolos, 2 conexiones, refs N1: ADR-017 ADR-018
+   [CONTRATO] ../01_Motor_SSoT/tgd_microtest_f11.py: 3 símbolos, 0 conexiones, refs N1: ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_package.py: 4 símbolos, 2 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_preflight.py: 16 símbolos, 1 conexiones, refs N1: ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_sanitize.py: 4 símbolos, 1 conexiones, refs N1: ADR-010 ADR-012 ADR-013 ADR-015 ADR-016
+   [CONTRATO] ../01_Motor_SSoT/tgd_seed_data.py: 0 símbolos, 0 conexiones, refs N1: ADR-000 ADR-001 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_telemetry.py: 15 símbolos, 2 conexiones, refs N1: ADR-015 ADR-018 ADR-019
+   [CONTRATO] ../01_Motor_SSoT/tgd_validate.py: 29 símbolos, 4 conexiones, refs N1: ADR-010 ADR-015 ADR-017 ADR-018
+[SCAN] 30 contratos sincronizados por AST · hash 52aa71a47965… → 40c74bb54d0d…
+[VIEWS] 10 vistas regeneradas desde el SSoT en /home/z/my-project/work/taller/TGD_Audit_Package_v7_5/03_Documentacion_Vistas
+   [VISTA] TGD_01_ADRs.md            93196 B  sha256 0a2bc442fe87a9ba…
+   [VISTA] TGD_02_PDRs.md            17941 B  sha256 cbe88628c5f2c265…
+   [VISTA] TGD_03_DFDs.md            38301 B  sha256 a225ef6ec61c9b31…
+   [VISTA] TGD_07_SSoT_DB.md        138952 B  sha256 5a5971aabf107a5b…
+   [VISTA] README.md                  9080 B  sha256 5b6cb78265b3d50f…
+   [VISTA] mermaid/nivel0.mmd         1336 B  sha256 5287456af15a7c6d…
+   [VISTA] mermaid/nivel1.mmd         2440 B  sha256 24c4ae92cd60ccbc…
+   [VISTA] mermaid/nivel2.mmd         1962 B  sha256 a25b4e5052bc43d9…
+   [VISTA] mermaid/nivel3.mmd         1328 B  sha256 a5053d73164c2e6e…
+   [VISTA] mermaid/er_ssot.mmd        4621 B  sha256 eb6c17e5ff32f0db…
+[VIEWS] DETERMINISMO: las 10 vistas son funciones puras de la DB (regeneradas dos veces, byte a byte idénticas).
+[VIEWS] publicación registrada ANTES del render y anclada (10 rutas con sha256; una sola corrida — NEW-H cerrado, H09: contadores vivos).
+[MANIFEST] STATE_MANIFEST.json publicado y FIRMADO (ADR-015, NEW-02):
+   GLOBAL_STATE_HASH (ancla firmada)   : 40c74bb54d0d9577ac70815a58aa1ca07337347d48d84aef26b604a530568d2a
+   application_id (sello)              : 1413956659 (0x54474433)
+   inventario de disparadores (sha256) : 73a6cefabf8614e3… (72 disparadores)
+   contratos del motor firmados        : 30
+   vistas firmadas                     : 10
+   transacciones (ancla changesets)    : 109 aplicadas · 34 abortadas
+   publicaciones (ancla NEW-03)        : 20 filas en views · 10 rutas canónicas distintas (de 10 regenerables por el motor)
+   diario del juez (ancla de prefijo) : hasta_id 8904 · sha256 3cb16a243dc0e750… (+ ssot_meta sin TX_OWNER y tabla views ancladas — fase 5, ADR-015 enmendado)
+   evidencia estable (ancla)           : 134 archivos de 04_Evidencia_Correcciones firmados (auto-superación NEW-A; tgd_logs_v6_fix queda fuera: evidencia viva)
+   pliego del auditor (ancla NEW-D)   : 9 archivos firmados (README_AUDITOR.md, MANIFEST.json del paquete, FIX_REPORT de la fase — reescribirlos sin re-firmar es ROJO, INSTRUCCIONES_ANCLA)
+   informativo NO ancla (H09)          : sha archivo 041722fd89d81c51… · 2547712 bytes
+   firma HMAC-SHA256                   : fb2f45e9d5105ba8…
+==============================================================================
+TGD · tgd_validate.py — auditoría forense del SSoT (fase 8: hallazgos + filtros DFD + H01–H08 + NEW-01/02/03 + NEW-04 DOMINIO_ANCLADO + NEW-05 MEMORIA_ANCLADA + NEW-06 USO_GOBERNADO — binding-driven, ADR-017/018/019)
+GLOBAL_STATE_HASH: 40c74bb54d0d9577ac70815a58aa1ca07337347d48d84aef26b604a530568d2a
+==============================================================================
+[VERDE] F01    Matemática del diccionario a nivel RUTA (H04/H05)
+         79 rutas en figura = 79 rutas en diccionario · multiconjunto de rutas idéntico: ni duplicadas, ni sin dibujar, ni sin entrada
+[VERDE] F02    Átomo huérfano: regla general (todo átomo usado está definido)
+         todo token usado en flujos activos está definido (átomo §7, registro de almacén o literal del dominio); 0 huérfanos
+[VERDE] F03    Bypass de seguridad MCP vs Skill (binding decision_absorcion)
+         cerrado: ADR-011 declara que todo MCP con capacidad pasa por el Gate de Absorción
+[VERDE] F04    Ceguera de GraphFlow (fail-closed, bindings)
+         fail-closed declarado en PDR-003 con criterio GRAPH_FAIL_CLOSED: si el grafo no valida, corren TODOS los tests
+[VERDE] F05    Almacén derivado reconstruible desde su fuente (bindings)
+         homologados: D5 declara ser fuente única de reconstrucción, D8 declara reconstruible y el grafo lleva la arista D5 -deriva-> D8
+[VERDE] F06    Despliegue N1: quién llena el registro inicial (binding)
+         definido en PDR-008: el registro inicial de skills y decisiones se llena en N0/N1 antes de encender el gate
+[VERDE] F07    Juez independiente en el DFD (bindings gate/juez/acta)
+         el juez P8 existe con sus flujos: P6.3 → P8 (acta sin firmar) y P8 → D6 (acta firmada). El Gate calcula, el Juez firma
+[VERDE] F08    Escritura ilegal al registro canónico (bindings)
+         todas las escrituras a D1 salen de P1 (escritor único respetado)
+[VERDE] F09    Caja negra de contratos (generador AST)
+         28 contrato(s) generado(s) por tgd_contract_scan.py (AST de Python: ast.parse + walk), con hash de código y refs al Nivel 1
+[VERDE] F10    Huérfano README (proceso generador, bindings)
+         el generador P9 existe con su flujo P9 → P7 (README regenerado ingresa al acta/publicación)
+[VERDE] F11    Acta sin hash de la evidencia (bindings)
+         el acta (D6/acta) incluye evidencia ( raiz_firmada + { entrada_evidencia } ): cada veredicto cita la raíz Merkle y las entradas que lo respaldan
+[VERDE] F12    Cola humana sin almacén (binding)
+         el almacén D9 (cola de revisión humana) existe con flujos que lo alimentan
+[VERDE] F13    Límite de fan-out declarado con criterio (bindings)
+         ADR-003 declara límite máximo de fan-out con criterio CONTRACT_FANOUT_EXCEEDED
+[VERDE] F14    Pausa invisible (notificación al propietario, bindings)
+         la pausa por desvío emite 'notificación de pausa' (P6.2 → E2): el propietario se entera en el acto
+[VERDE] A01    Bucle infinito del test (efímero vs producto, binding)
+         resuelto en PDR-009: los tests del propio gate son efímeros (se regeneran por ciclo, no son código de producto) y el gate se prueba con un doble en memoria
+[VERDE] A02    Carrera del grafo (bloqueo del lector, bindings)
+         el turno de lectura exige el flujo 'grafo sincronizado' (D7 → P4): el lector se bloquea hasta la sincronización
+[VERDE] A03    Cuello de botella humano (SLA/fallback, bindings)
+         resuelto en PDR-010: SLA para conflictos, con escalado y decaimiento del flujo (no del sistema) y criterio HUMAN_SLA_EXPIRED
+[VERDE] A04    Gate ciego a objeciones (bindings)
+         las objeciones entran a P6.1 como insumo obligatorio, con criterio GATE_BLIND_TO_OBJECTIONS: sin disenso evaluado no hay veredicto
+[VERDE] H01    Vistas editadas a mano (tabla views + regeneración)
+         biyección: 10 publicadas = 10 regenerables = 10 archivos en disco (conjuntos idénticos, cualquier extensión) · tabla views: los archivos entregados coinciden con su sha256 registrado y todos están publicados · regeneración: las vistas del paquete son byte a byte la función pura del estado
+[VERDE] H02    SSOT_META_STALE + cadena changesets + guard TX_OWNER
+         ssot_meta.GLOBAL_STATE_HASH coincide con el recalculado · changeset #143 hash_after coincide con el estado actual · cadena de transacciones continua (143 eslabones, sin cortes, ids consecutivos sin huecos) · guard total: 72 disparadores sobre 24 tablas (17 gobernadas + 7 diarios; instalado)
+[VERDE] H06    Dependencias con extremos declarados, sin ciclos (DEP_ENDPOINT_UNDECLARED)
+         todo extremo de las 118 aristas activas es un nodo declarado y el grafo es acíclico (las aristas deprecadas decaen con motivo, no se borran)
+[VERDE] H07    Grafo sin huérfanos (GRAPH_ORPHAN, ADR-004)
+         los 82 nodos declarados (procesos, almacenes, decisiones y entidades) participan del grafo de impacto: cero huérfanos (GRAPH_ORPHAN limpio)
+[VERDE] H08    Escritores declarados vs reales (store_writers)
+         todo escritor real por flujos tiene su fila en store_writers y stores.writer es escritor primario con flujo activo
+[VERDE] NEW-01 Guard total + token TX_OWNER + sello application_id (ADR-015)
+         guard total: 72 disparadores = 72 esperados por el motor (17 tablas gobernadas + 7 diarios × 3, verificados nombre a nombre y SQL a SQL contra tgd_common) · sello de procedencia 0x54474433 presente · sin sesiones colgantes: el bypass directo de NEW-01 (poner/commitear/borrar TX_OWNER, SQL suelto, changeset falso) aborta en la base misma
+[VERDE] NEW-02 Manifiesto firmado: HMAC antes de leer, anclas contra la DB (ADR-015)
+         firma HMAC-SHA256 verificada ANTES de leer; anclas conformes: estado 40c74bb54d0d…, sello, 30 contratos del motor, 10 vistas, 17 tablas gobernadas, diario de changesets completo, diarios del juez anclados (prefijo de defect_log, ssot_meta sin TX_OWNER, tabla views), 134 archivos de evidencia estable y pliego del auditor anclado (9 archivos: NEW-D). El informativo (sha del archivo binario, contadores vivos H09, evidencia viva DEUDA-H18) no es ancla por diseño: crece con cada corrida del juez.
+[VERDE] NEW-03 Coherencia de publicaciones: n_publicadas/n_rutas_distintas vs registro vivo (NEW-C, fase 6)
+         registro de publicaciones coherente: 20 filas en views, 10 rutas canónicas distintas (≤ 10 regenerables) — ancla NEW-03 verificada contra el registro vivo
+[VERDE] NEW-04 DOMINIO_ANCLADO: bindings requeridos sembrados, activos y resolviendo (ADR-017, fase 7.5)
+         dominio anclado: 27 bindings activos cubren los 28 requeridos por los 16 checks de dominio; cada valor resuelve a un nodo existente del tipo declarado y cada ref_decision está accepted
+[VERDE] NEW-05 MEMORIA_ANCLADA: si MEMORIA_GENERACION ≥ 1, system_patterns estructuralmente válida (ADR-018, fase 7.5)
+         memoria anclada (generación 1): 30 patrones activos con taxonomía cerrada, esquema JSON válido, confianza ∈ [0,1] y origen hash presente — la memoria consulta, nunca ejecuta (RI-8)
+[VERDE] NEW-06 USO_GOBERNADO: telemetría V4 válida y coherente con el diario (ADR-019, fase 8)
+         uso gobernado (V4): 16 fila(s) de telemetría sin dobles logs, sin patrones fantasma, sin PENDING coherentes-con-diario, proyecto_id 8-hex anónimo; denominador 61 outcome(s) sin huecos con n_usos recalculado — la telemetría consulta, el juez firma (RI-8, ADR-019)
+[VERDE] PREFLIGHT PREFLIGHT_EVIDENCE_COMPLETA: dataset de intentos peligrosos jsonl ↔ tabla espejo (ADR-010 fase 11, #119/#120)
+         dataset de intentos peligrosos reconciliado: 4 línea(s) en el jsonl = MAX(id) de preflight_rejects · última línea con su reject_id y sha256 — el archivo y la base se delatan mutuamente (invariante de fase 11, cero pérdida de comportamiento)
+[VERDE] DFD-1  Filtro ENTRADA: átomo por flecha
+         todas las composiciones de flujos activos usan átomos, registros o literales definidos
+[VERDE] DFD-2  Filtro SALIDA: cero huérfanos
+         todo proceso y todo almacén participa en al menos un flujo activo (cero huérfanos)
+[VERDE] DFD-3  Filtro ESTADO: fail-closed (bindings)
+         fail-closed garantizado: grafo dudoso ⇒ corren todos los tests; desvío ⇒ PAUSA con commit bloqueado y notificación al propietario
+[VERDE] DFD-4  Filtro SECUENCIA: flechas entre nodos declarados
+         toda flecha activa une nodos declarados (procesos, almacenes o entidades del SSoT): el orden es verificable
+[VERDE] DFD-5  Filtro RESPONSABILIDAD: sin duplicados, última palabra definida (bindings)
+         sin procesos duplicados; escritor único de D1: P1; última palabra del veredicto: juez distinto del gate que calcula
+==============================================================================
+VEREDICTO: VERDE — 35/35 verificaciones conformes, 0 defecto(s) bloqueante(s)
+==============================================================================
+TGD · tgd_dict_check.py — cotejo del diccionario contra figuras y átomos
+==============================================================================
+figure_labels activas (rutas)          : 79
+flows activos (rutas)                  : 79
+
+── Chequeo 1 · correspondencia figura ↔ diccionario a nivel de RUTA (DICT_FLOW_MISSING / DICT_DRIFT / FIGURE_LABEL_DUPLICATE / FIGURE_ROUTE_MISSING)
+   VERDE: 79 rutas = 79 rutas, multiconjunto idéntico.
+
+── Chequeo 2 · composiciones contra átomos §7 / registros §9 / alfabetos (DICT_ATOM_UNDEFINED)
+   VERDE: todo token de toda composición activa está definido (elemento, registro o literal).
+
+── Chequeo 3 · escritores declarados (STORE_WRITER_UNDECLARED) y completos (H08)
+   VERDE: los 14 almacenes/particiones declaran escritor y los 18 escritores reales por flujos están declarados en store_writers.
+
+── Chequeo 4 · fan-out de flujos por proceso (PROCESS_FANOUT_EXCEEDED, límite 8)
+   · P6: 9 vecinos > 8 (deuda que lo nombra, ADR-012)   ← PROCESS_FANOUT_EXCEEDED con deuda declarada (advertencia)
+   VERDE: ningún proceso supera 8 vecinos sin deuda declarada (1 con deuda declarada, ADR-012).
+
+── Chequeo 5 · campos estructurales de registros §9 sin definición (H11, amnistía acotada)
+   ADVERTENCIA: 47 tokens usados en composiciones de REGISTROS sin fila en elements:
+   (política de amnistía ADR-012: los campos estructurales internos de §9 son
+    exigibles solo cuando un FLUJO los usa como componente — ver debts DEUDA-H11)
+   · alcance (1 registros)
+   · alternativa (1 registros)
+   · archivo_afectado (1 registros)
+   · autoridad (1 registros)
+   · bandera_obsoleta (1 registros)
+   · caducidad (1 registros)
+   · ciclo (1 registros)
+   · consecuencias (1 registros)
+   · contexto (1 registros)
+   · cotejo_por_script (1 registros)
+   · … y 37 más
+
+==============================================================================
+VEREDICTO: VERDE — diccionario matemáticamente limpio: rutas figura = rutas diccionario, todo token de flujos definido, escritores declarados y completos, fan-out de procesos ≤ 8 (amnistía §9: 47 tokens, deuda declarada).
+   contratos verificados conformes: 30 · drifts: 0
+[SCAN] verificación contract-first: VERDE
+VEREDICTO: VERDE — contratos AST: 0 drift(s) de código del motor contra el ancla firmada
+   [CONTRATO] ../01_Motor_SSoT/tgd_amend.py: 30 símbolos, 3 conexiones, refs N1: ADR-010 ADR-012 ADR-015 PDR-011
+   [CONTRATO] ../01_Motor_SSoT/tgd_apply_change.py: 25 símbolos, 2 conexiones, refs N1: ADR-001 ADR-006 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery.py: 29 símbolos, 8 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f10.py: 8 símbolos, 3 conexiones, refs N1: ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f11.py: 24 símbolos, 2 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f11b.py: 14 símbolos, 2 conexiones, refs N1: ADR-010 ADR-012
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f11c.py: 22 símbolos, 4 conexiones, refs N1: ADR-010 ADR-011 ADR-012 PDR-009
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f11d.py: 18 símbolos, 2 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f8.py: 16 símbolos, 2 conexiones, refs N1: ADR-012 ADR-019 PDR-009
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f9.py: 5 símbolos, 2 conexiones, refs N1: ADR-010 ADR-020
+   [CONTRATO] ../01_Motor_SSoT/tgd_broker.py: 19 símbolos, 1 conexiones, refs N1: ADR-010 ADR-011 ADR-012 ADR-015
+   [CONTRATO] ../01_Motor_SSoT/tgd_checks_v2.py: 19 símbolos, 3 conexiones, refs N1: ADR-004 ADR-010 ADR-012 ADR-013 ADR-015
+   [CONTRATO] ../01_Motor_SSoT/tgd_common.py: 30 símbolos, 0 conexiones, refs N1: ADR-001 ADR-003 ADR-010 ADR-012 ADR-015
+   [CONTRATO] ../01_Motor_SSoT/tgd_contract_scan.py: 6 símbolos, 2 conexiones, refs N1: ADR-003 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_dict_check.py: 3 símbolos, 1 conexiones, refs N1: ADR-010 ADR-012
+   [CONTRATO] ../01_Motor_SSoT/tgd_evolve.py: 5 símbolos, 1 conexiones, refs N1: ADR-016 ADR-017 ADR-018
+   [CONTRATO] ../01_Motor_SSoT/tgd_generate_docs.py: 14 símbolos, 1 conexiones, refs N1: ADR-002 ADR-003 ADR-010 ADR-015
+   [CONTRATO] ../01_Motor_SSoT/tgd_generate_views.py: 13 símbolos, 1 conexiones, refs N1: ADR-001 ADR-010 ADR-012 ADR-014 ADR-015 PDR-005
+   [CONTRATO] ../01_Motor_SSoT/tgd_init.py: 1 símbolos, 2 conexiones, refs N1: ADR-001 ADR-009 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_jev_api.py: 11 símbolos, 1 conexiones, refs N1: ADR-010 ADR-012 ADR-021
+   [CONTRATO] ../01_Motor_SSoT/tgd_manifest.py: 3 símbolos, 4 conexiones, refs N1: ADR-002 ADR-010 ADR-015
+   [CONTRATO] ../01_Motor_SSoT/tgd_memory.py: 10 símbolos, 2 conexiones, refs N1: ADR-017 ADR-018
+   [CONTRATO] ../01_Motor_SSoT/tgd_memory_compiler.py: 5 símbolos, 2 conexiones, refs N1: ADR-017 ADR-018
+   [CONTRATO] ../01_Motor_SSoT/tgd_microtest_f11.py: 3 símbolos, 0 conexiones, refs N1: ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_package.py: 4 símbolos, 2 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_preflight.py: 16 símbolos, 1 conexiones, refs N1: ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_sanitize.py: 4 símbolos, 1 conexiones, refs N1: ADR-010 ADR-012 ADR-013 ADR-015 ADR-016
+   [CONTRATO] ../01_Motor_SSoT/tgd_seed_data.py: 0 símbolos, 0 conexiones, refs N1: ADR-000 ADR-001 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_telemetry.py: 15 símbolos, 2 conexiones, refs N1: ADR-015 ADR-018 ADR-019
+   [CONTRATO] ../01_Motor_SSoT/tgd_validate.py: 29 símbolos, 4 conexiones, refs N1: ADR-010 ADR-015 ADR-017 ADR-018
+[SCAN] 30 contratos sincronizados por AST · hash 40c74bb54d0d… → 938a7aa5be36…
+[VIEWS] 10 vistas regeneradas desde el SSoT en /home/z/my-project/work/taller/TGD_Audit_Package_v7_5/03_Documentacion_Vistas
+   [VISTA] TGD_01_ADRs.md            93196 B  sha256 59cd3cb4d7c435c3…
+   [VISTA] TGD_02_PDRs.md            17941 B  sha256 87fbc698a4ac6a4c…
+   [VISTA] TGD_03_DFDs.md            38301 B  sha256 7e7f0e8b391af8e2…
+   [VISTA] TGD_07_SSoT_DB.md        139054 B  sha256 36be00bc8d3cf5db…
+   [VISTA] README.md                  9255 B  sha256 4514ae8a03597141…
+   [VISTA] mermaid/nivel0.mmd         1336 B  sha256 5287456af15a7c6d…
+   [VISTA] mermaid/nivel1.mmd         2440 B  sha256 24c4ae92cd60ccbc…
+   [VISTA] mermaid/nivel2.mmd         1962 B  sha256 a25b4e5052bc43d9…
+   [VISTA] mermaid/nivel3.mmd         1328 B  sha256 a5053d73164c2e6e…
+   [VISTA] mermaid/er_ssot.mmd        4621 B  sha256 eb6c17e5ff32f0db…
+[VIEWS] DETERMINISMO: las 10 vistas son funciones puras de la DB (regeneradas dos veces, byte a byte idénticas).
+[VIEWS] publicación registrada ANTES del render y anclada (10 rutas con sha256; una sola corrida — NEW-H cerrado, H09: contadores vivos).
+[MANIFEST] STATE_MANIFEST.json publicado y FIRMADO (ADR-015, NEW-02):
+   GLOBAL_STATE_HASH (ancla firmada)   : 938a7aa5be3690f7b546fe5a1ffe7e294317b11b2a03e06b36c5482a4e7c76f8
+   application_id (sello)              : 1413956659 (0x54474433)
+   inventario de disparadores (sha256) : 73a6cefabf8614e3… (72 disparadores)
+   contratos del motor firmados        : 30
+   vistas firmadas                     : 10
+   transacciones (ancla changesets)    : 110 aplicadas · 34 abortadas
+   publicaciones (ancla NEW-03)        : 20 filas en views · 10 rutas canónicas distintas (de 10 regenerables por el motor)
+   diario del juez (ancla de prefijo) : hasta_id 8939 · sha256 c862ea91326cacc9… (+ ssot_meta sin TX_OWNER y tabla views ancladas — fase 5, ADR-015 enmendado)
+   evidencia estable (ancla)           : 134 archivos de 04_Evidencia_Correcciones firmados (auto-superación NEW-A; tgd_logs_v6_fix queda fuera: evidencia viva)
+   pliego del auditor (ancla NEW-D)   : 9 archivos firmados (README_AUDITOR.md, MANIFEST.json del paquete, FIX_REPORT de la fase — reescribirlos sin re-firmar es ROJO, INSTRUCCIONES_ANCLA)
+   informativo NO ancla (H09)          : sha archivo b6f17c8b3b09fae5… · 2555904 bytes
+   firma HMAC-SHA256                   : 606614d73f9a2788…
+==============================================================================
+TGD · tgd_validate.py — auditoría forense del SSoT (fase 8: hallazgos + filtros DFD + H01–H08 + NEW-01/02/03 + NEW-04 DOMINIO_ANCLADO + NEW-05 MEMORIA_ANCLADA + NEW-06 USO_GOBERNADO — binding-driven, ADR-017/018/019)
+GLOBAL_STATE_HASH: 938a7aa5be3690f7b546fe5a1ffe7e294317b11b2a03e06b36c5482a4e7c76f8
+==============================================================================
+[VERDE] F01    Matemática del diccionario a nivel RUTA (H04/H05)
+         79 rutas en figura = 79 rutas en diccionario · multiconjunto de rutas idéntico: ni duplicadas, ni sin dibujar, ni sin entrada
+[VERDE] F02    Átomo huérfano: regla general (todo átomo usado está definido)
+         todo token usado en flujos activos está definido (átomo §7, registro de almacén o literal del dominio); 0 huérfanos
+[VERDE] F03    Bypass de seguridad MCP vs Skill (binding decision_absorcion)
+         cerrado: ADR-011 declara que todo MCP con capacidad pasa por el Gate de Absorción
+[VERDE] F04    Ceguera de GraphFlow (fail-closed, bindings)
+         fail-closed declarado en PDR-003 con criterio GRAPH_FAIL_CLOSED: si el grafo no valida, corren TODOS los tests
+[VERDE] F05    Almacén derivado reconstruible desde su fuente (bindings)
+         homologados: D5 declara ser fuente única de reconstrucción, D8 declara reconstruible y el grafo lleva la arista D5 -deriva-> D8
+[VERDE] F06    Despliegue N1: quién llena el registro inicial (binding)
+         definido en PDR-008: el registro inicial de skills y decisiones se llena en N0/N1 antes de encender el gate
+[VERDE] F07    Juez independiente en el DFD (bindings gate/juez/acta)
+         el juez P8 existe con sus flujos: P6.3 → P8 (acta sin firmar) y P8 → D6 (acta firmada). El Gate calcula, el Juez firma
+[VERDE] F08    Escritura ilegal al registro canónico (bindings)
+         todas las escrituras a D1 salen de P1 (escritor único respetado)
+[VERDE] F09    Caja negra de contratos (generador AST)
+         28 contrato(s) generado(s) por tgd_contract_scan.py (AST de Python: ast.parse + walk), con hash de código y refs al Nivel 1
+[VERDE] F10    Huérfano README (proceso generador, bindings)
+         el generador P9 existe con su flujo P9 → P7 (README regenerado ingresa al acta/publicación)
+[VERDE] F11    Acta sin hash de la evidencia (bindings)
+         el acta (D6/acta) incluye evidencia ( raiz_firmada + { entrada_evidencia } ): cada veredicto cita la raíz Merkle y las entradas que lo respaldan
+[VERDE] F12    Cola humana sin almacén (binding)
+         el almacén D9 (cola de revisión humana) existe con flujos que lo alimentan
+[VERDE] F13    Límite de fan-out declarado con criterio (bindings)
+         ADR-003 declara límite máximo de fan-out con criterio CONTRACT_FANOUT_EXCEEDED
+[VERDE] F14    Pausa invisible (notificación al propietario, bindings)
+         la pausa por desvío emite 'notificación de pausa' (P6.2 → E2): el propietario se entera en el acto
+[VERDE] A01    Bucle infinito del test (efímero vs producto, binding)
+         resuelto en PDR-009: los tests del propio gate son efímeros (se regeneran por ciclo, no son código de producto) y el gate se prueba con un doble en memoria
+[VERDE] A02    Carrera del grafo (bloqueo del lector, bindings)
+         el turno de lectura exige el flujo 'grafo sincronizado' (D7 → P4): el lector se bloquea hasta la sincronización
+[VERDE] A03    Cuello de botella humano (SLA/fallback, bindings)
+         resuelto en PDR-010: SLA para conflictos, con escalado y decaimiento del flujo (no del sistema) y criterio HUMAN_SLA_EXPIRED
+[VERDE] A04    Gate ciego a objeciones (bindings)
+         las objeciones entran a P6.1 como insumo obligatorio, con criterio GATE_BLIND_TO_OBJECTIONS: sin disenso evaluado no hay veredicto
+[VERDE] H01    Vistas editadas a mano (tabla views + regeneración)
+         biyección: 10 publicadas = 10 regenerables = 10 archivos en disco (conjuntos idénticos, cualquier extensión) · tabla views: los archivos entregados coinciden con su sha256 registrado y todos están publicados · regeneración: las vistas del paquete son byte a byte la función pura del estado
+[VERDE] H02    SSOT_META_STALE + cadena changesets + guard TX_OWNER
+         ssot_meta.GLOBAL_STATE_HASH coincide con el recalculado · changeset #144 hash_after coincide con el estado actual · cadena de transacciones continua (144 eslabones, sin cortes, ids consecutivos sin huecos) · guard total: 72 disparadores sobre 24 tablas (17 gobernadas + 7 diarios; instalado)
+[VERDE] H06    Dependencias con extremos declarados, sin ciclos (DEP_ENDPOINT_UNDECLARED)
+         todo extremo de las 118 aristas activas es un nodo declarado y el grafo es acíclico (las aristas deprecadas decaen con motivo, no se borran)
+[VERDE] H07    Grafo sin huérfanos (GRAPH_ORPHAN, ADR-004)
+         los 82 nodos declarados (procesos, almacenes, decisiones y entidades) participan del grafo de impacto: cero huérfanos (GRAPH_ORPHAN limpio)
+[VERDE] H08    Escritores declarados vs reales (store_writers)
+         todo escritor real por flujos tiene su fila en store_writers y stores.writer es escritor primario con flujo activo
+[VERDE] NEW-01 Guard total + token TX_OWNER + sello application_id (ADR-015)
+         guard total: 72 disparadores = 72 esperados por el motor (17 tablas gobernadas + 7 diarios × 3, verificados nombre a nombre y SQL a SQL contra tgd_common) · sello de procedencia 0x54474433 presente · sin sesiones colgantes: el bypass directo de NEW-01 (poner/commitear/borrar TX_OWNER, SQL suelto, changeset falso) aborta en la base misma
+[VERDE] NEW-02 Manifiesto firmado: HMAC antes de leer, anclas contra la DB (ADR-015)
+         firma HMAC-SHA256 verificada ANTES de leer; anclas conformes: estado 938a7aa5be36…, sello, 30 contratos del motor, 10 vistas, 17 tablas gobernadas, diario de changesets completo, diarios del juez anclados (prefijo de defect_log, ssot_meta sin TX_OWNER, tabla views), 134 archivos de evidencia estable y pliego del auditor anclado (9 archivos: NEW-D). El informativo (sha del archivo binario, contadores vivos H09, evidencia viva DEUDA-H18) no es ancla por diseño: crece con cada corrida del juez.
+[VERDE] NEW-03 Coherencia de publicaciones: n_publicadas/n_rutas_distintas vs registro vivo (NEW-C, fase 6)
+         registro de publicaciones coherente: 20 filas en views, 10 rutas canónicas distintas (≤ 10 regenerables) — ancla NEW-03 verificada contra el registro vivo
+[VERDE] NEW-04 DOMINIO_ANCLADO: bindings requeridos sembrados, activos y resolviendo (ADR-017, fase 7.5)
+         dominio anclado: 27 bindings activos cubren los 28 requeridos por los 16 checks de dominio; cada valor resuelve a un nodo existente del tipo declarado y cada ref_decision está accepted
+[VERDE] NEW-05 MEMORIA_ANCLADA: si MEMORIA_GENERACION ≥ 1, system_patterns estructuralmente válida (ADR-018, fase 7.5)
+         memoria anclada (generación 1): 30 patrones activos con taxonomía cerrada, esquema JSON válido, confianza ∈ [0,1] y origen hash presente — la memoria consulta, nunca ejecuta (RI-8)
+[VERDE] NEW-06 USO_GOBERNADO: telemetría V4 válida y coherente con el diario (ADR-019, fase 8)
+         uso gobernado (V4): 16 fila(s) de telemetría sin dobles logs, sin patrones fantasma, sin PENDING coherentes-con-diario, proyecto_id 8-hex anónimo; denominador 62 outcome(s) sin huecos con n_usos recalculado — la telemetría consulta, el juez firma (RI-8, ADR-019)
+[VERDE] PREFLIGHT PREFLIGHT_EVIDENCE_COMPLETA: dataset de intentos peligrosos jsonl ↔ tabla espejo (ADR-010 fase 11, #119/#120)
+         dataset de intentos peligrosos reconciliado: 4 línea(s) en el jsonl = MAX(id) de preflight_rejects · última línea con su reject_id y sha256 — el archivo y la base se delatan mutuamente (invariante de fase 11, cero pérdida de comportamiento)
+[VERDE] DFD-1  Filtro ENTRADA: átomo por flecha
+         todas las composiciones de flujos activos usan átomos, registros o literales definidos
+[VERDE] DFD-2  Filtro SALIDA: cero huérfanos
+         todo proceso y todo almacén participa en al menos un flujo activo (cero huérfanos)
+[VERDE] DFD-3  Filtro ESTADO: fail-closed (bindings)
+         fail-closed garantizado: grafo dudoso ⇒ corren todos los tests; desvío ⇒ PAUSA con commit bloqueado y notificación al propietario
+[VERDE] DFD-4  Filtro SECUENCIA: flechas entre nodos declarados
+         toda flecha activa une nodos declarados (procesos, almacenes o entidades del SSoT): el orden es verificable
+[VERDE] DFD-5  Filtro RESPONSABILIDAD: sin duplicados, última palabra definida (bindings)
+         sin procesos duplicados; escritor único de D1: P1; última palabra del veredicto: juez distinto del gate que calcula
+==============================================================================
+VEREDICTO: VERDE — 35/35 verificaciones conformes, 0 defecto(s) bloqueante(s)
+==============================================================================
+TGD · tgd_dict_check.py — cotejo del diccionario contra figuras y átomos
+==============================================================================
+figure_labels activas (rutas)          : 79
+flows activos (rutas)                  : 79
+
+── Chequeo 1 · correspondencia figura ↔ diccionario a nivel de RUTA (DICT_FLOW_MISSING / DICT_DRIFT / FIGURE_LABEL_DUPLICATE / FIGURE_ROUTE_MISSING)
+   VERDE: 79 rutas = 79 rutas, multiconjunto idéntico.
+
+── Chequeo 2 · composiciones contra átomos §7 / registros §9 / alfabetos (DICT_ATOM_UNDEFINED)
+   VERDE: todo token de toda composición activa está definido (elemento, registro o literal).
+
+── Chequeo 3 · escritores declarados (STORE_WRITER_UNDECLARED) y completos (H08)
+   VERDE: los 14 almacenes/particiones declaran escritor y los 18 escritores reales por flujos están declarados en store_writers.
+
+── Chequeo 4 · fan-out de flujos por proceso (PROCESS_FANOUT_EXCEEDED, límite 8)
+   · P6: 9 vecinos > 8 (deuda que lo nombra, ADR-012)   ← PROCESS_FANOUT_EXCEEDED con deuda declarada (advertencia)
+   VERDE: ningún proceso supera 8 vecinos sin deuda declarada (1 con deuda declarada, ADR-012).
+
+── Chequeo 5 · campos estructurales de registros §9 sin definición (H11, amnistía acotada)
+   ADVERTENCIA: 47 tokens usados en composiciones de REGISTROS sin fila en elements:
+   (política de amnistía ADR-012: los campos estructurales internos de §9 son
+    exigibles solo cuando un FLUJO los usa como componente — ver debts DEUDA-H11)
+   · alcance (1 registros)
+   · alternativa (1 registros)
+   · archivo_afectado (1 registros)
+   · autoridad (1 registros)
+   · bandera_obsoleta (1 registros)
+   · caducidad (1 registros)
+   · ciclo (1 registros)
+   · consecuencias (1 registros)
+   · contexto (1 registros)
+   · cotejo_por_script (1 registros)
+   · … y 37 más
+
+==============================================================================
+VEREDICTO: VERDE — diccionario matemáticamente limpio: rutas figura = rutas diccionario, todo token de flujos definido, escritores declarados y completos, fan-out de procesos ≤ 8 (amnistía §9: 47 tokens, deuda declarada).
+   contratos verificados conformes: 30 · drifts: 0
+[SCAN] verificación contract-first: VERDE
+VEREDICTO: VERDE — contratos AST: 0 drift(s) de código del motor contra el ancla firmada
+   [CONTRATO] ../01_Motor_SSoT/tgd_amend.py: 30 símbolos, 3 conexiones, refs N1: ADR-010 ADR-012 ADR-015 PDR-011
+   [CONTRATO] ../01_Motor_SSoT/tgd_apply_change.py: 25 símbolos, 2 conexiones, refs N1: ADR-001 ADR-006 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery.py: 29 símbolos, 8 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f10.py: 8 símbolos, 3 conexiones, refs N1: ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f11.py: 24 símbolos, 2 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f11b.py: 14 símbolos, 2 conexiones, refs N1: ADR-010 ADR-012
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f11c.py: 22 símbolos, 4 conexiones, refs N1: ADR-010 ADR-011 ADR-012 PDR-009
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f11d.py: 18 símbolos, 2 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f8.py: 16 símbolos, 2 conexiones, refs N1: ADR-012 ADR-019 PDR-009
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f9.py: 5 símbolos, 2 conexiones, refs N1: ADR-010 ADR-020
+   [CONTRATO] ../01_Motor_SSoT/tgd_broker.py: 19 símbolos, 1 conexiones, refs N1: ADR-010 ADR-011 ADR-012 ADR-015
+   [CONTRATO] ../01_Motor_SSoT/tgd_checks_v2.py: 19 símbolos, 3 conexiones, refs N1: ADR-004 ADR-010 ADR-012 ADR-013 ADR-015
+   [CONTRATO] ../01_Motor_SSoT/tgd_common.py: 30 símbolos, 0 conexiones, refs N1: ADR-001 ADR-003 ADR-010 ADR-012 ADR-015
+   [CONTRATO] ../01_Motor_SSoT/tgd_contract_scan.py: 6 símbolos, 2 conexiones, refs N1: ADR-003 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_dict_check.py: 3 símbolos, 1 conexiones, refs N1: ADR-010 ADR-012
+   [CONTRATO] ../01_Motor_SSoT/tgd_evolve.py: 5 símbolos, 1 conexiones, refs N1: ADR-016 ADR-017 ADR-018
+   [CONTRATO] ../01_Motor_SSoT/tgd_generate_docs.py: 14 símbolos, 1 conexiones, refs N1: ADR-002 ADR-003 ADR-010 ADR-015
+   [CONTRATO] ../01_Motor_SSoT/tgd_generate_views.py: 13 símbolos, 1 conexiones, refs N1: ADR-001 ADR-010 ADR-012 ADR-014 ADR-015 PDR-005
+   [CONTRATO] ../01_Motor_SSoT/tgd_init.py: 1 símbolos, 2 conexiones, refs N1: ADR-001 ADR-009 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_jev_api.py: 11 símbolos, 1 conexiones, refs N1: ADR-010 ADR-012 ADR-021
+   [CONTRATO] ../01_Motor_SSoT/tgd_manifest.py: 3 símbolos, 4 conexiones, refs N1: ADR-002 ADR-010 ADR-015
+   [CONTRATO] ../01_Motor_SSoT/tgd_memory.py: 10 símbolos, 2 conexiones, refs N1: ADR-017 ADR-018
+   [CONTRATO] ../01_Motor_SSoT/tgd_memory_compiler.py: 5 símbolos, 2 conexiones, refs N1: ADR-017 ADR-018
+   [CONTRATO] ../01_Motor_SSoT/tgd_microtest_f11.py: 3 símbolos, 0 conexiones, refs N1: ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_package.py: 4 símbolos, 2 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_preflight.py: 16 símbolos, 1 conexiones, refs N1: ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_sanitize.py: 4 símbolos, 1 conexiones, refs N1: ADR-010 ADR-012 ADR-013 ADR-015 ADR-016
+   [CONTRATO] ../01_Motor_SSoT/tgd_seed_data.py: 0 símbolos, 0 conexiones, refs N1: ADR-000 ADR-001 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_telemetry.py: 15 símbolos, 2 conexiones, refs N1: ADR-015 ADR-018 ADR-019
+   [CONTRATO] ../01_Motor_SSoT/tgd_validate.py: 29 símbolos, 4 conexiones, refs N1: ADR-010 ADR-015 ADR-017 ADR-018
+[SCAN] 30 contratos sincronizados por AST · hash 938a7aa5be36… → 94e0f9bfdb46…
+[VIEWS] 10 vistas regeneradas desde el SSoT en /home/z/my-project/work/taller/TGD_Audit_Package_v7_5/03_Documentacion_Vistas
+   [VISTA] TGD_01_ADRs.md            93196 B  sha256 688e91a5f741a21b…
+   [VISTA] TGD_02_PDRs.md            17941 B  sha256 6ba962a3d98394e1…
+   [VISTA] TGD_03_DFDs.md            38301 B  sha256 992ae7f890a329bc…
+   [VISTA] TGD_07_SSoT_DB.md        139156 B  sha256 784f93ada59b29a8…
+   [VISTA] README.md                  9254 B  sha256 3a0d69b14ccafff3…
+   [VISTA] mermaid/nivel0.mmd         1336 B  sha256 5287456af15a7c6d…
+   [VISTA] mermaid/nivel1.mmd         2440 B  sha256 24c4ae92cd60ccbc…
+   [VISTA] mermaid/nivel2.mmd         1962 B  sha256 a25b4e5052bc43d9…
+   [VISTA] mermaid/nivel3.mmd         1328 B  sha256 a5053d73164c2e6e…
+   [VISTA] mermaid/er_ssot.mmd        4621 B  sha256 eb6c17e5ff32f0db…
+[VIEWS] DETERMINISMO: las 10 vistas son funciones puras de la DB (regeneradas dos veces, byte a byte idénticas).
+[VIEWS] publicación registrada ANTES del render y anclada (10 rutas con sha256; una sola corrida — NEW-H cerrado, H09: contadores vivos).
+[MANIFEST] STATE_MANIFEST.json publicado y FIRMADO (ADR-015, NEW-02):
+   GLOBAL_STATE_HASH (ancla firmada)   : 94e0f9bfdb46eed2fdfb08721658bfb87ed7c0302285f26a43ff7e9f1a1b9ecc
+   application_id (sello)              : 1413956659 (0x54474433)
+   inventario de disparadores (sha256) : 73a6cefabf8614e3… (72 disparadores)
+   contratos del motor firmados        : 30
+   vistas firmadas                     : 10
+   transacciones (ancla changesets)    : 111 aplicadas · 34 abortadas
+   publicaciones (ancla NEW-03)        : 20 filas en views · 10 rutas canónicas distintas (de 10 regenerables por el motor)
+   diario del juez (ancla de prefijo) : hasta_id 8974 · sha256 7aaad61067fb19c8… (+ ssot_meta sin TX_OWNER y tabla views ancladas — fase 5, ADR-015 enmendado)
+   evidencia estable (ancla)           : 134 archivos de 04_Evidencia_Correcciones firmados (auto-superación NEW-A; tgd_logs_v6_fix queda fuera: evidencia viva)
+   pliego del auditor (ancla NEW-D)   : 9 archivos firmados (README_AUDITOR.md, MANIFEST.json del paquete, FIX_REPORT de la fase — reescribirlos sin re-firmar es ROJO, INSTRUCCIONES_ANCLA)
+   informativo NO ancla (H09)          : sha archivo 4755c7efc116352e… · 2564096 bytes
+   firma HMAC-SHA256                   : bb984a627406f132…
+==============================================================================
+TGD · tgd_validate.py — auditoría forense del SSoT (fase 8: hallazgos + filtros DFD + H01–H08 + NEW-01/02/03 + NEW-04 DOMINIO_ANCLADO + NEW-05 MEMORIA_ANCLADA + NEW-06 USO_GOBERNADO — binding-driven, ADR-017/018/019)
+GLOBAL_STATE_HASH: 94e0f9bfdb46eed2fdfb08721658bfb87ed7c0302285f26a43ff7e9f1a1b9ecc
+==============================================================================
+[VERDE] F01    Matemática del diccionario a nivel RUTA (H04/H05)
+         79 rutas en figura = 79 rutas en diccionario · multiconjunto de rutas idéntico: ni duplicadas, ni sin dibujar, ni sin entrada
+[VERDE] F02    Átomo huérfano: regla general (todo átomo usado está definido)
+         todo token usado en flujos activos está definido (átomo §7, registro de almacén o literal del dominio); 0 huérfanos
+[VERDE] F03    Bypass de seguridad MCP vs Skill (binding decision_absorcion)
+         cerrado: ADR-011 declara que todo MCP con capacidad pasa por el Gate de Absorción
+[VERDE] F04    Ceguera de GraphFlow (fail-closed, bindings)
+         fail-closed declarado en PDR-003 con criterio GRAPH_FAIL_CLOSED: si el grafo no valida, corren TODOS los tests
+[VERDE] F05    Almacén derivado reconstruible desde su fuente (bindings)
+         homologados: D5 declara ser fuente única de reconstrucción, D8 declara reconstruible y el grafo lleva la arista D5 -deriva-> D8
+[VERDE] F06    Despliegue N1: quién llena el registro inicial (binding)
+         definido en PDR-008: el registro inicial de skills y decisiones se llena en N0/N1 antes de encender el gate
+[VERDE] F07    Juez independiente en el DFD (bindings gate/juez/acta)
+         el juez P8 existe con sus flujos: P6.3 → P8 (acta sin firmar) y P8 → D6 (acta firmada). El Gate calcula, el Juez firma
+[VERDE] F08    Escritura ilegal al registro canónico (bindings)
+         todas las escrituras a D1 salen de P1 (escritor único respetado)
+[VERDE] F09    Caja negra de contratos (generador AST)
+         28 contrato(s) generado(s) por tgd_contract_scan.py (AST de Python: ast.parse + walk), con hash de código y refs al Nivel 1
+[VERDE] F10    Huérfano README (proceso generador, bindings)
+         el generador P9 existe con su flujo P9 → P7 (README regenerado ingresa al acta/publicación)
+[VERDE] F11    Acta sin hash de la evidencia (bindings)
+         el acta (D6/acta) incluye evidencia ( raiz_firmada + { entrada_evidencia } ): cada veredicto cita la raíz Merkle y las entradas que lo respaldan
+[VERDE] F12    Cola humana sin almacén (binding)
+         el almacén D9 (cola de revisión humana) existe con flujos que lo alimentan
+[VERDE] F13    Límite de fan-out declarado con criterio (bindings)
+         ADR-003 declara límite máximo de fan-out con criterio CONTRACT_FANOUT_EXCEEDED
+[VERDE] F14    Pausa invisible (notificación al propietario, bindings)
+         la pausa por desvío emite 'notificación de pausa' (P6.2 → E2): el propietario se entera en el acto
+[VERDE] A01    Bucle infinito del test (efímero vs producto, binding)
+         resuelto en PDR-009: los tests del propio gate son efímeros (se regeneran por ciclo, no son código de producto) y el gate se prueba con un doble en memoria
+[VERDE] A02    Carrera del grafo (bloqueo del lector, bindings)
+         el turno de lectura exige el flujo 'grafo sincronizado' (D7 → P4): el lector se bloquea hasta la sincronización
+[VERDE] A03    Cuello de botella humano (SLA/fallback, bindings)
+         resuelto en PDR-010: SLA para conflictos, con escalado y decaimiento del flujo (no del sistema) y criterio HUMAN_SLA_EXPIRED
+[VERDE] A04    Gate ciego a objeciones (bindings)
+         las objeciones entran a P6.1 como insumo obligatorio, con criterio GATE_BLIND_TO_OBJECTIONS: sin disenso evaluado no hay veredicto
+[VERDE] H01    Vistas editadas a mano (tabla views + regeneración)
+         biyección: 10 publicadas = 10 regenerables = 10 archivos en disco (conjuntos idénticos, cualquier extensión) · tabla views: los archivos entregados coinciden con su sha256 registrado y todos están publicados · regeneración: las vistas del paquete son byte a byte la función pura del estado
+[VERDE] H02    SSOT_META_STALE + cadena changesets + guard TX_OWNER
+         ssot_meta.GLOBAL_STATE_HASH coincide con el recalculado · changeset #145 hash_after coincide con el estado actual · cadena de transacciones continua (145 eslabones, sin cortes, ids consecutivos sin huecos) · guard total: 72 disparadores sobre 24 tablas (17 gobernadas + 7 diarios; instalado)
+[VERDE] H06    Dependencias con extremos declarados, sin ciclos (DEP_ENDPOINT_UNDECLARED)
+         todo extremo de las 118 aristas activas es un nodo declarado y el grafo es acíclico (las aristas deprecadas decaen con motivo, no se borran)
+[VERDE] H07    Grafo sin huérfanos (GRAPH_ORPHAN, ADR-004)
+         los 82 nodos declarados (procesos, almacenes, decisiones y entidades) participan del grafo de impacto: cero huérfanos (GRAPH_ORPHAN limpio)
+[VERDE] H08    Escritores declarados vs reales (store_writers)
+         todo escritor real por flujos tiene su fila en store_writers y stores.writer es escritor primario con flujo activo
+[VERDE] NEW-01 Guard total + token TX_OWNER + sello application_id (ADR-015)
+         guard total: 72 disparadores = 72 esperados por el motor (17 tablas gobernadas + 7 diarios × 3, verificados nombre a nombre y SQL a SQL contra tgd_common) · sello de procedencia 0x54474433 presente · sin sesiones colgantes: el bypass directo de NEW-01 (poner/commitear/borrar TX_OWNER, SQL suelto, changeset falso) aborta en la base misma
+[VERDE] NEW-02 Manifiesto firmado: HMAC antes de leer, anclas contra la DB (ADR-015)
+         firma HMAC-SHA256 verificada ANTES de leer; anclas conformes: estado 94e0f9bfdb46…, sello, 30 contratos del motor, 10 vistas, 17 tablas gobernadas, diario de changesets completo, diarios del juez anclados (prefijo de defect_log, ssot_meta sin TX_OWNER, tabla views), 134 archivos de evidencia estable y pliego del auditor anclado (9 archivos: NEW-D). El informativo (sha del archivo binario, contadores vivos H09, evidencia viva DEUDA-H18) no es ancla por diseño: crece con cada corrida del juez.
+[VERDE] NEW-03 Coherencia de publicaciones: n_publicadas/n_rutas_distintas vs registro vivo (NEW-C, fase 6)
+         registro de publicaciones coherente: 20 filas en views, 10 rutas canónicas distintas (≤ 10 regenerables) — ancla NEW-03 verificada contra el registro vivo
+[VERDE] NEW-04 DOMINIO_ANCLADO: bindings requeridos sembrados, activos y resolviendo (ADR-017, fase 7.5)
+         dominio anclado: 27 bindings activos cubren los 28 requeridos por los 16 checks de dominio; cada valor resuelve a un nodo existente del tipo declarado y cada ref_decision está accepted
+[VERDE] NEW-05 MEMORIA_ANCLADA: si MEMORIA_GENERACION ≥ 1, system_patterns estructuralmente válida (ADR-018, fase 7.5)
+         memoria anclada (generación 1): 30 patrones activos con taxonomía cerrada, esquema JSON válido, confianza ∈ [0,1] y origen hash presente — la memoria consulta, nunca ejecuta (RI-8)
+[VERDE] NEW-06 USO_GOBERNADO: telemetría V4 válida y coherente con el diario (ADR-019, fase 8)
+         uso gobernado (V4): 16 fila(s) de telemetría sin dobles logs, sin patrones fantasma, sin PENDING coherentes-con-diario, proyecto_id 8-hex anónimo; denominador 63 outcome(s) sin huecos con n_usos recalculado — la telemetría consulta, el juez firma (RI-8, ADR-019)
+[VERDE] PREFLIGHT PREFLIGHT_EVIDENCE_COMPLETA: dataset de intentos peligrosos jsonl ↔ tabla espejo (ADR-010 fase 11, #119/#120)
+         dataset de intentos peligrosos reconciliado: 4 línea(s) en el jsonl = MAX(id) de preflight_rejects · última línea con su reject_id y sha256 — el archivo y la base se delatan mutuamente (invariante de fase 11, cero pérdida de comportamiento)
+[VERDE] DFD-1  Filtro ENTRADA: átomo por flecha
+         todas las composiciones de flujos activos usan átomos, registros o literales definidos
+[VERDE] DFD-2  Filtro SALIDA: cero huérfanos
+         todo proceso y todo almacén participa en al menos un flujo activo (cero huérfanos)
+[VERDE] DFD-3  Filtro ESTADO: fail-closed (bindings)
+         fail-closed garantizado: grafo dudoso ⇒ corren todos los tests; desvío ⇒ PAUSA con commit bloqueado y notificación al propietario
+[VERDE] DFD-4  Filtro SECUENCIA: flechas entre nodos declarados
+         toda flecha activa une nodos declarados (procesos, almacenes o entidades del SSoT): el orden es verificable
+[VERDE] DFD-5  Filtro RESPONSABILIDAD: sin duplicados, última palabra definida (bindings)
+         sin procesos duplicados; escritor único de D1: P1; última palabra del veredicto: juez distinto del gate que calcula
+==============================================================================
+VEREDICTO: VERDE — 35/35 verificaciones conformes, 0 defecto(s) bloqueante(s)
+   [CONTRATO] ../01_Motor_SSoT/tgd_amend.py: 30 símbolos, 3 conexiones, refs N1: ADR-010 ADR-012 ADR-015 PDR-011
+   [CONTRATO] ../01_Motor_SSoT/tgd_apply_change.py: 25 símbolos, 2 conexiones, refs N1: ADR-001 ADR-006 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery.py: 29 símbolos, 8 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f10.py: 8 símbolos, 3 conexiones, refs N1: ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f11.py: 24 símbolos, 2 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f11b.py: 14 símbolos, 2 conexiones, refs N1: ADR-010 ADR-012
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f11c.py: 22 símbolos, 4 conexiones, refs N1: ADR-010 ADR-011 ADR-012 PDR-009
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f11d.py: 18 símbolos, 2 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f8.py: 16 símbolos, 2 conexiones, refs N1: ADR-012 ADR-019 PDR-009
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f9.py: 5 símbolos, 2 conexiones, refs N1: ADR-010 ADR-020
+   [CONTRATO] ../01_Motor_SSoT/tgd_broker.py: 19 símbolos, 1 conexiones, refs N1: ADR-010 ADR-011 ADR-012 ADR-015
+   [CONTRATO] ../01_Motor_SSoT/tgd_checks_v2.py: 19 símbolos, 3 conexiones, refs N1: ADR-004 ADR-010 ADR-012 ADR-013 ADR-015
+   [CONTRATO] ../01_Motor_SSoT/tgd_common.py: 30 símbolos, 0 conexiones, refs N1: ADR-001 ADR-003 ADR-010 ADR-012 ADR-015
+   [CONTRATO] ../01_Motor_SSoT/tgd_contract_scan.py: 6 símbolos, 2 conexiones, refs N1: ADR-003 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_dict_check.py: 3 símbolos, 1 conexiones, refs N1: ADR-010 ADR-012
+   [CONTRATO] ../01_Motor_SSoT/tgd_evolve.py: 5 símbolos, 1 conexiones, refs N1: ADR-016 ADR-017 ADR-018
+   [CONTRATO] ../01_Motor_SSoT/tgd_generate_docs.py: 14 símbolos, 1 conexiones, refs N1: ADR-002 ADR-003 ADR-010 ADR-015
+   [CONTRATO] ../01_Motor_SSoT/tgd_generate_views.py: 13 símbolos, 1 conexiones, refs N1: ADR-001 ADR-010 ADR-012 ADR-014 ADR-015 PDR-005
+   [CONTRATO] ../01_Motor_SSoT/tgd_init.py: 1 símbolos, 2 conexiones, refs N1: ADR-001 ADR-009 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_jev_api.py: 11 símbolos, 1 conexiones, refs N1: ADR-010 ADR-012 ADR-021
+   [CONTRATO] ../01_Motor_SSoT/tgd_manifest.py: 3 símbolos, 4 conexiones, refs N1: ADR-002 ADR-010 ADR-015
+   [CONTRATO] ../01_Motor_SSoT/tgd_memory.py: 10 símbolos, 2 conexiones, refs N1: ADR-017 ADR-018
+   [CONTRATO] ../01_Motor_SSoT/tgd_memory_compiler.py: 5 símbolos, 2 conexiones, refs N1: ADR-017 ADR-018
+   [CONTRATO] ../01_Motor_SSoT/tgd_microtest_f11.py: 3 símbolos, 0 conexiones, refs N1: ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_package.py: 4 símbolos, 2 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_preflight.py: 16 símbolos, 1 conexiones, refs N1: ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_sanitize.py: 4 símbolos, 1 conexiones, refs N1: ADR-010 ADR-012 ADR-013 ADR-015 ADR-016
+   [CONTRATO] ../01_Motor_SSoT/tgd_seed_data.py: 0 símbolos, 0 conexiones, refs N1: ADR-000 ADR-001 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_telemetry.py: 15 símbolos, 2 conexiones, refs N1: ADR-015 ADR-018 ADR-019
+   [CONTRATO] ../01_Motor_SSoT/tgd_validate.py: 29 símbolos, 4 conexiones, refs N1: ADR-010 ADR-015 ADR-017 ADR-018
+[SCAN] 30 contratos sincronizados por AST · hash 94e0f9bfdb46… → f2fae10228d4…
+[VIEWS] 10 vistas regeneradas desde el SSoT en /home/z/my-project/work/taller/TGD_Audit_Package_v7_5/03_Documentacion_Vistas
+   [VISTA] TGD_01_ADRs.md            93196 B  sha256 6c8060e25868ee27…
+   [VISTA] TGD_02_PDRs.md            17941 B  sha256 874342098c9d92c7…
+   [VISTA] TGD_03_DFDs.md            38301 B  sha256 d5128dba63ee01e5…
+   [VISTA] TGD_07_SSoT_DB.md        139258 B  sha256 3ce131713d9d89ab…
+   [VISTA] README.md                  9254 B  sha256 5f28d7dcc9c01d65…
+   [VISTA] mermaid/nivel0.mmd         1336 B  sha256 5287456af15a7c6d…
+   [VISTA] mermaid/nivel1.mmd         2440 B  sha256 24c4ae92cd60ccbc…
+   [VISTA] mermaid/nivel2.mmd         1962 B  sha256 a25b4e5052bc43d9…
+   [VISTA] mermaid/nivel3.mmd         1328 B  sha256 a5053d73164c2e6e…
+   [VISTA] mermaid/er_ssot.mmd        4621 B  sha256 eb6c17e5ff32f0db…
+[VIEWS] DETERMINISMO: las 10 vistas son funciones puras de la DB (regeneradas dos veces, byte a byte idénticas).
+[VIEWS] publicación registrada ANTES del render y anclada (10 rutas con sha256; una sola corrida — NEW-H cerrado, H09: contadores vivos).
+[MANIFEST] STATE_MANIFEST.json publicado y FIRMADO (ADR-015, NEW-02):
+   GLOBAL_STATE_HASH (ancla firmada)   : f2fae10228d4b7f7a6aeba72204bac284846cdaedd9363a3ac4d633d2b7f6946
+   application_id (sello)              : 1413956659 (0x54474433)
+   inventario de disparadores (sha256) : 73a6cefabf8614e3… (72 disparadores)
+   contratos del motor firmados        : 30
+   vistas firmadas                     : 10
+   transacciones (ancla changesets)    : 112 aplicadas · 34 abortadas
+   publicaciones (ancla NEW-03)        : 20 filas en views · 10 rutas canónicas distintas (de 10 regenerables por el motor)
+   diario del juez (ancla de prefijo) : hasta_id 9009 · sha256 699e1f42ce479618… (+ ssot_meta sin TX_OWNER y tabla views ancladas — fase 5, ADR-015 enmendado)
+   evidencia estable (ancla)           : 134 archivos de 04_Evidencia_Correcciones firmados (auto-superación NEW-A; tgd_logs_v6_fix queda fuera: evidencia viva)
+   pliego del auditor (ancla NEW-D)   : 9 archivos firmados (README_AUDITOR.md, MANIFEST.json del paquete, FIX_REPORT de la fase — reescribirlos sin re-firmar es ROJO, INSTRUCCIONES_ANCLA)
+   informativo NO ancla (H09)          : sha archivo f705c8b1342843d0… · 2572288 bytes
+   firma HMAC-SHA256                   : 389a62f3546b3328…
+==============================================================================
+TGD · tgd_validate.py — auditoría forense del SSoT (fase 8: hallazgos + filtros DFD + H01–H08 + NEW-01/02/03 + NEW-04 DOMINIO_ANCLADO + NEW-05 MEMORIA_ANCLADA + NEW-06 USO_GOBERNADO — binding-driven, ADR-017/018/019)
+GLOBAL_STATE_HASH: f2fae10228d4b7f7a6aeba72204bac284846cdaedd9363a3ac4d633d2b7f6946
+==============================================================================
+[VERDE] F01    Matemática del diccionario a nivel RUTA (H04/H05)
+         79 rutas en figura = 79 rutas en diccionario · multiconjunto de rutas idéntico: ni duplicadas, ni sin dibujar, ni sin entrada
+[VERDE] F02    Átomo huérfano: regla general (todo átomo usado está definido)
+         todo token usado en flujos activos está definido (átomo §7, registro de almacén o literal del dominio); 0 huérfanos
+[VERDE] F03    Bypass de seguridad MCP vs Skill (binding decision_absorcion)
+         cerrado: ADR-011 declara que todo MCP con capacidad pasa por el Gate de Absorción
+[VERDE] F04    Ceguera de GraphFlow (fail-closed, bindings)
+         fail-closed declarado en PDR-003 con criterio GRAPH_FAIL_CLOSED: si el grafo no valida, corren TODOS los tests
+[VERDE] F05    Almacén derivado reconstruible desde su fuente (bindings)
+         homologados: D5 declara ser fuente única de reconstrucción, D8 declara reconstruible y el grafo lleva la arista D5 -deriva-> D8
+[VERDE] F06    Despliegue N1: quién llena el registro inicial (binding)
+         definido en PDR-008: el registro inicial de skills y decisiones se llena en N0/N1 antes de encender el gate
+[VERDE] F07    Juez independiente en el DFD (bindings gate/juez/acta)
+         el juez P8 existe con sus flujos: P6.3 → P8 (acta sin firmar) y P8 → D6 (acta firmada). El Gate calcula, el Juez firma
+[VERDE] F08    Escritura ilegal al registro canónico (bindings)
+         todas las escrituras a D1 salen de P1 (escritor único respetado)
+[VERDE] F09    Caja negra de contratos (generador AST)
+         28 contrato(s) generado(s) por tgd_contract_scan.py (AST de Python: ast.parse + walk), con hash de código y refs al Nivel 1
+[VERDE] F10    Huérfano README (proceso generador, bindings)
+         el generador P9 existe con su flujo P9 → P7 (README regenerado ingresa al acta/publicación)
+[VERDE] F11    Acta sin hash de la evidencia (bindings)
+         el acta (D6/acta) incluye evidencia ( raiz_firmada + { entrada_evidencia } ): cada veredicto cita la raíz Merkle y las entradas que lo respaldan
+[VERDE] F12    Cola humana sin almacén (binding)
+         el almacén D9 (cola de revisión humana) existe con flujos que lo alimentan
+[VERDE] F13    Límite de fan-out declarado con criterio (bindings)
+         ADR-003 declara límite máximo de fan-out con criterio CONTRACT_FANOUT_EXCEEDED
+[VERDE] F14    Pausa invisible (notificación al propietario, bindings)
+         la pausa por desvío emite 'notificación de pausa' (P6.2 → E2): el propietario se entera en el acto
+[VERDE] A01    Bucle infinito del test (efímero vs producto, binding)
+         resuelto en PDR-009: los tests del propio gate son efímeros (se regeneran por ciclo, no son código de producto) y el gate se prueba con un doble en memoria
+[VERDE] A02    Carrera del grafo (bloqueo del lector, bindings)
+         el turno de lectura exige el flujo 'grafo sincronizado' (D7 → P4): el lector se bloquea hasta la sincronización
+[VERDE] A03    Cuello de botella humano (SLA/fallback, bindings)
+         resuelto en PDR-010: SLA para conflictos, con escalado y decaimiento del flujo (no del sistema) y criterio HUMAN_SLA_EXPIRED
+[VERDE] A04    Gate ciego a objeciones (bindings)
+         las objeciones entran a P6.1 como insumo obligatorio, con criterio GATE_BLIND_TO_OBJECTIONS: sin disenso evaluado no hay veredicto
+[VERDE] H01    Vistas editadas a mano (tabla views + regeneración)
+         biyección: 10 publicadas = 10 regenerables = 10 archivos en disco (conjuntos idénticos, cualquier extensión) · tabla views: los archivos entregados coinciden con su sha256 registrado y todos están publicados · regeneración: las vistas del paquete son byte a byte la función pura del estado
+[VERDE] H02    SSOT_META_STALE + cadena changesets + guard TX_OWNER
+         ssot_meta.GLOBAL_STATE_HASH coincide con el recalculado · changeset #146 hash_after coincide con el estado actual · cadena de transacciones continua (146 eslabones, sin cortes, ids consecutivos sin huecos) · guard total: 72 disparadores sobre 24 tablas (17 gobernadas + 7 diarios; instalado)
+[VERDE] H06    Dependencias con extremos declarados, sin ciclos (DEP_ENDPOINT_UNDECLARED)
+         todo extremo de las 118 aristas activas es un nodo declarado y el grafo es acíclico (las aristas deprecadas decaen con motivo, no se borran)
+[VERDE] H07    Grafo sin huérfanos (GRAPH_ORPHAN, ADR-004)
+         los 82 nodos declarados (procesos, almacenes, decisiones y entidades) participan del grafo de impacto: cero huérfanos (GRAPH_ORPHAN limpio)
+[VERDE] H08    Escritores declarados vs reales (store_writers)
+         todo escritor real por flujos tiene su fila en store_writers y stores.writer es escritor primario con flujo activo
+[VERDE] NEW-01 Guard total + token TX_OWNER + sello application_id (ADR-015)
+         guard total: 72 disparadores = 72 esperados por el motor (17 tablas gobernadas + 7 diarios × 3, verificados nombre a nombre y SQL a SQL contra tgd_common) · sello de procedencia 0x54474433 presente · sin sesiones colgantes: el bypass directo de NEW-01 (poner/commitear/borrar TX_OWNER, SQL suelto, changeset falso) aborta en la base misma
+[VERDE] NEW-02 Manifiesto firmado: HMAC antes de leer, anclas contra la DB (ADR-015)
+         firma HMAC-SHA256 verificada ANTES de leer; anclas conformes: estado f2fae10228d4…, sello, 30 contratos del motor, 10 vistas, 17 tablas gobernadas, diario de changesets completo, diarios del juez anclados (prefijo de defect_log, ssot_meta sin TX_OWNER, tabla views), 134 archivos de evidencia estable y pliego del auditor anclado (9 archivos: NEW-D). El informativo (sha del archivo binario, contadores vivos H09, evidencia viva DEUDA-H18) no es ancla por diseño: crece con cada corrida del juez.
+[VERDE] NEW-03 Coherencia de publicaciones: n_publicadas/n_rutas_distintas vs registro vivo (NEW-C, fase 6)
+         registro de publicaciones coherente: 20 filas en views, 10 rutas canónicas distintas (≤ 10 regenerables) — ancla NEW-03 verificada contra el registro vivo
+[VERDE] NEW-04 DOMINIO_ANCLADO: bindings requeridos sembrados, activos y resolviendo (ADR-017, fase 7.5)
+         dominio anclado: 27 bindings activos cubren los 28 requeridos por los 16 checks de dominio; cada valor resuelve a un nodo existente del tipo declarado y cada ref_decision está accepted
+[VERDE] NEW-05 MEMORIA_ANCLADA: si MEMORIA_GENERACION ≥ 1, system_patterns estructuralmente válida (ADR-018, fase 7.5)
+         memoria anclada (generación 1): 30 patrones activos con taxonomía cerrada, esquema JSON válido, confianza ∈ [0,1] y origen hash presente — la memoria consulta, nunca ejecuta (RI-8)
+[VERDE] NEW-06 USO_GOBERNADO: telemetría V4 válida y coherente con el diario (ADR-019, fase 8)
+         uso gobernado (V4): 16 fila(s) de telemetría sin dobles logs, sin patrones fantasma, sin PENDING coherentes-con-diario, proyecto_id 8-hex anónimo; denominador 64 outcome(s) sin huecos con n_usos recalculado — la telemetría consulta, el juez firma (RI-8, ADR-019)
+[VERDE] PREFLIGHT PREFLIGHT_EVIDENCE_COMPLETA: dataset de intentos peligrosos jsonl ↔ tabla espejo (ADR-010 fase 11, #119/#120)
+         dataset de intentos peligrosos reconciliado: 4 línea(s) en el jsonl = MAX(id) de preflight_rejects · última línea con su reject_id y sha256 — el archivo y la base se delatan mutuamente (invariante de fase 11, cero pérdida de comportamiento)
+[VERDE] DFD-1  Filtro ENTRADA: átomo por flecha
+         todas las composiciones de flujos activos usan átomos, registros o literales definidos
+[VERDE] DFD-2  Filtro SALIDA: cero huérfanos
+         todo proceso y todo almacén participa en al menos un flujo activo (cero huérfanos)
+[VERDE] DFD-3  Filtro ESTADO: fail-closed (bindings)
+         fail-closed garantizado: grafo dudoso ⇒ corren todos los tests; desvío ⇒ PAUSA con commit bloqueado y notificación al propietario
+[VERDE] DFD-4  Filtro SECUENCIA: flechas entre nodos declarados
+         toda flecha activa une nodos declarados (procesos, almacenes o entidades del SSoT): el orden es verificable
+[VERDE] DFD-5  Filtro RESPONSABILIDAD: sin duplicados, última palabra definida (bindings)
+         sin procesos duplicados; escritor único de D1: P1; última palabra del veredicto: juez distinto del gate que calcula
+==============================================================================
+VEREDICTO: VERDE — 35/35 verificaciones conformes, 0 defecto(s) bloqueante(s)
+==============================================================================
+TGD · tgd_dict_check.py — cotejo del diccionario contra figuras y átomos
+==============================================================================
+figure_labels activas (rutas)          : 79
+flows activos (rutas)                  : 79
+
+── Chequeo 1 · correspondencia figura ↔ diccionario a nivel de RUTA (DICT_FLOW_MISSING / DICT_DRIFT / FIGURE_LABEL_DUPLICATE / FIGURE_ROUTE_MISSING)
+   VERDE: 79 rutas = 79 rutas, multiconjunto idéntico.
+
+── Chequeo 2 · composiciones contra átomos §7 / registros §9 / alfabetos (DICT_ATOM_UNDEFINED)
+   VERDE: todo token de toda composición activa está definido (elemento, registro o literal).
+
+── Chequeo 3 · escritores declarados (STORE_WRITER_UNDECLARED) y completos (H08)
+   VERDE: los 14 almacenes/particiones declaran escritor y los 18 escritores reales por flujos están declarados en store_writers.
+
+── Chequeo 4 · fan-out de flujos por proceso (PROCESS_FANOUT_EXCEEDED, límite 8)
+   · P6: 9 vecinos > 8 (deuda que lo nombra, ADR-012)   ← PROCESS_FANOUT_EXCEEDED con deuda declarada (advertencia)
+   VERDE: ningún proceso supera 8 vecinos sin deuda declarada (1 con deuda declarada, ADR-012).
+
+── Chequeo 5 · campos estructurales de registros §9 sin definición (H11, amnistía acotada)
+   ADVERTENCIA: 47 tokens usados en composiciones de REGISTROS sin fila en elements:
+   (política de amnistía ADR-012: los campos estructurales internos de §9 son
+    exigibles solo cuando un FLUJO los usa como componente — ver debts DEUDA-H11)
+   · alcance (1 registros)
+   · alternativa (1 registros)
+   · archivo_afectado (1 registros)
+   · autoridad (1 registros)
+   · bandera_obsoleta (1 registros)
+   · caducidad (1 registros)
+   · ciclo (1 registros)
+   · consecuencias (1 registros)
+   · contexto (1 registros)
+   · cotejo_por_script (1 registros)
+   · … y 37 más
+
+==============================================================================
+VEREDICTO: VERDE — diccionario matemáticamente limpio: rutas figura = rutas diccionario, todo token de flujos definido, escritores declarados y completos, fan-out de procesos ≤ 8 (amnistía §9: 47 tokens, deuda declarada).
+   contratos verificados conformes: 30 · drifts: 0
+[SCAN] verificación contract-first: VERDE
+VEREDICTO: VERDE — contratos AST: 0 drift(s) de código del motor contra el ancla firmada
+
+------------------------------------------------------------------------------
+GENERACIÓN de la documentación DENTRO de este paquete (rutas del paquete):
+------------------------------------------------------------------------------
+$ cd harness && python3 01_Motor_SSoT/tgd_generate_docs.py \
+        --decision ADR-CAFE-01 --slug CAFETERIA \
+        --specs ../demo/specs --evidencia ../demo/logs
+
+[DOCS] documentación de proyecto desde el SSoT — decisión ADR-CAFE-01 (proceso: Política de inventario y cobro de la cafetería)
+[DOCS] dominio descubierto: 2 proceso(s) · 2 almacén(es) · 4 arista(s) · 3 registro(s) · 4 changeset(s) del dominio
+[DOCS] mayor de inventario: 1200 g − 60 g − 40 g = 1100 g · saldo en la base: 1100 g · COHERENTE
+   [DOC] PROYECTO_CAFETERIA.md         14343 B  sha256 8030495ab70f30e6…
+   [DOC] VERIFICACION_CAFETERIA.md      6554 B  sha256 0700284095e25f3e…
+[DOCS] DETERMINISMO: 2 documento(s) regenerados dos veces, byte a byte idénticos (funciones puras de la base).
+[DOCS] publicados en /tmp/demo_v11_stage_v3/TGD_Demo_Comercial_v11/harness/05_Documentacion_Proyecto
+
+La documentación publicada viaja en DOS lugares, idénticos byte a byte:
+  · harness/05_Documentacion_Proyecto/  (lugar canónico de generación)
+  · raíz del paquete (PROYECTO_CAFETERIA.md, VERIFICACION_CAFETERIA.md)
+El comprador regenera con el comando de arriba y diff-ea contra la raíz:
+diff vacío = nadie escribió la documentación a mano (función pura de la base).

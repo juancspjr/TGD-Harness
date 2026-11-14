@@ -1,0 +1,23 @@
+$ python3 tgd_amend.py c-cafe-venta-0002.json
+[exit 0]
+[TX] BEGIN IMMEDIATE · guardia NEW-K: el hash se lee DENTRO del bloqueo de escritura
+[TX] hash del padre bajo bloqueo: a8864a7425851839c7fe0ae9f64fad82b72911f4941a9643c3452bc77c6f1d08
+[TX]   op 01 · store_record_upsert    D-VENTAS
+[TX]   op 02 · store_record_upsert    D-STOCK
+[TX] COMMIT · changeset #141 · 2 operaciones · hash final: 4a57d6257257a541e48aa37bace1790ca5936c9778b1d31be15a944e1359d184
+
+[etapa preflight exit 0]
+{
+ "estado": "APROBADO",
+ "avisos": [],
+ "spec_sha256": "d6c66d0ae0f30a40ae3be4dcfc663e41190bc5ac422f7e5a568a66fd35d2e9fd",
+ "latencia_ms": 0.782,
+ "agente_id": "desconocido:z@x",
+ "docs": "SKILL_TGD_ONBOARDING.md#paso-2"
+}
+[etapa JEV exit 0 · fail-open local]
+ero tokens); fail-open de la capa de enrutamiento, la spec sigue",
+ "spec_sha256": "d6c66d0ae0f30a40ae3be4dcfc663e41190bc5ac422f7e5a568a66fd35d2e9fd",
+ "accion": "la spec SIGUE hacia la puerta: fail-open solo de esta capa (el preflight determinista ya la validó; ADR-021 §3)",
+ "latencia_ms": 0.877
+}

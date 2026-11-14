@@ -1,0 +1,347 @@
+{
+ "expect_hash": null,
+ "impacto": {
+  "no_visibles": [
+   "ADR-T14-METEOROLOGIA-001",
+   "d_estaciones",
+   "d_informes",
+   "d_meteorologia_fuentes",
+   "p_estaciones",
+   "p_informes",
+   "p_meteorologia_fuentes"
+  ],
+  "nodos": [],
+  "nodos_transitivos": []
+ },
+ "motivo": "F22-Q-V8 (runner T14, dominio meteorologia): absorción automática vía mecanismos M0-M4 — 3 regla(s), 3 proceso(s) de ingesta, 3 almacén(es), evaluador met-office-evaluador@f22qt20 (nivel medicion_reproducible); fuentes ancladas por M1 (2); cotejos ejecutados por M3 (3 REPRODUCIDO / 0 REFUTADO).",
+ "operations": [
+  {
+   "decision_txt": "Vigilancia operacional de un aeropuerto: el viento racheado debe cumplir los mínimos de pista, la temperatura es válida en [-60,55] °C y la humedad relativa en [0,100]%.",
+   "domain": "arquitectura",
+   "estado": "accepted",
+   "evaluador_id": "met-office-evaluador@f22qt20",
+   "fecha": "2026-11-11",
+   "id": "ADR-T14-METEOROLOGIA-001",
+   "op": "decision_upsert",
+   "proponente_id": "agente@f22qv8-f9",
+   "title": "Norma de vigilancia meteorológica aeroportuaria (dominio meteorología)"
+  },
+  {
+   "criteria": [
+    {
+     "code": "C-METEOROLOGIA-GUST-MIN",
+     "cotejo": "SELECT estacion, viento_racheado_kt, minimo_pista_kt FROM estaciones WHERE viento_racheado_kt < minimo_pista_kt",
+     "criterion": "ninguna estación opera con viento racheado por debajo de los mínimos de pista: viento_racheado_kt >= minimo_pista_kt",
+     "decision_id": "ADR-T14-METEOROLOGIA-001",
+     "severity": "bloqueante"
+    },
+    {
+     "code": "C-METEOROLOGIA-TEMP-RANGO",
+     "cotejo": "SELECT estacion, temperatura_c FROM informes WHERE temperatura_c < -60 OR temperatura_c > 55",
+     "criterion": "la temperatura del termómetro del aeropuerto es válida en [-60, 55] °C",
+     "decision_id": "ADR-T14-METEOROLOGIA-001",
+     "severity": "bloqueante"
+    },
+    {
+     "code": "C-METEOROLOGIA-RH-RANGO",
+     "cotejo": "SELECT estacion, humedad_rel_pct FROM informes WHERE humedad_rel_pct < 0 OR humedad_rel_pct > 100",
+     "criterion": "la humedad relativa es un oscilador válido en [0,100]%",
+     "decision_id": "ADR-T14-METEOROLOGIA-001",
+     "severity": "advertencia"
+    }
+   ],
+   "op": "criteria_insert"
+  },
+  {
+   "elements": [
+    {
+     "formato_dominio": "64 hex (sha256)",
+     "id": "meteorologia_fuente_sha256",
+     "ref_decision": "ADR-T14-METEOROLOGIA-001",
+     "regla": "ancla criptográfica de fuente adquirida por M1 (dominio meteorologia)"
+    },
+    {
+     "formato_dominio": "markdown · csv · json · inline",
+     "id": "meteorologia_fuente_clase",
+     "ref_decision": "ADR-T14-METEOROLOGIA-001",
+     "regla": "clase de la fuente adquirida por M1 (dominio meteorologia)"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "estaciones_estacion",
+     "ref_decision": "ADR-T14-METEOROLOGIA-001",
+     "regla": "columna estacion de la tabla de ingesta estaciones del dominio meteorologia"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "estaciones_viento_racheado_kt",
+     "ref_decision": "ADR-T14-METEOROLOGIA-001",
+     "regla": "columna viento_racheado_kt de la tabla de ingesta estaciones del dominio meteorologia"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "estaciones_minimo_pista_kt",
+     "ref_decision": "ADR-T14-METEOROLOGIA-001",
+     "regla": "columna minimo_pista_kt de la tabla de ingesta estaciones del dominio meteorologia"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "informes_estacion",
+     "ref_decision": "ADR-T14-METEOROLOGIA-001",
+     "regla": "columna estacion de la tabla de ingesta informes del dominio meteorologia"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "informes_temperatura_c",
+     "ref_decision": "ADR-T14-METEOROLOGIA-001",
+     "regla": "columna temperatura_c de la tabla de ingesta informes del dominio meteorologia"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "informes_humedad_rel_pct",
+     "ref_decision": "ADR-T14-METEOROLOGIA-001",
+     "regla": "columna humedad_rel_pct de la tabla de ingesta informes del dominio meteorologia"
+    }
+   ],
+   "op": "element_insert"
+  },
+  {
+   "literals": [
+    {
+     "fuente": "tabla_meteorologia",
+     "literal": "fuentes_meteorologia"
+    },
+    {
+     "fuente": "tabla_meteorologia",
+     "literal": "estaciones"
+    },
+    {
+     "fuente": "tabla_meteorologia",
+     "literal": "informes"
+    }
+   ],
+   "op": "literal_insert"
+  },
+  {
+   "description": "proceso de adquisición M1: ancla las fuentes del dominio meteorologia por sha256",
+   "id": "p_meteorologia_fuentes",
+   "level": 1,
+   "name": "fuentes_meteorologia",
+   "op": "process_insert"
+  },
+  {
+   "description": "proceso de ingesta de estaciones (dominio meteorologia, fuente estaciones)",
+   "id": "p_estaciones",
+   "level": 1,
+   "name": "estaciones",
+   "op": "process_insert"
+  },
+  {
+   "description": "proceso de ingesta de informes (dominio meteorologia, fuente informes)",
+   "id": "p_informes",
+   "level": 1,
+   "name": "informes",
+   "op": "process_insert"
+  },
+  {
+   "description": "almacén de fuentes ancladas por M1 (dominio meteorologia): un registro por sha256",
+   "id": "d_meteorologia_fuentes",
+   "name": "fuentes_meteorologia",
+   "op": "store_insert",
+   "tech": "sqlite",
+   "writer": "p_meteorologia_fuentes"
+  },
+  {
+   "description": "almacén de ingesta estaciones (dominio meteorologia)",
+   "id": "d_estaciones",
+   "name": "estaciones",
+   "op": "store_insert",
+   "tech": "sqlite",
+   "writer": "p_estaciones"
+  },
+  {
+   "description": "almacén de ingesta informes (dominio meteorologia)",
+   "id": "d_informes",
+   "name": "informes",
+   "op": "store_insert",
+   "tech": "sqlite",
+   "writer": "p_informes"
+  },
+  {
+   "motivo": "escritor primario: anclas de fuentes M1 (dominio meteorologia)",
+   "op": "store_writer_declare",
+   "primario": true,
+   "registro": "*",
+   "store_id": "d_meteorologia_fuentes",
+   "writer": "p_meteorologia_fuentes"
+  },
+  {
+   "motivo": "escritor primario: ingesta de estaciones por M1 (dominio meteorologia)",
+   "op": "store_writer_declare",
+   "primario": true,
+   "registro": "*",
+   "store_id": "d_estaciones",
+   "writer": "p_estaciones"
+  },
+  {
+   "motivo": "escritor primario: ingesta de informes por M1 (dominio meteorologia)",
+   "op": "store_writer_declare",
+   "primario": true,
+   "registro": "*",
+   "store_id": "d_informes",
+   "writer": "p_informes"
+  },
+  {
+   "composicion": "meteorologia_fuente_sha256 + meteorologia_fuente_clase",
+   "destino": "d_meteorologia_fuentes",
+   "etiqueta": "F-METEOROLOGIA-FUENTES",
+   "nivel": 3,
+   "op": "flow_add",
+   "origen": "p_meteorologia_fuentes"
+  },
+  {
+   "composicion": "estaciones_estacion + estaciones_viento_racheado_kt + estaciones_minimo_pista_kt",
+   "destino": "d_estaciones",
+   "etiqueta": "F-METEOROLOGIA-estaciones",
+   "nivel": 3,
+   "op": "flow_add",
+   "origen": "p_estaciones"
+  },
+  {
+   "composicion": "informes_estacion + informes_temperatura_c + informes_humedad_rel_pct",
+   "destino": "d_informes",
+   "etiqueta": "F-METEOROLOGIA-informes",
+   "nivel": 3,
+   "op": "flow_add",
+   "origen": "p_informes"
+  },
+  {
+   "entities": [
+    {
+     "descripcion": "evaluador de dominio meteorologia · nivel medicion_reproducible · instrumentos: sha256 de la ingesta de estaciones e informes METAR, cotejos SQL meteorológicos ejecutados por M3, conteo de violaciones por regla · nivel probatorio medicion_reproducible",
+     "id": "met-office-evaluador@f22qt20",
+     "kind": "rol",
+     "name": "Evaluador de dominio meteorologia",
+     "ref_decision": "ADR-T14-METEOROLOGIA-001"
+    }
+   ],
+   "op": "entity_upsert"
+  },
+  {
+   "composicion": "meteorologia_fuente_sha256 + meteorologia_fuente_clase",
+   "op": "store_record_upsert",
+   "registro": "891619b9a16e2d90bd919155f299028df4e606d43d2749b57382dffbfc2d7267",
+   "store_id": "d_meteorologia_fuentes"
+  },
+  {
+   "composicion": "meteorologia_fuente_sha256 + meteorologia_fuente_clase",
+   "op": "store_record_upsert",
+   "registro": "7ff8bcb7a416aa570034de6201e519f2361a946bfc98a46fcb90e682f4ad8f85",
+   "store_id": "d_meteorologia_fuentes"
+  },
+  {
+   "bindings": [
+    {
+     "clave": "meteorologia_norma",
+     "descripcion": "norma rectora del dominio meteorologia",
+     "ref_decision": "ADR-T14-METEOROLOGIA-001",
+     "tipo_valor": "decision",
+     "valor": "ADR-T14-METEOROLOGIA-001"
+    },
+    {
+     "clave": "dominio_evaluador::meteorologia",
+     "descripcion": "evaluador de dominio meteorologia · nivel medicion_reproducible · instrumentos: sha256 de la ingesta de estaciones e informes METAR, cotejos SQL meteorológicos ejecutados por M3, conteo de violaciones por regla",
+     "ref_decision": "ADR-T14-METEOROLOGIA-001",
+     "tipo_valor": "entidad",
+     "valor": "met-office-evaluador@f22qt20"
+    },
+    {
+     "clave": "meteorologia_fuente_01",
+     "descripcion": "fuente estaciones anclada por M1 (dominio meteorologia)",
+     "ref_decision": "ADR-T14-METEOROLOGIA-001",
+     "tipo_valor": "registro",
+     "valor": "891619b9a16e2d90bd919155f299028df4e606d43d2749b57382dffbfc2d7267"
+    },
+    {
+     "clave": "meteorologia_fuente_02",
+     "descripcion": "fuente informes anclada por M1 (dominio meteorologia)",
+     "ref_decision": "ADR-T14-METEOROLOGIA-001",
+     "tipo_valor": "registro",
+     "valor": "7ff8bcb7a416aa570034de6201e519f2361a946bfc98a46fcb90e682f4ad8f85"
+    }
+   ],
+   "op": "bindings_upsert"
+  },
+  {
+   "edges": [
+    {
+     "destino": "p_meteorologia_fuentes",
+     "origen": "ADR-T14-METEOROLOGIA-001",
+     "tipo_arista": "autoriza"
+    },
+    {
+     "destino": "d_meteorologia_fuentes",
+     "origen": "p_meteorologia_fuentes",
+     "tipo_arista": "usa"
+    },
+    {
+     "destino": "p_estaciones",
+     "origen": "ADR-T14-METEOROLOGIA-001",
+     "tipo_arista": "autoriza"
+    },
+    {
+     "destino": "d_estaciones",
+     "origen": "p_estaciones",
+     "tipo_arista": "usa"
+    },
+    {
+     "destino": "p_informes",
+     "origen": "ADR-T14-METEOROLOGIA-001",
+     "tipo_arista": "autoriza"
+    },
+    {
+     "destino": "d_informes",
+     "origen": "p_informes",
+     "tipo_arista": "usa"
+    },
+    {
+     "destino": "CRIT:C-METEOROLOGIA-GUST-MIN",
+     "origen": "ADR-T14-METEOROLOGIA-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "CRIT:C-METEOROLOGIA-TEMP-RANGO",
+     "origen": "ADR-T14-METEOROLOGIA-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "CRIT:C-METEOROLOGIA-RH-RANGO",
+     "origen": "ADR-T14-METEOROLOGIA-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "met-office-evaluador@f22qt20",
+     "origen": "ADR-T14-METEOROLOGIA-001",
+     "tipo_arista": "valida"
+    }
+   ],
+   "op": "dependency_add"
+  },
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "changeset_id": null,
+     "criterio_completitud": "criteria 3 + processes 3 + stores 3 + bindings 4 + M3 (3/3 REPRODUCIDO) + M4 formalizado",
+     "estado": "completada",
+     "evidencia": "journal M1/M2/M3/M4 (m1_adquisicion.json, m2_contratos.json, m3_cotejos.json, m4_evaluador.json) + changeset por la puerta (tgd_amend)",
+     "fase": "F22-Q-V8",
+     "id": "F22-Q-V8-METEOROLOGIA",
+     "objetivo": "Absorber el dominio meteorologia por los mecanismos T14 (M0-M4) — spec generada por el runner",
+     "prioridad": 1
+    }
+   ]
+  }
+ ],
+ "spec_version": "1.0"
+}

@@ -1,0 +1,13 @@
+{
+ "spec_version": "11.0",
+ "motivo": "HERENCIA AGNÓSTICA v11.1, changeset de cierre del núcleo (#150): el Vaciador Evolutivo (Fase F) rechazó nacer con el comando heredado — NEW-E 'rastro del taller en tgd_generate_project_docs.py: ADR-010' — porque su lista de excepciones normativas (citas 'Autoriza:' de cabecera del motor) no conoce el archivo nuevo. El mantenimiento canónico (precedente de fase 11, que añadió sus cuatro módulos nuevos a la misma lista): tgd_evolve.py aprende el archivo en la lista permitir, con su comentario. Además la Skill de onboarding (SKILL_TGD_ONBOARDING.md, pliego firmado) gana el Paso 4½: el expediente de proyecto automático — los proyectos futuros nacen con la capacidad Y la conocen. Cambio de motor + documento de pliego → contract_sync re-ancla el contrato del vaciador. La puerta de cambio INTACTA (D-03).",
+ "expect_hash": "6eba8646c6e98d83b2fd14619a2842b8c83727ee8740934c8f6b023fd17e541c",
+ "operations": [
+  {
+   "op": "meta_set",
+   "key": "HERENCIA_AGNOSTICA_V11_1C",
+   "value": "Cierre del núcleo de la herencia agnóstica: el Vaciador Evolutivo (NEW-E, fail-closed) enseñó que su lista de excepciones normativas debía aprender el comando heredado (tgd_generate_project_docs.py cita ADR-010/ADR-002/ADR-003 en cabecera, como el resto del motor). tgd_evolve.py actualizado con el precedente de fase 11; SKILL_TGD_ONBOARDING.md gana el Paso 4½ (expediente de proyecto automático). Con esto el núcleo TGD_Core_Evolution nace con la capacidad heredada del demostrador comercial: todo proyecto futuro documenta sus dominios con tgd_generate_project_docs.py --decision <ID>."
+  }
+ ],
+ "contract_sync": true
+}

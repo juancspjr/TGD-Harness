@@ -1,0 +1,74 @@
+{
+  "fase": 15,
+  "rol": "Diseñador de Fase 15 (TGD 3.0) — aplica el plan verificado del Evaluador 14",
+  "fecha": "2026-11-06",
+  "modalidad": "IMPLEMENTACIÓN una sola vez, en el orden del plan verificado (T0→T6); batería ANTES de publicar (orden verificado A==B: la publicación ancla el estado post-batería)",
+  "plan_aplicado": {
+    "script": "scripts/aud_f14_plan_f15_verify.py",
+    "script_sha256": "c68c0b4fa58d3e285a5ca37f0f08cc3b378c643bc0935ec58a27605a864b6d4c",
+    "verificacion_paso_1": "A==B: SÍ sobre copias frescas (sandbox1==sandbox2) — batería 91/91, VERDE 37/37 ×2",
+    "hash_verificado": "5bec95e2a6df51697596644d2277c4c6d0ff6fbaa6f1b67886f0d8f8126aac44",
+    "sin_transcripciones": "el aplicador IMPORTA el módulo del plan y reutiliza sus constantes/helpers tal cual"
+  },
+  "regla_cero": {
+    "zip_v13": "3465b5993ea01d2241c28d740b68ff9e20e2973220af9dd05daacc89fec5928c",
+    "gsh_pre": "8cacee55e7a9ab8daa90f06ce7860d85a82dc57768503e5675638d40688bad46",
+    "validate_pre": "VEREDICTO: VERDE — 36/36 verificaciones conformes, 0 defecto(s) bloqueante(s)",
+    "nota": "cotejado ANTES de empezar; el original partió del estado v13 exacto"
+  },
+  "trabajo_realizado": {
+    "T1_fix_F14_F01": "regex SQL_PELIGROSO extendido (tgd_preflight.py sha a2cd225f931fbdf3…); pared re-verizada: UPDATE…SET rechazado",
+    "T2_gate": "PREFLIGHT_GATE_OBLIGATORIO inline en aplicar_spec, pre-transacción (tgd_amend.py sha 1e39c3ad7b991dc3…); amend directo hostil aborta",
+    "T3_guard": "DB_PATH_GUARD en connect() (tgd_common.py sha 236c8ef188bce937…); motor fuera de la raíz aborta, desde la raíz exit 0",
+    "T4_check37": "check 37 PHASE_COMPLETION_HONESTY (bloqueante) + batería a 37 (asserts 36/36→37/37 en f10/f11b/f11d; P24.3/P24.10/P25.26/P26.7 al posture más estricto) + módulo P28 (tgd_battery_f15.py sha 11dffc99f6aabd6b…); [ROJO] HONESTY verificado en copia",
+    "T5_specs": "8 changesets por la puerta (#166-#173): contract_sync del motor, ADR-026+criteria+aristas, cierre de deudas, declare/retire de pares archivo-contrato, retiro de 5 residuos, docs regeneradas del dominio vivo",
+    "T6_publicacion": "batería 91/91 → views → manifest (re-firma) → validate ×2 — resultado completo en VALORES_EXTERNOS_F15.txt"
+  },
+  "cambios_de_motor": {
+    "tgd_preflight.py": "a2cd225f931fbdf3f703ba51e1db086c0064177860dde2611aa5ec23847eb9e2",
+    "tgd_amend.py": "1e39c3ad7b991dc334eb1e4c95725568f538dc27aa2649b43485fa58748cdf49",
+    "tgd_common.py": "236c8ef188bce937e0d5c30d4657fe3a56ba8e6929b3c0fc15745a8f5c5526f5",
+    "tgd_checks_v2.py": "f3549b0b335028159815b8023a80c4b731cf8d2824cfc463502a720834740bc4",
+    "tgd_validate.py": "06e6ba4392e2029273936c5071a79b30d993384352eeaae3956abc9da939ff2b",
+    "tgd_battery.py": "a704d02989e79d4f0ddd4e70104482f5bca69fccbd93ebc6a617702fc37bee08",
+    "tgd_battery_f11b.py": "b3d64463f68f8b46c2b2bfec27e900088d9b528ae6dfe7338d12cc6434b3b82b",
+    "tgd_battery_f11d.py": "2aa498bb59d4bd69c1f4eea2a10d460c135579d2101ad25412e7dfbcf6309e83",
+    "tgd_battery_f8.py": "657208e8a7756065e136ae4c2b6b96e5a5da80f6f9744d807ab6f2f04af7150e",
+    "tgd_battery_f9.py": "4104a20e56c3a9745f90e7cd52b4d45e1b1310e3f1d2061dceb2c5065512c4da",
+    "tgd_battery_f11c.py": "ca842878dfb37b409325999ccdf3d193cfa8097abd0405e4dbf245cf26a9f035",
+    "tgd_battery_f10.py": "e34f98fa5053e6cd3489c7993994ee1a2a741121587ef82e1e3241635a0ae064",
+    "tgd_battery_f15.py (NUEVO)": "11dffc99f6aabd6bc0734a79d17ffd53509a1a9d3cf4d1fca237a2ba4b927ee4"
+  },
+  "residuos_retirados": {
+    "FIX_REPORT_PHASE_13_DISENADOR.json": "0e5100eec3e280367aec2673e3df3509eee6fda6aac7be13371ae29ace20edd8",
+    "empaquetado_v13_final2.log": "f111e4524502cf2a5a6cd571c74e4e94a4787b345de69506cf64436ed4f399da",
+    "05_Documentacion_Proyecto/PROYECTO_CAFETERIA.md": "8030495ab70f30e6d14afec35f546a2b19c645b005b5bf1e5dcf25d1d2f4be2a",
+    "05_Documentacion_Proyecto/VERIFICACION_CAFETERIA.md": "0700284095e25f3ef1e06a4b552da1a6273fbd3b9549ee43ef5fb060b9128897",
+    "05_Documentacion_Proyecto/LOG_09_DOCUMENTACION_AUTOMATICA.txt": "2c4b851154ebcb394101944ece3ce59ffa3412910f3426b59cd752c7b0177f86"
+  },
+  "desviaciones_declaradas": [
+    "D15-H01: work/taller_v13 no existía en este entorno al iniciar F15: el original se estableció por extracción del zip v13 (3465b599…). El original vivo del Diseñador F13/14 (diario con las +36 filas del incidente F14-H05) no está disponible aquí; el zip trae el diario en 12505. La REGLA CERO de F15 (validate ×1) añadió +36 filas AUDIT_OK (hasta 12541): el crecimiento previsto por el techo H16/H18. GSH idéntico en ambos casos (el diario no entra al hash): la cadena expect_hash del plan aplicó sin cambios.",
+    "D15-H02: las pruebas conductuales T1/T2 del plan (preflight hostil + amend directo hostil) persistieron 2 rechazos en el diario del original (preflight_rejects + jsonl +2, paridad EVIDENCE_COMPLETA intacta): crecimiento por diseño del carril A (P25.27), incluido en el plan verificado.",
+    "D15-H03: sin incidentes de ejecución — todas las tareas del plan pasaron a la primera; ninguna spec reintentada; ninguna publicación repetida.",
+    "NOTA: agente de las corridas 'disenador-15@fase15' (GSH-neutro: los agentes van a diarios, no a tablas gobernadas). Batería ANTES de publicar: es el orden del plan verificado (la publicación ancla el estado post-batería)."
+  ],
+  "estado_del_taller": {
+    "global_state_hash": "5bec95e2a6df51697596644d2277c4c6d0ff6fbaa6f1b67886f0d8f8126aac44",
+    "cadena": "173 eslabones (139 aplicados + 34 abortados), sin cortes ni huecos",
+    "defect_log": "12577 filas (crece por diseño: techo H16/H18)",
+    "publicacion": "inmediatamente después de este reporte (views+manifest): la publicación re-ancla SIN cambiar el estado (GSH ya es el final)"
+  },
+  "lo_que_cerre": "fix F14-F01, D13P-07 (gate), D13P-08 (guard), check 37 HONESTY, DEUDA-OPS-MUERTAS (cerrada), DEUDA-SIN-CUOTAS (revisada), errata ADR-022 (T1 activo), residuos de empaquetado, docs rancias #146",
+  "lo_que_queda_pendiente": "HSM/KMS (Propietario; T1 ya activo — ADR-026 §6), esquema por campo (inyección semántica), E3/E8, ts de pattern_usage_log (F14-AUD-04), módulo E7 permanente (Diseñador F16), H12/H11/H16/H18/H20/H24 (techos ADR-025)",
+  "entregables": [
+    "TGD_Audit_Package_v15_Taller.zip",
+    "VALORES_EXTERNOS_F15.txt",
+    "PAQUETE_EVALUADOR_F15.zip",
+    "FIX_REPORT_PHASE_15.json (este archivo)"
+  ],
+  "firma": {
+    "rol": "Diseñador de Fase 15",
+    "fecha": "2026-11-06",
+    "nota": "desviaciones declaradas ANTES de publicar (views+manifest), como exige el encargo; el estado firmado en la publicación es el mismo que este reporte declara (GSH 5bec95e2a6df5169…)"
+  }
+}

@@ -1,0 +1,25 @@
+{
+ "resultados": [
+  {
+   "spec": "SPEC_LEY9 (ADR-071 + 9 criterios)",
+   "ok": true,
+   "salida": "[GATE] preflight re-ejecutado sobre la MISMA spec: APROBADO — la puerta no abre sin pared (D13P-07, ADR-026 §2)\n[TX] BEGIN IMMEDIATE · guardia NEW-K: el hash se lee DENTRO del bloqueo de escritura\n[TX"
+  },
+  {
+   "spec": "SPEC_EXTRACTORES (3 capabilities)",
+   "ok": false,
+   "salida": "PREFLIGHT PREFLIGHT_IMPACTO_EXIGIDO"
+  },
+  {
+   "spec": "SPEC_VENTANA_T030 (historia exenta)",
+   "ok": true,
+   "salida": "[GATE] preflight re-ejecutado sobre la MISMA spec: APROBADO — la puerta no abre sin pared (D13P-07, ADR-026 §2)\n[TX] BEGIN IMMEDIATE · guardia NEW-K: el hash se lee DENTRO del bloqueo de escritura\n[TX"
+  },
+  {
+   "spec": "validate ×2 post-specs",
+   "ok": false,
+   "salida": "============\nVEREDICTO: ROJO — 50/54 verificaciones conformes, 4 defecto(s) bloq"
+  }
+ ],
+ "gsh_final": "d815e88213b11a8eeffa4471cf93cf84ab73f9aa69a92a0fcca66978509fcd2a"
+}

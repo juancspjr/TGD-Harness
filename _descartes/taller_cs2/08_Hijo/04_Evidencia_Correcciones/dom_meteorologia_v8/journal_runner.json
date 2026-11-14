@@ -1,0 +1,19 @@
+{
+ "diagnostico": {
+  "M1_adquisicion": "REQUERIDO",
+  "M2_extraccion": "REQUERIDO",
+  "M3_runtime_cotejo": "REQUERIDO",
+  "M4_evaluador": "REQUERIDO"
+ },
+ "dominio": "meteorologia",
+ "m1_fuentes": 2,
+ "m2_contratos": 2,
+ "m3": {
+  "refutadas": 0,
+  "reproducidas": 3
+ },
+ "m4_evaluador": "met-office-evaluador@f22qt20",
+ "n_operaciones": 22,
+ "no_requeridos": [],
+ "spec": "spec_absorcion.json"
+}

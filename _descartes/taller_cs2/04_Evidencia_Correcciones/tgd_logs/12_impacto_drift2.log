@@ -1,0 +1,20 @@
+# Segundo episodio CONTRACT_DRIFT (el propio constructor, cazado por el motor):
+# el fix de desempaquetado en tgd_generate_views.py se aplicó después de la
+# sincronización de contratos. La verificación final lo detectó; se resuelve por
+# el flujo de Impacto y Adaptación (PDR-011): re-sincronizar y verificar.
+
+$ python3 tgd_contract_scan.py --verificar   (verificación final que cazó el drift)
+   [DRIFT] CONTRACT_DRIFT: tgd_scripts/tgd_generate_views.py cambió sin sincronizar contrato (hash almacenado 961eb25e9ec6… ≠ actual c6cd880dbee3…)
+   contratos verificados conformes: 8 · drifts: 1
+[SCAN] verificación contract-first: ROJO (1 drifts)
+exit_code=1
+
+$ python3 tgd_contract_scan.py --sincronizar  (remediación por transacción)
+   [CONTRATO] tgd_scripts/tgd_validate.py: 25 símbolos, 2 conexiones, refs N1: ADR-006 ADR-010 PDR-002
+[SCAN] 9 contratos sincronizados por AST · hash b2abf72cda44… → b2a94bb5a90b…
+exit_code=0
+
+$ python3 tgd_contract_scan.py --verificar   (verificación post-remediación)
+   contratos verificados conformes: 9 · drifts: 0
+[SCAN] verificación contract-first: VERDE
+exit_code=0

@@ -1,0 +1,316 @@
+{
+ "regla": "T-11 clasifica, no mueve: los 28 FIX_REPORT se quedan en raíz porque el check 46 los lee por glob",
+ "raiz": "/home/z/sbx_a",
+ "archivos_de_raiz": [
+  {
+   "archivo": ".env.example",
+   "clase": "config ejemplo",
+   "lee": "instalador (INSTALAR.sh) + ANTI-HARDCODEO 54"
+  },
+  {
+   "archivo": "00_Instrucciones_Auditor/",
+   "clase": "directorio",
+   "contenido": "instrucciones + MANIFEST ancla (tgd_manifest.py)"
+  },
+  {
+   "archivo": "01_Motor_SSoT/",
+   "clase": "directorio",
+   "contenido": "motor contratado por AST (44 contratos)"
+  },
+  {
+   "archivo": "02_Base_Datos/",
+   "clase": "directorio",
+   "contenido": "SSoT SQLite (tgd_core.db + STATE_MANIFEST)"
+  },
+  {
+   "archivo": "03_Documentacion_Vistas/",
+   "clase": "directorio",
+   "contenido": "vistas regeneradas (C2)"
+  },
+  {
+   "archivo": "04_Evidencia_Correcciones/",
+   "clase": "directorio",
+   "contenido": "evidencias de baterías (audit A13-N05)"
+  },
+  {
+   "archivo": "05_Documentacion_Proyecto/",
+   "clase": "directorio",
+   "contenido": "docs de proyecto generados (C2)"
+  },
+  {
+   "archivo": "06_Herramientas_Auditor/",
+   "clase": "directorio",
+   "contenido": "herramientas de auditoría fuera del core (ADR-053)"
+  },
+  {
+   "archivo": "07_Mecanismos_Dominio/",
+   "clase": "directorio",
+   "contenido": "kit de dominios"
+  },
+  {
+   "archivo": "08_Hijo/",
+   "clase": "directorio",
+   "contenido": "taller hijo"
+  },
+  {
+   "archivo": "09_Ejemplos/",
+   "clase": "directorio",
+   "contenido": "ejemplos con checksums (CS-P1)"
+  },
+  {
+   "archivo": "ACTA_CIERRE.md",
+   "clase": "acta de cierre",
+   "lee": "tgd_cierre_sesion.py C7 (ACTA)"
+  },
+  {
+   "archivo": "AGENTS.md",
+   "clase": "tarjeta de arranque",
+   "lee": "AGENTS-CONFORME (batería) + tgd_agents_card.py stale/nucleo/dominio (nuevos ADR-072)"
+  },
+  {
+   "archivo": "CANDIDATOS_V_NEXT.json",
+   "clase": "candidatos siguiente versión",
+   "lee": "tgd_cierre_sesion.py C7 (_candidatos)"
+  },
+  {
+   "archivo": "CIERRE_CHECKPOINT.json",
+   "clase": "checkpoint reanudable",
+   "lee": "tgd_cierre_sesion.py checkpoint/reanudar_de"
+  },
+  {
+   "archivo": "ESTADO_CUSTODIA.json",
+   "clase": "estado de custodia",
+   "lee": "instalador COMO_VERIFICAR.md (referencia)"
+  },
+  {
+   "archivo": "ESTADO_PROGRESO.json",
+   "clase": "snapshot de progreso",
+   "lee": "tgd_cierre_sesion.py C1 (Δ contra previo)"
+  },
+  {
+   "archivo": "ESTADO_PROGRESO_V8_1.json",
+   "clase": "histórico snapshot V8.1",
+   "lee": "C1 previo (informativo, historia)"
+  },
+  {
+   "archivo": "ESTADO_PROGRESO_V8_2.json",
+   "clase": "histórico snapshot V8.2",
+   "lee": "C1 previo (informativo, historia)"
+  },
+  {
+   "archivo": "F22QT14_INFORME.md",
+   "clase": "informe de fase",
+   "lee": "inventario documental (historia)"
+  },
+  {
+   "archivo": "FIX_REPORT_F21.json",
+   "clase": "fix report (load-bearing)",
+   "lee": "check 46 FIX-REPORTED: glob FIX_REPORT_*.json en raíz — MOVER exige enmendar el check (fuera de alcance r2)"
+  },
+  {
+   "archivo": "FIX_REPORT_F22-G.json",
+   "clase": "fix report (load-bearing)",
+   "lee": "check 46 FIX-REPORTED: glob FIX_REPORT_*.json en raíz — MOVER exige enmendar el check (fuera de alcance r2)"
+  },
+  {
+   "archivo": "FIX_REPORT_F22B.json",
+   "clase": "fix report (load-bearing)",
+   "lee": "check 46 FIX-REPORTED: glob FIX_REPORT_*.json en raíz — MOVER exige enmendar el check (fuera de alcance r2)"
+  },
+  {
+   "archivo": "FIX_REPORT_F22F.json",
+   "clase": "fix report (load-bearing)",
+   "lee": "check 46 FIX-REPORTED: glob FIX_REPORT_*.json en raíz — MOVER exige enmendar el check (fuera de alcance r2)"
+  },
+  {
+   "archivo": "FIX_REPORT_F22N.json",
+   "clase": "fix report (load-bearing)",
+   "lee": "check 46 FIX-REPORTED: glob FIX_REPORT_*.json en raíz — MOVER exige enmendar el check (fuera de alcance r2)"
+  },
+  {
+   "archivo": "FIX_REPORT_F22QT04.json",
+   "clase": "fix report (load-bearing)",
+   "lee": "check 46 FIX-REPORTED: glob FIX_REPORT_*.json en raíz — MOVER exige enmendar el check (fuera de alcance r2)"
+  },
+  {
+   "archivo": "FIX_REPORT_F22QT05.json",
+   "clase": "fix report (load-bearing)",
+   "lee": "check 46 FIX-REPORTED: glob FIX_REPORT_*.json en raíz — MOVER exige enmendar el check (fuera de alcance r2)"
+  },
+  {
+   "archivo": "FIX_REPORT_F22QT06.json",
+   "clase": "fix report (load-bearing)",
+   "lee": "check 46 FIX-REPORTED: glob FIX_REPORT_*.json en raíz — MOVER exige enmendar el check (fuera de alcance r2)"
+  },
+  {
+   "archivo": "FIX_REPORT_F22QT07.json",
+   "clase": "fix report (load-bearing)",
+   "lee": "check 46 FIX-REPORTED: glob FIX_REPORT_*.json en raíz — MOVER exige enmendar el check (fuera de alcance r2)"
+  },
+  {
+   "archivo": "FIX_REPORT_F22QT08.json",
+   "clase": "fix report (load-bearing)",
+   "lee": "check 46 FIX-REPORTED: glob FIX_REPORT_*.json en raíz — MOVER exige enmendar el check (fuera de alcance r2)"
+  },
+  {
+   "archivo": "FIX_REPORT_F22QT10.json",
+   "clase": "fix report (load-bearing)",
+   "lee": "check 46 FIX-REPORTED: glob FIX_REPORT_*.json en raíz — MOVER exige enmendar el check (fuera de alcance r2)"
+  },
+  {
+   "archivo": "FIX_REPORT_F22QT11.json",
+   "clase": "fix report (load-bearing)",
+   "lee": "check 46 FIX-REPORTED: glob FIX_REPORT_*.json en raíz — MOVER exige enmendar el check (fuera de alcance r2)"
+  },
+  {
+   "archivo": "FIX_REPORT_F22QT12F1.json",
+   "clase": "fix report (load-bearing)",
+   "lee": "check 46 FIX-REPORTED: glob FIX_REPORT_*.json en raíz — MOVER exige enmendar el check (fuera de alcance r2)"
+  },
+  {
+   "archivo": "FIX_REPORT_F22QT12F2.json",
+   "clase": "fix report (load-bearing)",
+   "lee": "check 46 FIX-REPORTED: glob FIX_REPORT_*.json en raíz — MOVER exige enmendar el check (fuera de alcance r2)"
+  },
+  {
+   "archivo": "FIX_REPORT_F22QT12F3.json",
+   "clase": "fix report (load-bearing)",
+   "lee": "check 46 FIX-REPORTED: glob FIX_REPORT_*.json en raíz — MOVER exige enmendar el check (fuera de alcance r2)"
+  },
+  {
+   "archivo": "FIX_REPORT_F22QT12F4.json",
+   "clase": "fix report (load-bearing)",
+   "lee": "check 46 FIX-REPORTED: glob FIX_REPORT_*.json en raíz — MOVER exige enmendar el check (fuera de alcance r2)"
+  },
+  {
+   "archivo": "FIX_REPORT_F22QT12P0.json",
+   "clase": "fix report (load-bearing)",
+   "lee": "check 46 FIX-REPORTED: glob FIX_REPORT_*.json en raíz — MOVER exige enmendar el check (fuera de alcance r2)"
+  },
+  {
+   "archivo": "FIX_REPORT_F22QT14.json",
+   "clase": "fix report (load-bearing)",
+   "lee": "check 46 FIX-REPORTED: glob FIX_REPORT_*.json en raíz — MOVER exige enmendar el check (fuera de alcance r2)"
+  },
+  {
+   "archivo": "FIX_REPORT_HERENCIA_AGNOSTICA_V11_1.json",
+   "clase": "fix report (load-bearing)",
+   "lee": "check 46 FIX-REPORTED: glob FIX_REPORT_*.json en raíz — MOVER exige enmendar el check (fuera de alcance r2)"
+  },
+  {
+   "archivo": "FIX_REPORT_MICROTEST_CONTEXTO_V11_2.json",
+   "clase": "fix report (load-bearing)",
+   "lee": "check 46 FIX-REPORTED: glob FIX_REPORT_*.json en raíz — MOVER exige enmendar el check (fuera de alcance r2)"
+  },
+  {
+   "archivo": "FIX_REPORT_PHASE_10.json",
+   "clase": "fix report (load-bearing)",
+   "lee": "check 46 FIX-REPORTED: glob FIX_REPORT_*.json en raíz — MOVER exige enmendar el check (fuera de alcance r2)"
+  },
+  {
+   "archivo": "FIX_REPORT_PHASE_12.json",
+   "clase": "fix report (load-bearing)",
+   "lee": "check 46 FIX-REPORTED: glob FIX_REPORT_*.json en raíz — MOVER exige enmendar el check (fuera de alcance r2)"
+  },
+  {
+   "archivo": "FIX_REPORT_PHASE_13.json",
+   "clase": "fix report (load-bearing)",
+   "lee": "check 46 FIX-REPORTED: glob FIX_REPORT_*.json en raíz — MOVER exige enmendar el check (fuera de alcance r2)"
+  },
+  {
+   "archivo": "FIX_REPORT_PHASE_15.json",
+   "clase": "fix report (load-bearing)",
+   "lee": "check 46 FIX-REPORTED: glob FIX_REPORT_*.json en raíz — MOVER exige enmendar el check (fuera de alcance r2)"
+  },
+  {
+   "archivo": "FIX_REPORT_PHASE_18.json",
+   "clase": "fix report (load-bearing)",
+   "lee": "check 46 FIX-REPORTED: glob FIX_REPORT_*.json en raíz — MOVER exige enmendar el check (fuera de alcance r2)"
+  },
+  {
+   "archivo": "FIX_REPORT_PHASE_6.json",
+   "clase": "fix report (load-bearing)",
+   "lee": "check 46 FIX-REPORTED: glob FIX_REPORT_*.json en raíz — MOVER exige enmendar el check (fuera de alcance r2)"
+  },
+  {
+   "archivo": "FIX_REPORT_PHASE_7_5.json",
+   "clase": "fix report (load-bearing)",
+   "lee": "check 46 FIX-REPORTED: glob FIX_REPORT_*.json en raíz — MOVER exige enmendar el check (fuera de alcance r2)"
+  },
+  {
+   "archivo": "FIX_REPORT_PHASE_8.json",
+   "clase": "fix report (load-bearing)",
+   "lee": "check 46 FIX-REPORTED: glob FIX_REPORT_*.json en raíz — MOVER exige enmendar el check (fuera de alcance r2)"
+  },
+  {
+   "archivo": "INFORME_V8_2.pdf",
+   "clase": "informe PDF V8.2",
+   "lee": "deliverable publicado (paquete)"
+  },
+  {
+   "archivo": "INFORME_V8_3.pdf",
+   "clase": "informe PDF V8.3",
+   "lee": "deliverable publicado (paquete)"
+  },
+  {
+   "archivo": "INSTALAR.sh",
+   "clase": "instalador POSIX",
+   "lee": "INSTALAR.sh + VERIFICACION_WINDOWS.ps1 capa A"
+  },
+  {
+   "archivo": "LEEME_V8_1.md",
+   "clase": "leeme V8.1",
+   "lee": "instalador COMO_VERIFICAR (historia)"
+  },
+  {
+   "archivo": "LEEME_V8_2.md",
+   "clase": "leeme V8.2",
+   "lee": "instalador COMO_VERIFICAR (historia)"
+  },
+  {
+   "archivo": "LEEME_V8_3.md",
+   "clase": "leeme V8.3",
+   "lee": "instalador COMO_VERIFICAR (historia)"
+  },
+  {
+   "archivo": "LOG_EJECUCION_T11.txt",
+   "clase": "log crudo T11",
+   "lee": "evidencia anclada audit_findings (A13-N05)"
+  },
+  {
+   "archivo": "README_MICROTEST.md",
+   "clase": "manual micro-test",
+   "lee": "manual viaja y prueba (ADR-067)"
+  },
+  {
+   "archivo": "SHA256SUMS_V8_1.txt",
+   "clase": "sumas V8.1",
+   "lee": "verificación de paquete (historia)"
+  },
+  {
+   "archivo": "SHA256SUMS_V8_2.txt",
+   "clase": "sumas V8.2",
+   "lee": "verificación de paquete (historia)"
+  },
+  {
+   "archivo": "TGD_Pattern_Vault.json",
+   "clase": "bóveda de patrones",
+   "lee": "tgd_pattern_arbiter.py"
+  },
+  {
+   "archivo": "instalador/",
+   "clase": "directorio",
+   "contenido": "instalador Windows (INSTALAR.ps1, capa C)"
+  },
+  {
+   "archivo": "vistas_unificadas.md",
+   "clase": "vistas unificadas",
+   "lee": "C3 tgd_unificar_vistas.py"
+  }
+ ],
+ "sin_clasificar": [],
+ "totales": {
+  "archivos": 50,
+  "directorios": 11
+ }
+}

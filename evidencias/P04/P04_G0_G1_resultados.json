@@ -1,0 +1,46 @@
+{
+ "G0_pristina": {
+  "exit": 1,
+  "pattern_line": [
+   "[VERDE] PATTERN PATTERN_CONFORMANCE: conformidad de forma post-umbral — 3 códigos ROJO + grandfathering (F16, ADR-027 §3)",
+   "         0 unidad(es) post-umbral (>176) examinadas contra 0 patrón(es) de forma: 0 divergencias · 0 drift · 0 regla(s) semántica(s) ejecutables conformes — el diario previo al umbral queda exento por ley (grandfathering, ADR-027 §3)",
+   "[VERDE] SPEC-ANCLA SPEC_DIARIO_ANCLADO: el diario de specs (changeset_spec) está firmado en el manifiesto — A10-redo sobre spec_json es ROJO (F22-L, ADR-039 §3; gap medido en F22-K R.5.3)"
+  ]
+ },
+ "patch_sha256": "73a6a0bcf5555c580e9e58fb0badd689ed1661c48b8a71245b54cd75619d9757",
+ "G1_negativa_0_formas": {
+  "exit": 1,
+  "pattern_line": [
+   "[ROJO] PATTERN PATTERN_CONFORMANCE: conformidad de forma post-umbral — 3 códigos ROJO + grandfathering (F16, ADR-027 §3)",
+   "         PATTERN_SIN_FORMAS: 746 unidad(es) post-umbral (>176) y 0 patrón(es) de forma registrados (operation_type NULL) — el gate no puede certificar conformidad (prohibición 7: VERDE sin denominador real)",
+   "[VERDE] SPEC-ANCLA SPEC_DIARIO_ANCLADO: el diario de specs (changeset_spec) está firmado en el manifiesto — A10-redo sobre spec_json es ROJO (F22-L, ADR-039 §3; gap medido en F22-K R.5.3)"
+  ],
+  "ok": true
+ },
+ "G1_positiva_1_forma": {
+  "exit": 1,
+  "pattern_line": [
+   "[ROJO] PATTERN PATTERN_CONFORMANCE: conformidad de forma post-umbral — 3 códigos ROJO + grandfathering (F16, ADR-027 §3)",
+   "         [746 unidad(es) post-umbral (>176) · 1 forma(s)] PATTERN_DRIFT_STALE: PAT-FORM-CHAIN-001 cita hash 9cf05d82af5d… y el módulo vivo da 4751234c8695… — marcar y re-extraer con el arbiter (ADR-027 §3 iii); PATTERN_VARIANTE_PENDIENTE: changeset #182 op 'meta_set' diverge de PAT-FORM-CHAIN-001 (divergentes ['key', 'value'] · faltan ['code', 'detalle', 'op']) — remedio canónico: propuesta en el diario y arbiter (ADR-027 §3 ii: es ROJO mientras pende); PATTERN_VARIANTE_PENDIENTE: changeset #184 op 'meta_set' diverge de PAT-FORM-CHAIN-001 (divergentes ['key', 'value'] · faltan ['code', 'detalle', 'op']) — remedio canónico: propuesta en el diario y arbiter (ADR-027 §3 ii: es ROJO mientras pende) …",
+   "[VERDE] SPEC-ANCLA SPEC_DIARIO_ANCLADO: el diario de specs (changeset_spec) está firmado en el manifiesto — A10-redo sobre spec_json es ROJO (F22-L, ADR-039 §3; gap medido en F22-K R.5.3)"
+  ],
+  "n_examinadas": 746,
+  "n_formas": 1,
+  "ok": true
+ },
+ "G1_restaurado_0_formas": {
+  "exit": 1,
+  "ok": true
+ },
+ "N_armada_regla_rota": {
+  "exit": 1,
+  "ok": true,
+  "sha_db_armado": "a509f5fe451023f899a7cfe66841cddf1affeaee13e9f845f1956f9e12e19f9b",
+  "pattern_line": [
+   "[ROJO] PATTERN PATTERN_CONFORMANCE: conformidad de forma post-umbral — 3 códigos ROJO + grandfathering (F16, ADR-027 §3)",
+   "         [746 unidad(es) post-umbral (>176) · 1 forma(s)] PATTERN_DRIFT_STALE: PAT-FORM-CHAIN-001 cita hash 9cf05d82af5d… y el módulo vivo da 4751234c8695… — marcar y re-extraer con el arbiter (ADR-027 §3 iii); PATTERN_STRUCTURAL_DIVERGENCE: PAT-FORM-CHAIN-001: regla «rota» con SQL inválido (no such table: tabla_que_no_existe) — fail-closed; PATTERN_VARIANTE_PENDIENTE: changeset #182 op 'meta_set' diverge de PAT-FORM-CHAIN-001 (divergentes ['key', 'value'] · faltan ['code', 'detalle', 'op']) — remedio canónico: propuesta en el diario y arbiter (ADR-027 §3 ii: es ROJO mientras pende) …",
+   "[VERDE] SPEC-ANCLA SPEC_DIARIO_ANCLADO: el diario de specs (changeset_spec) está firmado en el manifiesto — A10-redo sobre spec_json es ROJO (F22-L, ADR-039 §3; gap medido en F22-K R.5.3)"
+  ]
+ },
+ "veredicto": "VERDE"
+}

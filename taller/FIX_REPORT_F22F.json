@@ -1,0 +1,37 @@
+{
+ "fase": "F22-F",
+ "fecha": "2026-11-07",
+ "titulo": "F22-F: fix NEW-E del Vaciador — el hijo vuelve a regenerarse",
+ "encargo": "Añadir tgd_generate_estado.py a la lista de excepciones NEW-E de tgd_evolve.py (mismo precedente que fases 11/13/15/16), regenerar el hijo con el motor completo y validarlo. Único cambio de motor.",
+ "que_se_hizo": [
+  "N.1 aborto reproducido por comando (exit 1, NEW-E en tgd_generate_estado.py: 'ADR-028')",
+  "backup pre-F22-F completo (6d9e568e…) que reconstruye a VERDE 38/38",
+  "N.2 parche de UNA línea funcional + comentario con precedente, certificado en sandbox² (N.3) antes de tocar el original",
+  "N.4 changeset único por la puerta con contract_sync e impacto declarado (dependientes del módulo: ADR-016/017/018, citados completos)",
+  "N.5 hijo regenerado con tgd_evolve.py sobre el taller parcheado: completa sin NEW-E",
+  "N.6 suite del hijo re-corrida por comando: base vacía de datos del padre, 6 fundadores, micro-test ok:true (semilla, 9/9), fail-closed sin clave, no-consume-padre"
+ ],
+ "desviaciones_declaradas": [
+  {
+   "id": "F22F-D1",
+   "tipo": "no-determinismo por diseño del Vaciador (no del parche)",
+   "detalle": "El criterio 2 pide hash(A)==hash(B) literal de los zips del hijo. Medido: NO coinciden, y la causa es el diseño del propio Vaciador (v17/ADR-022): cada corrida fabrica una clave raíz NUEVA os.urandom(32) cuya firma HMAC viaja en STATE_MANIFEST.json del hijo, más timestamps del zip y del changeset de fundación. La equivalencia quedó certificada por CONTENIDO: 36/36 entradas iguales, 34 byte-idénticas (difieren solo STATE_MANIFEST.json y tgd_core.db del hijo), motor 31/31 idéntico, contenido gobernado idéntico (f4f696512981… == f4f696512981…). Certificado en sandbox2_certificado.json."
+  },
+  {
+   "id": "F22F-D2",
+   "tipo": "registro del fix como deuda cerrada en el mismo changeset",
+   "detalle": "No existe una op tipada 'defecto cerrado'; el registro se hizo como deuda DEUDA-F22F-01 insertada y cerrada por el mismo changeset (event sourcing: la vida del defecto queda en el diario). Alternativa hubiera ser una decisión ADR nueva, desestimada: el fix no cambia arquitectura, alinea la lista permitir con su propio precedente."
+  }
+ ],
+ "no_hizo": [
+  "No tocó R9 (F22-G) ni relajó NEW-E: solo añadió el módulo a la lista con el precedente",
+  "No arregló H1/H2/H4/H5 ni cerró ⑤b (sigue ABIERTO/MITIGADO)",
+  "No añadió entidades ni aristas al grafo (eso fue CS-A)"
+ ],
+ "verificacion": {
+  "puerta": "preflight seco APROBADO sin avisos + amend con contract_sync (changeset #195)",
+  "validate": "×2 VERDE (cifra dinámica del validador)",
+  "bateria": "95/95 (a verificar en T-05; el empaquetado del núcleo ahora completa)",
+  "hijo": "regenerado sin NEW-E; micro-test ok:true; 0 datos del padre"
+ }
+}

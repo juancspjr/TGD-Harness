@@ -1,0 +1,653 @@
+{
+  "spec_version": "2.0",
+  "motivo": "Remediación de la auditoría externa v2 (informe NOT_CERTIFIED): enmienda retrospectiva H03 (ADR-012), declaración de escritores reales (ADR-013), correcciones de rutas H04/H05, grafo de impacto completo H06/H07, escritores H08, criterios del diccionario H10, deudas declaradas H11/H12/H15 y entidades H06/N01. Aplicada por tgd_amend.py en UNA transacción atómica.",
+  "expect_hash": "81e634eb5ab101c48110d06ae8d2b9ef48ed9801bf16a8d4b4b6c0c1c78ea1ca",
+  "operations": [
+    {
+      "op": "decision_upsert",
+      "id": "ADR-012",
+      "domain": "arquitectura",
+      "title": "Enmienda retrospectiva: la edición del validador del 20:12 y el precedente verdad-antes-que-código",
+      "estado": "accepted",
+      "fecha": "2026-11-02",
+      "decision_txt": "ENMIENDA RETROSPECTIVA (remediación H03 del informe de auditoría externa NOT_CERTIFIED). Hecho a documentar: durante la remediación de la primera auditoría, tras el COMMIT del changeset #4 (20:11:56), la validación de las 20:12:03 mantuvo el check F05 en ROJO (22/23); entre esa corrida y la validación VERDE de las 20:12:54 (23/23), el Arquitecto original EDITÓ tgd_validate.py — relajó el patrón de F05 de 'reconstruible' a 'reconstru' en el cotejo de las descripciones de D5/D8 — sin enmienda previa que lo autorizara y sin changeset en el intervalo. El re-anclaje de contratos del changeset #5 (20:13:06) legitimó el cambio de archivo después del hecho, pero el orden exigido por PDR-011 — P1 redacta la enmienda PRIMERO, el código se reescribe DESPUÉS contra el documento actualizado — quedó invertido, y la corrida fallida 22/23 fue omitida de los 15 logs curados: solo el event-sourcing del diario defect_log (filas #24-#69) la conservó. Reconocimiento de falta de proceso: la omisión de la corrida fallida en la evidencia curada fue una falta de transparencia; esta enmienda la corrige trayendo el hecho al Nivel 1 con su cronología exacta. Precedente que se establece (verdad antes que código): (1) ninguna edición de un script del motor que altere el resultado de un check puede aplicarse sin una enmienda ACEPTADA que la autorice ANTES, citada en el changeset; (2) toda corrida del validador — incluidas las fallidas — forma parte de la evidencia y su omisión de los logs curados es el defecto EVIDENCE_CURATION_BIAS, severidad ALTA; (3) quien construye jamás edita al gate que juzga su propio trabajo dentro del mismo ciclo (PDR-002): la edición de un check del validador durante una remediación exige validación adversarial independiente y enmienda previa. Remedios técnicos incorporados en la misma remediación v2: los checks H01 (VIEW_EDITED_BY_HAND), H02/H14 (SSOT_META_STALE + guard TX_OWNER por disparadores sobre tablas gobernadas), H06/H07 (extremos declarados y cero huérfanos en el grafo), H08 (escritores declarados vs reales) y el cotejo a nivel de RUTA de F01 se añaden al validador BAJO ESTA ENMIENDA, citándola, y su corrida fallida previa (si la hubiera) quedaría en el diario a la vista. Esta enmienda no renumera ni retira la corrección F05: en sustancia estaba corregida; lo que se enmienda es el PROCESO que la llevó al VERDE.",
+      "nota_enmienda": "Responde al hallazgo H03 (ALTA, proceso) del informe de auditoría externa: la corrida 22/23 omitida y la edición del juez entre corridas. La evidencia original vive en defect_log filas #24-#69 y changesets #4-#5; esta fila la hace gobierno vigente.",
+      "supersedes": null,
+      "replaced_by": null
+    },
+    {
+      "op": "decision_upsert",
+      "id": "ADR-013",
+      "domain": "arquitectura",
+      "title": "Escritores declarados por almacén: del escritor único al multiconjunto writer-registro",
+      "estado": "accepted",
+      "fecha": "2026-11-02",
+      "decision_txt": "La regla original de ADR-007 (escritor único por almacén) describía el diseño feliz, pero la operación real del taller produjo almacenes con más de un escritor LEGÍTIMO: D6 recibe el veredicto del gate (P6) y el acta firmada del juez (P8); D2 recibe el volcado del motor (P2) y la matriz del cruce (P2.3); D9 recibe los conflictos (P2.3) y la resolución firmada del propietario (E2). Declarar un solo writer en stores.writer ocultaba escritores reales: el check STORE_WRITER_UNDECLARED vigilaba el NULL, nunca el writer-vs-flujos (hallazgo H08, y las omisiones N03 del auditor sobre D2 y D9). Enmienda: stores.writer conserva el ESCRITOR PRIMARIO (compatibilidad de vistas y de la regla ADR-007 para el caso simple) y la nueva tabla gobernada store_writers declara el multiconjunto EXACTO (store, writer, registro, motivo) de todo escritor real. El cotejo pasa a nivel writer-vs-flujos: todo escritor que aparece como origen de un flujo activo hacia un almacén debe tener su fila en store_writers, y el escritor primario debe ser uno de ellos. Un escritor real sin declaración sigue siendo STORE_WRITER_UNDECLARED (bloqueante); un almacén con varios escritores declarados con su registro y motivo es gobernanza, no defecto. D1 mantiene su régimen reforzado: escritor ÚNICO total P1 (F08), sin segunda entrada.",
+      "nota_enmienda": "Responde a H08 (D6 con dos escritores reales no declarados) y extiende la corrección a D2 y D9, que el informe de auditoría no listó (omisión N03 detectada por el implementador v2 con la misma consulta).",
+      "supersedes": null,
+      "replaced_by": null
+    },
+    {
+      "op": "criteria_insert",
+      "criteria": [
+        {
+          "code": "EVIDENCE_CURATION_BIAS",
+          "decision_id": "ADR-012",
+          "criterion": "toda corrida del validador (incluidas las fallidas) queda en el diario y en los logs curados: omitir una corrida fallida de la evidencia es defecto ALTA",
+          "severity": "bloqueante",
+          "cotejo": "cruzar defect_log contra los logs de evidencia empaquetados: cada corrida del diario con ROJO debe tener su log o su exclusión justificada por escrito"
+        },
+        {
+          "code": "GATE_EDIT_REQUIRES_AMENDMENT",
+          "decision_id": "ADR-012",
+          "criterion": "ninguna edición de un script del motor que altere el resultado de un check se aplica sin enmienda aceptada previa que la autorice y sea citada en el changeset",
+          "severity": "bloqueante",
+          "cotejo": "ante un CONTRACT_DRIFT de un script del motor, exigir la fila de enmienda aceptada anterior al changeset que re-ancla el contrato"
+        },
+        {
+          "code": "SSOT_META_STALE",
+          "decision_id": "ADR-010",
+          "criterion": "el hash publicado en ssot_meta y el hash_after del último changeset aplicado coinciden con el hash de estado recalculado",
+          "severity": "bloqueante",
+          "cotejo": "check H02 de tgd_validate.py: recalcular el dump canónico y comparar contra ssot_meta.GLOBAL_STATE_HASH y contra el último changeset aplicado"
+        },
+        {
+          "code": "DICT_FLOW_MISSING",
+          "decision_id": "ADR-010",
+          "criterion": "toda ruta (nivel, etiqueta, origen, destino) dibujada en figura tiene su entrada activa en el diccionario flows",
+          "severity": "bloqueante",
+          "cotejo": "chequeo 1 de tgd_dict_check.py a nivel de RUTA (multiconjunto exacto, H04/H05)"
+        },
+        {
+          "code": "DICT_DRIFT",
+          "decision_id": "ADR-010",
+          "criterion": "toda ruta activa del diccionario flows está dibujada en la figura de su nivel",
+          "severity": "bloqueante",
+          "cotejo": "chequeo 1 de tgd_dict_check.py a nivel de RUTA (multiconjunto exacto, H04/H05)"
+        },
+        {
+          "code": "DICT_ATOM_UNDEFINED",
+          "decision_id": "ADR-010",
+          "criterion": "todo token de composiciones de flujos activos está definido (elemento, registro o literal)",
+          "severity": "bloqueante",
+          "cotejo": "chequeo 2 de tgd_dict_check.py con el parser del motor"
+        },
+        {
+          "code": "FIGURE_LABEL_DUPLICATE",
+          "decision_id": "ADR-010",
+          "criterion": "ninguna ruta (nivel, etiqueta, origen, destino) aparece dos veces activa en figure_labels",
+          "severity": "bloqueante",
+          "cotejo": "chequeo 1 de tgd_dict_check.py: multiconjunto de rutas sin repeticiones (H04)"
+        },
+        {
+          "code": "FIGURE_ROUTE_MISSING",
+          "decision_id": "ADR-010",
+          "criterion": "toda entrada del diccionario de flujos tiene TODAS sus rutas dibujadas en la figura de su nivel",
+          "severity": "bloqueante",
+          "cotejo": "chequeo 1 de tgd_dict_check.py: diferencia de multiconjuntos flows - figure_labels vacía (H05)"
+        },
+        {
+          "code": "STORE_WRITER_UNDECLARED",
+          "decision_id": "ADR-007",
+          "criterion": "todo almacén declara escritor primario no nulo Y todo escritor real por flujos activos tiene fila en store_writers",
+          "severity": "bloqueante",
+          "cotejo": "chequeo 3 de tgd_dict_check.py y check H08 de tgd_validate.py: writers declarados vs writers por flujos"
+        },
+        {
+          "code": "PROCESS_FANOUT_EXCEEDED",
+          "decision_id": "ADR-013",
+          "criterion": "ningún proceso supera 8 vecinos por flujos activos (límite del propio sistema: un proceso que necesita más de 8 vecinos son dos)",
+          "severity": "advertencia",
+          "cotejo": "chequeo 4 de tgd_dict_check.py: contar vecinos únicos por proceso contra el límite"
+        },
+        {
+          "code": "DEP_ENDPOINT_UNDECLARED",
+          "decision_id": "ADR-012",
+          "criterion": "todo extremo de toda arista del grafo dependencies es un nodo declarado (proceso, almacén, decisión o entidad del registro entities)",
+          "severity": "bloqueante",
+          "cotejo": "check H06 de tgd_validate.py: extremos de aristas contra processes ∪ stores ∪ decisions ∪ entities"
+        }
+      ]
+    },
+    {
+      "op": "criteria_amend",
+      "code": "VIEW_EDITED_BY_HAND",
+      "suffix": " (Ampliado por ADR-012/remediación v2: ninguna vista (PDF/MD/mermaid) se edita a mano: el sha256 de cada archivo entregado coincide con la tabla views y con la regeneración desde la base — cotejo: check H01 de tgd_validate.py: sha256 de 03_Documentacion_Vistas contra tabla views + comparación byte a byte contra la regeneración.)"
+    },
+    {
+      "op": "criteria_amend",
+      "code": "IMPACT_FLOW_BYPASSED",
+      "suffix": " (Ampliado por ADR-012/remediación v2: ninguna escritura en tablas gobernadas ocurre fuera de una transacción registrada: el guard TX_OWNER (disparadores) aborta el SQL directo — cotejo: prueba activa: INSERT directo en flows con FK válidas debe abortar con IMPACT_FLOW_BYPASSED (guard H02) y el hash de estado no mutar.)"
+    },
+    {
+      "op": "criteria_amend",
+      "code": "GRAPH_ORPHAN",
+      "suffix": " (Ampliado por ADR-012/remediación v2: ningún nodo declarado (proceso, almacén, decisión) carece de aristas que lo conecten al sistema — cotejo: check H07 de tgd_validate.py: processes ∪ stores ∪ decisions contra orígenes y destinos de dependencies.)"
+    },
+    {
+      "op": "store_writer_declare",
+      "store_id": "D6",
+      "writer": "P6.3",
+      "registro": "*",
+      "motivo": "Escritor primario: registro del veredicto y deudas del ciclo (H08/ADR-013)",
+      "primario": true
+    },
+    {
+      "op": "store_writer_declare",
+      "store_id": "D6",
+      "writer": "P6",
+      "registro": "veredicto",
+      "motivo": "Nivel 1: flujo 'veredicto VERDE·ROJO·PAUSA' (P6 → D6) — escritor legítimo declarado (H08)"
+    },
+    {
+      "op": "store_writer_declare",
+      "store_id": "D6",
+      "writer": "P8",
+      "registro": "acta",
+      "motivo": "Acta firmada por el juez (P8 → D6, niveles 1 y 2, corrección F07) — segundo escritor legítimo declarado (H08)"
+    },
+    {
+      "op": "store_writer_declare",
+      "store_id": "D2",
+      "writer": "P2",
+      "registro": "*",
+      "motivo": "Escritor primario: volcado RC + conflictos del motor de compatibilidad (N03/ADR-013)",
+      "primario": true
+    },
+    {
+      "op": "store_writer_declare",
+      "store_id": "D2",
+      "writer": "P2.3",
+      "registro": "matriz_cobertura",
+      "motivo": "Matriz cubierto·cubrible·conflicto escrita por el cruce de cobertura (nivel 2) — escritor legítimo declarado (N03)"
+    },
+    {
+      "op": "store_writer_declare",
+      "store_id": "D9",
+      "writer": "P2.3",
+      "registro": "*",
+      "motivo": "Escritor primario: conflictos + opciones en la cola humana (N03/ADR-013)",
+      "primario": true
+    },
+    {
+      "op": "store_writer_declare",
+      "store_id": "D9",
+      "writer": "E2",
+      "registro": "resolucion_firmada",
+      "motivo": "Resolución firmada del propietario (E2 → D9, corrección F12) — escritor legítimo declarado (N03)"
+    },
+    {
+      "op": "store_writer_declare",
+      "store_id": "D1",
+      "writer": "P1",
+      "registro": "*",
+      "motivo": "Escritor ÚNICO total de D1: régimen reforzado F08, sin segundas entradas (ADR-013)",
+      "primario": true
+    },
+    {
+      "op": "store_writer_declare",
+      "store_id": "D3",
+      "writer": "P3",
+      "registro": "*",
+      "motivo": "Escritor primario: contratos generados y sincronizados por AST",
+      "primario": true
+    },
+    {
+      "op": "store_writer_declare",
+      "store_id": "D4",
+      "writer": "P4",
+      "registro": "*",
+      "motivo": "Escritor primario: cachés de contexto del flujo de subagentes",
+      "primario": true
+    },
+    {
+      "op": "store_writer_declare",
+      "store_id": "D4/C1",
+      "writer": "P4.1",
+      "registro": "*",
+      "motivo": "Escritor primario: tabla de contexto (búsquedas + consulta exacta, nivel 3)",
+      "primario": true
+    },
+    {
+      "op": "store_writer_declare",
+      "store_id": "D4/C2",
+      "writer": "P4.2",
+      "registro": "*",
+      "motivo": "Escritor primario: caché de herramientas (diagnósticos nuevos, nivel 3)",
+      "primario": true
+    },
+    {
+      "op": "store_writer_declare",
+      "store_id": "D4/C3",
+      "writer": "P4.2",
+      "registro": "*",
+      "motivo": "Escritor primario: caché de testeo (registra impacto del test, nivel 3)",
+      "primario": true
+    },
+    {
+      "op": "store_writer_declare",
+      "store_id": "D5",
+      "writer": "P5",
+      "registro": "*",
+      "motivo": "Escritor primario: evidencia append-only",
+      "primario": true
+    },
+    {
+      "op": "store_writer_declare",
+      "store_id": "D7",
+      "writer": "P3",
+      "registro": "*",
+      "motivo": "Escritor primario: grafo de impacto sincronizado",
+      "primario": true
+    },
+    {
+      "op": "store_writer_declare",
+      "store_id": "D8",
+      "writer": "P5",
+      "registro": "*",
+      "motivo": "Escritor primario: índice SQLite de la evidencia (D5 -deriva-> D8)",
+      "primario": true
+    },
+    {
+      "op": "label_deprecate",
+      "tabla": "labels",
+      "nivel": 2,
+      "etiqueta": "enmienda pendiente",
+      "origen": "P6.2",
+      "destino": "P1",
+      "motivo": "H04: duplicación introducida por la remediación F01 (add_flow insertó en ambas tablas cuando figure_labels ya tenía la etiqueta #65); la fila #66 decae, la #65 permanece como la etiqueta original de la siembra"
+    },
+    {
+      "op": "flow_route_add",
+      "nivel": 2,
+      "etiqueta": "contratos",
+      "origen": "D3",
+      "destino": "P2.3"
+    },
+    {
+      "op": "entity_upsert",
+      "entities": [
+        {
+          "id": "E1",
+          "kind": "entidad_externa",
+          "name": "Cliente",
+          "descripcion": "Entrega requerimientos solo en el formato estricto validado; lo que no valida se rechaza con motivo exacto (ADR-005)",
+          "ref_decision": "ADR-005"
+        },
+        {
+          "id": "E2",
+          "kind": "entidad_externa",
+          "name": "Propietario",
+          "descripcion": "Resuelve puntos humanos declarados; firma waivers y enmiendas constitucionales (PDR-006); escribe la resolución firmada en D9 (ADR-013)",
+          "ref_decision": "PDR-006"
+        },
+        {
+          "id": "E3",
+          "kind": "entidad_externa",
+          "name": "Autoridad externa",
+          "descripcion": "Ancla raíces Merkle con frescura máxima; un ancla vencido no respalda nada (ADR-002)",
+          "ref_decision": "ADR-002"
+        },
+        {
+          "id": "E4",
+          "kind": "entidad_externa",
+          "name": "Ecosistema técnico",
+          "descripcion": "Provee lenguajes y servicios; se accede solo por adaptadores con contrato (ADR-008)",
+          "ref_decision": "ADR-008"
+        },
+        {
+          "id": "vistas",
+          "kind": "almacen_logico",
+          "name": "Vistas publicadas",
+          "descripcion": "Artefacto lógico: los documentos generados (tríada, mermaid, README) publicados en 03_Documentacion_Vistas; su registro con sha256 vive en la tabla views. Declarado como entidad para que las aristas del grafo que lo citan (ADR-010 autoriza, D1 afecta, flows afecta) tengan extremo declarado (H06)",
+          "ref_decision": "ADR-010"
+        },
+        {
+          "id": "elements",
+          "kind": "almacen_logico",
+          "name": "Tabla elements (átomos §7)",
+          "descripcion": "Artefacto lógico: la tabla gobernada del diccionario de átomos. Declarado como entidad para que la arista elements -afecta-> flows tenga extremos declarados (H06)",
+          "ref_decision": "ADR-010"
+        },
+        {
+          "id": "flows",
+          "kind": "almacen_logico",
+          "name": "Tabla flows (diccionario de flujos)",
+          "descripcion": "Artefacto lógico: la tabla gobernada del diccionario de flujos por nivel. Declarado como entidad para que las aristas flows -afecta-> vistas y elements -afecta-> flows tengan extremos declarados (H06)",
+          "ref_decision": "ADR-010"
+        },
+        {
+          "id": "ARQ-JEFE",
+          "kind": "humano",
+          "name": "Arquitecto Jefe",
+          "descripcion": "Humano que llena el registro inicial de skills y decisiones en N0 y firma el acta de terreno con el propietario (PDR-008). Es identidad distinta del proceso P4.1 'Constructor (Arquitecto)' (agente). La ambigüedad 'Arquitecto' humano vs agente queda resuelta por este registro (observación 9.4 del informe)",
+          "ref_decision": "PDR-008"
+        }
+      ]
+    },
+    {
+      "op": "dependency_add",
+      "edges": [
+        {
+          "origen": "PDR-000",
+          "destino": "P1",
+          "tipo_arista": "autoriza"
+        },
+        {
+          "origen": "PDR-000",
+          "destino": "P6",
+          "tipo_arista": "autoriza"
+        },
+        {
+          "origen": "PDR-000",
+          "destino": "ADR-000",
+          "tipo_arista": "deriva"
+        },
+        {
+          "origen": "P2",
+          "destino": "P2.1",
+          "tipo_arista": "implementa"
+        },
+        {
+          "origen": "P2",
+          "destino": "P2.2",
+          "tipo_arista": "implementa"
+        },
+        {
+          "origen": "P2",
+          "destino": "P2.3",
+          "tipo_arista": "implementa"
+        },
+        {
+          "origen": "P2.1",
+          "destino": "D2",
+          "tipo_arista": "afecta"
+        },
+        {
+          "origen": "P2.2",
+          "destino": "D2",
+          "tipo_arista": "afecta"
+        },
+        {
+          "origen": "P2.3",
+          "destino": "D2",
+          "tipo_arista": "afecta"
+        },
+        {
+          "origen": "P2.3",
+          "destino": "D9",
+          "tipo_arista": "afecta"
+        },
+        {
+          "origen": "P2.3",
+          "destino": "E2",
+          "tipo_arista": "afecta"
+        },
+        {
+          "origen": "P5",
+          "destino": "D5",
+          "tipo_arista": "implementa"
+        },
+        {
+          "origen": "P5",
+          "destino": "D8",
+          "tipo_arista": "implementa"
+        },
+        {
+          "origen": "P5",
+          "destino": "E3",
+          "tipo_arista": "afecta"
+        },
+        {
+          "origen": "P6.1",
+          "destino": "D1",
+          "tipo_arista": "valida"
+        },
+        {
+          "origen": "P6.1",
+          "destino": "D3",
+          "tipo_arista": "valida"
+        },
+        {
+          "origen": "P6.2",
+          "destino": "D6",
+          "tipo_arista": "afecta"
+        },
+        {
+          "origen": "P6.2",
+          "destino": "E2",
+          "tipo_arista": "afecta"
+        },
+        {
+          "origen": "P6.3",
+          "destino": "D6",
+          "tipo_arista": "implementa"
+        },
+        {
+          "origen": "P8",
+          "destino": "D6",
+          "tipo_arista": "valida"
+        },
+        {
+          "origen": "P8",
+          "destino": "PDR-002",
+          "tipo_arista": "deriva"
+        },
+        {
+          "origen": "P9",
+          "destino": "D3",
+          "tipo_arista": "afecta"
+        },
+        {
+          "origen": "P9",
+          "destino": "P7",
+          "tipo_arista": "afecta"
+        },
+        {
+          "origen": "P9",
+          "destino": "PDR-005",
+          "tipo_arista": "deriva"
+        },
+        {
+          "origen": "P4.1",
+          "destino": "D4/C1",
+          "tipo_arista": "implementa"
+        },
+        {
+          "origen": "P4.2",
+          "destino": "D4/C2",
+          "tipo_arista": "implementa"
+        },
+        {
+          "origen": "P4.2",
+          "destino": "D4/C3",
+          "tipo_arista": "implementa"
+        },
+        {
+          "origen": "P4.3",
+          "destino": "P6.1",
+          "tipo_arista": "afecta"
+        },
+        {
+          "origen": "P4.3",
+          "destino": "PDR-002",
+          "tipo_arista": "deriva"
+        },
+        {
+          "origen": "P4.1",
+          "destino": "P4.2",
+          "tipo_arista": "implementa"
+        },
+        {
+          "origen": "P4.2",
+          "destino": "P4.3",
+          "tipo_arista": "implementa"
+        },
+        {
+          "origen": "D4/C1",
+          "destino": "D4",
+          "tipo_arista": "deriva"
+        },
+        {
+          "origen": "D4/C2",
+          "destino": "D4",
+          "tipo_arista": "deriva"
+        },
+        {
+          "origen": "D4/C3",
+          "destino": "D4",
+          "tipo_arista": "deriva"
+        },
+        {
+          "origen": "PDR-011",
+          "destino": "ADR-012",
+          "tipo_arista": "deriva"
+        },
+        {
+          "origen": "ADR-012",
+          "destino": "ADR-010",
+          "tipo_arista": "deriva"
+        },
+        {
+          "origen": "ADR-012",
+          "destino": "PDR-002",
+          "tipo_arista": "deriva"
+        },
+        {
+          "origen": "ADR-012",
+          "destino": "PDR-011",
+          "tipo_arista": "deriva"
+        },
+        {
+          "origen": "ADR-012",
+          "destino": "tgd_validate.py",
+          "tipo_arista": "autoriza"
+        },
+        {
+          "origen": "ADR-013",
+          "destino": "ADR-007",
+          "tipo_arista": "deriva"
+        },
+        {
+          "origen": "ADR-013",
+          "destino": "D6",
+          "tipo_arista": "autoriza"
+        },
+        {
+          "origen": "ADR-013",
+          "destino": "D2",
+          "tipo_arista": "autoriza"
+        },
+        {
+          "origen": "ADR-013",
+          "destino": "D9",
+          "tipo_arista": "autoriza"
+        }
+      ]
+    },
+    {
+      "op": "dependency_add",
+      "edges": [
+        {
+          "origen": "D1",
+          "destino": "vistas",
+          "tipo_arista": "deriva"
+        }
+      ]
+    },
+    {
+      "op": "entity_upsert",
+      "entities": [
+        {
+          "id": "tgd_validate.py",
+          "kind": "almacen_logico",
+          "name": "Validador forense (P6.1)",
+          "descripcion": "Artefacto lógico: el script del juez. Declarado como entidad para que la arista ADR-012 -autoriza-> tgd_validate.py tenga extremo declarado (H06): la edición del validador exige enmienda previa desde ADR-012",
+          "ref_decision": "ADR-012"
+        }
+      ]
+    },
+    {
+      "op": "dependency_add",
+      "edges": [
+        {
+          "origen": "ADR-010",
+          "destino": "vistas",
+          "tipo_arista": "autoriza"
+        },
+        {
+          "origen": "elements",
+          "destino": "flows",
+          "tipo_arista": "afecta"
+        },
+        {
+          "origen": "flows",
+          "destino": "vistas",
+          "tipo_arista": "afecta"
+        }
+      ]
+    },
+    {
+      "op": "store_amend",
+      "id": "D6",
+      "suffix": " (Enmienda ADR-013 por H08: D6 tiene dos escritores legítimos declarados — P6.3 primario para el registro del veredicto y P8 para el acta firmada; la tabla store_writers lleva el multiconjunto exacto writer-registro.)"
+    },
+    {
+      "op": "process_amend",
+      "id": "P6",
+      "suffix": " (H12: P6 acumula 9 vecinos por flujos activos, sobre el límite de 8 del propio sistema; deuda DEUDA-H12 declarada con plazo de refactor del gate en subprocesos.)"
+    },
+    {
+      "op": "debt_insert",
+      "debts": [
+        {
+          "id": "DEUDA-H11",
+          "hallazgo": "H11",
+          "categoria": "amnistia_de_tokens",
+          "motivo": "47 tokens usados en composiciones de REGISTROS §9 sin fila en elements (campos estructurales internos). Política de amnistía declarada en ADR-012: exigibles solo cuando un FLUJO los usa como componente. Deuda: cerrar el alfabeto de registros convirtiendo los campos estructurales recurrentes en átomos §7 o en literales de dominio tipados; el átomo modo_operacion está definido y sin uso (candidato a deprecación).",
+          "fecha": "2026-11-02",
+          "plazo": "próximo ciclo de gobierno documental (P1)",
+          "estado": "declarada"
+        },
+        {
+          "id": "DEUDA-H12",
+          "hallazgo": "H12",
+          "categoria": "fanout_de_proceso",
+          "motivo": "P6 acumula 9 vecinos por flujos activos (5 in, 4 out), por encima del límite estético-funcamental de 8 (F13). El check PROCESS_FANOUT_EXCEEDED ya lo vigila como advertencia; el refactor (extraer el registro del veredicto ya existe como P6.3 y re-enrutar los flujos de nivel 1 hacia los subprocesos) queda como deuda con plazo.",
+          "fecha": "2026-11-02",
+          "plazo": "refactor del gate del próximo ciclo Build",
+          "estado": "declarada"
+        },
+        {
+          "id": "DEUDA-H15",
+          "hallazgo": "H15",
+          "categoria": "criptografia_declarativa",
+          "motivo": "La criptografía declarada (Merkle RFC 6962, Ed25519 RFC 8032, anclaje RFC 3161, firma_humana, raiz_firmada) es prosa de ADRs y definiciones de diccionario: el motor no implementa ninguna función criptográfica. Los únicos hashes reales son sha256 de archivos y del dump canónico. El SSoT DOCUMENTA un taller con evidencia firmada; no lo OPERA todavía. La implementación queda como deuda explícita: hasta entonces, todo texto que cite firmas debe leerse como especificación, no como evidencia.",
+          "fecha": "2026-11-02",
+          "plazo": "hoja de ruta de producción (post-skill de encauzamiento)",
+          "estado": "declarada"
+        },
+        {
+          "id": "DEUDA-N03",
+          "hallazgo": "N03",
+          "categoria": "escritores_no_declarados",
+          "motivo": "Omisiones del auditor respecto de H08: además de D6, los almacenes D2 (P2.3 escribe la matriz de cobertura) y D9 (E2 escribe la resolución firmada) tenían escritores reales sin declarar. Corregido en esta misma enmienda declarando el multiconjunto completo en store_writers (ADR-013); la deuda queda como registro del hallazgo para el siguiente auditor.",
+          "fecha": "2026-11-02",
+          "plazo": null,
+          "estado": "declarada"
+        }
+      ]
+    },
+    {
+      "op": "criteria_amend",
+      "code": "VIEW_EDITED_BY_HAND",
+      "suffix": " (Ampliado por ADR-012/H01: el cotejo es doble — sha256 del archivo contra la tabla views Y byte a byte contra la regeneración; ambos deben cuadrar.)"
+    },
+    {
+      "op": "meta_set",
+      "key": "REMEDIACION_V2",
+      "value": "2026-11-02 · informe NOT_CERTIFIED · 16 hallazgos (H01-H16) + 3 omisiones del auditor detectadas (N01 aristas E2/E4, N02 huérfanos P4.x/PDR-000/D4-C1-C2, N03 escritores D2/D9) · operador tgd_amend.py (H16)"
+    }
+  ],
+  "contract_sync": true
+}

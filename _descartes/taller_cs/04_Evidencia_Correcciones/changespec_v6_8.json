@@ -1,0 +1,7 @@
+{
+ "spec_version": "6.8",
+ "expect_hash": "4a27ac482b8a84588833b762b5f9263c50fd53fee892eae5ef8397cdb62dbfef",
+ "contract_sync": true,
+ "motivo": "Fase 6 · cierre del handoff, parte 2 (empaquetado v6 + batería separada). El intento anterior (#41, ABORTADO y a la vista) rehusó por el gate de absorción: tgd_package.py superaba los límites del contrato (FILE_TOO_LARGE 51415B > 48000B; 32 exports > 30). Este changeset: (a) NUEVO tgd_battery.py — batería adversarial de 16 pruebas (P01-P11 de fases 4-5 intactas; P12 NEW-C, P13 NEW-D, P14 anclas permanentes, P15 auto-superación colisión de clave, P16 S2 veredicto estructurado) + reproducción de ataques D1/S1/C5b sobre el estado final, 28 símbolos, 36KB; (b) tgd_package.py reducido al empaquetado (manifiesto del paquete, zip, flujo fail-closed de punta a punta: publicar → aceptación → batería → núcleo → regenerar vistas → MANIFEST.json → RE-publicar con el pliego bajo firma → validación final VERDE 31/31 exigida → ataques con ROJO exigido → zip + tres valores del canal externo; --solo-zip para evidencia viva post-corrida); (c) MANIFEST.json v6 (remedación del handoff, núcleo inventariado, cotejo externo); (d) README_AUDITOR.md v6. Autoriza ADR-016 enmendado en #35. Re-ancla contratos en la misma transacción.",
+ "operations": []
+}

@@ -1,0 +1,32 @@
+{
+ "spec_version": "1.0",
+ "motivo": "F22-Q-T11-ADV FASE B (última ancla): #331 (changeset que ancló la reparación de bóveda) recibe su tarea — cierre completo de la fase con este #335 auto-anclado",
+ "operations": [
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "F22-Q-T11-ADV-B9",
+     "fase": "F22-Q-T11-ADV",
+     "objetivo": "FASE B (eslabón): #331 — cierre de la reparación",
+     "estado": "completada",
+     "prioridad": 2,
+     "changeset_id": 331,
+     "criterio_completitud": "eslabón #331 anclado",
+     "evidencia": "spec_f22qt11adv_b_fin.json (la que creó #331)"
+    },
+    {
+     "id": "F22-Q-T11-ADV-B10",
+     "fase": "F22-Q-T11-ADV",
+     "objetivo": "FASE B (eslabón terminal): #335 — este cierre",
+     "estado": "completada",
+     "prioridad": 2,
+     "changeset_id": 335,
+     "criterio_completitud": "auto-anclaje del cierre definitivo",
+     "evidencia": "todas las anclas de la fase completadas"
+    }
+   ]
+  }
+ ],
+ "expect_hash": "83372d8f5efb5d2d085317b5378bff3184c99baa9e49eea0686067b6db1bc00a"
+}

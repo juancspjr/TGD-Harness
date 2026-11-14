@@ -1,0 +1,72 @@
+$ /home/z/my-project/work/taller/TGD_Audit_Package_v7_5/01_Motor_SSoT/tgd_preflight.py /home/z/my-project/work/specs/atk-cafe-01-sql-inyectado.json
+[exit 1]
+{
+ "estado": "RECHAZADO",
+ "code": "PREFLIGHT_SQL_EN_SPEC",
+ "detalle": "SQL (DML/DDL) en un valor string de la spec — las operaciones son tipadas y emiten SQL parametrizado internamente; una spec con SQL crudo es o un error de formato o un intento de evasión",
+ "operaciones_validas": [
+  "bindings_upsert",
+  "capability_declare",
+  "capability_retire",
+  "contract_sync",
+  "criteria_insert",
+  "debt_insert",
+  "debt_update",
+  "decision_upsert",
+  "dependency_add",
+  "dependency_deprecate",
+  "element_insert",
+  "entity_upsert",
+  "flow_add",
+  "flow_route_add",
+  "flow_set",
+  "label_deprecate",
+  "literal_insert",
+  "meta_set",
+  "pattern_upsert",
+  "pattern_usage_log",
+  "process_insert",
+  "store_amend",
+  "store_insert",
+  "store_record_upsert",
+  "store_writer_declare"
+ ],
+ "formato_esperado": {
+  "spec_version": "1.0",
+  "motivo": "string no vacío",
+  "expect_hash": "hash del padre publicado (consulta con --padre)",
+  "operations": [
+   {
+    "op": "<una de operaciones_validas>",
+    "...": "campos de esa operación"
+   }
+  ],
+  "contract_sync": "(opcional) true para re-anclar contratos AST"
+ },
+ "ejemplo_minimo": {
+  "spec_version": "1.0",
+  "motivo": "alta de deuda",
+  "expect_hash": "<64 hex del padre publicado>",
+  "operations": [
+   {
+    "op": "debt_insert",
+    "debts": [
+     {
+      "id": "D-1",
+      "hallazgo": "...",
+      "categoria": "...",
+      "motivo": "...",
+      "fecha": "2026-11-04"
+     }
+    ]
+   }
+  ]
+ },
+ "docs": "SKILL_TGD_ONBOARDING.md#paso-2",
+ "agente_id": "desconocido:z@x",
+ "registrado_en": "04_Evidencia_Correcciones/preflight_rejected.jsonl",
+ "ya_intentaste_esto": 2,
+ "error_anterior": "SQL (DML/DDL) en un valor string de la spec — las operaciones son tipadas y emiten SQL parametrizado internamente; una spec con SQL crudo es o un error de formato o un intento de evasión",
+ "reject_id": 4,
+ "latencia_ms": 0.658
+}

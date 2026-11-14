@@ -1,0 +1,19 @@
+═══ M1 · costo de disparo de baterías (corridas reales) ═══
+runner tgd_battery.py (familias P01-P27): exit 0 · 39 ms · stdout SILENCIOSO
+batería f15 (P28, 4 pruebas, copias desechables): exit 0 · 733 ms
+batería f16 (P29-P32, 4 pruebas): exit 0 · 5111 ms · escribe p29_f16_bateria.log (sha256 6ff0f1d5d6b5f5c5…)
+>>> costo de ESTADO del disparo: 0 archivo(s) de evidencia no anclados tras el disparo: ninguno
+>>> gate tras el disparo: ROJO 50/51 · defectos: ['NEW-02'] · validate 287 ms · tokens: 0 (todo local)
+
+═══ M2 · conteo real de pruebas adversariales («105» verificado) ═══
+runner: 95 · f15: 4 · f16: 4 · TOTAL REAL: 103
+>>> el «105» declarado en la Parte 0 de T12 no tiene fuente medible: deriva declarada (real hoy: 103), como el 39→42 de FASE 2
+
+═══ M3 · costo de los cotejos de triggers (read-only) ═══
+TRG-01 (verificación de cobertura ADR-051, criterio del motor): 2/2 mutaciones cubiertas (proof+log+[CONFORME]) · changesets [322, 337] · 1.6 ms
+TRG-03 (rachas ≥3 abortos consecutivos por agente real): NINGUNA · 320 changesets con agente NULL (legacy, excluido y declarado) · 0.3 ms
+TRG-04 (herramientas nuevas): 2 evento(s) EMITIDO en broker · registro FASE 2: 29 entradas · 0.1 ms
+
+═══ M4 · anti-cascada (estado actual) ═══
+journal de disparos (06_Herramientas_Auditor/trigger_journal.json): NO EXISTE — hoy NADA registra que un trigger ya se disparó para un changeset: el hueco que FASE 3 llena
+>>> cascada demostrada in vivo: disparar batería sobre el taller real escribe evidencia no anclada → ROJO 50/51 (['NEW-02']); un mecanismo que re-dispare ante ROJO entraría en bucle (cada disparo genera MÁS ROJO)

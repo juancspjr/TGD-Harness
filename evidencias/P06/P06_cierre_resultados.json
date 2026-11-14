@@ -1,0 +1,46 @@
+{
+ "sincronizar": {
+  "exit": 0,
+  "tail": [
+   "[SCAN] 44 contratos sincronizados por AST · hash c5e8ed8dfe1b… → 1e9f0ad2f5b4…"
+  ]
+ },
+ "card_patch_sha": "93fd8a56bf6808b7e851212b71cc6ecadcece19a3502f04fe5c084d59043bda8",
+ "views": {
+  "exit": 0
+ },
+ "card_generar": {
+  "exit": 0,
+  "tail": [
+   "AGENTS.md regenerada (5255 B) · ancla a8db680bddc78f20…"
+  ]
+ },
+ "manifest": {
+  "exit": 0,
+  "tail": [
+   "   informativo NO ancla (H09)          : sha archivo 528b944b2e607530… · 15351808 bytes",
+   "   firma HMAC-SHA256                   : 20f0fee7e8f93d6a…"
+  ]
+ },
+ "stale": {
+  "exit": 0,
+  "salida": "VERDE STALE: tarjeta conforme (ADR-072)"
+ },
+ "nucleo": {
+  "exit": 0,
+  "salida": "VERDE NUCLEO: tarjeta conforme (ADR-072)"
+ },
+ "tarjeta_tareas": [
+  "- **Deudas abiertas**: 30 · **Tareas pendientes**: 17"
+ ],
+ "validate": {
+  "exit": 1,
+  "veredicto": [
+   "VEREDICTO: ROJO — 52/54 verificaciones conformes, 2 defecto(s) bloqueante(s)"
+  ],
+  "new02": [
+   "[VERDE] NEW-02 Manifiesto firmado: HMAC antes de leer, anclas contra la DB (ADR-015)"
+  ]
+ },
+ "veredicto": "VERDE"
+}

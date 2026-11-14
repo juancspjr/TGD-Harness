@@ -1,0 +1,13 @@
+{
+ "spec_version": "11.0",
+ "motivo": "MICROTEST EVIDENCIA VIVA v11.2 (complementario a #151 y #152): el caso de prueba onboardeado (test_microtest_onboardeado.py) escribe su log en 04_Evidencia_Correcciones/onboarding/, y al ser un test que el comprador puede RE-CORRER sobre el paquete extraído, su log es EVIDENCIA VIVA (misma filosofía que microtest_scoreboard.json: corre y no firma). Sin declararlo en EVID_VIVAS, cada re-corrida del caso estancaba el ancla de evidencia del manifiesto y la LINEA BASE del propio micro-test caía a 'parcial' con NEW-02 ROJO sobre la copia prístina — un test de verificación no puede degradar la base que pretende certificar. Corrección: EVID_VIVAS (tgd_checks_v2.py, fuente única que el manifiesto importa) incorpora log_microtest_onboardeado.txt; el log de la corrida de ENTREGA sigue viajando en el zip como evidencia legible, simplemente fuera del ancla. Re-anclaje de contratos (contract_sync) porque tgd_checks_v2.py cambió tras el #151.",
+ "expect_hash": "8bfb04b7188f2e46fc2ee21db324c897fbc38b9a14814dea33fe58d9be189240",
+ "operations": [
+  {
+   "op": "meta_set",
+   "key": "MICROTEST_EVIDENCIA_VIVA_V11_2",
+   "value": "log_microtest_onboardeado.txt (04_Evidencia_Correcciones/onboarding/) se declara evidencia VIVA en tgd_checks_v2.EVID_VIVAS: lo escribe un test reproducible por el comprador, y anclar evidencia que un test re-escribe estancaría el manifiesto con cada corrida. Efecto: la línea base del micro-test sobre el taller onboardeado vuelve a ser VERDE completa (contexto onboardeado), sin que el caso de prueba degrade la base que certifica."
+  }
+ ],
+ "contract_sync": true
+}

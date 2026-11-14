@@ -1,0 +1,42 @@
+{
+ "spec_version": "1.0",
+ "motivo": "FASE 12 (Auditor 12 → Diseñador 12, PROTOTIPO en copia aislada): cierre de fondo de A11-H01 (aborto exception-safe), A11-H02 (op_meta_set con denylist META_RESERVADA), A11-H06 (diario changeset_spec SCHEMA_V6: la spec aceptada se persiste) y de las deudas nuevas del Auditor 12: A12-N01 (migraciones conscientes de versión: solo suben), A12-N02 (jev_evaluations bajo guard total), A12-N03 (EVID_VIVAS excluye por nombre de archivo) y A11-H05 parcial (set_authorizer: DDL denegado en conexiones del motor, ventanas declaradas para migraciones). Requiere enmienda ADR previa en el taller real (ADR-012).",
+ "expect_hash": "f1399972577428a534b2697f809e062e3f5b0e7dd32be6ff9fba1fe86b4e0a69",
+ "operations": [
+  {
+   "op": "debt_insert",
+   "debts": [
+    {
+     "id": "DEUDA-A12-N01",
+     "categoria": "cadena_estado",
+     "hallazgo": "A12-N01 (Auditor 12): preparar_schema_v3/v4 pisoteaban SCHEMA_VERSION hacia abajo en cada abrir_tx (5→3→4); el canal externo v11.2 declaraba SCHEMA_VERSION=5 sobre bytes que traen '4' (AT-13: downgrade vivo demostrado). Ningún check del juez lo detectaba.",
+     "motivo": "Cerrada en el motor por los fixes de fase 12 (anclaje monótono de versión en v3/v4/v5/v6); falta el check nuevo SCHEMA_VERSION_MONOTONA (verificación 36) por enmienda.",
+     "fecha": "2026-11-05",
+     "plazo": "fase 12 (Diseñador 12)"
+    },
+    {
+     "id": "DEUDA-A12-N02",
+     "categoria": "escritura_gobernada",
+     "hallazgo": "A12-N02 (Auditor 12): jev_evaluations declarado 'régimen TABLAS_DIARIO, guard total' por la migración v5c (#123) pero nunca añadido a TABLAS_DIARIO: 0 disparadores, INSERT/UPDATE crudo sin traza. AT-16c: mutación silenciosa de un veredicto JEV pasa validate VERDE 35/35.",
+     "motivo": "Cerrada por fase 12: jev_evaluations entra a TABLAS_DIARIO (guard total NEW-01 converge sus disparadores).",
+     "fecha": "2026-11-05",
+     "plazo": "fase 12 (Diseñador 12)"
+    },
+    {
+     "id": "DEUDA-A12-N03",
+     "categoria": "desincronizacion_publicaciones",
+     "hallazgo": "A12-N03 (Auditor 12): EVID_VIVAS solo excluía por componente de DIRECTORIO; las entradas por nombre de archivo (preflight_rejected.jsonl, microtest_scoreboard.json, log_microtest_onboordeado.txt) quedaban ANCLADAS contra su declaración de evidencia viva — re-corre el comprador el caso onboardeado documentado y NEW-02 cae (AT-18: 34/35).",
+     "motivo": "Cerrada por fase 12: _hash_evidencia_estable excluye también por nombre de archivo; requiere re-publicación del manifiesto.",
+     "fecha": "2026-11-05",
+     "plazo": "fase 12 (Diseñador 12)"
+    }
+   ]
+  },
+  {
+   "op": "meta_set",
+   "key": "FASE_12_FIXES",
+   "value": "Auditor 12: A11-H01/H02/H06 cerrados en el motor + A12-N01/N02/N03 (deudas nuevas) + A11-H05 defensa en profundidad (set_authorizer). Prototipo verificado en copia aislada; el taller real lo aplica con su enmienda ADR previa (ADR-012)."
+  }
+ ],
+ "contract_sync": true
+}

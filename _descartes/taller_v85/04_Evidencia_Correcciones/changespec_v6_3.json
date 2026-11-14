@@ -1,0 +1,7 @@
+{
+ "spec_version": "6.3",
+ "expect_hash": "735dfea482d65a43a858656905e7c946b2beadf7478f80238f71b5b3e1ad792b",
+ "contract_sync": true,
+ "motivo": "Fase 6 · NEW-D (PLIEGO-REPROGRAMABLE, prioridad 2 del handoff): la orden de trabajo del auditor (00_Instrucciones_Auditor/README_AUDITOR.md + MANIFEST.json del paquete) y el FIX_REPORT_PHASE_6.json de la raíz viajan bajo firma en anclajes.pliego (INSTRUCCIONES_ANCLA): reescribir el pliego o falsificar la prueba de aceptación sin re-firmar es ROJO — el paquete ya no puede reprogramar al siguiente juez (vector S1). El MANIFEST.json del paquete se ancla COMO ARCHIVO regenerándolo con números reales en cada empaquetado. Además la exclusión de evidencia viva pasa a lista (EVID_VIVAS): tgd_logs_v5_fix se congela y queda BAJO ancla como historia estable (fase 5 cerrada), la viva de la fase 6 es tgd_logs_v6_fix. Autoriza ADR-016 (2) enmendado en #35. Re-ancla contratos en la misma transacción.",
+ "operations": []
+}

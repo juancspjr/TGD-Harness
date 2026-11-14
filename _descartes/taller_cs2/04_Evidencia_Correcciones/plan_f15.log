@@ -1,0 +1,46 @@
+════ PLAN F15 — VERIFICACIÓN EN SANDBOX² (A vs B) ════
+
+── sandbox1 ──
+  T0 REGLA CERO: VEREDICTO: VERDE — 36/36 verificaciones conformes, 0 defecto(s) bloqueante(s) · GSH 8cacee55e7a9ab8d… → OK
+  T1 F14-F01: regex patcheado sha a2cd225f931fbdf3… · pared rechaza UPDATE…SET: True
+  T2 GATE: sha 1e39c3ad7b991dc3… · amend directo hostil aborta: True
+  T3 GUARD: sha 236c8ef188bce937… · desde fuera aborta: True · desde raíz: exit 0
+  T4 CHECK37: checks_v2 f3549b0b3350… validate 06e6ba4392e2… · hallazgo abierto → ROJO: True
+  T5 #166 contract_sync: [TX] COMMIT · changeset #166 · 2 operaciones · hash final: 9bd36ac3db26a06b57d6a · hash 9bd36ac3db26a06b…
+  T5 #167 ADR-026+aristas: [TX] COMMIT · changeset #167 · 4 operaciones · hash final: dfd862ea701a743892f6a · hash dfd862ea701a7438…
+  T5 #168 deudas: [TX] COMMIT · changeset #168 · 3 operaciones · hash final: ec8a0f07a46475e9a3644 · hash ec8a0f07a46475e9…
+  T5 #169/#170 declare/retire tgd_sandbox.py: [TX] COMMIT · changeset #169 · 1 operaciones · hash final: 3 / [TX] COMMIT · changeset #170 · 1 operaciones · hash final: 9
+  T5 #171/#172 declare/retire docs_f15.py: [TX] COMMIT · changeset #171 · 1 operaciones · hash final: d / [TX] COMMIT · changeset #172 · 1 operaciones · hash final: 5
+  T5 residuos: 5 rm + docs regeneradas: True (sha retirados: 0e5100ee/f111e452/8030495a/07002840/2c4b8511)
+  T5 #173 meta T07: [TX] COMMIT · changeset #173 · 1 operaciones · hash final: 5bec95e2a6df516975966 · hash 5bec95e2a6df5169…
+  T6 batería: exit 0 · BATERÍA: 91/91 conformes · P28 4/4: True
+  T6 validate ×2: VEREDICTO: VERDE — 37/37 verificaciones conformes, 0 defecto(s) bloqueante(s) → OK
+  T6 dict_check: exit 0 · contract_scan: 
+  eslabones: 139 · hash último: 5bec95e2a6df51697596644d2277c4c6d0ff6fbaa6f1b67886f0d8f8126aac44
+  GSH final: 5bec95e2a6df51697596644d2277c4c6d0ff6fbaa6f1b67886f0d8f8126aac44
+
+── sandbox2 ──
+  T0 REGLA CERO: VEREDICTO: VERDE — 36/36 verificaciones conformes, 0 defecto(s) bloqueante(s) · GSH 8cacee55e7a9ab8d… → OK
+  T1 F14-F01: regex patcheado sha a2cd225f931fbdf3… · pared rechaza UPDATE…SET: True
+  T2 GATE: sha 1e39c3ad7b991dc3… · amend directo hostil aborta: True
+  T3 GUARD: sha 236c8ef188bce937… · desde fuera aborta: True · desde raíz: exit 0
+  T4 CHECK37: checks_v2 f3549b0b3350… validate 06e6ba4392e2… · hallazgo abierto → ROJO: True
+  T5 #166 contract_sync: [TX] COMMIT · changeset #166 · 2 operaciones · hash final: 9bd36ac3db26a06b57d6a · hash 9bd36ac3db26a06b…
+  T5 #167 ADR-026+aristas: [TX] COMMIT · changeset #167 · 4 operaciones · hash final: dfd862ea701a743892f6a · hash dfd862ea701a7438…
+  T5 #168 deudas: [TX] COMMIT · changeset #168 · 3 operaciones · hash final: ec8a0f07a46475e9a3644 · hash ec8a0f07a46475e9…
+  T5 #169/#170 declare/retire tgd_sandbox.py: [TX] COMMIT · changeset #169 · 1 operaciones · hash final: 3 / [TX] COMMIT · changeset #170 · 1 operaciones · hash final: 9
+  T5 #171/#172 declare/retire docs_f15.py: [TX] COMMIT · changeset #171 · 1 operaciones · hash final: d / [TX] COMMIT · changeset #172 · 1 operaciones · hash final: 5
+  T5 residuos: 5 rm + docs regeneradas: True (sha retirados: 0e5100ee/f111e452/8030495a/07002840/2c4b8511)
+  T5 #173 meta T07: [TX] COMMIT · changeset #173 · 1 operaciones · hash final: 5bec95e2a6df516975966 · hash 5bec95e2a6df5169…
+  T6 batería: exit 0 · BATERÍA: 91/91 conformes · P28 4/4: True
+  T6 validate ×2: VEREDICTO: VERDE — 37/37 verificaciones conformes, 0 defecto(s) bloqueante(s) → OK
+  T6 dict_check: exit 0 · contract_scan: 
+  eslabones: 139 · hash último: 5bec95e2a6df51697596644d2277c4c6d0ff6fbaa6f1b67886f0d8f8126aac44
+  GSH final: 5bec95e2a6df51697596644d2277c4c6d0ff6fbaa6f1b67886f0d8f8126aac44
+
+════ COMPARACIÓN A==B ════
+  hash último A: 5bec95e2a6df51697596644d2277c4c6d0ff6fbaa6f1b67886f0d8f8126aac44
+  hash último B: 5bec95e2a6df51697596644d2277c4c6d0ff6fbaa6f1b67886f0d8f8126aac44
+  GSH A: 5bec95e2a6df51697596644d2277c4c6d0ff6fbaa6f1b67886f0d8f8126aac44
+  GSH B: 5bec95e2a6df51697596644d2277c4c6d0ff6fbaa6f1b67886f0d8f8126aac44
+  A==B: SÍ — PLAN VERIFICADO

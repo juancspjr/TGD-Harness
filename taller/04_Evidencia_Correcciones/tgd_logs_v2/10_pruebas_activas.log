@@ -1,0 +1,15 @@
+==============================================================================
+BATERÍA DE PRUEBAS ACTIVAS · TGD_Audit_Package_v2 · sobre copias aisladas
+==============================================================================
+✔ P1 · editar vista a mano → validador ROJO (H01): exit 1 · H01 detecta la edición (el gate ya NO es puerta silenciosa)
+✔ P2 · INSERT SQL directo (bypass) → ABORT IMPACT_FLOW_BYPASSED (H02): bypass abortado: True · validador tras intento: exit 0, hash sin mutar, gate VERDE
+✔ P3 · UPDATE SQL directo → ABORT guard TX_OWNER: exit 1 · UPDATE abortado por el guard (trg_guard_stores_update)
+✔ P4 · DELETE SQL directo → ABORT guard TX_OWNER: exit 1 · DELETE abortado por el guard (trg_guard_criteria_delete)
+✔ P5 · tgd_amend con hash caduco → STATE_OUTDATED exit 3: exit 3 · guard STATE_OUTDATED rechaza el guardado (reproduce log 05)
+✔ P6 · determinismo: observar no muta el hash de estado: dos corridas VERDE con hash idéntico (845ffab7be9f…)
+✔ P7 · regeneración de vistas determinista y consistente con la tabla views: regeneración doble byte a byte idéntica; publication sin changeset (H09)
+✔ P8 · init desde cero reproduce el hash del changeset #1 (reproducibilidad): siembra reproduce el hash 0577e559eb3b… del changeset #1: True
+✔ P9 · edición de vista + regeneración → el generador corrige y el gate vuelve a VERDE: ROJO tras edición → regeneración restaura la vista → VERDE (el camino legítimo de ADR-010)
+✔ P10 · mutación de código del motor → CONTRACT_DRIFT (guard de ADR-012): exit 1 · drift cazado: la edición de código sin enmienda es visible
+==============================================================================
+RESULTADO: 10/10 pruebas conformes

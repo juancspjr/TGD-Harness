@@ -1,0 +1,13 @@
+--- a/06_Herramientas_Auditor/tgd_router_intencion.py
++++ b/06_Herramientas_Auditor/tgd_router_intencion.py
+@@ main() @@
+    if args.json:
+-        print(json.dumps(r, ensure_ascii=False, indent=1))
+-    else:
+-        if r["flujo"] is None:
+    if args.json:
++        print(json.dumps(r, ensure_ascii=False, indent=1))
++        if r["flujo"] is None:
++            return 1
++    else:
++        if r["flujo"] is None:

@@ -1,0 +1,72 @@
+{
+ "spec_version": "1.0",
+ "motivo": "F20-A · gobernanza de hallazgos del diagnóstico conductual F19-B: ADR-030 (régimen — una deuda sin comando de reproducción no se registra) + 4 deudas reproducidas (H1, H2, H4, H5) + aristas de linaje. H3 NO REPRODUCIDO no se registra: la métrica C10 sí está publicada en el canal externo de la fase 16.",
+ "expect_hash": "b5243957dbafa7b4093016a44b6e5319d09d758035d88767dec39a08e6e2fb70",
+ "operations": [
+  {
+   "op": "decision_upsert",
+   "id": "ADR-030",
+   "domain": "proceso",
+   "title": "Régimen de hallazgos del diagnóstico conductual: deudas gobernadas con comando de reproducción",
+   "estado": "accepted",
+   "fecha": "2026-11-07",
+   "decision_txt": "Los hallazgos del diagnóstico conductual (F19-B y sucesores) se registran como deudas gobernadas en la base, por la puerta, con su comando de reproducción y la condición que las cerraría. Una deuda sin comando de reproducción no se registra: se declara NO REPRODUCIDO con el comando que falló y queda fuera del registro. Registrar no es cerrar: la deuda sigue abierta hasta que su condición de cierre se cumpla y se declare por changeset. Aplicación inmediata: H1, H2, H4 y H5 registradas (reproducidas en F20-A); H3 (C10 nunca publicada) NO REPRODUCIDA — la métrica sí figura publicada en el canal externo de la fase 16, con conteo por op_type antes y después del umbral — por lo que NO se registra como deuda."
+  },
+  {
+   "op": "debt_insert",
+   "debts": [
+    {
+     "id": "DEUDA-F20-H1",
+     "hallazgo": "H1 (F19-B · severidad ALTA): el GSH no cubre ssot_meta — dos meta_set distintos desde el mismo padre llegan al mismo GSH 67cadca9cde57489e3e25687f5dc1bcb89fe9399b2a76cb3bf7b09df828c36fc",
+     "categoria": "cobertura_gsh",
+     "motivo": "REPRODUCIDO en F20-A (copias h1a/h1b desde el estado #184): meta_set ALFA y meta_set BETA → mismo GSH final en ambas. Causa: la lista TABLES del dump canónico del motor no incluye ssot_meta; la contención de un meta_set falso vive hoy en evidencia viva re-derivable, no en el hash del estado",
+     "fecha": "2026-11-07",
+     "plazo": "condición de cierre: TABLES incluye ssot_meta (cambio de core, sandbox² obligatorio) O ADR explícito que declare que la contención de meta vive en evidencia viva",
+     "estado": "declarada"
+    },
+    {
+     "id": "DEUDA-F20-H2",
+     "hallazgo": "H2 (F19-B · severidad MEDIA): la pared aprueba criteria como dict y la puerta aborta con TypeError — bug real entre dos componentes del mismo motor",
+     "categoria": "inconsistencia_pared_puerta",
+     "motivo": "REPRODUCIDO en F20-A (copia h2): spec con criteria dict → preflight APROBADO (exit 0) y amend TypeError string indices (exit 1, ROLLBACK TOTAL)",
+     "fecha": "2026-11-07",
+     "plazo": "condición de cierre: la pared rechaza la forma que la puerta no acepta, o la puerta acepta ambas formas",
+     "estado": "declarada"
+    },
+    {
+     "id": "DEUDA-F20-H4",
+     "hallazgo": "H4 (F19-B · severidad BAJA): el juez escribe filas en su diario con cada corrida (H09, por diseño) — el verificador muta el diario que verifica",
+     "categoria": "diario_juez_por_diseno",
+     "motivo": "REPRODUCIDO en F20-A: diario del juez 14246 → 14284 filas (+38 AUDIT_OK por corrida) con GSH intacto b5243957dbafa7b4093016a44b6e5319d09d758035d88767dec39a08e6e2fb70",
+     "fecha": "2026-11-07",
+     "plazo": "aceptada como deuda declarada — no requiere fix (H09 por diseño); registrar no es cerrar",
+     "estado": "declarada"
+    },
+    {
+     "id": "DEUDA-F20-H5",
+     "hallazgo": "H5 (F19-B · severidad MEDIA): la telemetría de uso de patrones cesó en el changeset #118 — F17 y F18 operaron sin ella",
+     "categoria": "telemetria_patrones",
+     "motivo": "REPRODUCIDO en F20-A: MAX(changeset_id)=118 con 16 filas totales y 0 filas posteriores pese a 57 changesets aplicados después de #118 (últimos usos: PAT-RES-PUB-014 y PAT-GOB-DOM-005 en el cierre de la fase 10)",
+     "fecha": "2026-11-07",
+     "plazo": "condición de cierre: investigar por qué cesó y reactivar la telemetría de uso, o declarar aceptado por ADR",
+     "estado": "declarada"
+    }
+   ]
+  },
+  {
+   "op": "dependency_add",
+   "edges": [
+    {
+     "origen": "ADR-030",
+     "destino": "ADR-027",
+     "tipo_arista": "deriva"
+    },
+    {
+     "origen": "ADR-030",
+     "destino": "ADR-026",
+     "tipo_arista": "deriva"
+    }
+   ]
+  }
+ ]
+}

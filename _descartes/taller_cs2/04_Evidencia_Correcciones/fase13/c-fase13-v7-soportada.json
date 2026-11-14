@@ -1,0 +1,13 @@
+{
+ "spec_version": "1.0",
+ "motivo": "FASE 13 T-02b (Diseñador 13): ajuste del código del motor que el changeset #159 dejó pendiente — la constante de versión de esquema soportada debe declarar 7 (SCHEMA_V7) para que el motor que introduce la migración del diario de auditoría acepte las bases que él mismo migra (fail-closed META-5/ADR-017: el rechazo hacia adelante compara la base contra el motor; un motor v6 con base v7 se autobloquea). Sin este cambio el validador emite SCHEMA_FUTURE_REJECTED sobre la base que el propio changeset #159 produjo. Va como changeset propio con contract_sync porque toca el módulo común; es parte del criterio 2 de PLAN_MAESTRO P2 (validate VERDE tras publicar). NOTA DE TECHO (F13-TECHO-52K-NOTA): ningún archivo queda entre 48000 y 53248 B.",
+ "expect_hash": "64073e216a96b7a5331241e398611f74ad88aaeeaad88b772fdcd2057a77a431",
+ "operations": [
+  {
+   "op": "meta_set",
+   "key": "FASE_13_T02B",
+   "value": "Diseñador 13: versión de esquema soportada = 7 (SCHEMA_V7) — el motor que migra acepta lo que migra; changeset #160, contract_sync"
+  }
+ ],
+ "contract_sync": true
+}

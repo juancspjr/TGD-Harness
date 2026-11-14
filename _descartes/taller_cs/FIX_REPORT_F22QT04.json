@@ -1,0 +1,31 @@
+{
+ "fase": "F22-Q-T04 (re-aplicación aprobada tras reciclado del entorno)",
+ "secciones": 6,
+ "1_desviaciones_y_reruns": {
+  "incidente_reciclado": "el sandbox del ENTORNO se recicló al estado de cierre de F22-Q-T03: la aplicación original (corrida única #289-#301, GSH a2dabf1c…, ZIP 21ed671e…) fue borrada (git HEAD 7a5b6bd). Patrón B declarado.",
+  "reparacion": "re-aplicación del plan aprobado por el Propietario con textos reconstruidos de la sesión (el ZIP c4f800f8 fue reciclado) — seq_a por la puerta, corrida única #289-#301",
+  "incidente_original": "en la aplicación original: re-invocación accidental duplicó 2 changesets → restore del backup + re-run único (r1b, declarado entonces y citado aquí)",
+  "log": "seqa_sb2a.log / seqa_real_a.log"
+ },
+ "2_preanalisis": "Parte 0 del pre-vuelo original (tabla verificación→consecuencia) reciclada con el ZIP; el baseline real se RE-VERIFICÓ en t0 (44/44 ×2, backup a4cb0fe3…, clave recuperada de la fuga declarada — deuda F22-S-T01 mantenida)",
+ "3_prioridades": "01 transición p1 AUTORIZADA → 02 ADR/grafo → 03/04/05 ALTER+blindaje → 06 cadena → 07 modos JEV → 08 skill → 09 checks 45/46/47 → 10 patrones → 12 gobernanza",
+ "4_suma_de_checks": "gate 44 → 47 (45 DIAG-VERIFIED · 46 FIX-REPORTED · 47 HIJO-VERIFICADO); blindaje como triggers de base (NEW-01)",
+ "5_deudas": {
+  "DEUDA-F22QT04-01": "fuga de clave en historial git — MANTENIDA por decisión del Propietario (F22-S-T01)",
+  "DEUDA-F22QT04-02": "check 48 CICLO-BROKER propuesto (F22-Q-T06)"
+ },
+ "6_capacidades": {
+  "instaladas": [
+   "orquestación secuencial con cadena blindada",
+   "evaluador≠evaluado en la base",
+   "modos JEV",
+   "checks 45/46/47",
+   "P-ORQUESTACION-001/002"
+  ]
+ },
+ "cierre": {
+  "gsh_seq_a": "e6d6df8b290136dc7d8d86a4957d20f91927da8e030cdf4f8c89105ef29d8969",
+  "changesets": "289-301 (13)",
+  "gate": "47/47 VERDE ×2"
+ }
+}

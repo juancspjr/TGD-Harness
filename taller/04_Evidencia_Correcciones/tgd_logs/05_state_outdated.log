@@ -1,0 +1,5 @@
+$ python3 tgd_apply_change.py --expect-hash 0577e559eb3b72b48e93f6977c30ef148d2ccb9fded442f460969cde2c6a3b99   (un agente que aún cree que el estado es el original intenta guardar)
+[TX] STATE_OUTDATED · el agente trabajó sobre el hash 0577e559eb3b72b48e93f6977c30ef148d2ccb9fded442f460969cde2c6a3b99
+[TX] estado actual de la base              : aa49f2c36aea39eb7365df528af3fabb4f56f69da5900190e11e48518311a60e
+[TX] guardado RECHAZADO: la DB cambió mientras el agente trabajaba. Re-leer por Truth-MCP y reintentar (criterio STATE_OUTDATED, ADR-010).
+exit_code=3

@@ -1,0 +1,99 @@
+{
+ "fase": "F22-Q-T12 · FASE 2 (scanner + sugeridor, fuera del core)",
+ "precondicion": "mini-diagnóstico M1-M4 real + DICTAMEN FAVORABLE CONDICIONADO emitido antes de construir (orden del Propietario 2026-11-09, F22QT12F2_PARTE_0.md §2)",
+ "session_id": "F22-SES-036",
+ "changeset": 338,
+ "gsh_antes": "ab341ddd464d702fc1fa33c991bbafceaec8ba998686ce9202811ebc13d94e2e",
+ "gsh_despues": "9603944909aa825e08d17920ebcde5d6f0c559a02e2854a88945f1862e1d43b9",
+ "dictamen": {
+  "veredicto": "FAVORABLE CONDICIONADO",
+  "condiciones": [
+   "c.1 scanner de registro por sonda real (no catálogo asumido; MCP=0 medido)",
+   "c.2 sugeridor determinista por reglas (1.1 ms / 0 tokens por ciclo)",
+   "c.3 capa LLM difurada (945 ms + 327/56 tokens; referencia difusa medida)",
+   "c.4 validador contra registro obligatorio (N-F2-1 fail-closed)",
+   "c.5 herramientas fuera del core; motor byte-idéntico por huella"
+  ],
+  "mediciones": {
+   "M1_mcp": 0,
+   "M1_superficie": 27,
+   "M2_patrones": "8/42 (8/8 cotejos ok)",
+   "M3_reglas": "1.1 ms / 0 tokens",
+   "M3_llm": "945 ms / 327+56 tokens"
+  }
+ },
+ "herramientas": {
+  "tgd_scanner_contexto.py": "registro por sonda; determinista (re-escaneo byte-idéntico)",
+  "tgd_sugeridor_patrones.py": "reglas SQL ro + validador HERRAMIENTA_NO_REGISTRADA; A==B"
+ },
+ "pruebas_fuertes": "9/9",
+ "detalle_pruebas": {
+  "T1a · scanner: registro ≥27 entradas y MCP=0 medido": {
+   "pasa": true,
+   "detalle": "29 entradas · MCP 0"
+  },
+  "T1b · registro determinista: re-escaneo → bytes idénticos": {
+   "pasa": true,
+   "detalle": "mismo entorno → mismo registro (sin timestamps)"
+  },
+  "T2a · sugeridor: propone un patrón del conjunto con reglas": {
+   "pasa": true,
+   "detalle": "patrón: P-CONSTRUCCION-PLANES-001 · 2 reglas verificadas"
+  },
+  "T2b · determinismo A==B: dos corridas → stdout idéntico": {
+   "pasa": true,
+   "detalle": "1175 chars idénticos · ciclo por reglas (0 tokens)"
+  },
+  "N-F2-1 · herramienta no registrada → ABORT con error nombrado, exit != 0": {
+   "pasa": true,
+   "detalle": "exit 1 · !! HERRAMIENTA_NO_REGISTRADA: ['mcp__buscador__herramienta_inexistente'] — fail-closed: el sugeridor solo puede citar ids del regi"
+  },
+  "N-F2-1b · contrapositiva: propuesta válida → aceptada, exit 0": {
+   "pasa": true,
+   "detalle": "PROPUESTA VALIDA: 3 herramientas registradas · patrón: P-CONSTRUCCION-PLANES-001"
+  },
+  "N-F2-2 · sonda DB fallida → db NO registrada (fail-closed documental)": {
+   "pasa": true,
+   "detalle": "registro con 28 entradas; db ausente=True"
+  },
+  "T5 · argparse: ambas herramientas sin argumentos → ayuda, exit 0": {
+   "pasa": true,
+   "detalle": "scanner y sugeridor nacen con argparse obligatorio (remediación CAL)"
+  },
+  "T6 · motor intacto: huella byte-idéntica tras instalar y probar": {
+   "pasa": true,
+   "detalle": "8b5e11a017b17be248f88eea4993b648 == 8b5e11a017b17be248f88eea4993b648 (43 contratos sin tocar)"
+  }
+ },
+ "mutacion_de_motor": "NINGUNA: sin contract_sync, sin battery_proof (ley ADR-051 no aplicable — ninguna spec declara módulos contratados); huella antes/después idéntica",
+ "huella_motor": {
+  "antes": "8b5e11a017b17be248f88eea4993b648",
+  "despues": "8b5e11a017b17be248f88eea4993b648"
+ },
+ "dogfood": "cierre ejecutado por tgd_orchestrator.py (--cerrar-fase --fase F22-Q-T12-F2)",
+ "validate_x2_prefirma": [
+  "VERDE 51/51",
+  "VERDE 51/51"
+ ],
+ "estabilidad_postfirma": [
+  "VERDE 51/51 (exit 0)",
+  "VERDE 51/51 (exit 0)"
+ ],
+ "estabilidad_ok": true,
+ "changesets": {
+  "abortado": 48,
+  "aplicado": 290
+ },
+ "tarea_anclada": {
+  "id": "F22-Q-T12-F2",
+  "estado": "completada",
+  "changeset_id": 338
+ },
+ "contratos_motor": 43,
+ "deudas_declaradas": [
+  "06_Herramientas_Auditor fuera del perímetro de ancla de NEW-02 (T.11)",
+  "cobertura del sugeridor: solo 8/42 patrones tienen reglas",
+  "MCP=0: capacidades MCP no testeables in vivo (T.12)"
+ ],
+ "anti_fuga": "clave raíz: 0 apariciones en logs/specs/informes/registro"
+}

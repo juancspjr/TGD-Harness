@@ -1,0 +1,50 @@
+{
+ "paquete": "FIX_REPORT_HERENCIA_AGNOSTICA_V11_1",
+ "fase": "11.1 (herencia: demo comercial → taller)",
+ "fecha": "2026-11-05",
+ "emisor": "Diseñador e Implementador del Núcleo TGD (absorción padre ← hijo)",
+ "base": "TGD_Audit_Package_v11_Taller.zip (sha256 3bc36b33119471ca503b9a5a7d5236b45c800cae11cfdc3090c5268a5e2bc17e, GSH b001b183062d2417601cfe6371d08916a4a55813b066915ead122b888a688da5 al cierre de la fase 11 rev 2) — sobre esa línea el taller evolucionó con la demo comercial (cambiosets #136–#146, dominio ADR-CAFE-01) y DESPUÉS absorbió la herencia (#147–#149)",
+ "resumen": "Herencia agnóstica COMPLETA por la puerta: el taller (padre) absorbió del demostrador comercial (hijo) la capacidad de generar EXPEDIENTES DE PROYECTO automáticamente desde el SSoT — comando tgd_generate_project_docs.py, válido para CUALQUIER decisión (--decision <ID>): el dominio se descubre por tablas (aristas autoriza→procesos; afecta+flujos→almacenes; diarios por agente o contenido), la documentación es función pura de la base (determinismo render doble byte a byte, fail-closed antes de publicar), el mayor del almacén de movimientos se recalcula en código con la unidad leída del propio registro, y las consultas SQL de la guía de verificación llevan el conteo exacto cotejado contra la base. Segunda mejora absorbida y MADURADA: tgd_contract_scan.sincronizar() cierra su changeset con el juez (fila changeset_outcome — el hueco USO_DENOMINADOR_HUECO/NEW-06 que el hijo descubrió con un ROJO) y ahora también RETIRA por event sourcing los contratos de archivos retirados del motor (el CONTRACT_ORPHAN 'retirar por event sourcing' prometido tiene ejecutor; el retiro del comando de la demo lo ejercitó en vivo). El comando del hijo (tgd_generate_docs.py) fue retirado del motor; su sucesor agnóstico ocupa su lugar. Dos ROJO didácticos quedaron en el camino y en el diario: PREFLIGHT_RUTA_PROTEGIDA (el motivo de la spec nombraba un archivo del motor) y H06 DEP_ENDPOINT_UNDECLARED (aristas ad-hoc 'implementa' sin extremos declarados — corregidas a la forma canónica 'autoriza'+entidad, precedente ADR-012 -autoriza-> tgd_validate.py). tgd_amend.py INTACTO byte a byte (D-03). Tercer ROJO didáctico: el Vaciador Evolutivo (NEW-E) rehusó nacer con el comando hasta que la lista normativa del núcleo lo aprendiera (#150) — con la Skill de onboarding ganando el Paso 4½, todo proyecto futuro nace con la capacidad heredada y la conoce.",
+ "changesets": [
+  {
+   "id": "#147",
+   "estado": "aplicado",
+   "que": "Primera aplicación de la spec de absorción: meta HERENCIA_AGNOSTICA_V11_1 + aristas (luego corregidas) + contract_sync con RETIRO en vivo del contrato de tgd_generate_docs.py. El juez marcó ROJO H06 (extremos sin declarar) — el diario enseña."
+  },
+  {
+   "id": "#148",
+   "estado": "aplicado",
+   "que": "Corrección de forma canónica: dependency_deprecate de las aristas 'implementa' + entity_upsert de tgd_contract_scan.py + aristas 'autoriza' (ADR-010→tgd_generate_project_docs.py, ADR-003→tgd_contract_scan.py) + meta + contract_sync."
+  },
+  {
+   "id": "#149",
+   "estado": "aplicado",
+   "que": "entity_upsert de tgd_generate_project_docs.py (la entidad que faltó para cerrar H06). Con ella el juez volvió a VERDE 35/35."
+  },
+  {
+   "id": "#150",
+   "estado": "aplicado",
+   "que": "Cierre del núcleo heredable: el Vaciador Evolutivo rehusó nacer con el comando (NEW-E, rastro normativo no listado — ROJO didáctico #3); tgd_evolve.py aprende el archivo en la lista permitir y la Skill de onboarding gana el Paso 4½ (expediente de proyecto automático). Con esto el núcleo TGD_Core_Evolution nace con la capacidad heredada."
+  }
+ ],
+ "prueba_de_agnosticidad": {
+  "dominio_heredado": "ADR-CAFE-01 (cafetería, specs externas): 2 procesos · 2 almacenes · 4 aristas · 3 registros · 4 changesets · mayor 1200 g − 60 g − 40 g = 1100 g COHERENTE · cotejo SQL 10/10 · regeneración byte a byte idéntica",
+  "dominio_nativo": "PDR-002 (equilibrio adversarial del taller, NUNCA visto por el hijo): 1 proceso (P6) · 1 almacén (D6, descubierto por FLUJOS) · 16 aristas · 4 registros · cotejo SQL 8/8",
+  "conclusion": "el mismo comando, cero código de dominio: AGNÓSTICO (grep refs al dominio del hijo en el motor: 0)"
+ },
+ "metricas_finales": {
+  "validate": "VERDE 35/35 ×2 (GSH 6749f187f4db6b3ede1a47185923d864be64740a233655afac7943c15aa7b2d6 estable)",
+  "dict_check": "VERDE",
+  "contract_scan": "0 drifts · 30 contratos vivos · 1 retirado por event sourcing (tgd_generate_docs.py)",
+  "changesets": "150 en el diario · cadena continua sin cortes",
+  "motor": "30 scripts (29 + tgd_generate_project_docs.py − tgd_generate_docs.py retirado)"
+ },
+ "verificacion_final": {
+  "validate_1": "VERDE 35/35",
+  "validate_2": "VERDE 35/35",
+  "dict_check": "VERDE",
+  "contract_scan": "0 drifts",
+  "herencia": "comando agnóstico operativo sobre 2 dominios distintos (hijo y nativo); núcleo base regenerado con la capacidad (Fase F)"
+ },
+ "evidencia": "04_Evidencia_Correcciones/herencia_agnostica/: las 2 specs aplicadas, LOG_09 del hijo (origen de la mutación), LOG_10_HERENCIA_AGNOSTICA.txt y los expedientes generados sobre el padre (cafetería + gate adversarial)"
+}

@@ -1,0 +1,7 @@
+{
+ "spec_version": "6.9",
+ "expect_hash": "f684d0d639cb2716df3c979edfde4990ea159505f727db2985051db557d279bf",
+ "contract_sync": true,
+ "motivo": "Fase 6 · correcciones de robustez de la batería tras la primera corrida del empaquetado (abortada por fail-closed, logs en tgd_logs_v6_fix): (a) las COPIAS de ataque incluyen el núcleo onboarding/TGD_Core_Clean.zip — está bajo el ancla de evidencia estable y una copia sin él rompía NEW-02 (EVIDENCIA_ANCLA_ROTA) en cualquier copia prístina (P01 daba un ROJO falso 30/31); (b) los ataques usan INSERT OR REPLACE contra views: idx_views_ruta es UNIQUE y el INSERT llano chocaba contra publicaciones legítimas (P12/P14); (c) el atacante compartido crea el directorio destino (rutas anidadas de la colisión P15: mermaid/mermaid/); (d) P12 capa 2 simplificada: el archivo ajeno en disco basta para que la puerta rehúse (STALE_PUBLICATION por biyección: ajenos), sin registro previo que duplique la ruta. Sin cambios de semántica de checks ni de puertas: solo la maquinaria de prueba. Re-ancla contratos en la misma transacción.",
+ "operations": []
+}

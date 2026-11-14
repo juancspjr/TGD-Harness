@@ -1,0 +1,49 @@
+{
+ "G0": {
+  "n_entradas": 8,
+  "max": 340,
+  "actual": 521,
+  "brecha": 181
+ },
+ "G1_evaluar": {
+  "exit": 0,
+  "n_antes": 8,
+  "n_despues": 12,
+  "max_despues": 521,
+  "brecha_despues": 0,
+  "salida": [
+   "EVALUACIÓN @ changeset #521: 4 evaluado(s) · 0 omitido(s) por anti-cascada (ya registrados para este changeset)",
+   "  [TRG-01 · 1-verificacion] 34/34 mutaciones post-#319 cubiertas (battery_proof + log [CONFORME]) · changesets [322, 337, 340, 352, 354, 356, 365, 375, 377, 379, 416, 421, 422, 423, 424, 436, 441, 446, 447, 454, 455, 456, 457, 467, 468, 470, 472, 474, 475, 476, 480, 481, 498, 499]",
+   "    → verificado — la batería la dispara la puerta (ley ADR-051), este motor no re-dispara (c.1) · batería disparada: False",
+   "  [TRG-02 · 2-memoria] gate ROJO 53/54 · defectos: ['NEW-02']",
+   "    → memoria (Nivel 2): registrado y notificado; batería NO disparada — cada disparo escribe evidencia no anclada y genera MÁS ROJO (cascada medida in vivo, c.2); el ROJO transitorio lo resuelve la re-publicación del cierre · batería disparada: False",
+   "  [TRG-03 · 2-memoria] sin rachas ≥3 en agentes reales · 77 abortos legacy con agente NULL (excluidos y declarados)"
+  ],
+  "sha_journal": "cfd2bb44f9636169b5cfd56c17a747ee66c7c8eb1cbb17ae2fc01cdcdd037c43"
+ },
+ "ANTI_CASCADA": {
+  "exit": 0,
+  "n_entradas": 12,
+  "sin_duplicar": true,
+  "salida": [
+   "EVALUACIÓN @ changeset #521: 0 evaluado(s) · 4 omitido(s) por anti-cascada (ya registrados para este changeset)",
+   "  omitidos (ley c.5, sin re-evaluación): TRG-01, TRG-02, TRG-03, TRG-04"
+  ]
+ },
+ "N_A_journal_corrupto": {
+  "exit": 1,
+  "fail_closed": true,
+  "salida": [
+   "!! JOURNAL_ILEGIBLE: C:\\Users\\juancarlos\\TGD\\sandbox\\P08_a\\06_Herramientas_Auditor\\trigger_journal.json — Expecting property name enclosed in double quotes: line 1 column 3 (char 2) (fail-closed)"
+  ]
+ },
+ "N_B_mutacion_sin_bateria": {
+  "exit": 1,
+  "gaps": true,
+  "salida": [
+   "[TRG-01 · 1-verificacion] 34/35 mutaciones post-#319 cubiertas (battery_proof + log [CONFORME]) · changesets [322, 337, 340, 352, 354, 356, 365, 375, 377, 379, 416, 421, 422, 423, 424, 436, 441, 446, 447, 454, 455, 456, 457, 467, 468, 470, 472, 474, 475, 476, 480, 481, 498, 499, 99999] · GAPS: [99999]",
+   "  → ALERTA CRÍTICA: mutación de motor sin proof anclado — drift clandestino"
+  ]
+ },
+ "veredicto": "VERDE"
+}

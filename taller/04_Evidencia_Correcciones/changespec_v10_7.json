@@ -1,0 +1,24 @@
+{
+ "spec_version": "10.0",
+ "motivo": "Fase 10 · changeset de CIERRE (PLAN_MAESTRO_V10 §3): las erratas documentales A10-H02 y A10-H03 se declararon por la puerta en los changesets #107 y #109 (meta ERRATA_A10_H02 / ERRATA_A10_H03) y se cierran aquí con la evidencia de publicación de fase 10: (A10-H02) la errata vive firmada en el diario y viaja en §errata_a10_h02 del FIX_REPORT_PHASE_10.json — que ESTA VEZ SÍ viaja dentro del paquete del taller y en la entrega por canal separado, cerrando la desviación D10-01 (el FIX_REPORT_PHASE_9.json no viajó ni en el zip ni en el handoff); (A10-H03) la regla que cierra la recurrencia — el conteo de archivos del paquete lo calcula el MOTOR (tgd_package.py → 00_Instrucciones_Auditor/MANIFEST.json, campo archivos, inventario con sha256 por archivo) — quedó declarada en #109 y la publicación de fase 10 mide el conteo real del zip v10 con unzip -l y lo publica en VALORES_EXTERNOS_FASE_10.txt (canal separado). Este changeset NO forma parte del reparo de un bloqueante (no hay ninguno): cierra deudas documentales con la publicación como evidencia.",
+ "operations": [
+  {
+   "op": "debt_update",
+   "id": "DEUDA-A10-H02",
+   "estado": "cerrada",
+   "nota": " Cierre fase 10: errata declarada por la puerta (cs#107, meta ERRATA_A10_H02 firmada) y publicada en FIX_REPORT_PHASE_10.json §errata_a10_h02, que viaja en el zip del taller v10 y en la entrega por canal separado (desviación D10-01 cerrada)."
+  },
+  {
+   "op": "debt_update",
+   "id": "DEUDA-A10-H03",
+   "estado": "cerrada",
+   "nota": " Cierre fase 10: regla declarada por la puerta (cs#109): el conteo lo calcula el MOTOR (MANIFEST.json campo archivos); la publicación v10 mide el conteo real del zip con unzip -l y lo declara en VALORES_EXTERNOS_FASE_10.txt (canal separado) — sin números a mano (ADR-002)."
+  },
+  {
+   "op": "meta_set",
+   "key": "CIERRE_FASE_10",
+   "value": "Fase 10 cerrada: A10-H02/A10-H03 erratas cerradas con publicación; A10-H01 enmendado (ADR-010, cs#110) y endurecido (cs#112, SPEC_SIN_EXPECT_HASH + P24.10, batería 31). Delta post-publicación #112 cerrado por la puerta (#114 división F13 tgd_battery_f10 + allowlist NEW-E; #116 EVID_VIVAS tgd_logs_v10). Piloto TGD-Dogfood-10: núcleo v9 verificado contra canal externo (942b7661…), onboarding por la SKILL, 15+ changesets reales, telemetría con veredictos MEZCLADOS (8 COMMIT_VERDE + 1 ABORT_ROJO — uso real, cero filas fabricadas). Autotelemetría del taller: 14 filas de uso en el diario (cs#80–#116)."
+  }
+ ],
+ "expect_hash": "1e831654482f4b3edb6eb5a43dee6090b6fb624459904e2937a2c95375c53597"
+}

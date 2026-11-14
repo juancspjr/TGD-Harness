@@ -1,0 +1,62 @@
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#EFF6FF","primaryBorderColor":"#3B82F6","primaryTextColor":"#1E293B","lineColor":"#94A3B8","fontSize":"14px","fontFamily":"sans-serif"}}}%%
+flowchart TB
+    D1[("Tríada documental")]
+    D2[("Requerimientos canónicos y matriz de cobertura")]
+    D3[("Almacén de contratos")]
+    D4[("Cachés de contexto (C1 tabla · C2 herramientas · C3 testeo)")]
+    D5[("Evidencia append-only (JSONL · Merkle)")]
+    D6[("Registro de veredictos y deudas")]
+    D7[("Grafo de impacto (nodos · aristas tipadas)")]
+    D8[("Índice SQLite de la evidencia (WAL · Repository)")]
+    E1(["Cliente"])
+    E2(["Propietario"])
+    E3(["Autoridad externa"])
+    P1["Gobierno documental"]
+    P2["Motor de compatibilidad"]
+    P3["Contratos y sincronización"]
+    P4["Flujo de subagentes"]
+    P5["Evidencia y anclaje"]
+    P6["Gate determinista"]
+    P7["Publicación y acta"]
+    P8["Juez independiente"]
+    P9["Generador de README"]
+
+    P2 -->|"RC + conflictos"| D2
+    D2 -->|"RC cubiertos o cubribles"| P1
+    P7 -->|"acta + README"| E2
+    P8 -->|"acta firmada por el juez"| D6
+    P6 -->|"acta sin firmar"| P8
+    E3 -->|"ancla con frescura"| P5
+    D1 -->|"autorizan"| P3
+    P4 -->|"cambios de código + contexto"| P6
+    P4 -->|"claims + artefactos"| P5
+    P5 -->|"claims al acta"| P7
+    D8 -->|"consulta del índice"| P6
+    D4 -->|"contexto del predecesor"| P4
+    D3 -->|"contrato vigente"| P4
+    P3 -->|"contratos nuevos o sincronizados"| D3
+    D1 -->|"criterios a cotejar"| P6
+    D6 -->|"deudas"| P7
+    E1 -->|"docs externos"| P2
+    P1 -->|"enmiendas → documentos vigentes"| D1
+    P7 -->|"entrega"| E1
+    P3 -->|"estructura al grafo"| D7
+    P5 -->|"evidencia firmada"| D5
+    D7 -->|"grafo sincronizado"| P4
+    P5 -->|"hashes a indexar"| D8
+    D7 -->|"impacto a invalidar"| P4
+    P6 -->|"notificación de pausa"| E2
+    P5 -->|"raíz a anclar"| E3
+    P9 -->|"readme_regenerado → acta"| P7
+    P2 -->|"reportes de conflicto"| E2
+    E2 -->|"resolución firmada"| P2
+    D5 -->|"respaldo"| P6
+    D3 -->|"símbolos y características"| P9
+    P6 -->|"veredicto VERDE·ROJO·PAUSA"| D6
+
+    classDef proc fill:#EFF6FF,stroke:#3B82F6,stroke-width:1.5px
+    classDef store fill:#F0FDF4,stroke:#10B981,stroke-width:1.5px
+    classDef ent fill:#FFF7ED,stroke:#F59E0B,stroke-width:1.5px
+    class P1,P2,P3,P4,P5,P6,P7,P8,P9 proc;
+    class D1,D2,D3,D4,D5,D6,D7,D8 store;
+    class E1,E2,E3 ent;

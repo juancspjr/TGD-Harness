@@ -1,0 +1,37 @@
+{
+ "G0_antes": {
+  "exit": 0,
+  "sagas_line": "sagas V (madurez comparada): F22-Q-V5.2=15, F22-Q-V7=4, F22-Q-V8=74, F22-Q-V8.1=15, F22-Q-V8.2=11, F22-Q-V8.3=13, F22-Q-V8.4=19, F22-Q-V8.5=13, F22-Q-V9=3"
+ },
+ "G1_despues": {
+  "exit": 0,
+  "sagas_line": "sagas V (madurez comparada): F22-Q-V5.2=14, F22-Q-V7=3, F22-Q-V8=73, F22-Q-V8.1=9, F22-Q-V8.2=6, F22-Q-V8.3=7, F22-Q-V8.4=16, F22-Q-V8.5=11, F22-Q-V9=2"
+ },
+ "comparacion": {
+  "antes": {
+   "F22-Q-V5.2": "15",
+   "F22-Q-V7": "4",
+   "F22-Q-V8": "74",
+   "F22-Q-V8.1": "15",
+   "F22-Q-V8.2": "11",
+   "F22-Q-V8.3": "13",
+   "F22-Q-V8.4": "19",
+   "F22-Q-V8.5": "13",
+   "F22-Q-V9": "3"
+  },
+  "despues": {
+   "F22-Q-V5.2": "14",
+   "F22-Q-V7": "3",
+   "F22-Q-V8": "73",
+   "F22-Q-V8.1": "9",
+   "F22-Q-V8.2": "6",
+   "F22-Q-V8.3": "7",
+   "F22-Q-V8.4": "16",
+   "F22-Q-V8.5": "11",
+   "F22-Q-V9": "2"
+  },
+  "V8_antes": "74",
+  "V8_despues": "73"
+ },
+ "veredicto": "VERDE"
+}

@@ -1,0 +1,9 @@
+[CONFORME] P29 · F16-PROC-ARBITER: PAT-PROC-SANDBOX-001 re-ejecutado — dos copias, la misma spec, A==B o aborta (§9)
+          PAT-PROC-SANDBOX-001 re-ejecutado: A==B (289737d328979595… == 289737d328979595…)
+[CONFORME] P30 · F16-PROC-ARBITER: PAT-PROC-HONESTY-001 re-ejecutado — NO_VERIFICADO abierta bloquea el VERDE (orden batería→FIX_REPORT→publicación)
+          PAT-PROC-HONESTY-001 re-ejecutado: hallazgo NO_VERIFICADO → validate ROJO por HONESTY — el orden batería→FIX_REPORT→publicación es estructural (la publicación queda bloqueada)
+[CONFORME] P31 · C3: drift de op_* → PATTERN_DRIFT_STALE → arbiter marca, re-extrae y limpia
+          drift: ROJO PATTERN_DRIFT_STALE → marca (1) → re-extrae (1) → validate vuelve a su base (2 ROJO = 4 previos)
+[CONFORME] P32 · C8/F16-NO-FARM: 3 ops conformes en un changeset → success_count +1, no +3
+          3 ops triviales conformes en UN changeset → success_count 0→1 (+1, esperado +1): el farming de éxitos está cerrado (C8, F16-NO-FARM)
+P29-P32: 4/4 conformes

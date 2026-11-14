@@ -1,0 +1,115 @@
+{
+ "spec_version": "1.0",
+ "contract_sync": true,
+ "expect_hash": "da9df6400ba5aabad431e1202b863b584f3600c58f8370da57e0c8273576d114",
+ "motivo": "F22-Q-T06 (Nivel 3 del patrón, taller real (aplicación aprobada)): el gate de la LEY P-CONSTRUCCION-PLANES-001 — check 49 GATE-PLAN (umbral 311): toda fase post-umbral con changesets aplicados declara Parte 0 como hallazgo (I1) y cada eslabón queda anclado a una tarea completada de su fase (I5); T.11/T.12 exigibles para cualquier fase que aplique. ADR-048 accepted + telemetría del patrón + cierre de gobernanza de la tarea. Negativa demostrada en sandbox² (sonda F22-Z-T99 sin Parte 0 → ROJO nombrando la fase; corregida → VERDE).",
+ "operations": [
+  {
+   "op": "decision_upsert",
+   "id": "ADR-048",
+   "title": "Gate de la LEY P-CONSTRUCCION-PLANES-001 — Nivel 3 (check 49 GATE-PLAN)",
+   "estado": "accepted",
+   "fecha": "2026-11-08",
+   "domain": "proceso",
+   "decision_txt": "El patrón con el que esta línea de fases construye planes pasa de MEMORIA GOBERNADA (Nivel 2, bóveda ADR-046) a LEY EXIGIBLE POR EL GATE (Nivel 3): el check 49 GATE-PLAN (tgd_diagnostic_check.py, límite F13) exige desde el changeset #311 que toda fase con eslabones aplicados declare su Parte 0 como hallazgo en audit_findings (el plan nació de lo medido, I1), que cada changeset aplicado quede anclado a una tarea completada de la MISMA fase (prueba de cierre por eslabón, I5) y que las T.11/T.12 estén declaradas (I7) — para cualquier fase que aplique, no solo fases Q (extiende el 45). El umbral protege la historia: nada se exige retroactivamente (precedente 45/46/47 → 289). Una spec de plan sin Parte 0 o sin prueba de cierre es ROJO con la fase/changeset nombrados. Renumeración: 45 DIAG-VERIFIED · 46 FIX-REPORTED · 47 HIJO-VERIFICADO · 48 PARED-PUERTA · 49 GATE-PLAN (CICLO-BROKER queda propuesto para renumeración 50+, F22-Q-T04 deuda DEUDA-F22QT04-02)."
+  },
+  {
+   "op": "pattern_usage_log",
+   "patron_id": "P-CONSTRUCCION-PLANES-001",
+   "changeset_id": null
+  },
+  {
+   "op": "dependency_add",
+   "edges": [
+    {
+     "origen": "ADR-048",
+     "destino": "P-CONSTRUCCION-PLANES-001",
+     "tipo_arista": "autoriza"
+    },
+    {
+     "origen": "ADR-048",
+     "destino": "ADR-046",
+     "tipo_arista": "deriva"
+    },
+    {
+     "origen": "ADR-048",
+     "destino": "tgd_diagnostic_check.py",
+     "tipo_arista": "afecta"
+    },
+    {
+     "origen": "ADR-048",
+     "destino": "tgd_validate.py",
+     "tipo_arista": "afecta"
+    }
+   ]
+  },
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "F22-Q-T06",
+     "fase": "F22-Q-T06",
+     "objetivo": "Gate de validación del patrón: check que rechace specs de plan sin Parte 0 o sin prueba de cierre por changeset — Nivel 3 (renumeración 48+)",
+     "estado": "completada",
+     "prioridad": 2,
+     "criterio_completitud": "check del gate ROJO ante spec de plan sin Parte 0 y VERDE con ella (negativa demostrada)",
+     "evidencia": "t9 sandbox²: sonda F22-Z-T99 sin Parte 0 → 49 ROJO nombrando la fase; corregida → VERDE · 04_Evidencia_Correcciones/F22QT06_PARTE_0.md + t9b_prevuelo_formal.log · F22QT06-P0/T11/T12 en audit_findings",
+     "changeset_id": 311
+    }
+   ]
+  },
+  {
+   "op": "meta_set",
+   "key": "F22QT06_GATE_PLAN",
+   "value": "2026-11-08 · check 49 GATE-PLAN (umbral 311): Parte 0 + cierre por changeset + T.11/T.12 exigibles por el gate; ADR-048 accepted; negativa demostrada en sandbox²"
+  }
+ ],
+ "impacto": {
+  "nodos": [
+   "ADR-012",
+   "ADR-026",
+   "ADR-027",
+   "ADR-043",
+   "ADR-047",
+   "CRIT:ROLE_SIMULATED",
+   "ORQ-FLUJO-SECUENCIAL",
+   "P4.3",
+   "tgd_amend.py",
+   "tgd_apply_change.py",
+   "tgd_audit.py",
+   "tgd_battery.py",
+   "tgd_battery_f10.py",
+   "tgd_battery_f11.py",
+   "tgd_battery_f11b.py",
+   "tgd_battery_f11c.py",
+   "tgd_battery_f11d.py",
+   "tgd_battery_f15.py",
+   "tgd_battery_f8.py",
+   "tgd_battery_f9.py",
+   "tgd_broker.py",
+   "tgd_checks_v2.py",
+   "tgd_common.py",
+   "tgd_connections_check.py",
+   "tgd_connections_index.py",
+   "tgd_contract_scan.py",
+   "tgd_diagnostic_check.py",
+   "tgd_dict_check.py",
+   "tgd_evolve.py",
+   "tgd_generate_estado.py",
+   "tgd_generate_project_docs.py",
+   "tgd_generate_views.py",
+   "tgd_graph.py",
+   "tgd_init.py",
+   "tgd_jev_api.py",
+   "tgd_manifest.py",
+   "tgd_memory.py",
+   "tgd_memory_compiler.py",
+   "tgd_obs.py",
+   "tgd_package.py",
+   "tgd_preflight.py",
+   "tgd_tasks_check.py",
+   "tgd_validate.py"
+  ],
+  "no_visibles": []
+ }
+}

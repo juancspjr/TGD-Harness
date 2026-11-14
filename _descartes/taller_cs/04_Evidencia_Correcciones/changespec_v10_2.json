@@ -1,0 +1,25 @@
+{
+ "spec_version": "10.0",
+ "motivo": "Fase 10 · changeset #108 (A10-H03 del plan: errata de conteo): la prosa del paquete v9 declara «189 archivos» y el zip real contiene 190 (3893171 bytes sin comprimir, distribución verificada por el Auditor 10: 2+20+2+10+150+6 raíz). El hash del zip ancla el contenido real — no hay manipulación, solo prosa desfasada (probablemente un log añadido en la re-publicación de #105 sin actualizar el conteo). Reparación por la puerta: debt_insert DEUDA-A10-H03 + meta_set ERRATA_A10_H03; el conteo de la publicación de fase 10 lo calcula el MOTOR (tgd_package → MANIFEST.json, campo archivos, con sha256 por archivo) y se declara en VALORES_EXTERNOS_FASE_10.txt + FIX_REPORT_PHASE_10.json §errata — ningún número a mano (ADR-002). Cambio DOCUMENTAL puro: sin código de motor, sin contract_sync. Autoriza: PLAN_MAESTRO_V10 §1 changeset #107; AUDIT_REPORT_PHASE_10.json hallazgo A10-H03.",
+ "operations": [
+  {
+   "op": "debt_insert",
+   "debts": [
+    {
+     "id": "DEUDA-A10-H03",
+     "hallazgo": "A10-H03 (Auditor 10): la prosa del paquete declara «189 archivos» y el zip del taller v9 contiene 190 (3893171 bytes sin comprimir)",
+     "categoria": "errata_documental",
+     "motivo": "Conteo desfasado en la prosa de entregables del canal externo (FIX_REPORT de fase 9 y VALORES_EXTERNOS): declaraba 189 archivos cuando el zip v9 contiene 190 (un archivo de log añadido en la re-publicación del changeset #105 sin actualizar la prosa, según evidencia del Auditor 10). El sha256 del zip (7a73f636…) ancla el contenido real, así que no hay manipulación — solo prosa desfasada. Corrección en la publicación de fase 10: el conteo lo calcula el motor (MANIFEST.json del paquete, campo archivos) y el conteo real del zip v10 se declara en VALORES_EXTERNOS_FASE_10.txt (canal separado) y FIX_REPORT_PHASE_10.json §errata_a10_h03. Severidad BAJA (cosmetética, hallazgo del Auditor 10).",
+     "fecha": "2026-11-04",
+     "estado": "declarada"
+    }
+   ]
+  },
+  {
+   "op": "meta_set",
+   "key": "ERRATA_A10_H03",
+   "value": "ERRATA (fase 10, A10-H03): la prosa de entregables de fase 9 declaraba «189 archivos»; el zip del taller v9 contiene 190 archivos reales (3893171 bytes sin comprimir). Regla que cierra la recurrencia: el conteo de archivos del paquete lo calcula el MOTOR (tgd_package.py → MANIFEST.json, campo archivos, inventario con sha256 por archivo), nunca la mano del operador (ADR-002, sin números a mano); la publicación de fase 10 declara el conteo real del zip v10 en VALORES_EXTERNOS_FASE_10.txt (canal separado) y en FIX_REPORT_PHASE_10.json §errata_a10_h03."
+  }
+ ],
+ "expect_hash": "87a2eb0a132de09fd444198a792ecfb43778be5d0a26b6d2095b0f1a4fc0ff58"
+}

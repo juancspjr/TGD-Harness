@@ -1,0 +1,10 @@
+Las 4 queries RAG de AUDIT_SCHEMA_PROPOSAL §3.1 v13.1 ejecutadas contra el taller v13 (Diseñador 13, fase 13 — regla D13-A06: ninguna query de ejemplo se publica sin haberse ejecutado)
+[OK] RAG-1 ¿qué atacó el Auditor N a la deuda X y con qué salida antes/después?
+     filas: 0
+[OK] RAG-2 ¿qué razonamiento descartó el cierre de Y en la fase N-1?
+     filas: 0
+[OK] RAG-3 ¿qué deudas son hijas de Z? (relación padre/hijo materializada en audit_reasoning.referencia)
+     filas: 0
+[OK] RAG-4 ¿qué fase decidió qué sobre JSON.parse y con qué evidencia?
+     filas: 0
+resultado: 4/4 ejecutables sin error de sintaxis ni de columna — CONFORME

@@ -1,0 +1,49 @@
+{
+ "fase": "F22-Q-T12 · PASO 0 BLOQUEANTE (re-ejecución determinista)",
+ "dictamen": "Propietario 2026-11-09: changeset de anclaje + re-firma de 216+ archivos; VERDE 51/51 ×2 estable como condición de FASE 1",
+ "session_id": "F22-SES-034",
+ "changeset": 336,
+ "gsh_antes": "f205452d155de64c4b038b51e5cfd75d33d05616cd5db10e3e1b3cbe5551f5e8",
+ "gsh_despues": "6007fb53f8ec150e1ad3a84d6e1e57e37871ba64515240c6cf986433734e0dda",
+ "defecto_cerrado": "NEW-02 EVIDENCIA_ANCLA_ROTA (ROJO 50/51 ×2 sobre el paquete restaurado)",
+ "reciclaje_recuperacion": {
+  "evento": "el sandbox se recicló a una instantánea post-F22QT08 (8-nov): T09→T11-ADV, FASE 0 formal y la primera ejecución del Paso 0 se perdieron del filesystem",
+  "recuperacion": "paquete F22QT11_ADVERSARIAL_TELEMETRIA.zip del Propietario (upload/) re-extraído con 462/462 sumas OK; taller restaurado al baseline medido (GSH f205452d, 335 eslabones); Paso 0 re-ejecutado con la coreografía probada",
+  "determinismo": "el motor produce el mismo GSH para la misma spec sobre el mismo estado (demostrado sandbox==real, dos veces); el GSH de la re-ejecución difiere del original porque las declaraciones REC/CAL son parte del estado firmado — la diferencia es la declaración, no un defecto",
+  "hallazgo": "F22QT12P0-REC"
+ },
+ "calibracion_no_ordenada": {
+  "que_paso": "tgd_generate_views + tgd_manifest ejecutados de verdad durante exploración de --help (sin argparse, corren al invocar) — evento de la sesión ORIGINAL, pre-reciclaje",
+  "efecto": "vistas idénticas; 10 filas views actualizadas; manifiesto re-firmado con 216 archivos; GSH intacto",
+  "medida_posterior": "VERDE 51/51 (exit 0) — el ancla era el único defecto",
+  "declarada_en": "F22QT12_PARTE_0.md §3 + hallazgo F22QT12P0-CAL (histórico)"
+ },
+ "errata_fase0": "el informe FASE 0 declaró 293 aplicados/42 abortados sin medir; real: 288 aplicados/48 abortados sobre el baseline 335 — las conclusiones no cambian",
+ "secuencia": [
+  "hallazgos P0 + T.11/T.12 + CAL + REC (sesión F22-SES-034)",
+  "spec_f22qt12p0.json (task_upsert F22-Q-T12-P0, expect_hash f205452d155d…)",
+  "preflight APROBADO → amend #336 APLICADO",
+  "NEGATIVA N0: validate mid-flight ROJO (manifiesto añejo)",
+  "generate_views (contadores vivos) → firma A (intermedia)",
+  "validate ×2 VERDE tras firma A (capturados sin escribir el log: el log es evidencia firmada)",
+  "resultados VERDE ×2 registrados en el log → generate_views → firma FINAL B",
+  "estabilidad post-firma B: validate ×2 (solo consola)"
+ ],
+ "validate_x2_prefirma": [
+  "VERDE 51/51",
+  "VERDE 51/51"
+ ],
+ "validate_x2_postfirma_estabilidad": [
+  "VERDE 51/51 (exit 0)",
+  "VERDE 51/51 (exit 0)"
+ ],
+ "estabilidad_ok": true,
+ "evidencia_firmada_archivos": "219",
+ "tarea_anclada": {
+  "id": "F22-Q-T12-P0",
+  "filas": 1,
+  "changeset_id": 336
+ },
+ "anti_fuga": "clave raíz: 0 apariciones en logs/specs/informes/manifiesto (verificación al cierre del empaquetado)",
+ "condicion_fase1": "CUMPLIDA"
+}

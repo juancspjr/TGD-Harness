@@ -1,0 +1,24 @@
+==============================================================================
+15 · EMPAQUETADO DEL TALLER v15 — Diseñador F15 (aplica el plan verificado del Evaluador 14)
+fecha: 2026-11-06 · GSH firmado: 5bec95e2a6df51697596644d2277c4c6d0ff6fbaa6f1b67886f0d8f8126aac44
+==============================================================================
+el taller se entrega como zip autocontenido (layout del v13: taller_v13/ en la raíz,
+sin __pycache__). La publicación (views+manifest) ya corrió ANTES de este empaquetado;
+el zip congela exactamente el estado publicado. La verificación de aceptación de la
+fase (batería 91/91 + validate 37/37 ×3 + dict + contract) está en
+work/aplicar_original_f15.log y viaja en el paquete del evaluador (evidencia/).
+WAL consolidado por checkpoint (vía del motor); sidecars retirados: (ninguno: ya limpios) — el .db entregado es autocontenido.
+
+GLOBAL_STATE_HASH      : 5bec95e2a6df51697596644d2277c4c6d0ff6fbaa6f1b67886f0d8f8126aac44
+cadena                 : 173 eslabones (139 aplicados)
+validate               : VEREDICTO: VERDE — 37/37 verificaciones conformes, 0 defecto(s) bloqueante(s)
+batería                : BATERÍA: 91/91 conformes
+núcleo (SIN CAMBIO)    : da1c441424f01ad2ded73b2d599b38f4f7d6150b767fdcc0db31a420f4d82d17 (264653 bytes)
+
+cómo verificar este paquete (canal separado, VALORES_EXTERNOS_F15.txt):
+  sha256sum TGD_Audit_Package_v15_Taller.zip   # == valor del canal
+  unzip → cd taller_v13 && python3 01_Motor_SSoT/tgd_validate.py  # VERDE 37/37
+  python3 01_Motor_SSoT/tgd_dict_check.py && python3 01_Motor_SSoT/tgd_contract_scan.py --verificar
+  python3 01_Motor_SSoT/tgd_package.py --solo-pruebas             # BATERÍA: 91/91
+
+sin __pycache__ dentro del zip (regla F14 de contar antes de correr).

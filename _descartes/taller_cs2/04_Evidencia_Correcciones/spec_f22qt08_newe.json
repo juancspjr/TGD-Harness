@@ -1,0 +1,73 @@
+{
+ "spec_version": "1.0",
+ "contract_sync": true,
+ "expect_hash": "ccf661235bab3c6c90d1a4d30e8ffd66c3d1dc00f49ea85ca08fef3fadad3841",
+ "impacto": {
+  "nodos": [
+   "ADR-016",
+   "ADR-017",
+   "ADR-018",
+   "tgd_common.py"
+  ],
+  "no_visibles": [],
+  "nodos_transitivos": [
+   "tgd_amend.py",
+   "tgd_apply_change.py",
+   "tgd_audit.py",
+   "tgd_battery.py",
+   "tgd_battery_f10.py",
+   "tgd_battery_f11.py",
+   "tgd_battery_f11b.py",
+   "tgd_battery_f11c.py",
+   "tgd_battery_f11d.py",
+   "tgd_battery_f15.py",
+   "tgd_battery_f8.py",
+   "tgd_battery_f9.py",
+   "tgd_broker.py",
+   "tgd_checks_v2.py",
+   "tgd_common.py",
+   "tgd_connections_check.py",
+   "tgd_connections_index.py",
+   "tgd_contract_scan.py",
+   "tgd_diagnostic_check.py",
+   "tgd_dict_check.py",
+   "tgd_generate_estado.py",
+   "tgd_generate_project_docs.py",
+   "tgd_generate_views.py",
+   "tgd_graph.py",
+   "tgd_init.py",
+   "tgd_jev_api.py",
+   "tgd_manifest.py",
+   "tgd_memory.py",
+   "tgd_memory_compiler.py",
+   "tgd_obs.py",
+   "tgd_package.py",
+   "tgd_pattern_arbiter.py",
+   "tgd_preflight.py",
+   "tgd_restore.py"
+  ]
+ },
+ "motivo": "F22-Q-T08 (remediación de 2º defecto preexistente, hallazgo F22QT08-NEWE): el vaciador evolutivo rechazaba con NEW-E al módulo de los checks 45-49 (nace F22-Q-T04, tras el último regenerado del 6-nov) porque cita ADR-039/043/044/046/047/048 normativos en cabecera y no se añadió a la lista permitir. Se aplica el precedente F22-I/ADR-038 (tgd_restore/tgd_obs): el módulo entra a permitir — cita normativa de cabecera, no datos del proyecto. Sin esta remediación el hijo no se regenera y la herencia de la fase no se demuestra. Mutación de motor con contract_sync en la MISMA transacción.",
+ "operations": [
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "F22-Q-T08-T02",
+     "fase": "F22-Q-T08",
+     "objetivo": "Remediación NEW-E: tgd_diagnostic_check.py en la lista permitir del vaciador (precedente F22-I/ADR-038) — el hijo vuelve a ser regenerable",
+     "estado": "completada",
+     "prioridad": 2,
+     "changeset_id": 314,
+     "criterio_completitud": "NEW-E reproducido en copia limpia (raw log_newe_rojo.txt) · spec con contract_sync · evolve corre sin NEW-E post-remediación",
+     "evidencia": "hallazgo F22QT08-NEWE (sesión F22-SES-026) + log_newe_rojo.txt"
+    }
+   ]
+  },
+  {
+   "op": "meta_set",
+   "key": "F22QT08_REMEDIACION_NEWE",
+   "value": "2026-11-08 · 2º defecto preexistente: módulo de checks 45-49 fuera de la lista permitir del vaciador → NEW-E · añadido por changeset #314 con contract_sync · hijo regenerable"
+  }
+ ]
+}

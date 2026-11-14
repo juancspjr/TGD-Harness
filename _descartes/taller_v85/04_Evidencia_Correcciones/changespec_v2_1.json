@@ -1,0 +1,24 @@
+{
+  "spec_version": "2.1",
+  "motivo": "Auto-corrección transparente de la remediación v2: (a) H04 — label_deprecate de la v2 deprecó AMBAS filas de 'enmienda pendiente' cuando solo la duplicada #66 debía decaer; se reactiva la #65 (original de la siembra); (b) H05 — flow_route_add insertó el flujo #83 D3→P2.3 cuando el flujo #40 ya estaba activo (solo faltaba la etiqueta de figura); el flujo duplicado #83 decae. El multiconjunto de rutas queda exacto y el error de la v2 queda registrado en changesets, no maquillado.",
+  "operations": [
+    {
+      "op": "label_reactivate",
+      "tabla": "labels",
+      "id": 65,
+      "motivo": "H04 (v2.1): reactivada — etiqueta original de la siembra; la v2 la deprecó de más (solo la duplicada #66 debía decaer)"
+    },
+    {
+      "op": "label_deprecate",
+      "tabla": "labels",
+      "only_id": 66,
+      "motivo": "H04 (v2.1): duplicada de la #65 — la remediación F01 insertó en ambas tablas cuando figure_labels ya tenía la etiqueta; solo esta fila decae"
+    },
+    {
+      "op": "label_deprecate",
+      "tabla": "flows",
+      "only_id": 83,
+      "motivo": "H05 (v2.1): flujo duplicado de la ruta D3→P2.3 — la entrada #40 ya existía activa; solo faltaba la etiqueta de figura (#83 en figure_labels)"
+    }
+  ]
+}

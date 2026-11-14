@@ -1,0 +1,10 @@
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#EFF6FF","primaryBorderColor":"#3B82F6","primaryTextColor":"#1E293B","lineColor":"#94A3B8","fontSize":"14px","fontFamily":"sans-serif"}}}%%
+flowchart TB
+%% Mapa de deudas (V8 ADR-064)
+    D("deudas — 3 totales")
+    cobertura_verificacion_declarada["cobertura_verificacion · declarada: 1"]
+    D --> cobertura_verificacion_declarada
+    divergencia_boveda_bd_declarada["divergencia_boveda_bd · declarada: 1"]
+    D --> divergencia_boveda_bd_declarada
+    telemetria_patrones_declarada["telemetria_patrones · declarada: 1"]
+    D --> telemetria_patrones_declarada
