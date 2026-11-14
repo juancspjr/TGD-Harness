@@ -54,6 +54,16 @@
    "decision_txt": "Zona ciega pre-#156 declarada como techo permanente con ventana #1..#155. Reinsertar specs historicas seria reconstruir evidencia (prohibicion 2), no recuperarla. Todo changeset desde #156 viaja con spec anclada (SPEC-ANCLA). Candidatos priorizados en CANDIDATOS_V_NEXT.json."
   },
   {
+   "op": "dependency_add",
+   "edges": [
+    {
+     "origen": "ADR-073",
+     "destino": "ADR-025",
+     "tipo_arista": "deriva"
+    }
+   ]
+  },
+  {
    "op": "task_upsert",
    "tareas": [
     {
@@ -68,5 +78,107 @@
     }
    ]
   }
- ]
+ ],
+ "impacto": {
+  "nodos": [
+   "ADR-000",
+   "ADR-001",
+   "ADR-002",
+   "ADR-003",
+   "ADR-004",
+   "ADR-006",
+   "ADR-009",
+   "ADR-010",
+   "ADR-011",
+   "ADR-012",
+   "ADR-013",
+   "ADR-014",
+   "ADR-015",
+   "ADR-016",
+   "ADR-017",
+   "ADR-018",
+   "ADR-019",
+   "ADR-020",
+   "ADR-021",
+   "ADR-022",
+   "ADR-024",
+   "ADR-026",
+   "ADR-027",
+   "ADR-028",
+   "ADR-033",
+   "ADR-034",
+   "ADR-035",
+   "ADR-037",
+   "ADR-038",
+   "ADR-039",
+   "ADR-042",
+   "ADR-043",
+   "ADR-047",
+   "ADR-048",
+   "ADR-050",
+   "ADR-051",
+   "ADR-053",
+   "ADR-058",
+   "ADR-068",
+   "ADR-069",
+   "ADR-MICROTEST-CTX",
+   "PDR-005",
+   "PDR-009",
+   "PDR-011",
+   "tgd_amend.py",
+   "tgd_apply_change.py",
+   "tgd_audit.py",
+   "tgd_battery.py",
+   "tgd_battery_f10.py",
+   "tgd_battery_f11.py",
+   "tgd_battery_f11b.py",
+   "tgd_battery_f11c.py",
+   "tgd_battery_f11d.py",
+   "tgd_battery_f15.py",
+   "tgd_battery_f8.py",
+   "tgd_battery_f9.py",
+   "tgd_broker.py",
+   "tgd_check_54.py",
+   "tgd_checks_v2.py",
+   "tgd_common.py",
+   "tgd_connections_check.py",
+   "tgd_connections_index.py",
+   "tgd_contract_scan.py",
+   "tgd_diagnostic_check.py",
+   "tgd_dict_check.py",
+   "tgd_evolve.py",
+   "tgd_generate_estado.py",
+   "tgd_generate_project_docs.py",
+   "tgd_generate_views.py",
+   "tgd_graph.py",
+   "tgd_init.py",
+   "tgd_jev_api.py",
+   "tgd_manifest.py",
+   "tgd_memory.py",
+   "tgd_memory_compiler.py",
+   "tgd_obs.py",
+   "tgd_package.py",
+   "tgd_pattern_arbiter.py",
+   "tgd_preflight.py",
+   "tgd_restore.py",
+   "tgd_sanitize.py",
+   "tgd_seed_data.py",
+   "tgd_tasks_check.py",
+   "tgd_telemetry.py",
+   "tgd_validate.py"
+  ],
+  "no_visibles": [],
+  "nodos_transitivos": [
+   "ADR-028",
+   "ADR-047",
+   "ADR-048",
+   "ADR-050",
+   "ADR-051",
+   "ADR-058"
+  ]
+ },
+ "battery_proof": {
+  "bateria": "V86_LOTE",
+  "log": "BATTERY_V86_LOTE.log"
+ }
 }

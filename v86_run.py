@@ -52,6 +52,9 @@ def build_spec(gsh, next_id):
         {"op": "decision_upsert", "id": "ADR-073", "domain": "proceso",
          "title": "Zona ciega pre-#156 aceptada como techo con ventana declarada",
          "estado": "accepted", "fecha": "2026-11-14", "decision_txt": adr},
+        {"op": "dependency_add", "edges": [
+          {"origen": "ADR-073", "destino": "ADR-025", "tipo_arista": "deriva"}
+        ]},
         {"op": "task_upsert", "tareas": [{
           "id": "F22QV85R3-LOTE", "fase": "F22-Q-V8.5",
           "objetivo": "cierre del lote P01-P10: contract_sync + criterios + ADR-073 + NEW-02/router/PATTERN/tarjeta/journal",
