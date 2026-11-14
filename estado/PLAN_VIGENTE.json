@@ -1,5 +1,5 @@
 {
- "fase": "F22-Q-V8.6 · lote P01-P11 APLICADO",
+ "fase": "F22-Q-V8.6 · lote P01-P11 APLICADO + V01 verificado",
  "modo": "APLICADO POR LA PUERTA (autorizacion del Propietario, VUELTA 3)",
  "gsh_antes": "c5e8ed8dfe1b3f5328cc1af6e8e6e40c5d477a2e8f53b811267e462d7789d112",
  "gsh": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
@@ -21,11 +21,22 @@
   "PATTERN_CONFORMANCE": "ROJO honesto PATTERN_SIN_FORMAS (754 unidades, 0 formas) — DEUDA-PATTERN-SIN-FORMAS declarada"
  },
  "rojos_finales": ["PATTERN_SIN_FORMAS (deuda declarada, condicion: sembrar operation_type en los 36 patrones)"],
- "deudas_nuevas": ["DEUDA-PATTERN-SIN-FORMAS (declarada, changeset #523)"],
- "p12": "DEUDA DECLARADA (junto a F22-S-T01); sin rotacion por decision del Propietario (captura truncada, no exposicion completa); OPENROUTER_API_KEY = insumo del oraculo JEV (ADR-021), no fuga",
- "bateria": {"log": "BATTERY_V86_LOTE.log (anclado)", "resultado": "70/95 conformes", "fallas": "25 pre-existentes (P31 confirmado contra baseline; 16 preflight pre-ley; 4 estado ROJO; 1 JEV env; familia P29-P32=3/4)"},
+ "v01_no_regresion": {
+  "baseline": "69/95 conformes (26 fallas) — sandbox/baseline_bateria, DB fa4fee35, GSH c5e8",
+  "lote": "70/95 conformes (25 fallas) — BATTERY_V86_LOTE.log",
+  "interseccion": "25/25 (todas las fallas del lote son pre-existentes)",
+  "regresiones_nuevas": 0,
+  "correccion_detectada": "P25.28 (baseline FALLA -> lote CONFORME)",
+  "veredicto": "NO_REGRESION CONFIRMADA (0 regresiones; interseccion 25/25) + 1 correccion: P25.28",
+  "evidencia": "estado/V01_BATERIA_BASELINE.json"
+ },
+ "backlog": {
+  "B01": "doble prefijo en ids de nodo: crit:CRIT:CRIT-066-1-V2 (5 nodos de la auto-derivacion de #522, graph_derivations fila 16); pre-existente, registrar no ejecutar",
+  "B02": "UTF-8 de los logs: VERIFICADO limpio (sin BOM, 0 null, 0 U+FFFD); el mojibake era cp850 de consola",
+  "B03": "sha256 de la BD es de instante (validate escribe entre capturas); el invariante es el GSH"
+ },
+ "p12": "DEUDA DECLARADA (junto a F22-S-T01); sin rotacion por decision del Propietario (captura truncada); OPENROUTER_API_KEY = insumo del oraculo JEV (ADR-021), no fuga",
  "paquete": {"ruta": "custodia/TGD_V86_LOTE.zip", "sha256": "ca5e3c95d5cdad87079da26cca42813920755a2c9f73a8a5e2312c773ad07152", "bytes": 5287090, "gsh_zip_igual_vivo": true, "miembros": 606},
  "recibo_externo": "NO_VERIFICADO — sin canal de subida; el zip + sha256 es resguardo interno, no entrega (ley 9)",
- "git_commit": "pendiente de commit final",
  "actualizado": "2026-11-14"
 }

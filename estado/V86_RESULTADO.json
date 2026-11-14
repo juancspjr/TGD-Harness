@@ -98,7 +98,9 @@
  "bateria": {
   "log": "BATTERY_V86_LOTE.log",
   "resultado": "70/95 conformes",
-  "fallas": "25 (P31 pre-existente confirmado contra baseline; 16 preflight impacto/battery pre-ley; 4 validate ROJO de estado; 1 JEV env; P29-P32 familia=3/4)"
+  "fallas": "25/95 — MEDIDO contra baseline: interseccion 25 casos; regresiones nuevas del lote: []; corregidas por el lote: ['P25.28']; veredicto: NO_REGRESION CONFIRMADA (0 regresiones; interseccion 25/25) + 1 correccion(es): ['P25.28'] (V01_BATERIA_BASELINE.json)",
+  "baseline_log_sha256": "3671d21e3777fe42961b05ecea6533cc723a310391bad5e92329b0c82193908a",
+  "lote_log_sha256": "5f992dc30effc1092d2915212b1eb82a44974392db02e3225fcf3c5deaa4649d"
  },
  "paquete": {
   "ruta": "custodia/TGD_V86_LOTE.zip",

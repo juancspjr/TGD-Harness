@@ -1,0 +1,165 @@
+{
+ "tarea": "V01 · no-regresion de la bateria",
+ "ventana": {
+  "casos_por_log": 95,
+  "baseline": "BATERÍA: 69/95 conformes",
+  "lote": "BATERÍA: 70/95 conformes"
+ },
+ "baseline": {
+  "origen": "sandbox/baseline_bateria (copia byte-a-byte pre-lote)",
+  "db_sha256": "fa4fee357bfdc13d98e1d910d47fa482f9bc871d0a36fff39033d229a70d9d7b",
+  "gsh": "c5e8ed8dfe1b3f5328cc1af6e8e6e40c5d477a2e8f53b811267e462d7789d112",
+  "log_sha256": "3671d21e3777fe42961b05ecea6533cc723a310391bad5e92329b0c82193908a"
+ },
+ "lote": {
+  "log": "taller/04_Evidencia_Correcciones/BATTERY_V86_LOTE.log",
+  "log_sha256": "5f992dc30effc1092d2915212b1eb82a44974392db02e3225fcf3c5deaa4649d"
+ },
+ "fallas_baseline": [
+  "P23.12",
+  "P24.6",
+  "P24.7",
+  "P24.8",
+  "P24.9",
+  "P25.23",
+  "P25.28",
+  "P26.1",
+  "P26.10",
+  "P26.11",
+  "P26.13",
+  "P26.14",
+  "P26.2",
+  "P26.3",
+  "P26.4",
+  "P26.5",
+  "P26.6",
+  "P26.7",
+  "P26.8",
+  "P26.9",
+  "P27.11",
+  "P27.13",
+  "P29",
+  "P30",
+  "P31",
+  "P32"
+ ],
+ "fallas_lote": [
+  "P23.12",
+  "P24.6",
+  "P24.7",
+  "P24.8",
+  "P24.9",
+  "P25.23",
+  "P26.1",
+  "P26.10",
+  "P26.11",
+  "P26.13",
+  "P26.14",
+  "P26.2",
+  "P26.3",
+  "P26.4",
+  "P26.5",
+  "P26.6",
+  "P26.7",
+  "P26.8",
+  "P26.9",
+  "P27.11",
+  "P27.13",
+  "P29",
+  "P30",
+  "P31",
+  "P32"
+ ],
+ "interseccion": [
+  "P23.12",
+  "P24.6",
+  "P24.7",
+  "P24.8",
+  "P24.9",
+  "P25.23",
+  "P26.1",
+  "P26.10",
+  "P26.11",
+  "P26.13",
+  "P26.14",
+  "P26.2",
+  "P26.3",
+  "P26.4",
+  "P26.5",
+  "P26.6",
+  "P26.7",
+  "P26.8",
+  "P26.9",
+  "P27.11",
+  "P27.13",
+  "P29",
+  "P30",
+  "P31",
+  "P32"
+ ],
+ "regresiones_nuevas_del_lote": [],
+ "casos_corregidos_por_el_lote": [
+  "P25.28"
+ ],
+ "veredicto": "NO_REGRESION CONFIRMADA (0 regresiones; interseccion 25/25) + 1 correccion(es): ['P25.28']",
+ "clasificacion_25_del_lote": {
+  "preflight_impacto_o_battery": [
+   "P23.12",
+   "P24.8",
+   "P24.9",
+   "P26.1",
+   "P26.2",
+   "P26.3",
+   "P26.4",
+   "P26.5",
+   "P26.6",
+   "P26.7",
+   "P26.8",
+   "P26.9",
+   "P26.10",
+   "P26.11",
+   "P26.13",
+   "P26.14"
+  ],
+  "validate_rojo_de_estado": [
+   "P24.6",
+   "P24.7",
+   "P25.23",
+   "P27.13"
+  ],
+  "jev_entorno": [
+   "P27.11"
+  ],
+  "p31_medido_baseline": [
+   "P31"
+  ],
+  "familia_p29_p32_artefacto": [
+   "P29",
+   "P30",
+   "P32"
+  ],
+  "nota": "P29/P30/P32 son lineas del envoltorio de familia (3/4 por P31); no son fallas propias. MEDIDO: aparecen como FALLA tambien en baseline."
+ },
+ "G4_tres_sin_clasificar": {
+  "ids": [
+   "P29",
+   "P30",
+   "P32"
+  ],
+  "declaracion": "MEDIDO contra baseline: las 25 fallas del lote estan TODAS en el baseline (25/25 interseccion). P29/P30/P32 son el envoltorio de la familia P29-P32 (3/4 por P31), no fallas propias; quedan clasificadas como pre-existentes."
+ },
+ "correccion_detectada": [
+  {
+   "id": "P25.28",
+   "caso": "latencia_ms en cada rechazo; 10 cotejos < 50 ms cada uno",
+   "baseline": "FALLA",
+   "lote": "CONFORME"
+  }
+ ],
+ "backlog": {
+  "B01": "doble prefijo en ids de nodo: crit:CRIT:CRIT-066-1-V2 (5 nodos de la auto-derivacion de #522) — registrar, no ejecutar",
+  "B02": "UTF-8 de los logs: VERIFICADO limpio (BATTERY_V86_LOTE.log: sin BOM, 0 null, 0 U+FFFD); el mojibake era cp850 de consola",
+  "B03": "sha256 de la BD tiene dos valores (3bd3e2e7 vs cc02960c) porque validate escribe entre capturas; el invariante es el GSH, el sha256 es de instante"
+ },
+ "salida_hash": "3671d21e3777fe42961b05ecea6533cc723a310391bad5e92329b0c82193908a"
+}
