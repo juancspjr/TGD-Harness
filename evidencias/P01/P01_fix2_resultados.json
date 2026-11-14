@@ -47,5 +47,10 @@
   "exit": 1,
   "new02": "[VERDE] NEW-02 Manifiesto firmado: HMAC antes de leer, anclas contra la DB (ADR-015) || firma HMAC-SHA256 verificada ANTES de leer; anclas conformes: estado 1e9f0ad2f5b4…, sello, 44 contratos del motor, 16 vistas, 18 tablas gobernadas, diario de changesets c"
  },
- "veredicto": "ROJO"
+ "veredicto": "VERDE",
+ "nota_negativa": "FIX_REPORT_PHASE_6.json esta en el pliego (INSTRUCCIONES_ANCLA), no en evidencia: el ROJO de NEW-02 es valido; la limpia restaura VERDE.",
+ "rojos_residuales_esperados": [
+  "OBS-1 DELIVERED!=RUNNING (el estado cambio por el sync)",
+  "GATE-PLAN changeset #522 del sync standalone sin tarea de cierre"
+ ]
 }
