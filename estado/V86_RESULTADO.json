@@ -1,0 +1,112 @@
+{
+ "fase": "F22-Q-V8.6 · aplicacion lote P01-P11",
+ "gsh_antes": "c5e8ed8dfe1b3f5328cc1af6e8e6e40c5d477a2e8f53b811267e462d7789d112",
+ "gsh_despues": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+ "db_sha256_antes": "fa4fee357bfdc13d98e1d910d47fa482f9bc871d0a36fff39033d229a70d9d7b",
+ "db_sha256_despues": "cc02960c28c7eab3c972b867b1c329ce292a32968e985b06c2da656084c14126",
+ "db_bytes_despues": 15495168,
+ "eslabones_antes": {
+  "total": 521,
+  "aplicado": 444,
+  "abortado": 77
+ },
+ "eslabones_despues": {
+  "total": 523,
+  "abortado": 77,
+  "aplicado": 446
+ },
+ "changesets": [
+  {
+   "id": 522,
+   "hash_after": "8654308d91de0f9e3bc62e5634195a2698b6deb8551e4c589035c1f5043217be",
+   "ops": 5
+  },
+  {
+   "id": 523,
+   "hash_after": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+   "ops": 2
+  }
+ ],
+ "archivos_traspasados": [
+  {
+   "ruta": "01_Motor_SSoT/tgd_contract_scan.py",
+   "sha256_taller": "4d02a35e73c76f022dbc2bd24e03af5d619058d2f2f480986761b8ae0f0884be",
+   "sha256_sandbox_P11": "4d02a35e73c76f022dbc2bd24e03af5d619058d2f2f480986761b8ae0f0884be",
+   "iguales": true
+  },
+  {
+   "ruta": "01_Motor_SSoT/tgd_validate.py",
+   "sha256_taller": "28a65641d83e24128478fa62f1c334482162db47d9dcc738552a769fe19348dd",
+   "sha256_sandbox_P11": "28a65641d83e24128478fa62f1c334482162db47d9dcc738552a769fe19348dd",
+   "iguales": true
+  },
+  {
+   "ruta": "01_Motor_SSoT/tgd_pattern_arbiter.py",
+   "sha256_taller": "73a6a0bcf5555c580e9e58fb0badd689ed1661c48b8a71245b54cd75619d9757",
+   "sha256_sandbox_P11": "73a6a0bcf5555c580e9e58fb0badd689ed1661c48b8a71245b54cd75619d9757",
+   "iguales": true
+  },
+  {
+   "ruta": "06_Herramientas_Auditor/tgd_router_intencion.py",
+   "sha256_taller": "70216d9c5c028609baec7f036557162ee8a3f4ca86ec1a7008a30ede2fbd380c",
+   "sha256_sandbox_P11": "70216d9c5c028609baec7f036557162ee8a3f4ca86ec1a7008a30ede2fbd380c",
+   "iguales": true
+  },
+  {
+   "ruta": "06_Herramientas_Auditor/tgd_agents_card.py",
+   "sha256_taller": "93fd8a56bf6808b7e851212b71cc6ecadcece19a3502f04fe5c084d59043bda8",
+   "sha256_sandbox_P11": "93fd8a56bf6808b7e851212b71cc6ecadcece19a3502f04fe5c084d59043bda8",
+   "iguales": true
+  },
+  {
+   "ruta": "06_Herramientas_Auditor/tgd_view_progreso.py",
+   "sha256_taller": "d0c04dbaceb6bd2d77797b9dd8b0f93528c15cac82c59d39b91b5f253015e435",
+   "sha256_sandbox_P11": "d0c04dbaceb6bd2d77797b9dd8b0f93528c15cac82c59d39b91b5f253015e435",
+   "iguales": true
+  },
+  {
+   "ruta": "06_Herramientas_Auditor/tgd_domain_runner.py",
+   "sha256_taller": "510308c7db9754743b36d2a7180779efaa5095c89e57421b2d12d9fc2d0d5786",
+   "sha256_sandbox_P11": "510308c7db9754743b36d2a7180779efaa5095c89e57421b2d12d9fc2d0d5786",
+   "iguales": true
+  },
+  {
+   "ruta": "07_Mecanismos_Dominio/tgd_domain_runner.py",
+   "sha256_taller": "510308c7db9754743b36d2a7180779efaa5095c89e57421b2d12d9fc2d0d5786",
+   "sha256_sandbox_P11": "510308c7db9754743b36d2a7180779efaa5095c89e57421b2d12d9fc2d0d5786",
+   "iguales": true
+  },
+  {
+   "ruta": "06_Herramientas_Auditor/kit_dominios/tgd_domain_runner.py",
+   "sha256_taller": "510308c7db9754743b36d2a7180779efaa5095c89e57421b2d12d9fc2d0d5786",
+   "sha256_sandbox_P11": "510308c7db9754743b36d2a7180779efaa5095c89e57421b2d12d9fc2d0d5786",
+   "iguales": true
+  }
+ ],
+ "validate_final": {
+  "exit": 1,
+  "veredicto": [
+   "VEREDICTO: ROJO — 53/54 verificaciones conformes, 1 defecto(s) bloqueante(s)"
+  ],
+  "rojos": [
+   {
+    "code": "PATTERN",
+    "detalle": "PATTERN_SIN_FORMAS: 754 unidad(es) post-umbral (>176) y 0 patrón(es) de forma registrados (operation_type NULL) — el gate no puede certificar conformidad (prohibición 7: VERDE sin denominador real)"
+   }
+  ]
+ },
+ "bateria": {
+  "log": "BATTERY_V86_LOTE.log",
+  "resultado": "70/95 conformes",
+  "fallas": "25 (P31 pre-existente confirmado contra baseline; 16 preflight impacto/battery pre-ley; 4 validate ROJO de estado; 1 JEV env; P29-P32 familia=3/4)"
+ },
+ "paquete": {
+  "ruta": "custodia/TGD_V86_LOTE.zip",
+  "sha256": "ca5e3c95d5cdad87079da26cca42813920755a2c9f73a8a5e2312c773ad07152",
+  "bytes": 5287090,
+  "gsh_zip": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+  "gsh_zip_igual_vivo": true,
+  "miembros": 606
+ },
+ "recibo_externo": "NO_VERIFICADO — sin canal de subida; el zip + sha256 es resguardo interno, no entrega (ley 9)"
+}

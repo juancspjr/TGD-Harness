@@ -155,11 +155,12 @@ def medir(bd):
         m["gsh"] = None
     # F · versiones del diario: cuántos eslabones por versión de la saga V
     sagas = {}
-    for r in con.execute("SELECT t.fase fase, COUNT(*) n FROM changesets c "
-                          "LEFT JOIN tasks t ON t.changeset_id = c.id "
-                          "GROUP BY t.fase"):
-        if r["fase"] and r["fase"].startswith("F22-Q-V"):
-            sagas[r["fase"]] = r["n"]
+    import re as _re
+    _patron = _re.compile(r"(F\d2[A-Z0-9]*(?:-[A-Z0-9]+)*(?:\.\d+)?)", _re.ASCII)
+    for r in con.execute("SELECT motivo FROM changesets"):
+        _m = _patron.search(r["motivo"] or "")
+        if _m and _m.group(1).startswith("F22-Q-V"):
+            sagas[_m.group(1)] = sagas.get(_m.group(1), 0) + 1
     m["sagas_V"] = sagas
     con.close()
     return m

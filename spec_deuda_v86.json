@@ -1,0 +1,36 @@
+{
+ "spec_version": "1.0",
+ "expect_hash": "8654308d91de0f9e3bc62e5634195a2698b6deb8551e4c589035c1f5043217be",
+ "motivo": "F22-Q-V8.5 r3: registra la deuda PATTERN_SIN_FORMAS con condicion de cierre (sembrar operation_type en los 36 patrones; 750 unidades post-umbral) — ROJO honesto declarado",
+ "operations": [
+  {
+   "op": "debt_insert",
+   "debts": [
+    {
+     "id": "DEUDA-PATTERN-SIN-FORMAS",
+     "hallazgo": "PATTERN_CONFORMANCE: 0 formas (36 operation con operation_type NULL)",
+     "categoria": "ley_motor",
+     "motivo": "El hardening P04 cierra el VERDE 0/0: ahora emite PATTERN_SIN_FORMAS (ROJO honesto). Condicion de cierre: sembrar operation_type en los 36 patrones operation + canonical_shape/semantic_rules por op; el check examinara 750 unidades post-umbral por primera vez. Fase propia G0-G6 (arbitro + AST + semantic_rules).",
+     "fecha": "2026-11-14",
+     "plazo": "fase propia (no en este lote)",
+     "estado": "declarada"
+    }
+   ]
+  },
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "F22QV85R3-DEUDA-PATTERN",
+     "fase": "F22-Q-V8.5",
+     "objetivo": "registrar DEUDA-PATTERN-SIN-FORMAS con condicion de cierre",
+     "estado": "completada",
+     "prioridad": 1,
+     "changeset_id": 523,
+     "criterio_completitud": "deuda registrada + changeset aplicado",
+     "evidencia": "lote V8.5 r3"
+    }
+   ]
+  }
+ ]
+}

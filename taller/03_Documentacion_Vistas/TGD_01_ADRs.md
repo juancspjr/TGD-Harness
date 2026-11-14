@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `c5e8ed8dfe1b3f5328cc1af6e8e6e40c5d477a2e8f53b811267e462d7789d112` · 52 registros · 155 criterios verificables
+> GLOBAL_STATE_HASH: `833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08` · 52 registros · 159 criterios verificables
 
 ## Índice
 
@@ -52,9 +52,9 @@
 | ADR-058 | Formaliza la superación histórica del techo (52K→56K→57344) | accepted | 0 |
 | ADR-059 | Tronco sucesor: padre_v7 continúa el linaje de trabajo V5.2 | accepted | 0 |
 | ADR-061 | Tercera clase de linaje: motor_v8, el motor mutable bajo ley | accepted | 0 |
-| ADR-064 | Proyección completa: 16 vistas canónicas derivadas de la BD | accepted | 2 |
-| ADR-065 | Conectores JEV/broker: techo con decisión del Propietario | accepted | 1 |
-| ADR-066 | Hash AST del árbitro y proof ligado al estado | accepted | 2 |
+| ADR-064 | Proyección completa: 16 vistas canónicas derivadas de la BD | accepted | 4 |
+| ADR-065 | Conectores JEV/broker: techo con decisión del Propietario | accepted | 2 |
+| ADR-066 | Hash AST del árbitro y proof ligado al estado | accepted | 3 |
 | ADR-068 | Frontera identidad/acceso: canon() POSIX para la BD, disco() nativo para el filesystem | accepted | 3 |
 | ADR-069 | Check 54 · ANTI-HARDCODEO por AST: 12 clases medidas, no grep ciego (ADR-042) | accepted | 7 |
 | ADR-070 | VISTA_PROGRESO: observación de progreso del taller en cada cierre (función pura de la BD) | accepted | 4 |
@@ -713,7 +713,9 @@ CREATE TABLE pattern_absorptions (
 | Código | Criterio | Severidad | Cotejo por script |
 |---|---|---|---|
 | `CRIT-064-1` | El conjunto de vistas publicadas == regenerables == archivos en disco == 16 (biyección H01 con ventana: 16/16) | bloqueante | SELECT COUNT(*) FROM views WHERE ruta LIKE 'vistas/%' OR ruta LIKE '../03_%' |
+| `CRIT-064-1-V2` | las vistas publicadas cubren al menos las 16 canonicas | bloqueante | SELECT CASE WHEN COUNT(DISTINCT ruta) >= 16 THEN 0 ELSE 1 END FROM views |
 | `CRIT-064-2` | Los 6 MMD nuevos existen y se derivan por código del contenido de la BD (labels/debts/patterns/tasks), no texto fijo | advertencia | SELECT COUNT(*) FROM graph_derivations |
+| `CRIT-064-2-V2` | las 6 MMD nuevas existen en graph_derivations (>=6) | bloqueante | SELECT CASE WHEN COUNT(*) >= 6 THEN 0 ELSE 1 END FROM graph_derivations |
 
 ## ADR-065 — Conectores JEV/broker: techo con decisión del Propietario
 
@@ -726,6 +728,7 @@ CREATE TABLE pattern_absorptions (
 | Código | Criterio | Severidad | Cotejo por script |
 |---|---|---|---|
 | `CRIT-065-1` | jev_evaluations y broker_events conservan sus conteos publicados en el informe con ventana (7 y 8 filas heredadas); 0 lectores declarado como techo con condición de cierre del Propietario | advertencia | SELECT COUNT(*) FROM jev_evaluations |
+| `CRIT-065-1-V2` | jev_evaluations conserva su conteo publicado (>=13) | bloqueante | SELECT CASE WHEN COUNT(*) >= 13 THEN 0 ELSE 1 END FROM jev_evaluations |
 
 ## ADR-066 — Hash AST del árbitro y proof ligado al estado
 
@@ -738,6 +741,7 @@ CREATE TABLE pattern_absorptions (
 | Código | Criterio | Severidad | Cotejo por script |
 |---|---|---|---|
 | `CRIT-066-1` | extraer_contrato usa ast_sha256 (AST normalizado) — un cambio de solo comentarios no produce CONTRACT_DRIFT (medido con spec de prueba) | advertencia | SELECT COUNT(*) FROM contracts WHERE hash_codigo LIKE '%' |
+| `CRIT-066-1-V2` | hash_codigo de todo contrato es no vacio (AST re-anclado) | bloqueante | SELECT COUNT(*) FROM contracts WHERE hash_codigo IS NULL OR TRIM(hash_codigo)='' |
 | `CRIT-066-2` | Toda battery_proof de spec con impacto de motor lleva gsh == state_hash_before del changeset que autoriza | advertencia | SELECT COUNT(*) FROM criteria WHERE decision_id='ADR-066' |
 
 ## ADR-068 — Frontera identidad/acceso: canon() POSIX para la BD, disco() nativo para el filesystem

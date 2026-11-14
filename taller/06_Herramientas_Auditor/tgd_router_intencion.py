@@ -186,6 +186,8 @@ def main():
     r = clasificar(args.peticion, raiz)
     if args.json:
         print(json.dumps(r, ensure_ascii=False, indent=1))
+        if r["flujo"] is None:
+            return 1
     else:
         if r["flujo"] is None:
             print(r["detalle"])

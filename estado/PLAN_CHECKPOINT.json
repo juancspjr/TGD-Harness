@@ -1,15 +1,13 @@
 {
  "fase": "F22-Q-V8.6",
- "modo": "MODO_AUTONOMO_SEGURO",
- "corrida": "segunda",
- "gsh": "c5e8ed8dfe1b3f5328cc1af6e8e6e40c5d477a2e8f53b811267e462d7789d112",
- "db_sha256": "fa4fee357bfdc13d98e1d910d47fa482f9bc871d0a36fff39033d229a70d9d7b",
+ "estado": "APLICADO",
+ "gsh": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+ "db_sha256": "3bd3e2e71e813a783ecd8b6353c0dc2486d249a6a51899c52cbc104f59bd8106",
+ "eslabones": {"total": 523, "aplicados": 446, "abortados": 77},
  "ancla": {"nucleo": "VERDE", "stale": "VERDE"},
- "git_commit": "1eeb153441d054550bd5f3d80932ca3b7f0860e9",
- "ultima_tarea": "P11 (global) + P12 registrada",
- "puerta": "G6 sandbox VERDE — listo para autorizacion",
- "sandbox_verde": ["P01","P02","P03","P04","P05","P06","P07","P08","P09","P10","P11"],
- "siguiente_accion": "presentar el lote y pedir la linea de autorizacion. Tras autorizacion: lote_v86.py --apply --i-have-authorization -> preflight -> amend --expect-hash -> cierre (vistas/tarjeta/manifiesto) -> validate x2.",
- "condiciones_previas": ["P12: rotacion de TGD_CLAVE_RAIZ en el mismo paso que P06", "GIT activo: commit 1eeb153"],
- "verificado_taller_intacto": true
+ "ultima_tarea": "P11 (lote aplicado) + P12 (deuda declarada)",
+ "rojos_finales": ["PATTERN_SIN_FORMAS (deuda declarada #523)"],
+ "paquete": {"zip": "custodia/TGD_V86_LOTE.zip", "sha256": "ca5e3c95d5cdad87079da26cca42813920755a2c9f73a8a5e2312c773ad07152", "gsh_zip_igual_vivo": true},
+ "recibo_externo": "NO_VERIFICADO (sin canal de subida)",
+ "siguiente_accion": "entrega externa: subir custodia/TGD_V86_LOTE.zip a un canal con recibo (file id + sha256) y registrar el recibo; despues, fase propia para sembrar operation_type en los 36 patrones (cierra PATTERN_SIN_FORMAS)"
 }

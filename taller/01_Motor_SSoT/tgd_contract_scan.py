@@ -180,7 +180,7 @@ def verificar(conn, directorio: str, log=print):
                           f"(hash almacenado {almacenados[c['ruta_archivo']][:12]}… ≠ actual {c['hash_codigo'][:12]}…)")
         else:
             ok += 1
-    huerfanos = set(almacenados) - {os.path.relpath(r, os.path.dirname(C.DB_PATH))
+    huerfanos = set(almacenados) - {os.path.relpath(r, os.path.dirname(C.DB_PATH)).replace(os.sep, "/")
                                     for r in archivos_motor(directorio)}
     for r in sorted(huerfanos):
         drifts.append(f"CONTRACT_ORPHAN: contrato de {r} sin archivo vivo (retirar por event sourcing)")

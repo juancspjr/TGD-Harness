@@ -860,6 +860,9 @@ def main():
     print(f"VEREDICTO: {veredicto} — {len(CHECKS) - rojos}/{len(CHECKS)} verificaciones conformes, "
           f"{rojos} defecto(s) bloqueante(s)" + (", 1 mutación concurrente (TOCTOU)" if toctou else ""))
     C.cerrar_lector(conn)
+    if "--sin-diario" in sys.argv:
+        print("[MEDICION] --sin-diario: diario no escrito (defect_log intacto)")
+        sys.exit(0 if veredicto == "VERDE" else 1)
     # Event sourcing: la observación queda en el diario (fuera del hash de estado).
     # Guard total (ADR-015): defect_log también está protegido; la escritura del
     # veredicto entra con sesión de motor (token TX_OWNER) en su conexión designada.

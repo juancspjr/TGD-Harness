@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `c5e8ed8dfe1b3f5328cc1af6e8e6e40c5d477a2e8f53b811267e462d7789d112` · 30 registros · 52 criterios verificables
+> GLOBAL_STATE_HASH: `833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08` · 31 registros · 53 criterios verificables
 
 ## Índice
 
@@ -20,9 +20,10 @@
 | ADR-050 | Separación de Funciones y Jerarquía Probatoria como Ley | accepted | 2 |
 | ADR-057 | Custodia durable al inicio y cierre de cada solicitud | accepted | 0 |
 | ADR-060 | Ciclo de 7 puertas G0→G6 y certeza medida (8 criterios) | accepted | 0 |
-| ADR-067 | Los manuales viajan y prueban lo que enseñan | accepted | 1 |
+| ADR-067 | Los manuales viajan y prueban lo que enseñan | accepted | 2 |
 | ADR-071 | Ley del patrón de 9 etapas con criterio fallable | accepted | 9 |
 | ADR-072 | Tarjeta AGENTS.md en 3 bloques con regeneracion en el cierre y 9a prohibicion de entrega | accepted | 5 |
+| ADR-073 | Zona ciega pre-#156 aceptada como techo con ventana declarada | accepted | 0 |
 | ADR-CAFE-01 | Política de inventario y cobro de la cafetería | accepted | 2 |
 | PDR-000 | Principios operativos del taller | accepted | 2 |
 | PDR-001 | Flujo secuencial de subagentes con caché compartida | accepted | 2 |
@@ -135,6 +136,7 @@
 | Código | Criterio | Severidad | Cotejo por script |
 |---|---|---|---|
 | `CRIT-067-1` | Los 5 manuales existen en DOCUMENTACION/ del paquete final y el conteo de bloques ejecutados coincide con lo publicado en EVIDENCIAS/F11_ops.json | advertencia | SELECT COUNT(*) FROM deliverables |
+| `CRIT-067-1-V2` | deliverables conserva los manuales publicados (>=3) | bloqueante | SELECT CASE WHEN COUNT(*) >= 3 THEN 0 ELSE 1 END FROM deliverables |
 
 ## ADR-071 — Ley del patrón de 9 etapas con criterio fallable
 
@@ -171,6 +173,12 @@
 | `AGENTS-STALE-C1` | GSH del bloque derivado de AGENTS.md == GSH vivo del ultimo changeset | bloqueante | herramienta:06_Herramientas_Auditor/tgd_agents_card.py --check stale → 0; negativa: GSH viejo dba8b25e en el bloque → ROJO AGENTS_STALE |
 | `AGENTS-STALE-C2` | eslabones/criterios/contratos/checks del bloque derivado == SELECT COUNT(*) directo | bloqueante | herramienta:06_Herramientas_Auditor/tgd_agents_card.py --check stale → cada contador re-derivado; deriva = ROJO AGENTS_STALE |
 | `ENTREGA-AUTOCERT-C5` | la prueba de subida es un recibo externo verificable (archivo_id o ruta de descarga devueltos por la plataforma con sha256); un campo escrito por el agente NO es recibo | bloqueante | herramienta:06_Herramientas_Auditor/tgd_agents_card.py --check entrega --cierre <json> → ROJO ENTREGA_AUTOCERTIFICADA si el JSON lleva subida autorreferencial sin recibo; NO_VERIFICADO (exit 2) si entrega declarada sin recibo; VERDE solo con recibo o sin entrega |
+
+## ADR-073 — Zona ciega pre-#156 aceptada como techo con ventana declarada
+
+**Estado:** accepted · **Fecha:** 2026-11-14 · **Dominio:** proceso
+
+**Decisión.** Zona ciega pre-#156 declarada como techo permanente con ventana #1..#155. Reinsertar specs historicas seria reconstruir evidencia (prohibicion 2), no recuperarla. Todo changeset desde #156 viaja con spec anclada (SPEC-ANCLA). Candidatos priorizados en CANDIDATOS_V_NEXT.json.
 
 ## ADR-CAFE-01 — Política de inventario y cobro de la cafetería
 

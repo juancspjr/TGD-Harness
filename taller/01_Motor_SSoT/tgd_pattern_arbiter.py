@@ -373,6 +373,7 @@ def cotejar_conformidad(cur):
     # el SOBRE se examina contra las formas de 'spec'; cada op contra las
     # suyas. Conforme si ALGUNA forma registrada de esa op casa.
     n_ops = 0
+    n_unidades = 0
     for cs_id, spec_s in cur.execute(
             "SELECT c.id, s.spec_json FROM changesets c JOIN changeset_spec s "
             "ON s.changeset_id=c.id WHERE c.estado='aplicado' AND c.id>? ORDER BY c.id",
@@ -385,6 +386,7 @@ def cotejar_conformidad(cur):
         unidades += [(op, op.get("op")) for op in spec.get("operations", [])
                      if isinstance(op, dict)]
         for op, otype in unidades:
+            n_unidades += 1
             if otype not in mapa:
                 continue
             n_ops += 1
@@ -429,8 +431,13 @@ def cotejar_conformidad(cur):
                                  f"{('sobre' if otype == 'spec' else 'op ' + repr(otype))}: "
                                  f"propuesta aceptada y la forma sigue sin cubrir "
                                  f"{divergentes or faltan} — re-arbitrar")
+    if n_unidades > 0 and not formas:
+        return False, (f"PATTERN_SIN_FORMAS: {n_unidades} unidad(es) post-umbral (>{umbral}) "
+                       "y 0 patrón(es) de forma registrados (operation_type NULL) — el gate "
+                       "no puede certificar conformidad (prohibición 7: VERDE sin denominador real)")
     if problemas:
-        return False, "; ".join(problemas[:3]) + (" …" if len(problemas) > 3 else "")
+        return False, (f"[{n_unidades} unidad(es) post-umbral (>{umbral}) · {len(formas)} forma(s)] "
+                       + "; ".join(problemas[:3]) + (" …" if len(problemas) > 3 else ""))
     return True, (f"{n_ops} unidad(es) post-umbral (>{umbral}) examinadas contra "
                   f"{len(formas)} patrón(es) de forma: 0 divergencias · 0 drift · "
                   f"{n_reglas} regla(s) semántica(s) ejecutables conformes — el diario "

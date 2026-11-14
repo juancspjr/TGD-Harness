@@ -2,7 +2,7 @@
 
 > Este documento describe `tgd_core.db`, la fuente única de verdad del Taller 3.0. Se genera desde la propia base (ADR-010): el esquema se lee con PRAGMA, no se recuerda de memoria.
 >
-> GLOBAL_STATE_HASH: `c5e8ed8dfe1b3f5328cc1af6e8e6e40c5d477a2e8f53b811267e462d7789d112`
+> GLOBAL_STATE_HASH: `833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08`
 
 ## El paradigma
 
@@ -21,7 +21,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 
 ## Esquema — tablas y columnas
 
-### `audit_findings` — 372 fila(s)
+### `audit_findings` — 373 fila(s)
 
 
 
@@ -53,7 +53,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | contenido | TEXT | — |
 | referencia | TEXT | — |
 
-### `audit_sessions` — 123 fila(s)
+### `audit_sessions` — 124 fila(s)
 
 
 
@@ -93,11 +93,11 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | pasada | INTEGER | — |
 | id_padre | INTEGER | — |
 
-### `changeset_outcome` — 439 fila(s) al render de esta vista
+### `changeset_outcome` — 441 fila(s) al render de esta vista
 
 denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin consulta de memoria (ADR-019; diario del juez). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
-### `changeset_spec` — 361 fila(s)
+### `changeset_spec` — 363 fila(s)
 
 
 
@@ -108,7 +108,7 @@ denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin con
 | spec_json | TEXT | — |
 | ts | TEXT | — |
 
-### `changesets` — 521 fila(s) al render de esta vista
+### `changesets` — 523 fila(s) al render de esta vista
 
 transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -130,7 +130,7 @@ contratos por archivo generados por AST (ADR-003, F09)
 | generador | TEXT | — |
 | ts_sincronizado | TEXT | — |
 
-### `criteria` — 207 fila(s)
+### `criteria` — 212 fila(s)
 
 criterios verificables con código estable, por decisión
 
@@ -142,7 +142,7 @@ criterios verificables con código estable, por decisión
 | severity | TEXT | — |
 | cotejo | TEXT | — |
 
-### `debts` — 45 fila(s)
+### `debts` — 46 fila(s)
 
 
 
@@ -156,7 +156,7 @@ criterios verificables con código estable, por decisión
 | plazo | TEXT | — |
 | estado | TEXT | — |
 
-### `decisions` — 82 fila(s)
+### `decisions` — 83 fila(s)
 
 Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 
@@ -174,7 +174,7 @@ Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 | proponente_id | TEXT | — |
 | evaluador_id | TEXT | — |
 
-### `defect_log` — 48552 fila(s) al render de esta vista
+### `defect_log` — 49092 fila(s) al render de esta vista
 
 observaciones del juez (diario; crece con cada validación). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -191,7 +191,7 @@ observaciones del juez (diario; crece con cada validación). Contador vivo recal
 | changeset_id | INTEGER | — |
 | ts | TEXT | — |
 
-### `dependencies` — 637 fila(s)
+### `dependencies` — 643 fila(s)
 
 grafo de impacto: aristas tipadas autoriza/implementa/valida/afecta/deriva; decaen con estado/motivo (event sourcing, ADR-015), jamás DELETE físico
 
@@ -237,7 +237,7 @@ alfabetos cerrados de literales de dominio
 | ref_decision | TEXT | — |
 | estado | TEXT | — |
 
-### `entities` — 282 fila(s)
+### `entities` — 287 fila(s)
 
 
 
@@ -279,7 +279,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | estado | TEXT | — |
 | motivo | TEXT | — |
 
-### `graph_derivations` — 15 fila(s)
+### `graph_derivations` — 16 fila(s)
 
 
 
@@ -293,7 +293,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | detalle | TEXT | — |
 | ts | TEXT | — |
 
-### `impact_analyses` — 7347 fila(s)
+### `impact_analyses` — 7730 fila(s)
 
 
 
@@ -480,7 +480,7 @@ almacenes D1–D9 y particiones de D4, con escritor único
 | proyecto_id | TEXT | — |
 | requiere_revalidacion | INTEGER | — |
 
-### `tasks` — 250 fila(s)
+### `tasks` — 252 fila(s)
 
 
 
@@ -1251,11 +1251,16 @@ erDiagram
 | ADR-061 | motor_v8 | afecta | active |
 | ADR-061 | padre_v8_datos | afecta | active |
 | ADR-064 | CRIT:CRIT-064-1 | deriva | active |
+| ADR-064 | CRIT:CRIT-064-1-V2 | deriva | active |
 | ADR-064 | CRIT:CRIT-064-2 | deriva | active |
+| ADR-064 | CRIT:CRIT-064-2-V2 | deriva | active |
 | ADR-065 | CRIT:CRIT-065-1 | deriva | active |
+| ADR-065 | CRIT:CRIT-065-1-V2 | deriva | active |
 | ADR-066 | CRIT:CRIT-066-1 | deriva | active |
+| ADR-066 | CRIT:CRIT-066-1-V2 | deriva | active |
 | ADR-066 | CRIT:CRIT-066-2 | deriva | active |
 | ADR-067 | CRIT:CRIT-067-1 | deriva | active |
+| ADR-067 | CRIT:CRIT-067-1-V2 | deriva | active |
 | ADR-068 | CRIT:CRIT-068-1 | deriva | active |
 | ADR-068 | CRIT:CRIT-068-2 | deriva | active |
 | ADR-068 | CRIT:CRIT-068-3 | deriva | active |
@@ -1287,6 +1292,7 @@ erDiagram
 | ADR-072 | CRIT:AGENTS-STALE-C1 | deriva | active |
 | ADR-072 | CRIT:AGENTS-STALE-C2 | deriva | active |
 | ADR-072 | CRIT:ENTREGA-AUTOCERT-C5 | deriva | active |
+| ADR-073 | ADR-025 | deriva | active |
 | ADR-CAFE-01 | CRIT:CAFE_ESCRITOR_UNICO | deriva | active |
 | ADR-CAFE-01 | CRIT:CAFE_NADA_SQL_LIBRE | deriva | active |
 | ADR-CAFE-01 | P-BODEGA | autoriza | active |
@@ -1555,11 +1561,16 @@ erDiagram
 | CRIT:CORE_LEAK | almacen_logico | Criterio verificable CORE_LEAK (bloqueante) | Nodo de cobertura ADR-032: criterio CORE_LEAK de la decisión ADR-008 (derivado de criteria.decision_id; bloqueante). | ADR-008 |
 | CRIT:CORE_LIMPIO | almacen_logico | Criterio verificable CORE_LIMPIO (bloqueante) | Nodo de cobertura ADR-032: criterio CORE_LIMPIO de la decisión ADR-016 (derivado de criteria.decision_id; bloqueante). | ADR-016 |
 | CRIT:CRIT-064-1 | almacen_logico | Criterio CRIT-064-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-064. | ADR-064 |
+| CRIT:CRIT-064-1-V2 | almacen_logico | Criterio CRIT-064-1-V2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-064. | ADR-064 |
 | CRIT:CRIT-064-2 | almacen_logico | Criterio CRIT-064-2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-064. | ADR-064 |
+| CRIT:CRIT-064-2-V2 | almacen_logico | Criterio CRIT-064-2-V2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-064. | ADR-064 |
 | CRIT:CRIT-065-1 | almacen_logico | Criterio CRIT-065-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-065. | ADR-065 |
+| CRIT:CRIT-065-1-V2 | almacen_logico | Criterio CRIT-065-1-V2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-065. | ADR-065 |
 | CRIT:CRIT-066-1 | almacen_logico | Criterio CRIT-066-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-066. | ADR-066 |
+| CRIT:CRIT-066-1-V2 | almacen_logico | Criterio CRIT-066-1-V2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-066. | ADR-066 |
 | CRIT:CRIT-066-2 | almacen_logico | Criterio CRIT-066-2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-066. | ADR-066 |
 | CRIT:CRIT-067-1 | almacen_logico | Criterio CRIT-067-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-067. | ADR-067 |
+| CRIT:CRIT-067-1-V2 | almacen_logico | Criterio CRIT-067-1-V2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-067. | ADR-067 |
 | CRIT:CRIT-068-1 | almacen_logico | Criterio CRIT-068-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-068. | ADR-068 |
 | CRIT:CRIT-068-2 | almacen_logico | Criterio CRIT-068-2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-068. | ADR-068 |
 | CRIT:CRIT-068-3 | almacen_logico | Criterio CRIT-068-3 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-068. | ADR-068 |
@@ -1835,6 +1846,7 @@ erDiagram
 | DEUDA-H25 | El piso ε de exploración del Buscador usa muestreo determinista por semilla (reproducibilidad de batería), no aleatoriedad criptográfica | criptografia_declarativa | ADR-019 §5d: ε=0.1 con random.Random(semilla=prior+id) para que la batería sea reproducible; un atacante que conozca la semilla puede predecir el slot de exploración. Aceptable: el piso es de exploración, no de defensa. · Techo formalizado por ADR-025 (fase 13): semilla ε predecible — bloqueada por H15; ADR-022. | 2026-11-04 | — | revisada |
 | DEUDA-N03 | N03 | escritores_no_declarados | Omisiones del auditor respecto de H08: además de D6, los almacenes D2 (P2.3 escribe la matriz de cobertura) y D9 (E2 escribe la resolución firmada) tenían escritores reales sin declarar. Corregido en esta misma enmienda declarando el multiconjunto completo en store_writers (ADR-013); la deuda queda como registro del hallazgo para el siguiente auditor. (Fase 4): los escritores omitidos por el auditor (D2: P2 y P2.3; D9: P2.3 y E2) están declarados en store_writers desde el changeset #16 y el check H08 los verifica en verde contra los flujos reales. Deuda cerrada. | 2026-11-02 | — | cerrada |
 | DEUDA-OPS-MUERTAS | P4.10 | operaciones_muertas | Los checks validan estado, no vida de operaciones del amend (lección de dependency_deprecate, changeset #14): una operación puede estar rota sin que ningún check lo note. Mitigación parcial: prueba P12 futura que ejerza cada operación al menos una vez en copia. · F15 (Evaluador 14): cerrada por ADR-026 §5 — P12 demostrado 25/25 en sandbox dual (VERDE 36/36); la aplicacion al real fue autorizada por enmienda ADR-026 | 2026-11-03 | fase 6 (prueba P12) | cerrada |
+| DEUDA-PATTERN-SIN-FORMAS | PATTERN_CONFORMANCE: 0 formas (36 operation con operation_type NULL) | ley_motor | El hardening P04 cierra el VERDE 0/0: ahora emite PATTERN_SIN_FORMAS (ROJO honesto). Condicion de cierre: sembrar operation_type en los 36 patrones operation + canonical_shape/semantic_rules por op; el check examinara 750 unidades post-umbral por primera vez. Fase propia G0-G6 (arbitro + AST + semantic_rules). | 2026-11-14 | fase propia (no en este lote) | declarada |
 | DEUDA-SIN-CUOTAS | P9.8 | diario_sin_cuotas | defect_log crece 30 filas por corrida del validador sin compactación, cuotas ni timeouts; compactar destruiría evidencia (event sourcing del veredicto). Umbral de revisión declarado: ~10⁴ filas. · F15 (Evaluador 14): umbral ~10⁴ cruzado (12505 filas en el zip v13); techo formalizado por ADR-026 §6 (compactar destruiria evidencia); HSM/KMS pasa a evaluacion por errata ADR-022 (T1 activo) | 2026-11-03 | revisar al superar 10^4 filas | revisada |
 | DEUDA-SIN-IDENTIDAD-DE-OPERADOR | A7 | identidad_de_operador | El motor no distingue operador legítimo de atacante: la clave de firma viaja dentro del perímetro que defiende y las puertas legítimas (changespec + amend + views + manifest) fabrican un paquete VERDE completo con contenido arbitrario (ataque A7; límite ADR-014⑤b demostrado extremo a extremo). Mitigación operativa: el propietario publica el hash del STATE_MANIFEST de cada fase por un canal EXTERNO al paquete; esa cadena es lo único que un poseedor del paquete no puede falsificar. | 2026-11-03 | hoja de ruta de producción (junto a DEUDA-H15) | declarada |
 | DEUDA-V52-CUSTODIA-01 | CUSTODIA-01 | custodia_durable | Linaje V5/V5.1 (355/222113dc) irrecuperable: 0/52 BDs; audit_v41 evaporado. Condición de cierre: ninguna (perdido); el congelado evita la 6ª pérdida. | 2026-11-11 | permanente | declarada |
@@ -2370,6 +2382,8 @@ erDiagram
 | 519 | F22-Q-V8.5 r2 T-13e: anclas de cierre de #516 y #517 — cierre auto-anclado (patron V8 #453): el eslabon #519 que esta spec crea se auto-ancla | 1 | aplicado | `30d94e33d4… → c585cabe9d…` |
 | 520 | F22-Q-V8.5 r3: enmienda ADR-072 criterio C5 — la prueba de subida es recibo externo verificable (no campo del agente); sin recibo = NO_VERIFICADO jamas VERDE; campo subida autorreferencial = ROJO ENTREGA_AUTOCERTIFICADA (ADR-050 §3) | 2 | aplicado | `c585cabe9d… → 433c539163…` |
 | 521 | F22-Q-V8.5 r3: re-ancla del bloque invariante (9a prohibicion corregida: entrega = recibo externo verificable; sin recibo = NO_VERIFICADO; campo del agente = ROJO AUTOCERTIFICADA) — la ley cambia solo por enmienda | 2 | aplicado | `433c539163… → c5e8ed8dfe…` |
+| 522 | F22-Q-V8.5 r3: lote de remediacion H1-H9 — NEW-02 VERDE (evidencia/contratos), router sin crash, PATTERN_CONFORMANCE fail-closed, tarjeta veraz, journal fresco, criterios vacuos re-derivados | 5 | aplicado | `c5e8ed8dfe… → 8654308d91…` |
+| 523 | F22-Q-V8.5 r3: registra la deuda PATTERN_SIN_FORMAS con condicion de cierre (sembrar operation_type en los 36 patrones; 750 unidades post-umbral) — ROJO honesto declarado | 2 | aplicado | `8654308d91… → 833f1bd323…` |
 
-Contadores al render: changesets **521** · defect_log **48552** · views **16** · changeset_outcome **439** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
+Contadores al render: changesets **523** · defect_log **49092** · views **16** · changeset_outcome **441** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
 

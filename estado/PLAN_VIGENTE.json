@@ -1,41 +1,31 @@
 {
- "fase": "F22-Q-V8.6",
- "modo": "MODO_AUTONOMO_SEGURO",
- "gsh": "c5e8ed8dfe1b3f5328cc1af6e8e6e40c5d477a2e8f53b811267e462d7789d112",
- "db_sha256": "fa4fee357bfdc13d98e1d910d47fa482f9bc871d0a36fff39033d229a70d9d7b",
- "db_bytes": 15351808,
- "corrida": "segunda (P01/P06/P11 en sandbox con llave de entorno)",
- "git_commit": "1eeb153441d054550bd5f3d80932ca3b7f0860e9",
- "tareas": [
-  {"id":"P01","hallazgo":"H1 (re-scoped)","titulo":"NEW-02 EVIDENCIA_ANCLA_ROTA: colision de mayusculas + LOG_T11ADV reescrito + contrato Windows roto","dep":[],"estado":"verde_sandbox","criterio":"NEW-02 VERDE tras remedio (separador->contract_sync->vistas->manifest); negativa FIX_REPORT->ROJO; limpia->VERDE","evidencia":"evidencias/P01/P01_fix2_resultados.json"},
-  {"id":"P02","hallazgo":"H3","titulo":"router KeyError 'router_conforme'","dep":[],"estado":"verde_sandbox","criterio":"positiva exit 0; 3 negativas sin crash; A==B","evidencia":"evidencias/P02/P02_G0_G1_resultados.json"},
-  {"id":"P03","hallazgo":"H2","titulo":"regimen de validate (54 filas defect_log/corrida)","dep":[],"estado":"verde_sandbox","criterio":"--sin-diario: delta 0, DB intacta, A==B","evidencia":"evidencias/P03/P03_G0_G1_resultados.json"},
-  {"id":"P04","hallazgo":"H4","titulo":"PATTERN_CONFORMANCE VERDE 0/0/0","dep":[],"estado":"verde_sandbox","criterio":"0 formas+N>0 -> ROJO; 1 forma -> 746 unidades; negativa armada ROJO","evidencia":"evidencias/P04/P04_G0_G1_resultados.json"},
-  {"id":"P05","hallazgo":"H5","titulo":"criterios vacuos","dep":[],"estado":"verde_sandbox","criterio":"CRIT-066-1 fallable VERDE 0/ROJO armado 1; CRIT-066-2 requiere re-derivacion propia","evidencia":"evidencias/P05/P05_criterios.json"},
-  {"id":"P06","hallazgo":"H6","titulo":"cierre completo: tarjeta 17 pendientes + manifiesto re-anclado","dep":["P01","P03"],"estado":"verde_sandbox","criterio":"tarjeta 'Tareas pendientes: 17'; NEW-02 VERDE; AGENTS-STALE VERDE; AGENTS-NUCLEO VERDE","evidencia":"evidencias/P06/P06_cierre_resultados.json"},
-  {"id":"P07","hallazgo":"H7","titulo":"4 copias tgd_domain_runner + SyntaxWarning \\d","dep":[],"estado":"verde_sandbox","criterio":"r\"\"\" en 3 copias del padre -> 0 warnings; hijo intacto; negativa CONTRACT_DRIFT","evidencia":"evidencias/P07/P07_G0_G1_resultados.json"},
-  {"id":"P08","hallazgo":"H8","titulo":"trigger_journal congelado en #340","dep":[],"estado":"verde_sandbox","criterio":"--evaluar 8->12, max 521, brecha 0; anti-cascada; negativas fail-closed","evidencia":"evidencias/P08/P08_G0_G1_resultados.json"},
-  {"id":"P09","hallazgo":"H9","titulo":"view_progreso vs GATE-PLAN sagas","dep":[],"estado":"verde_sandbox","criterio":"metodo del gate: V8 74->73 == gate","evidencia":"evidencias/P09/P09_sagas.json"},
-  {"id":"P10","hallazgo":"H5/H10","titulo":"zona ciega pre-#156 + candidatos","dep":["P05"],"estado":"spec_redactada","criterio":"ADR-073 borrador ventana #1..#155 + 5 gaps post-#156 (#291-294,#296) + 6 candidatos priorizados","evidencia":"evidencias/P10/P10_medicion.json · P10_ADR-073_borrador.md · P10_spec_borrador.json"},
-  {"id":"P11","hallazgo":"global","titulo":"sandbox global lote P01-P10 unido","dep":["P01","P02","P03","P04","P05","P07","P08","P09"],"estado":"verde_sandbox","criterio":"A==B, kill/resume sin escritura parcial, ataque FIX_REPORT -> ROJO y restaurado, NEW-02 VERDE, contracts VERDE, tarjeta 17","evidencia":"evidencias/P11/P11_global_resultados.json"},
-  {"id":"P12","hallazgo":"AVISO PROPIETARIO","titulo":"llaves comprometidas (TGD_CLAVE_RAIZ + OPENROUTER_API_KEY) por captura en claro","dep":[],"estado":"registrado_no_ejecutado","criterio":"rotacion de la raiz en el mismo paso que P06 (re-firma), costo cero (GSH invariante a la llave); condicion previa de P06","evidencia":"evidencias/P12/P12_AVISO_LLAVES.json","prioridad":"alta"}
+ "fase": "F22-Q-V8.6 · lote P01-P11 APLICADO",
+ "modo": "APLICADO POR LA PUERTA (autorizacion del Propietario, VUELTA 3)",
+ "gsh_antes": "c5e8ed8dfe1b3f5328cc1af6e8e6e40c5d477a2e8f53b811267e462d7789d112",
+ "gsh": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+ "db_sha256": "3bd3e2e71e813a783ecd8b6353c0dc2486d249a6a51899c52cbc104f59bd8106",
+ "db_bytes": 15482880,
+ "eslabones": {"total": 523, "aplicados": 446, "abortados": 77},
+ "cambios": [
+  {"id": 522, "hash_after": "8654308d91de0f9e3bc62e5634195a2698b6deb8551e4c589035c1f5043217be", "ops": ["contract_sync", "criteria_insert x5", "decision_upsert ADR-073", "dependency_add ADR-073->ADR-025", "task_upsert F22QV85R3-LOTE"]},
+  {"id": 523, "hash_after": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08", "ops": ["debt_insert DEUDA-PATTERN-SIN-FORMAS", "task_upsert F22QV85R3-DEUDA-PATTERN"]}
  ],
- "hallazgos_nuevos": [
-  "contract_scan.verificar: 44/44 CONTRACT_DRIFT + 44 CONTRACT_ORPHAN en Windows = bug de separador en el set de huerfanos (os.path.relpath nativo '\\\\' vs claves POSIX '/'). El manifiesto NO puede re-firmar sin este fix (CONTRACT_DRIFT_PUBLICACION).",
-  "Los 44 hashes AST difieren de los almacenados: re-sync en Python 3.15 los re-ancla (candidato HASH-AST-311-313-315 confirmado).",
-  "La tarjeta contaba 'Tareas vivas' como estado='en_progreso' (0), no 'pendiente' (17): el campo era rancia por semantica, no por falta de regeneracion.",
-  "Tras el cierre sandbox quedan 3 ROJOs esperados: OBS-1 (delivered != running por el cambio de estado), GATE-PLAN (#522 del sync standalone sin tarea de cierre), PATTERN_SIN_FORMAS (el hardening P04 ahora dice la verdad: 0 formas)."
- ],
- "lote": {
-   "archivos": ["01_Motor_SSoT/tgd_contract_scan.py","01_Motor_SSoT/tgd_validate.py","01_Motor_SSoT/tgd_pattern_arbiter.py","06_Herramientas_Auditor/tgd_router_intencion.py","06_Herramientas_Auditor/tgd_agents_card.py","06_Herramientas_Auditor/tgd_view_progreso.py","06_Herramientas_Auditor/tgd_domain_runner.py","07_Mecanismos_Dominio/tgd_domain_runner.py","06_Herramientas_Auditor/kit_dominios/tgd_domain_runner.py"],
-   "traspaso": "byte a byte desde sandbox/P11 (validado) via lote_v86.py --apply",
-   "dry_run": "python -B lote_v86.py --dry-run",
-   "rollback": "python -B lote_v86.py --rollback --target <dir> --backup <dir>",
-   "precheck": "GSH == c5e8ed8d... antes de aplicar"
+ "objetivo": {
+  "NEW-02": "VERDE",
+  "contratos": "VERDE 0 drift (44)",
+  "router": "sin crash (fix aplicado)",
+  "tarjeta": "veraz: 17 tareas pendientes, 31 deudas abiertas, GSH 833f1bd3",
+  "GATE-PLAN": "VERDE (anclaje task_upsert #522/#523)",
+  "OBS-1": "VERDE (delivered == running)",
+  "ADVERSARIAL-VERIFIED": "VERDE (battery_proof + TEST-F22-Q-V8.5-CS522)",
+  "PATTERN_CONFORMANCE": "ROJO honesto PATTERN_SIN_FORMAS (754 unidades, 0 formas) — DEUDA-PATTERN-SIN-FORMAS declarada"
  },
- "puntos_propietario": [
-  "Aplicacion real: exige la linea 'AUTORIZO APLICAR POR LA PUERTA EL LOTE P01,P02,P03,P04,P05,P06,P07,P08,P09,P10,P11 TRAS SANDBOX GLOBAL VERDE' + GIT activo (commit 1eeb153).",
-  "P12: rotacion de TGD_CLAVE_RAIZ en el mismo paso que P06 (re-firma); OPENROUTER_API_KEY fuera del core."
- ],
+ "rojos_finales": ["PATTERN_SIN_FORMAS (deuda declarada, condicion: sembrar operation_type en los 36 patrones)"],
+ "deudas_nuevas": ["DEUDA-PATTERN-SIN-FORMAS (declarada, changeset #523)"],
+ "p12": "DEUDA DECLARADA (junto a F22-S-T01); sin rotacion por decision del Propietario (captura truncada, no exposicion completa); OPENROUTER_API_KEY = insumo del oraculo JEV (ADR-021), no fuga",
+ "bateria": {"log": "BATTERY_V86_LOTE.log (anclado)", "resultado": "70/95 conformes", "fallas": "25 pre-existentes (P31 confirmado contra baseline; 16 preflight pre-ley; 4 estado ROJO; 1 JEV env; familia P29-P32=3/4)"},
+ "paquete": {"ruta": "custodia/TGD_V86_LOTE.zip", "sha256": "ca5e3c95d5cdad87079da26cca42813920755a2c9f73a8a5e2312c773ad07152", "bytes": 5287090, "gsh_zip_igual_vivo": true, "miembros": 606},
+ "recibo_externo": "NO_VERIFICADO — sin canal de subida; el zip + sha256 es resguardo interno, no entrega (ley 9)",
+ "git_commit": "pendiente de commit final",
  "actualizado": "2026-11-14"
 }

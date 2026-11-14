@@ -48,7 +48,7 @@ def _norm(s: str) -> str:
 
 
 def _fase_tag(s: str) -> str:
-    """Etiqueta de FASE del motor: el PATRON_FASE del GATE-PLAN
+    r"""Etiqueta de FASE del motor: el PATRON_FASE del GATE-PLAN
     (F\d2[A-Z0-9]*(?:-[A-Z0-9]+)*) NO admite '_'; los guiones bajos se
     vuelven '-' para que la tarea de fase y el motivo del changeset casen
     EXACTO (lección medida: biologia_celular no cerraba)."""

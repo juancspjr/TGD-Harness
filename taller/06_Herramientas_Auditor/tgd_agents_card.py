@@ -110,7 +110,7 @@ def bloque_derivado_texto(raiz):
             "SELECT COUNT(*) FROM debts WHERE estado NOT IN "
             "('cerrada','cancelada')").fetchone()[0]
         no_existe = con.execute(
-            "SELECT COUNT(*) FROM tasks WHERE estado='en_progreso'"
+            "SELECT COUNT(*) FROM tasks WHERE estado='pendiente'"
         ).fetchone()[0]
         # ops tipadas: derivadas de las specs aplicadas (json_each sobre
         # operations) — vocabulario cerrado del registro
@@ -130,7 +130,7 @@ def bloque_derivado_texto(raiz):
         "  como spec)\n"
         f"- **Criterios**: {crit} · **Contratos AST**: {con_tr} · "
         f"**Checks del gate**: 54 · **Disparadores**: {trig}\n"
-        f"- **Deudas abiertas**: {debts_abiertas} · **Tareas vivas**: "
+        f"- **Deudas abiertas**: {debts_abiertas} · **Tareas pendientes**: "
         f"{no_existe}\n"
         "- **Cobertura por check**: VERDE_PARCIAL por diseño — el check 54\n"
         "  examina 66 de ~601 archivos (ventana contratable, ADR-069)\n"
