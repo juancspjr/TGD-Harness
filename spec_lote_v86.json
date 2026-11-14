@@ -1,0 +1,72 @@
+{
+ "spec_version": "1.0",
+ "expect_hash": "c5e8ed8dfe1b3f5328cc1af6e8e6e40c5d477a2e8f53b811267e462d7789d112",
+ "motivo": "F22-Q-V8.5 r3: lote de remediacion H1-H9 — NEW-02 VERDE (evidencia/contratos), router sin crash, PATTERN_CONFORMANCE fail-closed, tarjeta veraz, journal fresco, criterios vacuos re-derivados",
+ "contract_sync": true,
+ "operations": [
+  {
+   "op": "criteria_insert",
+   "criteria": [
+    {
+     "code": "CRIT-066-1-V2",
+     "decision_id": "ADR-066",
+     "criterion": "hash_codigo de todo contrato es no vacio (AST re-anclado)",
+     "severity": "bloqueante",
+     "cotejo": "SELECT COUNT(*) FROM contracts WHERE hash_codigo IS NULL OR TRIM(hash_codigo)=''"
+    },
+    {
+     "code": "CRIT-064-1-V2",
+     "decision_id": "ADR-064",
+     "criterion": "las vistas publicadas cubren al menos las 16 canonicas",
+     "severity": "bloqueante",
+     "cotejo": "SELECT CASE WHEN COUNT(DISTINCT ruta) >= 16 THEN 0 ELSE 1 END FROM views"
+    },
+    {
+     "code": "CRIT-064-2-V2",
+     "decision_id": "ADR-064",
+     "criterion": "las 6 MMD nuevas existen en graph_derivations (>=6)",
+     "severity": "bloqueante",
+     "cotejo": "SELECT CASE WHEN COUNT(*) >= 6 THEN 0 ELSE 1 END FROM graph_derivations"
+    },
+    {
+     "code": "CRIT-065-1-V2",
+     "decision_id": "ADR-065",
+     "criterion": "jev_evaluations conserva su conteo publicado (>=13)",
+     "severity": "bloqueante",
+     "cotejo": "SELECT CASE WHEN COUNT(*) >= 13 THEN 0 ELSE 1 END FROM jev_evaluations"
+    },
+    {
+     "code": "CRIT-067-1-V2",
+     "decision_id": "ADR-067",
+     "criterion": "deliverables conserva los manuales publicados (>=3)",
+     "severity": "bloqueante",
+     "cotejo": "SELECT CASE WHEN COUNT(*) >= 3 THEN 0 ELSE 1 END FROM deliverables"
+    }
+   ]
+  },
+  {
+   "op": "decision_upsert",
+   "id": "ADR-073",
+   "domain": "proceso",
+   "title": "Zona ciega pre-#156 aceptada como techo con ventana declarada",
+   "estado": "accepted",
+   "fecha": "2026-11-14",
+   "decision_txt": "Zona ciega pre-#156 declarada como techo permanente con ventana #1..#155. Reinsertar specs historicas seria reconstruir evidencia (prohibicion 2), no recuperarla. Todo changeset desde #156 viaja con spec anclada (SPEC-ANCLA). Candidatos priorizados en CANDIDATOS_V_NEXT.json."
+  },
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "F22QV85R3-LOTE",
+     "fase": "F22-Q-V8.5",
+     "objetivo": "cierre del lote P01-P10: contract_sync + criterios + ADR-073 + NEW-02/router/PATTERN/tarjeta/journal",
+     "estado": "completada",
+     "prioridad": 1,
+     "changeset_id": 522,
+     "criterio_completitud": "changeset aplicado + validate x2 + NEW-02 VERDE + contratos VERDE",
+     "evidencia": "lote F22-Q-V8.5 r3 (sandbox P11 VERDE; traspaso byte-a-byte)"
+    }
+   ]
+  }
+ ]
+}

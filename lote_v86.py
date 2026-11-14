@@ -65,10 +65,12 @@ def main():
         for p in plan:
             print(f"  {p['ruta']:55s} sha={p['sha_origen'][:16] if p['sha_origen'] else 'FALTA'}")
         print("\nSecuencia post-apply (por la puerta, con llave de entorno):")
-        print("  1) tgd_preflight.py <spec_lote.json>")
-        print("  2) tgd_amend.py <spec_lote.json> --expect-hash <GSH>   (contract_sync en la misma TX)")
-        print("  3) tgd_generate_views.py -> tgd_agents_card.py --generar -> tgd_manifest.py")
-        print("  4) tgd_validate.py x2 (A==B) + tgd_contract_scan.py --verificar")
+        print("  1) tgd_preflight.py <spec_lote_v86.json>   (impacto declarado + battery_proof)")
+        print("  2) tgd_amend.py <spec> --expect-hash <GSH>   (contract_sync en la misma TX + task_upsert de cierre #N)")
+        print("  3) hallazgo TEST-F22-Q-V8.5-CS<N> (check 51) -> journal --evaluar")
+        print("  4) tgd_generate_views.py -> connections_index -> agents_card --generar -> --check stale --salir -> tgd_manifest.py")
+        print("  5) tgd_validate.py x2 (A==B) + tgd_contract_scan.py --verificar")
+        print("  ROJOs declarados tras el cierre: OBS-1 (entrega) y PATTERN_SIN_FORMAS (deuda con condicion de cierre).")
         print("Rollback disponible con --rollback --target <dir> --backup <dir>")
         return
 
