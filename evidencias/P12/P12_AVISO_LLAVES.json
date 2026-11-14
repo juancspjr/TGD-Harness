@@ -1,0 +1,19 @@
+{
+ "tarea": "P12",
+ "hallazgo": "AVISO DEL PROPIETARIO: la captura de pantalla expuso TGD_CLAVE_RAIZ y OPENROUTER_API_KEY en claro",
+ "prioridad": "alta",
+ "estado": "registrado_no_ejecutado",
+ "tratamiento": "ambas llaves se tratan como COMPROMETIDAS",
+ "rotacion_raiz": {
+   "cuando": "en el mismo paso que P06 (re-firma del manifiesto)",
+   "costo": "cero, porque el GSH es invariante a la llave (medido F3/F4)",
+   "condicion_previa_de": "P06",
+   "ejecuta": "el Propietario / la puerta; este agente NO la rota"
+ },
+ "prohibiciones_respetadas": [
+   "no se leyo la llave de archivos",
+   "no se imprimio ni copio a logs/evidencias/specs",
+   "solo se uso como variable de entorno heredada por el proceso (presencia verificada como booleano)"
+ ],
+ "nota": "OPENROUTER_API_KEY no interviene en el core TGD; su rotacion es externa al taller."
+}

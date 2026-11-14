@@ -1,14 +1,15 @@
 {
  "fase": "F22-Q-V8.6",
  "modo": "MODO_AUTONOMO_SEGURO",
- "corrida": "primera",
+ "corrida": "segunda",
  "gsh": "c5e8ed8dfe1b3f5328cc1af6e8e6e40c5d477a2e8f53b811267e462d7789d112",
  "db_sha256": "fa4fee357bfdc13d98e1d910d47fa482f9bc871d0a36fff39033d229a70d9d7b",
  "ancla": {"nucleo": "VERDE", "stale": "VERDE"},
- "ultima_tarea": "P10",
- "puerta": "G6 (sandbox VERDE; P10 spec redactada, no aplicada)",
- "siguiente_accion": "P11 (sandbox global con el lote P01-P10 unido: atacar como sistema, kill/resume, A==B). P06 requiere llave/puerta para re-publicar. La aplicacion real exige la linea AUTORIZO + GIT.",
- "tareas_listas_para_puerta": ["P01","P02","P03","P04","P05","P07","P08","P09","P10"],
- "tareas_bloqueadas": {"P06": "requiere llave (re-firma HMAC) + puerta", "P11": "depende de aplicar el lote"},
+ "git_commit": "1eeb153441d054550bd5f3d80932ca3b7f0860e9",
+ "ultima_tarea": "P11 (global) + P12 registrada",
+ "puerta": "G6 sandbox VERDE — listo para autorizacion",
+ "sandbox_verde": ["P01","P02","P03","P04","P05","P06","P07","P08","P09","P10","P11"],
+ "siguiente_accion": "presentar el lote y pedir la linea de autorizacion. Tras autorizacion: lote_v86.py --apply --i-have-authorization -> preflight -> amend --expect-hash -> cierre (vistas/tarjeta/manifiesto) -> validate x2.",
+ "condiciones_previas": ["P12: rotacion de TGD_CLAVE_RAIZ en el mismo paso que P06", "GIT activo: commit 1eeb153"],
  "verificado_taller_intacto": true
 }
