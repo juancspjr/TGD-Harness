@@ -1,0 +1,2115 @@
+{
+ "spec_version": "1.0",
+ "expect_hash": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+ "motivo": "F22-Q-V8.5 r3: C2 registro de capacidades (ADR-074) — capabilities + 6 junctions + CAP-01..05 + migracion v12 + techo 61440 + deuda de division",
+ "operations": [
+  {
+   "op": "decision_upsert",
+   "id": "ADR-074",
+   "domain": "proceso",
+   "title": "Registro de capacidades como ciudadano de primera clase (C2)",
+   "estado": "accepted",
+   "fecha": "2026-11-14",
+   "decision_txt": "Registro de capacidades como ciudadano de primera clase (C2). (1) Tablas capabilities + 6 junctions; los elements CAP: existentes se ENLAZAN por elements_ref, no se migran ni borran (event sourcing). (2) Op capability_upsert en tgd_telemetry (dispatch generico; precedente #84/#97); el preflight deriva OPERACIONES_VALIDAS y FORMAS por AST. (3) Checks CAP-01..05 ADITIVOS (54 previos intactos): biyeccion registro==mapa C1, COMPLETA exige criterio EJECUTADO, evidencia fresca/ventana, sin huerfanas, CRITERIO-SIN-NEGATIVA. (4) Techo de tgd_amend 57344->61440 B (excepcion ADR-058; 9 B libres medidos) con DEUDA-DIVISION-AMEND: division en <=3 modulos al proximo tope 65536 B o al acumular la proxima op que no quepa. (5) Ventana CAPACIDADES_SIN_NEGATIVA_DESDE=#524: 132 plantilla + 69 propuestos quedan deuda declarada, no amnistiados; CAP-05 rige solo hacia adelante. (6) Migracion v12: 7 tablas + 2 columnas de contraejemplo en criteria; 212 criterios sembrados desde C1.7. (7) INTEGRIDAD: la op no lee llaves; el registro no ejecuta."
+  },
+  {
+   "op": "meta_set",
+   "key": "TECHO_AMEND",
+   "value": "61440"
+  },
+  {
+   "op": "meta_set",
+   "key": "TECHO_AMEND_PROXIMO",
+   "value": "65536"
+  },
+  {
+   "op": "meta_set",
+   "key": "CAPACIDADES_SIN_NEGATIVA_DESDE",
+   "value": "#524"
+  },
+  {
+   "op": "debt_insert",
+   "debts": [
+    {
+     "id": "DEUDA-DIVISION-AMEND",
+     "hallazgo": "tgd_amend.py es un monolito de 58577 B con 23+ ops y solo 9 B libres antes del techo 57344",
+     "categoria": "ley_motor",
+     "motivo": "Division en <=3 modulos por dominio funcional cuando se acumule la proxima op que no quepa o el archivo supere 61440 B (tope autorizado ADR-074); proximo tope duro 65536 B sin excepciones. Precedentes: tgd_telemetry (5 ops), tgd_pattern_arbiter, tgd_battery->f8-f11.",
+     "fecha": "2026-11-14",
+     "plazo": "proximo tope 65536 B o proxima op que no quepa",
+     "estado": "declarada"
+    }
+   ]
+  },
+  {
+   "op": "criteria_insert",
+   "criteria": [
+    {
+     "code": "CAP-01",
+     "decision_id": "ADR-074",
+     "criterion": "BIYECCION: conjunto del registro == conjunto del mapa C1, en ambos sentidos",
+     "severity": "bloqueante",
+     "cotejo": "SELECT CASE WHEN COUNT(*) = 23 THEN 0 ELSE 1 END FROM capabilities; check CAP-01 (tgd_validate)"
+    },
+    {
+     "code": "CAP-02",
+     "decision_id": "ADR-074",
+     "criterion": "COMPLETA-EXIGE-EJECUTADO: anti-join COMPLETA - con >=1 criterio EJECUTADO = 0",
+     "severity": "bloqueante",
+     "cotejo": "SELECT COUNT(*) FROM capabilities WHERE estado='COMPLETA' AND id NOT IN (SELECT cc.capability_id FROM capability_criteria cc JOIN criteria cr ON cr.code=cc.criterion_code WHERE cr.contraejemplo_estado='EJECUTADO'); check CAP-02"
+    },
+    {
+     "code": "CAP-03",
+     "decision_id": "ADR-074",
+     "criterion": "EVIDENCIA-FRESCA: gsh_prueba dentro de la ventana declarada vs GSH vivo",
+     "severity": "bloqueante",
+     "cotejo": "SELECT COUNT(*) FROM capabilities WHERE (gsh_prueba IS NULL OR gsh_prueba <> (SELECT value FROM ssot_meta WHERE key='GLOBAL_STATE_HASH')) AND (ventana IS NULL OR TRIM(ventana)=''); check CAP-03"
+    },
+    {
+     "code": "CAP-04",
+     "decision_id": "ADR-074",
+     "criterion": "SIN-HUERFANA: 0 modulos, 0 elements_ref y estado != DECLARADA = 0",
+     "severity": "bloqueante",
+     "cotejo": "SELECT COUNT(*) FROM capabilities c WHERE c.estado<>'DECLARADA' AND NOT EXISTS (SELECT 1 FROM capability_modules m WHERE m.capability_id=c.id) AND (c.elements_ref IS NULL OR TRIM(c.elements_ref)=''); check CAP-04"
+    },
+    {
+     "code": "CAP-05",
+     "decision_id": "ADR-074",
+     "criterion": "CRITERIO-SIN-NEGATIVA: todo criteria_insert post-ventana exige contraejemplo EJECUTADO",
+     "severity": "bloqueante",
+     "cotejo": "check CAP-05 (ventana CAPACIDADES_SIN_NEGATIVA_DESDE)"
+    }
+   ]
+  },
+  {
+   "op": "capability_upsert",
+   "capacidades": [
+    {
+     "id": "C01",
+     "nombre": "flujos automáticos con intervención mínima",
+     "capa": 4,
+     "adrs": [
+      "ADR-043",
+      "PDR-001",
+      "ADR-060"
+     ],
+     "estado": "SIN_JUEZ",
+     "funcional": "PARCIAL",
+     "evidencia": "6f4f6349f892a6c0a0eb35dabad903707fbc950cf715618709102325335e461a",
+     "gsh_prueba": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+     "ventana": "roles declarados; sin codigo de rol",
+     "motivo_estado": "re-derivar criterios fallables (hoy 0/2); separacion de roles + jueces de contexto",
+     "elements_ref": null,
+     "criteria": [
+      "SEQUENCE_BYPASS",
+      "REEXECUTION_WASTE"
+     ],
+     "modules": [
+      "01_Motor_SSoT/tgd_orchestrator.py",
+      "06_Herramientas_Auditor/tgd_cierre_sesion.py",
+      "06_Herramientas_Auditor/tgd_trigger_engine.py"
+     ],
+     "ops": [],
+     "checks": [
+      "CICLO-7-PUERTAS",
+      "GATE-PLAN"
+     ],
+     "edges": []
+    },
+    {
+     "id": "C02",
+     "nombre": "validación multi-elemento por tarea atómica",
+     "capa": 1,
+     "adrs": [
+      "ADR-048",
+      "ADR-060",
+      "ADR-006"
+     ],
+     "estado": "SIN_JUEZ",
+     "funcional": "VERDE (1 ROJO PATTERN declarado)",
+     "evidencia": "85ad8c6d5e88634a66b0703743363c98e397bebbd1462690655baabba98b5a69",
+     "gsh_prueba": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+     "ventana": "54 checks; 20 con denominador",
+     "motivo_estado": "re-derivar criterios fallables (hoy 0/3); 34 checks sin denominador",
+     "elements_ref": null,
+     "criteria": [
+      "CODE_AHEAD_OF_DOCS",
+      "SKILL_UNAUTHORIZED",
+      "GATE_NONDETERMINISTIC"
+     ],
+     "modules": [
+      "01_Motor_SSoT/tgd_validate.py",
+      "01_Motor_SSoT/tgd_checks_v2.py",
+      "01_Motor_SSoT/tgd_diagnostic_check.py",
+      "01_Motor_SSoT/tgd_check_54.py",
+      "01_Motor_SSoT/tgd_dict_check.py",
+      "01_Motor_SSoT/tgd_tasks_check.py"
+     ],
+     "ops": [],
+     "checks": [
+      "GATE-PLAN",
+      "CICLO-7-PUERTAS",
+      "ANTI-HARDCODEO",
+      "TASKS"
+     ],
+     "edges": [
+      "C04",
+      "C06",
+      "C08",
+      "C11",
+      "C15",
+      "C17",
+      "C18"
+     ]
+    },
+    {
+     "id": "C03",
+     "nombre": "ataques con medición de suficiencia",
+     "capa": 4,
+     "adrs": [
+      "ADR-051",
+      "ADR-021",
+      "PDR-002"
+     ],
+     "estado": "SIN_JUEZ",
+     "funcional": "PARCIAL",
+     "evidencia": "9653ad42a787f5ac2d1b4238a0301c07e21cda33bbb58d4c3296d0acab5e5d8d",
+     "gsh_prueba": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+     "ventana": "70/95 bateria; JEV no operativo",
+     "motivo_estado": "re-derivar criterios fallables (hoy 0/12); suficiencia JEV (residual<eps) no medible sin endpoint",
+     "elements_ref": null,
+     "criteria": [
+      "JEV_BANDA_UMBRAL",
+      "JEV_PISO_DETERMINISTA",
+      "JEV_FAIL_OPEN_CAPA",
+      "JEV_CUARENTENA_LIBERABLE",
+      "JEV_EVIDENCIA_COMPLETA",
+      "JEV_EJE_CRITERIOS",
+      "F12-JEV-GUARD-TOTAL",
+      "ROLE_SIMULATED",
+      "AUTHOR_EQUALS_JUDGE",
+      "ADVISOR_VOTED",
+      "DISSENT_MISSING",
+      "GATE_BLIND_TO_OBJECTIONS"
+     ],
+     "modules": [
+      "01_Motor_SSoT/tgd_battery.py",
+      "01_Motor_SSoT/tgd_battery_f8.py",
+      "01_Motor_SSoT/tgd_battery_f9.py",
+      "01_Motor_SSoT/tgd_battery_f10.py",
+      "01_Motor_SSoT/tgd_battery_f11.py",
+      "01_Motor_SSoT/tgd_battery_f11b.py",
+      "01_Motor_SSoT/tgd_battery_f11c.py",
+      "01_Motor_SSoT/tgd_battery_f11d.py",
+      "01_Motor_SSoT/tgd_battery_f15.py",
+      "01_Motor_SSoT/tgd_battery_f16.py",
+      "01_Motor_SSoT/tgd_jev_api.py"
+     ],
+     "ops": [],
+     "checks": [
+      "ADVERSARIAL-VERIFIED"
+     ],
+     "edges": [
+      "C02",
+      "C07",
+      "C08",
+      "C10",
+      "C22"
+     ]
+    },
+    {
+     "id": "C04",
+     "nombre": "plan adaptativo por ciclo",
+     "capa": 4,
+     "adrs": [
+      "ADR-060",
+      "ADR-046",
+      "ADR-048",
+      "ADR-043"
+     ],
+     "estado": "PARCIAL",
+     "funcional": "VERDE",
+     "evidencia": "6f4f6349f892a6c0a0eb35dabad903707fbc950cf715618709102325335e461a",
+     "gsh_prueba": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+     "ventana": "CICLO-7 y GATE-PLAN VERDE; audit_reasoning 133",
+     "motivo_estado": "re-derivacion adaptativa no medida",
+     "elements_ref": null,
+     "criteria": [],
+     "modules": [
+      "01_Motor_SSoT/tgd_orchestrator.py",
+      "01_Motor_SSoT/tgd_diagnostic_check.py"
+     ],
+     "ops": [],
+     "checks": [
+      "CICLO-7-PUERTAS",
+      "GATE-PLAN"
+     ],
+     "edges": [
+      "C02",
+      "C08"
+     ]
+    },
+    {
+     "id": "C05",
+     "nombre": "JEV como selector de rutas",
+     "capa": 3,
+     "adrs": [
+      "ADR-021",
+      "ADR-044",
+      "ADR-065"
+     ],
+     "estado": "ROTA",
+     "funcional": "ROTA",
+     "evidencia": "9653ad42a787f5ac2d1b4238a0301c07e21cda33bbb58d4c3296d0acab5e5d8d",
+     "gsh_prueba": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+     "ventana": "endpoint 401/403; 0 lectores de gate (PDR-041)",
+     "motivo_estado": "endpoint real + lector de gate",
+     "elements_ref": null,
+     "criteria": [
+      "JEV_BANDA_UMBRAL",
+      "JEV_PISO_DETERMINISTA",
+      "JEV_FAIL_OPEN_CAPA",
+      "JEV_CUARENTENA_LIBERABLE",
+      "JEV_EVIDENCIA_COMPLETA",
+      "JEV_EJE_CRITERIOS",
+      "F12-JEV-GUARD-TOTAL",
+      "CRIT-065-1",
+      "CRIT-065-1-V2"
+     ],
+     "modules": [
+      "01_Motor_SSoT/tgd_jev_api.py"
+     ],
+     "ops": [],
+     "checks": [],
+     "edges": []
+    },
+    {
+     "id": "C06",
+     "nombre": "análisis de hipótesis",
+     "capa": 1,
+     "adrs": [
+      "ADR-024",
+      "ADR-030",
+      "ADR-050"
+     ],
+     "estado": "SIN_JUEZ",
+     "funcional": "PARCIAL",
+     "evidencia": "e7a88dce6fbe0476b0ebb8979bc3c18649623fa46b2e748f3acd5de677045787",
+     "gsh_prueba": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+     "ventana": "373 findings; 110 null",
+     "motivo_estado": "re-derivar criterios fallables (hoy 0/7); audit --verificar ROJO por logs de evidencia ausentes",
+     "elements_ref": null,
+     "criteria": [
+      "F13-NACIMIENTO-EAGER",
+      "F13-QUERY-EJECUTADA",
+      "F13-GUARD-87",
+      "F13-CANAL-JSON",
+      "F13-NUCLEO-UNIVERSAL",
+      "CRIT-083-3",
+      "CRIT-083-5"
+     ],
+     "modules": [
+      "01_Motor_SSoT/tgd_audit.py",
+      "01_Motor_SSoT/tgd_diagnostic_check.py"
+     ],
+     "ops": [],
+     "checks": [
+      "HONESTY",
+      "DIAG-VERIFIED"
+     ],
+     "edges": [
+      "C02",
+      "C08"
+     ]
+    },
+    {
+     "id": "C07",
+     "nombre": "sandbox",
+     "capa": 1,
+     "adrs": [
+      "ADR-026",
+      "PDR-003",
+      "ADR-016"
+     ],
+     "estado": "SIN_JUEZ",
+     "funcional": "VERDE",
+     "evidencia": null,
+     "gsh_prueba": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+     "ventana": "sandbox2 A==B (P11); 95 casos sobre copias",
+     "motivo_estado": "re-derivar criterios fallables (hoy 0/10); sanitize sin --help verificable",
+     "elements_ref": null,
+     "criteria": [
+      "F15-GATE",
+      "F15-GUARD",
+      "F15-HONESTY",
+      "TEST_STATE_INVALID",
+      "TIMEOUT_AS_PASS",
+      "IMPACT_CACHE_STALE",
+      "SILENT_RETIRE",
+      "GRAPH_FAIL_CLOSED",
+      "CORE_LIMPIO",
+      "ONBOARDING_AUTORIZADO"
+     ],
+     "modules": [
+      "01_Motor_SSoT/tgd_apply_change.py",
+      "01_Motor_SSoT/tgd_sanitize.py",
+      "01_Motor_SSoT/tgd_battery.py"
+     ],
+     "ops": [],
+     "checks": [],
+     "edges": [
+      "C02",
+      "C03",
+      "C08",
+      "C22"
+     ]
+    },
+    {
+     "id": "C08",
+     "nombre": "implementación determinista con huella",
+     "capa": 1,
+     "adrs": [
+      "ADR-015",
+      "ADR-068",
+      "ADR-031",
+      "ADR-039"
+     ],
+     "estado": "SIN_JUEZ",
+     "funcional": "VERDE",
+     "evidencia": "ea001a0bf25cb384451be4e2f7782e572ab27efa6e9c3031ac69fdacdd3c6a73",
+     "gsh_prueba": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+     "ventana": "9 archivos byte-a-byte; #522/#523",
+     "motivo_estado": "re-derivar criterios fallables (hoy 0/23); ninguno medido",
+     "elements_ref": null,
+     "criteria": [
+      "TRIGGER_INVENTORY_MISMATCH",
+      "TX_TOKEN_FORGERY",
+      "MANIFEST_SIGNATURE_INVALID",
+      "APP_ID_UNSEALED",
+      "DIARIO_ANCLA_ROTA",
+      "META_ANCLA_ROTA",
+      "VIEWS_ANCLA_ROTA",
+      "CHAIN_ID_GAP",
+      "GOVERNED_TABLE_MISSING",
+      "VIEW_UNPUBLISHED_FILE",
+      "STATE_CHANGED_MID_VALIDATION",
+      "DIARY_FROM_READONLY_PASS",
+      "EVIDENCIA_ANCLA_ROTA",
+      "VIEW_PUBLICATION_BIJECTION",
+      "PUERTA_NO_CANONICA",
+      "AMNISTIA_ARITMETICA",
+      "PROTOCOLO_PUBLICACION",
+      "INSTRUCCIONES_ANCLA",
+      "VEREDICTO_ESTRUCTURADO_HERRAMIENTAS",
+      "CRIT-068-1",
+      "CRIT-068-2",
+      "CRIT-068-3",
+      "F21-IMPACTO"
+     ],
+     "modules": [
+      "01_Motor_SSoT/tgd_amend.py",
+      "01_Motor_SSoT/tgd_apply_change.py",
+      "01_Motor_SSoT/tgd_contract_scan.py",
+      "01_Motor_SSoT/tgd_preflight.py"
+     ],
+     "ops": [
+      "bindings_upsert",
+      "capability_declare",
+      "contract_sync",
+      "criteria_insert",
+      "debt_insert",
+      "debt_update",
+      "decision_upsert",
+      "dependency_add",
+      "dependency_deprecate",
+      "element_insert",
+      "entity_upsert",
+      "flow_add",
+      "flow_route_add",
+      "flow_set",
+      "label_deprecate",
+      "literal_insert",
+      "meta_set",
+      "process_insert",
+      "store_amend",
+      "store_insert",
+      "store_record_upsert",
+      "store_writer_declare",
+      "task_upsert"
+     ],
+     "checks": [
+      "H01",
+      "PREFLIGHT",
+      "SPEC-ANCLA"
+     ],
+     "edges": [
+      "C10",
+      "C15",
+      "C17",
+      "C18"
+     ]
+    },
+    {
+     "id": "C09",
+     "nombre": "absorción de documentación de dominios",
+     "capa": 3,
+     "adrs": [
+      "ADR-018",
+      "ADR-028",
+      "ADR-049",
+      "ADR-071"
+     ],
+     "estado": "DUPLICADA",
+     "funcional": "PARCIAL",
+     "evidencia": "6b201c745c12c071004ebdeb0e52fc58412aaa17b6f1102e44c66d318224ed1f",
+     "gsh_prueba": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+     "ventana": "3 copias padre + 1 hijo; solo Python",
+     "motivo_estado": "deduplicar; extractores no-Python",
+     "elements_ref": null,
+     "criteria": [
+      "MEMORIA_ANCLA_ROTA",
+      "MEMORIA_NO_EJECUTA",
+      "BOVEDA_SIN_TOKENS_PROHIBIDOS",
+      "SIN LENGUAJE EN MEMORIA",
+      "PATTERN_ORIGEN_GOBERNADO",
+      "F18-REGIMEN",
+      "LEY9-L1",
+      "LEY9-L2",
+      "LEY9-L3",
+      "LEY9-L4",
+      "LEY9-L5",
+      "LEY9-L6",
+      "LEY9-L7",
+      "LEY9-L8",
+      "LEY9-L9"
+     ],
+     "modules": [
+      "06_Herramientas_Auditor/tgd_domain_extractor.py",
+      "06_Herramientas_Auditor/tgd_domain_adapter.py",
+      "06_Herramientas_Auditor/tgd_domain_runner.py",
+      "06_Herramientas_Auditor/tgd_domain_diag.py",
+      "06_Herramientas_Auditor/tgd_domain_evaluator.py",
+      "06_Herramientas_Auditor/tgd_criteria_runner.py"
+     ],
+     "ops": [],
+     "checks": [
+      "NEW-04"
+     ],
+     "edges": [
+      "C20"
+     ]
+    },
+    {
+     "id": "C10",
+     "nombre": "grafos adaptativos por stack",
+     "capa": 1,
+     "adrs": [
+      "ADR-004",
+      "ADR-032",
+      "ADR-033",
+      "ADR-035"
+     ],
+     "estado": "SIN_JUEZ",
+     "funcional": "VERDE",
+     "evidencia": null,
+     "gsh_prueba": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+     "ventana": "408 nodos; 97 aristas usa",
+     "motivo_estado": "re-derivar criterios fallables (hoy 0/4); sin adaptadores por stack",
+     "elements_ref": null,
+     "criteria": [
+      "IMPACT_UNRESOLVED",
+      "GRAPH_ORPHAN",
+      "GRAPH_CYCLE",
+      "GRAPH_SYNC_STALE"
+     ],
+     "modules": [
+      "01_Motor_SSoT/tgd_graph.py"
+     ],
+     "ops": [],
+     "checks": [
+      "H07",
+      "OBS-2",
+      "OBS-3"
+     ],
+     "edges": []
+    },
+    {
+     "id": "C11",
+     "nombre": "documentación gestionada por modificación de archivos",
+     "capa": 5,
+     "adrs": [
+      "ADR-010",
+      "ADR-064",
+      "ADR-067",
+      "ADR-028"
+     ],
+     "estado": "SIN_JUEZ",
+     "funcional": "VERDE",
+     "evidencia": "21fcf7de0be4cac5c66a65c774460aab89c88467f67a6065fb0af5a2ca8ae1cd",
+     "gsh_prueba": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+     "ventana": "16/16 vistas; biyeccion",
+     "motivo_estado": "los 3 criterios V2 son inerciales; H01 (16=16=16) es el juez real de la biyeccion",
+     "elements_ref": null,
+     "criteria": [
+      "VIEW_EDITED_BY_HAND",
+      "STATE_OUTDATED",
+      "DELETE_PHYSICAL",
+      "SSOT_META_STALE",
+      "DICT_FLOW_MISSING",
+      "DICT_DRIFT",
+      "DICT_ATOM_UNDEFINED",
+      "FIGURE_LABEL_DUPLICATE",
+      "FIGURE_ROUTE_MISSING",
+      "PREFLIGHT_EVIDENCE_COMPLETA",
+      "CRIT-064-1",
+      "CRIT-064-2",
+      "CRIT-064-1-V2",
+      "CRIT-064-2-V2",
+      "CRIT-067-1",
+      "CRIT-067-1-V2",
+      "F18-REGIMEN"
+     ],
+     "modules": [
+      "01_Motor_SSoT/tgd_generate_views.py",
+      "01_Motor_SSoT/tgd_generate_estado.py",
+      "01_Motor_SSoT/tgd_generate_project_docs.py",
+      "06_Herramientas_Auditor/tgd_unificar_vistas.py"
+     ],
+     "ops": [],
+     "checks": [
+      "H01"
+     ],
+     "edges": []
+    },
+    {
+     "id": "C12",
+     "nombre": "generador de paquetes Linux/Windows para dominios nuevos",
+     "capa": 5,
+     "adrs": [
+      "ADR-016",
+      "ADR-038",
+      "ADR-057",
+      "ADR-067"
+     ],
+     "estado": "SIN_JUEZ",
+     "funcional": "PARCIAL",
+     "evidencia": "176449ee0eb416ab5178dc0c2edda42c787a1402167ecd2e7040161617de0de9",
+     "gsh_prueba": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+     "ventana": "zip ca5e3c95; GSH zip==vivo",
+     "motivo_estado": "CRIT-067-1-V2 reasignado desde C20, pero es inercial; instalador Windows no existe",
+     "elements_ref": null,
+     "criteria": [
+      "CORE_LIMPIO",
+      "CRIT-067-1",
+      "CRIT-067-1-V2",
+      "ONBOARDING_AUTORIZADO"
+     ],
+     "modules": [
+      "01_Motor_SSoT/tgd_package.py"
+     ],
+     "ops": [],
+     "checks": [
+      "OBS-1",
+      "HIJO-VERIFIED"
+     ],
+     "edges": [
+      "C03",
+      "C07",
+      "C22"
+     ]
+    },
+    {
+     "id": "C13",
+     "nombre": "multi-lenguaje",
+     "capa": 3,
+     "adrs": [
+      "ADR-008",
+      "ADR-003",
+      "ADR-069"
+     ],
+     "estado": "PARCIAL",
+     "funcional": "CANARY (json/md/csv 251/251 + 3 negativas; sin activacion)",
+     "evidencia": null,
+     "gsh_prueba": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+     "ventana": "44 contratos Python; 0 TS/Rust",
+     "motivo_estado": "extractores CAP:EXTRACTOR_* en probacion (elements); falta activacion por la puerta y extractores de lenguajes de codigo",
+     "elements_ref": "CAP:EXTRACTOR_CSV_STDLIB,CAP:EXTRACTOR_JSON_STDLIB,CAP:EXTRACTOR_MARKDOWN_STDLIB",
+     "criteria": [
+      "ADAPTER_UNDECLARED",
+      "BUILD_MODE_SCOPE",
+      "CORE_LEAK",
+      "CONTRACT_MISSING",
+      "CONTRACT_DRIFT",
+      "FILE_TOO_LARGE",
+      "HEADER_LINE_MISSING",
+      "CONTRACT_FANOUT_EXCEEDED",
+      "CRIT-069-1",
+      "CRIT-069-2",
+      "CRIT-069-3",
+      "CRIT-069-4",
+      "CRIT-083-1",
+      "CRIT-083-2",
+      "CRIT-083-4"
+     ],
+     "modules": [],
+     "ops": [],
+     "checks": [
+      "F09",
+      "MONO"
+     ],
+     "edges": []
+    },
+    {
+     "id": "C14",
+     "nombre": "adquisición de skills/MCP/plugins/tools con registro permisivo",
+     "capa": 3,
+     "adrs": [
+      "ADR-011",
+      "ADR-053",
+      "PDR-004",
+      "PDR-008"
+     ],
+     "estado": "SIN_JUEZ",
+     "funcional": "PARCIAL",
+     "evidencia": "8c0e776763585a7442646a729ca1cf5a4254c1169446763e547b2c24d6b43f07",
+     "gsh_prueba": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+     "ventana": "registro 29 entradas",
+     "motivo_estado": "re-derivar criterios fallables (hoy 0/7); broker P26 falla pre-existente; registro permisivo no probado",
+     "elements_ref": null,
+     "criteria": [
+      "MCP_UNAUTHORIZED",
+      "VIEW_READ_FROM_PDF",
+      "SKILL_ON_PROBATION_WRITE",
+      "AMENDMENT_UNSIGNED",
+      "ABSORPTION_GATE_BYPASS",
+      "ADVISORY_EXECUTED",
+      "N1_BASELINE_MISSING"
+     ],
+     "modules": [
+      "06_Herramientas_Auditor/tgd_scanner_contexto.py",
+      "01_Motor_SSoT/tgd_broker.py"
+     ],
+     "ops": [],
+     "checks": [],
+     "edges": []
+    },
+    {
+     "id": "C15",
+     "nombre": "gestión de decisiones",
+     "capa": 1,
+     "adrs": [
+      "ADR-000",
+      "ADR-001",
+      "ADR-006",
+      "ADR-050"
+     ],
+     "estado": "SIN_JUEZ",
+     "funcional": "VERDE",
+     "evidencia": null,
+     "gsh_prueba": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+     "ventana": "83 decisiones; 54 con criterios",
+     "motivo_estado": "re-derivar criterios fallables (hoy 0/12); 29 ADRs sin criterios",
+     "elements_ref": null,
+     "criteria": [
+      "DOCS_MISSING",
+      "LEVEL1_DIRECT_WRITE",
+      "HIERARCHY_VIOLATION",
+      "RECORD_SCHEMA_INVALID",
+      "NUMBERING_GAP",
+      "STATE_UNKNOWN",
+      "SUPERSEDE_MISSING",
+      "CODE_AHEAD_OF_DOCS",
+      "SKILL_UNAUTHORIZED",
+      "GATE_NONDETERMINISTIC",
+      "CRIT-083-3",
+      "CRIT-083-5"
+     ],
+     "modules": [
+      "01_Motor_SSoT/tgd_amend.py",
+      "01_Motor_SSoT/tgd_diagnostic_check.py"
+     ],
+     "ops": [
+      "bindings_upsert",
+      "capability_declare",
+      "contract_sync",
+      "criteria_insert",
+      "debt_insert",
+      "debt_update",
+      "decision_upsert",
+      "dependency_add",
+      "dependency_deprecate",
+      "element_insert",
+      "entity_upsert",
+      "flow_add",
+      "flow_route_add",
+      "flow_set",
+      "label_deprecate",
+      "literal_insert",
+      "meta_set",
+      "process_insert",
+      "store_amend",
+      "store_insert",
+      "store_record_upsert",
+      "store_writer_declare",
+      "task_upsert"
+     ],
+     "checks": [
+      "INTEGRIDAD-DECISION",
+      "NEW-01"
+     ],
+     "edges": [
+      "C02",
+      "C08",
+      "C10",
+      "C17",
+      "C18"
+     ]
+    },
+    {
+     "id": "C16",
+     "nombre": "autoregeneración ante rompimiento",
+     "capa": 4,
+     "adrs": [
+      "ADR-016",
+      "ADR-025",
+      "ADR-026",
+      "ADR-073"
+     ],
+     "estado": "ROTA",
+     "funcional": "ROTA",
+     "evidencia": "7f68550f407a3263751ecbf8c51483e4bafe7481d012a10c6d9caf645abfd7c1",
+     "gsh_prueba": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+     "ventana": "evolve exit 1 (NEW-E)",
+     "motivo_estado": "evolve rechaza el arbol por rastro ADR-069",
+     "elements_ref": null,
+     "criteria": [
+      "CORE_LIMPIO",
+      "ONBOARDING_AUTORIZADO",
+      "F15-GATE",
+      "F15-GUARD",
+      "F15-HONESTY"
+     ],
+     "modules": [
+      "01_Motor_SSoT/tgd_restore.py",
+      "01_Motor_SSoT/tgd_sanitize.py",
+      "01_Motor_SSoT/tgd_evolve.py"
+     ],
+     "ops": [],
+     "checks": [
+      "F05"
+     ],
+     "edges": []
+    },
+    {
+     "id": "C17",
+     "nombre": "automejora del TGD",
+     "capa": 4,
+     "adrs": [
+      "PDR-005",
+      "ADR-018",
+      "ADR-027",
+      "ADR-019"
+     ],
+     "estado": "ROTA",
+     "funcional": "ROTA",
+     "evidencia": "7f68550f407a3263751ecbf8c51483e4bafe7481d012a10c6d9caf645abfd7c1",
+     "gsh_prueba": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+     "ventana": "evolve ROTA; PATTERN_SIN_FORMAS",
+     "motivo_estado": "evolve + formas",
+     "elements_ref": null,
+     "criteria": [
+      "BUILD_ORDER_VIOLATION",
+      "MODE_UNDECLARED",
+      "README_DRIFT",
+      "MEMORIA_ANCLA_ROTA",
+      "MEMORIA_NO_EJECUTA",
+      "BOVEDA_SIN_TOKENS_PROHIBIDOS",
+      "SIN LENGUAJE EN MEMORIA",
+      "PATTERN_ORIGEN_GOBERNADO",
+      "F16-HELP-PATTERN",
+      "F16-CONFORMANCE",
+      "F16-ARBITER",
+      "F16-RULES-EXEC",
+      "F16-FOUNDERS",
+      "F16-PROC-ARBITER",
+      "F16-NO-FARM",
+      "F16-BUDGET",
+      "F16-METRIC",
+      "USO_GOBERNADO_V4",
+      "USAGE_DOUBLE_LOG",
+      "USAGE_VEREDICTO_JUEZ",
+      "DENOMINADOR_COMPLETO",
+      "MEMORIA_QUERY_ONLY",
+      "BAYES_EN_COMPILACION",
+      "DUMP_NO_ES_USO",
+      "BOVEDA_SIN_TELEMETRIA_CRUDA",
+      "SIN_AMNISTIAS_FASE8",
+      "A8_D1_YA_SEMBRADA_JSON",
+      "A8_D2_EXPLICA_ACOTADO"
+     ],
+     "modules": [
+      "01_Motor_SSoT/tgd_evolve.py",
+      "01_Motor_SSoT/tgd_memory_compiler.py",
+      "01_Motor_SSoT/tgd_pattern_arbiter.py"
+     ],
+     "ops": [],
+     "checks": [],
+     "edges": [
+      "C06",
+      "C08",
+      "C15"
+     ]
+    },
+    {
+     "id": "C18",
+     "nombre": "memoria de patrones agnósticos",
+     "capa": 4,
+     "adrs": [
+      "ADR-018",
+      "ADR-027",
+      "ADR-019",
+      "ADR-046"
+     ],
+     "estado": "SIN_JUEZ",
+     "funcional": "PARCIAL",
+     "evidencia": "9c2fcf3fdf3b9f63314d11ea4275d4300b778b714875079d4c7b729b8f766e4a",
+     "gsh_prueba": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+     "ventana": "42 patrones; 36 operation sin operation_type",
+     "motivo_estado": "re-derivar criterios fallables (hoy 0/25); sembrar operation_type (fase propia)",
+     "elements_ref": null,
+     "criteria": [
+      "MEMORIA_ANCLA_ROTA",
+      "MEMORIA_NO_EJECUTA",
+      "BOVEDA_SIN_TOKENS_PROHIBIDOS",
+      "SIN LENGUAJE EN MEMORIA",
+      "PATTERN_ORIGEN_GOBERNADO",
+      "F16-HELP-PATTERN",
+      "F16-CONFORMANCE",
+      "F16-ARBITER",
+      "F16-RULES-EXEC",
+      "F16-FOUNDERS",
+      "F16-PROC-ARBITER",
+      "F16-NO-FARM",
+      "F16-BUDGET",
+      "F16-METRIC",
+      "USO_GOBERNADO_V4",
+      "USAGE_DOUBLE_LOG",
+      "USAGE_VEREDICTO_JUEZ",
+      "DENOMINADOR_COMPLETO",
+      "MEMORIA_QUERY_ONLY",
+      "BAYES_EN_COMPILACION",
+      "DUMP_NO_ES_USO",
+      "BOVEDA_SIN_TELEMETRIA_CRUDA",
+      "SIN_AMNISTIAS_FASE8",
+      "A8_D1_YA_SEMBRADA_JSON",
+      "A8_D2_EXPLICA_ACOTADO"
+     ],
+     "modules": [
+      "01_Motor_SSoT/tgd_memory.py",
+      "01_Motor_SSoT/tgd_memory_compiler.py",
+      "01_Motor_SSoT/tgd_pattern_arbiter.py"
+     ],
+     "ops": [],
+     "checks": [
+      "NEW-05",
+      "PATTERN"
+     ],
+     "edges": [
+      "C06",
+      "C08",
+      "C15"
+     ]
+    },
+    {
+     "id": "C19",
+     "nombre": "memoria de proyecto",
+     "capa": 4,
+     "adrs": [
+      "ADR-018",
+      "ADR-019",
+      "ADR-MICROTEST-CTX",
+      "ADR-028"
+     ],
+     "estado": "SIN_JUEZ",
+     "funcional": "PARCIAL",
+     "evidencia": "9c2fcf3fdf3b9f63314d11ea4275d4300b778b714875079d4c7b729b8f766e4a",
+     "gsh_prueba": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+     "ventana": "TGD_Pattern_Vault; 0 uso fresco medido",
+     "motivo_estado": "re-derivar criterios fallables (hoy 0/18); sin evidencia de uso fresco",
+     "elements_ref": null,
+     "criteria": [
+      "MEMORIA_ANCLA_ROTA",
+      "MEMORIA_NO_EJECUTA",
+      "BOVEDA_SIN_TOKENS_PROHIBIDOS",
+      "SIN LENGUAJE EN MEMORIA",
+      "PATTERN_ORIGEN_GOBERNADO",
+      "USO_GOBERNADO_V4",
+      "USAGE_DOUBLE_LOG",
+      "USAGE_VEREDICTO_JUEZ",
+      "DENOMINADOR_COMPLETO",
+      "MEMORIA_QUERY_ONLY",
+      "BAYES_EN_COMPILACION",
+      "DUMP_NO_ES_USO",
+      "BOVEDA_SIN_TELEMETRIA_CRUDA",
+      "SIN_AMNISTIAS_FASE8",
+      "A8_D1_YA_SEMBRADA_JSON",
+      "A8_D2_EXPLICA_ACOTADO",
+      "MT-CONTEXTO-HONESTO",
+      "F18-REGIMEN"
+     ],
+     "modules": [
+      "01_Motor_SSoT/tgd_memory.py",
+      "01_Motor_SSoT/tgd_memory_compiler.py"
+     ],
+     "ops": [],
+     "checks": [
+      "NEW-05",
+      "NEW-06"
+     ],
+     "edges": []
+    },
+    {
+     "id": "C20",
+     "nombre": "generador de harness/skills adaptativo por dominio",
+     "capa": 5,
+     "adrs": [
+      "ADR-028",
+      "ADR-071"
+     ],
+     "estado": "DUPLICADA",
+     "funcional": "PARCIAL",
+     "evidencia": "6b201c745c12c071004ebdeb0e52fc58412aaa17b6f1102e44c66d318224ed1f",
+     "gsh_prueba": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+     "ventana": "kit = copia de 07 (6x2)",
+     "motivo_estado": "CRIT-067-1-V2 se reasigno a C12 (pertenece a manuales/paquete, no al harness)",
+     "elements_ref": null,
+     "criteria": [
+      "F18-REGIMEN",
+      "LEY9-L1",
+      "LEY9-L2",
+      "LEY9-L3",
+      "LEY9-L4",
+      "LEY9-L5",
+      "LEY9-L6",
+      "LEY9-L7",
+      "LEY9-L8",
+      "LEY9-L9"
+     ],
+     "modules": [
+      "06_Herramientas_Auditor/kit_dominios/tgd_domain_runner.py",
+      "06_Herramientas_Auditor/kit_dominios/tgd_domain_extractor.py",
+      "06_Herramientas_Auditor/kit_dominios/tgd_domain_adapter.py",
+      "06_Herramientas_Auditor/kit_dominios/tgd_domain_diag.py",
+      "06_Herramientas_Auditor/kit_dominios/tgd_domain_evaluator.py",
+      "06_Herramientas_Auditor/kit_dominios/tgd_criteria_runner.py"
+     ],
+     "ops": [],
+     "checks": [],
+     "edges": [
+      "C09"
+     ]
+    },
+    {
+     "id": "C21",
+     "nombre": "gestión de cualquier arquitectura",
+     "capa": 2,
+     "adrs": [
+      "ADR-008"
+     ],
+     "estado": "DECLARADA",
+     "funcional": "AUSENTE",
+     "evidencia": null,
+     "gsh_prueba": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+     "ventana": "hexagonal declarada; solo Python",
+     "motivo_estado": "adaptadores por arquitectura",
+     "elements_ref": null,
+     "criteria": [
+      "ADAPTER_UNDECLARED",
+      "BUILD_MODE_SCOPE",
+      "CORE_LEAK"
+     ],
+     "modules": [],
+     "ops": [],
+     "checks": [],
+     "edges": []
+    },
+    {
+     "id": "C22",
+     "nombre": "sistema adversarial determinista",
+     "capa": 4,
+     "adrs": [
+      "ADR-051",
+      "PDR-002",
+      "ADR-006",
+      "ADR-024"
+     ],
+     "estado": "SIN_JUEZ",
+     "funcional": "PARCIAL",
+     "evidencia": null,
+     "gsh_prueba": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+     "ventana": "70/95; A==B (P11)",
+     "motivo_estado": "re-derivar criterios fallables (hoy 0/13); P31 pre-existente; 25 fallas",
+     "elements_ref": null,
+     "criteria": [
+      "ROLE_SIMULATED",
+      "AUTHOR_EQUALS_JUDGE",
+      "ADVISOR_VOTED",
+      "DISSENT_MISSING",
+      "GATE_BLIND_TO_OBJECTIONS",
+      "CODE_AHEAD_OF_DOCS",
+      "SKILL_UNAUTHORIZED",
+      "GATE_NONDETERMINISTIC",
+      "F13-NACIMIENTO-EAGER",
+      "F13-QUERY-EJECUTADA",
+      "F13-GUARD-87",
+      "F13-CANAL-JSON",
+      "F13-NUCLEO-UNIVERSAL"
+     ],
+     "modules": [
+      "01_Motor_SSoT/tgd_battery.py",
+      "01_Motor_SSoT/tgd_battery_f8.py",
+      "01_Motor_SSoT/tgd_battery_f9.py",
+      "01_Motor_SSoT/tgd_battery_f10.py",
+      "01_Motor_SSoT/tgd_battery_f11.py",
+      "01_Motor_SSoT/tgd_battery_f11b.py",
+      "01_Motor_SSoT/tgd_battery_f11c.py",
+      "01_Motor_SSoT/tgd_battery_f11d.py",
+      "01_Motor_SSoT/tgd_battery_f15.py",
+      "01_Motor_SSoT/tgd_battery_f16.py"
+     ],
+     "ops": [],
+     "checks": [
+      "ADVERSARIAL-VERIFIED"
+     ],
+     "edges": [
+      "C02",
+      "C03",
+      "C07",
+      "C08",
+      "C10"
+     ]
+    },
+    {
+     "id": "C23",
+     "nombre": "orquestación y separación de roles con jueces de contexto acumulativo",
+     "capa": 4,
+     "adrs": [
+      "ADR-043",
+      "ADR-044",
+      "ADR-050",
+      "PDR-002"
+     ],
+     "estado": "SIN_JUEZ",
+     "funcional": "AUSENTE",
+     "evidencia": "6f4f6349f892a6c0a0eb35dabad903707fbc950cf715618709102325335e461a",
+     "gsh_prueba": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+     "ventana": "roles declarados; sin codigo de rol",
+     "motivo_estado": "re-derivar criterios fallables (hoy 0/7); implementar roles + jueces de contexto",
+     "elements_ref": null,
+     "criteria": [
+      "CRIT-083-3",
+      "CRIT-083-5",
+      "ROLE_SIMULATED",
+      "AUTHOR_EQUALS_JUDGE",
+      "ADVISOR_VOTED",
+      "DISSENT_MISSING",
+      "GATE_BLIND_TO_OBJECTIONS"
+     ],
+     "modules": [
+      "01_Motor_SSoT/tgd_orchestrator.py"
+     ],
+     "ops": [],
+     "checks": [],
+     "edges": []
+    }
+   ],
+   "criterios_estado": {
+    "DOCS_MISSING": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "LEVEL1_DIRECT_WRITE": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "HIERARCHY_VIOLATION": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "RECORD_SCHEMA_INVALID": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "NUMBERING_GAP": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "STATE_UNKNOWN": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "SUPERSEDE_MISSING": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "ROOT_MISMATCH": [
+     "INVERIFICABLE_HOY",
+     "derivado"
+    ],
+    "SIGNATURE_INVALID": [
+     "INVERIFICABLE_HOY",
+     "derivado"
+    ],
+    "ANCHOR_STALE": [
+     "INVERIFICABLE_HOY",
+     "derivado"
+    ],
+    "BACKDATE_ATTEMPT": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "EMPTY_STORE": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "CONTRACT_MISSING": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "CONTRACT_DRIFT": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "FILE_TOO_LARGE": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "HEADER_LINE_MISSING": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "CONTRACT_FANOUT_EXCEEDED": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "IMPACT_UNRESOLVED": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "GRAPH_ORPHAN": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "GRAPH_CYCLE": [
+     "PROPUESTO_ESPECIFICO",
+     "derivado"
+    ],
+    "GRAPH_SYNC_STALE": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "CANON_REQ_UNMAPPED": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "HUMAN_REVIEW_PENDING": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "SOURCE_CITATION_MISSING": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "CODE_AHEAD_OF_DOCS": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "SKILL_UNAUTHORIZED": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "GATE_NONDETERMINISTIC": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "CONTEXT_TABLE_MISSING": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "CACHE_STALE": [
+     "INVERIFICABLE_HOY",
+     "derivado"
+    ],
+    "DOUBLE_WRITE": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "CACHE_KEY_AMBIGUOUS": [
+     "INVERIFICABLE_HOY",
+     "derivado"
+    ],
+    "STORE_WRITER_UNDECLARED": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "ADAPTER_UNDECLARED": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "BUILD_MODE_SCOPE": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "CORE_LEAK": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "REPOSITORY_BYPASS": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "INDEX_ROOT_MISMATCH": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "INDEX_AS_TRUTH": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "BINARY_ARTIFACT_UNHASHED": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "WAL_MODE_OFF": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "D8_RECONSTRUCTIBLE": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "VIEW_EDITED_BY_HAND": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "STATE_OUTDATED": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "DELETE_PHYSICAL": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "SSOT_META_STALE": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "DICT_FLOW_MISSING": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "DICT_DRIFT": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "DICT_ATOM_UNDEFINED": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "FIGURE_LABEL_DUPLICATE": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "FIGURE_ROUTE_MISSING": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "PREFLIGHT_EVIDENCE_COMPLETA": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "MCP_UNAUTHORIZED": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "VIEW_READ_FROM_PDF": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "EVIDENCE_CURATION_BIAS": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "GATE_EDIT_REQUIRES_AMENDMENT": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "DEP_ENDPOINT_UNDECLARED": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "F12-VERDAD-ANTES-CODIGO": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "PROCESS_FANOUT_EXCEEDED": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "SCOPE_LIMITS_DECLARED": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "SCOPE_CREEP": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "F12-EVID-VIVAS-POR-NOMBRE": [
+     "PROPUESTO_ESPECIFICO",
+     "bateria_citada"
+    ],
+    "F12-AUTHORIZER-DEFENSA-PROFUNDIDAD": [
+     "PROPUESTO_ESPECIFICO",
+     "bateria_citada"
+    ],
+    "TRIGGER_INVENTORY_MISMATCH": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "TX_TOKEN_FORGERY": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "MANIFEST_SIGNATURE_INVALID": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "APP_ID_UNSEALED": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "DIARIO_ANCLA_ROTA": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "META_ANCLA_ROTA": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "VIEWS_ANCLA_ROTA": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "CHAIN_ID_GAP": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "GOVERNED_TABLE_MISSING": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "VIEW_UNPUBLISHED_FILE": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "STATE_CHANGED_MID_VALIDATION": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "DIARY_FROM_READONLY_PASS": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "EVIDENCIA_ANCLA_ROTA": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "VIEW_PUBLICATION_BIJECTION": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "PUERTA_NO_CANONICA": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "AMNISTIA_ARITMETICA": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "PROTOCOLO_PUBLICACION": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "INSTRUCCIONES_ANCLA": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "VEREDICTO_ESTRUCTURADO_HERRAMIENTAS": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "CORE_LIMPIO": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "ONBOARDING_AUTORIZADO": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "DOMINIO_SIN_ANCLAR": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "SCHEMA_FUTURE_REJECTED": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "F12-SCHEMA-MONOTONA": [
+     "PROPUESTO_ESPECIFICO",
+     "bateria_citada"
+    ],
+    "F13-SCHEMA-MONOTONA-CHECK36": [
+     "PROPUESTO_ESPECIFICO",
+     "bateria_citada"
+    ],
+    "MEMORIA_ANCLA_ROTA": [
+     "PROPUESTO_ESPECIFICO",
+     "bateria_citada"
+    ],
+    "MEMORIA_NO_EJECUTA": [
+     "PROPUESTO_ESPECIFICO",
+     "bateria_citada"
+    ],
+    "BOVEDA_SIN_TOKENS_PROHIBIDOS": [
+     "PROPUESTO_ESPECIFICO",
+     "bateria_citada"
+    ],
+    "SIN LENGUAJE EN MEMORIA": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "PATTERN_ORIGEN_GOBERNADO": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "USO_GOBERNADO_V4": [
+     "PROPUESTO_ESPECIFICO",
+     "bateria_citada"
+    ],
+    "USAGE_DOUBLE_LOG": [
+     "PROPUESTO_ESPECIFICO",
+     "bateria_citada"
+    ],
+    "USAGE_VEREDICTO_JUEZ": [
+     "PROPUESTO_ESPECIFICO",
+     "bateria_citada"
+    ],
+    "DENOMINADOR_COMPLETO": [
+     "PROPUESTO_ESPECIFICO",
+     "bateria_citada"
+    ],
+    "MEMORIA_QUERY_ONLY": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "BAYES_EN_COMPILACION": [
+     "PROPUESTO_ESPECIFICO",
+     "bateria_citada"
+    ],
+    "DUMP_NO_ES_USO": [
+     "PROPUESTO_ESPECIFICO",
+     "bateria_citada"
+    ],
+    "BOVEDA_SIN_TELEMETRIA_CRUDA": [
+     "PROPUESTO_ESPECIFICO",
+     "bateria_citada"
+    ],
+    "SIN_AMNISTIAS_FASE8": [
+     "PROPUESTO_ESPECIFICO",
+     "bateria_citada"
+    ],
+    "A8_D1_YA_SEMBRADA_JSON": [
+     "PROPUESTO_ESPECIFICO",
+     "bateria_citada"
+    ],
+    "A8_D2_EXPLICA_ACOTADO": [
+     "PROPUESTO_ESPECIFICO",
+     "bateria_citada"
+    ],
+    "USO_RETROACTIVO_CONVERGENTE": [
+     "PROPUESTO_ESPECIFICO",
+     "bateria_citada"
+    ],
+    "JEV_BANDA_UMBRAL": [
+     "PROPUESTO_ESPECIFICO",
+     "bateria_citada"
+    ],
+    "JEV_PISO_DETERMINISTA": [
+     "PROPUESTO_ESPECIFICO",
+     "bateria_citada"
+    ],
+    "JEV_FAIL_OPEN_CAPA": [
+     "PROPUESTO_ESPECIFICO",
+     "bateria_citada"
+    ],
+    "JEV_CUARENTENA_LIBERABLE": [
+     "PROPUESTO_ESPECIFICO",
+     "bateria_citada"
+    ],
+    "JEV_EVIDENCIA_COMPLETA": [
+     "PROPUESTO_ESPECIFICO",
+     "bateria_citada"
+    ],
+    "JEV_EJE_CRITERIOS": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "F12-JEV-GUARD-TOTAL": [
+     "PROPUESTO_ESPECIFICO",
+     "bateria_citada"
+    ],
+    "F13-HSM-TRIGGERS": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "F13-COBERTURA-COMPLETA": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "F13-TECHO-52K-NOTA": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "F13-NACIMIENTO-EAGER": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "F13-QUERY-EJECUTADA": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "F13-GUARD-87": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "F13-CANAL-JSON": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "F13-NUCLEO-UNIVERSAL": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "F15-GATE": [
+     "PROPUESTO_ESPECIFICO",
+     "bateria_citada"
+    ],
+    "F15-GUARD": [
+     "PROPUESTO_ESPECIFICO",
+     "bateria_citada"
+    ],
+    "F15-HONESTY": [
+     "PROPUESTO_ESPECIFICO",
+     "bateria_citada"
+    ],
+    "F16-HELP-PATTERN": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "F16-CONFORMANCE": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "F16-ARBITER": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "F16-RULES-EXEC": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "F16-FOUNDERS": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "F16-PROC-ARBITER": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "F16-NO-FARM": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "F16-BUDGET": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "F16-METRIC": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "F18-REGIMEN": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "F21-IMPACTO": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "CRIT-083-3": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "CRIT-083-5": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "CRIT-064-1": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "CRIT-064-2": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "CRIT-064-1-V2": [
+     "EJECUTADO",
+     "derivado"
+    ],
+    "CRIT-064-2-V2": [
+     "EJECUTADO",
+     "derivado"
+    ],
+    "CRIT-065-1": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "CRIT-065-1-V2": [
+     "EJECUTADO",
+     "derivado"
+    ],
+    "CRIT-066-1": [
+     "PROPUESTO_ESPECIFICO",
+     "derivado"
+    ],
+    "CRIT-066-2": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "CRIT-066-1-V2": [
+     "EJECUTADO",
+     "derivado"
+    ],
+    "CRIT-067-1": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "CRIT-067-1-V2": [
+     "EJECUTADO",
+     "derivado"
+    ],
+    "CRIT-068-1": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "CRIT-068-2": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "CRIT-068-3": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "CRIT-069-1": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "CRIT-069-2": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "CRIT-069-3": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "CRIT-069-4": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "CRIT-083-1": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "CRIT-083-2": [
+     "PROPUESTO_ESPECIFICO",
+     "bateria_citada"
+    ],
+    "CRIT-083-4": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "CRIT-070-1": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "CRIT-070-2": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "CRIT-070-3": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "CRIT-083-6": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "LEY9-L1": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "LEY9-L2": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "LEY9-L3": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "LEY9-L4": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "LEY9-L5": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "LEY9-L6": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "LEY9-L7": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "LEY9-L8": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "LEY9-L9": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "AGENTS-STALE-C1": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "AGENTS-STALE-C2": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "AGENTS-NUCLEO-C3": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "AGENTS-DOMINIO-C4": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "ENTREGA-AUTOCERT-C5": [
+     "PROPUESTO_ESPECIFICO",
+     "cotejo_literal"
+    ],
+    "CAFE_ESCRITOR_UNICO": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "CAFE_NADA_SQL_LIBRE": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "MT-CONTEXTO-HONESTO": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "C-MULTIMEDIA_USB-MOD-10": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "C-MULTIMEDIA_USB-MOD-ACT": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "C-MULTIMEDIA_USB-MOD-CICLO": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "PRINCIPLE_BROKEN": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "UNDECLARED_FLOW": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "SEQUENCE_BYPASS": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "REEXECUTION_WASTE": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "ROLE_SIMULATED": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "AUTHOR_EQUALS_JUDGE": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "ADVISOR_VOTED": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "DISSENT_MISSING": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "GATE_BLIND_TO_OBJECTIONS": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "TEST_STATE_INVALID": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "TIMEOUT_AS_PASS": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "IMPACT_CACHE_STALE": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "SILENT_RETIRE": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "GRAPH_FAIL_CLOSED": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "SKILL_ON_PROBATION_WRITE": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "AMENDMENT_UNSIGNED": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "ABSORPTION_GATE_BYPASS": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "ADVISORY_EXECUTED": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "BUILD_ORDER_VIOLATION": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "MODE_UNDECLARED": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "README_DRIFT": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "HUMAN_GATE_SKIPPED": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "AGENT_FOR_HUMAN": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "UNDECLARED_HUMAN_POINT": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "BUDGET_EXCEEDED": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "DEBT_UNSIGNED": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "DEBT_EXPIRED_BLOCKING": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "WAIVER_UNSIGNED": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "N1_BASELINE_MISSING": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "GATE_DOUBLE_MISMATCH": [
+     "INVERIFICABLE_HOY",
+     "derivado"
+    ],
+    "HUMAN_SLA_EXPIRED": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "IMPACT_FLOW_BYPASSED": [
+     "PLANTILLA_NO_EJECUTADA",
+     "plantilla"
+    ],
+    "CAP-01": [
+     "EJECUTADO",
+     "derivado"
+    ],
+    "CAP-02": [
+     "EJECUTADO",
+     "derivado"
+    ],
+    "CAP-03": [
+     "EJECUTADO",
+     "derivado"
+    ],
+    "CAP-04": [
+     "EJECUTADO",
+     "derivado"
+    ],
+    "CAP-05": [
+     "EJECUTADO",
+     "derivado"
+    ]
+   }
+  },
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "F22QV85R3-C2",
+     "fase": "F22-Q-V8.5",
+     "objetivo": "C2 registro de capacidades (ADR-074) + checks CAP-01..05 + migracion v12 + techo 61440",
+     "estado": "completada",
+     "prioridad": 1,
+     "changeset_id": 524,
+     "criterio_completitud": "changeset aplicado + validate x2 + CAP-01..05 VERDE + 54 previos intactos",
+     "evidencia": "lote C2 (sandbox C2_lote VERDE; traspaso byte a byte)"
+    }
+   ]
+  }
+ ],
+ "contract_sync": true,
+ "battery_proof": {
+  "bateria": "C2_LOTE",
+  "log": "BATTERY_C2_LOTE.log"
+ },
+ "impacto": {
+  "nodos": [
+   "ADR-000",
+   "ADR-001",
+   "ADR-002",
+   "ADR-003",
+   "ADR-004",
+   "ADR-006",
+   "ADR-009",
+   "ADR-010",
+   "ADR-011",
+   "ADR-012",
+   "ADR-013",
+   "ADR-014",
+   "ADR-015",
+   "ADR-016",
+   "ADR-017",
+   "ADR-018",
+   "ADR-019",
+   "ADR-020",
+   "ADR-021",
+   "ADR-024",
+   "ADR-026",
+   "ADR-027",
+   "ADR-028",
+   "ADR-033",
+   "ADR-034",
+   "ADR-035",
+   "ADR-037",
+   "ADR-038",
+   "ADR-039",
+   "ADR-042",
+   "ADR-043",
+   "ADR-047",
+   "ADR-048",
+   "ADR-050",
+   "ADR-051",
+   "ADR-053",
+   "ADR-058",
+   "ADR-068",
+   "ADR-069",
+   "ADR-MICROTEST-CTX",
+   "PDR-005",
+   "PDR-009",
+   "PDR-011",
+   "tgd_amend.py",
+   "tgd_apply_change.py",
+   "tgd_audit.py",
+   "tgd_battery.py",
+   "tgd_battery_f10.py",
+   "tgd_battery_f11.py",
+   "tgd_battery_f11b.py",
+   "tgd_battery_f11c.py",
+   "tgd_battery_f11d.py",
+   "tgd_battery_f15.py",
+   "tgd_battery_f8.py",
+   "tgd_battery_f9.py",
+   "tgd_broker.py",
+   "tgd_check_54.py",
+   "tgd_checks_v2.py",
+   "tgd_common.py",
+   "tgd_connections_check.py",
+   "tgd_connections_index.py",
+   "tgd_contract_scan.py",
+   "tgd_diagnostic_check.py",
+   "tgd_dict_check.py",
+   "tgd_evolve.py",
+   "tgd_generate_estado.py",
+   "tgd_generate_project_docs.py",
+   "tgd_generate_views.py",
+   "tgd_graph.py",
+   "tgd_init.py",
+   "tgd_jev_api.py",
+   "tgd_manifest.py",
+   "tgd_memory.py",
+   "tgd_memory_compiler.py",
+   "tgd_obs.py",
+   "tgd_package.py",
+   "tgd_pattern_arbiter.py",
+   "tgd_preflight.py",
+   "tgd_restore.py",
+   "tgd_sanitize.py",
+   "tgd_seed_data.py",
+   "tgd_tasks_check.py",
+   "tgd_telemetry.py",
+   "tgd_validate.py"
+  ],
+  "no_visibles": [],
+  "nodos_transitivos": [
+   "ADR-028",
+   "ADR-047",
+   "ADR-048",
+   "ADR-050",
+   "ADR-051",
+   "ADR-058"
+  ]
+ }
+}
