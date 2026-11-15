@@ -2,7 +2,7 @@
 
 > Este documento describe `tgd_core.db`, la fuente única de verdad del Taller 3.0. Se genera desde la propia base (ADR-010): el esquema se lee con PRAGMA, no se recuerda de memoria.
 >
-> GLOBAL_STATE_HASH: `02dcbc4f867a236098e3714ffa077c948ff959650107fe711610cb98dce3e37e`
+> GLOBAL_STATE_HASH: `d7f14009c54084dada3ef68cb342bb90f488ddb2ca0df978ae06b929e564a4e5`
 
 ## El paradigma
 
@@ -21,7 +21,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 
 ## Esquema — tablas y columnas
 
-### `audit_findings` — 379 fila(s)
+### `audit_findings` — 380 fila(s)
 
 
 
@@ -53,7 +53,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | contenido | TEXT | — |
 | referencia | TEXT | — |
 
-### `audit_sessions` — 126 fila(s)
+### `audit_sessions` — 127 fila(s)
 
 
 
@@ -169,11 +169,11 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | capability_id | TEXT | PK |
 | op | TEXT | PK |
 
-### `changeset_outcome` — 445 fila(s) al render de esta vista
+### `changeset_outcome` — 446 fila(s) al render de esta vista
 
 denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin consulta de memoria (ADR-019; diario del juez). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
-### `changeset_spec` — 367 fila(s)
+### `changeset_spec` — 368 fila(s)
 
 
 
@@ -184,7 +184,7 @@ denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin con
 | spec_json | TEXT | — |
 | ts | TEXT | — |
 
-### `changesets` — 527 fila(s) al render de esta vista
+### `changesets` — 528 fila(s) al render de esta vista
 
 transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -206,7 +206,7 @@ contratos por archivo generados por AST (ADR-003, F09)
 | generador | TEXT | — |
 | ts_sincronizado | TEXT | — |
 
-### `criteria` — 217 fila(s)
+### `criteria` — 218 fila(s)
 
 criterios verificables con código estable, por decisión
 
@@ -234,7 +234,7 @@ criterios verificables con código estable, por decisión
 | plazo | TEXT | — |
 | estado | TEXT | — |
 
-### `decisions` — 84 fila(s)
+### `decisions` — 85 fila(s)
 
 Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 
@@ -252,7 +252,7 @@ Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 | proponente_id | TEXT | — |
 | evaluador_id | TEXT | — |
 
-### `defect_log` — 49662 fila(s) al render de esta vista
+### `defect_log` — 50018 fila(s) al render de esta vista
 
 observaciones del juez (diario; crece con cada validación). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -269,7 +269,7 @@ observaciones del juez (diario; crece con cada validación). Contador vivo recal
 | changeset_id | INTEGER | — |
 | ts | TEXT | — |
 
-### `dependencies` — 654 fila(s)
+### `dependencies` — 655 fila(s)
 
 grafo de impacto: aristas tipadas autoriza/implementa/valida/afecta/deriva; decaen con estado/motivo (event sourcing, ADR-015), jamás DELETE físico
 
@@ -315,7 +315,7 @@ alfabetos cerrados de literales de dominio
 | ref_decision | TEXT | — |
 | estado | TEXT | — |
 
-### `entities` — 294 fila(s)
+### `entities` — 295 fila(s)
 
 
 
@@ -357,7 +357,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | estado | TEXT | — |
 | motivo | TEXT | — |
 
-### `graph_derivations` — 17 fila(s)
+### `graph_derivations` — 18 fila(s)
 
 
 
@@ -371,7 +371,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | detalle | TEXT | — |
 | ts | TEXT | — |
 
-### `impact_analyses` — 8503 fila(s)
+### `impact_analyses` — 8892 fila(s)
 
 
 
@@ -466,7 +466,7 @@ procesos del DFD por nivel (P1–P9, P2.x, P6.x, P4.x)
 | description | TEXT | — |
 | rol | TEXT | — |
 
-### `ssot_meta` — 71 fila(s)
+### `ssot_meta` — 72 fila(s)
 
 metadatos del SSoT (versión, hash global publicado, fundación)
 
@@ -558,7 +558,7 @@ almacenes D1–D9 y particiones de D4, con escritor único
 | proyecto_id | TEXT | — |
 | requiere_revalidacion | INTEGER | — |
 
-### `tasks` — 255 fila(s)
+### `tasks` — 256 fila(s)
 
 
 
@@ -1421,6 +1421,7 @@ erDiagram
 | ADR-074 | CRIT:CAP-05 | deriva | active |
 | ADR-074 | tgd_capability_check.py | autoriza | active |
 | ADR-074 | tgd_capability_registry.py | autoriza | active |
+| ADR-075 | CRIT:CRIT-075-1 | deriva | active |
 | ADR-CAFE-01 | CRIT:CAFE_ESCRITOR_UNICO | deriva | active |
 | ADR-CAFE-01 | CRIT:CAFE_NADA_SQL_LIBRE | deriva | active |
 | ADR-CAFE-01 | P-BODEGA | autoriza | active |
@@ -1718,6 +1719,7 @@ erDiagram
 | CRIT:CRIT-070-1 | almacen_logico | Criterio CRIT-070-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-070. | ADR-070 |
 | CRIT:CRIT-070-2 | almacen_logico | Criterio CRIT-070-2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-070. | ADR-070 |
 | CRIT:CRIT-070-3 | almacen_logico | Criterio CRIT-070-3 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-070. | ADR-070 |
+| CRIT:CRIT-075-1 | almacen_logico | Criterio CRIT-075-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-075. | ADR-075 |
 | CRIT:CRIT-083-1 | almacen_logico | Criterio CRIT-083-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-069. | ADR-069 |
 | CRIT:CRIT-083-2 | almacen_logico | Criterio CRIT-083-2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-069. | ADR-069 |
 | CRIT:CRIT-083-3 | almacen_logico | Criterio CRIT-083-3 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-050. | ADR-050 |
@@ -1960,7 +1962,7 @@ erDiagram
 | DEUDA-A13-N05 | A13-N05 (Auditor 13): hallazgo con hash falso no detectable (CR6: hash ffff… no cotejado por sistema alguno) | evidencia_anclada | Se cierra CON A13-N04 (changeset #159): el diario audit_findings persiste salida_hash por hallazgo y tgd-audit --verificar coteja cada hash contra el archivo de evidencia referenciado — el hash falso pasa a ser detectable por query. Primera prueba viva: la sesión de fase 13 (P4) registra ≥3 hallazgos REPRODUCIDO con hash cotejado contra archivo. | 2026-11-06 | fase 13 (Diseñador 13) — con el changeset #159 | cerrada |
 | DEUDA-A13-N06 | A13-N06 (Auditor 13): hueco forense histórico 1-155 (157 changesets vs 2 specs en diario) | hueco_forense | Techo declarable, no deuda cerrable: reinsertar las specs históricas 1-155 sería reconstrucción (fabricar evidencia), no recuperación. Desde #156 toda spec viaja persistida (D11-06). Se formaliza como techo en el changeset de ADRs (P7). · Techo formalizado por ADR-025 (fase 13, changeset #164): hueco forense 1-155 declarado — 163 changesets vs 8 specs persistidas (la persistencia nació en #156); reinsertar sería fabricar evidencia. | 2026-11-06 | techo por ADR en fase 13 (P7) | revisada |
 | DEUDA-A13-N07 | A13-N07 (Auditor 13): cronología de proceso del Diseñador no verificable (0 logs datados) | cronologia_proceso | Se cierra CON A13-N04 (changeset #159): audit_sessions exige ts_inicio/ts_fin por sesión y audit_reasoning ordena la cadena de decisiones con paso secuencial — la cronología fina del proceso pasa a ser una query. Las sesiones de fase 13 (P4 en adelante) nacen con timestamps. | 2026-11-06 | fase 13 (Diseñador 13) — con el changeset #159 | cerrada |
-| DEUDA-ADVERSARIAL-COBERTURA | ADVERSARIAL-VERIFIED (i) mide cobertura de drift como 'algun changeset post-319 declaro ese modulo alguna vez', no 'el changeset que trae la mutacion lo declara'. Medido en A9: mutar tgd_generate_views.py y borrar las specs #525/#526 SIGUE VERDE; solo dispara al borrar las 206 specs >=319. Combinado con el sobre-declarar del preflight (todos los modulos en cada contract_sync), (i) es inercial para cualquier caso real | ley_motor | Cierre: cotejar el AST del modulo al padre del changeset contra el actual y exigir que EL changeset lo declare (o que su spec lo liste); criterio de cierre: A9 dispara borrando solo las specs que declaran el modulo, sin tocar la historia. | 2026-11-15 | proximo changeset que toque el motor | declarada |
+| DEUDA-ADVERSARIAL-COBERTURA | ADVERSARIAL-VERIFIED (i) mide cobertura de drift como 'algun changeset post-319 declaro ese modulo alguna vez', no 'el changeset que trae la mutacion lo declara'. Medido en A9: mutar tgd_generate_views.py y borrar las specs #525/#526 SIGUE VERDE; solo dispara al borrar las 206 specs >=319. Combinado con el sobre-declarar del preflight (todos los modulos en cada contract_sync), (i) es inercial para cualquier caso real | ley_motor | Cierre: cotejar el AST del modulo al padre del changeset contra el actual y exigir que EL changeset lo declare (o que su spec lo liste); criterio de cierre: A9 dispara borrando solo las specs que declaran el modulo, sin tocar la historia. — CERRADA 2026-11-15 por ADR-075/check 60: la prueba se enlaza al estado (gsh==state_hash_before) y el drift solo lo cubre una declaracion post-ventana sin re-anclar. N1-N4 ejecutadas: N1 ROJO nombrando #528, N2/N4 VERDE, N3 ROJO | 2026-11-15 | proximo changeset que toque el motor | cerrada |
 | DEUDA-AUDIT-LOGPATH | 8 hallazgos historicos (#457..#522) referencian su evidencia por basename y tgd_audit --verificar la resuelve contra la raiz del taller: 'log de evidencia ausente' aunque el log viva en 04_Evidencia_Correcciones (medido 2026-11-15) | ley_motor | Saneamiento del diario: re-apuntar antes.log al subdirectorio real en una pasada unica, o ensenar al verificador a resolver por basename en 04_Evidencia_Correcciones (preferible: lo segundo, sin reescribir historia). Cierre: tgd_audit --verificar VERDE con 0 'log de evidencia ausente'. | 2026-11-15 | proxima pasada de saneamiento del diario | declarada |
 | DEUDA-BATERIA-PREFLIGHT | la bateria pre-publicacion (95 casos) da 73/95 en el estado #526: 22 casos construyen specs sin bloque impacto y el preflight los rechaza (PREFLIGHT_IMPACTO_EXIGIDO, ADR-026/031); tgd_package.py exige 95/95 y aborta fail-closed, asi que no se puede emitir paquete certificado. Medido: baseline 26 fallas, #525 26, #526 22 — 0 regresiones, 4 corregidas (P25.28, P30, P31, P32). Causa raiz historica: el 2026-11-13 16:05 se uso como prueba un log de 95/95 previo al endurecimiento | ley_motor | Cierre: anadir a cada spec de la bateria el bloque impacto que el preflight exige (o un helper que lo calcule con _analisis_de_impacto) y volver a 95/95 sobre estado publicado; entonces tgd_package.py vuelve a poder emitir paquete. Mientras: 0 regresiones y resguardo sin certificar (DEUDA-PROOF-FRESCURA impide ademas detectar proofs rancios). | 2026-11-15 | antes del proximo paquete certificado | declarada |
 | DEUDA-D11-06 | A11-H06: la spec ACEPTADA no se persiste en el diario (changesets.cambios guarda solo el conteo de operaciones) | evidencia_viva | El dataset de fase 11 persiste la spec completa de todo RECHAZADO (carril A) y de todo retenido por JEV; para las aceptadas el hueco forense sigue abierto (confirmación del Auditor 10 t2_2 y A11-H08). Reparación propuesta: tabla diario changeset_spec con spec_sha256 + spec canónica comprimida, en el changeset que la acepta, con enmienda previa. Heredada íntegra por el Diseñador 12. · Cierre fase 12 (Diseñador 12, T-04/T-13): el diario changeset_spec (SCHEMA_V6) persiste la spec aceptada y la del aborto — qué entró por la puerta es una query (verificado: la spec del changeset #156 es recuperable por SELECT desde el diario; la del aborto de una spec sin operations también). | 2026-11-04 | fase 12+ | cerrada |
@@ -2533,6 +2535,7 @@ erDiagram
 | 525 | F22-Q-V8.5 r3: C2 registro de capacidades (ADR-074) — capabilities + 6 junctions + CAP-01..05 + migracion v12 + techo 61440 + deuda de division | 9 | aplicado | `833f1bd323… → bfc240d02f…` |
 | 526 | F22-Q-V8.5 r3: C2-D2 — reparacion D2 del cierre canonico: tgd_generate_views exige columnas explicitas de criteria (v12 agrego 2), manifest deja de morir por unpacking; contract_sync re-ancla el motor | 3 | aplicado | `bfc240d02f… → dd150b12e4…` |
 | 527 | F22-Q-V8.5 r3: C2-G4 — verificacion de la vuelta: se registra la condicion pre-existente que bloquea el empaquetado (22 specs de la bateria sin bloque impacto) tras medir 73/95 con 0 regresiones | 2 | aplicado | `dd150b12e4… → 02dcbc4f86…` |
+| 528 | F22-Q-V8.5 r3: ADV — check 60 ADV-POR-CHANGESET (prueba de bateria enlazada al estado del changeset, ventana declarada) + criterio CRIT-075-1 + cierre de DEUDA-ADVERSARIAL-COBERTURA | 7 | aplicado | `02dcbc4f86… → d7f14009c5…` |
 
-Contadores al render: changesets **527** · defect_log **49662** · views **16** · changeset_outcome **445** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
+Contadores al render: changesets **528** · defect_log **50018** · views **16** · changeset_outcome **446** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
 

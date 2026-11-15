@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `02dcbc4f867a236098e3714ffa077c948ff959650107fe711610cb98dce3e37e` · 32 registros · 58 criterios verificables
+> GLOBAL_STATE_HASH: `d7f14009c54084dada3ef68cb342bb90f488ddb2ca0df978ae06b929e564a4e5` · 33 registros · 59 criterios verificables
 
 ## Índice
 
@@ -25,6 +25,7 @@
 | ADR-072 | Tarjeta AGENTS.md en 3 bloques con regeneracion en el cierre y 9a prohibicion de entrega | accepted | 5 |
 | ADR-073 | Zona ciega pre-#156 aceptada como techo con ventana declarada | accepted | 0 |
 | ADR-074 | Registro de capacidades como ciudadano de primera clase (C2) | accepted | 5 |
+| ADR-075 | ADV-POR-CHANGESET: la bateria se enlaza al estado del changeset (enmienda ADR-051) | accepted | 1 |
 | ADR-CAFE-01 | Política de inventario y cobro de la cafetería | accepted | 2 |
 | PDR-000 | Principios operativos del taller | accepted | 2 |
 | PDR-001 | Flujo secuencial de subagentes con caché compartida | accepted | 2 |
@@ -196,6 +197,18 @@
 | `CAP-03` | EVIDENCIA-FRESCA: gsh_prueba dentro de la ventana declarada vs GSH vivo | bloqueante | SELECT COUNT(*) FROM capabilities WHERE (gsh_prueba IS NULL OR gsh_prueba <> (SELECT value FROM ssot_meta WHERE key='GLOBAL_STATE_HASH')) AND (ventana IS NULL OR TRIM(ventana)=''); check CAP-03 |
 | `CAP-04` | SIN-HUERFANA: 0 modulos, 0 elements_ref y estado != DECLARADA = 0 | bloqueante | SELECT COUNT(*) FROM capabilities c WHERE c.estado<>'DECLARADA' AND NOT EXISTS (SELECT 1 FROM capability_modules m WHERE m.capability_id=c.id) AND (c.elements_ref IS NULL OR TRIM(c.elements_ref)=''); check CAP-04 |
 | `CAP-05` | CRITERIO-SIN-NEGATIVA: todo criteria_insert post-ventana exige contraejemplo EJECUTADO | bloqueante | check CAP-05 (ventana CAPACIDADES_SIN_NEGATIVA_DESDE) |
+
+## ADR-075 — ADV-POR-CHANGESET: la bateria se enlaza al estado del changeset (enmienda ADR-051)
+
+**Estado:** accepted · **Fecha:** 2026-11-15 · **Dominio:** proceso
+
+**Decisión.** ADV-POR-CHANGESET (enmienda de ADR-051; cierra DEUDA-ADVERSARIAL-COBERTURA). El check 51 acreditaba la bateria por EXISTENCIA: (i) cubria cualquier drift con que ALGUN changeset aplicado post-319 hubiera declarado el modulo alguna vez (medido: hacen falta 206 borrados para encenderlo), y (ii)/(iii) exigian proof por changeset pero sin enlace al ESTADO (0/69 proofs con gsh). Regla nueva, check 60 ADITIVO (los 54+5 previos intactos): (1) DRIFT VIVO: si el AST de un modulo contratado difiere de su ancla, solo lo cubre un changeset aplicado post-ventana que lo declare, NO haya re-anclado contratos y traiga battery_proof enlazado al estado; si el ultimo declarante re-anclo, el archivo se muto despues del gate y es ROJO. (2) PRUEBA ENLAZADA: todo changeset aplicado >= ADV_UMBRAL que declara modulos contratados exige battery_proof {gsh == state_hash_before o changeset_id == cid}, log con [CONFORME] y hallazgo tipo test. (3) VENTANA: ADV_UMBRAL = el changeset que instala la ley; la historia queda exenta declarada (29 changesets pre-ley, 0/29 enlazados: exigirlo retroactivo seria ROJO de 29/29). (4) INTEGRIDAD: el check no lee llaves ni escribe; solo coteja contratos, specs, changesets y el diario.
+
+**Criterios verificables**
+
+| Código | Criterio | Severidad | Cotejo por script |
+|---|---|---|---|
+| `CRIT-075-1` | ADV-POR-CHANGESET: todo changeset post-ventana que declara modulos contratados trae battery_proof enlazado al estado (gsh==state_hash_before) y todo drift vivo exige declaracion post-ventana sin re-anclar; contraejemplo N1 ejecutado | bloqueante | check 60 (tgd_diagnostic_check) — N1: mutar 1 byte de un modulo contratado sin changeset deja el check ROJO nombrando la ultima declaracion; N2/N4 VERDE; N3 ROJO. Ver estado/ADV_G1*.json |
 
 ## ADR-CAFE-01 — Política de inventario y cobro de la cafetería
 

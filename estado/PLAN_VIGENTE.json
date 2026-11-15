@@ -1,8 +1,8 @@
 {
- "fase": "F22-Q-V8.5 r3 · C2 APLICADO (capabilities + CAP-01..05 + fix D2) y verificado",
+ "fase": "F22-Q-V8.5 r3 · ADV aplicado (#528, check 60) + BAT-0/F/G en sandbox",
  "modo": "APLICADO POR LA PUERTA (autorizacion del Propietario, G3/G4)",
  "gsh_antes": "c5e8ed8dfe1b3f5328cc1af6e8e6e40c5d477a2e8f53b811267e462d7789d112",
- "gsh": "02dcbc4f867a236098e3714ffa077c948ff959650107fe711610cb98dce3e37e",
+ "gsh": "d7f14009c54084dada3ef68cb342bb90f488ddb2ca0df978ae06b929e564a4e5",
  "db_sha256": "3bd3e2e71e813a783ecd8b6353c0dc2486d249a6a51899c52cbc104f59bd8106",
  "db_bytes": 15482880,
  "eslabones": {
@@ -240,5 +240,104 @@
    "tareas_pendientes": 17,
    "schema": "12"
   }
+ },
+ "adv": {
+  "changeset": 528,
+  "gsh_antes": "02dcbc4f867a236098e3714ffa077c948ff959650107fe711610cb98dce3e37e",
+  "gsh": "d7f14009c54084dada3ef68cb342bb90f488ddb2ca0df978ae06b929e564a4e5",
+  "adv_umbral": "#528",
+  "validate": [
+   {
+    "exit": 1,
+    "veredicto": "VEREDICTO: ROJO — 59/60 verificaciones conformes, 1 defecto(s) bloqueante(s)",
+    "rojos": [
+     "PATTERN"
+    ]
+   },
+   {
+    "exit": 1,
+    "veredicto": "VEREDICTO: ROJO — 59/60 verificaciones conformes, 1 defecto(s) bloqueante(s)",
+    "rojos": [
+     "PATTERN"
+    ]
+   }
+  ],
+  "A_igual_B": true,
+  "post_N1_N4": {
+   "N1_rojo": true,
+   "N1_check51_verde": true,
+   "N2_verde": true,
+   "N3_rojo": true,
+   "N4_verde": true,
+   "limpia_verde": true
+  },
+  "resguardo": {
+   "zip": "custodia\\TGD_V88_ADV_RESGUARDO.zip",
+   "bytes": 5736504,
+   "archivos": 631,
+   "sha256": "f743f5d537c03f06e8c5cebdfa278c570cb75fc773dbe7615b41a3b759482885",
+   "gsh_zip": "d7f14009c54084dada3ef68cb342bb90f488ddb2ca0df978ae06b929e564a4e5",
+   "gsh_vivo": "d7f14009c54084dada3ef68cb342bb90f488ddb2ca0df978ae06b929e564a4e5",
+   "iguales": true,
+   "certificado": false,
+   "nota": "resguardo; no es paquete certificado (bateria 74/95, 21 fallas pre-existentes)"
+  },
+  "bateria_post": "74/95 (0 regresiones vs 69/95 baseline)"
+ },
+ "bat": {
+  "diagnostico": {
+   "G-A": {
+    "n": 16,
+    "tests": [
+     "P23.12",
+     "P24.8",
+     "P24.9",
+     "P26.1",
+     "P26.2",
+     "P26.3",
+     "P26.4",
+     "P26.5",
+     "P26.6",
+     "P26.7",
+     "P26.8",
+     "P26.9",
+     "P26.10",
+     "P26.11",
+     "P26.13",
+     "P26.14"
+    ]
+   },
+   "G-B": {
+    "n": 4,
+    "tests": [
+     "P24.6",
+     "P24.7",
+     "P25.23",
+     "P27.13"
+    ]
+   },
+   "G-C": {
+    "n": 1,
+    "tests": [
+     "P27.11"
+    ]
+   }
+  },
+  "bat_f": {
+   "positiva_verde": true,
+   "F2_rojo": true,
+   "F3_rojo": true,
+   "F4_rojo": true
+  },
+  "estado": "BAT-F y BAT-G preparados en sandbox; BAT-1..BAT-3 (21 fallas) pendientes de autorizacion"
+ },
+ "datos": {
+  "gsh": "d7f14009c54084dada3ef68cb342bb90f488ddb2ca0df978ae06b929e564a4e5",
+  "adv_umbral": "#528",
+  "changesets": 528,
+  "aplicados": 450,
+  "contratos": 46,
+  "criteria": 218,
+  "deudas_abiertas": 36
  }
 }

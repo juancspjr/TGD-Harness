@@ -1,0 +1,126 @@
+==============================================================================
+TGD · tgd_validate.py — auditoría forense del SSoT (fase 8: hallazgos + filtros DFD + H01–H08 + NEW-01/02/03 + NEW-04 DOMINIO_ANCLADO + NEW-05 MEMORIA_ANCLADA + NEW-06 USO_GOBERNADO — binding-driven, ADR-017/018/019)
+GLOBAL_STATE_HASH: d7f14009c54084dada3ef68cb342bb90f488ddb2ca0df978ae06b929e564a4e5
+==============================================================================
+[VERDE] F01    Matemática del diccionario a nivel RUTA (H04/H05)
+         81 rutas en figura = 81 rutas en diccionario · multiconjunto de rutas idéntico: ni duplicadas, ni sin dibujar, ni sin entrada
+[VERDE] F02    Átomo huérfano: regla general (todo átomo usado está definido)
+         todo token usado en flujos activos está definido (átomo §7, registro de almacén o literal del dominio); 0 huérfanos
+[VERDE] F03    Bypass de seguridad MCP vs Skill (binding decision_absorcion)
+         cerrado: ADR-011 declara que todo MCP con capacidad pasa por el Gate de Absorción
+[VERDE] F04    Ceguera de GraphFlow (fail-closed, bindings)
+         fail-closed declarado en PDR-003 con criterio GRAPH_FAIL_CLOSED: si el grafo no valida, corren TODOS los tests
+[VERDE] F05    Almacén derivado reconstruible desde su fuente (bindings)
+         homologados: D5 declara ser fuente única de reconstrucción, D8 declara reconstruible y el grafo lleva la arista D5 -deriva-> D8
+[VERDE] F06    Despliegue N1: quién llena el registro inicial (binding)
+         definido en PDR-008: el registro inicial de skills y decisiones se llena en N0/N1 antes de encender el gate
+[VERDE] F07    Juez independiente en el DFD (bindings gate/juez/acta)
+         el juez P8 existe con sus flujos: P6.3 → P8 (acta sin firmar) y P8 → D6 (acta firmada). El Gate calcula, el Juez firma
+[VERDE] F08    Escritura ilegal al registro canónico (bindings)
+         todas las escrituras a D1 salen de P1 (escritor único respetado)
+[VERDE] F09    Caja negra de contratos (generador AST)
+         43 contrato(s) generado(s) por tgd_contract_scan.py (AST de Python: ast.parse + walk), con hash de código y refs al Nivel 1
+[VERDE] F10    Huérfano README (proceso generador, bindings)
+         el generador P9 existe con su flujo P9 → P7 (README regenerado ingresa al acta/publicación)
+[VERDE] F11    Acta sin hash de la evidencia (bindings)
+         el acta (D6/acta) incluye evidencia ( raiz_firmada + { entrada_evidencia } ): cada veredicto cita la raíz Merkle y las entradas que lo respaldan
+[VERDE] F12    Cola humana sin almacén (binding)
+         el almacén D9 (cola de revisión humana) existe con flujos que lo alimentan
+[VERDE] F13    Límite de fan-out declarado con criterio (bindings)
+         ADR-003 declara límite máximo de fan-out con criterio CONTRACT_FANOUT_EXCEEDED
+[VERDE] F14    Pausa invisible (notificación al propietario, bindings)
+         la pausa por desvío emite 'notificación de pausa' (P6.2 → E2): el propietario se entera en el acto
+[VERDE] A01    Bucle infinito del test (efímero vs producto, binding)
+         resuelto en PDR-009: los tests del propio gate son efímeros (se regeneran por ciclo, no son código de producto) y el gate se prueba con un doble en memoria
+[VERDE] A02    Carrera del grafo (bloqueo del lector, bindings)
+         el turno de lectura exige el flujo 'grafo sincronizado' (D7 → P4): el lector se bloquea hasta la sincronización
+[VERDE] A03    Cuello de botella humano (SLA/fallback, bindings)
+         resuelto en PDR-010: SLA para conflictos, con escalado y decaimiento del flujo (no del sistema) y criterio HUMAN_SLA_EXPIRED
+[VERDE] A04    Gate ciego a objeciones (bindings)
+         las objeciones entran a P6.1 como insumo obligatorio, con criterio GATE_BLIND_TO_OBJECTIONS: sin disenso evaluado no hay veredicto
+[VERDE] H01    Vistas editadas a mano (tabla views + regeneración)
+         biyección: 16 publicadas = 16 regenerables = 16 archivos en disco (conjuntos idénticos, cualquier extensión) · tabla views: los archivos entregados coinciden con su sha256 registrado y todos están publicados · regeneración: las vistas del paquete son byte a byte la función pura del estado
+[VERDE] H02    SSOT_META_STALE + cadena changesets + guard TX_OWNER
+         ssot_meta.GLOBAL_STATE_HASH coincide con el recalculado · changeset #528 hash_after coincide con el estado actual · cadena de transacciones continua (528 eslabones, sin cortes, ids consecutivos sin huecos) · guard total: 105 disparadores sobre 35 tablas (18 gobernadas + 17 diarios; instalado)
+[VERDE] H06    Dependencias con extremos declarados, sin ciclos (DEP_ENDPOINT_UNDECLARED)
+         todo extremo de las 649 aristas activas es un nodo declarado y el grafo es acíclico en autoridad (las aristas deprecadas decaen con motivo, no se borran) · 12 ciclo(s) de acoplamiento real 'usa' entre módulos declarados (imports recíprocos del motor, ADR-037 §ciclos — medidos y declarados, no ocultos)
+[VERDE] H07    Grafo sin huérfanos (GRAPH_ORPHAN, ADR-004)
+         los 418 nodos declarados (procesos, almacenes, decisiones y entidades) participan del grafo de impacto: cero huérfanos (GRAPH_ORPHAN limpio)
+[VERDE] H08    Escritores declarados vs reales (store_writers)
+         todo escritor real por flujos tiene su fila en store_writers y stores.writer es escritor primario con flujo activo
+[VERDE] NEW-01 Guard total + token TX_OWNER + sello application_id (ADR-015)
+         guard total: 105 disparadores = 105 esperados por el motor (18 tablas gobernadas + 17 diarios × 3, verificados nombre a nombre y SQL a SQL contra tgd_common) · sello de procedencia 0x54474433 presente · sin sesiones colgantes: el bypass directo de NEW-01 (poner/commitear/borrar TX_OWNER, SQL suelto, changeset falso) aborta en la base misma
+[VERDE] NEW-02 Manifiesto firmado: HMAC antes de leer, anclas contra la DB (ADR-015)
+         firma HMAC-SHA256 verificada ANTES de leer; anclas conformes: estado d7f14009c540…, sello, 46 contratos del motor, 16 vistas, 18 tablas gobernadas, diario de changesets completo, diarios del juez anclados (prefijo de defect_log, ssot_meta sin TX_OWNER, tabla views), 258 archivos de evidencia estable, pliego del auditor anclado (10 archivos: NEW-D) y herramientas de auditoría ancladas (26 archivos: F4/ADR-053). El informativo (sha del archivo binario, contadores vivos H09, evidencia viva DEUDA-H18) no es ancla por diseño: crece con cada corrida del juez.
+[VERDE] NEW-03 Coherencia de publicaciones: n_publicadas/n_rutas_distintas vs registro vivo (NEW-C, fase 6)
+         registro de publicaciones coherente: 26 filas en views, 16 rutas canónicas distintas (≤ 16 regenerables) — ancla NEW-03 verificada contra el registro vivo
+[VERDE] NEW-04 DOMINIO_ANCLADO: bindings requeridos sembrados, activos y resolviendo (ADR-017, fase 7.5)
+         dominio anclado: 36 bindings activos cubren los 28 requeridos por los 16 checks de dominio; cada valor resuelve a un nodo existente del tipo declarado y cada ref_decision está accepted
+[VERDE] NEW-05 MEMORIA_ANCLADA: si MEMORIA_GENERACION ≥ 1, system_patterns estructuralmente válida (ADR-018, fase 7.5)
+         memoria anclada (generación 1): 42 patrones activos con taxonomía cerrada, esquema JSON válido, confianza ∈ [0,1] y origen hash presente — la memoria consulta, nunca ejecuta (RI-8)
+[VERDE] NEW-06 USO_GOBERNADO: telemetría V4 válida y coherente con el diario (ADR-019, fase 8)
+         uso gobernado (V4): 20 fila(s) de telemetría sin dobles logs, sin patrones fantasma, sin PENDING coherentes-con-diario, proyecto_id 8-hex anónimo; denominador 446 outcome(s) sin huecos con n_usos recalculado — la telemetría consulta, el juez firma (RI-8, ADR-019)
+[VERDE] PREFLIGHT PREFLIGHT_EVIDENCE_COMPLETA: dataset de intentos peligrosos jsonl ↔ tabla espejo (ADR-010 fase 11, #119/#120)
+         dataset de intentos peligrosos reconciliado: 129 línea(s) en el jsonl = MAX(id) de preflight_rejects · última línea con su reject_id y sha256 — el archivo y la base se delatan mutuamente (invariante de fase 11, cero pérdida de comportamiento)
+[VERDE] DFD-1  Filtro ENTRADA: átomo por flecha
+         todas las composiciones de flujos activos usan átomos, registros o literales definidos
+[VERDE] DFD-2  Filtro SALIDA: cero huérfanos
+         todo proceso y todo almacén participa en al menos un flujo activo (cero huérfanos)
+[VERDE] DFD-3  Filtro ESTADO: fail-closed (bindings)
+         fail-closed garantizado: grafo dudoso ⇒ corren todos los tests; desvío ⇒ PAUSA con commit bloqueado y notificación al propietario
+[VERDE] DFD-4  Filtro SECUENCIA: flechas entre nodos declarados
+         toda flecha activa une nodos declarados (procesos, almacenes o entidades del SSoT): el orden es verificable
+[VERDE] DFD-5  Filtro RESPONSABILIDAD: sin duplicados, última palabra definida (bindings)
+         sin procesos duplicados; escritor único de D1: P1; última palabra del veredicto: juez distinto del gate que calcula
+[VERDE] MONO   SCHEMA_VERSION_MONOTONA: la versión del esquema solo sube, jamás baja (A12-N01, enmienda ADR-017 fase 12)
+         versión de esquema monótona: declarada v12, motor soporta hasta v12; las migraciones anclan la versión solo si es mayor (criterio F12-SCHEMA-MONOTONA, enmienda ADR-017 fase 12; check 36 de fase 13, A12-N01)
+[VERDE] OBS-1  DELIVERED == RUNNING: el taller coincide con el último ZIP entregado registrado (ADR-038 §OBS-1)
+         delivered == running: último ZIP F22L_RECUPERACION_GOBERNANZA.zip (sha256 a532760a1868…) declara GSH d7f14009c540… == GSH del taller (528 entregas registradas)
+[VERDE] OBS-2  DERIVATION == REALITY: graph_derivations recomputado contra contracts y el grafo real (ADR-038 §OBS-2)
+         derivation == reality: 99 conexiones de contracts = 101 aristas usa activas; 18 filas del diario con nodos existentes — el grafo derivado coincide con su fuente (recomputado ahora, no confiado)
+[VERDE] OBS-3  INTENT == SUCCESS: conteo POST-commit del diario vs grafo, no rowcount (ADR-038 §OBS-3)
+         intent == success: 18 fila(s) del diario verificadas POST-commit (SELECT COUNT del grafo, no rowcount) — el conteo declarado coincide con la realidad del grafo
+[VERDE] HONESTY PHASE_COMPLETION_HONESTY: sin desviaciones graves abiertas ni tareas fantasma al cerrar fase (F14 T4, ADR-026 §4)
+         0 hallazgos abiertos · 0 sesiones colgantes · toda cita FASE_* apunta a un eslabón real — la completación de fase es honesta estructuralmente, no declarativa (F14 T4, ADR-026 §4)
+[ROJO] PATTERN PATTERN_CONFORMANCE: conformidad de forma post-umbral — 3 códigos ROJO + grandfathering (F16, ADR-027 §3)
+         PATTERN_SIN_FORMAS: 776 unidad(es) post-umbral (>176) y 0 patrón(es) de forma registrados (operation_type NULL) — el gate no puede certificar conformidad (prohibición 7: VERDE sin denominador real)
+[VERDE] SPEC-ANCLA SPEC_DIARIO_ANCLADO: el diario de specs (changeset_spec) está firmado en el manifiesto — A10-redo sobre spec_json es ROJO (F22-L, ADR-039 §3; gap medido en F22-K R.5.3)
+         SPEC-ANCLA: diario de specs firmado · sha256 52673ddce251cb96… (368 specs)
+[VERDE] TASKS  TASKS_GOBERNANZA: tareas sin huérfanas, completadas con evidencia, saltos con motivo, horizonte p1 declarado (F22-L, ADR-039 §2)
+         gobernanza de tareas: 256 fila(s) (completada=234 · pendiente=17 · saltada_con_declaracion=5); reglas i-iii sin violaciones
+[VERDE] CONN-DECLARED CONNECTIONS_DECLARED: toda implementación nueva declara conexiones productor→consumidores→gate; índice CONNECTIONS_INDEX coherente con los lectores SQL reales (F22-M-02 · C09, ADR-039 §3-bis)
+         CONNECTIONS_DECLARED: 42 tablas cubiertas · 14 nuevas post-umbral declaradas · 0 exentas por grandfathering (pre-257, motivo registrado en el índice) · alimenta_gate=35/114 — la brecha capacidad↔gate es visible y exigible
+[VERDE] CICLO-7-PUERTAS CICLO-7-PUERTAS: toda fase F22-Q-V8 con changesets aplicados declara >=4 filas en audit_reasoning (G0..G6); el ciclo sin registro es ROJO (V8 T-014 · ADR-063)
+         ciclo de 7 puertas registrado (ventana: fases F22-Q-V8 con tarea anclada)
+[VERDE] CERTEZA-SIN-NULL CERTEZA-SIN-NULL: ningun hallazgo con resultado/veredicto null o vacio; null = NO_VERIFICADO = ROJO (V8 T-015 · ADR-063)
+         0 hallazgos null en la ventana F22-Q-V8 (110 heredados = DEUDA-V8-HISTORIA-NULL)
+[VERDE] DIAG-VERIFIED DIAGNOSTIC_VERIFIED: toda fase de diagnóstico/simulación post-umbral declara ≥1 hallazgo T.11/T.12 (qué no medí / qué cambiaría la conclusión) en audit_findings (F22-Q-T04 · C50-C53)
+         DIAGNOSTIC_VERIFIED: F22-Q: 58 hallazgo(s) T.11/T.12 · F22-Q-T04: 2 hallazgo(s) T.11/T.12 · F22-Q-T05: 3 hallazgo(s) T.11/T.12 · F22-Q-T06: 6 hallazgo(s) T.11/T.12 · F22-Q-T07: 2 hallazgo(s) T.11/T.12 · F22-Q-T08: 2 hallazgo(s) T.11/T.12 · F22-Q-T10: 2 hallazgo(s) T.11/T.12 · F22-Q-T11: 4 hallazgo(s) T.11/T.12 · F22-Q-T11-ADV: 2 hallazgo(s) T.11/T.12 · F22-Q-T12: 6 hallazgo(s) T.11/T.12 · F22-Q-T14: 6 hallazgo(s) T.11/T.12 · F22-Q-V5.2: 2 hallazgo(s) T.11/T.12 · F22-Q-V7: 3 hallazgo(s) T.11/T.12 · F22-Q-V8: 18 hallazgo(s) T.11/T.12 · F22-Q-V8.1: 2 hallazgo(s) T.11/T.12 · F22-Q-V8.2: 2 hallazgo(s) T.11/T.12 · F22-Q-V8.3: 2 hallazgo(s) T.11/T.12 · F22-Q-V8.4: 2 hallazgo(s) T.11/T.12 · F22-Q-V8.5: 4 hallazgo(s) T.11/T.12 · F22-Q-V9: 2 hallazgo(s) T.11/T.12 — qué-no-medí y qué-cambiaría son exigibles, no prosa
+[VERDE] FIX-REPORTED FIX_REPORTED: todo FIX_REPORT visible está declarado y verificable; publicar sin reporte es ROJO (F22-Q-T04 · C49)
+         FIX_REPORTED: 28 reportes en disco verificables (glob FIX_REPORT_*.json — hotfix F22-Q-T05/ADR-046) · 203 changesets post-288 con FIX_REPORT de fase en la raíz — publicar sin reporte es ROJO (C49)
+[VERDE] HIJO-VERIFIED HIJO-VERIFICADO: el núcleo hijo evolutivo existe, micro-test 9/9 registrado, estado coherente y fail-closed con clave propia (F22-Q-T04 · C42-C44)
+         HIJO-VERIFICADO: micro-test 9/9 ok · paquete completo · padre MEMORIA_GENERACION=1 · origen 6915fbd8942f7105… — herencia por patrones agnósticos verificada (C42-C44)
+[VERDE] PARED-PUERTA PARED-PUERTA-CONFORMES: formas y rutas declaradas por la pared == fuente única de la puerta; drift nombrado por op (F22-N-T01 · H2, ADR-047)
+         PARED-PUERTA: 12 ops con forma declarada y 2 con rutas (AST pared == AST puerta, drift 0 — F22-N-T01/H2)
+[VERDE] INTEGRIDAD-DECISION INTEGRIDAD-DECISION: toda decisión crítica post-umbral con proponente≠evaluador, tareas reservadas no cerradas por el agente y evidencia no autorreferencial (F22-Q-T10 · ADR-050)
+         INTEGRIDAD-DECISION: 20 decision(es) con firma · 2 task(s) con jurisdicción · 0 auto-ratificaciones/usurpaciones/autorreferencias post-umbral #289 (F22-Q-T10, ADR-050)
+[VERDE] GATE-PLAN GATE-PLAN: toda fase post-umbral con changesets aplicados declara Parte 0 como hallazgo y cada eslabón queda anclado a una tarea completada de su fase; specs de plan sin Parte 0 o sin prueba de cierre son ROJO (F22-Q-T06 · ADR-046/ADR-048)
+         GATE-PLAN: F22-Q-T06: 1 eslabón(es) · P0=sí · T.11/T.12=5 · F22-Q-T07: 1 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-T08: 3 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-T10: 2 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-T11: 1 eslabón(es) · P0=sí · T.11/T.12=4 · F22-Q-T11-ADV: 11 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-T12: 5 eslabón(es) · P0=sí · T.11/T.12=5 · F22-Q-T14: 2 eslabón(es) · P0=sí · T.11/T.12=6 · F22-Q-V5.2: 14 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-V7: 3 eslabón(es) · P0=sí · T.11/T.12=3 · F22-Q-V8: 73 eslabón(es) · P0=sí · T.11/T.12=18 · F22-Q-V8.1: 9 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-V8.2: 6 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-V8.3: 7 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-V8.4: 16 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-V8.5: 17 eslabón(es) · P0=sí · T.11/T.12=4 · F22-Q-V9: 2 eslabón(es) · P0=sí · T.11/T.12=2 · SIN-FASE: 10 eslabón(es) · P0=sí · T.11/T.12=1 — la LEY es gate: Parte 0 + cierre por changeset + no-medibles, exigibles desde #311 (F22-Q-T06, ADR-046/048)
+[VERDE] ADVERSARIAL-VERIFIED ADVERSARIAL-VERIFIED: toda mutación de motor post-umbral (drift de contrato declarado) tiene corrida de batería registrada en audit_findings con battery_proof {bateria, log} anclado y CONFORME; drift real sin changeset que lo declare = ROJO (F22-Q-T11-ADV · ADR-051)
+         ADVERSARIAL-VERIFIED: adversarialidad del motor como LEY — 30 mutacion(es) post-umbral #319 con batería registrada y proof anclado; 0 drift clandestino (F22-Q-T11-ADV, ADR-051)
+[VERDE] ANTI-HARDCODEO 54 · ANTI-HARDCODEO: ninguna constante de ruta absoluta de máquina, sep nativo hacia clave de BD, backslash en literal-ruta, open() sin ancla ni encoding, comando POSIX-only sin guarda, dominio en el core o credencial hex64 en el código vivo; la historia es inventario y la whitelist vive en el SSoT con motivo (F22-Q-V8.2 · ADR-069 · CRIT-069-1..4)
+         54 · ANTI-HARDCODEO: 0 bloqueante(s) · 88 aviso(s) H7/H8/H10 — 69 archivo(s) examinado(s) · 0 exento(s) con motivo (SSoT) · 7 de historia exentos por ley (inventario, no defecto)
+[VERDE] CAP-01 CAP-01 BIYECCION: conjunto del registro == conjunto del mapa C1, en ambos sentidos (ADR-074)
+         CAP-01: 23/23 capacidades · biyeccion registro==mapa C1
+[VERDE] CAP-02 CAP-02 COMPLETA-EXIGE-EJECUTADO: anti-join COMPLETA - con >=1 criterio EJECUTADO = 0 (ADR-074)
+         CAP-02: toda COMPLETA tiene >=1 criterio con contraejemplo EJECUTADO
+[VERDE] CAP-03 CAP-03 EVIDENCIA-FRESCA: gsh_prueba dentro de la ventana declarada vs GSH vivo (ADR-074)
+         CAP-03: evidencia fresca o ventana declarada
+[VERDE] CAP-04 CAP-04 SIN-HUERFANA: 0 modulos, 0 elements_ref y estado != DECLARADA = 0 (ADR-074)
+         CAP-04: 0 huerfanas
+[VERDE] CAP-05 CAP-05 CRITERIO-SIN-NEGATIVA: todo criteria_insert post-ventana exige contraejemplo EJECUTADO (ADR-074)
+         CAP-05: 0 criterios post-525 sin negativa ejecutada
+[VERDE] ADV-POR-CHANGESET 60 · ADV-POR-CHANGESET: la bateria se enlaza al ESTADO del changeset (gsh==state_hash_before) y todo drift vivo exige declaracion post-ventana sin re-anclar; cierra DEUDA-ADVERSARIAL-COBERTURA (ADR-075)
+         ADV-POR-CHANGESET: ventana #528 — 1 changeset(s) con prueba enlazada al estado, 0 drift sin declarar (46 contratos)
+==============================================================================
+VEREDICTO: ROJO — 59/60 verificaciones conformes, 1 defecto(s) bloqueante(s)

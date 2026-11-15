@@ -809,6 +809,7 @@ CHECKS = [
 ]
 
 CHECKS.extend(tgd_diagnostic_check.CHECKS_CAP)
+CHECKS.extend(tgd_diagnostic_check.CHECKS_ADV)
 
 
 def main():

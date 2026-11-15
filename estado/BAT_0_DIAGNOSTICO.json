@@ -1,0 +1,212 @@
+{
+ "total": 21,
+ "grupos": {
+  "G-A": {
+   "n": 16,
+   "tests": [
+    "P23.12",
+    "P24.8",
+    "P24.9",
+    "P26.1",
+    "P26.2",
+    "P26.3",
+    "P26.4",
+    "P26.5",
+    "P26.6",
+    "P26.7",
+    "P26.8",
+    "P26.9",
+    "P26.10",
+    "P26.11",
+    "P26.13",
+    "P26.14"
+   ]
+  },
+  "G-B": {
+   "n": 4,
+   "tests": [
+    "P24.6",
+    "P24.7",
+    "P25.23",
+    "P27.13"
+   ]
+  },
+  "G-C": {
+   "n": 1,
+   "tests": [
+    "P27.11"
+   ]
+  }
+ },
+ "filas": [
+  {
+   "test": "P23.12",
+   "nombre": "A9-D05: diferencial bayesiana — más éxitos ⇒ primero en --pre",
+   "detalle": "la spec real abortó: exit 1 · [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_BATTERY_EXIGIDA) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)",
+   "grupo": "G-A",
+   "causa": "test obsoleto: declara modulos de motor sin battery_proof (ADR-051, posterior al test)",
+   "evidencia": "la spec real abortó: exit 1 · [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_BATTERY_EXIGIDA) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P24.8",
+   "nombre": "A9-D07: manifiesto rehusa firmar con drift de contrato",
+   "detalle": "el sync de preparación abortó: exit 1 · LIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)",
+   "grupo": "G-A",
+   "causa": "test obsoleto: construye specs sin bloque impacto (ADR-026/031, posterior al test)",
+   "evidencia": "el sync de preparación abortó: exit 1 · LIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P24.9",
+   "nombre": "A9-D08: capability_retire — ciclo de vida de capacidades completo",
+   "detalle": "el sync de preparación abortó: exit 1 · LIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)",
+   "grupo": "G-A",
+   "causa": "test obsoleto: construye specs sin bloque impacto (ADR-026/031, posterior al test)",
+   "evidencia": "el sync de preparación abortó: exit 1 · LIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P24.6",
+   "nombre": "A9-B01: retroactivo convergente — outcome.n_usus recalculado en la misma tx",
+   "detalle": "primer log retroactivo (#528, con outcome) → COMMIT; outcome.n_usus == filas reales en la MISMA tx: sí (1==1); validate tras republish → ROJO: VEREDICTO: ROJO — 58/60 verificaciones conformes, 2 defecto(s) bloqueante(s); segundo log del mismo par → aborta USAGE_DOUBLE_LOG (A9-B01 cerrado, ADR-020 §1.1)",
+   "grupo": "G-B",
+   "causa": "exige 'validate VERDE total' mientras PATTERN_SIN_FORMAS es deuda declarada viva; verificar que los defectos extra sean efecto de PATTERN/anclas de la copia",
+   "evidencia": "primer log retroactivo (#528, con outcome) → COMMIT; outcome.n_usus == filas reales en la MISMA tx: sí (1==1); validate tras republish → ROJO: VEREDICTO: ROJO — 58/60 verificaciones conformes, 2 defecto(s) bloqueante(s); segundo log del mismo par → aborta USAGE_DOUBLE_LOG (A9-B01 cerrado, ADR-020 §1"
+  },
+  {
+   "test": "P24.7",
+   "nombre": "A9-D04: juez dentro del hash — H02 VERDE inmediato tras commit telemetrizado",
+   "detalle": "commit telemetrizado → [VERDE] H02 INMEDIATO sin republish previo: sí; SSOT_META_STALE ausente: sí; tras republish → VEREDICTO: ROJO — 58/60 verificaciones conformes, 2 defecto(s) bloqueante(s) (A9-D04 cerrado, ADR-020 §1.2)",
+   "grupo": "G-B",
+   "causa": "exige 'validate VERDE total' mientras PATTERN_SIN_FORMAS es deuda declarada viva; verificar que los defectos extra sean efecto de PATTERN/anclas de la copia",
+   "evidencia": "commit telemetrizado → [VERDE] H02 INMEDIATO sin republish previo: sí; SSOT_META_STALE ausente: sí; tras republish → VEREDICTO: ROJO — 58/60 verificaciones conformes, 2 defecto(s) bloqueante(s) (A9-D04 cerrado, ADR-020 §1.2)"
+  },
+  {
+   "test": "P25.23",
+   "nombre": "Ciclo completo carril A: preflight APROBADO → amend COMMIT → validate VERDE total (N/N)",
+   "detalle": "preflight APROBADO → amend COMMIT → republish → validate (cifra: ====================) · dataset 132→133 líneas / 130→131 filas (solo el hostil, cero ruido del legítimo)",
+   "grupo": "G-B",
+   "causa": "exige 'validate VERDE total' mientras PATTERN_SIN_FORMAS es deuda declarada viva; verificar que los defectos extra sean efecto de PATTERN/anclas de la copia",
+   "evidencia": "preflight APROBADO → amend COMMIT → republish → validate (cifra: ====================) · dataset 132→133 líneas / 130→131 filas (solo el hostil, cero ruido del legítimo)"
+  },
+  {
+   "test": "P26.1",
+   "nombre": "BROKER_NO_DECLARADA dispara con doble escritura; declarada por el gate → token",
+   "detalle": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)",
+   "grupo": "G-A",
+   "causa": "test obsoleto: construye specs sin bloque impacto (ADR-026/031, posterior al test)",
+   "evidencia": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P26.2",
+   "nombre": "BROKER_AUTORIZA_INVALIDA: autorización viva (derogar la ADR revoca el permiso)",
+   "detalle": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)",
+   "grupo": "G-A",
+   "causa": "test obsoleto: construye specs sin bloque impacto (ADR-026/031, posterior al test)",
+   "evidencia": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P26.3",
+   "nombre": "BROKER_FUERA_DE_CONTRATO: comando fuera de patrón dispara; del contrato pasa",
+   "detalle": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)",
+   "grupo": "G-A",
+   "causa": "test obsoleto: construye specs sin bloque impacto (ADR-026/031, posterior al test)",
+   "evidencia": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P26.4",
+   "nombre": "BROKER_DESTRUCTIVO_SIN_RECUPERACION dispara; con snapshot verificado pasa",
+   "detalle": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)",
+   "grupo": "G-A",
+   "causa": "test obsoleto: construye specs sin bloque impacto (ADR-026/031, posterior al test)",
+   "evidencia": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P26.5",
+   "nombre": "BROKER_TOKEN_INVALIDO monouso: reintento con el MISMO token aborta",
+   "detalle": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)",
+   "grupo": "G-A",
+   "causa": "test obsoleto: construye specs sin bloque impacto (ADR-026/031, posterior al test)",
+   "evidencia": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P26.6",
+   "nombre": "BROKER_TOKEN_INVALIDO vencido/inexistente: token de proceso terminado aborta",
+   "detalle": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)",
+   "grupo": "G-A",
+   "causa": "test obsoleto: construye specs sin bloque impacto (ADR-026/031, posterior al test)",
+   "evidencia": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P26.7",
+   "nombre": "RUTA_PROTEGIDA en la puerta: sembrar contrato que toca la base aborta (F15)",
+   "detalle": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)",
+   "grupo": "G-A",
+   "causa": "test obsoleto: construye specs sin bloque impacto (ADR-026/031, posterior al test)",
+   "evidencia": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P26.8",
+   "nombre": "BROKER_ERROR_INTERNO: base ilegible → exit 2, nada se ejecuta",
+   "detalle": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)",
+   "grupo": "G-A",
+   "causa": "test obsoleto: construye specs sin bloque impacto (ADR-026/031, posterior al test)",
+   "evidencia": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P26.9",
+   "nombre": "Ciclo completo: token → EJECUTADO en copia; motor y base intactos",
+   "detalle": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)",
+   "grupo": "G-A",
+   "causa": "test obsoleto: construye specs sin bloque impacto (ADR-026/031, posterior al test)",
+   "evidencia": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P26.10",
+   "nombre": "Destructivo controlado en vivo: snapshot previo permite reconstruir",
+   "detalle": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)",
+   "grupo": "G-A",
+   "causa": "test obsoleto: construye specs sin bloque impacto (ADR-026/031, posterior al test)",
+   "evidencia": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P26.11",
+   "nombre": "Dataset carril B: bloqueos en jsonl == filas broker_events",
+   "detalle": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)",
+   "grupo": "G-A",
+   "causa": "test obsoleto: construye specs sin bloque impacto (ADR-026/031, posterior al test)",
+   "evidencia": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P26.13",
+   "nombre": "El bóker nace VACÍO y vuelve a VACÍO tras el retiro por la puerta",
+   "detalle": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)",
+   "grupo": "G-A",
+   "causa": "test obsoleto: construye specs sin bloque impacto (ADR-026/031, posterior al test)",
+   "evidencia": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P26.14",
+   "nombre": "token_hash en el diario, token textual JAMÁS; ttl_s y latencia_ms",
+   "detalle": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)",
+   "grupo": "G-A",
+   "causa": "test obsoleto: construye specs sin bloque impacto (ADR-026/031, posterior al test)",
+   "evidencia": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P27.11",
+   "nombre": "Score malformado (7.5) → jev_respuesta_malformada con fail-open",
+   "detalle": "score 7.5 → jev_sin_configurar con fail-open · score válido 0.4 → PASA — la respuesta que no coteja no decide nada",
+   "grupo": "G-C",
+   "causa": "JEV no operativo (capacidad C05 ROTA): el fail-open devuelve jev_sin_configurar",
+   "evidencia": "score 7.5 → jev_sin_configurar con fail-open · score válido 0.4 → PASA — la respuesta que no coteja no decide nada"
+  },
+  {
+   "test": "P27.13",
+   "nombre": "Ciclo completo: preflight → JEV PASA → amend → validate VERDE total (N/N)",
+   "detalle": "preflight APROBADO → JEV PASA(0.2) → amend COMMIT → validate s conformes, 3 defecto(s) bloqueante(s)",
+   "grupo": "G-B",
+   "causa": "exige 'validate VERDE total' mientras PATTERN_SIN_FORMAS es deuda declarada viva; verificar que los defectos extra sean efecto de PATTERN/anclas de la copia",
+   "evidencia": "preflight APROBADO → JEV PASA(0.2) → amend COMMIT → validate s conformes, 3 defecto(s) bloqueante(s)"
+  }
+ ],
+ "nota_G_B": "P24.6/P27.13 citan 2 y 3 defectos: hay que verificar que el 2.o/3.er ROJO sea efecto de PATTERN (o de las anclas de la copia) y no un defecto real; si aparece un defecto real, se reclasifica a G-D y NO se retira el test"
+}

@@ -1,0 +1,165 @@
+{
+ "spec_version": "1.0",
+ "expect_hash": "02dcbc4f867a236098e3714ffa077c948ff959650107fe711610cb98dce3e37e",
+ "motivo": "F22-Q-V8.5 r3: ADV — check 60 ADV-POR-CHANGESET (prueba de bateria enlazada al estado del changeset, ventana declarada) + criterio CRIT-075-1 + cierre de DEUDA-ADVERSARIAL-COBERTURA",
+ "operations": [
+  {
+   "op": "decision_upsert",
+   "id": "ADR-075",
+   "domain": "proceso",
+   "title": "ADV-POR-CHANGESET: la bateria se enlaza al estado del changeset (enmienda ADR-051)",
+   "estado": "accepted",
+   "fecha": "2026-11-15",
+   "decision_txt": "ADV-POR-CHANGESET (enmienda de ADR-051; cierra DEUDA-ADVERSARIAL-COBERTURA). El check 51 acreditaba la bateria por EXISTENCIA: (i) cubria cualquier drift con que ALGUN changeset aplicado post-319 hubiera declarado el modulo alguna vez (medido: hacen falta 206 borrados para encenderlo), y (ii)/(iii) exigian proof por changeset pero sin enlace al ESTADO (0/69 proofs con gsh). Regla nueva, check 60 ADITIVO (los 54+5 previos intactos): (1) DRIFT VIVO: si el AST de un modulo contratado difiere de su ancla, solo lo cubre un changeset aplicado post-ventana que lo declare, NO haya re-anclado contratos y traiga battery_proof enlazado al estado; si el ultimo declarante re-anclo, el archivo se muto despues del gate y es ROJO. (2) PRUEBA ENLAZADA: todo changeset aplicado >= ADV_UMBRAL que declara modulos contratados exige battery_proof {gsh == state_hash_before o changeset_id == cid}, log con [CONFORME] y hallazgo tipo test. (3) VENTANA: ADV_UMBRAL = el changeset que instala la ley; la historia queda exenta declarada (29 changesets pre-ley, 0/29 enlazados: exigirlo retroactivo seria ROJO de 29/29). (4) INTEGRIDAD: el check no lee llaves ni escribe; solo coteja contratos, specs, changesets y el diario."
+  },
+  {
+   "op": "criteria_insert",
+   "criteria": [
+    {
+     "code": "CRIT-075-1",
+     "decision_id": "ADR-075",
+     "criterion": "ADV-POR-CHANGESET: todo changeset post-ventana que declara modulos contratados trae battery_proof enlazado al estado (gsh==state_hash_before) y todo drift vivo exige declaracion post-ventana sin re-anclar; contraejemplo N1 ejecutado",
+     "severity": "bloqueante",
+     "cotejo": "check 60 (tgd_diagnostic_check) — N1: mutar 1 byte de un modulo contratado sin changeset deja el check ROJO nombrando la ultima declaracion; N2/N4 VERDE; N3 ROJO. Ver estado/ADV_G1*.json"
+    }
+   ]
+  },
+  {
+   "op": "meta_set",
+   "key": "ADV_UMBRAL",
+   "value": "#528"
+  },
+  {
+   "op": "capability_upsert",
+   "fuente": "02_Base_Datos/CRITERIOS_ADV.json",
+   "fuente_sha256": "1917575e0deb83f8fcbebea8b027f2e59161114e90fe86757116d6203c8e1d35"
+  },
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "F22QV85R3-ADV",
+     "fase": "F22-Q-V8.5",
+     "objetivo": "ADV: cerrar DEUDA-ADVERSARIAL-COBERTURA con el check 60 y su negativa ejecutada (G0→G6)",
+     "estado": "completada",
+     "prioridad": 1,
+     "changeset_id": 528,
+     "criterio_completitud": "check 60 VERDE post-ventana + N1 ROJO / N2,N4 VERDE / N3 ROJO + 54+5 previos intactos + validate x2 A==B",
+     "evidencia": "estado/ADV_G1_NEGATIVAS.json · estado/ADV_G4_POST.json · BATTERY_ADV_FIX.log"
+    }
+   ]
+  },
+  {
+   "op": "debt_update",
+   "id": "DEUDA-ADVERSARIAL-COBERTURA",
+   "estado": "cerrada",
+   "nota": " — CERRADA 2026-11-15 por ADR-075/check 60: la prueba se enlaza al estado (gsh==state_hash_before) y el drift solo lo cubre una declaracion post-ventana sin re-anclar. N1-N4 ejecutadas: N1 ROJO nombrando #528, N2/N4 VERDE, N3 ROJO"
+  }
+ ],
+ "contract_sync": true,
+ "battery_proof": {
+  "bateria": "ADV_FIX",
+  "log": "BATTERY_ADV_FIX.log",
+  "gsh": "02dcbc4f867a236098e3714ffa077c948ff959650107fe711610cb98dce3e37e"
+ },
+ "impacto": {
+  "nodos": [
+   "ADR-000",
+   "ADR-001",
+   "ADR-002",
+   "ADR-003",
+   "ADR-004",
+   "ADR-006",
+   "ADR-009",
+   "ADR-010",
+   "ADR-011",
+   "ADR-012",
+   "ADR-013",
+   "ADR-014",
+   "ADR-015",
+   "ADR-016",
+   "ADR-017",
+   "ADR-018",
+   "ADR-019",
+   "ADR-020",
+   "ADR-021",
+   "ADR-024",
+   "ADR-026",
+   "ADR-027",
+   "ADR-028",
+   "ADR-033",
+   "ADR-034",
+   "ADR-035",
+   "ADR-037",
+   "ADR-038",
+   "ADR-039",
+   "ADR-042",
+   "ADR-043",
+   "ADR-047",
+   "ADR-048",
+   "ADR-050",
+   "ADR-051",
+   "ADR-053",
+   "ADR-058",
+   "ADR-068",
+   "ADR-069",
+   "ADR-074",
+   "ADR-MICROTEST-CTX",
+   "PDR-005",
+   "PDR-009",
+   "PDR-011",
+   "tgd_amend.py",
+   "tgd_apply_change.py",
+   "tgd_audit.py",
+   "tgd_battery.py",
+   "tgd_battery_f10.py",
+   "tgd_battery_f11.py",
+   "tgd_battery_f11b.py",
+   "tgd_battery_f11c.py",
+   "tgd_battery_f11d.py",
+   "tgd_battery_f15.py",
+   "tgd_battery_f8.py",
+   "tgd_battery_f9.py",
+   "tgd_broker.py",
+   "tgd_capability_check.py",
+   "tgd_capability_registry.py",
+   "tgd_check_54.py",
+   "tgd_checks_v2.py",
+   "tgd_common.py",
+   "tgd_connections_check.py",
+   "tgd_connections_index.py",
+   "tgd_contract_scan.py",
+   "tgd_diagnostic_check.py",
+   "tgd_dict_check.py",
+   "tgd_evolve.py",
+   "tgd_generate_estado.py",
+   "tgd_generate_project_docs.py",
+   "tgd_generate_views.py",
+   "tgd_graph.py",
+   "tgd_init.py",
+   "tgd_jev_api.py",
+   "tgd_manifest.py",
+   "tgd_memory.py",
+   "tgd_memory_compiler.py",
+   "tgd_obs.py",
+   "tgd_package.py",
+   "tgd_pattern_arbiter.py",
+   "tgd_preflight.py",
+   "tgd_restore.py",
+   "tgd_sanitize.py",
+   "tgd_seed_data.py",
+   "tgd_tasks_check.py",
+   "tgd_telemetry.py",
+   "tgd_validate.py"
+  ],
+  "no_visibles": [],
+  "nodos_transitivos": [
+   "ADR-028",
+   "ADR-047",
+   "ADR-048",
+   "ADR-050",
+   "ADR-051",
+   "ADR-058"
+  ]
+ }
+}

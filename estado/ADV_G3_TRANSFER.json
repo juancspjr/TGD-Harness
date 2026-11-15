@@ -1,0 +1,20 @@
+[
+ {
+  "archivo": "01_Motor_SSoT/tgd_diagnostic_check.py",
+  "sha_antes": "73a82f44c2087420",
+  "sha": "bd5b1df6f0abd1be909b46797d0a470f2397506f5ccd664ddc81e2a07d20040b",
+  "iguales": true
+ },
+ {
+  "archivo": "01_Motor_SSoT/tgd_validate.py",
+  "sha_antes": "fd46ad54c1c9a0bc",
+  "sha": "95b26e5a9a552b375c466b2a3a8a0aefa359d6f4f70a4f3d13de216a1107a516",
+  "iguales": true
+ },
+ {
+  "archivo": "02_Base_Datos/CRITERIOS_ADV.json",
+  "sha_antes": "(nuevo)",
+  "sha": "1917575e0deb83f8fcbebea8b027f2e59161114e90fe86757116d6203c8e1d35",
+  "iguales": true
+ }
+]

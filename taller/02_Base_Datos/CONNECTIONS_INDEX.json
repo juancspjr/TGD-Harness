@@ -5,7 +5,7 @@
    "lectores": {
     "tgd_audit.py": 2,
     "tgd_checks_v2.py": 1,
-    "tgd_diagnostic_check.py": 8,
+    "tgd_diagnostic_check.py": 9,
     "tgd_generate_estado.py": 2,
     "tgd_generate_views.py": 1
    },
@@ -132,7 +132,7 @@
    "alimenta_gate": true,
    "lectores": {
     "tgd_capability_check.py": 1,
-    "tgd_diagnostic_check.py": 1,
+    "tgd_diagnostic_check.py": 2,
     "tgd_generate_estado.py": 1,
     "tgd_pattern_arbiter.py": 1,
     "tgd_telemetry.py": 1,
@@ -154,7 +154,7 @@
     "tgd_battery_f9.py": 7,
     "tgd_checks_v2.py": 4,
     "tgd_connections_check.py": 1,
-    "tgd_diagnostic_check.py": 5,
+    "tgd_diagnostic_check.py": 6,
     "tgd_evolve.py": 1,
     "tgd_generate_estado.py": 6,
     "tgd_generate_project_docs.py": 5,
@@ -189,7 +189,7 @@
     "tgd_battery_f9.py": 2,
     "tgd_broker.py": 1,
     "tgd_contract_scan.py": 4,
-    "tgd_diagnostic_check.py": 1,
+    "tgd_diagnostic_check.py": 2,
     "tgd_generate_estado.py": 2,
     "tgd_generate_views.py": 1,
     "tgd_graph.py": 2,
@@ -506,7 +506,7 @@
     "tgd_checks_v2.py": 3,
     "tgd_common.py": 5,
     "tgd_connections_index.py": 1,
-    "tgd_diagnostic_check.py": 2,
+    "tgd_diagnostic_check.py": 3,
     "tgd_evolve.py": 1,
     "tgd_generate_estado.py": 3,
     "tgd_graph.py": 2,
@@ -651,6 +651,15 @@
    ],
    "productor": "views",
    "tipo": "tabla"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {
+    "tgd_diagnostic_check.py": 5
+   },
+   "lectores_gate": [],
+   "productor": "ADV_UMBRAL",
+   "tipo": "clave_ssot_meta"
   },
   {
    "alimenta_gate": false,
@@ -987,6 +996,7 @@
    "alimenta_gate": true,
    "lectores": {
     "tgd_checks_v2.py": 1,
+    "tgd_diagnostic_check.py": 1,
     "tgd_generate_estado.py": 1,
     "tgd_pattern_arbiter.py": 3
    },
@@ -1281,8 +1291,8 @@
  "generado_por": "tgd_connections_index.py",
  "resumen": {
   "alimenta_gate": 35,
-  "productores": 113,
-  "sin_gate": 78
+  "productores": 114,
+  "sin_gate": 79
  },
  "umbral_grandfathering": {
   "changeset_id": 257,

@@ -1,0 +1,30 @@
+{
+ "positiva": [
+  "VERDE",
+  "ADV-POR-CHANGESET: ventana #528 — 2 changeset(s) con prueba enlazada al estado, 0 drift sin declarar (46 contratos)"
+ ],
+ "F2_log_rancio": {
+  "amend": 0,
+  "check60": [
+   "ROJO",
+   "ADV-POR-CHANGESET: ADV_PROOF_RANCIO: #530 log escrito ANTES del padre (2025-11-12 22:13)"
+  ]
+ },
+ "F3_sha_falso": {
+  "amend": 0,
+  "check60": [
+   "ROJO",
+   "ADV-POR-CHANGESET: ADV_PROOF_LOG_DISTINTO: #530 declara log_sha256=000000000000 pero el log 'BATTERY_BAT_F.log' tiene 31bb2091d4f8"
+  ]
+ },
+ "F4_sin_meta": [
+  "ROJO",
+  "ADV-POR-CHANGESET: ADV_PROOF_SIN_SHA: battery_proof de #528 no declara log_sha256 (la frescura no es cotejable)"
+ ],
+ "veredicto": {
+  "positiva_verde": true,
+  "F2_rojo": true,
+  "F3_rojo": true,
+  "F4_rojo": true
+ }
+}

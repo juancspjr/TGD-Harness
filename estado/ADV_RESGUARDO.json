@@ -1,0 +1,11 @@
+{
+ "zip": "custodia\\TGD_V88_ADV_RESGUARDO.zip",
+ "bytes": 5736504,
+ "archivos": 631,
+ "sha256": "f743f5d537c03f06e8c5cebdfa278c570cb75fc773dbe7615b41a3b759482885",
+ "gsh_zip": "d7f14009c54084dada3ef68cb342bb90f488ddb2ca0df978ae06b929e564a4e5",
+ "gsh_vivo": "d7f14009c54084dada3ef68cb342bb90f488ddb2ca0df978ae06b929e564a4e5",
+ "iguales": true,
+ "certificado": false,
+ "nota": "resguardo; no es paquete certificado (bateria 74/95, 21 fallas pre-existentes)"
+}
