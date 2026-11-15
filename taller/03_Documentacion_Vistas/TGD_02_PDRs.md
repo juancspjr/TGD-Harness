@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `d7f14009c54084dada3ef68cb342bb90f488ddb2ca0df978ae06b929e564a4e5` · 33 registros · 59 criterios verificables
+> GLOBAL_STATE_HASH: `c76adde15c0d6985b2b424317b18ce424fbad1370b06d468f1316bed75f0ad04` · 34 registros · 60 criterios verificables
 
 ## Índice
 
@@ -26,6 +26,7 @@
 | ADR-073 | Zona ciega pre-#156 aceptada como techo con ventana declarada | accepted | 0 |
 | ADR-074 | Registro de capacidades como ciudadano de primera clase (C2) | accepted | 5 |
 | ADR-075 | ADV-POR-CHANGESET: la bateria se enlaza al estado del changeset (enmienda ADR-051) | accepted | 1 |
+| ADR-076 | Frescura del proof de bateria y UTC explicito en el motor | accepted | 1 |
 | ADR-CAFE-01 | Política de inventario y cobro de la cafetería | accepted | 2 |
 | PDR-000 | Principios operativos del taller | accepted | 2 |
 | PDR-001 | Flujo secuencial de subagentes con caché compartida | accepted | 2 |
@@ -209,6 +210,18 @@
 | Código | Criterio | Severidad | Cotejo por script |
 |---|---|---|---|
 | `CRIT-075-1` | ADV-POR-CHANGESET: todo changeset post-ventana que declara modulos contratados trae battery_proof enlazado al estado (gsh==state_hash_before) y todo drift vivo exige declaracion post-ventana sin re-anclar; contraejemplo N1 ejecutado | bloqueante | check 60 (tgd_diagnostic_check) — N1: mutar 1 byte de un modulo contratado sin changeset deja el check ROJO nombrando la ultima declaracion; N2/N4 VERDE; N3 ROJO. Ver estado/ADV_G1*.json |
+
+## ADR-076 — Frescura del proof de bateria y UTC explicito en el motor
+
+**Estado:** accepted · **Fecha:** 2026-11-15 · **Dominio:** proceso
+
+**Decisión.** FRESCURA DEL PROOF Y UTC EXPLICITO (enmienda de ADR-075). (1) El proof de bateria no solo se enlaza al estado por gsh: declara log_sha256 y el archivo debe existir, cotejar el sha y haberse escrito ENTRE el estado padre y el commit del changeset (mtime en [ts(padre), ts(changeset)]): un log de otra corrida es ROJO aunque el gsh sea correcto. (2) La ventana de la regla es ADV_FRESCURA_DESDE, independiente de ADV_UMBRAL, para no crear ROJO retroactivo. (3) Toda comparacion temporal del motor normaliza a UTC explicito antes de .timestamp() (check 61): el defecto medido en BAT-F v1 fue interpretar un ts UTC como hora local (4 h de desplazamiento) y lo cazo la propia positiva. (4) INTEGRIDAD: no lee llaves; solo coteja archivos, specs y relojes.
+
+**Criterios verificables**
+
+| Código | Criterio | Severidad | Cotejo por script |
+|---|---|---|---|
+| `CRIT-076-1` | FRESCURA: el battery_proof declara log_sha256 y su mtime cae entre el padre y el commit; toda conversion temporal usa UTC explicito (check 61) — negativas F2/F3/F4 y naive ejecutadas | bloqueante | check 60 (frescura) + check 61 (UTC); ver estado/BAT_F_NEGATIVAS.json y BAT_F_UTC.json |
 
 ## ADR-CAFE-01 — Política de inventario y cobro de la cafetería
 

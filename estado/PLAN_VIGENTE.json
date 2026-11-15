@@ -1,8 +1,8 @@
 {
- "fase": "F22-Q-V8.5 r3 · ADV aplicado (#528, check 60) + BAT-0/F/G en sandbox",
+ "fase": "F22-Q-V8.5 r3 · ADV #528 + BAT-F #529 aplicados; BAT-1 pendiente; BAT-2/3/G en espera",
  "modo": "APLICADO POR LA PUERTA (autorizacion del Propietario, G3/G4)",
  "gsh_antes": "c5e8ed8dfe1b3f5328cc1af6e8e6e40c5d477a2e8f53b811267e462d7789d112",
- "gsh": "d7f14009c54084dada3ef68cb342bb90f488ddb2ca0df978ae06b929e564a4e5",
+ "gsh": "c76adde15c0d6985b2b424317b18ce424fbad1370b06d468f1316bed75f0ad04",
  "db_sha256": "3bd3e2e71e813a783ecd8b6353c0dc2486d249a6a51899c52cbc104f59bd8106",
  "db_bytes": 15482880,
  "eslabones": {
@@ -285,51 +285,64 @@
   "bateria_post": "74/95 (0 regresiones vs 69/95 baseline)"
  },
  "bat": {
-  "diagnostico": {
-   "G-A": {
-    "n": 16,
-    "tests": [
-     "P23.12",
-     "P24.8",
-     "P24.9",
-     "P26.1",
-     "P26.2",
-     "P26.3",
-     "P26.4",
-     "P26.5",
-     "P26.6",
-     "P26.7",
-     "P26.8",
-     "P26.9",
-     "P26.10",
-     "P26.11",
-     "P26.13",
-     "P26.14"
-    ]
-   },
-   "G-B": {
-    "n": 4,
-    "tests": [
-     "P24.6",
-     "P24.7",
-     "P25.23",
-     "P27.13"
-    ]
-   },
-   "G-C": {
-    "n": 1,
-    "tests": [
-     "P27.11"
-    ]
-   }
+  "bat_0": {
+   "total": 21,
+   "G-A": 16,
+   "G-B": 0,
+   "G-C": 1,
+   "G-D": 1,
+   "nota": "BAT-0b refuto G-B: 3 pasan a G-A (anclas/GATE-PLAN/ADV del escenario) y P25.23 a G-D (parser)"
   },
   "bat_f": {
-   "positiva_verde": true,
-   "F2_rojo": true,
-   "F3_rojo": true,
-   "F4_rojo": true
+   "changeset": 529,
+   "gsh": "c76adde15c0d6985b2b424317b18ce424fbad1370b06d468f1316bed75f0ad04",
+   "validate": [
+    {
+     "exit": 1,
+     "veredicto": "VEREDICTO: ROJO — 60/61 verificaciones conformes, 1 defecto(s) bloqueante(s)",
+     "rojos": [
+      "PATTERN"
+     ]
+    },
+    {
+     "exit": 1,
+     "veredicto": "VEREDICTO: ROJO — 60/61 verificaciones conformes, 1 defecto(s) bloqueante(s)",
+     "rojos": [
+      "PATTERN"
+     ]
+    }
+   ],
+   "frescura_desde": "#529",
+   "deuda_proof_frescura": "cerrada"
   },
-  "estado": "BAT-F y BAT-G preparados en sandbox; BAT-1..BAT-3 (21 fallas) pendientes de autorizacion"
+  "bat_g": {
+   "veredicto": "NINGUNO ANCLADO",
+   "archivos": [
+    "INSTALAR.sh",
+    "INSTALAR.ps1",
+    "VERIFICACION_WINDOWS.ps1",
+    "preflight_rejected.jsonl"
+   ]
+  },
+  "bat_1": "NO iniciado: 16 tests en 6 modulos, un changeset por modulo + 16 negativas",
+  "lifecycle_g0": {
+   "pruebas_registradas": 95,
+   "por_modulo": {
+    "tgd_battery.py": 39,
+    "tgd_battery_f11.py": 14,
+    "tgd_battery_f11b.py": 14,
+    "tgd_battery_f11c.py": 14,
+    "tgd_battery_f11d.py": 14,
+    "tgd_battery_f15.py": 4,
+    "tgd_battery_f16.py": 4
+   },
+   "tablas_ciclo_vida": [],
+   "hallazgo": "no existe registro de ciclo de vida: PRUEBAS es una lista estatica y el denominador es len(PRUEBAS) fijo",
+   "propuesta": "tabla battery_lifecycle(test_id PK, estado CHECK active|probation|dormant|retired, motivo, fecha, deuda_id, changeset_id) + op lifecycle_upsert; tgd_package calcula el denominador = COUNT(estado IN ('active','probation'))"
+  },
+  "json_g0": {
+   "parsers": 41
+  }
  },
  "datos": {
   "gsh": "d7f14009c54084dada3ef68cb342bb90f488ddb2ca0df978ae06b929e564a4e5",

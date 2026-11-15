@@ -1,0 +1,166 @@
+{
+ "spec_version": "1.0",
+ "expect_hash": "d7f14009c54084dada3ef68cb342bb90f488ddb2ca0df978ae06b929e564a4e5",
+ "motivo": "F22-Q-V8.5 r3: BAT-F — frescura del proof (log_sha256 + ventana temporal) y check 61 UTC-EXPLICITO; cierra DEUDA-PROOF-FRESCURA",
+ "operations": [
+  {
+   "op": "decision_upsert",
+   "id": "ADR-076",
+   "domain": "proceso",
+   "title": "Frescura del proof de bateria y UTC explicito en el motor",
+   "estado": "accepted",
+   "fecha": "2026-11-15",
+   "decision_txt": "FRESCURA DEL PROOF Y UTC EXPLICITO (enmienda de ADR-075). (1) El proof de bateria no solo se enlaza al estado por gsh: declara log_sha256 y el archivo debe existir, cotejar el sha y haberse escrito ENTRE el estado padre y el commit del changeset (mtime en [ts(padre), ts(changeset)]): un log de otra corrida es ROJO aunque el gsh sea correcto. (2) La ventana de la regla es ADV_FRESCURA_DESDE, independiente de ADV_UMBRAL, para no crear ROJO retroactivo. (3) Toda comparacion temporal del motor normaliza a UTC explicito antes de .timestamp() (check 61): el defecto medido en BAT-F v1 fue interpretar un ts UTC como hora local (4 h de desplazamiento) y lo cazo la propia positiva. (4) INTEGRIDAD: no lee llaves; solo coteja archivos, specs y relojes."
+  },
+  {
+   "op": "criteria_insert",
+   "criteria": [
+    {
+     "code": "CRIT-076-1",
+     "decision_id": "ADR-076",
+     "criterion": "FRESCURA: el battery_proof declara log_sha256 y su mtime cae entre el padre y el commit; toda conversion temporal usa UTC explicito (check 61) — negativas F2/F3/F4 y naive ejecutadas",
+     "severity": "bloqueante",
+     "cotejo": "check 60 (frescura) + check 61 (UTC); ver estado/BAT_F_NEGATIVAS.json y BAT_F_UTC.json"
+    }
+   ]
+  },
+  {
+   "op": "meta_set",
+   "key": "ADV_FRESCURA_DESDE",
+   "value": "#529"
+  },
+  {
+   "op": "capability_upsert",
+   "fuente": "02_Base_Datos/CRITERIOS_ADV.json",
+   "fuente_sha256": "d9f94b2f6a641314a2d2358c49f1e1997133bd118707d3560913a52a7625943d"
+  },
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "F22QV85R3-BATF",
+     "fase": "F22-Q-V8.5",
+     "objetivo": "BAT-F: frescura del proof + UTC explicito (check 61)",
+     "estado": "completada",
+     "prioridad": 1,
+     "changeset_id": 529,
+     "criterio_completitud": "positiva VERDE + F2/F3/F4 ROJO + naive UTC ROJO + 59/61 con solo PATTERN",
+     "evidencia": "estado/BAT_F_NEGATIVAS.json · estado/BAT_F_UTC.json"
+    }
+   ]
+  },
+  {
+   "op": "debt_update",
+   "id": "DEUDA-PROOF-FRESCURA",
+   "estado": "cerrada",
+   "nota": " — CERRADA 2026-11-15 por ADR-076/checks 60-61: log_sha256 + ventana temporal UTC y prohibicion de conversiones naive"
+  }
+ ],
+ "contract_sync": true,
+ "battery_proof": {
+  "bateria": "BAT_F",
+  "log": "BATTERY_BAT_F.log",
+  "gsh": "d7f14009c54084dada3ef68cb342bb90f488ddb2ca0df978ae06b929e564a4e5",
+  "log_sha256": "31bb2091d4f883dded2ee6b88f5c72a1fda9334b43b537ac7406384512032157"
+ },
+ "impacto": {
+  "nodos": [
+   "ADR-000",
+   "ADR-001",
+   "ADR-002",
+   "ADR-003",
+   "ADR-004",
+   "ADR-006",
+   "ADR-009",
+   "ADR-010",
+   "ADR-011",
+   "ADR-012",
+   "ADR-013",
+   "ADR-014",
+   "ADR-015",
+   "ADR-016",
+   "ADR-017",
+   "ADR-018",
+   "ADR-019",
+   "ADR-020",
+   "ADR-021",
+   "ADR-024",
+   "ADR-026",
+   "ADR-027",
+   "ADR-028",
+   "ADR-033",
+   "ADR-034",
+   "ADR-035",
+   "ADR-037",
+   "ADR-038",
+   "ADR-039",
+   "ADR-042",
+   "ADR-043",
+   "ADR-047",
+   "ADR-048",
+   "ADR-050",
+   "ADR-051",
+   "ADR-053",
+   "ADR-058",
+   "ADR-068",
+   "ADR-069",
+   "ADR-074",
+   "ADR-MICROTEST-CTX",
+   "PDR-005",
+   "PDR-009",
+   "PDR-011",
+   "tgd_amend.py",
+   "tgd_apply_change.py",
+   "tgd_audit.py",
+   "tgd_battery.py",
+   "tgd_battery_f10.py",
+   "tgd_battery_f11.py",
+   "tgd_battery_f11b.py",
+   "tgd_battery_f11c.py",
+   "tgd_battery_f11d.py",
+   "tgd_battery_f15.py",
+   "tgd_battery_f8.py",
+   "tgd_battery_f9.py",
+   "tgd_broker.py",
+   "tgd_capability_check.py",
+   "tgd_capability_registry.py",
+   "tgd_check_54.py",
+   "tgd_checks_v2.py",
+   "tgd_common.py",
+   "tgd_connections_check.py",
+   "tgd_connections_index.py",
+   "tgd_contract_scan.py",
+   "tgd_diagnostic_check.py",
+   "tgd_dict_check.py",
+   "tgd_evolve.py",
+   "tgd_generate_estado.py",
+   "tgd_generate_project_docs.py",
+   "tgd_generate_views.py",
+   "tgd_graph.py",
+   "tgd_init.py",
+   "tgd_jev_api.py",
+   "tgd_manifest.py",
+   "tgd_memory.py",
+   "tgd_memory_compiler.py",
+   "tgd_obs.py",
+   "tgd_package.py",
+   "tgd_pattern_arbiter.py",
+   "tgd_preflight.py",
+   "tgd_restore.py",
+   "tgd_sanitize.py",
+   "tgd_seed_data.py",
+   "tgd_tasks_check.py",
+   "tgd_telemetry.py",
+   "tgd_validate.py"
+  ],
+  "no_visibles": [],
+  "nodos_transitivos": [
+   "ADR-028",
+   "ADR-047",
+   "ADR-048",
+   "ADR-050",
+   "ADR-051",
+   "ADR-058"
+  ]
+ }
+}

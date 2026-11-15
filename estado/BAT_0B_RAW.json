@@ -1,0 +1,18 @@
+{
+ "P24.6": {
+  "ok": false,
+  "detalle": "primer log retroactivo (#528, con outcome) → COMMIT; outcome.n_usus == filas reales en la MISMA tx: sí (1==1); validate tras republish → ROJO: VEREDICTO: ROJO — 58/60 verificaciones conformes, 2 defecto(s) bloqueante(s); segundo log del mismo par → aborta USAGE_DOUBLE_LOG (A9-B01 cerrado, ADR-020 §1.1)"
+ },
+ "P24.7": {
+  "ok": false,
+  "detalle": "commit telemetrizado → [VERDE] H02 INMEDIATO sin republish previo: sí; SSOT_META_STALE ausente: sí; tras republish → VEREDICTO: ROJO — 58/60 verificaciones conformes, 2 defecto(s) bloqueante(s) (A9-D04 cerrado, ADR-020 §1.2)"
+ },
+ "P25.23": {
+  "ok": false,
+  "detalle": "preflight APROBADO → amend COMMIT → republish → validate (cifra: ====================) · dataset 131→132 líneas / 129→130 filas (solo el hostil, cero ruido del legítimo)"
+ },
+ "P27.13": {
+  "ok": false,
+  "detalle": "preflight APROBADO → JEV PASA(0.2) → amend COMMIT → validate s conformes, 3 defecto(s) bloqueante(s)\n — el enrutamiento vive DENTRO del protocolo"
+ }
+}

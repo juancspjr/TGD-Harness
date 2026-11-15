@@ -1,0 +1,38 @@
+{
+ "lifecycle": {
+  "pruebas_registradas": 95,
+  "por_modulo": {
+   "tgd_battery.py": 39,
+   "tgd_battery_f11.py": 14,
+   "tgd_battery_f11b.py": 14,
+   "tgd_battery_f11c.py": 14,
+   "tgd_battery_f11d.py": 14,
+   "tgd_battery_f15.py": 4,
+   "tgd_battery_f16.py": 4
+  },
+  "tablas_ciclo_vida": [],
+  "hallazgo": "no existe registro de ciclo de vida: PRUEBAS es una lista estatica y el denominador es len(PRUEBAS) fijo",
+  "propuesta": "tabla battery_lifecycle(test_id PK, estado CHECK active|probation|dormant|retired, motivo, fecha, deuda_id, changeset_id) + op lifecycle_upsert; tgd_package calcula el denominador = COUNT(estado IN ('active','probation'))"
+ },
+ "json": {
+  "parsers_de_texto": 41,
+  "sitios": [
+   "tgd_battery.py:100: def _linea_veredicto(salida):",
+   "tgd_battery.py:102: if linea.startswith(\"VEREDICTO:\"):",
+   "tgd_battery.py:150: f\"validate: {_linea_veredicto(vs)}\")",
+   "tgd_battery.py:232: f\"validador recalcula el inventario desde el motor → {_linea_veredicto(vs)} \"",
+   "tgd_battery.py:247: f\"views) → {_linea_veredicto(vs)} (H01 en ROJO: {'sí' if ok else 'NO'})\")",
+   "tgd_battery.py:272: f\"disparadores + vistas regeneradas): → {_linea_veredicto(vs)} \"",
+   "tgd_battery.py:289: return ok, (f\"mutar el manifiesto firmado sin la clave → {_linea_veredicto(vs)} \"",
+   "tgd_battery.py:306: f\"{_linea_veredicto(vs)} (APP_ID_UNSEALED: {'sí' if ok else 'NO'})\")",
+   "tgd_battery.py:347: f\"guard e inventario intactos, mutación confirmada) → {_linea_veredicto(vs)} \"",
+   "tgd_battery.py:451: f\"bypass total + re-firma con la clave → {_linea_veredicto(vs)} \"",
+   "tgd_battery.py:497: entrada[\"linea_veredicto\"] = (f\"VEREDICTO: VERDE — {n_checks}/{n_checks} \"",
+   "tgd_battery.py:504: f\"prueba de aceptación sin re-firmar (S1) → {_linea_veredicto(vs)} \"",
+   "tgd_battery.py:526: vistos.append((nombre, ok, _linea_veredicto(vs)))",
+   "tgd_battery.py:587: f\"{_linea_veredicto(vs)} (biyección H01 la delata: \""
+  ],
+  "hallazgo": "los tests parsean la salida de validate por lineas ('VEREDICTO:', split, [-1]); P25.23 toma el separador como conteo (tgd_battery_f11b.py:260)",
+  "propuesta": "tgd_validate --json {veredicto, n_conformes, n_total, rojos:[{code,detalle}]} y que los tests lean campos"
+ }
+}

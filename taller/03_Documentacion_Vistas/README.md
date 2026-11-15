@@ -2,14 +2,14 @@
 
 > README dinámico: lo regenera P9 (Generador de README) desde el SSoT tras cada cambio estructural (PDR-005). No se escribe a mano ni envejece.
 >
-> GLOBAL_STATE_HASH: `d7f14009c54084dada3ef68cb342bb90f488ddb2ca0df978ae06b929e564a4e5`
+> GLOBAL_STATE_HASH: `c76adde15c0d6985b2b424317b18ce424fbad1370b06d468f1316bed75f0ad04`
 
 El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`, ADR-010). La tríada documental, el README y los diagramas son vistas regeneradas por script; la coherencia no se declara, se calcula.
 
 ## Estado del sistema
 
-- Decisiones Nivel 1: **85** (52 ADRs · 33 PDRs)
-- Criterios verificables con código estable: **218**
+- Decisiones Nivel 1: **86** (52 ADRs · 34 PDRs)
+- Criterios verificables con código estable: **219**
 - Procesos en el DFD: **22** · Almacenes D1–D9: **16**
 - Flujos activos (rutas): **81** · Átomos del diccionario: **46**
 - Contratos de código vigentes: **46** (generados por AST)
@@ -40,7 +40,7 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_connections_check.py` | 2 | 1 | ADR-010 ADR-015 ADR-039 |
 | `tgd_connections_index.py` | 4 | 1 | ADR-010 ADR-015 ADR-039 |
 | `tgd_contract_scan.py` | 7 | 2 | ADR-003 ADR-010 |
-| `tgd_diagnostic_check.py` | 18 | 5 | ADR-018 ADR-026 ADR-039 ADR-043 ADR-046 ADR-047 |
+| `tgd_diagnostic_check.py` | 22 | 5 | ADR-018 ADR-026 ADR-039 ADR-043 ADR-046 ADR-047 |
 | `tgd_dict_check.py` | 3 | 1 | ADR-010 ADR-012 |
 | `tgd_evolve.py` | 5 | 1 | ADR-016 ADR-017 ADR-018 |
 | `tgd_generate_estado.py` | 12 | 1 | ADR-028 |

@@ -1,0 +1,116 @@
+{
+ "total": 21,
+ "G_A": 16,
+ "G_B_original": 4,
+ "G_C": 1,
+ "reclasificacion": {
+  "P24.6": "G-A",
+  "P24.7": "G-A",
+  "P27.13": "G-A",
+  "P25.23": "G-D"
+ },
+ "G_B_tras_BAT_0b": 0,
+ "nota": "ninguno de los 4 era 'solo PATTERN': los defectos 2..n son anclas de la copia (NEW-02/SPEC-ANCLA), GATE-PLAN sin task ancla, ADV sin proof enlazado, H01/OBS-1 por la mutacion. La clasificacion G-B provisional queda refutada salvo PATTERN, que es 1 de 5-6.",
+ "tests": {
+  "P24.6": {
+   "rojos": [
+    "NEW-02",
+    "PATTERN",
+    "SPEC-ANCLA",
+    "GATE-PLAN",
+    "ADV-POR-CHANGESET"
+   ],
+   "veredicto": "VEREDICTO: ROJO — 55/60 verificaciones conformes, 5 defecto(s) bloqueante(s)",
+   "explicacion": [
+    "NEW-02: ancla de la COPIA (el test aplica un changeset y no re-firma) — efecto del escenario",
+    "PATTERN: deuda declarada viva (esperado)",
+    "SPEC-ANCLA: ancla de la COPIA (el test aplica un changeset y no re-firma) — efecto del escenario",
+    "GATE-PLAN: el changeset del test no lleva task ancla (ley ADR-046/048) — el test no la aporta",
+    "ADV-POR-CHANGESET: el changeset del test declara motor sin battery_proof enlazado al estado (ley #528)"
+   ],
+   "clasificacion_confirmada": true,
+   "grupo_final": "G-A (test obsoleto bajo leyes posteriores)",
+   "motivo": "el escenario deja NEW-02/SPEC-ANCLA/GATE-PLAN/ADV en ROJO y el test exige 'VERDE total'",
+   "evidencia": {
+    "corrida": 0,
+    "detalle": "5 defectos (antes 2: hoy incluyen las leyes nuevas)"
+   }
+  },
+  "P24.7": {
+   "rojos": [
+    "H01",
+    "NEW-02",
+    "PATTERN",
+    "SPEC-ANCLA",
+    "GATE-PLAN",
+    "ADV-POR-CHANGESET"
+   ],
+   "veredicto": "VEREDICTO: ROJO — 54/60 verificaciones conformes, 6 defecto(s) bloqueante(s)",
+   "explicacion": [
+    "H01: vistas de la copia rancias tras el amend",
+    "NEW-02: ancla de la COPIA (el test aplica un changeset y no re-firma) — efecto del escenario",
+    "PATTERN: deuda declarada viva (esperado)",
+    "SPEC-ANCLA: ancla de la COPIA (el test aplica un changeset y no re-firma) — efecto del escenario",
+    "GATE-PLAN: el changeset del test no lleva task ancla (ley ADR-046/048) — el test no la aporta",
+    "ADV-POR-CHANGESET: el changeset del test declara motor sin battery_proof enlazado al estado (ley #528)"
+   ],
+   "clasificacion_confirmada": true,
+   "grupo_final": "G-A (test obsoleto bajo leyes posteriores)",
+   "motivo": "el escenario deja NEW-02/SPEC-ANCLA/GATE-PLAN/ADV en ROJO y el test exige 'VERDE total'",
+   "evidencia": {
+    "corrida": 1,
+    "detalle": "6 defectos, incluye H01 (vistas de la copia)"
+   }
+  },
+  "P25.23": {
+   "rojos": [
+    "NEW-02",
+    "PATTERN",
+    "SPEC-ANCLA",
+    "GATE-PLAN",
+    "ADV-POR-CHANGESET"
+   ],
+   "veredicto": "VEREDICTO: ROJO — 55/60 verificaciones conformes, 5 defecto(s) bloqueante(s)",
+   "explicacion": [
+    "NEW-02: ancla de la COPIA (el test aplica un changeset y no re-firma) — efecto del escenario",
+    "PATTERN: deuda declarada viva (esperado)",
+    "SPEC-ANCLA: ancla de la COPIA (el test aplica un changeset y no re-firma) — efecto del escenario",
+    "GATE-PLAN: el changeset del test no lleva task ancla (ley ADR-046/048) — el test no la aporta",
+    "ADV-POR-CHANGESET: el changeset del test declara motor sin battery_proof enlazado al estado (ley #528)"
+   ],
+   "clasificacion_confirmada": true,
+   "grupo_final": "G-D (defecto de medicion del test)",
+   "motivo": "el parser toma vs.split('VERDICTO:')[-1][:20] → '====...' (tgd_battery_f11b.py:260)",
+   "evidencia": {
+    "corrida": 3,
+    "detalle": "parser extrae el separador en vez del conteo"
+   }
+  },
+  "P27.13": {
+   "rojos": [
+    "NEW-02",
+    "OBS-1",
+    "PATTERN",
+    "SPEC-ANCLA",
+    "GATE-PLAN",
+    "ADV-POR-CHANGESET"
+   ],
+   "veredicto": "VEREDICTO: ROJO — 54/60 verificaciones conformes, 6 defecto(s) bloqueante(s)",
+   "explicacion": [
+    "NEW-02: ancla de la COPIA (el test aplica un changeset y no re-firma) — efecto del escenario",
+    "OBS-1: derivacion != realidad tras la mutacion del test",
+    "PATTERN: deuda declarada viva (esperado)",
+    "SPEC-ANCLA: ancla de la COPIA (el test aplica un changeset y no re-firma) — efecto del escenario",
+    "GATE-PLAN: el changeset del test no lleva task ancla (ley ADR-046/048) — el test no la aporta",
+    "ADV-POR-CHANGESET: el changeset del test declara motor sin battery_proof enlazado al estado (ley #528)"
+   ],
+   "clasificacion_confirmada": true,
+   "grupo_final": "G-A (test obsoleto bajo leyes posteriores)",
+   "motivo": "el escenario deja NEW-02/SPEC-ANCLA/GATE-PLAN/ADV en ROJO y el test exige 'VERDE total'",
+   "evidencia": {
+    "corrida": 4,
+    "detalle": "6 defectos, incluye OBS-1"
+   }
+  }
+ }
+}

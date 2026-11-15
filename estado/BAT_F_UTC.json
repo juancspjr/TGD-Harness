@@ -1,0 +1,14 @@
+{
+ "limpia": [
+  "VERDE",
+  "UTC-EXPLICITO: 0 conversiones naive a epoch (fromisoformat/strptime sin tzinfo en el motor)"
+ ],
+ "naive": [
+  "ROJO",
+  "UTC-EXPLICITO: tgd_common.py:689: datetime.datetime.fromisoformat(ts).timestamp()"
+ ],
+ "veredicto": {
+  "limpia_verde": true,
+  "naive_rojo": true
+ }
+}

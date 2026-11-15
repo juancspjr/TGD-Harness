@@ -1,0 +1,59 @@
+[
+ {
+  "cwd": "C:\\Users\\JUANCA~1\\AppData\\Local\\Temp\\tgd_adversarial_wggytd13\\TGD_Audit_Package",
+  "rojos": [
+   "NEW-02",
+   "PATTERN",
+   "SPEC-ANCLA",
+   "GATE-PLAN",
+   "ADV-POR-CHANGESET"
+  ],
+  "veredicto": "VEREDICTO: ROJO — 55/60 verificaciones conformes, 5 defecto(s) bloqueante(s)"
+ },
+ {
+  "cwd": "C:\\Users\\JUANCA~1\\AppData\\Local\\Temp\\tgd_adversarial_fozsqv4n\\TGD_Audit_Package",
+  "rojos": [
+   "H01",
+   "NEW-02",
+   "PATTERN",
+   "SPEC-ANCLA",
+   "GATE-PLAN",
+   "ADV-POR-CHANGESET"
+  ],
+  "veredicto": "VEREDICTO: ROJO — 54/60 verificaciones conformes, 6 defecto(s) bloqueante(s)"
+ },
+ {
+  "cwd": "C:\\Users\\JUANCA~1\\AppData\\Local\\Temp\\tgd_adversarial_fozsqv4n\\TGD_Audit_Package",
+  "rojos": [
+   "NEW-02",
+   "PATTERN",
+   "SPEC-ANCLA",
+   "GATE-PLAN",
+   "ADV-POR-CHANGESET"
+  ],
+  "veredicto": "VEREDICTO: ROJO — 55/60 verificaciones conformes, 5 defecto(s) bloqueante(s)"
+ },
+ {
+  "cwd": "C:\\Users\\JUANCA~1\\AppData\\Local\\Temp\\tgd_adversarial_pora3ma8\\TGD_Audit_Package",
+  "rojos": [
+   "NEW-02",
+   "PATTERN",
+   "SPEC-ANCLA",
+   "GATE-PLAN",
+   "ADV-POR-CHANGESET"
+  ],
+  "veredicto": "VEREDICTO: ROJO — 55/60 verificaciones conformes, 5 defecto(s) bloqueante(s)"
+ },
+ {
+  "cwd": "C:\\Users\\JUANCA~1\\AppData\\Local\\Temp\\tgd_adversarial_q4erb2vb\\TGD_Audit_Package",
+  "rojos": [
+   "NEW-02",
+   "OBS-1",
+   "PATTERN",
+   "SPEC-ANCLA",
+   "GATE-PLAN",
+   "ADV-POR-CHANGESET"
+  ],
+  "veredicto": "VEREDICTO: ROJO — 54/60 verificaciones conformes, 6 defecto(s) bloqueante(s)"
+ }
+]

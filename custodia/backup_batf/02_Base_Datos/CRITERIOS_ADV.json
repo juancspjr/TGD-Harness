@@ -1,0 +1,9 @@
+{
+ "criterios_estado": {
+  "CRIT-075-1": [
+   "EJECUTADO",
+   "N1 (ADV_G1)"
+  ]
+ },
+ "nota": "ADV: el criterio nuevo entra con su negativa ejecutada (N1: mutacion sin bateria propia)"
+}

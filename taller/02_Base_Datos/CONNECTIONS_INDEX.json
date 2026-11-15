@@ -154,7 +154,7 @@
     "tgd_battery_f9.py": 7,
     "tgd_checks_v2.py": 4,
     "tgd_connections_check.py": 1,
-    "tgd_diagnostic_check.py": 6,
+    "tgd_diagnostic_check.py": 8,
     "tgd_evolve.py": 1,
     "tgd_generate_estado.py": 6,
     "tgd_generate_project_docs.py": 5,
@@ -506,7 +506,7 @@
     "tgd_checks_v2.py": 3,
     "tgd_common.py": 5,
     "tgd_connections_index.py": 1,
-    "tgd_diagnostic_check.py": 3,
+    "tgd_diagnostic_check.py": 4,
     "tgd_evolve.py": 1,
     "tgd_generate_estado.py": 3,
     "tgd_graph.py": 2,
@@ -651,6 +651,15 @@
    ],
    "productor": "views",
    "tipo": "tabla"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {
+    "tgd_diagnostic_check.py": 1
+   },
+   "lectores_gate": [],
+   "productor": "ADV_FRESCURA_DESDE",
+   "tipo": "clave_ssot_meta"
   },
   {
    "alimenta_gate": false,
@@ -1291,8 +1300,8 @@
  "generado_por": "tgd_connections_index.py",
  "resumen": {
   "alimenta_gate": 35,
-  "productores": 114,
-  "sin_gate": 79
+  "productores": 115,
+  "sin_gate": 80
  },
  "umbral_grandfathering": {
   "changeset_id": 257,

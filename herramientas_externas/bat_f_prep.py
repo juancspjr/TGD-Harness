@@ -88,5 +88,43 @@ def _adv_ventana_temporal(cur, cid, p_log):
 '''
 s = s.replace("\n\ndef check_adv_por_changeset(cur):", HELPERS + "\n\ndef check_adv_por_changeset(cur):", 1)
 assert "_adv_ventana_temporal" in s
+
+UTC = '''
+def check_utc_explicito(cur):
+    """61 · UTC-EXPLICITO (ADR-076): toda fecha leida de la BD/archivo se convierte a
+    epoch con tzinfo explicito. Defecto medido en BAT-F v1: fromisoformat(ts).timestamp()
+    interpreta un ts UTC como hora local y desplaza la ventana 4 h (la positiva dio ROJO)."""
+    import ast as _a
+    import os as _os
+    motor = _os.path.dirname(_os.path.abspath(__file__))
+    malos = []
+    for nombre in sorted(_os.listdir(motor)):
+        if not nombre.endswith(".py"):
+            continue
+        try:
+            arbol = _a.parse(open(_os.path.join(motor, nombre), encoding="utf-8",
+                                  errors="ignore").read())
+        except SyntaxError:
+            continue
+        for nodo in _a.walk(arbol):
+            if not (isinstance(nodo, _a.Call) and isinstance(nodo.func, _a.Attribute)
+                    and nodo.func.attr == "timestamp"):
+                continue
+            txt = _a.unparse(nodo)
+            if ("fromisoformat" in txt or "strptime" in txt) and "tzinfo" not in txt \\
+                    and "timezone.utc" not in txt:
+                malos.append(f"{nombre}:{nodo.lineno}: {txt[:60]}")
+    if malos:
+        return False, "UTC-EXPLICITO: " + "; ".join(malos[:5])
+    return True, ("UTC-EXPLICITO: 0 conversiones naive a epoch "
+                  "(fromisoformat/strptime sin tzinfo en el motor)")
+'''
+s = s.replace("\n\nCHECKS_ADV = [", "\n\n" + UTC + "\n\nCHECKS_ADV = [", 1)
+s = s.replace("     check_adv_por_changeset),\n]",
+              '     check_adv_por_changeset),\n    ("UTC-EXPLICITO",\n'
+              '     "61 · UTC-EXPLICITO: ninguna conversion naive a epoch en el motor '
+              '(fromisoformat/strptime sin tzinfo antes de .timestamp()) — toda comparacion '
+              'temporal se normaliza a UTC (ADR-076)",\n     check_utc_explicito),\n]', 1)
+assert "check_utc_explicito" in s and "UTC-EXPLICITO" in s
 p.write_text(s, encoding="utf-8")
 print("diagnostic_check:", p.stat().st_size, "B | sha", hashlib.sha256(p.read_bytes()).hexdigest()[:16])

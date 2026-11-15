@@ -1,0 +1,11 @@
+{
+ "archivos": [
+  "INSTALAR.sh",
+  "INSTALAR.ps1",
+  "VERIFICACION_WINDOWS.ps1",
+  "preflight_rejected.jsonl"
+ ],
+ "anclados": [],
+ "hits": [],
+ "veredicto": "NINGUNO ANCLADO"
+}
