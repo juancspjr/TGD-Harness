@@ -1,0 +1,193 @@
+{
+ "fase": "ADV",
+ "pasos": [
+  {
+   "ts": "2026-11-15T04:06:03",
+   "gsh_vivo": "02dcbc4f867a236098e3714ffa077c948ff959650107fe711610cb98dce3e37e",
+   "max_changeset": 527,
+   "ADV_UMBRAL": null,
+   "hecho": [
+    "G0-pre: 9/9 congelado en git (DIF = CRLF del filtro)",
+    "G0: hipotesis parcialmente confirmada (0/69 proofs con gsh; 29/29 post-319 sin enlace; 206 specs para encender (i))",
+    "G2: impacto 87 = superior 44 + inferior 42 + horizontal 1",
+    "G1 sandbox: #528 aplicado en sandbox/ADV_fix (accecec5); check 60 VERDE en ventana #528"
+   ],
+   "pendiente": [
+    "G1: N1-N4 sobre copias",
+    "G3: aplicar en vivo (requiere linea del Propietario)",
+    "G4-G6: validate x2, bateria, cierre, resguardo"
+   ]
+  },
+  {
+   "ts": "2026-11-15T04:20:43",
+   "gsh_vivo": "02dcbc4f867a236098e3714ffa077c948ff959650107fe711610cb98dce3e37e",
+   "max_changeset": 527,
+   "ADV_UMBRAL": null,
+   "hecho": [
+    "G0-pre: 9/9 congelado en git (DIF = CRLF del filtro)",
+    "G0: hipotesis parcialmente confirmada (0/69 proofs con gsh; 29/29 post-319 sin enlace; 206 specs para encender (i))",
+    "G2: impacto 87 = superior 44 + inferior 42 + horizontal 1",
+    "G1 sandbox: #528 aplicado en sandbox/ADV_fix (accecec5); check 60 VERDE en ventana #528",
+    "G1: N1 ROJO (nombra #528) / N2 VERDE / N3 ROJO (gsh ajeno) / N4 VERDE / limpia VERDE — 6/6",
+    "R3: ADV_UMBRAL=#319 da ROJO retroactivo (el umbral trabaja)",
+    "G3 PREPARADO (spec_adv_live + adv_g3_apply con guarda de autorizacion): NO aplicado"
+   ],
+   "pendiente": [
+    "G3: aplicar en vivo (requiere linea del Propietario en estado/ADV_AUTORIZACION.txt)",
+    "G4-G6: validate x2, N1-N4 post, bateria completa, cierre, resguardo, GIT"
+   ]
+  },
+  {
+   "ts": "2026-11-15T04:22:02",
+   "gsh_vivo": "02dcbc4f867a236098e3714ffa077c948ff959650107fe711610cb98dce3e37e",
+   "max_changeset": 527,
+   "ADV_UMBRAL": null,
+   "hecho": [
+    "G0-pre: 9/9 congelado en git (DIF = CRLF del filtro)",
+    "G0: hipotesis parcialmente confirmada (0/69 proofs con gsh; 29/29 post-319 sin enlace; 206 specs para encender (i))",
+    "G2: impacto 87 = superior 44 + inferior 42 + horizontal 1",
+    "G1 sandbox: #528 aplicado en sandbox/ADV_fix (accecec5); check 60 VERDE en ventana #528",
+    "G1: N1 ROJO (nombra #528) / N2 VERDE / N3 ROJO (gsh ajeno) / N4 VERDE / limpia VERDE — 6/6",
+    "R3: ADV_UMBRAL=#319 da ROJO retroactivo (el umbral trabaja)",
+    "G3 PREPARADO (spec_adv_live + adv_g3_apply con guarda de autorizacion): NO aplicado"
+   ],
+   "pendiente": [
+    "G3: aplicar en vivo (requiere linea del Propietario en estado/ADV_AUTORIZACION.txt)",
+    "G4-G6: validate x2, N1-N4 post, bateria completa, cierre, resguardo, GIT"
+   ]
+  },
+  {
+   "ts": "2026-11-15T10:33:59",
+   "gsh_vivo": "d7f14009c54084dada3ef68cb342bb90f488ddb2ca0df978ae06b929e564a4e5",
+   "max_changeset": 528,
+   "ADV_UMBRAL": "#528",
+   "hecho": [
+    "G0-pre: 9/9 congelado en git (DIF = CRLF del filtro)",
+    "G0: hipotesis parcialmente confirmada (0/69 proofs con gsh; 29/29 post-319 sin enlace; 206 specs para encender (i))",
+    "G2: impacto 87 = superior 44 + inferior 42 + horizontal 1",
+    "G1 sandbox: #528 aplicado en sandbox/ADV_fix (accecec5); check 60 VERDE en ventana #528",
+    "G1: N1 ROJO (nombra #528) / N2 VERDE / N3 ROJO (gsh ajeno) / N4 VERDE / limpia VERDE — 6/6",
+    "R3: ADV_UMBRAL=#319 da ROJO retroactivo (el umbral trabaja)",
+    "G3 PREPARADO (spec_adv_live + adv_g3_apply con guarda de autorizacion): NO aplicado"
+   ],
+   "pendiente": [
+    "G3: aplicar en vivo (requiere linea del Propietario en estado/ADV_AUTORIZACION.txt)",
+    "G4-G6: validate x2, N1-N4 post, bateria completa, cierre, resguardo, GIT"
+   ]
+  },
+  {
+   "ts": "2026-11-15T10:59:53",
+   "gsh_vivo": "c76adde15c0d6985b2b424317b18ce424fbad1370b06d468f1316bed75f0ad04",
+   "max_changeset": 529,
+   "ADV_UMBRAL": "#528",
+   "hecho": [
+    "G0-pre: 9/9 congelado en git (DIF = CRLF del filtro)",
+    "G0: hipotesis parcialmente confirmada (0/69 proofs con gsh; 29/29 post-319 sin enlace; 206 specs para encender (i))",
+    "G2: impacto 87 = superior 44 + inferior 42 + horizontal 1",
+    "G1 sandbox: #528 aplicado en sandbox/ADV_fix (accecec5); check 60 VERDE en ventana #528",
+    "G1: N1 ROJO (nombra #528) / N2 VERDE / N3 ROJO (gsh ajeno) / N4 VERDE / limpia VERDE — 6/6",
+    "R3: ADV_UMBRAL=#319 da ROJO retroactivo (el umbral trabaja)",
+    "G3 PREPARADO (spec_adv_live + adv_g3_apply con guarda de autorizacion): NO aplicado"
+   ],
+   "pendiente": [
+    "G3: aplicar en vivo (requiere linea del Propietario en estado/ADV_AUTORIZACION.txt)",
+    "G4-G6: validate x2, N1-N4 post, bateria completa, cierre, resguardo, GIT"
+   ]
+  },
+  {
+   "ts": "2026-11-15T11:56:38",
+   "gsh_vivo": "e4b7b8686449411ed8ffec6047b49b1b26a739b71832488690f7dd07e5a1f3a4",
+   "max_changeset": 532,
+   "ADV_UMBRAL": "#528",
+   "hecho": [
+    "G0-pre: 9/9 congelado en git (DIF = CRLF del filtro)",
+    "G0: hipotesis parcialmente confirmada (0/69 proofs con gsh; 29/29 post-319 sin enlace; 206 specs para encender (i))",
+    "G2: impacto 87 = superior 44 + inferior 42 + horizontal 1",
+    "G1 sandbox: #528 aplicado en sandbox/ADV_fix (accecec5); check 60 VERDE en ventana #528",
+    "G1: N1 ROJO (nombra #528) / N2 VERDE / N3 ROJO (gsh ajeno) / N4 VERDE / limpia VERDE — 6/6",
+    "R3: ADV_UMBRAL=#319 da ROJO retroactivo (el umbral trabaja)",
+    "G3 PREPARADO (spec_adv_live + adv_g3_apply con guarda de autorizacion): NO aplicado"
+   ],
+   "pendiente": [
+    "G3: aplicar en vivo (requiere linea del Propietario en estado/ADV_AUTORIZACION.txt)",
+    "G4-G6: validate x2, N1-N4 post, bateria completa, cierre, resguardo, GIT"
+   ]
+  },
+  {
+   "ts": "2026-11-15T12:42:46",
+   "gsh_vivo": "e4b7b8686449411ed8ffec6047b49b1b26a739b71832488690f7dd07e5a1f3a4",
+   "max_changeset": 532,
+   "ADV_UMBRAL": "#528",
+   "hecho": [
+    "G0-pre: 9/9 congelado en git (DIF = CRLF del filtro)",
+    "G0: hipotesis parcialmente confirmada (0/69 proofs con gsh; 29/29 post-319 sin enlace; 206 specs para encender (i))",
+    "G2: impacto 87 = superior 44 + inferior 42 + horizontal 1",
+    "G1 sandbox: #528 aplicado en sandbox/ADV_fix (accecec5); check 60 VERDE en ventana #528",
+    "G1: N1 ROJO (nombra #528) / N2 VERDE / N3 ROJO (gsh ajeno) / N4 VERDE / limpia VERDE — 6/6",
+    "R3: ADV_UMBRAL=#319 da ROJO retroactivo (el umbral trabaja)",
+    "G3 PREPARADO (spec_adv_live + adv_g3_apply con guarda de autorizacion): NO aplicado"
+   ],
+   "pendiente": [
+    "G3: aplicar en vivo (requiere linea del Propietario en estado/ADV_AUTORIZACION.txt)",
+    "G4-G6: validate x2, N1-N4 post, bateria completa, cierre, resguardo, GIT"
+   ]
+  },
+  {
+   "ts": "2026-11-15T14:22:12",
+   "gsh_vivo": "3debae7ddbddea5fced8ebc99516db5df89339795ff2ccc95cb500c6d1b49e99",
+   "max_changeset": 534,
+   "ADV_UMBRAL": "#528",
+   "hecho": [
+    "G0-pre: 9/9 congelado en git (DIF = CRLF del filtro)",
+    "G0: hipotesis parcialmente confirmada (0/69 proofs con gsh; 29/29 post-319 sin enlace; 206 specs para encender (i))",
+    "G2: impacto 87 = superior 44 + inferior 42 + horizontal 1",
+    "G1 sandbox: #528 aplicado en sandbox/ADV_fix (accecec5); check 60 VERDE en ventana #528",
+    "G1: N1 ROJO (nombra #528) / N2 VERDE / N3 ROJO (gsh ajeno) / N4 VERDE / limpia VERDE — 6/6",
+    "R3: ADV_UMBRAL=#319 da ROJO retroactivo (el umbral trabaja)",
+    "G3 PREPARADO (spec_adv_live + adv_g3_apply con guarda de autorizacion): NO aplicado"
+   ],
+   "pendiente": [
+    "G3: aplicar en vivo (requiere linea del Propietario en estado/ADV_AUTORIZACION.txt)",
+    "G4-G6: validate x2, N1-N4 post, bateria completa, cierre, resguardo, GIT"
+   ]
+  },
+  {
+   "ts": "2026-11-15T14:50:41",
+   "gsh_vivo": "3debae7ddbddea5fced8ebc99516db5df89339795ff2ccc95cb500c6d1b49e99",
+   "max_changeset": 534,
+   "ADV_UMBRAL": "#528",
+   "hecho": [
+    "G0-pre: 9/9 congelado en git (DIF = CRLF del filtro)",
+    "G0: hipotesis parcialmente confirmada (0/69 proofs con gsh; 29/29 post-319 sin enlace; 206 specs para encender (i))",
+    "G2: impacto 87 = superior 44 + inferior 42 + horizontal 1",
+    "G1 sandbox: #528 aplicado en sandbox/ADV_fix (accecec5); check 60 VERDE en ventana #528",
+    "G1: N1 ROJO (nombra #528) / N2 VERDE / N3 ROJO (gsh ajeno) / N4 VERDE / limpia VERDE — 6/6",
+    "R3: ADV_UMBRAL=#319 da ROJO retroactivo (el umbral trabaja)",
+    "G3 PREPARADO (spec_adv_live + adv_g3_apply con guarda de autorizacion): NO aplicado"
+   ],
+   "pendiente": [
+    "G3: aplicar en vivo (requiere linea del Propietario en estado/ADV_AUTORIZACION.txt)",
+    "G4-G6: validate x2, N1-N4 post, bateria completa, cierre, resguardo, GIT"
+   ]
+  }
+ ],
+ "ultimo": {
+  "ts": "2026-11-15T14:50:41",
+  "gsh_vivo": "3debae7ddbddea5fced8ebc99516db5df89339795ff2ccc95cb500c6d1b49e99",
+  "max_changeset": 534,
+  "ADV_UMBRAL": "#528",
+  "hecho": [
+   "G0-pre: 9/9 congelado en git (DIF = CRLF del filtro)",
+   "G0: hipotesis parcialmente confirmada (0/69 proofs con gsh; 29/29 post-319 sin enlace; 206 specs para encender (i))",
+   "G2: impacto 87 = superior 44 + inferior 42 + horizontal 1",
+   "G1 sandbox: #528 aplicado en sandbox/ADV_fix (accecec5); check 60 VERDE en ventana #528",
+   "G1: N1 ROJO (nombra #528) / N2 VERDE / N3 ROJO (gsh ajeno) / N4 VERDE / limpia VERDE — 6/6",
+   "R3: ADV_UMBRAL=#319 da ROJO retroactivo (el umbral trabaja)",
+   "G3 PREPARADO (spec_adv_live + adv_g3_apply con guarda de autorizacion): NO aplicado"
+  ],
+  "pendiente": [
+   "G3: aplicar en vivo (requiere linea del Propietario en estado/ADV_AUTORIZACION.txt)",
+   "G4-G6: validate x2, N1-N4 post, bateria completa, cierre, resguardo, GIT"
+  ]
+ }
+}

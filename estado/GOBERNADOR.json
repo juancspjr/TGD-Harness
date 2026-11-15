@@ -1,0 +1,43 @@
+{
+ "fases": [
+  {
+   "fase": "C2",
+   "changeset": 525,
+   "resultado": "a",
+   "nota": "ROJO H01/NEW-02/SPEC-ANCLA/ADV cerrados"
+  },
+  {
+   "fase": "ADV",
+   "changeset": 528,
+   "resultado": "c",
+   "nota": "CRIT-075-1 ejecutable"
+  },
+  {
+   "fase": "BAT-F",
+   "changeset": 529,
+   "resultado": "c",
+   "nota": "CRIT-076-1 ejecutable"
+  },
+  {
+   "fase": "INSTRUMENTO",
+   "changeset": 533,
+   "resultado": "c",
+   "nota": "CRIT-077-1 y CRIT-078-1 ejecutables"
+  },
+  {
+   "fase": "O1-sandbox",
+   "changeset": null,
+   "resultado": "none",
+   "nota": "P24.8 resuelto en sandbox sin aplicar"
+  },
+  {
+   "fase": "O-D",
+   "changeset": null,
+   "resultado": "a",
+   "nota": "9 afirmaciones falsas del checkpoint cazadas y eliminadas; checkpoint re-derivado"
+  }
+ ],
+ "sin_pago_consecutivos": 0,
+ "dispara": false,
+ "regla": "al tercer eslabon de verificador sin (a/b/c): parar y re-planificar"
+}

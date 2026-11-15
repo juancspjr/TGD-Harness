@@ -1,0 +1,18 @@
+{
+ "antes": [
+  42,
+  0
+ ],
+ "escanar": 0,
+ "revalidar": 0,
+ "despues": [
+  42,
+  0
+ ],
+ "rojos": [
+  "NEW-02",
+  "PATTERN"
+ ],
+ "pattern_detalle": "PATTERN_SIN_FORMAS: 802 unidad(es) post-umbral (>176) y 0 patrón(es) de forma registrados (operation_type NULL) — el gate no puede certificar conformidad (prohibición 7: VERDE sin denominador real)",
+ "formas_sembradas": 0
+}

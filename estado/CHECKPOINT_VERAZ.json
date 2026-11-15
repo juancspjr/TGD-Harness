@@ -1,0 +1,32 @@
+{
+ "gsh": "3debae7ddbddea5fced8ebc99516db5df89339795ff2ccc95cb500c6d1b49e99",
+ "max_changeset": 534,
+ "changesets_aplicados": 456,
+ "adv_umbral": "#528",
+ "adv_frescura_desde": "#529",
+ "cap_desde": "#525",
+ "capacidades": 23,
+ "criterios": 221,
+ "criterios_ejecutado": 14,
+ "deudas_abiertas": 36,
+ "contratos": 48,
+ "validate": {
+  "veredicto": "ROJO",
+  "n_conformes": 60,
+  "n_total": 61,
+  "rojos": [
+   "PATTERN"
+  ]
+ },
+ "denominador": "fijo: len(PRUEBAS)=95 (SIN registro de ciclo de vida: O-C pendiente)",
+ "generado": "2026-11-15T15:52:19",
+ "derivado_de": [
+  "ssot_meta",
+  "changesets",
+  "capabilities",
+  "criteria",
+  "debts",
+  "contracts",
+  "tgd_validate --json"
+ ]
+}
