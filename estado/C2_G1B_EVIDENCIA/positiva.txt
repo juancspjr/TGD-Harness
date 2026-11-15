@@ -1,0 +1,25 @@
+{
+ "ok": true,
+ "checks": [
+  {
+   "ok": true,
+   "detalle": "CAP-01: 23/23 capacidades · biyeccion registro==mapa C1"
+  },
+  {
+   "ok": true,
+   "detalle": "CAP-02: toda COMPLETA tiene >=1 criterio con contraejemplo EJECUTADO"
+  },
+  {
+   "ok": true,
+   "detalle": "CAP-03: evidencia fresca o ventana declarada"
+  },
+  {
+   "ok": true,
+   "detalle": "CAP-04: 0 huerfanas"
+  },
+  {
+   "ok": true,
+   "detalle": "CAP-05: 0 criterios post-524 sin negativa ejecutada"
+  }
+ ]
+}

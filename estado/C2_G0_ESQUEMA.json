@@ -353,5 +353,235 @@
     "nota": "ADR-074 + 5 CAP + meta_set + capability_upsert x23 + junctions + contract_sync"
    }
   ]
+ },
+ "g0b_dispatch": {
+  "registro": "OPERACIONES = {nombre[3:]: fn ...} + 5 asignaciones de tgd_telemetry (lineas 370-384)",
+  "alta_capability_upsert": "una linea: OPERACIONES['capability_upsert'] = tgd_telemetry.op_capability_upsert",
+  "dispatch_central": "generico (if tipo not in OPERACIONES / OPERACIONES[tipo](cur, op)): NO requiere cambios",
+  "preflight": "OPERACIONES_VALIDAS y FORMAS se derivan por AST de tgd_amend.py + tgd_telemetry.py: la op debe vivir en uno de esos dos; se elige tgd_telemetry (4.135 B libres) por precedente #84/#97",
+  "fanout": "tgd_validate ya tiene 8/8 conexiones; importar el modulo nuevo daba 9>8 (CONTRACT_FANOUT_EXCEEDED medido). REDISENO: los CAP se exponen via tgd_diagnostic_check (ya importado, 6/8); el validador hace CHECKS.extend(tgd_diagnostic_check.CHECKS_CAP) sin import nuevo",
+  "modulo_06": "la ruta 06_Herramientas_Auditor del plan se corrige a 01_Motor_SSoT: el validador solo importa 01; los contratos capability_declare son de archivos 01; un contrato de 06 lo retiraria contract_sync"
+ },
+ "g1b": {
+  "positiva": {
+   "ok": true,
+   "checks": [
+    {
+     "ok": true,
+     "detalle": "CAP-01: 23/23 capacidades · biyeccion registro==mapa C1"
+    },
+    {
+     "ok": true,
+     "detalle": "CAP-02: toda COMPLETA tiene >=1 criterio con contraejemplo EJECUTADO"
+    },
+    {
+     "ok": true,
+     "detalle": "CAP-03: evidencia fresca o ventana declarada"
+    },
+    {
+     "ok": true,
+     "detalle": "CAP-04: 0 huerfanas"
+    },
+    {
+     "ok": true,
+     "detalle": "CAP-05: 0 criterios post-524 sin negativa ejecutada"
+    }
+   ]
+  },
+  "N1": {
+   "ok": true,
+   "salida": "CAP-01 BIYECCION: faltan=[] sobran=['CAP:FANTASMA']"
+  },
+  "N2": {
+   "ok": true,
+   "salida": "CAP-02 COMPLETA-EXIGE-EJECUTADO: ['C04'] sin criterio EJECUTADO"
+  },
+  "N3": {
+   "ok": true,
+   "salida": "CAP-03 EVIDENCIA-FRESCA: ['C11'] con GSH viejo y sin ventana"
+  },
+  "N4": {
+   "ok": true,
+   "salida": "CAP-04 SIN-HUERFANA: ['CAP:HUERFANA'] sin modulos ni elements_ref y no declarada"
+  },
+  "N5": {
+   "ok": true,
+   "salida": "CAP-05 CRITERIO-SIN-NEGATIVA: ['#600:GRAPH_CYCLE'] sin contraejemplo EJECUTADO"
+  },
+  "limpia": {
+   "ok": true,
+   "checks": [
+    {
+     "ok": true,
+     "detalle": "CAP-01: 23/23 capacidades · biyeccion registro==mapa C1"
+    },
+    {
+     "ok": true,
+     "detalle": "CAP-02: toda COMPLETA tiene >=1 criterio con contraejemplo EJECUTADO"
+    },
+    {
+     "ok": true,
+     "detalle": "CAP-03: evidencia fresca o ventana declarada"
+    },
+    {
+     "ok": true,
+     "detalle": "CAP-04: 0 huerfanas"
+    },
+    {
+     "ok": true,
+     "detalle": "CAP-05: 0 criterios post-524 sin negativa ejecutada"
+    }
+   ]
+  },
+  "veredicto": "VERDE",
+  "sync": {
+   "exit": 0,
+   "verify_exit": 0,
+   "verify_tail": [
+    "[SCAN] verificación contract-first: VERDE",
+    "VEREDICTO: VERDE — contratos AST: 0 drift(s) de código del motor contra el ancla firmada"
+   ]
+  },
+  "py_compile": [
+   {
+    "archivo": "01_Motor_SSoT/tgd_capability_check.py",
+    "exit": 0,
+    "stderr": ""
+   },
+   {
+    "archivo": "01_Motor_SSoT/tgd_capability_registry.py",
+    "exit": 0,
+    "stderr": ""
+   },
+   {
+    "archivo": "01_Motor_SSoT/tgd_telemetry.py",
+    "exit": 0,
+    "stderr": ""
+   },
+   {
+    "archivo": "01_Motor_SSoT/tgd_amend.py",
+    "exit": 0,
+    "stderr": ""
+   },
+   {
+    "archivo": "01_Motor_SSoT/tgd_validate.py",
+    "exit": 0,
+    "stderr": ""
+   },
+   {
+    "archivo": "01_Motor_SSoT/tgd_common.py",
+    "exit": 0,
+    "stderr": ""
+   },
+   {
+    "archivo": "01_Motor_SSoT/tgd_contract_scan.py",
+    "exit": 0,
+    "stderr": ""
+   }
+  ],
+  "tamanos": [
+   {
+    "archivo": "01_Motor_SSoT/tgd_capability_check.py",
+    "bytes": 5052,
+    "cap": 57344,
+    "fanout_cap": 8,
+    "cabe": true
+   },
+   {
+    "archivo": "01_Motor_SSoT/tgd_capability_registry.py",
+    "bytes": 3722,
+    "cap": 57344,
+    "fanout_cap": 8,
+    "cabe": true
+   },
+   {
+    "archivo": "01_Motor_SSoT/tgd_telemetry.py",
+    "bytes": 54614,
+    "cap": 57344,
+    "fanout_cap": 8,
+    "cabe": true
+   },
+   {
+    "archivo": "01_Motor_SSoT/tgd_amend.py",
+    "bytes": 58577,
+    "cap": 61440,
+    "fanout_cap": 8,
+    "cabe": true
+   },
+   {
+    "archivo": "01_Motor_SSoT/tgd_validate.py",
+    "bytes": 56828,
+    "cap": 57344,
+    "fanout_cap": 8,
+    "cabe": true
+   },
+   {
+    "archivo": "01_Motor_SSoT/tgd_common.py",
+    "bytes": 36353,
+    "cap": 57344,
+    "fanout_cap": 8,
+    "cabe": true
+   },
+   {
+    "archivo": "01_Motor_SSoT/tgd_contract_scan.py",
+    "bytes": 13485,
+    "cap": 57344,
+    "fanout_cap": 8,
+    "cabe": true
+   },
+   {
+    "archivo": "01_Motor_SSoT/tgd_diagnostic_check.py",
+    "bytes": 36482,
+    "cap": 57344,
+    "fanout_cap": 8,
+    "cabe": true
+   }
+  ],
+  "validate": {
+   "exit": 1,
+   "rojos": [
+    {
+     "code": "H01",
+     "detalle": "biyección: 16 publicadas = 16 regenerables = 16 archivos en disco (conjuntos idénticos, cualquier extensión) · tabla views: los archivos entregados coinciden con su sha256 registrado y todos están pub"
+    },
+    {
+     "code": "H02",
+     "detalle": "ssot_meta.GLOBAL_STATE_HASH coincide con el recalculado · changeset #524 hash_after coincide con el estado actual · cadena de transacciones continua (524 eslabones, CORTES en #(523, '8654308d91de0f9e3"
+    },
+    {
+     "code": "NEW-02",
+     "detalle": "hash de estado del SSoT ≠ firmado (MANIFEST_STATE_MISMATCH): la base cambió desde la publicación sin re-firmar · contratos del motor ≠ firmados: código del motor mutado tras la publicación (CONTRACT_D"
+    },
+    {
+     "code": "OBS-1",
+     "detalle": "DELIVERED != RUNNING: el último ZIP registrado (F22L_RECUPERACION_GOBERNANZA.zip, sha256 a532760a1868…) declara GSH 833f1bd323fd… y el taller en ejecución está en 37cc4d6fe999… — el estado entregado y"
+    },
+    {
+     "code": "OBS-2",
+     "detalle": "DERIVATION != REALITY: CONEXIONES SIN ARISTA: 3 de las conexiones de contracts no tienen arista usa activa (p. ej. ['tgd_amend.py -usa-> tgd_capability_registry.py', 'tgd_diagnostic_check.py -usa-> tg"
+    },
+    {
+     "code": "PATTERN",
+     "detalle": "PATTERN_SIN_FORMAS: 754 unidad(es) post-umbral (>176) y 0 patrón(es) de forma registrados (operation_type NULL) — el gate no puede certificar conformidad (prohibición 7: VERDE sin denominador real)"
+    },
+    {
+     "code": "CONN-DECLARED",
+     "detalle": "CONNECTIONS_DECLARED: capabilities: implementación NUEVA (changeset 511, 2026-11-13) sin conexiones declaradas en el índice — regenerar CONNECTIONS_INDEX.json tras declarar productor→consumidores→gate"
+    },
+    {
+     "code": "GATE-PLAN",
+     "detalle": "GATE-PLAN: fase SIN-FASE: changeset(s) [524] sin prueba de cierre (tarea completada de la fase que lo ancle en tasks.changeset_id)"
+    }
+   ],
+   "cap": [
+    "[VERDE] CAP-01 CAP-01 BIYECCION: conjunto del registro == conjunto del mapa C1, en ambos sentidos (ADR-074)",
+    "[VERDE] CAP-02 CAP-02 COMPLETA-EXIGE-EJECUTADO: anti-join COMPLETA - con >=1 criterio EJECUTADO = 0 (ADR-074)",
+    "[VERDE] CAP-03 CAP-03 EVIDENCIA-FRESCA: gsh_prueba dentro de la ventana declarada vs GSH vivo (ADR-074)",
+    "[VERDE] CAP-04 CAP-04 SIN-HUERFANA: 0 modulos, 0 elements_ref y estado != DECLARADA = 0 (ADR-074)",
+    "[VERDE] CAP-05 CAP-05 CRITERIO-SIN-NEGATIVA: todo criteria_insert post-ventana exige contraejemplo EJECUTADO (ADR-074)"
+   ],
+   "veredicto": "VEREDICTO: ROJO — 51/59 verificaciones conformes, 8 defecto(s) bloqueante(s)"
+  },
+  "rediseno_fanout": "tgd_validate ya tenia 8/8 conexiones; importar el modulo nuevo daba 9>8. Los CAP se exponen via tgd_diagnostic_check (ya importado, fanout 6/8): el validador extiende CHECKS_CAP sin sumar fanout. tgd_capability_check queda importado por diagnostic_check."
  }
 }

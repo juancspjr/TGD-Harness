@@ -1,0 +1,4 @@
+{
+ "ok": true,
+ "salida": "CAP-03 EVIDENCIA-FRESCA: ['C11'] con GSH viejo y sin ventana"
+}

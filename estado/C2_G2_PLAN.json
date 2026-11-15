@@ -184,41 +184,86 @@
  "hallazgo_impacto": "_analisis_de_impacto compara file_sha256 contra el hash_codigo AST (ADR-066): los 44 contratos aparecen como drift falso y el impacto se sobre-aproxima (84 requeridos). Aceptable como over-approximation; corregir en fase propia.",
  "batch_byte_a_byte": [
   {
-   "archivo": "06_Herramientas_Auditor/tgd_capability_check.py",
+   "archivo": "01_Motor_SSoT/tgd_capability_check.py",
    "estado": "nuevo",
-   "bytes_sandbox": 2941
+   "bytes": 5052,
+   "cap": 57344,
+   "cabe": true,
+   "nota": "CAP-01..05 + CHECKS_CAP"
   },
   {
    "archivo": "01_Motor_SSoT/tgd_capability_registry.py",
    "estado": "nuevo",
-   "nota": "DDL v12 + seed + op capability_upsert"
+   "bytes": 3722,
+   "cap": 57344,
+   "cabe": true,
+   "nota": "DDL v12 + upsert + sembrar_criterios"
   },
   {
-   "archivo": "01_Motor_SSoT/tgd_validate.py",
-   "estado": "modificado",
-   "bytes": 56778,
+   "archivo": "01_Motor_SSoT/tgd_diagnostic_check.py",
+   "estado": "mod",
+   "bytes": 36482,
    "cap": 57344,
-   "delta_estimado": "~70 B (CHECKS_CAP)"
+   "cabe": true,
+   "nota": "importa capability_check y expone CHECKS_CAP (fanout 6/8)"
+  },
+  {
+   "archivo": "01_Motor_SSoT/tgd_telemetry.py",
+   "estado": "mod",
+   "bytes": 54614,
+   "cap": 57344,
+   "cabe": true,
+   "nota": "op_capability_upsert (4.135 B libres)"
   },
   {
    "archivo": "01_Motor_SSoT/tgd_amend.py",
-   "estado": "modificado",
-   "bytes": 57335,
+   "estado": "mod",
+   "bytes": 58577,
+   "cap": 61440,
+   "cabe": true,
+   "nota": "registro de op + migracion v12 (techo ADR-074)"
+  },
+  {
+   "archivo": "01_Motor_SSoT/tgd_validate.py",
+   "estado": "mod",
+   "bytes": 56828,
    "cap": 57344,
-   "delta_estimado": "~120 B",
-   "bloqueo": "headroom 9 B: exige enmienda de techo"
+   "cabe": true,
+   "nota": "CHECKS.extend(diagnostic_check.CHECKS_CAP); sin import nuevo (fanout 8/8)"
   },
   {
    "archivo": "01_Motor_SSoT/tgd_common.py",
-   "estado": "modificado",
-   "bytes": 35669,
+   "estado": "mod",
+   "bytes": 36353,
    "cap": 57344,
-   "delta_estimado": "~1 linea (soporte v12)"
+   "cabe": true,
+   "nota": "SCHEMA_VERSION_SOPORTADA=12"
+  },
+  {
+   "archivo": "01_Motor_SSoT/tgd_contract_scan.py",
+   "estado": "mod",
+   "bytes": 13485,
+   "cap": 57344,
+   "cabe": true,
+   "nota": "LIMITES_POR_ARCHIVO={tgd_amend.py:61440}"
   },
   {
    "archivo": "spec_c2.json",
    "estado": "nuevo",
-   "nota": "ADR-074 + 5 CAP + meta_set + capability_upsert x23 + junctions + contract_sync"
+   "nota": "ADR-074 + techo + DEUDA-DIVISION-AMEND + meta_set umbrales/ventana + 5 CAP + 23 capability_upsert + junctions + 212 estados + task_upsert #524 + contract_sync + impacto + battery_proof"
   }
- ]
+ ],
+ "g1b": {
+  "veredicto": "VERDE (CAP-01..05 positivos + 5 negativas + limpia)",
+  "sync": "46 contratos · GSH 78ae5c85 -> 37cc4d6f · verify 0 drifts",
+  "validate": "51/59; CAP-01..05 VERDE; ROJOs esperados pre-publicacion: H01, H02, NEW-02, OBS-1, OBS-2, PATTERN, CONN-DECLARED, GATE-PLAN(#524 sync standalone)",
+  "shas_negativas": {
+   "N1": "394a03f2",
+   "N2": "5bd1eb31",
+   "N3": "0751c362",
+   "N4": "f78010c1",
+   "N5": "3e53edad",
+   "positiva_limpia": "384e2499"
+  }
+ }
 }

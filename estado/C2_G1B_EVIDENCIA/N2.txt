@@ -1,0 +1,4 @@
+{
+ "ok": true,
+ "salida": "CAP-02 COMPLETA-EXIGE-EJECUTADO: ['C04'] sin criterio EJECUTADO"
+}

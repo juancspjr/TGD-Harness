@@ -1,0 +1,4 @@
+{
+ "ok": true,
+ "salida": "CAP-05 CRITERIO-SIN-NEGATIVA: ['#600:GRAPH_CYCLE'] sin contraejemplo EJECUTADO"
+}
