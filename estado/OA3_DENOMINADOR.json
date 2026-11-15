@@ -1,0 +1,72 @@
+{
+ "desde": "176",
+ "poblacion": 322,
+ "observador": [
+  [
+   535,
+   "F22-Q-V8.5 r3: O-A' medicion — operation_type='spec' en PAT-"
+  ],
+  [
+   536,
+   "F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado"
+  ],
+  [
+   537,
+   "F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcad"
+  ],
+  [
+   538,
+   "F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — ma"
+  ],
+  [
+   539,
+   "F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-e"
+  ],
+  [
+   540,
+   "F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-"
+  ],
+  [
+   541,
+   "F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma"
+  ]
+ ],
+ "poblacion_sin_observador": 315,
+ "rojos_copia": [
+  [
+   "H01",
+   "biyección: 16 publicadas = 16 regenerables = 16 archivos en disco (conjuntos idénticos, cualquier extensión) · tabla views: los archivos entregados co"
+  ],
+  [
+   "NEW-02",
+   "hash de estado del SSoT ≠ firmado (MANIFEST_STATE_MISMATCH): la base cambió desde la publicación sin re-firmar · contadores de tablas gobernadas ≠ fir"
+  ],
+  [
+   "PATTERN",
+   "[817 unidad(es) post-umbral (>176) · 4 forma(s)] PATTERN_VARIANTE_PENDIENTE: changeset #177 sobre diverge de PAT-FORM-ABORT-002 (divergentes ['contrac"
+  ],
+  [
+   "SPEC-ANCLA",
+   "SPEC_ANCLA_ROTA: changeset_spec ≠ firmado — spec persistida reescrita sin re-firmar (A10-redo)"
+  ],
+  [
+   "TASKS",
+   "TASK_COMPLETADA_SIN_EVIDENCIA: OA-535 (F22-Q-V8.5) completada sin evidencia verificable o sin changeset — 'completada' se demuestra, no se declara (AD"
+  ],
+  [
+   "GATE-PLAN",
+   "GATE-PLAN: fase SIN-FASE: changeset(s) [536, 537, 538, 539, 540, 541] sin prueba de cierre (tarea completada de la fase que lo ancle en tasks.changese"
+  ],
+  [
+   "ADV-POR-CHANGESET",
+   "ADV-POR-CHANGESET: ADV_PROOF_AUSENTE: #536 declara 45 modulo(s) sin battery_proof; ADV_PROOF_AUSENTE: #537 declara 45 modulo(s) sin battery_proof; ADV"
+  ]
+ ],
+ "clasificacion": {
+  "PATTERN": "D1 defecto de comparacion (mapeo ABORT-002) + D5 anacronismo de la referencia",
+  "TASKS": "D3 efecto del observador (tarea del eslabon de medicion sin evidencia suficiente)",
+  "GATE-PLAN": "D3 efecto del observador (eslabon de escanar/revalidar sin fase heredada) -> O-E",
+  "ADV-POR-CHANGESET": "D3 efecto del observador (mutacion de modulo por el arbitro sin proof enlazado) -> O-E",
+  "H01/NEW-02/SPEC-ANCLA": "D4 ancla de publicacion (copia no re-firmada)"
+ }
+}
