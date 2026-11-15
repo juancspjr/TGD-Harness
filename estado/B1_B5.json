@@ -1,0 +1,46 @@
+{
+ "post319_contratados": 31,
+ "sin_proof": 0,
+ "adr069": [
+  [
+   "tgd_check_54.py",
+   3,
+   "# Cabecera de conexiones: refs N1: ADR-069 ADR-042 ADR-027 ADR-068 ADR-053"
+  ],
+  [
+   "tgd_check_54.py",
+   4,
+   "\"\"\"tgd_check_54.py — 54 · ANTI-HARDCODEO (F22-Q-V8.2 · T-V81-008, ADR-069)."
+  ],
+  [
+   "tgd_check_54.py",
+   18,
+   "Historia exenta por LEY (ADR-069 · inventario, no defecto): 09_Ejemplos/ ·"
+  ],
+  [
+   "tgd_check_54.py",
+   68,
+   "\"\"\"Exención por ley (ADR-069): la historia es inventario, no defecto.\"\"\""
+  ],
+  [
+   "tgd_check_54.py",
+   237,
+   "# inventario exento (la ley ADR-069 se APLICA y declara su conteo);"
+  ],
+  [
+   "tgd_diagnostic_check.py",
+   674,
+   "\"\"\"54 · ANTI-HARDCODEO (F22-Q-V8.2, T-V81-008, ADR-069): delega en el"
+  ],
+  [
+   "tgd_validate.py",
+   806,
+   "# F22-Q-V8.2 (ADR-069): una puerta atrapa la clase entera de hardcoding"
+  ],
+  [
+   "tgd_validate.py",
+   808,
+   "(\"ANTI-HARDCODEO\", \"54 · ANTI-HARDCODEO: ninguna constante de ruta absoluta de máquina, sep nativo hacia clave de BD, ba"
+  ]
+ ]
+}

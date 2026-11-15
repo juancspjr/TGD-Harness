@@ -1,0 +1,12 @@
+{
+ "poblacion_gt176": 310,
+ "con_battery_proof": 51,
+ "sin": 259,
+ "poblacion_gt319": 180,
+ "con_bp_gt319": 50,
+ "sin_bp_gt319": 130,
+ "con_modulos_declarados": 178,
+ "de_esos_con_proof": 50,
+ "sin_proof_con_modulos": 128,
+ "lectura": "si los sin_proof coinciden con los que NO declaran modulos, la exigencia es CONDICIONAL y la forma la codifica como incondicional: defecto de comparacion, no violacion"
+}
