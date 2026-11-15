@@ -1,0 +1,13 @@
+usage: tgd_restore.py [-h] [--destino DESTINO] [--gsh GSH] zip
+
+Resume-from-ZIP: restaura el taller desde un entregable VERIFICADO (ADR-038
+§resume, F22-I)
+
+positional arguments:
+  zip                ruta del ZIP entregado
+
+options:
+  -h, --help         show this help message and exit
+  --destino DESTINO  raíz del taller a restaurar (default: la del motor)
+  --gsh GSH          GSH declarado por canal separado (VALORES_EXTERNOS); si
+                     se omite se lee del diario deliverables del taller

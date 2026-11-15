@@ -39,6 +39,24 @@
   "no_verificado": "109 (64 comportamiento + 34 denominador + 11 cotejo no ejecutable)",
   "sumas": "estado/C0_SHA256SUMS.txt (6 archivos)"
  },
+ "c0_5_complemento": {
+  "estado": "COMPLETADO",
+  "artefacto": "estado/C0_5_COMPLEMENTO.json (16595 B, sha256 e51e8016b4eff5627e985ffa11b10a47c0ff4b02a9500bb2eb4a28ccfac94ca4)",
+  "fallables_corregido": "5 reales (4 con umbral explicito + CRIT-066-1-V2 implicito=0); CRIT-066-2 NO es fallable (COUNT sin umbral) — C0 decia 6 y se corrige",
+  "checks_con_denominador": "20/54, con linea literal y modulo",
+  "patrones": "36 operation NULL (defecto) + 6 procedure NULL (por diseno)",
+  "add_argument": "44/73 sistema vs 68/133 arbol (reconcilia con F0=68)",
+  "citacion": "stem del modulo dentro del source segment de la funcion del check (cita textual, no dependencia semantica); 65/73 sin cita",
+  "ventana": "626 = 609 (F0) + 16 .pyc + 1 log; DIAG_CIERRE 605 es snapshot anterior"
+ },
+ "c1_mapeo": {
+  "estado": "COMPLETADO (read-only, con evidencia)",
+  "artefactos": ["estado/C1_CAPACIDADES.json (87058 B, sha256 d033c48316a795134779f720796fa045ad5d70ce3c46375ea5262b06703fa027)", "estado/C1_MAPA.md", "estado/C1_HUECOS.json", "estado/C1_EVIDENCIA.json", "estado/C1_SHA256SUMS.txt (36 archivos)"],
+  "top_down": "23 capacidades del Propietario: 1 COMPLETA (C11), 1 PARCIAL (C04), 2 DECLARADA (C13,C21), 2 DUPLICADA (C09,C20), 3 ROTA (C05 JEV, C16 autoregeneracion, C17 automejora), 14 SIN_JUEZ",
+  "bottom_up": "11 clusters: 4 COMPLETA, 5 PARCIAL, 1 DUPLICADA, 1 ROTA",
+  "hallazgos": "50 ADRs con criterios y 0 fallables (SIN_JUEZ); 34 checks sin denominador; 6 elementos con 0 refs; 2 capacidades declaradas sin implementar; BU02 (nucleo) real con ley pero fuera de la lista top-down",
+  "cross": "CONFIRMADA por interseccion de modulos; DECLARADA SIN IMPLEMENTAR = C13, C21; sin bottom-up-only salvo BU02 (no listada)"
+ },
  "backlog": {
   "B01": "doble prefijo en ids de nodo: crit:CRIT:CRIT-066-1-V2 (5 nodos de la auto-derivacion de #522, graph_derivations fila 16); pre-existente, registrar no ejecutar",
   "B02": "UTF-8 de los logs: VERIFICADO limpio (sin BOM, 0 null, 0 U+FFFD); el mojibake era cp850 de consola",

@@ -1,0 +1,12 @@
+usage: tgd_broker.py [-h] {declarar,solicitar,ejecutar} ...
+
+Carril B de fase 11: Bóker de Permisos Zero Trust para herramientas externas
+
+positional arguments:
+  {declarar,solicitar,ejecutar}
+    declarar            imprime la spec de declaración (POR LA PUERTA)
+    solicitar           cotejo Zero Trust + emisión de token TTL 60 s
+    ejecutar            ejecuta UNA vez el comando cotejado (copia)
+
+options:
+  -h, --help            show this help message and exit

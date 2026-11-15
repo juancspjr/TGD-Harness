@@ -1,0 +1,350 @@
+{
+ "fase": "C0.5 · complemento de listados bloqueantes",
+ "gsh": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+ "criterios_fallables": [
+  {
+   "code": "CRIT-064-1-V2",
+   "decision_id": "ADR-064",
+   "cotejo": "SELECT CASE WHEN COUNT(DISTINCT ruta) >= 16 THEN 0 ELSE 1 END FROM views",
+   "umbral": ">=",
+   "valor_actual": 0,
+   "error": null,
+   "hash_salida": "954d31345e9f627eecbac656a29305f24073b3f4b4b4d6b5e144a13c48c6b337"
+  },
+  {
+   "code": "CRIT-064-2-V2",
+   "decision_id": "ADR-064",
+   "cotejo": "SELECT CASE WHEN COUNT(*) >= 6 THEN 0 ELSE 1 END FROM graph_derivations",
+   "umbral": ">=",
+   "valor_actual": 0,
+   "error": null,
+   "hash_salida": "ad40500999cc2998ca38b5cd07dbf6d8a4e2f4163dd4c946d6e070ded0c8894b"
+  },
+  {
+   "code": "CRIT-065-1-V2",
+   "decision_id": "ADR-065",
+   "cotejo": "SELECT CASE WHEN COUNT(*) >= 13 THEN 0 ELSE 1 END FROM jev_evaluations",
+   "umbral": ">=",
+   "valor_actual": 0,
+   "error": null,
+   "hash_salida": "2eb4440981cc0913a40627859a4ad8f15fb4cc889a0828262406b6eed94d11c0"
+  },
+  {
+   "code": "CRIT-066-2",
+   "decision_id": "ADR-066",
+   "cotejo": "SELECT COUNT(*) FROM criteria WHERE decision_id='ADR-066'",
+   "umbral": null,
+   "valor_actual": 3,
+   "error": null,
+   "hash_salida": "1ed7bbef8b803b3f7b2b3a6e6d39ea86aa1ef3dfe8e393841500cf3d44b6117a"
+  },
+  {
+   "code": "CRIT-066-1-V2",
+   "decision_id": "ADR-066",
+   "cotejo": "SELECT COUNT(*) FROM contracts WHERE hash_codigo IS NULL OR TRIM(hash_codigo)=''",
+   "umbral": "IS NULL",
+   "valor_actual": 0,
+   "error": null,
+   "hash_salida": "ab75f4c77809b861f90929b436c84f6d345b4dddbabfe4ab1980c49a89eb5a12"
+  },
+  {
+   "code": "CRIT-067-1-V2",
+   "decision_id": "ADR-067",
+   "cotejo": "SELECT CASE WHEN COUNT(*) >= 3 THEN 0 ELSE 1 END FROM deliverables",
+   "umbral": ">=",
+   "valor_actual": 0,
+   "error": null,
+   "hash_salida": "8f16fe3fdd016d41ea6c8bd8a87c761abdac75835bcf744eb0ae5a545457faf4"
+  }
+ ],
+ "checks_con_denominador": [
+  {
+   "cid": "F09",
+   "modulo": "01_Motor_SSoT/tgd_validate.py",
+   "funcion": "check_f09",
+   "denominador_texto": "41 contrato",
+   "detalle": "41 contrato(s) generado(s) por tgd_contract_scan.py (AST de Python: ast.parse + walk), con hash de código y refs al Nivel 1",
+   "veredicto_sandbox": "VERDE",
+   "hash_salida": "1c16146543971e0256b75898004325704c05545f1edd996e7315d5f11628f96e"
+  },
+  {
+   "cid": "H01",
+   "modulo": "01_Motor_SSoT/tgd_checks_v2.py",
+   "funcion": "check_h01",
+   "denominador_texto": "16 archivo",
+   "detalle": "biyección: 16 publicadas = 16 regenerables = 16 archivos en disco (conjuntos idénticos, cualquier extensión) · tabla views: los archivos entregados coinciden con su sha256 registrado y todos están publicados · TGD_07: deriva de CONTADORES DE DIARIOS reconciliada (H09: la vista cuenta defect_log en tiempo real y esta validación añade filas al diario; regenerar las vistas antes de empaquetar la cierra) · regeneración: las vistas del paquete son byte a byte la función pura del estado",
+   "veredicto_sandbox": "VERDE",
+   "hash_salida": "257f3c99e16d52be2a7ddf897e4b2dece6c3082e49e92173bee9c409a272e821"
+  },
+  {
+   "cid": "H02",
+   "modulo": "01_Motor_SSoT/tgd_checks_v2.py",
+   "funcion": "check_h02",
+   "denominador_texto": "523 eslab",
+   "detalle": "ssot_meta.GLOBAL_STATE_HASH coincide con el recalculado · changeset #523 hash_after coincide con el estado actual · cadena de transacciones continua (523 eslabones, sin cortes, ids consecutivos sin huecos) · guard total: 105 disparadores sobre 35 tablas (18 gobernadas + 17 diarios; instalado)",
+   "veredicto_sandbox": "VERDE",
+   "hash_salida": "99fde8bef2acb1fb8e52fd633829bb657837ebd33bde4a1998f278c8693282ee"
+  },
+  {
+   "cid": "H07",
+   "modulo": "01_Motor_SSoT/tgd_checks_v2.py",
+   "funcion": "check_h07",
+   "denominador_texto": "408 nodo",
+   "detalle": "los 408 nodos declarados (procesos, almacenes, decisiones y entidades) participan del grafo de impacto: cero huérfanos (GRAPH_ORPHAN limpio)",
+   "veredicto_sandbox": "VERDE",
+   "hash_salida": "17d30bf520eb82cc02d9a74c2171198af7ecf6cf3635d3c2a11a68f666f74a2c"
+  },
+  {
+   "cid": "NEW-01",
+   "modulo": "01_Motor_SSoT/tgd_checks_v2.py",
+   "funcion": "check_new01",
+   "denominador_texto": "105 disparador",
+   "detalle": "guard total: 105 disparadores = 105 esperados por el motor (18 tablas gobernadas + 17 diarios × 3, verificados nombre a nombre y SQL a SQL contra tgd_common) · sello de procedencia 0x54474433 presente · sin sesiones colgantes: el bypass directo de NEW-01 (poner/commitear/borrar TX_OWNER, SQL suelto, changeset falso) aborta en la base misma",
+   "veredicto_sandbox": "VERDE",
+   "hash_salida": "0c09dff39681220aacd9ea6b3c752ab9687de2072912776d3ae1b1fff063db21"
+  },
+  {
+   "cid": "NEW-03",
+   "modulo": "01_Motor_SSoT/tgd_checks_v2.py",
+   "funcion": "check_new03",
+   "denominador_texto": "26 fila",
+   "detalle": "registro de publicaciones coherente: 26 filas en views, 16 rutas canónicas distintas (≤ 16 regenerables) — ancla NEW-03 verificada contra el registro vivo",
+   "veredicto_sandbox": "VERDE",
+   "hash_salida": "5b5db185769eb61c3f0a763f30f0efe4e92d487f19a2e403d49cd009e5958d6f"
+  },
+  {
+   "cid": "NEW-04",
+   "modulo": "01_Motor_SSoT/tgd_validate.py",
+   "funcion": "check_new04",
+   "denominador_texto": "16 check",
+   "detalle": "dominio anclado: 36 bindings activos cubren los 28 requeridos por los 16 checks de dominio; cada valor resuelve a un nodo existente del tipo declarado y cada ref_decision está accepted",
+   "veredicto_sandbox": "VERDE",
+   "hash_salida": "a0757e608760dac7b6026ecd7c328875b258c1a33130292e4a92a41ce17e7d61"
+  },
+  {
+   "cid": "NEW-06",
+   "modulo": "01_Motor_SSoT/tgd_validate.py",
+   "funcion": "check_new06",
+   "denominador_texto": "20 fila",
+   "detalle": "uso gobernado (V4): 20 fila(s) de telemetría sin dobles logs, sin patrones fantasma, sin PENDING coherentes-con-diario, proyecto_id 8-hex anónimo; denominador 441 outcome(s) sin huecos con n_usos recalculado — la telemetría consulta, el juez firma (RI-8, ADR-019)",
+   "veredicto_sandbox": "VERDE",
+   "hash_salida": "a59d74265980bbe0ae9af08ae2efa3ce1a2fdbb564ad2abbed6ae333bfa6adb6"
+  },
+  {
+   "cid": "OBS-2",
+   "modulo": "01_Motor_SSoT/tgd_obs.py",
+   "funcion": "check_obs2_derivation_reality",
+   "denominador_texto": "16 fila",
+   "detalle": "derivation == reality: 95 conexiones de contracts = 97 aristas usa activas; 16 filas del diario con nodos existentes — el grafo derivado coincide con su fuente (recomputado ahora, no confiado)",
+   "veredicto_sandbox": "VERDE",
+   "hash_salida": "28bd85b1391cf12cc0fbb577f91596ba78af7202b54f3557c34bacb8abbbc005"
+  },
+  {
+   "cid": "OBS-3",
+   "modulo": "01_Motor_SSoT/tgd_obs.py",
+   "funcion": "check_obs3_intent_success",
+   "denominador_texto": "16 fila",
+   "detalle": "intent == success: 16 fila(s) del diario verificadas POST-commit (SELECT COUNT del grafo, no rowcount) — el conteo declarado coincide con la realidad del grafo",
+   "veredicto_sandbox": "VERDE",
+   "hash_salida": "c2b87e01ee031682983ff5822b0a44f50c15182bbbc5d4c37244ddcf44dc1b57"
+  },
+  {
+   "cid": "HONESTY",
+   "modulo": "01_Motor_SSoT/tgd_checks_v2.py",
+   "funcion": "check_phase_completion_honesty",
+   "denominador_texto": "0 hallazgo",
+   "detalle": "0 hallazgos abiertos · 0 sesiones colgantes · toda cita FASE_* apunta a un eslabón real — la completación de fase es honesta estructuralmente, no declarativa (F14 T4, ADR-026 §4)",
+   "veredicto_sandbox": "VERDE",
+   "hash_salida": "40da4e89061802c1ea4d08ca0a222073a2e195281e645e645b61ad2f37ea4af2"
+  },
+  {
+   "cid": "PATTERN",
+   "modulo": "01_Motor_SSoT/tgd_checks_v2.py",
+   "funcion": "check_pattern_conformance",
+   "denominador_texto": "754 unidad",
+   "detalle": "PATTERN_SIN_FORMAS: 754 unidad(es) post-umbral (>176) y 0 patrón(es) de forma registrados (operation_type NULL) — el gate no puede certificar conformidad (prohibición 7: VERDE sin denominador real)",
+   "veredicto_sandbox": "ROJO",
+   "hash_salida": "5ce3b1c652563dc2ae70f93e38c0f943031c053a379da92b71292ceaa7877620"
+  },
+  {
+   "cid": "TASKS",
+   "modulo": "01_Motor_SSoT/tgd_validate.py",
+   "funcion": "_tasks_check",
+   "denominador_texto": "252 fila",
+   "detalle": "gobernanza de tareas: 252 fila(s) (completada=230 · pendiente=17 · saltada_con_declaracion=5); reglas i-iii sin violaciones",
+   "veredicto_sandbox": "VERDE",
+   "hash_salida": "6ead315442579523911ada74b14122f29f5aa689e3861195a15921afbb5cf4c1"
+  },
+  {
+   "cid": "CONN-DECLARED",
+   "modulo": "01_Motor_SSoT/tgd_connections_check.py",
+   "funcion": "check_connections",
+   "denominador_texto": "35/103",
+   "detalle": "CONNECTIONS_DECLARED: 35 tablas cubiertas · 12 nuevas post-umbral declaradas · 0 exentas por grandfathering (pre-257, motivo registrado en el índice) · alimenta_gate=35/103 — la brecha capacidad↔gate es visible y exigible",
+   "veredicto_sandbox": "VERDE",
+   "hash_salida": "b3f5c31b4113eb61c2151ba75aab31c9885ef1d45d6b5140d6e4f7b95a8a12d0"
+  },
+  {
+   "cid": "CICLO-7-PUERTAS",
+   "modulo": "01_Motor_SSoT/tgd_diagnostic_check.py",
+   "funcion": "check_ciclo_7_puertas",
+   "denominador_texto": "de 7",
+   "detalle": "ciclo de 7 puertas registrado (ventana: fases F22-Q-V8 con tarea anclada)",
+   "veredicto_sandbox": "VERDE",
+   "hash_salida": "c9096419fd4eef12dabf2b210ad56668b51e50c7acd3bac3facf55eb58a0d287"
+  },
+  {
+   "cid": "CERTEZA-SIN-NULL",
+   "modulo": "01_Motor_SSoT/tgd_diagnostic_check.py",
+   "funcion": "check_certeza_sin_null",
+   "denominador_texto": "0 hallazgo",
+   "detalle": "0 hallazgos null en la ventana F22-Q-V8 (110 heredados = DEUDA-V8-HISTORIA-NULL)",
+   "veredicto_sandbox": "VERDE",
+   "hash_salida": "f88c975c523038c20e7bc767ff62a2d222afe072328d60ff87f6a16841e5c2f3"
+  },
+  {
+   "cid": "DIAG-VERIFIED",
+   "modulo": "01_Motor_SSoT/tgd_diagnostic_check.py",
+   "funcion": "check_diagnostic_verified",
+   "denominador_texto": "58 hallazgo",
+   "detalle": "DIAGNOSTIC_VERIFIED: F22-Q: 58 hallazgo(s) T.11/T.12 · F22-Q-T04: 2 hallazgo(s) T.11/T.12 · F22-Q-T05: 3 hallazgo(s) T.11/T.12 · F22-Q-T06: 6 hallazgo(s) T.11/T.12 · F22-Q-T07: 2 hallazgo(s) T.11/T.12 · F22-Q-T08: 2 hallazgo(s) T.11/T.12 · F22-Q-T10: 2 hallazgo(s) T.11/T.12 · F22-Q-T11: 4 hallazgo(s) T.11/T.12 · F22-Q-T11-ADV: 2 hallazgo(s) T.11/T.12 · F22-Q-T12: 6 hallazgo(s) T.11/T.12 · F22-Q-T14: 6 hallazgo(s) T.11/T.12 · F22-Q-V5.2: 2 hallazgo(s) T.11/T.12 · F22-Q-V7: 3 hallazgo(s) T.11/T.12",
+   "veredicto_sandbox": "VERDE",
+   "hash_salida": "a6e57d8faf0efd0592bd4f579df3ee4ca92595a3eb3221889055d0b496565eac"
+  },
+  {
+   "cid": "HIJO-VERIFIED",
+   "modulo": "01_Motor_SSoT/tgd_diagnostic_check.py",
+   "funcion": "check_hijo_verificado",
+   "denominador_texto": "9/9",
+   "detalle": "HIJO-VERIFICADO: micro-test 9/9 ok · paquete completo · padre MEMORIA_GENERACION=1 · origen 6915fbd8942f7105… — herencia por patrones agnósticos verificada (C42-C44)",
+   "veredicto_sandbox": "VERDE",
+   "hash_salida": "1e1aeacdfd261018202438915d482a665d58fb8973afacbd4b307e9716343ae9"
+  },
+  {
+   "cid": "GATE-PLAN",
+   "modulo": "01_Motor_SSoT/tgd_diagnostic_check.py",
+   "funcion": "check_gate_plan",
+   "denominador_texto": "1 eslab",
+   "detalle": "GATE-PLAN: F22-Q-T06: 1 eslabón(es) · P0=sí · T.11/T.12=5 · F22-Q-T07: 1 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-T08: 3 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-T10: 2 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-T11: 1 eslabón(es) · P0=sí · T.11/T.12=4 · F22-Q-T11-ADV: 11 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-T12: 5 eslabón(es) · P0=sí · T.11/T.12=5 · F22-Q-T14: 2 eslabón(es) · P0=sí · T.11/T.12=6 · F22-Q-V5.2: 14 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-V7: 3 eslabón(es) · P0=sí · T.11/T.",
+   "veredicto_sandbox": "VERDE",
+   "hash_salida": "ddf4d855102dee89dca3751958397caf059bed53211e74a4fc135f3dec4f01c9"
+  },
+  {
+   "cid": "ANTI-HARDCODEO",
+   "modulo": "01_Motor_SSoT/tgd_diagnostic_check.py",
+   "funcion": "check_54",
+   "denominador_texto": "67 archivo",
+   "detalle": "54 · ANTI-HARDCODEO: 0 bloqueante(s) · 88 aviso(s) H7/H8/H10 — 67 archivo(s) examinado(s) · 0 exento(s) con motivo (SSoT) · 7 de historia exentos por ley (inventario, no defecto)",
+   "veredicto_sandbox": "VERDE",
+   "hash_salida": "2c29299f247fa2b86cc7b6f694a9d948470f5a82024787a303a887db5398aaf6"
+  }
+ ],
+ "patrones_por_pattern_type": [
+  {
+   "pattern_type": "operation",
+   "n": 36,
+   "nulls": 36
+  },
+  {
+   "pattern_type": "procedure",
+   "n": 6,
+   "nulls": 6
+  }
+ ],
+ "add_argument": {
+  "sistema_73": 44,
+  "arbol_133": 68,
+  "reconciliacion": "F0 midio 68 sobre el arbol (133): 68 hoy; el inventario C0 conto 44 sobre los 73 del sistema. Ambos correctos con su denominador.",
+  "diferencia": [
+   "08_Hijo/01_Motor_SSoT/tgd_amend.py",
+   "08_Hijo/01_Motor_SSoT/tgd_apply_change.py",
+   "08_Hijo/01_Motor_SSoT/tgd_audit.py",
+   "08_Hijo/01_Motor_SSoT/tgd_battery_f15.py",
+   "08_Hijo/01_Motor_SSoT/tgd_battery_f16.py",
+   "08_Hijo/01_Motor_SSoT/tgd_broker.py",
+   "08_Hijo/01_Motor_SSoT/tgd_contract_scan.py",
+   "08_Hijo/01_Motor_SSoT/tgd_generate_estado.py",
+   "08_Hijo/01_Motor_SSoT/tgd_generate_project_docs.py",
+   "08_Hijo/01_Motor_SSoT/tgd_jev_api.py",
+   "08_Hijo/01_Motor_SSoT/tgd_memory.py",
+   "08_Hijo/01_Motor_SSoT/tgd_memory_compiler.py",
+   "08_Hijo/01_Motor_SSoT/tgd_orchestrator.py",
+   "08_Hijo/01_Motor_SSoT/tgd_package.py",
+   "08_Hijo/01_Motor_SSoT/tgd_pattern_arbiter.py",
+   "08_Hijo/01_Motor_SSoT/tgd_preflight.py",
+   "08_Hijo/01_Motor_SSoT/tgd_refuerzos.py",
+   "08_Hijo/01_Motor_SSoT/tgd_restore.py",
+   "08_Hijo/07_Mecanismos_Dominio/tgd_criteria_runner.py",
+   "08_Hijo/07_Mecanismos_Dominio/tgd_domain_adapter.py",
+   "08_Hijo/07_Mecanismos_Dominio/tgd_domain_diag.py",
+   "08_Hijo/07_Mecanismos_Dominio/tgd_domain_evaluator.py",
+   "08_Hijo/07_Mecanismos_Dominio/tgd_domain_extractor.py",
+   "08_Hijo/07_Mecanismos_Dominio/tgd_domain_runner.py"
+  ]
+ },
+ "citacion": {
+  "metodo": "checks_que_lo_citan = para cada uno de los 54 checks, se busca el stem del modulo (nombre sin .py) DENTRO del segmento de codigo de la funcion implementadora del check (ast.get_source_segment), incluyendo docstring/comentarios. NO es una dependencia semantica ni una fila de criteria: es una cita textual en el codigo del check. La medida alternativa (refs_bd) cuenta el stem en criteria.cotejo + audit_findings.comando + tasks.evidencia + debts.motivo.",
+  "sin_check_que_lo_cite": "65/73"
+ },
+ "ventana_denominador": {
+  "c0": {
+   "archivos": 626,
+   "generado_utc": "2026-11-14T23:09:48.471448+00:00"
+  },
+  "f0": {
+   "archivos": 609,
+   "cuando": "F0, 2026-11-14 (~10:48)"
+  },
+  "diag_cierre": {
+   "archivos": 605,
+   "archivo_mtime": 1794622707.4738905,
+   "nota": "snapshot anterior a F0",
+   "mtime_legible": "2026-11-13T22:18:27.473891"
+  },
+  "delta_explicado": "+16 .pyc (4->20, artefactos de ejecucion) + 1 log anclado (BATTERY_V86_LOTE.log) = +17; resto de extensiones sin cambio"
+ },
+ "hash_inventario_c0": "5f02a9b57d71ffd88ee2a3c22be9f9cad77af5e3e768a0cd1b16b5256511a4a2",
+ "criterios_fallables_conteo_corregido": {
+  "total_ejecutables_no_vacuos": 6,
+  "fallables_con_umbral_explicito": 4,
+  "fallables_con_umbral_implicito_0": 1,
+  "fallables_reales": 5,
+  "ejecutable_sin_umbral_no_fallable": [
+   "CRIT-066-2"
+  ],
+  "correccion": "C0 reporto 6; la revision fina muestra que CRIT-066-2 es COUNT sin umbral (no puede fallar). Los fallables reales son 5: 4 con umbral explicito + CRIT-066-1-V2 con umbral implicito = 0.",
+  "detalle_umbrales": [
+   {
+    "code": "CRIT-064-1-V2",
+    "umbral": ">=",
+    "valor": 0
+   },
+   {
+    "code": "CRIT-064-2-V2",
+    "umbral": ">=",
+    "valor": 0
+   },
+   {
+    "code": "CRIT-065-1-V2",
+    "umbral": ">=",
+    "valor": 0
+   },
+   {
+    "code": "CRIT-066-2",
+    "umbral": null,
+    "valor": 3
+   },
+   {
+    "code": "CRIT-066-1-V2",
+    "umbral": "IS NULL",
+    "valor": 0
+   },
+   {
+    "code": "CRIT-067-1-V2",
+    "umbral": ">=",
+    "valor": 0
+   }
+  ]
+ },
+ "patrones_por_pattern_type_nota": "36 operation con operation_type NULL = DEFECTO (el check 38 indexa por operation_type). 6 procedure con NULL = POR DISENO (no se cuentan como defecto). El '42' de C0 queda desglosado."
+}

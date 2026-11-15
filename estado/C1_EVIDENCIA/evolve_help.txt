@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\juancarlos\TGD\taller\01_Motor_SSoT\tgd_evolve.py", line 473, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\juancarlos\TGD\taller\01_Motor_SSoT\tgd_evolve.py", line 428, in main
+    linea_rojo = _verificar(staging, clave_origen)
+  File "C:\Users\juancarlos\TGD\taller\01_Motor_SSoT\tgd_evolve.py", line 340, in _verificar
+    raise RuntimeError(f"NEW-E: rastro del taller en {nombre}: "
+                       f"{m.group(0)!r} — el núcleo es universal")
+RuntimeError: NEW-E: rastro del taller en tgd_check_54.py: 'ADR-069' — el núcleo es universal

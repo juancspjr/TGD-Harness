@@ -1,0 +1,15 @@
+usage: tgd_cierre_sesion.py [-h] --fase FASE [--raiz RAIZ]
+                            [--resguardo RESGUARDO]
+                            [--desde {C0,C1,C2,C3,C4,C5,C6,C7}]
+
+Cierre de sesión reanudable (C0..C7)
+
+options:
+  -h, --help            show this help message and exit
+  --fase FASE           etiqueta de la fase (p.ej. F22-Q-V8.3)
+  --raiz RAIZ           raíz del taller (default: descubierta)
+  --resguardo RESGUARDO
+                        directorio de resguardo durable
+  --desde {C0,C1,C2,C3,C4,C5,C6,C7}
+                        fuerza re-ejecutar desde una etapa (default:
+                        checkpoint)

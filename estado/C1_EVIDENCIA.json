@@ -1,0 +1,229 @@
+{
+ "contract_verificar": {
+  "exit": 0,
+  "sha256": "ea001a0bf25cb384451be4e2f7782e572ab27efa6e9c3031ac69fdacdd3c6a73",
+  "archivo": "estado/C1_EVIDENCIA/contract_verificar.txt",
+  "cola": [
+   "[SCAN] verificación contract-first: VERDE",
+   "VEREDICTO: VERDE — contratos AST: 0 drift(s) de código del motor contra el ancla firmada"
+  ]
+ },
+ "unificar_verificar": {
+  "exit": 0,
+  "sha256": "21fcf7de0be4cac5c66a65c774460aab89c88467f67a6065fb0af5a2ca8ae1cd",
+  "archivo": "estado/C1_EVIDENCIA/unificar_verificar.txt",
+  "cola": [
+   "[VISTAS-UNIFICADAS] 16 archivos · sha256 7d96ac9e8aec148a… · verificación"
+  ]
+ },
+ "agents_card_stale": {
+  "exit": 0,
+  "sha256": "d666e3708a20e4c911334375ede311dc1e517756906f607b60e27ebf47cb6024",
+  "archivo": "estado/C1_EVIDENCIA/agents_card_stale.txt",
+  "cola": [
+   "VERDE STALE: tarjeta conforme (ADR-072)"
+  ]
+ },
+ "trigger_estado": {
+  "exit": 0,
+  "sha256": "95727c1f5df935ed8f1be2b4e8b1592fb14e7762252c98fb80394b1d4a52ca69",
+  "archivo": "estado/C1_EVIDENCIA/trigger_estado.txt",
+  "cola": [
+   "  #522 [TRG-03] sin rachas ≥3 en agentes reales · 77 abortos legacy con agente NULL (excluidos y declarado",
+   "  #522 [TRG-04] 2 evento(s) EMITIDO en broker · registro de herramientas: 29 entradas verificadas"
+  ]
+ },
+ "view_progreso": {
+  "exit": 0,
+  "sha256": "75fe239eeeae21c289451bf6332a45bc2a2b4fc69d861fb130a4100d6766852e",
+  "archivo": "estado/C1_EVIDENCIA/view_progreso.txt",
+  "cola": [
+   "",
+   "sagas V (madurez comparada): F22-Q-V5.2=14, F22-Q-V7=3, F22-Q-V8=73, F22-Q-V8.1=9, F22-Q-V8.2=6, F22-Q-V8.3=7, F22-Q-V8.4=16, F22-Q-V8.5=13, F22-Q-V9=2"
+  ]
+ },
+ "router_json": {
+  "exit": 0,
+  "sha256": "d9dd33d4b7c71c46375360954e81bd4560de690e598769a3aebfed30d94af6ec",
+  "archivo": "estado/C1_EVIDENCIA/router_json.txt",
+  "cola": [
+   " }",
+   "}"
+  ]
+ },
+ "pattern_arbiter_help": {
+  "exit": 0,
+  "sha256": "8d61395dea1f772b9376a96e49f8660d1f15acb39eeea9af026a44644edbdba9",
+  "archivo": "estado/C1_EVIDENCIA/pattern_arbiter_help.txt",
+  "cola": [
+   "  --extraer OP     inspección: imprime la forma que op_<OP> lee (AST)",
+   "  --agente AGENTE"
+  ]
+ },
+ "domain_runner_help": {
+  "exit": 0,
+  "sha256": "6b201c745c12c071004ebdeb0e52fc58412aaa17b6f1102e44c66d318224ed1f",
+  "archivo": "estado/C1_EVIDENCIA/domain_runner_help.txt",
+  "cola": [
+   "  --out-dir OUT_DIR",
+   "  --fase FASE"
+  ]
+ },
+ "orchestrator_help": {
+  "exit": 0,
+  "sha256": "6f4f6349f892a6c0a0eb35dabad903707fbc950cf715618709102325335e461a",
+  "archivo": "estado/C1_EVIDENCIA/orchestrator_help.txt",
+  "cola": [
+   "validate VERDE ×2 tras la re-publicación y estabilidad ×2 tras la firma final;",
+   "cualquier ROJO no transitorio (NEW-02/H01) aborta (fail-closed)."
+  ]
+ },
+ "jev_api_help": {
+  "exit": 0,
+  "sha256": "9653ad42a787f5ac2d1b4238a0301c07e21cda33bbb58d4c3296d0acab5e5d8d",
+  "archivo": "estado/C1_EVIDENCIA/jev_api_help.txt",
+  "cola": [
+   "                        este flag, corre en modo local sin red",
+   "                        (jev_sin_configurar)"
+  ]
+ },
+ "broker_help": {
+  "exit": 0,
+  "sha256": "5e891cea5d609c96e5713389b985626adb78006dfeee4c8d661e723a9aa37bde",
+  "archivo": "estado/C1_EVIDENCIA/broker_help.txt",
+  "cola": [
+   "options:",
+   "  -h, --help            show this help message and exit"
+  ]
+ },
+ "ley9_help": {
+  "exit": 1,
+  "sha256": "f0bcbf6707512648770d7ea58b3da7175b0026f8469fc7ae96b1c4cef502f1cd",
+  "archivo": "estado/C1_EVIDENCIA/ley9_help.txt",
+  "cola": [
+   "                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+   "FileNotFoundError: [Errno 2] No such file or directory: '--help'"
+  ]
+ },
+ "agents_conforme_help": {
+  "exit": 1,
+  "sha256": "3f5fa419ff779e28986fdb1b8598e2c6dc8c75a29701aa388ff95cf8ea7fcf78",
+  "archivo": "estado/C1_EVIDENCIA/agents_conforme_help.txt",
+  "cola": [
+   "ROJO: AGENTS_BORRADA"
+  ]
+ },
+ "package_help": {
+  "exit": 0,
+  "sha256": "176449ee0eb416ab5178dc0c2edda42c787a1402167ecd2e7040161617de0de9",
+  "archivo": "estado/C1_EVIDENCIA/package_help.txt",
+  "cola": [
+   "                   completa (tgd_logs_v6_fix está fuera del ancla; el",
+   "                   manifiesto firmado no cambia)"
+  ]
+ },
+ "sanitize_help": {
+  "exit": 1,
+  "sha256": "9536742d59b4cfe62752b762ec53a818634b937b65ae9c1b4ab2afc601e6b2c5",
+  "archivo": "estado/C1_EVIDENCIA/sanitize_help.txt",
+  "cola": [
+   "    raise RuntimeError(\"no se encontró la línea CLAVE_RAIZ a parchear\")",
+   "RuntimeError: no se encontró la línea CLAVE_RAIZ a parchear"
+  ]
+ },
+ "restore_help": {
+  "exit": 0,
+  "sha256": "5a83240626b2d00b1883410d3820a750b34e2662975b5c91194654828f466b43",
+  "archivo": "estado/C1_EVIDENCIA/restore_help.txt",
+  "cola": [
+   "  --gsh GSH          GSH declarado por canal separado (VALORES_EXTERNOS); si",
+   "                     se omite se lee del diario deliverables del taller"
+  ]
+ },
+ "evolve_help": {
+  "exit": 1,
+  "sha256": "7f68550f407a3263751ecbf8c51483e4bafe7481d012a10c6d9caf645abfd7c1",
+  "archivo": "estado/C1_EVIDENCIA/evolve_help.txt",
+  "cola": [
+   "                       f\"{m.group(0)!r} — el núcleo es universal\")",
+   "RuntimeError: NEW-E: rastro del taller en tgd_check_54.py: 'ADR-069' — el núcleo es universal"
+  ]
+ },
+ "memory_help": {
+  "exit": 0,
+  "sha256": "9c2fcf3fdf3b9f63314d11ea4275d4300b778b714875079d4c7b729b8f766e4a",
+  "archivo": "estado/C1_EVIDENCIA/memory_help.txt",
+  "cola": [
+   "                        (default: ADR-018, la enmienda de la capa; un proyecto",
+   "                        nuevo cita la suya)"
+  ]
+ },
+ "memory_compiler_help": {
+  "exit": 0,
+  "sha256": "ac70a807249f4afaa7c5a0ec03267879a534a198f27df52bf636157b46afdbec",
+  "archivo": "estado/C1_EVIDENCIA/memory_compiler_help.txt",
+  "cola": [
+   "                        la bóveda jamás lleva telemetría cruda (RI-8 extendido",
+   "                        al dataset)"
+  ]
+ },
+ "cierre_help": {
+  "exit": 0,
+  "sha256": "70afefc176093274490e75ca17cb04057f06ec121ce1647439fe0bc2fd7fa51c",
+  "archivo": "estado/C1_EVIDENCIA/cierre_help.txt",
+  "cola": [
+   "                        fuerza re-ejecutar desde una etapa (default:",
+   "                        checkpoint)"
+  ]
+ },
+ "generate_estado_help": {
+  "exit": 0,
+  "sha256": "afb51cf0b0517dd9829ba2b25a24cfd11549410a9e48ccfe7189ea70a0a8a29d",
+  "archivo": "estado/C1_EVIDENCIA/generate_estado_help.txt",
+  "cola": [
+   "                   vigente (ancla GSH + digest por sección) y reporta",
+   "                   FRESCO/STALE y «se tocó de más» (F18-REGIMEN)"
+  ]
+ },
+ "generate_docs_help": {
+  "exit": 0,
+  "sha256": "be750973f2bc0f797f7a7c897a8ebaa10063f251634d0487664da799733c5095",
+  "archivo": "estado/C1_EVIDENCIA/generate_docs_help.txt",
+  "cola": [
+   "  --salida SALIDA       directorio de salida (default: C:\\Users\\juancarlos\\TGD",
+   "                        \\taller\\05_Documentacion_Proyecto)"
+  ]
+ },
+ "scanner_mostrar": {
+  "exit": 0,
+  "sha256": "8c0e776763585a7442646a729ca1cf5a4254c1169446763e547b2c24d6b43f07",
+  "archivo": "estado/C1_EVIDENCIA/scanner_mostrar.txt",
+  "cola": [
+   "  skill:video-understand                     [skill]",
+   "  skill:xlsx                                 [skill]"
+  ]
+ },
+ "dict_check": {
+  "exit": 0,
+  "sha256": "85ad8c6d5e88634a66b0703743363c98e397bebbd1462690655baabba98b5a69",
+  "archivo": "estado/C1_EVIDENCIA/dict_check.txt",
+  "cola": [
+   "==============================================================================",
+   "VEREDICTO: VERDE — diccionario matemáticamente limpio: rutas figura = rutas diccionario, todo token de flujos definido, escritores declarados y completos, fan-out de procesos ≤ 8 (amnistía §9: 47 tokens, deuda declarada)."
+  ]
+ },
+ "tasks_check": {
+  "exit": 0,
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "archivo": "estado/C1_EVIDENCIA/tasks_check.txt",
+  "cola": []
+ },
+ "audit_verificar": {
+  "exit": 1,
+  "sha256": "e7a88dce6fbe0476b0ebb8979bc3c18649623fa46b2e748f3acd5de677045787",
+  "archivo": "estado/C1_EVIDENCIA/audit_verificar.txt",
+  "cola": [
+   "VEREDICTO: ROJO — TEST-F22-Q-V8.1-CS457: log de evidencia ausente: F81_bateria_fundacion.log; TEST-F22-Q-V8.2-CS468: log de evidencia ausente: F82_bateria_anti_hardcodeo.log; TEST-F22-Q-V8.2-CS470: log de evidencia ausente: F82_bateria_anti_hardcodeo.log; TEST-F22-Q-V8.2-CS472: log de evidencia ausente: F82_bateria_anti_hardcodeo.log; TEST-F22-Q-V8.3-CS476: log de evidencia ausente: F83_bateria_funciones.log; TEST-F22-Q-V8.3-CS481: log de evidencia ausente: F83_bateria_funciones.log; TEST-F22-Q-V8.4-CS499: log de evidencia ausente: BATTERY_F84S2_EXTRACTORES.log; TEST-F22-Q-V8.5-CS522: log de evidencia ausente: BATTERY_V86_LOTE.log"
+  ]
+ }
+}

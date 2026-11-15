@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\juancarlos\TGD\taller\06_Herramientas_Auditor\tgd_ley9_check.py", line 63, in <module>
+    exp = json.load(open(sys.argv[1], encoding="utf-8"))
+                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '--help'

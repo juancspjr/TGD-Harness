@@ -1,0 +1,18 @@
+usage: tgd_orchestrator.py [-h] [--validar | --cerrar-fase] [--fase FASE]
+                           [--agente AGENTE] [--con-negativa]
+
+Orquestador del cierre canónico de fase del taller TGD (F22-Q-T12 FASE 1,
+Opción B). Sin argumentos no hace nada.
+
+options:
+  -h, --help       show this help message and exit
+  --validar        una corrida de tgd_validate.py con captura del veredicto
+  --cerrar-fase    ejecuta la coreografía de cierre canónico (doble firma)
+  --fase FASE      etiqueta de la fase que se cierra (log
+                   LOG_CIERRE_<fase>.txt)
+  --agente AGENTE  agente que firman los CLIs del motor (TGD_AGENTE_ID)
+  --con-negativa   documenta el validate inicial como negativa N0 sin abortar
+
+Ejemplos: --validar | --cerrar-fase --fase F22-Q-T12-F1. El cierre exige
+validate VERDE ×2 tras la re-publicación y estabilidad ×2 tras la firma final;
+cualquier ROJO no transitorio (NEW-02/H01) aborta (fail-closed).

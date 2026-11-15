@@ -1,0 +1,713 @@
+{
+ "declarado_sin_implementar": [
+  "C13",
+  "C21"
+ ],
+ "real_sin_lista_top_down": [],
+ "duplicado": [
+  "BU05",
+  "C09",
+  "C20"
+ ],
+ "roto": [
+  "C05",
+  "C16",
+  "BU11"
+ ],
+ "desconectado_elementos": [
+  "06_Herramientas_Auditor/tgd_agents_conforme.py",
+  "06_Herramientas_Auditor/tgd_router_intencion.py",
+  "06_Herramientas_Auditor/tgd_sugeridor_patrones.py",
+  "06_Herramientas_Auditor/tgd_trigger_engine.py",
+  "06_Herramientas_Auditor/tgd_view_progreso.py",
+  "06_Herramientas_Auditor/validar_json_v2.py"
+ ],
+ "sin_juez_adrs": [
+  "ADR-000",
+  "ADR-001",
+  "ADR-002",
+  "ADR-003",
+  "ADR-004",
+  "ADR-005",
+  "ADR-006",
+  "ADR-007",
+  "ADR-008",
+  "ADR-009",
+  "ADR-010",
+  "ADR-011",
+  "ADR-012",
+  "ADR-013",
+  "ADR-014",
+  "ADR-015",
+  "ADR-016",
+  "ADR-017",
+  "ADR-018",
+  "ADR-019",
+  "ADR-020",
+  "ADR-021",
+  "ADR-022",
+  "ADR-023",
+  "ADR-024",
+  "ADR-026",
+  "ADR-027",
+  "ADR-028",
+  "ADR-031",
+  "ADR-050",
+  "ADR-068",
+  "ADR-069",
+  "ADR-070",
+  "ADR-071",
+  "ADR-072",
+  "ADR-CAFE-01",
+  "ADR-MICROTEST-CTX",
+  "ADR-T14-MULTIMEDIA_USB-001",
+  "PDR-000",
+  "PDR-001",
+  "PDR-002",
+  "PDR-003",
+  "PDR-004",
+  "PDR-005",
+  "PDR-006",
+  "PDR-007",
+  "PDR-008",
+  "PDR-009",
+  "PDR-010",
+  "PDR-011"
+ ],
+ "sin_denominador_checks": [
+  "F01",
+  "F02",
+  "F03",
+  "F04",
+  "F05",
+  "F06",
+  "F07",
+  "F08",
+  "F10",
+  "F11",
+  "F12",
+  "F13",
+  "F14",
+  "A01",
+  "A02",
+  "A03",
+  "A04",
+  "H06",
+  "H08",
+  "NEW-02",
+  "NEW-05",
+  "PREFLIGHT",
+  "DFD-1",
+  "DFD-2",
+  "DFD-3",
+  "DFD-4",
+  "DFD-5",
+  "MONO",
+  "OBS-1",
+  "SPEC-ANCLA",
+  "FIX-REPORTED",
+  "PARED-PUERTA",
+  "INTEGRIDAD-DECISION",
+  "ADVERSARIAL-VERIFIED"
+ ],
+ "no_verificado": [
+  {
+   "elemento": "01_Motor_SSoT/tgd_amend.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_amend.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_apply_change.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_apply_change.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_battery.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_battery.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_battery_f10.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_battery_f10.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_battery_f11.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_battery_f11.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_battery_f11b.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_battery_f11b.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_battery_f11c.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_battery_f11c.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_battery_f11d.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_battery_f11d.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_battery_f15.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_battery_f15.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_battery_f16.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_battery_f16.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_battery_f8.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_battery_f8.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_battery_f9.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_battery_f9.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_broker.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_broker.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_check_54.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_check_54.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_checks_v2.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_checks_v2.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_common.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_common.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_connections_check.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_connections_check.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_connections_index.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_connections_index.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_contract_scan.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_contract_scan.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_diagnostic_check.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_diagnostic_check.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_dict_check.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_dict_check.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_evolve.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_evolve.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_generate_estado.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_generate_estado.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_generate_project_docs.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_generate_project_docs.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_generate_views.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_generate_views.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_graph.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_graph.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_init.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_init.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_jev_api.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_jev_api.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_manifest.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_manifest.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_memory.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_memory.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_memory_compiler.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_memory_compiler.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_microtest_f11.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_microtest_f11.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_obs.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_obs.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_orchestrator.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_orchestrator.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_package.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_package.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_pattern_arbiter.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_pattern_arbiter.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_preflight.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_preflight.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_restore.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_restore.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_sanitize.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_sanitize.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_seed_data.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_seed_data.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_tasks_check.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_tasks_check.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "01_Motor_SSoT/tgd_telemetry.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 01_Motor_SSoT/tgd_telemetry.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "06_Herramientas_Auditor/kit_dominios/tgd_criteria_runner.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 06_Herramientas_Auditor/kit_dominios/tgd_criteria_runner.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "06_Herramientas_Auditor/kit_dominios/tgd_domain_adapter.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 06_Herramientas_Auditor/kit_dominios/tgd_domain_adapter.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "06_Herramientas_Auditor/kit_dominios/tgd_domain_diag.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 06_Herramientas_Auditor/kit_dominios/tgd_domain_diag.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "06_Herramientas_Auditor/kit_dominios/tgd_domain_evaluator.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 06_Herramientas_Auditor/kit_dominios/tgd_domain_evaluator.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "06_Herramientas_Auditor/kit_dominios/tgd_domain_extractor.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 06_Herramientas_Auditor/kit_dominios/tgd_domain_extractor.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "06_Herramientas_Auditor/kit_dominios/tgd_domain_runner.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 06_Herramientas_Auditor/kit_dominios/tgd_domain_runner.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "06_Herramientas_Auditor/tgd_agents_conforme.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 06_Herramientas_Auditor/tgd_agents_conforme.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "06_Herramientas_Auditor/tgd_cierre_sesion.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 06_Herramientas_Auditor/tgd_cierre_sesion.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "06_Herramientas_Auditor/tgd_criteria_runner.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 06_Herramientas_Auditor/tgd_criteria_runner.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "06_Herramientas_Auditor/tgd_domain_adapter.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 06_Herramientas_Auditor/tgd_domain_adapter.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "06_Herramientas_Auditor/tgd_domain_diag.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 06_Herramientas_Auditor/tgd_domain_diag.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "06_Herramientas_Auditor/tgd_domain_evaluator.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 06_Herramientas_Auditor/tgd_domain_evaluator.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "06_Herramientas_Auditor/tgd_domain_extractor.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 06_Herramientas_Auditor/tgd_domain_extractor.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "06_Herramientas_Auditor/tgd_domain_runner.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 06_Herramientas_Auditor/tgd_domain_runner.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "06_Herramientas_Auditor/tgd_ley9_check.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 06_Herramientas_Auditor/tgd_ley9_check.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "06_Herramientas_Auditor/validar_json_v2.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 06_Herramientas_Auditor/validar_json_v2.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "07_Mecanismos_Dominio/tgd_criteria_runner.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 07_Mecanismos_Dominio/tgd_criteria_runner.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "07_Mecanismos_Dominio/tgd_domain_adapter.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 07_Mecanismos_Dominio/tgd_domain_adapter.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "07_Mecanismos_Dominio/tgd_domain_diag.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 07_Mecanismos_Dominio/tgd_domain_diag.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "07_Mecanismos_Dominio/tgd_domain_evaluator.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 07_Mecanismos_Dominio/tgd_domain_evaluator.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "07_Mecanismos_Dominio/tgd_domain_extractor.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 07_Mecanismos_Dominio/tgd_domain_extractor.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "07_Mecanismos_Dominio/tgd_domain_runner.py",
+   "hueco": "comportamiento",
+   "comando": "python -B 07_Mecanismos_Dominio/tgd_domain_runner.py (no ejecutado: escritura potencial / requiere args)"
+  },
+  {
+   "elemento": "criteria:DIARY_FROM_READONLY_PASS",
+   "hueco": "cotejo no ejecutable",
+   "comando": "dos corridas de tgd_validate.py → SELECT COUNT(*) FROM defect_log WHERE fallo_id='NEW-01' AND estado='ROJO' AND id > <inicial> = 0",
+   "error": "OperationalError: near \"dos\": syntax error"
+  },
+  {
+   "elemento": "criteria:F21-IMPACTO",
+   "hueco": "cotejo no ejecutable",
+   "comando": "en copia desechable: (a) mutar los módulos de la pared y la puerta y correr la pared con spec contract_sync sin impacto → exit 1 con PREFLIGHT_IMPACTO_NO_VISIBLE; (b) la misma spec con impacto declara",
+   "error": "OperationalError: near \"en\": syntax error"
+  },
+  {
+   "elemento": "criteria:CRIT-083-5",
+   "hueco": "cotejo no ejecutable",
+   "comando": "re-derivación SELECT: fases por regex con (?:\\.\\d+)? da F22-Q-V8=73, V8.1=9, V8.2=6 (suman 88); negativa: regex sin puntos → 88 fusionadas → ROJO",
+   "error": "OperationalError: near \"re\": syntax error"
+  },
+  {
+   "elemento": "criteria:CRIT-068-1",
+   "hueco": "cotejo no ejecutable",
+   "comando": "SELECT de claves con LIKE '%\\%' en las tablas gobernadas + revisión de los upserts: la clave nace de canon(), no de os.path.join",
+   "error": "OperationalError: near \"con\": syntax error"
+  },
+  {
+   "elemento": "criteria:CRIT-068-2",
+   "hueco": "cotejo no ejecutable",
+   "comando": "prueba cruzada: extraer en ambos SO → tgd_validate VERDE con GSH idéntico → SELECT COUNT(*) contracts = 43 en ambos",
+   "error": "OperationalError: near \"prueba\": syntax error"
+  },
+  {
+   "elemento": "criteria:CRIT-083-1",
+   "hueco": "cotejo no ejecutable",
+   "comando": "sql:SELECT COUNT(*) FROM contracts WHERE ruta_archivo LIKE '%tgd_unificar%' OR ruta_archivo LIKE '%tgd_cierre%' = 0 y glob 06_Herramientas_Auditor/tgd_unificar_vistas.py = 1",
+   "error": "OperationalError: near \"sql\": syntax error"
+  },
+  {
+   "elemento": "criteria:CRIT-083-2",
+   "hueco": "cotejo no ejecutable",
+   "comando": "sql:SELECT COUNT(*) FROM deliverables WHERE sha256 NOT GLOB '[0-9a-f]*' OR sha256 LIKE 'PENDIENTE%' = 0 y la negativa demostrada en el log de batería (sha='PENDIENTE' → ROJO)",
+   "error": "OperationalError: near \"sql\": syntax error"
+  },
+  {
+   "elemento": "criteria:CRIT-070-1",
+   "hueco": "cotejo no ejecutable",
+   "comando": "correr la vista y comparar cada número contra SELECT directo: coincidencia exacta",
+   "error": "OperationalError: near \"correr\": syntax error"
+  },
+  {
+   "elemento": "criteria:C-MULTIMEDIA_USB-MOD-10",
+   "hueco": "cotejo no ejecutable",
+   "comando": "SELECT COUNT(*) AS total FROM modulos WHERE modulo LIKE 'MM-%' HAVING COUNT(*) <> 10",
+   "error": "OperationalError: no such table: modulos"
+  },
+  {
+   "elemento": "criteria:C-MULTIMEDIA_USB-MOD-ACT",
+   "hueco": "cotejo no ejecutable",
+   "comando": "SELECT modulo, estado FROM modulos WHERE estado != 'activo'",
+   "error": "OperationalError: no such table: modulos"
+  },
+  {
+   "elemento": "criteria:C-MULTIMEDIA_USB-MOD-CICLO",
+   "hueco": "cotejo no ejecutable",
+   "comando": "SELECT modulo FROM modulos WHERE modulo LIKE 'MM-%' AND CAST(substr(modulo,4,2) AS INTEGER) NOT BETWEEN 1 AND 10",
+   "error": "OperationalError: no such table: modulos"
+  },
+  {
+   "elemento": "check:F01",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "81 rutas en figura = 81 rutas en diccionario · multiconjunto de rutas idéntico: ni duplicadas, ni sin dibujar, ni sin entrada"
+  },
+  {
+   "elemento": "check:F02",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "todo token usado en flujos activos está definido (átomo §7, registro de almacén o literal del dominio); 0 huérfanos"
+  },
+  {
+   "elemento": "check:F03",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "cerrado: ADR-011 declara que todo MCP con capacidad pasa por el Gate de Absorción"
+  },
+  {
+   "elemento": "check:F04",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "fail-closed declarado en PDR-003 con criterio GRAPH_FAIL_CLOSED: si el grafo no valida, corren TODOS los tests"
+  },
+  {
+   "elemento": "check:F05",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "homologados: D5 declara ser fuente única de reconstrucción, D8 declara reconstruible y el grafo lleva la arista D5 -deriva-> D8"
+  },
+  {
+   "elemento": "check:F06",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "definido en PDR-008: el registro inicial de skills y decisiones se llena en N0/N1 antes de encender el gate"
+  },
+  {
+   "elemento": "check:F07",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "el juez P8 existe con sus flujos: P6.3 → P8 (acta sin firmar) y P8 → D6 (acta firmada). El Gate calcula, el Juez firma"
+  },
+  {
+   "elemento": "check:F08",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "todas las escrituras a D1 salen de P1 (escritor único respetado)"
+  },
+  {
+   "elemento": "check:F10",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "el generador P9 existe con su flujo P9 → P7 (README regenerado ingresa al acta/publicación)"
+  },
+  {
+   "elemento": "check:F11",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "el acta (D6/acta) incluye evidencia ( raiz_firmada + { entrada_evidencia } ): cada veredicto cita la raíz Merkle y las entradas que lo respaldan"
+  },
+  {
+   "elemento": "check:F12",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "el almacén D9 (cola de revisión humana) existe con flujos que lo alimentan"
+  },
+  {
+   "elemento": "check:F13",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "ADR-003 declara límite máximo de fan-out con criterio CONTRACT_FANOUT_EXCEEDED"
+  },
+  {
+   "elemento": "check:F14",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "la pausa por desvío emite 'notificación de pausa' (P6.2 → E2): el propietario se entera en el acto"
+  },
+  {
+   "elemento": "check:A01",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "resuelto en PDR-009: los tests del propio gate son efímeros (se regeneran por ciclo, no son código de producto) y el gate se prueba con un doble en memoria"
+  },
+  {
+   "elemento": "check:A02",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "el turno de lectura exige el flujo 'grafo sincronizado' (D7 → P4): el lector se bloquea hasta la sincronización"
+  },
+  {
+   "elemento": "check:A03",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "resuelto en PDR-010: SLA para conflictos, con escalado y decaimiento del flujo (no del sistema) y criterio HUMAN_SLA_EXPIRED"
+  },
+  {
+   "elemento": "check:A04",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "las objeciones entran a P6.1 como insumo obligatorio, con criterio GATE_BLIND_TO_OBJECTIONS: sin disenso evaluado no hay veredicto"
+  },
+  {
+   "elemento": "check:H06",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "todo extremo de las 637 aristas activas es un nodo declarado y el grafo es acíclico en autoridad (las aristas deprecadas decaen con motivo, no se borran) · 12 c"
+  },
+  {
+   "elemento": "check:H08",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "todo escritor real por flujos tiene su fila en store_writers y stores.writer es escritor primario con flujo activo"
+  },
+  {
+   "elemento": "check:NEW-02",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "EVIDENCIA_ANCLA_ROTA: la evidencia estable (FIX_REPORTs, changespecs, logs históricos) ≠ firmada — la historia de remediación se reescribió tras la publicación "
+  },
+  {
+   "elemento": "check:NEW-05",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "memoria anclada (generación 1): 42 patrones activos con taxonomía cerrada, esquema JSON válido, confianza ∈ [0,1] y origen hash presente — la memoria consulta, "
+  },
+  {
+   "elemento": "check:PREFLIGHT",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "dataset de intentos peligrosos reconciliado: 128 línea(s) en el jsonl = MAX(id) de preflight_rejects · última línea con su reject_id y sha256 — el archivo y la "
+  },
+  {
+   "elemento": "check:DFD-1",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "todas las composiciones de flujos activos usan átomos, registros o literales definidos"
+  },
+  {
+   "elemento": "check:DFD-2",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "todo proceso y todo almacén participa en al menos un flujo activo (cero huérfanos)"
+  },
+  {
+   "elemento": "check:DFD-3",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "fail-closed garantizado: grafo dudoso ⇒ corren todos los tests; desvío ⇒ PAUSA con commit bloqueado y notificación al propietario"
+  },
+  {
+   "elemento": "check:DFD-4",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "toda flecha activa une nodos declarados (procesos, almacenes o entidades del SSoT): el orden es verificable"
+  },
+  {
+   "elemento": "check:DFD-5",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "sin procesos duplicados; escritor único de D1: P1; última palabra del veredicto: juez distinto del gate que calcula"
+  },
+  {
+   "elemento": "check:MONO",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "versión de esquema monótona: declarada v11, motor soporta hasta v11; las migraciones anclan la versión solo si es mayor (criterio F12-SCHEMA-MONOTONA, enmienda "
+  },
+  {
+   "elemento": "check:OBS-1",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "delivered == running: último ZIP F22L_RECUPERACION_GOBERNANZA.zip (sha256 a532760a1868…) declara GSH 833f1bd323fd… == GSH del taller (523 entregas registradas)"
+  },
+  {
+   "elemento": "check:SPEC-ANCLA",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "SPEC-ANCLA: diario de specs firmado · sha256 40de8bb6a41fa2b4… (363 specs)"
+  },
+  {
+   "elemento": "check:FIX-REPORTED",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "FIX_REPORTED: 28 reportes en disco verificables (glob FIX_REPORT_*.json — hotfix F22-Q-T05/ADR-046) · 199 changesets post-288 con FIX_REPORT de fase en la raíz "
+  },
+  {
+   "elemento": "check:PARED-PUERTA",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "PARED-PUERTA: 12 ops con forma declarada y 2 con rutas (AST pared == AST puerta, drift 0 — F22-N-T01/H2)"
+  },
+  {
+   "elemento": "check:INTEGRIDAD-DECISION",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "INTEGRIDAD-DECISION: 20 decision(es) con firma · 2 task(s) con jurisdicción · 0 auto-ratificaciones/usurpaciones/autorreferencias post-umbral #289 (F22-Q-T10, A"
+  },
+  {
+   "elemento": "check:ADVERSARIAL-VERIFIED",
+   "hueco": "denominador no declarado en el detalle",
+   "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+   "detalle": "ADVERSARIAL-VERIFIED: adversarialidad del motor como LEY — 27 mutacion(es) post-umbral #319 con batería registrada y proof anclado; 0 drift clandestino (F22-Q-T"
+  }
+ ],
+ "sin_juez_adrs_n": 50,
+ "real_no_listada": [
+  {
+   "id": "BU02",
+   "nombre": "NUCLEO_SSOT_GUARD",
+   "nota": "tiene ley (ADR-015/013/010) y funciona (GSH/guard medidos), pero no aparece como capacidad en la lista top-down del Propietario; se mapea parcialmente a C02/C08/C15."
+  }
+ ]
+}

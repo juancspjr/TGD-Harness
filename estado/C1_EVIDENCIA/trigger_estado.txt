@@ -1,0 +1,13 @@
+JOURNAL C:\Users\juancarlos\TGD\taller\06_Herramientas_Auditor\trigger_journal.json: 12 entrada(s)
+  #338 [TRG-01] 2/2 mutaciones post-#319 cubiertas (battery_proof + log [CONFORME]) · changesets [322, 337
+  #338 [TRG-02] gate ROJO 50/51 · defectos: ['NEW-02']
+  #338 [TRG-03] sin rachas ≥3 en agentes reales · 48 abortos legacy con agente NULL (excluidos y declarado
+  #338 [TRG-04] 2 evento(s) EMITIDO en broker · registro de herramientas: 29 entradas verificadas
+  #340 [TRG-01] 3/3 mutaciones post-#319 cubiertas (battery_proof + log [CONFORME]) · changesets [322, 337
+  #340 [TRG-02] gate ROJO 48/51 · defectos: ['H01', 'NEW-02', 'SPEC-ANCLA']
+  #340 [TRG-03] sin rachas ≥3 en agentes reales · 48 abortos legacy con agente NULL (excluidos y declarado
+  #340 [TRG-04] 2 evento(s) EMITIDO en broker · registro de herramientas: 29 entradas verificadas
+  #522 [TRG-01] 35/35 mutaciones post-#319 cubiertas (battery_proof + log [CONFORME]) · changesets [322, 3
+  #522 [TRG-02] gate ROJO 50/54 · defectos: ['H01', 'NEW-02', 'PATTERN', 'SPEC-ANCLA']
+  #522 [TRG-03] sin rachas ≥3 en agentes reales · 77 abortos legacy con agente NULL (excluidos y declarado
+  #522 [TRG-04] 2 evento(s) EMITIDO en broker · registro de herramientas: 29 entradas verificadas

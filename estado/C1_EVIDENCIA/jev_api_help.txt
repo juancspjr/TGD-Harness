@@ -1,0 +1,21 @@
+usage: tgd_jev_api.py [-h] [--agente AGENTE] [--modo {elemento,plan,problema}]
+                      [--api]
+                      spec
+
+JEV V2 (fase 11): agente real de enrutamiento por inferencia externa con
+contexto RAG (ADR-021)
+
+positional arguments:
+  spec                  ruta de la changespec JSON (YA aprobada por
+                        tgd_preflight.py: JEV jamás aprueba lo rechazado)
+
+options:
+  -h, --help            show this help message and exit
+  --agente AGENTE       identidad del agente emisor
+  --modo {elemento,plan,problema}
+                        Q-T02-C-bis (ADR-043): petición por modo —
+                        plan/problema/elemento (emite {state, questions}, no
+                        chat)
+  --api                 llama al endpoint REAL de .env (gasta tokens); sin
+                        este flag, corre en modo local sin red
+                        (jev_sin_configurar)

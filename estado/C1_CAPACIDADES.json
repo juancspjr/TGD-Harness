@@ -1,0 +1,2819 @@
+{
+ "meta": {
+  "fase": "C1 · mapeo a capacidades con evidencia",
+  "gsh": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+  "c0_sha256": "5f02a9b57d71ffd88ee2a3c22be9f9cad77af5e3e768a0cd1b16b5256511a4a2",
+  "c05_sha256": "e51e8016b4eff5627e985ffa11b10a47c0ff4b02a9500bb2eb4a28ccfac94ca4",
+  "nota": "estados asignados con evidencia (modulos/criterios/checks/comandos); no por nombre"
+ },
+ "bottom_up": [
+  {
+   "id": "BU01",
+   "nombre": "GATE_IMPLEMENTACION: preflight -> amend -> contract_sync",
+   "capa": 1,
+   "modulos": [
+    "01_Motor_SSoT/tgd_preflight.py",
+    "01_Motor_SSoT/tgd_amend.py",
+    "01_Motor_SSoT/tgd_apply_change.py",
+    "01_Motor_SSoT/tgd_contract_scan.py"
+   ],
+   "evidencia": [
+    "contract_verificar"
+   ],
+   "ventana": "44/44 contratos; 523 eslabones",
+   "hueco": "ninguno medido",
+   "n_modulos": 4,
+   "ops": [
+    "bindings_upsert",
+    "capability_declare",
+    "contract_sync",
+    "criteria_insert",
+    "debt_insert",
+    "debt_update",
+    "decision_upsert",
+    "dependency_add",
+    "dependency_deprecate",
+    "element_insert",
+    "entity_upsert",
+    "flow_add",
+    "flow_route_add",
+    "flow_set",
+    "label_deprecate",
+    "literal_insert",
+    "meta_set",
+    "process_insert",
+    "store_amend",
+    "store_insert",
+    "store_record_upsert",
+    "store_writer_declare",
+    "task_upsert"
+   ],
+   "checks": [
+    "evidencia_completa"
+   ],
+   "estado": "COMPLETA",
+   "motivo": "lote aplicado por la puerta; 0 drifts",
+   "evidencia_detalle": {
+    "contract_verificar": {
+     "exit": 0,
+     "sha256": "ea001a0bf25cb384451be4e2f7782e572ab27efa6e9c3031ac69fdacdd3c6a73",
+     "archivo": "estado/C1_EVIDENCIA/contract_verificar.txt",
+     "cola": [
+      "[SCAN] verificación contract-first: VERDE",
+      "VEREDICTO: VERDE — contratos AST: 0 drift(s) de código del motor contra el ancla firmada"
+     ]
+    }
+   }
+  },
+  {
+   "id": "BU02",
+   "nombre": "NUCLEO_SSOT_GUARD: SSoT + guard + grafo + telemetria",
+   "capa": 1,
+   "modulos": [
+    "01_Motor_SSoT/tgd_common.py",
+    "01_Motor_SSoT/tgd_telemetry.py",
+    "01_Motor_SSoT/tgd_graph.py",
+    "01_Motor_SSoT/tgd_checks_v2.py",
+    "01_Motor_SSoT/tgd_connections_check.py",
+    "01_Motor_SSoT/tgd_connections_index.py"
+   ],
+   "evidencia": [],
+   "ventana": "GSH 833f1bd3; guard 105",
+   "hueco": "no listada en la lista del Propietario",
+   "n_modulos": 6,
+   "ops": [
+    "absorcion_abrir",
+    "absorcion_cerrar",
+    "capability_retire",
+    "pattern_upsert",
+    "pattern_usage_log"
+   ],
+   "checks": [
+    "connections",
+    "f01_v2",
+    "h01",
+    "h02",
+    "h06",
+    "h07",
+    "h08",
+    "new01",
+    "new02",
+    "new03",
+    "pattern_conformance",
+    "phase_completion_honesty"
+   ],
+   "estado": "COMPLETA",
+   "motivo": "GSH/guard/contratos medidos",
+   "evidencia_detalle": {}
+  },
+  {
+   "id": "BU03",
+   "nombre": "VALIDACION_FORENSE: 54 checks + diccionario + tareas",
+   "capa": 1,
+   "modulos": [
+    "01_Motor_SSoT/tgd_validate.py",
+    "01_Motor_SSoT/tgd_diagnostic_check.py",
+    "01_Motor_SSoT/tgd_check_54.py",
+    "01_Motor_SSoT/tgd_dict_check.py",
+    "01_Motor_SSoT/tgd_tasks_check.py"
+   ],
+   "evidencia": [
+    "dict_check"
+   ],
+   "ventana": "54/54 checks; dict VERDE",
+   "hueco": "34/54 checks sin denominador",
+   "n_modulos": 5,
+   "ops": [],
+   "checks": [
+    "54",
+    "a01",
+    "a02",
+    "a03",
+    "a04",
+    "adversarial_verified",
+    "certeza_sin_null",
+    "ciclo_7_puertas",
+    "diagnostic_verified",
+    "f02",
+    "f03",
+    "f04",
+    "f05",
+    "f06",
+    "f07",
+    "f08",
+    "f09",
+    "f10",
+    "f11",
+    "f12",
+    "f13",
+    "f14",
+    "fix_reported",
+    "gate_plan",
+    "hijo_verificado",
+    "integridad_decision",
+    "new04",
+    "new05",
+    "new06",
+    "pared_puerta_conformes",
+    "schema_monotona",
+    "tasks"
+   ],
+   "estado": "PARCIAL",
+   "motivo": "54 checks; 34 sin denominador",
+   "evidencia_detalle": {
+    "dict_check": {
+     "exit": 0,
+     "sha256": "85ad8c6d5e88634a66b0703743363c98e397bebbd1462690655baabba98b5a69",
+     "archivo": "estado/C1_EVIDENCIA/dict_check.txt",
+     "cola": [
+      "==============================================================================",
+      "VEREDICTO: VERDE — diccionario matemáticamente limpio: rutas figura = rutas diccionario, todo token de flujos definido, escritores declarados y completos, fan-out de procesos ≤ 8 (amnistía §9: 47 tokens, deuda declarada)."
+     ]
+    }
+   }
+  },
+  {
+   "id": "BU04",
+   "nombre": "BATERIA_ADVERSARIAL: 95 casos sobre copias",
+   "capa": 4,
+   "modulos": [
+    "01_Motor_SSoT/tgd_battery.py",
+    "01_Motor_SSoT/tgd_battery_f8.py",
+    "01_Motor_SSoT/tgd_battery_f9.py",
+    "01_Motor_SSoT/tgd_battery_f10.py",
+    "01_Motor_SSoT/tgd_battery_f11.py",
+    "01_Motor_SSoT/tgd_battery_f11b.py",
+    "01_Motor_SSoT/tgd_battery_f11c.py",
+    "01_Motor_SSoT/tgd_battery_f11d.py",
+    "01_Motor_SSoT/tgd_battery_f15.py",
+    "01_Motor_SSoT/tgd_battery_f16.py",
+    "01_Motor_SSoT/tgd_microtest_f11.py"
+   ],
+   "evidencia": [],
+   "ventana": "70/95 (lote) vs 69/95 (baseline)",
+   "hueco": "25 fallas pre-existentes; P31",
+   "n_modulos": 11,
+   "ops": [],
+   "checks": [],
+   "estado": "PARCIAL",
+   "motivo": "70/95; 25 fallas pre-existentes (V01)",
+   "evidencia_detalle": {}
+  },
+  {
+   "id": "BU05",
+   "nombre": "DOMINIO_ABSORCION: extractor + adapter + runner M0-M4",
+   "capa": 3,
+   "modulos": [
+    "06_Herramientas_Auditor/tgd_domain_extractor.py",
+    "06_Herramientas_Auditor/tgd_domain_adapter.py",
+    "06_Herramientas_Auditor/tgd_domain_runner.py",
+    "06_Herramientas_Auditor/tgd_domain_diag.py",
+    "06_Herramientas_Auditor/tgd_domain_evaluator.py",
+    "06_Herramientas_Auditor/tgd_criteria_runner.py",
+    "06_Herramientas_Auditor/kit_dominios/tgd_domain_extractor.py",
+    "06_Herramientas_Auditor/kit_dominios/tgd_domain_adapter.py",
+    "06_Herramientas_Auditor/kit_dominios/tgd_domain_runner.py",
+    "06_Herramientas_Auditor/kit_dominios/tgd_domain_diag.py",
+    "06_Herramientas_Auditor/kit_dominios/tgd_domain_evaluator.py",
+    "06_Herramientas_Auditor/kit_dominios/tgd_criteria_runner.py",
+    "07_Mecanismos_Dominio/tgd_domain_extractor.py",
+    "07_Mecanismos_Dominio/tgd_domain_adapter.py",
+    "07_Mecanismos_Dominio/tgd_domain_runner.py",
+    "07_Mecanismos_Dominio/tgd_domain_diag.py",
+    "07_Mecanismos_Dominio/tgd_domain_evaluator.py",
+    "07_Mecanismos_Dominio/tgd_criteria_runner.py"
+   ],
+   "evidencia": [
+    "domain_runner_help"
+   ],
+   "ventana": "3 copias padre + 1 hijo",
+   "hueco": "duplicacion; solo Python",
+   "n_modulos": 18,
+   "ops": [],
+   "checks": [],
+   "estado": "DUPLICADA",
+   "motivo": "3 copias padre identicas (510308c7) + 1 hijo (e5ac2268)",
+   "evidencia_detalle": {
+    "domain_runner_help": {
+     "exit": 0,
+     "sha256": "6b201c745c12c071004ebdeb0e52fc58412aaa17b6f1102e44c66d318224ed1f",
+     "archivo": "estado/C1_EVIDENCIA/domain_runner_help.txt",
+     "cola": [
+      "  --out-dir OUT_DIR",
+      "  --fase FASE"
+     ]
+    }
+   }
+  },
+  {
+   "id": "BU06",
+   "nombre": "MEMORIA_PATRONES_AUTOMEJORA: memoria + compilador + arbitro + evolve",
+   "capa": 4,
+   "modulos": [
+    "01_Motor_SSoT/tgd_memory.py",
+    "01_Motor_SSoT/tgd_memory_compiler.py",
+    "01_Motor_SSoT/tgd_pattern_arbiter.py",
+    "01_Motor_SSoT/tgd_evolve.py"
+   ],
+   "evidencia": [
+    "memory_help",
+    "memory_compiler_help",
+    "pattern_arbiter_help",
+    "evolve_help"
+   ],
+   "ventana": "42 patrones; 0 operation_type",
+   "hueco": "PATTERN_SIN_FORMAS; evolve ROTA (NEW-E)",
+   "n_modulos": 4,
+   "ops": [],
+   "checks": [],
+   "estado": "PARCIAL",
+   "motivo": "memoria/arbitro operan; evolve ROTA (NEW-E); PATTERN_SIN_FORMAS",
+   "evidencia_detalle": {
+    "memory_help": {
+     "exit": 0,
+     "sha256": "9c2fcf3fdf3b9f63314d11ea4275d4300b778b714875079d4c7b729b8f766e4a",
+     "archivo": "estado/C1_EVIDENCIA/memory_help.txt",
+     "cola": [
+      "                        (default: ADR-018, la enmienda de la capa; un proyecto",
+      "                        nuevo cita la suya)"
+     ]
+    },
+    "memory_compiler_help": {
+     "exit": 0,
+     "sha256": "ac70a807249f4afaa7c5a0ec03267879a534a198f27df52bf636157b46afdbec",
+     "archivo": "estado/C1_EVIDENCIA/memory_compiler_help.txt",
+     "cola": [
+      "                        la bóveda jamás lleva telemetría cruda (RI-8 extendido",
+      "                        al dataset)"
+     ]
+    },
+    "pattern_arbiter_help": {
+     "exit": 0,
+     "sha256": "8d61395dea1f772b9376a96e49f8660d1f15acb39eeea9af026a44644edbdba9",
+     "archivo": "estado/C1_EVIDENCIA/pattern_arbiter_help.txt",
+     "cola": [
+      "  --extraer OP     inspección: imprime la forma que op_<OP> lee (AST)",
+      "  --agente AGENTE"
+     ]
+    },
+    "evolve_help": {
+     "exit": 1,
+     "sha256": "7f68550f407a3263751ecbf8c51483e4bafe7481d012a10c6d9caf645abfd7c1",
+     "archivo": "estado/C1_EVIDENCIA/evolve_help.txt",
+     "cola": [
+      "                       f\"{m.group(0)!r} — el núcleo es universal\")",
+      "RuntimeError: NEW-E: rastro del taller en tgd_check_54.py: 'ADR-069' — el núcleo es universal"
+     ]
+    }
+   }
+  },
+  {
+   "id": "BU07",
+   "nombre": "PROYECCION_DOCUMENTACION: vistas + estado + tarjeta",
+   "capa": 5,
+   "modulos": [
+    "01_Motor_SSoT/tgd_generate_views.py",
+    "01_Motor_SSoT/tgd_generate_estado.py",
+    "01_Motor_SSoT/tgd_generate_project_docs.py",
+    "06_Herramientas_Auditor/tgd_unificar_vistas.py",
+    "06_Herramientas_Auditor/tgd_agents_card.py"
+   ],
+   "evidencia": [
+    "unificar_verificar",
+    "agents_card_stale"
+   ],
+   "ventana": "16/16 vistas",
+   "hueco": "ninguno medido",
+   "n_modulos": 5,
+   "ops": [],
+   "checks": [
+    "dominio",
+    "entrega",
+    "nucleo",
+    "stale"
+   ],
+   "estado": "COMPLETA",
+   "motivo": "16/16 vistas; unificar VERDE; tarjeta STALE VERDE",
+   "evidencia_detalle": {
+    "unificar_verificar": {
+     "exit": 0,
+     "sha256": "21fcf7de0be4cac5c66a65c774460aab89c88467f67a6065fb0af5a2ca8ae1cd",
+     "archivo": "estado/C1_EVIDENCIA/unificar_verificar.txt",
+     "cola": [
+      "[VISTAS-UNIFICADAS] 16 archivos · sha256 7d96ac9e8aec148a… · verificación"
+     ]
+    },
+    "agents_card_stale": {
+     "exit": 0,
+     "sha256": "d666e3708a20e4c911334375ede311dc1e517756906f607b60e27ebf47cb6024",
+     "archivo": "estado/C1_EVIDENCIA/agents_card_stale.txt",
+     "cola": [
+      "VERDE STALE: tarjeta conforme (ADR-072)"
+     ]
+    }
+   }
+  },
+  {
+   "id": "BU08",
+   "nombre": "ORQUESTACION_ROL: orquestador + cierre + init/restore",
+   "capa": 4,
+   "modulos": [
+    "01_Motor_SSoT/tgd_orchestrator.py",
+    "06_Herramientas_Auditor/tgd_cierre_sesion.py",
+    "01_Motor_SSoT/tgd_init.py",
+    "01_Motor_SSoT/tgd_seed_data.py",
+    "01_Motor_SSoT/tgd_restore.py",
+    "01_Motor_SSoT/tgd_sanitize.py"
+   ],
+   "evidencia": [
+    "orchestrator_help",
+    "cierre_help",
+    "restore_help"
+   ],
+   "ventana": "roles declarados; sin codigo de rol",
+   "hueco": "separacion de roles no implementada",
+   "n_modulos": 6,
+   "ops": [],
+   "checks": [],
+   "estado": "PARCIAL",
+   "motivo": "orquestador y cierre existen; roles sin codigo",
+   "evidencia_detalle": {
+    "orchestrator_help": {
+     "exit": 0,
+     "sha256": "6f4f6349f892a6c0a0eb35dabad903707fbc950cf715618709102325335e461a",
+     "archivo": "estado/C1_EVIDENCIA/orchestrator_help.txt",
+     "cola": [
+      "validate VERDE ×2 tras la re-publicación y estabilidad ×2 tras la firma final;",
+      "cualquier ROJO no transitorio (NEW-02/H01) aborta (fail-closed)."
+     ]
+    },
+    "cierre_help": {
+     "exit": 0,
+     "sha256": "70afefc176093274490e75ca17cb04057f06ec121ce1647439fe0bc2fd7fa51c",
+     "archivo": "estado/C1_EVIDENCIA/cierre_help.txt",
+     "cola": [
+      "                        fuerza re-ejecutar desde una etapa (default:",
+      "                        checkpoint)"
+     ]
+    },
+    "restore_help": {
+     "exit": 0,
+     "sha256": "5a83240626b2d00b1883410d3820a750b34e2662975b5c91194654828f466b43",
+     "archivo": "estado/C1_EVIDENCIA/restore_help.txt",
+     "cola": [
+      "  --gsh GSH          GSH declarado por canal separado (VALORES_EXTERNOS); si",
+      "                     se omite se lee del diario deliverables del taller"
+     ]
+    }
+   }
+  },
+  {
+   "id": "BU09",
+   "nombre": "EMPAQUETADO_ENTREGA: zip + manifiesto firmado",
+   "capa": 5,
+   "modulos": [
+    "01_Motor_SSoT/tgd_package.py",
+    "01_Motor_SSoT/tgd_manifest.py"
+   ],
+   "evidencia": [
+    "package_help"
+   ],
+   "ventana": "zip ca5e3c95; GSH zip==vivo",
+   "hueco": "sin recibo externo",
+   "n_modulos": 2,
+   "ops": [],
+   "checks": [],
+   "estado": "COMPLETA",
+   "motivo": "zip verificado; GSH zip==vivo; sin recibo externo (ley 9)",
+   "evidencia_detalle": {
+    "package_help": {
+     "exit": 0,
+     "sha256": "176449ee0eb416ab5178dc0c2edda42c787a1402167ecd2e7040161617de0de9",
+     "archivo": "estado/C1_EVIDENCIA/package_help.txt",
+     "cola": [
+      "                   completa (tgd_logs_v6_fix está fuera del ancla; el",
+      "                   manifiesto firmado no cambia)"
+     ]
+    }
+   }
+  },
+  {
+   "id": "BU10",
+   "nombre": "OBSERVABILIDAD_AUDITORIA: router + scanner + trigger + progreso + audit",
+   "capa": 5,
+   "modulos": [
+    "06_Herramientas_Auditor/tgd_router_intencion.py",
+    "06_Herramientas_Auditor/tgd_scanner_contexto.py",
+    "06_Herramientas_Auditor/tgd_sugeridor_patrones.py",
+    "06_Herramientas_Auditor/tgd_trigger_engine.py",
+    "06_Herramientas_Auditor/tgd_view_progreso.py",
+    "06_Herramientas_Auditor/tgd_agents_conforme.py",
+    "06_Herramientas_Auditor/tgd_ley9_check.py",
+    "06_Herramientas_Auditor/validar_json_v2.py",
+    "01_Motor_SSoT/tgd_audit.py",
+    "01_Motor_SSoT/tgd_obs.py"
+   ],
+   "evidencia": [
+    "router_json",
+    "view_progreso",
+    "trigger_estado",
+    "audit_verificar",
+    "agents_conforme_help",
+    "ley9_help"
+   ],
+   "ventana": "6 dormidos (0 refs)",
+   "hueco": "audit --verificar ROJO; agents_conforme ROJO; 6 sin refs",
+   "n_modulos": 10,
+   "ops": [],
+   "checks": [
+    "obs1_delivered_running",
+    "obs2_derivation_reality",
+    "obs3_intent_success"
+   ],
+   "estado": "PARCIAL",
+   "motivo": "router/progreso/trigger operan; audit --verificar ROJO; 6 dormidos",
+   "evidencia_detalle": {
+    "router_json": {
+     "exit": 0,
+     "sha256": "d9dd33d4b7c71c46375360954e81bd4560de690e598769a3aebfed30d94af6ec",
+     "archivo": "estado/C1_EVIDENCIA/router_json.txt",
+     "cola": [
+      " }",
+      "}"
+     ]
+    },
+    "view_progreso": {
+     "exit": 0,
+     "sha256": "75fe239eeeae21c289451bf6332a45bc2a2b4fc69d861fb130a4100d6766852e",
+     "archivo": "estado/C1_EVIDENCIA/view_progreso.txt",
+     "cola": [
+      "",
+      "sagas V (madurez comparada): F22-Q-V5.2=14, F22-Q-V7=3, F22-Q-V8=73, F22-Q-V8.1=9, F22-Q-V8.2=6, F22-Q-V8.3=7, F22-Q-V8.4=16, F22-Q-V8.5=13, F22-Q-V9=2"
+     ]
+    },
+    "trigger_estado": {
+     "exit": 0,
+     "sha256": "95727c1f5df935ed8f1be2b4e8b1592fb14e7762252c98fb80394b1d4a52ca69",
+     "archivo": "estado/C1_EVIDENCIA/trigger_estado.txt",
+     "cola": [
+      "  #522 [TRG-03] sin rachas ≥3 en agentes reales · 77 abortos legacy con agente NULL (excluidos y declarado",
+      "  #522 [TRG-04] 2 evento(s) EMITIDO en broker · registro de herramientas: 29 entradas verificadas"
+     ]
+    },
+    "audit_verificar": {
+     "exit": 1,
+     "sha256": "e7a88dce6fbe0476b0ebb8979bc3c18649623fa46b2e748f3acd5de677045787",
+     "archivo": "estado/C1_EVIDENCIA/audit_verificar.txt",
+     "cola": [
+      "VEREDICTO: ROJO — TEST-F22-Q-V8.1-CS457: log de evidencia ausente: F81_bateria_fundacion.log; TEST-F22-Q-V8.2-CS468: log de evidencia ausente: F82_bateria_anti_hardcodeo.log; TEST-F22-Q-V8.2-CS470: log de evidencia ausente: F82_bateria_anti_hardcodeo.log; TEST-F22-Q-V8.2-CS472: log de evidencia ausente: F82_bateria_anti_hardcodeo.log; TEST-F22-Q-V8.3-CS476: log de evidencia ausente: F83_bateria_funciones.log; TEST-F22-Q-V8.3-CS481: log de evidencia ausente: F83_bateria_funciones.log; TEST-F22-Q-V8.4-CS499: log de evidencia ausente: BATTERY_F84S2_EXTRACTORES.log; TEST-F22-Q-V8.5-CS522: log de evidencia ausente: BATTERY_V86_LOTE.log"
+     ]
+    },
+    "agents_conforme_help": {
+     "exit": 1,
+     "sha256": "3f5fa419ff779e28986fdb1b8598e2c6dc8c75a29701aa388ff95cf8ea7fcf78",
+     "archivo": "estado/C1_EVIDENCIA/agents_conforme_help.txt",
+     "cola": [
+      "ROJO: AGENTS_BORRADA"
+     ]
+    },
+    "ley9_help": {
+     "exit": 1,
+     "sha256": "f0bcbf6707512648770d7ea58b3da7175b0026f8469fc7ae96b1c4cef502f1cd",
+     "archivo": "estado/C1_EVIDENCIA/ley9_help.txt",
+     "cola": [
+      "                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "FileNotFoundError: [Errno 2] No such file or directory: '--help'"
+     ]
+    }
+   }
+  },
+  {
+   "id": "BU11",
+   "nombre": "ADAPTADORES_EXTERNOS: JEV + broker",
+   "capa": 3,
+   "modulos": [
+    "01_Motor_SSoT/tgd_jev_api.py",
+    "01_Motor_SSoT/tgd_broker.py"
+   ],
+   "evidencia": [
+    "jev_api_help",
+    "broker_help"
+   ],
+   "ventana": "JEV 401/403; broker P26 fallas",
+   "hueco": "endpoint JEV real; broker pre-existente",
+   "n_modulos": 2,
+   "ops": [],
+   "checks": [],
+   "estado": "ROTA",
+   "motivo": "JEV endpoint no operativo (401/403); casos broker P26 fallan pre-existente",
+   "evidencia_detalle": {
+    "jev_api_help": {
+     "exit": 0,
+     "sha256": "9653ad42a787f5ac2d1b4238a0301c07e21cda33bbb58d4c3296d0acab5e5d8d",
+     "archivo": "estado/C1_EVIDENCIA/jev_api_help.txt",
+     "cola": [
+      "                        este flag, corre en modo local sin red",
+      "                        (jev_sin_configurar)"
+     ]
+    },
+    "broker_help": {
+     "exit": 0,
+     "sha256": "5e891cea5d609c96e5713389b985626adb78006dfeee4c8d661e723a9aa37bde",
+     "archivo": "estado/C1_EVIDENCIA/broker_help.txt",
+     "cola": [
+      "options:",
+      "  -h, --help            show this help message and exit"
+     ]
+    }
+   }
+  }
+ ],
+ "top_down": [
+  {
+   "id": "C01",
+   "nombre": "flujos automáticos con intervención mínima",
+   "capa": 4,
+   "adrs": [
+    "ADR-043",
+    "PDR-001",
+    "ADR-060"
+   ],
+   "modulos": [
+    "01_Motor_SSoT/tgd_orchestrator.py",
+    "06_Herramientas_Auditor/tgd_cierre_sesion.py",
+    "06_Herramientas_Auditor/tgd_trigger_engine.py"
+   ],
+   "checks": [
+    "CICLO-7-PUERTAS",
+    "GATE-PLAN"
+   ],
+   "estado": "SIN_JUEZ",
+   "evidencia": [
+    "orchestrator_help",
+    "trigger_estado"
+   ],
+   "ventana": "roles declarados; sin codigo de rol",
+   "hueco": "re-derivar criterios fallables (hoy 0/2); separacion de roles + jueces de contexto",
+   "n_modulos": 3,
+   "ops": [],
+   "criterios": [
+    "SEQUENCE_BYPASS",
+    "REEXECUTION_WASTE"
+   ],
+   "n_criterios": 2,
+   "n_fallables": 0,
+   "evidencia_detalle": {
+    "orchestrator_help": {
+     "exit": 0,
+     "sha256": "6f4f6349f892a6c0a0eb35dabad903707fbc950cf715618709102325335e461a",
+     "archivo": "estado/C1_EVIDENCIA/orchestrator_help.txt",
+     "cola": [
+      "validate VERDE ×2 tras la re-publicación y estabilidad ×2 tras la firma final;",
+      "cualquier ROJO no transitorio (NEW-02/H01) aborta (fail-closed)."
+     ]
+    },
+    "trigger_estado": {
+     "exit": 0,
+     "sha256": "95727c1f5df935ed8f1be2b4e8b1592fb14e7762252c98fb80394b1d4a52ca69",
+     "archivo": "estado/C1_EVIDENCIA/trigger_estado.txt",
+     "cola": [
+      "  #522 [TRG-03] sin rachas ≥3 en agentes reales · 77 abortos legacy con agente NULL (excluidos y declarado",
+      "  #522 [TRG-04] 2 evento(s) EMITIDO en broker · registro de herramientas: 29 entradas verificadas"
+     ]
+    }
+   },
+   "depende_de": [],
+   "conexiones_detalle": [],
+   "cruce": "CONFIRMADA",
+   "bottom_up": [
+    "BU08",
+    "BU10"
+   ],
+   "funcional": "PARCIAL",
+   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)"
+  },
+  {
+   "id": "C02",
+   "nombre": "validación multi-elemento por tarea atómica",
+   "capa": 1,
+   "adrs": [
+    "ADR-048",
+    "ADR-060",
+    "ADR-006"
+   ],
+   "modulos": [
+    "01_Motor_SSoT/tgd_validate.py",
+    "01_Motor_SSoT/tgd_checks_v2.py",
+    "01_Motor_SSoT/tgd_diagnostic_check.py",
+    "01_Motor_SSoT/tgd_check_54.py",
+    "01_Motor_SSoT/tgd_dict_check.py",
+    "01_Motor_SSoT/tgd_tasks_check.py"
+   ],
+   "checks": [
+    "GATE-PLAN",
+    "CICLO-7-PUERTAS",
+    "ANTI-HARDCODEO",
+    "TASKS"
+   ],
+   "estado": "SIN_JUEZ",
+   "evidencia": [
+    "dict_check"
+   ],
+   "ventana": "54 checks; 20 con denominador",
+   "hueco": "re-derivar criterios fallables (hoy 0/3); 34 checks sin denominador",
+   "n_modulos": 6,
+   "ops": [],
+   "criterios": [
+    "CODE_AHEAD_OF_DOCS",
+    "SKILL_UNAUTHORIZED",
+    "GATE_NONDETERMINISTIC"
+   ],
+   "n_criterios": 3,
+   "n_fallables": 0,
+   "evidencia_detalle": {
+    "dict_check": {
+     "exit": 0,
+     "sha256": "85ad8c6d5e88634a66b0703743363c98e397bebbd1462690655baabba98b5a69",
+     "archivo": "estado/C1_EVIDENCIA/dict_check.txt",
+     "cola": [
+      "==============================================================================",
+      "VEREDICTO: VERDE — diccionario matemáticamente limpio: rutas figura = rutas diccionario, todo token de flujos definido, escritores declarados y completos, fan-out de procesos ≤ 8 (amnistía §9: 47 tokens, deuda declarada)."
+     ]
+    }
+   },
+   "depende_de": [
+    "BU01",
+    "BU02",
+    "BU03",
+    "BU06",
+    "BU07",
+    "BU10",
+    "C04",
+    "C06",
+    "C08",
+    "C11",
+    "C15",
+    "C17",
+    "C18"
+   ],
+   "conexiones_detalle": [],
+   "cruce": "CONFIRMADA",
+   "bottom_up": [
+    "BU02",
+    "BU03"
+   ],
+   "funcional": "VERDE (1 ROJO PATTERN declarado)",
+   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)"
+  },
+  {
+   "id": "C03",
+   "nombre": "ataques con medición de suficiencia",
+   "capa": 4,
+   "adrs": [
+    "ADR-051",
+    "ADR-021",
+    "PDR-002"
+   ],
+   "modulos": [
+    "01_Motor_SSoT/tgd_battery.py",
+    "01_Motor_SSoT/tgd_battery_f8.py",
+    "01_Motor_SSoT/tgd_battery_f9.py",
+    "01_Motor_SSoT/tgd_battery_f10.py",
+    "01_Motor_SSoT/tgd_battery_f11.py",
+    "01_Motor_SSoT/tgd_battery_f11b.py",
+    "01_Motor_SSoT/tgd_battery_f11c.py",
+    "01_Motor_SSoT/tgd_battery_f11d.py",
+    "01_Motor_SSoT/tgd_battery_f15.py",
+    "01_Motor_SSoT/tgd_battery_f16.py",
+    "01_Motor_SSoT/tgd_jev_api.py"
+   ],
+   "checks": [
+    "ADVERSARIAL-VERIFIED"
+   ],
+   "estado": "SIN_JUEZ",
+   "evidencia": [
+    "jev_api_help"
+   ],
+   "ventana": "70/95 bateria; JEV no operativo",
+   "hueco": "re-derivar criterios fallables (hoy 0/12); suficiencia JEV (residual<eps) no medible sin endpoint",
+   "n_modulos": 11,
+   "ops": [],
+   "criterios": [
+    "JEV_BANDA_UMBRAL",
+    "JEV_PISO_DETERMINISTA",
+    "JEV_FAIL_OPEN_CAPA",
+    "JEV_CUARENTENA_LIBERABLE",
+    "JEV_EVIDENCIA_COMPLETA",
+    "JEV_EJE_CRITERIOS",
+    "F12-JEV-GUARD-TOTAL",
+    "ROLE_SIMULATED",
+    "AUTHOR_EQUALS_JUDGE",
+    "ADVISOR_VOTED",
+    "DISSENT_MISSING",
+    "GATE_BLIND_TO_OBJECTIONS"
+   ],
+   "n_criterios": 12,
+   "n_fallables": 0,
+   "evidencia_detalle": {
+    "jev_api_help": {
+     "exit": 0,
+     "sha256": "9653ad42a787f5ac2d1b4238a0301c07e21cda33bbb58d4c3296d0acab5e5d8d",
+     "archivo": "estado/C1_EVIDENCIA/jev_api_help.txt",
+     "cola": [
+      "                        este flag, corre en modo local sin red",
+      "                        (jev_sin_configurar)"
+     ]
+    }
+   },
+   "depende_de": [
+    "BU01",
+    "BU02",
+    "BU03",
+    "BU04",
+    "C02",
+    "C07",
+    "C08",
+    "C10",
+    "C22"
+   ],
+   "conexiones_detalle": [],
+   "cruce": "CONFIRMADA",
+   "bottom_up": [
+    "BU04",
+    "BU11"
+   ],
+   "funcional": "PARCIAL",
+   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)"
+  },
+  {
+   "id": "C04",
+   "nombre": "plan adaptativo por ciclo",
+   "capa": 4,
+   "adrs": [
+    "ADR-060",
+    "ADR-046",
+    "ADR-048",
+    "ADR-043"
+   ],
+   "modulos": [
+    "01_Motor_SSoT/tgd_orchestrator.py",
+    "01_Motor_SSoT/tgd_diagnostic_check.py"
+   ],
+   "checks": [
+    "CICLO-7-PUERTAS",
+    "GATE-PLAN"
+   ],
+   "estado": "PARCIAL",
+   "evidencia": [
+    "orchestrator_help"
+   ],
+   "ventana": "CICLO-7 y GATE-PLAN VERDE; audit_reasoning 133",
+   "hueco": "re-derivacion adaptativa no medida",
+   "n_modulos": 2,
+   "ops": [],
+   "criterios": [],
+   "n_criterios": 0,
+   "n_fallables": 0,
+   "evidencia_detalle": {
+    "orchestrator_help": {
+     "exit": 0,
+     "sha256": "6f4f6349f892a6c0a0eb35dabad903707fbc950cf715618709102325335e461a",
+     "archivo": "estado/C1_EVIDENCIA/orchestrator_help.txt",
+     "cola": [
+      "validate VERDE ×2 tras la re-publicación y estabilidad ×2 tras la firma final;",
+      "cualquier ROJO no transitorio (NEW-02/H01) aborta (fail-closed)."
+     ]
+    }
+   },
+   "depende_de": [
+    "BU01",
+    "BU02",
+    "BU03",
+    "C02",
+    "C08"
+   ],
+   "conexiones_detalle": [],
+   "cruce": "CONFIRMADA",
+   "bottom_up": [
+    "BU03",
+    "BU08"
+   ],
+   "funcional": "VERDE",
+   "regla": "codigo existe; faltan criterios o checks"
+  },
+  {
+   "id": "C05",
+   "nombre": "JEV como selector de rutas",
+   "capa": 3,
+   "adrs": [
+    "ADR-021",
+    "ADR-044",
+    "ADR-065"
+   ],
+   "modulos": [
+    "01_Motor_SSoT/tgd_jev_api.py"
+   ],
+   "checks": [],
+   "estado": "ROTA",
+   "evidencia": [
+    "jev_api_help"
+   ],
+   "ventana": "endpoint 401/403; 0 lectores de gate (PDR-041)",
+   "hueco": "endpoint real + lector de gate",
+   "n_modulos": 1,
+   "ops": [],
+   "criterios": [
+    "JEV_BANDA_UMBRAL",
+    "JEV_PISO_DETERMINISTA",
+    "JEV_FAIL_OPEN_CAPA",
+    "JEV_CUARENTENA_LIBERABLE",
+    "JEV_EVIDENCIA_COMPLETA",
+    "JEV_EJE_CRITERIOS",
+    "F12-JEV-GUARD-TOTAL",
+    "CRIT-065-1",
+    "CRIT-065-1-V2"
+   ],
+   "n_criterios": 9,
+   "n_fallables": 1,
+   "evidencia_detalle": {
+    "jev_api_help": {
+     "exit": 0,
+     "sha256": "9653ad42a787f5ac2d1b4238a0301c07e21cda33bbb58d4c3296d0acab5e5d8d",
+     "archivo": "estado/C1_EVIDENCIA/jev_api_help.txt",
+     "cola": [
+      "                        este flag, corre en modo local sin red",
+      "                        (jev_sin_configurar)"
+     ]
+    }
+   },
+   "depende_de": [
+    "BU02"
+   ],
+   "conexiones_detalle": [],
+   "cruce": "CONFIRMADA",
+   "bottom_up": [
+    "BU11"
+   ],
+   "funcional": "ROTA",
+   "regla": "comando del componente falla (evidencia)"
+  },
+  {
+   "id": "C06",
+   "nombre": "análisis de hipótesis",
+   "capa": 1,
+   "adrs": [
+    "ADR-024",
+    "ADR-030",
+    "ADR-050"
+   ],
+   "modulos": [
+    "01_Motor_SSoT/tgd_audit.py",
+    "01_Motor_SSoT/tgd_diagnostic_check.py"
+   ],
+   "checks": [
+    "HONESTY",
+    "DIAG-VERIFIED"
+   ],
+   "estado": "SIN_JUEZ",
+   "evidencia": [
+    "audit_verificar"
+   ],
+   "ventana": "373 findings; 110 null",
+   "hueco": "re-derivar criterios fallables (hoy 0/7); audit --verificar ROJO por logs de evidencia ausentes",
+   "n_modulos": 2,
+   "ops": [],
+   "criterios": [
+    "F13-NACIMIENTO-EAGER",
+    "F13-QUERY-EJECUTADA",
+    "F13-GUARD-87",
+    "F13-CANAL-JSON",
+    "F13-NUCLEO-UNIVERSAL",
+    "CRIT-083-3",
+    "CRIT-083-5"
+   ],
+   "n_criterios": 7,
+   "n_fallables": 0,
+   "evidencia_detalle": {
+    "audit_verificar": {
+     "exit": 1,
+     "sha256": "e7a88dce6fbe0476b0ebb8979bc3c18649623fa46b2e748f3acd5de677045787",
+     "archivo": "estado/C1_EVIDENCIA/audit_verificar.txt",
+     "cola": [
+      "VEREDICTO: ROJO — TEST-F22-Q-V8.1-CS457: log de evidencia ausente: F81_bateria_fundacion.log; TEST-F22-Q-V8.2-CS468: log de evidencia ausente: F82_bateria_anti_hardcodeo.log; TEST-F22-Q-V8.2-CS470: log de evidencia ausente: F82_bateria_anti_hardcodeo.log; TEST-F22-Q-V8.2-CS472: log de evidencia ausente: F82_bateria_anti_hardcodeo.log; TEST-F22-Q-V8.3-CS476: log de evidencia ausente: F83_bateria_funciones.log; TEST-F22-Q-V8.3-CS481: log de evidencia ausente: F83_bateria_funciones.log; TEST-F22-Q-V8.4-CS499: log de evidencia ausente: BATTERY_F84S2_EXTRACTORES.log; TEST-F22-Q-V8.5-CS522: log de evidencia ausente: BATTERY_V86_LOTE.log"
+     ]
+    }
+   },
+   "depende_de": [
+    "BU01",
+    "BU02",
+    "BU03",
+    "C02",
+    "C08"
+   ],
+   "conexiones_detalle": [],
+   "cruce": "CONFIRMADA",
+   "bottom_up": [
+    "BU03",
+    "BU10"
+   ],
+   "funcional": "PARCIAL",
+   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)"
+  },
+  {
+   "id": "C07",
+   "nombre": "sandbox",
+   "capa": 1,
+   "adrs": [
+    "ADR-026",
+    "PDR-003",
+    "ADR-016"
+   ],
+   "modulos": [
+    "01_Motor_SSoT/tgd_apply_change.py",
+    "01_Motor_SSoT/tgd_sanitize.py",
+    "01_Motor_SSoT/tgd_battery.py"
+   ],
+   "checks": [],
+   "estado": "SIN_JUEZ",
+   "evidencia": [],
+   "ventana": "sandbox2 A==B (P11); 95 casos sobre copias",
+   "hueco": "re-derivar criterios fallables (hoy 0/10); sanitize sin --help verificable",
+   "n_modulos": 3,
+   "ops": [],
+   "criterios": [
+    "F15-GATE",
+    "F15-GUARD",
+    "F15-HONESTY",
+    "TEST_STATE_INVALID",
+    "TIMEOUT_AS_PASS",
+    "IMPACT_CACHE_STALE",
+    "SILENT_RETIRE",
+    "GRAPH_FAIL_CLOSED",
+    "CORE_LIMPIO",
+    "ONBOARDING_AUTORIZADO"
+   ],
+   "n_criterios": 10,
+   "n_fallables": 0,
+   "evidencia_detalle": {},
+   "depende_de": [
+    "BU01",
+    "BU02",
+    "BU03",
+    "BU04",
+    "C02",
+    "C03",
+    "C08",
+    "C22"
+   ],
+   "conexiones_detalle": [],
+   "cruce": "CONFIRMADA",
+   "bottom_up": [
+    "BU01",
+    "BU04",
+    "BU08"
+   ],
+   "funcional": "VERDE",
+   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)"
+  },
+  {
+   "id": "C08",
+   "nombre": "implementación determinista con huella",
+   "capa": 1,
+   "adrs": [
+    "ADR-015",
+    "ADR-068",
+    "ADR-031",
+    "ADR-039"
+   ],
+   "modulos": [
+    "01_Motor_SSoT/tgd_amend.py",
+    "01_Motor_SSoT/tgd_apply_change.py",
+    "01_Motor_SSoT/tgd_contract_scan.py",
+    "01_Motor_SSoT/tgd_preflight.py"
+   ],
+   "checks": [
+    "H01",
+    "PREFLIGHT",
+    "SPEC-ANCLA"
+   ],
+   "estado": "SIN_JUEZ",
+   "evidencia": [
+    "contract_verificar"
+   ],
+   "ventana": "9 archivos byte-a-byte; #522/#523",
+   "hueco": "re-derivar criterios fallables (hoy 0/23); ninguno medido",
+   "n_modulos": 4,
+   "ops": [
+    "bindings_upsert",
+    "capability_declare",
+    "contract_sync",
+    "criteria_insert",
+    "debt_insert",
+    "debt_update",
+    "decision_upsert",
+    "dependency_add",
+    "dependency_deprecate",
+    "element_insert",
+    "entity_upsert",
+    "flow_add",
+    "flow_route_add",
+    "flow_set",
+    "label_deprecate",
+    "literal_insert",
+    "meta_set",
+    "process_insert",
+    "store_amend",
+    "store_insert",
+    "store_record_upsert",
+    "store_writer_declare",
+    "task_upsert"
+   ],
+   "criterios": [
+    "TRIGGER_INVENTORY_MISMATCH",
+    "TX_TOKEN_FORGERY",
+    "MANIFEST_SIGNATURE_INVALID",
+    "APP_ID_UNSEALED",
+    "DIARIO_ANCLA_ROTA",
+    "META_ANCLA_ROTA",
+    "VIEWS_ANCLA_ROTA",
+    "CHAIN_ID_GAP",
+    "GOVERNED_TABLE_MISSING",
+    "VIEW_UNPUBLISHED_FILE",
+    "STATE_CHANGED_MID_VALIDATION",
+    "DIARY_FROM_READONLY_PASS",
+    "EVIDENCIA_ANCLA_ROTA",
+    "VIEW_PUBLICATION_BIJECTION",
+    "PUERTA_NO_CANONICA",
+    "AMNISTIA_ARITMETICA",
+    "PROTOCOLO_PUBLICACION",
+    "INSTRUCCIONES_ANCLA",
+    "VEREDICTO_ESTRUCTURADO_HERRAMIENTAS",
+    "CRIT-068-1",
+    "CRIT-068-2",
+    "CRIT-068-3",
+    "F21-IMPACTO"
+   ],
+   "n_criterios": 23,
+   "n_fallables": 0,
+   "evidencia_detalle": {
+    "contract_verificar": {
+     "exit": 0,
+     "sha256": "ea001a0bf25cb384451be4e2f7782e572ab27efa6e9c3031ac69fdacdd3c6a73",
+     "archivo": "estado/C1_EVIDENCIA/contract_verificar.txt",
+     "cola": [
+      "[SCAN] verificación contract-first: VERDE",
+      "VEREDICTO: VERDE — contratos AST: 0 drift(s) de código del motor contra el ancla firmada"
+     ]
+    }
+   },
+   "depende_de": [
+    "BU01",
+    "BU02",
+    "BU06",
+    "C10",
+    "C15",
+    "C17",
+    "C18"
+   ],
+   "conexiones_detalle": [],
+   "cruce": "CONFIRMADA",
+   "bottom_up": [
+    "BU01"
+   ],
+   "funcional": "VERDE",
+   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)"
+  },
+  {
+   "id": "C09",
+   "nombre": "absorción de documentación de dominios",
+   "capa": 3,
+   "adrs": [
+    "ADR-018",
+    "ADR-028",
+    "ADR-049",
+    "ADR-071"
+   ],
+   "modulos": [
+    "06_Herramientas_Auditor/tgd_domain_extractor.py",
+    "06_Herramientas_Auditor/tgd_domain_adapter.py",
+    "06_Herramientas_Auditor/tgd_domain_runner.py",
+    "06_Herramientas_Auditor/tgd_domain_diag.py",
+    "06_Herramientas_Auditor/tgd_domain_evaluator.py",
+    "06_Herramientas_Auditor/tgd_criteria_runner.py"
+   ],
+   "checks": [
+    "NEW-04"
+   ],
+   "estado": "DUPLICADA",
+   "evidencia": [
+    "domain_runner_help"
+   ],
+   "ventana": "3 copias padre + 1 hijo; solo Python",
+   "hueco": "deduplicar; extractores no-Python",
+   "n_modulos": 6,
+   "ops": [],
+   "criterios": [
+    "MEMORIA_ANCLA_ROTA",
+    "MEMORIA_NO_EJECUTA",
+    "BOVEDA_SIN_TOKENS_PROHIBIDOS",
+    "SIN LENGUAJE EN MEMORIA",
+    "PATTERN_ORIGEN_GOBERNADO",
+    "F18-REGIMEN",
+    "LEY9-L1",
+    "LEY9-L2",
+    "LEY9-L3",
+    "LEY9-L4",
+    "LEY9-L5",
+    "LEY9-L6",
+    "LEY9-L7",
+    "LEY9-L8",
+    "LEY9-L9"
+   ],
+   "n_criterios": 15,
+   "n_fallables": 0,
+   "evidencia_detalle": {
+    "domain_runner_help": {
+     "exit": 0,
+     "sha256": "6b201c745c12c071004ebdeb0e52fc58412aaa17b6f1102e44c66d318224ed1f",
+     "archivo": "estado/C1_EVIDENCIA/domain_runner_help.txt",
+     "cola": [
+      "  --out-dir OUT_DIR",
+      "  --fase FASE"
+     ]
+    }
+   },
+   "depende_de": [
+    "BU05",
+    "C20"
+   ],
+   "conexiones_detalle": [],
+   "cruce": "CONFIRMADA",
+   "bottom_up": [
+    "BU05"
+   ],
+   "funcional": "PARCIAL",
+   "regla": "N implementaciones de la misma capacidad (sha medido)"
+  },
+  {
+   "id": "C10",
+   "nombre": "grafos adaptativos por stack",
+   "capa": 1,
+   "adrs": [
+    "ADR-004",
+    "ADR-032",
+    "ADR-033",
+    "ADR-035"
+   ],
+   "modulos": [
+    "01_Motor_SSoT/tgd_graph.py"
+   ],
+   "checks": [
+    "H07",
+    "OBS-2",
+    "OBS-3"
+   ],
+   "estado": "SIN_JUEZ",
+   "evidencia": [],
+   "ventana": "408 nodos; 97 aristas usa",
+   "hueco": "re-derivar criterios fallables (hoy 0/4); sin adaptadores por stack",
+   "n_modulos": 1,
+   "ops": [],
+   "criterios": [
+    "IMPACT_UNRESOLVED",
+    "GRAPH_ORPHAN",
+    "GRAPH_CYCLE",
+    "GRAPH_SYNC_STALE"
+   ],
+   "n_criterios": 4,
+   "n_fallables": 0,
+   "evidencia_detalle": {},
+   "depende_de": [
+    "BU02"
+   ],
+   "conexiones_detalle": [],
+   "cruce": "CONFIRMADA",
+   "bottom_up": [
+    "BU02"
+   ],
+   "funcional": "VERDE",
+   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)"
+  },
+  {
+   "id": "C11",
+   "nombre": "documentación gestionada por modificación de archivos",
+   "capa": 5,
+   "adrs": [
+    "ADR-010",
+    "ADR-064",
+    "ADR-067",
+    "ADR-028"
+   ],
+   "modulos": [
+    "01_Motor_SSoT/tgd_generate_views.py",
+    "01_Motor_SSoT/tgd_generate_estado.py",
+    "01_Motor_SSoT/tgd_generate_project_docs.py",
+    "06_Herramientas_Auditor/tgd_unificar_vistas.py"
+   ],
+   "checks": [
+    "H01"
+   ],
+   "estado": "COMPLETA",
+   "evidencia": [
+    "unificar_verificar"
+   ],
+   "ventana": "16/16 vistas; biyeccion",
+   "hueco": "ninguno medido",
+   "n_modulos": 4,
+   "ops": [],
+   "criterios": [
+    "VIEW_EDITED_BY_HAND",
+    "STATE_OUTDATED",
+    "DELETE_PHYSICAL",
+    "SSOT_META_STALE",
+    "DICT_FLOW_MISSING",
+    "DICT_DRIFT",
+    "DICT_ATOM_UNDEFINED",
+    "FIGURE_LABEL_DUPLICATE",
+    "FIGURE_ROUTE_MISSING",
+    "PREFLIGHT_EVIDENCE_COMPLETA",
+    "CRIT-064-1",
+    "CRIT-064-2",
+    "CRIT-064-1-V2",
+    "CRIT-064-2-V2",
+    "CRIT-067-1",
+    "CRIT-067-1-V2",
+    "F18-REGIMEN"
+   ],
+   "n_criterios": 17,
+   "n_fallables": 3,
+   "evidencia_detalle": {
+    "unificar_verificar": {
+     "exit": 0,
+     "sha256": "21fcf7de0be4cac5c66a65c774460aab89c88467f67a6065fb0af5a2ca8ae1cd",
+     "archivo": "estado/C1_EVIDENCIA/unificar_verificar.txt",
+     "cola": [
+      "[VISTAS-UNIFICADAS] 16 archivos · sha256 7d96ac9e8aec148a… · verificación"
+     ]
+    }
+   },
+   "depende_de": [
+    "BU02"
+   ],
+   "conexiones_detalle": [],
+   "cruce": "CONFIRMADA",
+   "bottom_up": [
+    "BU07"
+   ],
+   "funcional": "VERDE",
+   "regla": "ADR + criterio fallable + codigo + check + evidencia"
+  },
+  {
+   "id": "C12",
+   "nombre": "generador de paquetes Linux/Windows para dominios nuevos",
+   "capa": 5,
+   "adrs": [
+    "ADR-038",
+    "ADR-057",
+    "ADR-016"
+   ],
+   "modulos": [
+    "01_Motor_SSoT/tgd_package.py"
+   ],
+   "checks": [
+    "OBS-1",
+    "HIJO-VERIFIED"
+   ],
+   "estado": "SIN_JUEZ",
+   "evidencia": [
+    "package_help"
+   ],
+   "ventana": "zip ca5e3c95; GSH zip==vivo",
+   "hueco": "re-derivar criterios fallables (hoy 0/2); instalador Windows standalone no existe (medido)",
+   "n_modulos": 1,
+   "ops": [],
+   "criterios": [
+    "CORE_LIMPIO",
+    "ONBOARDING_AUTORIZADO"
+   ],
+   "n_criterios": 2,
+   "n_fallables": 0,
+   "evidencia_detalle": {
+    "package_help": {
+     "exit": 0,
+     "sha256": "176449ee0eb416ab5178dc0c2edda42c787a1402167ecd2e7040161617de0de9",
+     "archivo": "estado/C1_EVIDENCIA/package_help.txt",
+     "cola": [
+      "                   completa (tgd_logs_v6_fix está fuera del ancla; el",
+      "                   manifiesto firmado no cambia)"
+     ]
+    }
+   },
+   "depende_de": [
+    "BU02",
+    "BU04",
+    "C03",
+    "C07",
+    "C22"
+   ],
+   "conexiones_detalle": [],
+   "cruce": "CONFIRMADA",
+   "bottom_up": [
+    "BU09"
+   ],
+   "funcional": "PARCIAL",
+   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)"
+  },
+  {
+   "id": "C13",
+   "nombre": "multi-lenguaje",
+   "capa": 3,
+   "adrs": [
+    "ADR-008",
+    "ADR-003",
+    "ADR-069"
+   ],
+   "modulos": [],
+   "checks": [
+    "F09",
+    "MONO"
+   ],
+   "estado": "DECLARADA",
+   "evidencia": [],
+   "ventana": "44 contratos Python; 0 TS/Rust",
+   "hueco": "extractores/contratos no-Python",
+   "n_modulos": 0,
+   "ops": [],
+   "criterios": [
+    "ADAPTER_UNDECLARED",
+    "BUILD_MODE_SCOPE",
+    "CORE_LEAK",
+    "CONTRACT_MISSING",
+    "CONTRACT_DRIFT",
+    "FILE_TOO_LARGE",
+    "HEADER_LINE_MISSING",
+    "CONTRACT_FANOUT_EXCEEDED",
+    "CRIT-069-1",
+    "CRIT-069-2",
+    "CRIT-069-3",
+    "CRIT-069-4",
+    "CRIT-083-1",
+    "CRIT-083-2",
+    "CRIT-083-4"
+   ],
+   "n_criterios": 15,
+   "n_fallables": 0,
+   "evidencia_detalle": {},
+   "depende_de": [],
+   "conexiones_detalle": [],
+   "cruce": "DECLARADA SIN IMPLEMENTAR",
+   "bottom_up": [],
+   "funcional": "AUSENTE",
+   "regla": "ADR existe, sin codigo en el inventario"
+  },
+  {
+   "id": "C14",
+   "nombre": "adquisición de skills/MCP/plugins/tools con registro permisivo",
+   "capa": 3,
+   "adrs": [
+    "ADR-011",
+    "ADR-053",
+    "PDR-004",
+    "PDR-008"
+   ],
+   "modulos": [
+    "06_Herramientas_Auditor/tgd_scanner_contexto.py",
+    "01_Motor_SSoT/tgd_broker.py"
+   ],
+   "checks": [],
+   "estado": "SIN_JUEZ",
+   "evidencia": [
+    "scanner_mostrar",
+    "broker_help"
+   ],
+   "ventana": "registro 29 entradas",
+   "hueco": "re-derivar criterios fallables (hoy 0/7); broker P26 falla pre-existente; registro permisivo no probado",
+   "n_modulos": 2,
+   "ops": [],
+   "criterios": [
+    "MCP_UNAUTHORIZED",
+    "VIEW_READ_FROM_PDF",
+    "SKILL_ON_PROBATION_WRITE",
+    "AMENDMENT_UNSIGNED",
+    "ABSORPTION_GATE_BYPASS",
+    "ADVISORY_EXECUTED",
+    "N1_BASELINE_MISSING"
+   ],
+   "n_criterios": 7,
+   "n_fallables": 0,
+   "evidencia_detalle": {
+    "scanner_mostrar": {
+     "exit": 0,
+     "sha256": "8c0e776763585a7442646a729ca1cf5a4254c1169446763e547b2c24d6b43f07",
+     "archivo": "estado/C1_EVIDENCIA/scanner_mostrar.txt",
+     "cola": [
+      "  skill:video-understand                     [skill]",
+      "  skill:xlsx                                 [skill]"
+     ]
+    },
+    "broker_help": {
+     "exit": 0,
+     "sha256": "5e891cea5d609c96e5713389b985626adb78006dfeee4c8d661e723a9aa37bde",
+     "archivo": "estado/C1_EVIDENCIA/broker_help.txt",
+     "cola": [
+      "options:",
+      "  -h, --help            show this help message and exit"
+     ]
+    }
+   },
+   "depende_de": [
+    "BU02"
+   ],
+   "conexiones_detalle": [],
+   "cruce": "CONFIRMADA",
+   "bottom_up": [
+    "BU10",
+    "BU11"
+   ],
+   "funcional": "PARCIAL",
+   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)"
+  },
+  {
+   "id": "C15",
+   "nombre": "gestión de decisiones",
+   "capa": 1,
+   "adrs": [
+    "ADR-000",
+    "ADR-001",
+    "ADR-006",
+    "ADR-050"
+   ],
+   "modulos": [
+    "01_Motor_SSoT/tgd_amend.py",
+    "01_Motor_SSoT/tgd_diagnostic_check.py"
+   ],
+   "checks": [
+    "INTEGRIDAD-DECISION",
+    "NEW-01"
+   ],
+   "estado": "SIN_JUEZ",
+   "evidencia": [],
+   "ventana": "83 decisiones; 54 con criterios",
+   "hueco": "re-derivar criterios fallables (hoy 0/12); 29 ADRs sin criterios",
+   "n_modulos": 2,
+   "ops": [
+    "bindings_upsert",
+    "capability_declare",
+    "contract_sync",
+    "criteria_insert",
+    "debt_insert",
+    "debt_update",
+    "decision_upsert",
+    "dependency_add",
+    "dependency_deprecate",
+    "element_insert",
+    "entity_upsert",
+    "flow_add",
+    "flow_route_add",
+    "flow_set",
+    "label_deprecate",
+    "literal_insert",
+    "meta_set",
+    "process_insert",
+    "store_amend",
+    "store_insert",
+    "store_record_upsert",
+    "store_writer_declare",
+    "task_upsert"
+   ],
+   "criterios": [
+    "DOCS_MISSING",
+    "LEVEL1_DIRECT_WRITE",
+    "HIERARCHY_VIOLATION",
+    "RECORD_SCHEMA_INVALID",
+    "NUMBERING_GAP",
+    "STATE_UNKNOWN",
+    "SUPERSEDE_MISSING",
+    "CODE_AHEAD_OF_DOCS",
+    "SKILL_UNAUTHORIZED",
+    "GATE_NONDETERMINISTIC",
+    "CRIT-083-3",
+    "CRIT-083-5"
+   ],
+   "n_criterios": 12,
+   "n_fallables": 0,
+   "evidencia_detalle": {},
+   "depende_de": [
+    "BU01",
+    "BU02",
+    "BU03",
+    "BU06",
+    "C02",
+    "C08",
+    "C10",
+    "C17",
+    "C18"
+   ],
+   "conexiones_detalle": [],
+   "cruce": "CONFIRMADA",
+   "bottom_up": [
+    "BU01",
+    "BU03"
+   ],
+   "funcional": "VERDE",
+   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)"
+  },
+  {
+   "id": "C16",
+   "nombre": "autoregeneración ante rompimiento",
+   "capa": 4,
+   "adrs": [
+    "ADR-016",
+    "ADR-025",
+    "ADR-026",
+    "ADR-073"
+   ],
+   "modulos": [
+    "01_Motor_SSoT/tgd_restore.py",
+    "01_Motor_SSoT/tgd_sanitize.py",
+    "01_Motor_SSoT/tgd_evolve.py"
+   ],
+   "checks": [
+    "F05"
+   ],
+   "estado": "ROTA",
+   "evidencia": [
+    "evolve_help"
+   ],
+   "ventana": "evolve exit 1 (NEW-E)",
+   "hueco": "evolve rechaza el arbol por rastro ADR-069",
+   "n_modulos": 3,
+   "ops": [],
+   "criterios": [
+    "CORE_LIMPIO",
+    "ONBOARDING_AUTORIZADO",
+    "F15-GATE",
+    "F15-GUARD",
+    "F15-HONESTY"
+   ],
+   "n_criterios": 5,
+   "n_fallables": 0,
+   "evidencia_detalle": {
+    "evolve_help": {
+     "exit": 1,
+     "sha256": "7f68550f407a3263751ecbf8c51483e4bafe7481d012a10c6d9caf645abfd7c1",
+     "archivo": "estado/C1_EVIDENCIA/evolve_help.txt",
+     "cola": [
+      "                       f\"{m.group(0)!r} — el núcleo es universal\")",
+      "RuntimeError: NEW-E: rastro del taller en tgd_check_54.py: 'ADR-069' — el núcleo es universal"
+     ]
+    }
+   },
+   "depende_de": [
+    "BU02"
+   ],
+   "conexiones_detalle": [],
+   "cruce": "CONFIRMADA",
+   "bottom_up": [
+    "BU06",
+    "BU08"
+   ],
+   "funcional": "ROTA",
+   "regla": "comando del componente falla (evidencia)"
+  },
+  {
+   "id": "C17",
+   "nombre": "automejora del TGD",
+   "capa": 4,
+   "adrs": [
+    "PDR-005",
+    "ADR-018",
+    "ADR-027",
+    "ADR-019"
+   ],
+   "modulos": [
+    "01_Motor_SSoT/tgd_evolve.py",
+    "01_Motor_SSoT/tgd_memory_compiler.py",
+    "01_Motor_SSoT/tgd_pattern_arbiter.py"
+   ],
+   "checks": [],
+   "estado": "ROTA",
+   "evidencia": [
+    "evolve_help",
+    "pattern_arbiter_help"
+   ],
+   "ventana": "evolve ROTA; PATTERN_SIN_FORMAS",
+   "hueco": "evolve + formas",
+   "n_modulos": 3,
+   "ops": [],
+   "criterios": [
+    "BUILD_ORDER_VIOLATION",
+    "MODE_UNDECLARED",
+    "README_DRIFT",
+    "MEMORIA_ANCLA_ROTA",
+    "MEMORIA_NO_EJECUTA",
+    "BOVEDA_SIN_TOKENS_PROHIBIDOS",
+    "SIN LENGUAJE EN MEMORIA",
+    "PATTERN_ORIGEN_GOBERNADO",
+    "F16-HELP-PATTERN",
+    "F16-CONFORMANCE",
+    "F16-ARBITER",
+    "F16-RULES-EXEC",
+    "F16-FOUNDERS",
+    "F16-PROC-ARBITER",
+    "F16-NO-FARM",
+    "F16-BUDGET",
+    "F16-METRIC",
+    "USO_GOBERNADO_V4",
+    "USAGE_DOUBLE_LOG",
+    "USAGE_VEREDICTO_JUEZ",
+    "DENOMINADOR_COMPLETO",
+    "MEMORIA_QUERY_ONLY",
+    "BAYES_EN_COMPILACION",
+    "DUMP_NO_ES_USO",
+    "BOVEDA_SIN_TELEMETRIA_CRUDA",
+    "SIN_AMNISTIAS_FASE8",
+    "A8_D1_YA_SEMBRADA_JSON",
+    "A8_D2_EXPLICA_ACOTADO"
+   ],
+   "n_criterios": 28,
+   "n_fallables": 0,
+   "evidencia_detalle": {
+    "evolve_help": {
+     "exit": 1,
+     "sha256": "7f68550f407a3263751ecbf8c51483e4bafe7481d012a10c6d9caf645abfd7c1",
+     "archivo": "estado/C1_EVIDENCIA/evolve_help.txt",
+     "cola": [
+      "                       f\"{m.group(0)!r} — el núcleo es universal\")",
+      "RuntimeError: NEW-E: rastro del taller en tgd_check_54.py: 'ADR-069' — el núcleo es universal"
+     ]
+    },
+    "pattern_arbiter_help": {
+     "exit": 0,
+     "sha256": "8d61395dea1f772b9376a96e49f8660d1f15acb39eeea9af026a44644edbdba9",
+     "archivo": "estado/C1_EVIDENCIA/pattern_arbiter_help.txt",
+     "cola": [
+      "  --extraer OP     inspección: imprime la forma que op_<OP> lee (AST)",
+      "  --agente AGENTE"
+     ]
+    }
+   },
+   "depende_de": [
+    "BU01",
+    "BU02",
+    "BU10",
+    "C06",
+    "C08",
+    "C15"
+   ],
+   "conexiones_detalle": [],
+   "cruce": "CONFIRMADA",
+   "bottom_up": [
+    "BU06"
+   ],
+   "funcional": "ROTA",
+   "regla": "comando del componente falla (evidencia)"
+  },
+  {
+   "id": "C18",
+   "nombre": "memoria de patrones agnósticos",
+   "capa": 4,
+   "adrs": [
+    "ADR-018",
+    "ADR-027",
+    "ADR-019",
+    "ADR-046"
+   ],
+   "modulos": [
+    "01_Motor_SSoT/tgd_memory.py",
+    "01_Motor_SSoT/tgd_memory_compiler.py",
+    "01_Motor_SSoT/tgd_pattern_arbiter.py"
+   ],
+   "checks": [
+    "NEW-05",
+    "PATTERN"
+   ],
+   "estado": "SIN_JUEZ",
+   "evidencia": [
+    "memory_help",
+    "pattern_arbiter_help"
+   ],
+   "ventana": "42 patrones; 36 operation sin operation_type",
+   "hueco": "re-derivar criterios fallables (hoy 0/25); sembrar operation_type (fase propia)",
+   "n_modulos": 3,
+   "ops": [],
+   "criterios": [
+    "MEMORIA_ANCLA_ROTA",
+    "MEMORIA_NO_EJECUTA",
+    "BOVEDA_SIN_TOKENS_PROHIBIDOS",
+    "SIN LENGUAJE EN MEMORIA",
+    "PATTERN_ORIGEN_GOBERNADO",
+    "F16-HELP-PATTERN",
+    "F16-CONFORMANCE",
+    "F16-ARBITER",
+    "F16-RULES-EXEC",
+    "F16-FOUNDERS",
+    "F16-PROC-ARBITER",
+    "F16-NO-FARM",
+    "F16-BUDGET",
+    "F16-METRIC",
+    "USO_GOBERNADO_V4",
+    "USAGE_DOUBLE_LOG",
+    "USAGE_VEREDICTO_JUEZ",
+    "DENOMINADOR_COMPLETO",
+    "MEMORIA_QUERY_ONLY",
+    "BAYES_EN_COMPILACION",
+    "DUMP_NO_ES_USO",
+    "BOVEDA_SIN_TELEMETRIA_CRUDA",
+    "SIN_AMNISTIAS_FASE8",
+    "A8_D1_YA_SEMBRADA_JSON",
+    "A8_D2_EXPLICA_ACOTADO"
+   ],
+   "n_criterios": 25,
+   "n_fallables": 0,
+   "evidencia_detalle": {
+    "memory_help": {
+     "exit": 0,
+     "sha256": "9c2fcf3fdf3b9f63314d11ea4275d4300b778b714875079d4c7b729b8f766e4a",
+     "archivo": "estado/C1_EVIDENCIA/memory_help.txt",
+     "cola": [
+      "                        (default: ADR-018, la enmienda de la capa; un proyecto",
+      "                        nuevo cita la suya)"
+     ]
+    },
+    "pattern_arbiter_help": {
+     "exit": 0,
+     "sha256": "8d61395dea1f772b9376a96e49f8660d1f15acb39eeea9af026a44644edbdba9",
+     "archivo": "estado/C1_EVIDENCIA/pattern_arbiter_help.txt",
+     "cola": [
+      "  --extraer OP     inspección: imprime la forma que op_<OP> lee (AST)",
+      "  --agente AGENTE"
+     ]
+    }
+   },
+   "depende_de": [
+    "BU01",
+    "BU02",
+    "BU10",
+    "C06",
+    "C08",
+    "C15"
+   ],
+   "conexiones_detalle": [],
+   "cruce": "CONFIRMADA",
+   "bottom_up": [
+    "BU06"
+   ],
+   "funcional": "PARCIAL",
+   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)"
+  },
+  {
+   "id": "C19",
+   "nombre": "memoria de proyecto",
+   "capa": 4,
+   "adrs": [
+    "ADR-018",
+    "ADR-019",
+    "ADR-MICROTEST-CTX",
+    "ADR-028"
+   ],
+   "modulos": [
+    "01_Motor_SSoT/tgd_memory.py",
+    "01_Motor_SSoT/tgd_memory_compiler.py"
+   ],
+   "checks": [
+    "NEW-05",
+    "NEW-06"
+   ],
+   "estado": "SIN_JUEZ",
+   "evidencia": [
+    "memory_help",
+    "memory_compiler_help"
+   ],
+   "ventana": "TGD_Pattern_Vault; 0 uso fresco medido",
+   "hueco": "re-derivar criterios fallables (hoy 0/18); sin evidencia de uso fresco",
+   "n_modulos": 2,
+   "ops": [],
+   "criterios": [
+    "MEMORIA_ANCLA_ROTA",
+    "MEMORIA_NO_EJECUTA",
+    "BOVEDA_SIN_TOKENS_PROHIBIDOS",
+    "SIN LENGUAJE EN MEMORIA",
+    "PATTERN_ORIGEN_GOBERNADO",
+    "USO_GOBERNADO_V4",
+    "USAGE_DOUBLE_LOG",
+    "USAGE_VEREDICTO_JUEZ",
+    "DENOMINADOR_COMPLETO",
+    "MEMORIA_QUERY_ONLY",
+    "BAYES_EN_COMPILACION",
+    "DUMP_NO_ES_USO",
+    "BOVEDA_SIN_TELEMETRIA_CRUDA",
+    "SIN_AMNISTIAS_FASE8",
+    "A8_D1_YA_SEMBRADA_JSON",
+    "A8_D2_EXPLICA_ACOTADO",
+    "MT-CONTEXTO-HONESTO",
+    "F18-REGIMEN"
+   ],
+   "n_criterios": 18,
+   "n_fallables": 0,
+   "evidencia_detalle": {
+    "memory_help": {
+     "exit": 0,
+     "sha256": "9c2fcf3fdf3b9f63314d11ea4275d4300b778b714875079d4c7b729b8f766e4a",
+     "archivo": "estado/C1_EVIDENCIA/memory_help.txt",
+     "cola": [
+      "                        (default: ADR-018, la enmienda de la capa; un proyecto",
+      "                        nuevo cita la suya)"
+     ]
+    },
+    "memory_compiler_help": {
+     "exit": 0,
+     "sha256": "ac70a807249f4afaa7c5a0ec03267879a534a198f27df52bf636157b46afdbec",
+     "archivo": "estado/C1_EVIDENCIA/memory_compiler_help.txt",
+     "cola": [
+      "                        la bóveda jamás lleva telemetría cruda (RI-8 extendido",
+      "                        al dataset)"
+     ]
+    }
+   },
+   "depende_de": [
+    "BU02"
+   ],
+   "conexiones_detalle": [],
+   "cruce": "CONFIRMADA",
+   "bottom_up": [
+    "BU06"
+   ],
+   "funcional": "PARCIAL",
+   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)"
+  },
+  {
+   "id": "C20",
+   "nombre": "generador de harness/skills adaptativo por dominio",
+   "capa": 5,
+   "adrs": [
+    "ADR-028",
+    "ADR-071",
+    "ADR-067"
+   ],
+   "modulos": [
+    "06_Herramientas_Auditor/kit_dominios/tgd_domain_runner.py",
+    "06_Herramientas_Auditor/kit_dominios/tgd_domain_extractor.py",
+    "06_Herramientas_Auditor/kit_dominios/tgd_domain_adapter.py",
+    "06_Herramientas_Auditor/kit_dominios/tgd_domain_diag.py",
+    "06_Herramientas_Auditor/kit_dominios/tgd_domain_evaluator.py",
+    "06_Herramientas_Auditor/kit_dominios/tgd_criteria_runner.py"
+   ],
+   "checks": [],
+   "estado": "DUPLICADA",
+   "evidencia": [
+    "domain_runner_help"
+   ],
+   "ventana": "kit = copia de 07 (6x2)",
+   "hueco": "generacion adaptativa no medida",
+   "n_modulos": 6,
+   "ops": [],
+   "criterios": [
+    "F18-REGIMEN",
+    "LEY9-L1",
+    "LEY9-L2",
+    "LEY9-L3",
+    "LEY9-L4",
+    "LEY9-L5",
+    "LEY9-L6",
+    "LEY9-L7",
+    "LEY9-L8",
+    "LEY9-L9",
+    "CRIT-067-1",
+    "CRIT-067-1-V2"
+   ],
+   "n_criterios": 12,
+   "n_fallables": 1,
+   "evidencia_detalle": {
+    "domain_runner_help": {
+     "exit": 0,
+     "sha256": "6b201c745c12c071004ebdeb0e52fc58412aaa17b6f1102e44c66d318224ed1f",
+     "archivo": "estado/C1_EVIDENCIA/domain_runner_help.txt",
+     "cola": [
+      "  --out-dir OUT_DIR",
+      "  --fase FASE"
+     ]
+    }
+   },
+   "depende_de": [
+    "BU05",
+    "C09"
+   ],
+   "conexiones_detalle": [],
+   "cruce": "CONFIRMADA",
+   "bottom_up": [
+    "BU05"
+   ],
+   "funcional": "PARCIAL",
+   "regla": "N implementaciones de la misma capacidad (sha medido)"
+  },
+  {
+   "id": "C21",
+   "nombre": "gestión de cualquier arquitectura",
+   "capa": 2,
+   "adrs": [
+    "ADR-008"
+   ],
+   "modulos": [],
+   "checks": [],
+   "estado": "DECLARADA",
+   "evidencia": [],
+   "ventana": "hexagonal declarada; solo Python",
+   "hueco": "adaptadores por arquitectura",
+   "n_modulos": 0,
+   "ops": [],
+   "criterios": [
+    "ADAPTER_UNDECLARED",
+    "BUILD_MODE_SCOPE",
+    "CORE_LEAK"
+   ],
+   "n_criterios": 3,
+   "n_fallables": 0,
+   "evidencia_detalle": {},
+   "depende_de": [],
+   "conexiones_detalle": [],
+   "cruce": "DECLARADA SIN IMPLEMENTAR",
+   "bottom_up": [],
+   "funcional": "AUSENTE",
+   "regla": "ADR existe, sin codigo en el inventario"
+  },
+  {
+   "id": "C22",
+   "nombre": "sistema adversarial determinista",
+   "capa": 4,
+   "adrs": [
+    "ADR-051",
+    "PDR-002",
+    "ADR-006",
+    "ADR-024"
+   ],
+   "modulos": [
+    "01_Motor_SSoT/tgd_battery.py",
+    "01_Motor_SSoT/tgd_battery_f8.py",
+    "01_Motor_SSoT/tgd_battery_f9.py",
+    "01_Motor_SSoT/tgd_battery_f10.py",
+    "01_Motor_SSoT/tgd_battery_f11.py",
+    "01_Motor_SSoT/tgd_battery_f11b.py",
+    "01_Motor_SSoT/tgd_battery_f11c.py",
+    "01_Motor_SSoT/tgd_battery_f11d.py",
+    "01_Motor_SSoT/tgd_battery_f15.py",
+    "01_Motor_SSoT/tgd_battery_f16.py"
+   ],
+   "checks": [
+    "ADVERSARIAL-VERIFIED"
+   ],
+   "estado": "SIN_JUEZ",
+   "evidencia": [],
+   "ventana": "70/95; A==B (P11)",
+   "hueco": "re-derivar criterios fallables (hoy 0/13); P31 pre-existente; 25 fallas",
+   "n_modulos": 10,
+   "ops": [],
+   "criterios": [
+    "ROLE_SIMULATED",
+    "AUTHOR_EQUALS_JUDGE",
+    "ADVISOR_VOTED",
+    "DISSENT_MISSING",
+    "GATE_BLIND_TO_OBJECTIONS",
+    "CODE_AHEAD_OF_DOCS",
+    "SKILL_UNAUTHORIZED",
+    "GATE_NONDETERMINISTIC",
+    "F13-NACIMIENTO-EAGER",
+    "F13-QUERY-EJECUTADA",
+    "F13-GUARD-87",
+    "F13-CANAL-JSON",
+    "F13-NUCLEO-UNIVERSAL"
+   ],
+   "n_criterios": 13,
+   "n_fallables": 0,
+   "evidencia_detalle": {},
+   "depende_de": [
+    "BU01",
+    "BU02",
+    "BU03",
+    "BU04",
+    "C02",
+    "C03",
+    "C07",
+    "C08",
+    "C10"
+   ],
+   "conexiones_detalle": [],
+   "cruce": "CONFIRMADA",
+   "bottom_up": [
+    "BU04"
+   ],
+   "funcional": "PARCIAL",
+   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)"
+  },
+  {
+   "id": "C23",
+   "nombre": "orquestación y separación de roles con jueces de contexto acumulativo",
+   "capa": 4,
+   "adrs": [
+    "ADR-043",
+    "ADR-044",
+    "ADR-050",
+    "PDR-002"
+   ],
+   "modulos": [
+    "01_Motor_SSoT/tgd_orchestrator.py"
+   ],
+   "checks": [],
+   "estado": "SIN_JUEZ",
+   "evidencia": [
+    "orchestrator_help"
+   ],
+   "ventana": "roles declarados; sin codigo de rol",
+   "hueco": "re-derivar criterios fallables (hoy 0/7); implementar roles + jueces de contexto",
+   "n_modulos": 1,
+   "ops": [],
+   "criterios": [
+    "CRIT-083-3",
+    "CRIT-083-5",
+    "ROLE_SIMULATED",
+    "AUTHOR_EQUALS_JUDGE",
+    "ADVISOR_VOTED",
+    "DISSENT_MISSING",
+    "GATE_BLIND_TO_OBJECTIONS"
+   ],
+   "n_criterios": 7,
+   "n_fallables": 0,
+   "evidencia_detalle": {
+    "orchestrator_help": {
+     "exit": 0,
+     "sha256": "6f4f6349f892a6c0a0eb35dabad903707fbc950cf715618709102325335e461a",
+     "archivo": "estado/C1_EVIDENCIA/orchestrator_help.txt",
+     "cola": [
+      "validate VERDE ×2 tras la re-publicación y estabilidad ×2 tras la firma final;",
+      "cualquier ROJO no transitorio (NEW-02/H01) aborta (fail-closed)."
+     ]
+    }
+   },
+   "depende_de": [],
+   "conexiones_detalle": [],
+   "cruce": "CONFIRMADA",
+   "bottom_up": [
+    "BU08"
+   ],
+   "funcional": "AUSENTE",
+   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)"
+  }
+ ],
+ "huecos": {
+  "declarado_sin_implementar": [
+   "C13",
+   "C21"
+  ],
+  "real_sin_lista_top_down": [],
+  "duplicado": [
+   "BU05",
+   "C09",
+   "C20"
+  ],
+  "roto": [
+   "C05",
+   "C16",
+   "BU11"
+  ],
+  "desconectado_elementos": [
+   "06_Herramientas_Auditor/tgd_agents_conforme.py",
+   "06_Herramientas_Auditor/tgd_router_intencion.py",
+   "06_Herramientas_Auditor/tgd_sugeridor_patrones.py",
+   "06_Herramientas_Auditor/tgd_trigger_engine.py",
+   "06_Herramientas_Auditor/tgd_view_progreso.py",
+   "06_Herramientas_Auditor/validar_json_v2.py"
+  ],
+  "sin_juez_adrs": [
+   "ADR-000",
+   "ADR-001",
+   "ADR-002",
+   "ADR-003",
+   "ADR-004",
+   "ADR-005",
+   "ADR-006",
+   "ADR-007",
+   "ADR-008",
+   "ADR-009",
+   "ADR-010",
+   "ADR-011",
+   "ADR-012",
+   "ADR-013",
+   "ADR-014",
+   "ADR-015",
+   "ADR-016",
+   "ADR-017",
+   "ADR-018",
+   "ADR-019",
+   "ADR-020",
+   "ADR-021",
+   "ADR-022",
+   "ADR-023",
+   "ADR-024",
+   "ADR-026",
+   "ADR-027",
+   "ADR-028",
+   "ADR-031",
+   "ADR-050",
+   "ADR-068",
+   "ADR-069",
+   "ADR-070",
+   "ADR-071",
+   "ADR-072",
+   "ADR-CAFE-01",
+   "ADR-MICROTEST-CTX",
+   "ADR-T14-MULTIMEDIA_USB-001",
+   "PDR-000",
+   "PDR-001",
+   "PDR-002",
+   "PDR-003",
+   "PDR-004",
+   "PDR-005",
+   "PDR-006",
+   "PDR-007",
+   "PDR-008",
+   "PDR-009",
+   "PDR-010",
+   "PDR-011"
+  ],
+  "sin_denominador_checks": [
+   "F01",
+   "F02",
+   "F03",
+   "F04",
+   "F05",
+   "F06",
+   "F07",
+   "F08",
+   "F10",
+   "F11",
+   "F12",
+   "F13",
+   "F14",
+   "A01",
+   "A02",
+   "A03",
+   "A04",
+   "H06",
+   "H08",
+   "NEW-02",
+   "NEW-05",
+   "PREFLIGHT",
+   "DFD-1",
+   "DFD-2",
+   "DFD-3",
+   "DFD-4",
+   "DFD-5",
+   "MONO",
+   "OBS-1",
+   "SPEC-ANCLA",
+   "FIX-REPORTED",
+   "PARED-PUERTA",
+   "INTEGRIDAD-DECISION",
+   "ADVERSARIAL-VERIFIED"
+  ],
+  "no_verificado": [
+   {
+    "elemento": "01_Motor_SSoT/tgd_amend.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_amend.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_apply_change.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_apply_change.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_battery.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_battery.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_battery_f10.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_battery_f10.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_battery_f11.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_battery_f11.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_battery_f11b.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_battery_f11b.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_battery_f11c.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_battery_f11c.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_battery_f11d.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_battery_f11d.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_battery_f15.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_battery_f15.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_battery_f16.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_battery_f16.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_battery_f8.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_battery_f8.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_battery_f9.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_battery_f9.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_broker.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_broker.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_check_54.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_check_54.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_checks_v2.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_checks_v2.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_common.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_common.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_connections_check.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_connections_check.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_connections_index.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_connections_index.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_contract_scan.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_contract_scan.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_diagnostic_check.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_diagnostic_check.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_dict_check.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_dict_check.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_evolve.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_evolve.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_generate_estado.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_generate_estado.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_generate_project_docs.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_generate_project_docs.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_generate_views.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_generate_views.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_graph.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_graph.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_init.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_init.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_jev_api.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_jev_api.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_manifest.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_manifest.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_memory.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_memory.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_memory_compiler.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_memory_compiler.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_microtest_f11.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_microtest_f11.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_obs.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_obs.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_orchestrator.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_orchestrator.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_package.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_package.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_pattern_arbiter.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_pattern_arbiter.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_preflight.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_preflight.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_restore.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_restore.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_sanitize.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_sanitize.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_seed_data.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_seed_data.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_tasks_check.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_tasks_check.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "01_Motor_SSoT/tgd_telemetry.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 01_Motor_SSoT/tgd_telemetry.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "06_Herramientas_Auditor/kit_dominios/tgd_criteria_runner.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 06_Herramientas_Auditor/kit_dominios/tgd_criteria_runner.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "06_Herramientas_Auditor/kit_dominios/tgd_domain_adapter.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 06_Herramientas_Auditor/kit_dominios/tgd_domain_adapter.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "06_Herramientas_Auditor/kit_dominios/tgd_domain_diag.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 06_Herramientas_Auditor/kit_dominios/tgd_domain_diag.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "06_Herramientas_Auditor/kit_dominios/tgd_domain_evaluator.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 06_Herramientas_Auditor/kit_dominios/tgd_domain_evaluator.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "06_Herramientas_Auditor/kit_dominios/tgd_domain_extractor.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 06_Herramientas_Auditor/kit_dominios/tgd_domain_extractor.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "06_Herramientas_Auditor/kit_dominios/tgd_domain_runner.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 06_Herramientas_Auditor/kit_dominios/tgd_domain_runner.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "06_Herramientas_Auditor/tgd_agents_conforme.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 06_Herramientas_Auditor/tgd_agents_conforme.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "06_Herramientas_Auditor/tgd_cierre_sesion.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 06_Herramientas_Auditor/tgd_cierre_sesion.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "06_Herramientas_Auditor/tgd_criteria_runner.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 06_Herramientas_Auditor/tgd_criteria_runner.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "06_Herramientas_Auditor/tgd_domain_adapter.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 06_Herramientas_Auditor/tgd_domain_adapter.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "06_Herramientas_Auditor/tgd_domain_diag.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 06_Herramientas_Auditor/tgd_domain_diag.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "06_Herramientas_Auditor/tgd_domain_evaluator.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 06_Herramientas_Auditor/tgd_domain_evaluator.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "06_Herramientas_Auditor/tgd_domain_extractor.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 06_Herramientas_Auditor/tgd_domain_extractor.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "06_Herramientas_Auditor/tgd_domain_runner.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 06_Herramientas_Auditor/tgd_domain_runner.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "06_Herramientas_Auditor/tgd_ley9_check.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 06_Herramientas_Auditor/tgd_ley9_check.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "06_Herramientas_Auditor/validar_json_v2.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 06_Herramientas_Auditor/validar_json_v2.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "07_Mecanismos_Dominio/tgd_criteria_runner.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 07_Mecanismos_Dominio/tgd_criteria_runner.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "07_Mecanismos_Dominio/tgd_domain_adapter.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 07_Mecanismos_Dominio/tgd_domain_adapter.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "07_Mecanismos_Dominio/tgd_domain_diag.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 07_Mecanismos_Dominio/tgd_domain_diag.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "07_Mecanismos_Dominio/tgd_domain_evaluator.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 07_Mecanismos_Dominio/tgd_domain_evaluator.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "07_Mecanismos_Dominio/tgd_domain_extractor.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 07_Mecanismos_Dominio/tgd_domain_extractor.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "07_Mecanismos_Dominio/tgd_domain_runner.py",
+    "hueco": "comportamiento",
+    "comando": "python -B 07_Mecanismos_Dominio/tgd_domain_runner.py (no ejecutado: escritura potencial / requiere args)"
+   },
+   {
+    "elemento": "criteria:DIARY_FROM_READONLY_PASS",
+    "hueco": "cotejo no ejecutable",
+    "comando": "dos corridas de tgd_validate.py → SELECT COUNT(*) FROM defect_log WHERE fallo_id='NEW-01' AND estado='ROJO' AND id > <inicial> = 0",
+    "error": "OperationalError: near \"dos\": syntax error"
+   },
+   {
+    "elemento": "criteria:F21-IMPACTO",
+    "hueco": "cotejo no ejecutable",
+    "comando": "en copia desechable: (a) mutar los módulos de la pared y la puerta y correr la pared con spec contract_sync sin impacto → exit 1 con PREFLIGHT_IMPACTO_NO_VISIBLE; (b) la misma spec con impacto declara",
+    "error": "OperationalError: near \"en\": syntax error"
+   },
+   {
+    "elemento": "criteria:CRIT-083-5",
+    "hueco": "cotejo no ejecutable",
+    "comando": "re-derivación SELECT: fases por regex con (?:\\.\\d+)? da F22-Q-V8=73, V8.1=9, V8.2=6 (suman 88); negativa: regex sin puntos → 88 fusionadas → ROJO",
+    "error": "OperationalError: near \"re\": syntax error"
+   },
+   {
+    "elemento": "criteria:CRIT-068-1",
+    "hueco": "cotejo no ejecutable",
+    "comando": "SELECT de claves con LIKE '%\\%' en las tablas gobernadas + revisión de los upserts: la clave nace de canon(), no de os.path.join",
+    "error": "OperationalError: near \"con\": syntax error"
+   },
+   {
+    "elemento": "criteria:CRIT-068-2",
+    "hueco": "cotejo no ejecutable",
+    "comando": "prueba cruzada: extraer en ambos SO → tgd_validate VERDE con GSH idéntico → SELECT COUNT(*) contracts = 43 en ambos",
+    "error": "OperationalError: near \"prueba\": syntax error"
+   },
+   {
+    "elemento": "criteria:CRIT-083-1",
+    "hueco": "cotejo no ejecutable",
+    "comando": "sql:SELECT COUNT(*) FROM contracts WHERE ruta_archivo LIKE '%tgd_unificar%' OR ruta_archivo LIKE '%tgd_cierre%' = 0 y glob 06_Herramientas_Auditor/tgd_unificar_vistas.py = 1",
+    "error": "OperationalError: near \"sql\": syntax error"
+   },
+   {
+    "elemento": "criteria:CRIT-083-2",
+    "hueco": "cotejo no ejecutable",
+    "comando": "sql:SELECT COUNT(*) FROM deliverables WHERE sha256 NOT GLOB '[0-9a-f]*' OR sha256 LIKE 'PENDIENTE%' = 0 y la negativa demostrada en el log de batería (sha='PENDIENTE' → ROJO)",
+    "error": "OperationalError: near \"sql\": syntax error"
+   },
+   {
+    "elemento": "criteria:CRIT-070-1",
+    "hueco": "cotejo no ejecutable",
+    "comando": "correr la vista y comparar cada número contra SELECT directo: coincidencia exacta",
+    "error": "OperationalError: near \"correr\": syntax error"
+   },
+   {
+    "elemento": "criteria:C-MULTIMEDIA_USB-MOD-10",
+    "hueco": "cotejo no ejecutable",
+    "comando": "SELECT COUNT(*) AS total FROM modulos WHERE modulo LIKE 'MM-%' HAVING COUNT(*) <> 10",
+    "error": "OperationalError: no such table: modulos"
+   },
+   {
+    "elemento": "criteria:C-MULTIMEDIA_USB-MOD-ACT",
+    "hueco": "cotejo no ejecutable",
+    "comando": "SELECT modulo, estado FROM modulos WHERE estado != 'activo'",
+    "error": "OperationalError: no such table: modulos"
+   },
+   {
+    "elemento": "criteria:C-MULTIMEDIA_USB-MOD-CICLO",
+    "hueco": "cotejo no ejecutable",
+    "comando": "SELECT modulo FROM modulos WHERE modulo LIKE 'MM-%' AND CAST(substr(modulo,4,2) AS INTEGER) NOT BETWEEN 1 AND 10",
+    "error": "OperationalError: no such table: modulos"
+   },
+   {
+    "elemento": "check:F01",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "81 rutas en figura = 81 rutas en diccionario · multiconjunto de rutas idéntico: ni duplicadas, ni sin dibujar, ni sin entrada"
+   },
+   {
+    "elemento": "check:F02",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "todo token usado en flujos activos está definido (átomo §7, registro de almacén o literal del dominio); 0 huérfanos"
+   },
+   {
+    "elemento": "check:F03",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "cerrado: ADR-011 declara que todo MCP con capacidad pasa por el Gate de Absorción"
+   },
+   {
+    "elemento": "check:F04",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "fail-closed declarado en PDR-003 con criterio GRAPH_FAIL_CLOSED: si el grafo no valida, corren TODOS los tests"
+   },
+   {
+    "elemento": "check:F05",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "homologados: D5 declara ser fuente única de reconstrucción, D8 declara reconstruible y el grafo lleva la arista D5 -deriva-> D8"
+   },
+   {
+    "elemento": "check:F06",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "definido en PDR-008: el registro inicial de skills y decisiones se llena en N0/N1 antes de encender el gate"
+   },
+   {
+    "elemento": "check:F07",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "el juez P8 existe con sus flujos: P6.3 → P8 (acta sin firmar) y P8 → D6 (acta firmada). El Gate calcula, el Juez firma"
+   },
+   {
+    "elemento": "check:F08",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "todas las escrituras a D1 salen de P1 (escritor único respetado)"
+   },
+   {
+    "elemento": "check:F10",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "el generador P9 existe con su flujo P9 → P7 (README regenerado ingresa al acta/publicación)"
+   },
+   {
+    "elemento": "check:F11",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "el acta (D6/acta) incluye evidencia ( raiz_firmada + { entrada_evidencia } ): cada veredicto cita la raíz Merkle y las entradas que lo respaldan"
+   },
+   {
+    "elemento": "check:F12",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "el almacén D9 (cola de revisión humana) existe con flujos que lo alimentan"
+   },
+   {
+    "elemento": "check:F13",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "ADR-003 declara límite máximo de fan-out con criterio CONTRACT_FANOUT_EXCEEDED"
+   },
+   {
+    "elemento": "check:F14",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "la pausa por desvío emite 'notificación de pausa' (P6.2 → E2): el propietario se entera en el acto"
+   },
+   {
+    "elemento": "check:A01",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "resuelto en PDR-009: los tests del propio gate son efímeros (se regeneran por ciclo, no son código de producto) y el gate se prueba con un doble en memoria"
+   },
+   {
+    "elemento": "check:A02",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "el turno de lectura exige el flujo 'grafo sincronizado' (D7 → P4): el lector se bloquea hasta la sincronización"
+   },
+   {
+    "elemento": "check:A03",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "resuelto en PDR-010: SLA para conflictos, con escalado y decaimiento del flujo (no del sistema) y criterio HUMAN_SLA_EXPIRED"
+   },
+   {
+    "elemento": "check:A04",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "las objeciones entran a P6.1 como insumo obligatorio, con criterio GATE_BLIND_TO_OBJECTIONS: sin disenso evaluado no hay veredicto"
+   },
+   {
+    "elemento": "check:H06",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "todo extremo de las 637 aristas activas es un nodo declarado y el grafo es acíclico en autoridad (las aristas deprecadas decaen con motivo, no se borran) · 12 c"
+   },
+   {
+    "elemento": "check:H08",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "todo escritor real por flujos tiene su fila en store_writers y stores.writer es escritor primario con flujo activo"
+   },
+   {
+    "elemento": "check:NEW-02",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "EVIDENCIA_ANCLA_ROTA: la evidencia estable (FIX_REPORTs, changespecs, logs históricos) ≠ firmada — la historia de remediación se reescribió tras la publicación "
+   },
+   {
+    "elemento": "check:NEW-05",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "memoria anclada (generación 1): 42 patrones activos con taxonomía cerrada, esquema JSON válido, confianza ∈ [0,1] y origen hash presente — la memoria consulta, "
+   },
+   {
+    "elemento": "check:PREFLIGHT",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "dataset de intentos peligrosos reconciliado: 128 línea(s) en el jsonl = MAX(id) de preflight_rejects · última línea con su reject_id y sha256 — el archivo y la "
+   },
+   {
+    "elemento": "check:DFD-1",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "todas las composiciones de flujos activos usan átomos, registros o literales definidos"
+   },
+   {
+    "elemento": "check:DFD-2",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "todo proceso y todo almacén participa en al menos un flujo activo (cero huérfanos)"
+   },
+   {
+    "elemento": "check:DFD-3",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "fail-closed garantizado: grafo dudoso ⇒ corren todos los tests; desvío ⇒ PAUSA con commit bloqueado y notificación al propietario"
+   },
+   {
+    "elemento": "check:DFD-4",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "toda flecha activa une nodos declarados (procesos, almacenes o entidades del SSoT): el orden es verificable"
+   },
+   {
+    "elemento": "check:DFD-5",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "sin procesos duplicados; escritor único de D1: P1; última palabra del veredicto: juez distinto del gate que calcula"
+   },
+   {
+    "elemento": "check:MONO",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "versión de esquema monótona: declarada v11, motor soporta hasta v11; las migraciones anclan la versión solo si es mayor (criterio F12-SCHEMA-MONOTONA, enmienda "
+   },
+   {
+    "elemento": "check:OBS-1",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "delivered == running: último ZIP F22L_RECUPERACION_GOBERNANZA.zip (sha256 a532760a1868…) declara GSH 833f1bd323fd… == GSH del taller (523 entregas registradas)"
+   },
+   {
+    "elemento": "check:SPEC-ANCLA",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "SPEC-ANCLA: diario de specs firmado · sha256 40de8bb6a41fa2b4… (363 specs)"
+   },
+   {
+    "elemento": "check:FIX-REPORTED",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "FIX_REPORTED: 28 reportes en disco verificables (glob FIX_REPORT_*.json — hotfix F22-Q-T05/ADR-046) · 199 changesets post-288 con FIX_REPORT de fase en la raíz "
+   },
+   {
+    "elemento": "check:PARED-PUERTA",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "PARED-PUERTA: 12 ops con forma declarada y 2 con rutas (AST pared == AST puerta, drift 0 — F22-N-T01/H2)"
+   },
+   {
+    "elemento": "check:INTEGRIDAD-DECISION",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "INTEGRIDAD-DECISION: 20 decision(es) con firma · 2 task(s) con jurisdicción · 0 auto-ratificaciones/usurpaciones/autorreferencias post-umbral #289 (F22-Q-T10, A"
+   },
+   {
+    "elemento": "check:ADVERSARIAL-VERIFIED",
+    "hueco": "denominador no declarado en el detalle",
+    "comando": "python -B 01_Motor_SSoT/tgd_validate.py",
+    "detalle": "ADVERSARIAL-VERIFIED: adversarialidad del motor como LEY — 27 mutacion(es) post-umbral #319 con batería registrada y proof anclado; 0 drift clandestino (F22-Q-T"
+   }
+  ],
+  "sin_juez_adrs_n": 50,
+  "real_no_listada": [
+   {
+    "id": "BU02",
+    "nombre": "NUCLEO_SSOT_GUARD",
+    "nota": "tiene ley (ADR-015/013/010) y funciona (GSH/guard medidos), pero no aparece como capacidad en la lista top-down del Propietario; se mapea parcialmente a C02/C08/C15."
+   }
+  ]
+ }
+}

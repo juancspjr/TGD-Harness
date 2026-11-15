@@ -1,0 +1,18 @@
+usage: tgd_generate_project_docs.py [-h] --decision DECISION [--slug SLUG]
+                                    [--specs SPECS] [--evidencia EVIDENCIA]
+                                    [--salida SALIDA]
+
+Documentación de proyecto desde el SSoT (TGD)
+
+options:
+  -h, --help            show this help message and exit
+  --decision DECISION   id de la decisión que gobierna el dominio a documentar
+  --slug SLUG           prefijo de los archivos (default: derivado del id de
+                        la decisión)
+  --specs SPECS         directorio con las changespecs del dominio
+                        (declaraciones)
+  --evidencia EVIDENCIA
+                        directorio de evidencia para el inventario y
+                        veredictos
+  --salida SALIDA       directorio de salida (default: C:\Users\juancarlos\TGD
+                        \taller\05_Documentacion_Proyecto)

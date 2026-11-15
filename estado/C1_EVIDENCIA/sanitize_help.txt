@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\juancarlos\TGD\taller\01_Motor_SSoT\tgd_sanitize.py", line 235, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\juancarlos\TGD\taller\01_Motor_SSoT\tgd_sanitize.py", line 195, in main
+    raise RuntimeError("no se encontró la línea CLAVE_RAIZ a parchear")
+RuntimeError: no se encontró la línea CLAVE_RAIZ a parchear

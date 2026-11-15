@@ -1,0 +1,29 @@
+usage: tgd_memory.py [-h] [--semilla] [--pre SPEC.JSON] [--explica CODIGO]
+                     [--completo] [--vault VAULT] [--confirmar-consulta]
+                     [--autoriza AUTORIZA]
+
+Buscador de la Memoria Evolutiva (ADR-018) — PULL PURO: el agente pregunta, no
+se le inyecta. No existe modo --push ni inyección automática de patrones en el
+contexto del agente.
+
+options:
+  -h, --help            show this help message and exit
+  --semilla             Paso 2¾: siembra system_patterns desde la bóveda
+                        heredada
+  --pre SPEC.JSON       buscador pre-vuelo (pull): los 3-5 patrones más
+                        relevantes para la changespec, rankeados por confianza
+                        × frecuencia — consúltalo SIEMPRE antes de aplicar la
+                        spec
+  --explica CODIGO      búsqueda post-fallo (pull): patrones que casan con el
+                        código de aborto/check (≥3 caracteres, tope 10 salvo
+                        --completo)
+  --completo            desactiva el tope de --explica (dump CONSCIENTE de la
+                        bóveda: no cuenta como telemetría de uso, ADR-019 §4)
+  --vault VAULT         ruta de la bóveda heredada (default: raíz del paquete)
+  --confirmar-consulta  Fase 8 (ADR-019 §3): con --pre, delega a tgd_amend el
+                        registro gobernado de la consulta (telemetría por
+                        (patrón, changeset)); REQUIERE --pre — solo, aborta
+                        CONFIRMA_SIN_PRE
+  --autoriza AUTORIZA   decisión accepted LOCAL que autoriza la siembra
+                        (default: ADR-018, la enmienda de la capa; un proyecto
+                        nuevo cita la suya)

@@ -1,0 +1,11 @@
+usage: tgd_domain_runner.py [-h] --descriptor DESCRIPTOR --out-dir OUT_DIR
+                            [--fase FASE]
+
+Runner T14: absorción automática de dominios (M0-M4 + spec canónica). Sin
+argumentos no hace nada.
+
+options:
+  -h, --help            show this help message and exit
+  --descriptor DESCRIPTOR
+  --out-dir OUT_DIR
+  --fase FASE

@@ -1,0 +1,37 @@
+VISTA_PROGRESO · F22-Q-V8.1 · observación de progreso (re-derivada del diario)
+==============================================================================
+GSH: 833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08
+eslabones totales: 523 · contratos: 44 · criteria: 212 (212 con ADR)
+cobertura criteria→ADR: 212/212 = 100.00% · ventana: criteria con decision_id / total criteria (SELECT ro)
+tasks: 230/252 completadas · deudas abiertas: 31/46
+tasa de ROJO del diario: 2.0767% · ventana: defect_log ROJO/(ROJO+VERDE) · 49308 filas · histórico completo
+ruido de cadena (real): 36 motivos duplicados · 13 auto-anclajes · ventana: changesets.motivo · 523 eslabones · duplicados = mismo texto exacto
+preflight_rejects: 128 · hallazgos manuales acumulados: 373
+
+trayectoria (eslabones por fase — changesets JOIN tasks):
+  SIN-FASE                212
+  F22-Q-V8                124
+  F22-M-02                 27
+  F22-Q-V5                 14
+  F22-Q-T04                13
+  F22-Q-T11-ADV            11
+  F22-G                     5
+  F22-Q-T12                 5
+  F22-N-T01                 4
+  F02                       3
+  F22-I                     3
+  F22-C                     3
+  F22-Q-T05                 3
+  F22-Q-T08                 3
+  F22-Q-V7                  3
+  F22-L                     2
+  F22-Q-T10                 2
+  F22-Q-T14                 2
+  F22-Q-V9                  2
+  F22-B                     1
+  F22-F                     1
+  F22-Q-T06                 1
+  F22-Q-T07                 1
+  F22-Q-T11                 1
+
+sagas V (madurez comparada): F22-Q-V5.2=14, F22-Q-V7=3, F22-Q-V8=73, F22-Q-V8.1=9, F22-Q-V8.2=6, F22-Q-V8.3=7, F22-Q-V8.4=16, F22-Q-V8.5=13, F22-Q-V9=2

@@ -1,0 +1,14 @@
+usage: tgd_pattern_arbiter.py [-h] [--resolver] [--escanar] [--revalidar]
+                              [--extraer OP] [--agente AGENTE]
+
+F16 · árbitro de patrones de forma (ADR-027): valida contra el código
+
+options:
+  -h, --help       show this help message and exit
+  --resolver       resuelve las pattern_propuestas pendientes contra el código
+                   local
+  --escanar        detecta drift de módulo y marca requiere_revalidacion=1
+  --revalidar      re-extrae la forma de los patrones marcados y limpia el
+                   flag
+  --extraer OP     inspección: imprime la forma que op_<OP> lee (AST)
+  --agente AGENTE

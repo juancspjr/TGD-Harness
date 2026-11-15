@@ -1,0 +1,19 @@
+usage: tgd_memory_compiler.py [-h] [--salida SALIDA] [--probar]
+                              [--generacion GENERACION] [--telemetria]
+
+Compilador de la Bóveda de Patrones (ADR-018)
+
+options:
+  -h, --help            show this help message and exit
+  --salida SALIDA       ruta de la bóveda compilada (default: raíz del
+                        paquete)
+  --probar              ejecuta los chequeos y reporta SIN escribir
+                        (auditoría)
+  --generacion GENERACION
+                        generación a estampar (default: MEMORIA_GENERACION de
+                        ssot_meta o 1)
+  --telemetria          Fase 8 (ADR-019 §5b): estampa el campo DERIVADO
+                        confianza_estimada {estimada, wilson_95, n_usos} por
+                        patrón con telemetría — junto al prior curado INTACTO;
+                        la bóveda jamás lleva telemetría cruda (RI-8 extendido
+                        al dataset)

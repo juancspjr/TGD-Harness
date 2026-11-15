@@ -1,0 +1,10 @@
+usage: tgd_generate_estado.py [-h] [--salida SALIDA] [--verificar]
+
+Documentación de estado epistémico desde el SSoT (TGD, ADR-028)
+
+options:
+  -h, --help       show this help message and exit
+  --salida SALIDA
+  --verificar      no escribe: compara el documento en disco contra el estado
+                   vigente (ancla GSH + digest por sección) y reporta
+                   FRESCO/STALE y «se tocó de más» (F18-REGIMEN)

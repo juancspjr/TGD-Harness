@@ -1,0 +1,13 @@
+usage: tgd_package.py [-h] [--salida SALIDA] [--solo-pruebas] [--solo-zip]
+
+Empaquetado de auditoría TGD con prueba de aceptación
+
+options:
+  -h, --help       show this help message and exit
+  --salida SALIDA
+  --solo-pruebas   solo corre la batería adversarial sobre copias (no re-
+                   empaqueta)
+  --solo-zip       re-empaqueta sin re-correr aceptación/batería/ataques: para
+                   incluir evidencia viva acumulada DESPUÉS de una corrida
+                   completa (tgd_logs_v6_fix está fuera del ancla; el
+                   manifiesto firmado no cambia)
