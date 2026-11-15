@@ -1,11 +1,15 @@
 {
- "fase": "MODO OBJETIVOS · O-D estado veraz",
- "derivado": true,
- "fuente": "SSoT (ssot_meta, changesets, capabilities, criteria, debts, contracts, validate --json)",
  "gsh": "3debae7ddbddea5fced8ebc99516db5df89339795ff2ccc95cb500c6d1b49e99",
  "max_changeset": 534,
+ "changesets_aplicados": 456,
  "adv_umbral": "#528",
  "adv_frescura_desde": "#529",
+ "cap_desde": "#525",
+ "capacidades": 23,
+ "criterios": 221,
+ "criterios_ejecutado": 14,
+ "deudas_abiertas": 36,
+ "contratos": 48,
  "validate": {
   "veredicto": "ROJO",
   "n_conformes": 60,
@@ -14,21 +18,15 @@
    "PATTERN"
   ]
  },
- "capacidades": 23,
- "criterios": 221,
- "criterios_ejecutado": 14,
- "deudas_abiertas": 36,
  "denominador": "fijo: len(PRUEBAS)=95 (SIN registro de ciclo de vida: O-C pendiente)",
- "lotes_aplicados": {
-  "ADV": "#528 (ADV_UMBRAL)",
-  "BAT-F": "#529 (ADV_FRESCURA_DESDE)",
-  "INSTRUMENTO": "#533 (contrato maquina + spec gobernada)",
-  "MEM-FASE": "#534"
- },
- "gobernador": {
-  "sin_pago_consecutivos": 0,
-  "dispara": false
- },
- "historia": "archivo historico en ADV_CHECKPOINT_HISTORICO.json; sus afirmaciones de estado quedaron superadas por esta derivacion",
- "generado": "2026-11-15T15:50:24"
+ "generado": "2026-11-15T16:49:25",
+ "derivado_de": [
+  "ssot_meta",
+  "changesets",
+  "capabilities",
+  "criteria",
+  "debts",
+  "contracts",
+  "tgd_validate --json"
+ ]
 }

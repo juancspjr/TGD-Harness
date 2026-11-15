@@ -93,6 +93,7 @@ def escanear_prosa(obj, real, path=""):
 
 real = derivar()
 (E / "CHECKPOINT_VERAZ.json").write_text(json.dumps(real, ensure_ascii=False, indent=1), encoding="utf-8")
+(E / "ADV_CHECKPOINT.json").write_text(json.dumps(real, ensure_ascii=False, indent=1), encoding="utf-8")
 print("CHECKPOINT_VERAZ:", json.dumps({k: real[k] for k in ("gsh", "max_changeset", "adv_umbral", "validate")},
                                       ensure_ascii=False))
 
