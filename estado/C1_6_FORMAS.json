@@ -1,13 +1,13 @@
 {
  "total": 212,
  "por_forma": {
-  "existencia_de_lo_declarado": 24,
+  "existencia_de_lo_declarado": 23,
   "ninguna": 49,
   "validez_estructural": 25,
   "igualdad_hash": 48,
   "contencion": 41,
   "biyeccion": 11,
-  "ejecutabilidad": 14
+  "ejecutabilidad": 15
  },
  "criterios": [
   {
