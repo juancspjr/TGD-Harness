@@ -2,23 +2,23 @@
 
 > README dinámico: lo regenera P9 (Generador de README) desde el SSoT tras cada cambio estructural (PDR-005). No se escribe a mano ni envejece.
 >
-> GLOBAL_STATE_HASH: `833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08`
+> GLOBAL_STATE_HASH: `dd150b12e4ad55d6a663a98d4ccf4e3f52133ab5393dea998acd14cc972b71a3`
 
 El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`, ADR-010). La tríada documental, el README y los diagramas son vistas regeneradas por script; la coherencia no se declara, se calcula.
 
 ## Estado del sistema
 
-- Decisiones Nivel 1: **83** (52 ADRs · 31 PDRs)
-- Criterios verificables con código estable: **212**
+- Decisiones Nivel 1: **84** (52 ADRs · 32 PDRs)
+- Criterios verificables con código estable: **217**
 - Procesos en el DFD: **22** · Almacenes D1–D9: **16**
 - Flujos activos (rutas): **81** · Átomos del diccionario: **46**
-- Contratos de código vigentes: **44** (generados por AST)
+- Contratos de código vigentes: **46** (generados por AST)
 
 ## El motor (scripts con contrato, F09)
 
 | Script | Símbolos | Conexiones | Autoriza (Nivel 1) |
 |---|---|---|---|
-| `tgd_amend.py` | 31 | 6 | ADR-010 ADR-012 ADR-015 PDR-011 |
+| `tgd_amend.py` | 31 | 7 | ADR-010 ADR-012 ADR-015 PDR-011 |
 | `tgd_apply_change.py` | 25 | 2 | ADR-001 ADR-006 ADR-010 |
 | `tgd_audit.py` | 10 | 2 | ADR-014 ADR-021 ADR-024 |
 | `tgd_battery.py` | 30 | 8 | — |
@@ -32,13 +32,15 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_battery_f8.py` | 17 | 2 | ADR-012 ADR-019 PDR-009 |
 | `tgd_battery_f9.py` | 5 | 2 | ADR-010 ADR-020 |
 | `tgd_broker.py` | 19 | 1 | ADR-010 ADR-011 ADR-012 ADR-015 |
+| `tgd_capability_check.py` | 6 | 0 | ADR-074 |
+| `tgd_capability_registry.py` | 4 | 1 | ADR-074 |
 | `tgd_check_54.py` | 7 | 1 | ADR-027 ADR-042 ADR-053 ADR-068 ADR-069 |
 | `tgd_checks_v2.py` | 22 | 4 | ADR-004 ADR-010 ADR-012 ADR-013 ADR-015 |
 | `tgd_common.py` | 33 | 0 | ADR-001 ADR-003 ADR-010 ADR-012 ADR-015 |
 | `tgd_connections_check.py` | 2 | 1 | ADR-010 ADR-015 ADR-039 |
 | `tgd_connections_index.py` | 4 | 1 | ADR-010 ADR-015 ADR-039 |
 | `tgd_contract_scan.py` | 7 | 2 | ADR-003 ADR-010 |
-| `tgd_diagnostic_check.py` | 16 | 4 | ADR-018 ADR-026 ADR-039 ADR-043 ADR-046 ADR-047 |
+| `tgd_diagnostic_check.py` | 16 | 5 | ADR-018 ADR-026 ADR-039 ADR-043 ADR-046 ADR-047 |
 | `tgd_dict_check.py` | 3 | 1 | ADR-010 ADR-012 |
 | `tgd_evolve.py` | 5 | 1 | ADR-016 ADR-017 ADR-018 |
 | `tgd_generate_estado.py` | 12 | 1 | ADR-028 |
@@ -60,7 +62,7 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_sanitize.py` | 4 | 1 | ADR-010 ADR-012 ADR-013 ADR-015 ADR-016 |
 | `tgd_seed_data.py` | 0 | 0 | ADR-000 ADR-001 ADR-010 |
 | `tgd_tasks_check.py` | 1 | 1 | ADR-010 ADR-015 ADR-039 |
-| `tgd_telemetry.py` | 22 | 3 | ADR-015 ADR-018 ADR-019 ADR-027 |
+| `tgd_telemetry.py` | 23 | 4 | ADR-015 ADR-018 ADR-019 ADR-027 |
 | `tgd_validate.py` | 32 | 8 | ADR-010 ADR-015 ADR-017 ADR-018 |
 
 ## Cómo se opera

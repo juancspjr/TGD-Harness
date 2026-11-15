@@ -985,3 +985,11 @@ def juez_cerrar_changeset(cur, changeset_id: int, estado: str, detalle: str = ""
         "memoria_generacion, n_ops, n_usos, veredicto_final, version_motor, ts) "
         "VALUES (?,?,?,?,?,?,?,?)",
         (changeset_id, proyecto_id, gen, n_ops, n_usos_real, veredicto, version, ahora))
+
+
+def op_capability_upsert(cur, op):
+    """C2 (ADR-074): siembra el registro de capacidades desde el archivo de datos
+    (fuente + sha en la spec; jamas rutas del motor en la spec). Op en tgd_telemetry
+    por el techo de exports (precedente #84/#97)."""
+    import tgd_capability_registry as _reg
+    _reg.sembrar_desde_fuente(cur, op["fuente"], op.get("fuente_sha256"))

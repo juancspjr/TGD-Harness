@@ -55,6 +55,61 @@
    "tipo": "tabla"
   },
   {
+   "alimenta_gate": false,
+   "lectores": {
+    "tgd_capability_check.py": 4
+   },
+   "lectores_gate": [],
+   "productor": "capabilities",
+   "tipo": "tabla"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "capability_checks",
+   "tipo": "tabla"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "capability_coverage",
+   "tipo": "tabla"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {
+    "tgd_capability_check.py": 1
+   },
+   "lectores_gate": [],
+   "productor": "capability_criteria",
+   "tipo": "tabla"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "capability_edges",
+   "tipo": "tabla"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {
+    "tgd_capability_check.py": 1
+   },
+   "lectores_gate": [],
+   "productor": "capability_modules",
+   "tipo": "tabla"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "capability_ops",
+   "tipo": "tabla"
+  },
+  {
    "alimenta_gate": true,
    "lectores": {
     "tgd_battery_f10.py": 1,
@@ -76,6 +131,7 @@
   {
    "alimenta_gate": true,
    "lectores": {
+    "tgd_capability_check.py": 1,
     "tgd_diagnostic_check.py": 1,
     "tgd_generate_estado.py": 1,
     "tgd_pattern_arbiter.py": 1,
@@ -154,6 +210,7 @@
    "alimenta_gate": true,
    "lectores": {
     "tgd_apply_change.py": 1,
+    "tgd_capability_check.py": 2,
     "tgd_generate_estado.py": 4,
     "tgd_generate_project_docs.py": 2,
     "tgd_generate_views.py": 1,
@@ -444,6 +501,8 @@
     "tgd_audit.py": 1,
     "tgd_battery_f11d.py": 1,
     "tgd_battery_f16.py": 1,
+    "tgd_capability_check.py": 2,
+    "tgd_capability_registry.py": 1,
     "tgd_checks_v2.py": 3,
     "tgd_common.py": 5,
     "tgd_connections_index.py": 1,
@@ -598,6 +657,15 @@
    "lectores": {},
    "lectores_gate": [],
    "productor": "AGENTS_NUCLEO_ANCLA",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {
+    "tgd_capability_check.py": 2
+   },
+   "lectores_gate": [],
+   "productor": "CAPACIDADES_SIN_NEGATIVA_DESDE",
    "tipo": "clave_ssot_meta"
   },
   {
@@ -949,6 +1017,7 @@
     "tgd_audit.py": 1,
     "tgd_battery_f11d.py": 1,
     "tgd_battery_f16.py": 1,
+    "tgd_capability_check.py": 1,
     "tgd_checks_v2.py": 2,
     "tgd_common.py": 3,
     "tgd_contract_scan.py": 1,
@@ -1103,6 +1172,7 @@
     "tgd_battery_f11.py": 3,
     "tgd_battery_f11b.py": 2,
     "tgd_broker.py": 1,
+    "tgd_capability_registry.py": 2,
     "tgd_common.py": 7,
     "tgd_evolve.py": 4,
     "tgd_graph.py": 4,
@@ -1142,6 +1212,20 @@
    },
    "lectores_gate": [],
    "productor": "SSOT_VERSION",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "TECHO_AMEND",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "TECHO_AMEND_PROXIMO",
    "tipo": "clave_ssot_meta"
   },
   {
@@ -1197,8 +1281,8 @@
  "generado_por": "tgd_connections_index.py",
  "resumen": {
   "alimenta_gate": 35,
-  "productores": 103,
-  "sin_gate": 68
+  "productores": 113,
+  "sin_gate": 78
  },
  "umbral_grandfathering": {
   "changeset_id": 257,

@@ -677,3 +677,9 @@ def check_54(conn):
     import tgd_check_54 as _c54
     return _c54.check_54(conn)
 
+
+
+# C2 (ADR-074): checks CAP-01..05 del registro de capacidades (aditivos; el
+# validador los extiende desde aqui para no sumar fanout en tgd_validate).
+import tgd_capability_check  # noqa: E402  (import al final: sin ciclo)
+CHECKS_CAP = tgd_capability_check.CHECKS_CAP

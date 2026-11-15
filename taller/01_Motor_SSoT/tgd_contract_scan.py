@@ -29,6 +29,8 @@ import tgd_telemetry
 # changeset F22-L, con contrato re-anclado y deuda DEUDA-F22L-TECHO-56K
 # registrada (revisar al próximo cambio de motor).
 LIMITES = {"limite_tamano": 57344, "limite_exports": 34, "limite_fanout": 8}
+# C2 (ADR-074): excepcion de techo para el dispatch de tgd_amend (precedente ADR-058)
+LIMITES_POR_ARCHIVO = {"tgd_amend.py": 61440}
 REF_RE = re.compile(r"(?:ADR|PDR)-\d{3}")
 
 
@@ -83,7 +85,7 @@ def extraer_contrato(ruta: str) -> dict:
         # al SO. El relpath nativo contaminaba la PK con el sep de quien corría
         # (H3: en Windows inserta 43 + retira 43 = 86 defectos, GSH cambia).
         "ruta_archivo": C.canon(os.path.relpath(ruta, os.path.dirname(C.DB_PATH))),
-        "limite_tamano": LIMITES["limite_tamano"],
+        "limite_tamano": LIMITES_POR_ARCHIVO.get(os.path.basename(ruta), LIMITES["limite_tamano"]),
         "limite_exports": LIMITES["limite_exports"],
         "limite_fanout": LIMITES["limite_fanout"],
         "simbolos": "\n".join(simbolos),

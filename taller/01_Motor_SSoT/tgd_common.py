@@ -226,7 +226,7 @@ TAXONOMIA_CERRADA = {
 # introduce la migración soporta lo que migra (precedente v4–v8).
 # F22-C (CS-B, ADR-035): SCHEMA_V10 — el enum de rol de impact_analyses
 # gana 'dependiente_transitivo' (misma técnica de tabla recreada).
-SCHEMA_VERSION_SOPORTADA = 11
+SCHEMA_VERSION_SOPORTADA = 12
 
 # ── Raíz de confianza (ADR-015) ──────────────────────────────────────────────
 # Sello de procedencia: marca el archivo como producido por este motor. Lo fijan

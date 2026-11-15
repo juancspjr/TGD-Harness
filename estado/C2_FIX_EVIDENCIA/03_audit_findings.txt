@@ -1,0 +1,5 @@
+sesion: F22-SES-055
+finding 525 OK
+hallazgo proof rancio OK
+finding 526 OK
+sesion cerrada VERDE

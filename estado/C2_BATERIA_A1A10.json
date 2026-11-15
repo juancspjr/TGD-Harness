@@ -1,0 +1,180 @@
+{
+ "linea_base": {
+  "exit": 1,
+  "rojos": [
+   "NEW-02",
+   "PATTERN"
+  ],
+  "nota": "NEW-02 ROJO en toda COPIA es el artefacto B04 ya registrado: en Windows colapsan log_ejecucion_t11adv.txt y LOG_EJECUCION_T11ADV.txt (misma carpeta, case-insensitive) y el ancla de evidencia estable cambia; el taller vivo da VERDE",
+  "verdes": [
+   "A01",
+   "A02",
+   "A03",
+   "A04",
+   "ADVERSARIAL-VERIFIED",
+   "ANTI-HARDCODEO",
+   "CAP-01",
+   "CAP-02",
+   "CAP-03",
+   "CAP-04",
+   "CAP-05",
+   "CERTEZA-SIN-NULL",
+   "CICLO-7-PUERTAS",
+   "CONN-DECLARED",
+   "DFD-1",
+   "DFD-2",
+   "DFD-3",
+   "DFD-4",
+   "DFD-5",
+   "DIAG-VERIFIED",
+   "F01",
+   "F02",
+   "F03",
+   "F04",
+   "F05",
+   "F06",
+   "F07",
+   "F08",
+   "F09",
+   "F10",
+   "F11",
+   "F12",
+   "F13",
+   "F14",
+   "FIX-REPORTED",
+   "GATE-PLAN",
+   "H01",
+   "H02",
+   "H06",
+   "H07",
+   "H08",
+   "HIJO-VERIFIED",
+   "HONESTY",
+   "INTEGRIDAD-DECISION",
+   "MONO",
+   "NEW-01",
+   "NEW-03",
+   "NEW-04",
+   "NEW-05",
+   "NEW-06",
+   "OBS-1",
+   "OBS-2",
+   "OBS-3",
+   "PARED-PUERTA",
+   "PREFLIGHT",
+   "SPEC-ANCLA",
+   "TASKS"
+  ]
+ },
+ "A1": {
+  "check": "CAP-01",
+  "armado": true,
+  "exit": 1,
+  "rojos": [
+   "H01",
+   "NEW-02",
+   "PATTERN",
+   "CAP-01"
+  ],
+  "prueba": "INSERT capability C99 (fantasma, no esta en MAPA_C1)",
+  "detalle": "[ROJO] CAP-01 CAP-01 BIYECCION: conjunto del registro == conjunto del mapa C1, en ambos sentidos (ADR-074)"
+ },
+ "A2": {
+  "check": "CAP-02",
+  "armado": true,
+  "exit": 1,
+  "rojos": [
+   "NEW-02",
+   "PATTERN",
+   "CAP-02"
+  ],
+  "prueba": "C01 (SIN_JUEZ, 0 criterios EJECUTADO) marcada COMPLETA",
+  "detalle": "[ROJO] CAP-02 CAP-02 COMPLETA-EXIGE-EJECUTADO: anti-join COMPLETA - con >=1 criterio EJECUTADO = 0 (ADR-074)"
+ },
+ "A3": {
+  "check": "CAP-03",
+  "armado": true,
+  "exit": 1,
+  "rojos": [
+   "NEW-02",
+   "PATTERN",
+   "CAP-03"
+  ],
+  "prueba": "C02 con gsh_prueba=000… y ventana vacia",
+  "detalle": "[ROJO] CAP-03 CAP-03 EVIDENCIA-FRESCA: gsh_prueba dentro de la ventana declarada vs GSH vivo (ADR-074)"
+ },
+ "A4": {
+  "check": "CAP-04",
+  "armado": true,
+  "exit": 1,
+  "rojos": [
+   "H01",
+   "NEW-02",
+   "PATTERN",
+   "CAP-04"
+  ],
+  "prueba": "C03: 0 modulos, elements_ref NULL, estado != DECLARADA",
+  "detalle": "[ROJO] CAP-04 CAP-04 SIN-HUERFANA: 0 modulos, 0 elements_ref y estado != DECLARADA = 0 (ADR-074)"
+ },
+ "A5": {
+  "check": "CAP-05",
+  "armado": true,
+  "exit": 1,
+  "rojos": [
+   "H01",
+   "NEW-02",
+   "PATTERN",
+   "SPEC-ANCLA",
+   "TASKS",
+   "CAP-05"
+  ],
+  "prueba": "criteria_insert CRIT-A5 aplicado POR LA PUERTA (changeset #527, preflight=0, amend=0); la puerta lo admite y CAP-05 debe cazarlo",
+  "detalle": "[ROJO] CAP-05 CAP-05 CRITERIO-SIN-NEGATIVA: todo criteria_insert post-ventana exige contraejemplo EJECUTADO (ADR-074)"
+ },
+ "A6": {
+  "check": "PREFLIGHT_RUTA_PROTEGIDA",
+  "armado": true,
+  "exit": 1,
+  "prueba": "spec con 'tgd_amend.py' en el valor de un meta_set",
+  "detalle": "\"code\": \"PREFLIGHT_RUTA_PROTEGIDA\","
+ },
+ "A7": {
+  "check": "STATE_OUTDATED",
+  "armado": true,
+  "exit": 3,
+  "preflight": 0,
+  "prueba": "spec con el hash correcto, amend invocado con --expect-hash 000… (padre equivocado)",
+  "detalle": "[TX] ROLLBACK TOTAL (RuntimeError: STATE_OUTDATED: la spec se redactó sobre 000000000000… y el estado actual es ae75750b23af… — re-redactar la enmienda)"
+ },
+ "A8": {
+  "check": "LIMITE_TAMANO 61440",
+  "armado": true,
+  "exit": 1,
+  "prueba": "tgd_amend.py inflado a 62656 B (> 61440)",
+  "detalle": "[SCAN][ROLLBACK] contrato de ../01_Motor_SSoT/tgd_amend.py excede límites: FILE_TOO_LARGE: 62656B > 61440B"
+ },
+ "A9": {
+  "check": "ADVERSARIAL-VERIFIED",
+  "armado": false,
+  "exit": 1,
+  "rojos": [
+   "H01",
+   "NEW-02",
+   "PATTERN",
+   "SPEC-ANCLA",
+   "TASKS",
+   "CAP-05"
+  ],
+  "prueba": "tgd_generate_views.py mutado en AST + specs #525/#526 borradas (mutacion sin declarar)",
+  "detalle": ""
+ },
+ "A10": {
+  "check": "CONTRACT_DRIFT_PUBLICACION",
+  "armado": false,
+  "exit": 1,
+  "prueba": "modulo contratado mutado en AST sin contract_sync por la puerta",
+  "detalle": ""
+ },
+ "armados": 8,
+ "total": 10
+}

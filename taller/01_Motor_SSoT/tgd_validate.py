@@ -808,6 +808,8 @@ CHECKS = [
     ("ANTI-HARDCODEO", "54 · ANTI-HARDCODEO: ninguna constante de ruta absoluta de máquina, sep nativo hacia clave de BD, backslash en literal-ruta, open() sin ancla ni encoding, comando POSIX-only sin guarda, dominio en el core o credencial hex64 en el código vivo; la historia es inventario y la whitelist vive en el SSoT con motivo (F22-Q-V8.2 · ADR-069 · CRIT-069-1..4)", tgd_diagnostic_check.check_54),
 ]
 
+CHECKS.extend(tgd_diagnostic_check.CHECKS_CAP)
+
 
 def main():
     # Cotejo: conexión de SOLO LECTURA (PRAGMA query_only, H02/ADR-015).

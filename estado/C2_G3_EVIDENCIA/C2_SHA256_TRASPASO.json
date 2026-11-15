@@ -1,0 +1,65 @@
+[
+ {
+  "archivo": "01_Motor_SSoT/tgd_capability_check.py",
+  "sandbox": "sandbox/C2_lote",
+  "sha256": "5adb26f59de8bb334353679fab5e533b0407d730f2a2a3ed2e2ddb3c152c571f",
+  "iguales": true,
+  "bytes": 5052
+ },
+ {
+  "archivo": "01_Motor_SSoT/tgd_capability_registry.py",
+  "sandbox": "sandbox/C2_lote",
+  "sha256": "b2ef76a8a3b37b66b3a4e7887c0a40ee2ff14487543b3c119365ac9481e1fb9e",
+  "iguales": true,
+  "bytes": 4952
+ },
+ {
+  "archivo": "01_Motor_SSoT/tgd_diagnostic_check.py",
+  "sandbox": "sandbox/C2_lote",
+  "sha256": "73a82f44c2087420278072c0e532504e1159655e9372013548baea573a05f385",
+  "iguales": true,
+  "bytes": 36482
+ },
+ {
+  "archivo": "01_Motor_SSoT/tgd_telemetry.py",
+  "sandbox": "sandbox/C2_lote",
+  "sha256": "0162bc107951ebcaa1218166788fecc058b41376ce30562ab68499d9fce9df3c",
+  "iguales": true,
+  "bytes": 54578
+ },
+ {
+  "archivo": "01_Motor_SSoT/tgd_amend.py",
+  "sandbox": "sandbox/C2_lote",
+  "sha256": "2d52c34105edf6b68fcdefe06f1e8f4b6b7826af3c992f0cd564b54526202630",
+  "iguales": true,
+  "bytes": 58650
+ },
+ {
+  "archivo": "01_Motor_SSoT/tgd_validate.py",
+  "sandbox": "sandbox/C2_lote",
+  "sha256": "fd46ad54c1c9a0bc10ef28d0c3d98b53077372908ba6e97970432425c8f35f4f",
+  "iguales": true,
+  "bytes": 56828
+ },
+ {
+  "archivo": "01_Motor_SSoT/tgd_common.py",
+  "sandbox": "sandbox/C2_lote",
+  "sha256": "166e874fd8587cfb57527f0e8a077e2248bce3832066e3b0303a3a58e92572a6",
+  "iguales": true,
+  "bytes": 36353
+ },
+ {
+  "archivo": "01_Motor_SSoT/tgd_contract_scan.py",
+  "sandbox": "sandbox/C2_lote",
+  "sha256": "cf7363c52814a19f8adef9da6dfb153a26b365c76783487863419f93c0c2f23d",
+  "iguales": true,
+  "bytes": 13485
+ },
+ {
+  "archivo": "01_Motor_SSoT/tgd_generate_views.py",
+  "sandbox": "sandbox/C2_fix_d2",
+  "sha256": "65eb26c8f0af83aaeabfdc3f00e2f526b163c298fecffc5d0ca634171e9a67c7",
+  "iguales": true,
+  "bytes": 39496
+ }
+]

@@ -1,0 +1,61 @@
+{
+ "backup": "custodia\\backup_c2_20261114_235925",
+ "archivos": [
+  {
+   "archivo": "01_Motor_SSoT/tgd_capability_check.py",
+   "sha_antes_taller": "(nuevo)",
+   "sha_sandbox": "5adb26f59de8bb33",
+   "sha_despues": "5adb26f59de8bb33",
+   "iguales": true
+  },
+  {
+   "archivo": "01_Motor_SSoT/tgd_capability_registry.py",
+   "sha_antes_taller": "(nuevo)",
+   "sha_sandbox": "c536abff07c28948",
+   "sha_despues": "c536abff07c28948",
+   "iguales": true
+  },
+  {
+   "archivo": "01_Motor_SSoT/tgd_diagnostic_check.py",
+   "sha_antes_taller": "5c496974665ea99b",
+   "sha_sandbox": "73a82f44c2087420",
+   "sha_despues": "73a82f44c2087420",
+   "iguales": true
+  },
+  {
+   "archivo": "01_Motor_SSoT/tgd_telemetry.py",
+   "sha_antes_taller": "31294c55028beeda",
+   "sha_sandbox": "d716a70c6acf288f",
+   "sha_despues": "d716a70c6acf288f",
+   "iguales": true
+  },
+  {
+   "archivo": "01_Motor_SSoT/tgd_amend.py",
+   "sha_antes_taller": "4751234c869580f8",
+   "sha_sandbox": "bf23273e3910ea35",
+   "sha_despues": "bf23273e3910ea35",
+   "iguales": true
+  },
+  {
+   "archivo": "01_Motor_SSoT/tgd_validate.py",
+   "sha_antes_taller": "28a65641d83e2412",
+   "sha_sandbox": "fd46ad54c1c9a0bc",
+   "sha_despues": "fd46ad54c1c9a0bc",
+   "iguales": true
+  },
+  {
+   "archivo": "01_Motor_SSoT/tgd_common.py",
+   "sha_antes_taller": "94b1b24161e5254e",
+   "sha_sandbox": "166e874fd8587cfb",
+   "sha_despues": "166e874fd8587cfb",
+   "iguales": true
+  },
+  {
+   "archivo": "01_Motor_SSoT/tgd_contract_scan.py",
+   "sha_antes_taller": "4d02a35e73c76f02",
+   "sha_sandbox": "cf7363c52814a19f",
+   "sha_despues": "cf7363c52814a19f",
+   "iguales": true
+  }
+ ]
+}

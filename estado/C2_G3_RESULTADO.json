@@ -1,0 +1,166 @@
+{
+ "preflight": {
+  "exit": 0,
+  "tail": [
+   "    \"tipo:criteria_insert\"",
+   "   ]",
+   "  ],",
+   "  \"contract_sync\": true",
+   " }",
+   "}"
+  ]
+ },
+ "amend": {
+  "exit": 0,
+  "tail": [
+   "   [CONTRATO] ../01_Motor_SSoT/tgd_restore.py: 5 símbolos, 1 conexiones, refs N1: ADR-010 ADR-015 ADR-038",
+   "   [CONTRATO] ../01_Motor_SSoT/tgd_sanitize.py: 4 símbolos, 1 conexiones, refs N1: ADR-010 ADR-012 ADR-013 ADR-015 ADR-016",
+   "   [CONTRATO] ../01_Motor_SSoT/tgd_seed_data.py: 0 símbolos, 0 conexiones, refs N1: ADR-000 ADR-001 ADR-010",
+   "   [CONTRATO] ../01_Motor_SSoT/tgd_tasks_check.py: 1 símbolos, 1 conexiones, refs N1: ADR-010 ADR-015 ADR-039",
+   "   [CONTRATO] ../01_Motor_SSoT/tgd_telemetry.py: 23 símbolos, 4 conexiones, refs N1: ADR-015 ADR-018 ADR-019 ADR-027",
+   "   [CONTRATO] ../01_Motor_SSoT/tgd_validate.py: 32 símbolos, 8 conexiones, refs N1: ADR-010 ADR-015 ADR-017 ADR-018",
+   "[TX]   op 09 · contract_sync (AST re-anclado)",
+   "[GRAFO] auto-derivación ADR-033: 7 nodo(s), 8 arista(s) (crit:CRIT:CAP-01, crit:CRIT:CAP-02, crit:CRIT:CAP-03, crit:CRIT:CAP-04, crit:CRIT:CAP-05, mod:tgd_capability_check.py…) — registro en graph_derivations",
+   "[GRAFO] reparación F22-I (ADR-037): 3 arista(s) 'usa' re-derivadas de contracts.conexiones",
+   "[TX] COMMIT · changeset #525 · 9 operaciones · hash final: bfc240d02ff5b4c5fd1ae9ca7d47fce7a4fea438319f426e07ab2f251d289a9a"
+  ]
+ },
+ "cierre": [
+  {
+   "cmd": [
+    "01_Motor_SSoT/tgd_generate_views.py"
+   ],
+   "exit": 1,
+   "tail": "ValueError: too many values to unpack (expected 5, got 7)"
+  },
+  {
+   "cmd": [
+    "01_Motor_SSoT/tgd_connections_index.py"
+   ],
+   "exit": 0,
+   "tail": "[CONNECTIONS-INDEX] sha256: 51b53210279549e5690f36ef51fa40affc03df0fc491f63a18914234a3a0649c"
+  },
+  {
+   "cmd": [
+    "01_Motor_SSoT/tgd_generate_estado.py"
+   ],
+   "exit": 0,
+   "tail": "[ESTADO] regeneración SOLICITADA (ADR-028) escrita en C:\\Users\\juancarlos\\TGD\\taller\\05_Documentacion_Proyecto\\TGD_ESTADO_CAPACIDADES.md"
+  },
+  {
+   "cmd": [
+    "06_Herramientas_Auditor/tgd_agents_card.py",
+    "--generar"
+   ],
+   "exit": 0,
+   "tail": "AGENTS.md regenerada (5255 B) · ancla a8db680bddc78f20…"
+  },
+  {
+   "cmd": [
+    "06_Herramientas_Auditor/tgd_agents_card.py",
+    "--check",
+    "stale",
+    "--salir"
+   ],
+   "exit": 0,
+   "tail": "VERDE STALE: tarjeta conforme (ADR-072)"
+  },
+  {
+   "cmd": [
+    "01_Motor_SSoT/tgd_manifest.py"
+   ],
+   "exit": 1,
+   "tail": "ValueError: too many values to unpack (expected 5, got 7)"
+  }
+ ],
+ "validate": [
+  {
+   "exit": 1,
+   "veredicto": "VEREDICTO: ROJO — 54/59 verificaciones conformes, 5 defecto(s) bloqueante(s)",
+   "rojos": [
+    {
+     "code": "H01",
+     "detalle": "biyección: 16 publicadas = 16 regenerables = 16 archivos en disco (conjuntos idénticos, cualquier extensión) · VIEW_EDITED_BY_HAND: README.md, TGD_01_ADRs.md, TGD_02_PDRs.md, TGD_03_DFDs.md, TGD_07_SSoT_DB.md, mermaid/er"
+    },
+    {
+     "code": "NEW-02",
+     "detalle": "hash de estado del SSoT ≠ firmado (MANIFEST_STATE_MISMATCH): la base cambió desde la publicación sin re-firmar · contratos del motor ≠ firmados: código del motor mutado tras la publicación (CONTRACT_DRIFT anclado por fir"
+    },
+    {
+     "code": "PATTERN",
+     "detalle": "PATTERN_SIN_FORMAS: 763 unidad(es) post-umbral (>176) y 0 patrón(es) de forma registrados (operation_type NULL) — el gate no puede certificar conformidad (prohibición 7: VERDE sin denominador real)"
+    },
+    {
+     "code": "SPEC-ANCLA",
+     "detalle": "SPEC_ANCLA_ROTA: changeset_spec ≠ firmado — spec persistida reescrita sin re-firmar (A10-redo)"
+    },
+    {
+     "code": "ADVERSARIAL-VERIFIED",
+     "detalle": "ADVERSARIAL-VERIFIED: ADVERSARIAL_SIN_BATERIA: changeset #525 aterriza mutación de motor (['tgd_amend.py', 'tgd_apply_change.py', 'tgd_audit.py']…) sin hallazgo tipo 'test' en audit_findings que lo cite (ADR-051 ii)"
+    }
+   ],
+   "cap": [
+    "[VERDE] CAP-01 CAP-01 BIYECCION: conjunto del registro == conjunto del mapa C1, en ambos sentidos (ADR-074)",
+    "[VERDE] CAP-02 CAP-02 COMPLETA-EXIGE-EJECUTADO: anti-join COMPLETA - con >=1 criterio EJECUTADO = 0 (ADR-074)",
+    "[VERDE] CAP-03 CAP-03 EVIDENCIA-FRESCA: gsh_prueba dentro de la ventana declarada vs GSH vivo (ADR-074)",
+    "[VERDE] CAP-04 CAP-04 SIN-HUERFANA: 0 modulos, 0 elements_ref y estado != DECLARADA = 0 (ADR-074)",
+    "[VERDE] CAP-05 CAP-05 CRITERIO-SIN-NEGATIVA: todo criteria_insert post-ventana exige contraejemplo EJECUTADO (ADR-074)"
+   ]
+  },
+  {
+   "exit": 1,
+   "veredicto": "VEREDICTO: ROJO — 54/59 verificaciones conformes, 5 defecto(s) bloqueante(s)",
+   "rojos": [
+    {
+     "code": "H01",
+     "detalle": "biyección: 16 publicadas = 16 regenerables = 16 archivos en disco (conjuntos idénticos, cualquier extensión) · VIEW_EDITED_BY_HAND: README.md, TGD_01_ADRs.md, TGD_02_PDRs.md, TGD_03_DFDs.md, TGD_07_SSoT_DB.md, mermaid/er"
+    },
+    {
+     "code": "NEW-02",
+     "detalle": "hash de estado del SSoT ≠ firmado (MANIFEST_STATE_MISMATCH): la base cambió desde la publicación sin re-firmar · contratos del motor ≠ firmados: código del motor mutado tras la publicación (CONTRACT_DRIFT anclado por fir"
+    },
+    {
+     "code": "PATTERN",
+     "detalle": "PATTERN_SIN_FORMAS: 763 unidad(es) post-umbral (>176) y 0 patrón(es) de forma registrados (operation_type NULL) — el gate no puede certificar conformidad (prohibición 7: VERDE sin denominador real)"
+    },
+    {
+     "code": "SPEC-ANCLA",
+     "detalle": "SPEC_ANCLA_ROTA: changeset_spec ≠ firmado — spec persistida reescrita sin re-firmar (A10-redo)"
+    },
+    {
+     "code": "ADVERSARIAL-VERIFIED",
+     "detalle": "ADVERSARIAL-VERIFIED: ADVERSARIAL_SIN_BATERIA: changeset #525 aterriza mutación de motor (['tgd_amend.py', 'tgd_apply_change.py', 'tgd_audit.py']…) sin hallazgo tipo 'test' en audit_findings que lo cite (ADR-051 ii)"
+    }
+   ],
+   "cap": [
+    "[VERDE] CAP-01 CAP-01 BIYECCION: conjunto del registro == conjunto del mapa C1, en ambos sentidos (ADR-074)",
+    "[VERDE] CAP-02 CAP-02 COMPLETA-EXIGE-EJECUTADO: anti-join COMPLETA - con >=1 criterio EJECUTADO = 0 (ADR-074)",
+    "[VERDE] CAP-03 CAP-03 EVIDENCIA-FRESCA: gsh_prueba dentro de la ventana declarada vs GSH vivo (ADR-074)",
+    "[VERDE] CAP-04 CAP-04 SIN-HUERFANA: 0 modulos, 0 elements_ref y estado != DECLARADA = 0 (ADR-074)",
+    "[VERDE] CAP-05 CAP-05 CRITERIO-SIN-NEGATIVA: todo criteria_insert post-ventana exige contraejemplo EJECUTADO (ADR-074)"
+   ]
+  }
+ ],
+ "A_igual_B": true,
+ "contract_verify": {
+  "exit": 0,
+  "tail": [
+   "[SCAN] verificación contract-first: VERDE",
+   "VEREDICTO: VERDE — contratos AST: 0 drift(s) de código del motor contra el ancla firmada"
+  ]
+ },
+ "gsh_despues": "bfc240d02ff5b4c5fd1ae9ca7d47fce7a4fea438319f426e07ab2f251d289a9a",
+ "ultimo_changeset": {
+  "id": 525,
+  "estado": "aplicado",
+  "motivo": "F22-Q-V8.5 r3: C2 registro de capacidades (ADR-074) — capabilities + 6 junctions + CAP-01..05 + migracion v12 + techo 61",
+  "state_hash_after": "bfc240d02ff5b4c5fd1ae9ca7d47fce7a4fea438319f426e07ab2f251d289a9a"
+ },
+ "deliverable": {
+  "id": 7,
+  "nombre": "F22L_RECUPERACION_GOBERNANZA.zip",
+  "gsh": "bfc240d02ff5b4c5fd1ae9ca7d47fce7a4fea438319f426e07ab2f251d289a9a",
+  "changeset_id": 525
+ },
+ "veredicto": "VERDE"
+}

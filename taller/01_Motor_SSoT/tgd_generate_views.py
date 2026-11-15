@@ -55,7 +55,10 @@ def cargar(conn):
     d["decisions"] = conn.execute("SELECT id, domain, title, estado, fecha, "
                                   "decision_txt, nota_enmienda, supersedes, "
                                   "replaced_by FROM decisions ORDER BY id").fetchall()
-    d["criteria"] = conn.execute("SELECT * FROM criteria ORDER BY decision_id, code").fetchall()
+    # C2-D2 (ADR-074): columnas EXPLICITAS — v12 agrego contraejemplo_estado/
+    # contraejemplo_fuente y el unpacking de vista_registros espera 5.
+    d["criteria"] = conn.execute("SELECT code, decision_id, criterion, severity, "
+                                 "cotejo FROM criteria ORDER BY decision_id, code").fetchall()
     d["processes"] = conn.execute("SELECT * FROM processes ORDER BY id").fetchall()
     d["stores"] = conn.execute("SELECT * FROM stores ORDER BY id").fetchall()
     d["elements"] = conn.execute("SELECT * FROM elements WHERE estado='active' ORDER BY id").fetchall()

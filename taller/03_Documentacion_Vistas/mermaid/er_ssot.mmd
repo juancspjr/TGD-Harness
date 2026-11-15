@@ -52,6 +52,47 @@ erDiagram
     int pasada
     int id_padre
   }
+  capabilities {
+    string id PK
+    string nombre
+    int capa
+    string adr_autoriza
+    string estado
+    string funcional
+    string evidencia
+    string gsh_prueba
+    string ventana
+    string motivo_estado
+    string elements_ref
+  }
+  capability_checks {
+    string capability_id PK
+    string check_code PK
+  }
+  capability_coverage {
+    string capability_id PK
+    string lenguaje PK
+    string dominio PK
+    int cubierto
+    int total
+  }
+  capability_criteria {
+    string capability_id PK
+    string criterion_code PK
+  }
+  capability_edges {
+    string origen PK
+    string destino PK
+    string tipo PK
+  }
+  capability_modules {
+    string capability_id PK
+    string ruta_archivo PK
+  }
+  capability_ops {
+    string capability_id PK
+    string op PK
+  }
   changeset_outcome {
     int id PK
     int changeset_id
@@ -98,6 +139,8 @@ erDiagram
     string criterion
     string severity
     string cotejo
+    string contraejemplo_estado
+    string contraejemplo_fuente
   }
   debts {
     string id PK

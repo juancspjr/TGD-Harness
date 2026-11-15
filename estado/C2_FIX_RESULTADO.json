@@ -1,0 +1,75 @@
+{
+ "audit": {
+  "exit": 0
+ },
+ "cierre": {
+  "01_Motor_SSoT/tgd_generate_views.py[]": 0,
+  "01_Motor_SSoT/tgd_connections_index.py[]": 0,
+  "01_Motor_SSoT/tgd_generate_estado.py[]": 0,
+  "06_Herramientas_Auditor/tgd_agents_card.py['--generar']": 0,
+  "06_Herramientas_Auditor/tgd_agents_card.py['--check', 'stale', '--salir']": 0,
+  "01_Motor_SSoT/tgd_manifest.py[]": 0
+ },
+ "validate": [
+  {
+   "exit": 1,
+   "veredicto": "VEREDICTO: ROJO — 58/59 verificaciones conformes, 1 defecto(s) bloqueante(s)",
+   "rojos": [
+    "PATTERN"
+   ],
+   "detalle": {
+    "PATTERN": "PATTERN_SIN_FORMAS: 766 unidad(es) post-umbral (>176) y 0 patrón(es) de forma registrados (operation_type NULL) — el gate no puede certificar conformidad (prohibición 7: VERDE sin denominador real)"
+   }
+  },
+  {
+   "exit": 1,
+   "veredicto": "VEREDICTO: ROJO — 58/59 verificaciones conformes, 1 defecto(s) bloqueante(s)",
+   "rojos": [
+    "PATTERN"
+   ],
+   "detalle": {
+    "PATTERN": "PATTERN_SIN_FORMAS: 766 unidad(es) post-umbral (>176) y 0 patrón(es) de forma registrados (operation_type NULL) — el gate no puede certificar conformidad (prohibición 7: VERDE sin denominador real)"
+   }
+  }
+ ],
+ "A_igual_B": true,
+ "gsh_despues": "dd150b12e4ad55d6a663a98d4ccf4e3f52133ab5393dea998acd14cc972b71a3",
+ "changesets": [
+  [
+   526,
+   "aplicado",
+   "F22-Q-V8.5 r3: C2-D2 — reparacion D2 del cierre canonico: tgd_generate_views exige columnas explicitas de crit",
+   "dd150b12e4ad55d6a663a98d4ccf4e3f52133ab5393dea998acd14cc972b71a3"
+  ],
+  [
+   525,
+   "aplicado",
+   "F22-Q-V8.5 r3: C2 registro de capacidades (ADR-074) — capabilities + 6 junctions + CAP-01..05 + migracion v12 ",
+   "bfc240d02ff5b4c5fd1ae9ca7d47fce7a4fea438319f426e07ab2f251d289a9a"
+  ],
+  [
+   524,
+   "abortado",
+   "ABORT tgd_amend: table criteria has 7 columns but 5 values were supplied",
+   "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08"
+  ]
+ ],
+ "deliverable": [
+  7,
+  "F22L_RECUPERACION_GOBERNANZA.zip",
+  "dd150b12e4ad55d6a663a98d4ccf4e3f52133ab5393dea998acd14cc972b71a3",
+  526
+ ],
+ "tasks": [
+  [
+   "F22QV85R3-C2",
+   "completada",
+   525
+  ],
+  [
+   "F22QV85R3-C2-D2",
+   "completada",
+   526
+  ]
+ ]
+}

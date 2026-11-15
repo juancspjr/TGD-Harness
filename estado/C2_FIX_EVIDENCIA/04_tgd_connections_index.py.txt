@@ -1,0 +1,3 @@
+[CONNECTIONS-INDEX] C:\Users\juancarlos\TGD\taller\02_Base_Datos\CONNECTIONS_INDEX.json
+[CONNECTIONS-INDEX] productores: 113 · alimenta_gate: 35 · sin gate: 78
+[CONNECTIONS-INDEX] sha256: 51b53210279549e5690f36ef51fa40affc03df0fc491f63a18914234a3a0649c

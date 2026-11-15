@@ -81,7 +81,8 @@ def op_criteria_insert(cur, op):
                     (op["suffix"], op["code"]))
         return
     for c in op["criteria"]:
-        cur.execute("INSERT INTO criteria VALUES (?,?,?,?,?)",
+        cur.execute("INSERT INTO criteria (code, decision_id, criterion, severity, cotejo) "
+                    "VALUES (?,?,?,?,?)",
                     (c["code"], c["decision_id"], c["criterion"], c["severity"], c["cotejo"]))
 
 
@@ -382,6 +383,8 @@ OPERACIONES["capability_retire"] = tgd_telemetry.op_capability_retire
 OPERACIONES["pattern_upsert"] = tgd_telemetry.op_pattern_upsert
 OPERACIONES["absorcion_abrir"] = tgd_telemetry.op_absorcion_abrir
 OPERACIONES["absorcion_cerrar"] = tgd_telemetry.op_absorcion_cerrar
+# C2 (ADR-074): registro de capacidades (op en telemetria por techo de exports)
+OPERACIONES["capability_upsert"] = tgd_telemetry.op_capability_upsert
 
 
 # ══════════════════════════════ motor transaccional ══════════════════════════════
@@ -656,6 +659,8 @@ def aplicar_spec(spec: dict, log=print):
     # F22-L (ADR-039): migración v11 — tabla tasks (patrón V4/V8: DDL
     # idempotente DENTRO de la tx del amend).
     _preparar_schema_v11(conn)
+    import tgd_capability_registry as _reg_c2
+    _reg_c2.preparar_schema_v12(conn)
     # F22-Q-T10 (ADR-050): migración v12 — separación de funciones (I1/I5 +
     # firma del diario). Idempotente, en la sesión del motor, patrón v6/v7/v8.
     _t10c = lambda t: {r[1] for r in conn.execute(f"PRAGMA table_info({t})")}

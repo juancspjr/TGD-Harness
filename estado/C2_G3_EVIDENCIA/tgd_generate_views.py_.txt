@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "C:\Users\juancarlos\TGD\taller\01_Motor_SSoT\tgd_generate_views.py", line 701, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\juancarlos\TGD\taller\01_Motor_SSoT\tgd_generate_views.py", line 654, in main
+    contenidos = generar_contenidos(conn)
+  File "C:\Users\juancarlos\TGD\taller\01_Motor_SSoT\tgd_generate_views.py", line 594, in generar_contenidos
+    "TGD_01_ADRs.md": vista_registros(d, "arquitectura", "Registros de Decisión de Arquitectura", "ADR"),
+                      ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\juancarlos\TGD\taller\01_Motor_SSoT\tgd_generate_views.py", line 121, in vista_registros
+    for code, dec, crit, sev, cotejo in d["criteria"]:
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: too many values to unpack (expected 5, got 7)

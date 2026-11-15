@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08` · 31 registros · 53 criterios verificables
+> GLOBAL_STATE_HASH: `dd150b12e4ad55d6a663a98d4ccf4e3f52133ab5393dea998acd14cc972b71a3` · 32 registros · 58 criterios verificables
 
 ## Índice
 
@@ -24,6 +24,7 @@
 | ADR-071 | Ley del patrón de 9 etapas con criterio fallable | accepted | 9 |
 | ADR-072 | Tarjeta AGENTS.md en 3 bloques con regeneracion en el cierre y 9a prohibicion de entrega | accepted | 5 |
 | ADR-073 | Zona ciega pre-#156 aceptada como techo con ventana declarada | accepted | 0 |
+| ADR-074 | Registro de capacidades como ciudadano de primera clase (C2) | accepted | 5 |
 | ADR-CAFE-01 | Política de inventario y cobro de la cafetería | accepted | 2 |
 | PDR-000 | Principios operativos del taller | accepted | 2 |
 | PDR-001 | Flujo secuencial de subagentes con caché compartida | accepted | 2 |
@@ -179,6 +180,22 @@
 **Estado:** accepted · **Fecha:** 2026-11-14 · **Dominio:** proceso
 
 **Decisión.** Zona ciega pre-#156 declarada como techo permanente con ventana #1..#155. Reinsertar specs historicas seria reconstruir evidencia (prohibicion 2), no recuperarla. Todo changeset desde #156 viaja con spec anclada (SPEC-ANCLA). Candidatos priorizados en CANDIDATOS_V_NEXT.json.
+
+## ADR-074 — Registro de capacidades como ciudadano de primera clase (C2)
+
+**Estado:** accepted · **Fecha:** 2026-11-14 · **Dominio:** proceso
+
+**Decisión.** Registro de capacidades como ciudadano de primera clase (C2). (1) Tablas capabilities + 6 junctions; los elements CAP: existentes se ENLAZAN por elements_ref, no se migran ni borran (event sourcing). (2) Op capability_upsert en tgd_telemetry (dispatch generico; precedente #84/#97); seed desde archivo de datos con sha en la spec; el preflight deriva OPERACIONES_VALIDAS y FORMAS por AST. (3) Checks CAP-01..05 ADITIVOS (54 previos intactos): biyeccion registro==mapa C1, COMPLETA exige criterio EJECUTADO, evidencia fresca/ventana, sin huerfanas, CRITERIO-SIN-NEGATIVA. (4) Techo del modulo de enmienda 57344->61440 B (excepcion ADR-058; 9 B libres medidos) con DEUDA-DIVISION-AMEND: division en <=3 modulos al proximo tope 65536 B o al acumular la proxima op que no quepa. (5) Ventana CAPACIDADES_SIN_NEGATIVA_DESDE=#525: 132 plantilla + 69 propuestos quedan deuda declarada, no amnistiados; CAP-05 rige solo hacia adelante. (6) Migracion v12: 7 tablas + 2 columnas de contraejemplo en criteria; 212 criterios sembrados desde C1.7. (7) INTEGRIDAD: la op no lee llaves; el registro no ejecuta.
+
+**Criterios verificables**
+
+| Código | Criterio | Severidad | Cotejo por script |
+|---|---|---|---|
+| `CAP-01` | BIYECCION: conjunto del registro == conjunto del mapa C1, en ambos sentidos | bloqueante | SELECT CASE WHEN COUNT(*) = 23 THEN 0 ELSE 1 END FROM capabilities; check CAP-01 (tgd_validate) |
+| `CAP-02` | COMPLETA-EXIGE-EJECUTADO: anti-join COMPLETA - con >=1 criterio EJECUTADO = 0 | bloqueante | SELECT COUNT(*) FROM capabilities WHERE estado='COMPLETA' AND id NOT IN (SELECT cc.capability_id FROM capability_criteria cc JOIN criteria cr ON cr.code=cc.criterion_code WHERE cr.contraejemplo_estado='EJECUTADO'); check CAP-02 |
+| `CAP-03` | EVIDENCIA-FRESCA: gsh_prueba dentro de la ventana declarada vs GSH vivo | bloqueante | SELECT COUNT(*) FROM capabilities WHERE (gsh_prueba IS NULL OR gsh_prueba <> (SELECT value FROM ssot_meta WHERE key='GLOBAL_STATE_HASH')) AND (ventana IS NULL OR TRIM(ventana)=''); check CAP-03 |
+| `CAP-04` | SIN-HUERFANA: 0 modulos, 0 elements_ref y estado != DECLARADA = 0 | bloqueante | SELECT COUNT(*) FROM capabilities c WHERE c.estado<>'DECLARADA' AND NOT EXISTS (SELECT 1 FROM capability_modules m WHERE m.capability_id=c.id) AND (c.elements_ref IS NULL OR TRIM(c.elements_ref)=''); check CAP-04 |
+| `CAP-05` | CRITERIO-SIN-NEGATIVA: todo criteria_insert post-ventana exige contraejemplo EJECUTADO | bloqueante | check CAP-05 (ventana CAPACIDADES_SIN_NEGATIVA_DESDE) |
 
 ## ADR-CAFE-01 — Política de inventario y cobro de la cafetería
 

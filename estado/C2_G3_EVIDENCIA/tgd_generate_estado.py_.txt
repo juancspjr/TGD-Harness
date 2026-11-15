@@ -1,0 +1,4 @@
+[ESTADO] documentación de estado desde el SSoT — 19 capacidades · 5 clases cerradas · anclas GSH/firma/changeset
+   [ESTADO] TGD_ESTADO_CAPACIDADES.md  26231 B  sha256 41e47f58d64e197d…
+[ESTADO] DETERMINISMO: render doble byte a byte idéntico (función pura de la base y el manifiesto vigente).
+[ESTADO] regeneración SOLICITADA (ADR-028) escrita en C:\Users\juancarlos\TGD\taller\05_Documentacion_Proyecto\TGD_ESTADO_CAPACIDADES.md
