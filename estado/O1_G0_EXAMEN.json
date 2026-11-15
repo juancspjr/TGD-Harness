@@ -1,0 +1,181 @@
+{
+ "ventana": "log BATTERY_INSTR.log (74/95) escrito antes de #533; #533 solo activa --json",
+ "total": 21,
+ "clases": {
+  "SETUP_ABORT": 16,
+  "ASERCION": 4,
+  "PARSER": 1
+ },
+ "resueltas_por_helper": 16,
+ "parciales": 3,
+ "filas": [
+  {
+   "test": "P23.12",
+   "nombre": "A9-D05: diferencial bayesiana — más éxitos ⇒ primero en --pre",
+   "fired_code": "PREFLIGHT_BATTERY_EXIGIDA",
+   "clase": "SETUP_ABORT",
+   "helper_resuelve": true,
+   "detalle": "la spec real abortó: exit 1 · [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_BATTERY_EXIGIDA) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P24.8",
+   "nombre": "A9-D07: manifiesto rehusa firmar con drift de contrato",
+   "fired_code": "PREFLIGHT_IMPACTO_EXIGIDO",
+   "clase": "SETUP_ABORT",
+   "helper_resuelve": true,
+   "detalle": "el sync de preparación abortó: exit 1 · LIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P24.9",
+   "nombre": "A9-D08: capability_retire — ciclo de vida de capacidades completo",
+   "fired_code": "PREFLIGHT_IMPACTO_EXIGIDO",
+   "clase": "SETUP_ABORT",
+   "helper_resuelve": true,
+   "detalle": "el sync de preparación abortó: exit 1 · LIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P24.6",
+   "nombre": "A9-B01: retroactivo convergente — outcome.n_usus recalculado en la mis",
+   "fired_code": "VALIDATE_NO_VERDE",
+   "clase": "ASERCION",
+   "helper_resuelve": "parcial",
+   "detalle": "primer log retroactivo (#532, con outcome) → COMMIT; outcome.n_usus == filas reales en la MISMA tx: sí (3==3); validate tras republish → ROJO: VEREDICTO: ROJO — 59/61 verificaciones conformes, 2 defecto(s) bloqueante(s);"
+  },
+  {
+   "test": "P24.7",
+   "nombre": "A9-D04: juez dentro del hash — H02 VERDE inmediato tras commit telemet",
+   "fired_code": "VALIDATE_NO_VERDE",
+   "clase": "ASERCION",
+   "helper_resuelve": "parcial",
+   "detalle": "commit telemetrizado → [VERDE] H02 INMEDIATO sin republish previo: sí; SSOT_META_STALE ausente: sí; tras republish → VEREDICTO: ROJO — 59/61 verificaciones conformes, 2 defecto(s) bloqueante(s) (A9-D04 cerrado, ADR-020 §"
+  },
+  {
+   "test": "P25.23",
+   "nombre": "Ciclo completo carril A: preflight APROBADO → amend COMMIT → validate ",
+   "fired_code": "PARSER_TOKEN_SIN_E",
+   "clase": "PARSER",
+   "helper_resuelve": false,
+   "detalle": "preflight APROBADO → amend COMMIT → republish → validate (cifra: ====================) · dataset 131→132 líneas / 129→130 filas (solo el hostil, cero ruido del legítimo)"
+  },
+  {
+   "test": "P26.1",
+   "nombre": "BROKER_NO_DECLARADA dispara con doble escritura; declarada por el gate",
+   "fired_code": "PREFLIGHT_IMPACTO_EXIGIDO",
+   "clase": "SETUP_ABORT",
+   "helper_resuelve": true,
+   "detalle": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P26.2",
+   "nombre": "BROKER_AUTORIZA_INVALIDA: autorización viva (derogar la ADR revoca el ",
+   "fired_code": "PREFLIGHT_IMPACTO_EXIGIDO",
+   "clase": "SETUP_ABORT",
+   "helper_resuelve": true,
+   "detalle": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P26.3",
+   "nombre": "BROKER_FUERA_DE_CONTRATO: comando fuera de patrón dispara; del contrat",
+   "fired_code": "PREFLIGHT_IMPACTO_EXIGIDO",
+   "clase": "SETUP_ABORT",
+   "helper_resuelve": true,
+   "detalle": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P26.4",
+   "nombre": "BROKER_DESTRUCTIVO_SIN_RECUPERACION dispara; con snapshot verificado p",
+   "fired_code": "PREFLIGHT_IMPACTO_EXIGIDO",
+   "clase": "SETUP_ABORT",
+   "helper_resuelve": true,
+   "detalle": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P26.5",
+   "nombre": "BROKER_TOKEN_INVALIDO monouso: reintento con el MISMO token aborta",
+   "fired_code": "PREFLIGHT_IMPACTO_EXIGIDO",
+   "clase": "SETUP_ABORT",
+   "helper_resuelve": true,
+   "detalle": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P26.6",
+   "nombre": "BROKER_TOKEN_INVALIDO vencido/inexistente: token de proceso terminado ",
+   "fired_code": "PREFLIGHT_IMPACTO_EXIGIDO",
+   "clase": "SETUP_ABORT",
+   "helper_resuelve": true,
+   "detalle": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P26.7",
+   "nombre": "RUTA_PROTEGIDA en la puerta: sembrar contrato que toca la base aborta ",
+   "fired_code": "PREFLIGHT_IMPACTO_EXIGIDO",
+   "clase": "SETUP_ABORT",
+   "helper_resuelve": true,
+   "detalle": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P26.8",
+   "nombre": "BROKER_ERROR_INTERNO: base ilegible → exit 2, nada se ejecuta",
+   "fired_code": "PREFLIGHT_IMPACTO_EXIGIDO",
+   "clase": "SETUP_ABORT",
+   "helper_resuelve": true,
+   "detalle": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P26.9",
+   "nombre": "Ciclo completo: token → EJECUTADO en copia; motor y base intactos",
+   "fired_code": "PREFLIGHT_IMPACTO_EXIGIDO",
+   "clase": "SETUP_ABORT",
+   "helper_resuelve": true,
+   "detalle": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P26.10",
+   "nombre": "Destructivo controlado en vivo: snapshot previo permite reconstruir",
+   "fired_code": "PREFLIGHT_IMPACTO_EXIGIDO",
+   "clase": "SETUP_ABORT",
+   "helper_resuelve": true,
+   "detalle": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P26.11",
+   "nombre": "Dataset carril B: bloqueos en jsonl == filas broker_events",
+   "fired_code": "PREFLIGHT_IMPACTO_EXIGIDO",
+   "clase": "SETUP_ABORT",
+   "helper_resuelve": true,
+   "detalle": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P26.13",
+   "nombre": "El bóker nace VACÍO y vuelve a VACÍO tras el retiro por la puerta",
+   "fired_code": "PREFLIGHT_IMPACTO_EXIGIDO",
+   "clase": "SETUP_ABORT",
+   "helper_resuelve": true,
+   "detalle": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P26.14",
+   "nombre": "token_hash en el diario, token textual JAMÁS; ttl_s y latencia_ms",
+   "fired_code": "PREFLIGHT_IMPACTO_EXIGIDO",
+   "clase": "SETUP_ABORT",
+   "helper_resuelve": true,
+   "detalle": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)"
+  },
+  {
+   "test": "P27.11",
+   "nombre": "Score malformado (7.5) → jev_respuesta_malformada con fail-open",
+   "fired_code": "JEV_SIN_CONFIGURAR",
+   "clase": "ASERCION",
+   "helper_resuelve": false,
+   "detalle": "score 7.5 → jev_sin_configurar con fail-open · score válido 0.4 → PASA — la respuesta que no coteja no decide nada"
+  },
+  {
+   "test": "P27.13",
+   "nombre": "Ciclo completo: preflight → JEV PASA → amend → validate VERDE total (N",
+   "fired_code": "VALIDATE_NO_VERDE",
+   "clase": "ASERCION",
+   "helper_resuelve": "parcial",
+   "detalle": "preflight APROBADO → JEV PASA(0.2) → amend COMMIT → validate s conformes, 3 defecto(s) bloqueante(s)"
+  }
+ ]
+}

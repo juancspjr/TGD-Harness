@@ -1,0 +1,9 @@
+{
+ "spec_version": "1.0",
+ "motivo": "BAT-1 · cablear el constructor de spec gobernada (fase heredada + task ancla + impacto + proof) en los fixtures de la bateria, un modulo por changeset, sin tocar aserciones",
+ "operations": [
+  {"op": "task_upsert", "tareas": [
+   {"id": "BAT1-F11B", "fase": "F22-Q-V8.5", "objetivo": "cablear el helper en f11b", "estado": "pendiente", "prioridad": 1}]},
+  {"op": "meta_set", "key": "BAT1_PLAN", "value": "f11b>f9>f10>f11>f11d>f15>f16"}
+ ]
+}
