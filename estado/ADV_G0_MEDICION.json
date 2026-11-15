@@ -1,0 +1,101 @@
+{
+ "changesets_cols": [
+  "id",
+  "ts",
+  "motivo",
+  "state_hash_before",
+  "state_hash_after",
+  "cambios",
+  "estado",
+  "agente_id"
+ ],
+ "spec_cols": [
+  "changeset_id",
+  "spec_sha256",
+  "spec_json",
+  "ts"
+ ],
+ "audit_cols": [
+  "finding_id",
+  "session_id",
+  "fase",
+  "tipo",
+  "objetivo",
+  "hipotesis",
+  "comando",
+  "salida_hash",
+  "resultado",
+  "antes",
+  "despues",
+  "veredicto"
+ ],
+ "check": {
+  "lineas": [
+   448,
+   560
+  ],
+  "sql": [
+   "for ruta, h_ancla in conn.execute(\"SELECT ruta_archivo, hash_codigo FROM contracts\"):",
+   "\"SELECT changeset_id, spec_json FROM changeset_spec\"):",
+   "\"SELECT id FROM changesets WHERE estado='aplicado'\")}",
+   "\"SELECT COUNT(*) FROM audit_findings WHERE tipo='test' AND \""
+  ],
+  "umbral": "UMBRAL_ADVERSARIAL = 319  # el changeset de esta ley: exigibilidad hacia adelante"
+ },
+ "proofs_con_gsh": 0,
+ "proofs_con_changeset": 0,
+ "proofs_total": 69,
+ "con_drift_post319": 29,
+ "con_proof_propio": 29,
+ "con_finding_test": 29,
+ "con_proof_gsh": 0,
+ "proof_gsh_igual_state_hash_before": 0,
+ "sin_proof": [],
+ "sin_finding": [],
+ "ejemplos": [
+  {
+   "changeset": 499,
+   "aplicado": true,
+   "n_mods": 41,
+   "tiene_proof": true,
+   "proof_gsh": null,
+   "proof_log": "BATTERY_F84S2_EXTRACTORES.log",
+   "findings_test": 1,
+   "state_hash_before": "d5b04b7d2abc16e80a7cc1a13643e6ab3884dee0302b1c98adf699bca0d5a1ba"
+  },
+  {
+   "changeset": 522,
+   "aplicado": true,
+   "n_mods": 41,
+   "tiene_proof": true,
+   "proof_gsh": null,
+   "proof_log": "BATTERY_V86_LOTE.log",
+   "findings_test": 1,
+   "state_hash_before": "c5e8ed8dfe1b3f5328cc1af6e8e6e40c5d477a2e8f53b811267e462d7789d112"
+  },
+  {
+   "changeset": 525,
+   "aplicado": true,
+   "n_mods": 41,
+   "tiene_proof": true,
+   "proof_gsh": null,
+   "proof_log": "BATTERY_C2_LOTE.log",
+   "findings_test": 1,
+   "state_hash_before": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08"
+  },
+  {
+   "changeset": 526,
+   "aplicado": true,
+   "n_mods": 43,
+   "tiene_proof": true,
+   "proof_gsh": null,
+   "proof_log": "BATTERY_C2_FIX_D2.log",
+   "findings_test": 2,
+   "state_hash_before": "bfc240d02ff5b4c5fd1ae9ca7d47fce7a4fea438319f426e07ab2f251d289a9a"
+  }
+ ],
+ "ventana_actual": "02dcbc4f867a236098e3714ffa077c948ff959650107fe711610cb98dce3e37e",
+ "schema": "12",
+ "cambiosets_totales": 527,
+ "aplicados": 449
+}

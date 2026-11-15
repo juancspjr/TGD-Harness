@@ -1,0 +1,69 @@
+{
+ "N1": {
+  "mutado": "01_Motor_SSoT/tgd_common.py",
+  "sha_mutado": "61673ebab326913d5f52fdb2c4adab42f080aeea7d708d619a8b535c1f60eaff",
+  "check60": [
+   "ROJO",
+   "ADV-POR-CHANGESET: ADV_DRIFT_SIN_DECLARACION: tgd_common.py difiere de su ancla AST; ultima declaracion post-528: #528 (re-anclo contratos: el archivo se muto DESPUES del gate)"
+  ],
+  "detalle": "ADV-POR-CHANGESET: ADV_DRIFT_SIN_DECLARACION: tgd_common.py difiere de su ancla AST; ultima declaracion post-528: #528 (re-anclo contratos: el archivo se muto DESPUES del gate)",
+  "check51_actual": [
+   "VERDE",
+   "ADVERSARIAL-VERIFIED: adversarialidad del motor como LEY — 30 mutacion(es) post-umbral #319 con batería registrada y proof anclado; 0 drift clandestino (F22-Q-T11-ADV, ADR-051)"
+  ],
+  "prueba": "mutacion de 1 byte sin changeset: el 51 (existencia) debe seguir VERDE y el 60 ROJO"
+ },
+ "N2": {
+  "preflight": 0,
+  "amend": 0,
+  "changeset": 529,
+  "gsh_proof": "accecec5f5aed308",
+  "gsh_padre": "accecec5f5aed308",
+  "sha_mutado": "63dc0f412e5c5dbe6525a779c7e9a853b72e9482c004f3b1638b9c18e36a32ab",
+  "check60": [
+   "VERDE",
+   "ADV-POR-CHANGESET: ventana #528 — 2 changeset(s) con prueba enlazada al estado, 0 drift sin declarar (46 contratos)"
+  ],
+  "detalle": "ADV-POR-CHANGESET: ventana #528 — 2 changeset(s) con prueba enlazada al estado, 0 drift sin declarar (46 contratos)",
+  "check51": "VERDE"
+ },
+ "N3": {
+  "preflight": 0,
+  "amend": 0,
+  "changeset": 529,
+  "gsh_proof": "1111111111111111",
+  "gsh_padre": "accecec5f5aed308",
+  "sha_mutado": "191a48192c14c1d90dc81669339b4837c0dbd5572d6640901140f90207392b02",
+  "check60": [
+   "ROJO",
+   "ADV-POR-CHANGESET: ADV_DRIFT_SIN_DECLARACION: tgd_common.py difiere de su ancla AST; ultima declaracion post-528: #529 (sin enlace battery_proof↔estado); ADV_PROOF_SIN_ESTADO: battery_proof de #529 no se enlaza al estado (gsh=111111111111 != state_hash_before=accecec5f5ae)"
+  ],
+  "detalle": "ADV-POR-CHANGESET: ADV_DRIFT_SIN_DECLARACION: tgd_common.py difiere de su ancla AST; ultima declaracion post-528: #529 (sin enlace battery_proof↔estado); ADV_PROOF_SIN_ESTADO: battery_proof de #529 no se enlaza al estado",
+  "check51": "VERDE"
+ },
+ "N4": {
+  "preflight": 0,
+  "amend": 0,
+  "changeset": 529,
+  "check60": [
+   "VERDE",
+   "ADV-POR-CHANGESET: ventana #528 — 1 changeset(s) con prueba enlazada al estado, 0 drift sin declarar (46 contratos)"
+  ],
+  "detalle": "ADV-POR-CHANGESET: ventana #528 — 1 changeset(s) con prueba enlazada al estado, 0 drift sin declarar (46 contratos)",
+  "prueba": "changeset sin modulos declarados ni battery_proof"
+ },
+ "limpia": {
+  "check60": [
+   "VERDE",
+   "ADV-POR-CHANGESET: ventana #528 — 1 changeset(s) con prueba enlazada al estado, 0 drift sin declarar (46 contratos)"
+  ]
+ },
+ "veredicto": {
+  "N1_rojo": true,
+  "N1_check51_verde": true,
+  "N2_verde": true,
+  "N3_rojo": true,
+  "N4_verde": true,
+  "limpia_verde": true
+ }
+}

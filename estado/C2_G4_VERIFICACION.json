@@ -1,0 +1,80 @@
+{
+  "ts": "2026-11-15T02:29:56.667656",
+  "GSH": "02dcbc4f867a236098e3714ffa077c948ff959650107fe711610cb98dce3e37e",
+  "eslabones": [
+    527,
+    449,
+    78
+  ],
+  "contracts": 46,
+  "criteria": 217,
+  "capabilities": 23,
+  "decisions": 84,
+  "deudas_abiertas": 37,
+  "schema": "12",
+  "TECHO_AMEND": "61440",
+  "CAP_DESDE": "#525",
+  "archivos": {
+    "01_Motor_SSoT/tgd_capability_check.py": {
+      "taller_sha256": "5adb26f59de8bb334353679fab5e533b0407d730f2a2a3ed2e2ddb3c152c571f",
+      "identico_a_sandbox": [
+        "C2_lote",
+        "C2_fix_d2"
+      ]
+    },
+    "01_Motor_SSoT/tgd_capability_registry.py": {
+      "taller_sha256": "b2ef76a8a3b37b66b3a4e7887c0a40ee2ff14487543b3c119365ac9481e1fb9e",
+      "identico_a_sandbox": [
+        "C2_lote",
+        "C2_fix_d2"
+      ]
+    },
+    "01_Motor_SSoT/tgd_diagnostic_check.py": {
+      "taller_sha256": "73a82f44c2087420278072c0e532504e1159655e9372013548baea573a05f385",
+      "identico_a_sandbox": [
+        "C2_lote",
+        "C2_fix_d2"
+      ]
+    },
+    "01_Motor_SSoT/tgd_telemetry.py": {
+      "taller_sha256": "0162bc107951ebcaa1218166788fecc058b41376ce30562ab68499d9fce9df3c",
+      "identico_a_sandbox": [
+        "C2_lote",
+        "C2_fix_d2"
+      ]
+    },
+    "01_Motor_SSoT/tgd_amend.py": {
+      "taller_sha256": "2d52c34105edf6b68fcdefe06f1e8f4b6b7826af3c992f0cd564b54526202630",
+      "identico_a_sandbox": [
+        "C2_lote",
+        "C2_fix_d2"
+      ]
+    },
+    "01_Motor_SSoT/tgd_validate.py": {
+      "taller_sha256": "fd46ad54c1c9a0bc10ef28d0c3d98b53077372908ba6e97970432425c8f35f4f",
+      "identico_a_sandbox": [
+        "C2_lote",
+        "C2_fix_d2"
+      ]
+    },
+    "01_Motor_SSoT/tgd_common.py": {
+      "taller_sha256": "166e874fd8587cfb57527f0e8a077e2248bce3832066e3b0303a3a58e92572a6",
+      "identico_a_sandbox": [
+        "C2_lote",
+        "C2_fix_d2"
+      ]
+    },
+    "01_Motor_SSoT/tgd_contract_scan.py": {
+      "taller_sha256": "cf7363c52814a19f8adef9da6dfb153a26b365c76783487863419f93c0c2f23d",
+      "identico_a_sandbox": [
+        "C2_lote",
+        "C2_fix_d2"
+      ]
+    },
+    "01_Motor_SSoT/tgd_generate_views.py": {
+      "taller_sha256": "65eb26c8f0af83aaeabfdc3f00e2f526b163c298fecffc5d0ca634171e9a67c7",
+      "identico_a_sandbox": []
+    }
+  },
+  "transfer_determinista": false
+}

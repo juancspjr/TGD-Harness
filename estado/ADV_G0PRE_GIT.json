@@ -1,0 +1,79 @@
+{
+ "commit": "3f564b4",
+ "veredicto": "9/9 CONGELADO (DIF = solo CRLF/LF del filtro git)",
+ "contenido_congelado": true,
+ "archivos": {
+  "01_Motor_SSoT/tgd_capability_check.py": {
+   "crlf_blob": 0,
+   "crlf_disco": 99,
+   "blob": "0bb8eae676d92a68f61436be0851da1bc271f8da",
+   "hash_object": "0bb8eae676d92a68f61436be0851da1bc271f8da",
+   "congelado": true,
+   "status": "(limpio)"
+  },
+  "01_Motor_SSoT/tgd_capability_registry.py": {
+   "crlf_blob": 0,
+   "crlf_disco": 103,
+   "blob": "d480fbe7e5fb36959377a0d1d8e2fd57972988ff",
+   "hash_object": "d480fbe7e5fb36959377a0d1d8e2fd57972988ff",
+   "congelado": true,
+   "status": "(limpio)"
+  },
+  "01_Motor_SSoT/tgd_diagnostic_check.py": {
+   "crlf_blob": 0,
+   "crlf_disco": 685,
+   "blob": "7afff826222e47022494a43350c87d263db033ba",
+   "hash_object": "7afff826222e47022494a43350c87d263db033ba",
+   "congelado": true,
+   "status": "(limpio)"
+  },
+  "01_Motor_SSoT/tgd_telemetry.py": {
+   "crlf_blob": 0,
+   "crlf_disco": 995,
+   "blob": "db1a8bafe52158abf9c89eb5cc298f100cca37d3",
+   "hash_object": "db1a8bafe52158abf9c89eb5cc298f100cca37d3",
+   "congelado": true,
+   "status": "(limpio)"
+  },
+  "01_Motor_SSoT/tgd_amend.py": {
+   "crlf_blob": 0,
+   "crlf_disco": 1009,
+   "blob": "037e4f4dca690859042bae968eac9e1b9dfe6b74",
+   "hash_object": "037e4f4dca690859042bae968eac9e1b9dfe6b74",
+   "congelado": true,
+   "status": "(limpio)"
+  },
+  "01_Motor_SSoT/tgd_validate.py": {
+   "crlf_blob": 0,
+   "crlf_disco": 899,
+   "blob": "c2451a7d1ad6bd72c48d03592cb046db643db22d",
+   "hash_object": "c2451a7d1ad6bd72c48d03592cb046db643db22d",
+   "congelado": true,
+   "status": "(limpio)"
+  },
+  "01_Motor_SSoT/tgd_common.py": {
+   "crlf_blob": 0,
+   "crlf_disco": 684,
+   "blob": "a818d9c561dda1b47410d23b98d1286b6c0bfecf",
+   "hash_object": "a818d9c561dda1b47410d23b98d1286b6c0bfecf",
+   "congelado": true,
+   "status": "(limpio)"
+  },
+  "01_Motor_SSoT/tgd_contract_scan.py": {
+   "crlf_blob": 0,
+   "crlf_disco": 258,
+   "blob": "68e1a6abb3381a88600eb2f9a8a5a5e82d7350bf",
+   "hash_object": "68e1a6abb3381a88600eb2f9a8a5a5e82d7350bf",
+   "congelado": true,
+   "status": "(limpio)"
+  },
+  "01_Motor_SSoT/tgd_generate_views.py": {
+   "crlf_blob": 0,
+   "crlf_disco": 704,
+   "blob": "408f5a2e100e4f6d9e2572d9f99f91cf1d8c1031",
+   "hash_object": "408f5a2e100e4f6d9e2572d9f99f91cf1d8c1031",
+   "congelado": true,
+   "status": "(limpio)"
+  }
+ }
+}

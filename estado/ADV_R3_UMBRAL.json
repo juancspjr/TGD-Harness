@@ -1,0 +1,6 @@
+{
+ "ataque": "ADV_UMBRAL=#319 (retroactivo)",
+ "resultado": "ROJO",
+ "detalle": "ADV-POR-CHANGESET: ADV_PROOF_SIN_ESTADO: battery_proof de #319 no se enlaza al estado (gsh=None != state_hash_before=7c46ac0e1e1c); ADV_PROOF_SIN_ESTADO: battery_proof de #322 no se enlaza al estado (gsh=None != state_hash_before=78ec5fab9d03); ADV_PROOF_SIN_ESTADO: battery_proof de #337 no se enlaza al estado (gsh=None != state_hash_before=6007fb53f8ec); ADV_PROOF_SIN_ESTADO: battery_proof de #340 no se enlaza al estado (gsh=None != state_hash_before=cfc262e68915); ADV_PROOF_SIN_ESTADO: battery_proof de #352 no se enlaza al estado (gsh=None != state_hash_before=9f146005f915); ADV_PROOF_SIN_ESTADO: battery_proof de #354 no se enlaza al estado (gsh=None != state_hash_before=33b2c4f0ccd6)",
+ "specs_en_el_diario": 368
+}
