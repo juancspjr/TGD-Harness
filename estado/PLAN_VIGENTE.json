@@ -5,10 +5,31 @@
  "gsh": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
  "db_sha256": "3bd3e2e71e813a783ecd8b6353c0dc2486d249a6a51899c52cbc104f59bd8106",
  "db_bytes": 15482880,
- "eslabones": {"total": 523, "aplicados": 446, "abortados": 77},
+ "eslabones": {
+  "total": 523,
+  "aplicados": 446,
+  "abortados": 77
+ },
  "cambios": [
-  {"id": 522, "hash_after": "8654308d91de0f9e3bc62e5634195a2698b6deb8551e4c589035c1f5043217be", "ops": ["contract_sync", "criteria_insert x5", "decision_upsert ADR-073", "dependency_add ADR-073->ADR-025", "task_upsert F22QV85R3-LOTE"]},
-  {"id": 523, "hash_after": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08", "ops": ["debt_insert DEUDA-PATTERN-SIN-FORMAS", "task_upsert F22QV85R3-DEUDA-PATTERN"]}
+  {
+   "id": 522,
+   "hash_after": "8654308d91de0f9e3bc62e5634195a2698b6deb8551e4c589035c1f5043217be",
+   "ops": [
+    "contract_sync",
+    "criteria_insert x5",
+    "decision_upsert ADR-073",
+    "dependency_add ADR-073->ADR-025",
+    "task_upsert F22QV85R3-LOTE"
+   ]
+  },
+  {
+   "id": 523,
+   "hash_after": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+   "ops": [
+    "debt_insert DEUDA-PATTERN-SIN-FORMAS",
+    "task_upsert F22QV85R3-DEUDA-PATTERN"
+   ]
+  }
  ],
  "objetivo": {
   "NEW-02": "VERDE",
@@ -20,7 +41,9 @@
   "ADVERSARIAL-VERIFIED": "VERDE (battery_proof + TEST-F22-Q-V8.5-CS522)",
   "PATTERN_CONFORMANCE": "ROJO honesto PATTERN_SIN_FORMAS (754 unidades, 0 formas) — DEUDA-PATTERN-SIN-FORMAS declarada"
  },
- "rojos_finales": ["PATTERN_SIN_FORMAS (deuda declarada, condicion: sembrar operation_type en los 36 patrones)"],
+ "rojos_finales": [
+  "PATTERN_SIN_FORMAS (deuda declarada, condicion: sembrar operation_type en los 36 patrones)"
+ ],
  "v01_no_regresion": {
   "baseline": "69/95 conformes (26 fallas) — sandbox/baseline_bateria, DB fa4fee35, GSH c5e8",
   "lote": "70/95 conformes (25 fallas) — BATTERY_V86_LOTE.log",
@@ -51,7 +74,13 @@
  },
  "c1_mapeo": {
   "estado": "COMPLETADO (read-only, con evidencia)",
-  "artefactos": ["estado/C1_CAPACIDADES.json (87058 B, sha256 d033c48316a795134779f720796fa045ad5d70ce3c46375ea5262b06703fa027)", "estado/C1_MAPA.md", "estado/C1_HUECOS.json", "estado/C1_EVIDENCIA.json", "estado/C1_SHA256SUMS.txt (36 archivos)"],
+  "artefactos": [
+   "estado/C1_CAPACIDADES.json (87058 B, sha256 d033c48316a795134779f720796fa045ad5d70ce3c46375ea5262b06703fa027)",
+   "estado/C1_MAPA.md",
+   "estado/C1_HUECOS.json",
+   "estado/C1_EVIDENCIA.json",
+   "estado/C1_SHA256SUMS.txt (36 archivos)"
+  ],
   "top_down": "23 capacidades del Propietario: 1 COMPLETA (C11), 1 PARCIAL (C04), 2 DECLARADA (C13,C21), 2 DUPLICADA (C09,C20), 3 ROTA (C05 JEV, C16 autoregeneracion, C17 automejora), 14 SIN_JUEZ",
   "bottom_up": "11 clusters: 4 COMPLETA, 5 PARCIAL, 1 DUPLICADA, 1 ROTA",
   "hallazgos": "50 ADRs con criterios y 0 fallables (SIN_JUEZ); 34 checks sin denominador; 6 elementos con 0 refs; 2 capacidades declaradas sin implementar; BU02 (nucleo) real con ley pero fuera de la lista top-down",
@@ -71,9 +100,15 @@
  },
  "c1_6_barrido": {
   "estado": "COMPLETADO (read-only)",
-  "artefactos": ["estado/C1_6_BARRIDO.json (2105 B, sha256 d8c35d02b7d644f1f70625beace3b9668ed4528bb026002a3d5e10967be42dd5)", "estado/C1_6_FORMAS.json (110487 B)", "estado/C1_6_CHECKS16.json (7243 B)", "estado/C1_MAPA.md v3 (9728 B)", "estado/C1_6_SHA256SUMS.txt (11 archivos)"],
+  "artefactos": [
+   "estado/C1_6_BARRIDO.json (2105 B, sha256 d8c35d02b7d644f1f70625beace3b9668ed4528bb026002a3d5e10967be42dd5)",
+   "estado/C1_6_FORMAS.json (110487 B)",
+   "estado/C1_6_CHECKS16.json (7243 B)",
+   "estado/C1_MAPA.md v3 (9728 B)",
+   "estado/C1_6_SHA256SUMS.txt (11 archivos)"
+  ],
   "barrido": "36 tablas; elements 46 = 3 CAP:EXTRACTOR_* + 43 formatos; contracts capability_declare = 3 herramientas; entities 287 = 1 mencion; nuevas vs v2 = 0",
-  "formas": "212 criterios: igualdad_hash 48, contencion 41, validez_estructural 25, existencia 24, ejecutabilidad 14, biyeccion 11, ninguna 49",
+  "formas": "212 criterios: igualdad_hash 48, contencion 41, validez_estructural 25, existencia 23, ejecutabilidad 15, biyeccion 11, ninguna 49 (canonico 23/15; corrige 24/14)",
   "manuales_adr067": "11 zips + arbol: 0 hallazgos -> NUNCA se crearon (ley que declara lo inexistente, no artefacto perdido)",
   "checks16": "5/16 con negativa demostrada (H01, NEW-01, HONESTY, NEW-06, TASKS-por-puerta); 11/16 huecos (OBS-2, OBS-3, CONN-DECLARED, ANTI-HARDCODEO con 0 ROJO historico)",
   "regla_c2": "CRITERIO-SIN-NEGATIVA: todo criterio nuevo con contraejemplo armado y ejecutado; sin estado que lo haga fallar, no es criterio"
@@ -85,7 +120,43 @@
   "B04": "colapso de grafias de evidencia al copiar (LOG_EJECUCION_T11ADV/log_ejecucion_t11adv, log_sandbox_t11adv): 255 firmadas vs 253 en copia Windows normal -> NEW-02 ROJO solo en copia; en taller VERDE. Portabilidad del ancla, no defecto del lote"
  },
  "p12": "DEUDA DECLARADA (junto a F22-S-T01); sin rotacion por decision del Propietario (captura truncada); OPENROUTER_API_KEY = insumo del oraculo JEV (ADR-021), no fuga",
- "paquete": {"ruta": "custodia/TGD_V86_LOTE.zip", "sha256": "ca5e3c95d5cdad87079da26cca42813920755a2c9f73a8a5e2312c773ad07152", "bytes": 5287090, "gsh_zip_igual_vivo": true, "miembros": 606},
+ "paquete": {
+  "ruta": "custodia/TGD_V86_LOTE.zip",
+  "sha256": "ca5e3c95d5cdad87079da26cca42813920755a2c9f73a8a5e2312c773ad07152",
+  "bytes": 5287090,
+  "gsh_zip_igual_vivo": true,
+  "miembros": 606
+ },
  "recibo_externo": "NO_VERIFICADO — sin canal de subida; el zip + sha256 es resguardo interno, no entrega (ley 9)",
- "actualizado": "2026-11-14"
+ "actualizado": "2026-11-14",
+ "c1_7_formas": {
+  "estado": "COMPLETADO (read-only)",
+  "artefactos": [
+   "estado/C1_7_FORMAS.json",
+   "estado/C1_7_RESUMEN.json",
+   "estado/C1_MAPA.md v4"
+  ],
+  "grupos": {
+   "E": 132,
+   "B": 6,
+   "A": 67,
+   "C": 2,
+   "D": 5
+  },
+  "estados": {
+   "PLANTILLA_NO_EJECUTADA": 132,
+   "INVERIFICABLE_HOY": 6,
+   "PROPUESTO_ESPECIFICO": 69,
+   "EJECUTADO": 5
+  },
+  "confianza": {
+   "baja": 138,
+   "media": 69,
+   "alta": 5
+  },
+  "ejecutados": 5,
+  "hueco": "207/212 sin contraejemplo ejecutado (69 propuestos específicos, 6 inverificables, 132 plantilla)",
+  "reconciliacion": "24/14 -> 23/15 (canonico)",
+  "regla_c2": "CRITERIO-SIN-NEGATIVA"
+ }
 }

@@ -96,3 +96,23 @@ El check verifica **contención** (cada conexión declarada tiene arista `usa`),
 ## C1.6 · Regla que C2 hereda (candidata a criterio)
 
 **CRITERIO-SIN-NEGATIVA**: todo criterio nuevo entra con su contraejemplo armado y ejecutado; si no se puede construir un estado que lo haga fallar, no es criterio. Forma sustantiva: contención/ejecutabilidad (log con ROJO armado + VERDE limpio). Contraejemplo: agregar un criterio sin log de negativa → el meta-criterio va ROJO. Aplicada retroactivamente, habría rechazado los 5 V2.
+
+## C1.7 · Contraejemplos específicos por grupo (v4)
+
+**212 criterios**: A **67** (negativa literal en el cotejo: 39 cotejo_literal + 28 batería_citada) · B **6** (INVERIFICABLE_HOY) · C **2** (ataque mal dirigido) · D **5** (contradice medición, CE ejecutados) · E **132** (PLANTILLA_NO_EJECUTADA).
+
+**Estados**: EJECUTADO 5 · PROPUESTO_ESPECIFICO 69 · INVERIFICABLE_HOY 6 · PLANTILLA_NO_EJECUTADA 132.
+
+**Confianza**: alta 5 (solo ejecutados) · media 69 · baja 138.
+
+**Esquema nuevo por criterio**: `forma_propuesta` · `contraejemplo_texto` · `contraejemplo_estado` · `contraejemplo_fuente` · `confianza` · `evidencia` (sha del log si EJECUTADO).
+
+**Grupo B (INVERIFICABLE_HOY)**: SIGNATURE_INVALID (Ed25519, DEUDA-H15), ROOT_MISMATCH (Merkle, ADR-002/DEUDA-H15), ANCHOR_STALE (RFC 3161, ADR-022), CACHE_KEY_AMBIGUOUS y CACHE_STALE (ADR-014 §5f), GATE_DOUBLE_MISMATCH (PDR-009).
+
+**Grupo C (ataque mal dirigido)**: GRAPH_CYCLE (quitar aristas elimina ciclos; el ataque es AGREGAR la arista que cierra el ciclo) · CRIT-066-1 (mutar un byte cambia el AST; el ataque es cambiar solo un comentario y verificar hash invariante).
+
+**Grupo D (contradice medición)**: los 5 V2. CE1-CE5 midieron que el cotejo vigente PASA con la violación; el campo `medicion_actual` declara eso y la forma sustantiva declara lo que debería ser.
+
+**Reconciliación 24/14 → 23/15**: PLAN_VIGENTE decía existencia 24 / ejecutabilidad 14; C1_6_FORMAS (tras el fix de 065-1-V2) dice 23/15. Canónico: **23/15** (065 pasó de existencia a ejecutabilidad). Plan corregido.
+
+**Regla C2**: CRITERIO-SIN-NEGATIVA — sin contraejemplo ejecutado no es criterio; el campo `contraejemplo_estado` separa lo ejecutado de lo propuesto.
