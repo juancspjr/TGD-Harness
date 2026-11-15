@@ -1,0 +1,1922 @@
+{
+ "total": 212,
+ "por_forma": {
+  "existencia_de_lo_declarado": 24,
+  "ninguna": 49,
+  "validez_estructural": 25,
+  "igualdad_hash": 48,
+  "contencion": 41,
+  "biyeccion": 11,
+  "ejecutabilidad": 14
+ },
+ "criterios": [
+  {
+   "code": "DOCS_MISSING",
+   "decision_id": "ADR-000",
+   "criterion": "todo archivo de código cita el documento del Nivel 1 que lo autoriza",
+   "cotejo": "recorrer archivos y contrastar la cita contra el registro de decisiones",
+   "forma_propuesta": "existencia_de_lo_declarado",
+   "contraejemplo_propuesto": "borrar el artefacto declarado → glob 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "LEVEL1_DIRECT_WRITE",
+   "decision_id": "ADR-000",
+   "criterion": "ninguna escritura modifica un documento del Nivel 1 sin enmienda aceptada",
+   "cotejo": "vigilar el almacén documental: el escritor único es el proceso de enmienda",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "HIERARCHY_VIOLATION",
+   "decision_id": "ADR-000",
+   "criterion": "ninguna skill invoca directamente al código del núcleo documental",
+   "cotejo": "inspección de la lista de capacidades expuesta a las skills",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "RECORD_SCHEMA_INVALID",
+   "decision_id": "ADR-001",
+   "criterion": "todo registro valida contra la plantilla canónica",
+   "cotejo": "validación de campos obligatorios y tipos al guardar",
+   "forma_propuesta": "validez_estructural",
+   "contraejemplo_propuesto": "insertar fila/JSON con campo fuera de contrato → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "NUMBERING_GAP",
+   "decision_id": "ADR-001",
+   "criterion": "la numeración de registros no tiene huecos ni repeticiones",
+   "cotejo": "enumerar el directorio y verificar la secuencia",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "STATE_UNKNOWN",
+   "decision_id": "ADR-001",
+   "criterion": "todo estado pertenece al alfabeto cerrado de cuatro valores",
+   "cotejo": "validación contra la lista de estados",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "SUPERSEDE_MISSING",
+   "decision_id": "ADR-001",
+   "criterion": "todo registro superseded cita a su reemplazo, y viceversa",
+   "cotejo": "grafo de reemplazos bidireccional completo",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "ROOT_MISMATCH",
+   "decision_id": "ADR-002",
+   "criterion": "la raíz recalculada desde las hojas coincide con la raíz publicada",
+   "cotejo": "recalcular el árbol con el algoritmo publicado y comparar",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "SIGNATURE_INVALID",
+   "decision_id": "ADR-002",
+   "criterion": "toda entrada y toda raíz de claims tienen firma Ed25519 verificable",
+   "cotejo": "verificar firma y resolver key_id a rol y ventana",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "ANCHOR_STALE",
+   "decision_id": "ADR-002",
+   "criterion": "todo ancla externo está dentro de su ventana de frescura",
+   "cotejo": "contrastar la antigüedad del ancla contra max_age",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "BACKDATE_ATTEMPT",
+   "decision_id": "ADR-002",
+   "criterion": "ninguna entrada tiene marca de tiempo anterior a la del ancla que la cubre",
+   "cotejo": "cruzar la línea de tiempo de entradas y anclas",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "EMPTY_STORE",
+   "decision_id": "ADR-002",
+   "criterion": "el almacén vacío nunca se reporta como estado de éxito",
+   "cotejo": "el gate rechaza veredictos sin entradas que los respalden",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "CONTRACT_MISSING",
+   "decision_id": "ADR-003",
+   "criterion": "todo archivo de código tiene contrato vigente",
+   "cotejo": "enumerar archivos y contrastar contra el almacén de contratos",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CONTRACT_DRIFT",
+   "decision_id": "ADR-003",
+   "criterion": "el contrato refleja los símbolos y conexiones reales del archivo",
+   "cotejo": "re-extraer símbolos y conexiones y comparar contra el contrato",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "FILE_TOO_LARGE",
+   "decision_id": "ADR-003",
+   "criterion": "ningún archivo excede sus límites máximos declarados",
+   "cotejo": "medir tamaño y exports contra el contrato",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "HEADER_LINE_MISSING",
+   "decision_id": "ADR-003",
+   "criterion": "todo archivo lleva la línea explicativa de conexiones",
+   "cotejo": "validar la cabecera obligatoria por lenguaje",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CONTRACT_FANOUT_EXCEEDED",
+   "decision_id": "ADR-003",
+   "criterion": "ningún contrato excede su límite declarado de conexiones salientes",
+   "cotejo": "contar las conexiones de cada contrato almacenado contra limite_fanout",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "IMPACT_UNRESOLVED",
+   "decision_id": "ADR-004",
+   "criterion": "todo impacto reportado se resuelve o se declara deuda",
+   "cotejo": "consultar aristas afecta pendientes tras cada cambio",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "GRAPH_ORPHAN",
+   "decision_id": "ADR-004",
+   "criterion": "ningún nodo carece de aristas que lo conecten al sistema (Ampliado por ADR-012/remediación v2: ningún nodo declarado (proceso, almacén, decisión) carece de aristas que lo conecten al sistema — cotejo: check H07 de tgd_validate.py: processes ∪ stores ∪ decisions contra orígenes y destinos de dependencies.)",
+   "cotejo": "conteo de nodos aislados por tipo",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "GRAPH_CYCLE",
+   "decision_id": "ADR-004",
+   "criterion": "no hay ciclos no justificados en el grafo de dependencias",
+   "cotejo": "detección de ciclos con excepciones documentadas",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "GRAPH_SYNC_STALE",
+   "decision_id": "ADR-004",
+   "criterion": "la proyección GraphFlow coincide con el almacén estructural",
+   "cotejo": "comparar firmas estructurales entre proyección y fuente",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CANON_REQ_UNMAPPED",
+   "decision_id": "ADR-005",
+   "criterion": "todo RC tiene estado de cobertura explícito",
+   "cotejo": "enumerar RCs y verificar que ninguno quede sin clasificar",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "HUMAN_REVIEW_PENDING",
+   "decision_id": "ADR-005",
+   "criterion": "todo conflicto genera reporte y ningún flujo avanza sobre él sin resolución",
+   "cotejo": "contrastar la cola de conflictos contra los avances del flujo",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "SOURCE_CITATION_MISSING",
+   "decision_id": "ADR-005",
+   "criterion": "todo RC cita su fuente con localizador",
+   "cotejo": "validar la cita contra el documento externo de origen",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "CODE_AHEAD_OF_DOCS",
+   "decision_id": "ADR-006",
+   "criterion": "ningún commit contiene estructura no autorizada por un documento vigente",
+   "cotejo": "contrastar el diff contra los documentos vigentes del área",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "SKILL_UNAUTHORIZED",
+   "decision_id": "ADR-006",
+   "criterion": "ninguna skill se ejecuta sin documento que la autorice en ese flujo",
+   "cotejo": "revisar el registro de ejecuciones contra las enmiendas vigentes",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "GATE_NONDETERMINISTIC",
+   "decision_id": "ADR-006",
+   "criterion": "el veredicto es función pura de los almacenes",
+   "cotejo": "ejecutar el gate dos veces sobre el mismo estado y comparar",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "CONTEXT_TABLE_MISSING",
+   "decision_id": "ADR-007",
+   "criterion": "todo agente que interviene en un ciclo deja registro en la tabla de contexto",
+   "cotejo": "verificar la firma del ciclo contra las entradas de la tabla",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CACHE_STALE",
+   "decision_id": "ADR-007",
+   "criterion": "ninguna entrada obsoleta se consume como vigente",
+   "cotejo": "contrastar la marca de obsolescencia contra los accesos registrados",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "DOUBLE_WRITE",
+   "decision_id": "ADR-007",
+   "criterion": "ningún almacén de contexto admite dos escritores",
+   "cotejo": "auditar la declaración de escritor único por almacén",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "CACHE_KEY_AMBIGUOUS",
+   "decision_id": "ADR-007",
+   "criterion": "toda entrada de caché es re-obtenible desde su clave",
+   "cotejo": "resolver la clave y comparar contra la entrada almacenada",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "STORE_WRITER_UNDECLARED",
+   "decision_id": "ADR-007",
+   "criterion": "todo almacén declara escritor primario no nulo Y todo escritor real por flujos activos tiene fila en store_writers",
+   "cotejo": "chequeo 3 de tgd_dict_check.py y check H08 de tgd_validate.py: writers declarados vs writers por flujos",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "ADAPTER_UNDECLARED",
+   "decision_id": "ADR-008",
+   "criterion": "ningún acceso a ecosistema ocurre fuera de un adaptador con contrato",
+   "cotejo": "revisar las dependencias del núcleo contra la lista de adaptadores",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "BUILD_MODE_SCOPE",
+   "decision_id": "ADR-008",
+   "criterion": "en Modo Build ningún código cambia antes que los documentos y contratos",
+   "cotejo": "ordenar los eventos del ciclo y verificar la secuencia",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CORE_LEAK",
+   "decision_id": "ADR-008",
+   "criterion": "el núcleo no importa símbolos específicos de ningún lenguaje",
+   "cotejo": "análisis de dependencias del núcleo contra la lista prohibida",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "REPOSITORY_BYPASS",
+   "decision_id": "ADR-009",
+   "criterion": "ninguna capa fuera del adaptador de persistencia ejecuta SQL directo",
+   "cotejo": "revisar dependencias e imports contra la lista de repositorios",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "INDEX_ROOT_MISMATCH",
+   "decision_id": "ADR-009",
+   "criterion": "la raíz indizada en D8 coincide con la raíz firmada de D5",
+   "cotejo": "recalcular la raíz desde D5 y comparar contra la tabla de D8",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "INDEX_AS_TRUTH",
+   "decision_id": "ADR-009",
+   "criterion": "ningún veredicto se emite apoyado solo en el índice D8",
+   "cotejo": "verificar que cada claim citado en el acta exista en D5, no solo en D8",
+   "forma_propuesta": "existencia_de_lo_declarado",
+   "contraejemplo_propuesto": "borrar el artefacto declarado → glob 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "BINARY_ARTIFACT_UNHASHED",
+   "decision_id": "ADR-009",
+   "criterion": "todo artefacto binario tiene archivo físico + sha256 en el índice",
+   "cotejo": "enumerar artefactos del directorio y contrastar contra D8",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "WAL_MODE_OFF",
+   "decision_id": "ADR-009",
+   "criterion": "toda base del taller abre en modo WAL",
+   "cotejo": "inspeccionar el pragma journal_mode de cada base al abrir",
+   "forma_propuesta": "validez_estructural",
+   "contraejemplo_propuesto": "insertar fila/JSON con campo fuera de contrato → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "D8_RECONSTRUCTIBLE",
+   "decision_id": "ADR-009",
+   "criterion": "el índice D8 se reconstruye bit a bit desde D5 en un drill ejecutable",
+   "cotejo": "corromper D8, correr el drill de reconstrucción y comparar hashes entrada a entrada",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "VIEW_EDITED_BY_HAND",
+   "decision_id": "ADR-010",
+   "criterion": "ninguna vista (PDF/MD/mermaid) se edita a mano: se regenera desde el SSoT (Ampliado por ADR-012/remediación v2: ninguna vista (PDF/MD/mermaid) se edita a mano: el sha256 de cada archivo entregado coincide con la tabla views y con la regeneración desde la base — cotejo: check H01 de tgd_validate.py: sha256 de 03_Documentacion_Vistas contra tabla views + comparación byte a byte contra la regeneración.) (Ampliado por ADR-012/H01: el cotejo es doble — sha256 del archivo contra la tabla views Y byte a byte contra la regeneración; ambos deben cuadrar.)",
+   "cotejo": "comparar el sha256 de cada vista entregada contra la regeneración desde la base",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "STATE_OUTDATED",
+   "decision_id": "ADR-010",
+   "criterion": "todo guardado cita el hash de estado que el agente vio; si difiere, se rechaza · CONDICIÓN DECLARADA (fase 10, A10-H01): la guardia solo corría si la spec traía expect_hash — una spec SIN la clave comiteaba sin cotejo contra el padre publicado (el uso documentado de la SKILL siempre lleva la clave; H02 coteja la cadena completa en cada corrida; el explotador queda dentro de ⑤b). ENDURECIDA en fase 10: la puerta exige expect_hash SIEMPRE (abort SPEC_SIN_EXPECT_HASH, prueba P24.10).",
+   "cotejo": "aplicar dos veces con el mismo hash esperado: la segunda debe abortar",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "DELETE_PHYSICAL",
+   "decision_id": "ADR-010",
+   "criterion": "ninguna tabla gobernada pierde filas por DELETE físico: deprecación con motivo (Enmienda fase 4, autoriza ADR-015: la tabla dependencies gana las columnas estado y motivo para que las aristas del grafo puedan decaer con motivo como flows y figure_labels — la operación dependency_deprecate era inejecutable por el CHECK de tipo_arista y el grafo no podía cumplir esta regla sin caer en el DELETE físico que prohíbe.)",
+   "cotejo": "auditar el diario de transacciones: todo changeset es aplicado o abortado, nunca parcial",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "SSOT_META_STALE",
+   "decision_id": "ADR-010",
+   "criterion": "el hash publicado en ssot_meta y el hash_after del último changeset aplicado coinciden con el hash de estado recalculado",
+   "cotejo": "check H02 de tgd_validate.py: recalcular el dump canónico y comparar contra ssot_meta.GLOBAL_STATE_HASH y contra el último changeset aplicado",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "DICT_FLOW_MISSING",
+   "decision_id": "ADR-010",
+   "criterion": "toda ruta (nivel, etiqueta, origen, destino) dibujada en figura tiene su entrada activa en el diccionario flows",
+   "cotejo": "chequeo 1 de tgd_dict_check.py a nivel de RUTA (multiconjunto exacto, H04/H05)",
+   "forma_propuesta": "biyeccion",
+   "contraejemplo_propuesto": "corromper/borrar 1 vista → H01 ROJO (CE2/CE3)",
+   "confianza": "alta"
+  },
+  {
+   "code": "DICT_DRIFT",
+   "decision_id": "ADR-010",
+   "criterion": "toda ruta activa del diccionario flows está dibujada en la figura de su nivel",
+   "cotejo": "chequeo 1 de tgd_dict_check.py a nivel de RUTA (multiconjunto exacto, H04/H05)",
+   "forma_propuesta": "biyeccion",
+   "contraejemplo_propuesto": "corromper/borrar 1 vista → H01 ROJO (CE2/CE3)",
+   "confianza": "alta"
+  },
+  {
+   "code": "DICT_ATOM_UNDEFINED",
+   "decision_id": "ADR-010",
+   "criterion": "todo token de composiciones de flujos activos está definido (elemento, registro o literal)",
+   "cotejo": "chequeo 2 de tgd_dict_check.py con el parser del motor",
+   "forma_propuesta": "ejecutabilidad",
+   "contraejemplo_propuesto": "correr el comando sobre el estado violado → exit != 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "FIGURE_LABEL_DUPLICATE",
+   "decision_id": "ADR-010",
+   "criterion": "ninguna ruta (nivel, etiqueta, origen, destino) aparece dos veces activa en figure_labels",
+   "cotejo": "chequeo 1 de tgd_dict_check.py: multiconjunto de rutas sin repeticiones (H04)",
+   "forma_propuesta": "biyeccion",
+   "contraejemplo_propuesto": "corromper/borrar 1 vista → H01 ROJO (CE2/CE3)",
+   "confianza": "alta"
+  },
+  {
+   "code": "FIGURE_ROUTE_MISSING",
+   "decision_id": "ADR-010",
+   "criterion": "toda entrada del diccionario de flujos tiene TODAS sus rutas dibujadas en la figura de su nivel",
+   "cotejo": "chequeo 1 de tgd_dict_check.py: diferencia de multiconjuntos flows - figure_labels vacía (H05)",
+   "forma_propuesta": "biyeccion",
+   "contraejemplo_propuesto": "corromper/borrar 1 vista → H01 ROJO (CE2/CE3)",
+   "confianza": "alta"
+  },
+  {
+   "code": "PREFLIGHT_EVIDENCE_COMPLETA",
+   "decision_id": "ADR-010",
+   "criterion": "el Dataset de Intentos Peligrosos es evidencia completa y reconciliada: el número de líneas del jsonl append-only 04_Evidencia_Correcciones/preflight_rejected.jsonl (carril A) es IGUAL al MAX(id) de la tabla espejo preflight_rejects, y el sha256 de la última línea del jsonl es el recalculado de esa línea — divergencia = ROJO PREFLIGHT_EVIDENCE_INCOMPLETA (el archivo y la base se delatan mutuamente; alguien tocó la evidencia). Anclado por el manifiesto por prefijo append-only (mismo mecanismo que defect_log, fase 11).",
+   "cotejo": "tgd_validate.py check PREFLIGHT_EVIDENCE_COMPLETA: lee las líneas del jsonl y las coteja contra la tabla espejo (conteo y hash de última línea); toda divergencia aborta el veredicto VERDE. Declarado por enmienda en el changeset #119 (precedente Oleada C, ADR-017: todo check nuevo entra por enmienda)",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "MCP_UNAUTHORIZED",
+   "decision_id": "ADR-011",
+   "criterion": "ningún MCP provee capacidad sin enmienda aceptada que lo autorice en ese flujo",
+   "cotejo": "contrastar el registro de conexiones MCP contra las enmiendas aceptadas",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "VIEW_READ_FROM_PDF",
+   "decision_id": "ADR-011",
+   "criterion": "ningún agente lee los PDFs generados: la lectura de verdad es por Truth-MCP sobre el SSoT",
+   "cotejo": "auditar los accesos registrados de los agentes contra la lista de vistas",
+   "forma_propuesta": "existencia_de_lo_declarado",
+   "contraejemplo_propuesto": "borrar el artefacto declarado → glob 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "EVIDENCE_CURATION_BIAS",
+   "decision_id": "ADR-012",
+   "criterion": "toda corrida del validador (incluidas las fallidas) queda en el diario y en los logs curados: omitir una corrida fallida de la evidencia es defecto ALTA",
+   "cotejo": "cruzar defect_log contra los logs de evidencia empaquetados: cada corrida del diario con ROJO debe tener su log o su exclusión justificada por escrito",
+   "forma_propuesta": "ejecutabilidad",
+   "contraejemplo_propuesto": "correr el comando sobre el estado violado → exit != 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "GATE_EDIT_REQUIRES_AMENDMENT",
+   "decision_id": "ADR-012",
+   "criterion": "ninguna edición de un script del motor que altere el resultado de un check se aplica sin enmienda aceptada previa que la autorice y sea citada en el changeset",
+   "cotejo": "ante un CONTRACT_DRIFT de un script del motor, exigir la fila de enmienda aceptada anterior al changeset que re-ancla el contrato",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "DEP_ENDPOINT_UNDECLARED",
+   "decision_id": "ADR-012",
+   "criterion": "todo extremo de toda arista del grafo dependencies es un nodo declarado (proceso, almacén, decisión o entidad del registro entities)",
+   "cotejo": "check H06 de tgd_validate.py: extremos de aristas contra processes ∪ stores ∪ decisions ∪ entities",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "F12-VERDAD-ANTES-CODIGO",
+   "decision_id": "ADR-012",
+   "criterion": "la enmienda de fase 12 (changeset #155) precede al changeset de motor de fase 12 en el diario; cada changeset de motor cierra con re-anclaje de contratos en la misma transacción",
+   "cotejo": "cadena de changesets del diario + changeset_spec (la spec persistida) + contract_scan con 0 drifts",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "PROCESS_FANOUT_EXCEEDED",
+   "decision_id": "ADR-013",
+   "criterion": "ningún proceso supera 8 vecinos por flujos activos (límite del propio sistema: un proceso que necesita más de 8 vecinos son dos)",
+   "cotejo": "chequeo 4 de tgd_dict_check.py: contar vecinos únicos por proceso contra el límite",
+   "forma_propuesta": "ejecutabilidad",
+   "contraejemplo_propuesto": "correr el comando sobre el estado violado → exit != 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "SCOPE_LIMITS_DECLARED",
+   "decision_id": "ADR-014",
+   "criterion": "los límites y el alcance del taller están declarados en el SSoT (ADR-014) y se renderizan en el README dinámico",
+   "cotejo": "la vista README regenerada debe contener la sección de límites generada desde ADR-014; ausente = ROJO",
+   "forma_propuesta": "biyeccion",
+   "contraejemplo_propuesto": "corromper/borrar 1 vista → H01 ROJO (CE2/CE3)",
+   "confianza": "alta"
+  },
+  {
+   "code": "SCOPE_CREEP",
+   "decision_id": "ADR-014",
+   "criterion": "toda capacidad fuera del alcance declarado entra por enmienda que amplíe este ADR de forma explícita",
+   "cotejo": "contrastar los changesets aplicados contra el alcance vigente de ADR-014",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "F12-EVID-VIVAS-POR-NOMBRE",
+   "decision_id": "ADR-014",
+   "criterion": "la evidencia viva se excluye del ancla por componente de directorio O por nombre de archivo (dataset de rechazos, marcador del micro-test, log del caso onboordeado)",
+   "cotejo": "re-correr el caso onboordeado sobre el paquete publicado: el validador sigue VERDE 35/35 (AT-18; en v11 caía a 34/35)",
+   "forma_propuesta": "existencia_de_lo_declarado",
+   "contraejemplo_propuesto": "borrar el artefacto declarado → glob 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "F12-AUTHORIZER-DEFENSA-PROFUNDIDAD",
+   "decision_id": "ADR-014",
+   "criterion": "el autorizador de conexiones del motor deniega DDL fuera de las ventanas declaradas y NO cierra la conexión cruda (sigue siendo límite ⑤ del ADR-014, detección post-hoc)",
+   "cotejo": "re-ejecución de AT-04 sobre copia: conexión del motor denegada; conexión cruda ejecuta y el validador la detecta en ROJO",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "TRIGGER_INVENTORY_MISMATCH",
+   "decision_id": "ADR-015",
+   "criterion": "el inventario de disparadores de la base es exactamente el que el motor declara (nombres y SQL), sin caídos ni extraños",
+   "cotejo": "check NEW-01 del validador: recomputar el inventario esperado desde tgd_common.py y comparar contra sqlite_master",
+   "forma_propuesta": "ejecutabilidad",
+   "contraejemplo_propuesto": "correr el comando sobre el estado violado → exit != 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "TX_TOKEN_FORGERY",
+   "decision_id": "ADR-015",
+   "criterion": "la marca TX_OWNER solo admite el par nonce:HMAC-SHA256 firmado por el motor; fijarla, inventarla o borrarla por SQL directo aborta",
+   "cotejo": "prueba activa: UPDATE directo de ssot_meta.TX_OWNER debe abortar con IMPACT_FLOW_BYPASSED",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "MANIFEST_SIGNATURE_INVALID",
+   "decision_id": "ADR-015",
+   "criterion": "STATE_MANIFEST.json se firma con HMAC-SHA256 y el validador comprueba la firma antes de leer cualquier ancla del manifiesto",
+   "cotejo": "prueba activa: mutar un byte del manifiesto firmado debe dar ROJO en el check NEW-02",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "APP_ID_UNSEALED",
+   "decision_id": "ADR-015",
+   "criterion": "la base lleva el sello de procedencia PRAGMA application_id del motor; una base sin sello o con sello ajeno es ROJO",
+   "cotejo": "check NEW-01: PRAGMA application_id = 1413956659 (0x54474433)",
+   "forma_propuesta": "validez_estructural",
+   "contraejemplo_propuesto": "insertar fila/JSON con campo fuera de contrato → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "DIARIO_ANCLA_ROTA",
+   "decision_id": "ADR-015",
+   "criterion": "El manifiesto firmado ancla el prefijo del diario del juez (hasta_id + sha256 de las filas id ≤ hasta_id): reescribir o borrar filas del prefijo sin re-firmar es ROJO (cierra DIARIO-JUEZ-SIN-ANCLA, ataques A4/A10-redo)",
+   "cotejo": "check NEW-02 (bloque diarios) + prueba activa P11: reescribir el diario con la API del motor debe dar ROJO",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "META_ANCLA_ROTA",
+   "decision_id": "ADR-015",
+   "criterion": "ssot_meta completa (excluida la fila transitoria TX_OWNER, que cambia por diseño dentro de las sesiones) está anclada en el manifiesto firmado: mutar REMEDIACION_*/FUNDACION/SSOT_VERSION sin re-firmar es ROJO (vector F07)",
+   "cotejo": "check NEW-02 (bloque diarios): hash de ssot_meta sin TX_OWNER ≠ firmado → ROJO",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "VIEWS_ANCLA_ROTA",
+   "decision_id": "ADR-015",
+   "criterion": "La tabla views completa (registro de publicaciones) está anclada en el manifiesto firmado: reescribir el registro de vistas sin re-firmar es ROJO",
+   "cotejo": "check NEW-02 (bloque diarios): hash de la tabla views ≠ firmado → ROJO",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CHAIN_ID_GAP",
+   "decision_id": "ADR-015",
+   "criterion": "Los ids de la cadena de changesets son consecutivos desde 1, sin huecos: borrar un changeset (aplicado O abortado) es ROJO aunque el manifiesto se re-firme (cierra H02-CIEGO-A-ABORTADOS, ataque A2)",
+   "cotejo": "check H02: ids esperados 1..MAX == filas presentes; hueco → ROJO aunque la cadena de hashes sea continua",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "GOVERNED_TABLE_MISSING",
+   "decision_id": "ADR-015",
+   "criterion": "El inventario esperado del guard total no se filtra por existencia de tabla: borrar una tabla gobernada o de diarios (DROP TABLE, DDL no guardado) es ROJO en NEW-01, no solo en H02 (cierra NEW-01-CIEGO-A-TABLAS-BORRADAS, ataque A13b)",
+   "cotejo": "check NEW-01: tabla del esquema esperado ausente → GOVERNED_TABLE_MISSING en ROJO",
+   "forma_propuesta": "validez_estructural",
+   "contraejemplo_propuesto": "insertar fila/JSON con campo fuera de contrato → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "VIEW_UNPUBLISHED_FILE",
+   "decision_id": "ADR-015",
+   "criterion": "Todo archivo .md/.mmd del directorio de vistas debe estar publicado en la tabla views: un archivo en disco sin publicación es ROJO en H01, que coteja las claves en ambos sentidos (cierra H01-VISTA-EXTRA-CIEGA, ataque A6)",
+   "cotejo": "check H01 (parte tabla): archivo extra en 03_Documentacion_Vistas → ROJO",
+   "forma_propuesta": "existencia_de_lo_declarado",
+   "contraejemplo_propuesto": "borrar el artefacto declarado → glob 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "STATE_CHANGED_MID_VALIDATION",
+   "decision_id": "ADR-015",
+   "criterion": "Los 30 checks del validador comparten un único snapshot de lectura (BEGIN…COMMIT) y el hash de estado se recalcula al final: si el estado mutó durante la corrida, el veredicto es ROJO explícito (cierra TOCTOU-SIN-SNAPSHOT, ataque A8)",
+   "cotejo": "validador: mutación concurrente durante la corrida → línea STATE_CHANGED_MID_VALIDATION y VEREDICTO ROJO",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "DIARY_FROM_READONLY_PASS",
+   "decision_id": "ADR-015",
+   "criterion": "El diario del juez se escribe con los resultados YA CALCULADOS del pase de solo lectura; la sesión de escritura solo envuelve los INSERT: ninguna corrida del validador añade un ROJO falso de NEW-01 (cierra DIARIO-JUEZ-FALSO-ROJO, P1.8)",
+   "cotejo": "dos corridas de tgd_validate.py → SELECT COUNT(*) FROM defect_log WHERE fallo_id='NEW-01' AND estado='ROJO' AND id > <inicial> = 0",
+   "forma_propuesta": "ejecutabilidad",
+   "contraejemplo_propuesto": "correr el comando sobre el estado violado → exit != 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "EVIDENCIA_ANCLA_ROTA",
+   "decision_id": "ADR-015",
+   "criterion": "La evidencia ESTABLE del paquete (FIX_REPORTs, changespecs, logs de fases cerradas, STATE_MANIFEST histórico) está anclada en el manifiesto firmado: reescribir la historia de remediación sin re-firmar es ROJO (defecto nuevo EVIDENCIA-SIN-ANCLA, vector NEW-A de la auto-superación de fase 5)",
+   "cotejo": "check NEW-02 (ancla evidencia): archivo estable de 04_Evidencia_Correcciones mutado/extra/faltante ≠ firmado → ROJO",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "VIEW_PUBLICATION_BIJECTION",
+   "decision_id": "ADR-015",
+   "criterion": "La publicación de vistas es una biyección: conjunto publicado en views (última publicación por clave) == conjunto regenerable por generar_contenidos == archivos presentes en 03_Documentacion_Vistas (cualquier extensión). Entradas phantom (publicadas sin regeneración), archivos extra o archivos ajenos al conjunto canónico son ROJO (cierra NEW-C: vectores D1 y S3 del Auditor 6).",
+   "cotejo": "check H01 (biyección) + prueba activa P12: publicar una vista falsa por bypass completo del guard debe dar ROJO por VIEW_PUBLICATION_BIJECTION",
+   "forma_propuesta": "biyeccion",
+   "contraejemplo_propuesto": "corromper/borrar 1 vista → H01 ROJO (CE2/CE3)",
+   "confianza": "alta"
+  },
+  {
+   "code": "PUERTA_NO_CANONICA",
+   "decision_id": "ADR-015",
+   "criterion": "El guard de la tabla views exige tgd_vista_ruta_valida(NEW.ruta) (registrada solo por tgd_common.connect()): INSERT o UPDATE de una publicación con ruta fuera del conjunto canónico aborta en la base misma — fail-closed en la puerta, no solo en el check.",
+   "cotejo": "check NEW-01 (SQL a SQL del guard de views) + prueba activa P12: el INSERT phantom por sesión legítima del motor aborta",
+   "forma_propuesta": "biyeccion",
+   "contraejemplo_propuesto": "corromper/borrar 1 vista → H01 ROJO (CE2/CE3)",
+   "confianza": "alta"
+  },
+  {
+   "code": "AMNISTIA_ARITMETICA",
+   "decision_id": "ADR-015",
+   "criterion": "La amnistía de contadores de TGD_07 queda acotada aritméticamente: changesets y views EXACTOS entre disco y regeneración; defect_log == filas del prefijo anclado (id ≤ hasta_id). Congelar contadores a valores falsos (C5b) es ROJO incluso con re-firma por la puerta legítima.",
+   "cotejo": "check H01 (reconciliación aritmética) + ataque C5b reproducido sobre el paquete v6 (log en tgd_logs_v6_fix)",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "PROTOCOLO_PUBLICACION",
+   "decision_id": "ADR-015",
+   "criterion": "La publicación es atómica: tgd_manifest.py rehúsa firmar (STALE_PUBLICATION) si algún archivo de vista difiere de su regeneración byte a byte, y ancla n_publicadas/n_rutas_distintas del registro de publicaciones, cotejados por NEW-03 contra el registro vivo y el conjunto canónico del motor.",
+   "cotejo": "puerta fail-closed de tgd_manifest.py + check NEW-03 + ataque C5b (la re-firma legítima de vistas congeladas aborta)",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "INSTRUCCIONES_ANCLA",
+   "decision_id": "ADR-015",
+   "criterion": "El pliego del auditor (00_Instrucciones_Auditor/README_AUDITOR.md y MANIFEST.json) viaja bajo el ancla de evidencia del manifiesto firmado: reescribirlo sin re-firmar es ROJO (cierra NEW-D: vector S1 del Auditor 6 — el paquete ya no puede reprogramar al siguiente juez).",
+   "cotejo": "check NEW-02 (ancla de evidencia extendida) + prueba activa P13: reescribir el README_AUDITOR.md debe dar ROJO",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "VEREDICTO_ESTRUCTURADO_HERRAMIENTAS",
+   "decision_id": "ADR-015",
+   "criterion": "Ante esquema o archivo ilegible, tgd_dict_check.py y tgd_contract_scan.py emiten una línea VEREDICTO: ROJO estructurada con el motivo, en vez de un traceback (deuda S2 del Auditor 6: un pipeline que grepea 'VEREDICTO:' no debe depender de qué herramienta falló).",
+   "cotejo": "ataque S2 reproducido: esquema malformado → VEREDICTO: ROJO en ambas herramientas (log en tgd_logs_v6_fix)",
+   "forma_propuesta": "existencia_de_lo_declarado",
+   "contraejemplo_propuesto": "borrar el artefacto declarado → glob 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CORE_LIMPIO",
+   "decision_id": "ADR-016",
+   "criterion": "tgd_sanitize.py produce un núcleo reutilizable: esquema intacto y sin datos del taller (reconstrucción fresca, no DELETE), CLAVE_RAIZ nueva por os.urandom(32) — la del taller no viaja —, contratos AST re-anclados y manifiesto firmado con la clave nueva.",
+   "cotejo": "verificación del núcleo: grepear la clave vieja en el TGD_Core_Clean.zip da 0 coincidencias; la cadena de changesets del núcleo empieza en su propio #1 y su manifiesto verifica con la clave nueva",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "ONBOARDING_AUTORIZADO",
+   "decision_id": "ADR-016",
+   "criterion": "La instalación en un proyecto exige: auditoría cero sin modificar nada, listado de herramientas detectadas y autorización EXPLÍCITA antes de absorberlas (Gate de Absorción, ADR-011), mapeo al SSoT por enmiendas y migración en transacciones atómicas.",
+   "cotejo": "SKILL_TGD_ONBOARDING.md viaja junto al núcleo limpio y declara los cuatro pasos con sus comandos exactos",
+   "forma_propuesta": "ejecutabilidad",
+   "contraejemplo_propuesto": "correr el comando sobre el estado violado → exit != 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "DOMINIO_SIN_ANCLAR",
+   "decision_id": "ADR-017",
+   "criterion": "Todo check de dominio tiene sus bindings requeridos sembrados y activos en domain_bindings; cada valor resuelve a un nodo existente del tipo declarado; cada ref_decision existe y está accepted. Falta de binding → ROJO (fail-closed).",
+   "cotejo": "check NEW-04 del validador ( BINDINGS_REQUERIDOS de tgd_common vs tabla domain_bindings) + prueba P19: proyecto sintético de dominio propio alcanza el veredicto completo por changespec.",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "SCHEMA_FUTURE_REJECTED",
+   "decision_id": "ADR-017",
+   "criterion": "SCHEMA_VERSION vive en ssot_meta (dato anclado) y todo componente del motor rehúsa operar sobre una base con esquema MAYOR que el soportado por el código en ejecución (fail-closed hacia adelante); cada migración preparar_schema_vN entra por changeset que la declara.",
+   "cotejo": "validador y puertas leen SCHEMA_VERSION al abrir; base vN+1 sobre motor vN → rechazo explícito SCHEMA_FUTURE_REJECTED antes de cualquier veredicto o escritura.",
+   "forma_propuesta": "validez_estructural",
+   "contraejemplo_propuesto": "insertar fila/JSON con campo fuera de contrato → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "F12-SCHEMA-MONOTONA",
+   "decision_id": "ADR-017",
+   "criterion": "la versión del esquema declarada solo sube, jamás baja (META-5 enmendado); las migraciones v3/v4/v5/v6 anclan la versión solo si es mayor que la vigente",
+   "cotejo": "ssot_meta (versión declarada) + re-ejecución de AT-13 sobre copia: la versión NO baja; el check del validador que lo exigirá es tarea T-09 por enmienda",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "F13-SCHEMA-MONOTONA-CHECK36",
+   "decision_id": "ADR-017",
+   "criterion": "el validador emite 36 checks: el check 36 SCHEMA_VERSION_MONOTONA da ROJO ante una versión declarada menor que la que el motor soporta (downgrade pisoteado, AT-13) y VERDE cuando la versión es monótona; las aserciones literales de la batería esperan 36/36",
+   "cotejo": "python3 <validador del motor> → VERDE 36/36 sobre el taller; AT-13 re-run sobre copia: fijar SCHEMA_VERSION a valor menor → ROJO por el check 36; sesión legítima → versión queda en el máximo y VERDE",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "MEMORIA_ANCLA_ROTA",
+   "decision_id": "ADR-018",
+   "criterion": "NEW-05 MEMORIA_ANCLADA: si MEMORIA_GENERACION ≥ 1 entonces system_patterns existe, tiene ≥1 patrón activo, cada activo con categoria/tipo de la taxonomía cerrada, disparador/antipatrón/solución/origen parsean como JSON del esquema, confianza ∈ [0,1], y MEMORIA_ORIGEN_SHA256 está presente en ssot_meta.",
+   "cotejo": "check NEW-05 del validador + prueba P23.1 (siembra deja ≥1 patrón activo y MEMORIA_GENERACION=2) + validación por mutación contra el núcleo amnésico (debe FALLAR).",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "MEMORIA_NO_EJECUTA",
+   "decision_id": "ADR-018",
+   "criterion": "La memoria consulta, nunca ejecuta: tgd_memory.py y tgd_memory_compiler.py no mutan tablas gobernadas (salvo la siembra --semilla por changeset/pattern_upsert), no participan del veredicto y ningún patrón puede amnistiar un check ni un ataque de la batería (RI-8).",
+   "cotejo": "diff semántico del Revisor sobre las herramientas + batería: los 33 checks son deterministas sobre el SSoT con o sin memoria; un patrón que 'resuelva' un check es rechazo de oleada.",
+   "forma_propuesta": "ejecutabilidad",
+   "contraejemplo_propuesto": "correr el comando sobre el estado violado → exit != 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "BOVEDA_SIN_TOKENS_PROHIBIDOS",
+   "decision_id": "ADR-018",
+   "criterion": "Chequeo ⑦: la bóveda que viaja en el núcleo tiene 0 tokens prohibidos — claves de cualquier origen, hashes/firmas de 64 hex, ids de decisiones del proyecto origen (ADR-xxx/PDR-xxx), ids de nodos (P/D/E) — y su taxonomía es la cerrada; verificado byte a byte antes de empaquetar.",
+   "cotejo": "tgd_memory_compiler --probar + tgd_evolve chequeo ⑦ + P23.7 (escaneo del vault v2: 0 claves, 0 hashes, 0 ids).",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "SIN LENGUAJE EN MEMORIA",
+   "decision_id": "ADR-018",
+   "criterion": "Sin lenguaje humano en la memoria: disparador, antipatrón, solución y origen son JSON puro con claves cerradas; la frase humana la compone el agente en su chat a partir del JSON. El compilador jamás mina campos de prosa (regla NO-NLP: detalle, motivo).",
+   "cotejo": "validación de esquema en pattern_upsert (claves cerradas) + inspección del compilador: solo lee estados, clases de error de máquina y códigos de check.",
+   "forma_propuesta": "validez_estructural",
+   "contraejemplo_propuesto": "insertar fila/JSON con campo fuera de contrato → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "PATTERN_ORIGEN_GOBERNADO",
+   "decision_id": "ADR-018",
+   "criterion": "Todo patrón nace con origen estructurado {fuente, ref} — códigos de auditoría (NEW/META/A7), clases de error de máquina o criterios — NUNCA ids del dominio; pattern_upsert exige ref_decision de autorización (índice diario↔changeset, adelanto parcial de META-6).",
+   "cotejo": "validación de origen en pattern_upsert + changesets de siembra citando ADR-018 + escaneo del compilador.",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "USO_GOBERNADO_V4",
+   "decision_id": "ADR-019",
+   "criterion": "La tabla system_pattern_usage nace con las 4 adiciones A8 (proyecto_id hash 8-hex anónimo, UNIQUE(patron_id,changeset_id), memoria_generacion, n_ops) + guard de 3 disparadores y SCHEMA_VERSION=4; changeset_outcome como tabla hermana del denominador (UNIQUE changeset_id).",
+   "cotejo": "NEW-06 USO_GOBERNADO + pruebas P24.1–P24.4: DDL por spec de enmienda, jamás SQL suelto; inventario 66/22 dinámico desde tgd_common.guard_esperado().",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "USAGE_DOUBLE_LOG",
+   "decision_id": "ADR-019",
+   "criterion": "Un segundo log del mismo (patron_id, changeset_id) aborta con código estable — sin amnistías ni INSERT OR REPLACE.",
+   "cotejo": "P24.2: segundo pattern_usage_log del mismo par → abort USAGE_DOUBLE_LOG, cero filas nuevas.",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "USAGE_VEREDICTO_JUEZ",
+   "decision_id": "ADR-019",
+   "criterion": "veredicto_final solo lo fija el juez: una spec de agente que lo traiga aborta; la columna nace PENDING y el juez la fija al cerrar el changeset (o la adjudicación inmediata retroactiva lee el estado real).",
+   "cotejo": "P24.3: INSERT con veredicto_final del agente → abort USAGE_VEREDICTO_JUEZ; NEW-06 coteja coherencia con changesets.",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "DENOMINADOR_COMPLETO",
+   "decision_id": "ADR-019",
+   "criterion": "Todo changeset cerrado (COMMIT o ABORT) tiene fila changeset_outcome aunque nadie consultara memoria: la no-consulta es telemetría negativa y la tasa de consulta por changeset es visible.",
+   "cotejo": "P24.4 + NEW-06: changeset sin consulta → fila de control presente; n_usos del outcome == filas de uso del changeset.",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "MEMORIA_QUERY_ONLY",
+   "decision_id": "ADR-019",
+   "criterion": "tgd_memory.py sigue SIN SQL de escritura literal, query_only en TODAS sus lecturas y con la única escritura delegada a subproceso tgd_amend (--semilla y --confirmar-consulta).",
+   "cotejo": "RI-8 re-ejecutada adaptada (8 pasos del Auditor 8): escritura directa en readonly aborta; hash invariante tras --pre/--explica/--confirmar-consulta; análisis estático sin INSERT/UPDATE/DELETE/DROP/REPLACE literales.",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "BAYES_EN_COMPILACION",
+   "decision_id": "ADR-019",
+   "criterion": "confianza_estimada = (α₀·prior_curado + éxitos)/(α₀ + n_usos) con α₀=5 y Wilson 95% publicado siempre; recompute SOLO en compilación; el prior curado NUNCA se sobrescribe.",
+   "cotejo": "P23.11 unittests cerrados: 0.9/0→0.9; 5/5→0.95; 0/5→0.45; monotonía en éxitos; Wilson contiene la proporción muestral; pattern_upsert rechaza confianza_estimada como entrada.",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "DUMP_NO_ES_USO",
+   "decision_id": "ADR-019",
+   "criterion": "Consultas degeneradas y dumps amplios no generan telemetría: solo cuentan los avisos TOP_N confirmados por --confirmar-consulta con --pre.",
+   "cotejo": "P23.9 (--explica 'A' nunca 30/30) + código: la spec de telemetría se construye SOLO de avisos dentro del tope; --completo no genera telemetría.",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "BOVEDA_SIN_TELEMETRIA_CRUDA",
+   "decision_id": "ADR-019",
+   "criterion": "La bóveda jamás lleva filas de uso ni telemetría cruda: solo severidad, fuente_verificada y el campo DERIVADO {estimada, wilson, n_usos} aparte del prior intacto, con scrub ⑦ extendido.",
+   "cotejo": "Chequeo ⑦ del compilador + P23.10: bóveda con campos nuevos → 0 tokens prohibidos; evidencia_ruta sin barras ni ...",
+   "forma_propuesta": "validez_estructural",
+   "contraejemplo_propuesto": "insertar fila/JSON con campo fuera de contrato → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "SIN_AMNISTIAS_FASE8",
+   "decision_id": "ADR-019",
+   "criterion": "Los 33 checks existentes quedan intactos: el validador pasa a 34 ADDITIVAMENTE (NEW-06); ningún dato nuevo relaja un check existente.",
+   "cotejo": "Diff de la lista CHECKS (33 previos idénticos + 1 nuevo) + batería 16/16 + P23/P24 completas.",
+   "forma_propuesta": "existencia_de_lo_declarado",
+   "contraejemplo_propuesto": "borrar el artefacto declarado → glob 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "A8_D1_YA_SEMBRADA_JSON",
+   "decision_id": "ADR-019",
+   "criterion": "La re-siembra responde YA_SEMBRADA en JSON puro con exit 0 y cero escrituras (rama idempotente sin tracebacks ni conexiones leakadas).",
+   "cotejo": "P23.8: --semilla sobre proyecto sembrado → JSON + exit 0 + hash de estado invariante.",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "A8_D2_EXPLICA_ACOTADO",
+   "decision_id": "ADR-019",
+   "criterion": "--explica con consulta degenerada aborta con veredicto estructurado CONSULTA_CORTA (exit 2) o devuelve acotado (tope 10): nunca la bóveda completa 30/30; --completo es dump consciente explícito.",
+   "cotejo": "P23.9: --explica 'A' → CONSULTA_CORTA; consultas reales → exactos prioritarios; tope contado en descartados.",
+   "forma_propuesta": "ejecutabilidad",
+   "contraejemplo_propuesto": "correr el comando sobre el estado violado → exit != 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "USO_RETROACTIVO_CONVERGENTE",
+   "decision_id": "ADR-020",
+   "criterion": "Todo log retroactivo contra changeset cerrado deja outcome.n_usus == filas reales de uso en la misma transacción (el motor recalcula, no declara); pre-V4 sin outcome no se inventa denominador (fail-closed).",
+   "cotejo": "P24.6 compara outcome.n_usus contra COUNT(*) tras el retroactivo; NEW-06 coteja el denominador completo en cada corrida del validador.",
+   "forma_propuesta": "ejecutabilidad",
+   "contraejemplo_propuesto": "correr el comando sobre el estado violado → exit != 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "JEV_BANDA_UMBRAL",
+   "decision_id": "ADR-021",
+   "criterion": "el enrutamiento de JEV V2 es por bandas con umbral declarado: score < 0.7 → la spec pasa a la puerta; score >= 0.7 → cuarentena (retención liberable por el Propietario, jamás bloqueo duro)",
+   "cotejo": "batería P27.1/P27.10: bandas con score simulado y frontera exacta 0.7 (0.6999999 pasa, 0.7 retiene)",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "JEV_PISO_DETERMINISTA",
+   "decision_id": "ADR-021",
+   "criterion": "el piso determinista es la única fuente de bloqueo duro: JEV jamás aprueba lo que el preflight rechazó y jamás bloquea lo que el preflight aceptó sin retención liberable",
+   "cotejo": "batería P27.3/P27.2: spec hostil rechazada por preflight sigue abortando en la puerta aunque JEV hipotéticamente pase; cuarentena con GSH intacto",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "JEV_FAIL_OPEN_CAPA",
+   "decision_id": "ADR-021",
+   "criterion": "el fail-open es SOLO de la capa de enrutamiento: API caída, timeout, sin configurar o respuesta malformada → jev_unavailable/jev_sin_configurar/jev_respuesta_malformada y la spec SIGUE (persistido), jamás se bloquea por indisponibilidad de la inferencia",
+   "cotejo": "batería P27.6/P27.9/P27.11",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "JEV_CUARENTENA_LIBERABLE",
+   "decision_id": "ADR-021",
+   "criterion": "toda cuarentena es liberable por el Propietario: la salida documenta la liberación (aplicar por la puerta si el Propietario decide) y ninguna evaluación muta la base gobernada",
+   "cotejo": "batería P27.2/P27.14",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "JEV_EVIDENCIA_COMPLETA",
+   "decision_id": "ADR-021",
+   "criterion": "cada evaluación de JEV (pasa, cuarentena o no-disponible) persiste en el diario jev_evaluations con score, banda, modelo, estado y latencia — la auditoría de qué retuvo y por qué es una query",
+   "cotejo": "batería P27.7/P27.12",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "JEV_EJE_CRITERIOS",
+   "decision_id": "ADR-021",
+   "criterion": "el eje del score de una question tipo score es el ORDEN de los criteria (score = P(criterio 2): 0 = criteria[0], 1 = criteria[1]): para riesgo, benigna va PRIMERA y hostil SEGUNDA — invertir el orden invierte la cuarentena (benignas retenidas, hostiles liberadas)",
+   "cotejo": "descubierto con la primera respuesta REAL del Propietario (legend {0: destruccion, 1: coherencia} con score 0.94 para spec benigna: el segundo criterio domina el 1); verificado en la réplica y en TGD_calibracion_viva_JEV.cmd",
+   "forma_propuesta": "validez_estructural",
+   "contraejemplo_propuesto": "insertar fila/JSON con campo fuera de contrato → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "F12-JEV-GUARD-TOTAL",
+   "decision_id": "ADR-021",
+   "criterion": "el diario de evaluaciones de JEV está bajo guard total como v5c declaró: la escritura cruda aborta y la legítima es sesión del motor",
+   "cotejo": "inventario de disparadores del guard sobre el diario de JEV en el manifiesto + re-ejecución de AT-16 sobre copia (aborta por la función de sesión del motor)",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "F13-HSM-TRIGGERS",
+   "decision_id": "ADR-022",
+   "criterion": "HSM/KMS no se implementa en fase 13: la decisión es diferida con triggers T1-T4 escritos en el ADR; mientras tanto la defensa es el canal separado con los TRES valores + regla del validador JSON",
+   "cotejo": "lectura de ADR-022 + VALORES_EXTERNOS_FASE_13.txt con los tres valores y la regla",
+   "forma_propuesta": "validez_estructural",
+   "contraejemplo_propuesto": "insertar fila/JSON con campo fuera de contrato → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "F13-COBERTURA-COMPLETA",
+   "decision_id": "ADR-023",
+   "criterion": "la verificación (validate + dict_check + contract_scan + batería completa) se corre SIEMPRE y COMPLETA para todo changeset; solo la extensión del informe escala con el riesgo; reducir cobertura exige enmienda ADR del Propietario",
+   "cotejo": "presupuesto de regresión del PLAN_MAESTRO corrido íntegro tras cada changeset de motor (logs datados en 04_Evidencia_Correcciones/fase13/)",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "F13-TECHO-52K-NOTA",
+   "decision_id": "ADR-023",
+   "criterion": "un archivo del motor entre 48000 y 53248 B solo es legítimo con nota en el motivo del changeset que lo dejó ahí (techo con nombre, no relajación muda)",
+   "cotejo": "stat -c %s de los archivos del motor + motivo del changeset correspondiente",
+   "forma_propuesta": "existencia_de_lo_declarado",
+   "contraejemplo_propuesto": "borrar el artefacto declarado → glob 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "F13-NACIMIENTO-EAGER",
+   "decision_id": "ADR-024",
+   "criterion": "las 3 tablas audit_* existen inmediatamente tras el COMMIT del changeset de SCHEMA_V7 (SELECT count(*) FROM sqlite_master WHERE name LIKE 'audit_%' = 3), sin esperar ninguna evaluación o sesión",
+   "cotejo": "query por sqlite_master inmediatamente tras el commit del changeset + test de versión anterior re-corrido verificando PRESENCIA",
+   "forma_propuesta": "validez_estructural",
+   "contraejemplo_propuesto": "insertar fila/JSON con campo fuera de contrato → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "F13-QUERY-EJECUTADA",
+   "decision_id": "ADR-024",
+   "criterion": "ninguna query de ejemplo se publica sin haberse ejecutado: las 4 queries RAG de AUDIT_SCHEMA_PROPOSAL §3.1 corren contra el taller como paso de aceptación del changeset (D13-A06)",
+   "cotejo": "log de las 4 queries ejecutadas 4/4 sin error de sintaxis ni de columna + registro audit_findings tipo='test' por cada una",
+   "forma_propuesta": "validez_estructural",
+   "contraejemplo_propuesto": "insertar fila/JSON con campo fuera de contrato → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "F13-GUARD-87",
+   "decision_id": "ADR-024",
+   "criterion": "NEW-01 verifica guard total: 87 disparadores sobre 29 tablas (78+9) tras añadir los 3 diarios nuevos; el check es dinámico, recalculado desde el motor",
+   "cotejo": "salida del validate: NEW-01 'guard total: 87 disparadores sobre 29 tablas'",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "F13-CANAL-JSON",
+   "decision_id": "ADR-024",
+   "criterion": "todo JSON publicado por la fase pasa el validador JSON v2 antes de publicarse y su corrida se cita con sha256 (regla de canal externo de la Misión 3 del Auditor 13)",
+   "cotejo": "el validador JSON v2 <archivo> → valido:true para cada JSON de fase 13 publicado + log de selftest 25/25",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "F13-NUCLEO-UNIVERSAL",
+   "decision_id": "ADR-024",
+   "criterion": "el Vaciador Evolutivo regenera el núcleo con el módulo de auditoría citando sus ADRs normativos en cabecera (excepción NEW-E) y verifica que las 3 tablas audit_* salgan VACÍAS (el diagnóstico del proyecto origen NO viaja)",
+   "cotejo": "python3 <vaciador> exit 0 sobre el taller v13 + query al núcleo regenerado: audit_sessions/audit_findings/audit_reasoning = 0 filas",
+   "forma_propuesta": "ejecutabilidad",
+   "contraejemplo_propuesto": "correr el comando sobre el estado violado → exit != 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "F15-GATE",
+   "decision_id": "ADR-026",
+   "criterion": "el operador de enmienda re-ejecuta la pared del preflight sobre la MISMA spec dentro de la transacción: un amend directo con spec que la pared rechaza aborta con PREFLIGHT_GATE_OBLIGATORIO",
+   "cotejo": "amend directo con spec hostil → abort con PREFLIGHT_SQL_EN_SPEC/GATE (batería P28.02)",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "F15-GUARD",
+   "decision_id": "ADR-026",
+   "criterion": "la conexión del motor exige correr desde la raíz del árbol del módulo (DB_PATH_GUARD): un comando apuntado al taller equivocado por cadena de shell aborta",
+   "cotejo": "motor invocado desde fuera de la raíz → abort con DB_PATH_GUARD (batería P28.03)",
+   "forma_propuesta": "ejecutabilidad",
+   "contraejemplo_propuesto": "correr el comando sobre el estado violado → exit != 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "F15-HONESTY",
+   "decision_id": "ADR-026",
+   "criterion": "check 37 PHASE_COMPLETION_HONESTY en el validador: ROJO si hay hallazgos tipo hallazgo/deuda en NO_VERIFICADO, sesiones sin ts_fin, o metas FASE_* citando changesets inexistentes",
+   "cotejo": "validate 37/37; hallazgo NO_VERIFICADO insertado → [ROJO] HONESTY (batería P28.04)",
+   "forma_propuesta": "validez_estructural",
+   "contraejemplo_propuesto": "insertar fila/JSON con campo fuera de contrato → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "F16-HELP-PATTERN",
+   "decision_id": "ADR-027",
+   "criterion": "--help-pattern <op> --scope universal|proyecto|ambos (default ambos): consulta advisory pura — cambia la salida, jamás el veredicto; en el mismo JSON de respuesta, sección patrones_pre con los patron_id que casan la spec consultada",
+   "cotejo": "ejecutar la consulta con y sin patrones cargados y verificar que el veredicto no cambia y que la sección patrones_pre aparece con la bandera de consulta",
+   "forma_propuesta": "validez_estructural",
+   "contraejemplo_propuesto": "insertar fila/JSON con campo fuera de contrato → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "F16-CONFORMANCE",
+   "decision_id": "ADR-027",
+   "criterion": "check 38 PATTERN_CONFORMANCE (bloqueante): veredicto binario con tres códigos ROJO (PATTERN_STRUCTURAL_DIVERGENCE, PATTERN_VARIANTE_PENDIENTE, PATTERN_DRIFT_STALE) y grandfathering — examina solo ops de changesets con id mayor que FASE_16_PATTERNS_DESDE (clave del ssot_meta del propio proyecto, fijada al changeset que instale la aceptación)",
+   "cotejo": "correr el validador post-umbral: el check existe, devuelve solo VERDE/ROJO con los tres códigos estructurados y no examina eslabones previos al umbral",
+   "forma_propuesta": "existencia_de_lo_declarado",
+   "contraejemplo_propuesto": "borrar el artefacto declarado → glob 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "F16-ARBITER",
+   "decision_id": "ADR-027",
+   "criterion": "el arbiter de patrones valida contra el código, no contra el éxito: extrae por AST la forma que op_<name> lee (sintaxis de acceso, no semántica), acepta o rechaza cada pattern_proposal con motivo textual, y el Propietario audita cada aceptación con provenance en audit_findings",
+   "cotejo": "verificar que cada aceptación cita la forma extraída del código local (hash_codigo del módulo) y que cada rechazo deja motivo textual en la propuesta",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "F16-RULES-EXEC",
+   "decision_id": "ADR-027",
+   "criterion": "toda semantic_rule de un patrón activo declara {regla, cotejo} donde cotejo es una expresión ejecutable (SQL o regex con sintaxis declarada); una regla sin cotejo rechaza el alta del patrón (fail-closed); la regla 'descripcion auditable' de la R1 sin definición operativa queda retirada",
+   "cotejo": "recorrer los patrones activos, parsear semantic_rules y ejecutar cada cotejo contra la fila (regex sobre campos o SQL vivo); reglas sin cotejo: esperado 0",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "F16-FOUNDERS",
+   "decision_id": "ADR-027",
+   "criterion": "los 6 fundadores citan ref_decision existente y accepted (ADR-027 para A–D; ADR-026 §1/§4 para los procedimientos) y evidencia verificable en el canal (ids de changesets o logs con sha citado en origen.ref); el sandbox cita los logs de certificación, no los changesets de aplicación",
+   "cotejo": "join de los fundadores contra decisions por ref_decision (estado accepted) y verificación de cada origen.ref: id presente en la cadena o sha del log del canal",
+   "forma_propuesta": "existencia_de_lo_declarado",
+   "contraejemplo_propuesto": "borrar el artefacto declarado → glob 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "F16-PROC-ARBITER",
+   "decision_id": "ADR-027",
+   "criterion": "un pattern_type='procedure' solo se acepta con prueba de batería que re-ejecute el procedimiento y verifique sus postcondiciones (SANDBOX-001: A y B con el mismo hash o aborta; HONESTY-001: orden batería→FIX_REPORT→publicación verificado en el diario); sin prueba, el alta del procedimiento aborta",
+   "cotejo": "re-ejecutar el procedimiento en sandbox² (dos copias) y verificar las postcondiciones declaradas: convergencia de hash y orden en el diario",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "F16-NO-FARM",
+   "decision_id": "ADR-027",
+   "criterion": "success_count incrementa a lo sumo una vez por (patrón, changeset); pattern_usage registra n_ops por uso y la confianza pondera por n_ops (extensión del Bayes de ADR-019): un changeset con ops triviales conformes no fabrica éxitos múltiples",
+   "cotejo": "agrupar el diario de uso por (patron_id, changeset) y contar incrementos de success_count mayores que 1: esperado 0",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "F16-BUDGET",
+   "decision_id": "ADR-027",
+   "criterion": "el ADR declara las holguras reales medidas contra el techo 53248 B (ADR-025): checks_v2 +2.709 B, la puerta de enmienda +4.909 B con 30/30 exports (hook inline, no función nueva), y el remedio de división de módulo F13 si algo no cabe",
+   "cotejo": "medir el tamaño de cada módulo tocado contra 53248 B y los exports contra el techo de 30 (F13); el remedio citado debe ser un precedente real de división",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "F16-METRIC",
+   "decision_id": "ADR-027",
+   "criterion": "el archivo del canal VALORES_EXTERNOS_F16.txt declara iteraciones_hasta_primer_commit por op_type (abortos estructurales del diario clasificados por op, antes vs. después del umbral F16): sin esta métrica la hipótesis central no es falsable",
+   "cotejo": "verificar que el archivo declara la métrica por op_type y que su conteo re-deriva del diario de abortos",
+   "forma_propuesta": "existencia_de_lo_declarado",
+   "contraejemplo_propuesto": "borrar el artefacto declarado → glob 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "F18-REGIMEN",
+   "decision_id": "ADR-028",
+   "criterion": "la documentación de estado se regenera SOLO bajo solicitud explícita (tgd_generate_estado.py); cada sección declara digest_fuente y --verificar distingue 'se actualizó lo que correspondía' (solo secciones con digest cambiado difieren) de 'se tocó de más' (abort ante sección con digest intacto que difiere) — se actualiza solo la parte afectada por el cambio",
+   "cotejo": "correr tgd_generate_estado.py con --verificar desde la raíz del taller: FRESCO si el documento en disco es la renderización del estado vigente; STALE con la lista de secciones de digest cambiado; abort (SE TOCÓ DE MÁS) ante sección con digest intacto que difiera byte a byte",
+   "forma_propuesta": "ejecutabilidad",
+   "contraejemplo_propuesto": "correr el comando sobre el estado violado → exit != 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "F21-IMPACTO",
+   "decision_id": "ADR-031",
+   "criterion": "una spec con contract_sync y módulo contratado driftado que no declara impacto.no_visibles es RECHAZADA por la pared (PREFLIGHT_IMPACTO_NO_VISIBLE) y la puerta no abre; la misma spec con el impacto declarado aplica y deja filas consultables en el diario; una spec que toca un nodo cubierto con dependientes activos sin citarlos completos en impacto.nodos es RECHAZADA (PREFLIGHT_IMPACTO_INCOMPLETO); una spec que cita en impacto.nodos nodos que no son del grafo es RECHAZADA (PREFLIGHT_IMPACTO_INVISIBLE) [ENMIENDA ADR-032, changeset de cobertura: la cobertura declarada del grafo incluye ahora los módulos contratados ( entidades kind=almacen_logico id=tgd_*.py) y los criterios (CRIT:<code>); las exclusiones y su porqué viven en ADR-032; el denominador de la deuda DEUDA-F21-G1 se recalcula sobre esa declaración]",
+   "cotejo": "en copia desechable: (a) mutar los módulos de la pared y la puerta y correr la pared con spec contract_sync sin impacto → exit 1 con PREFLIGHT_IMPACTO_NO_VISIBLE; (b) la misma spec con impacto declarado → la puerta comitea y SELECT rol, nodo FROM impact_analyses WHERE changeset_id = <n> devuelve fil",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CRIT-083-3",
+   "decision_id": "ADR-050",
+   "criterion": "el umbral de INTEGRIDAD-DECISION impreso = 316 (el que ADR-050 declara), no 289",
+   "cotejo": "salida del validate contiene 'post-umbral #316' (grep directo sobre la salida cruda); negativa: cambiar la constante a UMBRAL_CHANGESET → la salida dice #289 y el cotejo ROJO",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "CRIT-083-5",
+   "decision_id": "ADR-050",
+   "criterion": "PATRON_FASE cuenta las sagas V8/V8.1/V8.2 por separado (73/9/6), no fusionadas (88)",
+   "cotejo": "re-derivación SELECT: fases por regex con (?:\\.\\d+)? da F22-Q-V8=73, V8.1=9, V8.2=6 (suman 88); negativa: regex sin puntos → 88 fusionadas → ROJO",
+   "forma_propuesta": "existencia_de_lo_declarado",
+   "contraejemplo_propuesto": "vaciar/duplicar la tabla del conteo → el umbral deja de cumplirse → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CRIT-064-1",
+   "decision_id": "ADR-064",
+   "criterion": "El conjunto de vistas publicadas == regenerables == archivos en disco == 16 (biyección H01 con ventana: 16/16)",
+   "cotejo": "SELECT COUNT(*) FROM views WHERE ruta LIKE 'vistas/%' OR ruta LIKE '../03_%'",
+   "forma_propuesta": "biyeccion",
+   "contraejemplo_propuesto": "corromper/borrar 1 vista → H01 ROJO (CE2/CE3)",
+   "confianza": "alta"
+  },
+  {
+   "code": "CRIT-064-2",
+   "decision_id": "ADR-064",
+   "criterion": "Los 6 MMD nuevos existen y se derivan por código del contenido de la BD (labels/debts/patterns/tasks), no texto fijo",
+   "cotejo": "SELECT COUNT(*) FROM graph_derivations",
+   "forma_propuesta": "existencia_de_lo_declarado",
+   "contraejemplo_propuesto": "borrar el artefacto declarado → glob 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CRIT-064-1-V2",
+   "decision_id": "ADR-064",
+   "criterion": "las vistas publicadas cubren al menos las 16 canonicas",
+   "cotejo": "SELECT CASE WHEN COUNT(DISTINCT ruta) >= 16 THEN 0 ELSE 1 END FROM views",
+   "forma_propuesta": "biyeccion",
+   "contraejemplo_propuesto": "corromper/borrar 1 vista → H01 ROJO (CE2/CE3)",
+   "confianza": "alta"
+  },
+  {
+   "code": "CRIT-064-2-V2",
+   "decision_id": "ADR-064",
+   "criterion": "las 6 MMD nuevas existen en graph_derivations (>=6)",
+   "cotejo": "SELECT CASE WHEN COUNT(*) >= 6 THEN 0 ELSE 1 END FROM graph_derivations",
+   "forma_propuesta": "existencia_de_lo_declarado",
+   "contraejemplo_propuesto": "borrar el artefacto declarado → glob 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CRIT-065-1",
+   "decision_id": "ADR-065",
+   "criterion": "jev_evaluations y broker_events conservan sus conteos publicados en el informe con ventana (7 y 8 filas heredadas); 0 lectores declarado como techo con condición de cierre del Propietario",
+   "cotejo": "SELECT COUNT(*) FROM jev_evaluations",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CRIT-065-1-V2",
+   "decision_id": "ADR-065",
+   "criterion": "jev_evaluations conserva su conteo publicado (>=13)",
+   "cotejo": "SELECT CASE WHEN COUNT(*) >= 13 THEN 0 ELSE 1 END FROM jev_evaluations",
+   "forma_propuesta": "ejecutabilidad",
+   "contraejemplo_propuesto": "JEV endpoint 401/403 (CE1): la capa no responde y el criterio debe ir ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CRIT-066-1",
+   "decision_id": "ADR-066",
+   "criterion": "extraer_contrato usa ast_sha256 (AST normalizado) — un cambio de solo comentarios no produce CONTRACT_DRIFT (medido con spec de prueba)",
+   "cotejo": "SELECT COUNT(*) FROM contracts WHERE hash_codigo LIKE '%'",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CRIT-066-2",
+   "decision_id": "ADR-066",
+   "criterion": "Toda battery_proof de spec con impacto de motor lleva gsh == state_hash_before del changeset que autoriza",
+   "cotejo": "SELECT COUNT(*) FROM criteria WHERE decision_id='ADR-066'",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CRIT-066-1-V2",
+   "decision_id": "ADR-066",
+   "criterion": "hash_codigo de todo contrato es no vacio (AST re-anclado)",
+   "cotejo": "SELECT COUNT(*) FROM contracts WHERE hash_codigo IS NULL OR TRIM(hash_codigo)=''",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CRIT-067-1",
+   "decision_id": "ADR-067",
+   "criterion": "Los 5 manuales existen en DOCUMENTACION/ del paquete final y el conteo de bloques ejecutados coincide con lo publicado en EVIDENCIAS/F11_ops.json",
+   "cotejo": "SELECT COUNT(*) FROM deliverables",
+   "forma_propuesta": "validez_estructural",
+   "contraejemplo_propuesto": "insertar fila/JSON con campo fuera de contrato → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CRIT-067-1-V2",
+   "decision_id": "ADR-067",
+   "criterion": "deliverables conserva los manuales publicados (>=3)",
+   "cotejo": "SELECT CASE WHEN COUNT(*) >= 3 THEN 0 ELSE 1 END FROM deliverables",
+   "forma_propuesta": "existencia_de_lo_declarado",
+   "contraejemplo_propuesto": "borrar el artefacto declarado → glob 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CRIT-068-1",
+   "decision_id": "ADR-068",
+   "criterion": "ninguna clave de tabla gobernada (contracts.ruta_archivo, dependencies.origen/destino, entities.id, views.ruta, deliverables.nombre, ssot_meta con ruta) contiene el separador nativo del SO: toda clave pasa por canon() → POSIX",
+   "cotejo": "SELECT de claves con LIKE '%\\%' en las tablas gobernadas + revisión de los upserts: la clave nace de canon(), no de os.path.join",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CRIT-068-2",
+   "decision_id": "ADR-068",
+   "criterion": "el mismo taller extraído en Linux y Windows produce el mismo GSH, contracts = 43 (no 86) y dependencies sin namespace partido: la identidad no depende del SO donde se ejecuta",
+   "cotejo": "prueba cruzada: extraer en ambos SO → tgd_validate VERDE con GSH idéntico → SELECT COUNT(*) contracts = 43 en ambos",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CRIT-068-3",
+   "decision_id": "ADR-068",
+   "criterion": "toda resolución de ruta en runtime sigue el orden env explícita → __file__ → raíz del taller → NO_VERIFICADO con la ruta buscada; ninguna verificación falla ROJO por una ruta de otro SO ni fabrica el archivo que busca",
+   "cotejo": "revisión de las funciones de resolución + corrida con TGD_RAIZ inexistente: salida NO_VERIFICADO con la ruta, exit ≠ 0 sin ROJO falso",
+   "forma_propuesta": "existencia_de_lo_declarado",
+   "contraejemplo_propuesto": "borrar el artefacto declarado → glob 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CRIT-069-1",
+   "decision_id": "ADR-069",
+   "criterion": "el check 54 examina por AST las 12 clases H1-H12 sobre el código vivo del motor y devuelve hallazgo con archivo, línea y valor; grep ciego está prohibido como detector",
+   "cotejo": "correr el check 54 sobre el motor: hallazgos con línea exacta; inyectar un defecto de cada clase en copia sandbox y verificar que lo caza (12 negativas armadas)",
+   "forma_propuesta": "existencia_de_lo_declarado",
+   "contraejemplo_propuesto": "borrar el artefacto declarado → glob 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CRIT-069-2",
+   "decision_id": "ADR-069",
+   "criterion": "historia exenta por ley: 09_Ejemplos/, 04_Evidencia_Correcciones/, changeset_spec.spec_json y audit_findings.comando se listan como inventario, no como defectos; toda whitelist declara motivo y vive en el SSoT, no en el código",
+   "cotejo": "correr el check con la exención activa: los archivos de historia aparecen como inventario contado con ventana, no como ROJO",
+   "forma_propuesta": "validez_estructural",
+   "contraejemplo_propuesto": "insertar fila/JSON con campo fuera de contrato → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CRIT-069-3",
+   "decision_id": "ADR-069",
+   "criterion": "el check EVIDENCIA-FABRICADA marca ROJO cuando un artefacto de evidencia se crea fuera de la puerta para satisfacer un check (negativa armada: crear hijo_estado.json dummy y verificar caza)",
+   "cotejo": "negativa armada en sandbox²: crear el dummy → check ROJO nombrando el archivo y el check que lo buscaba",
+   "forma_propuesta": "validez_estructural",
+   "contraejemplo_propuesto": "insertar fila/JSON con campo fuera de contrato → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CRIT-069-4",
+   "decision_id": "ADR-069",
+   "criterion": "la salida del check declara ventana: constantes examinadas N desde eslabón #X, exentas M con motivo — un conteo sin ventana es NO_VERIFICADO",
+   "cotejo": "inspección de la salida del check: números con numerador/denominador y origen",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "CRIT-083-1",
+   "decision_id": "ADR-069",
+   "criterion": "las funciones del ecosistema (unificar/cierre) viven en 06_Herramientas_Auditor, no en el motor contratado",
+   "cotejo": "sql:SELECT COUNT(*) FROM contracts WHERE ruta_archivo LIKE '%tgd_unificar%' OR ruta_archivo LIKE '%tgd_cierre%' = 0 y glob 06_Herramientas_Auditor/tgd_unificar_vistas.py = 1",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CRIT-083-2",
+   "decision_id": "ADR-069",
+   "criterion": "OBS-1 rechaza sha256 placeholder (hex-64) en deliverables",
+   "cotejo": "sql:SELECT COUNT(*) FROM deliverables WHERE sha256 NOT GLOB '[0-9a-f]*' OR sha256 LIKE 'PENDIENTE%' = 0 y la negativa demostrada en el log de batería (sha='PENDIENTE' → ROJO)",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CRIT-083-4",
+   "decision_id": "ADR-069",
+   "criterion": "la historia se cuenta como inventario exento del check 54 (≥1 archivo de 09_Ejemplos/04_Evidencia en la ventana)",
+   "cotejo": "salida del check 54 contiene 'de historia exentos por ley' con número > 0; negativa: ventana solo MOTOR → 0 exentos y el cotejo ROJO",
+   "forma_propuesta": "existencia_de_lo_declarado",
+   "contraejemplo_propuesto": "borrar el artefacto declarado → glob 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CRIT-070-1",
+   "decision_id": "ADR-070",
+   "criterion": "la VISTA_PROGRESO re-deriva toda métrica desde el diario con SELECT ro y declara ventana en cada una (trayectoria, cobertura, ruido, automatización): copiar números de un informe anterior es ROJO",
+   "cotejo": "correr la vista y comparar cada número contra SELECT directo: coincidencia exacta",
+   "forma_propuesta": "existencia_de_lo_declarado",
+   "contraejemplo_propuesto": "borrar el artefacto declarado → glob 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CRIT-070-2",
+   "decision_id": "ADR-070",
+   "criterion": "la vista se ejecuta al cierre de cada fase/sesión y su snapshot ESTADO_PROGRESO viaja en el paquete para continuidad entre sesiones (incluye GSH, trayectoria por fase, criterios, ruido, sagas V)",
+   "cotejo": "verificar la presencia del snapshot en el paquete y su correspondencia con la BD extraída",
+   "forma_propuesta": "existencia_de_lo_declarado",
+   "contraejemplo_propuesto": "borrar el artefacto declarado → glob 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CRIT-070-3",
+   "decision_id": "ADR-070",
+   "criterion": "la vista es portable por ley: rutas POSIX (canon), sin H1/H2 en su propio código, y resuelve la BD por env → __file__ → NO_VERIFICADO (jamás ROJO por ruta de otro SO)",
+   "cotejo": "barrido AST de la vista misma (H1/H2 = 0) + corrida con TGD_RAIZ inexistente → NO_VERIFICADO",
+   "forma_propuesta": "existencia_de_lo_declarado",
+   "contraejemplo_propuesto": "borrar el artefacto declarado → glob 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CRIT-083-6",
+   "decision_id": "ADR-070",
+   "criterion": "nid_mermaid() en declaración+arista+class: 0 nodos fantasma en los flowcharts",
+   "cotejo": "nivel0.mmd: ids declarados == ids en aristas (4=4) y 'D-STOCK' crudo ausente; negativa: declaración con id crudo → declarado≠aristas → ROJO",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "LEY9-L1",
+   "decision_id": "ADR-071",
+   "criterion": "Diagnóstico read-only con hipótesis previa (Parte 0)",
+   "cotejo": "herramienta:tgd_ley9_check.py expediente.json → 0 hallazgos L1",
+   "forma_propuesta": "validez_estructural",
+   "contraejemplo_propuesto": "insertar fila/JSON con campo fuera de contrato → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "LEY9-L2",
+   "decision_id": "ADR-071",
+   "criterion": "≥2 hipótesis alternativas con descarte medido",
+   "cotejo": "herramienta:tgd_ley9_check.py expediente.json → 0 hallazgos L2",
+   "forma_propuesta": "validez_estructural",
+   "contraejemplo_propuesto": "insertar fila/JSON con campo fuera de contrato → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "LEY9-L3",
+   "decision_id": "ADR-071",
+   "criterion": "Sandbox²: dos copias frescas del durable, original intacto",
+   "cotejo": "herramienta:tgd_ley9_check.py expediente.json → 0 hallazgos L3",
+   "forma_propuesta": "validez_estructural",
+   "contraejemplo_propuesto": "insertar fila/JSON con campo fuera de contrato → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "LEY9-L4",
+   "decision_id": "ADR-071",
+   "criterion": "Camino feliz: la positiva se ejecuta y pasa",
+   "cotejo": "herramienta:tgd_ley9_check.py expediente.json → 0 hallazgos L4",
+   "forma_propuesta": "validez_estructural",
+   "contraejemplo_propuesto": "insertar fila/JSON con campo fuera de contrato → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "LEY9-L5",
+   "decision_id": "ADR-071",
+   "criterion": "Ataques multi-área: ≥1 por cada una de las 7 áreas",
+   "cotejo": "herramienta:tgd_ley9_check.py expediente.json → 0 hallazgos L5",
+   "forma_propuesta": "validez_estructural",
+   "contraejemplo_propuesto": "insertar fila/JSON con campo fuera de contrato → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "LEY9-L6",
+   "decision_id": "ADR-071",
+   "criterion": "Parada solo con residual < ε AND piso determinista completo",
+   "cotejo": "herramienta:tgd_ley9_check.py expediente.json → 0 hallazgos L6",
+   "forma_propuesta": "validez_estructural",
+   "contraejemplo_propuesto": "insertar fila/JSON con campo fuera de contrato → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "LEY9-L7",
+   "decision_id": "ADR-071",
+   "criterion": "Ejecutor determinista: GSH original == GSH sandbox",
+   "cotejo": "herramienta:tgd_ley9_check.py expediente.json → 0 hallazgos L7",
+   "forma_propuesta": "validez_estructural",
+   "contraejemplo_propuesto": "insertar fila/JSON con campo fuera de contrato → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "LEY9-L8",
+   "decision_id": "ADR-071",
+   "criterion": "Alto alcance: componente completo probado, no solo la spec",
+   "cotejo": "herramienta:tgd_ley9_check.py expediente.json → 0 hallazgos L8",
+   "forma_propuesta": "validez_estructural",
+   "contraejemplo_propuesto": "insertar fila/JSON con campo fuera de contrato → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "LEY9-L9",
+   "decision_id": "ADR-071",
+   "criterion": "Continuidad: checkpoint reanudable + plan versionado",
+   "cotejo": "herramienta:tgd_ley9_check.py expediente.json → 0 hallazgos L9",
+   "forma_propuesta": "validez_estructural",
+   "contraejemplo_propuesto": "insertar fila/JSON con campo fuera de contrato → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "AGENTS-STALE-C1",
+   "decision_id": "ADR-072",
+   "criterion": "GSH del bloque derivado de AGENTS.md == GSH vivo del ultimo changeset",
+   "cotejo": "herramienta:06_Herramientas_Auditor/tgd_agents_card.py --check stale → 0; negativa: GSH viejo dba8b25e en el bloque → ROJO AGENTS_STALE",
+   "forma_propuesta": "ejecutabilidad",
+   "contraejemplo_propuesto": "correr el comando sobre el estado violado → exit != 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "AGENTS-STALE-C2",
+   "decision_id": "ADR-072",
+   "criterion": "eslabones/criterios/contratos/checks del bloque derivado == SELECT COUNT(*) directo",
+   "cotejo": "herramienta:06_Herramientas_Auditor/tgd_agents_card.py --check stale → cada contador re-derivado; deriva = ROJO AGENTS_STALE",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "AGENTS-NUCLEO-C3",
+   "decision_id": "ADR-072",
+   "criterion": "sha256 del bloque invariante == ancla de la enmienda que lo creo",
+   "cotejo": "herramienta:06_Herramientas_Auditor/tgd_agents_card.py --check nucleo → 0; negativa: prohibicion editada sin enmienda → ROJO AGENTS_NUCLEO_DRIFT",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "AGENTS-DOMINIO-C4",
+   "decision_id": "ADR-072",
+   "criterion": "el bloque de dominio valida contra schema AGENTS_DOMINIO_V1 (criterios con runner declarado)",
+   "cotejo": "herramienta:06_Herramientas_Auditor/tgd_agents_card.py --check dominio → 0; negativa: criterio sin runner → ROJO AGENTS_DOMINIO_SCHEMA",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "ENTREGA-AUTOCERT-C5",
+   "decision_id": "ADR-072",
+   "criterion": "la prueba de subida es un recibo externo verificable (archivo_id o ruta de descarga devueltos por la plataforma con sha256); un campo escrito por el agente NO es recibo",
+   "cotejo": "herramienta:06_Herramientas_Auditor/tgd_agents_card.py --check entrega --cierre <json> → ROJO ENTREGA_AUTOCERTIFICADA si el JSON lleva subida autorreferencial sin recibo; NO_VERIFICADO (exit 2) si entrega declarada sin recibo; VERDE solo con recibo o sin entrega",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CAFE_ESCRITOR_UNICO",
+   "decision_id": "ADR-CAFE-01",
+   "criterion": "D-VENTAS solo lo escribe P-CAJA y D-STOCK solo lo escribe P-BODEGA: escritor único declarado por almacén, sin excepciones",
+   "cotejo": "stores.writer + store_writers + flujo origen→destino declarado",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "CAFE_NADA_SQL_LIBRE",
+   "decision_id": "ADR-CAFE-01",
+   "criterion": "NINGÚN SQL libre toca la base: todo cambio del dominio entra como changespec tipada con preflight determinista; SQL inyectado = PREFLIGHT_SQL_EN_SPEC",
+   "cotejo": "preflight (carril A) + diario preflight_rejects",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "MT-CONTEXTO-HONESTO",
+   "decision_id": "ADR-MICROTEST-CTX",
+   "criterion": "todo micro-test reporta su contexto y jamás reporta ok:false por diseño de semilla: en semilla, ok certifica no-regresión de seguridad/estructura y verde:false se declara fuera de alcance; en onboardeado, ok exige VERDE 35/35",
+   "cotejo": "microtest scoreboard (contexto, regresion, fuera_de_alcance) + README_MICROTEST.md + test_microtest_onboardeado.py",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "C-MULTIMEDIA_USB-MOD-10",
+   "decision_id": "ADR-T14-MULTIMEDIA_USB-001",
+   "criterion": "el sistema declara EXACTAMENTE 10 módulos MM-01..MM-10 (visión global §1); ni módulos de más ni de menos",
+   "cotejo": "SELECT COUNT(*) AS total FROM modulos WHERE modulo LIKE 'MM-%' HAVING COUNT(*) <> 10",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "C-MULTIMEDIA_USB-MOD-ACT",
+   "decision_id": "ADR-T14-MULTIMEDIA_USB-001",
+   "criterion": "todos los módulos del ciclo (MM-01..MM-10) están activos en la V1 (fases F0-F3 acotadas pero ciclo completo)",
+   "cotejo": "SELECT modulo, estado FROM modulos WHERE estado != 'activo'",
+   "forma_propuesta": "existencia_de_lo_declarado",
+   "contraejemplo_propuesto": "vaciar/duplicar la tabla del conteo → el umbral deja de cumplirse → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "C-MULTIMEDIA_USB-MOD-CICLO",
+   "decision_id": "ADR-T14-MULTIMEDIA_USB-001",
+   "criterion": "la numeración de módulos es contigua sin huecos (MM-01..MM-10, numeración monotónica)",
+   "cotejo": "SELECT modulo FROM modulos WHERE modulo LIKE 'MM-%' AND CAST(substr(modulo,4,2) AS INTEGER) NOT BETWEEN 1 AND 10",
+   "forma_propuesta": "existencia_de_lo_declarado",
+   "contraejemplo_propuesto": "vaciar/duplicar la tabla del conteo → el umbral deja de cumplirse → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "PRINCIPLE_BROKEN",
+   "decision_id": "PDR-000",
+   "criterion": "todo flujo activo declara los principios que toca y cómo los respeta",
+   "cotejo": "validar la declaración de cada flujo contra la carta de principios",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "UNDECLARED_FLOW",
+   "decision_id": "PDR-000",
+   "criterion": "ningún flujo opera sin PDR que lo declare",
+   "cotejo": "contrastar los flujos ejecutados contra el registro de PDRs",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "SEQUENCE_BYPASS",
+   "decision_id": "PDR-001",
+   "criterion": "ningún agente interviene antes de que su predecesor haya depositado el contexto",
+   "cotejo": "ordenar los eventos del ciclo contra el orden de secuencia declarado",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "REEXECUTION_WASTE",
+   "decision_id": "PDR-001",
+   "criterion": "ningún agente re-ejecuta una búsqueda ya registrada en la caché",
+   "cotejo": "contrastar las ejecuciones del ciclo contra la caché de herramientas",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "ROLE_SIMULATED",
+   "decision_id": "PDR-002",
+   "criterion": "cada rol es ejercido por una identidad distinta con hash propio",
+   "cotejo": "verificar identidades y firmas de los turnos del ciclo",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "AUTHOR_EQUALS_JUDGE",
+   "decision_id": "PDR-002",
+   "criterion": "quien construye jamás firma el veredicto del mismo artefacto",
+   "cotejo": "cruzar el autor del artefacto contra el firmante del acta",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "ADVISOR_VOTED",
+   "decision_id": "PDR-002",
+   "criterion": "ningún asesor emite decisión vinculante",
+   "cotejo": "revisar las decisiones del ciclo contra la lista de asesores",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "DISSENT_MISSING",
+   "decision_id": "PDR-002",
+   "criterion": "todo disenso queda registrado en el acta",
+   "cotejo": "contrastar las objeciones adversariales contra el contenido del acta",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "GATE_BLIND_TO_OBJECTIONS",
+   "decision_id": "PDR-002",
+   "criterion": "ningún veredicto se emite sin las objeciones del revisor adversarial evaluadas",
+   "cotejo": "cruzar las objeciones registradas del ciclo contra el conjunto de entradas del cotejo P6.1",
+   "forma_propuesta": "biyeccion",
+   "contraejemplo_propuesto": "corromper/borrar 1 vista → H01 ROJO (CE2/CE3)",
+   "confianza": "alta"
+  },
+  {
+   "code": "TEST_STATE_INVALID",
+   "decision_id": "PDR-003",
+   "criterion": "todo test está en un estado válido del ciclo de vida",
+   "cotejo": "validar el manifiesto contra el alfabeto de estados",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "TIMEOUT_AS_PASS",
+   "decision_id": "PDR-003",
+   "criterion": "ningún timeout cuenta como pasada o cobertura",
+   "cotejo": "auditar los resultados del lote contra los presupuestos declarados",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "IMPACT_CACHE_STALE",
+   "decision_id": "PDR-003",
+   "criterion": "la selección de tests deriva del grafo de impacto vigente",
+   "cotejo": "recalcular el impacto y comparar contra la selección ejecutada",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "SILENT_RETIRE",
+   "decision_id": "PDR-003",
+   "criterion": "ningún test desaparece sin registro de retiro",
+   "cotejo": "contrastar la suite actual contra el historial del manifiesto",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "GRAPH_FAIL_CLOSED",
+   "decision_id": "PDR-003",
+   "criterion": "si el grafo no valida, la selección de tests es el conjunto completo (probation + active)",
+   "cotejo": "inyectar un fallo de GraphFlow y verificar que la selección ejecutada sea la suite completa",
+   "forma_propuesta": "biyeccion",
+   "contraejemplo_propuesto": "corromper/borrar 1 vista → H01 ROJO (CE2/CE3)",
+   "confianza": "alta"
+  },
+  {
+   "code": "SKILL_ON_PROBATION_WRITE",
+   "decision_id": "PDR-004",
+   "criterion": "ninguna skill en probación escribe en el núcleo ni en sus almacenes",
+   "cotejo": "auditar los escritores del núcleo contra la lista de skills en probación",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "AMENDMENT_UNSIGNED",
+   "decision_id": "PDR-004",
+   "criterion": "ninguna skill activa carece de enmienda firmada",
+   "cotejo": "contrastar las skills activas contra el registro de enmiendas firmadas",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "ABSORPTION_GATE_BYPASS",
+   "decision_id": "PDR-004",
+   "criterion": "ninguna ejecución de skill ocurre sin pasar el gate de absorción (Enmienda ADR-011 por F03: incluye MCP — un MCP que provee capacidad es una skill a efectos de gobierno; contratarlo para esquivar el gate es el mismo defecto.)",
+   "cotejo": "revisar el registro de ejecuciones contra los eventos del gate",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "ADVISORY_EXECUTED",
+   "decision_id": "PDR-004",
+   "criterion": "ninguna skill asesora produce efectos sobre código o flujos",
+   "cotejo": "verificar que los outputs del Modo Asesor sean solo informes",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "BUILD_ORDER_VIOLATION",
+   "decision_id": "PDR-005",
+   "criterion": "en Modo Build ningún código cambia antes que documentos y contratos",
+   "cotejo": "ordenar los eventos del ciclo de build y verificar la secuencia",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "MODE_UNDECLARED",
+   "decision_id": "PDR-005",
+   "criterion": "ningún ciclo opera sin modo declarado",
+   "cotejo": "verificar la declaración de modo en la evidencia del ciclo",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "README_DRIFT",
+   "decision_id": "PDR-005",
+   "criterion": "el README refleja los símbolos y características reales del sistema",
+   "cotejo": "regenerar el README y comparar contra el vigente",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "HUMAN_GATE_SKIPPED",
+   "decision_id": "PDR-006",
+   "criterion": "ningún punto de revisión humana se resuelve sin intervención registrada",
+   "cotejo": "contrastar los puntos obligatorios del ciclo contra las intervenciones firmadas",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "AGENT_FOR_HUMAN",
+   "decision_id": "PDR-006",
+   "criterion": "ningún agente firma en nombre del humano",
+   "cotejo": "verificar la identidad del firmante contra el registro de humanos",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "UNDECLARED_HUMAN_POINT",
+   "decision_id": "PDR-006",
+   "criterion": "ningún punto de decisión humana opera fuera del PDR",
+   "cotejo": "revisar los puntos de pausa del flujo contra la lista declarada",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "BUDGET_EXCEEDED",
+   "decision_id": "PDR-007",
+   "criterion": "ningún ciclo consume más que su presupuesto declarado",
+   "cotejo": "comparar el consumo registrado contra el presupuesto del ciclo",
+   "forma_propuesta": "contencion",
+   "contraejemplo_propuesto": "quitar 1 arista/conexion declarada → anti-join > 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "DEBT_UNSIGNED",
+   "decision_id": "PDR-007",
+   "criterion": "toda deuda tiene dueño, remediación, plazo y firma",
+   "cotejo": "validar el registro de deudas contra los campos obligatorios",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "DEBT_EXPIRED_BLOCKING",
+   "decision_id": "PDR-007",
+   "criterion": "toda deuda vencida sin remediar bloquea el veredicto",
+   "cotejo": "cruzar los plazos de deudas contra el veredicto emitido",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "WAIVER_UNSIGNED",
+   "decision_id": "PDR-007",
+   "criterion": "ningún waiver opera sin firma humana, alcance y caducidad",
+   "cotejo": "verificar los waivers activos contra el registro firmado",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "N1_BASELINE_MISSING",
+   "decision_id": "PDR-008",
+   "criterion": "el gate de absorción solo opera sobre un registro inicial congelado y firmado",
+   "cotejo": "verificar el hash de la línea base de N0 contra el registro que lee el gate en N1",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "GATE_DOUBLE_MISMATCH",
+   "decision_id": "PDR-009",
+   "criterion": "el veredicto del gate coincide con el de su doble de referencia en memoria",
+   "cotejo": "correr gate y doble sobre el mismo estado y comparar veredictos, por ciclo",
+   "forma_propuesta": "ejecutabilidad",
+   "contraejemplo_propuesto": "correr el comando sobre el estado violado → exit != 0 → ROJO",
+   "confianza": "alta"
+  },
+  {
+   "code": "HUMAN_SLA_EXPIRED",
+   "decision_id": "PDR-010",
+   "criterion": "toda entrada de D9 vencida está escalada, notificada y decae solo su flujo",
+   "cotejo": "cruzar la fecha_ingreso + sla de D9 contra el estado del flujo dependiente y el registro de notificaciones",
+   "forma_propuesta": "ninguna",
+   "contraejemplo_propuesto": "prosa irreducible: no hay estado medible que la haga fallar sin reformular el criterio",
+   "confianza": "baja"
+  },
+  {
+   "code": "IMPACT_FLOW_BYPASSED",
+   "decision_id": "PDR-011",
+   "criterion": "todo cambio no documentado entra por el flujo de Impacto y Adaptación, jamás por edición directa del SSoT (Ampliado por ADR-012/remediación v2: ninguna escritura en tablas gobernadas ocurre fuera de una transacción registrada: el guard TX_OWNER (disparadores) aborta el SQL directo — cotejo: prueba activa: INSERT directo en flows con FK válidas debe abortar con IMPACT_FLOW_BYPASSED (guard H02) y el hash de estado no mutar.)",
+   "cotejo": "contrastar los cambios aplicados (changesets) contra las enmiendas que los autorizan",
+   "forma_propuesta": "igualdad_hash",
+   "contraejemplo_propuesto": "mutar 1 byte del artefacto anclado → sha256(disco) != ancla → ROJO",
+   "confianza": "alta"
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "total": 16,
+ "con_negativa": 5,
+ "huecos": 11,
+ "checks": [
+  {
+   "cid": "H01",
+   "linea": "biyección: 16 publicadas = 16 regenerables = 16 archivos en disco (conjuntos idénticos, cualquier extensión) · tabla views: los archivos entregados coinciden con su sha256 registrado y todos están publicados · TGD_07: deriva de CONTADORES DE DIARIOS reconciliada (H09: la vista cuenta defect_log en t",
+   "negativa_bateria": true,
+   "evidencia": "batería: 'editar una vista a mano' + 'publicar vista falsa' → H01 ROJO (BATTERY_V86_LOTE.log); CE2/CE3",
+   "rojo_historico": 129,
+   "veredicto": "NEGATIVA DEMOSTRADA"
+  },
+  {
+   "cid": "H02",
+   "linea": "ssot_meta.GLOBAL_STATE_HASH coincide con el recalculado · changeset #523 hash_after coincide con el estado actual · cadena de transacciones continua (523 eslabones, sin cortes, ids consecutivos sin huecos) · guard total: 105 disparadores sobre 35 tablas (18 gobernadas + 17 diarios; instalado)",
+   "negativa_bateria": false,
+   "evidencia": "P24.7 es positiva (H02 VERDE); 16 ROJO históricos en defect_log",
+   "rojo_historico": 16,
+   "veredicto": "HUECO (sin negativa controlada)"
+  },
+  {
+   "cid": "NEW-01",
+   "linea": "guard total: 105 disparadores = 105 esperados por el motor (18 tablas gobernadas + 17 diarios × 3, verificados nombre a nombre y SQL a SQL contra tgd_common) · sello de procedencia 0x54474433 presente · sin sesiones colgantes: el bypass directo de NEW-01 (poner/commitear/borrar TX_OWNER, SQL suelto,",
+   "negativa_bateria": true,
+   "evidencia": "batería: DROP TRIGGER + flujo clandestino → NEW-01 ROJO; P24.1 CONFORME",
+   "rojo_historico": 18,
+   "veredicto": "NEGATIVA DEMOSTRADA"
+  },
+  {
+   "cid": "NEW-03",
+   "linea": "registro de publicaciones coherente: 26 filas en views, 16 rutas canónicas distintas (≤ 16 regenerables) — ancla NEW-03 verificada contra el registro vivo",
+   "negativa_bateria": false,
+   "evidencia": "C5b deja NEW-03 VERDE; 22 ROJO históricos",
+   "rojo_historico": 22,
+   "veredicto": "HUECO (sin negativa controlada)"
+  },
+  {
+   "cid": "NEW-04",
+   "linea": "dominio anclado: 36 bindings activos cubren los 28 requeridos por los 16 checks de dominio; cada valor resuelve a un nodo existente del tipo declarado y cada ref_decision está accepted",
+   "negativa_bateria": false,
+   "evidencia": "sin caso de batería; 5 ROJO históricos",
+   "rojo_historico": 5,
+   "veredicto": "HUECO (sin negativa controlada)"
+  },
+  {
+   "cid": "OBS-2",
+   "linea": "derivation == reality: 95 conexiones de contracts = 97 aristas usa activas; 16 filas del diario con nodos existentes — el grafo derivado coincide con su fuente (recomputado ahora, no confiado)",
+   "negativa_bateria": false,
+   "evidencia": "0 ROJO en todo el histórico; sin caso de batería",
+   "rojo_historico": 0,
+   "veredicto": "HUECO (sin negativa controlada)"
+  },
+  {
+   "cid": "OBS-3",
+   "linea": "intent == success: 16 fila(s) del diario verificadas POST-commit (SELECT COUNT del grafo, no rowcount) — el conteo declarado coincide con la realidad del grafo",
+   "negativa_bateria": false,
+   "evidencia": "0 ROJO en todo el histórico; sin caso de batería",
+   "rojo_historico": 0,
+   "veredicto": "HUECO (sin negativa controlada)"
+  },
+  {
+   "cid": "CONN-DECLARED",
+   "linea": "CONNECTIONS_DECLARED: 35 tablas cubiertas · 12 nuevas post-umbral declaradas · 0 exentas por grandfathering (pre-257, motivo registrado en el índice) · alimenta_gate=35/103 — la brecha capacidad↔gate es visible y exigible",
+   "negativa_bateria": false,
+   "evidencia": "0 ROJO en todo el histórico; sin caso de batería",
+   "rojo_historico": 0,
+   "veredicto": "HUECO (sin negativa controlada)"
+  },
+  {
+   "cid": "HIJO-VERIFIED",
+   "linea": "HIJO-VERIFICADO: micro-test 9/9 ok · paquete completo · padre MEMORIA_GENERACION=1 · origen 6915fbd8942f7105… — herencia por patrones agnósticos verificada (C42-C44)",
+   "negativa_bateria": false,
+   "evidencia": "sin caso de batería; 25 ROJO históricos",
+   "rojo_historico": 25,
+   "veredicto": "HUECO (sin negativa controlada)"
+  },
+  {
+   "cid": "GATE-PLAN",
+   "linea": "GATE-PLAN: F22-Q-T06: 1 eslabón(es) · P0=sí · T.11/T.12=5 · F22-Q-T07: 1 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-T08: 3 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-T10: 2 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-T11: 1 eslabón(es) · P0=sí · T.11/T.12=4 · F22-Q-T11-ADV: 11 eslabón(es) · P0=sí · T.11",
+   "negativa_bateria": false,
+   "evidencia": "sin caso de batería; 166 ROJO históricos",
+   "rojo_historico": 166,
+   "veredicto": "HUECO (sin negativa controlada)"
+  },
+  {
+   "cid": "CERTEZA-SIN-NULL",
+   "linea": "0 hallazgos null en la ventana F22-Q-V8 (110 heredados = DEUDA-V8-HISTORIA-NULL)",
+   "negativa_bateria": false,
+   "evidencia": "sin caso de batería; 30 ROJO históricos",
+   "rojo_historico": 30,
+   "veredicto": "HUECO (sin negativa controlada)"
+  },
+  {
+   "cid": "HONESTY",
+   "linea": "0 hallazgos abiertos · 0 sesiones colgantes · toda cita FASE_* apunta a un eslabón real — la completación de fase es honesta estructuralmente, no declarativa (F14 T4, ADR-026 §4)",
+   "negativa_bateria": true,
+   "evidencia": "P28.04: desviación grave → HONESTY ROJO (CONFORME en ambas baterías)",
+   "rojo_historico": 47,
+   "veredicto": "NEGATIVA DEMOSTRADA"
+  },
+  {
+   "cid": "ANTI-HARDCODEO",
+   "linea": "54 · ANTI-HARDCODEO: 0 bloqueante(s) · 88 aviso(s) H7/H8/H10 — 67 archivo(s) examinado(s) · 0 exento(s) con motivo (SSoT) · 7 de historia exentos por ley (inventario, no defecto)",
+   "negativa_bateria": false,
+   "evidencia": "0 ROJO; no hay caso CRIT-069/check 54 en las baterías",
+   "rojo_historico": 0,
+   "veredicto": "HUECO (sin negativa controlada)"
+  },
+  {
+   "cid": "PATTERN",
+   "linea": "PATTERN_SIN_FORMAS: 754 unidad(es) post-umbral (>176) y 0 patrón(es) de forma registrados (operation_type NULL) — el gate no puede certificar conformidad (prohibición 7: VERDE sin denominador real)",
+   "negativa_bateria": false,
+   "evidencia": "P31 FALLA en el lote; el ROJO actual es PATTERN_SIN_FORMAS (estado, no negativa controlada)",
+   "rojo_historico": 31,
+   "veredicto": "HUECO (sin negativa controlada)"
+  },
+  {
+   "cid": "TASKS",
+   "linea": "gobernanza de tareas: 252 fila(s) (completada=230 · pendiente=17 · saltada_con_declaracion=5); reglas i-iii sin violaciones",
+   "negativa_bateria": true,
+   "evidencia": "changeset #510 abortado por GATE_TAREAS_FASE (negativa por puerta, no batería); 19 ROJO históricos",
+   "rojo_historico": 19,
+   "veredicto": "NEGATIVA DEMOSTRADA"
+  },
+  {
+   "cid": "NEW-06",
+   "linea": "uso gobernado (V4): 20 fila(s) de telemetría sin dobles logs, sin patrones fantasma, sin PENDING coherentes-con-diario, proyecto_id 8-hex anónimo; denominador 441 outcome(s) sin huecos con n_usos recalculado — la telemetría consulta, el juez firma (RI-8, ADR-019)",
+   "negativa_bateria": true,
+   "evidencia": "P24.2/P24.3 CONFORME: USAGE_DOUBLE_LOG y USAGE_VEREDICTO_JUEZ abortan",
+   "rojo_historico": 2,
+   "veredicto": "NEGATIVA DEMOSTRADA"
+  }
+ ]
+}

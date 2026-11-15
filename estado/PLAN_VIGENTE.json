@@ -69,6 +69,15 @@
   "contraejemplos": "estado/C1_5_CONTRAEJEMPLOS/CE1..CE5 (5 logs con sha256)",
   "sumas": "estado/C1_5_SHA256SUMS.txt (16 archivos)"
  },
+ "c1_6_barrido": {
+  "estado": "COMPLETADO (read-only)",
+  "artefactos": ["estado/C1_6_BARRIDO.json (2105 B, sha256 d8c35d02b7d644f1f70625beace3b9668ed4528bb026002a3d5e10967be42dd5)", "estado/C1_6_FORMAS.json (110487 B)", "estado/C1_6_CHECKS16.json (7243 B)", "estado/C1_MAPA.md v3 (9728 B)", "estado/C1_6_SHA256SUMS.txt (11 archivos)"],
+  "barrido": "36 tablas; elements 46 = 3 CAP:EXTRACTOR_* + 43 formatos; contracts capability_declare = 3 herramientas; entities 287 = 1 mencion; nuevas vs v2 = 0",
+  "formas": "212 criterios: igualdad_hash 48, contencion 41, validez_estructural 25, existencia 24, ejecutabilidad 14, biyeccion 11, ninguna 49",
+  "manuales_adr067": "11 zips + arbol: 0 hallazgos -> NUNCA se crearon (ley que declara lo inexistente, no artefacto perdido)",
+  "checks16": "5/16 con negativa demostrada (H01, NEW-01, HONESTY, NEW-06, TASKS-por-puerta); 11/16 huecos (OBS-2, OBS-3, CONN-DECLARED, ANTI-HARDCODEO con 0 ROJO historico)",
+  "regla_c2": "CRITERIO-SIN-NEGATIVA: todo criterio nuevo con contraejemplo armado y ejecutado; sin estado que lo haga fallar, no es criterio"
+ },
  "backlog": {
   "B01": "doble prefijo en ids de nodo: crit:CRIT:CRIT-066-1-V2 (5 nodos de la auto-derivacion de #522, graph_derivations fila 16); pre-existente, registrar no ejecutar",
   "B02": "UTF-8 de los logs: VERIFICADO limpio (sin BOM, 0 null, 0 U+FFFD); el mojibake era cp850 de consola",

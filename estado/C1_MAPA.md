@@ -57,3 +57,42 @@ El check verifica **contención** (cada conexión declarada tiene arista `usa`),
 - **C17 automejora -> C16 autoregeneracion -> evolve** — evolve_help exit 1: NEW-E rastro del taller en tgd_check_54.py: 'ADR-069' → la automejora no puede re-ejecutarse sobre este arbol
 - **C03 suficiencia -> C05 JEV** — 13 evaluaciones: 6 analogo_ok + 3 http_error + 4 sin_configurar; 0 exito real; JEV_CALIBRACION.json ausente; PDR-041 0 lectores → sin JEV no hay medicion de suficiencia por residual
 - **C13 multi-lenguaje -> extractores no-Python** — CAP:EXTRACTOR_* en probacion (190/190, 60/60, 1/1 + 3 negativas); contracts 44 Python; 0 extractores de lenguajes de codigo → multi-lenguaje de codigo sigue en 0
+
+## C1.6 · Barrido de tablas (0 capacidades nuevas)
+
+- **36 tablas** escaneadas. `elements` 46 = **3 CAP:EXTRACTOR_*** + 43 formatos de dato (diccionario, no capacidades).
+- `contracts` con `generador='capability_declare'` = **3 herramientas** (diagnostic_check, jev_api, microtest_f11): componentes, no capacidades nuevas.
+- `entities` 287: 1 mención ('tgd_generate_estado.py por capacidad'), nodo del grafo.
+- Resto de tablas: menciones históricas en specs/findings/logs, **ninguna declaración**.
+- **Nuevas vs mapa v2: 0.** Los 3 extractores ya estaban en C1.5; el denominador se sostiene.
+
+## C1.6 · Los 16 checks con comparación: negativa o hueco
+
+| Check | Negativa demostrada | Evidencia | ROJO histórico |
+|---|---|---|---:|
+| H01 | SÍ | batería: 'editar una vista a mano' + 'publicar vista falsa' → H01 ROJO (BATTERY_V86_LOTE.log);  | 129 |
+| H02 | **NO** | P24.7 es positiva (H02 VERDE); 16 ROJO históricos en defect_log | 16 |
+| NEW-01 | SÍ | batería: DROP TRIGGER + flujo clandestino → NEW-01 ROJO; P24.1 CONFORME | 18 |
+| NEW-03 | **NO** | C5b deja NEW-03 VERDE; 22 ROJO históricos | 22 |
+| NEW-04 | **NO** | sin caso de batería; 5 ROJO históricos | 5 |
+| OBS-2 | **NO** | 0 ROJO en todo el histórico; sin caso de batería | 0 |
+| OBS-3 | **NO** | 0 ROJO en todo el histórico; sin caso de batería | 0 |
+| CONN-DECLARED | **NO** | 0 ROJO en todo el histórico; sin caso de batería | 0 |
+| HIJO-VERIFIED | **NO** | sin caso de batería; 25 ROJO históricos | 25 |
+| GATE-PLAN | **NO** | sin caso de batería; 166 ROJO históricos | 166 |
+| CERTEZA-SIN-NULL | **NO** | sin caso de batería; 30 ROJO históricos | 30 |
+| HONESTY | SÍ | P28.04: desviación grave → HONESTY ROJO (CONFORME en ambas baterías) | 47 |
+| ANTI-HARDCODEO | **NO** | 0 ROJO; no hay caso CRIT-069/check 54 en las baterías | 0 |
+| PATTERN | **NO** | P31 FALLA en el lote; el ROJO actual es PATTERN_SIN_FORMAS (estado, no negativa controlada) | 31 |
+| TASKS | SÍ | changeset #510 abortado por GATE_TAREAS_FASE (negativa por puerta, no batería); 19 ROJO históri | 19 |
+| NEW-06 | SÍ | P24.2/P24.3 CONFORME: USAGE_DOUBLE_LOG y USAGE_VEREDICTO_JUEZ abortan | 2 |
+
+**Resultado: 5/16 con negativa demostrada; 11/16 huecos** (4 de ellos con 0 ROJO histórico: OBS-2, OBS-3, CONN-DECLARED, ANTI-HARDCODEO).
+
+## C1.6 · Los 5 manuales de ADR-067
+
+**Nunca se crearon.** 11 zips escaneados (custodia, taller, evidencia, descartes) y todo el árbol: **0 hallazgos** de CARGA_IDEAS, VISION_HOLISTICA, EVASION, WINDOWS_11, MANUAL_CUSTODIA. No es artefacto perdido: es **ley que declara lo inexistente**.
+
+## C1.6 · Regla que C2 hereda (candidata a criterio)
+
+**CRITERIO-SIN-NEGATIVA**: todo criterio nuevo entra con su contraejemplo armado y ejecutado; si no se puede construir un estado que lo haga fallar, no es criterio. Forma sustantiva: contención/ejecutabilidad (log con ROJO armado + VERDE limpio). Contraejemplo: agregar un criterio sin log de negativa → el meta-criterio va ROJO. Aplicada retroactivamente, habría rechazado los 5 V2.
