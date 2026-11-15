@@ -53,6 +53,10 @@ spec = {
             "criterio_completitud": ("check 60 VERDE post-ventana + N1 ROJO / N2,N4 VERDE / N3 ROJO + "
                                      "54+5 previos intactos + validate x2 A==B"),
             "evidencia": "estado/ADV_G1_NEGATIVAS.json · estado/ADV_G4_POST.json · BATTERY_ADV_FIX.log"}]},
+        {"op": "debt_update", "id": "DEUDA-ADVERSARIAL-COBERTURA", "estado": "cerrada",
+         "nota": (" — CERRADA 2026-11-15 por ADR-075/check 60: la prueba se enlaza al estado "
+                  "(gsh==state_hash_before) y el drift solo lo cubre una declaracion post-ventana sin re-anclar. "
+                  "N1-N4 ejecutadas: N1 ROJO nombrando #528, N2/N4 VERDE, N3 ROJO")},
     ],
     "contract_sync": True,
     "battery_proof": {"bateria": "ADV_FIX", "log": LOG, "gsh": GSH},
