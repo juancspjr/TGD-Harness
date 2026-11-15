@@ -2,17 +2,17 @@
 
 > README dinámico: lo regenera P9 (Generador de README) desde el SSoT tras cada cambio estructural (PDR-005). No se escribe a mano ni envejece.
 >
-> GLOBAL_STATE_HASH: `e4b7b8686449411ed8ffec6047b49b1b26a739b71832488690f7dd07e5a1f3a4`
+> GLOBAL_STATE_HASH: `3debae7ddbddea5fced8ebc99516db5df89339795ff2ccc95cb500c6d1b49e99`
 
 El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`, ADR-010). La tríada documental, el README y los diagramas son vistas regeneradas por script; la coherencia no se declara, se calcula.
 
 ## Estado del sistema
 
-- Decisiones Nivel 1: **86** (52 ADRs · 34 PDRs)
-- Criterios verificables con código estable: **219**
+- Decisiones Nivel 1: **88** (52 ADRs · 36 PDRs)
+- Criterios verificables con código estable: **221**
 - Procesos en el DFD: **22** · Almacenes D1–D9: **16**
 - Flujos activos (rutas): **81** · Átomos del diccionario: **46**
-- Contratos de código vigentes: **46** (generados por AST)
+- Contratos de código vigentes: **48** (generados por AST)
 
 ## El motor (scripts con contrato, F09)
 
@@ -40,7 +40,7 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_connections_check.py` | 2 | 1 | ADR-010 ADR-015 ADR-039 |
 | `tgd_connections_index.py` | 4 | 1 | ADR-010 ADR-015 ADR-039 |
 | `tgd_contract_scan.py` | 7 | 2 | ADR-003 ADR-010 |
-| `tgd_diagnostic_check.py` | 22 | 5 | ADR-018 ADR-026 ADR-039 ADR-043 ADR-046 ADR-047 |
+| `tgd_diagnostic_check.py` | 22 | 6 | ADR-018 ADR-026 ADR-039 ADR-043 ADR-046 ADR-047 |
 | `tgd_dict_check.py` | 3 | 1 | ADR-010 ADR-012 |
 | `tgd_evolve.py` | 5 | 1 | ADR-016 ADR-017 ADR-018 |
 | `tgd_generate_estado.py` | 12 | 1 | ADR-028 |
@@ -49,8 +49,9 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_graph.py` | 9 | 1 | ADR-033 ADR-037 |
 | `tgd_init.py` | 1 | 2 | ADR-001 ADR-009 ADR-010 |
 | `tgd_jev_api.py` | 12 | 1 | ADR-010 ADR-012 ADR-021 |
+| `tgd_json_out.py` | 4 | 0 | ADR-077 |
 | `tgd_manifest.py` | 3 | 4 | ADR-002 ADR-010 ADR-015 |
-| `tgd_memory.py` | 11 | 2 | ADR-017 ADR-018 |
+| `tgd_memory.py` | 11 | 3 | ADR-017 ADR-018 |
 | `tgd_memory_compiler.py` | 5 | 2 | ADR-017 ADR-018 |
 | `tgd_microtest_f11.py` | 5 | 0 | — |
 | `tgd_obs.py` | 3 | 2 | ADR-010 ADR-015 ADR-033 ADR-037 ADR-038 |
@@ -61,6 +62,7 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_restore.py` | 5 | 1 | ADR-010 ADR-015 ADR-038 |
 | `tgd_sanitize.py` | 4 | 1 | ADR-010 ADR-012 ADR-013 ADR-015 ADR-016 |
 | `tgd_seed_data.py` | 0 | 0 | ADR-000 ADR-001 ADR-010 |
+| `tgd_spec_gob.py` | 8 | 3 | ADR-078 |
 | `tgd_tasks_check.py` | 1 | 1 | ADR-010 ADR-015 ADR-039 |
 | `tgd_telemetry.py` | 23 | 4 | ADR-015 ADR-018 ADR-019 ADR-027 |
 | `tgd_validate.py` | 32 | 8 | ADR-010 ADR-015 ADR-017 ADR-018 |

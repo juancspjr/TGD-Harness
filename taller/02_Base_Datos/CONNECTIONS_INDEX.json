@@ -166,6 +166,7 @@
     "tgd_pattern_arbiter.py": 1,
     "tgd_preflight.py": 1,
     "tgd_sanitize.py": 1,
+    "tgd_spec_gob.py": 2,
     "tgd_tasks_check.py": 1,
     "tgd_telemetry.py": 7,
     "tgd_validate.py": 4

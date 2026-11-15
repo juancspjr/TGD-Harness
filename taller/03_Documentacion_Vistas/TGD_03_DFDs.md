@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010). Las figuras .mermaid acompañan a este documento en `mermaid/` (junto a esta vista) y su render exitoso valida que cada fuente parsea y cierra.
 >
-> GLOBAL_STATE_HASH: `e4b7b8686449411ed8ffec6047b49b1b26a739b71832488690f7dd07e5a1f3a4` · 81 rutas activas en figuras · 81 rutas activas en diccionario · 46 átomos · 36 registros de almacén
+> GLOBAL_STATE_HASH: `3debae7ddbddea5fced8ebc99516db5df89339795ff2ccc95cb500c6d1b49e99` · 81 rutas activas en figuras · 81 rutas activas en diccionario · 46 átomos · 36 registros de almacén
 
 ## Nivel 0 — el taller y su contexto
 

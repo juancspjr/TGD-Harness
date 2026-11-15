@@ -1,0 +1,171 @@
+{
+ "spec_version": "1.0",
+ "expect_hash": "e4b7b8686449411ed8ffec6047b49b1b26a739b71832488690f7dd07e5a1f3a4",
+ "motivo": "F22-Q-V8.5 r3: INSTRUMENTO — contrato maquina del validador (ADR-077) y constructor de spec gobernada (ADR-078); cierra el SIN-FASE de la consulta de memoria",
+ "operations": [
+  {
+   "op": "decision_upsert",
+   "id": "ADR-077",
+   "domain": "proceso",
+   "title": "Contrato legible por maquina del validador (--json con codigo por invariante)",
+   "estado": "accepted",
+   "fecha": "2026-11-15",
+   "decision_txt": "CONTRATO LEGIBLE POR MAQUINA DEL VALIDADOR (ADR-077). tgd_validate.py gana --json, ADITIVO: sin el flag la salida no cambia. El payload {veredicto, n_conformes, n_total, rojos[]} lleva CODIGO DE INVARIANTE por regla (R4): NO_DICT, CAMPO_FALTA:<k>, VEREDICTO_INVALIDO, SUMA, ROJO_SIN_ROJOS, VERDE_CON_ROJOS, VERDE_SIN_DENOMINADOR; el primero que falla es el fired_code. Ningun VERDE con n_total==0 (prohibicion 7). La logica vive en tgd_json_out.py (nuevo) y tgd_diagnostic_check la re-exporta: tgd_validate ya estaba en fanout 8/8 y no admite otra conexion; el techo de 57344 no se toca."
+  },
+  {
+   "op": "decision_upsert",
+   "id": "ADR-078",
+   "domain": "proceso",
+   "title": "Constructor de spec gobernada: fase heredada + task ancla + impacto + proof",
+   "estado": "accepted",
+   "fecha": "2026-11-15",
+   "decision_txt": "CONSTRUCTOR DE SPEC GOBERNADA (ADR-078). tgd_spec_gob.py construye specs con (1) fase heredada del ultimo changeset aplicado o explicita, (2) task ancla en la MISMA spec con el id del changeset que va a crear, (3) bloque impacto calculado con la consulta del preflight y (4) battery_proof enlazado al estado con log_sha256. Sin fase heredable aborta (SpecSinFase) en vez de crear un changeset SIN-FASE. Primer consumidor: la consulta de memoria (--confirmar-consulta), que creaba changesets sin fase ni ancla y ponia GATE-PLAN en ROJO. Los fixtures de bateria lo usaran despues (BAT-1)."
+  },
+  {
+   "op": "criteria_insert",
+   "criteria": [
+    {
+     "code": "CRIT-077-1",
+     "decision_id": "ADR-077",
+     "criterion": "el payload --json emite codigo por invariante y denominador; ningun VERDE con denominador 0; orden de reglas declarado",
+     "severity": "bloqueante",
+     "cotejo": "checks 62 J1-J6 armados (expected_code==fired_code) en estado/JSON2_NEGATIVAS.json"
+    },
+    {
+     "code": "CRIT-078-1",
+     "decision_id": "ADR-078",
+     "criterion": "toda spec construida por el helper hereda fase y lleva task ancla; sin fase heredable aborta SpecSinFase",
+     "severity": "bloqueante",
+     "cotejo": "M1/M2/M3 en estado/MEMFASE_NEGATIVAS.json"
+    }
+   ]
+  },
+  {
+   "op": "capability_upsert",
+   "fuente": "02_Base_Datos/CRITERIOS_ADV.json",
+   "fuente_sha256": "4d8f2d033bdaafb0883c8b8e2d7990db34a105c12fada8fd4d1b97013ac00ffa"
+  },
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "F22QV85R3-INSTR",
+     "fase": "F22-Q-V8.5",
+     "objetivo": "contrato maquina (--json) + constructor de spec gobernada + MEM-FASE",
+     "estado": "completada",
+     "prioridad": 1,
+     "changeset_id": 533,
+     "criterio_completitud": "J1-J6 y M1-M3 armados + validate x2 + gate sin SIN-FASE",
+     "evidencia": "estado/JSON2_NEGATIVAS.json · estado/MEMFASE_NEGATIVAS.json"
+    }
+   ]
+  }
+ ],
+ "contract_sync": true,
+ "battery_proof": {
+  "bateria": "INSTR",
+  "log": "BATTERY_INSTR.log",
+  "gsh": "e4b7b8686449411ed8ffec6047b49b1b26a739b71832488690f7dd07e5a1f3a4",
+  "log_sha256": "99d291720473fd1c9fcd6c9241c90999db0f8cf2af942914c3bafe9c42668ce1"
+ },
+ "impacto": {
+  "nodos": [
+   "ADR-000",
+   "ADR-001",
+   "ADR-002",
+   "ADR-003",
+   "ADR-004",
+   "ADR-006",
+   "ADR-009",
+   "ADR-010",
+   "ADR-011",
+   "ADR-012",
+   "ADR-013",
+   "ADR-014",
+   "ADR-015",
+   "ADR-016",
+   "ADR-017",
+   "ADR-018",
+   "ADR-019",
+   "ADR-020",
+   "ADR-021",
+   "ADR-024",
+   "ADR-026",
+   "ADR-027",
+   "ADR-028",
+   "ADR-033",
+   "ADR-034",
+   "ADR-035",
+   "ADR-037",
+   "ADR-038",
+   "ADR-039",
+   "ADR-042",
+   "ADR-043",
+   "ADR-047",
+   "ADR-048",
+   "ADR-050",
+   "ADR-051",
+   "ADR-053",
+   "ADR-058",
+   "ADR-068",
+   "ADR-069",
+   "ADR-074",
+   "ADR-MICROTEST-CTX",
+   "PDR-005",
+   "PDR-009",
+   "PDR-011",
+   "tgd_amend.py",
+   "tgd_apply_change.py",
+   "tgd_audit.py",
+   "tgd_battery.py",
+   "tgd_battery_f10.py",
+   "tgd_battery_f11.py",
+   "tgd_battery_f11b.py",
+   "tgd_battery_f11c.py",
+   "tgd_battery_f11d.py",
+   "tgd_battery_f15.py",
+   "tgd_battery_f8.py",
+   "tgd_battery_f9.py",
+   "tgd_broker.py",
+   "tgd_capability_check.py",
+   "tgd_capability_registry.py",
+   "tgd_check_54.py",
+   "tgd_checks_v2.py",
+   "tgd_common.py",
+   "tgd_connections_check.py",
+   "tgd_connections_index.py",
+   "tgd_contract_scan.py",
+   "tgd_diagnostic_check.py",
+   "tgd_dict_check.py",
+   "tgd_evolve.py",
+   "tgd_generate_estado.py",
+   "tgd_generate_project_docs.py",
+   "tgd_generate_views.py",
+   "tgd_graph.py",
+   "tgd_init.py",
+   "tgd_jev_api.py",
+   "tgd_manifest.py",
+   "tgd_memory.py",
+   "tgd_memory_compiler.py",
+   "tgd_obs.py",
+   "tgd_package.py",
+   "tgd_pattern_arbiter.py",
+   "tgd_preflight.py",
+   "tgd_restore.py",
+   "tgd_sanitize.py",
+   "tgd_seed_data.py",
+   "tgd_tasks_check.py",
+   "tgd_telemetry.py",
+   "tgd_validate.py"
+  ],
+  "no_visibles": [],
+  "nodos_transitivos": [
+   "ADR-028",
+   "ADR-047",
+   "ADR-048",
+   "ADR-050",
+   "ADR-051",
+   "ADR-058"
+  ]
+ }
+}

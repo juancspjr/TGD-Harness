@@ -1,0 +1,59 @@
+{
+ "J1": {
+  "expected": "SIN_ERROR",
+  "fired": "OK",
+  "armada": true,
+  "contrato": {
+   "veredicto": "ROJO",
+   "n_conformes": 56,
+   "n_total": 61
+  },
+  "n_rojos": 5,
+  "stdout_lineas": 1
+ },
+ "J2-a": {
+  "expected": "ROJO_SIN_ROJOS",
+  "fired": "ROJO_SIN_ROJOS",
+  "armada": true
+ },
+ "J2-b": {
+  "expected": "ROJO_SIN_ROJOS",
+  "fired": "ROJO_SIN_ROJOS",
+  "armada": true
+ },
+ "J3": {
+  "expected": "SUMA",
+  "fired": "SUMA",
+  "armada": true
+ },
+ "J5": {
+  "expected": "VERDE_CON_ROJOS",
+  "fired": "VERDE_CON_ROJOS",
+  "armada": true
+ },
+ "J6": {
+  "expected": "VERDE_SIN_DENOMINADOR",
+  "fired": "VERDE_SIN_DENOMINADOR",
+  "armada": true
+ },
+ "J4": {
+  "expected": "ERROR_ILEGIBLE",
+  "fired": "ERROR_ILEGIBLE",
+  "armada": true,
+  "error": "RuntimeError: el validador termino sin emitir payload"
+ },
+ "regresion_sin_json": {
+  "veredicto": "VEREDICTO: ROJO — 56/61 verificaciones conformes, 5 defecto(s) bloqueante(s)",
+  "tiene_cabecera": true,
+  "json_en_stdout": false
+ },
+ "veredicto": {
+  "J1": true,
+  "J2-a": true,
+  "J2-b": true,
+  "J3": true,
+  "J5": true,
+  "J6": true,
+  "J4": true
+ }
+}

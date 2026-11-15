@@ -862,6 +862,7 @@ def main():
     veredicto = "VERDE" if (rojos == 0 and not toctou) else "ROJO"
     print(f"VEREDICTO: {veredicto} — {len(CHECKS) - rojos}/{len(CHECKS)} verificaciones conformes, "
           f"{rojos} defecto(s) bloqueante(s)" + (", 1 mutación concurrente (TOCTOU)" if toctou else ""))
+    tgd_diagnostic_check.emitir(resultados, h, toctou)
     C.cerrar_lector(conn)
     if "--sin-diario" in sys.argv:
         print("[MEDICION] --sin-diario: diario no escrito (defect_log intacto)")

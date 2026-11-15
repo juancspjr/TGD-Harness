@@ -681,6 +681,7 @@ def check_54(conn):
 
 # C2 (ADR-074): checks CAP-01..05 del registro de capacidades (aditivos; el
 # validador los extiende desde aqui para no sumar fanout en tgd_validate).
+from tgd_json_out import emitir  # contrato maquina (ADR-077)
 import tgd_capability_check  # noqa: E402  (import al final: sin ciclo)
 CHECKS_CAP = tgd_capability_check.CHECKS_CAP
 

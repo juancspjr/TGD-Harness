@@ -7,7 +7,15 @@
   "CRIT-076-1": [
    "EJECUTADO",
    "F2/F3/F4 + UTC naive (BAT_F)"
+  ],
+  "CRIT-077-1": [
+   "EJECUTADO",
+   "J1-J6 (JSON2_NEGATIVAS)"
+  ],
+  "CRIT-078-1": [
+   "EJECUTADO",
+   "M1-M3 (MEMFASE_NEGATIVAS)"
   ]
  },
- "nota": "ADV+BAT-F: criterios con negativa ejecutada"
+ "nota": "ADV + BAT-F + INSTRUMENTO: criterios con negativa ejecutada"
 }

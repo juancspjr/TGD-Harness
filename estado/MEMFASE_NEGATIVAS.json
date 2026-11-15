@@ -1,0 +1,67 @@
+{
+ "M1": {
+  "exit": 0,
+  "changeset_previsto": 534,
+  "max_antes": 532,
+  "max_despues": 533,
+  "tasks": [
+   [
+    "MEM-TELEMETRIA-530",
+    "SIN-FASE",
+    530
+   ],
+   [
+    "MEM-TELEMETRIA-531",
+    "SIN-FASE",
+    531
+   ],
+   [
+    "MEM-TELEMETRIA-533",
+    "F22-Q-V8.5",
+    533
+   ]
+  ],
+  "gate_plan": [
+   "[VERDE] GATE-PLAN GATE-PLAN: toda fase post-umbral con changesets aplicados declara Parte 0 como hallazgo y cada eslabón queda anclado a una tarea completada de su fase; specs de plan sin Parte 0 o sin prueba de cierre son ROJO (F22-Q-T06 · ADR-046/ADR-048)"
+  ]
+ },
+ "M2": {
+  "fired": "SPEC_SIN_FASE SIN_FASE_HEREDABLE: pasa --fase o consul",
+  "armada": true
+ },
+ "M3": {
+  "exit": 0,
+  "max": 534,
+  "tasks": [
+   [
+    "MEM-TELEMETRIA-530",
+    "SIN-FASE",
+    530
+   ],
+   [
+    "MEM-TELEMETRIA-531",
+    "SIN-FASE",
+    531
+   ],
+   [
+    "MEM-TELEMETRIA-533",
+    "F22-Q-V8.5",
+    533
+   ],
+   [
+    "MEM-TELEMETRIA-534",
+    "F22-Q-V8.5",
+    534
+   ]
+  ],
+  "gate_plan": [
+   "[VERDE] GATE-PLAN GATE-PLAN: toda fase post-umbral con changesets aplicados declara Parte 0 como hallazgo y cada eslabón queda anclado a una tarea completada de su fase; specs de plan sin Parte 0 o sin prueba de cierre son ROJO (F22-Q-T06 · ADR-046/ADR-048)"
+  ],
+  "sin_colision": true
+ },
+ "veredicto": {
+  "M1_ancla": true,
+  "M2_aborta": true,
+  "M3_dos_anclas": true
+ }
+}

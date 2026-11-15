@@ -44,14 +44,14 @@ determinista: Chao1 `f1=0` AND mutation score 100%.
 La tarjeta CONSULTA, no ejecuta.
 <!-- BLOQUE_INVARIANTE_END -->
 
-<!-- BLOQUE_DERIVADO_BEGIN · generado:<C2> · gsh:c76adde15c0d6985… -->
+<!-- BLOQUE_DERIVADO_BEGIN · generado:<C2> · gsh:67baacc550ea898d… -->
 # Estado vivo del taller — VISTA, no snapshot
 
-- **GSH**: `c76adde15c0d6985b2b424317b18ce424fbad1370b06d468f1316bed75f0ad04`
-- **Eslabones**: 529 (451 aplicados · 78 abortados leídos
+- **GSH**: `67baacc550ea898df0b4eaf408475d3ca61994462245f3e8c4fd92b9f95f2267`
+- **Eslabones**: 533 (455 aplicados · 78 abortados leídos
   como spec)
-- **Criterios**: 219 · **Contratos AST**: 46 · **Checks del gate**: 54 · **Disparadores**: 109
-- **Deudas abiertas**: 35 · **Tareas pendientes**: 17
+- **Criterios**: 221 · **Contratos AST**: 48 · **Checks del gate**: 54 · **Disparadores**: 109
+- **Deudas abiertas**: 36 · **Tareas pendientes**: 17
 - **Cobertura por check**: VERDE_PARCIAL por diseño — el check 54
   examina 66 de ~601 archivos (ventana contratable, ADR-069)
 - **Ops por AST** (28 tipadas): absorcion_abrir absorcion_cerrar
@@ -92,7 +92,7 @@ La tarjeta CONSULTA, no ejecuta.
   - `AGENTS-DOMINIO-C4` → runner: tgd_agents_card.py --check
     dominio (schema + runner por criterio)
 - **Extractores activos**: CAP:EXTRACTOR_CSV_STDLIB, CAP:EXTRACTOR_JSON_STDLIB, CAP:EXTRACTOR_MARKDOWN_STDLIB
-  (46 contratos Python; json/md/csv en canary)
+  (48 contratos Python; json/md/csv en canary)
 <!-- BLOQUE_DOMINIO_END -->
 
 ## Comandos (todos ejecutados o marcados NO_VERIFICADO)

@@ -25,6 +25,7 @@ import tgd_common as C
 # tgd_telemetry (cálculo PURO, sin escritura — RI-8 intacta: la señal se lee
 # con una SELECT agrupada query_only y jamás se toca la puerta del juez).
 import tgd_telemetry as T
+import tgd_spec_gob as G
 
 VAULT_DEFAULT = os.path.join(os.path.dirname(C.BASE_DIR), "TGD_Pattern_Vault.json")
 
@@ -111,17 +112,20 @@ def _confirmar_consulta(args, avisos):
         {"op": "pattern_usage_log", "patron_id": a["id"],
          "changeset_id": cambioset_previsto, "n_ops": n_ops}
         for a in avisos]
-    spec = {
-        "spec_version": "8.0",
-        "expect_hash": padre,
-        "motivo": ("Fase 8 · telemetría de consulta confirmada (ADR-019 §3): el agente "
-                   "consultó el Buscador con --pre y confirmó la consulta para la spec "
-                   f"{os.path.basename(args.pre)} — {len(avisos)} patrón(es) dentro del "
-                   f"tope TOP_N, changeset previsto #{cambioset_previsto}. El veredicto "
-                   "final lo fija el juez al cerrar el changeset real (RI-8: la memoria "
-                   "consulta, nunca ejecuta)."),
-        "operations": operaciones,
-    }
+    try:
+        spec = G.construir(
+            os.path.dirname(C.BASE_DIR),
+            ("telemetría de consulta confirmada (ADR-019 §3): el agente consultó el Buscador "
+             "con --pre y confirmó la consulta para la spec "
+             f"{os.path.basename(args.pre)} — {len(avisos)} patrón(es) dentro del tope TOP_N, "
+             f"changeset previsto #{cambioset_previsto}. El veredicto final lo fija el juez al "
+             "cerrar el changeset real (RI-8: la memoria consulta, nunca ejecuta)."),
+            operaciones, fase=getattr(args, "fase", None), ancla=True,
+            id_tarea=f"MEM-TELEMETRIA-{int(ultimo) + 1}")
+    except G.SpecSinFase as exc:
+        _emitir({"modo": "pre", "estado": "ROJO", "codigo": "TELEMETRIA_SIN_FASE",
+                 "detalle": str(exc)})
+        sys.exit(1)
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False,
                                      encoding="utf-8") as f:
         json.dump(spec, f, ensure_ascii=False)
@@ -563,6 +567,9 @@ def main():
                          "no cuenta como telemetría de uso, ADR-019 §4)")
     ap.add_argument("--vault", default=VAULT_DEFAULT,
                     help="ruta de la bóveda heredada (default: raíz del paquete)")
+    ap.add_argument("--fase", default=None,
+                    help="fase que hereda el changeset de telemetria (default: la del ultimo "
+                         "changeset aplicado); sin fase heredable aborta TELEMETRIA_SIN_FASE")
     ap.add_argument("--confirmar-consulta", action="store_true", dest="confirmar_consulta",
                     help="Fase 8 (ADR-019 §3): con --pre, delega a tgd_amend el registro "
                          "gobernado de la consulta (telemetría por (patrón, changeset)); "

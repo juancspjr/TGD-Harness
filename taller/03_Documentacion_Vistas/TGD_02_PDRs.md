@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `e4b7b8686449411ed8ffec6047b49b1b26a739b71832488690f7dd07e5a1f3a4` · 34 registros · 60 criterios verificables
+> GLOBAL_STATE_HASH: `3debae7ddbddea5fced8ebc99516db5df89339795ff2ccc95cb500c6d1b49e99` · 36 registros · 62 criterios verificables
 
 ## Índice
 
@@ -27,6 +27,8 @@
 | ADR-074 | Registro de capacidades como ciudadano de primera clase (C2) | accepted | 5 |
 | ADR-075 | ADV-POR-CHANGESET: la bateria se enlaza al estado del changeset (enmienda ADR-051) | accepted | 1 |
 | ADR-076 | Frescura del proof de bateria y UTC explicito en el motor | accepted | 1 |
+| ADR-077 | Contrato legible por maquina del validador (--json con codigo por invariante) | accepted | 1 |
+| ADR-078 | Constructor de spec gobernada: fase heredada + task ancla + impacto + proof | accepted | 1 |
 | ADR-CAFE-01 | Política de inventario y cobro de la cafetería | accepted | 2 |
 | PDR-000 | Principios operativos del taller | accepted | 2 |
 | PDR-001 | Flujo secuencial de subagentes con caché compartida | accepted | 2 |
@@ -222,6 +224,30 @@
 | Código | Criterio | Severidad | Cotejo por script |
 |---|---|---|---|
 | `CRIT-076-1` | FRESCURA: el battery_proof declara log_sha256 y su mtime cae entre el padre y el commit; toda conversion temporal usa UTC explicito (check 61) — negativas F2/F3/F4 y naive ejecutadas | bloqueante | check 60 (frescura) + check 61 (UTC); ver estado/BAT_F_NEGATIVAS.json y BAT_F_UTC.json |
+
+## ADR-077 — Contrato legible por maquina del validador (--json con codigo por invariante)
+
+**Estado:** accepted · **Fecha:** 2026-11-15 · **Dominio:** proceso
+
+**Decisión.** CONTRATO LEGIBLE POR MAQUINA DEL VALIDADOR (ADR-077). tgd_validate.py gana --json, ADITIVO: sin el flag la salida no cambia. El payload {veredicto, n_conformes, n_total, rojos[]} lleva CODIGO DE INVARIANTE por regla (R4): NO_DICT, CAMPO_FALTA:<k>, VEREDICTO_INVALIDO, SUMA, ROJO_SIN_ROJOS, VERDE_CON_ROJOS, VERDE_SIN_DENOMINADOR; el primero que falla es el fired_code. Ningun VERDE con n_total==0 (prohibicion 7). La logica vive en tgd_json_out.py (nuevo) y tgd_diagnostic_check la re-exporta: tgd_validate ya estaba en fanout 8/8 y no admite otra conexion; el techo de 57344 no se toca.
+
+**Criterios verificables**
+
+| Código | Criterio | Severidad | Cotejo por script |
+|---|---|---|---|
+| `CRIT-077-1` | el payload --json emite codigo por invariante y denominador; ningun VERDE con denominador 0; orden de reglas declarado | bloqueante | checks 62 J1-J6 armados (expected_code==fired_code) en estado/JSON2_NEGATIVAS.json |
+
+## ADR-078 — Constructor de spec gobernada: fase heredada + task ancla + impacto + proof
+
+**Estado:** accepted · **Fecha:** 2026-11-15 · **Dominio:** proceso
+
+**Decisión.** CONSTRUCTOR DE SPEC GOBERNADA (ADR-078). tgd_spec_gob.py construye specs con (1) fase heredada del ultimo changeset aplicado o explicita, (2) task ancla en la MISMA spec con el id del changeset que va a crear, (3) bloque impacto calculado con la consulta del preflight y (4) battery_proof enlazado al estado con log_sha256. Sin fase heredable aborta (SpecSinFase) en vez de crear un changeset SIN-FASE. Primer consumidor: la consulta de memoria (--confirmar-consulta), que creaba changesets sin fase ni ancla y ponia GATE-PLAN en ROJO. Los fixtures de bateria lo usaran despues (BAT-1).
+
+**Criterios verificables**
+
+| Código | Criterio | Severidad | Cotejo por script |
+|---|---|---|---|
+| `CRIT-078-1` | toda spec construida por el helper hereda fase y lleva task ancla; sin fase heredable aborta SpecSinFase | bloqueante | M1/M2/M3 en estado/MEMFASE_NEGATIVAS.json |
 
 ## ADR-CAFE-01 — Política de inventario y cobro de la cafetería
 
