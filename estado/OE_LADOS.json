@@ -1,0 +1,28 @@
+{
+ "sync": [
+  0,
+  0
+ ],
+ "seed": [
+  0,
+  0
+ ],
+ "escanar": [
+  0,
+  "723d4a5eb71f74211c2cec015f6ca66cfe895cbfb16369440c\n[ARBITER] DRIFT: PAT-FORM-CHAIN-001 marcado requiere_revalidacion=1 (hash 000000000000… ≠ vivo 2d52c34105ed…)"
+ ],
+ "revalidar": [
+  0,
+  "al: 70d45391b081348211e623aceec4231bb05d54e75e0413f069c833d79f882922\n[ARBITER] PAT-FORM-CHAIN-001 REVALIDADO: forma re-extraída, hash 2d52c34105ed…, flag limpio"
+ ],
+ "rojos": [
+  "H01",
+  "NEW-02",
+  "PATTERN",
+  "SPEC-ANCLA",
+  "ADVERSARIAL-VERIFIED",
+  "ADV-POR-CHANGESET"
+ ],
+ "gate_plan": "VERDE",
+ "adv": "ADV-POR-CHANGESET: ADV_PROOF_RANCIO: #535 log escrito ANTES del padre (2026-11-15 14:18)"
+}

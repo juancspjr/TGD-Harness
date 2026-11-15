@@ -1,0 +1,17 @@
+{
+ "M1": {
+  "antes": 538,
+  "despues": 539,
+  "task": [
+   "MEM-TELEMETRIA-539",
+   "F22-Q-V8.5",
+   539
+  ],
+  "gate_plan": "VERDE",
+  "ok": true
+ },
+ "M2": {
+  "fired": "SPEC_SIN_FASE",
+  "ok": true
+ }
+}
