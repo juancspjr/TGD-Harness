@@ -1,0 +1,9 @@
+CE1 · CRIT-065-1-V2 (ADR-065: conectores JEV/broker con techo y 0 lectores de gate)
+cotejo: SELECT CASE WHEN COUNT(*) >= 13 THEN 0 ELSE 1 END FROM jev_evaluations
+valor: 0 (0 = PASA)
+jev_evaluations: 13 filas, 6 con estado_jev='jev_analogo_ok' (modo analogo, no endpoint real)
+ultima evaluacion: 2026-11-12T05:24:08Z
+JEV_CALIBRACION.json: AUSENTE
+PDR-041: jev_evaluations y broker_events = auditoria pura (0 lectores de gate)
+tarjeta: endpoint JEV real 401/403 (declarado)
+CONTRAEJEMPLO: JEV sin endpoint real y 0 lectores de gate; el cotejo pasa con 13 filas analogas.

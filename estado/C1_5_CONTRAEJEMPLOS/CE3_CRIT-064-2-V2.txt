@@ -1,0 +1,6 @@
+CE3 · CRIT-064-2-V2 (ADR-064: los 6 MMD existen y se derivan por codigo)
+cotejo: SELECT CASE WHEN COUNT(*) >= 6 THEN 0 ELSE 1 END FROM graph_derivations
+valor en copia sin 1 MMD: 0 (0 = PASA)
+archivo borrado: 03_Documentacion_Vistas/mermaid/nivel4_gobernanza.mmd
+validate ROJOs H01/F01/F02: ['[ROJO] H01    Vistas editadas a mano (tabla views + regeneración)']
+CONTRAEJEMPLO: graph_derivations conserva 16 filas (>=6) y el V2 pasa; el MMD ya no existe en disco y H01/F01 lo delatan.

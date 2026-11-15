@@ -57,6 +57,18 @@
   "hallazgos": "50 ADRs con criterios y 0 fallables (SIN_JUEZ); 34 checks sin denominador; 6 elementos con 0 refs; 2 capacidades declaradas sin implementar; BU02 (nucleo) real con ley pero fuera de la lista top-down",
   "cross": "CONFIRMADA por interseccion de modulos; DECLARADA SIN IMPLEMENTAR = C13, C21; sin bottom-up-only salvo BU02 (no listada)"
  },
+ "c1_5_correcciones": {
+  "estado": "COMPLETADO (read-only)",
+  "artefacto": "estado/C1_5_CORRECCIONES.json (9423 B, sha256 e6ec52dfc4624617b0ea544ada2d44872dc8685c376a45d9ebbb5816da8acf25)",
+  "fallables_sustancia": "5/5 UMBRAL_INERCIAL, 0 PROPIEDAD_REAL; los 5 V2 de #522 son conteos con umbral, no propiedades",
+  "checks_A_B": "16/54 comparacion real (A), 4/54 solo conteo (B), 34/54 sin denominador; denominador real del gate = 16/54",
+  "obs2": "95 vs 97 es CONTENCION (no igualdad); 2 aristas legitimas del dominio Multimedia USB; el '=' es defecto de redaccion",
+  "asignaciones": "C20 tenia CRIT-067-1-V2 (no CRIT-066-1-V2), reasignado a C12; C13 pasa a PARCIAL (CANARY) con los 3 CAP:EXTRACTOR_* de elements",
+  "estados": "C11 COMPLETA->SIN_JUEZ; C12 SIN_JUEZ; C13 DECLARADA->PARCIAL; C20 DUPLICADA (1->0 fallables); distribucion: 0 COMPLETA, 2 PARCIAL, 1 DECLARADA, 2 DUPLICADA, 3 ROTA, 15 SIN_JUEZ",
+  "cadenas": "C17->C16->evolve (NEW-E); C03->C05 JEV (401/403); C13->extractores no-Python",
+  "contraejemplos": "estado/C1_5_CONTRAEJEMPLOS/CE1..CE5 (5 logs con sha256)",
+  "sumas": "estado/C1_5_SHA256SUMS.txt (16 archivos)"
+ },
  "backlog": {
   "B01": "doble prefijo en ids de nodo: crit:CRIT:CRIT-066-1-V2 (5 nodos de la auto-derivacion de #522, graph_derivations fila 16); pre-existente, registrar no ejecutar",
   "B02": "UTF-8 de los logs: VERIFICADO limpio (sin BOM, 0 null, 0 U+FFFD); el mojibake era cp850 de consola",

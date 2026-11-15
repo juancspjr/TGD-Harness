@@ -1,0 +1,6 @@
+CE5 · CRIT-067-1-V2 (ADR-067: los 5 manuales viajan y prueban lo que ensenan)
+cotejo: SELECT CASE WHEN COUNT(*) >= 3 THEN 0 ELSE 1 END FROM deliverables
+valor: 0 (0 = PASA)
+deliverables: 3 filas (['F22I_REPARACION.zip', 'F22C_CS-B_CLAUSURA.zip', 'F22L_RECUPERACION_GOBERNANZA.zip'])
+manuales ADR-067 encontrados en taller: {'CARGA_IDEAS': [], 'VISION_HOLISTICA': [], 'EVASION': [], 'CUSTODIA': ['ESTADO_CUSTODIA.json'], 'WINDOWS_11': []}
+CONTRAEJEMPLO: el ADR exige 5 manuales y ninguno de los 5 existe; el V2 pasa con 3 zips historicos.

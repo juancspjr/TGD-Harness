@@ -630,7 +630,13 @@
     "BU10"
    ],
    "funcional": "PARCIAL",
-   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)"
+   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)",
+   "fallables_sustantivos": 0,
+   "checks_reales": [
+    "GATE-PLAN"
+   ],
+   "n_checks_reales": 1,
+   "estado_anterior_c15": "SIN_JUEZ"
   },
   {
    "id": "C02",
@@ -703,7 +709,15 @@
     "BU03"
    ],
    "funcional": "VERDE (1 ROJO PATTERN declarado)",
-   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)"
+   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)",
+   "fallables_sustantivos": 0,
+   "checks_reales": [
+    "GATE-PLAN",
+    "ANTI-HARDCODEO",
+    "TASKS"
+   ],
+   "n_checks_reales": 3,
+   "estado_anterior_c15": "SIN_JUEZ"
   },
   {
    "id": "C03",
@@ -783,7 +797,11 @@
     "BU11"
    ],
    "funcional": "PARCIAL",
-   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)"
+   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)",
+   "fallables_sustantivos": 0,
+   "checks_reales": [],
+   "n_checks_reales": 0,
+   "estado_anterior_c15": "SIN_JUEZ"
   },
   {
    "id": "C04",
@@ -839,7 +857,13 @@
     "BU08"
    ],
    "funcional": "VERDE",
-   "regla": "codigo existe; faltan criterios o checks"
+   "regla": "codigo existe; faltan criterios o checks",
+   "fallables_sustantivos": 0,
+   "checks_reales": [
+    "GATE-PLAN"
+   ],
+   "n_checks_reales": 1,
+   "estado_anterior_c15": "PARCIAL"
   },
   {
    "id": "C05",
@@ -895,7 +919,11 @@
     "BU11"
    ],
    "funcional": "ROTA",
-   "regla": "comando del componente falla (evidencia)"
+   "regla": "comando del componente falla (evidencia)",
+   "fallables_sustantivos": 0,
+   "checks_reales": [],
+   "n_checks_reales": 0,
+   "estado_anterior_c15": "ROTA"
   },
   {
    "id": "C06",
@@ -957,7 +985,13 @@
     "BU10"
    ],
    "funcional": "PARCIAL",
-   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)"
+   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)",
+   "fallables_sustantivos": 0,
+   "checks_reales": [
+    "HONESTY"
+   ],
+   "n_checks_reales": 1,
+   "estado_anterior_c15": "SIN_JUEZ"
   },
   {
    "id": "C07",
@@ -1013,7 +1047,11 @@
     "BU08"
    ],
    "funcional": "VERDE",
-   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)"
+   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)",
+   "fallables_sustantivos": 0,
+   "checks_reales": [],
+   "n_checks_reales": 0,
+   "estado_anterior_c15": "SIN_JUEZ"
   },
   {
    "id": "C08",
@@ -1121,7 +1159,13 @@
     "BU01"
    ],
    "funcional": "VERDE",
-   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)"
+   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)",
+   "fallables_sustantivos": 0,
+   "checks_reales": [
+    "H01"
+   ],
+   "n_checks_reales": 1,
+   "estado_anterior_c15": "SIN_JUEZ"
   },
   {
    "id": "C09",
@@ -1192,7 +1236,13 @@
     "BU05"
    ],
    "funcional": "PARCIAL",
-   "regla": "N implementaciones de la misma capacidad (sha medido)"
+   "regla": "N implementaciones de la misma capacidad (sha medido)",
+   "fallables_sustantivos": 0,
+   "checks_reales": [
+    "NEW-04"
+   ],
+   "n_checks_reales": 1,
+   "estado_anterior_c15": "DUPLICADA"
   },
   {
    "id": "C10",
@@ -1236,7 +1286,14 @@
     "BU02"
    ],
    "funcional": "VERDE",
-   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)"
+   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)",
+   "fallables_sustantivos": 0,
+   "checks_reales": [
+    "OBS-2",
+    "OBS-3"
+   ],
+   "n_checks_reales": 2,
+   "estado_anterior_c15": "SIN_JUEZ"
   },
   {
    "id": "C11",
@@ -1257,12 +1314,12 @@
    "checks": [
     "H01"
    ],
-   "estado": "COMPLETA",
+   "estado": "SIN_JUEZ",
    "evidencia": [
     "unificar_verificar"
    ],
    "ventana": "16/16 vistas; biyeccion",
-   "hueco": "ninguno medido",
+   "hueco": "los 3 criterios V2 son inerciales; H01 (16=16=16) es el juez real de la biyeccion",
    "n_modulos": 4,
    "ops": [],
    "criterios": [
@@ -1305,16 +1362,23 @@
     "BU07"
    ],
    "funcional": "VERDE",
-   "regla": "ADR + criterio fallable + codigo + check + evidencia"
+   "regla": "ADR + criterio fallable + codigo + check + evidencia",
+   "fallables_sustantivos": 0,
+   "checks_reales": [
+    "H01"
+   ],
+   "n_checks_reales": 1,
+   "estado_anterior_c15": "COMPLETA"
   },
   {
    "id": "C12",
    "nombre": "generador de paquetes Linux/Windows para dominios nuevos",
    "capa": 5,
    "adrs": [
+    "ADR-016",
     "ADR-038",
     "ADR-057",
-    "ADR-016"
+    "ADR-067"
    ],
    "modulos": [
     "01_Motor_SSoT/tgd_package.py"
@@ -1328,15 +1392,17 @@
     "package_help"
    ],
    "ventana": "zip ca5e3c95; GSH zip==vivo",
-   "hueco": "re-derivar criterios fallables (hoy 0/2); instalador Windows standalone no existe (medido)",
+   "hueco": "CRIT-067-1-V2 reasignado desde C20, pero es inercial; instalador Windows no existe",
    "n_modulos": 1,
    "ops": [],
    "criterios": [
     "CORE_LIMPIO",
+    "CRIT-067-1",
+    "CRIT-067-1-V2",
     "ONBOARDING_AUTORIZADO"
    ],
-   "n_criterios": 2,
-   "n_fallables": 0,
+   "n_criterios": 4,
+   "n_fallables": 1,
    "evidencia_detalle": {
     "package_help": {
      "exit": 0,
@@ -1361,7 +1427,13 @@
     "BU09"
    ],
    "funcional": "PARCIAL",
-   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)"
+   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)",
+   "fallables_sustantivos": 0,
+   "checks_reales": [
+    "HIJO-VERIFIED"
+   ],
+   "n_checks_reales": 1,
+   "estado_anterior_c15": "SIN_JUEZ"
   },
   {
    "id": "C13",
@@ -1377,10 +1449,10 @@
     "F09",
     "MONO"
    ],
-   "estado": "DECLARADA",
+   "estado": "PARCIAL",
    "evidencia": [],
    "ventana": "44 contratos Python; 0 TS/Rust",
-   "hueco": "extractores/contratos no-Python",
+   "hueco": "extractores CAP:EXTRACTOR_* en probacion (elements); falta activacion por la puerta y extractores de lenguajes de codigo",
    "n_modulos": 0,
    "ops": [],
    "criterios": [
@@ -1407,8 +1479,12 @@
    "conexiones_detalle": [],
    "cruce": "DECLARADA SIN IMPLEMENTAR",
    "bottom_up": [],
-   "funcional": "AUSENTE",
-   "regla": "ADR existe, sin codigo en el inventario"
+   "funcional": "CANARY (json/md/csv 251/251 + 3 negativas; sin activacion)",
+   "regla": "ADR existe, sin codigo en el inventario",
+   "fallables_sustantivos": 0,
+   "checks_reales": [],
+   "n_checks_reales": 0,
+   "estado_anterior_c15": "DECLARADA"
   },
   {
    "id": "C14",
@@ -1475,7 +1551,11 @@
     "BU11"
    ],
    "funcional": "PARCIAL",
-   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)"
+   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)",
+   "fallables_sustantivos": 0,
+   "checks_reales": [],
+   "n_checks_reales": 0,
+   "estado_anterior_c15": "SIN_JUEZ"
   },
   {
    "id": "C15",
@@ -1560,7 +1640,13 @@
     "BU03"
    ],
    "funcional": "VERDE",
-   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)"
+   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)",
+   "fallables_sustantivos": 0,
+   "checks_reales": [
+    "NEW-01"
+   ],
+   "n_checks_reales": 1,
+   "estado_anterior_c15": "SIN_JUEZ"
   },
   {
    "id": "C16",
@@ -1618,7 +1704,11 @@
     "BU08"
    ],
    "funcional": "ROTA",
-   "regla": "comando del componente falla (evidencia)"
+   "regla": "comando del componente falla (evidencia)",
+   "fallables_sustantivos": 0,
+   "checks_reales": [],
+   "n_checks_reales": 0,
+   "estado_anterior_c15": "ROTA"
   },
   {
    "id": "C17",
@@ -1711,7 +1801,11 @@
     "BU06"
    ],
    "funcional": "ROTA",
-   "regla": "comando del componente falla (evidencia)"
+   "regla": "comando del componente falla (evidencia)",
+   "fallables_sustantivos": 0,
+   "checks_reales": [],
+   "n_checks_reales": 0,
+   "estado_anterior_c15": "ROTA"
   },
   {
    "id": "C18",
@@ -1804,7 +1898,13 @@
     "BU06"
    ],
    "funcional": "PARCIAL",
-   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)"
+   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)",
+   "fallables_sustantivos": 0,
+   "checks_reales": [
+    "PATTERN"
+   ],
+   "n_checks_reales": 1,
+   "estado_anterior_c15": "SIN_JUEZ"
   },
   {
    "id": "C19",
@@ -1884,7 +1984,13 @@
     "BU06"
    ],
    "funcional": "PARCIAL",
-   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)"
+   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)",
+   "fallables_sustantivos": 0,
+   "checks_reales": [
+    "NEW-06"
+   ],
+   "n_checks_reales": 1,
+   "estado_anterior_c15": "SIN_JUEZ"
   },
   {
    "id": "C20",
@@ -1892,8 +1998,7 @@
    "capa": 5,
    "adrs": [
     "ADR-028",
-    "ADR-071",
-    "ADR-067"
+    "ADR-071"
    ],
    "modulos": [
     "06_Herramientas_Auditor/kit_dominios/tgd_domain_runner.py",
@@ -1909,7 +2014,7 @@
     "domain_runner_help"
    ],
    "ventana": "kit = copia de 07 (6x2)",
-   "hueco": "generacion adaptativa no medida",
+   "hueco": "CRIT-067-1-V2 se reasigno a C12 (pertenece a manuales/paquete, no al harness)",
    "n_modulos": 6,
    "ops": [],
    "criterios": [
@@ -1922,12 +2027,10 @@
     "LEY9-L6",
     "LEY9-L7",
     "LEY9-L8",
-    "LEY9-L9",
-    "CRIT-067-1",
-    "CRIT-067-1-V2"
+    "LEY9-L9"
    ],
-   "n_criterios": 12,
-   "n_fallables": 1,
+   "n_criterios": 10,
+   "n_fallables": 0,
    "evidencia_detalle": {
     "domain_runner_help": {
      "exit": 0,
@@ -1949,7 +2052,11 @@
     "BU05"
    ],
    "funcional": "PARCIAL",
-   "regla": "N implementaciones de la misma capacidad (sha medido)"
+   "regla": "N implementaciones de la misma capacidad (sha medido)",
+   "fallables_sustantivos": 0,
+   "checks_reales": [],
+   "n_checks_reales": 0,
+   "estado_anterior_c15": "DUPLICADA"
   },
   {
    "id": "C21",
@@ -1979,7 +2086,11 @@
    "cruce": "DECLARADA SIN IMPLEMENTAR",
    "bottom_up": [],
    "funcional": "AUSENTE",
-   "regla": "ADR existe, sin codigo en el inventario"
+   "regla": "ADR existe, sin codigo en el inventario",
+   "fallables_sustantivos": 0,
+   "checks_reales": [],
+   "n_checks_reales": 0,
+   "estado_anterior_c15": "DECLARADA"
   },
   {
    "id": "C22",
@@ -2047,7 +2158,11 @@
     "BU04"
    ],
    "funcional": "PARCIAL",
-   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)"
+   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)",
+   "fallables_sustantivos": 0,
+   "checks_reales": [],
+   "n_checks_reales": 0,
+   "estado_anterior_c15": "SIN_JUEZ"
   },
   {
    "id": "C23",
@@ -2100,7 +2215,11 @@
     "BU08"
    ],
    "funcional": "AUSENTE",
-   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)"
+   "regla": "ADR con criterios pero 0 fallables (prosa/vacuos)",
+   "fallables_sustantivos": 0,
+   "checks_reales": [],
+   "n_checks_reales": 0,
+   "estado_anterior_c15": "SIN_JUEZ"
   }
  ],
  "huecos": {
@@ -2158,6 +2277,10 @@
    "ADR-028",
    "ADR-031",
    "ADR-050",
+   "ADR-064",
+   "ADR-065",
+   "ADR-066",
+   "ADR-067",
    "ADR-068",
    "ADR-069",
    "ADR-070",
@@ -2807,13 +2930,14 @@
     "detalle": "ADVERSARIAL-VERIFIED: adversarialidad del motor como LEY — 27 mutacion(es) post-umbral #319 con batería registrada y proof anclado; 0 drift clandestino (F22-Q-T"
    }
   ],
-  "sin_juez_adrs_n": 50,
+  "sin_juez_adrs_n": 54,
   "real_no_listada": [
    {
     "id": "BU02",
     "nombre": "NUCLEO_SSOT_GUARD",
     "nota": "tiene ley (ADR-015/013/010) y funciona (GSH/guard medidos), pero no aparece como capacidad en la lista top-down del Propietario; se mapea parcialmente a C02/C08/C15."
    }
-  ]
+  ],
+  "fallables_sustantivos": 0
  }
 }

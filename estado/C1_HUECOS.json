@@ -53,6 +53,10 @@
   "ADR-028",
   "ADR-031",
   "ADR-050",
+  "ADR-064",
+  "ADR-065",
+  "ADR-066",
+  "ADR-067",
   "ADR-068",
   "ADR-069",
   "ADR-070",
@@ -702,12 +706,13 @@
    "detalle": "ADVERSARIAL-VERIFIED: adversarialidad del motor como LEY — 27 mutacion(es) post-umbral #319 con batería registrada y proof anclado; 0 drift clandestino (F22-Q-T"
   }
  ],
- "sin_juez_adrs_n": 50,
+ "sin_juez_adrs_n": 54,
  "real_no_listada": [
   {
    "id": "BU02",
    "nombre": "NUCLEO_SSOT_GUARD",
    "nota": "tiene ley (ADR-015/013/010) y funciona (GSH/guard medidos), pero no aparece como capacidad en la lista top-down del Propietario; se mapea parcialmente a C02/C08/C15."
   }
- ]
+ ],
+ "fallables_sustantivos": 0
 }

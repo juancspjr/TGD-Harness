@@ -1,0 +1,6 @@
+CE4 · CRIT-066-1-V2 (ADR-066: hash_codigo = ast_sha256 + proof gsh)
+cotejo: SELECT COUNT(*) FROM contracts WHERE hash_codigo IS NULL OR TRIM(hash_codigo)=''
+valor con hash 'x': 0 (0 = PASA)
+hash_codigo en copia: 'x' (no nulo)
+ast_sha256 real de tgd_audit.py: 3d526ec636dac5308260ebbc116187f8857e738f63d60f7206e967217417b872
+CONTRAEJEMPLO: 'x' no es ast_sha256 y el V2 pasa; la propiedad del ADR-066 no se verifica.

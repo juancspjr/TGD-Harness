@@ -1,0 +1,7 @@
+CE2 · CRIT-064-1-V2 (ADR-064: biyeccion 16=16=16)
+cotejo: SELECT CASE WHEN COUNT(DISTINCT ruta) >= 16 THEN 0 ELSE 1 END FROM views
+valor en copia corrupta: 0 (0 = PASA)
+vista corrupta: 03_Documentacion_Vistas/TGD_07_SSoT_DB.md (+1 byte)
+validate H01: [ROJO] H01    Vistas editadas a mano (tabla views + regeneración)
+  biyección: 16 publicadas = 16 regenerables = 16 archivos en disco (conjuntos idénticos, cualquier extensión) · VIEW_EDITED_BY_HAND: TGD_07_SSoT_DB.md difiere(n) del hash publicado en la tabla views · 
+CONTRAEJEMPLO: el V2 cuenta 16 rutas en la BD y pasa; H01 (biyeccion disco) falla con la vista corrupta.
