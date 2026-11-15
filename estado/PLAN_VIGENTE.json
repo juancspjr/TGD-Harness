@@ -158,5 +158,14 @@
   "hueco": "207/212 sin contraejemplo ejecutado (69 propuestos específicos, 6 inverificables, 132 plantilla)",
   "reconciliacion": "24/14 -> 23/15 (canonico)",
   "regla_c2": "CRITERIO-SIN-NEGATIVA"
+ },
+ "c2_g0_g2": {
+  "estado": "G0/G1/G2 COMPLETADOS en sandbox; G3 PENDIENTE DE AUTORIZACION",
+  "g0": "elements 5 cols · capability_declare->contracts (correccion) · 3 CAP activas · cap real 57344 (tgd_amend 9 B libres)",
+  "g1": "sandbox C2_probe: 7 tablas + 2 columnas criteria; 23 capacidades (0 COMPLETA/2 PARCIAL/1 DECLARADA/2 DUPLICADA/3 ROTA/15 SIN_JUEZ); CAP-01..05 VERDE con 5 negativas armadas + limpia; A==B",
+  "g2": "3 cotas: superior 44, inferior 47, horizontal 44, union 88; impacto 84+6 cubierto; Goodhart: cota superior inicial incompleta (26 ADRs) re-derivada",
+  "bloqueo_g3": "tgd_amend 57335/57344 (9 B): la op capability_upsert y la migracion v12 exigen enmienda de techo ADR-074 (precedente ADR-058) o rediseno",
+  "batch": "ver estado/C2_G2_PLAN.json · 5 archivos + spec_c2.json",
+  "siguiente": "presentar el lote y esperar la linea de autorizacion del Propietario"
  }
 }

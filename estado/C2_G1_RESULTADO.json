@@ -1,0 +1,65 @@
+{
+ "positiva": {
+  "ok": true,
+  "checks": [
+   {
+    "ok": true,
+    "detalle": "CAP-01: 23/23 capacidades · biyeccion registro==mapa C1"
+   },
+   {
+    "ok": true,
+    "detalle": "CAP-02: toda COMPLETA tiene >=1 criterio con contraejemplo EJECUTADO"
+   },
+   {
+    "ok": true,
+    "detalle": "CAP-03: evidencia fresca o ventana declarada"
+   },
+   {
+    "ok": true,
+    "detalle": "CAP-04: 0 huerfanas"
+   }
+  ]
+ },
+ "N1_CAP01": {
+  "ok": true,
+  "salida": "CAP-01 BIYECCION: faltan=[] sobran=['CAP:FANTASMA']"
+ },
+ "N2_CAP02": {
+  "ok": true,
+  "salida": "CAP-02 COMPLETA-EXIGE-EJECUTADO: ['C04'] sin criterio EJECUTADO"
+ },
+ "N3_CAP03": {
+  "ok": true,
+  "salida": "CAP-03 EVIDENCIA-FRESCA: ['C11'] con GSH viejo y sin ventana"
+ },
+ "N4_CAP04": {
+  "ok": true,
+  "salida": "CAP-04 SIN-HUERFANA: ['CAP:HUERFANA'] sin modulos ni elements_ref y no declarada"
+ },
+ "N5_CAP05": {
+  "ok": true,
+  "salida": "CAP-05 CRITERIO-SIN-NEGATIVA: CRIT-064-1-V2 estado='PLANTILLA_NO_EJECUTADA' — exige EJECUTADO"
+ },
+ "limpia": {
+  "ok": true,
+  "checks": [
+   {
+    "ok": true,
+    "detalle": "CAP-01: 23/23 capacidades · biyeccion registro==mapa C1"
+   },
+   {
+    "ok": true,
+    "detalle": "CAP-02: toda COMPLETA tiene >=1 criterio con contraejemplo EJECUTADO"
+   },
+   {
+    "ok": true,
+    "detalle": "CAP-03: evidencia fresca o ventana declarada"
+   },
+   {
+    "ok": true,
+    "detalle": "CAP-04: 0 huerfanas"
+   }
+  ]
+ },
+ "veredicto": "VERDE"
+}

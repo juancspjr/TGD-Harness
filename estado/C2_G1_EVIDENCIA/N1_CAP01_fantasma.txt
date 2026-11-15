@@ -1,0 +1,4 @@
+{
+ "ok": true,
+ "salida": "CAP-01 BIYECCION: faltan=[] sobran=['CAP:FANTASMA']"
+}

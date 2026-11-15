@@ -1,0 +1,4 @@
+{
+ "ok": true,
+ "salida": "CAP-05 CRITERIO-SIN-NEGATIVA: CRIT-064-1-V2 estado='PLANTILLA_NO_EJECUTADA' — exige EJECUTADO"
+}

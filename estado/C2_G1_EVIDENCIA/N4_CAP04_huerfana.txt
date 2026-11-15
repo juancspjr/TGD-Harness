@@ -1,0 +1,4 @@
+{
+ "ok": true,
+ "salida": "CAP-04 SIN-HUERFANA: ['CAP:HUERFANA'] sin modulos ni elements_ref y no declarada"
+}
