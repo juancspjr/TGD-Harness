@@ -1,0 +1,15 @@
+{
+ "sync": [
+  1,
+  1
+ ],
+ "rojos": [
+  "H01",
+  "NEW-02",
+  "PATTERN",
+  "SPEC-ANCLA",
+  "GATE-PLAN",
+  "ADV-POR-CHANGESET"
+ ],
+ "pattern": "[487 unidad(es) post-umbral (>319) · 3 forma(s)] PATTERN_VARIANTE_PENDIENTE: changeset #536 sobre diverge de PAT-FORM-CHAIN-001 (divergentes [] · faltan ['battery_proof']) — remedio canónico: propuesta en el diario y arbiter (ADR-027 §3 ii: es ROJO mientras pende); PATTERN_VARIANTE_PENDIENTE: changeset #537 sobre diverge de PAT-FORM-CHAIN-001 (divergentes [] · faltan ['battery_proof']) — remedio canónico: propuesta en el diario y arbiter (ADR-027 §3 ii: es ROJO mientras pende); PATTERN_VARIANTE_PENDIENTE: changeset #538 sobre diverge de PAT-FORM-CHAIN-001 (divergentes [] · faltan ['battery_proof']) — remedio canónico: propuesta en el diario y arbiter (ADR-027 §3 ii: es ROJO mientras pende) …"
+}
