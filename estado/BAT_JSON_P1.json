@@ -1,0 +1,69 @@
+{
+ "fase_A_v1_sin_codigos": {
+  "J2-a": {
+   "esperado": "ROJO_SIN_ROJOS",
+   "fired": "ROJO sin rojos[]",
+   "aceptado": false,
+   "armada": false
+  },
+  "J2-b": {
+   "esperado": "ROJO_SIN_ROJOS",
+   "fired": "ROJO sin rojos[]",
+   "aceptado": false,
+   "armada": false
+  },
+  "J3": {
+   "esperado": "SUMA",
+   "fired": "n_conformes + len(rojos) != n_total",
+   "aceptado": false,
+   "armada": false
+  },
+  "J5": {
+   "esperado": "VERDE_CON_ROJOS",
+   "fired": "VERDE con rojos[]",
+   "aceptado": false,
+   "armada": false
+  },
+  "J6": {
+   "esperado": "VERDE_SIN_DENOMINADOR",
+   "fired": "",
+   "aceptado": true,
+   "armada": false
+  }
+ },
+ "fase_B_v2_con_codigos": {
+  "J2-a": {
+   "esperado": "ROJO_SIN_ROJOS",
+   "fired": "ROJO_SIN_ROJOS",
+   "aceptado": false,
+   "armada": true
+  },
+  "J2-b": {
+   "esperado": "ROJO_SIN_ROJOS",
+   "fired": "ROJO_SIN_ROJOS",
+   "aceptado": false,
+   "armada": true
+  },
+  "J3": {
+   "esperado": "SUMA",
+   "fired": "SUMA",
+   "aceptado": false,
+   "armada": true
+  },
+  "J5": {
+   "esperado": "VERDE_CON_ROJOS",
+   "fired": "VERDE_CON_ROJOS",
+   "aceptado": false,
+   "armada": true
+  },
+  "J6": {
+   "esperado": "VERDE_SIN_DENOMINADOR",
+   "fired": "VERDE_SIN_DENOMINADOR",
+   "aceptado": false,
+   "armada": true
+  }
+ },
+ "hueco_J6_en_v1": true,
+ "hueco_J6_en_v2": false,
+ "nota": "v1 acepta VERDE 0/0 sin rojos (VERDE sin denominador, prohibicion 7); v2 lo rechaza. El orden de reglas deja armables J2-a/J2-b (SUMA pasa) y J3 (SUMA dispara)."
+}

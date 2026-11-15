@@ -1,0 +1,8 @@
+{
+ "preflight": 0,
+ "amend": 0,
+ "changeset": 533,
+ "rojo": true,
+ "detalle": "ADV-POR-CHANGESET: ADV_PROOF_SIN_ESTADO: battery_proof de #533 no se enlaza al estado (gsh=111111111111 != state_hash_before=e4b7b8686449)",
+ "solo_proof": true
+}

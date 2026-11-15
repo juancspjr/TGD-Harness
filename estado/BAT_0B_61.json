@@ -1,0 +1,90 @@
+[
+ {
+  "test": "P24.6",
+  "rojos": [
+   "PATTERN",
+   "GATE-PLAN"
+  ],
+  "veredicto": "VEREDICTO: ROJO — 59/61 verificaciones conformes, 2 defecto(s) bloqueante(s)"
+ },
+ {
+  "test": "P24.6",
+  "rojos": [
+   "PATTERN",
+   "GATE-PLAN"
+  ],
+  "veredicto": "VEREDICTO: ROJO — 59/61 verificaciones conformes, 2 defecto(s) bloqueante(s)"
+ },
+ {
+  "test": "P24.7",
+  "rojos": [
+   "H01",
+   "NEW-02",
+   "PATTERN",
+   "SPEC-ANCLA",
+   "GATE-PLAN"
+  ],
+  "veredicto": "VEREDICTO: ROJO — 56/61 verificaciones conformes, 5 defecto(s) bloqueante(s)"
+ },
+ {
+  "test": "P24.7",
+  "rojos": [
+   "H01",
+   "NEW-02",
+   "PATTERN",
+   "SPEC-ANCLA",
+   "GATE-PLAN"
+  ],
+  "veredicto": "VEREDICTO: ROJO — 56/61 verificaciones conformes, 5 defecto(s) bloqueante(s)"
+ },
+ {
+  "test": "P24.7",
+  "rojos": [
+   "PATTERN",
+   "GATE-PLAN"
+  ],
+  "veredicto": "VEREDICTO: ROJO — 59/61 verificaciones conformes, 2 defecto(s) bloqueante(s)"
+ },
+ {
+  "test": "P24.7",
+  "rojos": [
+   "PATTERN",
+   "GATE-PLAN"
+  ],
+  "veredicto": "VEREDICTO: ROJO — 59/61 verificaciones conformes, 2 defecto(s) bloqueante(s)"
+ },
+ {
+  "test": "P25.23",
+  "rojos": [
+   "PATTERN",
+   "GATE-PLAN"
+  ],
+  "veredicto": "VEREDICTO: ROJO — 59/61 verificaciones conformes, 2 defecto(s) bloqueante(s)"
+ },
+ {
+  "test": "P25.23",
+  "rojos": [
+   "PATTERN",
+   "GATE-PLAN"
+  ],
+  "veredicto": "VEREDICTO: ROJO — 59/61 verificaciones conformes, 2 defecto(s) bloqueante(s)"
+ },
+ {
+  "test": "P27.13",
+  "rojos": [
+   "OBS-1",
+   "PATTERN",
+   "GATE-PLAN"
+  ],
+  "veredicto": "VEREDICTO: ROJO — 58/61 verificaciones conformes, 3 defecto(s) bloqueante(s)"
+ },
+ {
+  "test": "P27.13",
+  "rojos": [
+   "OBS-1",
+   "PATTERN",
+   "GATE-PLAN"
+  ],
+  "veredicto": "VEREDICTO: ROJO — 58/61 verificaciones conformes, 3 defecto(s) bloqueante(s)"
+ }
+]

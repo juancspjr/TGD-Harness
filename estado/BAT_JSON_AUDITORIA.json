@@ -18,7 +18,7 @@
  "json_veredicto": "ROJO",
  "coinciden": {
   "_verde_total vs json": true,
-  "split_roto vs json": true
+  "veredicto_derivado_coincide (split_roto→json)": true
  },
  "lectores": {
   "total": 41,
@@ -26,5 +26,6 @@
   "difieren_del_json": 1,
   "cual": "tgd_battery_f11b.py:260 (diagnostico, no asercion)",
   "aserciones_que_difieren": 0
- }
+ },
+ "nota_renombre": "el campo comparaba el VEREDICTO DERIVADO (rojo/verde), no el string; se renombra para que la etiqueta diga lo que mide"
 }

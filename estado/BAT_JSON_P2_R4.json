@@ -1,0 +1,101 @@
+{
+ "R4": "toda negativa declara expected_code; la evidencia registra fired_code; si difieren, NO esta armada aunque haya ROJO",
+ "filas": [
+  {
+   "negativa": "J1",
+   "tipo": "positiva",
+   "expected_code": "SIN_ERROR",
+   "fired_code": "OK",
+   "armada": true
+  },
+  {
+   "negativa": "J2-a",
+   "tipo": "negativa",
+   "expected_code": "ROJO_SIN_ROJOS",
+   "fired_code_v1": "ROJO sin rojos[]",
+   "armada_v1": false,
+   "fired_code_v2": "ROJO_SIN_ROJOS",
+   "armada_v2": true
+  },
+  {
+   "negativa": "J2-b",
+   "tipo": "negativa",
+   "expected_code": "ROJO_SIN_ROJOS",
+   "fired_code_v1": "ROJO sin rojos[]",
+   "armada_v1": false,
+   "fired_code_v2": "ROJO_SIN_ROJOS",
+   "armada_v2": true
+  },
+  {
+   "negativa": "J3",
+   "tipo": "negativa",
+   "expected_code": "SUMA",
+   "fired_code_v1": "n_conformes + len(rojos) != n_total",
+   "armada_v1": false,
+   "fired_code_v2": "SUMA",
+   "armada_v2": true
+  },
+  {
+   "negativa": "J5",
+   "tipo": "negativa",
+   "expected_code": "VERDE_CON_ROJOS",
+   "fired_code_v1": "VERDE con rojos[]",
+   "armada_v1": false,
+   "fired_code_v2": "VERDE_CON_ROJOS",
+   "armada_v2": true
+  },
+  {
+   "negativa": "J6",
+   "tipo": "negativa",
+   "expected_code": "VERDE_SIN_DENOMINADOR",
+   "fired_code_v1": "(ninguno: ACEPTADO)",
+   "armada_v1": false,
+   "fired_code_v2": "VERDE_SIN_DENOMINADOR",
+   "armada_v2": true
+  },
+  {
+   "negativa": "J4",
+   "tipo": "negativa",
+   "expected_code": "ERROR_ILEGIBLE",
+   "fired_code": "ERROR_ILEGIBLE (DatabaseError en JSON, veredicto ROJO)",
+   "armada": true
+  },
+  {
+   "negativa": "N1",
+   "tipo": "negativa",
+   "expected_code": "ADV_DRIFT_SIN_DECLARACION",
+   "fired_code": "ADV_DRIFT_SIN_DECLARACION",
+   "expected_presente": true,
+   "armada": true
+  },
+  {
+   "negativa": "N2",
+   "tipo": "positiva",
+   "expected_code": "SIN_ERROR",
+   "fired_code": "VERDE",
+   "expected_presente": true,
+   "armada": true
+  },
+  {
+   "negativa": "N3",
+   "tipo": "negativa",
+   "expected_code": "ADV_PROOF_SIN_ESTADO",
+   "fired_code": "ADV_DRIFT_SIN_DECLARACION",
+   "expected_presente": true,
+   "armada": false
+  },
+  {
+   "negativa": "N4",
+   "tipo": "positiva",
+   "expected_code": "SIN_ERROR",
+   "fired_code": "VERDE",
+   "expected_presente": true,
+   "armada": true
+  }
+ ],
+ "no_armadas": [
+  "N3"
+ ],
+ "hallazgo_N3": "N3 disparo DRIFT primero y PROOF_SIN_ESTADO despues (co-disparo): el expected esta presente pero no es el primario. Re-armar declarando impacto SIN mutar el modulo (solo proof con gsh ajeno) para que el unico codigo sea PROOF_SIN_ESTADO.",
+ "hallazgo_J": "con v1 (sin codigos) ninguna negativa J es armable por identidad; con v2 las 5 lo son. J6 ademas revela el hueco de VERDE sin denominador."
+}
