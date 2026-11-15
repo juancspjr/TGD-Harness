@@ -1,0 +1,11 @@
+{
+ "spec_version": "1.0",
+ "motivo": "BAT-JSON: salida --json estable en tgd_validate (aditiva, sin cambiar la salida por defecto) para que los tests lean campos y no lineas",
+ "operations": [
+  {"op": "meta_set", "key": "BAT_JSON", "value": "aditivo"},
+  {"op": "criteria_insert", "criteria": [
+   {"code": "CRIT-077-1", "decision_id": "ADR-077",
+    "criterion": "BAT-JSON: validate --json {veredicto,n_conformes,n_total,rojos[]} estable y coherente (n_conformes+len(rojos)==n_total); la salida por defecto no cambia",
+    "severity": "bloqueante", "cotejo": "check 62 JSON-ESTABLE (J1-J4)"}]}
+ ]
+}

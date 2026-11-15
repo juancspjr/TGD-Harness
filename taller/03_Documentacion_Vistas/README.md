@@ -2,7 +2,7 @@
 
 > README dinámico: lo regenera P9 (Generador de README) desde el SSoT tras cada cambio estructural (PDR-005). No se escribe a mano ni envejece.
 >
-> GLOBAL_STATE_HASH: `c76adde15c0d6985b2b424317b18ce424fbad1370b06d468f1316bed75f0ad04`
+> GLOBAL_STATE_HASH: `e4b7b8686449411ed8ffec6047b49b1b26a739b71832488690f7dd07e5a1f3a4`
 
 El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`, ADR-010). La tríada documental, el README y los diagramas son vistas regeneradas por script; la coherencia no se declara, se calcula.
 

@@ -1,12 +1,12 @@
 {
  "total": 21,
- "G_A": 16,
+ "G_A": 19,
  "G_B_original": 4,
  "G_C": 1,
  "reclasificacion": {
   "P24.6": "G-A",
   "P24.7": "G-A",
-  "P27.13": "G-A",
+  "P27.13": "G-A (incluye OBS-1 genuino: fixture con sha placeholder)",
   "P25.23": "G-D"
  },
  "G_B_tras_BAT_0b": 0,
@@ -26,7 +26,7 @@
     "PATTERN: deuda declarada viva (esperado)",
     "SPEC-ANCLA: ancla de la COPIA (el test aplica un changeset y no re-firma) — efecto del escenario",
     "GATE-PLAN: el changeset del test no lleva task ancla (ley ADR-046/048) — el test no la aporta",
-    "ADV-POR-CHANGESET: el changeset del test declara motor sin battery_proof enlazado al estado (ley #528)"
+    "ADV-POR-CHANGESET (si aparece): artefacto del instrumento — se instrumento tgd_validate.py en la copia y su AST dejo de coincidir con el ancla; el ROJO nombra ese archivo, no el escenario"
    ],
    "clasificacion_confirmada": true,
    "grupo_final": "G-A (test obsoleto bajo leyes posteriores)",
@@ -34,7 +34,23 @@
    "evidencia": {
     "corrida": 0,
     "detalle": "5 defectos (antes 2: hoy incluyen las leyes nuevas)"
-   }
+   },
+   "rojos_declarados_originalmente": [
+    "NEW-02",
+    "PATTERN",
+    "SPEC-ANCLA",
+    "GATE-PLAN",
+    "ADV-POR-CHANGESET"
+   ],
+   "rojos_reales_del_escenario": [
+    "NEW-02",
+    "PATTERN",
+    "SPEC-ANCLA",
+    "GATE-PLAN"
+   ],
+   "artefacto_instrumento": [
+    "ADV-POR-CHANGESET"
+   ]
   },
   "P24.7": {
    "rojos": [
@@ -52,7 +68,7 @@
     "PATTERN: deuda declarada viva (esperado)",
     "SPEC-ANCLA: ancla de la COPIA (el test aplica un changeset y no re-firma) — efecto del escenario",
     "GATE-PLAN: el changeset del test no lleva task ancla (ley ADR-046/048) — el test no la aporta",
-    "ADV-POR-CHANGESET: el changeset del test declara motor sin battery_proof enlazado al estado (ley #528)"
+    "ADV-POR-CHANGESET (si aparece): artefacto del instrumento — se instrumento tgd_validate.py en la copia y su AST dejo de coincidir con el ancla; el ROJO nombra ese archivo, no el escenario"
    ],
    "clasificacion_confirmada": true,
    "grupo_final": "G-A (test obsoleto bajo leyes posteriores)",
@@ -60,7 +76,25 @@
    "evidencia": {
     "corrida": 1,
     "detalle": "6 defectos, incluye H01 (vistas de la copia)"
-   }
+   },
+   "rojos_declarados_originalmente": [
+    "H01",
+    "NEW-02",
+    "PATTERN",
+    "SPEC-ANCLA",
+    "GATE-PLAN",
+    "ADV-POR-CHANGESET"
+   ],
+   "rojos_reales_del_escenario": [
+    "H01",
+    "NEW-02",
+    "PATTERN",
+    "SPEC-ANCLA",
+    "GATE-PLAN"
+   ],
+   "artefacto_instrumento": [
+    "ADV-POR-CHANGESET"
+   ]
   },
   "P25.23": {
    "rojos": [
@@ -76,7 +110,7 @@
     "PATTERN: deuda declarada viva (esperado)",
     "SPEC-ANCLA: ancla de la COPIA (el test aplica un changeset y no re-firma) — efecto del escenario",
     "GATE-PLAN: el changeset del test no lleva task ancla (ley ADR-046/048) — el test no la aporta",
-    "ADV-POR-CHANGESET: el changeset del test declara motor sin battery_proof enlazado al estado (ley #528)"
+    "ADV-POR-CHANGESET (si aparece): artefacto del instrumento — se instrumento tgd_validate.py en la copia y su AST dejo de coincidir con el ancla; el ROJO nombra ese archivo, no el escenario"
    ],
    "clasificacion_confirmada": true,
    "grupo_final": "G-D (defecto de medicion del test)",
@@ -84,7 +118,23 @@
    "evidencia": {
     "corrida": 3,
     "detalle": "parser extrae el separador en vez del conteo"
-   }
+   },
+   "rojos_declarados_originalmente": [
+    "NEW-02",
+    "PATTERN",
+    "SPEC-ANCLA",
+    "GATE-PLAN",
+    "ADV-POR-CHANGESET"
+   ],
+   "rojos_reales_del_escenario": [
+    "NEW-02",
+    "PATTERN",
+    "SPEC-ANCLA",
+    "GATE-PLAN"
+   ],
+   "artefacto_instrumento": [
+    "ADV-POR-CHANGESET"
+   ]
   },
   "P27.13": {
    "rojos": [
@@ -102,7 +152,8 @@
     "PATTERN: deuda declarada viva (esperado)",
     "SPEC-ANCLA: ancla de la COPIA (el test aplica un changeset y no re-firma) — efecto del escenario",
     "GATE-PLAN: el changeset del test no lleva task ancla (ley ADR-046/048) — el test no la aporta",
-    "ADV-POR-CHANGESET: el changeset del test declara motor sin battery_proof enlazado al estado (ley #528)"
+    "OBS-1: el fixture del test registra el entregable 'BATERIA_COPIA' con sha256 placeholder y la regla anti-placeholder (V8.3) lo caza — causa GENUINA de ley posterior, no efecto de PATTERN",
+    "ADV-POR-CHANGESET (si aparece): artefacto del instrumento — se instrumento tgd_validate.py en la copia y su AST dejo de coincidir con el ancla; el ROJO nombra ese archivo, no el escenario"
    ],
    "clasificacion_confirmada": true,
    "grupo_final": "G-A (test obsoleto bajo leyes posteriores)",
@@ -110,7 +161,34 @@
    "evidencia": {
     "corrida": 4,
     "detalle": "6 defectos, incluye OBS-1"
-   }
+   },
+   "rojos_declarados_originalmente": [
+    "NEW-02",
+    "OBS-1",
+    "PATTERN",
+    "SPEC-ANCLA",
+    "GATE-PLAN",
+    "ADV-POR-CHANGESET"
+   ],
+   "rojos_reales_del_escenario": [
+    "NEW-02",
+    "OBS-1",
+    "PATTERN",
+    "SPEC-ANCLA",
+    "GATE-PLAN"
+   ],
+   "artefacto_instrumento": [
+    "ADV-POR-CHANGESET"
+   ]
   }
- }
+ },
+ "R0": {
+  "regla": "PROHIBIDO instrumentar/mutar un modulo contratado para observar su salida; se captura por fuera",
+  "defecto_medido": "BAT-0b instrumento tgd_validate.py (Tee de stdout) y el check 60 lo leyo como drift: 'ADV_DRIFT_SIN_DECLARACION: tgd_validate.py difiere de su ancla AST'",
+  "evidencia": "estado/BAT_0B_VALIDATES.txt (la linea del ROJO nombra tgd_validate.py)",
+  "efecto": "1 ROJO ajeno por corrida (5 en total), atribuido por error al escenario del test",
+  "correccion": "se retira ADV-POR-CHANGESET de los ROJOs reales; la conclusion G-B=0 se mantiene",
+  "ventana": "clasificacion medida con 60 checks (#529 aun no existia): falta UTC-EXPLICITO en esos runs; re-confirmar a 61 en la proxima pasada"
+ },
+ "G_D": 1
 }

@@ -1,0 +1,42 @@
+{
+ "memory": {
+  "sha": "89c6aaa6ddd049e70d34195ea57eac150d49a925086278f9d2455ef333f2221d",
+  "estado": "VERDE",
+  "n_patrones": 42,
+  "top": [
+   "PAT-GOB-DOM-005",
+   "PAT-RES-PUB-014"
+  ],
+  "telemetria": {
+   "solicitada": true,
+   "changeset_previsto": 532,
+   "patrones_confirmados": [
+    "PAT-GOB-DOM-005",
+    "PAT-RES-PUB-014"
+   ]
+  }
+ },
+ "router": {
+  "sha": "c6587647657e372926bbcd7dae44e6b023a0227fae7375eb0950fb6e220cfb4e",
+  "flujo": "U3 · mutar software existente",
+  "ops": [
+   "task_upsert",
+   "contract_sync"
+  ],
+  "checks": [
+   "NEW-02 CONTRACT_DRIFT",
+   "ADVERSARIAL-VERIFIED",
+   "GATE-PLAN"
+  ],
+  "errores": [
+   "STATE_OUTDATED",
+   "CONTRACT_DRIFT"
+  ]
+ },
+ "agents": {
+  "sha": "622537d21703e53e31b4e0e742e5417bb9707ebbd3ddd7822a43140d937eb044",
+  "bytes": 5255,
+  "bloque": "# AGENTS.md · Taller TGD · tarjeta de arranque (60 segundos)\n\n> Firmada por bloques: invariante (ley) · derivado (vista BD,\n> regenerada en C2) · dominio (schema). ADR-072 · RI-8.\n\n"
+ },
+ "tasa_memoria": "21/447 eslabones (4.7%) antes; esta consulta la sube en +1"
+}

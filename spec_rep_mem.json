@@ -1,0 +1,61 @@
+{
+ "spec_version": "1.0",
+ "expect_hash": "ab9067ad18da4207057eb0e5db967dd5dced0caa35d81c3e9fae3d8fddb24ab7",
+ "motivo": "F22-Q-V8.5 r3: reparacion — ancla de los changesets de telemetria #530/#531 (GATE-PLAN) y deuda del op de memoria",
+ "operations": [
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "MEM-TELEMETRIA-530",
+     "fase": "SIN-FASE",
+     "objetivo": "telemetria de consulta de memoria (ADR-019): changeset creado por tgd_memory --confirmar-consulta",
+     "estado": "completada",
+     "prioridad": 3,
+     "changeset_id": 530,
+     "criterio_completitud": "consulta registrada en system_pattern_usage",
+     "evidencia": "system_pattern_usage"
+    },
+    {
+     "id": "MEM-TELEMETRIA-531",
+     "fase": "SIN-FASE",
+     "objetivo": "telemetria de consulta de memoria (ADR-019): changeset creado por tgd_memory --confirmar-consulta",
+     "estado": "completada",
+     "prioridad": 3,
+     "changeset_id": 531,
+     "criterio_completitud": "consulta registrada en system_pattern_usage",
+     "evidencia": "system_pattern_usage"
+    },
+    {
+     "id": "F22QV85R3-REP-MEM",
+     "fase": "F22-Q-V8.5",
+     "objetivo": "anclar #530/#531 y registrar la deuda del op de telemetria",
+     "estado": "completada",
+     "prioridad": 1,
+     "changeset_id": 532,
+     "criterio_completitud": "GATE-PLAN VERDE y validate 60/61 (solo PATTERN)",
+     "evidencia": "estado/REP_MEM_RESULTADO.json"
+    }
+   ]
+  },
+  {
+   "op": "debt_insert",
+   "debts": [
+    {
+     "id": "DEUDA-MEM-TELEMETRIA",
+     "hallazgo": "tgd_memory --confirmar-consulta crea un changeset por consulta con motivo 'Fase 8 · telemetria...' — sin fase rastreable (cae en SIN-FASE), sin task ancla y sin spec; GATE-PLAN lo caza como eslabon sin cierre (medido: #530 y #531)",
+     "categoria": "ley_motor",
+     "motivo": "Cierre: que el op (a) herede la fase del changeset/sesion en curso, (b) cree su propia task ancla, o (c) registre la consulta sin crear changeset. Mientras: cada consulta confirmada exige ancla manual (este changeset).",
+     "fecha": "2026-11-15",
+     "plazo": "proximo uso de --confirmar-consulta",
+     "estado": "declarada"
+    }
+   ]
+  }
+ ],
+ "impacto": {
+  "nodos": [],
+  "no_visibles": [],
+  "nodos_transitivos": []
+ }
+}

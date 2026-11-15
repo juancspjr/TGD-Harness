@@ -1,0 +1,38 @@
+{
+ "flujo": "U3 · mutar software existente",
+ "ops": [
+  "task_upsert",
+  "contract_sync"
+ ],
+ "comandos": [
+  "01_Motor_SSoT/tgd_amend.py <spec.json> (con contract_sync)"
+ ],
+ "checks_que_se_dispararan": [
+  "NEW-02 CONTRACT_DRIFT",
+  "ADVERSARIAL-VERIFIED",
+  "GATE-PLAN"
+ ],
+ "requisitos": [
+  "spec con expect_hash vigente",
+  "batería ligada (battery_proof)"
+ ],
+ "errores_probables_y_escalon": [
+  [
+   "STATE_OUTDATED",
+   "re-redactar la spec sobre el GSH vigente"
+  ],
+  [
+   "CONTRACT_DRIFT",
+   "contract_sync en la misma TX, nunca --sincronizar"
+  ]
+ ],
+ "router_conforme": {
+  "ops_derivadas_por_ast_de": [
+   "01_Motor_SSoT/tgd_amend.py",
+   "01_Motor_SSoT/tgd_telemetry.py"
+  ],
+  "ops_reales_encontradas": 29,
+  "ops_inventadas": [],
+  "conforme": true
+ }
+}

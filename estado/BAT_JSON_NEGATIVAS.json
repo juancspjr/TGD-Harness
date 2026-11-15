@@ -1,0 +1,40 @@
+{
+ "J1": {
+  "exit": 1,
+  "stdout_es_json": true,
+  "parse": {
+   "veredicto": "ROJO",
+   "n_conformes": 55,
+   "n_total": 61
+  },
+  "rojos": [
+   "H01",
+   "NEW-02",
+   "PATTERN",
+   "SPEC-ANCLA",
+   "GATE-PLAN",
+   "ADV-POR-CHANGESET"
+  ],
+  "ok": true
+ },
+ "J2_PASS": [
+  false,
+  "n_conformes + len(rojos) != n_total"
+ ],
+ "J3_PASS": [
+  false,
+  "n_conformes + len(rojos) != n_total"
+ ],
+ "J4": {
+  "exit": 1,
+  "json": "ROJO",
+  "error": "DatabaseError: file is not a database",
+  "ok": true
+ },
+ "veredicto": {
+  "J1": true,
+  "J2": true,
+  "J3": true,
+  "J4": true
+ }
+}

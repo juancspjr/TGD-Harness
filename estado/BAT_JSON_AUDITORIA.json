@@ -1,0 +1,30 @@
+{
+ "contrato": {
+  "veredicto": "ROJO",
+  "n_conformes": 55,
+  "n_total": 61
+ },
+ "rojos": [
+  "H01",
+  "NEW-02",
+  "PATTERN",
+  "SPEC-ANCLA",
+  "GATE-PLAN",
+  "ADV-POR-CHANGESET"
+ ],
+ "_verde_total(texto)": false,
+ "json_equivalente": false,
+ "split_roto(texto)": "====================",
+ "json_veredicto": "ROJO",
+ "coinciden": {
+  "_verde_total vs json": true,
+  "split_roto vs json": true
+ },
+ "lectores": {
+  "total": 41,
+  "deciden_pase": 10,
+  "difieren_del_json": 1,
+  "cual": "tgd_battery_f11b.py:260 (diagnostico, no asercion)",
+  "aserciones_que_difieren": 0
+ }
+}

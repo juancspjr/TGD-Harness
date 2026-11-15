@@ -1,0 +1,324 @@
+{
+ "total": 41,
+ "por_tipo": {
+  "definicion de helper": 5,
+  "lectura de linea (helper)": 2,
+  "diagnostico (eco del veredicto)": 15,
+  "otro": 9,
+  "regex de asercion": 4,
+  "ASERCION (usa regex correcta)": 5,
+  "BUG split (token sin E)": 1
+ },
+ "deciden_pase": 10,
+ "sitios_que_deciden": [
+  {
+   "archivo": "tgd_battery_f10.py",
+   "linea": 63,
+   "tipo": "regex de asercion",
+   "codigo": "_VERDE_TOTAL_RE = re.compile(r\"VEREDICTO: VERDE — (\\d+)/(\\d+) verificaciones conformes, 0 defecto\")"
+  },
+  {
+   "archivo": "tgd_battery_f10.py",
+   "linea": 141,
+   "tipo": "ASERCION (usa regex correcta)",
+   "codigo": "and _verde_total(r_val2[1]))"
+  },
+  {
+   "archivo": "tgd_battery_f11b.py",
+   "linea": 218,
+   "tipo": "regex de asercion",
+   "codigo": "_VERDE_TOTAL_RE = re.compile(r\"VEREDICTO: VERDE — (\\d+)/(\\d+) verificaciones conformes, 0 defecto\")"
+  },
+  {
+   "archivo": "tgd_battery_f11b.py",
+   "linea": 257,
+   "tipo": "ASERCION (usa regex correcta)",
+   "codigo": "and vc == 0 and _verde_total(vs) and \"[VERDE] PREFLIGHT\" in vs"
+  },
+  {
+   "archivo": "tgd_battery_f11b.py",
+   "linea": 260,
+   "tipo": "BUG split (token sin E)",
+   "codigo": "f\"{'VERDE total' if _verde_total(vs) else '(cifra: ' + str(vs.split('VERDICTO:')[-1][:20]) + ')'} \""
+  },
+  {
+   "archivo": "tgd_battery_f11d.py",
+   "linea": 404,
+   "tipo": "regex de asercion",
+   "codigo": "_VERDE_TOTAL_RE = re.compile(r\"VEREDICTO: VERDE — (\\d+)/(\\d+) verificaciones conformes, 0 defecto\")"
+  },
+  {
+   "archivo": "tgd_battery_f11d.py",
+   "linea": 455,
+   "tipo": "ASERCION (usa regex correcta)",
+   "codigo": "and c_am == 0 and c_val == 0 and (_verde_total(s_val) or"
+  },
+  {
+   "archivo": "tgd_battery_f11d.py",
+   "linea": 458,
+   "tipo": "ASERCION (usa regex correcta)",
+   "codigo": "f\"{'VERDE total' if _verde_total(s_val) else s_val[-40:]} — el \""
+  },
+  {
+   "archivo": "tgd_battery_f8.py",
+   "linea": 459,
+   "tipo": "regex de asercion",
+   "codigo": "_VERDE_TOTAL_RE = re.compile(r\"VEREDICTO: VERDE — (\\d+)/(\\d+) verificaciones conformes, 0 defecto\")"
+  },
+  {
+   "archivo": "tgd_battery_f8.py",
+   "linea": 516,
+   "tipo": "ASERCION (usa regex correcta)",
+   "codigo": "and _verde_total(rvalida[1])"
+  }
+ ],
+ "sitios": [
+  {
+   "archivo": "tgd_battery.py",
+   "linea": 100,
+   "tipo": "definicion de helper",
+   "codigo": "def _linea_veredicto(salida):"
+  },
+  {
+   "archivo": "tgd_battery.py",
+   "linea": 102,
+   "tipo": "lectura de linea (helper)",
+   "codigo": "if linea.startswith(\"VEREDICTO:\"):"
+  },
+  {
+   "archivo": "tgd_battery.py",
+   "linea": 150,
+   "tipo": "diagnostico (eco del veredicto)",
+   "codigo": "f\"validate: {_linea_veredicto(vs)}\")"
+  },
+  {
+   "archivo": "tgd_battery.py",
+   "linea": 232,
+   "tipo": "diagnostico (eco del veredicto)",
+   "codigo": "f\"validador recalcula el inventario desde el motor → {_linea_veredicto(vs)} \""
+  },
+  {
+   "archivo": "tgd_battery.py",
+   "linea": 247,
+   "tipo": "diagnostico (eco del veredicto)",
+   "codigo": "f\"views) → {_linea_veredicto(vs)} (H01 en ROJO: {'sí' if ok else 'NO'})\")"
+  },
+  {
+   "archivo": "tgd_battery.py",
+   "linea": 272,
+   "tipo": "diagnostico (eco del veredicto)",
+   "codigo": "f\"disparadores + vistas regeneradas): → {_linea_veredicto(vs)} \""
+  },
+  {
+   "archivo": "tgd_battery.py",
+   "linea": 289,
+   "tipo": "diagnostico (eco del veredicto)",
+   "codigo": "return ok, (f\"mutar el manifiesto firmado sin la clave → {_linea_veredicto(vs)} \""
+  },
+  {
+   "archivo": "tgd_battery.py",
+   "linea": 306,
+   "tipo": "diagnostico (eco del veredicto)",
+   "codigo": "f\"{_linea_veredicto(vs)} (APP_ID_UNSEALED: {'sí' if ok else 'NO'})\")"
+  },
+  {
+   "archivo": "tgd_battery.py",
+   "linea": 347,
+   "tipo": "diagnostico (eco del veredicto)",
+   "codigo": "f\"guard e inventario intactos, mutación confirmada) → {_linea_veredicto(vs)} \""
+  },
+  {
+   "archivo": "tgd_battery.py",
+   "linea": 451,
+   "tipo": "diagnostico (eco del veredicto)",
+   "codigo": "f\"bypass total + re-firma con la clave → {_linea_veredicto(vs)} \""
+  },
+  {
+   "archivo": "tgd_battery.py",
+   "linea": 497,
+   "tipo": "otro",
+   "codigo": "entrada[\"linea_veredicto\"] = (f\"VEREDICTO: VERDE — {n_checks}/{n_checks} \""
+  },
+  {
+   "archivo": "tgd_battery.py",
+   "linea": 504,
+   "tipo": "diagnostico (eco del veredicto)",
+   "codigo": "f\"prueba de aceptación sin re-firmar (S1) → {_linea_veredicto(vs)} \""
+  },
+  {
+   "archivo": "tgd_battery.py",
+   "linea": 526,
+   "tipo": "diagnostico (eco del veredicto)",
+   "codigo": "vistos.append((nombre, ok, _linea_veredicto(vs)))"
+  },
+  {
+   "archivo": "tgd_battery.py",
+   "linea": 587,
+   "tipo": "diagnostico (eco del veredicto)",
+   "codigo": "f\"{_linea_veredicto(vs)} (biyección H01 la delata: \""
+  },
+  {
+   "archivo": "tgd_battery.py",
+   "linea": 598,
+   "tipo": "otro",
+   "codigo": "(contracts caída) emiten VEREDICTO: ROJO — SCHEMA_ILEGIBLE, exit 1, sin"
+  },
+  {
+   "archivo": "tgd_battery.py",
+   "linea": 613,
+   "tipo": "otro",
+   "codigo": "ok = (cc != 0 and \"VEREDICTO: ROJO\" in oc and \"SCHEMA_ILEGIBLE\" in oc"
+  },
+  {
+   "archivo": "tgd_battery.py",
+   "linea": 615,
+   "tipo": "diagnostico (eco del veredicto)",
+   "codigo": "vistos.append((nombre, ok, _linea_veredicto(oc)))"
+  },
+  {
+   "archivo": "tgd_battery.py",
+   "linea": 689,
+   "tipo": "otro",
+   "codigo": "(\"P24.3\", \"USAGE_VEREDICTO_JUEZ: telemetría de agente con veredicto propio aborta\", F8._p24_3_veredicto_agente),"
+  },
+  {
+   "archivo": "tgd_battery.py",
+   "linea": 792,
+   "tipo": "diagnostico (eco del veredicto)",
+   "codigo": "f\"{_linea_veredicto(vs)} (H01 VIEW_PUBLICATION_BIJECTION: \""
+  },
+  {
+   "archivo": "tgd_battery.py",
+   "linea": 820,
+   "tipo": "otro",
+   "codigo": "entrada[\"linea_veredicto\"] = (f\"VEREDICTO: VERDE — {n_checks}/{n_checks} \""
+  },
+  {
+   "archivo": "tgd_battery.py",
+   "linea": 830,
+   "tipo": "diagnostico (eco del veredicto)",
+   "codigo": "f\"{_linea_veredicto(vs)} (NEW-02 INSTRUCCIONES_ANCLA: \""
+  },
+  {
+   "archivo": "tgd_battery.py",
+   "linea": 863,
+   "tipo": "diagnostico (eco del veredicto)",
+   "codigo": "f\"validate → {_linea_veredicto(vs)} (NEW-02: \""
+  },
+  {
+   "archivo": "tgd_battery_f10.py",
+   "linea": 63,
+   "tipo": "regex de asercion",
+   "codigo": "_VERDE_TOTAL_RE = re.compile(r\"VEREDICTO: VERDE — (\\d+)/(\\d+) verificaciones conformes, 0 defecto\")"
+  },
+  {
+   "archivo": "tgd_battery_f10.py",
+   "linea": 66,
+   "tipo": "definicion de helper",
+   "codigo": "def _verde_total(salida):"
+  },
+  {
+   "archivo": "tgd_battery_f10.py",
+   "linea": 141,
+   "tipo": "ASERCION (usa regex correcta)",
+   "codigo": "and _verde_total(r_val2[1]))"
+  },
+  {
+   "archivo": "tgd_battery_f11b.py",
+   "linea": 218,
+   "tipo": "regex de asercion",
+   "codigo": "_VERDE_TOTAL_RE = re.compile(r\"VEREDICTO: VERDE — (\\d+)/(\\d+) verificaciones conformes, 0 defecto\")"
+  },
+  {
+   "archivo": "tgd_battery_f11b.py",
+   "linea": 221,
+   "tipo": "definicion de helper",
+   "codigo": "def _verde_total(salida):"
+  },
+  {
+   "archivo": "tgd_battery_f11b.py",
+   "linea": 257,
+   "tipo": "ASERCION (usa regex correcta)",
+   "codigo": "and vc == 0 and _verde_total(vs) and \"[VERDE] PREFLIGHT\" in vs"
+  },
+  {
+   "archivo": "tgd_battery_f11b.py",
+   "linea": 260,
+   "tipo": "BUG split (token sin E)",
+   "codigo": "f\"{'VERDE total' if _verde_total(vs) else '(cifra: ' + str(vs.split('VERDICTO:')[-1][:20]) + ')'} \""
+  },
+  {
+   "archivo": "tgd_battery_f11d.py",
+   "linea": 404,
+   "tipo": "regex de asercion",
+   "codigo": "_VERDE_TOTAL_RE = re.compile(r\"VEREDICTO: VERDE — (\\d+)/(\\d+) verificaciones conformes, 0 defecto\")"
+  },
+  {
+   "archivo": "tgd_battery_f11d.py",
+   "linea": 407,
+   "tipo": "definicion de helper",
+   "codigo": "def _verde_total(salida):"
+  },
+  {
+   "archivo": "tgd_battery_f11d.py",
+   "linea": 455,
+   "tipo": "ASERCION (usa regex correcta)",
+   "codigo": "and c_am == 0 and c_val == 0 and (_verde_total(s_val) or"
+  },
+  {
+   "archivo": "tgd_battery_f11d.py",
+   "linea": 458,
+   "tipo": "ASERCION (usa regex correcta)",
+   "codigo": "f\"{'VERDE total' if _verde_total(s_val) else s_val[-40:]} — el \""
+  },
+  {
+   "archivo": "tgd_battery_f8.py",
+   "linea": 119,
+   "tipo": "otro",
+   "codigo": "ok = (code == 0 and \"VEREDICTO: VERDE\" in out"
+  },
+  {
+   "archivo": "tgd_battery_f8.py",
+   "linea": 276,
+   "tipo": "otro",
+   "codigo": "es solo-juez (USAGE_VEREDICTO_JUEZ, R2/R3b).\"\"\""
+  },
+  {
+   "archivo": "tgd_battery_f8.py",
+   "linea": 283,
+   "tipo": "otro",
+   "codigo": "ok = r[0] != 0 and (\"USAGE_VEREDICTO_JUEZ\" in r[1] or \"PREFLIGHT_GATE\" in r[1] or \"OP_CLAVES_CERRADAS\" in r[1])"
+  },
+  {
+   "archivo": "tgd_battery_f8.py",
+   "linea": 291,
+   "tipo": "otro",
+   "codigo": "f\"{'aborta USAGE_VEREDICTO_JUEZ (exit ' + str(r[0]) + ')' if ok else 'PASA (GRAVE)'}; \""
+  },
+  {
+   "archivo": "tgd_battery_f8.py",
+   "linea": 459,
+   "tipo": "regex de asercion",
+   "codigo": "_VERDE_TOTAL_RE = re.compile(r\"VEREDICTO: VERDE — (\\d+)/(\\d+) verificaciones conformes, 0 defecto\")"
+  },
+  {
+   "archivo": "tgd_battery_f8.py",
+   "linea": 462,
+   "tipo": "definicion de helper",
+   "codigo": "def _verde_total(salida):"
+  },
+  {
+   "archivo": "tgd_battery_f8.py",
+   "linea": 516,
+   "tipo": "ASERCION (usa regex correcta)",
+   "codigo": "and _verde_total(rvalida[1])"
+  },
+  {
+   "archivo": "tgd_battery_f8.py",
+   "linea": 544,
+   "tipo": "lectura de linea (helper)",
+   "codigo": "if linea.startswith(\"VEREDICTO:\"):"
+  }
+ ],
+ "hallazgo": "de los 41, solo 10 deciden si el test pasa; el resto diagnostica. El unico BUG confirmado es f11b:260 (token sin E) y es de diagnostico, no de asercion: el aserto usa _verde_total (regex correcta). aun asi el diagnostico mintio y oculto la causa."
+}

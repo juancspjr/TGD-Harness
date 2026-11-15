@@ -1,0 +1,8 @@
+{
+ "token_codigo": "VERDICTO:",
+ "token_salida": "VEREDICTO:",
+ "split_codigo": "====================",
+ "split_correcto": " ROJO — 55/60 verifi",
+ "mecanica": "el token del split omite la E: no hay coincidencia, [-1] es la salida ENTERA y [:20] toma la cabecera '====...' — no es un parser que 'lee mal el conteo', es un split que nunca parte y muestra el encabezado; el veredicto real si estaba en la salida",
+ "consecuencia": "el diagnostico oculto que validate SI habia emitido veredicto; el aserto _verde_total (regex correcta) no se ve afectado"
+}

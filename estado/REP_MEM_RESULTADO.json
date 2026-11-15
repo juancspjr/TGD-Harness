@@ -1,0 +1,26 @@
+{
+ "validate": [
+  {
+   "exit": 1,
+   "veredicto": "VEREDICTO: ROJO — 57/61 verificaciones conformes, 4 defecto(s) bloqueante(s)",
+   "rojos": [
+    "H01",
+    "NEW-02",
+    "PATTERN",
+    "SPEC-ANCLA"
+   ]
+  },
+  {
+   "exit": 1,
+   "veredicto": "VEREDICTO: ROJO — 57/61 verificaciones conformes, 4 defecto(s) bloqueante(s)",
+   "rojos": [
+    "H01",
+    "NEW-02",
+    "PATTERN",
+    "SPEC-ANCLA"
+   ]
+  }
+ ],
+ "A_igual_B": true,
+ "gsh": "e4b7b8686449411ed8ffec6047b49b1b26a739b71832488690f7dd07e5a1f3a4"
+}

@@ -2,7 +2,7 @@
 
 > Este documento describe `tgd_core.db`, la fuente única de verdad del Taller 3.0. Se genera desde la propia base (ADR-010): el esquema se lee con PRAGMA, no se recuerda de memoria.
 >
-> GLOBAL_STATE_HASH: `c76adde15c0d6985b2b424317b18ce424fbad1370b06d468f1316bed75f0ad04`
+> GLOBAL_STATE_HASH: `e4b7b8686449411ed8ffec6047b49b1b26a739b71832488690f7dd07e5a1f3a4`
 
 ## El paradigma
 
@@ -21,7 +21,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 
 ## Esquema — tablas y columnas
 
-### `audit_findings` — 381 fila(s)
+### `audit_findings` — 383 fila(s)
 
 
 
@@ -53,7 +53,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | contenido | TEXT | — |
 | referencia | TEXT | — |
 
-### `audit_sessions` — 128 fila(s)
+### `audit_sessions` — 129 fila(s)
 
 
 
@@ -169,11 +169,11 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | capability_id | TEXT | PK |
 | op | TEXT | PK |
 
-### `changeset_outcome` — 447 fila(s) al render de esta vista
+### `changeset_outcome` — 450 fila(s) al render de esta vista
 
 denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin consulta de memoria (ADR-019; diario del juez). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
-### `changeset_spec` — 369 fila(s)
+### `changeset_spec` — 372 fila(s)
 
 
 
@@ -184,7 +184,7 @@ denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin con
 | spec_json | TEXT | — |
 | ts | TEXT | — |
 
-### `changesets` — 529 fila(s) al render de esta vista
+### `changesets` — 532 fila(s) al render de esta vista
 
 transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -220,7 +220,7 @@ criterios verificables con código estable, por decisión
 | contraejemplo_estado | TEXT | — |
 | contraejemplo_fuente | TEXT | — |
 
-### `debts` — 52 fila(s)
+### `debts` — 53 fila(s)
 
 
 
@@ -252,7 +252,7 @@ Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 | proponente_id | TEXT | — |
 | evaluador_id | TEXT | — |
 
-### `defect_log` — 50018 fila(s) al render de esta vista
+### `defect_log` — 50384 fila(s) al render de esta vista
 
 observaciones del juez (diario; crece con cada validación). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -371,7 +371,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | detalle | TEXT | — |
 | ts | TEXT | — |
 
-### `impact_analyses` — 9281 fila(s)
+### `impact_analyses` — 9282 fila(s)
 
 
 
@@ -508,7 +508,7 @@ almacenes D1–D9 y particiones de D4, con escritor único
 | tech | TEXT | — |
 | description | TEXT | — |
 
-### `system_pattern_usage` — 20 fila(s)
+### `system_pattern_usage` — 24 fila(s)
 
 
 
@@ -558,7 +558,7 @@ almacenes D1–D9 y particiones de D4, con escritor único
 | proyecto_id | TEXT | — |
 | requiere_revalidacion | INTEGER | — |
 
-### `tasks` — 257 fila(s)
+### `tasks` — 260 fila(s)
 
 
 
@@ -1991,6 +1991,7 @@ erDiagram
 | DEUDA-H23 | La telemetría del motor es señal difícil de falsificar, no criptografía de operadores | identidad_de_operador | ADR-019 §10: la variante ⑤b (operador legítimo con la clave fabrica contenido) no la resuelve la telemetría; la defensa sigue siendo el gate de export y la auditoría. Límite declarado, no escondido. · Techo formalizado por ADR-025 (fase 13): atribución de rechazos suplantable (AT-06) — bloqueada por H15; ADR-022. | 2026-11-04 | — | revisada |
 | DEUDA-H24 | NEW-06 USO_GOBERNADO es sustantivo solo con datos: un núcleo recién nacido con SCHEMA_V4 y sin filas de uso no puede demostrar el denominador | nucleo_limpio | ADR-019 §9a: análogo exacto de DEUDA-H20 — el núcleo nace ROJO-esperado en los checks de datos hasta su onboarding; NEW-06 verifica ESTRUCTURA V4 (tablas, guard, CHECKs) también en vacío. · Techo formalizado por ADR-025 (fase 13): NEW-06 sin denominador en núcleo recién nacido — mismo régimen que H20. | 2026-11-04 | — | revisada |
 | DEUDA-H25 | El piso ε de exploración del Buscador usa muestreo determinista por semilla (reproducibilidad de batería), no aleatoriedad criptográfica | criptografia_declarativa | ADR-019 §5d: ε=0.1 con random.Random(semilla=prior+id) para que la batería sea reproducible; un atacante que conozca la semilla puede predecir el slot de exploración. Aceptable: el piso es de exploración, no de defensa. · Techo formalizado por ADR-025 (fase 13): semilla ε predecible — bloqueada por H15; ADR-022. | 2026-11-04 | — | revisada |
+| DEUDA-MEM-TELEMETRIA | tgd_memory --confirmar-consulta crea un changeset por consulta con motivo 'Fase 8 · telemetria...' — sin fase rastreable (cae en SIN-FASE), sin task ancla y sin spec; GATE-PLAN lo caza como eslabon sin cierre (medido: #530 y #531) | ley_motor | Cierre: que el op (a) herede la fase del changeset/sesion en curso, (b) cree su propia task ancla, o (c) registre la consulta sin crear changeset. Mientras: cada consulta confirmada exige ancla manual (este changeset). | 2026-11-15 | proximo uso de --confirmar-consulta | declarada |
 | DEUDA-N03 | N03 | escritores_no_declarados | Omisiones del auditor respecto de H08: además de D6, los almacenes D2 (P2.3 escribe la matriz de cobertura) y D9 (E2 escribe la resolución firmada) tenían escritores reales sin declarar. Corregido en esta misma enmienda declarando el multiconjunto completo en store_writers (ADR-013); la deuda queda como registro del hallazgo para el siguiente auditor. (Fase 4): los escritores omitidos por el auditor (D2: P2 y P2.3; D9: P2.3 y E2) están declarados en store_writers desde el changeset #16 y el check H08 los verifica en verde contra los flujos reales. Deuda cerrada. | 2026-11-02 | — | cerrada |
 | DEUDA-OPS-MUERTAS | P4.10 | operaciones_muertas | Los checks validan estado, no vida de operaciones del amend (lección de dependency_deprecate, changeset #14): una operación puede estar rota sin que ningún check lo note. Mitigación parcial: prueba P12 futura que ejerza cada operación al menos una vez en copia. · F15 (Evaluador 14): cerrada por ADR-026 §5 — P12 demostrado 25/25 en sandbox dual (VERDE 36/36); la aplicacion al real fue autorizada por enmienda ADR-026 | 2026-11-03 | fase 6 (prueba P12) | cerrada |
 | DEUDA-PATTERN-SIN-FORMAS | PATTERN_CONFORMANCE: 0 formas (36 operation con operation_type NULL) | ley_motor | El hardening P04 cierra el VERDE 0/0: ahora emite PATTERN_SIN_FORMAS (ROJO honesto). Condicion de cierre: sembrar operation_type en los 36 patrones operation + canonical_shape/semantic_rules por op; el check examinara 750 unidades post-umbral por primera vez. Fase propia G0-G6 (arbitro + AST + semantic_rules). | 2026-11-14 | fase propia (no en este lote) | declarada |
@@ -2539,6 +2540,9 @@ erDiagram
 | 527 | F22-Q-V8.5 r3: C2-G4 — verificacion de la vuelta: se registra la condicion pre-existente que bloquea el empaquetado (22 specs de la bateria sin bloque impacto) tras medir 73/95 con 0 regresiones | 2 | aplicado | `dd150b12e4… → 02dcbc4f86…` |
 | 528 | F22-Q-V8.5 r3: ADV — check 60 ADV-POR-CHANGESET (prueba de bateria enlazada al estado del changeset, ventana declarada) + criterio CRIT-075-1 + cierre de DEUDA-ADVERSARIAL-COBERTURA | 7 | aplicado | `02dcbc4f86… → d7f14009c5…` |
 | 529 | F22-Q-V8.5 r3: BAT-F — frescura del proof (log_sha256 + ventana temporal) y check 61 UTC-EXPLICITO; cierra DEUDA-PROOF-FRESCURA | 7 | aplicado | `d7f14009c5… → c76adde15c…` |
+| 530 | Fase 8 · telemetría de consulta confirmada (ADR-019 §3): el agente consultó el Buscador con --pre y confirmó la consulta para la spec spec_borrador_batjson.json — 2 patrón(es) dentro del tope TOP_N, changeset previsto #531. El veredicto final lo fija el juez al cerrar el changeset real (RI-8: la memoria consulta, nunca ejecuta). | 2 | aplicado | `c76adde15c… → d13152fbe5…` |
+| 531 | Fase 8 · telemetría de consulta confirmada (ADR-019 §3): el agente consultó el Buscador con --pre y confirmó la consulta para la spec spec_borrador_batjson.json — 2 patrón(es) dentro del tope TOP_N, changeset previsto #532. El veredicto final lo fija el juez al cerrar el changeset real (RI-8: la memoria consulta, nunca ejecuta). | 2 | aplicado | `d13152fbe5… → ab9067ad18…` |
+| 532 | F22-Q-V8.5 r3: reparacion — ancla de los changesets de telemetria #530/#531 (GATE-PLAN) y deuda del op de memoria | 2 | aplicado | `ab9067ad18… → e4b7b86864…` |
 
-Contadores al render: changesets **529** · defect_log **50018** · views **16** · changeset_outcome **447** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
+Contadores al render: changesets **532** · defect_log **50384** · views **16** · changeset_outcome **450** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
 
