@@ -57,6 +57,18 @@ A.registrar_hallazgo(sid, "HALLAZGO-F22-Q-V8.5-BATERIA-BLOQUEA-PAQUETE", "hallaz
     despues={"baseline_fallas": 26, "ahora": 22, "regresiones": 0, "corregidas": ["P25.28", "P30", "P31", "P32"],
              "deuda": "DEUDA-BATERIA-PREFLIGHT"})
 print("hallazgo paquete OK")
+a9 = a1.get("A9", {})
+if a9.get("no_armable"):
+    A.registrar_hallazgo(sid, "HALLAZGO-F22-Q-V8.5-ADVERSARIAL-INERCIAL", "hallazgo",
+        ("ADVERSARIAL-VERIFIED (i) no distingue 'declarado alguna vez' de 'declarado por este cambio': "
+         f"hacen falta {a9.get('specs_borradas_para_disparar')} borrados para encenderlo"),
+        "si el check no puede fallar en el caso que dice cubrir, es umbral inercial y no ley",
+        "python -B c2_bateria_a1a10.py (A9: mutar tgd_generate_views.py + borrar specs 525/526 → VERDE; borrar todo >=319 → ROJO)",
+        sha(E / "C2_BATERIA_A1A10.json"), "REPRODUCIDO",
+        antes={"log": "04_Evidencia_Correcciones/BATTERY_C2_FIX_D2.log"},
+        despues={"deuda": "DEUDA-ADVERSARIAL-COBERTURA",
+                 "dispara_con_todo_borrado": a9.get("dispara_con_todo_borrado")})
+    print("hallazgo adversarial inercial OK")
 A.cerrar_sesion(sid, "VERDE")
 
 res = {}
@@ -82,6 +94,13 @@ for k in (1, 2):
     res["validate"].append({"exit": c, "veredicto": ver, "rojos": rojos})
     print(f"VALIDATE{k}:", ver, "| ROJOS:", rojos)
 res["A_igual_B"] = res["validate"][0]["veredicto"] == res["validate"][1]["veredicto"]
+# publicacion final: validate escribe el diario (defect_log) y eso deja las vistas rancias;
+# se regeneran y se firma DESPUES de la evidencia (el GSH no cambia: views/manifest son diario/archivo).
+res["publicacion_final"] = {}
+for args in (["01_Motor_SSoT/tgd_generate_views.py"], ["01_Motor_SSoT/tgd_manifest.py"]):
+    c, out = run(args)
+    res["publicacion_final"][args[0]] = c
+    print("FINAL", args[0].split("/")[-1], "->", c, "|", out.strip().splitlines()[-1][:110] if out.strip() else "")
 x = sqlite3.connect(f"file:{(T/'02_Base_Datos'/'tgd_core.db').as_posix()}?mode=ro", uri=True)
 res["gsh"] = x.execute("SELECT value FROM ssot_meta WHERE key='GLOBAL_STATE_HASH'").fetchone()[0]
 res["changesets"] = [tuple(r) for r in x.execute(

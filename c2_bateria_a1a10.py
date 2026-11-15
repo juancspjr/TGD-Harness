@@ -30,7 +30,8 @@ def restaurar():
         if p.exists():
             p.unlink()
     shutil.copy2(PRISTINE, DB)
-    for rel in ("01_Motor_SSoT/tgd_amend.py", "01_Motor_SSoT/tgd_generate_views.py"):
+    for rel in ("01_Motor_SSoT/tgd_amend.py", "01_Motor_SSoT/tgd_generate_views.py",
+                "01_Motor_SSoT/tgd_common.py"):
         shutil.copy2(T / rel, W / rel)
 
 def validate():
@@ -196,21 +197,46 @@ def a9():
             pass
     os.chdir(R)
     c, rojos, verde, out = validate()
-    ok = "ADVERSARIAL-VERIFIED" in rojos
-    res["A9"] = {"check": "ADVERSARIAL-VERIFIED", "armado": ok, "exit": c, "rojos": rojos,
-                 "prueba": "tgd_generate_views.py mutado en AST + specs #525/#526 borradas (mutacion sin declarar)",
-                 "detalle": next((l.strip()[:220] for l in out.splitlines()
-                                  if l.startswith("[ROJO] ADVERSARIAL")), "")}
-    print(f"A9: armado={ok} rojos={rojos}")
+    if "ADVERSARIAL-VERIFIED" in rojos:
+        res["A9"] = {"check": "ADVERSARIAL-VERIFIED", "armado": True, "exit": c, "rojos": rojos,
+                     "prueba": "tgd_generate_views.py mutado en AST + specs #525/#526 borradas"}
+        print(f"A9: armado=True rojos={rojos}")
+        return
+    # no se enciende: se mide el alcance real de la cobertura (contraejemplo ejecutado)
+    os.chdir(W)
+    conn = C.connect()
+    try:
+        C.abrir_sesion_escritura(conn)
+        n = conn.execute("DELETE FROM changeset_spec WHERE changeset_id >= 319").rowcount
+        C.cerrar_sesion_escritura(conn)
+    finally:
+        try:
+            C.checkpoint_cerrado(conn)
+        except Exception:
+            pass
+    os.chdir(R)
+    c2, rojos2, verde2, out2 = validate()
+    dispara = "ADVERSARIAL-VERIFIED" in rojos2
+    res["A9"] = {"check": "ADVERSARIAL-VERIFIED", "armado": False, "no_armable": True,
+                 "exit": c, "rojos": rojos, "specs_borradas_para_disparar": n, "dispara_con_todo_borrado": dispara,
+                 "rojos_profundos": rojos2,
+                 "prueba": ("mutar el modulo y borrar las specs 525/526 NO enciende el check: la cobertura de "
+                            "drift (i) es 'declarado alguna vez', no 'declarado por este cambio'; solo dispara al "
+                            f"borrar {n} specs >=319"),
+                 "contraejemplo": next((l.strip()[:220] for l in out2.splitlines()
+                                        if l.startswith("[ROJO] ADVERSARIAL")), "")}
+    print(f"A9: armado=False no_armable=True | dispara solo borrando {n} specs: {dispara}")
 
 # A10 · manifiesto fail-closed ante drift de contrato
 def a10():
-    p = W / "01_Motor_SSoT" / "tgd_generate_views.py"
+    # dejar las vistas frescas en la copia (si no, el manifiesto cae antes por STALE_PUBLICATION)
+    run(["01_Motor_SSoT/tgd_generate_views.py"])
+    p = W / "01_Motor_SSoT" / "tgd_common.py"
     p.write_text(p.read_text(encoding="utf-8") + "\n_A10_CLANDESTINO = 1\n", encoding="utf-8")
     c, out = run(["01_Motor_SSoT/tgd_manifest.py"])
     ok = c != 0 and "CONTRACT_DRIFT" in out
     res["A10"] = {"check": "CONTRACT_DRIFT_PUBLICACION", "armado": ok, "exit": c,
-                  "prueba": "modulo contratado mutado en AST sin contract_sync por la puerta",
+                  "prueba": "tgd_common.py (contratado, no documental) mutado en AST sin contract_sync por la puerta",
                   "detalle": next((l.strip()[:220] for l in out.splitlines() if "CONTRACT_DRIFT" in l), "")}
     print(f"A10: armado={ok} exit={c}")
 
@@ -219,7 +245,8 @@ for _fn in (a6, a7, a8, a9, a10):
     _fn()
 res["linea_base"]["verdes"] = sorted(base_verdes)
 res["armados"] = sum(1 for k, v in res.items() if isinstance(v, dict) and v.get("armado"))
+res["no_armables"] = sorted(k for k, v in res.items() if isinstance(v, dict) and v.get("no_armable"))
 res["total"] = 10
 (E := R / "estado").mkdir(exist_ok=True)
 (E / "C2_BATERIA_A1A10.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
-print("ARMADOS:", res["armados"], "/ 10")
+print("ARMADOS:", res["armados"], "/ 10 | NO_ARMABLES:", res["no_armables"])

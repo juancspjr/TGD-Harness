@@ -27,6 +27,18 @@ spec = {
                        "tgd_package.py vuelve a poder emitir paquete. Mientras: 0 regresiones y resguardo sin "
                        "certificar (DEUDA-PROOF-FRESCURA impide ademas detectar proofs rancios)."),
             "fecha": "2026-11-15", "plazo": "antes del proximo paquete certificado",
+            "estado": "declarada"},
+           {"id": "DEUDA-ADVERSARIAL-COBERTURA",
+            "hallazgo": ("ADVERSARIAL-VERIFIED (i) mide cobertura de drift como 'algun changeset post-319 declaro "
+                         "ese modulo alguna vez', no 'el changeset que trae la mutacion lo declara'. Medido en A9: "
+                         "mutar tgd_generate_views.py y borrar las specs #525/#526 SIGUE VERDE; solo dispara al "
+                         "borrar las 206 specs >=319. Combinado con el sobre-declarar del preflight (todos los "
+                         "modulos en cada contract_sync), (i) es inercial para cualquier caso real"),
+            "categoria": "ley_motor",
+            "motivo": ("Cierre: cotejar el AST del modulo al padre del changeset contra el actual y exigir que EL "
+                       "changeset lo declare (o que su spec lo liste); criterio de cierre: A9 dispara borrando solo "
+                       "las specs que declaran el modulo, sin tocar la historia."),
+            "fecha": "2026-11-15", "plazo": "proximo changeset que toque el motor",
             "estado": "declarada"}]},
         {"op": "task_upsert", "tareas": [{
             "id": "F22QV85R3-C2-G4", "fase": "F22-Q-V8.5",

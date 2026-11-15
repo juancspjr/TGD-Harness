@@ -1,0 +1,6 @@
+[GATE] preflight re-ejecutado sobre la MISMA spec: APROBADO — la puerta no abre sin pared (D13P-07, ADR-026 §2)
+[TX] BEGIN IMMEDIATE · guardia NEW-K: el hash se lee DENTRO del bloqueo de escritura
+[TX] hash del padre bajo bloqueo: dd150b12e4ad55d6a663a98d4ccf4e3f52133ab5393dea998acd14cc972b71a3
+[TX]   op 01 · debt_insert            
+[TX]   op 02 · task_upsert            
+[TX] COMMIT · changeset #527 · 2 operaciones · hash final: 02dcbc4f867a236098e3714ffa077c948ff959650107fe711610cb98dce3e37e

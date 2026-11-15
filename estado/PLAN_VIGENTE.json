@@ -1,14 +1,14 @@
 {
- "fase": "F22-Q-V8.6 · lote P01-P11 APLICADO + V01 verificado",
- "modo": "APLICADO POR LA PUERTA (autorizacion del Propietario, VUELTA 3)",
+ "fase": "F22-Q-V8.5 r3 · C2 APLICADO (capabilities + CAP-01..05 + fix D2) y verificado",
+ "modo": "APLICADO POR LA PUERTA (autorizacion del Propietario, G3/G4)",
  "gsh_antes": "c5e8ed8dfe1b3f5328cc1af6e8e6e40c5d477a2e8f53b811267e462d7789d112",
- "gsh": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+ "gsh": "02dcbc4f867a236098e3714ffa077c948ff959650107fe711610cb98dce3e37e",
  "db_sha256": "3bd3e2e71e813a783ecd8b6353c0dc2486d249a6a51899c52cbc104f59bd8106",
  "db_bytes": 15482880,
  "eslabones": {
-  "total": 523,
-  "aplicados": 446,
-  "abortados": 77
+  "total": 527,
+  "aplicados": 449,
+  "abortados": 78
  },
  "cambios": [
   {
@@ -128,7 +128,7 @@
   "miembros": 606
  },
  "recibo_externo": "NO_VERIFICADO — sin canal de subida; el zip + sha256 es resguardo interno, no entrega (ley 9)",
- "actualizado": "2026-11-14",
+ "actualizado": "2026-11-15",
  "c1_7_formas": {
   "estado": "COMPLETADO (read-only)",
   "artefactos": [
@@ -167,5 +167,78 @@
   "bloqueo_g3": "tgd_amend 57335/57344 (9 B): la op capability_upsert y la migracion v12 exigen enmienda de techo ADR-074 (precedente ADR-058) o rediseno",
   "batch": "ver estado/C2_G2_PLAN.json · 5 archivos + spec_c2.json",
   "siguiente": "presentar el lote y esperar la linea de autorizacion del Propietario"
+ },
+ "c2": {
+  "changesets": [
+   {
+    "id": 525,
+    "nota": "lote C2 (ADR-074 + capabilities + CAP-01..05 + v12 + techo 61440)"
+   },
+   {
+    "id": 526,
+    "nota": "fix D2: columnas explicitas de criteria en vistas/manifest + 3 deudas"
+   },
+   {
+    "id": 527,
+    "nota": "deuda de bateria y de cobertura adversarial + tarea de cierre"
+   },
+   {
+    "id": 524,
+    "nota": "ABORTADO: criteria de 7 columnas (consumio el id)"
+   }
+  ],
+  "gsh_antes": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+  "gsh_despues": "02dcbc4f867a236098e3714ffa077c948ff959650107fe711610cb98dce3e37e",
+  "validate": [
+   {
+    "exit": 1,
+    "veredicto": "VEREDICTO: ROJO — 58/59 verificaciones conformes, 1 defecto(s) bloqueante(s)",
+    "rojos": [
+     "PATTERN"
+    ]
+   },
+   {
+    "exit": 1,
+    "veredicto": "VEREDICTO: ROJO — 58/59 verificaciones conformes, 1 defecto(s) bloqueante(s)",
+    "rojos": [
+     "PATTERN"
+    ]
+   }
+  ],
+  "A_igual_B": true,
+  "a1a10": {
+   "armados": 9,
+   "total": 10,
+   "no_armables": [
+    "A9"
+   ]
+  },
+  "resguardo": {
+   "zip": "custodia\\TGD_V87_C2_RESGUARDO.zip",
+   "bytes": 5706215,
+   "archivos": 631,
+   "sha256": "c537e19134f94e4d15d89b3f32a6bebf6856288b912b47582ac97e974d46c759",
+   "gsh_zip": "02dcbc4f867a236098e3714ffa077c948ff959650107fe711610cb98dce3e37e",
+   "gsh_vivo": "02dcbc4f867a236098e3714ffa077c948ff959650107fe711610cb98dce3e37e",
+   "iguales": true,
+   "certificado": false,
+   "nota": "resguardo de estado; NO es paquete certificado (bateria pre-publicacion 73/95, condicion pre-existente)"
+  },
+  "datos": {
+   "gsh_antes": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+   "gsh": "02dcbc4f867a236098e3714ffa077c948ff959650107fe711610cb98dce3e37e",
+   "eslabones": {
+    "total": 527,
+    "aplicados": 449,
+    "abortados": 78
+   },
+   "contratos": 46,
+   "criteria": 217,
+   "decisiones": 84,
+   "capacidades": 23,
+   "deudas_abiertas": 37,
+   "tareas_pendientes": 17,
+   "schema": "12"
+  }
  }
 }

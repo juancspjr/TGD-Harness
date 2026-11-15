@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `dd150b12e4ad55d6a663a98d4ccf4e3f52133ab5393dea998acd14cc972b71a3` · 32 registros · 58 criterios verificables
+> GLOBAL_STATE_HASH: `02dcbc4f867a236098e3714ffa077c948ff959650107fe711610cb98dce3e37e` · 32 registros · 58 criterios verificables
 
 ## Índice
 

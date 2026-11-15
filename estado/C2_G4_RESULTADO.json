@@ -1,0 +1,80 @@
+{
+ "cierre": {
+  "01_Motor_SSoT/tgd_generate_views.py[]": 0,
+  "01_Motor_SSoT/tgd_connections_index.py[]": 0,
+  "01_Motor_SSoT/tgd_generate_estado.py[]": 0,
+  "06_Herramientas_Auditor/tgd_agents_card.py['--generar']": 0,
+  "06_Herramientas_Auditor/tgd_agents_card.py['--check', 'stale', '--salir']": 0,
+  "01_Motor_SSoT/tgd_manifest.py[]": 0
+ },
+ "validate": [
+  {
+   "exit": 1,
+   "veredicto": "VEREDICTO: ROJO — 58/59 verificaciones conformes, 1 defecto(s) bloqueante(s)",
+   "rojos": [
+    "PATTERN"
+   ]
+  },
+  {
+   "exit": 1,
+   "veredicto": "VEREDICTO: ROJO — 58/59 verificaciones conformes, 1 defecto(s) bloqueante(s)",
+   "rojos": [
+    "PATTERN"
+   ]
+  }
+ ],
+ "A_igual_B": true,
+ "publicacion_final": {
+  "01_Motor_SSoT/tgd_generate_views.py": 0,
+  "01_Motor_SSoT/tgd_manifest.py": 0
+ },
+ "gsh": "02dcbc4f867a236098e3714ffa077c948ff959650107fe711610cb98dce3e37e",
+ "changesets": [
+  [
+   527,
+   "aplicado",
+   "F22-Q-V8.5 r3: C2-G4 — verificacion de la vuelta: se registra la condicion pre-e"
+  ],
+  [
+   526,
+   "aplicado",
+   "F22-Q-V8.5 r3: C2-D2 — reparacion D2 del cierre canonico: tgd_generate_views exi"
+  ],
+  [
+   525,
+   "aplicado",
+   "F22-Q-V8.5 r3: C2 registro de capacidades (ADR-074) — capabilities + 6 junctions"
+  ],
+  [
+   524,
+   "abortado",
+   "ABORT tgd_amend: table criteria has 7 columns but 5 values were supplied"
+  ]
+ ],
+ "deudas": [
+  [
+   "DEUDA-V7-PROOF-GSH",
+   "declarada"
+  ],
+  [
+   "DEUDA-AUDIT-LOGPATH",
+   "declarada"
+  ],
+  [
+   "DEUDA-PROOF-FRESCURA",
+   "declarada"
+  ],
+  [
+   "DEUDA-PREFLIGHT-DRIFT-ARCHIVO",
+   "declarada"
+  ],
+  [
+   "DEUDA-BATERIA-PREFLIGHT",
+   "declarada"
+  ],
+  [
+   "DEUDA-ADVERSARIAL-COBERTURA",
+   "declarada"
+  ]
+ ]
+}

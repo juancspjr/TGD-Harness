@@ -1,0 +1,11 @@
+{
+ "zip": "custodia\\TGD_V87_C2_RESGUARDO.zip",
+ "bytes": 5706215,
+ "archivos": 631,
+ "sha256": "c537e19134f94e4d15d89b3f32a6bebf6856288b912b47582ac97e974d46c759",
+ "gsh_zip": "02dcbc4f867a236098e3714ffa077c948ff959650107fe711610cb98dce3e37e",
+ "gsh_vivo": "02dcbc4f867a236098e3714ffa077c948ff959650107fe711610cb98dce3e37e",
+ "iguales": true,
+ "certificado": false,
+ "nota": "resguardo de estado; NO es paquete certificado (bateria pre-publicacion 73/95, condicion pre-existente)"
+}

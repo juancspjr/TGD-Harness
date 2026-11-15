@@ -144,7 +144,7 @@
   "exit": 3,
   "preflight": 0,
   "prueba": "spec con el hash correcto, amend invocado con --expect-hash 000… (padre equivocado)",
-  "detalle": "[TX] ROLLBACK TOTAL (RuntimeError: STATE_OUTDATED: la spec se redactó sobre 000000000000… y el estado actual es ae75750b23af… — re-redactar la enmienda)"
+  "detalle": "[TX] ROLLBACK TOTAL (RuntimeError: STATE_OUTDATED: la spec se redactó sobre 000000000000… y el estado actual es dd150b12e4ad… — re-redactar la enmienda)"
  },
  "A8": {
   "check": "LIMITE_TAMANO 61440",
@@ -156,25 +156,38 @@
  "A9": {
   "check": "ADVERSARIAL-VERIFIED",
   "armado": false,
+  "no_armable": true,
   "exit": 1,
   "rojos": [
    "H01",
    "NEW-02",
+   "PREFLIGHT",
+   "PATTERN",
+   "SPEC-ANCLA"
+  ],
+  "specs_borradas_para_disparar": 206,
+  "dispara_con_todo_borrado": true,
+  "rojos_profundos": [
+   "H01",
+   "NEW-02",
+   "PREFLIGHT",
    "PATTERN",
    "SPEC-ANCLA",
-   "TASKS",
-   "CAP-05"
+   "ADVERSARIAL-VERIFIED"
   ],
-  "prueba": "tgd_generate_views.py mutado en AST + specs #525/#526 borradas (mutacion sin declarar)",
-  "detalle": ""
+  "prueba": "mutar el modulo y borrar las specs 525/526 NO enciende el check: la cobertura de drift (i) es 'declarado alguna vez', no 'declarado por este cambio'; solo dispara al borrar 206 specs >=319",
+  "contraejemplo": "[ROJO] ADVERSARIAL-VERIFIED ADVERSARIAL-VERIFIED: toda mutación de motor post-umbral (drift de contrato declarado) tiene corrida de batería registrada en audit_findings con battery_proof {bateria, log} anclado y CONFORME"
  },
  "A10": {
   "check": "CONTRACT_DRIFT_PUBLICACION",
-  "armado": false,
+  "armado": true,
   "exit": 1,
-  "prueba": "modulo contratado mutado en AST sin contract_sync por la puerta",
-  "detalle": ""
+  "prueba": "tgd_common.py (contratado, no documental) mutado en AST sin contract_sync por la puerta",
+  "detalle": "[MANIFEST] ABORT: CONTRACT_DRIFT_PUBLICACION: el motor tiene 1 archivo(s) sin contrato o mutados (CONTRACT_DRIFT) — sincronizar por la puerta (tgd_amend con contract_sync) antes de publicar; el manifiesto no firma una ba"
  },
- "armados": 8,
+ "armados": 9,
+ "no_armables": [
+  "A9"
+ ],
  "total": 10
 }
