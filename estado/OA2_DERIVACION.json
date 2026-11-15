@@ -1,0 +1,32 @@
+{
+ "pattern_proposals": 18,
+ "censo": [
+  [
+   "operation",
+   36,
+   36
+  ],
+  [
+   "procedure",
+   6,
+   6
+  ]
+ ],
+ "op": "meta_set",
+ "modulo": "tgd_amend.py",
+ "forma": {
+  "requeridos": [
+   "key",
+   "value"
+  ],
+  "opcionales": [
+   "key"
+  ],
+  "subcampos": {}
+ },
+ "campos_leidos": [
+  "key",
+  "value"
+ ],
+ "sha_forma": "bd11bf2d549838a852bfdaeb0ddbabacae75dccf913465b9f53bc41fa588e6ce"
+}

@@ -1,0 +1,13 @@
+{
+ "preflight": 0,
+ "amend": 0,
+ "rojos": [
+  "H01",
+  "NEW-02",
+  "PATTERN",
+  "SPEC-ANCLA",
+  "TASKS"
+ ],
+ "pattern_detalle": "[805 unidad(es) post-umbral (>176) · 4 forma(s)] PATTERN_DRIFT_STALE: PAT-FORM-CHAIN-001 cita hash 9cf05d82af5d… y el módulo vivo da 2d52c34105ed… — marcar y re-extraer con el arbiter (ADR-027 §3 iii); PATTERN_DRIFT_STALE: PAT-FORM-DECRET-004 cita hash 9cf05d82af5d… y el módulo vivo da 2d52c34105ed… — marcar y re-extraer con el arbiter (ADR-027 §3 iii); PATTERN_DRIFT_STALE: PAT-FORM-EXPECTHASH-003 cita hash 9cf05d82af5d… y el módulo vivo da 2d52c34105ed… — marcar y re-extraer con el arbiter (ADR-027 §3 iii) …",
+ "formas": 4
+}

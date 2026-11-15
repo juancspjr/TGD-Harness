@@ -1,0 +1,14 @@
+{
+ "escanar": "icado(s) por (patrón, changeset) · 1 propuesta(s) de variante\n[TX] COMMIT · changeset #538 · 2 operaciones · hash final: 1a5755eff99a0cf9958af36f919ef1ae7e3600e5f169d4e5e79d68beba4a57ae\n[ARBITER] DRIFT: PAT-FORM-EXPECTHASH-003 marcado requiere_revalidacion=1 (hash 9cf05d82af5d… ≠ vivo 2d52c34105ed…)",
+ "revalidar": " 0 éxito(s) deduplicado(s) por (patrón, changeset) · 1 propuesta(s) de variante\n[TX] COMMIT · changeset #541 · 2 operaciones · hash final: 6f0d48e2c6a9e2b3ff5e959d9817549e618d8d4da169b2870074059e948ec072\n[ARBITER] PAT-FORM-EXPECTHASH-003 REVALIDADO: forma re-extraída, hash 2d52c34105ed…, flag limpio",
+ "rojos": [
+  "H01",
+  "NEW-02",
+  "PATTERN",
+  "SPEC-ANCLA",
+  "TASKS",
+  "GATE-PLAN",
+  "ADV-POR-CHANGESET"
+ ],
+ "pattern": "[817 unidad(es) post-umbral (>176) · 4 forma(s)] PATTERN_VARIANTE_PENDIENTE: changeset #177 sobre diverge de PAT-FORM-ABORT-002 (divergentes ['contract_sync', 'expect_hash', 'motivo', 'operations', 'spec_version'] · faltan ['code', 'detalle', 'op']) — remedio canónico: propuesta en el diario y arbiter (ADR-027 §3 ii: es ROJO mientras pende); PATTERN_VARIANTE_PENDIENTE: changeset #178 sobre diverge de PAT-FORM-ABORT-002 (divergentes ['expect_hash', 'motivo', 'operations', 'spec_version'] · faltan ['code', 'detalle', 'op']) — remedio canónico: propuesta en el diario y arbiter (ADR-027 §3 ii: es "
+}
