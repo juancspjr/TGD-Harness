@@ -1,0 +1,46 @@
+{
+ "ronda1": {
+  "wal_antes": 0,
+  "pruebas": {
+   "P28.01": {
+    "ok": true,
+    "detalle": "regex F14-F01: hostiles cazados 2/2, prosa legítima libre 2/2"
+   },
+   "P28.02": {
+    "ok": true,
+    "detalle": "amend directo con SQL hostil → abort pared/gate/estado: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_SQL_EN_SPEC) — el amend no aplica nad"
+   },
+   "P28.03": {
+    "ok": true,
+    "detalle": "desde fuera → aborta; desde la raíz → exit 0; cwd ajeno + TGD_RAIZ ajeno → aborta"
+   },
+   "P28.04": {
+    "ok": false,
+    "error": "RuntimeError: DB_PATH_GUARD: el motor corre desde 'C:\\\\Users\\\\JUANCA~1\\\\AppData\\\\Local\\\\Temp\\\\p28_honesty_06zpv37m\\\\taller' pero el taller vive en 'C:\\\\Users\\\\juancarlos\\\\TGD\\\\taller' — correr d"
+   }
+  },
+  "wal_despues": 0
+ },
+ "ronda2": {
+  "wal_antes": 0,
+  "pruebas": {
+   "P28.01": {
+    "ok": true,
+    "detalle": "regex F14-F01: hostiles cazados 2/2, prosa legítima libre 2/2"
+   },
+   "P28.02": {
+    "ok": true,
+    "detalle": "amend directo con SQL hostil → abort pared/gate/estado: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_SQL_EN_SPEC) — el amend no aplica nad"
+   },
+   "P28.03": {
+    "ok": true,
+    "detalle": "desde fuera → aborta; desde la raíz → exit 0; cwd ajeno + TGD_RAIZ ajeno → aborta"
+   },
+   "P28.04": {
+    "ok": false,
+    "error": "RuntimeError: DB_PATH_GUARD: el motor corre desde 'C:\\\\Users\\\\JUANCA~1\\\\AppData\\\\Local\\\\Temp\\\\p28_honesty_5rre_xpo\\\\taller' pero el taller vive en 'C:\\\\Users\\\\juancarlos\\\\TGD\\\\taller' — correr d"
+   }
+  },
+  "wal_despues": 0
+ }
+}
