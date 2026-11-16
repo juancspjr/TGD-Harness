@@ -1,0 +1,25 @@
+{
+ "familia_v01": [
+  "P29",
+  "P30",
+  "P32"
+ ],
+ "clases": {
+  "P29": {
+   "clase": "D3 artefacto de copia (no defecto del motor)",
+   "evidencia": "V01 clasificacion_25_del_lote.familia_p29_p32_artefacto + BATTERY_INSTR.log (vivo, P29 CONFORME)"
+  },
+  "P30": {
+   "clase": "D3 artefacto de copia",
+   "evidencia": "idem"
+  },
+  "P31": {
+   "clase": "D3 artefacto de copia",
+   "evidencia": "idem"
+  },
+  "P32": {
+   "clase": "D3 artefacto de copia",
+   "evidencia": "idem"
+  }
+ }
+}
