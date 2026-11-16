@@ -148,6 +148,7 @@
    "alimenta_gate": true,
    "lectores": {
     "tgd_amend.py": 4,
+    "tgd_battery.py": 1,
     "tgd_battery_f10.py": 6,
     "tgd_battery_f11d.py": 1,
     "tgd_battery_f8.py": 6,
@@ -502,7 +503,7 @@
    "lectores": {
     "tgd_amend.py": 4,
     "tgd_audit.py": 1,
-    "tgd_battery.py": 1,
+    "tgd_battery.py": 2,
     "tgd_battery_f11d.py": 1,
     "tgd_battery_f16.py": 1,
     "tgd_capability_check.py": 2,
@@ -569,6 +570,7 @@
    "alimenta_gate": true,
    "lectores": {
     "tgd_apply_change.py": 1,
+    "tgd_battery.py": 1,
     "tgd_checks_v2.py": 2,
     "tgd_dict_check.py": 3,
     "tgd_generate_project_docs.py": 3,
@@ -1038,7 +1040,7 @@
     "tgd_amend.py": 5,
     "tgd_apply_change.py": 2,
     "tgd_audit.py": 1,
-    "tgd_battery.py": 1,
+    "tgd_battery.py": 3,
     "tgd_battery_f11d.py": 1,
     "tgd_battery_f16.py": 1,
     "tgd_capability_check.py": 1,

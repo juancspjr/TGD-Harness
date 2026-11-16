@@ -1,0 +1,16 @@
+{
+ "H02": {
+  "expected": "ROJO",
+  "fired": true,
+  "detalle": "ssot_meta.GLOBAL_STATE_HASH STALE (f5046ad50abc… ≠ e3296239d081…) con el recalculado · changeset #549 hash_after NO coincide con el estado actual · cadena de transacciones continua (549 eslabones, sin"
+ },
+ "rojos": [
+  "H01",
+  "H02",
+  "H07",
+  "NEW-02",
+  "DFD-2",
+  "PATTERN",
+  "ADV-POR-CHANGESET"
+ ]
+}

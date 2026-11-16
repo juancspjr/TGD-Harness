@@ -141,17 +141,79 @@ def _gsh_db(raiz):
         c.close()
 
 
+_SNAP = []
+
+
+def _anclas(raiz):
+    """(g_meta, g_cadena, artefactos) — el ancla es la CADENA de changesets (event sourcing),
+    no un JSON suelto: editarla exige pasar por la puerta y H02 la recalcula."""
+    import sqlite3 as _s3
+    p = os.path.join(raiz, "02_Base_Datos", "tgd_core.db")
+    if not os.path.isfile(p):
+        return None, None, []
+    c = _s3.connect("file:" + p.replace("\\", "/") + "?mode=ro", uri=True)
+    try:
+        try:
+            g_meta = c.execute("SELECT value FROM ssot_meta WHERE key='GLOBAL_STATE_HASH'").fetchone()
+            g_meta = g_meta[0] if g_meta else None
+        except Exception:
+            g_meta = None
+        try:
+            row = c.execute("SELECT state_hash_after FROM changesets WHERE estado='aplicado' "
+                            "ORDER BY id DESC LIMIT 1").fetchone()
+            g_cad = row[0] if row else None
+        except Exception:
+            g_cad = None
+        try:
+            arts = [r[0] for r in c.execute("SELECT id FROM stores WHERE id LIKE 'cap:%'")]
+        except Exception:
+            arts = []
+        return g_meta, g_cad, arts
+    finally:
+        c.close()
+
+
+def _snapshot_raiz():
+    if _SNAP:
+        return _SNAP[0]
+    g_meta, g_cad, arts = _anclas(RAIZ)
+    # LADO AUSENCIA (fail-closed): sin ancla encadenada NO se vigila "a medias"
+    if not g_meta or not g_cad:
+        raise RuntimeError("FIXTURE_SIN_ANCLA: la base no declara GSH ni cadena de changesets "
+                           "— sin ancla no hay medicion confiable (fail-closed)")
+    d = tempfile.mkdtemp(prefix="tgd_snap_")
+    dst = os.path.join(d, "taller")
+    shutil.copytree(RAIZ, dst, ignore=_ignorar_copias)
+    _snapshot_db(RAIZ, dst)
+    # recalculado EN SUBPROCESO (no contamina sys.modules: leccion f15 #548)
+    _r = subprocess.run([sys.executable, "-B", "-c",
+                         "import sys; sys.path.insert(0, '01_Motor_SSoT'); import tgd_common as C; "
+                         "c = C.connect(readonly=True); print(C.state_hash(c))"],
+                        cwd=dst, capture_output=True, text=True, timeout=120)
+    g_recalc = (_r.stdout or "").strip().splitlines()[-1] if _r.returncode == 0 and (_r.stdout or "").strip() else None
+    # LADO BASE SUCIA: la BD contiene cambios que la cadena no registra
+    if g_recalc != g_cad:
+        raise RuntimeError(f"FIXTURE_BASE_SUCIA: recalculado {str(g_recalc)[:16]} != cadena {g_cad[:16]} "
+                           f"· artefactos cap:* en stores: {arts[:3]} ({len(arts)})")
+    # INVARIANTE (ADR-087): el modo de fallo "publicacion atrasada" NO EXISTE con el
+    # ancla encadenada — el amend actualiza ssot_meta.GLOBAL_STATE_HASH y la fila de
+    # changesets en la MISMA transaccion, y ssot_meta entra en el hash recalculado.
+    # No se consulta el manifiesto: se firma en el cierre, DESPUES del amend, y
+    # usarlo dispararia la guarda en la ventana legitima pre-publicacion."""
+    _ = g_meta  # se conserva para el mensaje de BASE_SUCIA; no hay rama propia
+    _SNAP.append(dst)
+    return dst
+
+
 def _copia():
+    base = _snapshot_raiz()
     tmp = tempfile.mkdtemp(prefix="tgd_adversarial_")
     copia = os.path.join(tmp, "TGD_Audit_Package")
-    shutil.copytree(RAIZ, copia, ignore=_ignorar_copias)
-    _snapshot_db(RAIZ, copia)
-    g0, g1 = _gsh_db(RAIZ), _gsh_db(copia)
+    shutil.copytree(base, copia, ignore=_ignorar_copias)
+    g0, g1 = _gsh_db(base), _gsh_db(copia)
     if g0 and g1 and g0 != g1:
-        raise RuntimeError(f"FIXTURE_BASE_INCONSISTENTE: la copia nace con GSH {g1[:16]} != base {g0[:16]} "
-                           "— el fixture no corre sobre estado ajeno")
+        raise RuntimeError(f"FIXTURE_BASE_INCONSISTENTE: la copia nace con GSH {g1[:16]} != base {g0[:16]}")
     return tmp, copia
-
 
 def _aborta(code, etiqueta):
     return code != 0 and ("IMPACT_FLOW_BYPASSED" in etiqueta or "no such function" in etiqueta)

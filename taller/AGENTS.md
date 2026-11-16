@@ -44,13 +44,13 @@ determinista: Chao1 `f1=0` AND mutation score 100%.
 La tarjeta CONSULTA, no ejecuta.
 <!-- BLOQUE_INVARIANTE_END -->
 
-<!-- BLOQUE_DERIVADO_BEGIN · generado:<C2> · gsh:f5046ad50abc7a90… -->
+<!-- BLOQUE_DERIVADO_BEGIN · generado:<C2> · gsh:caf9ac5a798c15f6… -->
 # Estado vivo del taller — VISTA, no snapshot
 
-- **GSH**: `f5046ad50abc7a90dd696f376d6769508252a013f906f23fa9957bd443f1c238`
-- **Eslabones**: 549 (470 aplicados · 79 abortados leídos
+- **GSH**: `caf9ac5a798c15f6de89338216ce8fe8cce78f784e16df632e90d0d06f4878f4`
+- **Eslabones**: 552 (472 aplicados · 80 abortados leídos
   como spec)
-- **Criterios**: 228 · **Contratos AST**: 48 · **Checks del gate**: 54 · **Disparadores**: 109
+- **Criterios**: 229 · **Contratos AST**: 48 · **Checks del gate**: 54 · **Disparadores**: 109
 - **Deudas abiertas**: 36 · **Tareas pendientes**: 17
 - **Cobertura por check**: VERDE_PARCIAL por diseño — el check 54
   examina 66 de ~601 archivos (ventana contratable, ADR-069)

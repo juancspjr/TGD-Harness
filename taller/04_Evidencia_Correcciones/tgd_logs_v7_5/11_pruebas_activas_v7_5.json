@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-16T15:20:02",
+ "fecha": "2026-11-16T18:28:23",
  "conformes": 75,
  "total": 95,
  "pruebas": [
@@ -413,7 +413,7 @@
    "id": "P25.28",
    "ataque": "latencia_ms en cada rechazo; 10 cotejos < 50 ms cada uno",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "10 rechazos con latencia_ms en salida · max 10.111 ms · media 5.547 ms",
+   "observado": "10 rechazos con latencia_ms en salida · max 4.930 ms · media 4.426 ms",
    "conforme": true
   },
   {

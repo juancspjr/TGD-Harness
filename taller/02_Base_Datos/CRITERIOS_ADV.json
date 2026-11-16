@@ -43,6 +43,14 @@
   "CRIT-085-1": [
    "EJECUTADO",
    "cinco lados CAP-05 (base/FP/FN/anti/profundidad)"
+  ],
+  "SSOT_META_STALE": [
+   "EJECUTADO",
+   "INSERT stores cap:mcp_grafos.py -> H02 STALE (sha f253a20411627322)"
+  ],
+  "CRIT-087-1": [
+   "EJECUTADO",
+   "tres lados de la guarda (O2_H02_NEGATIVA + O0_DETERMINISMO)"
   ]
  },
  "nota": "ADV + BAT-F + INSTRUMENTO: criterios con negativa ejecutada",

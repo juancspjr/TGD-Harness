@@ -77,6 +77,12 @@
    "changeset": 549,
    "resultado": "a",
    "nota": "CAP-05 cerrado: gate 61/61; N1-N5 armadas"
+  },
+  {
+   "fase": "GUARDA-OB",
+   "changeset": 551,
+   "resultado": "c",
+   "nota": "3 lados + rama inerte retirada + SSOT_META_STALE EJECUTADO; #552 seed restaura 61/61"
   }
  ],
  "sin_pago_consecutivos": 0,

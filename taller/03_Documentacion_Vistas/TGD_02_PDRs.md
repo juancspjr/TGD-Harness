@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `f5046ad50abc7a90dd696f376d6769508252a013f906f23fa9957bd443f1c238` · 43 registros · 69 criterios verificables
+> GLOBAL_STATE_HASH: `caf9ac5a798c15f6de89338216ce8fe8cce78f784e16df632e90d0d06f4878f4` · 44 registros · 70 criterios verificables
 
 ## Índice
 
@@ -36,6 +36,7 @@
 | ADR-084 | Aislamiento del observador: copia de fixture WAL-safe y guarda de GSH | accepted | 1 |
 | ADR-085 | CAP-05: criterio sin negativa por efecto, con anti-amnistia y profundidad | accepted | 1 |
 | ADR-086 | Identidad de la copia del fixture y reporte de familia con sub-prueba nombrada | accepted | 1 |
+| ADR-087 | Base pristina anclada por la cadena: snapshot unico y recalculado en subproceso | accepted | 1 |
 | ADR-CAFE-01 | Política de inventario y cobro de la cafetería | accepted | 2 |
 | PDR-000 | Principios operativos del taller | accepted | 2 |
 | PDR-001 | Flujo secuencial de subagentes con caché compartida | accepted | 2 |
@@ -339,6 +340,18 @@
 | Código | Criterio | Severidad | Cotejo por script |
 |---|---|---|---|
 | `CRIT-086-1` | la copia del fixture establece su propia raiz (sin importar el motor real) y el envoltorio de familia nombra la sub-prueba fallida | bloqueante | P28.04 x2 CONFORME + DET 10/0/10 + bateria x2 mismo numero |
+
+## ADR-087 — Base pristina anclada por la cadena: snapshot unico y recalculado en subproceso
+
+**Estado:** accepted · **Fecha:** 2026-11-16 · **Dominio:** proceso
+
+**Decisión.** BASE PRISTINA ANCLADA POR LA CADENA (ADR-087). Los fixtures copiaban el taller y una copia podia heredar la suciedad de la corrida anterior (UNIQUE en stores: cap:mcp_grafos.py), y la guarda comparaba GLOBAL_STATE_HASH (valor ALMACENADO) contra si mismo: tautologia. (1) _SNAP: un unico snapshot por corrida; todas las _copia() nacen de el (fuente inmutable). (2) El GSH se RECALCULA desde la base en SUBPROCESO (no contamina sys.modules: leccion de f15 #548) y se compara con la CADENA de changesets (state_hash_after del ultimo aplicado), ancla event-sourced que avanza en la MISMA transaccion que el estado. (3) Tres lados: AUSENCIA -> FIXTURE_SIN_ANCLA fail-closed; BASE SUCIA -> FIXTURE_BASE_SUCIA nombrando los artefactos cap:*; y la positiva de la ventana legitima pre-publicacion (el manifiesto NO se consulta: se firma despues del amend). (4) La rama PUBLICACION_ATRASADA se RETIRA: con el ancla encadenada ese modo de fallo no existe, y anclarla al manifiesto dispararia en la ventana legitima. (5) SSOT_META_STALE pasa de PLANTILLA a EJECUTADO con este mismo payload: INSERT stores cap:mcp_grafos.py -> H02 'GLOBAL_STATE_HASH STALE'.
+
+**Criterios verificables**
+
+| Código | Criterio | Severidad | Cotejo por script |
+|---|---|---|---|
+| `CRIT-087-1` | la copia del fixture nace de un snapshot unico anclado a la cadena; sin ancla aborta; base sucia ROJO nombrando artefactos; la ventana legitima pasa | bloqueante | estado/O2_H02_NEGATIVA.json + O0_DETERMINISMO.json |
 
 ## ADR-CAFE-01 — Política de inventario y cobro de la cafetería
 

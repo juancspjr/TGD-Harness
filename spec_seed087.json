@@ -1,0 +1,27 @@
+{
+ "spec_version": "1.0",
+ "expect_hash": "c3aa36e4af3bc74451be53d81073722ee1943524faff0f2307adc19fe439c0e7",
+ "motivo": "F22-Q-V8.5 r3: seed del contraejemplo de CRIT-087-1 (insertado por #551) — CAP-05 por efecto",
+ "operations": [
+  {
+   "op": "capability_upsert",
+   "fuente": "02_Base_Datos/CRITERIOS_ADV.json",
+   "fuente_sha256": "84f89116992172a583d2a4d267bc5f10b6c56dd2723ca696106594ef8de541ab"
+  },
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "F22QV85R3-SEED087",
+     "fase": "F22-Q-V8.5",
+     "objetivo": "sembrar CRIT-087-1",
+     "estado": "completada",
+     "prioridad": 3,
+     "changeset_id": 552,
+     "criterio_completitud": "CAP-05 verde",
+     "evidencia": "estado/O2_H02_NEGATIVA.json"
+    }
+   ]
+  }
+ ]
+}
