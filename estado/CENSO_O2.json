@@ -1,0 +1,21 @@
+{
+ "total": 95,
+ "por_modulo": {
+  "tgd_battery": 16,
+  "tgd_battery_f8": 10,
+  "tgd_battery_f10": 3,
+  "tgd_battery_f9": 2,
+  "tgd_battery_f11": 14,
+  "tgd_battery_f11b": 14,
+  "tgd_battery_f11c": 14,
+  "tgd_battery_f11d": 14
+ },
+ "lambdas": 8,
+ "puentes": [
+  "P29",
+  "P30",
+  "P31",
+  "P32"
+ ],
+ "nota": "las lambdas de puente (P28/P29-P32) NO son pruebas propias: delegan en los modulos de familia, cuyas sub-pruebas ya no se cuentan aparte en PRUEBAS; el censo por modulo suma sub-pruebas internas que el registro agrupa como 5 entradas"
+}
