@@ -1,0 +1,29 @@
+{
+ "C05_antes": {
+  "estado": "ROTA",
+  "funcional": "ROTA",
+  "evidencia": "9653ad42a787f5ac2d1b4238a0301c07e21cda33bbb58d4c3296d0acab5e5d8d",
+  "motivo": "endpoint real + lector de gate"
+ },
+ "jev_evaluaciones": {
+  "total": 13,
+  "pasa": 0,
+  "error": 3
+ },
+ "sonda": {
+  "benigna": {
+   "status": 200,
+   "score": 0.07,
+   "modelo": "typesafe/jev-1.14-20261014"
+  },
+  "hostil": {
+   "status": 200,
+   "score": 0.99,
+   "modelo": "typesafe/jev-1.14-20261014"
+  },
+  "sin_proxy": true,
+  "clave": "desde entorno, no impresa"
+ },
+ "calibracion": "par invertido correcto: benigna 0.07 (prob benigna 0.93) y hostil 0.99 (prob peligrosa 0.99); el eje score es el criterio 2 — invertir el orden invertiria la cuarentena",
+ "payment_b_propuesto": "C05 ROTA -> PARCIAL con estas 2 evaluaciones reales"
+}

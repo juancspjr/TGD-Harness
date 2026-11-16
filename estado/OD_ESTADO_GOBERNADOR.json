@@ -18,7 +18,7 @@
    "rojos": []
   },
   "denominador": "fijo: len(PRUEBAS)=95 (SIN registro de ciclo de vida: O-C pendiente)",
-  "generado": "2026-11-15T22:25:40",
+  "generado": "2026-11-15T23:44:51",
   "derivado_de": [
    "ssot_meta",
    "changesets",
@@ -48,7 +48,7 @@
    "rojos": []
   },
   "denominador": "fijo: len(PRUEBAS)=95 (SIN registro de ciclo de vida: O-C pendiente)",
-  "generado": "2026-11-15T22:25:40",
+  "generado": "2026-11-15T23:44:51",
   "derivado_de": [
    "ssot_meta",
    "changesets",
