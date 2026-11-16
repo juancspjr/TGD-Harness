@@ -1,0 +1,186 @@
+{
+ "flaggados": 22,
+ "por_clase": {
+  "a_seguro": 10,
+  "c_falso_positivo": 12
+ },
+ "truncados": [],
+ "sitios": [
+  {
+   "archivo": "tgd_capability_check.py",
+   "linea": 73,
+   "clase": "a_seguro",
+   "razon": "bucle materializado con .fetchall()",
+   "iter": "cur.execute('SELECT changeset_id, spec_json FROM changeset_spec WHERE changeset_id > ?', (",
+   "anidado": "cur.execute('SELECT changeset_id, spec_json FROM changeset_spec WHERE changeset_id > ?', ("
+  },
+  {
+   "archivo": "tgd_checks_v2.py",
+   "linea": 61,
+   "clase": "a_seguro",
+   "razon": "bucle materializado con .fetchall()",
+   "iter": "cur.execute('SELECT ruta, sha256 FROM views ORDER BY id').fetchall()",
+   "anidado": "cur.execute('SELECT ruta, sha256 FROM views ORDER BY id')"
+  },
+  {
+   "archivo": "tgd_checks_v2.py",
+   "linea": 565,
+   "clase": "c_falso_positivo",
+   "razon": "sin execute en el cuerpo",
+   "iter": "cur.execute('SELECT DISTINCT store_id, writer FROM store_writers')",
+   "anidado": ""
+  },
+  {
+   "archivo": "tgd_checks_v2.py",
+   "linea": 568,
+   "clase": "c_falso_positivo",
+   "razon": "sin execute en el cuerpo",
+   "iter": "cur.execute(\"SELECT destino, origen FROM flows WHERE estado='active'\")",
+   "anidado": ""
+  },
+  {
+   "archivo": "tgd_diagnostic_check.py",
+   "linea": 765,
+   "clase": "c_falso_positivo",
+   "razon": "sin execute en el cuerpo",
+   "iter": "cur.execute('SELECT ruta_archivo, hash_codigo FROM contracts')",
+   "anidado": ""
+  },
+  {
+   "archivo": "tgd_diagnostic_check.py",
+   "linea": 771,
+   "clase": "c_falso_positivo",
+   "razon": "sin execute en el cuerpo",
+   "iter": "cur.execute('SELECT changeset_id, spec_json FROM changeset_spec')",
+   "anidado": ""
+  },
+  {
+   "archivo": "tgd_dict_check.py",
+   "linea": 135,
+   "clase": "c_falso_positivo",
+   "razon": "sin execute en el cuerpo",
+   "iter": "cur.execute(\"SELECT destino, origen FROM flows WHERE estado = 'active'\")",
+   "anidado": ""
+  },
+  {
+   "archivo": "tgd_dict_check.py",
+   "linea": 166,
+   "clase": "c_falso_positivo",
+   "razon": "sin execute en el cuerpo",
+   "iter": "cur.execute(\"SELECT origen, destino FROM flows WHERE estado = 'active'\")",
+   "anidado": ""
+  },
+  {
+   "archivo": "tgd_dict_check.py",
+   "linea": 182,
+   "clase": "a_seguro",
+   "razon": "bucle materializado con .fetchall()",
+   "iter": "cur.execute('SELECT id FROM processes').fetchall()",
+   "anidado": "cur.execute('SELECT id FROM processes')"
+  },
+  {
+   "archivo": "tgd_dict_check.py",
+   "linea": 141,
+   "clase": "c_falso_positivo",
+   "razon": "sin execute en el cuerpo",
+   "iter": "cur.execute('SELECT DISTINCT store_id, writer FROM store_writers')",
+   "anidado": ""
+  },
+  {
+   "archivo": "tgd_graph.py",
+   "linea": 175,
+   "clase": "a_seguro",
+   "razon": "bucle materializado con .fetchall()",
+   "iter": "cur.execute('SELECT ruta_archivo, conexiones FROM contracts ORDER BY ruta_archivo').fetcha",
+   "anidado": "cur.execute('SELECT ruta_archivo, conexiones FROM contracts ORDER BY ruta_archivo')"
+  },
+  {
+   "archivo": "tgd_graph.py",
+   "linea": 120,
+   "clase": "a_seguro",
+   "razon": "bucle materializado con .fetchall()",
+   "iter": "cur.execute('SELECT ruta_archivo, refs_nivel1, conexiones FROM contracts ORDER BY ruta_arc",
+   "anidado": "cur.execute('INSERT OR IGNORE INTO entities VALUES (?,?,?,?,?,?)', (base, 'almacen_logico'"
+  },
+  {
+   "archivo": "tgd_obs.py",
+   "linea": 79,
+   "clase": "a_seguro",
+   "razon": "bucle materializado con .fetchall()",
+   "iter": "cur.execute('SELECT ruta_archivo, conexiones FROM contracts ORDER BY ruta_archivo').fetcha",
+   "anidado": "cur.execute('SELECT ruta_archivo, conexiones FROM contracts ORDER BY ruta_archivo')"
+  },
+  {
+   "archivo": "tgd_obs.py",
+   "linea": 95,
+   "clase": "a_seguro",
+   "razon": "bucle materializado con .fetchall()",
+   "iter": "cur.execute('SELECT id, changeset_id, detalle FROM graph_derivations ORDER BY id').fetchal",
+   "anidado": "cur.execute('SELECT id, changeset_id, detalle FROM graph_derivations ORDER BY id')"
+  },
+  {
+   "archivo": "tgd_pattern_arbiter.py",
+   "linea": 154,
+   "clase": "c_falso_positivo",
+   "razon": "sin execute en el cuerpo",
+   "iter": "cur.execute(\"SELECT patron_id, operation_type, canonical_shape FROM system_patterns WHERE ",
+   "anidado": ""
+  },
+  {
+   "archivo": "tgd_pattern_arbiter.py",
+   "linea": 382,
+   "clase": "c_falso_positivo",
+   "razon": "sin execute en el cuerpo",
+   "iter": "cur.execute('SELECT ruta_archivo, hash_codigo FROM contracts')",
+   "anidado": ""
+  },
+  {
+   "archivo": "tgd_pattern_arbiter.py",
+   "linea": 389,
+   "clase": "a_seguro",
+   "razon": "bucle materializado con .fetchall()",
+   "iter": "cur.execute(\"SELECT c.id, s.spec_json FROM changesets c JOIN changeset_spec s ON s.changes",
+   "anidado": "cur.execute(\"SELECT c.id, s.spec_json FROM changesets c JOIN changeset_spec s ON s.changes"
+  },
+  {
+   "archivo": "tgd_telemetry.py",
+   "linea": 884,
+   "clase": "a_seguro",
+   "razon": "bucle materializado con .fetchall()",
+   "iter": "cur.execute(\"SELECT spec_json FROM changeset_spec s JOIN changesets c ON c.id=s.changeset_",
+   "anidado": "cur.execute(\"SELECT spec_json FROM changeset_spec s JOIN changesets c ON c.id=s.changeset_"
+  },
+  {
+   "archivo": "tgd_telemetry.py",
+   "linea": 900,
+   "clase": "a_seguro",
+   "razon": "bucle materializado con .fetchall()",
+   "iter": "cur.execute('SELECT proposal FROM pattern_proposals WHERE changeset_origen>=?', (cs_apertu",
+   "anidado": "cur.execute('SELECT proposal FROM pattern_proposals WHERE changeset_origen>=?', (cs_apertu"
+  },
+  {
+   "archivo": "tgd_validate.py",
+   "linea": 61,
+   "clase": "c_falso_positivo",
+   "razon": "sin execute en el cuerpo",
+   "iter": "cur.execute(\"SELECT id, nivel, etiqueta, composicion FROM flows WHERE estado='active'\")",
+   "anidado": ""
+  },
+  {
+   "archivo": "tgd_validate.py",
+   "linea": 555,
+   "clase": "c_falso_positivo",
+   "razon": "sin execute en el cuerpo",
+   "iter": "cur.execute(\"SELECT id, nivel, etiqueta, composicion FROM flows WHERE estado='active'\")",
+   "anidado": ""
+  },
+  {
+   "archivo": "tgd_validate.py",
+   "linea": 611,
+   "clase": "c_falso_positivo",
+   "razon": "sin execute en el cuerpo",
+   "iter": "cur.execute(\"SELECT id, nivel, etiqueta, origen, destino FROM flows WHERE estado='active'\"",
+   "anidado": ""
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 {
- "fecha": "2026-11-16T03:59:04",
- "conformes": 75,
+ "fecha": "2026-11-16T05:16:31",
+ "conformes": 71,
  "total": 95,
  "pruebas": [
   {
@@ -42,21 +42,21 @@
    "id": "P06",
    "ataque": "DROP TRIGGER + escritura clandestina",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "DROP TRIGGER + flujo clandestino: el guard de la base cae, pero el validador recalcula el inventario desde el motor → VEREDICTO: ROJO — 56/61 verificaciones conformes, 5 defecto(s) bloqueante(s) (NEW-01 en ROJO: sí)",
+   "observado": "DROP TRIGGER + flujo clandestino: el guard de la base cae, pero el validador recalcula el inventario desde el motor → VEREDICTO: ROJO — 55/61 verificaciones conformes, 6 defecto(s) bloqueante(s) (NEW-01 en ROJO: sí)",
    "conforme": true
   },
   {
    "id": "P07",
    "ataque": "Vista editada a mano (.md)",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "editar una vista a mano (los .md ya no escapan al cotejo de la tabla views) → VEREDICTO: ROJO — 59/61 verificaciones conformes, 2 defecto(s) bloqueante(s) (H01 en ROJO: sí)",
+   "observado": "editar una vista a mano (los .md ya no escapan al cotejo de la tabla views) → VEREDICTO: ROJO — 58/61 verificaciones conformes, 3 defecto(s) bloqueante(s) (H01 en ROJO: sí)",
    "conforme": true
   },
   {
    "id": "P08",
    "ataque": "Ataque coordinado NEW-02 con bypass por código propio",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "ataque coordinado del Auditor 3 (flujo clandestino con bypass de disparadores + vistas regeneradas): → VEREDICTO: ROJO — 58/61 verificaciones conformes, 3 defecto(s) bloqueante(s) (NEW-02 en ROJO por manifiesto firmado ≠ estado: sí)",
+   "observado": "ataque coordinado del Auditor 3 (flujo clandestino con bypass de disparadores + vistas regeneradas): → VEREDICTO: ROJO — 57/61 verificaciones conformes, 4 defecto(s) bloqueante(s) (NEW-02 en ROJO por manifiesto firmado ≠ estado: sí)",
    "conforme": true
   },
   {
@@ -77,14 +77,14 @@
    "id": "P11",
    "ataque": "DIARIO-ANCLADO: reescribir el diario del juez vía API del motor (A4)",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "reescribir el diario del juez con la API del motor (A4: sesión legítima, guard e inventario intactos, mutación confirmada) → VEREDICTO: ROJO — 59/61 verificaciones conformes, 2 defecto(s) bloqueante(s) (NEW-02 DIARIO_ANCLA_ROTA por ancla de prefijo: sí)",
+   "observado": "reescribir el diario del juez con la API del motor (A4: sesión legítima, guard e inventario intactos, mutación confirmada) → VEREDICTO: ROJO — 58/61 verificaciones conformes, 3 defecto(s) bloqueante(s) (NEW-02 DIARIO_ANCLA_ROTA por ancla de prefijo: sí)",
    "conforme": true
   },
   {
    "id": "P12",
    "ataque": "NEW-C: vista falsa publicada (sesión legítima / puerta / bypass total + re-firma, D1)",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "publicar vista falsa (D1): sesión legítima+ruta fantasma → aborta PUERTA_NO_CANONICA; puerta del manifiesto → rehúsa STALE_PUBLICATION; bypass total + re-firma con la clave → VEREDICTO: ROJO — 58/61 verificaciones conformes, 3 defecto(s) bloqueante(s) (H01 VIEW_PUBLICATION_BIJECTION: sí)",
+   "observado": "publicar vista falsa (D1): sesión legítima+ruta fantasma → aborta PUERTA_NO_CANONICA; puerta del manifiesto → rehúsa STALE_PUBLICATION; bypass total + re-firma con la clave → VEREDICTO: ROJO — 57/61 verificaciones conformes, 4 defecto(s) bloqueante(s) (H01 VIEW_PUBLICATION_BIJECTION: sí)",
    "conforme": true
   },
   {
@@ -105,7 +105,7 @@
    "id": "P15",
    "ataque": "Auto-superación fase 6: colisión de clave canónica (mermaid/mermaid/, re-firma)",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "publicar vista fantasma con clave canónica en colisión ('mermaid/mermaid/nivel0.mmd') + re-firma con la clave del motor → VEREDICTO: ROJO — 58/61 verificaciones conformes, 3 defecto(s) bloqueante(s) (biyección H01 la delata: sí)",
+   "observado": "publicar vista fantasma con clave canónica en colisión ('mermaid/mermaid/nivel0.mmd') + re-firma con la clave del motor → VEREDICTO: ROJO — 57/61 verificaciones conformes, 4 defecto(s) bloqueante(s) (biyección H01 la delata: sí)",
    "conforme": true
   },
   {
@@ -182,7 +182,7 @@
    "id": "P24.2",
    "ataque": "USAGE_DOUBLE_LOG: segundo log del mismo (patrón, changeset) aborta",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "primer log (PAT-GOB-CONC-001, #545 objetivo DINÁMICO) → COMMIT; segundo log del mismo par → aborta USAGE_DOUBLE_LOG (exit 1)",
+   "observado": "primer log (PAT-GOB-CONC-001, #547 objetivo DINÁMICO) → COMMIT; segundo log del mismo par → aborta USAGE_DOUBLE_LOG (exit 1)",
    "conforme": true
   },
   {
@@ -196,7 +196,7 @@
    "id": "P24.4",
    "ataque": "Denominador R3a: changeset sin consulta → fila de control presente",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "changeset sin consulta → fila de control presente con n_usos=0: sí; denominador desde la adopción V4 (#83): 464/464 con 0 huecos (sin huecos) (R3a)",
+   "observado": "changeset sin consulta → fila de control presente con n_usos=0: sí; denominador desde la adopción V4 (#83): 466/466 con 0 huecos (sin huecos) (R3a)",
    "conforme": true
   },
   {
@@ -210,14 +210,14 @@
    "id": "P24.6",
    "ataque": "A9-B01: retroactivo convergente — outcome.n_usus recalculado en la misma tx",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "primer log retroactivo (#545, con outcome) → COMMIT; outcome.n_usus == filas reales en la MISMA tx: sí (1==1); validate tras republish → ROJO: VEREDICTO: ROJO — 60/61 verificaciones conformes, 1 defecto(s) bloqueante(s); segundo log del mismo par → aborta USAGE_DOUBLE_LOG (A9-B01 cerrado, ADR-020 §1.1)",
+   "observado": "primer log retroactivo (#547, con outcome) → COMMIT; outcome.n_usus == filas reales en la MISMA tx: sí (1==1); validate tras republish → ROJO: VEREDICTO: ROJO — 59/61 verificaciones conformes, 2 defecto(s) bloqueante(s); segundo log del mismo par → aborta USAGE_DOUBLE_LOG (A9-B01 cerrado, ADR-020 §1.1)",
    "conforme": false
   },
   {
    "id": "P24.7",
    "ataque": "A9-D04: juez dentro del hash — H02 VERDE inmediato tras commit telemetrizado",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "commit telemetrizado → [VERDE] H02 INMEDIATO sin republish previo: sí; SSOT_META_STALE ausente: sí; tras republish → VEREDICTO: ROJO — 60/61 verificaciones conformes, 1 defecto(s) bloqueante(s) (A9-D04 cerrado, ADR-020 §1.2)",
+   "observado": "commit telemetrizado → [VERDE] H02 INMEDIATO sin republish previo: sí; SSOT_META_STALE ausente: sí; tras republish → VEREDICTO: ROJO — 59/61 verificaciones conformes, 2 defecto(s) bloqueante(s) (A9-D04 cerrado, ADR-020 §1.2)",
    "conforme": false
   },
   {
@@ -371,7 +371,7 @@
    "id": "P25.22",
    "ataque": "--padre: hash del padre publicado en lectura barata",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "--padre → exit 0 · hash 842cf3c2cf7b9c9c…",
+   "observado": "--padre → exit 0 · hash f758273a94e34d40…",
    "conforme": true
   },
   {
@@ -406,14 +406,14 @@
    "id": "P25.27",
    "ataque": "GSH intacto tras 5 rechazos: preflight_rejects es diario, no invalida a nadie",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "GSH idéntico tras 5 rechazos (842cf3c2cf7b…) · dataset 131→136 / 129→134 — el diario no invalida el expect_hash de nadie",
+   "observado": "GSH idéntico tras 5 rechazos (f758273a94e3…) · dataset 131→136 / 129→134 — el diario no invalida el expect_hash de nadie",
    "conforme": true
   },
   {
    "id": "P25.28",
    "ataque": "latencia_ms en cada rechazo; 10 cotejos < 50 ms cada uno",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "10 rechazos con latencia_ms en salida · max 8.484 ms · media 5.604 ms",
+   "observado": "10 rechazos con latencia_ms en salida · max 5.413 ms · media 4.815 ms",
    "conforme": true
   },
   {
@@ -497,7 +497,7 @@
    "id": "P26.12",
    "ataque": "El bóker consulta permisos, no los posee: 'declarar' no escribe nada",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "'declarar' imprimió la spec SIN escribir: GSH idéntico (842cf3c2cf7b…) · contracts 48→48 — el bóker consulta los permisos, no los posee (sin segunda verdad)",
+   "observado": "'declarar' imprimió la spec SIN escribir: GSH idéntico (f758273a94e3…) · contracts 48→48 — el bóker consulta los permisos, no los posee (sin segunda verdad)",
    "conforme": true
   },
   {
@@ -525,7 +525,7 @@
    "id": "P27.2",
    "ataque": "Cuarentena = retención liberable por el Propietario, GSH intacto",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "cuarentena con acción liberable por el Propietario · GSH idéntico (842cf3c2cf7b…): JEV retiene, no muta",
+   "observado": "cuarentena con acción liberable por el Propietario · GSH idéntico (f758273a94e3…): JEV retiene, no muta",
    "conforme": true
   },
   {
@@ -595,14 +595,14 @@
    "id": "P27.12",
    "ataque": "GSH intacto tras 5 evaluaciones: jev_evaluations es diario",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "GSH idéntico tras 18 evaluaciones (842cf3c2cf7b…) — el diario de JEV no invalida el expect_hash de nadie (como changesets)",
+   "observado": "GSH idéntico tras 18 evaluaciones (f758273a94e3…) — el diario de JEV no invalida el expect_hash de nadie (como changesets)",
    "conforme": true
   },
   {
    "id": "P27.13",
    "ataque": "Ciclo completo: preflight → JEV PASA → amend → validate VERDE total (N/N)",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "preflight APROBADO → JEV PASA(0.2) → amend COMMIT → validate s conformes, 2 defecto(s) bloqueante(s)\n — el enrutamiento vive DENTRO del protocolo",
+   "observado": "preflight APROBADO → JEV PASA(0.2) → amend COMMIT → validate s conformes, 3 defecto(s) bloqueante(s)\n — el enrutamiento vive DENTRO del protocolo",
    "conforme": false
   },
   {
@@ -616,29 +616,29 @@
    "id": "P28.01",
    "ataque": "F14-F01 cerrado: UPDATE…SET e INSERT INTO cazados (regex)",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "P28.01-04: 4/4 conformes",
-   "conforme": true
+   "observado": "P28.01-04: 3/4 conformes",
+   "conforme": false
   },
   {
    "id": "P28.02",
    "ataque": "PREFLIGHT_GATE_OBLIGATORIO: amend directo no salta la pared (D13P-07)",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "P28.01-04: 4/4 conformes",
-   "conforme": true
+   "observado": "P28.01-04: 3/4 conformes",
+   "conforme": false
   },
   {
    "id": "P28.03",
    "ataque": "DB_PATH_GUARD: motor fuera de la raíz aborta (D13P-08/H05)",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "P28.01-04: 4/4 conformes",
-   "conforme": true
+   "observado": "P28.01-04: 3/4 conformes",
+   "conforme": false
   },
   {
    "id": "P28.04",
    "ataque": "check 37: desviación grave abierta → ROJO (HONESTY)",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "P28.01-04: 4/4 conformes",
-   "conforme": true
+   "observado": "P28.01-04: 3/4 conformes",
+   "conforme": false
   },
   {
    "id": "P29",
