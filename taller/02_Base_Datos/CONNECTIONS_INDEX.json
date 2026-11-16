@@ -131,7 +131,7 @@
   {
    "alimenta_gate": true,
    "lectores": {
-    "tgd_capability_check.py": 1,
+    "tgd_capability_check.py": 2,
     "tgd_diagnostic_check.py": 2,
     "tgd_generate_estado.py": 1,
     "tgd_pattern_arbiter.py": 1,
@@ -152,6 +152,7 @@
     "tgd_battery_f11d.py": 1,
     "tgd_battery_f8.py": 6,
     "tgd_battery_f9.py": 7,
+    "tgd_capability_check.py": 1,
     "tgd_checks_v2.py": 4,
     "tgd_connections_check.py": 1,
     "tgd_diagnostic_check.py": 8,
@@ -683,7 +684,7 @@
   {
    "alimenta_gate": false,
    "lectores": {
-    "tgd_capability_check.py": 2
+    "tgd_capability_check.py": 1
    },
    "lectores_gate": [],
    "productor": "CAPACIDADES_SIN_NEGATIVA_DESDE",

@@ -60,8 +60,14 @@ def check_cap_04(cur):
 
 
 def check_cap_05(cur):
-    """CRITERIO-SIN-NEGATIVA (hacia adelante): todo criteria_insert post-ventana
-    exige contraejemplo_estado='EJECUTADO'. Ventana: ssot_meta CAPACIDADES_SIN_NEGATIVA_DESDE."""
+    """CRITERIO-SIN-NEGATIVA (hacia adelante, ADR-074 + ADR-085). La ley habla del EFECTO:
+    una fila NUEVA en criteria insertada por un changeset APLICADO post-ventana exige
+    contraejemplo EJECUTADO. (1) Solo cuentan changesets APLICADOS: la spec de un abortado
+    no inserto nada (antes se leia y daba falso positivo). (2) Un criterio PRE-EXISTENTE
+    citado en una spec post-ventana no es nuevo: se ignora. (3) ANTI-AMNISTIA: si un
+    criterio post-ventana EXISTE en criteria sin contraejemplo y su changeset insertor
+    esta ABORTADO, algo salto la puerta: ROJO."""
+    import json as _j
     v = cur.execute("SELECT value FROM ssot_meta WHERE key='CAPACIDADES_SIN_NEGATIVA_DESDE'").fetchone()
     desde = 0
     if v and v[0]:
@@ -69,27 +75,51 @@ def check_cap_05(cur):
             desde = int(str(v[0]).lstrip('#'))
         except ValueError:
             desde = 0
-    malos = []
-    for cid, sj in cur.execute(
-            "SELECT changeset_id, spec_json FROM changeset_spec WHERE changeset_id > ?", (desde,)).fetchall():
+    aplicados = {r[0] for r in cur.execute("SELECT id FROM changesets WHERE estado='aplicado'")}
+    # codigos PRE-EXISTENTES: los citados por specs hasta la ventana (incluida)
+    previos = set()
+    for (sj,) in cur.execute("SELECT spec_json FROM changeset_spec WHERE changeset_id <= ?", (desde,)).fetchall():
         try:
-            spec = json.loads(sj)
+            sp = _j.loads(sj)
         except (TypeError, ValueError):
             continue
-        for op in spec.get("operations", []):
+        for op in sp.get("operations", []):
+            if isinstance(op, dict) and op.get("op") == "criteria_insert":
+                for cr in op.get("criteria", []):
+                    if isinstance(cr, dict) and cr.get("code"):
+                        previos.add(cr["code"])
+    malos, amnistia = [], []
+    _filas = cur.execute("SELECT changeset_id, spec_json FROM changeset_spec WHERE changeset_id > ?", (desde,)).fetchall()
+    n_specs = len(_filas)
+    for cid, sj in _filas:
+        try:
+            sp = _j.loads(sj)
+        except (TypeError, ValueError):
+            continue
+        for op in sp.get("operations", []):
             if not (isinstance(op, dict) and op.get("op") == "criteria_insert"):
                 continue
             for cr in op.get("criteria", []):
-                code = cr.get("code")
-                est = cur.execute(
-                    "SELECT contraejemplo_estado FROM criteria WHERE code=?", (code,)).fetchone()
-                if not est or est[0] != "EJECUTADO":
-                    malos.append(f"#{cid}:{code}")
+                code = cr.get("code") if isinstance(cr, dict) else None
+                if not code or code in previos:
+                    continue  # FP2: pre-existente citado, no insertado aqui
+                est = cur.execute("SELECT contraejemplo_estado FROM criteria WHERE code=?", (code,)).fetchone()
+                estado = est[0] if est else None
+                if cid in aplicados:
+                    if estado != "EJECUTADO":
+                        malos.append(f"#{cid}:{code}")
+                elif est is not None:
+                    # spec ABORTADA pero la fila EXISTE: atomicidad rota
+                    if estado != "EJECUTADO":
+                        amnistia.append(f"#{cid}:{code}")
     if malos:
-        return False, f"CAP-05 CRITERIO-SIN-NEGATIVA: {malos[:5]} sin contraejemplo EJECUTADO"
-    return True, f"CAP-05: 0 criterios post-{desde} sin negativa ejecutada"
-
-
+        return False, (f"CAP-05 CRITERIO-SIN-NEGATIVA: {malos[:5]} sin contraejemplo EJECUTADO "
+                       f"(changeset aplicado; {n_specs} specs examinadas)")
+    if amnistia:
+        return False, (f"CAP-05 ANTI-AMNISTIA: {amnistia[:5]} existen en criteria con su changeset ABORTADO "
+                       "y sin contraejemplo — la puerta fue saltada")
+    return True, (f"CAP-05: 0 criterios NUEVOS post-{desde} sin negativa ejecutada "
+                  f"({n_specs} specs examinadas post-{desde}, {len(aplicados)} aplicados en la base; pre-existentes exentos)")
 CHECKS_CAP = [
     ("CAP-01", "CAP-01 BIYECCION: conjunto del registro == conjunto del mapa C1, en ambos sentidos (ADR-074)", check_cap_01),
     ("CAP-02", "CAP-02 COMPLETA-EXIGE-EJECUTADO: anti-join COMPLETA - con >=1 criterio EJECUTADO = 0 (ADR-074)", check_cap_02),

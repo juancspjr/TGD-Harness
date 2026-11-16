@@ -1,0 +1,14 @@
+{
+ "N3": {
+  "expected": "ROJO",
+  "ok": false,
+  "det": "CAP-03 EVIDENCIA-FRESCA: ['C02'] con GSH viejo y sin ventana",
+  "armada": true
+ },
+ "N5": {
+  "expected": "ROJO",
+  "ok": false,
+  "det": "CAP-05 CRITERIO-SIN-NEGATIVA: ['#9101:CRIT-N5'] sin contraejemplo EJECUTADO (changeset aplicado; 25 specs examinadas)",
+  "armada": true
+ }
+}

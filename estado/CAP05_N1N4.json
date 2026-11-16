@@ -1,0 +1,28 @@
+{
+ "N1_CAP01": {
+  "expected": "ROJO",
+  "ok": false,
+  "det": "CAP-01 BIYECCION: faltan=[] sobran=['C99']"
+ },
+ "N2_CAP02": {
+  "expected": "ROJO",
+  "ok": false,
+  "det": "CAP-02 COMPLETA-EXIGE-EJECUTADO: ['C01'] sin criterio EJECUTADO"
+ },
+ "N3_CAP03": {
+  "expected": "ROJO",
+  "ok": true,
+  "det": "CAP-03: evidencia fresca o ventana declarada"
+ },
+ "N4_CAP04": {
+  "expected": "ROJO",
+  "ok": false,
+  "det": "CAP-04 SIN-HUERFANA: ['C04'] sin modulos ni elements_ref y no declarada"
+ },
+ "veredicto": {
+  "N1": true,
+  "N2": true,
+  "N3": false,
+  "N4": true
+ }
+}

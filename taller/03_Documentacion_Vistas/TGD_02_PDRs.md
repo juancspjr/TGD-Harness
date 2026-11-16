@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `829001a90deb112f1b777249bfcc37e88566ccb19b31449843e32596579fb5bd` · 42 registros · 68 criterios verificables
+> GLOBAL_STATE_HASH: `f5046ad50abc7a90dd696f376d6769508252a013f906f23fa9957bd443f1c238` · 43 registros · 69 criterios verificables
 
 ## Índice
 
@@ -34,6 +34,7 @@
 | ADR-081 | NEW-E: citar la ley vs cablear el proyecto (detector AST de constantes) | accepted | 1 |
 | ADR-082 | JEV: modelo de decisiones con punto unico de configuracion y clave del entorno | accepted | 1 |
 | ADR-084 | Aislamiento del observador: copia de fixture WAL-safe y guarda de GSH | accepted | 1 |
+| ADR-085 | CAP-05: criterio sin negativa por efecto, con anti-amnistia y profundidad | accepted | 1 |
 | ADR-086 | Identidad de la copia del fixture y reporte de familia con sub-prueba nombrada | accepted | 1 |
 | ADR-CAFE-01 | Política de inventario y cobro de la cafetería | accepted | 2 |
 | PDR-000 | Principios operativos del taller | accepted | 2 |
@@ -314,6 +315,18 @@
 | Código | Criterio | Severidad | Cotejo por script |
 |---|---|---|---|
 | `CRIT-084-1` | toda copia de fixture nace de la base con sqlite backup (WAL-safe) y su GSH coincide; base sucia -> FIXTURE_BASE_INCONSISTENTE | bloqueante | estado/DET_NEGATIVA.json (vieja 0 / nueva 10) |
+
+## ADR-085 — CAP-05: criterio sin negativa por efecto, con anti-amnistia y profundidad
+
+**Estado:** accepted · **Fecha:** 2026-11-16 · **Dominio:** proceso
+
+**Decisión.** CAP-05 · CRITERIO-SIN-NEGATIVA POR EFECTO Y CON PROFUNDIDAD (enmienda de ADR-074). Tres defectos medidos: (1) leia la spec del changeset ABORTADO (#546) porque no filtraba estado='aplicado'; (2) el filtro era sobre la spec (intencion) y no sobre la fila nueva de criteria (efecto) — un criterio pre-existente citado en una spec post-ventana se auto-eximia; (3) FOR ... IN CUR.EXECUTE con un CUR.EXECUTE interno en el mismo cursor ABANDONA la iteracion externa: evaluaba 1 de N (N5 disparo en C2 solo porque su payload era la primera fila). Ahora: solo changesets aplicados; pre-existentes (declarados por spec <= CAP_DESDE) exentos; criterio nuevo post-ventana exige EJECUTADO; ANTI-AMNISTIA si la fila existe con su changeset abortado sin negativa (la puerta fue saltada); materializacion con fetchall y DENOMINADOR DE ITERACION (specs examinadas, no el tamano de un set). Cinco lados ejecutados: base, FP abortada, FN aplicada, anti alcanzable, profundidad 3/3.
+
+**Criterios verificables**
+
+| Código | Criterio | Severidad | Cotejo por script |
+|---|---|---|---|
+| `CRIT-085-1` | CAP-05: solo aplicados; pre-existentes exentos; criterio nuevo sin EJECUTADO ROJO; anti-amnistia si la fila existe con su changeset abortado; profundidad 3/3 y denominador de iteracion | bloqueante | estado/CAP05_O1O2.json + estado/CAP05_ANTI.json |
 
 ## ADR-086 — Identidad de la copia del fixture y reporte de familia con sub-prueba nombrada
 

@@ -1,26 +1,24 @@
 {
  "real": {
-  "gsh": "829001a90deb112f1b777249bfcc37e88566ccb19b31449843e32596579fb5bd",
-  "max_changeset": 548,
-  "changesets_aplicados": 469,
+  "gsh": "f5046ad50abc7a90dd696f376d6769508252a013f906f23fa9957bd443f1c238",
+  "max_changeset": 549,
+  "changesets_aplicados": 470,
   "adv_umbral": "#528",
   "adv_frescura_desde": "#529",
   "cap_desde": "#525",
   "capacidades": 23,
-  "criterios": 227,
-  "criterios_ejecutado": 20,
+  "criterios": 228,
+  "criterios_ejecutado": 21,
   "deudas_abiertas": 36,
   "contratos": 48,
   "validate": {
-   "veredicto": "ROJO",
-   "n_conformes": 60,
+   "veredicto": "VERDE",
+   "n_conformes": 61,
    "n_total": 61,
-   "rojos": [
-    "CAP-05"
-   ]
+   "rojos": []
   },
   "denominador": "fijo: len(PRUEBAS)=95 (SIN registro de ciclo de vida: O-C pendiente)",
-  "generado": "2026-11-16T14:23:04",
+  "generado": "2026-11-16T14:41:21",
   "derivado_de": [
    "ssot_meta",
    "changesets",
@@ -32,27 +30,25 @@
   ]
  },
  "viejo_afirmado": {
-  "gsh": "829001a90deb112f1b777249bfcc37e88566ccb19b31449843e32596579fb5bd",
-  "max_changeset": 548,
-  "changesets_aplicados": 469,
+  "gsh": "f5046ad50abc7a90dd696f376d6769508252a013f906f23fa9957bd443f1c238",
+  "max_changeset": 549,
+  "changesets_aplicados": 470,
   "adv_umbral": "#528",
   "adv_frescura_desde": "#529",
   "cap_desde": "#525",
   "capacidades": 23,
-  "criterios": 227,
-  "criterios_ejecutado": 20,
+  "criterios": 228,
+  "criterios_ejecutado": 21,
   "deudas_abiertas": 36,
   "contratos": 48,
   "validate": {
-   "veredicto": "ROJO",
-   "n_conformes": 60,
+   "veredicto": "VERDE",
+   "n_conformes": 61,
    "n_total": 61,
-   "rojos": [
-    "CAP-05"
-   ]
+   "rojos": []
   },
   "denominador": "fijo: len(PRUEBAS)=95 (SIN registro de ciclo de vida: O-C pendiente)",
-  "generado": "2026-11-16T14:23:04",
+  "generado": "2026-11-16T14:41:21",
   "derivado_de": [
    "ssot_meta",
    "changesets",
@@ -71,13 +67,13 @@
  "negativa": {
   "manipulado": {
    "adv_umbral": null,
-   "max_changeset": 547
+   "max_changeset": 548
   },
   "detectadas": [
    {
     "claim": "max_changeset",
-    "afirmado": 547,
-    "real": 548,
+    "afirmado": 548,
+    "real": 549,
     "code": "ESTADO_FALSO"
    },
    {
