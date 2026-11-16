@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-16T01:18:03",
+  "generated_at": "2026-11-16T04:01:05",
   "ssot": {
     "version": "3.0",
     "db_file": "02_Base_Datos\\tgd_core.db",
@@ -9,7 +9,7 @@
     "foreign_key_violations": 0
   },
   "anclajes": {
-    "global_state_hash": "842cf3c2cf7b9c9c61f483f91cb290f0bf36a48a0c3ff11393b35741f330c86f",
+    "global_state_hash": "f758273a94e34d4040b2423e6e500d61fdc6f2f62b5b71764a639ce2cc24ad8f",
     "global_state_hash_def": "sha256 del dump canónico de las tablas gobernadas (tgd_common.TABLES) — no del archivo binario",
     "application_id": 1413956659,
     "trigger_inventory_sha256": "7888f1ee4cb8814356834117115745c4efc9dffabdec31464e8fba673edd65c8",
@@ -17,14 +17,14 @@
       "tgd_amend.py": "2d52c34105edf6b68fcdefe06f1e8f4b6b7826af3c992f0cd564b54526202630",
       "tgd_apply_change.py": "315ac5da1d056dcd016235b6fda8361a75a6644c292909a810046a76ebce8039",
       "tgd_audit.py": "529f9d97594ab4108435802013854b122afc06889a87245f587cad5a4a24598d",
-      "tgd_battery.py": "df104e9119fa99b06b9bfd51a5f5c7632ec5c6ead522f1255c431b8d9d20decd",
+      "tgd_battery.py": "e09bd476479655bc02f7df0afdc3d88c2d3a193bcee03744465413d6dbb45bc7",
       "tgd_battery_f10.py": "d6949ce549c6e6b010fbb83691db7c57c143b268191fb2580aa221b72ec382f5",
       "tgd_battery_f11.py": "ae4c99c8a2eb87683f572ceb4816f4088929fe8b1b7fa09032dca6ae0dba44ac",
       "tgd_battery_f11b.py": "497275ecf72e664480ebd39ebf3ada2eacc02f8724037ddba58ef48e4bcf134f",
       "tgd_battery_f11c.py": "b80d0494113a8572004c5804d39cc2c4155181edd9f05f31232028e0b497bdf4",
       "tgd_battery_f11d.py": "3e342da120e896bf0257b5d0f7186e39b436e57d600d73634c7f4cb08fc3ed5b",
-      "tgd_battery_f15.py": "64c44543ba76577469b2192a367ec546ce672639ac1a6e89aeb360879847303d",
-      "tgd_battery_f16.py": "455cb6985d654e629c79af05565ab6a2f7c91c12e9ca4036fd65321334a8fb24",
+      "tgd_battery_f15.py": "e28a46ccde4eaac0d75f9f5810b9f6b99fd10de2550ef1ee1ebe0d8083032e6f",
+      "tgd_battery_f16.py": "de1a371770293fe411283476c98bce736a74008577ad53886b483ecb5bfc6ea8",
       "tgd_battery_f8.py": "0b595492662776aa01cf2af9bfd0a0111f19494cb9fd0e8a212161cf5e4c9bbb",
       "tgd_battery_f9.py": "4104a20e56c3a9745f90e7cd52b4d45e1b1310e3f1d2061dceb2c5065512c4da",
       "tgd_broker.py": "ec8249b6b9c52c656ec21b2c3a1189034e20469bff9a960e52e4c2d48a12d13f",
@@ -64,13 +64,13 @@
       "tgd_validate.py": "455dc4feff1d7bff2c4fdf940ed7aacfa1649ef1f4ba560e68257bc6e267f4b3"
     },
     "vistas": {
-      "README.md": "86754d1c7866745019ebe4dd38adc390b915a9f9af6af80bd1b809357d432bff",
-      "TGD_01_ADRs.md": "f22fe3ae6b3964eed1b347270faada19d153fae2960f00230a75dedb05119be9",
-      "TGD_02_PDRs.md": "dd2c6f7c4f481d45e59186538c6269d02059dedf16b6f65334c03e066d3a07c2",
-      "TGD_03_DFDs.md": "de98edd34d4c65f7b19e1828c41e8e0e17cb4a6bb7cbb02f089ed90b7db5e151",
-      "TGD_07_SSoT_DB.md": "3759489432b36bff7c821faccd76704f8abbfd8716e26c3aff7f042cb1079b9d",
+      "README.md": "0799e367b47930a46a4d6ec04bf7980fe4fc7102ce0dd6fcdd8383995a600616",
+      "TGD_01_ADRs.md": "404dfd3d73f0acde2ccc24b0729b8cf333e922429dd613227574b56b365ff01d",
+      "TGD_02_PDRs.md": "8a27f65a55aa55a6b28e8b92014f7bcbeae8acdd70219c2fbe3e1ee74d490502",
+      "TGD_03_DFDs.md": "badaf238a9a8c24f7352cf1632d774ce8440f785eda50598b0091bf0a4af141d",
+      "TGD_07_SSoT_DB.md": "e534ca2a92fa3f08b7aa2648279cf48b60aec3dbd817f0d1d9e806bf69fe802e",
       "mermaid/er_ssot.mmd": "df593af30639586e2d532e3584674aebb1ea11753ac7365e2564f7983c623608",
-      "mermaid/flujo_puerta.mmd": "7aad5948fa995cdecba34dbf813f0fb8d535cecc70db676ca20ce2f62307ba4b",
+      "mermaid/flujo_puerta.mmd": "13d9e33157e50f968df7a85e2afdea6057b34bb78858c98489717981315192ed",
       "mermaid/mapa_capacidades.mmd": "87a7e30e8c156b62ab4fdd3c5eb439ee1cf108b763657b449370be02578b9da5",
       "mermaid/mapa_deudas.mmd": "68acfae63fc3ca5f54b781bfe77b65b321fb80f52f30a3b9ef2e8eb756306e5f",
       "mermaid/mapa_patrones.mmd": "cf4324bd95c842dc4cd1522157376d64a73d291a1e0d46d98d44aedf6375e106",
@@ -83,14 +83,14 @@
     },
     "tablas_gobernadas": {
       "contracts": 48,
-      "criteria": 225,
+      "criteria": 226,
       "debts": 53,
-      "decisions": 92,
-      "dependencies": 671,
+      "decisions": 93,
+      "dependencies": 674,
       "domain_bindings": 36,
       "domain_literals": 59,
       "elements": 46,
-      "entities": 304,
+      "entities": 305,
       "figure_labels": 88,
       "flows": 88,
       "processes": 22,
@@ -99,12 +99,12 @@
       "stores": 16,
       "system_pattern_usage": 26,
       "system_patterns": 42,
-      "tasks": 273
+      "tasks": 274
     },
     "changesets": {
-      "aplicadas": 467,
-      "abortadas": 78,
-      "sha256": "271abbd5a4397b75f651d79499dc391776d2a5ae48faad481e60c9ee62b0e9ec"
+      "aplicadas": 468,
+      "abortadas": 79,
+      "sha256": "9a4349a3b394045aa37c4467ec7175e27c7aadb565f964e61214ee08009c5daa"
     },
     "publicaciones": {
       "n_publicadas": 26,
@@ -119,17 +119,17 @@
       },
       "ssot_meta": {
         "excluye": "TX_OWNER",
-        "sha256": "0811fe0b9d58f441717d7088c8a55e646aaf89eab27bdeb75106bcdbec97eb8e"
+        "sha256": "aa2a4ff67dd86f468842eea071fa7640235894ed8a9ede5098f934aa16407190"
       },
       "views": {
-        "sha256": "bc8acc2aa38af79353ff1c98a2c7d1522983c0963218c960ea2c54fa5467ced1"
+        "sha256": "5203b3ee393f5415adca1c48f15c1bef69180d134826fe8651a38eac281f9639"
       },
       "changeset_spec": {
-        "sha256": "4f02d05b0b6d6ea4173428e177940b5ee25f7d40e85bc76cde386bb674c7fd42",
+        "sha256": "a97d45cad7b3c8f0af65e979c74400135a0e8186bb9120937264d2ce997e5a35",
         "def": "sha256 del dump canónico de la tabla completa (por changeset_id); verificación: SPEC_ANCLA_ROTA en NEW-02 (F22-K R.5.3 midió el ataque; F22-L lo cierra)"
       },
       "changeset_outcome": {
-        "sha256": "9f93d4ea659602ee5cd5d47f2833574832ddcb4ffc50f3aebf055fcd66e1c191",
+        "sha256": "88dd7ef993ab1eb16d08c287cf779f95602aed3e64f65932c9cfc491076a2286",
         "def": "Fase 8: sha256 del diario de outcomes del juez (denominador de telemetría, ADR-019); None en bases pre-V4 legítimas"
       }
     },
@@ -142,6 +142,7 @@
         "BATTERY_BAT_F.log": "31bb2091d4f883dded2ee6b88f5c72a1fda9334b43b537ac7406384512032157",
         "BATTERY_C2_FIX_D2.log": "f29b671427ced3e12f46171e39acae0b3b98fb94427f966953d6deb1f2aba287",
         "BATTERY_C2_LOTE.log": "6968b2c457fb4e29d119174650455a46b36586e7b54a62916e19c41cc8737be1",
+        "BATTERY_DET.log": "f9fdc631fd4309690feb2bcf3fa531e31617b63b9ce8669468834f7391cc9ef4",
         "BATTERY_F84S2_EXTRACTORES.log": "574fd8d23ececee706b6bc80859fca760f8d9603c0502049356c4a8e3483c6e6",
         "BATTERY_INSTR.log": "99d291720473fd1c9fcd6c9241c90999db0f8cf2af942914c3bafe9c42668ce1",
         "BATTERY_LOTE1_B1.log": "71417b94f069d671754fcb0ce3999f577371a7e46dd09247e5fb72b4b5145f93",
@@ -309,7 +310,7 @@
         "onboarding/TGD_Core_Evolution.zip": "4a6e333efd99acfb553394ad0db275524de6ec2a36b842b92ece953131e151ad",
         "onboarding/microtest_scoreboard_semilla.json": "f847f7f5bbf02a8b6d54591ec51a8dfe4595e58da2b98ca1d1bd2a55fc46b3cf",
         "onboarding/test_microtest_onboardeado.py": "fc7c31d248368261a103c4b0b15b70f5854b4bccb7cad533613fc0c01e59071f",
-        "p29_f16_bateria.log": "aa967b8989ba263671cda5cb7ec0acaa1cfb7639cafe375458ef678e494a14fe",
+        "p29_f16_bateria.log": "413dbed0fc40efa71762f4b91003638b56d670343d190fb46fa857aea220f63d",
         "p29_f16_bateria_prev_t11adv.log": "8888bc5186b58b69ef08633de030718143a20a43a2b1eb6ad7b1955e689b51ed",
         "plan_f15.log": "85af55280f4c6b759331a76ecea6d9f9c44245a6005fa67eb891bea3a7bf3ca9",
         "pruebas_f22qt12f2.json": "96478531f4719a083a56961b5ce346db2755dcebffb77c0564292d8eff27d985",
@@ -451,12 +452,12 @@
     }
   },
   "informativo_no_ancla": {
-    "db_file_sha256": "32848440453f0384142c5a0b0bd220976979f4163936ecbd17eb0709e3681fc1",
-    "db_file_bytes": 16416768,
+    "db_file_sha256": "b16397931db17677a133275773aa4c5ebfb29a84ec789372b671934bfd3f9063",
+    "db_file_bytes": 16465920,
     "tablas_todas": {
-      "audit_findings": 393,
+      "audit_findings": 395,
       "audit_reasoning": 133,
-      "audit_sessions": 136,
+      "audit_sessions": 138,
       "broker_events": 8,
       "capabilities": 23,
       "capability_checks": 31,
@@ -465,24 +466,24 @@
       "capability_edges": 45,
       "capability_modules": 76,
       "capability_ops": 46,
-      "changeset_outcome": 463,
-      "changeset_spec": 385,
-      "changesets": 545,
+      "changeset_outcome": 465,
+      "changeset_spec": 387,
+      "changesets": 547,
       "contracts": 48,
-      "criteria": 225,
+      "criteria": 226,
       "debts": 53,
-      "decisions": 92,
+      "decisions": 93,
       "defect_log": 50628,
       "deliverables": 3,
-      "dependencies": 671,
+      "dependencies": 674,
       "domain_bindings": 36,
       "domain_literals": 59,
       "elements": 46,
-      "entities": 304,
+      "entities": 305,
       "figure_labels": 88,
       "flows": 88,
-      "graph_derivations": 24,
-      "impact_analyses": 11687,
+      "graph_derivations": 25,
+      "impact_analyses": 12092,
       "jev_evaluations": 13,
       "pattern_absorptions": 1,
       "pattern_proposals": 25,
@@ -494,7 +495,7 @@
       "stores": 16,
       "system_pattern_usage": 26,
       "system_patterns": 42,
-      "tasks": 273,
+      "tasks": 274,
       "views": 26
     },
     "nota": "H09: el sha del ARCHIVO binario y los contadores completos crecen con cada corrida del juez y con cada re-publicación, y por diseño no se cotejan; el DIARIO del juez sí está anclado por PREFIJO (anclajes.diarios, fase 5): las filas hasta hasta_id quedan bajo firma y las posteriores viven sin ancla hasta la próxima publicación (DEUDA-H16)."
@@ -516,7 +517,7 @@
   ],
   "firma": {
     "algoritmo": "hmac-sha256",
-    "digest": "ae9b76a969b303cd88fcbe9f01310e72a6f5399fb618ae248560d928ec003a3a",
+    "digest": "e9d4fc4454ab8caba2048f3f4ba0ba1290c3d09e50b712cb84a347a4e4b567bc",
     "nota": "HMAC-SHA256 sobre el JSON canónico de este manifiesto sin el campo firma (clave raíz del motor, ADR-015; DEUDA-H15: criptografía declarativa)."
   }
 }

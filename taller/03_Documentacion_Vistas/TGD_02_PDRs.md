@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `842cf3c2cf7b9c9c61f483f91cb290f0bf36a48a0c3ff11393b35741f330c86f` · 40 registros · 66 criterios verificables
+> GLOBAL_STATE_HASH: `f758273a94e34d4040b2423e6e500d61fdc6f2f62b5b71764a639ce2cc24ad8f` · 41 registros · 67 criterios verificables
 
 ## Índice
 
@@ -33,6 +33,7 @@
 | ADR-080 | Conformidad de forma condicional y referencia fechada (B1) | accepted | 1 |
 | ADR-081 | NEW-E: citar la ley vs cablear el proyecto (detector AST de constantes) | accepted | 1 |
 | ADR-082 | JEV: modelo de decisiones con punto unico de configuracion y clave del entorno | accepted | 1 |
+| ADR-084 | Aislamiento del observador: copia de fixture WAL-safe y guarda de GSH | accepted | 1 |
 | ADR-CAFE-01 | Política de inventario y cobro de la cafetería | accepted | 2 |
 | PDR-000 | Principios operativos del taller | accepted | 2 |
 | PDR-001 | Flujo secuencial de subagentes con caché compartida | accepted | 2 |
@@ -300,6 +301,18 @@
 | Código | Criterio | Severidad | Cotejo por script |
 |---|---|---|---|
 | `CRIT-082-1` | JEV: clave solo del entorno, endpoint/modelo en un punto, sin proxy, par invertido (benigna baja, hostil alta); evaluaciones de chat invalidas | bloqueante | estado/JEV_SONDA_RESUMEN.json + jev_ok 0.59 |
+
+## ADR-084 — Aislamiento del observador: copia de fixture WAL-safe y guarda de GSH
+
+**Estado:** accepted · **Fecha:** 2026-11-16 · **Dominio:** proceso
+
+**Decisión.** AISLAMIENTO-DEL-OBSERVADOR (ADR-083). Los fixtures de bateria copiaban el taller con shutil.copytree y EXCLUIAN *.db-wal/*.db-shm: si habia commits en el WAL, la copia nacia sin ellos y el fixture era NO DETERMINISTA (la misma pregunta daba fired distinto entre corridas; el orden inverso cambiaba el codigo). (1) La copia de la base se toma con la API sqlite3.backup (WAL-safe) en tgd_battery._snapshot_db, usada por _copia de tgd_battery, f15 y f16. (2) Guarda: si el GSH de la copia difiere del de la base, aborta FIXTURE_BASE_INCONSISTENTE — el fixture no corre sobre estado ajeno. (3) Negativa ejecutada: base con 10 filas solo en WAL -> copia vieja 0 (pierde hasta la tabla), copia nueva 10. (4) Cuarta ocurrencia de la clase (defect_log escrito por validate, validate instrumentado, arbitro inflando el censo, fixture sobre base sucia): la regla es general, no de f11c.
+
+**Criterios verificables**
+
+| Código | Criterio | Severidad | Cotejo por script |
+|---|---|---|---|
+| `CRIT-084-1` | toda copia de fixture nace de la base con sqlite backup (WAL-safe) y su GSH coincide; base sucia -> FIXTURE_BASE_INCONSISTENTE | bloqueante | estado/DET_NEGATIVA.json (vieja 0 / nueva 10) |
 
 ## ADR-CAFE-01 — Política de inventario y cobro de la cafetería
 

@@ -110,10 +110,46 @@ def _linea_veredicto(salida):
 # + regeneración de vistas) con un bypass de disparadores por código propio:
 # la única ancla que queda es el manifiesto firmado — y debe bastar.
 
+def _snapshot_db(origen, copia):
+    """AISLAMIENTO-DEL-OBSERVADOR (ADR-083): la copia de la base se toma con la API
+    de backup de sqlite (WAL-safe), no copiando el archivo: un .db-wal pendiente
+    hacia que la copia perdiera commits y el fixture fuera NO DETERMINISTA."""
+    import sqlite3
+    o = os.path.join(origen, "02_Base_Datos", "tgd_core.db")
+    d = os.path.join(copia, "02_Base_Datos", "tgd_core.db")
+    if not os.path.isfile(o):
+        return
+    src = sqlite3.connect("file:" + o.replace("\\", "/") + "?mode=ro", uri=True)
+    dst = sqlite3.connect(d)
+    try:
+        src.backup(dst)
+    finally:
+        dst.close()
+        src.close()
+
+
+def _gsh_db(raiz):
+    import sqlite3 as _s
+    p = os.path.join(raiz, "02_Base_Datos", "tgd_core.db")
+    if not os.path.isfile(p):
+        return None
+    c = _s.connect("file:" + p.replace("\\", "/") + "?mode=ro", uri=True)
+    try:
+        r = c.execute("SELECT value FROM ssot_meta WHERE key='GLOBAL_STATE_HASH'").fetchone()
+        return r[0] if r else None
+    finally:
+        c.close()
+
+
 def _copia():
     tmp = tempfile.mkdtemp(prefix="tgd_adversarial_")
     copia = os.path.join(tmp, "TGD_Audit_Package")
     shutil.copytree(RAIZ, copia, ignore=_ignorar_copias)
+    _snapshot_db(RAIZ, copia)
+    g0, g1 = _gsh_db(RAIZ), _gsh_db(copia)
+    if g0 and g1 and g0 != g1:
+        raise RuntimeError(f"FIXTURE_BASE_INCONSISTENTE: la copia nace con GSH {g1[:16]} != base {g0[:16]} "
+                           "— el fixture no corre sobre estado ajeno")
     return tmp, copia
 
 

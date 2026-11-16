@@ -2,7 +2,7 @@
 
 > Este documento describe `tgd_core.db`, la fuente única de verdad del Taller 3.0. Se genera desde la propia base (ADR-010): el esquema se lee con PRAGMA, no se recuerda de memoria.
 >
-> GLOBAL_STATE_HASH: `842cf3c2cf7b9c9c61f483f91cb290f0bf36a48a0c3ff11393b35741f330c86f`
+> GLOBAL_STATE_HASH: `f758273a94e34d4040b2423e6e500d61fdc6f2f62b5b71764a639ce2cc24ad8f`
 
 ## El paradigma
 
@@ -21,7 +21,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 
 ## Esquema — tablas y columnas
 
-### `audit_findings` — 393 fila(s)
+### `audit_findings` — 395 fila(s)
 
 
 
@@ -53,7 +53,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | contenido | TEXT | — |
 | referencia | TEXT | — |
 
-### `audit_sessions` — 136 fila(s)
+### `audit_sessions` — 138 fila(s)
 
 
 
@@ -169,11 +169,11 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | capability_id | TEXT | PK |
 | op | TEXT | PK |
 
-### `changeset_outcome` — 463 fila(s) al render de esta vista
+### `changeset_outcome` — 465 fila(s) al render de esta vista
 
 denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin consulta de memoria (ADR-019; diario del juez). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
-### `changeset_spec` — 385 fila(s)
+### `changeset_spec` — 387 fila(s)
 
 
 
@@ -184,7 +184,7 @@ denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin con
 | spec_json | TEXT | — |
 | ts | TEXT | — |
 
-### `changesets` — 545 fila(s) al render de esta vista
+### `changesets` — 547 fila(s) al render de esta vista
 
 transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -206,7 +206,7 @@ contratos por archivo generados por AST (ADR-003, F09)
 | generador | TEXT | — |
 | ts_sincronizado | TEXT | — |
 
-### `criteria` — 225 fila(s)
+### `criteria` — 226 fila(s)
 
 criterios verificables con código estable, por decisión
 
@@ -234,7 +234,7 @@ criterios verificables con código estable, por decisión
 | plazo | TEXT | — |
 | estado | TEXT | — |
 
-### `decisions` — 92 fila(s)
+### `decisions` — 93 fila(s)
 
 Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 
@@ -269,7 +269,7 @@ observaciones del juez (diario; crece con cada validación). Contador vivo recal
 | changeset_id | INTEGER | — |
 | ts | TEXT | — |
 
-### `dependencies` — 671 fila(s)
+### `dependencies` — 674 fila(s)
 
 grafo de impacto: aristas tipadas autoriza/implementa/valida/afecta/deriva; decaen con estado/motivo (event sourcing, ADR-015), jamás DELETE físico
 
@@ -315,7 +315,7 @@ alfabetos cerrados de literales de dominio
 | ref_decision | TEXT | — |
 | estado | TEXT | — |
 
-### `entities` — 304 fila(s)
+### `entities` — 305 fila(s)
 
 
 
@@ -357,7 +357,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | estado | TEXT | — |
 | motivo | TEXT | — |
 
-### `graph_derivations` — 24 fila(s)
+### `graph_derivations` — 25 fila(s)
 
 
 
@@ -371,7 +371,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | detalle | TEXT | — |
 | ts | TEXT | — |
 
-### `impact_analyses` — 11687 fila(s)
+### `impact_analyses` — 12092 fila(s)
 
 
 
@@ -558,7 +558,7 @@ almacenes D1–D9 y particiones de D4, con escritor único
 | proyecto_id | TEXT | — |
 | requiere_revalidacion | INTEGER | — |
 
-### `tasks` — 273 fila(s)
+### `tasks` — 274 fila(s)
 
 
 
@@ -1431,6 +1431,7 @@ erDiagram
 | ADR-080 | CRIT:CRIT-080-1 | deriva | active |
 | ADR-081 | CRIT:CRIT-081-1 | deriva | active |
 | ADR-082 | CRIT:CRIT-082-1 | deriva | active |
+| ADR-084 | CRIT:CRIT-084-1 | deriva | active |
 | ADR-CAFE-01 | CRIT:CAFE_ESCRITOR_UNICO | deriva | active |
 | ADR-CAFE-01 | CRIT:CAFE_NADA_SQL_LIBRE | deriva | active |
 | ADR-CAFE-01 | P-BODEGA | autoriza | active |
@@ -1589,8 +1590,10 @@ erDiagram
 | tgd_battery_f11c.py | tgd_graph.py | usa | active |
 | tgd_battery_f11d.py | tgd_battery_f11.py | usa | active |
 | tgd_battery_f11d.py | tgd_common.py | usa | active |
+| tgd_battery_f15.py | tgd_battery.py | usa | active |
 | tgd_battery_f15.py | tgd_common.py | usa | active |
 | tgd_battery_f15.py | tgd_preflight.py | usa | active |
+| tgd_battery_f16.py | tgd_battery.py | usa | active |
 | tgd_battery_f8.py | tgd_battery.py | usa | active |
 | tgd_battery_f8.py | tgd_common.py | usa | active |
 | tgd_battery_f9.py | tgd_battery.py | usa | active |
@@ -1749,6 +1752,7 @@ erDiagram
 | CRIT:CRIT-083-4 | almacen_logico | Criterio CRIT-083-4 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-069. | ADR-069 |
 | CRIT:CRIT-083-5 | almacen_logico | Criterio CRIT-083-5 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-050. | ADR-050 |
 | CRIT:CRIT-083-6 | almacen_logico | Criterio CRIT-083-6 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-070. | ADR-070 |
+| CRIT:CRIT-084-1 | almacen_logico | Criterio CRIT-084-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-084. | ADR-084 |
 | CRIT:D8_RECONSTRUCTIBLE | almacen_logico | Criterio verificable D8_RECONSTRUCTIBLE (bloqueante) | Nodo de cobertura ADR-032: criterio D8_RECONSTRUCTIBLE de la decisión ADR-009 (derivado de criteria.decision_id; bloqueante). | ADR-009 |
 | CRIT:DEBT_EXPIRED_BLOCKING | almacen_logico | Criterio verificable DEBT_EXPIRED_BLOCKING (bloqueante) | Nodo de cobertura ADR-032: criterio DEBT_EXPIRED_BLOCKING de la decisión PDR-007 (derivado de criteria.decision_id; bloqueante). | PDR-007 |
 | CRIT:DEBT_UNSIGNED | almacen_logico | Criterio verificable DEBT_UNSIGNED (bloqueante) | Nodo de cobertura ADR-032: criterio DEBT_UNSIGNED de la decisión PDR-007 (derivado de criteria.decision_id; bloqueante). | PDR-007 |
@@ -2579,6 +2583,8 @@ erDiagram
 | 543 | F22-Q-V8.5 · F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `1a1836d3bd… → e691f9affe…` |
 | 544 | F22-Q-V8.5 r3: LOTE-2 CS1 — B5: detector citar-vs-cablear en NEW-E; C16/C17 a PARCIAL | 5 | aplicado | `e691f9affe… → 503d08924e…` |
 | 545 | F22-Q-V8.5 r3: LOTE-2 CS3 — JEV config point (clave del entorno, modelo de decisiones) y C05 a PARCIAL | 5 | aplicado | `503d08924e… → 842cf3c2cf…` |
+| 546 | ABORT tgd_amend: UNIQUE constraint failed: criteria.code | 0 | abortado | `842cf3c2cf… → 842cf3c2cf…` |
+| 547 | F22-Q-V8.5 r3: DET — copia de fixture WAL-safe (sqlite backup) y guarda de GSH; criterio AISLAMIENTO-DEL-OBSERVADOR | 5 | aplicado | `842cf3c2cf… → f758273a94…` |
 
-Contadores al render: changesets **545** · defect_log **50628** · views **16** · changeset_outcome **463** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
+Contadores al render: changesets **547** · defect_log **50628** · views **16** · changeset_outcome **465** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
 

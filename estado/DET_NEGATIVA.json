@@ -1,0 +1,9 @@
+{
+ "base": 10,
+ "copia_vieja": 0,
+ "copia_nueva": 10,
+ "vieja_pierde": true,
+ "nueva_conserva": true,
+ "negativa_armada": true,
+ "criterio": "AISLAMIENTO-DEL-OBSERVADOR: la copia se toma con sqlite backup (WAL-safe), no copiando el archivo"
+}

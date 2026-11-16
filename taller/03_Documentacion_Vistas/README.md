@@ -2,14 +2,14 @@
 
 > README dinámico: lo regenera P9 (Generador de README) desde el SSoT tras cada cambio estructural (PDR-005). No se escribe a mano ni envejece.
 >
-> GLOBAL_STATE_HASH: `842cf3c2cf7b9c9c61f483f91cb290f0bf36a48a0c3ff11393b35741f330c86f`
+> GLOBAL_STATE_HASH: `f758273a94e34d4040b2423e6e500d61fdc6f2f62b5b71764a639ce2cc24ad8f`
 
 El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`, ADR-010). La tríada documental, el README y los diagramas son vistas regeneradas por script; la coherencia no se declara, se calcula.
 
 ## Estado del sistema
 
-- Decisiones Nivel 1: **92** (52 ADRs · 40 PDRs)
-- Criterios verificables con código estable: **225**
+- Decisiones Nivel 1: **93** (52 ADRs · 41 PDRs)
+- Criterios verificables con código estable: **226**
 - Procesos en el DFD: **22** · Almacenes D1–D9: **16**
 - Flujos activos (rutas): **81** · Átomos del diccionario: **46**
 - Contratos de código vigentes: **48** (generados por AST)
@@ -21,14 +21,14 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_amend.py` | 31 | 7 | ADR-010 ADR-012 ADR-015 PDR-011 |
 | `tgd_apply_change.py` | 25 | 2 | ADR-001 ADR-006 ADR-010 |
 | `tgd_audit.py` | 10 | 2 | ADR-014 ADR-021 ADR-024 |
-| `tgd_battery.py` | 30 | 8 | — |
+| `tgd_battery.py` | 32 | 8 | — |
 | `tgd_battery_f10.py` | 9 | 3 | ADR-010 |
 | `tgd_battery_f11.py` | 24 | 2 | — |
 | `tgd_battery_f11b.py` | 15 | 2 | ADR-010 ADR-012 |
 | `tgd_battery_f11c.py` | 23 | 5 | ADR-010 ADR-011 ADR-012 PDR-009 |
 | `tgd_battery_f11d.py` | 19 | 2 | — |
-| `tgd_battery_f15.py` | 7 | 2 | ADR-026 |
-| `tgd_battery_f16.py` | 13 | 0 | ADR-027 |
+| `tgd_battery_f15.py` | 7 | 3 | ADR-026 |
+| `tgd_battery_f16.py` | 13 | 1 | ADR-027 |
 | `tgd_battery_f8.py` | 17 | 2 | ADR-012 ADR-019 PDR-009 |
 | `tgd_battery_f9.py` | 5 | 2 | ADR-010 ADR-020 |
 | `tgd_broker.py` | 19 | 1 | ADR-010 ADR-011 ADR-012 ADR-015 |

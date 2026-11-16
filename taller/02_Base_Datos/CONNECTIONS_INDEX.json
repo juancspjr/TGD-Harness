@@ -501,6 +501,7 @@
    "lectores": {
     "tgd_amend.py": 4,
     "tgd_audit.py": 1,
+    "tgd_battery.py": 1,
     "tgd_battery_f11d.py": 1,
     "tgd_battery_f16.py": 1,
     "tgd_capability_check.py": 2,
@@ -1036,6 +1037,7 @@
     "tgd_amend.py": 5,
     "tgd_apply_change.py": 2,
     "tgd_audit.py": 1,
+    "tgd_battery.py": 1,
     "tgd_battery_f11d.py": 1,
     "tgd_battery_f16.py": 1,
     "tgd_capability_check.py": 1,

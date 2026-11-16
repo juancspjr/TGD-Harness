@@ -27,6 +27,8 @@ def _copia(tag):
     d = tempfile.mkdtemp(prefix=f"p28_{tag}_")
     shutil.copytree(RAIZ, os.path.join(d, "taller"),
                     ignore=shutil.ignore_patterns("__pycache__", "tgd_logs*"))
+    import tgd_battery as _B
+    _B._snapshot_db(RAIZ, os.path.join(d, "taller"))
     return d, os.path.join(d, "taller")
 
 
