@@ -46,7 +46,7 @@ def fase_heredada(root):
     return fase_de_motivo(r[0]) if r else "SIN-FASE"
 
 
-def construir(root, motivo, operaciones, fase=None, prueba=None, ancla=True, id_tarea=None):
+def construir(root, motivo, operaciones, fase=None, prueba=None, ancla=True, id_tarea=None, contract_sync=False):
     """Spec lista para la puerta. `prueba` = {log, bateria} para el battery_proof.
     Lanza SpecSinFase si no hay fase: el llamante decide el codigo de error."""
     fase = fase or fase_heredada(root)
@@ -67,6 +67,8 @@ def construir(root, motivo, operaciones, fase=None, prueba=None, ancla=True, id_
             "objetivo": motivo[:200], "estado": "completada", "prioridad": 3,
             "changeset_id": nid, "evidencia": "tgd_spec_gob"}]})
     spec = {"spec_version": "1.0", "expect_hash": gsh, "motivo": motivo_full, "operations": ops}
+    if contract_sync:
+        spec["contract_sync"] = True
     if prueba:
         log = prueba.get("log")
         ruta = os.path.join(str(root), "04_Evidencia_Correcciones", os.path.basename(str(log)))

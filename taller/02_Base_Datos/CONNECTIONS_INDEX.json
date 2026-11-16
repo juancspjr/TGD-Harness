@@ -163,7 +163,7 @@
     "tgd_manifest.py": 3,
     "tgd_memory.py": 3,
     "tgd_package.py": 2,
-    "tgd_pattern_arbiter.py": 1,
+    "tgd_pattern_arbiter.py": 2,
     "tgd_preflight.py": 1,
     "tgd_sanitize.py": 1,
     "tgd_spec_gob.py": 2,

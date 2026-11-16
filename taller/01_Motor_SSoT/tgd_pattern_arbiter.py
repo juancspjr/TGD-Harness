@@ -477,6 +477,23 @@ def _por_puerta(spec):
         spec["impacto"] = {"nodos": _imp21["requeridos"],
                            "no_visibles": _imp21["no_visibles_requeridos"],
                            "nodos_transitivos": _trans21}
+    import tgd_spec_gob as _G
+    _raiz = os.path.dirname(C.BASE_DIR)
+    try:
+        _fase = _G.fase_heredada(_raiz)
+    except Exception as exc:
+        raise RuntimeError(f"ARBITER_SIN_FASE: {exc}") from exc
+    if _fase == "SIN-FASE":
+        raise RuntimeError("ARBITER_SIN_FASE: el ultimo changeset no declara fase — "
+                           "el arbitro no crea eslabones SIN-FASE")
+    spec = dict(spec)
+    spec["motivo"] = f"{_fase} · {spec.get('motivo', '')}"
+    _nid = C.connect(readonly=True).execute(
+        "SELECT COALESCE(MAX(id),0)+1 FROM changesets").fetchone()[0]
+    spec["operations"] = list(spec.get("operations", [])) + [{"op": "task_upsert", "tareas": [{
+        "id": f"ARBITER-{_nid}", "fase": _fase, "objetivo": "arbitraje de formas (arbiter)",
+        "estado": "completada", "prioridad": 3, "changeset_id": _nid,
+        "evidencia": "tgd_pattern_arbiter"}]}]
     return tgd_amend.aplicar_spec(spec)
 
 
@@ -533,7 +550,7 @@ def _spec_patron(p, motivo, revalid=0):
     if not op["patrones"][0]["ref_decision"]:
         raise RuntimeError(f"el patrón {p['patron_id']!r} no cita decisión en origen")
     return {"spec_version": "1.0", "expect_hash": _gsh(), "motivo": motivo,
-            "operations": [op], "contract_sync": True}
+            "operations": [op]}
 
 
 def _fijar_propuesta(pid, estado, motivo=None):

@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `3debae7ddbddea5fced8ebc99516db5df89339795ff2ccc95cb500c6d1b49e99` · 36 registros · 62 criterios verificables
+> GLOBAL_STATE_HASH: `f7575ab04bbe70b703adffaa426b93029dcc21fd0a1e53ffdd7f84c6fe9da94d` · 37 registros · 63 criterios verificables
 
 ## Índice
 
@@ -29,6 +29,7 @@
 | ADR-076 | Frescura del proof de bateria y UTC explicito en el motor | accepted | 1 |
 | ADR-077 | Contrato legible por maquina del validador (--json con codigo por invariante) | accepted | 1 |
 | ADR-078 | Constructor de spec gobernada: fase heredada + task ancla + impacto + proof | accepted | 1 |
+| ADR-079 | O-E: el arbitro de formas hereda fase/ancla y no declara contract_sync | accepted | 1 |
 | ADR-CAFE-01 | Política de inventario y cobro de la cafetería | accepted | 2 |
 | PDR-000 | Principios operativos del taller | accepted | 2 |
 | PDR-001 | Flujo secuencial de subagentes con caché compartida | accepted | 2 |
@@ -248,6 +249,18 @@
 | Código | Criterio | Severidad | Cotejo por script |
 |---|---|---|---|
 | `CRIT-078-1` | toda spec construida por el helper hereda fase y lleva task ancla; sin fase heredable aborta SpecSinFase | bloqueante | M1/M2/M3 en estado/MEMFASE_NEGATIVAS.json |
+
+## ADR-079 — O-E: el arbitro de formas hereda fase/ancla y no declara contract_sync
+
+**Estado:** accepted · **Fecha:** 2026-11-15 · **Dominio:** proceso
+
+**Decisión.** O-E · EL INSTRUMENTO NO ENSUCIA LA POBLACION (enmienda de ADR-075/078). El arbitro de formas creaba eslabones con specs sin fase ni task ancla y con contract_sync=True (que no necesita: no muta modulos), de modo que su propia medicion entraba a la poblacion de PATTERN como divergencia y el check ADV le exigia un proof inexistente. Ahora: (1) tgd_spec_gob gana contract_sync y es el constructor compartido; (2) _spec_patron deja de declarar contract_sync; (3) _por_puerta hereda la fase del ultimo changeset, prefija el motivo y anade task ancla con el id del eslabon que va a crear; sin fase heredable aborta ARBITER_SIN_FASE sin crear eslabon. Verificado en dos redes (memoria M1/M2/M3 y arbitro) y con la integridad del arbitro intacta (sigue detectando drift y re-extrayendo).
+
+**Criterios verificables**
+
+| Código | Criterio | Severidad | Cotejo por script |
+|---|---|---|---|
+| `CRIT-079-1` | O-E: run del arbitro no produce GATE-PLAN ni ADV atribuibles a sus eslabones; sin fase heredable aborta ARBITER_SIN_FASE sin crear eslabon; el arbitro sigue detectando drift y re-extrayendo | bloqueante | dos redes + integridad: estado/OE_LADOS.json, OE_MEMORIA.json, OE_DESGLOSE.json |
 
 ## ADR-CAFE-01 — Política de inventario y cobro de la cafetería
 
