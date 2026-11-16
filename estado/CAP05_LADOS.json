@@ -1,0 +1,26 @@
+{
+ "base": {
+  "ok": true,
+  "detalle": "CAP-05: 0 criterios NUEVOS post-525 sin negativa ejecutada (468 aplicados evaluados; pre-existentes exentos)"
+ },
+ "FP_abortada": {
+  "expected": "VERDE",
+  "ok": true,
+  "detalle": "CAP-05: 0 criterios NUEVOS post-525 sin negativa ejecutada (468 aplicados evaluados; pre-existentes exentos)"
+ },
+ "FN_aplicada": {
+  "expected": "ROJO",
+  "ok": true,
+  "detalle": "CAP-05: 0 criterios NUEVOS post-525 sin negativa ejecutada (469 aplicados evaluados; pre-existentes exentos)"
+ },
+ "ANTI_existente_ejecutado": {
+  "expected": "VERDE",
+  "ok": true,
+  "detalle": "CAP-05: 0 criterios NUEVOS post-525 sin negativa ejecutada (468 aplicados evaluados; pre-existentes exentos)"
+ },
+ "veredicto": {
+  "FP_verde": true,
+  "FN_rojo": false,
+  "ANTI_ok": true
+ }
+}

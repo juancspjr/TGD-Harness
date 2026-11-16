@@ -1,0 +1,13 @@
+{
+ "corregidas": [
+  "P27.11"
+ ],
+ "nuevas": [],
+ "mecanismo": "la copia vieja perdia los commits que vivian en el WAL; el fixture de P27.11 comitea la config de JEV y luego copia: sin WAL, la copia nacia sin config -> jev_sin_configurar. Con sqlite backup la config viaja -> jev_respuesta_malformada",
+ "wal_negativa": {
+  "base": 10,
+  "vieja": 0,
+  "nueva": 10
+ },
+ "conclusion": "DET cerro una fuga de estado en TODA copia, no un detalle de f11c"
+}
