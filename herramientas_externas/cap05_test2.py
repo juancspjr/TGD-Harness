@@ -35,6 +35,8 @@ def sesion(fn):
 
 def crear(cid, estado, code):
     def f(conn):
+        conn.execute("DELETE FROM changeset_spec WHERE changeset_id=?", (cid,))
+        conn.execute("DELETE FROM changesets WHERE id=?", (cid,))
         conn.execute("INSERT INTO changesets (id, ts, motivo, state_hash_before, state_hash_after, cambios, estado, agente_id) "
                      "VALUES (?,?,?,?,?,?,?,?)", (cid, "2026-11-16", f"prueba cap05 {estado}", "x", "x", "0", estado, "t"))
         conn.execute("INSERT INTO changeset_spec (changeset_id, spec_sha256, spec_json, ts) VALUES (?,?,?,?)",

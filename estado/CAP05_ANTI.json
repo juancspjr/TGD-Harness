@@ -1,0 +1,8 @@
+{
+ "anti_real": {
+  "expected": "ROJO",
+  "ok": true,
+  "detalle": "CAP-05: 0 criterios NUEVOS post-525 sin negativa ejecutada (468 aplicados evaluados; pre-existentes exentos)",
+  "armada": false
+ }
+}

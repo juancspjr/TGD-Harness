@@ -10,8 +10,8 @@
  },
  "FN_aplicada": {
   "expected": "ROJO",
-  "ok": true,
-  "detalle": "CAP-05: 0 criterios NUEVOS post-525 sin negativa ejecutada (469 aplicados evaluados; pre-existentes exentos)"
+  "ok": false,
+  "detalle": "CAP-05 CRITERIO-SIN-NEGATIVA: ['#9002:CRIT-FN'] sin contraejemplo EJECUTADO (changeset aplicado)"
  },
  "ANTI_existente_ejecutado": {
   "expected": "VERDE",
@@ -20,7 +20,7 @@
  },
  "veredicto": {
   "FP_verde": true,
-  "FN_rojo": false,
+  "FN_rojo": true,
   "ANTI_ok": true
  }
 }
