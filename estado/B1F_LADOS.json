@@ -1,0 +1,26 @@
+{
+ "validate": [
+  {
+   "veredicto": "VERDE",
+   "n": "61/61",
+   "rojos": [],
+   "pattern": ""
+  },
+  {
+   "veredicto": "VERDE",
+   "n": "61/61",
+   "rojos": [],
+   "pattern": ""
+  }
+ ],
+ "FP": {
+  "legitimos_sin_contratados": 156,
+  "citados": 0,
+  "pasan": 156
+ },
+ "FN": {
+  "expected_code": "ADV_DRIFT_SIN_DECLARACION",
+  "detalle": "ADV-POR-CHANGESET: ADV_DRIFT_SIN_DECLARACION: tgd_common.py difiere de su ancla AST; ultima declaracion post-528: #535 (re-anclo contratos: el archivo se muto D",
+  "armada": true
+ }
+}
