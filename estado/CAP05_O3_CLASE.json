@@ -1,0 +1,62 @@
+[
+ [
+  "tgd_capability_check.py",
+  81,
+  "cur.execute('SELECT spec_json FROM changeset_spec WHERE changeset_id <",
+  "cur.execute('SELECT spec_json FROM changeset_spec WHERE chan"
+ ],
+ [
+  "tgd_checks_v2.py",
+  61,
+  "cur.execute('SELECT ruta, sha256 FROM views ORDER BY id').fetchall()",
+  "cur.execute('SELECT ruta, sha256 FROM views ORDER BY id')"
+ ],
+ [
+  "tgd_dict_check.py",
+  182,
+  "cur.execute('SELECT id FROM processes').fetchall()",
+  "cur.execute('SELECT id FROM processes')"
+ ],
+ [
+  "tgd_graph.py",
+  175,
+  "cur.execute('SELECT ruta_archivo, conexiones FROM contracts ORDER BY r",
+  "cur.execute('SELECT ruta_archivo, conexiones FROM contracts "
+ ],
+ [
+  "tgd_graph.py",
+  120,
+  "cur.execute('SELECT ruta_archivo, refs_nivel1, conexiones FROM contrac",
+  "cur.execute('INSERT OR IGNORE INTO entities VALUES (?,?,?,?,"
+ ],
+ [
+  "tgd_obs.py",
+  79,
+  "cur.execute('SELECT ruta_archivo, conexiones FROM contracts ORDER BY r",
+  "cur.execute('SELECT ruta_archivo, conexiones FROM contracts "
+ ],
+ [
+  "tgd_obs.py",
+  95,
+  "cur.execute('SELECT id, changeset_id, detalle FROM graph_derivations O",
+  "cur.execute('SELECT id, changeset_id, detalle FROM graph_der"
+ ],
+ [
+  "tgd_pattern_arbiter.py",
+  389,
+  "cur.execute(\"SELECT c.id, s.spec_json FROM changesets c JOIN changeset",
+  "cur.execute(\"SELECT c.id, s.spec_json FROM changesets c JOIN"
+ ],
+ [
+  "tgd_telemetry.py",
+  884,
+  "cur.execute(\"SELECT spec_json FROM changeset_spec s JOIN changesets c ",
+  "cur.execute(\"SELECT spec_json FROM changeset_spec s JOIN cha"
+ ],
+ [
+  "tgd_telemetry.py",
+  900,
+  "cur.execute('SELECT proposal FROM pattern_proposals WHERE changeset_or",
+  "cur.execute('SELECT proposal FROM pattern_proposals WHERE ch"
+ ]
+]

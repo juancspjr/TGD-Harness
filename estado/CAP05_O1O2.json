@@ -1,0 +1,13 @@
+{
+ "anti_alcanzable": {
+  "ok": false,
+  "detalle": "CAP-05 ANTI-AMNISTIA: ['#9005:CRIT-ANTI-1'] existen en criteria con su changeset ABORTADO y sin contraejemplo — la puerta fue saltada",
+  "armada": true
+ },
+ "profundidad": {
+  "ok": false,
+  "nombradas": 3,
+  "armada": true
+ },
+ "crit_083_1_en_specs_le_525": 3
+}
