@@ -43,6 +43,48 @@ RASTRO_TALLER = [
 ]
 
 
+def _rastros_en_codigo(texto):
+    """B5 (ADR-081): CITAR la ley vs CABLEAR el proyecto.
+    Cita = el id dentro de un comentario, un docstring o una PROSA (literal con
+    palabras). Rastro = el id COMO VALOR: literal que es el id, o lo lleva como
+    segmento de ruta/identificador de dominio. Devuelve [(id, linea)]."""
+    import ast as _a
+    fuera = []
+    try:
+        arbol = _a.parse(texto)
+    except SyntaxError:
+        for i, linea in enumerate(texto.splitlines(), 1):
+            for rx in RASTRO_TALLER:
+                for m in rx.finditer(linea):
+                    fuera.append((m.group(0), i))
+        return fuera
+    doc = set()
+    for nodo in _a.walk(arbol):
+        if isinstance(nodo, (_a.Module, _a.FunctionDef, _a.AsyncFunctionDef, _a.ClassDef)):
+            cuerpo = getattr(nodo, "body", []) or []
+            if (cuerpo and isinstance(cuerpo[0], _a.Expr)
+                    and isinstance(cuerpo[0].value, _a.Constant)
+                    and isinstance(cuerpo[0].value.value, str)):
+                c = cuerpo[0].value
+                for ln in range(c.lineno, (getattr(c, "end_lineno", None) or c.lineno) + 1):
+                    doc.add(ln)
+    for nodo in _a.walk(arbol):
+        if not (isinstance(nodo, _a.Constant) and isinstance(nodo.value, str)):
+            continue
+        if nodo.lineno in doc:
+            continue
+        val = nodo.value.strip()
+        for rx in RASTRO_TALLER:
+            for m in rx.finditer(val):
+                ident = m.group(0)
+                resto = len(val) - len(ident)
+                prosa = resto > 5 and (" " in val or "," in val or "·" in val or ":" in val)
+                if prosa:
+                    continue  # cita dentro de una descripcion legible
+                fuera.append((ident, nodo.lineno))
+    return fuera
+
+
 def _correr(cmd, cwd):
     r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
     return r.returncode, (r.stdout or "") + (r.stderr or "")
@@ -335,10 +377,13 @@ def _verificar(staging, clave_origen: bytes):
                         # la Skill sí citan sus reglas. NEW-E prohíbe en TODOS
                         # los archivos los ids de NODOS (P8/D5/E2) y cualquier
                         # uso de decisiones como VALOR de dominio.
+                        _ids_en_codigo = {i for i, _l in _rastros_en_codigo(texto)}
+                        if m.group(0) not in _ids_en_codigo:
+                            continue  # cita en comentario/docstring: procedencia, no rastro
                         if permitir and re.fullmatch(r"(ADR|PDR)-0\d\d", m.group(0)):
                             continue
                         raise RuntimeError(f"NEW-E: rastro del taller en {nombre}: "
-                                           f"{m.group(0)!r} — el núcleo es universal")
+                                           f"{m.group(0)!r} — valor de código, no cita (B5)")
         # (7) bóveda anclada y limpia (chequeo ⑦ del compilador sobre el núcleo)
         c7, o7 = _correr([sys.executable, os.path.join("01_Motor_SSoT",
                                                        "tgd_memory_compiler.py"),

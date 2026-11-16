@@ -23,7 +23,52 @@
   "CRIT-080-1": [
    "EJECUTADO",
    "FP 156/156 + FN N1 (B1F_LADOS)"
+  ],
+  "CRIT-081-1": [
+   "EJECUTADO",
+   "B5 dos lados + evolve EXIT 0"
+  ],
+  "CRIT-082-1": [
+   "EJECUTADO",
+   "jev_ok + par invertido"
   ]
  },
- "nota": "ADV + BAT-F + INSTRUMENTO: criterios con negativa ejecutada"
+ "nota": "ADV + BAT-F + INSTRUMENTO: criterios con negativa ejecutada",
+ "capacidades": [
+  {
+   "id": "C05",
+   "nombre": "JEV como selector de rutas",
+   "capa": 3,
+   "adr_autoriza": "ADR-021,ADR-044,ADR-065",
+   "estado": "PARCIAL",
+   "funcional": "PARCIAL",
+   "evidencia": "jev_ok score 0.59 (PASA) + sonda benigna 0.07 / hostil 0.99",
+   "gsh_prueba": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+   "ventana": "endpoint 401/403; 0 lectores de gate (PDR-041)",
+   "motivo_estado": "endpoint de decisiones operativo; config point con clave desde entorno",
+   "elements_ref": null,
+   "adrs": [
+    "ADR-021",
+    "ADR-044",
+    "ADR-065"
+   ],
+   "criteria": [
+    "CRIT-065-1",
+    "CRIT-065-1-V2",
+    "F12-JEV-GUARD-TOTAL",
+    "JEV_BANDA_UMBRAL",
+    "JEV_CUARENTENA_LIBERABLE",
+    "JEV_EJE_CRITERIOS",
+    "JEV_EVIDENCIA_COMPLETA",
+    "JEV_FAIL_OPEN_CAPA",
+    "JEV_PISO_DETERMINISTA"
+   ],
+   "modules": [
+    "01_Motor_SSoT/tgd_jev_api.py"
+   ],
+   "ops": [],
+   "checks": [],
+   "edges": []
+  }
+ ]
 }

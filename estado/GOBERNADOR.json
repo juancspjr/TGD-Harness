@@ -47,6 +47,24 @@
    "changeset": 537,
    "resultado": "a",
    "nota": "PATTERN cerrado: gate 61/61 en vivo; FP 155/155 y FN armada"
+  },
+  {
+   "fase": "LOTE2-B5",
+   "changeset": 544,
+   "resultado": "b",
+   "nota": "C16/C17 ROTA->PARCIAL (evolve EXIT 0, nucleo 390864 B)"
+  },
+  {
+   "fase": "LOTE2-PATTERN-NEG",
+   "changeset": null,
+   "resultado": "c",
+   "nota": "negativa estructural dos lados (campo_fantasma / conforme)"
+  },
+  {
+   "fase": "LOTE2-JEV",
+   "changeset": 545,
+   "resultado": "b",
+   "nota": "C05 ROTA->PARCIAL (jev_ok 0.59 + par invertido 0.07/0.99)"
   }
  ],
  "sin_pago_consecutivos": 0,

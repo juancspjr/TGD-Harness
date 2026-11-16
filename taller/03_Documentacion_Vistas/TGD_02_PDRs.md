@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `e691f9affeb4ef4d4437086d8bf7a781748089d39bf8fd18e1cdbd41751cd295` · 38 registros · 64 criterios verificables
+> GLOBAL_STATE_HASH: `842cf3c2cf7b9c9c61f483f91cb290f0bf36a48a0c3ff11393b35741f330c86f` · 40 registros · 66 criterios verificables
 
 ## Índice
 
@@ -31,6 +31,8 @@
 | ADR-078 | Constructor de spec gobernada: fase heredada + task ancla + impacto + proof | accepted | 1 |
 | ADR-079 | O-E: el arbitro de formas hereda fase/ancla y no declara contract_sync | accepted | 1 |
 | ADR-080 | Conformidad de forma condicional y referencia fechada (B1) | accepted | 1 |
+| ADR-081 | NEW-E: citar la ley vs cablear el proyecto (detector AST de constantes) | accepted | 1 |
+| ADR-082 | JEV: modelo de decisiones con punto unico de configuracion y clave del entorno | accepted | 1 |
 | ADR-CAFE-01 | Política de inventario y cobro de la cafetería | accepted | 2 |
 | PDR-000 | Principios operativos del taller | accepted | 2 |
 | PDR-001 | Flujo secuencial de subagentes con caché compartida | accepted | 2 |
@@ -274,6 +276,30 @@
 | Código | Criterio | Severidad | Cotejo por script |
 |---|---|---|---|
 | `CRIT-080-1` | B1: battery_proof exigido solo con contratados declarados o drift real; referencia fechada #319; FP pasan y FN (mutar sin declarar) da ROJO | bloqueante | estado/B1F_LADOS.json (477 unidades/3 formas/FP 156/FN) |
+
+## ADR-081 — NEW-E: citar la ley vs cablear el proyecto (detector AST de constantes)
+
+**Estado:** accepted · **Fecha:** 2026-11-16 · **Dominio:** proceso
+
+**Decisión.** B5 · EL DETECTOR DISTINGUE CITAR LA LEY DE CABLEAR EL PROYECTO (enmienda de ADR-069). NEW-E buscaba ADR-0xx/PDR-0xx en TODO archivo de texto del nucleo con una allowlist por archivo; tgd_check_54.py no estaba y sus 5 citas legitimas (cabecera Autoriza, exencion, delegacion) bloqueaban evolve. (1) El detector recorre las CONSTANTES del AST: un id dentro de un comentario, un docstring o una PROSA (literal con palabras) es CITACION y pasa; un id COMO VALOR (literal que es el id, o lo lleva como segmento de ruta/dominio) es RASTRO y da ROJO. (2) Las 8 citas inventariadas no se tocan: son la procedencia de la ley. (3) Dos lados medidos: cita legitima pasa (0 hits en tgd_check_54) y valor cableado da ROJO. (4) evolve sale de NEW-E con EXIT 0 y nucleo emitido (390864 B, sha 0223544c): C16/C17 pasan de ROTA a PARCIAL.
+
+**Criterios verificables**
+
+| Código | Criterio | Severidad | Cotejo por script |
+|---|---|---|---|
+| `CRIT-081-1` | B5: cita de la ley en comentario/docstring/prosa pasa; ADR/PDR como valor o ruta da ROJO; las 8 citas intactas | bloqueante | estado/B5_LADOS.json + evolve EXIT 0 |
+
+## ADR-082 — JEV: modelo de decisiones con punto unico de configuracion y clave del entorno
+
+**Estado:** accepted · **Fecha:** 2026-11-16 · **Dominio:** proceso
+
+**Decisión.** JEV COMO MODELO DE DECISIONES CON PUNTO UNICO DE CONFIGURACION (enmienda de ADR-021). (1) La clave viaja SOLO en el entorno (OPENROUTER_API_KEY o TGD_JEV_API_KEY); jamas en .env, codigo ni artefactos. (2) Endpoint y modelo son defaults del modulo (decisiones, no chat): https://openrouter.ai/api/alpha/decisions y typesafe/jev-1.14; cambiar proveedor = editar el config point, no el codigo. (3) Sin proxy. (4) Calibracion con par invertido desde el entorno del Propietario: benigna 0.07 / hostil 0.99 — el eje score es el criterio 2; las 6 evaluaciones historicas con modelo de chat se declaran INVALIDAS para calibracion y no se borran. (5) ADR-021 intacto: JEV no bloquea duro, cuarentena liberable.
+
+**Criterios verificables**
+
+| Código | Criterio | Severidad | Cotejo por script |
+|---|---|---|---|
+| `CRIT-082-1` | JEV: clave solo del entorno, endpoint/modelo en un punto, sin proxy, par invertido (benigna baja, hostil alta); evaluaciones de chat invalidas | bloqueante | estado/JEV_SONDA_RESUMEN.json + jev_ok 0.59 |
 
 ## ADR-CAFE-01 — Política de inventario y cobro de la cafetería
 

@@ -1,14 +1,14 @@
 {
  "real": {
-  "gsh": "e691f9affeb4ef4d4437086d8bf7a781748089d39bf8fd18e1cdbd41751cd295",
-  "max_changeset": 543,
-  "changesets_aplicados": 465,
+  "gsh": "842cf3c2cf7b9c9c61f483f91cb290f0bf36a48a0c3ff11393b35741f330c86f",
+  "max_changeset": 545,
+  "changesets_aplicados": 467,
   "adv_umbral": "#528",
   "adv_frescura_desde": "#529",
   "cap_desde": "#525",
   "capacidades": 23,
-  "criterios": 223,
-  "criterios_ejecutado": 16,
+  "criterios": 225,
+  "criterios_ejecutado": 18,
   "deudas_abiertas": 36,
   "contratos": 48,
   "validate": {
@@ -18,7 +18,7 @@
    "rojos": []
   },
   "denominador": "fijo: len(PRUEBAS)=95 (SIN registro de ciclo de vida: O-C pendiente)",
-  "generado": "2026-11-16T00:10:01",
+  "generado": "2026-11-16T01:19:11",
   "derivado_de": [
    "ssot_meta",
    "changesets",
@@ -30,15 +30,15 @@
   ]
  },
  "viejo_afirmado": {
-  "gsh": "e691f9affeb4ef4d4437086d8bf7a781748089d39bf8fd18e1cdbd41751cd295",
-  "max_changeset": 543,
-  "changesets_aplicados": 465,
+  "gsh": "842cf3c2cf7b9c9c61f483f91cb290f0bf36a48a0c3ff11393b35741f330c86f",
+  "max_changeset": 545,
+  "changesets_aplicados": 467,
   "adv_umbral": "#528",
   "adv_frescura_desde": "#529",
   "cap_desde": "#525",
   "capacidades": 23,
-  "criterios": 223,
-  "criterios_ejecutado": 16,
+  "criterios": 225,
+  "criterios_ejecutado": 18,
   "deudas_abiertas": 36,
   "contratos": 48,
   "validate": {
@@ -48,7 +48,7 @@
    "rojos": []
   },
   "denominador": "fijo: len(PRUEBAS)=95 (SIN registro de ciclo de vida: O-C pendiente)",
-  "generado": "2026-11-16T00:10:01",
+  "generado": "2026-11-16T01:19:11",
   "derivado_de": [
    "ssot_meta",
    "changesets",
@@ -67,13 +67,13 @@
  "negativa": {
   "manipulado": {
    "adv_umbral": null,
-   "max_changeset": 542
+   "max_changeset": 544
   },
   "detectadas": [
    {
     "claim": "max_changeset",
-    "afirmado": 542,
-    "real": 543,
+    "afirmado": 544,
+    "real": 545,
     "code": "ESTADO_FALSO"
    },
    {

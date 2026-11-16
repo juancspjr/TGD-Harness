@@ -2,7 +2,7 @@
 
 > Este documento describe `tgd_core.db`, la fuente única de verdad del Taller 3.0. Se genera desde la propia base (ADR-010): el esquema se lee con PRAGMA, no se recuerda de memoria.
 >
-> GLOBAL_STATE_HASH: `e691f9affeb4ef4d4437086d8bf7a781748089d39bf8fd18e1cdbd41751cd295`
+> GLOBAL_STATE_HASH: `842cf3c2cf7b9c9c61f483f91cb290f0bf36a48a0c3ff11393b35741f330c86f`
 
 ## El paradigma
 
@@ -21,7 +21,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 
 ## Esquema — tablas y columnas
 
-### `audit_findings` — 390 fila(s)
+### `audit_findings` — 393 fila(s)
 
 
 
@@ -53,7 +53,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | contenido | TEXT | — |
 | referencia | TEXT | — |
 
-### `audit_sessions` — 134 fila(s)
+### `audit_sessions` — 136 fila(s)
 
 
 
@@ -169,11 +169,11 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | capability_id | TEXT | PK |
 | op | TEXT | PK |
 
-### `changeset_outcome` — 461 fila(s) al render de esta vista
+### `changeset_outcome` — 463 fila(s) al render de esta vista
 
 denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin consulta de memoria (ADR-019; diario del juez). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
-### `changeset_spec` — 383 fila(s)
+### `changeset_spec` — 385 fila(s)
 
 
 
@@ -184,7 +184,7 @@ denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin con
 | spec_json | TEXT | — |
 | ts | TEXT | — |
 
-### `changesets` — 543 fila(s) al render de esta vista
+### `changesets` — 545 fila(s) al render de esta vista
 
 transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -206,7 +206,7 @@ contratos por archivo generados por AST (ADR-003, F09)
 | generador | TEXT | — |
 | ts_sincronizado | TEXT | — |
 
-### `criteria` — 223 fila(s)
+### `criteria` — 225 fila(s)
 
 criterios verificables con código estable, por decisión
 
@@ -234,7 +234,7 @@ criterios verificables con código estable, por decisión
 | plazo | TEXT | — |
 | estado | TEXT | — |
 
-### `decisions` — 90 fila(s)
+### `decisions` — 92 fila(s)
 
 Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 
@@ -269,7 +269,7 @@ observaciones del juez (diario; crece con cada validación). Contador vivo recal
 | changeset_id | INTEGER | — |
 | ts | TEXT | — |
 
-### `dependencies` — 669 fila(s)
+### `dependencies` — 671 fila(s)
 
 grafo de impacto: aristas tipadas autoriza/implementa/valida/afecta/deriva; decaen con estado/motivo (event sourcing, ADR-015), jamás DELETE físico
 
@@ -315,7 +315,7 @@ alfabetos cerrados de literales de dominio
 | ref_decision | TEXT | — |
 | estado | TEXT | — |
 
-### `entities` — 302 fila(s)
+### `entities` — 304 fila(s)
 
 
 
@@ -357,7 +357,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | estado | TEXT | — |
 | motivo | TEXT | — |
 
-### `graph_derivations` — 22 fila(s)
+### `graph_derivations` — 24 fila(s)
 
 
 
@@ -371,7 +371,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | detalle | TEXT | — |
 | ts | TEXT | — |
 
-### `impact_analyses` — 10877 fila(s)
+### `impact_analyses` — 11687 fila(s)
 
 
 
@@ -558,7 +558,7 @@ almacenes D1–D9 y particiones de D4, con escritor único
 | proyecto_id | TEXT | — |
 | requiere_revalidacion | INTEGER | — |
 
-### `tasks` — 271 fila(s)
+### `tasks` — 273 fila(s)
 
 
 
@@ -1429,6 +1429,8 @@ erDiagram
 | ADR-078 | tgd_spec_gob.py | autoriza | active |
 | ADR-079 | CRIT:CRIT-079-1 | deriva | active |
 | ADR-080 | CRIT:CRIT-080-1 | deriva | active |
+| ADR-081 | CRIT:CRIT-081-1 | deriva | active |
+| ADR-082 | CRIT:CRIT-082-1 | deriva | active |
 | ADR-CAFE-01 | CRIT:CAFE_ESCRITOR_UNICO | deriva | active |
 | ADR-CAFE-01 | CRIT:CAFE_NADA_SQL_LIBRE | deriva | active |
 | ADR-CAFE-01 | P-BODEGA | autoriza | active |
@@ -1739,6 +1741,8 @@ erDiagram
 | CRIT:CRIT-078-1 | almacen_logico | Criterio CRIT-078-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-078. | ADR-078 |
 | CRIT:CRIT-079-1 | almacen_logico | Criterio CRIT-079-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-079. | ADR-079 |
 | CRIT:CRIT-080-1 | almacen_logico | Criterio CRIT-080-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-080. | ADR-080 |
+| CRIT:CRIT-081-1 | almacen_logico | Criterio CRIT-081-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-081. | ADR-081 |
+| CRIT:CRIT-082-1 | almacen_logico | Criterio CRIT-082-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-082. | ADR-082 |
 | CRIT:CRIT-083-1 | almacen_logico | Criterio CRIT-083-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-069. | ADR-069 |
 | CRIT:CRIT-083-2 | almacen_logico | Criterio CRIT-083-2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-069. | ADR-069 |
 | CRIT:CRIT-083-3 | almacen_logico | Criterio CRIT-083-3 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-050. | ADR-050 |
@@ -2573,6 +2577,8 @@ erDiagram
 | 541 | F22-Q-V8.5 · F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `26dda725a0… → bf76ae90ce…` |
 | 542 | F22-Q-V8.5 · F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `bf76ae90ce… → 1a1836d3bd…` |
 | 543 | F22-Q-V8.5 · F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `1a1836d3bd… → e691f9affe…` |
+| 544 | F22-Q-V8.5 r3: LOTE-2 CS1 — B5: detector citar-vs-cablear en NEW-E; C16/C17 a PARCIAL | 5 | aplicado | `e691f9affe… → 503d08924e…` |
+| 545 | F22-Q-V8.5 r3: LOTE-2 CS3 — JEV config point (clave del entorno, modelo de decisiones) y C05 a PARCIAL | 5 | aplicado | `503d08924e… → 842cf3c2cf…` |
 
-Contadores al render: changesets **543** · defect_log **50628** · views **16** · changeset_outcome **461** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
+Contadores al render: changesets **545** · defect_log **50628** · views **16** · changeset_outcome **463** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
 

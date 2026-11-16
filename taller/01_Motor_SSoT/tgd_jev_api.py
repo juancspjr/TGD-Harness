@@ -92,7 +92,11 @@ def cargar_env():
                 k, v = linea.split("=", 1)
                 cfg[k.strip()] = v.strip().strip('"').strip("'")
     except OSError:
-        pass  # sin .env: defaults (endpoint público, key vacía → jev_unavailable)
+        pass  # sin .env: defaults
+    # ADR-082 (config point): la clave SOLO desde el entorno; jamas del .env ni de
+    # artefactos. Cambiar proveedor/modelo = editar estos defaults, no el codigo.
+    cfg["TGD_JEV_API_KEY"] = (os.environ.get("TGD_JEV_API_KEY")
+                              or os.environ.get("OPENROUTER_API_KEY") or "")
     return cfg
 
 

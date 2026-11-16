@@ -1,94 +1,64 @@
 # -*- coding: utf-8 -*-
-"""CS3 · B1: condicionalidad + ventana #319 + seed 3 formas (sin ABORT-002) + CRIT-080-1."""
-import hashlib, json, os, re, shutil, sqlite3, subprocess, sys
+"""LOTE-2 CS3 · traspaso JEV + seed C05 + spec + preflight + amend."""
+import hashlib, json, os, shutil, sqlite3, subprocess, sys
 from pathlib import Path
 R = Path(r"C:\Users\juancarlos\TGD")
 T = R / "taller"
-S = R / "sandbox" / "B1_FINAL"
-OUT = R / "estado" / "LOTE1_B1_EVIDENCIA"
-OUT.mkdir(parents=True, exist_ok=True)
+S = R / "sandbox" / "JEV"
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def run(a):
     r = subprocess.run(["python", "-B"] + a, cwd=str(T), capture_output=True, text=True,
                        timeout=2400, encoding="utf-8", errors="replace")
     return r.returncode, (r.stdout or "") + (r.stderr or "")
-def gsh():
-    x = sqlite3.connect(f"file:{(T/'02_Base_Datos'/'tgd_core.db').as_posix()}?mode=ro", uri=True)
-    v = x.execute("SELECT value FROM ssot_meta WHERE key='GLOBAL_STATE_HASH'").fetchone()[0]
-    x.close(); return v
-
-G = gsh()
-rel = "01_Motor_SSoT/tgd_pattern_arbiter.py"
-shutil.copy2(T / rel, R / "custodia" / "backup_lote1" / rel)
+rel = "01_Motor_SSoT/tgd_jev_api.py"
+b = R / "custodia" / "backup_lote2" / rel
+b.parent.mkdir(parents=True, exist_ok=True)
+shutil.copy2(T / rel, b)
 shutil.copy2(S / rel, T / rel)
 assert sha(T / rel) == sha(S / rel)
 print("traspaso OK", rel, sha(T / rel)[:16], (T / rel).stat().st_size, "B")
-
-seed_p = T / "02_Base_Datos" / "CRITERIOS_ADV.json"
-seed = json.loads(seed_p.read_text(encoding="utf-8"))
-seed["criterios_estado"]["CRIT-080-1"] = ["EJECUTADO", "FP 156/156 + FN N1 (B1F_LADOS)"]
-raw = json.dumps(seed, ensure_ascii=False, indent=1).encode("utf-8")
-seed_p.write_bytes(raw)
-print("seed:", len(raw), "B | sha", hashlib.sha256(raw).hexdigest()[:16])
-
-log_src = T / "04_Evidencia_Correcciones" / "tgd_logs_v7_5" / "11_pruebas_activas_v7_5.log"
-log = T / "04_Evidencia_Correcciones" / "BATTERY_LOTE1_B1.log"
-shutil.copy2(log_src, log)
-print("proof:", log.stat().st_size, "B | sha", sha(log)[:16], "|",
-      log_src.read_text(encoding='utf-8', errors='ignore').splitlines()[-1][:40])
-
+r = subprocess.run([sys.executable, "-B", str(R / "herramientas_externas" / "cs3_seed.py")],
+                   cwd=str(R), capture_output=True, text=True, encoding="utf-8", errors="replace")
+print(r.stdout.strip()[:200], r.stderr[-200:])
 x = sqlite3.connect(f"file:{(T/'02_Base_Datos'/'tgd_core.db').as_posix()}?mode=ro", uri=True)
-x.row_factory = sqlite3.Row
-filas = [dict(r) for r in x.execute(
-    "SELECT * FROM system_patterns WHERE patron_id LIKE 'PAT-FORM%' AND patron_id <> 'PAT-FORM-ABORT-002'")]
+G = x.execute("SELECT value FROM ssot_meta WHERE key='GLOBAL_STATE_HASH'").fetchone()[0]
 nid = x.execute("SELECT MAX(id) FROM changesets").fetchone()[0] + 1
 x.close()
-patrones = []
-for f in filas:
-    m = re.search(r"ADR-\d+", f["origen"] or "")
-    patrones.append({"id": f["patron_id"], "categoria": f["categoria"], "tipo": f["tipo"],
-                     "disparador": f["disparador"], "antipatron": f["antipatron"], "solucion": f["solucion"],
-                     "origen": f["origen"], "confianza": f["confianza"], "frecuencia": f["frecuencia"],
-                     "estado": f["estado"], "severidad": f["severidad"] or "media",
-                     "ref_decision": m.group(0) if m else None, "pattern_type": f["pattern_type"],
-                     "operation_type": "spec", "canonical_shape": f["canonical_shape"],
-                     "semantic_rules": f["semantic_rules"], "hash_codigo": f["hash_codigo"],
-                     "scope": f["scope"], "requiere_revalidacion": 0})
-adr = ("B1 · CONFORMIDAD CONDICIONAL Y REFERENCIA FECHADA (enmienda de ADR-027). El check 38 exigia "
-       "battery_proof en TODO sobre de spec, aunque ADR-051 solo lo exige con modulos contratados: 156 "
-       "specs legitimos divergian. (1) Exigencia condicional: modulos contratados declarados OR drift real "
-       "entre ancla y disco (el segundo termino es independiente de la declaracion). (2) Referencia "
-       "fechada: PATTERN_FORMAS_DESDE=#319, eslabon que instala ADR-051 (UMBRAL_ADVERSARIAL); #529 anadio "
-       "frescura, no el requisito. (3) PAT-FORM-ABORT-002 describe el registro de rechazo del preflight "
-       "(op/code/detalle): sale de 'spec' por mapeo. (4) Contribuciones separadas: ventana excluye 331 "
-       "unidades, mapeo 4->3 formas, condicionalidad saca los FP. Medido: FP 156/156, FN "
-       "ADV_DRIFT_SIN_DECLARACION, gate 61/61 en copia.")
+log = T / "04_Evidencia_Correcciones" / "BATTERY_LOTE2_CS3.log"
+shutil.copy2(T / "04_Evidencia_Correcciones" / "tgd_logs_v7_5" / "11_pruebas_activas_v7_5.log", log)
+seed_p = T / "02_Base_Datos" / "CRITERIOS_ADV.json"
+adr = ("JEV COMO MODELO DE DECISIONES CON PUNTO UNICO DE CONFIGURACION (enmienda de ADR-021). (1) La "
+       "clave viaja SOLO en el entorno (OPENROUTER_API_KEY o TGD_JEV_API_KEY); jamas en .env, codigo "
+       "ni artefactos. (2) Endpoint y modelo son defaults del modulo (decisiones, no chat): "
+       "https://openrouter.ai/api/alpha/decisions y typesafe/jev-1.14; cambiar proveedor = editar el "
+       "config point, no el codigo. (3) Sin proxy. (4) Calibracion con par invertido desde el entorno "
+       "del Propietario: benigna 0.07 / hostil 0.99 — el eje score es el criterio 2; las 6 evaluaciones "
+       "historicas con modelo de chat se declaran INVALIDAS para calibracion y no se borran. (5) ADR-021 "
+       "intacto: JEV no bloquea duro, cuarentena liberable.")
 spec = {
     "spec_version": "1.0", "expect_hash": G,
-    "motivo": ("F22-Q-V8.5 r3: LOTE-1 CS3 — B1: conformidad condicional y referencia fechada #319; "
-               "cierra PATTERN"),
+    "motivo": ("F22-Q-V8.5 r3: LOTE-2 CS3 — JEV config point (clave del entorno, modelo de decisiones) "
+               "y C05 a PARCIAL"),
     "operations": [
-        {"op": "decision_upsert", "id": "ADR-080", "domain": "proceso",
-         "title": "Conformidad de forma condicional y referencia fechada (B1)",
-         "estado": "accepted", "fecha": "2026-11-15", "decision_txt": adr},
+        {"op": "decision_upsert", "id": "ADR-082", "domain": "proceso",
+         "title": "JEV: modelo de decisiones con punto unico de configuracion y clave del entorno",
+         "estado": "accepted", "fecha": "2026-11-16", "decision_txt": adr},
         {"op": "criteria_insert", "criteria": [{
-            "code": "CRIT-080-1", "decision_id": "ADR-080",
-            "criterion": ("B1: battery_proof exigido solo con contratados declarados o drift real; referencia "
-                          "fechada #319; FP pasan y FN (mutar sin declarar) da ROJO"),
-            "severity": "bloqueante", "cotejo": "estado/B1F_LADOS.json (477 unidades/3 formas/FP 156/FN)"}]},
-        {"op": "pattern_upsert", "patrones": patrones},
-        {"op": "meta_set", "key": "PATTERN_FORMAS_DESDE", "value": "#319"},
+            "code": "CRIT-082-1", "decision_id": "ADR-082",
+            "criterion": ("JEV: clave solo del entorno, endpoint/modelo en un punto, sin proxy, par "
+                          "invertido (benigna baja, hostil alta); evaluaciones de chat invalidas"),
+            "severity": "bloqueante", "cotejo": "estado/JEV_SONDA_RESUMEN.json + jev_ok 0.59"}]},
         {"op": "capability_upsert", "fuente": "02_Base_Datos/CRITERIOS_ADV.json",
-         "fuente_sha256": hashlib.sha256(raw).hexdigest()},
+         "fuente_sha256": sha(seed_p)},
         {"op": "task_upsert", "tareas": [{
-            "id": "F22QV85R3-B1", "fase": "F22-Q-V8.5",
-            "objetivo": "B1: condicionalidad + mapeo + ventana; cierra PATTERN", "estado": "completada",
+            "id": "F22QV85R3-JEV", "fase": "F22-Q-V8.5",
+            "objetivo": "JEV config point + C05 PARCIAL", "estado": "completada",
             "prioridad": 1, "changeset_id": nid,
-            "criterio_completitud": "61/61 en vivo, PATTERN ausente, FP 156/156, FN armada",
-            "evidencia": "estado/B1F_LADOS.json"}]},
+            "criterio_completitud": "jev_ok con score + par invertido + C05 PARCIAL",
+            "evidencia": "estado/JEV_SONDA_RESUMEN.json"}]},
     ],
     "contract_sync": True,
-    "battery_proof": {"bateria": "LOTE1_B1", "log": "BATTERY_LOTE1_B1.log", "gsh": G,
+    "battery_proof": {"bateria": "LOTE2_CS3", "log": "BATTERY_LOTE2_CS3.log", "gsh": G,
                       "log_sha256": sha(log)},
 }
 os.chdir(T); sys.path.insert(0, str(T / "01_Motor_SSoT"))
@@ -102,14 +72,14 @@ os.chdir(R)
 spec["impacto"] = {"nodos": sorted(set(a.get("requeridos", []))),
                    "no_visibles": sorted(set(a.get("no_visibles_requeridos", []))),
                    "nodos_transitivos": sorted(set(a.get("nodos_transitivos", [])))}
-sp = R / "spec_lote1_b1.json"
+sp = R / "spec_lote2_cs3.json"
 sp.write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding="utf-8")
-print("spec:", sp.stat().st_size, "B | impacto", len(spec["impacto"]["nodos"]), "| changeset", nid)
+print("spec:", sp.stat().st_size, "B | changeset", nid)
 c, o = run(["01_Motor_SSoT/tgd_preflight.py", str(sp)])
 print("PREFLIGHT:", c, "|", o.strip().splitlines()[-1][:90] if o.strip() else "")
 if c != 0:
-    print(o[-700:]); raise SystemExit(1)
+    print(o[-800:]); raise SystemExit(1)
 c, o = run(["01_Motor_SSoT/tgd_amend.py", str(sp), "--expect-hash", G])
 print("AMEND:", c, "|", o.strip().splitlines()[-1][:130] if o.strip() else "")
 if c != 0:
-    print(o[-700:]); raise SystemExit(1)
+    print(o[-800:])
