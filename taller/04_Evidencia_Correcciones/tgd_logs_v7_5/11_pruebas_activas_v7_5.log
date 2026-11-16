@@ -119,7 +119,7 @@ Cada prueba ataca una COPIA desechable del paquete; el original no se toca.
 [CONFORME] P25.27 · GSH intacto tras 5 rechazos: preflight_rejects es diario, no invalida a nadie
           GSH idéntico tras 5 rechazos (caf9ac5a798c…) · dataset 131→136 / 129→134 — el diario no invalida el expect_hash de nadie
 [CONFORME] P25.28 · latencia_ms en cada rechazo; 10 cotejos < 50 ms cada uno
-          10 rechazos con latencia_ms en salida · max 5.705 ms · media 4.472 ms
+          10 rechazos con latencia_ms en salida · max 17.379 ms · media 11.801 ms
 [FALLA] P26.1 · BROKER_NO_DECLARADA dispara con doble escritura; declarada por el gate → token
           error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)
 )

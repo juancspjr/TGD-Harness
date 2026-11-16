@@ -1,0 +1,16 @@
+{
+ "gsh": "caf9ac5a798c15f6de89338216ce8fe8cce78f784e16df632e90d0d06f4878f4",
+ "max": 552,
+ "run1": {
+  "n": 20,
+  "sha": "8fc17be0a47cab55279e82a03070f8258831fa668ab3363d5afd845c1f763243"
+ },
+ "run2": {
+  "n": 20,
+  "sha": "3812a659924b5fc67da659f1530ea7dacee368aa03aef28415bafbf803d4385f"
+ },
+ "mismo_numero": true,
+ "conjuntos_identicos": true,
+ "nuevas": [],
+ "corregidas": []
+}
