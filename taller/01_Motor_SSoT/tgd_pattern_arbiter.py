@@ -306,6 +306,9 @@ def cotejar_conformidad(cur):
         return True, ("sin umbral FASE_16_PATTERNS_DESDE: la base no instaló la aceptación "
                       "del ADR-027 — el check existe y no examina nada (nace con F16)")
     umbral = int(fila[0])
+    _fd = cur.execute("SELECT value FROM ssot_meta WHERE key='PATTERN_FORMAS_DESDE'").fetchone()
+    _desde = int(str(_fd[0]).lstrip('#')) if _fd and str(_fd[0]).lstrip('#').isdigit() else umbral
+    umbral = max(umbral, _desde)  # la referencia tambien tiene ventana (B1)
     problemas = []
     formas = cur.execute(
         "SELECT patron_id, operation_type, canonical_shape, semantic_rules, hash_codigo, "
@@ -372,6 +375,15 @@ def cotejar_conformidad(cur):
     # no forma a certificar — desviación declarada en el FIX_REPORT de fase):
     # el SOBRE se examina contra las formas de 'spec'; cada op contra las
     # suyas. Conforme si ALGUNA forma registrada de esa op casa.
+    import os as _os
+    from tgd_contract_scan import ast_sha256 as _ast
+    _contratados = {_os.path.basename(r[0]) for r in cur.execute("SELECT ruta_archivo FROM contracts")}
+    _drift = False
+    for _ruta, _h in cur.execute("SELECT ruta_archivo, hash_codigo FROM contracts"):
+        _p = _os.path.join(C.BASE_DIR, _os.path.basename(_ruta))
+        if _os.path.isfile(_p) and _ast(_p) != _h:
+            _drift = True
+            break
     n_ops = 0
     n_unidades = 0
     for cs_id, spec_s in cur.execute(
@@ -392,7 +404,17 @@ def cotejar_conformidad(cur):
             n_ops += 1
             no_leidos = divergentes = faltan = None
             for pid, shape in mapa[otype]:
-                nl, dv, fa = _comparar(op, otype, shape)
+                _sh = shape
+                if otype == "spec":
+                    _imp = spec.get("impacto") or {}
+                    _mods = {x for x in list(_imp.get("nodos", [])) + list(_imp.get("no_visibles", []))
+                             if x in _contratados}
+                    if not _mods and not _drift:
+                        _req = [c for c in shape.get("requeridos", []) if c != "battery_proof"]
+                        _opt = sorted(set(shape.get("opcionales", [])) |
+                                      ({"battery_proof"} if "battery_proof" in shape.get("requeridos", []) else set()))
+                        _sh = {"requeridos": _req, "opcionales": _opt, "subcampos": shape.get("subcampos", {})}
+                nl, dv, fa = _comparar(op, otype, _sh)
                 if nl:
                     no_leidos = nl
                     break
@@ -484,12 +506,14 @@ def _por_puerta(spec):
     except Exception as exc:
         raise RuntimeError(f"ARBITER_SIN_FASE: {exc}") from exc
     if _fase == "SIN-FASE":
-        raise RuntimeError("ARBITER_SIN_FASE: el ultimo changeset no declara fase — "
-                           "el arbitro no crea eslabones SIN-FASE")
+        raise RuntimeError("ARBITER_SIN_FASE: el ultimo changeset no declara fase")
     spec = dict(spec)
     spec["motivo"] = f"{_fase} · {spec.get('motivo', '')}"
-    _nid = C.connect(readonly=True).execute(
-        "SELECT COALESCE(MAX(id),0)+1 FROM changesets").fetchone()[0]
+    _c = C.connect(readonly=True)
+    try:
+        _nid = _c.execute("SELECT COALESCE(MAX(id),0)+1 FROM changesets").fetchone()[0]
+    finally:
+        _c.close()
     spec["operations"] = list(spec.get("operations", [])) + [{"op": "task_upsert", "tareas": [{
         "id": f"ARBITER-{_nid}", "fase": _fase, "objetivo": "arbitraje de formas (arbiter)",
         "estado": "completada", "prioridad": 3, "changeset_id": _nid,

@@ -195,6 +195,7 @@
     "tgd_generate_views.py": 1,
     "tgd_graph.py": 2,
     "tgd_obs.py": 1,
+    "tgd_pattern_arbiter.py": 2,
     "tgd_preflight.py": 2,
     "tgd_telemetry.py": 1,
     "tgd_validate.py": 1
@@ -516,7 +517,7 @@
     "tgd_memory_compiler.py": 1,
     "tgd_obs.py": 1,
     "tgd_orchestrator.py": 1,
-    "tgd_pattern_arbiter.py": 2,
+    "tgd_pattern_arbiter.py": 3,
     "tgd_preflight.py": 1,
     "tgd_restore.py": 1,
     "tgd_telemetry.py": 5,
@@ -1152,6 +1153,15 @@
    "tipo": "clave_ssot_meta"
   },
   {
+   "alimenta_gate": false,
+   "lectores": {
+    "tgd_pattern_arbiter.py": 1
+   },
+   "lectores_gate": [],
+   "productor": "PATTERN_FORMAS_DESDE",
+   "tipo": "clave_ssot_meta"
+  },
+  {
    "alimenta_gate": true,
    "lectores": {
     "tgd_amend.py": 6,
@@ -1301,8 +1311,8 @@
  "generado_por": "tgd_connections_index.py",
  "resumen": {
   "alimenta_gate": 35,
-  "productores": 115,
-  "sin_gate": 80
+  "productores": 116,
+  "sin_gate": 81
  },
  "umbral_grandfathering": {
   "changeset_id": 257,

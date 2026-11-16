@@ -35,6 +35,18 @@
    "changeset": null,
    "resultado": "a",
    "nota": "9 afirmaciones falsas del checkpoint cazadas y eliminadas; checkpoint re-derivado"
+  },
+  {
+   "fase": "LOTE1-OE",
+   "changeset": 535,
+   "resultado": "c",
+   "nota": "criterio O-E con contraejemplos en dos redes (memoria M1/M2 y arbitro) + integridad"
+  },
+  {
+   "fase": "LOTE1-B1",
+   "changeset": 537,
+   "resultado": "a",
+   "nota": "PATTERN cerrado: gate 61/61 en vivo; FP 155/155 y FN armada"
   }
  ],
  "sin_pago_consecutivos": 0,

@@ -35,15 +35,21 @@ def fase_de_motivo(motivo):
 
 
 def fase_heredada(root):
-    """Fase del ultimo changeset APLICADO (la del trabajo en curso)."""
+    """Fase del trabajo en curso: el changeset aplicado mas reciente que la DECLARE.
+    Un eslabon auxiliar sin fase (fixture, telemetria, prueba) no borra la fase
+    del trabajo: se retrocede hasta encontrarla (CS2, regresion P31)."""
     C = _con(root)
     conn = C.connect(readonly=True)
     try:
-        r = conn.execute("SELECT motivo FROM changesets WHERE estado='aplicado' "
-                         "ORDER BY id DESC LIMIT 1").fetchone()
+        filas = conn.execute("SELECT motivo FROM changesets WHERE estado='aplicado' "
+                             "ORDER BY id DESC LIMIT 200").fetchall()
     finally:
         conn.close()
-    return fase_de_motivo(r[0]) if r else "SIN-FASE"
+    for (motivo,) in filas:
+        f = fase_de_motivo(motivo)
+        if f != "SIN-FASE":
+            return f
+    return "SIN-FASE"
 
 
 def construir(root, motivo, operaciones, fase=None, prueba=None, ancla=True, id_tarea=None, contract_sync=False):

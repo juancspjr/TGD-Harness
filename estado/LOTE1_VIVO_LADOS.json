@@ -1,0 +1,17 @@
+{
+ "FN": {
+  "expected": "ADV_DRIFT_SIN_DECLARACION",
+  "fired": "ADV-POR-CHANGESET: ADV_DRIFT_SIN_DECLARACION: tgd_common.py difiere de su ancla AST; ultima declaracion post-528: #537 (re-anclo contratos: el archivo se muto D",
+  "armada": true
+ },
+ "FP": {
+  "legitimos_sin_contratados": 155,
+  "citados": 0,
+  "pasan": 155
+ },
+ "gate": {
+  "veredicto": "VERDE",
+  "n": "61/61",
+  "rojos": []
+ }
+}

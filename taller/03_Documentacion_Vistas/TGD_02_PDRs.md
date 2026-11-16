@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `f7575ab04bbe70b703adffaa426b93029dcc21fd0a1e53ffdd7f84c6fe9da94d` · 37 registros · 63 criterios verificables
+> GLOBAL_STATE_HASH: `e691f9affeb4ef4d4437086d8bf7a781748089d39bf8fd18e1cdbd41751cd295` · 38 registros · 64 criterios verificables
 
 ## Índice
 
@@ -30,6 +30,7 @@
 | ADR-077 | Contrato legible por maquina del validador (--json con codigo por invariante) | accepted | 1 |
 | ADR-078 | Constructor de spec gobernada: fase heredada + task ancla + impacto + proof | accepted | 1 |
 | ADR-079 | O-E: el arbitro de formas hereda fase/ancla y no declara contract_sync | accepted | 1 |
+| ADR-080 | Conformidad de forma condicional y referencia fechada (B1) | accepted | 1 |
 | ADR-CAFE-01 | Política de inventario y cobro de la cafetería | accepted | 2 |
 | PDR-000 | Principios operativos del taller | accepted | 2 |
 | PDR-001 | Flujo secuencial de subagentes con caché compartida | accepted | 2 |
@@ -261,6 +262,18 @@
 | Código | Criterio | Severidad | Cotejo por script |
 |---|---|---|---|
 | `CRIT-079-1` | O-E: run del arbitro no produce GATE-PLAN ni ADV atribuibles a sus eslabones; sin fase heredable aborta ARBITER_SIN_FASE sin crear eslabon; el arbitro sigue detectando drift y re-extrayendo | bloqueante | dos redes + integridad: estado/OE_LADOS.json, OE_MEMORIA.json, OE_DESGLOSE.json |
+
+## ADR-080 — Conformidad de forma condicional y referencia fechada (B1)
+
+**Estado:** accepted · **Fecha:** 2026-11-15 · **Dominio:** proceso
+
+**Decisión.** B1 · CONFORMIDAD CONDICIONAL Y REFERENCIA FECHADA (enmienda de ADR-027). El check 38 exigia battery_proof en TODO sobre de spec, aunque ADR-051 solo lo exige con modulos contratados: 156 specs legitimos divergian. (1) Exigencia condicional: modulos contratados declarados OR drift real entre ancla y disco (el segundo termino es independiente de la declaracion). (2) Referencia fechada: PATTERN_FORMAS_DESDE=#319, eslabon que instala ADR-051 (UMBRAL_ADVERSARIAL); #529 anadio frescura, no el requisito. (3) PAT-FORM-ABORT-002 describe el registro de rechazo del preflight (op/code/detalle): sale de 'spec' por mapeo. (4) Contribuciones separadas: ventana excluye 331 unidades, mapeo 4->3 formas, condicionalidad saca los FP. Medido: FP 156/156, FN ADV_DRIFT_SIN_DECLARACION, gate 61/61 en copia.
+
+**Criterios verificables**
+
+| Código | Criterio | Severidad | Cotejo por script |
+|---|---|---|---|
+| `CRIT-080-1` | B1: battery_proof exigido solo con contratados declarados o drift real; referencia fechada #319; FP pasan y FN (mutar sin declarar) da ROJO | bloqueante | estado/B1F_LADOS.json (477 unidades/3 formas/FP 156/FN) |
 
 ## ADR-CAFE-01 — Política de inventario y cobro de la cafetería
 

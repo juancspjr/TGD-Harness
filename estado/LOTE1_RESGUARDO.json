@@ -1,0 +1,11 @@
+{
+ "zip": "custodia\\TGD_V89_LOTE1_RESGUARDO.zip",
+ "bytes": 5853755,
+ "archivos": 641,
+ "sha256": "e72440e654f165cc079b585e557425f196e4bd6a4d4453219543d24ad8b52c52",
+ "gsh_zip": "e691f9affeb4ef4d4437086d8bf7a781748089d39bf8fd18e1cdbd41751cd295",
+ "gsh_vivo": "e691f9affeb4ef4d4437086d8bf7a781748089d39bf8fd18e1cdbd41751cd295",
+ "iguales": true,
+ "certificado": false,
+ "nota": "resguardo del LOTE-1; paquete certificado sigue pendiente de B3 (denominador derivado)"
+}

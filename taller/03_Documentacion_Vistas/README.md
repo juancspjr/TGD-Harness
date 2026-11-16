@@ -2,14 +2,14 @@
 
 > README dinámico: lo regenera P9 (Generador de README) desde el SSoT tras cada cambio estructural (PDR-005). No se escribe a mano ni envejece.
 >
-> GLOBAL_STATE_HASH: `f7575ab04bbe70b703adffaa426b93029dcc21fd0a1e53ffdd7f84c6fe9da94d`
+> GLOBAL_STATE_HASH: `e691f9affeb4ef4d4437086d8bf7a781748089d39bf8fd18e1cdbd41751cd295`
 
 El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`, ADR-010). La tríada documental, el README y los diagramas son vistas regeneradas por script; la coherencia no se declara, se calcula.
 
 ## Estado del sistema
 
-- Decisiones Nivel 1: **89** (52 ADRs · 37 PDRs)
-- Criterios verificables con código estable: **222**
+- Decisiones Nivel 1: **90** (52 ADRs · 38 PDRs)
+- Criterios verificables con código estable: **223**
 - Procesos en el DFD: **22** · Almacenes D1–D9: **16**
 - Flujos activos (rutas): **81** · Átomos del diccionario: **46**
 - Contratos de código vigentes: **48** (generados por AST)
@@ -57,7 +57,7 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_obs.py` | 3 | 2 | ADR-010 ADR-015 ADR-033 ADR-037 ADR-038 |
 | `tgd_orchestrator.py` | 9 | 0 | ADR-015 ADR-046 ADR-048 ADR-051 |
 | `tgd_package.py` | 4 | 2 | — |
-| `tgd_pattern_arbiter.py` | 24 | 5 | ADR-027 |
+| `tgd_pattern_arbiter.py` | 24 | 6 | ADR-027 |
 | `tgd_preflight.py` | 23 | 4 | ADR-010 |
 | `tgd_restore.py` | 5 | 1 | ADR-010 ADR-015 ADR-038 |
 | `tgd_sanitize.py` | 4 | 1 | ADR-010 ADR-012 ADR-013 ADR-015 ADR-016 |

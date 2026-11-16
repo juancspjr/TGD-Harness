@@ -1,0 +1,13 @@
+{
+ "N-a": {
+  "expected": "FASE F22-Q-V8.5",
+  "fired": "FASE F22-Q-V8.5",
+  "ok": true
+ },
+ "N-b": {
+  "expected": "ARBITER_SIN_FASE",
+  "fired": "ABORTA True ARBITER_SIN_FASE: el ultimo changeset no",
+  "sin_eslabon": true,
+  "ok": true
+ }
+}

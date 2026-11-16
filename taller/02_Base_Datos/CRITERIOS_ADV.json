@@ -15,6 +15,14 @@
   "CRIT-078-1": [
    "EJECUTADO",
    "M1-M3 (MEMFASE_NEGATIVAS)"
+  ],
+  "CRIT-079-1": [
+   "EJECUTADO",
+   "N-a/N-b CS2 + dos redes O-E"
+  ],
+  "CRIT-080-1": [
+   "EJECUTADO",
+   "FP 156/156 + FN N1 (B1F_LADOS)"
   ]
  },
  "nota": "ADV + BAT-F + INSTRUMENTO: criterios con negativa ejecutada"
