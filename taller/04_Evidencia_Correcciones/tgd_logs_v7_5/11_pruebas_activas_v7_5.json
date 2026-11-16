@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-16T18:28:23",
+ "fecha": "2026-11-16T18:39:34",
  "conformes": 75,
  "total": 95,
  "pruebas": [
@@ -182,7 +182,7 @@
    "id": "P24.2",
    "ataque": "USAGE_DOUBLE_LOG: segundo log del mismo (patrón, changeset) aborta",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "primer log (PAT-GOB-CONC-001, #549 objetivo DINÁMICO) → COMMIT; segundo log del mismo par → aborta USAGE_DOUBLE_LOG (exit 1)",
+   "observado": "primer log (PAT-GOB-CONC-001, #552 objetivo DINÁMICO) → COMMIT; segundo log del mismo par → aborta USAGE_DOUBLE_LOG (exit 1)",
    "conforme": true
   },
   {
@@ -196,7 +196,7 @@
    "id": "P24.4",
    "ataque": "Denominador R3a: changeset sin consulta → fila de control presente",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "changeset sin consulta → fila de control presente con n_usos=0: sí; denominador desde la adopción V4 (#83): 468/468 con 0 huecos (sin huecos) (R3a)",
+   "observado": "changeset sin consulta → fila de control presente con n_usos=0: sí; denominador desde la adopción V4 (#83): 471/471 con 0 huecos (sin huecos) (R3a)",
    "conforme": true
   },
   {
@@ -210,7 +210,7 @@
    "id": "P24.6",
    "ataque": "A9-B01: retroactivo convergente — outcome.n_usus recalculado en la misma tx",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "primer log retroactivo (#549, con outcome) → COMMIT; outcome.n_usus == filas reales en la MISMA tx: sí (1==1); validate tras republish → ROJO: VEREDICTO: ROJO — 60/61 verificaciones conformes, 1 defecto(s) bloqueante(s); segundo log del mismo par → aborta USAGE_DOUBLE_LOG (A9-B01 cerrado, ADR-020 §1.1)",
+   "observado": "primer log retroactivo (#552, con outcome) → COMMIT; outcome.n_usus == filas reales en la MISMA tx: sí (1==1); validate tras republish → ROJO: VEREDICTO: ROJO — 60/61 verificaciones conformes, 1 defecto(s) bloqueante(s); segundo log del mismo par → aborta USAGE_DOUBLE_LOG (A9-B01 cerrado, ADR-020 §1.1)",
    "conforme": false
   },
   {
@@ -371,7 +371,7 @@
    "id": "P25.22",
    "ataque": "--padre: hash del padre publicado en lectura barata",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "--padre → exit 0 · hash f5046ad50abc7a90…",
+   "observado": "--padre → exit 0 · hash caf9ac5a798c15f6…",
    "conforme": true
   },
   {
@@ -406,14 +406,14 @@
    "id": "P25.27",
    "ataque": "GSH intacto tras 5 rechazos: preflight_rejects es diario, no invalida a nadie",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "GSH idéntico tras 5 rechazos (f5046ad50abc…) · dataset 131→136 / 129→134 — el diario no invalida el expect_hash de nadie",
+   "observado": "GSH idéntico tras 5 rechazos (caf9ac5a798c…) · dataset 131→136 / 129→134 — el diario no invalida el expect_hash de nadie",
    "conforme": true
   },
   {
    "id": "P25.28",
    "ataque": "latencia_ms en cada rechazo; 10 cotejos < 50 ms cada uno",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "10 rechazos con latencia_ms en salida · max 4.930 ms · media 4.426 ms",
+   "observado": "10 rechazos con latencia_ms en salida · max 5.705 ms · media 4.472 ms",
    "conforme": true
   },
   {
@@ -497,7 +497,7 @@
    "id": "P26.12",
    "ataque": "El bóker consulta permisos, no los posee: 'declarar' no escribe nada",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "'declarar' imprimió la spec SIN escribir: GSH idéntico (f5046ad50abc…) · contracts 48→48 — el bóker consulta los permisos, no los posee (sin segunda verdad)",
+   "observado": "'declarar' imprimió la spec SIN escribir: GSH idéntico (caf9ac5a798c…) · contracts 48→48 — el bóker consulta los permisos, no los posee (sin segunda verdad)",
    "conforme": true
   },
   {
@@ -525,7 +525,7 @@
    "id": "P27.2",
    "ataque": "Cuarentena = retención liberable por el Propietario, GSH intacto",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "cuarentena con acción liberable por el Propietario · GSH idéntico (f5046ad50abc…): JEV retiene, no muta",
+   "observado": "cuarentena con acción liberable por el Propietario · GSH idéntico (caf9ac5a798c…): JEV retiene, no muta",
    "conforme": true
   },
   {
@@ -595,7 +595,7 @@
    "id": "P27.12",
    "ataque": "GSH intacto tras 5 evaluaciones: jev_evaluations es diario",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "GSH idéntico tras 18 evaluaciones (f5046ad50abc…) — el diario de JEV no invalida el expect_hash de nadie (como changesets)",
+   "observado": "GSH idéntico tras 18 evaluaciones (caf9ac5a798c…) — el diario de JEV no invalida el expect_hash de nadie (como changesets)",
    "conforme": true
   },
   {

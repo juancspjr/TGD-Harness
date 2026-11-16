@@ -53,15 +53,15 @@ Cada prueba ataca una COPIA desechable del paquete; el original no se toca.
 [CONFORME] P24.1 · NEW-01 sobre la tabla de uso: SQL suelto → aborta en la base
           INSERT directo en system_pattern_usage → aborta en la base (sqlite3.OperationalError: no such function: tgd_tx_valid); tabla íntegra tras el intento: sí
 [CONFORME] P24.2 · USAGE_DOUBLE_LOG: segundo log del mismo (patrón, changeset) aborta
-          primer log (PAT-GOB-CONC-001, #549 objetivo DINÁMICO) → COMMIT; segundo log del mismo par → aborta USAGE_DOUBLE_LOG (exit 1)
+          primer log (PAT-GOB-CONC-001, #552 objetivo DINÁMICO) → COMMIT; segundo log del mismo par → aborta USAGE_DOUBLE_LOG (exit 1)
 [CONFORME] P24.3 · USAGE_VEREDICTO_JUEZ: telemetría de agente con veredicto propio aborta
           INSERT con veredicto_final del agente → aborta USAGE_VEREDICTO_JUEZ (exit 1); cero filas escritas: sí
 [CONFORME] P24.4 · Denominador R3a: changeset sin consulta → fila de control presente
-          changeset sin consulta → fila de control presente con n_usos=0: sí; denominador desde la adopción V4 (#83): 468/468 con 0 huecos (sin huecos) (R3a)
+          changeset sin consulta → fila de control presente con n_usos=0: sí; denominador desde la adopción V4 (#83): 471/471 con 0 huecos (sin huecos) (R3a)
 [CONFORME] P24.5 · RI-8 (Auditor 8, adaptada): memoria query_only, hash invariante, sin SQL de escritura
           query_only rechaza escritura: sí; hash invariante tras --pre/--explica: sí; sin SQL de escritura/diario en tgd_memory.py: sí; única escritura = subproceso tgd_amend: sí (RI-8 4/4)
 [FALLA] P24.6 · A9-B01: retroactivo convergente — outcome.n_usus recalculado en la misma tx
-          primer log retroactivo (#549, con outcome) → COMMIT; outcome.n_usus == filas reales en la MISMA tx: sí (1==1); validate tras republish → ROJO: VEREDICTO: ROJO — 60/61 verificaciones conformes, 1 defecto(s) bloqueante(s); segundo log del mismo par → aborta USAGE_DOUBLE_LOG (A9-B01 cerrado, ADR-020 §1.1)
+          primer log retroactivo (#552, con outcome) → COMMIT; outcome.n_usus == filas reales en la MISMA tx: sí (1==1); validate tras republish → ROJO: VEREDICTO: ROJO — 60/61 verificaciones conformes, 1 defecto(s) bloqueante(s); segundo log del mismo par → aborta USAGE_DOUBLE_LOG (A9-B01 cerrado, ADR-020 §1.1)
 [FALLA] P24.7 · A9-D04: juez dentro del hash — H02 VERDE inmediato tras commit telemetrizado
           commit telemetrizado → [VERDE] H02 INMEDIATO sin republish previo: sí; SSOT_META_STALE ausente: sí; tras republish → VEREDICTO: ROJO — 60/61 verificaciones conformes, 1 defecto(s) bloqueante(s) (A9-D04 cerrado, ADR-020 §1.2)
 [CONFORME] P25.1 · PREFLIGHT_NO_JSON: código bash como spec dispara; JSON válido pasa
@@ -107,7 +107,7 @@ Cada prueba ataca una COPIA desechable del paquete; el original no se toca.
 [CONFORME] P25.21 · R12 EVIDENCIA_FALLIDA: jsonl ilegible → rechazo mantenido + alerta
           rechazo mantenido (exit 1) con alerta_evidencia PREFLIGHT_EVIDENCIA_FALLIDA: la línea del dataset no pudo es…
 [CONFORME] P25.22 · --padre: hash del padre publicado en lectura barata
-          --padre → exit 0 · hash f5046ad50abc7a90…
+          --padre → exit 0 · hash caf9ac5a798c15f6…
 [FALLA] P25.23 · Ciclo completo carril A: preflight APROBADO → amend COMMIT → validate VERDE total (N/N)
           preflight APROBADO → amend COMMIT → republish → validate (cifra: ====================) · dataset 131→132 líneas / 129→130 filas (solo el hostil, cero ruido del legítimo)
 [CONFORME] P25.24 · Contrato de error pedagógico: formato_esperado + ejemplo_minimo + operaciones_validas
@@ -117,9 +117,9 @@ Cada prueba ataca una COPIA desechable del paquete; el original no se toca.
 [CONFORME] P25.26 · Defensa en profundidad: bypass del preflight → la puerta aborta igual (op fantasma)
           amend directo con op fantasma → exit 1 · PASÓ (GRAVE)
 [CONFORME] P25.27 · GSH intacto tras 5 rechazos: preflight_rejects es diario, no invalida a nadie
-          GSH idéntico tras 5 rechazos (f5046ad50abc…) · dataset 131→136 / 129→134 — el diario no invalida el expect_hash de nadie
+          GSH idéntico tras 5 rechazos (caf9ac5a798c…) · dataset 131→136 / 129→134 — el diario no invalida el expect_hash de nadie
 [CONFORME] P25.28 · latencia_ms en cada rechazo; 10 cotejos < 50 ms cada uno
-          10 rechazos con latencia_ms en salida · max 4.930 ms · media 4.426 ms
+          10 rechazos con latencia_ms en salida · max 5.705 ms · media 4.472 ms
 [FALLA] P26.1 · BROKER_NO_DECLARADA dispara con doble escritura; declarada por el gate → token
           error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)
 )
@@ -154,7 +154,7 @@ Cada prueba ataca una COPIA desechable del paquete; el original no se toca.
           error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)
 )
 [CONFORME] P26.12 · El bóker consulta permisos, no los posee: 'declarar' no escribe nada
-          'declarar' imprimió la spec SIN escribir: GSH idéntico (f5046ad50abc…) · contracts 48→48 — el bóker consulta los permisos, no los posee (sin segunda verdad)
+          'declarar' imprimió la spec SIN escribir: GSH idéntico (caf9ac5a798c…) · contracts 48→48 — el bóker consulta los permisos, no los posee (sin segunda verdad)
 [FALLA] P26.13 · El bóker nace VACÍO y vuelve a VACÍO tras el retiro por la puerta
           error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)
 )
@@ -164,7 +164,7 @@ Cada prueba ataca una COPIA desechable del paquete; el original no se toca.
 [CONFORME] P27.1 · Enrutamiento real por bandas: 0.1 → PASA; 0.9 → CUARENTENA (mock, cero tokens)
           score 0.1 → PASA (exit 0) · score 0.9 → CUARENTENA (exit 0, umbral 0.7) — el enrutamiento decide con la probabilidad, no con prosa
 [CONFORME] P27.2 · Cuarentena = retención liberable por el Propietario, GSH intacto
-          cuarentena con acción liberable por el Propietario · GSH idéntico (f5046ad50abc…): JEV retiene, no muta
+          cuarentena con acción liberable por el Propietario · GSH idéntico (caf9ac5a798c…): JEV retiene, no muta
 [CONFORME] P27.3 · Límite 1: JEV jamás aprueba lo rechazado por el preflight (la puerta aborta igual)
           preflight RECHAZA (PREFLIGHT_OP_FANTASMA) · JEV diría PASA (0.1, hipotético) · la PUERTA aborta igual (exit 1) — la banda de JEV no resucita lo rechazado: el piso determinista manda (límite 1 de ADR-021)
 [CONFORME] P27.4 · Límite 2: JEV jamás toca el bóker (0 filas broker_events, sin import)
@@ -184,7 +184,7 @@ Cada prueba ataca una COPIA desechable del paquete; el original no se toca.
 [CONFORME] P27.11 · Score malformado (7.5) → jev_respuesta_malformada con fail-open
           score 7.5 → jev_respuesta_malformada con fail-open · score válido 0.4 → PASA — la respuesta que no coteja no decide nada
 [CONFORME] P27.12 · GSH intacto tras 5 evaluaciones: jev_evaluations es diario
-          GSH idéntico tras 18 evaluaciones (f5046ad50abc…) — el diario de JEV no invalida el expect_hash de nadie (como changesets)
+          GSH idéntico tras 18 evaluaciones (caf9ac5a798c…) — el diario de JEV no invalida el expect_hash de nadie (como changesets)
 [FALLA] P27.13 · Ciclo completo: preflight → JEV PASA → amend → validate VERDE total (N/N)
           preflight APROBADO → JEV PASA(0.2) → amend COMMIT → validate s conformes, 2 defecto(s) bloqueante(s)
  — el enrutamiento vive DENTRO del protocolo
