@@ -1,13 +1,13 @@
 {
- "gsh": "f758273a94e34d4040b2423e6e500d61fdc6f2f62b5b71764a639ce2cc24ad8f",
- "max_changeset": 547,
- "changesets_aplicados": 468,
+ "gsh": "829001a90deb112f1b777249bfcc37e88566ccb19b31449843e32596579fb5bd",
+ "max_changeset": 548,
+ "changesets_aplicados": 469,
  "adv_umbral": "#528",
  "adv_frescura_desde": "#529",
  "cap_desde": "#525",
  "capacidades": 23,
- "criterios": 226,
- "criterios_ejecutado": 19,
+ "criterios": 227,
+ "criterios_ejecutado": 20,
  "deudas_abiertas": 36,
  "contratos": 48,
  "validate": {
@@ -19,7 +19,7 @@
   ]
  },
  "denominador": "fijo: len(PRUEBAS)=95 (SIN registro de ciclo de vida: O-C pendiente)",
- "generado": "2026-11-16T04:02:29",
+ "generado": "2026-11-16T14:23:04",
  "derivado_de": [
   "ssot_meta",
   "changesets",

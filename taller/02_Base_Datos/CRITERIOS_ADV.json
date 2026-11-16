@@ -35,6 +35,10 @@
   "CRIT-084-1": [
    "EJECUTADO",
    "negativa WAL: vieja 0 / nueva 10 (DET_NEGATIVA)"
+  ],
+  "CRIT-086-1": [
+   "EJECUTADO",
+   "P28.04 x2 + DET 10/0/10 re-corrida"
   ]
  },
  "nota": "ADV + BAT-F + INSTRUMENTO: criterios con negativa ejecutada",

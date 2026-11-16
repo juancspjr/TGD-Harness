@@ -65,9 +65,22 @@
    "changeset": 545,
    "resultado": "b",
    "nota": "C05 ROTA->PARCIAL (jev_ok 0.59 + par invertido 0.07/0.99)"
+  },
+  {
+   "fase": "FIX-F15",
+   "changeset": 548,
+   "resultado": "c",
+   "nota": "P28.04 x2 CONFORME + DET 10/0/10 re-corrida + envoltorio nombra la sub-prueba"
   }
  ],
  "sin_pago_consecutivos": 0,
  "dispara": false,
- "regla": "al tercer eslabon de verificador sin (a/b/c): parar y re-planificar"
+ "regla": "al tercer eslabon de verificador sin (a/b/c): parar y re-planificar",
+ "por_objetivo": {
+  "CAP-05": {
+   "bloqueos": 4,
+   "umbral": 3,
+   "estado": "DISPARADO; juez validado, aplicacion pendiente de bateria determinista"
+  }
+ }
 }

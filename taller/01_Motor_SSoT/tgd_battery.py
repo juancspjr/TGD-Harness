@@ -672,8 +672,12 @@ def _familia_bateria(modulo, n_esperado, etiqueta):
         capture_output=True, text=True, timeout=180)
     try:
         d = json.loads(r.stdout)
-        return (r.returncode == 0 and d.get("conformes") == n_esperado,
-                etiqueta + ": " + d.get("resumen", r.stdout[-120:]))
+        fallas = [p for p in d.get("pruebas", []) if not p.get("conforme")]
+        det = f"{d.get('conformes')}/{d.get('total', n_esperado)} conformes"
+        if fallas:
+            det += " · FALLA " + "; ".join(
+                f"{p.get('id')}: {str(p.get('observado', ''))[:90]}" for p in fallas)
+        return (r.returncode == 0 and d.get("conformes") == n_esperado, etiqueta + ": " + det)
     except ValueError:
         return False, (etiqueta + f" sin JSON (exit {r.returncode}): "
                        f"{r.stdout[-100:]} {r.stderr[-100:]}")

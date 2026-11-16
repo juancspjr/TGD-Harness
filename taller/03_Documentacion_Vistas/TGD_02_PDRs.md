@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `f758273a94e34d4040b2423e6e500d61fdc6f2f62b5b71764a639ce2cc24ad8f` · 41 registros · 67 criterios verificables
+> GLOBAL_STATE_HASH: `829001a90deb112f1b777249bfcc37e88566ccb19b31449843e32596579fb5bd` · 42 registros · 68 criterios verificables
 
 ## Índice
 
@@ -34,6 +34,7 @@
 | ADR-081 | NEW-E: citar la ley vs cablear el proyecto (detector AST de constantes) | accepted | 1 |
 | ADR-082 | JEV: modelo de decisiones con punto unico de configuracion y clave del entorno | accepted | 1 |
 | ADR-084 | Aislamiento del observador: copia de fixture WAL-safe y guarda de GSH | accepted | 1 |
+| ADR-086 | Identidad de la copia del fixture y reporte de familia con sub-prueba nombrada | accepted | 1 |
 | ADR-CAFE-01 | Política de inventario y cobro de la cafetería | accepted | 2 |
 | PDR-000 | Principios operativos del taller | accepted | 2 |
 | PDR-001 | Flujo secuencial de subagentes con caché compartida | accepted | 2 |
@@ -313,6 +314,18 @@
 | Código | Criterio | Severidad | Cotejo por script |
 |---|---|---|---|
 | `CRIT-084-1` | toda copia de fixture nace de la base con sqlite backup (WAL-safe) y su GSH coincide; base sucia -> FIXTURE_BASE_INCONSISTENTE | bloqueante | estado/DET_NEGATIVA.json (vieja 0 / nueva 10) |
+
+## ADR-086 — Identidad de la copia del fixture y reporte de familia con sub-prueba nombrada
+
+**Estado:** accepted · **Fecha:** 2026-11-16 · **Dominio:** proceso
+
+**Decisión.** IDENTIDAD DE LA COPIA DEL FIXTURE Y REPORTE DE FAMILIA (ADR-086). P28.04 murio con DB_PATH_GUARD tras DET #547: el fixture importaba tgd_battery para el snapshot, y ese import arrastraba al cache el tgd_common REAL; P28.04 hace 'import tgd_common' esperando el de la copia y recibia el del taller vivo -> el guard comparaba cwd de la copia contra la raiz real. (1) f15/f16 toman el snapshot INLINE con sqlite3 (sin importar tgd_battery): la copia es self-consistent y el modulo importado es el suyo. (2) El envoltorio de familia ahora NOMBRA la sub-prueba que falla y su fired_code, no solo N/M (misma leccion que P29-P32 en V01). (3) La fuga de WAL sigue cerrada: _snapshot_db no se toca y su negativa se re-corre (base 10 / vieja 0 / nueva 10).
+
+**Criterios verificables**
+
+| Código | Criterio | Severidad | Cotejo por script |
+|---|---|---|---|
+| `CRIT-086-1` | la copia del fixture establece su propia raiz (sin importar el motor real) y el envoltorio de familia nombra la sub-prueba fallida | bloqueante | P28.04 x2 CONFORME + DET 10/0/10 + bateria x2 mismo numero |
 
 ## ADR-CAFE-01 — Política de inventario y cobro de la cafetería
 
