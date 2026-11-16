@@ -1,0 +1,27 @@
+{
+ "cita_legitima_tgd_check_54": {
+  "hits": [],
+  "pasa": true
+ },
+ "valor_constante": {
+  "hits": [
+   [
+    "ADR-069",
+    1
+   ],
+   [
+    "PDR-005",
+    2
+   ]
+  ],
+  "rojo": true
+ },
+ "docstring": {
+  "hits": [],
+  "pasa": true
+ },
+ "comentario": {
+  "hits": [],
+  "pasa": true
+ }
+}

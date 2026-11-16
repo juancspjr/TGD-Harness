@@ -1,0 +1,16 @@
+{
+ "lado_rojo": {
+  "expected": "PATTERN_STRUCTURAL_DIVERGENCE",
+  "fired": [
+   "campo_fantasma"
+  ],
+  "armado": true
+ },
+ "lado_verde": {
+  "expected": "SIN_ERROR",
+  "fired": "sin no_leidos/divergentes/faltan",
+  "armado": true
+ },
+ "sandbox": "sandbox/PAT_NEG (copia desechable; sin changeset vivo)",
+ "veredicto": true
+}
