@@ -1,0 +1,30 @@
+{
+ "O8": {
+  "exit": 0,
+  "salida": "(True, 'DISPARA [exit 1 BROKER_NO_DECLARADA · 3 fila(s) · jsonl 132] · CONTRACASO [absorción por la puerta → token TTL 60 s]')",
+  "stderr": "",
+  "lectura": "sincronizar() recorre archivos_motor() (incluye mcp_grafos.py), preserva generador='capability_declare' y solo borra contratos cuyo archivo no esta en vivos; el retiro fallaba por el separador de ruta en capability_retire (D5), no por contract_sync"
+ },
+ "O9": {
+  "exit": 0,
+  "salida": "{\"ok\": true, \"detalle\": \"54 · ANTI-HARDCODEO: 0 bloqueante(s) · 88 aviso(s) H7/H8/H10 — 71 archivo(s) examinado(s) · 0 exento(s) con motivo (SSoT) · 7 de historia exentos por ley (inventario, no defecto)\"}",
+  "stderr": "",
+  "lectura": "H9 busca '(grep|sed|chmod|tee|find)' — sha256sum no esta; H3 solo coteja INTO/UPDATE — DELETE FROM contracts no esta"
+ },
+ "O5": {
+  "dependency_add": {
+   "rango": "187-190",
+   "lectura": "d['origen'], d['destino'], d['tipo_arista']; motivo NO se lee",
+   "linea": "for d in op[\"edges\"]: cur.execute(\"INSERT OR IGNORE INTO dependencies (origen, destino, tipo_arista) \""
+  },
+  "criteria_insert": {
+   "rango": "83-86",
+   "lectura": "code/decision_id/criterion/severity/cotejo; ventana NO se lee",
+   "linea": "cur.execute(\"INSERT INTO criteria (code, decision_id, criterion, severity, cotejo) \""
+  },
+  "task_upsert": {
+   "lectura": "t.get('criterio_completitud',''); criterio_completumul NO existe",
+   "linea": "UPDATE/INSERT de tasks usa criterio_completitud"
+  }
+ }
+}
