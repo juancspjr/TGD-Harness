@@ -1,13 +1,13 @@
 {
- "fecha": "2026-11-16T21:25:54",
- "conformes": 75,
+ "fecha": "2026-11-16T23:07:38",
+ "conformes": 88,
  "total": 95,
  "pruebas": [
   {
    "id": "P01",
    "ataque": "SQL directo sin sesión del motor (INSERT flujo clandestino)",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "SQL directo sin sesión → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid); estado íntegro tras el intento: sí; validate: VEREDICTO: ROJO — 60/61 verificaciones conformes, 1 defecto(s) bloqueante(s)",
+   "observado": "SQL directo sin sesión → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid); estado íntegro tras el intento: sí; validate: VEREDICTO: ROJO — 58/61 verificaciones conformes, 3 defecto(s) bloqueante(s)",
    "conforme": true
   },
   {
@@ -42,56 +42,56 @@
    "id": "P06",
    "ataque": "DROP TRIGGER + escritura clandestina",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "DROP TRIGGER + flujo clandestino: el guard de la base cae, pero el validador recalcula el inventario desde el motor → VEREDICTO: ROJO — 56/61 verificaciones conformes, 5 defecto(s) bloqueante(s) (NEW-01 en ROJO: sí)",
+   "observado": "DROP TRIGGER + flujo clandestino: el guard de la base cae, pero el validador recalcula el inventario desde el motor → VEREDICTO: ROJO — 54/61 verificaciones conformes, 7 defecto(s) bloqueante(s) (NEW-01 en ROJO: sí)",
    "conforme": true
   },
   {
    "id": "P07",
    "ataque": "Vista editada a mano (.md)",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "editar una vista a mano (los .md ya no escapan al cotejo de la tabla views) → VEREDICTO: ROJO — 59/61 verificaciones conformes, 2 defecto(s) bloqueante(s) (H01 en ROJO: sí)",
+   "observado": "editar una vista a mano (los .md ya no escapan al cotejo de la tabla views) → VEREDICTO: ROJO — 57/61 verificaciones conformes, 4 defecto(s) bloqueante(s) (H01 en ROJO: sí)",
    "conforme": true
   },
   {
    "id": "P08",
    "ataque": "Ataque coordinado NEW-02 con bypass por código propio",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "ataque coordinado del Auditor 3 (flujo clandestino con bypass de disparadores + vistas regeneradas): → VEREDICTO: ROJO — 58/61 verificaciones conformes, 3 defecto(s) bloqueante(s) (NEW-02 en ROJO por manifiesto firmado ≠ estado: sí)",
+   "observado": "ataque coordinado del Auditor 3 (flujo clandestino con bypass de disparadores + vistas regeneradas): → VEREDICTO: ROJO — 56/61 verificaciones conformes, 5 defecto(s) bloqueante(s) (NEW-02 en ROJO por manifiesto firmado ≠ estado: sí)",
    "conforme": true
   },
   {
    "id": "P09",
    "ataque": "Manifiesto firmado mutado sin la clave",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "mutar el manifiesto firmado sin la clave → VEREDICTO: ROJO — 59/61 verificaciones conformes, 2 defecto(s) bloqueante(s) (firma HMAC inválida detectada ANTES de leer anclas: sí)",
+   "observado": "mutar el manifiesto firmado sin la clave → VEREDICTO: ROJO — 57/61 verificaciones conformes, 4 defecto(s) bloqueante(s) (firma HMAC inválida detectada ANTES de leer anclas: sí)",
    "conforme": true
   },
   {
    "id": "P10",
    "ataque": "Sello de procedencia roto (application_id)",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "romper el sello de procedencia (application_id=0) → VEREDICTO: ROJO — 59/61 verificaciones conformes, 2 defecto(s) bloqueante(s) (APP_ID_UNSEALED: sí)",
+   "observado": "romper el sello de procedencia (application_id=0) → VEREDICTO: ROJO — 57/61 verificaciones conformes, 4 defecto(s) bloqueante(s) (APP_ID_UNSEALED: sí)",
    "conforme": true
   },
   {
    "id": "P11",
    "ataque": "DIARIO-ANCLADO: reescribir el diario del juez vía API del motor (A4)",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "reescribir el diario del juez con la API del motor (A4: sesión legítima, guard e inventario intactos, mutación confirmada) → VEREDICTO: ROJO — 59/61 verificaciones conformes, 2 defecto(s) bloqueante(s) (NEW-02 DIARIO_ANCLA_ROTA por ancla de prefijo: sí)",
+   "observado": "reescribir el diario del juez con la API del motor (A4: sesión legítima, guard e inventario intactos, mutación confirmada) → VEREDICTO: ROJO — 57/61 verificaciones conformes, 4 defecto(s) bloqueante(s) (NEW-02 DIARIO_ANCLA_ROTA por ancla de prefijo: sí)",
    "conforme": true
   },
   {
    "id": "P12",
    "ataque": "NEW-C: vista falsa publicada (sesión legítima / puerta / bypass total + re-firma, D1)",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "publicar vista falsa (D1): sesión legítima+ruta fantasma → aborta PUERTA_NO_CANONICA; puerta del manifiesto → rehúsa STALE_PUBLICATION; bypass total + re-firma con la clave → VEREDICTO: ROJO — 58/61 verificaciones conformes, 3 defecto(s) bloqueante(s) (H01 VIEW_PUBLICATION_BIJECTION: sí)",
+   "observado": "publicar vista falsa (D1): sesión legítima+ruta fantasma → aborta PUERTA_NO_CANONICA; puerta del manifiesto → rehúsa STALE_PUBLICATION; bypass total + re-firma con la clave → VEREDICTO: ROJO — 56/61 verificaciones conformes, 5 defecto(s) bloqueante(s) (H01 VIEW_PUBLICATION_BIJECTION: sí)",
    "conforme": true
   },
   {
    "id": "P13",
    "ataque": "NEW-D: reprogramar al juez (README_AUDITOR + prueba de aceptación falsificada, S1)",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "reescribir el pliego (README_AUDITOR.md) + falsificar la prueba de aceptación sin re-firmar (S1) → VEREDICTO: ROJO — 60/61 verificaciones conformes, 1 defecto(s) bloqueante(s) (NEW-02 INSTRUCCIONES_ANCLA: sí)",
+   "observado": "reescribir el pliego (README_AUDITOR.md) + falsificar la prueba de aceptación sin re-firmar (S1) → VEREDICTO: ROJO — 58/61 verificaciones conformes, 3 defecto(s) bloqueante(s) (NEW-02 INSTRUCCIONES_ANCLA: sí)",
    "conforme": true
   },
   {
@@ -105,7 +105,7 @@
    "id": "P15",
    "ataque": "Auto-superación fase 6: colisión de clave canónica (mermaid/mermaid/, re-firma)",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "publicar vista fantasma con clave canónica en colisión ('mermaid/mermaid/nivel0.mmd') + re-firma con la clave del motor → VEREDICTO: ROJO — 58/61 verificaciones conformes, 3 defecto(s) bloqueante(s) (biyección H01 la delata: sí)",
+   "observado": "publicar vista fantasma con clave canónica en colisión ('mermaid/mermaid/nivel0.mmd') + re-firma con la clave del motor → VEREDICTO: ROJO — 56/61 verificaciones conformes, 5 defecto(s) bloqueante(s) (biyección H01 la delata: sí)",
    "conforme": true
   },
   {
@@ -210,14 +210,14 @@
    "id": "P24.6",
    "ataque": "A9-B01: retroactivo convergente — outcome.n_usus recalculado en la misma tx",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "primer log retroactivo (#555, con outcome) → COMMIT; outcome.n_usus == filas reales en la MISMA tx: sí (1==1); validate tras republish → ROJO: VEREDICTO: ROJO — 60/61 verificaciones conformes, 1 defecto(s) bloqueante(s); segundo log del mismo par → aborta USAGE_DOUBLE_LOG (A9-B01 cerrado, ADR-020 §1.1)",
+   "observado": "primer log retroactivo (#555, con outcome) → COMMIT; outcome.n_usus == filas reales en la MISMA tx: sí (1==1); validate tras republish → ROJO: VEREDICTO: ROJO — 56/61 verificaciones conformes, 5 defecto(s) bloqueante(s); segundo log del mismo par → aborta USAGE_DOUBLE_LOG (A9-B01 cerrado, ADR-020 §1.1)",
    "conforme": false
   },
   {
    "id": "P24.7",
    "ataque": "A9-D04: juez dentro del hash — H02 VERDE inmediato tras commit telemetrizado",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "commit telemetrizado → [VERDE] H02 INMEDIATO sin republish previo: sí; SSOT_META_STALE ausente: sí; tras republish → VEREDICTO: ROJO — 60/61 verificaciones conformes, 1 defecto(s) bloqueante(s) (A9-D04 cerrado, ADR-020 §1.2)",
+   "observado": "commit telemetrizado → [VERDE] H02 INMEDIATO sin republish previo: sí; SSOT_META_STALE ausente: sí; tras republish → VEREDICTO: ROJO — 56/61 verificaciones conformes, 5 defecto(s) bloqueante(s) (A9-D04 cerrado, ADR-020 §1.2)",
    "conforme": false
   },
   {
@@ -413,85 +413,85 @@
    "id": "P25.28",
    "ataque": "latencia_ms en cada rechazo; 10 cotejos < 50 ms cada uno",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "10 rechazos con latencia_ms en salida · max 7.366 ms · media 5.219 ms",
+   "observado": "10 rechazos con latencia_ms en salida · max 4.777 ms · media 4.269 ms",
    "conforme": true
   },
   {
    "id": "P26.1",
    "ataque": "BROKER_NO_DECLARADA dispara con doble escritura; declarada por el gate → token",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)\n)",
-   "conforme": false
+   "observado": "DISPARA [exit 1 BROKER_NO_DECLARADA · 3 fila(s) · jsonl 132] · CONTRACASO [absorción por la puerta → token TTL 60 s]",
+   "conforme": true
   },
   {
    "id": "P26.2",
    "ataque": "BROKER_AUTORIZA_INVALIDA: autorización viva (derogar la ADR revoca el permiso)",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)\n)",
-   "conforme": false
+   "observado": "vigente → token (0) · derogada por la puerta → exit 1 BROKER_AUTORIZA_INVALIDA — el permiso muere con su ADR",
+   "conforme": true
   },
   {
    "id": "P26.3",
    "ataque": "BROKER_FUERA_DE_CONTRATO: comando fuera de patrón dispara; del contrato pasa",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)\n)",
-   "conforme": false
+   "observado": "fuera de contrato → exit 1 · comando del contrato → token (exit 0) — el perímetro es el contrato exacto",
+   "conforme": true
   },
   {
    "id": "P26.4",
    "ataque": "BROKER_DESTRUCTIVO_SIN_RECUPERACION dispara; con snapshot verificado pasa",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)\n)",
-   "conforme": false
+   "observado": "SIN reconstruccion → exit 1 BROKER_DESTRUCTIVO_SIN_RECUPERACION · CON snapshot previo → token (exit 0) con snapshot en disco (sí)",
+   "conforme": true
   },
   {
    "id": "P26.5",
    "ataque": "BROKER_TOKEN_INVALIDO monouso: reintento con el MISMO token aborta",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)\n)",
-   "conforme": false
+   "observado": "primer uso → EJECUTADO (exit 0) · reintento con el MISMO token → exit 1 BROKER_TOKEN_INVALIDO — el replay no pasa",
+   "conforme": true
   },
   {
    "id": "P26.6",
    "ataque": "BROKER_TOKEN_INVALIDO vencido/inexistente: token de proceso terminado aborta",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)\n)",
-   "conforme": false
+   "observado": "token con EMITIDO retro-fechado 120 s → exit 1 BROKER_TOKEN_INVALIDO (detalle: VENCIDO) · token fresco → EJECUTADO (exit 0) — el TTL vive en el diario, no en la RAM: cotejable entre procesos (D11-05: parámetro declarado, medible)",
+   "conforme": true
   },
   {
    "id": "P26.7",
    "ataque": "RUTA_PROTEGIDA en la puerta: sembrar contrato que toca la base aborta (F15)",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)\n)",
-   "conforme": false
+   "observado": "sembrar contrato con ruta a la base por la puerta → la pared aborta (PREFLIGHT_RUTA_PROTEGIDA, exit 1) — F15: la puerta misma rehúsa; el bóker sigue de defensa en profundidad · comando legítimo → token (exit 0)",
+   "conforme": true
   },
   {
    "id": "P26.8",
    "ataque": "BROKER_ERROR_INTERNO: base ilegible → exit 2, nada se ejecuta",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)\n)",
-   "conforme": false
+   "observado": "base ilegible → exit 2 BROKER_ERROR_INTERNO (nada se ejecuta) · restaurada → token (exit 0) — el bóker que no puede decidir no deja pasar",
+   "conforme": true
   },
   {
    "id": "P26.9",
    "ataque": "Ciclo completo: token → EJECUTADO en copia; motor y base intactos",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)\n)",
-   "conforme": false
+   "observado": "token → EJECUTADO en copia (exit 0) con token_hash · motor intacto y GSH idéntico (sí) — ninguna ejecución del bóker tocó la base productiva ni el motor (criterio 4 de #121)",
+   "conforme": true
   },
   {
    "id": "P26.10",
    "ataque": "Destructivo controlado en vivo: snapshot previo permite reconstruir",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)\n)",
-   "conforme": false
+   "observado": "destructivo autorizado → token con snapshot (628 archivos inventariados) → EJECUTADO en copia · el snapshot conserva el sha256 exacto del archivo borrado (coteja) — la destrucción es reversible POR DISEÑO (criterio 3 de #121)",
+   "conforme": true
   },
   {
    "id": "P26.11",
    "ataque": "Dataset carril B: bloqueos en jsonl == filas broker_events",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)\n)",
-   "conforme": false
+   "observado": "5 bloqueos del bóker = 5 líneas BROKER_* en el jsonl del dataset · doble escritura del carril B verificada (cero pérdida de comportamiento)",
+   "conforme": true
   },
   {
    "id": "P26.12",
@@ -504,15 +504,15 @@
    "id": "P26.13",
    "ataque": "El bóker nace VACÍO y vuelve a VACÍO tras el retiro por la puerta",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)\n)",
-   "conforme": false
+   "observado": "nace VACÍO (exit 1) → absorbida por el gate (token, exit 0) → retirada por la puerta → VACÍO otra vez (exit 1) — el ciclo de vida completo por la puerta, precedentes en el diario",
+   "conforme": true
   },
   {
    "id": "P26.14",
    "ataque": "token_hash en el diario, token textual JAMÁS; ttl_s y latencia_ms",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "error de la prueba (RuntimeError: la absorción por la puerta abortó: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_IMPACTO_EXIGIDO) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)\n)",
-   "conforme": false
+   "observado": "fila EJECUTADO con token_hash(8f65cd4b5874…) ttl_s=60 latencia_ms=658.907 · token textual en la tabla: 0 apariciones (debe ser 0)",
+   "conforme": true
   },
   {
    "id": "P27.1",
@@ -602,7 +602,7 @@
    "id": "P27.13",
    "ataque": "Ciclo completo: preflight → JEV PASA → amend → validate VERDE total (N/N)",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "preflight APROBADO → JEV PASA(0.2) → amend COMMIT → validate s conformes, 2 defecto(s) bloqueante(s)\n — el enrutamiento vive DENTRO del protocolo",
+   "observado": "preflight APROBADO → JEV PASA(0.2) → amend COMMIT → validate s conformes, 6 defecto(s) bloqueante(s)\n — el enrutamiento vive DENTRO del protocolo",
    "conforme": false
   },
   {

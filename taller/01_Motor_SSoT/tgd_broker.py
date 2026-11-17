@@ -385,7 +385,7 @@ def _snapshot(copia, herramienta):
     for raiz, _dirs, ficheros in os.walk(copia):
         for nombre in sorted(ficheros):
             ruta = os.path.join(raiz, nombre)
-            rel = os.path.relpath(ruta, copia)
+            rel = os.path.relpath(ruta, copia).replace(os.sep, "/")
             archivos[rel] = C.file_sha256(ruta)
     with open(snap, "w", encoding="utf-8") as f:
         json.dump({"ts": datetime.datetime.now(datetime.timezone.utc).isoformat(),

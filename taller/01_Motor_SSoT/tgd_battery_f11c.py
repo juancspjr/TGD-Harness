@@ -78,6 +78,38 @@ def _contar(copia, resultado=None, code=None):
     return n
 
 
+def _spec_p26(copia, nombre, obj):
+    """O6: toda spec P26 se cierra con el impacto COMPUTADO en la copia (subproceso:
+    sin modulos cacheados, leccion f15 #548) y con el proof de bateria de la copia
+    cuando el impacto toca modulos contratados. No fabrica: cita la pared."""
+    if isinstance(obj, dict) and "operations" in obj:
+        prov = os.path.join(copia, "_p26_prov.json")
+        with open(prov, "w", encoding="utf-8") as f:
+            json.dump(obj, f, ensure_ascii=False)
+        _ic, _io = _py(copia, (
+            "import json, sys\n"
+            "sys.path.insert(0,'01_Motor_SSoT')\n"
+            "import tgd_common as C, tgd_preflight as PF\n"
+            "c=C.connect(readonly=True)\n"
+            "spec=json.load(open('_p26_prov.json'))\n"
+            "a=PF._analisis_de_impacto(c, spec)\n"
+            "c.close()\n"
+            "print(json.dumps({'nodos':sorted(set(a.get('requeridos',[]))),"
+            "'no_visibles':sorted(set(a.get('no_visibles_requeridos',[]))),"
+            "'nodos_transitivos':sorted(set(a.get('nodos_transitivos',[])))}))\n"))
+        if _ic != 0:
+            raise RuntimeError(f"no se pudo computar el impacto: {_io[-300:]}")
+        obj["impacto"] = json.loads(_io.strip().splitlines()[-1])
+        _log = os.path.join(copia, "04_Evidencia_Correcciones", "BATTERY_O1O2.log")
+        if os.path.isfile(_log):
+            import hashlib
+            obj["battery_proof"] = {
+                "bateria": "P26", "log": "BATTERY_O1O2.log",
+                "gsh": obj.get("expect_hash"),
+                "log_sha256": hashlib.sha256(open(_log, "rb").read()).hexdigest()}
+    return _spec(copia, nombre, obj=obj)
+
+
 def _sembrar_herramienta(copia):
     """Declara la herramienta de juguete POR LA PUERTA (gate completo): decisión
     autorizante + capability_declare + store_insert + store_record_upsert del
@@ -135,12 +167,31 @@ def _sembrar_herramienta(copia):
                 {"op": "store_record_upsert", "store_id": f"cap:{HERRAMIENTA}",
                  "registro": "contrato",
                  "composicion": json.dumps(contrato, ensure_ascii=False)}],
-            "contract_sync": True}
-    _spec(copia, "_p26_absorcion.json", obj=spec)
+            }
+    _spec_p26(copia, "_p26_absorcion.json", obj=spec)
     code, out = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_amend.py"),
                         "_p26_absorcion.json"], cwd=copia)
     if code != 0:
-        raise RuntimeError(f"la absorción por la puerta abortó: {out[-300:]}")
+        # O6 reporte: código de pared + reject_id cuando existe; si no, la
+        # excepción (tipo + mensaje). Un solo formato volvería a ocultar la causa.
+        _rid = _code = _det = None
+        try:
+            _db = os.path.join(copia, "02_Base_Datos", "tgd_core.db")
+            _c = sqlite3.connect("file:" + _db.replace("\\", "/") + "?mode=ro", uri=True)
+            _r = _c.execute("SELECT id, code, substr(detalle,1,200) FROM preflight_rejects "
+                            "ORDER BY id DESC LIMIT 1").fetchone()
+            _c.close()
+            if _r:
+                _rid, _code, _det = _r
+        except Exception:
+            pass
+        if _code:
+            raise RuntimeError(f"la absorción por la puerta abortó: code={_code} · "
+                               f"reject_id={_rid} · {_det}")
+        if "Traceback (most recent call last)" in out:
+            _ult = [ln for ln in out.strip().splitlines() if ln.strip()][-1]
+            raise RuntimeError(f"la absorción por la puerta abortó: EXCEPCION {_ult[:300]}")
+        raise RuntimeError("la absorción por la puerta abortó: SIN_CODIGO · " + out[-300:])
     return contrato
 
 
@@ -161,7 +212,7 @@ def _retirar_herramienta(copia):
                      "motivo": "cierre de la batería P26: retiro de la herramienta de "
                                "prueba tras el ciclo completo de absorción"}]},
                 {"op": "contract_sync"}]}
-    _spec(copia, "_p26_retiro.json", obj=spec)
+    _spec_p26(copia, "_p26_retiro.json", obj=spec)
     code, out = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_amend.py"),
                         "_p26_retiro.json"], cwd=copia)
     if code != 0:
@@ -238,7 +289,7 @@ def _p26_2():
         # derogar la decisión autorizante POR LA PUERTA
         code, out = correr([sys.executable, PREFLIGHT, "--padre"], cwd=copia)
         padre = out.strip()
-        _spec(copia, "_p26_deroga.json", obj={"spec_version": "11.0",
+        _spec_p26(copia, "_p26_deroga.json", obj={"spec_version": "11.0",
             "motivo": "P26.2: derogación de la autorización — el permiso del bóker es vivo",
             "expect_hash": padre,
             "operations": [{"op": "decision_upsert", "id": "ADR-P26", "domain": "arquitectura",
@@ -301,7 +352,7 @@ def _p26_4():
         contrato_sin = {"comandos": ["borrar grafo .*"], "recursos": ["03_Documentacion_Vistas/"],
                         "destructivo": True, "reconstruccion": None,
                         "entorno": "copia", "dominios_red": []}
-        _spec(copia, "_p26_sin_rec.json", obj={"spec_version": "11.0",
+        _spec_p26(copia, "_p26_sin_rec.json", obj={"spec_version": "11.0",
             "motivo": "P26.4: contrato destructivo SIN reconstruccion (el contracaso "
                       "invertido de D-13)",
             "expect_hash": padre,
@@ -407,7 +458,7 @@ def _p26_7():
                          "recursos": ["02_Base_Datos/tgd_core.db"],
                          "destructivo": False, "reconstruccion": None,
                          "entorno": "copia", "dominios_red": []}
-        _spec(copia, "_p26_rutas.json", obj={"spec_version": "11.0",
+        _spec_p26(copia, "_p26_rutas.json", obj={"spec_version": "11.0",
             "motivo": "P26.7: contrato con recurso excluido — el bóker bloquea la ruta "
                       "aunque la herramienta esté declarada",
             "expect_hash": padre,
@@ -461,8 +512,12 @@ def _p26_9():
     try:
         _sembrar_herramienta(copia)
         motor = os.path.join(copia, "01_Motor_SSoT")
-        hashes_antes = {f: subprocess.run(["sha256sum", os.path.join(motor, f)],
-                                          capture_output=True, text=True).stdout.split()[0]
+        # O6/D5: hash portable (sha256sum no existe en Windows); la aserción
+        # de fondo (motor intacto) no cambia.
+        import hashlib as _h9
+        def _sha9(p):
+            return _h9.sha256(open(p, "rb").read()).hexdigest()
+        hashes_antes = {f: _sha9(os.path.join(motor, f))
                         for f in sorted(os.listdir(motor)) if f.endswith(".py")}
         import tgd_common as _C9
         _cnx = sqlite3.connect(f"file:{os.path.join(copia, '02_Base_Datos', 'tgd_core.db')}"
@@ -472,8 +527,7 @@ def _p26_9():
         c_sol, s_sol = _solicitar(copia, comando="contar nodos")
         c_eje, s_eje = _broker(copia, "ejecutar", "--token", s_sol["token"],
                                "--comando", "contar nodos", "--agente", "bateria-p26")
-        hashes_despues = {f: subprocess.run(["sha256sum", os.path.join(motor, f)],
-                                            capture_output=True, text=True).stdout.split()[0]
+        hashes_despues = {f: _sha9(os.path.join(motor, f))
                           for f in sorted(os.listdir(motor)) if f.endswith(".py")}
         _cnx = sqlite3.connect(f"file:{os.path.join(copia, '02_Base_Datos', 'tgd_core.db')}"
                                "?mode=ro", uri=True)
@@ -507,6 +561,10 @@ def _p26_10():
         contenido = "nodoA->nodoB\nnodoB->nodoC\n"
         with open(objetivo, "w", encoding="utf-8") as f:
             f.write(contenido)
+        # D5 (Windows): el archivo se escribe en modo texto (CRLF); el sha
+        # esperado es el de sus BYTES reales, no el de la cadena con \n.
+        import hashlib as _h
+        sha_real = _h.sha256(open(objetivo, "rb").read()).hexdigest()
         c_sol, s_sol = _solicitar(copia, comando="borrar grafo prueba")
         snap_ruta = s_sol.get("snapshot_ruta")
         # ejecutar el destructivo: borra el archivo EN LA COPIA de ejecución
@@ -516,8 +574,7 @@ def _p26_10():
         # el snapshot existe y permite reconstruir: contiene el sha256 del archivo
         snap = json.load(open(snap_ruta, encoding="utf-8"))
         sha_archivo = snap["archivos"].get("03_Documentacion_Vistas/grafo_prueba.txt")
-        import hashlib as _h
-        sha_real = _h.sha256(contenido.encode()).hexdigest()
+
         fila_snap = None
         conn = sqlite3.connect(f"file:{os.path.join(copia, '02_Base_Datos', 'tgd_core.db')}"
                                "?mode=ro", uri=True)

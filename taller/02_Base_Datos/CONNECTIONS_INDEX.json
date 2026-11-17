@@ -468,6 +468,7 @@
    "lectores": {
     "tgd_battery_f11.py": 1,
     "tgd_battery_f11b.py": 1,
+    "tgd_battery_f11c.py": 1,
     "tgd_battery_f9.py": 1,
     "tgd_generate_project_docs.py": 2,
     "tgd_jev_api.py": 2,

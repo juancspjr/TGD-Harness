@@ -1,11 +1,13 @@
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#EFF6FF","primaryBorderColor":"#3B82F6","primaryTextColor":"#1E293B","lineColor":"#94A3B8","fontSize":"14px","fontFamily":"sans-serif"}}}%%
 flowchart TB
 %% Mapa de deudas (V8 ADR-064)
-    D("deudas — 54 totales")
+    D("deudas — 56 totales")
     amnistia_de_tokens_revisada["amnistia_de_tokens · revisada: 1"]
     D --> amnistia_de_tokens_revisada
     cadena_estado_cerrada["cadena_estado · cerrada: 1"]
     D --> cadena_estado_cerrada
+    cadena_estado_declarada["cadena_estado · declarada: 1"]
+    D --> cadena_estado_declarada
     calidad_declarada["calidad · declarada: 1"]
     D --> calidad_declarada
     cobertura_grafo_impacto_declarada["cobertura_grafo_impacto · declarada: 1"]
@@ -36,7 +38,7 @@ flowchart TB
     D --> escritores_no_declarados_cerrada
     escritura_gobernada_cerrada["escritura_gobernada · cerrada: 1"]
     D --> escritura_gobernada_cerrada
-    evidencia_anclada_cerrada["evidencia_anclada · cerrada: 1"]
+    evidencia_anclada_cerrada["evidencia_anclada · cerrada: 2"]
     D --> evidencia_anclada_cerrada
     evidencia_anclada_declarada["evidencia_anclada · declarada: 1"]
     D --> evidencia_anclada_declarada

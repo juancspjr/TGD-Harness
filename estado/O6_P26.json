@@ -1,0 +1,62 @@
+{
+ "total": 14,
+ "conformes": 14,
+ "pruebas": {
+  "P26.1": {
+   "ok": true,
+   "detalle": "DISPARA [exit 1 BROKER_NO_DECLARADA · 3 fila(s) · jsonl 132] · CONTRACASO [absorción por la puerta → token TTL 60 s]"
+  },
+  "P26.2": {
+   "ok": true,
+   "detalle": "vigente → token (0) · derogada por la puerta → exit 1 BROKER_AUTORIZA_INVALIDA — el permiso muere con su ADR"
+  },
+  "P26.3": {
+   "ok": true,
+   "detalle": "fuera de contrato → exit 1 · comando del contrato → token (exit 0) — el perímetro es el contrato exacto"
+  },
+  "P26.4": {
+   "ok": true,
+   "detalle": "SIN reconstruccion → exit 1 BROKER_DESTRUCTIVO_SIN_RECUPERACION · CON snapshot previo → token (exit 0) con snapshot en disco (sí)"
+  },
+  "P26.5": {
+   "ok": true,
+   "detalle": "primer uso → EJECUTADO (exit 0) · reintento con el MISMO token → exit 1 BROKER_TOKEN_INVALIDO — el replay no pasa"
+  },
+  "P26.6": {
+   "ok": true,
+   "detalle": "token con EMITIDO retro-fechado 120 s → exit 1 BROKER_TOKEN_INVALIDO (detalle: VENCIDO) · token fresco → EJECUTADO (exit 0) — el TTL vive en el diario, no en la RAM: cotejable entre procesos (D11-05: parámetro declarado, medible)"
+  },
+  "P26.7": {
+   "ok": true,
+   "detalle": "sembrar contrato con ruta a la base por la puerta → la pared aborta (PREFLIGHT_RUTA_PROTEGIDA, exit 1) — F15: la puerta misma rehúsa; el bóker sigue de defensa en profundidad · comando legítimo → token (exit 0)"
+  },
+  "P26.8": {
+   "ok": true,
+   "detalle": "base ilegible → exit 2 BROKER_ERROR_INTERNO (nada se ejecuta) · restaurada → token (exit 0) — el bóker que no puede decidir no deja pasar"
+  },
+  "P26.9": {
+   "ok": true,
+   "detalle": "token → EJECUTADO en copia (exit 0) con token_hash · motor intacto y GSH idéntico (sí) — ninguna ejecución del bóker tocó la base productiva ni el motor (criterio 4 de #121)"
+  },
+  "P26.10": {
+   "ok": true,
+   "detalle": "destructivo autorizado → token con snapshot (628 archivos inventariados) → EJECUTADO en copia · el snapshot conserva el sha256 exacto del archivo borrado (coteja) — la destrucción es reversible POR DISEÑO (criterio 3 de #121)"
+  },
+  "P26.11": {
+   "ok": true,
+   "detalle": "5 bloqueos del bóker = 5 líneas BROKER_* en el jsonl del dataset · doble escritura del carril B verificada (cero pérdida de comportamiento)"
+  },
+  "P26.12": {
+   "ok": true,
+   "detalle": "'declarar' imprimió la spec SIN escribir: GSH idéntico (bd506417ab41…) · contracts 48→48 — el bóker consulta los permisos, no los posee (sin segunda verdad)"
+  },
+  "P26.13": {
+   "ok": true,
+   "detalle": "nace VACÍO (exit 1) → absorbida por el gate (token, exit 0) → retirada por la puerta → VACÍO otra vez (exit 1) — el ciclo de vida completo por la puerta, precedentes en el diario"
+  },
+  "P26.14": {
+   "ok": true,
+   "detalle": "fila EJECUTADO con token_hash(31f9a2bcf75d…) ttl_s=60 latencia_ms=2437.929 · token textual en la tabla: 0 apariciones (debe ser 0)"
+  }
+ }
+}

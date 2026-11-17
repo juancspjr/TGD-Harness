@@ -1,0 +1,79 @@
+{
+ "tareas_total": 281,
+ "huerfanas": 13,
+ "tareas": [
+  [
+   "F22QV85R2-T01",
+   510,
+   "abortado"
+  ],
+  [
+   "O1O2-553",
+   553,
+   "abortado"
+  ],
+  [
+   "T-V82-001",
+   467,
+   "abortado"
+  ],
+  [
+   "T-V82-002",
+   467,
+   "abortado"
+  ],
+  [
+   "T-V82-003",
+   467,
+   "abortado"
+  ],
+  [
+   "T-V82-004",
+   467,
+   "abortado"
+  ],
+  [
+   "T-V83-001",
+   474,
+   "abortado"
+  ],
+  [
+   "T-V83-002",
+   474,
+   "abortado"
+  ],
+  [
+   "T-V83-003",
+   474,
+   "abortado"
+  ],
+  [
+   "T-V83-004",
+   474,
+   "abortado"
+  ],
+  [
+   "T-V83-005",
+   474,
+   "abortado"
+  ],
+  [
+   "T-V83-479-CL",
+   480,
+   "abortado"
+  ],
+  [
+   "T-V83-482-CL",
+   482,
+   "abortado"
+  ]
+ ],
+ "abortados": 81,
+ "deudas": {
+  "O2-PRUEBA-DECISIVA": {
+   "estado": "declarada",
+   "motivo": "dependencia logica O2->O3 declarada; se cierra con las corridas 2 y 3"
+  }
+ },
+ "regla": "una spec se construye DESPUES del rollback; el ancla de tarea se verifica contra el changeset aplicado (no el nid previo al aborto)"
+}

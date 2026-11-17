@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `bd506417ab4181150c1e618d2f80479d55d453c6816b5a19bb72059809624a3f` · 45 registros · 72 criterios verificables
+> GLOBAL_STATE_HASH: `72b2ac6a722fc12e3fdc8382b0f0c6ab1ce86ce886bddec016c3f52b6b28c7e0` · 46 registros · 73 criterios verificables
 
 ## Índice
 
@@ -38,6 +38,7 @@
 | ADR-086 | Identidad de la copia del fixture y reporte de familia con sub-prueba nombrada | accepted | 1 |
 | ADR-087 | Base pristina anclada por la cadena: snapshot unico y recalculado en subproceso | accepted | 1 |
 | ADR-088 | Manifiesto: verificar sin escribir; publicar explicito; medicion fuera del ancla | accepted | 2 |
+| ADR-089 | P26: impacto computado en la copia, reporte pared/excepcion y portabilidad D5 | accepted | 1 |
 | ADR-CAFE-01 | Política de inventario y cobro de la cafetería | accepted | 2 |
 | PDR-000 | Principios operativos del taller | accepted | 2 |
 | PDR-001 | Flujo secuencial de subagentes con caché compartida | accepted | 2 |
@@ -366,6 +367,18 @@
 |---|---|---|---|
 | `CRIT-088-1` | --help, sin argumentos y --verificar no escriben un byte (sha256 identico); --verificar con drift da ROJO con su codigo; publicar exige --publicar | bloqueante | estado/O1_CLI_LADOS.json + O1_POSITIVO.json |
 | `CRIT-088-3` | el checkpoint lee el anterior antes de escribir y compara veredicto, n_conformes y rojos; el generador declara sha256 y una edicion sin registro da GENERADOR_NO_REGISTRADO | bloqueante | estado/O4_LADOS.json + O4_GENERADOR.json |
+
+## ADR-089 — P26: impacto computado en la copia, reporte pared/excepcion y portabilidad D5
+
+**Estado:** accepted · **Fecha:** 2026-11-16 · **Dominio:** proceso
+
+**Decisión.** O6: LA CAUSA UNICA DE P26 Y LA PORTABILIDAD (ADR-089). Los 13 P26 que fallaban eran exactamente los que llaman _sembrar_herramienta; su spec no llevaba impacto. Se computa EN SUBPROCESO sobre la copia (no se fabrica; sin modulos cacheados, leccion f15 #548) y TODA spec P26 pasa por _spec_p26, que cita la respuesta de la pared y adjunta el proof de la copia. El reporte separa code+reject_id (pared) de EXCEPCION (tipo+mensaje). Tres defectos de portabilidad D5 medidos en Windows: (1) sha256sum no existe -> hashlib; (2) capability_retire comparaba relpath con backslashes contra contracts POSIX -> normalizacion a '/'; (3) el snapshot del broker guardaba claves con backslashes -> claves POSIX. La asercion de fondo de P26.10 no cambia: el sha esperado se toma de los BYTES reales. Resultado medido: 14/14 P26; bateria 75/95 -> 88/95 (+13). O7: 13 de 281 tareas apuntan a changesets abortados (467/474/480/482/510/553): el constructor calculaba el nid antes del aborto. Regla: construir la spec DESPUES del rollback y verificar el ancla contra el changeset aplicado; se registra deuda CONSTRUCTOR-NID-ABORTO. Se registra HIJO-MANIFIESTO-VIEJO (08_Hijo sin --publicar hasta regeneracion) y se cierra O2-PRUEBA-DECISIVA con RUN2/RUN3. O5-paso2-medicion: 22 formas derivadas, 537/537 examinadas, 16 unidades divergentes concentradas en 3 campos; la atribucion historica queda NO_VERIFICADA (no se exige 537/537).
+
+**Criterios verificables**
+
+| Código | Criterio | Severidad | Cotejo por script |
+|---|---|---|---|
+| `CRIT-089-1` | las 14 preguntas P26 llegan a su asercion con expected==fired, la negativa de integridad sigue cazando y el caso legitimo pasa; el reporte nombra code+reject_id o tipo+mensaje de excepcion | bloqueante | estado/F11C_3.json + O6_P26.json + O7_HUERFANAS.json |
 
 ## ADR-CAFE-01 — Política de inventario y cobro de la cafetería
 

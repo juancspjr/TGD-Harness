@@ -2,7 +2,7 @@
 
 > Este documento describe `tgd_core.db`, la fuente única de verdad del Taller 3.0. Se genera desde la propia base (ADR-010): el esquema se lee con PRAGMA, no se recuerda de memoria.
 >
-> GLOBAL_STATE_HASH: `bd506417ab4181150c1e618d2f80479d55d453c6816b5a19bb72059809624a3f`
+> GLOBAL_STATE_HASH: `72b2ac6a722fc12e3fdc8382b0f0c6ab1ce86ce886bddec016c3f52b6b28c7e0`
 
 ## El paradigma
 
@@ -21,7 +21,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 
 ## Esquema — tablas y columnas
 
-### `audit_findings` — 399 fila(s)
+### `audit_findings` — 400 fila(s)
 
 
 
@@ -53,7 +53,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | contenido | TEXT | — |
 | referencia | TEXT | — |
 
-### `audit_sessions` — 142 fila(s)
+### `audit_sessions` — 143 fila(s)
 
 
 
@@ -169,11 +169,11 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | capability_id | TEXT | PK |
 | op | TEXT | PK |
 
-### `changeset_outcome` — 473 fila(s) al render de esta vista
+### `changeset_outcome` — 475 fila(s) al render de esta vista
 
 denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin consulta de memoria (ADR-019; diario del juez). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
-### `changeset_spec` — 395 fila(s)
+### `changeset_spec` — 397 fila(s)
 
 
 
@@ -184,7 +184,7 @@ denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin con
 | spec_json | TEXT | — |
 | ts | TEXT | — |
 
-### `changesets` — 555 fila(s) al render de esta vista
+### `changesets` — 557 fila(s) al render de esta vista
 
 transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -206,7 +206,7 @@ contratos por archivo generados por AST (ADR-003, F09)
 | generador | TEXT | — |
 | ts_sincronizado | TEXT | — |
 
-### `criteria` — 231 fila(s)
+### `criteria` — 232 fila(s)
 
 criterios verificables con código estable, por decisión
 
@@ -220,7 +220,7 @@ criterios verificables con código estable, por decisión
 | contraejemplo_estado | TEXT | — |
 | contraejemplo_fuente | TEXT | — |
 
-### `debts` — 54 fila(s)
+### `debts` — 56 fila(s)
 
 
 
@@ -234,7 +234,7 @@ criterios verificables con código estable, por decisión
 | plazo | TEXT | — |
 | estado | TEXT | — |
 
-### `decisions` — 97 fila(s)
+### `decisions` — 98 fila(s)
 
 Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 
@@ -269,7 +269,7 @@ observaciones del juez (diario; crece con cada validación). Contador vivo recal
 | changeset_id | INTEGER | — |
 | ts | TEXT | — |
 
-### `dependencies` — 679 fila(s)
+### `dependencies` — 680 fila(s)
 
 grafo de impacto: aristas tipadas autoriza/implementa/valida/afecta/deriva; decaen con estado/motivo (event sourcing, ADR-015), jamás DELETE físico
 
@@ -315,7 +315,7 @@ alfabetos cerrados de literales de dominio
 | ref_decision | TEXT | — |
 | estado | TEXT | — |
 
-### `entities` — 310 fila(s)
+### `entities` — 311 fila(s)
 
 
 
@@ -357,7 +357,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | estado | TEXT | — |
 | motivo | TEXT | — |
 
-### `graph_derivations` — 29 fila(s)
+### `graph_derivations` — 30 fila(s)
 
 
 
@@ -371,7 +371,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | detalle | TEXT | — |
 | ts | TEXT | — |
 
-### `impact_analyses` — 13730 fila(s)
+### `impact_analyses` — 14142 fila(s)
 
 
 
@@ -558,7 +558,7 @@ almacenes D1–D9 y particiones de D4, con escritor único
 | proyecto_id | TEXT | — |
 | requiere_revalidacion | INTEGER | — |
 
-### `tasks` — 281 fila(s)
+### `tasks` — 282 fila(s)
 
 
 
@@ -1437,6 +1437,7 @@ erDiagram
 | ADR-087 | CRIT:CRIT-087-1 | deriva | active |
 | ADR-088 | CRIT:CRIT-088-1 | deriva | active |
 | ADR-088 | CRIT:CRIT-088-3 | deriva | active |
+| ADR-089 | CRIT:CRIT-089-1 | deriva | active |
 | ADR-CAFE-01 | CRIT:CAFE_ESCRITOR_UNICO | deriva | active |
 | ADR-CAFE-01 | CRIT:CAFE_NADA_SQL_LIBRE | deriva | active |
 | ADR-CAFE-01 | P-BODEGA | autoriza | active |
@@ -1763,6 +1764,7 @@ erDiagram
 | CRIT:CRIT-087-1 | almacen_logico | Criterio CRIT-087-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-087. | ADR-087 |
 | CRIT:CRIT-088-1 | almacen_logico | Criterio CRIT-088-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-088. | ADR-088 |
 | CRIT:CRIT-088-3 | almacen_logico | Criterio CRIT-088-3 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-088. | ADR-088 |
+| CRIT:CRIT-089-1 | almacen_logico | Criterio CRIT-089-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-089. | ADR-089 |
 | CRIT:D8_RECONSTRUCTIBLE | almacen_logico | Criterio verificable D8_RECONSTRUCTIBLE (bloqueante) | Nodo de cobertura ADR-032: criterio D8_RECONSTRUCTIBLE de la decisión ADR-009 (derivado de criteria.decision_id; bloqueante). | ADR-009 |
 | CRIT:DEBT_EXPIRED_BLOCKING | almacen_logico | Criterio verificable DEBT_EXPIRED_BLOCKING (bloqueante) | Nodo de cobertura ADR-032: criterio DEBT_EXPIRED_BLOCKING de la decisión PDR-007 (derivado de criteria.decision_id; bloqueante). | PDR-007 |
 | CRIT:DEBT_UNSIGNED | almacen_logico | Criterio verificable DEBT_UNSIGNED (bloqueante) | Nodo de cobertura ADR-032: criterio DEBT_UNSIGNED de la decisión PDR-007 (derivado de criteria.decision_id; bloqueante). | PDR-007 |
@@ -1990,6 +1992,7 @@ erDiagram
 
 | Id | Hallazgo | Categoría | Motivo | Fecha | Plazo | Estado |
 |---|---|---|---|---|---|---|
+| CONSTRUCTOR-NID-ABORTO | 13 de 281 tareas apuntan a changesets abortados (467/474/480/482/510/553): el constructor calcula el nid antes del aborto | cadena_estado | regla: construir la spec DESPUES del rollback y verificar el ancla contra el changeset aplicado; cierre: negativa spec abortada -> 0 tareas nuevas con ese id | 2026-11-16 | 2026-11-18 | declarada |
 | DEUDA-A10-H02 | A10-H02 (Auditor 10): la sección valores_externos del FIX_REPORT_PHASE_9.json cita los 4 valores externos PRE-changeset #105 en vez de los re-publicados | errata_documental | El FIX_REPORT_PHASE_9.json (canal del handoff, FUERA del zip del taller — desviación D10-01: el archivo no viaja en el paquete ni fue recibido) quedó citando GSH 66c0b568…, HMAC b28b3b51…, zip 23ae7040… (1323258 bytes) y núcleo 9742c6fc…, la línea base PRE-#105, en vez de los vigentes cbf98b3c…, d052c392…, 7a73f636… (1332580 bytes) y 942b7661…. Los valores correctos están publicados en VALORES_EXTERNOS_FASE_9.txt (canal separado); el riesgo residual es un cotejo contra el FIX_REPORT (no contra el canal) que reporte un falso no-coincide. Errata declarada por la puerta: meta ERRATA_A10_H02 (ssot_meta, firmada por el manifiesto) + FIX_REPORT_PHASE_10.json §errata_a10_h02 + VALORES_EXTERNOS_FASE_10.txt. Severidad BAJA (cosmetética documental, hallazgo del Auditor 10). Cierre fase 10: errata declarada por la puerta (cs#107, meta ERRATA_A10_H02 firmada) y publicada en FIX_REPORT_PHASE_10.json §errata_a10_h02, que viaja en el zip del taller v10 y en la entrega por canal separado (desviación D10-01 cerrada). | 2026-11-04 | — | cerrada |
 | DEUDA-A10-H03 | A10-H03 (Auditor 10): la prosa del paquete declara «189 archivos» y el zip del taller v9 contiene 190 (3893171 bytes sin comprimir) | errata_documental | Conteo desfasado en la prosa de entregables del canal externo (FIX_REPORT de fase 9 y VALORES_EXTERNOS): declaraba 189 archivos cuando el zip v9 contiene 190 (un archivo de log añadido en la re-publicación del changeset #105 sin actualizar la prosa, según evidencia del Auditor 10). El sha256 del zip (7a73f636…) ancla el contenido real, así que no hay manipulación — solo prosa desfasada. Corrección en la publicación de fase 10: el conteo lo calcula el motor (MANIFEST.json del paquete, campo archivos) y el conteo real del zip v10 se declara en VALORES_EXTERNOS_FASE_10.txt (canal separado) y FIX_REPORT_PHASE_10.json §errata_a10_h03. Severidad BAJA (cosmetética, hallazgo del Auditor 10). Cierre fase 10: regla declarada por la puerta (cs#109): el conteo lo calcula el MOTOR (MANIFEST.json campo archivos); la publicación v10 mide el conteo real del zip con unzip -l y lo declara en VALORES_EXTERNOS_FASE_10.txt (canal separado) — sin números a mano (ADR-002). | 2026-11-04 | — | cerrada |
 | DEUDA-A12-N01 | A12-N01 (Auditor 12): preparar_schema_v3/v4 pisoteaban SCHEMA_VERSION hacia abajo en cada abrir_tx (5→3→4); el canal externo v11.2 declaraba SCHEMA_VERSION=5 sobre bytes que traen '4' (AT-13: downgrade vivo demostrado). Ningún check del juez lo detectaba. | cadena_estado | Cerrada en el motor por los fixes de fase 12 (anclaje monótono de versión en v3/v4/v5/v6); falta el check nuevo SCHEMA_VERSION_MONOTONA (verificación 36) por enmienda. · Cierre de fase 13 (Diseñador 13, changeset #163): check 36 SCHEMA_VERSION_MONOTONA implementado en el módulo del validador (46876 B, bajo 48000: sin necesidad del techo 52 KiB ni de mover helpers); AT-13 re-run sobre copia con veredicto REPRODUCIDO (log de la fase 13 AT-13 re-run); aserciones de batería actualizadas a 36/36 por esta enmienda (REGLA 2 del plan). | 2026-11-05 | fase 12 (Diseñador 12) | cerrada |
@@ -2043,7 +2046,8 @@ erDiagram
 | DEUDA-V7-PROOF-GSH | V7-M2 | ley_motor | battery_proof no liga el proof al estado (gsh == state_hash_before). Condición de cierre: igual — exige motor mutable. | 2026-11-11 | enmienda futura | declarada |
 | DEUDA-V8-HISTORIA-NULL | V8-F2-M2 | observabilidad | 110/304 hallazgos heredados (fases previas al umbral V8) nacieron sin veredicto — ventana: audit_findings.veredicto IS NULL GROUP BY tipo (55 hallazgo, 39 mejora, 7 test, 3 ataque/deuda/techo). No amnistía: deuda nombrada; el check CERTEZA-SIN-NULL los deja fuera de su ventana pero el T.11 del informe los cita. | 2026-11-11 | llenado progresivo por el juez | declarada |
 | DEUDA-V82-AVISOS-H7 | 88 avisos H7/H8/H10 en el código vivo (IDs de decisión citados como valores y claves de binding repetidas en el módulo común): advertencias declaradas, no bloqueantes — el gate exige 0 bloqueantes | calidad | además: H7 dominios en docstrings del detector (whitelist con motivo), H10 claves compuestas duplicadas por diseño del diccionario de semillas | 2026-11-11 | — | declarada |
-| O2-PRUEBA-DECISIVA | O2: clasificacion aplicada; la negativa decisiva (bateria x2 con NEW-02 VERDE) solo puede ejecutarse tras O3 | evidencia_anclada | dependencia logica O2->O3 declarada; se cierra con las corridas 2 y 3 | 2026-11-16 | 2026-11-17 | declarada |
+| HIJO-MANIFIESTO-VIEJO | 08_Hijo conserva el tgd_manifest.py sin --publicar; una invocacion sin args en el hijo todavia publica | evidencia_anclada | el hijo se regenera desde el padre; hasta entonces su copia conserva el comportamiento viejo; cierre: regenerar y verificar --verificar/no-args | 2026-11-16 | 2026-11-18 | declarada |
+| O2-PRUEBA-DECISIVA | O2: clasificacion aplicada; la negativa decisiva (bateria x2 con NEW-02 VERDE) solo puede ejecutarse tras O3 | evidencia_anclada | dependencia logica O2->O3 declarada; se cierra con las corridas 2 y 3 · cerrada por medicion: RUN2 sha e4db0387… y RUN3 sha 16ae2bc7…, 75/95 con 20 fallas identicas, manifiesto da246b3b… identico antes/despues y --verificar VERDE | 2026-11-16 | 2026-11-17 | cerrada |
 
 ## Diario de transacciones (event sourcing)
 
@@ -2604,6 +2608,8 @@ erDiagram
 | 553 | ABORT tgd_amend: STATE_OUTDATED: la spec se redactó sobre 000000000000… y el estado actual es caf9ac5a798c… — re-redactar la enmienda | 0 | abortado | `caf9ac5a79… → caf9ac5a79…` |
 | 554 | F22-Q-V8.5 · O1/O2: manifiesto verificar/publicar + medicion fuera del set estable | 6 | aplicado | `caf9ac5a79… → c1c85c2e12…` |
 | 555 | F22-Q-V8.5 · O1/O2: cierre GATE-PLAN del #554 (tarea anclada) — DB-only | 2 | aplicado | `c1c85c2e12… → bd506417ab…` |
+| 556 | ABORT tgd_amend: STATE_OUTDATED: la spec se redactó sobre 000000000000… y el estado actual es bd506417ab41… — re-redactar la enmienda | 0 | abortado | `bd506417ab… → bd506417ab…` |
+| 557 | F22-Q-V8.5 · O6: impacto P26 + portabilidad D5 + registros O7 | 7 | aplicado | `bd506417ab… → 72b2ac6a72…` |
 
-Contadores al render: changesets **555** · defect_log **50628** · views **16** · changeset_outcome **473** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
+Contadores al render: changesets **557** · defect_log **50628** · views **16** · changeset_outcome **475** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
 

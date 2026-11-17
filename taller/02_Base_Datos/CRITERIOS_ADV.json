@@ -59,6 +59,10 @@
   "CRIT-088-3": [
    "EJECUTADO",
    "O4: checkpoint previo falso -> ESTADO_FALSO nombrando el campo, sin sobrescribir (--dry-run); generador sha256 y GENERADOR_NO_REGISTRADO; estado/O4_LADOS.json + O4_GENERADOR.json"
+  ],
+  "CRIT-089-1": [
+   "EJECUTADO",
+   "O6: 14/14 P26 con expected==fired + negativa de integridad + reporte pared/excepcion; estado/F11C_3.json + O6_P26.json + O7_HUERFANAS.json"
   ]
  },
  "nota": "ADV + BAT-F + INSTRUMENTO: criterios con negativa ejecutada",

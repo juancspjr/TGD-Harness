@@ -95,6 +95,12 @@
    "changeset": 555,
    "resultado": "a",
    "nota": "NEW-02 cerrado; 61/61 x2; bateria RUN2/RUN3 con NEW-02 VERDE y conjuntos de falla identicos"
+  },
+  {
+   "fase": "O6-P26",
+   "changeset": 557,
+   "resultado": "c",
+   "nota": "13 P26 de una causa: impacto computado en subproceso + D5 (sha256sum, retire POSIX, snapshot POSIX) -> 14/14; bateria 75->88; O5 537/537 y 16 unidades divergentes; O7 13/281 huerfanas"
   }
  ],
  "sin_pago_consecutivos": 0,

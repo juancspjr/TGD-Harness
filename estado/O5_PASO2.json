@@ -1,0 +1,283 @@
+{
+ "nota_metodo": "22 formas derivadas del codigo de HOY; la atribucion historica real/anacronica NO se afirma (git -S es textual, no el AST de la era). El numero medido es 16 unidades / 32 campos, concentrados en 3 campos; NO se exige 537/537 antes de decidir la ventana.",
+ "formas_sembradas": 22,
+ "n_unidades": 546,
+ "n_examinadas": 546,
+ "n_unidades_pre_observador": 537,
+ "n_examinadas_pre_observador": 537,
+ "n_registros": 16,
+ "por_veredicto": {
+  "no_verificado": 31,
+  "real_typo": 1
+ },
+ "top_tipos": [
+  [
+   "dependency_add",
+   25
+  ],
+  [
+   "criteria_insert",
+   6
+  ],
+  [
+   "task_upsert",
+   1
+  ]
+ ],
+ "top_campos": [
+  [
+   "edges.motivo",
+   25
+  ],
+  [
+   "criteria.ventana",
+   6
+  ],
+  [
+   "tareas.criterio_completumul",
+   1
+  ]
+ ],
+ "ejemplos": [
+  {
+   "cs": 322,
+   "tipo": "dependency_add",
+   "clase": "no_leidos",
+   "campo": "edges.motivo",
+   "intro": "2026-11-14T12:37:39-04:00 1eeb153441d054550bd5f3d80932ca3b7f0860e9",
+   "veredicto": "no_verificado"
+  },
+  {
+   "cs": 322,
+   "tipo": "dependency_add",
+   "clase": "no_leidos",
+   "campo": "edges.motivo",
+   "intro": "2026-11-14T12:37:39-04:00 1eeb153441d054550bd5f3d80932ca3b7f0860e9",
+   "veredicto": "no_verificado"
+  },
+  {
+   "cs": 337,
+   "tipo": "dependency_add",
+   "clase": "no_leidos",
+   "campo": "edges.motivo",
+   "intro": "2026-11-14T12:37:39-04:00 1eeb153441d054550bd5f3d80932ca3b7f0860e9",
+   "veredicto": "no_verificado"
+  },
+  {
+   "cs": 340,
+   "tipo": "dependency_add",
+   "clase": "no_leidos",
+   "campo": "edges.motivo",
+   "intro": "2026-11-14T12:37:39-04:00 1eeb153441d054550bd5f3d80932ca3b7f0860e9",
+   "veredicto": "no_verificado"
+  },
+  {
+   "cs": 340,
+   "tipo": "dependency_add",
+   "clase": "no_leidos",
+   "campo": "edges.motivo",
+   "intro": "2026-11-14T12:37:39-04:00 1eeb153441d054550bd5f3d80932ca3b7f0860e9",
+   "veredicto": "no_verificado"
+  },
+  {
+   "cs": 343,
+   "tipo": "dependency_add",
+   "clase": "no_leidos",
+   "campo": "edges.motivo",
+   "intro": "2026-11-14T12:37:39-04:00 1eeb153441d054550bd5f3d80932ca3b7f0860e9",
+   "veredicto": "no_verificado"
+  },
+  {
+   "cs": 343,
+   "tipo": "dependency_add",
+   "clase": "no_leidos",
+   "campo": "edges.motivo",
+   "intro": "2026-11-14T12:37:39-04:00 1eeb153441d054550bd5f3d80932ca3b7f0860e9",
+   "veredicto": "no_verificado"
+  },
+  {
+   "cs": 343,
+   "tipo": "dependency_add",
+   "clase": "no_leidos",
+   "campo": "edges.motivo",
+   "intro": "2026-11-14T12:37:39-04:00 1eeb153441d054550bd5f3d80932ca3b7f0860e9",
+   "veredicto": "no_verificado"
+  },
+  {
+   "cs": 343,
+   "tipo": "dependency_add",
+   "clase": "no_leidos",
+   "campo": "edges.motivo",
+   "intro": "2026-11-14T12:37:39-04:00 1eeb153441d054550bd5f3d80932ca3b7f0860e9",
+   "veredicto": "no_verificado"
+  },
+  {
+   "cs": 346,
+   "tipo": "task_upsert",
+   "clase": "no_leidos",
+   "campo": "tareas.criterio_completumul",
+   "intro": null,
+   "veredicto": "real_typo"
+  },
+  {
+   "cs": 352,
+   "tipo": "dependency_add",
+   "clase": "no_leidos",
+   "campo": "edges.motivo",
+   "intro": "2026-11-14T12:37:39-04:00 1eeb153441d054550bd5f3d80932ca3b7f0860e9",
+   "veredicto": "no_verificado"
+  },
+  {
+   "cs": 352,
+   "tipo": "dependency_add",
+   "clase": "no_leidos",
+   "campo": "edges.motivo",
+   "intro": "2026-11-14T12:37:39-04:00 1eeb153441d054550bd5f3d80932ca3b7f0860e9",
+   "veredicto": "no_verificado"
+  },
+  {
+   "cs": 354,
+   "tipo": "dependency_add",
+   "clase": "no_leidos",
+   "campo": "edges.motivo",
+   "intro": "2026-11-14T12:37:39-04:00 1eeb153441d054550bd5f3d80932ca3b7f0860e9",
+   "veredicto": "no_verificado"
+  },
+  {
+   "cs": 354,
+   "tipo": "dependency_add",
+   "clase": "no_leidos",
+   "campo": "edges.motivo",
+   "intro": "2026-11-14T12:37:39-04:00 1eeb153441d054550bd5f3d80932ca3b7f0860e9",
+   "veredicto": "no_verificado"
+  },
+  {
+   "cs": 356,
+   "tipo": "dependency_add",
+   "clase": "no_leidos",
+   "campo": "edges.motivo",
+   "intro": "2026-11-14T12:37:39-04:00 1eeb153441d054550bd5f3d80932ca3b7f0860e9",
+   "veredicto": "no_verificado"
+  },
+  {
+   "cs": 356,
+   "tipo": "dependency_add",
+   "clase": "no_leidos",
+   "campo": "edges.motivo",
+   "intro": "2026-11-14T12:37:39-04:00 1eeb153441d054550bd5f3d80932ca3b7f0860e9",
+   "veredicto": "no_verificado"
+  },
+  {
+   "cs": 365,
+   "tipo": "dependency_add",
+   "clase": "no_leidos",
+   "campo": "edges.motivo",
+   "intro": "2026-11-14T12:37:39-04:00 1eeb153441d054550bd5f3d80932ca3b7f0860e9",
+   "veredicto": "no_verificado"
+  },
+  {
+   "cs": 365,
+   "tipo": "dependency_add",
+   "clase": "no_leidos",
+   "campo": "edges.motivo",
+   "intro": "2026-11-14T12:37:39-04:00 1eeb153441d054550bd5f3d80932ca3b7f0860e9",
+   "veredicto": "no_verificado"
+  },
+  {
+   "cs": 372,
+   "tipo": "dependency_add",
+   "clase": "no_leidos",
+   "campo": "edges.motivo",
+   "intro": "2026-11-14T12:37:39-04:00 1eeb153441d054550bd5f3d80932ca3b7f0860e9",
+   "veredicto": "no_verificado"
+  },
+  {
+   "cs": 372,
+   "tipo": "dependency_add",
+   "clase": "no_leidos",
+   "campo": "edges.motivo",
+   "intro": "2026-11-14T12:37:39-04:00 1eeb153441d054550bd5f3d80932ca3b7f0860e9",
+   "veredicto": "no_verificado"
+  },
+  {
+   "cs": 372,
+   "tipo": "dependency_add",
+   "clase": "no_leidos",
+   "campo": "edges.motivo",
+   "intro": "2026-11-14T12:37:39-04:00 1eeb153441d054550bd5f3d80932ca3b7f0860e9",
+   "veredicto": "no_verificado"
+  },
+  {
+   "cs": 372,
+   "tipo": "dependency_add",
+   "clase": "no_leidos",
+   "campo": "edges.motivo",
+   "intro": "2026-11-14T12:37:39-04:00 1eeb153441d054550bd5f3d80932ca3b7f0860e9",
+   "veredicto": "no_verificado"
+  },
+  {
+   "cs": 374,
+   "tipo": "dependency_add",
+   "clase": "no_leidos",
+   "campo": "edges.motivo",
+   "intro": "2026-11-14T12:37:39-04:00 1eeb153441d054550bd5f3d80932ca3b7f0860e9",
+   "veredicto": "no_verificado"
+  },
+  {
+   "cs": 417,
+   "tipo": "dependency_add",
+   "clase": "no_leidos",
+   "campo": "edges.motivo",
+   "intro": "2026-11-14T12:37:39-04:00 1eeb153441d054550bd5f3d80932ca3b7f0860e9",
+   "veredicto": "no_verificado"
+  },
+  {
+   "cs": 417,
+   "tipo": "dependency_add",
+   "clase": "no_leidos",
+   "campo": "edges.motivo",
+   "intro": "2026-11-14T12:37:39-04:00 1eeb153441d054550bd5f3d80932ca3b7f0860e9",
+   "veredicto": "no_verificado"
+  },
+  {
+   "cs": 417,
+   "tipo": "dependency_add",
+   "clase": "no_leidos",
+   "campo": "edges.motivo",
+   "intro": "2026-11-14T12:37:39-04:00 1eeb153441d054550bd5f3d80932ca3b7f0860e9",
+   "veredicto": "no_verificado"
+  },
+  {
+   "cs": 476,
+   "tipo": "criteria_insert",
+   "clase": "no_leidos",
+   "campo": "criteria.ventana",
+   "intro": "2026-11-14T12:37:39-04:00 1eeb153441d054550bd5f3d80932ca3b7f0860e9",
+   "veredicto": "no_verificado"
+  },
+  {
+   "cs": 476,
+   "tipo": "criteria_insert",
+   "clase": "no_leidos",
+   "campo": "criteria.ventana",
+   "intro": "2026-11-14T12:37:39-04:00 1eeb153441d054550bd5f3d80932ca3b7f0860e9",
+   "veredicto": "no_verificado"
+  },
+  {
+   "cs": 476,
+   "tipo": "criteria_insert",
+   "clase": "no_leidos",
+   "campo": "criteria.ventana",
+   "intro": "2026-11-14T12:37:39-04:00 1eeb153441d054550bd5f3d80932ca3b7f0860e9",
+   "veredicto": "no_verificado"
+  },
+  {
+   "cs": 476,
+   "tipo": "criteria_insert",
+   "clase": "no_leidos",
+   "campo": "criteria.ventana",
+   "intro": "2026-11-14T12:37:39-04:00 1eeb153441d054550bd5f3d80932ca3b7f0860e9",
+   "veredicto": "no_verificado"
+  }
+ ]
+}
