@@ -1,0 +1,4 @@
+{
+ "exit": 0,
+ "salida": "{\n \"falsas_del_previo\": [],\n \"negativa\": {\n  \"manipulado\": {\n   \"adv_umbral\": null,\n   \"max_changeset\": 554\n  },\n  \"detectadas\": [\n   {\n    \"claim\": \"max_changeset\",\n    \"afirmado\": 554,\n    \"real\": 555,\n    \"code\": \"ESTADO_FALSO\"\n   },\n   {\n    \"claim\": \"adv_umbral\",\n    \"afirmado\": null,\n    \"real\": \"#528\",\n    \"code\": \"ESTADO_FALSO\"\n   }\n  ],\n  \"armada\": true\n },\n \"escritura\": \"NO (--dry-run)\"\n}\n"
+}

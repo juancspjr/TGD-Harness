@@ -1,0 +1,62 @@
+{
+ "pasos": [
+  {
+   "cmd": "01_Motor_SSoT/tgd_generate_views.py",
+   "exit": 0,
+   "tail": "[VIEWS] publicación registrada ANTES del render y anclada (16 rutas con sha256; una sola corrida — NEW-H cerrado, H09: c"
+  },
+  {
+   "cmd": "01_Motor_SSoT/tgd_connections_index.py",
+   "exit": 0,
+   "tail": "[CONNECTIONS-INDEX] sha256: 97ac46913218fe99909f08411f1d6f51442d906df0c2bffb7510d8eae682fb7f"
+  },
+  {
+   "cmd": "01_Motor_SSoT/tgd_generate_estado.py",
+   "exit": 0,
+   "tail": "[ESTADO] regeneración SOLICITADA (ADR-028) escrita en C:\\Users\\juancarlos\\TGD\\taller\\05_Documentacion_Proyecto\\TGD_ESTAD"
+  },
+  {
+   "cmd": "06_Herramientas_Auditor/tgd_agents_card.py --generar",
+   "exit": 0,
+   "tail": "AGENTS.md regenerada (5255 B) · ancla a8db680bddc78f20…"
+  },
+  {
+   "cmd": "06_Herramientas_Auditor/tgd_agents_card.py --check stale --salir",
+   "exit": 0,
+   "tail": "VERDE STALE: tarjeta conforme (ADR-072)"
+  },
+  {
+   "cmd": "01_Motor_SSoT/tgd_manifest.py --publicar",
+   "exit": 0,
+   "tail": "   firma HMAC-SHA256                   : a160b42b5ae988bb…"
+  }
+ ],
+ "manifest_sha": "ffb504660594b616d9d0ad57044e06db662d95d59b6b7fe5d33bb47ebcd85304",
+ "validate1": {
+  "exit": 1,
+  "veredicto": "ROJO",
+  "n_conformes": 58,
+  "n_total": 61,
+  "rojos": [
+   "GATE-PLAN",
+   "ADVERSARIAL-VERIFIED",
+   "ADV-POR-CHANGESET"
+  ]
+ },
+ "validate2": {
+  "exit": 1,
+  "veredicto": "ROJO",
+  "n_conformes": 58,
+  "n_total": 61,
+  "rojos": [
+   "GATE-PLAN",
+   "ADVERSARIAL-VERIFIED",
+   "ADV-POR-CHANGESET"
+  ]
+ },
+ "verificar1": {
+  "exit": 0,
+  "verde": true,
+  "linea": "[MANIFEST] VERDE: firma HMAC-SHA256 verificada ANTES de leer; anclas conformes: estado c1c85c2e12ba…, sello, 48 contratos del motor, 16 vistas, 18 tablas gobern"
+ }
+}

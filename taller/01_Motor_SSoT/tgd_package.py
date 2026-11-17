@@ -194,7 +194,10 @@ def main():
 
     def publicar(paso):
         for script in paso:
-            code, out = correr([sys.executable, os.path.join("01_Motor_SSoT", script)])
+            argv = [sys.executable, os.path.join("01_Motor_SSoT", script)]
+            if script == "tgd_manifest.py":
+                argv.append("--publicar")
+            code, out = correr(argv)
             print(out.rstrip())
             if code != 0:
                 print(f"[PKG] ABORT: {script} falló (exit {code}) — no se empaqueta un estado "

@@ -83,6 +83,18 @@
    "changeset": 551,
    "resultado": "c",
    "nota": "3 lados + rama inerte retirada + SSOT_META_STALE EJECUTADO; #552 seed restaura 61/61"
+  },
+  {
+   "fase": "O1-O2-O4",
+   "changeset": 554,
+   "resultado": "c",
+   "nota": "--verificar/--help/sin-args no escriben; publicar explicito; medicion fuera del set estable; od_estado lee antes de escribir + sha del generador"
+  },
+  {
+   "fase": "O3-REPUBLICACION",
+   "changeset": 555,
+   "resultado": "a",
+   "nota": "NEW-02 cerrado; 61/61 x2; bateria RUN2/RUN3 con NEW-02 VERDE y conjuntos de falla identicos"
   }
  ],
  "sin_pago_consecutivos": 0,

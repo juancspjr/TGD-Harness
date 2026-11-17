@@ -1,0 +1,13 @@
+{
+ "ob_run": {
+  "OB_RUN1.log": {
+   "sha": "8fc17be0a47cab55279e82a03070f8258831fa668ab3363d5afd845c1f763243",
+   "en_estado": true
+  },
+  "OB_RUN2.log": {
+   "sha": "3812a659924b5fc67da659f1530ea7dacee368aa03aef28415bafbf803d4385f",
+   "en_estado": true
+  }
+ },
+ "set_estable_actual": 272
+}

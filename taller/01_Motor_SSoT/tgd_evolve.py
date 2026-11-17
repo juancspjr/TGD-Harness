@@ -466,7 +466,7 @@ def main():
         # 4) manifiesto firmado por el núcleo — con el PLIEGO EXTENDIDO: la
         #    Skill, la bóveda y las tres herramientas viajan bajo firma (NEW-L
         #    extendido: tgd_manifest del propio núcleo ancla su pliego).
-        code, out = _correr([sys.executable, "01_Motor_SSoT/tgd_manifest.py"], cwd=staging)
+        code, out = _correr([sys.executable, "01_Motor_SSoT/tgd_manifest.py", "--publicar"], cwd=staging)
         if code != 0:
             raise RuntimeError(f"el núcleo no pudo firmar su manifiesto:\n{out[-800:]}")
         # 5) verificaciones ①–⑦ sobre copia

@@ -1,0 +1,37 @@
+{
+ "spec_version": "1.0",
+ "expect_hash": "c1c85c2e12ba77ed5485b6bbd52c0fdc630384f02dc5035f8d34ffea7af6ed43",
+ "motivo": "F22-Q-V8.5 · O1/O2: cierre GATE-PLAN del #554 (tarea anclada) — DB-only",
+ "operations": [
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "O1O2-554",
+     "fase": "F22-Q-V8.5",
+     "objetivo": "O1/O2: manifiesto verificar/publicar + medicion fuera del set (changeset 554)",
+     "estado": "completada",
+     "prioridad": 1,
+     "changeset_id": 554,
+     "criterio_completitud": "gate 61/61 con NEW-02 VERDE",
+     "evidencia": "estado/O3_RESULTADO.json"
+    }
+   ]
+  },
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "O1O2-555",
+     "fase": "F22-Q-V8.5",
+     "objetivo": "O1/O2: anclaje del changeset de cierre",
+     "estado": "completada",
+     "prioridad": 1,
+     "changeset_id": 555,
+     "criterio_completitud": "GATE-PLAN sin eslabones sin cierre",
+     "evidencia": "estado/O3_RESULTADO.json"
+    }
+   ]
+  }
+ ]
+}

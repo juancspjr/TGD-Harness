@@ -1,0 +1,180 @@
+{
+ "spec_version": "1.0",
+ "expect_hash": "caf9ac5a798c15f6de89338216ce8fe8cce78f784e16df632e90d0d06f4878f4",
+ "motivo": "F22-Q-V8.5 · O1/O2: manifiesto verificar/publicar + medicion fuera del set estable",
+ "operations": [
+  {
+   "op": "decision_upsert",
+   "id": "ADR-088",
+   "domain": "proceso",
+   "title": "Manifiesto: verificar sin escribir; publicar explicito; medicion fuera del ancla",
+   "estado": "accepted",
+   "fecha": "2026-11-16",
+   "decision_txt": "MANIFIESTO: VERIFICAR NO ESCRIBE; PUBLICAR ES EXPLICITO (ADR-088). (1) tgd_manifest.py no parseaba argv: cualquier invocacion (--verificar, --help, sin argumentos) publicaba y firmaba; se midio el 2026-11-16 y se revirtio el manifiesto desde GIT. Ahora argparse exige un modo: --verificar delega en check_new02 (misma verdad, sin duplicar el juez), abre en solo lectura y no escribe un byte; --publicar es el unico camino de escritura; sin argumentos imprime el uso y sale 0; un flag desconocido aborta en argparse (exit 2). Los 17 llamadores legitimos del motor y del cierre pasan --publicar (battery, f8/f10/f11b/f11d/f16, microtest, evolve, sanitize, orchestrator, package, cierre_sesion); el hijo 08_Hijo se regenera desde el padre (su copia actual conserva el comportamiento viejo hasta la proxima activacion: deuda declarada). (2) SALIDA DE MEDICION FUERA DEL SET ESTABLE: tgd_battery_f16.py escribia p29_f16_bateria.log en 04_Evidencia_Correcciones (set firmado) en CADA corrida; cumplir PRUEBA-FRESCA rompia NEW-02. Ahora escribe en 04_Evidencia_Correcciones/tgd_logs_v7_5/ (evidencia viva excluida por EVID_VIVAS) y tgd_memory lee la misma ruta; el archivo historico de la raiz queda congelado como evidencia estable. Los logs OB_RUN1/OB_RUN2 (copias de medicion) salen del set y viven en estado/ con su sha256 (el criterio decisivo 'bateria x2 -> NEW-02 VERDE' se ejecuta tras O3). (3) O4: od_estado lee el checkpoint ANTERIOR antes de escribir, compara tambien veredicto, n_conformes y rojos (el caso exacto VERDE 61/61 vs ROJO 60/61 no se detectaba), declara el sha256 del generador y --verificar caza una herramienta editada sin registro (GENERADOR_NO_REGISTRADO). (4) O5-paso1 medido: extraer_forma deriva formas de op por AST (store_insert/capability_declare/store_record_upsert); la poblacion real de PATTERN es 196/537 (341 ops sin forma): el paso 2 queda pendiente de autorizacion."
+  },
+  {
+   "op": "criteria_insert",
+   "criteria": [
+    {
+     "code": "CRIT-088-1",
+     "decision_id": "ADR-088",
+     "criterion": "--help, sin argumentos y --verificar no escriben un byte (sha256 identico); --verificar con drift da ROJO con su codigo; publicar exige --publicar",
+     "severity": "bloqueante",
+     "cotejo": "estado/O1_CLI_LADOS.json + O1_POSITIVO.json"
+    },
+    {
+     "code": "CRIT-088-3",
+     "decision_id": "ADR-088",
+     "criterion": "el checkpoint lee el anterior antes de escribir y compara veredicto, n_conformes y rojos; el generador declara sha256 y una edicion sin registro da GENERADOR_NO_REGISTRADO",
+     "severity": "bloqueante",
+     "cotejo": "estado/O4_LADOS.json + O4_GENERADOR.json"
+    }
+   ]
+  },
+  {
+   "op": "debt_insert",
+   "debts": [
+    {
+     "id": "O2-PRUEBA-DECISIVA",
+     "categoria": "evidencia_anclada",
+     "hallazgo": "O2: clasificacion aplicada; la negativa decisiva (bateria x2 con NEW-02 VERDE) solo puede ejecutarse tras O3",
+     "motivo": "dependencia logica O2->O3 declarada; se cierra con las corridas 2 y 3",
+     "fecha": "2026-11-16",
+     "plazo": "2026-11-17",
+     "estado": "declarada"
+    }
+   ]
+  },
+  {
+   "op": "capability_upsert",
+   "fuente": "02_Base_Datos/CRITERIOS_ADV.json",
+   "fuente_sha256": "24ea2974b32b5919ad35e43dd26fb0f6eadc2ec3b6a506805caae648b78f39e2"
+  },
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "id": "O1O2-553",
+     "fase": "F22-Q-V8.5",
+     "objetivo": "O1/O2: manifiesto verificar/publicar + medicion fuera del set estable",
+     "estado": "completada",
+     "prioridad": 3,
+     "changeset_id": 553,
+     "evidencia": "tgd_spec_gob"
+    }
+   ]
+  }
+ ],
+ "contract_sync": true,
+ "battery_proof": {
+  "bateria": "O1O2",
+  "log": "BATTERY_O1O2.log",
+  "gsh": "caf9ac5a798c15f6de89338216ce8fe8cce78f784e16df632e90d0d06f4878f4",
+  "log_sha256": "7059a0ce429c2d0eaa2bea62c45d532da65894b95e0faf53dd55f120786a65a3"
+ },
+ "impacto": {
+  "nodos": [
+   "ADR-000",
+   "ADR-001",
+   "ADR-002",
+   "ADR-003",
+   "ADR-004",
+   "ADR-006",
+   "ADR-009",
+   "ADR-010",
+   "ADR-011",
+   "ADR-012",
+   "ADR-013",
+   "ADR-014",
+   "ADR-015",
+   "ADR-016",
+   "ADR-017",
+   "ADR-018",
+   "ADR-019",
+   "ADR-020",
+   "ADR-021",
+   "ADR-024",
+   "ADR-026",
+   "ADR-027",
+   "ADR-028",
+   "ADR-033",
+   "ADR-034",
+   "ADR-035",
+   "ADR-037",
+   "ADR-038",
+   "ADR-039",
+   "ADR-042",
+   "ADR-043",
+   "ADR-047",
+   "ADR-048",
+   "ADR-050",
+   "ADR-051",
+   "ADR-053",
+   "ADR-058",
+   "ADR-068",
+   "ADR-069",
+   "ADR-074",
+   "ADR-077",
+   "ADR-078",
+   "ADR-MICROTEST-CTX",
+   "PDR-005",
+   "PDR-009",
+   "PDR-011",
+   "tgd_amend.py",
+   "tgd_apply_change.py",
+   "tgd_audit.py",
+   "tgd_battery.py",
+   "tgd_battery_f10.py",
+   "tgd_battery_f11.py",
+   "tgd_battery_f11b.py",
+   "tgd_battery_f11c.py",
+   "tgd_battery_f11d.py",
+   "tgd_battery_f15.py",
+   "tgd_battery_f16.py",
+   "tgd_battery_f8.py",
+   "tgd_battery_f9.py",
+   "tgd_broker.py",
+   "tgd_capability_check.py",
+   "tgd_capability_registry.py",
+   "tgd_check_54.py",
+   "tgd_checks_v2.py",
+   "tgd_common.py",
+   "tgd_connections_check.py",
+   "tgd_connections_index.py",
+   "tgd_contract_scan.py",
+   "tgd_diagnostic_check.py",
+   "tgd_dict_check.py",
+   "tgd_evolve.py",
+   "tgd_generate_estado.py",
+   "tgd_generate_project_docs.py",
+   "tgd_generate_views.py",
+   "tgd_graph.py",
+   "tgd_init.py",
+   "tgd_jev_api.py",
+   "tgd_json_out.py",
+   "tgd_manifest.py",
+   "tgd_memory.py",
+   "tgd_memory_compiler.py",
+   "tgd_obs.py",
+   "tgd_package.py",
+   "tgd_pattern_arbiter.py",
+   "tgd_preflight.py",
+   "tgd_restore.py",
+   "tgd_sanitize.py",
+   "tgd_seed_data.py",
+   "tgd_spec_gob.py",
+   "tgd_tasks_check.py",
+   "tgd_telemetry.py",
+   "tgd_validate.py"
+  ],
+  "no_visibles": [],
+  "nodos_transitivos": [
+   "ADR-028",
+   "ADR-047",
+   "ADR-048",
+   "ADR-050",
+   "ADR-051",
+   "ADR-058"
+  ]
+ }
+}

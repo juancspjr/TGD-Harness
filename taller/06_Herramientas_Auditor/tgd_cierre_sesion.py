@@ -178,7 +178,7 @@ class Cierre:
                      "--generar"],
                     ["python3", "-B", "06_Herramientas_Auditor/tgd_agents_card.py",
                      "--check", "stale", "--salir"],
-                    ["python3", "-B", "01_Motor_SSoT/tgd_manifest.py"]):
+                    ["python3", "-B", "01_Motor_SSoT/tgd_manifest.py", "--publicar"]):
             self.pasos["totales"] += 1
             code, out = _correr(cmd, self.raiz)
             pasos.append({"cmd": " ".join(cmd[2:]), "code": code})

@@ -1,0 +1,39 @@
+{
+ "publicar_inicial": {
+  "exit": 1,
+  "tail": "[MANIFEST] no se firma una base que no pasa sus propias verificaciones (fail-closed, ADR-015)."
+ },
+ "help": {
+  "exit": 0,
+  "sha_igual": true,
+  "uso": true
+ },
+ "sin_args": {
+  "exit": 0,
+  "sha_igual": true,
+  "no_firmo": true
+ },
+ "flag_desconocido": {
+  "exit": 2,
+  "sha_igual": true
+ },
+ "ambos": {
+  "exit": 2,
+  "sha_igual": true
+ },
+ "verificar_verde": {
+  "exit": 1,
+  "sha_igual": true,
+  "linea": "[MANIFEST] ROJO: contratos del motor ≠ firmados: código del motor mutado tras la publicación (CONTRACT_DRIFT anclado por"
+ },
+ "verificar_drift": {
+  "exit": 1,
+  "sha_igual": true,
+  "codigo": "MANIFEST_STATE_MISMATCH"
+ },
+ "ausencia": {
+  "exit": 1,
+  "no_escribio": true,
+  "codigo": "MANIFEST_MISSING"
+ }
+}

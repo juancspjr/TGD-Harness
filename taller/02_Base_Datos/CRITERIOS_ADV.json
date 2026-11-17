@@ -51,6 +51,14 @@
   "CRIT-087-1": [
    "EJECUTADO",
    "tres lados de la guarda (O2_H02_NEGATIVA + O0_DETERMINISMO)"
+  ],
+  "CRIT-088-1": [
+   "EJECUTADO",
+   "O1: --help, sin argumentos y --verificar no escriben (sha256 del manifiesto identico); --publicar explicito; evidencia estado/O1_CLI_LADOS.json + O1_POSITIVO.json"
+  ],
+  "CRIT-088-3": [
+   "EJECUTADO",
+   "O4: checkpoint previo falso -> ESTADO_FALSO nombrando el campo, sin sobrescribir (--dry-run); generador sha256 y GENERADOR_NO_REGISTRADO; estado/O4_LADOS.json + O4_GENERADOR.json"
   ]
  },
  "nota": "ADV + BAT-F + INSTRUMENTO: criterios con negativa ejecutada",

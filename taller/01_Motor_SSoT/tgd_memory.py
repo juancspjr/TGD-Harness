@@ -147,7 +147,8 @@ def _prueba_bateria_local(prueba):
     El hijo la re-ejecuta ANTES de sembrar — la verdad de un procedimiento es
     su ejecución, no su cita."""
     ruta = os.path.join(os.path.dirname(C.DB_PATH), "..",
-                        "04_Evidencia_Correcciones", "p29_f16_bateria.log")
+                        "04_Evidencia_Correcciones", "tgd_logs_v7_5",
+                        "p29_f16_bateria.log")
     try:
         with open(ruta, encoding="utf-8") as f:
             return f"[CONFORME] {prueba}" in f.read()

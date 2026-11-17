@@ -12,13 +12,15 @@
   "deudas_abiertas": 36,
   "contratos": 48,
   "validate": {
-   "veredicto": "VERDE",
-   "n_conformes": 61,
+   "veredicto": "ROJO",
+   "n_conformes": 60,
    "n_total": 61,
-   "rojos": []
+   "rojos": [
+    "NEW-02"
+   ]
   },
   "denominador": "fijo: len(PRUEBAS)=95 (SIN registro de ciclo de vida: O-C pendiente)",
-  "generado": "2026-11-16T18:30:00",
+  "generado": "2026-11-16T19:46:13",
   "derivado_de": [
    "ssot_meta",
    "changesets",
@@ -42,13 +44,15 @@
   "deudas_abiertas": 36,
   "contratos": 48,
   "validate": {
-   "veredicto": "VERDE",
-   "n_conformes": 61,
+   "veredicto": "ROJO",
+   "n_conformes": 60,
    "n_total": 61,
-   "rojos": []
+   "rojos": [
+    "NEW-02"
+   ]
   },
   "denominador": "fijo: len(PRUEBAS)=95 (SIN registro de ciclo de vida: O-C pendiente)",
-  "generado": "2026-11-16T18:30:00",
+  "generado": "2026-11-16T19:46:13",
   "derivado_de": [
    "ssot_meta",
    "changesets",

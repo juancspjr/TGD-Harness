@@ -508,7 +508,7 @@ def _p24_6_retroactivo_convergente():
         # re-publicar la copia (views + manifest) y validar: NEW-06 VERDE
         rv = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_generate_views.py")],
                     cwd=copia)
-        rm = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py")],
+        rm = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py"), "--publicar"],
                     cwd=copia)
         rvalida = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_validate.py")],
                          cwd=copia)

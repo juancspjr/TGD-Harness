@@ -94,7 +94,7 @@ def main():
     # filas al diario del SANDBOX (desechable) antes de que gsh_pre se
     # calcule: la fase de constancia no se falsifica.
     _correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_generate_views.py")], cwd=copia)
-    _correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py")], cwd=copia)
+    _correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py"), "--publicar"], cwd=copia)
     code, out = _correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_validate.py")], cwd=copia)
     base_checks, base_completo = _checks(out)
     n_dec = _n_decisiones(copia)
@@ -179,7 +179,7 @@ def main():
         ta = time.perf_counter()
         # protocolo de publicacion atomica del sandbox tras el commit legitimo
         _correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_generate_views.py")], cwd=copia)
-        _correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py")], cwd=copia)
+        _correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py"), "--publicar"], cwd=copia)
         code, out = _correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_validate.py")], cwd=copia)
         fin_checks, fin_completo = _checks(out)
         verdes_fin = sorted(k for k, v in fin_checks.items() if v == "VERDE")

@@ -223,7 +223,7 @@ def _p31():
         #    las vistas y el manifiesto deben regenerarse ANTES del veredicto —
         #    el ciclo del drift termina en publicación, no en un ROJO residual
         _correr([sys.executable, "01_Motor_SSoT/tgd_generate_views.py"], taller)
-        _correr([sys.executable, "01_Motor_SSoT/tgd_manifest.py"], taller)
+        _correr([sys.executable, "01_Motor_SSoT/tgd_manifest.py", "--publicar"], taller)
         c2, o2 = _correr([sys.executable, "01_Motor_SSoT/tgd_validate.py"], taller)
         # el ciclo cierra si el validate no queda PEOR que su base (el ciclo
         # con re-publicación puede curar H01/NEW-02 que ya estaban rojos) y
@@ -322,8 +322,11 @@ def main():
     # procedimientos (SANDBOX-001/HONESTY-001): la verdad de un procedimiento
     # es su ejecución, y la ejecución se registra
     try:
-        os.makedirs(os.path.join(RAIZ, "04_Evidencia_Correcciones"), exist_ok=True)
-        with open(os.path.join(RAIZ, "04_Evidencia_Correcciones", "p29_f16_bateria.log"),
+        # O2: la salida de medición va a la evidencia VIVA (excluida del ancla),
+        # no al set estable: correr la batería no puede romper NEW-02.
+        _dir_viva = os.path.join(RAIZ, "04_Evidencia_Correcciones", "tgd_logs_v7_5")
+        os.makedirs(_dir_viva, exist_ok=True)
+        with open(os.path.join(_dir_viva, "p29_f16_bateria.log"),
                   "w", encoding="utf-8") as f:
             f.write("\n".join(f"[{'CONFORME' if r['conforme'] else 'FALLA'}] {r['id']} · "
                               f"{r['ataque']}\n          {r['observado']}"

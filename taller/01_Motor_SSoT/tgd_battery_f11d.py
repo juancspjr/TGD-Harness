@@ -448,7 +448,7 @@ def _p27_13():
                 "conn.close()"], cwd=copia)
         correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_generate_views.py")],
                cwd=copia)
-        correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py")], cwd=copia)
+        correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py"), "--publicar"], cwd=copia)
         c_val, s_val = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_validate.py")],
                               cwd=copia)
         ok = (c_pre == 0 and c_jev == 0 and s_jev.get("banda") == "PASA"

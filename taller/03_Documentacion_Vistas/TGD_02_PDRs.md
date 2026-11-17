@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `caf9ac5a798c15f6de89338216ce8fe8cce78f784e16df632e90d0d06f4878f4` · 44 registros · 70 criterios verificables
+> GLOBAL_STATE_HASH: `bd506417ab4181150c1e618d2f80479d55d453c6816b5a19bb72059809624a3f` · 45 registros · 72 criterios verificables
 
 ## Índice
 
@@ -37,6 +37,7 @@
 | ADR-085 | CAP-05: criterio sin negativa por efecto, con anti-amnistia y profundidad | accepted | 1 |
 | ADR-086 | Identidad de la copia del fixture y reporte de familia con sub-prueba nombrada | accepted | 1 |
 | ADR-087 | Base pristina anclada por la cadena: snapshot unico y recalculado en subproceso | accepted | 1 |
+| ADR-088 | Manifiesto: verificar sin escribir; publicar explicito; medicion fuera del ancla | accepted | 2 |
 | ADR-CAFE-01 | Política de inventario y cobro de la cafetería | accepted | 2 |
 | PDR-000 | Principios operativos del taller | accepted | 2 |
 | PDR-001 | Flujo secuencial de subagentes con caché compartida | accepted | 2 |
@@ -352,6 +353,19 @@
 | Código | Criterio | Severidad | Cotejo por script |
 |---|---|---|---|
 | `CRIT-087-1` | la copia del fixture nace de un snapshot unico anclado a la cadena; sin ancla aborta; base sucia ROJO nombrando artefactos; la ventana legitima pasa | bloqueante | estado/O2_H02_NEGATIVA.json + O0_DETERMINISMO.json |
+
+## ADR-088 — Manifiesto: verificar sin escribir; publicar explicito; medicion fuera del ancla
+
+**Estado:** accepted · **Fecha:** 2026-11-16 · **Dominio:** proceso
+
+**Decisión.** MANIFIESTO: VERIFICAR NO ESCRIBE; PUBLICAR ES EXPLICITO (ADR-088). (1) tgd_manifest.py no parseaba argv: cualquier invocacion (--verificar, --help, sin argumentos) publicaba y firmaba; se midio el 2026-11-16 y se revirtio el manifiesto desde GIT. Ahora argparse exige un modo: --verificar delega en check_new02 (misma verdad, sin duplicar el juez), abre en solo lectura y no escribe un byte; --publicar es el unico camino de escritura; sin argumentos imprime el uso y sale 0; un flag desconocido aborta en argparse (exit 2). Los 17 llamadores legitimos del motor y del cierre pasan --publicar (battery, f8/f10/f11b/f11d/f16, microtest, evolve, sanitize, orchestrator, package, cierre_sesion); el hijo 08_Hijo se regenera desde el padre (su copia actual conserva el comportamiento viejo hasta la proxima activacion: deuda declarada). (2) SALIDA DE MEDICION FUERA DEL SET ESTABLE: tgd_battery_f16.py escribia p29_f16_bateria.log en 04_Evidencia_Correcciones (set firmado) en CADA corrida; cumplir PRUEBA-FRESCA rompia NEW-02. Ahora escribe en 04_Evidencia_Correcciones/tgd_logs_v7_5/ (evidencia viva excluida por EVID_VIVAS) y tgd_memory lee la misma ruta; el archivo historico de la raiz queda congelado como evidencia estable. Los logs OB_RUN1/OB_RUN2 (copias de medicion) salen del set y viven en estado/ con su sha256 (el criterio decisivo 'bateria x2 -> NEW-02 VERDE' se ejecuta tras O3). (3) O4: od_estado lee el checkpoint ANTERIOR antes de escribir, compara tambien veredicto, n_conformes y rojos (el caso exacto VERDE 61/61 vs ROJO 60/61 no se detectaba), declara el sha256 del generador y --verificar caza una herramienta editada sin registro (GENERADOR_NO_REGISTRADO). (4) O5-paso1 medido: extraer_forma deriva formas de op por AST (store_insert/capability_declare/store_record_upsert); la poblacion real de PATTERN es 196/537 (341 ops sin forma): el paso 2 queda pendiente de autorizacion.
+
+**Criterios verificables**
+
+| Código | Criterio | Severidad | Cotejo por script |
+|---|---|---|---|
+| `CRIT-088-1` | --help, sin argumentos y --verificar no escriben un byte (sha256 identico); --verificar con drift da ROJO con su codigo; publicar exige --publicar | bloqueante | estado/O1_CLI_LADOS.json + O1_POSITIVO.json |
+| `CRIT-088-3` | el checkpoint lee el anterior antes de escribir y compara veredicto, n_conformes y rojos; el generador declara sha256 y una edicion sin registro da GENERADOR_NO_REGISTRADO | bloqueante | estado/O4_LADOS.json + O4_GENERADOR.json |
 
 ## ADR-CAFE-01 — Política de inventario y cobro de la cafetería
 

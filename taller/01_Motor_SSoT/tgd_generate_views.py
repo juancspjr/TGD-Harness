@@ -485,7 +485,7 @@ def vista_readme(d):
           "python3 tgd_generate_views.py  # regenera la tríada, mermaid, doc de la DB y este README",
           "python3 tgd_generate_project_docs.py --decision <ID> \\",
           "                                    [--slug SLUG] [--specs DIR] [--evidencia DIR]  # expediente de proyecto desde el SSoT",
-          "python3 tgd_manifest.py        # publica y FIRMA STATE_MANIFEST.json (HMAC, ADR-015)",
+          "python3 tgd_manifest.py --publicar  # publica y FIRMA STATE_MANIFEST.json (HMAC, ADR-015); --verificar comprueba sin escribir",
           "python3 tgd_package.py         # pruebas activas + manifiesto del paquete + zip de auditoría",
           "```",
           "",

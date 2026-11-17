@@ -1,14 +1,14 @@
 {
- "gsh": "caf9ac5a798c15f6de89338216ce8fe8cce78f784e16df632e90d0d06f4878f4",
- "max_changeset": 552,
- "changesets_aplicados": 472,
+ "gsh": "bd506417ab4181150c1e618d2f80479d55d453c6816b5a19bb72059809624a3f",
+ "max_changeset": 555,
+ "changesets_aplicados": 474,
  "adv_umbral": "#528",
  "adv_frescura_desde": "#529",
  "cap_desde": "#525",
  "capacidades": 23,
- "criterios": 229,
- "criterios_ejecutado": 23,
- "deudas_abiertas": 36,
+ "criterios": 231,
+ "criterios_ejecutado": 25,
+ "deudas_abiertas": 37,
  "contratos": 48,
  "validate": {
   "veredicto": "VERDE",
@@ -17,7 +17,11 @@
   "rojos": []
  },
  "denominador": "fijo: len(PRUEBAS)=95 (SIN registro de ciclo de vida: O-C pendiente)",
- "generado": "2026-11-16T18:30:00",
+ "generador": {
+  "ruta": "herramientas_externas/od_estado.py",
+  "sha256": "1c1dd36933234cb8c0bcd03e5039574eb162367b41a3006f73f0b1f13b750ba3"
+ },
+ "generado": "2026-11-16T20:50:01",
  "derivado_de": [
   "ssot_meta",
   "changesets",

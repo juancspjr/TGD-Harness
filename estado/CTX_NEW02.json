@@ -1,0 +1,14 @@
+{
+ "n_firmado": 271,
+ "n_actual": 273,
+ "agregados_despues_de_firmar": [
+  "OB_RUN1.log",
+  "OB_RUN2.log"
+ ],
+ "borrados_despues_de_firmar": [],
+ "modificados": [
+  "p29_f16_bateria.log"
+ ],
+ "iguales": false,
+ "firma_manifiesto": ""
+}

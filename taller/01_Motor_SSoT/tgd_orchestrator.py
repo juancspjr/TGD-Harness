@@ -146,7 +146,7 @@ def cerrar_fase(fase, agente, con_negativa):
     # firmada y una sola línea post-firma rompe NEW-02 (lección del Paso 0,
     # aquí codificada como invariant del secuenciador).
     pgv = _correr([os.path.join(MOTOR, "tgd_generate_views.py")], agente)
-    pA = _correr([os.path.join(MOTOR, "tgd_manifest.py")], agente)
+    pA = _correr([os.path.join(MOTOR, "tgd_manifest.py"), "--publicar"], agente)
     pv1 = _correr([os.path.join(MOTOR, "tgd_validate.py")], agente)
     pv2 = _correr([os.path.join(MOTOR, "tgd_validate.py")], agente)
     if pgv.returncode != 0 or pA.returncode != 0:
@@ -182,7 +182,7 @@ def cerrar_fase(fase, agente, con_negativa):
         return 1
     log(f">>> GSH al cierre: {_gsh()} · log congelado ahora (anti-trampa-T11-ADV)")
     log.congelar()
-    p = _correr([os.path.join(MOTOR, "tgd_manifest.py")], agente)
+    p = _correr([os.path.join(MOTOR, "tgd_manifest.py"), "--publicar"], agente)
     m = re.search(r"evidencia estable \(ancla\)\s*:\s*(\d+) archivos", p.stdout + p.stderr)
     print(p.stdout + p.stderr)
     if p.returncode != 0:

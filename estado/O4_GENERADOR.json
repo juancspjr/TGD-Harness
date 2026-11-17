@@ -1,0 +1,13 @@
+{
+ "positivo_sin_editar": {
+  "exit": 0,
+  "salida": "{\"generador_actual\": \"1c1dd36933234cb8c0bcd03e5039574eb162367b41a3006f73f0b1f13b750ba3\", \"generador_declarado\": \"1c1dd36933234cb8c0bcd03e5039574eb162367b41a3006f73f0b1f13b750ba3\", \"ok\": true, \"code\": null}"
+ },
+ "negativo_editado": {
+  "exit": 1,
+  "salida": "{\"generador_actual\": \"f7ca52d185cb3a13c7fc2da654b0ceb9b22014987ad6b879151c36cc05a337bb\", \"generador_declarado\": \"1c1dd36933234cb8c0bcd03e5039574eb162367b41a3006f73f0b1f13b750ba3\", \"ok\": false, \"code\": \"GENERADOR_NO_REGISTRADO\"}",
+  "codigo": "GENERADOR_NO_REGISTRADO"
+ },
+ "sha_original": "1c1dd36933234cb8c0bcd03e5039574eb162367b41a3006f73f0b1f13b750ba3",
+ "sha_editado": "f7ca52d185cb3a13c7fc2da654b0ceb9b22014987ad6b879151c36cc05a337bb"
+}

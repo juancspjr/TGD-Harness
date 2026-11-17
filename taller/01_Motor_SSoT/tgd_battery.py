@@ -532,7 +532,7 @@ def _p12_vista_falsa_publicada():
         # chocaría dos veces contra la misma ruta).
         _py(copia, (
             "open('03_Documentacion_Vistas/TGD_99_DIAGRAMA_FALSO.md', 'w').write('# FALSO\\n')\n"))
-        cm, sm = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py")], cwd=copia)
+        cm, sm = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py"), "--publicar"], cwd=copia)
         capa2 = cm != 0 and "STALE_PUBLICATION" in sm
         # (3) re-firma con la clave del motor (plantilla del manifiesto vigente)
         code3, out3 = _py(copia, _ataque_publicar_vista(
@@ -950,7 +950,7 @@ def _reproducir_c5b(log):
             "s = re.sub(r'### `changesets` — \\d+ fila', '### `changesets` — 20 fila', s)\n"
             "open(f, 'w', encoding='utf-8').write(s)\n"
             "print('C5B_MUTADO')\n"))
-        cm, sm = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py")], cwd=copia)
+        cm, sm = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py"), "--publicar"], cwd=copia)
         puerta_rehusa = cm != 0 and "STALE_PUBLICATION" in sm
         vc, vs = _validar(copia)
         ok = (code == 0 and "C5B_MUTADO" in out and puerta_rehusa and vc != 0

@@ -1,0 +1,28 @@
+{
+ "meta": {
+  "FASE_16_PATTERNS_DESDE": "176",
+  "PATTERN_FORMAS_DESDE": "#319",
+  "CAPACIDADES_SIN_NEGATIVA_DESDE": "#525"
+ },
+ "desde_319": {
+  "changesets": 196,
+  "sobres": 196,
+  "ops": 341,
+  "unidades": 537
+ },
+ "desde_fase16": {
+  "changesets": 331,
+  "sobres": 326,
+  "ops": 542,
+  "unidades": 868
+ },
+ "formas_por_tipo": {
+  "spec": 3
+ },
+ "n_formas": 1,
+ "con_forma_desde_319": 196,
+ "check": {
+  "ok": true,
+  "detalle": "196 unidad(es) post-umbral (>319) examinadas contra 3 patrón(es) de forma: 0 divergencias · 0 drift · 3 regla(s) semántica(s) ejecutables conformes — el diario previo al umbral queda exento por ley (grandfathering, ADR-027 §3)"
+ }
+}

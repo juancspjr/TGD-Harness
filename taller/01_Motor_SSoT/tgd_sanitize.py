@@ -199,7 +199,7 @@ def main():
         # 2) base del núcleo con su propio motor y su clave nueva
         resumen_db = _construir_db(staging, dump_esquema)
         # 3) manifiesto firmado por el núcleo (publicación vacía, DEUDA-H20)
-        code, out = _correr([sys.executable, "01_Motor_SSoT/tgd_manifest.py"], cwd=staging)
+        code, out = _correr([sys.executable, "01_Motor_SSoT/tgd_manifest.py", "--publicar"], cwd=staging)
         if code != 0:
             raise RuntimeError(f"el núcleo no pudo firmar su manifiesto:\n{out[-800:]}")
         # 4) verificaciones fail-closed sobre copia

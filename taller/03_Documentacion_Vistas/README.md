@@ -2,14 +2,14 @@
 
 > README dinámico: lo regenera P9 (Generador de README) desde el SSoT tras cada cambio estructural (PDR-005). No se escribe a mano ni envejece.
 >
-> GLOBAL_STATE_HASH: `caf9ac5a798c15f6de89338216ce8fe8cce78f784e16df632e90d0d06f4878f4`
+> GLOBAL_STATE_HASH: `bd506417ab4181150c1e618d2f80479d55d453c6816b5a19bb72059809624a3f`
 
 El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`, ADR-010). La tríada documental, el README y los diagramas son vistas regeneradas por script; la coherencia no se declara, se calcula.
 
 ## Estado del sistema
 
-- Decisiones Nivel 1: **96** (52 ADRs · 44 PDRs)
-- Criterios verificables con código estable: **229**
+- Decisiones Nivel 1: **97** (52 ADRs · 45 PDRs)
+- Criterios verificables con código estable: **231**
 - Procesos en el DFD: **22** · Almacenes D1–D9: **16**
 - Flujos activos (rutas): **81** · Átomos del diccionario: **46**
 - Contratos de código vigentes: **48** (generados por AST)
@@ -50,7 +50,7 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_init.py` | 1 | 2 | ADR-001 ADR-009 ADR-010 |
 | `tgd_jev_api.py` | 12 | 1 | ADR-010 ADR-012 ADR-021 |
 | `tgd_json_out.py` | 4 | 0 | ADR-077 |
-| `tgd_manifest.py` | 3 | 4 | ADR-002 ADR-010 ADR-015 |
+| `tgd_manifest.py` | 5 | 4 | ADR-002 ADR-010 ADR-015 |
 | `tgd_memory.py` | 11 | 3 | ADR-017 ADR-018 |
 | `tgd_memory_compiler.py` | 5 | 2 | ADR-017 ADR-018 |
 | `tgd_microtest_f11.py` | 5 | 0 | — |
@@ -79,7 +79,7 @@ python3 tgd_contract_scan.py --verificar      # contract-first: caza CONTRACT_DR
 python3 tgd_generate_views.py  # regenera la tríada, mermaid, doc de la DB y este README
 python3 tgd_generate_project_docs.py --decision <ID> \
                                     [--slug SLUG] [--specs DIR] [--evidencia DIR]  # expediente de proyecto desde el SSoT
-python3 tgd_manifest.py        # publica y FIRMA STATE_MANIFEST.json (HMAC, ADR-015)
+python3 tgd_manifest.py --publicar  # publica y FIRMA STATE_MANIFEST.json (HMAC, ADR-015); --verificar comprueba sin escribir
 python3 tgd_package.py         # pruebas activas + manifiesto del paquete + zip de auditoría
 ```
 

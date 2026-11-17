@@ -1,0 +1,59 @@
+{
+ "gsh": "bd506417ab4181150c1e618d2f80479d55d453c6816b5a19bb72059809624a3f",
+ "max_changeset": 555,
+ "manifest_sha": "da246b3b61a097e4d1852f90a8577c669a8a9fa0a9a54bcb37beff607cb34bbd",
+ "validate": {
+  "exit": 0,
+  "veredicto": "VERDE",
+  "n_conformes": 61,
+  "n_total": 61,
+  "rojos": []
+ },
+ "run2": {
+  "conformes": 75,
+  "total": 95,
+  "n_fallas": 20,
+  "sha": "e4db038700cb44c4e1a68a36fad2597cc657b5ed2ce4b3adbe5871f6c801bd5a",
+  "manifest_sha_antes": "da246b3b61a097e4d1852f90a8577c669a8a9fa0a9a54bcb37beff607cb34bbd",
+  "manifest_sha_despues": "da246b3b61a097e4d1852f90a8577c669a8a9fa0a9a54bcb37beff607cb34bbd",
+  "verificar": {
+   "exit": 0,
+   "verde": true,
+   "linea": "[MANIFEST] VERDE: firma HMAC-SHA256 verificada ANTES de leer; anclas conformes: estado bd506417ab41…, sello, 48 contratos del motor, 16 vistas, 18 tablas gobern"
+  },
+  "validate": {
+   "exit": 0,
+   "veredicto": "VERDE",
+   "n_conformes": 61,
+   "n_total": 61,
+   "rojos": []
+  }
+ },
+ "run3": {
+  "conformes": 75,
+  "total": 95,
+  "n_fallas": 20,
+  "sha": "16ae2bc709550c909a565efafc5d081e3cdea0312cc5d577caa3313e3bc15523",
+  "manifest_sha_antes": "da246b3b61a097e4d1852f90a8577c669a8a9fa0a9a54bcb37beff607cb34bbd",
+  "manifest_sha_despues": "da246b3b61a097e4d1852f90a8577c669a8a9fa0a9a54bcb37beff607cb34bbd",
+  "verificar": {
+   "exit": 0,
+   "verde": true,
+   "linea": "[MANIFEST] VERDE: firma HMAC-SHA256 verificada ANTES de leer; anclas conformes: estado bd506417ab41…, sello, 48 contratos del motor, 16 vistas, 18 tablas gobern"
+  },
+  "validate": {
+   "exit": 0,
+   "veredicto": "VERDE",
+   "n_conformes": 61,
+   "n_total": 61,
+   "rojos": []
+  }
+ },
+ "gobernador": {
+  "sin_pago_consecutivos": 0,
+  "dispara": false
+ },
+ "o4_positivo": {
+  "exit": 0
+ }
+}

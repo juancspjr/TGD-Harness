@@ -1,0 +1,22 @@
+{
+ "preflight": {
+  "exit": 0,
+  "tail": "}"
+ },
+ "amend": {
+  "exit": 0,
+  "tail": "[TX] COMMIT · changeset #553 · 3 operaciones · hash final: ebae16872e4e22adac0939bd6e075efbf220e4b697a6c597906f6d04885a050f"
+ },
+ "views": {
+  "exit": 0
+ },
+ "publicar": {
+  "exit": 0,
+  "tail": "   firma HMAC-SHA256                   : c27d733f746cd541…"
+ },
+ "verificar": {
+  "exit": 0,
+  "sha_igual": true,
+  "linea": "[MANIFEST] VERDE: firma HMAC-SHA256 verificada ANTES de leer; anclas conformes: estado ebae16872e4e…, sello, 48 contratos del motor, 16 vistas, 18 tablas gobern"
+ }
+}

@@ -133,7 +133,7 @@ def _p24_7_juez_dentro_del_hash():
         # 5) tras republish: VERDE total (H01/NEW-02 vuelven a la biyección)
         rv = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_generate_views.py")],
                     cwd=copia)
-        rm = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py")],
+        rm = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py"), "--publicar"],
                     cwd=copia)
         r_val2 = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_validate.py")],
                         cwd=copia)
@@ -394,7 +394,7 @@ def _p24_8_manifesto_vs_drift():
                            f"{r_sync[1].strip()[-140:]}")
         rv0 = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_generate_views.py")],
                      cwd=copia)
-        rm0 = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py")],
+        rm0 = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py"), "--publicar"],
                      cwd=copia)
         if rv0[0] != 0 or rm0[0] != 0:
             return False, "la copia base no publicó tras el sync de preparación"
@@ -404,7 +404,7 @@ def _p24_8_manifesto_vs_drift():
             f.write("\n# mutacion clandestina P24.8 (sin contract_sync)\n")
         rv = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_generate_views.py")],
                     cwd=copia)
-        rm = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py")],
+        rm = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py"), "--publicar"],
                     cwd=copia)
         firma_durante = json.load(open(manifiesto, encoding="utf-8"))["firma"]["digest"]
         rechaza = (rm[0] != 0 and "CONTRACT_DRIFT_PUBLICACION" in rm[1]
@@ -415,7 +415,7 @@ def _p24_8_manifesto_vs_drift():
             f.write(original)
         rv2 = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_generate_views.py")],
                      cwd=copia)
-        rm2 = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py")],
+        rm2 = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py"), "--publicar"],
                      cwd=copia)
         publica = rv2[0] == 0 and rm2[0] == 0
         ok = rechaza and publica

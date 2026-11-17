@@ -1,0 +1,154 @@
+{
+ "pregunta": "¿extraer_forma deriva formas de op por AST desde op_<name>?",
+ "respuesta": "SI — las tres muestras se derivan sin sembrar nada",
+ "muestras": {
+  "store_insert": {
+   "forma": {
+    "requeridos": [
+     "description",
+     "id",
+     "name",
+     "writer"
+    ],
+    "opcionales": [
+     "tech"
+    ],
+    "subcampos": {}
+   },
+   "sha256": "12dd1231587c33199dcb393d3a32d9b53653a3be9dd5a519d7921d5fdbbf5f66"
+  },
+  "capability_declare": {
+   "forma": {
+    "requeridos": [
+     "capabilities"
+    ],
+    "opcionales": [],
+    "subcampos": {
+     "capabilities": {
+      "requeridos": [
+       "archivo",
+       "autoriza"
+      ],
+      "opcionales": [
+       "archivo",
+       "autoriza",
+       "descripcion",
+       "name"
+      ]
+     }
+    }
+   },
+   "sha256": "73fc349ccb4151680e4907f2de3efb3e180d999343275f0a158bc79d0d341c86"
+  },
+  "store_record_upsert": {
+   "forma": {
+    "requeridos": [
+     "composicion",
+     "registro",
+     "store_id"
+    ],
+    "opcionales": [],
+    "subcampos": {}
+   },
+   "sha256": "c1dee5162259a3921b8d6c22e06c7e8048e799fb8082996e8c4be99c6c70bb86"
+  }
+ },
+ "censo_tipos_post_319": [
+  [
+   "task_upsert",
+   133
+  ],
+  [
+   "decision_upsert",
+   44
+  ],
+  [
+   "criteria_insert",
+   31
+  ],
+  [
+   "pattern_upsert",
+   28
+  ],
+  [
+   "entity_upsert",
+   19
+  ],
+  [
+   "dependency_add",
+   16
+  ],
+  [
+   "meta_set",
+   16
+  ],
+  [
+   "capability_upsert",
+   14
+  ],
+  [
+   "debt_insert",
+   9
+  ],
+  [
+   "store_record_upsert",
+   7
+  ],
+  [
+   "pattern_usage_log",
+   6
+  ],
+  [
+   "element_insert",
+   2
+  ],
+  [
+   "literal_insert",
+   2
+  ],
+  [
+   "process_insert",
+   2
+  ],
+  [
+   "store_insert",
+   2
+  ],
+  [
+   "store_writer_declare",
+   2
+  ],
+  [
+   "flow_add",
+   2
+  ],
+  [
+   "debt_update",
+   2
+  ],
+  [
+   "bindings_upsert",
+   1
+  ],
+  [
+   "absorcion_abrir",
+   1
+  ],
+  [
+   "absorcion_cerrar",
+   1
+  ],
+  [
+   "contract_sync",
+   1
+  ]
+ ],
+ "n_tipos": 22,
+ "n_ops": 341,
+ "formas_registradas": [
+  [
+   "spec",
+   3
+  ]
+ ]
+}
