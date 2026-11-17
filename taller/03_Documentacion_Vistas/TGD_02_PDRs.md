@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `72b2ac6a722fc12e3fdc8382b0f0c6ab1ce86ce886bddec016c3f52b6b28c7e0` · 46 registros · 73 criterios verificables
+> GLOBAL_STATE_HASH: `a85f8865743e7b0a7604b5dfaae4ddfa15bd4153753d0b4d564c3257797de058` · 48 registros · 75 criterios verificables
 
 ## Índice
 
@@ -39,6 +39,8 @@
 | ADR-087 | Base pristina anclada por la cadena: snapshot unico y recalculado en subproceso | accepted | 1 |
 | ADR-088 | Manifiesto: verificar sin escribir; publicar explicito; medicion fuera del ancla | accepted | 2 |
 | ADR-089 | P26: impacto computado en la copia, reporte pared/excepcion y portabilidad D5 | accepted | 1 |
+| ADR-090 | O10: fixtures P23.12/P24.8 con impacto+proof y mutacion AST | accepted | 1 |
+| ADR-091 | O10B: P24.9 con impacto+proof en la copia | accepted | 1 |
 | ADR-CAFE-01 | Política de inventario y cobro de la cafetería | accepted | 2 |
 | PDR-000 | Principios operativos del taller | accepted | 2 |
 | PDR-001 | Flujo secuencial de subagentes con caché compartida | accepted | 2 |
@@ -379,6 +381,30 @@
 | Código | Criterio | Severidad | Cotejo por script |
 |---|---|---|---|
 | `CRIT-089-1` | las 14 preguntas P26 llegan a su asercion con expected==fired, la negativa de integridad sigue cazando y el caso legitimo pasa; el reporte nombra code+reject_id o tipo+mensaje de excepcion | bloqueante | estado/F11C_3.json + O6_P26.json + O7_HUERFANAS.json |
+
+## ADR-090 — O10: fixtures P23.12/P24.8 con impacto+proof y mutacion AST
+
+**Estado:** accepted · **Fecha:** 2026-11-17 · **Dominio:** proceso
+
+**Decisión.** O10: P23.12 Y P24.8 LLEGAN A SU ASERCION (ADR-090). Las specs de los fixtures se cierran con el constructor gobernado en la copia: impacto computado (no fabricado) y battery_proof de la copia. P23.12 deja de morir en PREFLIGHT_BATTERY_EXIGIDA; P24.8 deja de morir en PREFLIGHT_IMPACTO_EXIGIDO. P24.8 ademas tenia una premisa invalida: mutaba tgd_memory.py con un COMENTARIO, y el hash de contrato es AST (ADR-066) — un comentario no es drift; la mutacion pasa a una funcion nueva y el manifiesto rehuse con CONTRACT_DRIFT_PUBLICACION. La asercion de fondo (el manifiesto no firma drift) no cambia. Bateria 88/95 -> 90/95.
+
+**Criterios verificables**
+
+| Código | Criterio | Severidad | Cotejo por script |
+|---|---|---|---|
+| `CRIT-010-1` | P23.12 y P24.8 llegan a su asercion con expected==fired; la negativa de P24.8 (manifiesto rehusa drift AST) dispara y el caso legitimo publica | bloqueante | 04_Evidencia_Correcciones/BATTERY_O10A.log |
+
+## ADR-091 — O10B: P24.9 con impacto+proof en la copia
+
+**Estado:** accepted · **Fecha:** 2026-11-17 · **Dominio:** proceso
+
+**Decisión.** O10B: P24.9 LLEGA A SU ASERCION (ADR-091). El ciclo declare→sync→retire del probe se cierra con specs construidas en la copia: impacto computado y battery_proof de la copia; deja de morir en PREFLIGHT_IMPACTO_EXIGIDO. El generador='capability_declare' sobrevive al sync intermedio y el retiro no deja huerfanos. La asercion de fondo no cambia. Bateria 90/95 -> 91/95.
+
+**Criterios verificables**
+
+| Código | Criterio | Severidad | Cotejo por script |
+|---|---|---|---|
+| `CRIT-010-2` | P24.9 llega a su asercion con expected==fired: declare, sync con marca preservada, retire y scan sin huerfanos; el caso legitimo pasa | bloqueante | 04_Evidencia_Correcciones/BATTERY_O10B.log |
 
 ## ADR-CAFE-01 — Política de inventario y cobro de la cafetería
 

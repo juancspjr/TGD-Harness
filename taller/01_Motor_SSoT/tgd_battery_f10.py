@@ -162,6 +162,21 @@ def _p24_7_juez_dentro_del_hash():
 # PAT-RES-FK-010 (0.6875, peso curado 1.8). Sin la asignación bayesiana el
 # orden curado lo deja tercero: esa es la diferencial. ─────────────────────
 
+def _completar_spec(copia, nombre, bateria):
+    """O10: cierra una spec de fixture con impacto COMPUTADO + battery_proof de la
+    copia. El constructor usa la pared (no fabrica) y no agrega tarea (ancla=False)."""
+    return _py(copia, (
+        "import json, sys\n"
+        "sys.path.insert(0,'01_Motor_SSoT')\n"
+        "import tgd_spec_gob as G\n"
+        "old=json.load(open(" + repr(nombre) + "))\n"
+        "s=G.construir('.', old.get('motivo',''), old.get('operations',[]), "
+        "ancla=False, contract_sync=bool(old.get('contract_sync')), "
+        "prueba={'log':'BATTERY_O6.log','bateria':" + repr(bateria) + "})\n"
+        "json.dump(s, open(" + repr(nombre) + ", 'w'), ensure_ascii=False)\n"
+        "print('SPEC_OK', s['expect_hash'])\n"))
+
+
 def _p23_12_bayes_diferencial():
     """P23.12 · A9-D05 — diferencial bayesiana: el ORDEN del buscador vivo
     consume la señal de telemetría (confianza_estimada_bayes, α₀=5)."""
@@ -232,6 +247,7 @@ def _p23_12_bayes_diferencial():
             "'impacto': {'nodos': " + json.dumps(imp_nodos) + ", 'no_visibles': [], "
             "'nodos_transitivos': " + json.dumps(imp_trans) + "}}\n"
             "json.dump(spec, open(" + repr(os.path.join(copia, "_p2312_spec.json")) + ", 'w'))\n"))
+        _completar_spec(copia, os.path.join(copia, "_p2312_spec.json"), "P23.12")
         # 1) consulta confirmada: filas PENDING para el changeset previsto
         r_pre = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_memory.py"),
                         "--pre", os.path.join(copia, "_p2312_spec.json"),
@@ -387,6 +403,7 @@ def _p24_8_manifesto_vs_drift():
             "spec = {'spec_version': '9.0', 'expect_hash': padre, 'motivo': 'P24.8: sync de "
             "preparacion de la copia', 'operations': [], 'contract_sync': True}\n"
             "json.dump(spec, open(" + repr(os.path.join(copia, "_p248_sync.json")) + ", 'w'))\n"))
+        _completar_spec(copia, os.path.join(copia, "_p248_sync.json"), "P24.8")
         r_sync = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_amend.py"),
                          os.path.join(copia, "_p248_sync.json")], cwd=copia)
         if r_sync[0] != 0:
@@ -401,7 +418,7 @@ def _p24_8_manifesto_vs_drift():
         firma_antes = json.load(open(manifiesto, encoding="utf-8"))["firma"]["digest"]
         # (2) mutación clandestina del motor SIN contract_sync
         with open(ruta_mem, "a", encoding="utf-8") as f:
-            f.write("\n# mutacion clandestina P24.8 (sin contract_sync)\n")
+            f.write("\n\ndef _p248_mutacion_clandestina():\n    return 1\n")
         rv = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_generate_views.py")],
                     cwd=copia)
         rm = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py"), "--publicar"],

@@ -1,0 +1,30 @@
+{
+ "declaracion": {
+  "sandbox": "C:\\Users\\juancarlos\\TGD\\sandbox\\O8_V1",
+  "sha_tgd_amend": "2d52c34105edf6b68fcdefe06f1e8f4b6b7826af3c992f0cd564b54526202630",
+  "sha_tgd_contract_scan": "cf7363c52814a19f8adef9da6dfb153a26b365c76783487863419f93c0c2f23d",
+  "sha_tgd_telemetry": "38e78ff62e94b2fe8621a6f039bf714636c48ac483b175fefff7961062246984",
+  "sha_tool": "3aff3996be73bef3ce23fffe8a8bf952e1153d0a1155d4eb2dd236f4134551b3",
+  "D5_presente_telemetry": true,
+  "contract_sync_code": true
+ },
+ "A_sin_contract_sync": {
+  "amend": "[TX] COMMIT · changeset #558 · 2 operaciones · hash final: 9c4d99c3fc382fbccb3bef13a7c6940593c8e045a1f0db21f5af6a8b29029f86",
+  "contracts_tool": [
+   [
+    "../01_Motor_SSoT/mcp_grafos_o8.py",
+    "capability_declare"
+   ]
+  ]
+ },
+ "B_contract_sync_solo": {
+  "amend": "[TX] COMMIT · changeset #559 · 1 operaciones · hash final: 6f25969f024e3f5c6eeadb30e0db3fb07f5f08495c0c3fe18dcdfedf93156f46",
+  "contracts_tool": [
+   [
+    "../01_Motor_SSoT/mcp_grafos_o8.py",
+    "capability_declare"
+   ]
+  ]
+ },
+ "sobrevive": true
+}

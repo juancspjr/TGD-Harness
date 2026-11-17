@@ -1,13 +1,13 @@
 {
- "gsh": "72b2ac6a722fc12e3fdc8382b0f0c6ab1ce86ce886bddec016c3f52b6b28c7e0",
- "max_changeset": 557,
- "changesets_aplicados": 475,
+ "gsh": "a85f8865743e7b0a7604b5dfaae4ddfa15bd4153753d0b4d564c3257797de058",
+ "max_changeset": 561,
+ "changesets_aplicados": 477,
  "adv_umbral": "#528",
  "adv_frescura_desde": "#529",
  "cap_desde": "#525",
  "capacidades": 23,
- "criterios": 232,
- "criterios_ejecutado": 26,
+ "criterios": 234,
+ "criterios_ejecutado": 28,
  "deudas_abiertas": 38,
  "contratos": 48,
  "validate": {
@@ -21,7 +21,7 @@
   "ruta": "herramientas_externas/od_estado.py",
   "sha256": "1c1dd36933234cb8c0bcd03e5039574eb162367b41a3006f73f0b1f13b750ba3"
  },
- "generado": "2026-11-16T23:10:59",
+ "generado": "2026-11-17T01:10:51",
  "derivado_de": [
   "ssot_meta",
   "changesets",

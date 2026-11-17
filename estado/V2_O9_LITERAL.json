@@ -1,0 +1,90 @@
+{
+ "H9": [
+  {
+   "n": 160,
+   "txt": "    # H9: subprocess POSIX-only sin guarda (primera llamada con comando nativo)"
+  },
+  {
+   "n": 161,
+   "txt": "    for nodo in ast.walk(tree):"
+  },
+  {
+   "n": 162,
+   "txt": "        if isinstance(nodo, ast.Call):"
+  },
+  {
+   "n": 163,
+   "txt": "            d = ast.dump(nodo)"
+  },
+  {
+   "n": 164,
+   "txt": "            if \"subprocess\" in d and re.search(r\"'(grep|sed|chmod|tee|find)'\", d):"
+  },
+  {
+   "n": 165,
+   "txt": "                h.append((\"H9\", nombre, getattr(nodo, \"lineno\", 0),"
+  },
+  {
+   "n": 166,
+   "txt": "                          \"subprocess POSIX-only\"))"
+  },
+  {
+   "n": 167,
+   "txt": "                break"
+  }
+ ],
+ "H3_toca": [
+  {
+   "n": 196,
+   "txt": "                toca = any(((\"INTO \" + t) in sql) or ((\"UPDATE \" + t) in sql)"
+  },
+  {
+   "n": 197,
+   "txt": "                           for t in TABLAS_GOBERNADAS)"
+  },
+  {
+   "n": 198,
+   "txt": "                if toca:"
+  },
+  {
+   "n": 199,
+   "txt": "                    # params: 2º arg o keywords del execute"
+  },
+  {
+   "n": 200,
+   "txt": "                    params_dump = ast.dump(nd)"
+  },
+  {
+   "n": 201,
+   "txt": "                    if any((\"id='\" + v + \"'\") in params_dump for v in vars_join):"
+  },
+  {
+   "n": 202,
+   "txt": "                        h.append((\"H3\", nombre, fun.lineno,"
+  },
+  {
+   "n": 203,
+   "txt": "                                  fun.name + \": join→clave de tabla gobernada sin canon()\"))"
+  },
+  {
+   "n": 204,
+   "txt": "                        break"
+  }
+ ],
+ "severidad": [
+  {
+   "n": 258,
+   "txt": "    bloqueantes = [x for x in hallazgos"
+  },
+  {
+   "n": 259,
+   "txt": "                   if x[0] in (\"H1\", \"H2\", \"H3\", \"H4\", \"H5\", \"H6\", \"H9\", \"H12\")]"
+  },
+  {
+   "n": 260,
+   "txt": "    avisos = [x for x in hallazgos if x[0] in (\"H7\", \"H8\", \"H10\")]"
+  }
+ ],
+ "detector_pre_557": "{\"ok\": true, \"detalle\": \"54 · ANTI-HARDCODEO: 0 bloqueante(s) · 88 aviso(s) H7/H8/H10 — 71 archivo(s) examinado(s) · 0 exento(s) con motivo (SSoT) · 7 de historia exentos por ley (inventario, no defecto)\"}",
+ "lectura": "H3/H9 estan en la lista de BLOQUEANTES (258-260). La salida dice 0 bloqueantes y 88 avisos H7/H8/H10; H3/H9 no estan en H7/H8/H10. Por tanto el detector NO LOS ENCUENTRA (no es un problema de severidad)."
+}

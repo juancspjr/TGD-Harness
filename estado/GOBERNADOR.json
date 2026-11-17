@@ -101,6 +101,18 @@
    "changeset": 557,
    "resultado": "c",
    "nota": "13 P26 de una causa: impacto computado en subproceso + D5 (sha256sum, retire POSIX, snapshot POSIX) -> 14/14; bateria 75->88; O5 537/537 y 16 unidades divergentes; O7 13/281 huerfanas"
+  },
+  {
+   "fase": "O10A-F10",
+   "changeset": 559,
+   "resultado": "c",
+   "nota": "P23.12/P24.8 llegan a su asercion (impacto+proof; P24.8 mutacion AST); bateria 88->90"
+  },
+  {
+   "fase": "O10B-F9",
+   "changeset": 561,
+   "resultado": "c",
+   "nota": "P24.9 llega a su asercion (impacto+proof); bateria 90->91"
   }
  ],
  "sin_pago_consecutivos": 0,

@@ -48,6 +48,21 @@ def correr(cmd, cwd):
 # CONTRACT_MISSING) → validate sin GRAPH_ORPHAN → arista decaída visible con
 # motivo y marca generador preservada por el sync intermedio. ────────────────
 
+def _completar_spec(copia, nombre, bateria):
+    """O10: cierra una spec de fixture con impacto COMPUTADO + battery_proof de la
+    copia. El constructor usa la pared (no fabrica) y no agrega tarea (ancla=False)."""
+    return _py(copia, (
+        "import json, sys\n"
+        "sys.path.insert(0,'01_Motor_SSoT')\n"
+        "import tgd_spec_gob as G\n"
+        "old=json.load(open(" + repr(nombre) + "))\n"
+        "s=G.construir('.', old.get('motivo',''), old.get('operations',[]), "
+        "ancla=False, contract_sync=bool(old.get('contract_sync')), "
+        "prueba={'log':'BATTERY_O6.log','bateria':" + repr(bateria) + "})\n"
+        "json.dump(s, open(" + repr(nombre) + ", 'w'), ensure_ascii=False)\n"
+        "print('SPEC_OK', s['expect_hash'])\n"))
+
+
 def _p24_9_ciclo_capacidades():
     """P24.9 · A9-D08 — el ciclo de vida de capacidades CIERRA por la puerta:
     declare → sync (marca generador preservada) → borrar archivo → retire →
@@ -80,6 +95,7 @@ def _p24_9_ciclo_capacidades():
             "'expect_hash': padre, 'operations': [], 'contract_sync': True}\n"
             "json.dump(spec, open(" + repr(os.path.join(copia, "_p249_sync0.json")) + ", 'w'))\n"
             "print('SPEC0')\n"))
+        _completar_spec(copia, os.path.join(copia, "_p249_sync0.json"), "P24.9")
         r_sync0 = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_amend.py"),
                           os.path.join(copia, "_p249_sync0.json")], cwd=copia)
         if r_sync0[0] != 0:
@@ -101,6 +117,7 @@ def _p24_9_ciclo_capacidades():
             "'name': 'probe', 'descripcion': 'herramienta probe de prueba'}]}]}\n"
             "json.dump(spec, open(" + repr(os.path.join(copia, "_p249_declare.json")) + ", 'w'))\n"
             "print('SPEC1')\n"))
+        _completar_spec(copia, os.path.join(copia, "_p249_declare.json"), "P24.9")
         r_decl = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_amend.py"),
                          os.path.join(copia, "_p249_declare.json")], cwd=copia)
         if r_decl[0] != 0:
@@ -127,6 +144,7 @@ def _p24_9_ciclo_capacidades():
             "'contract_sync': True}\n"
             "json.dump(spec, open(" + repr(os.path.join(copia, "_p249_sync.json")) + ", 'w'))\n"
             "print('SPEC2')\n"))
+        _completar_spec(copia, os.path.join(copia, "_p249_sync.json"), "P24.9")
         r_sync = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_amend.py"),
                         os.path.join(copia, "_p249_sync.json")], cwd=copia)
         code_g2, out_g2 = _py(copia, (
@@ -150,6 +168,7 @@ def _p24_9_ciclo_capacidades():
             "'motivo': 'probe de prueba retirado (P24.9)'}]}]}\n"
             "json.dump(spec, open(" + repr(os.path.join(copia, "_p249_retire.json")) + ", 'w'))\n"
             "print('SPEC3')\n"))
+        _completar_spec(copia, os.path.join(copia, "_p249_retire.json"), "P24.9")
         r_ret = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_amend.py"),
                         os.path.join(copia, "_p249_retire.json")], cwd=copia)
         if r_ret[0] != 0:
@@ -168,6 +187,7 @@ def _p24_9_ciclo_capacidades():
             "'expect_hash': padre, 'operations': [], 'contract_sync': True}\n"
             "json.dump(spec, open(" + repr(os.path.join(copia, "_p249_sync0.json")) + ", 'w'))\n"
             "print('SPEC0')\n"))
+        _completar_spec(copia, os.path.join(copia, "_p249_sync0.json"), "P24.9")
         r_sync0 = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_amend.py"),
                           os.path.join(copia, "_p249_sync0.json")], cwd=copia)
         if r_sync0[0] != 0:

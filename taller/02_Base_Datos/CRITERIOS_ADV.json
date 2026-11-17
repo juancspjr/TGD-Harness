@@ -63,6 +63,14 @@
   "CRIT-089-1": [
    "EJECUTADO",
    "O6: 14/14 P26 con expected==fired + negativa de integridad + reporte pared/excepcion; estado/F11C_3.json + O6_P26.json + O7_HUERFANAS.json"
+  ],
+  "CRIT-010-1": [
+   "EJECUTADO",
+   "battery O10A (90/95): P23.12 y P24.8 CONFORME; la mutacion AST de P24.8 hace que el manifiesto rehuse con CONTRACT_DRIFT_PUBLICACION (04_Evidencia_Correcciones/BATTERY_O10A.log)"
+  ],
+  "CRIT-010-2": [
+   "EJECUTADO",
+   "battery O10B (91/95): P24.9 CONFORME; ciclo declare→sync→retire con generador preservado y sin huerfanos (04_Evidencia_Correcciones/BATTERY_O10B.log)"
   ]
  },
  "nota": "ADV + BAT-F + INSTRUMENTO: criterios con negativa ejecutada",

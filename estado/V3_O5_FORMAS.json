@@ -1,0 +1,290 @@
+{
+ "formas_literales": {
+  "dependency_add": {
+   "requeridos": [
+    "edges"
+   ],
+   "opcionales": [],
+   "subcampos": {
+    "edges": {
+     "requeridos": [
+      "destino",
+      "origen",
+      "tipo_arista"
+     ],
+     "opcionales": []
+    }
+   }
+  },
+  "criteria_insert": {
+   "requeridos": [
+    "criteria"
+   ],
+   "opcionales": [
+    "code",
+    "suffix"
+   ],
+   "subcampos": {
+    "criteria": {
+     "requeridos": [
+      "code",
+      "cotejo",
+      "criterion",
+      "decision_id",
+      "severity"
+     ],
+     "opcionales": []
+    }
+   }
+  }
+ },
+ "comparar_muestra_con_campo_extra": {
+  "dependency_add": [
+   [
+    "edges.motivo"
+   ],
+   [
+    "edges.motivo"
+   ],
+   []
+  ],
+  "criteria_insert": [
+   [
+    "criteria.ventana"
+   ],
+   [
+    "criteria.ventana"
+   ],
+   []
+  ]
+ },
+ "extraer_forma_requeridos": [
+  {
+   "n": 64,
+   "txt": "def extraer_forma(nombre):"
+  },
+  {
+   "n": 65,
+   "txt": "    \"\"\"AST de op_<nombre> → {requeridos, opcionales, subcampos}: la SINTAXIS"
+  },
+  {
+   "n": 66,
+   "txt": "    DE ACCESO (op['clave'] bajo If/Try/IfExp = opcional; fuera = requerida;"
+  },
+  {
+   "n": 67,
+   "txt": "    subcampos de los `for VAR in op['campo']`), misma semántica que la pared"
+  },
+  {
+   "n": 68,
+   "txt": "    usa para su registro cerrado de operaciones. Para 'spec' devuelve el"
+  },
+  {
+   "n": 69,
+   "txt": "    sobre de la pared. Caché por nombre.\"\"\""
+  },
+  {
+   "n": 70,
+   "txt": "    if nombre == \"spec\":"
+  },
+  {
+   "n": 71,
+   "txt": "        campos = _campos_sobre()"
+  },
+  {
+   "n": 72,
+   "txt": "        return {\"requeridos\": sorted(c for c in campos if c not in"
+  },
+  {
+   "n": 73,
+   "txt": "                                     (\"contract_sync\", \"spec_version\", \"impacto\")),"
+  },
+  {
+   "n": 74,
+   "txt": "                \"opcionales\": sorted(c for c in campos if c in (\"contract_sync\","
+  },
+  {
+   "n": 75,
+   "txt": "                                                                \"spec_version\","
+  },
+  {
+   "n": 76,
+   "txt": "                                                                \"impacto\")),"
+  },
+  {
+   "n": 77,
+   "txt": "                \"subcampos\": {}}"
+  },
+  {
+   "n": 78,
+   "txt": "    if nombre in _CACHE:"
+  },
+  {
+   "n": 79,
+   "txt": "        return _CACHE[nombre]"
+  },
+  {
+   "n": 80,
+   "txt": "    forma = {\"requeridos\": [], \"opcionales\": [], \"subcampos\": {}}"
+  },
+  {
+   "n": 128,
+   "txt": "        recolectar(nodo, False, None, None)"
+  },
+  {
+   "n": 129,
+   "txt": "        forma = {\"requeridos\": sorted(req), \"opcionales\": sorted(opt),"
+  },
+  {
+   "n": 130,
+   "txt": "                 \"subcampos\": {c: {\"requeridos\": sorted(d[\"requeridos\"]),"
+  },
+  {
+   "n": 131,
+   "txt": "                                   \"opcionales\": sorted(d[\"opcionales\"])}"
+  },
+  {
+   "n": 132,
+   "txt": "                               for c, d in sorted(sub.items())}}"
+  },
+  {
+   "n": 133,
+   "txt": "        break"
+  },
+  {
+   "n": 134,
+   "txt": "    _CACHE[nombre] = forma"
+  },
+  {
+   "n": 135,
+   "txt": "    return forma"
+  }
+ ],
+ "comparar_codigo": [
+  {
+   "n": 171,
+   "txt": "    codigo = extraer_forma(otype)"
+  },
+  {
+   "n": 172,
+   "txt": "    leidas_op = set(codigo[\"requeridos\"]) | set(codigo[\"opcionales\"])"
+  },
+  {
+   "n": 173,
+   "txt": "    leidas_sub = {c: set(e[\"requeridos\"]) | set(e[\"opcionales\"])"
+  },
+  {
+   "n": 174,
+   "txt": "                  for c, e in codigo[\"subcampos\"].items()}"
+  },
+  {
+   "n": 175,
+   "txt": "    usadas = {k for k in op if k != \"op\"}"
+  },
+  {
+   "n": 176,
+   "txt": "    no_leidos = [c for c in sorted(usadas) if c not in leidas_op]"
+  },
+  {
+   "n": 177,
+   "txt": "    for campo, valor in op.items():"
+  },
+  {
+   "n": 178,
+   "txt": "        if campo == \"op\" or not isinstance(valor, list):"
+  },
+  {
+   "n": 179,
+   "txt": "            continue"
+  },
+  {
+   "n": 180,
+   "txt": "        for item in valor:"
+  },
+  {
+   "n": 181,
+   "txt": "            if isinstance(item, dict) and campo in leidas_sub:"
+  },
+  {
+   "n": 182,
+   "txt": "                no_leidos += [f\"{campo}.{c}\" for c in sorted(set(item))"
+  },
+  {
+   "n": 183,
+   "txt": "                              if c not in leidas_sub[campo]]"
+  },
+  {
+   "n": 184,
+   "txt": "    req_p = set(shape.get(\"requeridos\", []))"
+  },
+  {
+   "n": 185,
+   "txt": "    opt_p = set(shape.get(\"opcionales\", []))"
+  },
+  {
+   "n": 186,
+   "txt": "    sub_p = shape.get(\"subcampos\", {}) or {}"
+  },
+  {
+   "n": 187,
+   "txt": "    divergentes = [c for c in sorted(usadas) if c not in req_p and c not in opt_p]"
+  },
+  {
+   "n": 188,
+   "txt": "    faltan = [c for c in sorted(req_p - usadas)]"
+  },
+  {
+   "n": 189,
+   "txt": "    for campo, valor in op.items():"
+  },
+  {
+   "n": 190,
+   "txt": "        if campo == \"op\" or not isinstance(valor, list):"
+  },
+  {
+   "n": 191,
+   "txt": "            continue"
+  },
+  {
+   "n": 192,
+   "txt": "        esq = sub_p.get(campo)"
+  },
+  {
+   "n": 193,
+   "txt": "        for item in valor:"
+  },
+  {
+   "n": 194,
+   "txt": "            if not isinstance(item, dict):"
+  },
+  {
+   "n": 195,
+   "txt": "                continue"
+  },
+  {
+   "n": 196,
+   "txt": "            if esq is not None:"
+  },
+  {
+   "n": 197,
+   "txt": "                divergentes += [f\"{campo}.{c}\" for c in sorted(set(item))"
+  },
+  {
+   "n": 198,
+   "txt": "                                if c not in set(esq.get(\"requeridos\", []))"
+  },
+  {
+   "n": 199,
+   "txt": "                                and c not in set(esq.get(\"opcionales\", []))]"
+  },
+  {
+   "n": 200,
+   "txt": "                faltan += [f\"{campo}.{c}\" for c in"
+  },
+  {
+   "n": 201,
+   "txt": "                           sorted(set(esq.get(\"requeridos\", [])) - set(item))]"
+  }
+ ],
+ "lectura": "no_leidos se calcula contra las lecturas del CODIGO (extraer_forma); divergentes contra los requeridos/opcionales de la FORMA. El campo extra (motivo/ventana) aparece en no_leidos Y en divergentes, pero la forma NO lo exige: divergentes lista lo que el item tiene FUERA de la forma. Las 25/6 no son 'la forma exige lo que el codigo no lee'; son 'la spec usa un campo que el codigo no lee'."
+}
