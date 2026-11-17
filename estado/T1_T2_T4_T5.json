@@ -1,0 +1,79 @@
+{
+ "T1": {
+  "invocaciones": {
+   "tgd_battery_f10.py": [
+    {
+     "linea": 128,
+     "texto": "r_val = correr([sys.executable, os.path.join(\"01_Motor_SSoT\", \"tgd_validate.py\")], cwd=copia)",
+     "pasa_json": false
+    },
+    {
+     "linea": 138,
+     "texto": "r_val2 = correr([sys.executable, os.path.join(\"01_Motor_SSoT\", \"tgd_validate.py\")], cwd=copia)",
+     "pasa_json": false
+    }
+   ],
+   "tgd_battery_f11b.py": [
+    {
+     "linea": 118,
+     "texto": "vb, vsb = correr([sys.executable, os.path.join(\"01_Motor_SSoT\", \"tgd_validate.py\")], cwd=copia)",
+     "pasa_json": false
+    },
+    {
+     "linea": 126,
+     "texto": "vr, vsr = correr([sys.executable, os.path.join(\"01_Motor_SSoT\", \"tgd_validate.py\")], cwd=copia)",
+     "pasa_json": false
+    },
+    {
+     "linea": 253,
+     "texto": "vc, vs = correr([sys.executable, os.path.join(\"01_Motor_SSoT\", \"tgd_validate.py\")], cwd=copia)",
+     "pasa_json": false
+    }
+   ],
+   "tgd_battery_f11d.py": [
+    {
+     "linea": 452,
+     "texto": "c_val, s_val = correr([sys.executable, os.path.join(\"01_Motor_SSoT\", \"tgd_validate.py\")], cwd=copia)",
+     "pasa_json": false
+    }
+   ]
+  },
+  "json_disponible_en_validador": true,
+  "json_flag": "tgd_json_out.py:16 ACTIVO = \"--json\" in sys.argv",
+  "dictamen": "ningun fixture pasa --json; los 4 parsean texto. Obtener rojos[] exige CAMBIO DE FIXTURE, no es read-only."
+ },
+ "T2": {
+  "estado": "NO_VERIFICADO",
+  "impedimento": "los fixtures no emiten --json; los rojos no estan en el log (solo 'N defectos'). T1 declara cambio de fixture.",
+  "precedente": "f10/f9/f11c cerraron con el constructor (impacto+proof) y el ciclo completo; hipotesis a refutar con el payload",
+  "no_medido": [
+   "causa por pregunta",
+   "causa unica para las 4",
+   "clase D1-D5"
+  ]
+ },
+ "T4": {
+  "adr": "ADR-089",
+  "len": 1412,
+  "contract_sync_ocurrencias": 0,
+  "literal_tail": "/510/553): el constructor calculaba el nid antes del aborto. Regla: construir la spec DESPUES del rollback y verificar el ancla contra el changeset aplicado; se registra deuda CONSTRUCTOR-NID-ABORTO. Se registra HIJO-MANIFIESTO-VIEJO (08_Hijo sin --publicar hasta regeneracion) y se cierra O2-PRUEBA-DECISIVA con RUN2/RUN3. O5-paso2-medicion: 22 formas derivadas, 537/537 examinadas, 16 unidades divergentes concentradas en 3 campos; la atribucion historica queda NO_VERIFICADA (no se exige 537/537).",
+  "contiene_la_frase": false,
+  "dictamen": "ADR-089 NO contiene 'contract_sync' ni la afirmacion falsa. No hay enmienda: la frase 'contract_sync borraba el contrato' vive en el REPORTE no gobernado y V1 la refuta.",
+  "precision": "los amend #558/#559 de V1_O8_DIRECTO.json son del SANDBOX O8_V1; en el vivo #558 fue rollback abortado y #559 fue O10A"
+ },
+ "T5": {
+  "edges.motivo (25)": {
+   "codigo": "op_dependency_add lee origen/destino/tipo_arista; no motivo",
+   "opciones": "quitar de specs nuevas (campo inutil) o extender el INSERT para guardarlo (decision semantica)"
+  },
+  "criteria.ventana (6)": {
+   "codigo": "op_criteria_insert no lee ventana; criteria no tiene columna",
+   "opciones": "quitar de specs (no hay columna) o agregar columna (no justificado)"
+  },
+  "criterio_completumul (1)": {
+   "codigo": "op_task_upsert lee criterio_completitud",
+   "opciones": "corregir typo en la spec"
+  },
+  "reservado": "ventana por forma y autoria de formas; no se aplica"
+ }
+}
