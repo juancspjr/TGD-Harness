@@ -47,6 +47,20 @@ def correr(cmd, cwd):
     return B.correr(cmd, cwd)
 
 
+def _rojos(salida):
+    """O1: codigos de cada ROJO del payload --json de tgd_validate (linea final)."""
+    import json as _j
+    for l in reversed((salida or "").splitlines()):
+        s = l.strip()
+        if s.startswith("{"):
+            try:
+                d = _j.loads(s)
+            except ValueError:
+                continue
+            return [str(r.get("code")) for r in d.get("rojos", []) if isinstance(r, dict)]
+    return []
+
+
 def _linea(salida):
     import tgd_battery_f8 as F8
     return F8._linea(salida)
@@ -125,7 +139,7 @@ def _p24_7_juez_dentro_del_hash():
         # 4) H02 VERDE INMEDIATO (sin republish previo) y sin SSOT_META_STALE
         #    real: la mención de la columna no basta — se exige la LÍNEA de
         #    defecto (check_h02 la añade solo cuando ok es False).
-        r_val = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_validate.py")],
+        r_val = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_validate.py"), "--json"],
                        cwd=copia)
         h02_verde = "[VERDE] H02" in r_val[1]
         sin_stale = not any(l.strip().startswith("— escritura fuera de la transacción atómica")
@@ -135,16 +149,17 @@ def _p24_7_juez_dentro_del_hash():
                     cwd=copia)
         rm = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py"), "--publicar"],
                     cwd=copia)
-        r_val2 = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_validate.py")],
+        r_val2 = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_validate.py"), "--json"],
                         cwd=copia)
         verde_total = (rv[0] == 0 and rm[0] == 0 and r_val2[0] == 0
                        and _verde_total(r_val2[1]))
+        rojos7 = _rojos(r_val2[1])
         ok = h02_verde and sin_stale and verde_total
         return ok, (
             f"commit telemetrizado → [VERDE] H02 INMEDIATO sin republish previo: "
             f"{'sí' if h02_verde else 'NO (GRAVE)'}; SSOT_META_STALE ausente: "
             f"{'sí' if sin_stale else 'NO (GRAVE)'}; tras republish → "
-            f"{'VERDE total' if verde_total else _linea(r_val2[1])} "
+            f"{'VERDE total' if verde_total else _linea(r_val2[1])} rojos={rojos7} "
             f"(A9-D04 cerrado, ADR-020 §1.2)")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

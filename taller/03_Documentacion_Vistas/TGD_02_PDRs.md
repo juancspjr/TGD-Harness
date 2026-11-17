@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `a85f8865743e7b0a7604b5dfaae4ddfa15bd4153753d0b4d564c3257797de058` · 48 registros · 75 criterios verificables
+> GLOBAL_STATE_HASH: `3c2389f92e3b18ff615a6417643ab158889073a5be233663e3d05c2f60f01f67` · 50 registros · 77 criterios verificables
 
 ## Índice
 
@@ -41,6 +41,8 @@
 | ADR-089 | P26: impacto computado en la copia, reporte pared/excepcion y portabilidad D5 | accepted | 1 |
 | ADR-090 | O10: fixtures P23.12/P24.8 con impacto+proof y mutacion AST | accepted | 1 |
 | ADR-091 | O10B: P24.9 con impacto+proof en la copia | accepted | 1 |
+| ADR-092 | D1: C.canon en op_capability_retire | accepted | 1 |
+| ADR-093 | O1: fixtures nombran el codigo de cada ROJO | accepted | 1 |
 | ADR-CAFE-01 | Política de inventario y cobro de la cafetería | accepted | 2 |
 | PDR-000 | Principios operativos del taller | accepted | 2 |
 | PDR-001 | Flujo secuencial de subagentes con caché compartida | accepted | 2 |
@@ -405,6 +407,30 @@
 | Código | Criterio | Severidad | Cotejo por script |
 |---|---|---|---|
 | `CRIT-010-2` | P24.9 llega a su asercion con expected==fired: declare, sync con marca preservada, retire y scan sin huerfanos; el caso legitimo pasa | bloqueante | 04_Evidencia_Correcciones/BATTERY_O10B.log |
+
+## ADR-092 — D1: C.canon en op_capability_retire
+
+**Estado:** accepted · **Fecha:** 2026-11-17 · **Dominio:** proceso
+
+**Decisión.** D1: LA FRONTERA CANONICA EN capability_retire (ADR-092). El fix D5 de #557 normalizaba la clave con relpath(...).replace(os.sep, '/') — resolvio el sintoma pero esquivo C.canon, la frontera unica de identidad POSIX. El detector ampliado del 54 (H3 con la sentencia de borrado) la marcaba: 1 bloqueante en el vivo. Ahora la clave pasa por _S.C.canon(relpath(...)); el detector ampliado da 0 en el vivo y sigue dando 2 en el pre-#557 (H9 sha256sum + H3). La semantica no cambia (canon es PurePath.as_posix, la misma forma POSIX) pero la identidad tiene una sola frontera. Bateria 91/95.
+
+**Criterios verificables**
+
+| Código | Criterio | Severidad | Cotejo por script |
+|---|---|---|---|
+| `CRIT-011-1` | la clave de capability_retire pasa por C.canon; el detector ampliado no la marca (vivo 0) y el pre-#557 sigue en 2; una clave que esquiva canon da ROJO | bloqueante | estado/T3_POST_FIX.json + 04_Evidencia_Correcciones/BATTERY_O11.log |
+
+## ADR-093 — O1: fixtures nombran el codigo de cada ROJO
+
+**Estado:** accepted · **Fecha:** 2026-11-17 · **Dominio:** proceso
+
+**Decisión.** O1: LOS FIXTURES NOMBRAN SU ROJO (ADR-093). Los cuatro fixtures que hacian amend+republish+validate parseaban el texto y solo reportaban un conteo. Ahora invocan el payload legible por maquina del validador (flag explicito) y extraen el codigo de CADA rojo; la salida por defecto del validador no cambia. Un payload coherente devuelve lista vacia y pasa; uno incoherente devuelve sus codigos. Esto no arregla las preguntas: las hace diagnosticables; la clasificacion D1-D5 y la causa compartida se leen de los codigos, no del conteo.
+
+**Criterios verificables**
+
+| Código | Criterio | Severidad | Cotejo por script |
+|---|---|---|---|
+| `CRIT-012-1` | cada fixture reporta el codigo de cada ROJO de su validate; un payload coherente da lista vacia y pasa; uno incoherente da sus codigos; la salida por defecto del validador no cambia | bloqueante | 04_Evidencia_Correcciones/BATTERY_O1_F8.log + BATTERY_O1_F10.log + BATTERY_O1_F11B.log + BATTERY_O1_F11D.log |
 
 ## ADR-CAFE-01 — Política de inventario y cobro de la cafetería
 

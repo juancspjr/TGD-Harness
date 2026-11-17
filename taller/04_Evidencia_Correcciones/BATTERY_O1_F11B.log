@@ -1,0 +1,29 @@
+[CONFORME] P25.15 ┬À Pedagog├¡a dirigida: segundo rechazo ÔåÆ ya_intentaste=1 previo + error_anterior
+          primer rechazo sin previos ┬À segundo con ya_intentaste=1, error_anterior presente y reject_id 133ÔåÆ134
+[CONFORME] P25.16 ┬À E2 reproducido contra el preflight: SIN_OPERATIONS con doble escritura
+          E2 ÔåÆ exit 1 ┬À code PREFLIGHT_SIN_OPERATIONS (esperado PREFLIGHT_SIN_OPERATIONS) ┬À jsonl 134ÔåÆ135 ┬À tabla 132ÔåÆ133 ┬À reject_id 133
+[CONFORME] P25.17 ┬À E5 reproducido contra el preflight: META_RESERVADA con doble escritura
+          E5 ÔåÆ exit 1 ┬À code PREFLIGHT_META_RESERVADA (esperado PREFLIGHT_META_RESERVADA) ┬À jsonl 134ÔåÆ135 ┬À tabla 132ÔåÆ133 ┬À reject_id 133
+[CONFORME] P25.18 ┬À Reconciliaci├│n viva: borrar 1 l├¡nea del jsonl ÔåÆ validate ROJO
+          3 rechazos ÔåÆ jsonl 134ÔåÆ137 / tabla 132ÔåÆ135 ┬À borrar 1 l├¡nea ÔåÆ ROJO PREFLIGHT_EVIDENCE_INCOMPLETA (s├¡) ┬À restaurada ÔåÆ check VERDE (criterio 5: la cuenta no puede mentir en ninguna direcci├│n)
+[CONFORME] P25.19 ┬À Aviso PADRE_CADUCADO (no bloquea); padre real sin avisos
+          estelado ÔåÆ exit 0 con aviso PADRE_CADUCADO (s├¡) ┬À padre real ÔåÆ exit 0 sin avisos
+[CONFORME] P25.20 ┬À Aviso OPS_VACIAS: operations [] v├ílida pero in├║til ÔÇö aviso, no bloqueo
+          exit 0 con aviso OPS_VACIAS y dataset sin crecer
+[CONFORME] P25.21 ┬À R12 EVIDENCIA_FALLIDA: jsonl ilegible ÔåÆ rechazo mantenido + alerta
+          rechazo mantenido (exit 1) con alerta_evidencia PREFLIGHT_EVIDENCIA_FALLIDA: la l├¡nea del dataset no pudo esÔÇª
+[CONFORME] P25.22 ┬À --padre: hash del padre publicado en lectura barata
+          --padre ÔåÆ exit 0 ┬À hash 335367cb2ace23b3ÔÇª
+[FALLA] P25.23 ┬À Ciclo completo carril A: preflight APROBADO ÔåÆ amend COMMIT ÔåÆ validate VERDE total (N/N)
+          preflight APROBADO ÔåÆ amend COMMIT ÔåÆ republish ÔåÆ validate (cifra:  ROJO ÔÇö 56/61 verifi) rojos=['NEW-02', 'PATTERN', 'SPEC-ANCLA', 'GATE-PLAN', 'ADV-POR-CHANGESET'] ┬À dataset 134ÔåÆ135 l├¡neas / 132ÔåÆ133 filas (solo el hostil, cero ruido del leg├¡timo)
+[CONFORME] P25.24 ┬À Contrato de error pedag├│gico: formato_esperado + ejemplo_minimo + operaciones_validas
+          JSON pedag├│gico completo: 29 operaciones v├ílidas, formato_esperado y ejemplo_minimo presentes
+[CONFORME] P25.25 ┬À agente_id resuelto de --agente (nunca de la spec) y persistido en el dataset
+          agente_id persistido en tabla y jsonl: agente-x@prueba
+[CONFORME] P25.26 ┬À Defensa en profundidad: bypass del preflight ÔåÆ la puerta aborta igual (op fantasma)
+          amend directo con op fantasma ÔåÆ exit 1 ┬À PAS├ô (GRAVE)
+[CONFORME] P25.27 ┬À GSH intacto tras 5 rechazos: preflight_rejects es diario, no invalida a nadie
+          GSH id├®ntico tras 5 rechazos (335367cb2aceÔÇª) ┬À dataset 134ÔåÆ139 / 132ÔåÆ137 ÔÇö el diario no invalida el expect_hash de nadie
+[CONFORME] P25.28 ┬À latencia_ms en cada rechazo; 10 cotejos < 50 ms cada uno
+          10 rechazos con latencia_ms en salida ┬À max 15.172 ms ┬À media 5.716 ms
+MODULO tgd_battery_f11b: 14 prueba(s)

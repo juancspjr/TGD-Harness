@@ -161,7 +161,7 @@ def _examinar_archivo(nombre, src, binds=None):
     for nodo in ast.walk(tree):
         if isinstance(nodo, ast.Call):
             d = ast.dump(nodo)
-            if "subprocess" in d and re.search(r"'(grep|sed|chmod|tee|find)'", d):
+            if "subprocess" in d and re.search(r"'(grep|sed|chmod|tee|find|sha256sum)'", d):
                 h.append(("H9", nombre, getattr(nodo, "lineno", 0),
                           "subprocess POSIX-only"))
                 break
@@ -194,6 +194,7 @@ def _examinar_archivo(nombre, src, binds=None):
                         and isinstance(nd.args[0].value, str):
                     sql = nd.args[0].value
                 toca = any((("INTO " + t) in sql) or (("UPDATE " + t) in sql)
+                           or (("DELETE FROM " + t) in sql)
                            for t in TABLAS_GOBERNADAS)
                 if toca:
                     # params: 2º arg o keywords del execute

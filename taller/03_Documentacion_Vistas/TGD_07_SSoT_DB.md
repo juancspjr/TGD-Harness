@@ -2,7 +2,7 @@
 
 > Este documento describe `tgd_core.db`, la fuente única de verdad del Taller 3.0. Se genera desde la propia base (ADR-010): el esquema se lee con PRAGMA, no se recuerda de memoria.
 >
-> GLOBAL_STATE_HASH: `a85f8865743e7b0a7604b5dfaae4ddfa15bd4153753d0b4d564c3257797de058`
+> GLOBAL_STATE_HASH: `3c2389f92e3b18ff615a6417643ab158889073a5be233663e3d05c2f60f01f67`
 
 ## El paradigma
 
@@ -21,7 +21,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 
 ## Esquema — tablas y columnas
 
-### `audit_findings` — 402 fila(s)
+### `audit_findings` — 408 fila(s)
 
 
 
@@ -53,7 +53,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | contenido | TEXT | — |
 | referencia | TEXT | — |
 
-### `audit_sessions` — 145 fila(s)
+### `audit_sessions` — 151 fila(s)
 
 
 
@@ -169,11 +169,11 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | capability_id | TEXT | PK |
 | op | TEXT | PK |
 
-### `changeset_outcome` — 479 fila(s) al render de esta vista
+### `changeset_outcome` — 491 fila(s) al render de esta vista
 
 denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin consulta de memoria (ADR-019; diario del juez). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
-### `changeset_spec` — 401 fila(s)
+### `changeset_spec` — 413 fila(s)
 
 
 
@@ -184,7 +184,7 @@ denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin con
 | spec_json | TEXT | — |
 | ts | TEXT | — |
 
-### `changesets` — 561 fila(s) al render de esta vista
+### `changesets` — 573 fila(s) al render de esta vista
 
 transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -206,7 +206,7 @@ contratos por archivo generados por AST (ADR-003, F09)
 | generador | TEXT | — |
 | ts_sincronizado | TEXT | — |
 
-### `criteria` — 234 fila(s)
+### `criteria` — 237 fila(s)
 
 criterios verificables con código estable, por decisión
 
@@ -234,7 +234,7 @@ criterios verificables con código estable, por decisión
 | plazo | TEXT | — |
 | estado | TEXT | — |
 
-### `decisions` — 100 fila(s)
+### `decisions` — 102 fila(s)
 
 Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 
@@ -269,7 +269,7 @@ observaciones del juez (diario; crece con cada validación). Contador vivo recal
 | changeset_id | INTEGER | — |
 | ts | TEXT | — |
 
-### `dependencies` — 682 fila(s)
+### `dependencies` — 685 fila(s)
 
 grafo de impacto: aristas tipadas autoriza/implementa/valida/afecta/deriva; decaen con estado/motivo (event sourcing, ADR-015), jamás DELETE físico
 
@@ -315,7 +315,7 @@ alfabetos cerrados de literales de dominio
 | ref_decision | TEXT | — |
 | estado | TEXT | — |
 
-### `entities` — 313 fila(s)
+### `entities` — 316 fila(s)
 
 
 
@@ -357,7 +357,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | estado | TEXT | — |
 | motivo | TEXT | — |
 
-### `graph_derivations` — 32 fila(s)
+### `graph_derivations` — 35 fila(s)
 
 
 
@@ -371,7 +371,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | detalle | TEXT | — |
 | ts | TEXT | — |
 
-### `impact_analyses` — 14960 fila(s)
+### `impact_analyses` — 17407 fila(s)
 
 
 
@@ -435,7 +435,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | scope | TEXT | — |
 | proyecto_id | TEXT | — |
 
-### `preflight_rejects` — 129 fila(s)
+### `preflight_rejects` — 132 fila(s)
 
 
 
@@ -558,7 +558,7 @@ almacenes D1–D9 y particiones de D4, con escritor único
 | proyecto_id | TEXT | — |
 | requiere_revalidacion | INTEGER | — |
 
-### `tasks` — 284 fila(s)
+### `tasks` — 290 fila(s)
 
 
 
@@ -1390,6 +1390,7 @@ erDiagram
 | ADR-069 | CRIT:CRIT-069-2 | deriva | active |
 | ADR-069 | CRIT:CRIT-069-3 | deriva | active |
 | ADR-069 | CRIT:CRIT-069-4 | deriva | active |
+| ADR-069 | CRIT:CRIT-069-5 | deriva | active |
 | ADR-069 | CRIT:CRIT-083-1 | deriva | active |
 | ADR-069 | CRIT:CRIT-083-2 | deriva | active |
 | ADR-069 | CRIT:CRIT-083-4 | deriva | active |
@@ -1440,6 +1441,8 @@ erDiagram
 | ADR-089 | CRIT:CRIT-089-1 | deriva | active |
 | ADR-090 | CRIT:CRIT-010-1 | deriva | active |
 | ADR-091 | CRIT:CRIT-010-2 | deriva | active |
+| ADR-092 | CRIT:CRIT-011-1 | deriva | active |
+| ADR-093 | CRIT:CRIT-012-1 | deriva | active |
 | ADR-CAFE-01 | CRIT:CAFE_ESCRITOR_UNICO | deriva | active |
 | ADR-CAFE-01 | CRIT:CAFE_NADA_SQL_LIBRE | deriva | active |
 | ADR-CAFE-01 | P-BODEGA | autoriza | active |
@@ -1727,6 +1730,8 @@ erDiagram
 | CRIT:CORE_LIMPIO | almacen_logico | Criterio verificable CORE_LIMPIO (bloqueante) | Nodo de cobertura ADR-032: criterio CORE_LIMPIO de la decisión ADR-016 (derivado de criteria.decision_id; bloqueante). | ADR-016 |
 | CRIT:CRIT-010-1 | almacen_logico | Criterio CRIT-010-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-090. | ADR-090 |
 | CRIT:CRIT-010-2 | almacen_logico | Criterio CRIT-010-2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-091. | ADR-091 |
+| CRIT:CRIT-011-1 | almacen_logico | Criterio CRIT-011-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-092. | ADR-092 |
+| CRIT:CRIT-012-1 | almacen_logico | Criterio CRIT-012-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-093. | ADR-093 |
 | CRIT:CRIT-064-1 | almacen_logico | Criterio CRIT-064-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-064. | ADR-064 |
 | CRIT:CRIT-064-1-V2 | almacen_logico | Criterio CRIT-064-1-V2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-064. | ADR-064 |
 | CRIT:CRIT-064-2 | almacen_logico | Criterio CRIT-064-2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-064. | ADR-064 |
@@ -1745,6 +1750,7 @@ erDiagram
 | CRIT:CRIT-069-2 | almacen_logico | Criterio CRIT-069-2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-069. | ADR-069 |
 | CRIT:CRIT-069-3 | almacen_logico | Criterio CRIT-069-3 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-069. | ADR-069 |
 | CRIT:CRIT-069-4 | almacen_logico | Criterio CRIT-069-4 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-069. | ADR-069 |
+| CRIT:CRIT-069-5 | almacen_logico | Criterio CRIT-069-5 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-069. | ADR-069 |
 | CRIT:CRIT-070-1 | almacen_logico | Criterio CRIT-070-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-070. | ADR-070 |
 | CRIT:CRIT-070-2 | almacen_logico | Criterio CRIT-070-2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-070. | ADR-070 |
 | CRIT:CRIT-070-3 | almacen_logico | Criterio CRIT-070-3 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-070. | ADR-070 |
@@ -2618,6 +2624,18 @@ erDiagram
 | 559 | F22-Q-V8.5 · O10A: P23.12/P24.8 impacto+proof y mutacion AST | 5 | aplicado | `72b2ac6a72… → 5e5c8c3f83…` |
 | 560 | ABORT tgd_amend: STATE_OUTDATED: la spec se redactó sobre 000000000000… y el estado actual es 5e5c8c3f83af… — re-redactar la enmienda | 0 | abortado | `5e5c8c3f83… → 5e5c8c3f83…` |
 | 561 | F22-Q-V8.5 · O10B: P24.9 impacto+proof | 5 | aplicado | `5e5c8c3f83… → a85f886574…` |
+| 562 | ABORT tgd_amend: STATE_OUTDATED: la spec se redactó sobre 000000000000… y el estado actual es a85f8865743e… — re-redactar la enmienda | 0 | abortado | `a85f886574… → a85f886574…` |
+| 563 | F22-Q-V8.5 · O2: C.canon en op_capability_retire | 5 | aplicado | `a85f886574… → a306c1cf18…` |
+| 564 | ABORT tgd_amend: STATE_OUTDATED: la spec se redactó sobre 000000000000… y el estado actual es a306c1cf1880… — re-redactar la enmienda | 0 | abortado | `a306c1cf18… → a306c1cf18…` |
+| 565 | F22-Q-V8.5 · O3: cobertura 54 (H3 borrado + H9 sha256sum) | 4 | aplicado | `a306c1cf18… → 223a2d15ca…` |
+| 566 | ABORT tgd_amend: STATE_OUTDATED: la spec se redactó sobre 000000000000… y el estado actual es 223a2d15caac… — re-redactar la enmienda | 0 | abortado | `223a2d15ca… → 223a2d15ca…` |
+| 567 | F22-Q-V8.5 · O1: fixture tgd_battery_f8 reporta el codigo de cada ROJO | 3 | aplicado | `223a2d15ca… → a12b6c0120…` |
+| 568 | ABORT tgd_amend: STATE_OUTDATED: la spec se redactó sobre 000000000000… y el estado actual es a12b6c0120eb… — re-redactar la enmienda | 0 | abortado | `a12b6c0120… → a12b6c0120…` |
+| 569 | F22-Q-V8.5 · O1: fixture tgd_battery_f10 reporta el codigo de cada ROJO | 4 | aplicado | `a12b6c0120… → 335367cb2a…` |
+| 570 | ABORT tgd_amend: STATE_OUTDATED: la spec se redactó sobre 000000000000… y el estado actual es 335367cb2ace… — re-redactar la enmienda | 0 | abortado | `335367cb2a… → 335367cb2a…` |
+| 571 | F22-Q-V8.5 · O1: fixture tgd_battery_f11b reporta el codigo de cada ROJO | 2 | aplicado | `335367cb2a… → f7469b0b87…` |
+| 572 | ABORT tgd_amend: STATE_OUTDATED: la spec se redactó sobre 000000000000… y el estado actual es f7469b0b873e… — re-redactar la enmienda | 0 | abortado | `f7469b0b87… → f7469b0b87…` |
+| 573 | F22-Q-V8.5 · O1: fixture tgd_battery_f11d reporta el codigo de cada ROJO | 2 | aplicado | `f7469b0b87… → 3c2389f92e…` |
 
-Contadores al render: changesets **561** · defect_log **50628** · views **16** · changeset_outcome **479** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
+Contadores al render: changesets **573** · defect_log **50628** · views **16** · changeset_outcome **491** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
 

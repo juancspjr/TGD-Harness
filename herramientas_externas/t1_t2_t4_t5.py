@@ -10,8 +10,8 @@ out = {}
 
 # T1: invocaciones literales de tgd_validate en los 4 fixtures
 t1 = {}
-for rel in ("01_Motor_SSoT/tgd_battery_f10.py", "01_Motor_SSoT/tgd_battery_f11b.py",
-            "01_Motor_SSoT/tgd_battery_f11d.py"):
+for rel in ("01_Motor_SSoT/tgd_battery_f8.py", "01_Motor_SSoT/tgd_battery_f10.py",
+            "01_Motor_SSoT/tgd_battery_f11b.py", "01_Motor_SSoT/tgd_battery_f11d.py"):
     lineas = (T / rel).read_text(encoding="utf-8").splitlines()
     hits = []
     for i, l in enumerate(lineas, 1):

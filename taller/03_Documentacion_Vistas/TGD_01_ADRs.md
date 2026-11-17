@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `a85f8865743e7b0a7604b5dfaae4ddfa15bd4153753d0b4d564c3257797de058` · 52 registros · 159 criterios verificables
+> GLOBAL_STATE_HASH: `3c2389f92e3b18ff615a6417643ab158889073a5be233663e3d05c2f60f01f67` · 52 registros · 160 criterios verificables
 
 ## Índice
 
@@ -56,7 +56,7 @@
 | ADR-065 | Conectores JEV/broker: techo con decisión del Propietario | accepted | 2 |
 | ADR-066 | Hash AST del árbitro y proof ligado al estado | accepted | 3 |
 | ADR-068 | Frontera identidad/acceso: canon() POSIX para la BD, disco() nativo para el filesystem | accepted | 3 |
-| ADR-069 | Check 54 · ANTI-HARDCODEO por AST: 12 clases medidas, no grep ciego (ADR-042) | accepted | 7 |
+| ADR-069 | Check 54 · ANTI-HARDCODEO por AST: 12 clases medidas, no grep ciego (ADR-042) | accepted | 8 |
 | ADR-070 | VISTA_PROGRESO: observación de progreso del taller en cada cierre (función pura de la BD) | accepted | 4 |
 | ADR-MICROTEST-CTX | El micro-test declara su contexto: veredicto consciente de la línea base | accepted | 1 |
 | ADR-T14-MULTIMEDIA_USB-001 | Norma rectora del sistema de Multimedia USB Sede del Litoral | accepted | 3 |
@@ -772,6 +772,7 @@ CREATE TABLE pattern_absorptions (
 | `CRIT-069-2` | historia exenta por ley: 09_Ejemplos/, 04_Evidencia_Correcciones/, changeset_spec.spec_json y audit_findings.comando se listan como inventario, no como defectos; toda whitelist declara motivo y vive en el SSoT, no en el código | bloqueante | correr el check con la exención activa: los archivos de historia aparecen como inventario contado con ventana, no como ROJO |
 | `CRIT-069-3` | el check EVIDENCIA-FABRICADA marca ROJO cuando un artefacto de evidencia se crea fuera de la puerta para satisfacer un check (negativa armada: crear hijo_estado.json dummy y verificar caza) | bloqueante | negativa armada en sandbox²: crear el dummy → check ROJO nombrando el archivo y el check que lo buscaba |
 | `CRIT-069-4` | la salida del check declara ventana: constantes examinadas N desde eslabón #X, exentas M con motivo — un conteo sin ventana es NO_VERIFICADO | bloqueante | inspección de la salida del check: números con numerador/denominador y origen |
+| `CRIT-069-5` | el detector 54 cubre H9 sha256sum y H3 la sentencia de borrado; sobre el pre-#557 da 2 bloqueantes y sobre el vivo 0 (cobertura, no severidad) | bloqueante | estado/T3_POST_FIX.json + 04_Evidencia_Correcciones/BATTERY_O12.log |
 | `CRIT-083-1` | las funciones del ecosistema (unificar/cierre) viven en 06_Herramientas_Auditor, no en el motor contratado | bloqueante | sql:SELECT COUNT(*) FROM contracts WHERE ruta_archivo LIKE '%tgd_unificar%' OR ruta_archivo LIKE '%tgd_cierre%' = 0 y glob 06_Herramientas_Auditor/tgd_unificar_vistas.py = 1 |
 | `CRIT-083-2` | OBS-1 rechaza sha256 placeholder (hex-64) en deliverables | bloqueante | sql:SELECT COUNT(*) FROM deliverables WHERE sha256 NOT GLOB '[0-9a-f]*' OR sha256 LIKE 'PENDIENTE%' = 0 y la negativa demostrada en el log de batería (sha='PENDIENTE' → ROJO) |
 | `CRIT-083-4` | la historia se cuenta como inventario exento del check 54 (≥1 archivo de 09_Ejemplos/04_Evidencia en la ventana) | advertencia | salida del check 54 contiene 'de historia exentos por ley' con número > 0; negativa: ventana solo MOTOR → 0 exentos y el cotejo ROJO |

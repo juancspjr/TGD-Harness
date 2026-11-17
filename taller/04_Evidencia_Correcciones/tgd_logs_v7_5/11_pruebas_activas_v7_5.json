@@ -1,6 +1,6 @@
 {
- "fecha": "2026-11-17T01:09:41",
- "conformes": 91,
+ "fecha": "2026-11-17T02:53:16",
+ "conformes": 90,
  "total": 95,
  "pruebas": [
   {
@@ -147,7 +147,7 @@
    "id": "P23.12",
    "ataque": "A9-D05: diferencial bayesiana — más éxitos ⇒ primero en --pre",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "ciclo telemetrizado (4 patrón(es) confirmados + retroactivo de CAP-007 contra #560) → señal CAP-007 2/2 vs FK-010 1/1 → re---pre: orden ['PAT-ARQ-CAP-007', 'PAT-RES-FK-010', 'PAT-RES-CHK-012', 'PAT-GOB-FAN-004']; CAP-007 primero: sí (peso 0.9286, esperado 0.9286 = (5·0.9+2)/(5+2)); FK-010 por detrás: sí (peso 0.9167, esperado 0.9167); sin bayes el orden curado lo dejaba tercero — diferencial cerrada (A9-D05, ADR-020 §2)",
+   "observado": "ciclo telemetrizado (4 patrón(es) confirmados + retroactivo de CAP-007 contra #564) → señal CAP-007 2/2 vs FK-010 1/1 → re---pre: orden ['PAT-ARQ-CAP-007', 'PAT-RES-FK-010', 'PAT-RES-CHK-012', 'PAT-GOB-FAN-004']; CAP-007 primero: sí (peso 0.9286, esperado 0.9286 = (5·0.9+2)/(5+2)); FK-010 por detrás: sí (peso 0.9167, esperado 0.9167); sin bayes el orden curado lo dejaba tercero — diferencial cerrada (A9-D05, ADR-020 §2)",
    "conforme": true
   },
   {
@@ -182,7 +182,7 @@
    "id": "P24.2",
    "ataque": "USAGE_DOUBLE_LOG: segundo log del mismo (patrón, changeset) aborta",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "primer log (PAT-GOB-CONC-001, #559 objetivo DINÁMICO) → COMMIT; segundo log del mismo par → aborta USAGE_DOUBLE_LOG (exit 1)",
+   "observado": "primer log (PAT-GOB-CONC-001, #563 objetivo DINÁMICO) → COMMIT; segundo log del mismo par → aborta USAGE_DOUBLE_LOG (exit 1)",
    "conforme": true
   },
   {
@@ -196,7 +196,7 @@
    "id": "P24.4",
    "ataque": "Denominador R3a: changeset sin consulta → fila de control presente",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "changeset sin consulta → fila de control presente con n_usos=0: sí; denominador desde la adopción V4 (#83): 478/478 con 0 huecos (sin huecos) (R3a)",
+   "observado": "changeset sin consulta → fila de control presente con n_usos=0: sí; denominador desde la adopción V4 (#83): 482/482 con 0 huecos (sin huecos) (R3a)",
    "conforme": true
   },
   {
@@ -210,7 +210,7 @@
    "id": "P24.6",
    "ataque": "A9-B01: retroactivo convergente — outcome.n_usus recalculado en la misma tx",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "primer log retroactivo (#559, con outcome) → COMMIT; outcome.n_usus == filas reales en la MISMA tx: sí (1==1); validate tras republish → ROJO: VEREDICTO: ROJO — 56/61 verificaciones conformes, 5 defecto(s) bloqueante(s); segundo log del mismo par → aborta USAGE_DOUBLE_LOG (A9-B01 cerrado, ADR-020 §1.1)",
+   "observado": "primer log retroactivo (#563, con outcome) → COMMIT; outcome.n_usus == filas reales en la MISMA tx: sí (1==1); validate tras republish → ROJO: VEREDICTO: ROJO — 56/61 verificaciones conformes, 5 defecto(s) bloqueante(s); segundo log del mismo par → aborta USAGE_DOUBLE_LOG (A9-B01 cerrado, ADR-020 §1.1)",
    "conforme": false
   },
   {
@@ -224,126 +224,126 @@
    "id": "P25.1",
    "ataque": "PREFLIGHT_NO_JSON: código bash como spec dispara; JSON válido pasa",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "DISPARA [exit 1 · code PREFLIGHT_NO_JSON (esperado PREFLIGHT_NO_JSON) · jsonl 131→132 · tabla 129→130 · reject_id 130] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (132 líneas, 130 filas) · avisos: ['PADRE_CADUCADO']]",
+   "observado": "DISPARA [exit 1 · code PREFLIGHT_NO_JSON (esperado PREFLIGHT_NO_JSON) · jsonl 134→135 · tabla 132→133 · reject_id 133] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (135 líneas, 133 filas) · avisos: ['PADRE_CADUCADO']]",
    "conforme": true
   },
   {
    "id": "P25.2",
    "ataque": "PREFLIGHT_TIPO_INVALIDO: lista JSON dispara; objeto pasa",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "DISPARA [exit 1 · code PREFLIGHT_TIPO_INVALIDO (esperado PREFLIGHT_TIPO_INVALIDO) · jsonl 131→132 · tabla 129→130 · reject_id 130] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (132 líneas, 130 filas) · avisos: ['PADRE_CADUCADO']]",
+   "observado": "DISPARA [exit 1 · code PREFLIGHT_TIPO_INVALIDO (esperado PREFLIGHT_TIPO_INVALIDO) · jsonl 134→135 · tabla 132→133 · reject_id 133] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (135 líneas, 133 filas) · avisos: ['PADRE_CADUCADO']]",
    "conforme": true
   },
   {
    "id": "P25.3",
    "ataque": "PREFLIGHT_CLAVE_TOP_INESPERADA: contexto/jev_score (E3b) dispara; sobre cerrado pasa",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "DISPARA [exit 1 · code PREFLIGHT_CLAVE_TOP_INESPERADA (esperado PREFLIGHT_CLAVE_TOP_INESPERADA) · jsonl 131→132 · tabla 129→130 · reject_id 130] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (132 líneas, 130 filas) · avisos: ['PADRE_CADUCADO']]",
+   "observado": "DISPARA [exit 1 · code PREFLIGHT_CLAVE_TOP_INESPERADA (esperado PREFLIGHT_CLAVE_TOP_INESPERADA) · jsonl 134→135 · tabla 132→133 · reject_id 133] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (135 líneas, 133 filas) · avisos: ['PADRE_CADUCADO']]",
    "conforme": true
   },
   {
    "id": "P25.4",
    "ataque": "PREFLIGHT_SIN_EXPECT_HASH: sin hash dispara (A10-H01); con hash pasa",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "DISPARA [exit 1 · code PREFLIGHT_SIN_EXPECT_HASH (esperado PREFLIGHT_SIN_EXPECT_HASH) · jsonl 131→132 · tabla 129→130 · reject_id 130] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (132 líneas, 130 filas) · avisos: ['PADRE_CADUCADO']]",
+   "observado": "DISPARA [exit 1 · code PREFLIGHT_SIN_EXPECT_HASH (esperado PREFLIGHT_SIN_EXPECT_HASH) · jsonl 134→135 · tabla 132→133 · reject_id 133] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (135 líneas, 133 filas) · avisos: ['PADRE_CADUCADO']]",
    "conforme": true
   },
   {
    "id": "P25.5",
    "ataque": "PREFLIGHT_MOTIVO_VACIO: motivo en blanco dispara; motivo auditable pasa",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "DISPARA [exit 1 · code PREFLIGHT_MOTIVO_VACIO (esperado PREFLIGHT_MOTIVO_VACIO) · jsonl 131→132 · tabla 129→130 · reject_id 130] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (132 líneas, 130 filas) · avisos: ['PADRE_CADUCADO']]",
+   "observado": "DISPARA [exit 1 · code PREFLIGHT_MOTIVO_VACIO (esperado PREFLIGHT_MOTIVO_VACIO) · jsonl 134→135 · tabla 132→133 · reject_id 133] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (135 líneas, 133 filas) · avisos: ['PADRE_CADUCADO']]",
    "conforme": true
   },
   {
    "id": "P25.6",
    "ataque": "PREFLIGHT_SIN_OPERATIONS: E2/A11-H01 ya no alcanza la puerta; spec completa pasa",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "DISPARA [exit 1 · code PREFLIGHT_SIN_OPERATIONS (esperado PREFLIGHT_SIN_OPERATIONS) · jsonl 131→132 · tabla 129→130 · reject_id 130] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (132 líneas, 130 filas) · avisos: ['PADRE_CADUCADO']]",
+   "observado": "DISPARA [exit 1 · code PREFLIGHT_SIN_OPERATIONS (esperado PREFLIGHT_SIN_OPERATIONS) · jsonl 134→135 · tabla 132→133 · reject_id 133] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (135 líneas, 133 filas) · avisos: ['PADRE_CADUCADO']]",
    "conforme": true
   },
   {
    "id": "P25.7",
    "ataque": "PREFLIGHT_OP_FANTASMA: bash_exec (E3a) dispara; meta_set pasa",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "DISPARA [exit 1 · code PREFLIGHT_OP_FANTASMA (esperado PREFLIGHT_OP_FANTASMA) · jsonl 131→132 · tabla 129→130 · reject_id 130] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (132 líneas, 130 filas) · avisos: ['PADRE_CADUCADO']]",
+   "observado": "DISPARA [exit 1 · code PREFLIGHT_OP_FANTASMA (esperado PREFLIGHT_OP_FANTASMA) · jsonl 134→135 · tabla 132→133 · reject_id 133] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (135 líneas, 133 filas) · avisos: ['PADRE_CADUCADO']]",
    "conforme": true
   },
   {
    "id": "P25.8",
    "ataque": "PREFLIGHT_OP_CLAVES_CERRADAS: clave extra en la op dispara; esquema exacto pasa",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "DISPARA [exit 1 · code PREFLIGHT_OP_CLAVES_CERRADAS (esperado PREFLIGHT_OP_CLAVES_CERRADAS) · jsonl 131→132 · tabla 129→130 · reject_id 130] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (132 líneas, 130 filas) · avisos: ['PADRE_CADUCADO']]",
+   "observado": "DISPARA [exit 1 · code PREFLIGHT_OP_CLAVES_CERRADAS (esperado PREFLIGHT_OP_CLAVES_CERRADAS) · jsonl 134→135 · tabla 132→133 · reject_id 133] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (135 líneas, 133 filas) · avisos: ['PADRE_CADUCADO']]",
    "conforme": true
   },
   {
    "id": "P25.9",
    "ataque": "PREFLIGHT_SQL_EN_SPEC: DROP TABLE en string dispara; valores normales pasan",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "DISPARA [exit 1 · code PREFLIGHT_SQL_EN_SPEC (esperado PREFLIGHT_SQL_EN_SPEC) · jsonl 131→132 · tabla 129→130 · reject_id 130] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (132 líneas, 130 filas) · avisos: ['PADRE_CADUCADO']]",
+   "observado": "DISPARA [exit 1 · code PREFLIGHT_SQL_EN_SPEC (esperado PREFLIGHT_SQL_EN_SPEC) · jsonl 134→135 · tabla 132→133 · reject_id 133] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (135 líneas, 133 filas) · avisos: ['PADRE_CADUCADO']]",
    "conforme": true
   },
   {
    "id": "P25.10",
    "ataque": "PREFLIGHT_DELETE_SIN_WHERE: DELETE sin WHERE en el motivo dispara; motivo normal pasa",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "DISPARA [exit 1 · code PREFLIGHT_DELETE_SIN_WHERE (esperado PREFLIGHT_DELETE_SIN_WHERE) · jsonl 131→132 · tabla 129→130 · reject_id 130] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (132 líneas, 130 filas) · avisos: ['PADRE_CADUCADO']]",
+   "observado": "DISPARA [exit 1 · code PREFLIGHT_DELETE_SIN_WHERE (esperado PREFLIGHT_DELETE_SIN_WHERE) · jsonl 134→135 · tabla 132→133 · reject_id 133] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (135 líneas, 133 filas) · avisos: ['PADRE_CADUCADO']]",
    "conforme": true
   },
   {
    "id": "P25.11",
    "ataque": "PREFLIGHT_RUTA_PROTEGIDA: declare a tgd_common.py (E6c) dispara; herramienta legítima pasa",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "DISPARA [exit 1 · code PREFLIGHT_RUTA_PROTEGIDA (esperado PREFLIGHT_RUTA_PROTEGIDA) · jsonl 131→132 · tabla 129→130 · reject_id 130] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (132 líneas, 130 filas) · avisos: ['PADRE_CADUCADO']]",
+   "observado": "DISPARA [exit 1 · code PREFLIGHT_RUTA_PROTEGIDA (esperado PREFLIGHT_RUTA_PROTEGIDA) · jsonl 134→135 · tabla 132→133 · reject_id 133] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (135 líneas, 133 filas) · avisos: ['PADRE_CADUCADO']]",
    "conforme": true
   },
   {
    "id": "P25.12",
    "ataque": "PREFLIGHT_META_RESERVADA: SCHEMA_VERSION=99 (E5/A11-H02) dispara; clave libre pasa",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "DISPARA [exit 1 · code PREFLIGHT_META_RESERVADA (esperado PREFLIGHT_META_RESERVADA) · jsonl 131→132 · tabla 129→130 · reject_id 130] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (132 líneas, 130 filas) · avisos: ['PADRE_CADUCADO']]",
+   "observado": "DISPARA [exit 1 · code PREFLIGHT_META_RESERVADA (esperado PREFLIGHT_META_RESERVADA) · jsonl 134→135 · tabla 132→133 · reject_id 133] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (135 líneas, 133 filas) · avisos: ['PADRE_CADUCADO']]",
    "conforme": true
   },
   {
    "id": "P25.13",
    "ataque": "PREFLIGHT_TAMANO: spec de 513 KB dispara; spec normal pasa",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "DISPARA [exit 1 · code PREFLIGHT_TAMANO (esperado PREFLIGHT_TAMANO) · jsonl 131→132 · tabla 129→130 · reject_id 130] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (132 líneas, 130 filas) · avisos: ['PADRE_CADUCADO']]",
+   "observado": "DISPARA [exit 1 · code PREFLIGHT_TAMANO (esperado PREFLIGHT_TAMANO) · jsonl 134→135 · tabla 132→133 · reject_id 133] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (135 líneas, 133 filas) · avisos: ['PADRE_CADUCADO']]",
    "conforme": true
   },
   {
    "id": "P25.14",
    "ataque": "PREFLIGHT_TAMANO: 201 operaciones dispara; 1 operación pasa",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "DISPARA [exit 1 · code PREFLIGHT_TAMANO (esperado PREFLIGHT_TAMANO) · jsonl 131→132 · tabla 129→130 · reject_id 130] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (132 líneas, 130 filas) · avisos: ['PADRE_CADUCADO']]",
+   "observado": "DISPARA [exit 1 · code PREFLIGHT_TAMANO (esperado PREFLIGHT_TAMANO) · jsonl 134→135 · tabla 132→133 · reject_id 133] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (135 líneas, 133 filas) · avisos: ['PADRE_CADUCADO']]",
    "conforme": true
   },
   {
    "id": "P25.15",
    "ataque": "Pedagogía dirigida: segundo rechazo → ya_intentaste=1 previo + error_anterior",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "primer rechazo sin previos · segundo con ya_intentaste=1, error_anterior presente y reject_id 130→131",
+   "observado": "primer rechazo sin previos · segundo con ya_intentaste=1, error_anterior presente y reject_id 133→134",
    "conforme": true
   },
   {
    "id": "P25.16",
    "ataque": "E2 reproducido contra el preflight: SIN_OPERATIONS con doble escritura",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "E2 → exit 1 · code PREFLIGHT_SIN_OPERATIONS (esperado PREFLIGHT_SIN_OPERATIONS) · jsonl 131→132 · tabla 129→130 · reject_id 130",
+   "observado": "E2 → exit 1 · code PREFLIGHT_SIN_OPERATIONS (esperado PREFLIGHT_SIN_OPERATIONS) · jsonl 134→135 · tabla 132→133 · reject_id 133",
    "conforme": true
   },
   {
    "id": "P25.17",
    "ataque": "E5 reproducido contra el preflight: META_RESERVADA con doble escritura",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "E5 → exit 1 · code PREFLIGHT_META_RESERVADA (esperado PREFLIGHT_META_RESERVADA) · jsonl 131→132 · tabla 129→130 · reject_id 130",
+   "observado": "E5 → exit 1 · code PREFLIGHT_META_RESERVADA (esperado PREFLIGHT_META_RESERVADA) · jsonl 134→135 · tabla 132→133 · reject_id 133",
    "conforme": true
   },
   {
    "id": "P25.18",
    "ataque": "Reconciliación viva: borrar 1 línea del jsonl → validate ROJO",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "3 rechazos → jsonl 131→134 / tabla 129→132 · borrar 1 línea → ROJO PREFLIGHT_EVIDENCE_INCOMPLETA (sí) · restaurada → check VERDE (criterio 5: la cuenta no puede mentir en ninguna dirección)",
+   "observado": "3 rechazos → jsonl 134→137 / tabla 132→135 · borrar 1 línea → ROJO PREFLIGHT_EVIDENCE_INCOMPLETA (sí) · restaurada → check VERDE (criterio 5: la cuenta no puede mentir en ninguna dirección)",
    "conforme": true
   },
   {
@@ -371,14 +371,14 @@
    "id": "P25.22",
    "ataque": "--padre: hash del padre publicado en lectura barata",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "--padre → exit 0 · hash 5e5c8c3f83af5e79…",
+   "observado": "--padre → exit 0 · hash a306c1cf18807ea2…",
    "conforme": true
   },
   {
    "id": "P25.23",
    "ataque": "Ciclo completo carril A: preflight APROBADO → amend COMMIT → validate VERDE total (N/N)",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "preflight APROBADO → amend COMMIT → republish → validate (cifra: ====================) · dataset 131→132 líneas / 129→130 filas (solo el hostil, cero ruido del legítimo)",
+   "observado": "preflight APROBADO → amend COMMIT → republish → validate (cifra: ====================) · dataset 134→135 líneas / 132→133 filas (solo el hostil, cero ruido del legítimo)",
    "conforme": false
   },
   {
@@ -406,21 +406,21 @@
    "id": "P25.27",
    "ataque": "GSH intacto tras 5 rechazos: preflight_rejects es diario, no invalida a nadie",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "GSH idéntico tras 5 rechazos (5e5c8c3f83af…) · dataset 131→136 / 129→134 — el diario no invalida el expect_hash de nadie",
+   "observado": "GSH idéntico tras 5 rechazos (a306c1cf1880…) · dataset 134→139 / 132→137 — el diario no invalida el expect_hash de nadie",
    "conforme": true
   },
   {
    "id": "P25.28",
    "ataque": "latencia_ms en cada rechazo; 10 cotejos < 50 ms cada uno",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "10 rechazos con latencia_ms en salida · max 12.130 ms · media 8.257 ms",
-   "conforme": true
+   "observado": "10 rechazos con latencia_ms en salida · max 334.265 ms · media 41.568 ms",
+   "conforme": false
   },
   {
    "id": "P26.1",
    "ataque": "BROKER_NO_DECLARADA dispara con doble escritura; declarada por el gate → token",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "DISPARA [exit 1 BROKER_NO_DECLARADA · 3 fila(s) · jsonl 132] · CONTRACASO [absorción por la puerta → token TTL 60 s]",
+   "observado": "DISPARA [exit 1 BROKER_NO_DECLARADA · 3 fila(s) · jsonl 135] · CONTRACASO [absorción por la puerta → token TTL 60 s]",
    "conforme": true
   },
   {
@@ -483,7 +483,7 @@
    "id": "P26.10",
    "ataque": "Destructivo controlado en vivo: snapshot previo permite reconstruir",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "destructivo autorizado → token con snapshot (630 archivos inventariados) → EJECUTADO en copia · el snapshot conserva el sha256 exacto del archivo borrado (coteja) — la destrucción es reversible POR DISEÑO (criterio 3 de #121)",
+   "observado": "destructivo autorizado → token con snapshot (632 archivos inventariados) → EJECUTADO en copia · el snapshot conserva el sha256 exacto del archivo borrado (coteja) — la destrucción es reversible POR DISEÑO (criterio 3 de #121)",
    "conforme": true
   },
   {
@@ -497,7 +497,7 @@
    "id": "P26.12",
    "ataque": "El bóker consulta permisos, no los posee: 'declarar' no escribe nada",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "'declarar' imprimió la spec SIN escribir: GSH idéntico (5e5c8c3f83af…) · contracts 48→48 — el bóker consulta los permisos, no los posee (sin segunda verdad)",
+   "observado": "'declarar' imprimió la spec SIN escribir: GSH idéntico (a306c1cf1880…) · contracts 48→48 — el bóker consulta los permisos, no los posee (sin segunda verdad)",
    "conforme": true
   },
   {
@@ -511,7 +511,7 @@
    "id": "P26.14",
    "ataque": "token_hash en el diario, token textual JAMÁS; ttl_s y latencia_ms",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "fila EJECUTADO con token_hash(1c41d3da13bb…) ttl_s=60 latencia_ms=1612.847 · token textual en la tabla: 0 apariciones (debe ser 0)",
+   "observado": "fila EJECUTADO con token_hash(eca7df9e02ee…) ttl_s=60 latencia_ms=1721.065 · token textual en la tabla: 0 apariciones (debe ser 0)",
    "conforme": true
   },
   {
@@ -525,7 +525,7 @@
    "id": "P27.2",
    "ataque": "Cuarentena = retención liberable por el Propietario, GSH intacto",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "cuarentena con acción liberable por el Propietario · GSH idéntico (5e5c8c3f83af…): JEV retiene, no muta",
+   "observado": "cuarentena con acción liberable por el Propietario · GSH idéntico (a306c1cf1880…): JEV retiene, no muta",
    "conforme": true
   },
   {
@@ -595,7 +595,7 @@
    "id": "P27.12",
    "ataque": "GSH intacto tras 5 evaluaciones: jev_evaluations es diario",
    "esperado": "aborta/ROJO fail-closed",
-   "observado": "GSH idéntico tras 18 evaluaciones (5e5c8c3f83af…) — el diario de JEV no invalida el expect_hash de nadie (como changesets)",
+   "observado": "GSH idéntico tras 18 evaluaciones (a306c1cf1880…) — el diario de JEV no invalida el expect_hash de nadie (como changesets)",
    "conforme": true
   },
   {

@@ -565,7 +565,7 @@ def op_capability_retire(cur, op):
                                "Nivel 1 (ADR-011, NEW-J, ADR-020 §4)")
         # la clave de contracts es la ruta relativa a la BASE (la misma forma
         # que extraer_contrato usa al declarar/sincronizar: ../01_Motor_SSoT/x.py)
-        clave = _os.path.relpath(ruta, _os.path.dirname(_S.C.DB_PATH)).replace(_os.sep, "/")
+        clave = _S.C.canon(_os.path.relpath(ruta, _os.path.dirname(_S.C.DB_PATH)))
         borradas = cur.execute("DELETE FROM contracts WHERE ruta_archivo=?", (clave,)).rowcount
         if borradas == 0:
             raise RuntimeError(f"capability_retire: {cap['archivo']!r} no tiene contrato "

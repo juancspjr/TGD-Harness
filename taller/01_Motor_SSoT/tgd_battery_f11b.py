@@ -115,7 +115,7 @@ def _p25_18():
             lineas = f.read().splitlines()
         with open(jsonl, "w", encoding="utf-8") as f:
             f.write("\n".join(lineas[:-1]) + "\n")
-        vb, vsb = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_validate.py")],
+        vb, vsb = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_validate.py"), "--json"],
                          cwd=copia)
         rojo = vb != 0 and "PREFLIGHT_EVIDENCE_INCOMPLETA" in vsb
         # restauración: re-escribir la línea borrada vuelve a reconciliar
@@ -123,7 +123,7 @@ def _p25_18():
         # restaura la línea EXACTA que existía, demostrando la direccionalidad)
         with open(jsonl, "a", encoding="utf-8") as f:
             f.write(lineas[-1] + "\n")
-        vr, vsr = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_validate.py")],
+        vr, vsr = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_validate.py"), "--json"],
                          cwd=copia)
         verde_parcial = "[VERDE] PREFLIGHT" in vsr
         ok = (crecio and rojo and verde_parcial)
@@ -218,6 +218,20 @@ def _p25_22():
 _VERDE_TOTAL_RE = re.compile(r"VEREDICTO: VERDE — (\d+)/(\d+) verificaciones conformes, 0 defecto")
 
 
+def _rojos(salida):
+    """O1: codigos de cada ROJO del payload --json de tgd_validate (linea final)."""
+    import json as _j
+    for l in reversed((salida or "").splitlines()):
+        s = l.strip()
+        if s.startswith("{"):
+            try:
+                d = _j.loads(s)
+            except ValueError:
+                continue
+            return [str(r.get("code")) for r in d.get("rojos", []) if isinstance(r, dict)]
+    return []
+
+
 def _verde_total(salida):
     m = _VERDE_TOTAL_RE.search(salida)
     return bool(m) and m.group(1) == m.group(2)
@@ -250,14 +264,15 @@ def _p25_23():
         correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_generate_views.py")],
                cwd=copia)
         correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py"), "--publicar"], cwd=copia)
-        vc, vs = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_validate.py")],
+        vc, vs = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_validate.py"), "--json"],
                         cwd=copia)
         n_jsonl, n_tabla, _ = _cuentas(copia)
+        rojos25 = _rojos(vs)
         ok = (cpre == 0 and spre.get("estado") == "APROBADO" and ram == 0
               and vc == 0 and _verde_total(vs) and "[VERDE] PREFLIGHT" in vs
               and n_jsonl == antes[0] + 1 and n_tabla == antes[1] + 1)
         return ok, (f"preflight APROBADO → amend COMMIT → republish → validate "
-                    f"{'VERDE total' if _verde_total(vs) else '(cifra: ' + str(vs.split('VERDICTO:')[-1][:20]) + ')'} "
+                    f"{'VERDE total' if _verde_total(vs) else '(cifra: ' + str(vs.split('VEREDICTO:')[-1][:20]) + ')'} rojos={rojos25} "
                     f"· dataset {antes[0]}→{n_jsonl} líneas / {antes[1]}→{n_tabla} filas "
                     "(solo el hostil, cero ruido del legítimo)")
     finally:

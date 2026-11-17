@@ -40,26 +40,11 @@
  },
  "vivo": {
   "resultado": {
-   "ok": false,
-   "det": "54 · ANTI-HARDCODEO: 1 bloqueante(s) (H3:tgd_telemetry.py:526…) — 71 archivo(s) examinado(s) · 0 exento(s) con motivo (SSoT) · 7 de historia exentos por ley (inventario, no defecto)"
+   "ok": true,
+   "det": "54 · ANTI-HARDCODEO: 0 bloqueante(s) · 88 aviso(s) H7/H8/H10 — 71 archivo(s) examinado(s) · 0 exento(s) con motivo (SSoT) · 7 de historia exentos por ley (inventario, no defecto)"
   },
-  "blockers": [
-   [
-    "H3",
-    "tgd_telemetry.py",
-    526,
-    "op_capability_retire: join→clave de tabla gobernada sin canon()"
-   ]
-  ],
-  "nuevos": [
-   {
-    "clase": "H3",
-    "archivo": "tgd_telemetry.py",
-    "linea": 526,
-    "valor": "op_capability_retire: join→clave de tabla gobernada sin canon()",
-    "D": "D1 (codigo: clave de BD sin canon)"
-   }
-  ]
+  "blockers": [],
+  "nuevos": []
  },
  "pre_557": {
   "resultado": {
@@ -99,7 +84,7 @@
  },
  "criterio": {
   "pre_ge_2": true,
-  "vivo_0_nuevos": false,
+  "vivo_0_nuevos": true,
   "vivo_0_sin_clasificar": true
  }
 }

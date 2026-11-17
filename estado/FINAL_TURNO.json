@@ -1,0 +1,26 @@
+{
+ "checkpoint": {
+  "gsh": "3c2389f92e3b18ff615a6417643ab158889073a5be233663e3d05c2f60f01f67",
+  "max": 573,
+  "criterios": 237,
+  "ejecutado": 31,
+  "deudas": 38,
+  "contratos": 48,
+  "validate": {
+   "veredicto": "VERDE",
+   "n_conformes": 61,
+   "n_total": 61,
+   "rojos": []
+  },
+  "sha": "e01b31b405d62c53022906f5f7d8a98a8f521818eab3a0ca026442bc544c9c82"
+ },
+ "manifest_sha": "e254d36d01bfd1c63286fc0d5e0db3ec59f67aaa43a0516469f7f9ea44fad403",
+ "set_estable": 281,
+ "firmados": 281,
+ "diferencias": [],
+ "gobernador": {
+  "sin_pago": 0,
+  "dispara": false,
+  "fases": 25
+ }
+}

@@ -1,6 +1,13 @@
 {
  "T1": {
   "invocaciones": {
+   "tgd_battery_f8.py": [
+    {
+     "linea": 513,
+     "texto": "rvalida = correr([sys.executable, os.path.join(\"01_Motor_SSoT\", \"tgd_validate.py\")], cwd=copia)",
+     "pasa_json": false
+    }
+   ],
    "tgd_battery_f10.py": [
     {
      "linea": 128,

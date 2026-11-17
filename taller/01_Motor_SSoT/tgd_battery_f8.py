@@ -510,8 +510,9 @@ def _p24_6_retroactivo_convergente():
                     cwd=copia)
         rm = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py"), "--publicar"],
                     cwd=copia)
-        rvalida = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_validate.py")],
+        rvalida = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_validate.py"), "--json"],
                          cwd=copia)
+        rojos6 = _rojos(rvalida[1])
         paso3 = (rv[0] == 0 and rm[0] == 0 and rvalida[0] == 0
                  and _verde_total(rvalida[1])
                  and "[VERDE] NEW-06" in rvalida[1]
@@ -531,12 +532,26 @@ def _p24_6_retroactivo_convergente():
             f"outcome.n_usus == filas reales en la MISMA tx: "
             f"{'sí (' + m.group(1) + '==' + m.group(2) + ')' if paso2 else 'NO (GRAVE): ' + out.strip()[-120:]}; "
             f"validate tras republish → "
-            f"{'VERDE total con NEW-06 VERDE' if paso3 else 'ROJO: ' + _linea(rvalida[1])}; "
+            f"{'VERDE total con NEW-06 VERDE' if paso3 else 'ROJO: ' + _linea(rvalida[1])}; rojos={rojos6}; "
             f"segundo log del mismo par → "
             f"{'aborta USAGE_DOUBLE_LOG' if paso4 else 'PASA (GRAVE)'} "
             f"(A9-B01 cerrado, ADR-020 §1.1)")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _rojos(salida):
+    """O1: codigos de cada ROJO del payload --json de tgd_validate (linea final)."""
+    import json as _j
+    for l in reversed((salida or "").splitlines()):
+        s = l.strip()
+        if s.startswith("{"):
+            try:
+                d = _j.loads(s)
+            except ValueError:
+                continue
+            return [str(r.get("code")) for r in d.get("rojos", []) if isinstance(r, dict)]
+    return []
 
 
 def _linea(salida):

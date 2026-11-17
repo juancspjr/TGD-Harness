@@ -1,0 +1,21 @@
+[CONFORME] P23.8 ┬À A8-D1: re-siembra ÔåÆ YA_SEMBRADA JSON, exit 0, cero escrituras
+          --semilla sobre proyecto sembrado ÔåÆ exit 0 ┬À YA_SEMBRADA JSON ┬À hash invariante: s├¡ ┬À 42 patrones intactos (A8-D1 cerrado)
+[CONFORME] P23.9 ┬À A8-D2: --explica 'A' ÔåÆ CONSULTA_CORTA estructurado, nunca 30/30
+          --explica degenerado (A/E/'   ') ÔåÆ CONSULTA_CORTA exit 2 cero patrones: s├¡; consulta real E-FK ÔåÆ exacto PAT-RES-FK-010 prioritario: s├¡ ÔÇö nunca 30/30 (A8-D2 cerrado)
+[CONFORME] P23.10 ┬À B├│veda con campos nuevos (severidad/fuente/Bayes): chequeo Ôæª ÔåÆ 0 tokens
+          compilador --probar --telemetria ÔåÆ VERDE ┬À chequeo Ôæª 0 tokens prohibidos con campos nuevos ┬À 12 patr├│n(es) con gobernanza/estimaci├│n estampada ┬À sin telemetr├¡a cruda en la b├│veda
+[CONFORME] P23.11 ┬À Bayes en compilaci├│n: unittests cerrados (╬▒ÔéÇ=5, Wilson, monoton├¡a)
+          unittests cerrados contra tgd_telemetry: 8/8 (0.9/0ÔåÆ0.9 ┬À 5/5ÔåÆ0.95 ┬À 0/5ÔåÆ0.45 ┬À monoton├¡a ┬À Wilson contiene p ┬À n=0 sin intervalo ┬À prior nunca sobrescrito)
+[CONFORME] P24.1 ┬À NEW-01 sobre la tabla de uso: SQL suelto ÔåÆ aborta en la base
+          INSERT directo en system_pattern_usage ÔåÆ aborta en la base (sqlite3.OperationalError: no such function: tgd_tx_valid); tabla ├¡ntegra tras el intento: s├¡
+[CONFORME] P24.2 ┬À USAGE_DOUBLE_LOG: segundo log del mismo (patr├│n, changeset) aborta
+          primer log (PAT-GOB-CONC-001, #565 objetivo DIN├üMICO) ÔåÆ COMMIT; segundo log del mismo par ÔåÆ aborta USAGE_DOUBLE_LOG (exit 1)
+[CONFORME] P24.3 ┬À USAGE_VEREDICTO_JUEZ: telemetr├¡a de agente con veredicto propio aborta
+          INSERT con veredicto_final del agente ÔåÆ aborta USAGE_VEREDICTO_JUEZ (exit 1); cero filas escritas: s├¡
+[CONFORME] P24.4 ┬À Denominador R3a: changeset sin consulta ÔåÆ fila de control presente
+          changeset sin consulta ÔåÆ fila de control presente con n_usos=0: s├¡; denominador desde la adopci├│n V4 (#83): 484/484 con 0 huecos (sin huecos) (R3a)
+[CONFORME] P24.5 ┬À RI-8 (Auditor 8, adaptada): memoria query_only, hash invariante, sin SQL de escritura
+          query_only rechaza escritura: s├¡; hash invariante tras --pre/--explica: s├¡; sin SQL de escritura/diario en tgd_memory.py: s├¡; ├║nica escritura = subproceso tgd_amend: s├¡ (RI-8 4/4)
+[FALLA] P24.6 ┬À A9-B01: retroactivo convergente ÔÇö outcome.n_usus recalculado en la misma tx
+          primer log retroactivo (#565, con outcome) ÔåÆ COMMIT; outcome.n_usus == filas reales en la MISMA tx: s├¡ (1==1); validate tras republish ÔåÆ ROJO: VEREDICTO: ROJO ÔÇö 56/61 verificaciones conformes, 5 defecto(s) bloqueante(s); rojos=['NEW-02', 'PATTERN', 'SPEC-ANCLA', 'GATE-PLAN', 'ADV-POR-CHANGESET']; segundo log del mismo par ÔåÆ aborta USAGE_DOUBLE_LOG (A9-B01 cerrado, ADR-020 ┬º1.1)
+MODULO tgd_battery_f8: 10 prueba(s)

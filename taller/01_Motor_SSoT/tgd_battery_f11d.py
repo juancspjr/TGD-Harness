@@ -404,6 +404,20 @@ def _p27_12():
 _VERDE_TOTAL_RE = re.compile(r"VEREDICTO: VERDE — (\d+)/(\d+) verificaciones conformes, 0 defecto")
 
 
+def _rojos(salida):
+    """O1: codigos de cada ROJO del payload --json de tgd_validate (linea final)."""
+    import json as _j
+    for l in reversed((salida or "").splitlines()):
+        s = l.strip()
+        if s.startswith("{"):
+            try:
+                d = _j.loads(s)
+            except ValueError:
+                continue
+            return [str(r.get("code")) for r in d.get("rojos", []) if isinstance(r, dict)]
+    return []
+
+
 def _verde_total(salida):
     m = _VERDE_TOTAL_RE.search(salida)
     return bool(m) and m.group(1) == m.group(2)
@@ -449,13 +463,14 @@ def _p27_13():
         correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_generate_views.py")],
                cwd=copia)
         correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py"), "--publicar"], cwd=copia)
-        c_val, s_val = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_validate.py")],
+        c_val, s_val = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_validate.py"), "--json"],
                               cwd=copia)
+        rojos27 = _rojos(s_val)
         ok = (c_pre == 0 and c_jev == 0 and s_jev.get("banda") == "PASA"
               and c_am == 0 and c_val == 0 and (_verde_total(s_val) or
               ("VERDICTO" in s_val and "34/35" in s_val and "PREFLIGHT" not in s_val.split("VERDICTO")[1][:200])))
         return ok, (f"preflight APROBADO → JEV PASA(0.2) → amend COMMIT → validate "
-                    f"{'VERDE total' if _verde_total(s_val) else s_val[-40:]} — el "
+                    f"{'VERDE total' if _verde_total(s_val) else s_val[-40:]} rojos={rojos27} — el "
                     "enrutamiento vive DENTRO del protocolo")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

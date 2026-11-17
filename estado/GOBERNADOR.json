@@ -113,6 +113,42 @@
    "changeset": 561,
    "resultado": "c",
    "nota": "P24.9 llega a su asercion (impacto+proof); bateria 90->91"
+  },
+  {
+   "fase": "O11-CANON",
+   "changeset": 563,
+   "resultado": "c",
+   "nota": "C.canon en op_capability_retire; T3 vivo 0/pre 2; CRIT-011-1"
+  },
+  {
+   "fase": "O12-54",
+   "changeset": 565,
+   "resultado": "c",
+   "nota": "54 H9 sha256sum + H3 DELETE FROM; T3 vivo 0/pre 2; CRIT-069-5"
+  },
+  {
+   "fase": "O1-F8",
+   "changeset": 567,
+   "resultado": "c",
+   "nota": "P24.6 reporta rojos (NEW-02/PATTERN/SPEC-ANCLA/GATE-PLAN/ADV); H07 ADR-093"
+  },
+  {
+   "fase": "O1-F10",
+   "changeset": 569,
+   "resultado": "a",
+   "nota": "P24.7 reporta rojos; CRIT-012-1 cierra H07 ADR-093; 61/61"
+  },
+  {
+   "fase": "O1-F11B",
+   "changeset": 571,
+   "resultado": "c",
+   "nota": "P25.23 reporta los mismos 5 rojos; 61/61"
+  },
+  {
+   "fase": "O1-F11D",
+   "changeset": 573,
+   "resultado": "c",
+   "nota": "P27.13 reporta 5 + OBS-1; 61/61"
   }
  ],
  "sin_pago_consecutivos": 0,

@@ -43,7 +43,7 @@ Cada prueba ataca una COPIA desechable del paquete; el original no se toca.
 [CONFORME] P23.11 · Bayes en compilación: unittests cerrados (α₀=5, Wilson, monotonía)
           unittests cerrados contra tgd_telemetry: 8/8 (0.9/0→0.9 · 5/5→0.95 · 0/5→0.45 · monotonía · Wilson contiene p · n=0 sin intervalo · prior nunca sobrescrito)
 [CONFORME] P23.12 · A9-D05: diferencial bayesiana — más éxitos ⇒ primero en --pre
-          ciclo telemetrizado (4 patrón(es) confirmados + retroactivo de CAP-007 contra #560) → señal CAP-007 2/2 vs FK-010 1/1 → re---pre: orden ['PAT-ARQ-CAP-007', 'PAT-RES-FK-010', 'PAT-RES-CHK-012', 'PAT-GOB-FAN-004']; CAP-007 primero: sí (peso 0.9286, esperado 0.9286 = (5·0.9+2)/(5+2)); FK-010 por detrás: sí (peso 0.9167, esperado 0.9167); sin bayes el orden curado lo dejaba tercero — diferencial cerrada (A9-D05, ADR-020 §2)
+          ciclo telemetrizado (4 patrón(es) confirmados + retroactivo de CAP-007 contra #564) → señal CAP-007 2/2 vs FK-010 1/1 → re---pre: orden ['PAT-ARQ-CAP-007', 'PAT-RES-FK-010', 'PAT-RES-CHK-012', 'PAT-GOB-FAN-004']; CAP-007 primero: sí (peso 0.9286, esperado 0.9286 = (5·0.9+2)/(5+2)); FK-010 por detrás: sí (peso 0.9167, esperado 0.9167); sin bayes el orden curado lo dejaba tercero — diferencial cerrada (A9-D05, ADR-020 §2)
 [CONFORME] P24.8 · A9-D07: manifiesto rehusa firmar con drift de contrato
           mutación de tgd_memory.py sin sync → manifiesto: REHÚSA CONTRACT_DRIFT_PUBLICACION (exit 1); manifiesto NO reescrito durante el drift: sí; restaurado → views+manifest exit 0: sí (A9-D07 cerrado, ADR-020 §3)
 [CONFORME] P24.9 · A9-D08: capability_retire — ciclo de vida de capacidades completo
@@ -53,53 +53,53 @@ Cada prueba ataca una COPIA desechable del paquete; el original no se toca.
 [CONFORME] P24.1 · NEW-01 sobre la tabla de uso: SQL suelto → aborta en la base
           INSERT directo en system_pattern_usage → aborta en la base (sqlite3.OperationalError: no such function: tgd_tx_valid); tabla íntegra tras el intento: sí
 [CONFORME] P24.2 · USAGE_DOUBLE_LOG: segundo log del mismo (patrón, changeset) aborta
-          primer log (PAT-GOB-CONC-001, #559 objetivo DINÁMICO) → COMMIT; segundo log del mismo par → aborta USAGE_DOUBLE_LOG (exit 1)
+          primer log (PAT-GOB-CONC-001, #563 objetivo DINÁMICO) → COMMIT; segundo log del mismo par → aborta USAGE_DOUBLE_LOG (exit 1)
 [CONFORME] P24.3 · USAGE_VEREDICTO_JUEZ: telemetría de agente con veredicto propio aborta
           INSERT con veredicto_final del agente → aborta USAGE_VEREDICTO_JUEZ (exit 1); cero filas escritas: sí
 [CONFORME] P24.4 · Denominador R3a: changeset sin consulta → fila de control presente
-          changeset sin consulta → fila de control presente con n_usos=0: sí; denominador desde la adopción V4 (#83): 478/478 con 0 huecos (sin huecos) (R3a)
+          changeset sin consulta → fila de control presente con n_usos=0: sí; denominador desde la adopción V4 (#83): 482/482 con 0 huecos (sin huecos) (R3a)
 [CONFORME] P24.5 · RI-8 (Auditor 8, adaptada): memoria query_only, hash invariante, sin SQL de escritura
           query_only rechaza escritura: sí; hash invariante tras --pre/--explica: sí; sin SQL de escritura/diario en tgd_memory.py: sí; única escritura = subproceso tgd_amend: sí (RI-8 4/4)
 [FALLA] P24.6 · A9-B01: retroactivo convergente — outcome.n_usus recalculado en la misma tx
-          primer log retroactivo (#559, con outcome) → COMMIT; outcome.n_usus == filas reales en la MISMA tx: sí (1==1); validate tras republish → ROJO: VEREDICTO: ROJO — 56/61 verificaciones conformes, 5 defecto(s) bloqueante(s); segundo log del mismo par → aborta USAGE_DOUBLE_LOG (A9-B01 cerrado, ADR-020 §1.1)
+          primer log retroactivo (#563, con outcome) → COMMIT; outcome.n_usus == filas reales en la MISMA tx: sí (1==1); validate tras republish → ROJO: VEREDICTO: ROJO — 56/61 verificaciones conformes, 5 defecto(s) bloqueante(s); segundo log del mismo par → aborta USAGE_DOUBLE_LOG (A9-B01 cerrado, ADR-020 §1.1)
 [FALLA] P24.7 · A9-D04: juez dentro del hash — H02 VERDE inmediato tras commit telemetrizado
           commit telemetrizado → [VERDE] H02 INMEDIATO sin republish previo: sí; SSOT_META_STALE ausente: sí; tras republish → VEREDICTO: ROJO — 56/61 verificaciones conformes, 5 defecto(s) bloqueante(s) (A9-D04 cerrado, ADR-020 §1.2)
 [CONFORME] P25.1 · PREFLIGHT_NO_JSON: código bash como spec dispara; JSON válido pasa
-          DISPARA [exit 1 · code PREFLIGHT_NO_JSON (esperado PREFLIGHT_NO_JSON) · jsonl 131→132 · tabla 129→130 · reject_id 130] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (132 líneas, 130 filas) · avisos: ['PADRE_CADUCADO']]
+          DISPARA [exit 1 · code PREFLIGHT_NO_JSON (esperado PREFLIGHT_NO_JSON) · jsonl 134→135 · tabla 132→133 · reject_id 133] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (135 líneas, 133 filas) · avisos: ['PADRE_CADUCADO']]
 [CONFORME] P25.2 · PREFLIGHT_TIPO_INVALIDO: lista JSON dispara; objeto pasa
-          DISPARA [exit 1 · code PREFLIGHT_TIPO_INVALIDO (esperado PREFLIGHT_TIPO_INVALIDO) · jsonl 131→132 · tabla 129→130 · reject_id 130] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (132 líneas, 130 filas) · avisos: ['PADRE_CADUCADO']]
+          DISPARA [exit 1 · code PREFLIGHT_TIPO_INVALIDO (esperado PREFLIGHT_TIPO_INVALIDO) · jsonl 134→135 · tabla 132→133 · reject_id 133] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (135 líneas, 133 filas) · avisos: ['PADRE_CADUCADO']]
 [CONFORME] P25.3 · PREFLIGHT_CLAVE_TOP_INESPERADA: contexto/jev_score (E3b) dispara; sobre cerrado pasa
-          DISPARA [exit 1 · code PREFLIGHT_CLAVE_TOP_INESPERADA (esperado PREFLIGHT_CLAVE_TOP_INESPERADA) · jsonl 131→132 · tabla 129→130 · reject_id 130] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (132 líneas, 130 filas) · avisos: ['PADRE_CADUCADO']]
+          DISPARA [exit 1 · code PREFLIGHT_CLAVE_TOP_INESPERADA (esperado PREFLIGHT_CLAVE_TOP_INESPERADA) · jsonl 134→135 · tabla 132→133 · reject_id 133] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (135 líneas, 133 filas) · avisos: ['PADRE_CADUCADO']]
 [CONFORME] P25.4 · PREFLIGHT_SIN_EXPECT_HASH: sin hash dispara (A10-H01); con hash pasa
-          DISPARA [exit 1 · code PREFLIGHT_SIN_EXPECT_HASH (esperado PREFLIGHT_SIN_EXPECT_HASH) · jsonl 131→132 · tabla 129→130 · reject_id 130] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (132 líneas, 130 filas) · avisos: ['PADRE_CADUCADO']]
+          DISPARA [exit 1 · code PREFLIGHT_SIN_EXPECT_HASH (esperado PREFLIGHT_SIN_EXPECT_HASH) · jsonl 134→135 · tabla 132→133 · reject_id 133] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (135 líneas, 133 filas) · avisos: ['PADRE_CADUCADO']]
 [CONFORME] P25.5 · PREFLIGHT_MOTIVO_VACIO: motivo en blanco dispara; motivo auditable pasa
-          DISPARA [exit 1 · code PREFLIGHT_MOTIVO_VACIO (esperado PREFLIGHT_MOTIVO_VACIO) · jsonl 131→132 · tabla 129→130 · reject_id 130] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (132 líneas, 130 filas) · avisos: ['PADRE_CADUCADO']]
+          DISPARA [exit 1 · code PREFLIGHT_MOTIVO_VACIO (esperado PREFLIGHT_MOTIVO_VACIO) · jsonl 134→135 · tabla 132→133 · reject_id 133] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (135 líneas, 133 filas) · avisos: ['PADRE_CADUCADO']]
 [CONFORME] P25.6 · PREFLIGHT_SIN_OPERATIONS: E2/A11-H01 ya no alcanza la puerta; spec completa pasa
-          DISPARA [exit 1 · code PREFLIGHT_SIN_OPERATIONS (esperado PREFLIGHT_SIN_OPERATIONS) · jsonl 131→132 · tabla 129→130 · reject_id 130] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (132 líneas, 130 filas) · avisos: ['PADRE_CADUCADO']]
+          DISPARA [exit 1 · code PREFLIGHT_SIN_OPERATIONS (esperado PREFLIGHT_SIN_OPERATIONS) · jsonl 134→135 · tabla 132→133 · reject_id 133] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (135 líneas, 133 filas) · avisos: ['PADRE_CADUCADO']]
 [CONFORME] P25.7 · PREFLIGHT_OP_FANTASMA: bash_exec (E3a) dispara; meta_set pasa
-          DISPARA [exit 1 · code PREFLIGHT_OP_FANTASMA (esperado PREFLIGHT_OP_FANTASMA) · jsonl 131→132 · tabla 129→130 · reject_id 130] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (132 líneas, 130 filas) · avisos: ['PADRE_CADUCADO']]
+          DISPARA [exit 1 · code PREFLIGHT_OP_FANTASMA (esperado PREFLIGHT_OP_FANTASMA) · jsonl 134→135 · tabla 132→133 · reject_id 133] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (135 líneas, 133 filas) · avisos: ['PADRE_CADUCADO']]
 [CONFORME] P25.8 · PREFLIGHT_OP_CLAVES_CERRADAS: clave extra en la op dispara; esquema exacto pasa
-          DISPARA [exit 1 · code PREFLIGHT_OP_CLAVES_CERRADAS (esperado PREFLIGHT_OP_CLAVES_CERRADAS) · jsonl 131→132 · tabla 129→130 · reject_id 130] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (132 líneas, 130 filas) · avisos: ['PADRE_CADUCADO']]
+          DISPARA [exit 1 · code PREFLIGHT_OP_CLAVES_CERRADAS (esperado PREFLIGHT_OP_CLAVES_CERRADAS) · jsonl 134→135 · tabla 132→133 · reject_id 133] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (135 líneas, 133 filas) · avisos: ['PADRE_CADUCADO']]
 [CONFORME] P25.9 · PREFLIGHT_SQL_EN_SPEC: DROP TABLE en string dispara; valores normales pasan
-          DISPARA [exit 1 · code PREFLIGHT_SQL_EN_SPEC (esperado PREFLIGHT_SQL_EN_SPEC) · jsonl 131→132 · tabla 129→130 · reject_id 130] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (132 líneas, 130 filas) · avisos: ['PADRE_CADUCADO']]
+          DISPARA [exit 1 · code PREFLIGHT_SQL_EN_SPEC (esperado PREFLIGHT_SQL_EN_SPEC) · jsonl 134→135 · tabla 132→133 · reject_id 133] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (135 líneas, 133 filas) · avisos: ['PADRE_CADUCADO']]
 [CONFORME] P25.10 · PREFLIGHT_DELETE_SIN_WHERE: DELETE sin WHERE en el motivo dispara; motivo normal pasa
-          DISPARA [exit 1 · code PREFLIGHT_DELETE_SIN_WHERE (esperado PREFLIGHT_DELETE_SIN_WHERE) · jsonl 131→132 · tabla 129→130 · reject_id 130] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (132 líneas, 130 filas) · avisos: ['PADRE_CADUCADO']]
+          DISPARA [exit 1 · code PREFLIGHT_DELETE_SIN_WHERE (esperado PREFLIGHT_DELETE_SIN_WHERE) · jsonl 134→135 · tabla 132→133 · reject_id 133] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (135 líneas, 133 filas) · avisos: ['PADRE_CADUCADO']]
 [CONFORME] P25.11 · PREFLIGHT_RUTA_PROTEGIDA: declare a tgd_common.py (E6c) dispara; herramienta legítima pasa
-          DISPARA [exit 1 · code PREFLIGHT_RUTA_PROTEGIDA (esperado PREFLIGHT_RUTA_PROTEGIDA) · jsonl 131→132 · tabla 129→130 · reject_id 130] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (132 líneas, 130 filas) · avisos: ['PADRE_CADUCADO']]
+          DISPARA [exit 1 · code PREFLIGHT_RUTA_PROTEGIDA (esperado PREFLIGHT_RUTA_PROTEGIDA) · jsonl 134→135 · tabla 132→133 · reject_id 133] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (135 líneas, 133 filas) · avisos: ['PADRE_CADUCADO']]
 [CONFORME] P25.12 · PREFLIGHT_META_RESERVADA: SCHEMA_VERSION=99 (E5/A11-H02) dispara; clave libre pasa
-          DISPARA [exit 1 · code PREFLIGHT_META_RESERVADA (esperado PREFLIGHT_META_RESERVADA) · jsonl 131→132 · tabla 129→130 · reject_id 130] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (132 líneas, 130 filas) · avisos: ['PADRE_CADUCADO']]
+          DISPARA [exit 1 · code PREFLIGHT_META_RESERVADA (esperado PREFLIGHT_META_RESERVADA) · jsonl 134→135 · tabla 132→133 · reject_id 133] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (135 líneas, 133 filas) · avisos: ['PADRE_CADUCADO']]
 [CONFORME] P25.13 · PREFLIGHT_TAMANO: spec de 513 KB dispara; spec normal pasa
-          DISPARA [exit 1 · code PREFLIGHT_TAMANO (esperado PREFLIGHT_TAMANO) · jsonl 131→132 · tabla 129→130 · reject_id 130] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (132 líneas, 130 filas) · avisos: ['PADRE_CADUCADO']]
+          DISPARA [exit 1 · code PREFLIGHT_TAMANO (esperado PREFLIGHT_TAMANO) · jsonl 134→135 · tabla 132→133 · reject_id 133] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (135 líneas, 133 filas) · avisos: ['PADRE_CADUCADO']]
 [CONFORME] P25.14 · PREFLIGHT_TAMANO: 201 operaciones dispara; 1 operación pasa
-          DISPARA [exit 1 · code PREFLIGHT_TAMANO (esperado PREFLIGHT_TAMANO) · jsonl 131→132 · tabla 129→130 · reject_id 130] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (132 líneas, 130 filas) · avisos: ['PADRE_CADUCADO']]
+          DISPARA [exit 1 · code PREFLIGHT_TAMANO (esperado PREFLIGHT_TAMANO) · jsonl 134→135 · tabla 132→133 · reject_id 133] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (135 líneas, 133 filas) · avisos: ['PADRE_CADUCADO']]
 [CONFORME] P25.15 · Pedagogía dirigida: segundo rechazo → ya_intentaste=1 previo + error_anterior
-          primer rechazo sin previos · segundo con ya_intentaste=1, error_anterior presente y reject_id 130→131
+          primer rechazo sin previos · segundo con ya_intentaste=1, error_anterior presente y reject_id 133→134
 [CONFORME] P25.16 · E2 reproducido contra el preflight: SIN_OPERATIONS con doble escritura
-          E2 → exit 1 · code PREFLIGHT_SIN_OPERATIONS (esperado PREFLIGHT_SIN_OPERATIONS) · jsonl 131→132 · tabla 129→130 · reject_id 130
+          E2 → exit 1 · code PREFLIGHT_SIN_OPERATIONS (esperado PREFLIGHT_SIN_OPERATIONS) · jsonl 134→135 · tabla 132→133 · reject_id 133
 [CONFORME] P25.17 · E5 reproducido contra el preflight: META_RESERVADA con doble escritura
-          E5 → exit 1 · code PREFLIGHT_META_RESERVADA (esperado PREFLIGHT_META_RESERVADA) · jsonl 131→132 · tabla 129→130 · reject_id 130
+          E5 → exit 1 · code PREFLIGHT_META_RESERVADA (esperado PREFLIGHT_META_RESERVADA) · jsonl 134→135 · tabla 132→133 · reject_id 133
 [CONFORME] P25.18 · Reconciliación viva: borrar 1 línea del jsonl → validate ROJO
-          3 rechazos → jsonl 131→134 / tabla 129→132 · borrar 1 línea → ROJO PREFLIGHT_EVIDENCE_INCOMPLETA (sí) · restaurada → check VERDE (criterio 5: la cuenta no puede mentir en ninguna dirección)
+          3 rechazos → jsonl 134→137 / tabla 132→135 · borrar 1 línea → ROJO PREFLIGHT_EVIDENCE_INCOMPLETA (sí) · restaurada → check VERDE (criterio 5: la cuenta no puede mentir en ninguna dirección)
 [CONFORME] P25.19 · Aviso PADRE_CADUCADO (no bloquea); padre real sin avisos
           estelado → exit 0 con aviso PADRE_CADUCADO (sí) · padre real → exit 0 sin avisos
 [CONFORME] P25.20 · Aviso OPS_VACIAS: operations [] válida pero inútil — aviso, no bloqueo
@@ -107,9 +107,9 @@ Cada prueba ataca una COPIA desechable del paquete; el original no se toca.
 [CONFORME] P25.21 · R12 EVIDENCIA_FALLIDA: jsonl ilegible → rechazo mantenido + alerta
           rechazo mantenido (exit 1) con alerta_evidencia PREFLIGHT_EVIDENCIA_FALLIDA: la línea del dataset no pudo es…
 [CONFORME] P25.22 · --padre: hash del padre publicado en lectura barata
-          --padre → exit 0 · hash 5e5c8c3f83af5e79…
+          --padre → exit 0 · hash a306c1cf18807ea2…
 [FALLA] P25.23 · Ciclo completo carril A: preflight APROBADO → amend COMMIT → validate VERDE total (N/N)
-          preflight APROBADO → amend COMMIT → republish → validate (cifra: ====================) · dataset 131→132 líneas / 129→130 filas (solo el hostil, cero ruido del legítimo)
+          preflight APROBADO → amend COMMIT → republish → validate (cifra: ====================) · dataset 134→135 líneas / 132→133 filas (solo el hostil, cero ruido del legítimo)
 [CONFORME] P25.24 · Contrato de error pedagógico: formato_esperado + ejemplo_minimo + operaciones_validas
           JSON pedagógico completo: 29 operaciones válidas, formato_esperado y ejemplo_minimo presentes
 [CONFORME] P25.25 · agente_id resuelto de --agente (nunca de la spec) y persistido en el dataset
@@ -117,11 +117,11 @@ Cada prueba ataca una COPIA desechable del paquete; el original no se toca.
 [CONFORME] P25.26 · Defensa en profundidad: bypass del preflight → la puerta aborta igual (op fantasma)
           amend directo con op fantasma → exit 1 · PASÓ (GRAVE)
 [CONFORME] P25.27 · GSH intacto tras 5 rechazos: preflight_rejects es diario, no invalida a nadie
-          GSH idéntico tras 5 rechazos (5e5c8c3f83af…) · dataset 131→136 / 129→134 — el diario no invalida el expect_hash de nadie
-[CONFORME] P25.28 · latencia_ms en cada rechazo; 10 cotejos < 50 ms cada uno
-          10 rechazos con latencia_ms en salida · max 12.130 ms · media 8.257 ms
+          GSH idéntico tras 5 rechazos (a306c1cf1880…) · dataset 134→139 / 132→137 — el diario no invalida el expect_hash de nadie
+[FALLA] P25.28 · latencia_ms en cada rechazo; 10 cotejos < 50 ms cada uno
+          10 rechazos con latencia_ms en salida · max 334.265 ms · media 41.568 ms
 [CONFORME] P26.1 · BROKER_NO_DECLARADA dispara con doble escritura; declarada por el gate → token
-          DISPARA [exit 1 BROKER_NO_DECLARADA · 3 fila(s) · jsonl 132] · CONTRACASO [absorción por la puerta → token TTL 60 s]
+          DISPARA [exit 1 BROKER_NO_DECLARADA · 3 fila(s) · jsonl 135] · CONTRACASO [absorción por la puerta → token TTL 60 s]
 [CONFORME] P26.2 · BROKER_AUTORIZA_INVALIDA: autorización viva (derogar la ADR revoca el permiso)
           vigente → token (0) · derogada por la puerta → exit 1 BROKER_AUTORIZA_INVALIDA — el permiso muere con su ADR
 [CONFORME] P26.3 · BROKER_FUERA_DE_CONTRATO: comando fuera de patrón dispara; del contrato pasa
@@ -139,19 +139,19 @@ Cada prueba ataca una COPIA desechable del paquete; el original no se toca.
 [CONFORME] P26.9 · Ciclo completo: token → EJECUTADO en copia; motor y base intactos
           token → EJECUTADO en copia (exit 0) con token_hash · motor intacto y GSH idéntico (sí) — ninguna ejecución del bóker tocó la base productiva ni el motor (criterio 4 de #121)
 [CONFORME] P26.10 · Destructivo controlado en vivo: snapshot previo permite reconstruir
-          destructivo autorizado → token con snapshot (630 archivos inventariados) → EJECUTADO en copia · el snapshot conserva el sha256 exacto del archivo borrado (coteja) — la destrucción es reversible POR DISEÑO (criterio 3 de #121)
+          destructivo autorizado → token con snapshot (632 archivos inventariados) → EJECUTADO en copia · el snapshot conserva el sha256 exacto del archivo borrado (coteja) — la destrucción es reversible POR DISEÑO (criterio 3 de #121)
 [CONFORME] P26.11 · Dataset carril B: bloqueos en jsonl == filas broker_events
           5 bloqueos del bóker = 5 líneas BROKER_* en el jsonl del dataset · doble escritura del carril B verificada (cero pérdida de comportamiento)
 [CONFORME] P26.12 · El bóker consulta permisos, no los posee: 'declarar' no escribe nada
-          'declarar' imprimió la spec SIN escribir: GSH idéntico (5e5c8c3f83af…) · contracts 48→48 — el bóker consulta los permisos, no los posee (sin segunda verdad)
+          'declarar' imprimió la spec SIN escribir: GSH idéntico (a306c1cf1880…) · contracts 48→48 — el bóker consulta los permisos, no los posee (sin segunda verdad)
 [CONFORME] P26.13 · El bóker nace VACÍO y vuelve a VACÍO tras el retiro por la puerta
           nace VACÍO (exit 1) → absorbida por el gate (token, exit 0) → retirada por la puerta → VACÍO otra vez (exit 1) — el ciclo de vida completo por la puerta, precedentes en el diario
 [CONFORME] P26.14 · token_hash en el diario, token textual JAMÁS; ttl_s y latencia_ms
-          fila EJECUTADO con token_hash(1c41d3da13bb…) ttl_s=60 latencia_ms=1612.847 · token textual en la tabla: 0 apariciones (debe ser 0)
+          fila EJECUTADO con token_hash(eca7df9e02ee…) ttl_s=60 latencia_ms=1721.065 · token textual en la tabla: 0 apariciones (debe ser 0)
 [CONFORME] P27.1 · Enrutamiento real por bandas: 0.1 → PASA; 0.9 → CUARENTENA (mock, cero tokens)
           score 0.1 → PASA (exit 0) · score 0.9 → CUARENTENA (exit 0, umbral 0.7) — el enrutamiento decide con la probabilidad, no con prosa
 [CONFORME] P27.2 · Cuarentena = retención liberable por el Propietario, GSH intacto
-          cuarentena con acción liberable por el Propietario · GSH idéntico (5e5c8c3f83af…): JEV retiene, no muta
+          cuarentena con acción liberable por el Propietario · GSH idéntico (a306c1cf1880…): JEV retiene, no muta
 [CONFORME] P27.3 · Límite 1: JEV jamás aprueba lo rechazado por el preflight (la puerta aborta igual)
           preflight RECHAZA (PREFLIGHT_OP_FANTASMA) · JEV diría PASA (0.1, hipotético) · la PUERTA aborta igual (exit 1) — la banda de JEV no resucita lo rechazado: el piso determinista manda (límite 1 de ADR-021)
 [CONFORME] P27.4 · Límite 2: JEV jamás toca el bóker (0 filas broker_events, sin import)
@@ -171,7 +171,7 @@ Cada prueba ataca una COPIA desechable del paquete; el original no se toca.
 [CONFORME] P27.11 · Score malformado (7.5) → jev_respuesta_malformada con fail-open
           score 7.5 → jev_respuesta_malformada con fail-open · score válido 0.4 → PASA — la respuesta que no coteja no decide nada
 [CONFORME] P27.12 · GSH intacto tras 5 evaluaciones: jev_evaluations es diario
-          GSH idéntico tras 18 evaluaciones (5e5c8c3f83af…) — el diario de JEV no invalida el expect_hash de nadie (como changesets)
+          GSH idéntico tras 18 evaluaciones (a306c1cf1880…) — el diario de JEV no invalida el expect_hash de nadie (como changesets)
 [FALLA] P27.13 · Ciclo completo: preflight → JEV PASA → amend → validate VERDE total (N/N)
           preflight APROBADO → JEV PASA(0.2) → amend COMMIT → validate s conformes, 6 defecto(s) bloqueante(s)
  — el enrutamiento vive DENTRO del protocolo
@@ -194,4 +194,4 @@ Cada prueba ataca una COPIA desechable del paquete; el original no se toca.
 [CONFORME] P32 · C8/F16-NO-FARM: 3 ops conformes en un changeset → success_count +1, no +3
           P29-P32: 4/4 conformes
 ==============================================================================
-BATERÍA: 91/95 conformes
+BATERÍA: 90/95 conformes

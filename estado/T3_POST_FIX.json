@@ -1,0 +1,90 @@
+{
+ "inventario": {
+  "tablas_gobernadas": 18,
+  "delete_modulos": [
+   "tgd_battery_f11.py",
+   "tgd_contract_scan.py",
+   "tgd_microtest_f11.py",
+   "tgd_telemetry.py"
+  ],
+  "delete": [
+   {
+    "archivo": "tgd_battery_f11.py",
+    "linea": 266,
+    "tabla": "decisions"
+   },
+   {
+    "archivo": "tgd_battery_f11.py",
+    "linea": 271,
+    "tabla": "decisions"
+   },
+   {
+    "archivo": "tgd_contract_scan.py",
+    "linea": 166,
+    "tabla": "contracts"
+   },
+   {
+    "archivo": "tgd_microtest_f11.py",
+    "linea": 135,
+    "tabla": "decisions"
+   },
+   {
+    "archivo": "tgd_telemetry.py",
+    "linea": 569,
+    "tabla": "contracts"
+   }
+  ],
+  "posix_modulos": [],
+  "posix": [],
+  "denominador": 4
+ },
+ "vivo": {
+  "resultado": {
+   "ok": true,
+   "det": "54 · ANTI-HARDCODEO: 0 bloqueante(s) · 88 aviso(s) H7/H8/H10 — 71 archivo(s) examinado(s) · 0 exento(s) con motivo (SSoT) · 7 de historia exentos por ley (inventario, no defecto)"
+  },
+  "blockers": [],
+  "nuevos": []
+ },
+ "pre_557": {
+  "resultado": {
+   "ok": false,
+   "det": "54 · ANTI-HARDCODEO: 2 bloqueante(s) (H9:tgd_battery_f11c.py:464 · H3:tgd_telemetry.py:526…) — 71 archivo(s) examinado(s) · 0 exento(s) con motivo (SSoT) · 7 de historia exentos por ley (inventario, no defecto)"
+  },
+  "blockers": [
+   [
+    "H9",
+    "tgd_battery_f11c.py",
+    464,
+    "subprocess POSIX-only"
+   ],
+   [
+    "H3",
+    "tgd_telemetry.py",
+    526,
+    "op_capability_retire: join→clave de tabla gobernada sin canon()"
+   ]
+  ],
+  "clasificacion": [
+   {
+    "clase": "H9",
+    "archivo": "tgd_battery_f11c.py",
+    "linea": 464,
+    "valor": "subprocess POSIX-only",
+    "D": "D5 (entorno: comando POSIX-only)"
+   },
+   {
+    "clase": "H3",
+    "archivo": "tgd_telemetry.py",
+    "linea": 526,
+    "valor": "op_capability_retire: join→clave de tabla gobernada sin canon()",
+    "D": "D1 (codigo: clave de BD sin canon)"
+   }
+  ]
+ },
+ "criterio": {
+  "pre_ge_2": true,
+  "vivo_0_nuevos": true,
+  "vivo_0_sin_clasificar": true
+ }
+}

@@ -71,6 +71,18 @@
   "CRIT-010-2": [
    "EJECUTADO",
    "battery O10B (91/95): P24.9 CONFORME; ciclo declare→sync→retire con generador preservado y sin huerfanos (04_Evidencia_Correcciones/BATTERY_O10B.log)"
+  ],
+  "CRIT-011-1": [
+   "EJECUTADO",
+   "T3_POST_FIX: detector ampliado vivo=0 (71 archivos) y pre-#557=2 (H9 sha256sum + H3 con la sentencia de borrado); capability_retire usa C.canon"
+  ],
+  "CRIT-069-5": [
+   "EJECUTADO",
+   "cobertura 54: H9 incluye sha256sum y H3 cubre la sentencia de borrado; pre-#557=2 (H9 f11c:464 + H3 telemetry:526) y vivo=0 (T3_POST_FIX)"
+  ],
+  "CRIT-012-1": [
+   "EJECUTADO",
+   "los 4 fixtures reportan el codigo de cada ROJO (payload --json); coherente -> [] y pasa, incoherente -> sus codigos; salida por defecto intacta; evidencia BATTERY_O1_F8/F10/F11B/F11D.log"
   ]
  },
  "nota": "ADV + BAT-F + INSTRUMENTO: criterios con negativa ejecutada",
