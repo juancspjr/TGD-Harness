@@ -1,14 +1,14 @@
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#EFF6FF","primaryBorderColor":"#3B82F6","primaryTextColor":"#1E293B","lineColor":"#94A3B8","fontSize":"14px","fontFamily":"sans-serif"}}}%%
 flowchart TB
 %% Mapa de deudas (V8 ADR-064)
-    D("deudas — 56 totales")
+    D("deudas — 59 totales")
     amnistia_de_tokens_revisada["amnistia_de_tokens · revisada: 1"]
     D --> amnistia_de_tokens_revisada
     cadena_estado_cerrada["cadena_estado · cerrada: 1"]
     D --> cadena_estado_cerrada
     cadena_estado_declarada["cadena_estado · declarada: 1"]
     D --> cadena_estado_declarada
-    calidad_declarada["calidad · declarada: 1"]
+    calidad_declarada["calidad · declarada: 2"]
     D --> calidad_declarada
     cobertura_grafo_impacto_declarada["cobertura_grafo_impacto · declarada: 1"]
     D --> cobertura_grafo_impacto_declarada
@@ -54,7 +54,7 @@ flowchart TB
     D --> identidad_de_operador_declarada
     identidad_de_operador_revisada["identidad_de_operador · revisada: 2"]
     D --> identidad_de_operador_revisada
-    inconsistencia_pared_puerta_declarada["inconsistencia_pared_puerta · declarada: 1"]
+    inconsistencia_pared_puerta_declarada["inconsistencia_pared_puerta · declarada: 2"]
     D --> inconsistencia_pared_puerta_declarada
     ley_motor_cerrada["ley_motor · cerrada: 2"]
     D --> ley_motor_cerrada
@@ -72,6 +72,8 @@ flowchart TB
     D --> operaciones_muertas_cerrada
     reproducibilidad_prevuelo_cerrada["reproducibilidad_prevuelo · cerrada: 1"]
     D --> reproducibilidad_prevuelo_cerrada
+    reproducibilidad_prevuelo_declarada["reproducibilidad_prevuelo · declarada: 1"]
+    D --> reproducibilidad_prevuelo_declarada
     seguridad_perimetro_cerrada["seguridad_perimetro · cerrada: 1"]
     D --> seguridad_perimetro_cerrada
     techo_contrato_declarada["techo_contrato · declarada: 1"]

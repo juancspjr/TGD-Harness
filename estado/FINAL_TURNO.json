@@ -1,10 +1,10 @@
 {
  "checkpoint": {
-  "gsh": "b6810c9b690b22463f1c05f4be30cc7bbdbcd045204a41bbaa980b0c413523f0",
-  "max": 575,
-  "criterios": 238,
-  "ejecutado": 32,
-  "deudas": 38,
+  "gsh": "a88f319fdbf2ebc1002ed9938989e8fd3ffddd4d57afefd253af158fff4f5e09",
+  "max": 577,
+  "criterios": 239,
+  "ejecutado": 33,
+  "deudas": 41,
   "contratos": 48,
   "validate": {
    "veredicto": "VERDE",
@@ -12,15 +12,15 @@
    "n_total": 61,
    "rojos": []
   },
-  "sha": "98c3917b4d0160679d6e8b26fbd819137fc967cc97ca16dc9c894494c64c036a"
+  "sha": "99aa46fe9121819f9be99339c33b61daf92bacf831281e96de0fbaddb1c2dcfa"
  },
- "manifest_sha": "37d5dcde49d915d79b2c22ba1019718d41bd3d4208d0593f11fd5914eaca98ed",
+ "manifest_sha": "77f2407165959726866fa0573c0453b9a38da63a8f03bec2b961154d04510d1d",
  "set_estable": 282,
  "firmados": 282,
  "diferencias": [],
  "gobernador": {
   "sin_pago": 0,
   "dispara": false,
-  "fases": 26
+  "fases": 27
  }
 }

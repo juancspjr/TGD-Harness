@@ -87,6 +87,10 @@
   "CRIT-013-1": [
    "EJECUTADO",
    "OBS-1: el registro de deliverables del fixture usa el sha hex-64 del artefacto (_ok.json); el placeholder 'fixture' daba OBS-1 y el real no (BATTERY_OA_OBS.log + BATTERY_O1_F11D.log)"
+  ],
+  "CRIT-014-1": [
+   "EJECUTADO",
+   "3 deudas de clase registradas con condicion y negativa: H9-LISTA-NEGRA (propiedad, no enumeracion; md5sum/awk/cut), PARED-SQL-PROSA (operations, no prosa; dos lados) y P25.28-LATENCIA-ABSOLUTA (relativa o aviso; baseline anclada si es absoluta)"
   ]
  },
  "nota": "ADV + BAT-F + INSTRUMENTO: criterios con negativa ejecutada",

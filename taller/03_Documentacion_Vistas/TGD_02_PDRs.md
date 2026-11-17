@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `b6810c9b690b22463f1c05f4be30cc7bbdbcd045204a41bbaa980b0c413523f0` · 51 registros · 78 criterios verificables
+> GLOBAL_STATE_HASH: `a88f319fdbf2ebc1002ed9938989e8fd3ffddd4d57afefd253af158fff4f5e09` · 52 registros · 79 criterios verificables
 
 ## Índice
 
@@ -44,6 +44,7 @@
 | ADR-092 | D1: C.canon en op_capability_retire | accepted | 1 |
 | ADR-093 | O1: fixtures nombran el codigo de cada ROJO | accepted | 1 |
 | ADR-094 | OBS-1: sha real del entregable en el fixture | accepted | 1 |
+| ADR-095 | Anclar las 3 deudas de clase con condicion y negativa | accepted | 1 |
 | ADR-CAFE-01 | Política de inventario y cobro de la cafetería | accepted | 2 |
 | PDR-000 | Principios operativos del taller | accepted | 2 |
 | PDR-001 | Flujo secuencial de subagentes con caché compartida | accepted | 2 |
@@ -444,6 +445,18 @@
 | Código | Criterio | Severidad | Cotejo por script |
 |---|---|---|---|
 | `CRIT-013-1` | el registro de deliverables del fixture usa el sha hex-64 real; un placeholder dispara OBS-1 y el sha real no; delivered == running | bloqueante | 04_Evidencia_Correcciones/BATTERY_OA_OBS.log + BATTERY_O1_F11D.log |
+
+## ADR-095 — Anclar las 3 deudas de clase con condicion y negativa
+
+**Estado:** accepted · **Fecha:** 2026-11-17 · **Dominio:** proceso
+
+**Decisión.** PASO 2 de la ventana autonoma: las tres deudas que hoy viven solo en prosa se registran en debts con su condicion de cierre y su negativa propuesta. H9-LISTA-NEGRA: propiedad, no enumeracion. PARED-SQL-PROSA: operations, no prosa; es perimetro y solo se presenta. P25.28-LATENCIA-ABSOLUTA: propiedad declarada; baseline anclada si es absoluta; una sola corrida. La deuda sin condicion es el contraejemplo.
+
+**Criterios verificables**
+
+| Código | Criterio | Severidad | Cotejo por script |
+|---|---|---|---|
+| `CRIT-014-1` | las 3 deudas de clase estan registradas con condicion de cierre y negativa propuesta; una deuda sin condicion es el contraejemplo | bloqueante | debts H9-LISTA-NEGRA + PARED-SQL-PROSA + P25.28-LATENCIA-ABSOLUTA |
 
 ## ADR-CAFE-01 — Política de inventario y cobro de la cafetería
 

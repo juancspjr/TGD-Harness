@@ -121,6 +121,12 @@
    "nota": "OBS-1 sha real del entregable en f11d; P27.13 rojos 5 sin OBS-1; CRIT-013-1"
   },
   {
+   "fase": "DEBTS-3",
+   "changeset": 577,
+   "resultado": "c",
+   "nota": "3 deudas de clase con condicion y negativa; CRIT-014-1"
+  },
+  {
    "fase": "O11-CANON",
    "changeset": 563,
    "resultado": "c",
