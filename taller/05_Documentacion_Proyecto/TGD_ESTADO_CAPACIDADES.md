@@ -7,10 +7,10 @@ archivo vive fuera del conjunto anclado del manifiesto (no es publicación).
 
 ## Anclas de esta generación (B.5)
 
-- **GSH del estado documentado**: `3c2389f92e3b18ff615a6417643ab158889073a5be233663e3d05c2f60f01f67`
-- **firma HMAC del manifiesto vigente**: `c4657a819b883606b1a3c94fdc82e9a1eceb16baef9c4c217930c9f2c5fc2db3`
-- **changeset máximo**: #573 · **fecha del estado** (ts de ese changeset, derivada de la base): 2026-11-17 07:03:10
-- **digest de esta generación**: `120b87647f989e4a0a709f5703341fcd2d475e9c278269ffd291a857524ea073`
+- **GSH del estado documentado**: `b6810c9b690b22463f1c05f4be30cc7bbdbcd045204a41bbaa980b0c413523f0`
+- **firma HMAC del manifiesto vigente**: `b24edffa76ff934583650c156ac24898d28f3a662c8f2b3cbe31b6571e5dcabe`
+- **changeset máximo**: #575 · **fecha del estado** (ts de ese changeset, derivada de la base): 2026-11-17 08:18:11
+- **digest de esta generación**: `41c1c11d0a5b101e203530503cca5a26ec19bd772a94d530303b4c48b1f500de`
 
 Si el GSH de arriba difiere del GSH vigente (SELECT value FROM ssot_meta WHERE
 key='GLOBAL_STATE_HASH'), este documento está STALE: regenerarlo con el comando
@@ -31,10 +31,10 @@ y auditar el diff con el criterio F18-REGIMEN (abajo).
 
 | id | capacidad | clase | digest fuente |
 |---|---|---|---|
-| CAP-PUERTA | Puerta de enmienda (SSoT tipado) | CONSTRUIDO | `046dcd5ad68c4b02…` |
+| CAP-PUERTA | Puerta de enmienda (SSoT tipado) | CONSTRUIDO | `5a29d0ed41111ca8…` |
 | CAP-PREFLIGHT | Carril A · pared de preflight (R1-R10) | CONSTRUIDO | `20faedf35f0d3eb9…` |
 | CAP-BROKER | Carril B · bóker de herramientas declaradas | CONSTRUIDO | `7c1a19d99815f8f1…` |
-| CAP-AUDITORIA | Carril C · auditoría nativa (38 checks + diario) | CONSTRUIDO | `970bd19c546ce060…` |
+| CAP-AUDITORIA | Carril C · auditoría nativa (38 checks + diario) | CONSTRUIDO | `503170566edc2189…` |
 | CAP-FORMAS | Carril D · registro de formas canónicas (ADR-027) | CONSTRUIDO | `526d048464216ff3…` |
 | CAP-MEMORIA | Memoria evolutiva (bóveda + núcleo hijo) | CONSTRUIDO | `0b4a5db69c75639a…` |
 | CAP-SANDBOX2 | Sandbox² (certificado de convergencia A==B) | CONSTRUIDO | `a3fc6ea9d2b94869…` |
@@ -44,8 +44,8 @@ y auditar el diff con el criterio F18-REGIMEN (abajo).
 | AMNISTIA-TOKENS | Amnistía de tokens del diccionario (H11) | DEUDA DECLARADA | `acbf7f83a0a203fe…` |
 | TECHO-52KIB | Techo de tamaño de archivo del motor (52 KiB) | CONSTRUIDO | `f5aa7fdb571c1907…` |
 | CAP-JEV | JEV · enrutamiento por inferencia externa | CONSTRUIDO | `6bf8778d49529653…` |
-| CAP-TELEMETRIA | Telemetría retroactiva convergente | CONSTRUIDO | `b4eaac014e28f94f…` |
-| CAP-DIARIO-AUDIT | Diario de auditoría nativo (SCHEMA_V7) | CONSTRUIDO | `1d06ad7812e2c05d…` |
+| CAP-TELEMETRIA | Telemetría retroactiva convergente | CONSTRUIDO | `6c967ec1eeabe8f5…` |
+| CAP-DIARIO-AUDIT | Diario de auditoría nativo (SCHEMA_V7) | CONSTRUIDO | `e35fca81ef381e8a…` |
 | CAP-DETERMINISMO | Determinismo de vistas y documentación | CONSTRUIDO | `ad77ea29ae50479b…` |
 | CAP-ROTACION | Rotación de claves raíz | MITIGADO | `d852e9510ad23ad4…` |
 | CAP-DOC-ESTADO | Documentación de estado epistémico | CONSTRUIDO | `c29de200b297cc1f…` |
@@ -58,14 +58,14 @@ y auditar el diff con el criterio F18-REGIMEN (abajo).
 - **qué es**: El estado gobernado solo cambia por changesets de operaciones tipadas en transacción atómica con hash encadenado (state_hash_before/after); SQL suelto, changesets falsos y sesiones colgantes abortan en la base misma (guard NEW-01, triggers y sellos).
 - **dónde vive**: tabla changesets/changeset_spec · módulo tgd_amend.py · ADR-010/ADR-012
 - **evidencia** (hechos de la base, cotejo runnable):
-  - changesets aplicados: 573 · máximo #573
-  - specs persistidas: 413 · outcomes telemetrizados: 491
-  - criterios bloqueantes vivos: 205
+  - changesets aplicados: 575 · máximo #575
+  - specs persistidas: 415 · outcomes telemetrizados: 493
+  - criterios bloqueantes vivos: 206
   - cotejo: python3 01_Motor_SSoT/tgd_validate.py → VERDE (NEW-01 sin sesiones colgantes)
   - ataques resistidos (batería, copias): P01 SQL directo · P02 TX_OWNER falsificado · P04 changeset falso · P06 DROP TRIGGER
 - **qué falta**: nada bloqueante; mantenimiento por la puerta
 - **qué la cerraría de verdad**: ya está cerrada como mecanismo; su historial es append-only (diarios anclados)
-digest_fuente: 046dcd5ad68c4b023b911c7893bdc9f3a2c1f564f387a6f70193d70efbe088c8
+digest_fuente: 5a29d0ed41111ca81ccf54676496a4802a39fb3970420a3bb85b3a762ba6777f
 
 ### CAP-PREFLIGHT · Carril A · pared de preflight (R1-R10) — CONSTRUIDO
 
@@ -101,12 +101,12 @@ digest_fuente: 7c1a19d99815f8f17a49316cb86f2ff91167e1e57cd0d324d3389f20b90fc9c9
   - tgd_validate.py · contrato AST anclado · hash d8d77e6669e1…
   - tgd_checks_v2.py · contrato AST anclado · hash d0fa3df2dcbf…
   - filas del diario del juez: 50628
-  - sesiones de auditoría: 151 · hallazgos: 408 · razonamientos: 133
+  - sesiones de auditoría: 152 · hallazgos: 409 · razonamientos: 133
   - ADR-024 «Diario de auditoría nativo (SCHEMA_V7): el diagnóstico vive en la base, EAGER, con hash de evidencia anclable» — accepted
   - cotejo: python3 01_Motor_SSoT/tgd_validate.py → VEREDICTO: VERDE — 38/38
 - **qué falta**: nada bloqueante; la cifra de checks crece por fase (asertos de batería dinámicos, D-05)
 - **qué la cerraría de verdad**: cerrada; el ROJO con desviación grave abierta es conducta (check 37 HONESTY)
-digest_fuente: 970bd19c546ce06086474a42dada1fe9483a6375694e11a1692ffb85f52732fb
+digest_fuente: 503170566edc218920ee1f49717167d34ca979b9ef75963815d96ed7e882eace
 
 ### CAP-FORMAS · Carril D · registro de formas canónicas (ADR-027) — CONSTRUIDO
 
@@ -235,13 +235,13 @@ digest_fuente: 6bf8778d49529653eb49f1f72870071168adedfca81fbe653564ea29ac884fad
 - **dónde vive**: tabla changeset_outcome · módulo tgd_telemetry.py · ADR-019/ADR-020
 - **evidencia** (hechos de la base, cotejo runnable):
   - tgd_telemetry.py · contrato AST anclado · hash c46cf1203530…
-  - outcomes: 491
+  - outcomes: 493
   - ADR-019 «Memoria Instrumentada: telemetría gobernada y confianza Bayesiana» — accepted
   - ADR-020 «Telemetría Retroactiva Convergente y ciclo de vida de capacidades» — accepted
   - cotejo: batería P24.6 (convergente, mismo tx) · P24.7 (H02 inmediato)
 - **qué falta**: nada bloqueante
 - **qué la cerraría de verdad**: cerrada; el doble log del mismo par aborta USAGE_DOUBLE_LOG
-digest_fuente: b4eaac014e28f94f939176c1e2d04e8e76e74e981fef2e38fd32aa626d29e893
+digest_fuente: 6c967ec1eeabe8f5b155e01d834299ecb5845acbfa5c45d98d97f67f0447e3b4
 
 ### CAP-DIARIO-AUDIT · Diario de auditoría nativo (SCHEMA_V7) — CONSTRUIDO
 
@@ -249,11 +249,11 @@ digest_fuente: b4eaac014e28f94f939176c1e2d04e8e76e74e981fef2e38fd32aa626d29e893
 - **dónde vive**: tablas audit_sessions/audit_findings/audit_reasoning · ADR-024 · #159/#160
 - **evidencia** (hechos de la base, cotejo runnable):
   - changeset #159: FASE 13 T-02 (Diseñador 13, A13-N04): implementación del diario de auditoría nativo SCHEMA_V7 por la…
-  - sesiones: 151 · hallazgos: 408 · razonamientos: 133
+  - sesiones: 152 · hallazgos: 409 · razonamientos: 133
   - ADR-024 «Diario de auditoría nativo (SCHEMA_V7): el diagnóstico vive en la base, EAGER, con hash de evidencia anclable» — accepted
 - **qué falta**: guía operativa de sus campos (dueño declarado en DOC_QUE_FALTA.md)
 - **qué la cerraría de verdad**: cerrada como mecanismo; la guía documental la cierra el Diseñador F19
-digest_fuente: 1d06ad7812e2c05dd6d7b131c434b6023a1978f56cd36fcc0333dee20c603dec
+digest_fuente: e35fca81ef381e8aefbafe9a07f5cb072ce895e386343fbc12929ca3cc4eee61
 
 ### CAP-DETERMINISMO · Determinismo de vistas y documentación — CONSTRUIDO
 

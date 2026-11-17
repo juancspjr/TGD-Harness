@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `3c2389f92e3b18ff615a6417643ab158889073a5be233663e3d05c2f60f01f67` · 50 registros · 77 criterios verificables
+> GLOBAL_STATE_HASH: `b6810c9b690b22463f1c05f4be30cc7bbdbcd045204a41bbaa980b0c413523f0` · 51 registros · 78 criterios verificables
 
 ## Índice
 
@@ -43,6 +43,7 @@
 | ADR-091 | O10B: P24.9 con impacto+proof en la copia | accepted | 1 |
 | ADR-092 | D1: C.canon en op_capability_retire | accepted | 1 |
 | ADR-093 | O1: fixtures nombran el codigo de cada ROJO | accepted | 1 |
+| ADR-094 | OBS-1: sha real del entregable en el fixture | accepted | 1 |
 | ADR-CAFE-01 | Política de inventario y cobro de la cafetería | accepted | 2 |
 | PDR-000 | Principios operativos del taller | accepted | 2 |
 | PDR-001 | Flujo secuencial de subagentes con caché compartida | accepted | 2 |
@@ -431,6 +432,18 @@
 | Código | Criterio | Severidad | Cotejo por script |
 |---|---|---|---|
 | `CRIT-012-1` | cada fixture reporta el codigo de cada ROJO de su validate; un payload coherente da lista vacia y pasa; uno incoherente da sus codigos; la salida por defecto del validador no cambia | bloqueante | 04_Evidencia_Correcciones/BATTERY_O1_F8.log + BATTERY_O1_F10.log + BATTERY_O1_F11B.log + BATTERY_O1_F11D.log |
+
+## ADR-094 — OBS-1: sha real del entregable en el fixture
+
+**Estado:** accepted · **Fecha:** 2026-11-17 · **Dominio:** proceso
+
+**Decisión.** OBS-1: EL SHA DEL ENTREGABLE EN EL FIXTURE ES REAL (ADR-094). El ciclo P27.13 registraba el deliverable de la copia con sha256='fixture'; check_obs1 rechaza todo sha que no sea hex-64 (placeholder). El fixture ahora calcula el sha256 del artefacto entregado (_ok.json) y lo registra con el GSH vivo; el check OBS-1 queda verde por la causa correcta. La asercion de fondo (delivered == running) no cambia; el OBS-1 era el unico rojo propio del ciclo, separado del bloque de 5.
+
+**Criterios verificables**
+
+| Código | Criterio | Severidad | Cotejo por script |
+|---|---|---|---|
+| `CRIT-013-1` | el registro de deliverables del fixture usa el sha hex-64 real; un placeholder dispara OBS-1 y el sha real no; delivered == running | bloqueante | 04_Evidencia_Correcciones/BATTERY_OA_OBS.log + BATTERY_O1_F11D.log |
 
 ## ADR-CAFE-01 — Política de inventario y cobro de la cafetería
 

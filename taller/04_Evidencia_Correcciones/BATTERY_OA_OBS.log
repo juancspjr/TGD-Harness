@@ -1,0 +1,30 @@
+[CONFORME] P27.1 ┬À Enrutamiento real por bandas: 0.1 ÔåÆ PASA; 0.9 ÔåÆ CUARENTENA (mock, cero tokens)
+          score 0.1 ÔåÆ PASA (exit 0) ┬À score 0.9 ÔåÆ CUARENTENA (exit 0, umbral 0.7) ÔÇö el enrutamiento decide con la probabilidad, no con prosa
+[CONFORME] P27.2 ┬À Cuarentena = retenci├│n liberable por el Propietario, GSH intacto
+          cuarentena con acci├│n liberable por el Propietario ┬À GSH id├®ntico (3c2389f92e3bÔÇª): JEV retiene, no muta
+[CONFORME] P27.3 ┬À L├¡mite 1: JEV jam├ís aprueba lo rechazado por el preflight (la puerta aborta igual)
+          preflight RECHAZA (PREFLIGHT_OP_FANTASMA) ┬À JEV dir├¡a PASA (0.1, hipot├®tico) ┬À la PUERTA aborta igual (exit 1) ÔÇö la banda de JEV no resucita lo rechazado: el piso determinista manda (l├¡mite 1 de ADR-021)
+[CONFORME] P27.4 ┬À L├¡mite 2: JEV jam├ís toca el b├│ker (0 filas broker_events, sin import)
+          0 filas de broker_events del agente de JEV ┬À sin import de tgd_broker en el m├│dulo ÔÇö el carril B le est├í vedado (l├¡mite 2 de ADR-021)
+[CONFORME] P27.5 ┬À L├¡mite 3: JEV jam├ís ejecuta (sin subprocess/os.system en el m├│dulo)
+          sin subprocess/os.system/Popen en tgd_jev_api.py ┬À la ├║nica salida es http.client del endpoint (--api): JEV retiene, no act├║a (l├¡mite 3 de ADR-021)
+[CONFORME] P27.6 ┬À Fail-open SOLO de la capa de enrutamiento (sin API la spec sigue)
+          sin API ÔåÆ JEV_NO_DISPONIBLE/jev_sin_configurar con acci├│n 'la spec SIGUE' ┬À con score ÔåÆ PASA ÔÇö fail-open acotado a la capa de enrutamiento, nunca al piso
+[CONFORME] P27.7 ┬À Persistencia D-04: cada evaluaci├│n deja fila completa en jev_evaluations
+          2 evaluaciones persistidas: PASA(0.2) y CUARENTENA(0.85) con score/banda/estado ÔÇö qui├®n evalu├│ qu├® y cu├índo es una query
+[CONFORME] P27.8 ┬À RAG: rechazos previos y resumen del dataset viajan en el state
+          la petici├│n lleva: state con motivo/ops/agente + rechazos_previos_del_agente (PREFLIGHT_OP_FANTASMA presente) + resumen del dataset ┬À question score riesgo_spec ÔÇö el contexto RAG viaja a la inferencia
+[CONFORME] P27.9 ┬À .env sin key ÔåÆ jev_sin_configurar con fail-open (sin crash)
+          CLI sin --api ÔåÆ JEV_NO_DISPONIBLE persistida como jev_sin_configurar ÔÇö sin key no hay inferencia y la spec sigue (fail-open de capa, cero crash)
+[CONFORME] P27.10 ┬À Frontera exacta: 0.6999999 ÔåÆ PASA; 0.7 ÔåÆ CUARENTENA
+          0.6999999 ÔåÆ PASA ┬À 0.7 ÔåÆ CUARENTENA ÔÇö la frontera es exactamente >= 0.7 (A11-J)
+[CONFORME] P27.11 ┬À Score malformado (7.5) ÔåÆ jev_respuesta_malformada con fail-open
+          score 7.5 ÔåÆ jev_respuesta_malformada con fail-open ┬À score v├ílido 0.4 ÔåÆ PASA ÔÇö la respuesta que no coteja no decide nada
+[CONFORME] P27.12 ┬À GSH intacto tras 5 evaluaciones: jev_evaluations es diario
+          GSH id├®ntico tras 18 evaluaciones (3c2389f92e3bÔÇª) ÔÇö el diario de JEV no invalida el expect_hash de nadie (como changesets)
+[FALLA] P27.13 ┬À Ciclo completo: preflight ÔåÆ JEV PASA ÔåÆ amend ÔåÆ validate VERDE total (N/N)
+          preflight APROBADO ÔåÆ JEV PASA(0.2) ÔåÆ amend COMMIT ÔåÆ validate s conformes, 5 defecto(s) bloqueante(s)
+ rojos=['NEW-02', 'PATTERN', 'SPEC-ANCLA', 'GATE-PLAN', 'ADV-POR-CHANGESET'] ÔÇö el enrutamiento vive DENTRO del protocolo
+[CONFORME] P27.14 ┬À Contrato de salida pedag├│gico en ambas bandas (liberaci├│n documentada)
+          cuarentena con spec_sha256, latencia_ms y liberaci├│n documentada ┬À PASA con acci├│n concreta ÔÇö contrato de salida completo en ambas bandas
+MODULO tgd_battery_f11d: 14 prueba(s)

@@ -2,7 +2,7 @@
 
 > Este documento describe `tgd_core.db`, la fuente única de verdad del Taller 3.0. Se genera desde la propia base (ADR-010): el esquema se lee con PRAGMA, no se recuerda de memoria.
 >
-> GLOBAL_STATE_HASH: `3c2389f92e3b18ff615a6417643ab158889073a5be233663e3d05c2f60f01f67`
+> GLOBAL_STATE_HASH: `b6810c9b690b22463f1c05f4be30cc7bbdbcd045204a41bbaa980b0c413523f0`
 
 ## El paradigma
 
@@ -21,7 +21,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 
 ## Esquema — tablas y columnas
 
-### `audit_findings` — 408 fila(s)
+### `audit_findings` — 409 fila(s)
 
 
 
@@ -53,7 +53,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | contenido | TEXT | — |
 | referencia | TEXT | — |
 
-### `audit_sessions` — 151 fila(s)
+### `audit_sessions` — 152 fila(s)
 
 
 
@@ -169,11 +169,11 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | capability_id | TEXT | PK |
 | op | TEXT | PK |
 
-### `changeset_outcome` — 491 fila(s) al render de esta vista
+### `changeset_outcome` — 493 fila(s) al render de esta vista
 
 denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin consulta de memoria (ADR-019; diario del juez). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
-### `changeset_spec` — 413 fila(s)
+### `changeset_spec` — 415 fila(s)
 
 
 
@@ -184,7 +184,7 @@ denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin con
 | spec_json | TEXT | — |
 | ts | TEXT | — |
 
-### `changesets` — 573 fila(s) al render de esta vista
+### `changesets` — 575 fila(s) al render de esta vista
 
 transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -206,7 +206,7 @@ contratos por archivo generados por AST (ADR-003, F09)
 | generador | TEXT | — |
 | ts_sincronizado | TEXT | — |
 
-### `criteria` — 237 fila(s)
+### `criteria` — 238 fila(s)
 
 criterios verificables con código estable, por decisión
 
@@ -234,7 +234,7 @@ criterios verificables con código estable, por decisión
 | plazo | TEXT | — |
 | estado | TEXT | — |
 
-### `decisions` — 102 fila(s)
+### `decisions` — 103 fila(s)
 
 Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 
@@ -269,7 +269,7 @@ observaciones del juez (diario; crece con cada validación). Contador vivo recal
 | changeset_id | INTEGER | — |
 | ts | TEXT | — |
 
-### `dependencies` — 685 fila(s)
+### `dependencies` — 686 fila(s)
 
 grafo de impacto: aristas tipadas autoriza/implementa/valida/afecta/deriva; decaen con estado/motivo (event sourcing, ADR-015), jamás DELETE físico
 
@@ -315,7 +315,7 @@ alfabetos cerrados de literales de dominio
 | ref_decision | TEXT | — |
 | estado | TEXT | — |
 
-### `entities` — 316 fila(s)
+### `entities` — 317 fila(s)
 
 
 
@@ -357,7 +357,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | estado | TEXT | — |
 | motivo | TEXT | — |
 
-### `graph_derivations` — 35 fila(s)
+### `graph_derivations` — 36 fila(s)
 
 
 
@@ -371,7 +371,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | detalle | TEXT | — |
 | ts | TEXT | — |
 
-### `impact_analyses` — 17407 fila(s)
+### `impact_analyses` — 17816 fila(s)
 
 
 
@@ -558,7 +558,7 @@ almacenes D1–D9 y particiones de D4, con escritor único
 | proyecto_id | TEXT | — |
 | requiere_revalidacion | INTEGER | — |
 
-### `tasks` — 290 fila(s)
+### `tasks` — 291 fila(s)
 
 
 
@@ -1443,6 +1443,7 @@ erDiagram
 | ADR-091 | CRIT:CRIT-010-2 | deriva | active |
 | ADR-092 | CRIT:CRIT-011-1 | deriva | active |
 | ADR-093 | CRIT:CRIT-012-1 | deriva | active |
+| ADR-094 | CRIT:CRIT-013-1 | deriva | active |
 | ADR-CAFE-01 | CRIT:CAFE_ESCRITOR_UNICO | deriva | active |
 | ADR-CAFE-01 | CRIT:CAFE_NADA_SQL_LIBRE | deriva | active |
 | ADR-CAFE-01 | P-BODEGA | autoriza | active |
@@ -1732,6 +1733,7 @@ erDiagram
 | CRIT:CRIT-010-2 | almacen_logico | Criterio CRIT-010-2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-091. | ADR-091 |
 | CRIT:CRIT-011-1 | almacen_logico | Criterio CRIT-011-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-092. | ADR-092 |
 | CRIT:CRIT-012-1 | almacen_logico | Criterio CRIT-012-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-093. | ADR-093 |
+| CRIT:CRIT-013-1 | almacen_logico | Criterio CRIT-013-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-094. | ADR-094 |
 | CRIT:CRIT-064-1 | almacen_logico | Criterio CRIT-064-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-064. | ADR-064 |
 | CRIT:CRIT-064-1-V2 | almacen_logico | Criterio CRIT-064-1-V2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-064. | ADR-064 |
 | CRIT:CRIT-064-2 | almacen_logico | Criterio CRIT-064-2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-064. | ADR-064 |
@@ -2636,6 +2638,8 @@ erDiagram
 | 571 | F22-Q-V8.5 · O1: fixture tgd_battery_f11b reporta el codigo de cada ROJO | 2 | aplicado | `335367cb2a… → f7469b0b87…` |
 | 572 | ABORT tgd_amend: STATE_OUTDATED: la spec se redactó sobre 000000000000… y el estado actual es f7469b0b873e… — re-redactar la enmienda | 0 | abortado | `f7469b0b87… → f7469b0b87…` |
 | 573 | F22-Q-V8.5 · O1: fixture tgd_battery_f11d reporta el codigo de cada ROJO | 2 | aplicado | `f7469b0b87… → 3c2389f92e…` |
+| 574 | ABORT tgd_amend: STATE_OUTDATED: la spec se redactó sobre 000000000000… y el estado actual es 3c2389f92e3b… — re-redactar la enmienda | 0 | abortado | `3c2389f92e… → 3c2389f92e…` |
+| 575 | F22-Q-V8.5 · A: OBS-1 sha real del entregable en f11d | 5 | aplicado | `3c2389f92e… → b6810c9b69…` |
 
-Contadores al render: changesets **573** · defect_log **50628** · views **16** · changeset_outcome **491** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
+Contadores al render: changesets **575** · defect_log **50628** · views **16** · changeset_outcome **493** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
 

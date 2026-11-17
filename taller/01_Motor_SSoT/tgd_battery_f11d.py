@@ -446,7 +446,7 @@ def _p27_13():
         # OBS-1 (delivered == running) siga VERDE en la copia — mismo
         # protocolo que el taller real: cada commit re-ancla su entrega.
         correr([sys.executable, "-c",
-                "import sys, sqlite3\n"
+                "import hashlib, sys, sqlite3\n"
                 "sys.path.insert(0, '01_Motor_SSoT')\n"
                 "import tgd_common as C\n"
                 "conn = C.connect()\n"
@@ -456,8 +456,9 @@ def _p27_13():
                 "cs = conn.execute('SELECT MAX(id) FROM changesets').fetchone()[0]\n"
                 "conn.execute('DELETE FROM deliverables WHERE nombre=?', "
                 "('BATERIA_COPIA',))\n"
+                "sha = hashlib.sha256(open('_ok.json', 'rb').read()).hexdigest()\n"
                 "conn.execute('INSERT INTO deliverables (nombre, sha256, gsh, "
-                "changeset_id) VALUES (?,?,?,?)', ('BATERIA_COPIA', 'fixture', g, cs))\n"
+                "changeset_id) VALUES (?,?,?,?)', ('BATERIA_COPIA', sha, g, cs))\n"
                 "C.cerrar_sesion_escritura(conn)\n"
                 "conn.close()"], cwd=copia)
         correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_generate_views.py")],

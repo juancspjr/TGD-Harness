@@ -83,6 +83,10 @@
   "CRIT-012-1": [
    "EJECUTADO",
    "los 4 fixtures reportan el codigo de cada ROJO (payload --json); coherente -> [] y pasa, incoherente -> sus codigos; salida por defecto intacta; evidencia BATTERY_O1_F8/F10/F11B/F11D.log"
+  ],
+  "CRIT-013-1": [
+   "EJECUTADO",
+   "OBS-1: el registro de deliverables del fixture usa el sha hex-64 del artefacto (_ok.json); el placeholder 'fixture' daba OBS-1 y el real no (BATTERY_OA_OBS.log + BATTERY_O1_F11D.log)"
   ]
  },
  "nota": "ADV + BAT-F + INSTRUMENTO: criterios con negativa ejecutada",
