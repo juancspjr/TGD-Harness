@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010). Las figuras .mermaid acompañan a este documento en `mermaid/` (junto a esta vista) y su render exitoso valida que cada fuente parsea y cierra.
 >
-> GLOBAL_STATE_HASH: `30bc615167505669f8c93bd7f17dbf556bbf014853e01ba2b04d426a5eb9f9de` · 100 rutas activas en figuras · 100 rutas activas en diccionario · 169 átomos · 64 registros de almacén
+> GLOBAL_STATE_HASH: `226c2d2e45684430675bc1de9f10dc92425cd7fbabcf9b0236f0892f3f482500` · 100 rutas activas en figuras · 100 rutas activas en diccionario · 169 átomos · 69 registros de almacén
 
 ## Nivel 0 — el taller y su contexto
 
@@ -719,14 +719,19 @@ flowchart TB
 | tgd_taller_write | `file:10_Frontend/gateway/server.mjs` | `{"sha256": "a803d8aea9fa20a110273ed8c1c01f65a2b8a35904ede41fac3a23e13d0f2205", "changeset_id": 2060, "motivo": "nivel derivado de kind proceso?nN; censo por nivel sin inventar ramas", "ref_decision": "ADR-HQ-AUDIT-FIX"}` |
 | tgd_taller_write | `file:10_Frontend/gateway/session.mjs` | `{"sha256": "e77a9189f21e3a61f47bad9fdcc83ef2a7a41ea24a7748ab03cdd376d2c1756d", "changeset_id": 2018, "motivo": "needs.json + needs.observation.json en una sola proyección; propuestas por needs; negativa no cuenta como último paso", "ref_decision": "ADR-HQ-UI-ZONE"}` |
 | tgd_taller_write | `file:10_Frontend/package.json` | `{"sha256": "c042add1371dd288374b685d60e4808e2df122540a3fa59392c35aaecf35fa2f", "changeset_id": 2059, "motivo": "quitar script fixtures.mjs inexistente", "ref_decision": "ADR-HQ-AUDIT-FIX"}` |
+| tgd_taller_write | `file:10_Frontend/ui/glossary.mjs` | `{"sha256": "8f5eafb4aba655c0f08d4be278dbb5f6e0c19b662a90aadead4559bf99304fac", "changeset_id": 2104, "motivo": "baseline correcta: glosario sin denominador congelado", "ref_decision": "ADR-HQ-FLOW-BASELINE"}` |
 | tgd_taller_write | `file:10_Frontend/ui/graph.mjs` | `{"sha256": "122569aecdd337407a3e61c0a3f04a8c8af808e4bf1bb3967e8e41cd1ada4291", "changeset_id": 2064, "motivo": "hit-test de aristas en Atlas", "ref_decision": "ADR-HQ-FRONTEND-CICLO"}` |
+| tgd_taller_write | `file:10_Frontend/ui/help.mjs` | `{"sha256": "1572b7834fbff01bf4ae6b219b7ebbecfc14c801ab005224e4c633b9e0bc5f43", "changeset_id": 2104, "motivo": "baseline correcta: ayuda sin denominador congelado", "ref_decision": "ADR-HQ-FLOW-BASELINE"}` |
 | tgd_taller_write | `file:10_Frontend/ui/hierarchy.mjs` | `{"sha256": "3ed55aaf17c420fcc284b572575343e615d78f5b0943bd45dfd1223a94595866", "changeset_id": 2064, "motivo": "N1 lleva composicion/sha/fecha/enlace declarados", "ref_decision": "ADR-HQ-FRONTEND-CICLO"}` |
 | tgd_taller_write | `file:10_Frontend/ui/ui.mjs` | `{"sha256": "672a670e0464ab98d9fe7f02f4e3f7b011a79a3d65b001b088e55f3d097104df", "changeset_id": 2018, "motivo": "shortDate usa Intl con la zona del navegador; zoneLabel expone la zona detectada", "ref_decision": "ADR-HQ-UI-ZONE"}` |
 | tgd_taller_write | `file:10_Frontend/ui/views/atlas.mjs` | `{"sha256": "bfcf289b28aaaaf6c1ee0b66d94475175115f2fc14e36514546aec97cf56b748", "changeset_id": 2064, "motivo": "detalle de arista seleccionada en Atlas", "ref_decision": "ADR-HQ-FRONTEND-CICLO"}` |
 | tgd_taller_write | `file:10_Frontend/ui/views/audit.mjs` | `{"sha256": "b0f771bad43c8a3649b5ed1aebc13099e2ad1c17024e862f51cf70d5aa6bed9a", "changeset_id": 2064, "motivo": "tabla de propuestas con 9 columnas declaradas y sha", "ref_decision": "ADR-HQ-FRONTEND-CICLO"}` |
-| tgd_taller_write | `file:10_Frontend/ui/views/flow.mjs` | `{"sha256": "13f448f73608f47707c610e7109ed5c42c219658c205e6259e5484a508c2d1d7", "changeset_id": 2064, "motivo": "explicacion de aristas, detalle completo y estela con SSE/filtros", "ref_decision": "ADR-HQ-FRONTEND-CICLO"}` |
+| tgd_taller_write | `file:10_Frontend/ui/views/flow.mjs` | `{"sha256": "b0630f1bcc54cdd6e9175f3bb2c3d76c05c1405f351ebf7e10312d7ec694d6eb", "changeset_id": 2104, "motivo": "baseline correcta (sin prefijo taller/): flow en llano, strip veraz, rechazos traducidos", "ref_decision": "ADR-HQ-FLOW-BASELINE"}` |
 | tgd_taller_write | `file:10_Frontend/ui/views/session.mjs` | `{"sha256": "71c6678a2f6413f858db8838e58d1e2197e0284a5f5a4a939c3f741053bc2772", "changeset_id": 2059, "motivo": "cobertura de procesos con censo honesto de ramas; t?tulo niveles 1-3", "ref_decision": "ADR-HQ-AUDIT-FIX"}` |
 | tgd_taller_write | `file:instalador/nucleo/10_Frontend/package.json` | `{"sha256": "c042add1371dd288374b685d60e4808e2df122540a3fa59392c35aaecf35fa2f", "changeset_id": 2059, "motivo": "quitar script fixtures.mjs inexistente", "ref_decision": "ADR-HQ-AUDIT-FIX"}` |
+| tgd_taller_write | `file:taller/10_Frontend/ui/glossary.mjs` | `{"sha256": "8f5eafb4aba655c0f08d4be278dbb5f6e0c19b662a90aadead4559bf99304fac", "changeset_id": 2103, "motivo": "glosario sin denominador congelado (70 checks rancio fuera)", "ref_decision": "ADR-HQ-FLOW-CLARO"}` |
+| tgd_taller_write | `file:taller/10_Frontend/ui/help.mjs` | `{"sha256": "1572b7834fbff01bf4ae6b219b7ebbecfc14c801ab005224e4c633b9e0bc5f43", "changeset_id": 2103, "motivo": "ayuda sin denominador congelado; ejemplo bueno sin cifra fija", "ref_decision": "ADR-HQ-FLOW-CLARO"}` |
+| tgd_taller_write | `file:taller/10_Frontend/ui/views/flow.mjs` | `{"sha256": "b0630f1bcc54cdd6e9175f3bb2c3d76c05c1405f351ebf7e10312d7ec694d6eb", "changeset_id": 2103, "motivo": "flow por defecto = etapas en llano; strip con artefacto vencido declarado; restore sin hardcode; rechazos traducidos y ruta recortada", "ref_decision": "ADR-HQ-FLOW-CLARO"}` |
 
 ## Literales de dominio
 

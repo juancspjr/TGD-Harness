@@ -1,0 +1,5 @@
+[CONFORME] flow por defecto = El camino (etapas) con etiquetas numeradas y texto simple del backend
+[CONFORME] strip Validate declara artefacto vencido si su gsh difiere del vivo (verificado en vivo: cf1cf092 vs 30bc6151) y verde solo con artefacto vigente copiado
+[CONFORME] restore sin hardcode (fecha+conteo reales del drill), criterios 313/314 marcado no-verde, abortos con denominador total del snapshot
+[CONFORME] rechazos frequentes traducidos en llano (8 codigos reales) + ruta recortada + sin agente declarado
+BATERIA sandbox slice T (frontend): 4/4 conformes E2E en navegador sobre 7431

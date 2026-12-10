@@ -9,19 +9,26 @@ export function render(ctx) {
   const s = ctx.snapshot;
   if (!s?.ok) return `<div class="page"><div class="empty"><strong>Sin BD para ${esc(ctx.scope)}.</strong><span>El gateway no encontró la base del alcance; revisa el perfil o el drill del hijo.</span></div></div>`;
   const bat = ['validate', 'battery', 'restore', 'criteria'].map((id) => ctx.metrics.find((m) => m.id === id)).filter(Boolean);
+  // F22-Q-V62 · veracidad del strip: el artefacto de validate solo vale si su
+  // gsh es el vivo del snapshot; si es de otro estado se declara vencido.
+  const snapGsh = String(s.gsh || '').slice(0, 12);
+  const valM = bat.find((m) => m.id === 'validate');
+  const artGsh = String(valM?.check?.detail || '').match(/gsh ([0-9a-f]+)/i)?.[1] || '';
+  const valVencido = Boolean(valM && snapGsh && artGsh && !snapGsh.startsWith(artGsh));
   const shortBat = (m) => {
+    if (m.id === 'validate' && valVencido) return 'vencido';
     if (m.id === 'battery') return String(m.display).match(/\d+\/\d+/)?.[0] || m.display;
-    if (m.id === 'restore') return '70/70 · hijo';
+    if (m.id === 'restore') return String(m.display).split('·').slice(0, 2).join('·').trim();
     return m.display;
   };
-  const aborted = ctx.chain.filter((c) => c.estado === 'abortado').length;
+  const aborted = s.counts?.changesets_aborted ?? ctx.chain.filter((c) => c.estado === 'abortado').length;
   return `
   <div class="page">
     <div class="page-head">
       <div>
-        <p class="eyebrow">flujo · ${esc(ctx.scope)}</p>
-        <h1 class="h-serif h-xl">El plano y la película</h1>
-        <p class="lead">DFD jerárquico dirigido: N0 agrega, N1 procesos, N2 procesos→módulos, N3 módulo→archivo→símbolo. La estela conserva la cadena, los rechazos y los incidentes.</p>
+        <p class="eyebrow">el proceso · ${esc(ctx.scope)}</p>
+        <h1 class="h-serif h-xl">El camino de un cambio, paso a paso</h1>
+        <p class="lead">Cómo una propuesta se vuelve un hecho verificado: se prueba en una copia, la pared la rechaza si miente (y dice por qué), se sella con huella (hash) y queda en la historia firmada. Los números de arriba salen de la base viva y de sus artefactos; si un artefacto está vencido, se declara vencido.</p>
       </div>
       <span class="spacer"></span>
       <div class="row wrap">
@@ -32,21 +39,26 @@ export function render(ctx) {
     </div>
 
     <div class="battery-strip">
-      ${bat.map((m) => `<div class="battery"><div class="n">${esc(shortBat(m))}</div><div class="l">${esc(m.label)}</div><div class="s ${m.check?.status === 'red' ? 'bad' : ''}">${esc(m.check?.code || 'sin check')}</div></div>`).join('')}
+      ${bat.map((m) => {
+        const vencido = m.id === 'validate' && valVencido;
+        const sub = vencido ? `artefacto ${artGsh}… ≠ vivo ${snapGsh}…` : (m.check?.code || 'sin check');
+        const bad = m.check?.status === 'red' || vencido || (m.check?.status && m.check.status !== 'green');
+        return `<div class="battery"><div class="n">${esc(shortBat(m))}</div><div class="l">${esc(m.label)}</div><div class="s ${bad ? 'bad' : ''}">${esc(sub)}</div></div>`;
+      }).join('')}
     </div>
 
     <section class="section">
-      <div class="section-head"><h2>Dos vistas separadas</h2><span class="line"></span>
+      <div class="section-head"><h2>El mismo camino, dos miradas</h2><span class="line"></span>
         <div class="seg" id="flow-view-mode" role="group" aria-label="Tipo de vista">
-          <button type="button" data-flow-view="dfd" class="is-on">DFD jerárquico</button>
-          <button type="button" data-flow-view="payload">DFD · dato que viaja</button>
-          <button type="button" data-flow-view="stages">Flujo de proceso · etapas</button>
+          <button type="button" data-flow-view="stages" class="is-on">El camino (etapas)</button>
+          <button type="button" data-flow-view="dfd">El plano técnico (DFD)</button>
+          <button type="button" data-flow-view="payload">Dato que viaja</button>
         </div>
         <span class="check-chip" id="hierarchy-check">jerarquía —</span>
         <div class="seg" id="dfd-levels" role="group" aria-label="Nivel de detalle"></div>
       </div>
-      <p class="tiny dim" style="margin-bottom:8px"><strong>DFD</strong> = viaje del dato: origen → transformación → destino, con el payload nombrado y niveles N0..N3. <strong>Flujo de proceso</strong> = etapas de decisión (propuesta → … → monitor), con fecha y sha. No se mezclan.</p>
-      <div id="flow-panel-dfd">
+      <p class="tiny dim" style="margin-bottom:8px"><strong>El camino</strong> = las etapas que recorre todo cambio, con eventos reales. <strong>El plano técnico (DFD)</strong> = el mapa de procesos y datos para auditar: qué entra, qué lo transforma y qué sale. Empieza por el camino; baja al plano solo si quieres auditar.</p>
+      <div id="flow-panel-dfd" hidden>
       <div class="flow-grid">
         <div class="dfd">
           <div class="row wrap" style="justify-content:space-between;margin-bottom:6px;gap:8px">
@@ -101,9 +113,10 @@ export function render(ctx) {
         <p class="small muted">Cada fila nombra el dato que viaja (payload), su origen, su transformación y su destino. Es el DFD; no son etapas de decisión. Las aristas trazadas se derivan de <code>dependencies</code> (<code>implementa</code>, <code>deriva</code>, <code>autoriza</code>) y de <code>flows</code>: son relaciones declaradas, no decoración; pulsa una para ver su payload declarado.</p>
         <div class="table-wrap"><table><thead><tr><th>nivel</th><th>flujo</th><th>payload (dato que viaja)</th><th>origen → destino</th></tr></thead><tbody id="payload-table"><tr><td colspan="4" class="skeleton">cargando payloads…</td></tr></tbody></table></div>
       </div>
-      <div id="flow-panel-stages" hidden data-testid="flow-stages-view">
-        <p class="small muted">Etapas del proceso de decisión, con eventos reales (<code>/api/session</code> + SSE). Si no hay evento &lt;30 s se muestra <b>sesión inactiva · histórico fechado</b>: nunca se simula movimiento. Cada etapa enlaza al evento real en la vista Sesión.</p>
+      <div id="flow-panel-stages" data-testid="flow-stages-view">
+        <p class="small muted">Cada cambio recorre este camino. Si la pared detecta una mentira (sin evidencia, hash viejo, impacto sin declarar), el cambio no entra: queda registrado como rechazo con su motivo, visible en la estela. Si no hay evento &lt;30 s se muestra <b>sesión inactiva · histórico fechado</b>: nunca se simula movimiento.</p>
         <div id="stages-list" class="board-grid"></div>
+        <p class="tiny dim" style="margin-top:8px">Conteos sobre la ventana de eventos cargada (no son totales del SSoT). «Check» aquí son controles de la propia sesión — el validate de verdad es la tarjeta de arriba.</p>
       </div>
     </section>
 
@@ -127,6 +140,19 @@ const EVENT_EXPLAIN = {
   abort: 'Changeset abortado: no se aplicó. Se lee como spec para corregir el siguiente intento.',
   reject: 'Negativa que disparó: el cambio no entró. El código y el artefacto dicen por qué.',
   incident: 'Hallazgo con evidencia: sesión, comando, salida y razonamiento registrado.',
+};
+
+// F22-Q-V62 · los rechazos frecuentes traducidos (conteo real en la BD):
+// la pared no dice «no» a secas — dice qué faltó, en llano.
+const REJECT_EXPLAIN = {
+  PREFLIGHT_IMPACTO_INCOMPLETO: 'Faltó declarar a quién afecta el cambio (el grafo lo calculó y la propuesta no lo citó completo).',
+  PREFLIGHT_IMPACTO_TRANSITIVO_INCOMPLETO: 'Faltó declarar a quién afecta indirectamente, en cadena.',
+  PREFLIGHT_IMPACTO_EXIGIDO: 'El cambio toca algo con dependientes y la propuesta llegó sin análisis de impacto.',
+  PREFLIGHT_IMPACTO_INVISIBLE: 'La propuesta cita algo que no existe en el grafo: no se inventan nodos.',
+  PREFLIGHT_BATTERY_LOG_REUTILIZADO: 'La prueba de batería adjunta ya se usó en otro cambio: hace falta una corrida nueva, no la misma evidencia dos veces.',
+  PREFLIGHT_BATTERY_EXIGIDA: 'Falta la prueba de batería: correrla antes de pedir entrar.',
+  PREFLIGHT_RUTA_PROTEGIDA: 'Ruta protegida: por ahí no se escribe; todo entra por la puerta.',
+  PREFLIGHT_NO_JSON: 'La propuesta no era un JSON válido: no se pudo ni leer.',
 };
 
 export function mount(host, ctx) {
@@ -327,10 +353,10 @@ export function mount(host, ctx) {
     }
     renderEvents();
     const d = e.data;
-    const why = `<p class="tour-why">${esc(EVENT_EXPLAIN[kind] || 'Evento registrado en la estela.')}</p>`;
+    const why = `<p class="tour-why">${esc(EVENT_EXPLAIN[kind] || 'Evento registrado en la estela.')}</p>${kind === 'reject' && REJECT_EXPLAIN[d.code] ? `<p class="tour-why"><strong>${esc(REJECT_EXPLAIN[d.code])}</strong></p>` : ''}`;
     if (kind === 'changeset' || kind === 'abort') {
       detail.innerHTML = `${why}<strong>#${esc(d.id)} · ${esc(d.estado)}</strong><p>${esc(d.motivo)}</p>
-        <div class="kv"><dt>finding</dt><dd class="mono">changeset #${esc(d.id)}</dd>
+        <div class="kv"><dt>registro</dt><dd class="mono">changeset #${esc(d.id)}</dd>
         <dt>sesión</dt><dd class="mono">${esc(d.tasks || 'sin tarea enlazada')}</dd>
         <dt>comando</dt><dd class="mono">tgd_amend --expect-hash</dd>
         <dt>hash antes</dt><dd class="mono">${esc(shortHash(d.state_hash_before, 18))}</dd>
@@ -339,10 +365,10 @@ export function mount(host, ctx) {
     } else if (kind === 'reject') {
       detail.innerHTML = `${why}<strong>${esc(d.code)}</strong><p>${esc(d.detalle)}</p>
         <div class="kv"><dt>finding</dt><dd class="mono">preflight_reject #${esc(d.id)}</dd>
-        <dt>sesión</dt><dd class="mono">${esc(d.agente_id || '—')}</dd>
+        <dt>sesión</dt><dd class="mono">${esc(d.agente_id && d.agente_id !== 'desconocido:x@x' ? d.agente_id : 'sin agente declarado')}</dd>
         <dt>comando</dt><dd class="mono">tgd_preflight.py</dd>
         <dt>spec sha</dt><dd class="mono">${esc(d.spec_sha256 || '—')}</dd>
-        <dt>ruta</dt><dd class="mono">${esc(d.ruta_spec || '—')}</dd></div>`;
+        <dt>ruta</dt><dd class="mono">${esc(String(d.ruta_spec || '—').split(/[\\/]/).pop())}</dd></div>`;
     } else {
       detail.innerHTML = `${why}<strong>${esc(d.finding_id)} · ${esc(d.tipo)}</strong><p>${esc(d.objetivo)}</p>
         <div class="kv"><dt>finding</dt><dd class="mono">${esc(d.finding_id)}</dd>
@@ -528,7 +554,7 @@ export function mount(host, ctx) {
   ]).then(([h, f, ss]) => {
     hierarchy = h; flows = f; liveSession = ss; events = allEvents();
     const stagesList = host.querySelector('#stages-list');
-    if (stagesList && ss?.flow?.stages) stagesList.innerHTML = ss.flow.stages.map((x) => `<div class="board-cell ${x.status === 'activo' ? 'is-fresh' : ''}"><span class="eyebrow">${esc(x.label)}</span><strong>${fmtInt(x.count)}</strong><span class="mono-s dim">${esc(x.role)} · ${esc(x.status)}</span><span class="mono-s dim">último ${esc(shortDate(x.last_ts))}</span><a href="#/session" class="mono-s dim">ver evento</a></div>`).join('');
+    if (stagesList && ss?.flow?.stages) stagesList.innerHTML = ss.flow.stages.map((x, i) => `<div class="board-cell ${x.status === 'activo' ? 'is-fresh' : ''}"><span class="eyebrow">${i + 1} · ${esc(x.label)}</span><strong>${fmtInt(x.count)}</strong><span class="small muted">${esc(x.simple || '')}</span><span class="mono-s dim">${esc(x.role)} · ${esc(x.status)} · último ${esc(shortDate(x.last_ts))}</span><a href="#/session" class="mono-s dim">ver evento</a></div>`).join('');
     const payloadRows = (f.flows || f.items || []).map((x) => `<tr><td class="mono">${esc(x.nivel || x.level || '')}</td><td>${esc(x.etiqueta || x.label || x.id || '')}</td><td class="small">${esc(x.composicion || x.payload || x.descripcion || 'sin payload nombrado')}</td><td class="mono-s dim">${esc(x.origen || x.source || '—')} → ${esc(x.destino || x.target || '—')}</td></tr>`).join('');
     const payloadTable = host.querySelector('#payload-table');
     if (payloadTable) payloadTable.innerHTML = payloadRows || '<tr><td colspan="4" class="dim">sin flujos con payload declarado</td></tr>';

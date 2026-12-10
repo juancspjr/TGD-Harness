@@ -21,7 +21,7 @@ const EXACT = {
   'H02': { simple: 'check de cadena', what: 'Verifica la cadena de changesets y sus hashes.', why: 'Una cadena rota invalida la historia.', fix: 'Revisa el changeset que rompió la cadena; no la repares a mano.' },
   'F09': { simple: 'check de contratos AST', what: 'Comprueba los contratos de símbolos y conexiones del motor.', why: 'Un contrato roto puede romper llamadas reales.', fix: 'Revisa el contrato afectado y vuelve a correr el check.' },
   'CAP-02': { simple: 'cobertura de capacidades', what: 'Mide capacidades declaradas frente a las que tienen módulos y checks.', why: 'Una capacidad sin módulo es una promesa vacía.', fix: 'Declara el módulo o retira la capacidad.' },
-  'VALIDATE': { simple: 'validador del taller', what: 'Corre 70 checks sobre el estado vivo.', why: 'Es la foto forense del SSoT.', fix: 'Si no está en 70/70, no publiques.' },
+  'VALIDATE': { simple: 'validador del taller', what: 'Corre cada check del gate sobre el estado vivo.', why: 'Es la foto forense del SSoT.', fix: 'Si no está todo en verde al mismo GSH, no publiques.' },
   'FARO': { simple: 'índice de salud', what: 'Compuesto de validate, batería y juez al mismo GSH.', why: 'Resume si el estado es publicable.', fix: 'Si no es publicable, mira el motivo y no lo normalices.' },
   'PANEL-SSOT': { simple: 'panel de deudas', what: 'Deudas abiertas con dueño y plazo.', why: 'Una deuda oculta no se puede gobernar.', fix: 'Asigna dueño y plazo; no la borres.' },
   'ADVERSARIAL-VERIFIED': { simple: 'batería verificada', what: 'La batería adversarial pasó sobre copias.', why: 'Prueba que las negativas siguen disparando.', fix: 'Si falla, revisa la negativa concreta y su artefacto.' },
@@ -244,7 +244,7 @@ export const METRIC_EXAMPLES = {
     { tone: 'gray', label: 'Sin datos', value: 'sin manifiesto', detail: 'no se puede juzgar; falta el artefacto.' },
   ],
   validate: [
-    { tone: 'green', label: 'Bueno', value: '70/70 VERDE', detail: 'todos los checks conformes al mismo GSH.' },
+    { tone: 'green', label: 'Bueno', value: 'todo VERDE', detail: 'todos los checks conformes al mismo GSH (denominador vivo en la tarjeta).' },
     { tone: 'red', label: 'Malo', value: 'ROJO', detail: 'un check falla; p. ej. JERARQUIA_DECRECIENTE.' },
     { tone: 'gray', label: 'Sin datos', value: 'sin corrida', detail: 'no hay evidencia reciente; no es un verde.' },
   ],

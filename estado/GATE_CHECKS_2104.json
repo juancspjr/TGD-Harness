@@ -1,0 +1,12 @@
+{
+ "n": 72,
+ "declaracion": 0,
+ "pura": 0,
+ "estructural": 0,
+ "cumplimiento": 72,
+ "gsh": "226c2d2e45684430675bc1de9f10dc92425cd7fbabcf9b0236f0892f3f482500",
+ "fuente": "validate final tras mejoras V62 + molde genesis2 (#2091-#2104; #2094 abortado registrado)",
+ "detalle": "estado/SPECS_V62/V62_FINAL_validate_0.json",
+ "conversiones": [],
+ "pendientes": []
+}

@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `30bc615167505669f8c93bd7f17dbf556bbf014853e01ba2b04d426a5eb9f9de` · 193 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `226c2d2e45684430675bc1de9f10dc92425cd7fbabcf9b0236f0892f3f482500` · 195 registros · 199 criterios verificables
 
 ## Índice
 
@@ -123,6 +123,8 @@
 | ADR-HQ-EXTRAER-TREE | extraer_contrato reusa el árbol AST cacheado (sin re-parsear) | accepted | 0 |
 | ADR-HQ-FAM-OVERLAP | Batería: familias f15/f16 solapadas con el pool (worker por PID) | accepted | 0 |
 | ADR-HQ-FAM-PARALELAS | Batería: familias f15/f16 en paralelo entre sí (solape con pool descartado por medido) | accepted | 0 |
+| ADR-HQ-FLOW-BASELINE | Baseline TALLER_WRITE con nombre canónico 10_Frontend/ (corrección de #2103) | accepted | 0 |
+| ADR-HQ-FLOW-CLARO | Flujo legible y veraz: etapas por defecto, strip con artefacto vencido declarado, rechazos traducidos | accepted | 0 |
 | ADR-HQ-FRESCO-DB | Base fresca: derivación FK-segura y micro-test autocontenido (DIAG/H06) | accepted | 0 |
 | ADR-HQ-FRONTEND-CICLO | Frontend y flujo en vivo: campos declarados, aristas explicadas y movimiento real | accepted | 0 |
 | ADR-HQ-HANDOFF-HEAD | Correcci?n gobernada de cabeceras de HANDOFF y HQ | accepted | 0 |
@@ -1362,6 +1364,18 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** Corrección del solape de #2092, descartado por medido: en la batería final completa la familia f16, compitiendo con 8 workers sobre 4 núcleos, superó su timeout de 900 s y la corrida murió sin veredicto (rc=1). La forma segura conserva la mitad del ahorro: f15 y f16 corren en hilos concurrentes ENTRE SÍ antes del pool (ahorro: la más corta deja de sumar en serie), con la máquina dedicada a ellas como hasta ahora, y los tests de familia entran al pool con la cache lista (H11 intacto). Sandbox en copia: subconjunto de 5 tests 5/5 en 212s. El worker por PID de #2092 se conserva.
+
+## ADR-HQ-FLOW-BASELINE — Baseline TALLER_WRITE con nombre canónico 10_Frontend/ (corrección de #2103)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Correccion de registro de #2103: las filas store_record_upsert se escribieron con registro 'file:taller/10_Frontend/...' y la linea base gobernada usa 'file:10_Frontend/...' (relativo a taller/), por lo que TALLER_WRITE_GOVERNED siguio viendo delta en los 3 archivos. Este changeset escribe las filas con el nombre canonico y el sha256 vigente de cada archivo. Las filas con prefijo taller/ quedan huerfanas declaradas (no hay op de borrado; el gate lee solo el nombre canonico). Sin cambios de contenido en los archivos.
+
+## ADR-HQ-FLOW-CLARO — Flujo legible y veraz: etapas por defecto, strip con artefacto vencido declarado, rechazos traducidos
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** La vista Flujo se reorienta al usuario no-tecnico (evaluacion exhaustiva en estado/HQ_234/FLOW_EVAL_V62.md): por defecto muestra El camino de un cambio (etapas numeradas con el texto simple que el backend ya servia), con el DFD como vista tecnica secundaria. El strip deja de mentir por omision: validate solo se muestra verde si el gsh de su artefacto es el vivo del snapshot (si no, VENCIDO con ambos gsh); restore sin hardcode 70/70 (fecha y conteo reales del drill); criterios no-verde se marca; abortos con denominador total del snapshot. Los rechazos frecuentes se traducen en llano (8 codigos reales de la BD) y la ruta de spec se recorta (sin rutas absolutas). Glosario/ayuda sin denominadores congelados. Sin cambio de backend ni de datos: solo presentacion veraz de lo que ya existe. Diagrama del camino en estado/ARCHIFY_234/tgd-camino-v62.html (archify finalize pass).
 
 ## ADR-HQ-FRESCO-DB — Base fresca: derivación FK-segura y micro-test autocontenido (DIAG/H06)
 

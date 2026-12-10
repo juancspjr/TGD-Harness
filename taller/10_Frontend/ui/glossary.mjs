@@ -22,7 +22,7 @@ export const GLOSSARY = {
   outbox: { d: 'Bandeja de propuestas fuera del SSoT; la puerta decide si se aplican.', check: 'H-P1', href: '#/intake' },
   gate: { d: 'Puerta que coteja el cambio contra la ley y la evidencia; puede abortar.', check: 'GATE-PLAN', href: '#/audit' },
   faro: { d: 'Índice compuesto de salud publicable; exige validate, batería y juez al mismo GSH.', check: 'FARO', href: '#/audit' },
-  validate: { d: 'Validador forense del taller; 70 checks sobre el estado vivo.', check: 'VALIDATE', href: '#/audit' },
+  validate: { d: 'Validador forense del taller; corre cada check del gate sobre el estado vivo.', check: 'VALIDATE', href: '#/audit' },
   changeset: { d: 'Transacción append-only de la puerta; los abortos también se conservan.', check: 'H02', href: '#/flow' },
   aborto: { d: 'Changeset rechazado; se lee como spec, no se borra.', check: 'H02', href: '#/flow' },
   batería: { d: 'Suite adversarial sobre copias; mide que las negativas sigan disparando.', check: 'ADVERSARIAL-VERIFIED', href: '#/audit' },

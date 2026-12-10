@@ -1,0 +1,190 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Del pedido a la verdad: así trabaja TGD",
+    "visual_preset": "signal-flow",
+    "quality_profile": "showcase",
+    "output": ".archify/workflow-tgd-camino-20261210-191516/tgd-camino-v62.html"
+  },
+  "lanes": [
+    {
+      "id": "pide",
+      "label": "Quién lo pide"
+    },
+    {
+      "id": "pared",
+      "label": "La pared (preflight)",
+      "variant": "exception"
+    },
+    {
+      "id": "prueba",
+      "label": "Las pruebas (copias desechables)"
+    },
+    {
+      "id": "sello",
+      "label": "El sello y la historia"
+    }
+  ],
+  "groups": [
+    {
+      "id": "rechazo_path",
+      "label": "Si miente, no entra",
+      "lane": "pared",
+      "fromCol": 1,
+      "toCol": 2,
+      "variant": "security"
+    },
+    {
+      "id": "evidencia_path",
+      "label": "Evidencia antes que palabra",
+      "lane": "prueba",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "dashed"
+    }
+  ],
+  "mainPath": [
+    "propuesta",
+    "preflight",
+    "sandbox",
+    "bateria",
+    "puerta",
+    "historia"
+  ],
+  "nodes": [
+    {
+      "id": "propuesta",
+      "lane": "pide",
+      "col": 0,
+      "type": "external",
+      "label": "Tu propuesta",
+      "sublabel": "fuera del sistema todav?a",
+      "width": 150
+    },
+    {
+      "id": "preflight",
+      "lane": "pared",
+      "col": 1,
+      "type": "security",
+      "label": "La pared mide",
+      "sublabel": "forma + a quién afecta",
+      "tag": "sin evidencia no pasa",
+      "width": 150
+    },
+    {
+      "id": "rechazo",
+      "lane": "pared",
+      "col": 2,
+      "type": "security",
+      "label": "Rechazada con motivo",
+      "sublabel": "queda registrada, se corrige",
+      "width": 150
+    },
+    {
+      "id": "sandbox",
+      "lane": "prueba",
+      "col": 2,
+      "type": "backend",
+      "label": "Copia desechable",
+      "sublabel": "se ataca sin tocar lo real",
+      "width": 150
+    },
+    {
+      "id": "bateria",
+      "lane": "prueba",
+      "col": 3,
+      "type": "backend",
+      "label": "Batería: 97 pruebas",
+      "sublabel": "97 mentiras cazadas",
+      "tag": "97/97 o no abre",
+      "width": 150
+    },
+    {
+      "id": "puerta",
+      "lane": "sello",
+      "col": 4,
+      "type": "security",
+      "label": "La puerta sella",
+      "sublabel": "hash antes → después",
+      "tag": "sin sello no entra",
+      "width": 150
+    },
+    {
+      "id": "historia",
+      "lane": "sello",
+      "col": 5,
+      "type": "database",
+      "label": "Verificaci?n e historia",
+      "sublabel": "72 checks + manifiesto firmado",
+      "width": 176
+    },
+    {
+      "id": "molde",
+      "lane": "prueba",
+      "col": 4,
+      "type": "cloud",
+      "label": "Molde e hijos",
+      "sublabel": "nacen verificados 72/72",
+      "width": 150
+    }
+  ],
+  "edges": [
+    {
+      "id": "llega",
+      "from": "propuesta",
+      "to": "preflight",
+      "label": "llega como spec (JSON)",
+      "variant": "default"
+    },
+    {
+      "id": "honesta",
+      "from": "preflight",
+      "to": "sandbox",
+      "label": "si la forma es honesta",
+      "variant": "emphasis"
+    },
+    {
+      "id": "miente",
+      "from": "preflight",
+      "to": "rechazo",
+      "label": "si miente",
+      "variant": "security"
+    },
+    {
+      "id": "corrige",
+      "from": "rechazo",
+      "to": "propuesta",
+      "label": "se corrige y se reintenta",
+      "variant": "dashed"
+    },
+    {
+      "id": "ataca",
+      "from": "sandbox",
+      "to": "bateria",
+      "label": "se ataca la copia",
+      "variant": "default"
+    },
+    {
+      "id": "abre",
+      "from": "bateria",
+      "to": "puerta",
+      "label": "97/97 o no abre",
+      "variant": "emphasis"
+    },
+    {
+      "id": "nacen",
+      "from": "historia",
+      "to": "molde",
+      "label": "de ahí nacen hijos",
+      "variant": "dashed"
+    },
+    {
+      "id": "sella-verifica",
+      "from": "puerta",
+      "to": "historia",
+      "label": "sello + verificaci?n 72 checks",
+      "variant": "emphasis"
+    }
+  ]
+}

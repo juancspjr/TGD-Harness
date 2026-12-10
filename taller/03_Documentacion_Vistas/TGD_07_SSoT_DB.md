@@ -2,7 +2,7 @@
 
 > Este documento describe `tgd_core.db`, la fuente única de verdad del Taller 3.0. Se genera desde la propia base (ADR-010): el esquema se lee con PRAGMA, no se recuerda de memoria.
 >
-> GLOBAL_STATE_HASH: `30bc615167505669f8c93bd7f17dbf556bbf014853e01ba2b04d426a5eb9f9de`
+> GLOBAL_STATE_HASH: `226c2d2e45684430675bc1de9f10dc92425cd7fbabcf9b0236f0892f3f482500`
 
 ## El paradigma
 
@@ -21,7 +21,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 
 ## Esquema — tablas y columnas
 
-### `audit_findings` — 2457 fila(s)
+### `audit_findings` — 2459 fila(s)
 
 
 
@@ -53,7 +53,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | contenido | TEXT | — |
 | referencia | TEXT | — |
 
-### `audit_sessions` — 2618 fila(s)
+### `audit_sessions` — 2622 fila(s)
 
 
 
@@ -197,11 +197,11 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | capability_id | TEXT | PK |
 | op | TEXT | PK |
 
-### `changeset_outcome` — 2020 fila(s) al render de esta vista
+### `changeset_outcome` — 2022 fila(s) al render de esta vista
 
 denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin consulta de memoria (ADR-019; diario del juez). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
-### `changeset_spec` — 1938 fila(s)
+### `changeset_spec` — 1940 fila(s)
 
 
 
@@ -212,7 +212,7 @@ denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin con
 | spec_json | TEXT | — |
 | ts | TEXT | — |
 
-### `changesets` — 2102 fila(s) al render de esta vista
+### `changesets` — 2104 fila(s) al render de esta vista
 
 transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -231,7 +231,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | bytes | INTEGER | — |
 | finding_id | TEXT | — |
 
-### `checkpoint_blocks` — 5180 fila(s)
+### `checkpoint_blocks` — 5186 fila(s)
 
 
 
@@ -251,7 +251,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | policy_ref | TEXT | — |
 | created_at | TEXT | — |
 
-### `checkpoint_coverage` — 5184 fila(s)
+### `checkpoint_coverage` — 5190 fila(s)
 
 
 
@@ -315,7 +315,7 @@ criterios verificables con código estable, por decisión
 | firma | TEXT | — |
 | firmada_en | TEXT | — |
 
-### `decisions` — 467 fila(s)
+### `decisions` — 469 fila(s)
 
 Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 
@@ -353,7 +353,7 @@ observaciones del juez (diario; crece con cada validación). Contador vivo recal
 | recibo | TEXT | — |
 | estado | TEXT | — |
 
-### `dependencies` — 1712 fila(s)
+### `dependencies` — 1714 fila(s)
 
 grafo de impacto: aristas tipadas autoriza/implementa/valida/afecta/deriva; decaen con estado/motivo (event sourcing, ADR-015), jamás DELETE físico
 
@@ -477,7 +477,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | detalle | TEXT | — |
 | ts | TEXT | — |
 
-### `impact_analyses` — 41999 fila(s)
+### `impact_analyses` — 42098 fila(s)
 
 
 
@@ -571,7 +571,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | scope | TEXT | — |
 | proyecto_id | TEXT | — |
 
-### `preflight_rejects` — 297 fila(s)
+### `preflight_rejects` — 298 fila(s)
 
 
 
@@ -611,7 +611,7 @@ metadatos del SSoT (versión, hash global publicado, fundación)
 | key | TEXT | PK |
 | value | TEXT | — |
 
-### `store_records` — 64 fila(s)
+### `store_records` — 69 fila(s)
 
 registros de almacén §9 con su composición gramatical
 
@@ -708,7 +708,7 @@ almacenes D1–D9 y particiones de D4, con escritor único
 | motivo | TEXT | — |
 | fecha | TEXT | — |
 
-### `tasks` — 1926 fila(s)
+### `tasks` — 1928 fila(s)
 
 
 
@@ -2172,6 +2172,8 @@ erDiagram
 | ADR-HQ-EXTRAER-TREE | tgd_taller_write | autoriza | active |
 | ADR-HQ-FAM-OVERLAP | tgd_taller_write | autoriza | active |
 | ADR-HQ-FAM-PARALELAS | tgd_taller_write | autoriza | active |
+| ADR-HQ-FLOW-BASELINE | tgd_taller_write | autoriza | active |
+| ADR-HQ-FLOW-CLARO | tgd_taller_write | autoriza | active |
 | ADR-HQ-FRESCO-DB | tgd_taller_write | autoriza | active |
 | ADR-HQ-FRONTEND-CICLO | tgd_taller_write | autoriza | active |
 | ADR-HQ-HANDOFF-HEAD | tgd_taller_write | autoriza | active |
@@ -5874,6 +5876,8 @@ erDiagram
 | 2100 | F22-Q-V62 grafo: derivar aristas usa desde contracts (contract_sync raiz) — OBS-2 tras #2099 | 5 | aplicado | `9d834d722a… → bc0f93b0e5…` |
 | 2101 | F22-Q-V62 motor: A01/A03/CAP-01/CAP-05 NO_APLICA por perfil agnostico sin opt-in (dominio no se siembra) | 4 | aplicado | `bc0f93b0e5… → 6b7f0119c2…` |
 | 2102 | F22-Q-V62 molde: sincronizar nucleo con motor mejorado (extraer-tree, familias, workers, hash-pyc, check54-tree, perfil) — hijo fresco 72/72 | 4 | aplicado | `6b7f0119c2… → 30bc615167…` |
+| 2103 | F22-Q-V62 frontend: vista Flujo en llano (etapas por defecto, strip veraz, rechazos traducidos) + diagrama Archify del camino | 6 | aplicado | `30bc615167… → 6d21f1c8de…` |
+| 2104 | F22-Q-V62 frontend: baseline TALLER_WRITE canonica (10_Frontend/...) tras #2103 — filas con prefijo taller/ quedan huerfanas declaradas | 6 | aplicado | `6d21f1c8de… → 226c2d2e45…` |
 
-Contadores al render: changesets **2102** · defect_log **76801** · views **16** · changeset_outcome **2020** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
+Contadores al render: changesets **2104** · defect_log **76801** · views **16** · changeset_outcome **2022** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
 
