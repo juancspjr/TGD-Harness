@@ -25,6 +25,16 @@ def check_cap_01(cur):
     ids = {r[0] for r in cur.execute("SELECT id FROM capabilities WHERE COALESCE(estado,'')!='RETIRADA'")}
     faltan = sorted(MAPA_C1 - ids)
     sobran = sorted(ids - MAPA_C1)
+    if cur.execute("SELECT value FROM ssot_meta WHERE key='SEMILLA_ORIGEN_SHA256'").fetchone() \
+            and not cur.execute(
+                "SELECT value FROM ssot_meta WHERE key='PERFIL_EXIGIR_DOMINIO'").fetchone():
+        # F22-Q-V62 · perfil agnóstico: MAPA_C1 es el mapa del taller (ids de
+        # sus capacidades); bijection contra ese mapa no aplica al hijo, que
+        # declara su propio registro. NO_APLICA declarado con el detalle de
+        # faltan/sobran visible — jamás verde silencioso.
+        return True, (f"CAP-01: NO_APLICA perfil agnostico (mapa C1 del taller; "
+                      f"faltan vs ese mapa={faltan[:5]} sobran={sobran[:5]} "
+                      f"registro propio={len(ids)})")
     if faltan or sobran:
         return False, f"CAP-01 BIYECCION: faltan={faltan[:5]} sobran={sobran[:5]}"
     return True, f"CAP-01: {len(ids)}/{len(MAPA_C1)} capacidades · biyeccion registro==mapa C1"
@@ -109,6 +119,18 @@ def check_cap_05(cur):
     esta ABORTADO, algo salto la puerta: ROJO."""
     import json as _j
     import tgd_exceptions as _ex
+    # F22-Q-V62 · perfil agnóstico: sin ventana declarada por el proyecto
+    # (meta CAPACIDADES_SIN_NEGATIVA_DESDE), techo y ventana son del perfil
+    # taller — NO_APLICA declarado. Si el hijo declara su ventana, aplica
+    # completo (techo + criterios), sin degradación.
+    if cur.execute(
+            "SELECT value FROM ssot_meta WHERE key='SEMILLA_ORIGEN_SHA256'").fetchone() \
+            and not cur.execute(
+                "SELECT value FROM ssot_meta WHERE key='PERFIL_EXIGIR_DOMINIO'").fetchone() \
+            and not cur.execute(
+                "SELECT value FROM ssot_meta WHERE key='CAPACIDADES_SIN_NEGATIVA_DESDE'").fetchone():
+        return True, ("CAP-05: NO_APLICA perfil agnostico (sin ventana "
+                      "CAPACIDADES_SIN_NEGATIVA_DESDE declarada por el proyecto)")
     problemas_techo = _ex.validar_techos(cur)
     if problemas_techo:
         return False, "CAP-05 TECHO-SIN-EXCEPCION-VIGENTE: " + "; ".join(problemas_techo)

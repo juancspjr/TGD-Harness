@@ -2,13 +2,13 @@
 
 > README dinámico: lo regenera P9 (Generador de README) desde el SSoT tras cada cambio estructural (PDR-005). No se escribe a mano ni envejece.
 >
-> GLOBAL_STATE_HASH: `9703da7902150754677788ad88cc6e1795d5d4ce4e136336644587dbccf64770`
+> GLOBAL_STATE_HASH: `30bc615167505669f8c93bd7f17dbf556bbf014853e01ba2b04d426a5eb9f9de`
 
 El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`, ADR-010). La tríada documental, el README y los diagramas son vistas regeneradas por script; la coherencia no se declara, se calcula.
 
 ## Estado del sistema
 
-- Decisiones Nivel 1: **462** (188 ADRs · 273 PDRs)
+- Decisiones Nivel 1: **467** (193 ADRs · 273 PDRs)
 - Criterios verificables con código estable: **319**
 - Procesos en el DFD: **40** · Almacenes D1–D9: **29**
 - Flujos activos (rutas): **100** · Átomos del diccionario: **169**
@@ -40,7 +40,7 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_canon.py` | 1 | 0 | — |
 | `tgd_capability_check.py` | 10 | 5 | ADR-074 |
 | `tgd_capability_registry.py` | 7 | 1 | ADR-074 |
-| `tgd_check_54.py` | 10 | 1 | ADR-027 ADR-042 ADR-053 ADR-068 ADR-069 |
+| `tgd_check_54.py` | 10 | 2 | ADR-027 ADR-042 ADR-053 ADR-068 ADR-069 |
 | `tgd_checkpoint_anchors.py` | 4 | 2 | — |
 | `tgd_checkpoint_integration.py` | 3 | 1 | — |
 | `tgd_checkpoint_legacy.py` | 10 | 2 | — |

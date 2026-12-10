@@ -203,7 +203,66 @@ SLICES = {
         negativa='Si una familia vuelve a superar su timeout en la bateria final, se revierte a serie completa sin solape.',
         proof_log='BATERIA_V62_SLICE_M.log', proof_bateria='2/2',
         extras_nodos=['ADR-014', 'ADR-016', 'ADR-019', 'ADR-033', 'ADR-035', 'ADR-037', 'ADR-HQ-VALIDATE-SOLO', 'ADR-HQ-BAT-SOLO-B', 'ADR-HQ-BAT-SOLO-C', 'ADR-HQ-BAT-SOLO-D', 'ADR-HQ-MICROTEST-FIX', 'ADR-HQ-FRESCO-DB', 'ADR-HQ-MOLDE-VIVO', 'ADR-HQ-MOLDE-CIERRE-GENESIS', 'ADR-HQ-EXTRAER-TREE', 'ADR-HQ-FAM-OVERLAP', 'ADR-HQ-WORKERS-CORES', 'ADR-HQ-PERFIL-AGNOSTICO', 'ADR-MICROTEST-CTX', 'tgd_amend.py', 'tgd_battery_f10.py', 'tgd_battery_f11.py', 'tgd_battery_f11b.py', 'tgd_battery_f11c.py', 'tgd_battery_f8.py', 'tgd_battery_f9.py', 'tgd_battery_parallel.py', 'tgd_cache.py', 'tgd_package.py'],
+        extras_trans=['tgd_battery_f11d.py', 'tgd_graph.py', 'tgd_testsel.py', 'tgd_battery_f15.py', 'tgd_broker.py', 'tgd_ciclo.py', 'tgd_connections_index.py', 'tgd_cycle_audit.py', 'tgd_delivery.py', 'P-HQ-WRITE-CHECK', 'tgd_doc_status.py', 'tgd_epistemic_status.py']),
+    'P': dict(
+        decision_id='ADR-HQ-PYCACHE-HASH',
+        title='Batería: snapshot con bytecode hash-validado (PEP 552), nunca por timestamp',
+        txt=('El snapshot de la batería precompila el motor con pycache CHECKED_HASH (hash del fuente, PEP 552) '
+             'y cada copia hereda ese __pycache__. Medido en prototipo: con pyc por timestamp, una mutación que '
+             'conserva mtime y tamaño sirve código RANCIO en silencio (viejo tras mutar); con hash, la misma '
+             'mutación se detecta y recompila (nuevo). Filo timestamp descartado por inseguro aunque era igual '
+             'de rápido. Ahorro medido por subproceso: validate de 2 checks 2,85s -> 2,07s con hash-pyc; '
+             'compileall del snapshot cuesta ~1,5s una vez por corrida. Si compilar falla, las copias '
+             'recompilan al vuelo: degrada velocidad, jamás corrección. Sin cambio de amplitud.'),
+        motivo='F22-Q-V62 batería: snapshot con pycache CHECKED_HASH heredado por copias (rancio por timestamp descartado por medido)',
+        task_id='TAREA-HQ-PYCACHE-HASH',
+        objetivo='Precompilar el snapshot con hash-pyc seguro y heredarlo en cada copia',
+        criterio='Sandbox: 90 pyc heredados, P06/P08 mutantes ok, mutacion misma-mtime detectada por hash en prototipo',
+        evidencia='estado/SPECS_V62/SANDBOX_SLICE_P.log',
+        negativa='Si un .pyc rancio sirviera codigo viejo en la bateria final, se revierte al snapshot sin pycache en el acto.',
+        proof_log='BATERIA_V62_SLICE_P.log', proof_bateria='3/3',
+        extras_nodos=['ADR-014', 'ADR-016', 'ADR-019', 'ADR-033', 'ADR-035', 'ADR-037', 'ADR-HQ-VALIDATE-SOLO', 'ADR-HQ-BAT-SOLO-B', 'ADR-HQ-BAT-SOLO-C', 'ADR-HQ-BAT-SOLO-D', 'ADR-HQ-MICROTEST-FIX', 'ADR-HQ-FRESCO-DB', 'ADR-HQ-MOLDE-VIVO', 'ADR-HQ-MOLDE-CIERRE-GENESIS', 'ADR-HQ-EXTRAER-TREE', 'ADR-HQ-FAM-OVERLAP', 'ADR-HQ-WORKERS-CORES', 'ADR-HQ-PERFIL-AGNOSTICO', 'ADR-HQ-FAM-PARALELAS', 'ADR-MICROTEST-CTX', 'tgd_amend.py', 'tgd_battery_f10.py', 'tgd_battery_f11.py', 'tgd_battery_f11b.py', 'tgd_battery_f11c.py', 'tgd_battery_f8.py', 'tgd_battery_f9.py', 'tgd_battery_parallel.py', 'tgd_cache.py', 'tgd_package.py'],
         extras_trans=['tgd_battery_f11d.py', 'tgd_graph.py', 'tgd_testsel.py', 'tgd_battery_f15.py', 'tgd_broker.py', 'tgd_ciclo.py', 'tgd_connections_index.py', 'tgd_cycle_audit.py', 'tgd_delivery.py', 'P-HQ-WRITE-CHECK']),
+    'Q': dict(
+        decision_id='ADR-HQ-CHECK54-TREE',
+        title='check_54 reusa el árbol AST cacheado (sin re-parsear el motor)',
+        txt=('tgd_check_54 re-parseaba cada archivo del motor aunque F09/contract_scan ya había parseado y '
+             'cacheado su árbol en el mismo proceso de validate. Ahora el barrido pasa arbol_cacheado(ruta) '
+             'a _examinar_archivo (solo lectura: BFS/walk sin mutar el árbol) y _literales_semilla usa el '
+             'mismo cache. Sandbox: detalle de hallazgos byte a byte idéntico antes/después; tiempo en '
+             'caliente 1,19-1,34s -> 0,85-1,02s (la primera corrida paga el poblamiento, que en validate ya '
+             'ocurrió en F09). Sin cambio de amplitud: mismas 12 clases, mismo veredicto.'),
+        motivo='F22-Q-V62 algoritmo: check_54 reusa arbol_cacheado (detalle identico, 1.19->0.85s en caliente)',
+        task_id='TAREA-HQ-CHECK54-TREE',
+        objetivo='Eliminar el re-parseo del motor en el check anti-hardcodeo reusando el arbol cacheado',
+        criterio='Detalle de hallazgos identico antes/despues; tiempo en caliente menor; validate VERDE post-amend',
+        evidencia='estado/SPECS_V62/SANDBOX_SLICE_Q.log',
+        negativa='Si un hallazgo difiere en una linea, se revierte: el reuso no puede cambiar detecciones.',
+        proof_log='BATERIA_V62_SLICE_Q.log', proof_bateria='2/2',
+        extras_nodos=['ADR-014', 'ADR-016', 'ADR-019', 'ADR-033', 'ADR-035', 'ADR-037', 'ADR-042', 'ADR-053', 'ADR-068', 'ADR-069', 'ADR-HQ-VALIDATE-SOLO', 'ADR-HQ-BAT-SOLO-B', 'ADR-HQ-BAT-SOLO-C', 'ADR-HQ-BAT-SOLO-D', 'ADR-HQ-MICROTEST-FIX', 'ADR-HQ-FRESCO-DB', 'ADR-HQ-MOLDE-VIVO', 'ADR-HQ-MOLDE-CIERRE-GENESIS', 'ADR-HQ-EXTRAER-TREE', 'ADR-HQ-FAM-OVERLAP', 'ADR-HQ-WORKERS-CORES', 'ADR-HQ-PERFIL-AGNOSTICO', 'ADR-HQ-FAM-PARALELAS', 'ADR-HQ-PYCACHE-HASH', 'ADR-MICROTEST-CTX', 'tgd_amend.py', 'tgd_battery_f10.py', 'tgd_battery_f11.py', 'tgd_battery_f11b.py', 'tgd_battery_f11c.py', 'tgd_battery_f8.py', 'tgd_battery_f9.py', 'tgd_battery_parallel.py', 'tgd_cache.py', 'tgd_package.py'],
+        extras_trans=['tgd_battery_f11d.py', 'tgd_graph.py', 'tgd_testsel.py', 'tgd_battery_f15.py', 'tgd_broker.py', 'tgd_ciclo.py', 'tgd_connections_index.py', 'tgd_cycle_audit.py', 'tgd_delivery.py', 'P-HQ-WRITE-CHECK', 'tgd_doc_status.py', 'tgd_epistemic_status.py']),
+    'R': dict(
+        decision_id='ADR-HQ-PERFIL-DOMINIO',
+        title='Perfil agnóstico: A01/A03/CAP-01/CAP-05 NO_APLICA declarado (opt-in por meta)',
+        txt=('Los cuatro checks de dominio del taller (A01 quién testea al tester, A03 SLA/fallback, '
+             'CAP-01 biyección contra el mapa C1 hardcodeado del taller, CAP-05 techo/ventana de '
+             'capacidades) nacen rojos en todo hijo agnóstico: su dominio no se siembra (sin plantillas, '
+             'diseño hexagonal: son checks del adaptador de perfil taller). Ahora, solo con '
+             'SEMILLA_ORIGEN_SHA256 presente y sin opt-in: A01/A03 declaran NO_APLICA nombrando el binding '
+             'sembrado; CAP-01 declara NO_APLICA con los faltan vs el mapa visibles; CAP-05 declara '
+             'NO_APLICA sin ventana del proyecto. Con PERFIL_EXIGIR_DOMINIO=1 (meta que el hijo fija por su '
+             'puerta cuando declara su dominio) los cuatro aplican completos. En el taller (sin SEMILLA) '
+             'la ruta es byte a byte la anterior: sandbox 4/4 VERDE en copia del taller y 4/4 NO_APLICA '
+             'declarado en hijo agnóstico.'),
+        motivo='F22-Q-V62 motor: A01/A03/CAP-01/CAP-05 NO_APLICA por perfil agnostico sin opt-in (dominio no se siembra)',
+        task_id='TAREA-HQ-PERFIL-DOMINIO',
+        objetivo='Adaptar los checks de dominio del taller al perfil agnostico sin degradar el taller',
+        criterio='Sandbox: taller 4/4 ruta completa; hijo agnostico 4/4 NO_APLICA declarado; validate VERDE post-amend',
+        evidencia='estado/SPECS_V62/SANDBOX_SLICE_R.log',
+        negativa='Si el taller pierde un check de exigencia por este cambio, se revierte: la puerta es la meta SEMILLA, ausente en el taller.',
+        proof_log='BATERIA_V62_SLICE_R.log', proof_bateria='2/2',
+        extras_nodos=['ADR-014', 'ADR-016', 'ADR-019', 'ADR-033', 'ADR-035', 'ADR-037', 'ADR-042', 'ADR-053', 'ADR-068', 'ADR-069', 'ADR-074', 'ADR-HQ-VALIDATE-SOLO', 'ADR-HQ-BAT-SOLO-B', 'ADR-HQ-BAT-SOLO-C', 'ADR-HQ-BAT-SOLO-D', 'ADR-HQ-MICROTEST-FIX', 'ADR-HQ-FRESCO-DB', 'ADR-HQ-MOLDE-VIVO', 'ADR-HQ-MOLDE-CIERRE-GENESIS', 'ADR-HQ-EXTRAER-TREE', 'ADR-HQ-FAM-OVERLAP', 'ADR-HQ-WORKERS-CORES', 'ADR-HQ-PERFIL-AGNOSTICO', 'ADR-HQ-FAM-PARALELAS', 'ADR-HQ-PYCACHE-HASH', 'ADR-HQ-CHECK54-TREE', 'ADR-HQ-OBS2-DERIVE', 'ADR-MICROTEST-CTX', 'tgd_amend.py', 'tgd_battery_f10.py', 'tgd_battery_f11.py', 'tgd_battery_f11b.py', 'tgd_battery_f11c.py', 'tgd_battery_f8.py', 'tgd_battery_f9.py', 'tgd_battery_parallel.py', 'tgd_cache.py', 'tgd_debt_governance.py', 'tgd_exceptions.py', 'tgd_package.py', 'tgd_persistence_adapter.py'],
+        extras_trans=['tgd_battery_f11d.py', 'tgd_graph.py', 'tgd_testsel.py', 'tgd_battery_f15.py', 'tgd_broker.py', 'tgd_ciclo.py', 'tgd_connections_index.py', 'tgd_cycle_audit.py', 'tgd_delivery.py', 'P-HQ-WRITE-CHECK', 'tgd_doc_status.py', 'tgd_epistemic_status.py']),
 }
 
 

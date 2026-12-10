@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `9703da7902150754677788ad88cc6e1795d5d4ce4e136336644587dbccf64770` · 188 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `30bc615167505669f8c93bd7f17dbf556bbf014853e01ba2b04d426a5eb9f9de` · 193 registros · 199 criterios verificables
 
 ## Índice
 
@@ -115,6 +115,7 @@
 | ADR-HQ-CARD-DERIVED | La tarjeta deriva sus conteos de las fuentes vivas | accepted | 0 |
 | ADR-HQ-CHECK | Check de escritura gobernada en taller | accepted | 0 |
 | ADR-HQ-CHECK54-1P | Check 54 en una pasada con huella identica | accepted | 0 |
+| ADR-HQ-CHECK54-TREE | check_54 reusa el árbol AST cacheado (sin re-parsear el motor) | accepted | 0 |
 | ADR-HQ-CKPT-BISECT | Cobertura por bisect con excepcion de techo declarada | accepted | 0 |
 | ADR-HQ-DELTA-GOB | Gobernanza del delta de la negativa controlada de escritura | accepted | 0 |
 | ADR-HQ-DICT-JSON | Registros JSON estructurados fuera de la amnistía de tokens del diccionario | accepted | 0 |
@@ -128,6 +129,7 @@
 | ADR-HQ-MICROTEST-FIX | Micro-test vivo: revisores en su fundación y E3c caza SQL en operación | accepted | 0 |
 | ADR-HQ-MODULO-RENAME | Nombre propio del check de escritura gobernada y reparación de arista | accepted | 0 |
 | ADR-HQ-MOLDE-CIERRE-GENESIS | Génesis v2 del molde: manifiesto, entrega ZIP, dataset reconciliado y publicación final | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-V62 | Molde sincronizado con el motor mejorado V62 (hijo fresco 72/72, deuda cerrada) | accepted | 0 |
 | ADR-HQ-MOLDE-VIVO | Molde del instalador refrescado al motor vivo con deuda declarada (hijo 61/72 al nacer) | accepted | 0 |
 | ADR-HQ-NEC-COBERTURA-2063 | Viabilidad gobernada de N-COBERTURA | accepted | 0 |
 | ADR-HQ-NEC-CONTRATOS-DOMINIO-2063 | Viabilidad gobernada de N-CONTRATOS-DOMINIO | accepted | 0 |
@@ -136,9 +138,12 @@
 | ADR-HQ-NEC-NEGATIVAS-2063 | Viabilidad gobernada de N-NEGATIVAS | accepted | 0 |
 | ADR-HQ-NEC-PUERTOS-2063 | Viabilidad gobernada de N-PUERTOS | accepted | 0 |
 | ADR-HQ-NEEDS-SELECT | Selección de necesidades sin veredicto como propuesta a estudiar | accepted | 0 |
+| ADR-HQ-OBS2-DERIVE | Derivar las aristas usa de contracts.conexiones (OBS-2 tras #2099) | accepted | 0 |
 | ADR-HQ-OBS3-BATCH | Conteo OBS-3 en una pasada con semantica identica | accepted | 0 |
 | ADR-HQ-PERFIL-AGNOSTICO | Checks de perfil: AGENTS-NUCLEO/HIJO-VERIFIED se adaptan al hijo agnóstico | accepted | 0 |
+| ADR-HQ-PERFIL-DOMINIO | Perfil agnóstico: A01/A03/CAP-01/CAP-05 NO_APLICA declarado (opt-in por meta) | accepted | 0 |
 | ADR-HQ-PROOF-LINK | Reparación gobernada del enlace battery_proof↔estado | accepted | 0 |
+| ADR-HQ-PYCACHE-HASH | Batería: snapshot con bytecode hash-validado (PEP 552), nunca por timestamp | accepted | 0 |
 | ADR-HQ-RETIRE | Retiro event-sourced de declaraciones redundantes y escritor del check de escritura | accepted | 0 |
 | ADR-HQ-SPEC-HQ-ARB-CACHE | Cache de modulos en el arbitro de patrones | accepted | 0 |
 | ADR-HQ-TRAZA-GATE | Trazabilidad exigible en la pared, no dependiente del ingenio del modelo | accepted | 0 |
@@ -1310,6 +1315,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** _examinar_archivo construye padres, docstrings, guardas H9 y dumps de If en una sola BFS y reutiliza ese material en H8/H9; H3 hace una sola caminata por funcion (canon estructural mas caso literal, vars de join/relpath y executes) en vez de dump(fun) entero y dos walks. Huella de hallazgos sobre 100 archivos identica (sha 80457347e3cb...) y tiempo 3,36 -> 1,65 s.
 
+## ADR-HQ-CHECK54-TREE — check_54 reusa el árbol AST cacheado (sin re-parsear el motor)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** tgd_check_54 re-parseaba cada archivo del motor aunque F09/contract_scan ya había parseado y cacheado su árbol en el mismo proceso de validate. Ahora el barrido pasa arbol_cacheado(ruta) a _examinar_archivo (solo lectura: BFS/walk sin mutar el árbol) y _literales_semilla usa el mismo cache. Sandbox: detalle de hallazgos byte a byte idéntico antes/después; tiempo en caliente 1,19-1,34s -> 0,85-1,02s (la primera corrida paga el poblamiento, que en validate ya ocurrió en F09). Sin cambio de amplitud: mismas 12 clases, mismo veredicto.
+
 ## ADR-HQ-CKPT-BISECT — Cobertura por bisect con excepcion de techo declarada
 
 **Estado:** accepted · **Fecha:** 2026-12-09 · **Dominio:** arquitectura
@@ -1388,6 +1399,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** La genesis del molde (tgd_activar_hijo, solo en el núcleo) se corrige en los puntos medidos uno a uno instalando desde staging: (1) el manifiesto se publica de verdad (--publicar tras regenerar vistas; sin flag solo imprimía ayuda y NEW-02 nacía roto); (2) la entrega OBS-1 es un ZIP real en el padre del proyecto (donde OBS-1 lo busca) con el manifiesto publicado dentro, registrado con su sha — no el sha del .db; (3) el dataset PREFLIGHT nace reconciliado 0=0 CON reset de la secuencia AUTOINCREMENT (borrar filas sin reset descuadra el conteo para siempre, medido en el micro-test del hijo); (4) vistas/índice/manifiesto finales DESPUÉS de entrega y reconciliación (TGD_07 los cuenta: generarlos antes los deja rancios, H01); (5) ssot_meta.ADAPTER_MIGRADOS sembrado en fundación (la lista que el scan vivo exige como fuente, F09). Instalación fresca medida: rc=0, pared cazada+aplicada, refuerzos VERDE, micro-test 9/9, hijo 68/72 — los 4 rojos restantes son dominio propio del proyecto (A01/A03/CAP-01/CAP-05), que no se siembran (sin plantillas): los declara la gobernanza de cada hijo y quedan en DEUDA-MOLDE-VIVO-72 revisada.
 
+## ADR-HQ-MOLDE-SYNC-V62 — Molde sincronizado con el motor mejorado V62 (hijo fresco 72/72, deuda cerrada)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo de taller/instalador se sincroniza con el motor vivo tras las mejoras gobernadas (#2091 extraer-tree, #2092/#2097 familias, #2093 workers, #2098 pycache hash-validado en la bateria del hijo, #2099 check54-tree, #2101 checks de perfil): los 90 modulos vivos + 4 de genesis con sus parches de #2096 intactos + frontend vivo. Instalacion fresca medida desde staging: rc=0, refuerzos R1-R8 VERDE, micro-test 9/9 y validate del hijo 72/72 VERDE (dominio en NO_APLICA declarado por perfil, exigible con PERFIL_EXIGIR_DOMINIO=1 cuando el proyecto declare su dominio). DEUDA-MOLDE-VIVO-72 se cierra: lo estructural lo resuelve la genesis v2 (#2096) y lo de dominio queda como opt-in de perfil por proyecto, sin plantillas sembradas. Hijos existentes sin cambios.
+
 ## ADR-HQ-MOLDE-VIVO — Molde del instalador refrescado al motor vivo con deuda declarada (hijo 61/72 al nacer)
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -1436,6 +1453,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** Enviar a la próxima sesión crea una PROPUESTA con no_es_instalacion=true; por eso la falta de veredicto de viabilidad no deshabilita la selección. Solo un veredicto no viable, rechazado o archivado bloquea. La puerta sigue decidiendo y nada se instala desde la UI.
 
+## ADR-HQ-OBS2-DERIVE — Derivar las aristas usa de contracts.conexiones (OBS-2 tras #2099)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** La arista 'usa' tgd_check_54.py -> tgd_contract_scan.py nace de la conexion declarada en el contrato #2099 pero no se derivo porque la derivacion de usa exige la clave raiz contract_sync en la spec (F22-I, reparar_derivacion_usa). OBS-2 cazo la divergencia en el validate posterior (DERIVATION != REALITY: CONEXIONES SIN ARISTA). Este changeset deriva con contract_sync raiz: sincroniza contratos (sin cambio de hashes) y deriva las aristas usa que contracts.conexiones ya declara. Sin edicion de motor; el grafo queda igual que el codigo.
+
 ## ADR-HQ-OBS3-BATCH — Conteo OBS-3 en una pasada con semantica identica
 
 **Estado:** accepted · **Fecha:** 2026-12-09 · **Dominio:** arquitectura
@@ -1448,11 +1471,23 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** Dos checks del motor vivo asumen la forma de taller y nacen rojos en todo hijo agnóstico (medido en instalación fresca 61/72): AGENTS-NUCLEO exige AGENTS.md anclado, pero el hijo V8 usa MANUAL_AGENTE.md normativo por diseño; HIJO-VERIFIED exige el paquete evolutivo anidado hijo/TGD_Core_Evolution, pero el hijo agnóstico ES el proyecto (su raíz es el paquete). Criterio hexagonal: son checks del adaptador de perfil taller, no del core. AGENTS-NUCLEO declara NO_APLICA solo con SEMILLA_ORIGEN_SHA256 en meta + MANUAL_AGENTE.md presente (el detalle lo nombra, nunca verde silencioso); HIJO-VERIFIED verifica la estructura real de la raíz del hijo (01_Motor_SSoT, 02_Base_Datos, README_MICROTEST.md) en vez del paquete anidado. En el taller ambos checks siguen su ruta completa sin cambio de exigencia (sandbox en copia: 2/2 VERDE en taller y 2/2 en hijo agnóstico). Excepción de techo declarada para tgd_checks_v2.py (60000 B en LIMITES_POR_ARCHIVO, mismo changeset): medía 57213/57344 B y el bloque de perfil no cabe en el techo vigente.
 
+## ADR-HQ-PERFIL-DOMINIO — Perfil agnóstico: A01/A03/CAP-01/CAP-05 NO_APLICA declarado (opt-in por meta)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Los cuatro checks de dominio del taller (A01 quién testea al tester, A03 SLA/fallback, CAP-01 biyección contra el mapa C1 hardcodeado del taller, CAP-05 techo/ventana de capacidades) nacen rojos en todo hijo agnóstico: su dominio no se siembra (sin plantillas, diseño hexagonal: son checks del adaptador de perfil taller). Ahora, solo con SEMILLA_ORIGEN_SHA256 presente y sin opt-in: A01/A03 declaran NO_APLICA nombrando el binding sembrado; CAP-01 declara NO_APLICA con los faltan vs el mapa visibles; CAP-05 declara NO_APLICA sin ventana del proyecto. Con PERFIL_EXIGIR_DOMINIO=1 (meta que el hijo fija por su puerta cuando declara su dominio) los cuatro aplican completos. En el taller (sin SEMILLA) la ruta es byte a byte la anterior: sandbox 4/4 VERDE en copia del taller y 4/4 NO_APLICA declarado en hijo agnóstico.
+
 ## ADR-HQ-PROOF-LINK — Reparación gobernada del enlace battery_proof↔estado
 
 **Estado:** accepted · **Fecha:** 2026-12-06 · **Dominio:** arquitectura
 
 **Decisión.** Una spec aplicada que omitió el gsh de su battery_proof se repara con spec_proof_link, cambioset nuevo, decisión y batería; no se reescribe la historia ni se relaja ADV. La op añade gsh, changeset_id y log_sha256 a la spec persistida.
+
+## ADR-HQ-PYCACHE-HASH — Batería: snapshot con bytecode hash-validado (PEP 552), nunca por timestamp
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** El snapshot de la batería precompila el motor con pycache CHECKED_HASH (hash del fuente, PEP 552) y cada copia hereda ese __pycache__. Medido en prototipo: con pyc por timestamp, una mutación que conserva mtime y tamaño sirve código RANCIO en silencio (viejo tras mutar); con hash, la misma mutación se detecta y recompila (nuevo). Filo timestamp descartado por inseguro aunque era igual de rápido. Ahorro medido por subproceso: validate de 2 checks 2,85s -> 2,07s con hash-pyc; compileall del snapshot cuesta ~1,5s una vez por corrida. Si compilar falla, las copias recompilan al vuelo: degrada velocidad, jamás corrección. Sin cambio de amplitud.
 
 ## ADR-HQ-RETIRE — Retiro event-sourced de declaraciones redundantes y escritor del check de escritura
 

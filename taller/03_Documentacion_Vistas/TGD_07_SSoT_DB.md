@@ -2,7 +2,7 @@
 
 > Este documento describe `tgd_core.db`, la fuente única de verdad del Taller 3.0. Se genera desde la propia base (ADR-010): el esquema se lee con PRAGMA, no se recuerda de memoria.
 >
-> GLOBAL_STATE_HASH: `9703da7902150754677788ad88cc6e1795d5d4ce4e136336644587dbccf64770`
+> GLOBAL_STATE_HASH: `30bc615167505669f8c93bd7f17dbf556bbf014853e01ba2b04d426a5eb9f9de`
 
 ## El paradigma
 
@@ -21,7 +21,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 
 ## Esquema — tablas y columnas
 
-### `audit_findings` — 2452 fila(s)
+### `audit_findings` — 2457 fila(s)
 
 
 
@@ -53,7 +53,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | contenido | TEXT | — |
 | referencia | TEXT | — |
 
-### `audit_sessions` — 2608 fila(s)
+### `audit_sessions` — 2618 fila(s)
 
 
 
@@ -197,11 +197,11 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | capability_id | TEXT | PK |
 | op | TEXT | PK |
 
-### `changeset_outcome` — 2015 fila(s) al render de esta vista
+### `changeset_outcome` — 2020 fila(s) al render de esta vista
 
 denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin consulta de memoria (ADR-019; diario del juez). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
-### `changeset_spec` — 1933 fila(s)
+### `changeset_spec` — 1938 fila(s)
 
 
 
@@ -212,7 +212,7 @@ denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin con
 | spec_json | TEXT | — |
 | ts | TEXT | — |
 
-### `changesets` — 2097 fila(s) al render de esta vista
+### `changesets` — 2102 fila(s) al render de esta vista
 
 transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -231,7 +231,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | bytes | INTEGER | — |
 | finding_id | TEXT | — |
 
-### `checkpoint_blocks` — 5165 fila(s)
+### `checkpoint_blocks` — 5180 fila(s)
 
 
 
@@ -251,7 +251,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | policy_ref | TEXT | — |
 | created_at | TEXT | — |
 
-### `checkpoint_coverage` — 5169 fila(s)
+### `checkpoint_coverage` — 5184 fila(s)
 
 
 
@@ -315,7 +315,7 @@ criterios verificables con código estable, por decisión
 | firma | TEXT | — |
 | firmada_en | TEXT | — |
 
-### `decisions` — 462 fila(s)
+### `decisions` — 467 fila(s)
 
 Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 
@@ -353,7 +353,7 @@ observaciones del juez (diario; crece con cada validación). Contador vivo recal
 | recibo | TEXT | — |
 | estado | TEXT | — |
 
-### `dependencies` — 1702 fila(s)
+### `dependencies` — 1712 fila(s)
 
 grafo de impacto: aristas tipadas autoriza/implementa/valida/afecta/deriva; decaen con estado/motivo (event sourcing, ADR-015), jamás DELETE físico
 
@@ -463,7 +463,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | estado | TEXT | — |
 | motivo | TEXT | — |
 
-### `graph_derivations` — 208 fila(s)
+### `graph_derivations` — 209 fila(s)
 
 
 
@@ -477,7 +477,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | detalle | TEXT | — |
 | ts | TEXT | — |
 
-### `impact_analyses` — 41629 fila(s)
+### `impact_analyses` — 41999 fila(s)
 
 
 
@@ -571,7 +571,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | scope | TEXT | — |
 | proyecto_id | TEXT | — |
 
-### `preflight_rejects` — 292 fila(s)
+### `preflight_rejects` — 297 fila(s)
 
 
 
@@ -708,7 +708,7 @@ almacenes D1–D9 y particiones de D4, con escritor único
 | motivo | TEXT | — |
 | fecha | TEXT | — |
 
-### `tasks` — 1921 fila(s)
+### `tasks` — 1926 fila(s)
 
 
 
@@ -1344,6 +1344,7 @@ erDiagram
 | ADR-010 | CRIT:SSOT_META_STALE | deriva | active |
 | ADR-010 | CRIT:STATE_OUTDATED | deriva | active |
 | ADR-010 | CRIT:VIEW_EDITED_BY_HAND | deriva | active |
+| ADR-010 | tgd_adapters_gate.py | autoriza | active |
 | ADR-010 | tgd_amend.py | autoriza | active |
 | ADR-010 | tgd_amend_ops.py | autoriza | active |
 | ADR-010 | tgd_apply_change.py | autoriza | active |
@@ -1370,6 +1371,7 @@ erDiagram
 | ADR-010 | tgd_contract_scan.py | autoriza | active |
 | ADR-010 | tgd_cycle_audit.py | autoriza | active |
 | ADR-010 | tgd_delivery.py | autoriza | active |
+| ADR-010 | tgd_diagram_gate.py | autoriza | active |
 | ADR-010 | tgd_dict_check.py | autoriza | active |
 | ADR-010 | tgd_doc_status.py | autoriza | active |
 | ADR-010 | tgd_epistemic_status.py | autoriza | active |
@@ -1396,6 +1398,8 @@ erDiagram
 | ADR-010 | tgd_restore.py | autoriza | active |
 | ADR-010 | tgd_sanitize.py | autoriza | active |
 | ADR-010 | tgd_seed_data.py | autoriza | active |
+| ADR-010 | tgd_startup_stabilizer.py | autoriza | active |
+| ADR-010 | tgd_taller_write_gate.py | autoriza | active |
 | ADR-010 | tgd_tasks_check.py | autoriza | active |
 | ADR-010 | tgd_trabajo.py | autoriza | active |
 | ADR-010 | tgd_validate.py | autoriza | active |
@@ -2158,6 +2162,7 @@ erDiagram
 | ADR-HQ-CHECK | tgd_taller_write_check.py | autoriza | deprecated — deprecada: Declaración duplicada: el check tiene módulo propio tgd_taller_write_gate.py; se retira el par archivo-contrato por ADR-020 §4 |
 | ADR-HQ-CHECK | tgd_taller_write_gate.py | autoriza | active |
 | ADR-HQ-CHECK54-1P | tgd_taller_write | autoriza | active |
+| ADR-HQ-CHECK54-TREE | tgd_taller_write | autoriza | active |
 | ADR-HQ-CKPT-BISECT | tgd_taller_write | autoriza | active |
 | ADR-HQ-DELTA-GOB | 10_Frontend/README.md | autoriza | deprecated — deprecada: Extremo no declarado en el grafo (H06): la gobernanza del delta se registra en store_records, no como arista hacia un archivo de UI |
 | ADR-HQ-DELTA-GOB | tgd_taller_write | autoriza | active |
@@ -2173,6 +2178,7 @@ erDiagram
 | ADR-HQ-MICROTEST-FIX | tgd_taller_write | autoriza | active |
 | ADR-HQ-MODULO-RENAME | tgd_taller_write_gate.py | autoriza | active |
 | ADR-HQ-MOLDE-CIERRE-GENESIS | tgd_taller_write | autoriza | active |
+| ADR-HQ-MOLDE-SYNC-V62 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-VIVO | tgd_taller_write | autoriza | active |
 | ADR-HQ-NEC-COBERTURA-2063 | N-COBERTURA | autoriza | active |
 | ADR-HQ-NEC-CONTRATOS-DOMINIO-2063 | N-CONTRATOS-DOMINIO | autoriza | active |
@@ -2181,9 +2187,12 @@ erDiagram
 | ADR-HQ-NEC-NEGATIVAS-2063 | N-NEGATIVAS | autoriza | active |
 | ADR-HQ-NEC-PUERTOS-2063 | N-PUERTOS | autoriza | active |
 | ADR-HQ-NEEDS-SELECT | tgd_taller_write | autoriza | active |
+| ADR-HQ-OBS2-DERIVE | tgd_taller_write | autoriza | active |
 | ADR-HQ-OBS3-BATCH | tgd_taller_write | autoriza | active |
 | ADR-HQ-PERFIL-AGNOSTICO | tgd_taller_write | autoriza | active |
+| ADR-HQ-PERFIL-DOMINIO | tgd_taller_write | autoriza | active |
 | ADR-HQ-PROOF-LINK | tgd_taller_write | autoriza | active |
+| ADR-HQ-PYCACHE-HASH | tgd_taller_write | autoriza | active |
 | ADR-HQ-RETIRE | P-HQ-WRITE-CHECK | autoriza | active |
 | ADR-HQ-RETIRE | tgd_taller_write:retirado:1995 | autoriza | active |
 | ADR-HQ-SPEC-HQ-ARB-CACHE | tgd_taller_write | autoriza | active |
@@ -2810,6 +2819,7 @@ erDiagram
 | tgd_capability_check.py | tgd_persistence_adapter.py | usa | active |
 | tgd_capability_registry.py | tgd_common.py | usa | active |
 | tgd_check_54.py | tgd_common.py | usa | active |
+| tgd_check_54.py | tgd_contract_scan.py | usa | active |
 | tgd_checkpoint_anchors.py | tgd_checkpoints.py | usa | active |
 | tgd_checkpoint_anchors.py | tgd_common.py | usa | active |
 | tgd_checkpoint_integration.py | tgd_checkpoints.py | usa | active |
@@ -3712,7 +3722,7 @@ erDiagram
 | DEUDA-HIJO-BATERIA-BASE | La bateria del hijo v11 ya era 67/95 antes del upgrade H10 | bateria_hijo | La copia sin cambios (HIJO_BASE) dio 67/95 y la copia con upgrade (HIJO_225, workers=4) dio 67/95 con exactamente las mismas 28 fallas: P12, P23.9, P23.12, P24.8, P24.9, P24.2, P24.6, P24.7, P25.23, P26.1-P26.11/P26.13/P26.14, P27.11, P27.13, P29-P32. Causas: faltan los patrones PAT-GOB-CONC-001 y PAT-RES-FK-010 en system_patterns; el check HIJO-VERIFIED no reconoce copias que no se llaman 08_Hijo; los specs del broker no declaran impacto. No es regresion del upgrade. · #1893: aplicados en el hijo vivo los fixes del ciclo 226 (check 47 resuelve copias por la raiz del arbol; preflight compara drift con ast_sha256; sembrados PAT-GOB-CONC-001, PAT-RES-FK-010 y PAT-ARQ-CAP-007). Bateria 69/95 (antes 67/95): 2 resueltas (P23.9, P24.2), 0 nuevas. Quedan 26 fallas de tests/insumos del hijo (P26.x FK del broker, P24.x/P25.23/P27.13 ciclos, P12 y familia F16 P29-P32) que exigen adaptar los tests/seed, no el motor. · #1895: cerrada con 95/95 en el hijo vivo (GSH 931d5e5c, changesets 31-38, validate 53/53). Las 26 fallas se clasificaron A=24 (arnes/codigo del hijo), B=2 (fixture de capacidad declarada), C=0 (ninguna capacidad no declarada); cero retiros y denominador 95. Fixes: --publicar en el arnes, writer GOB1 del hijo, LIKE nativo, key JEV mock, mutacion AST, hash portatil, snapshot nativo, battery_proof. Los 3 patrones de 226 se re-fundaron en evidencia del hijo (#38) y pattern_upsert preserva success_count. | 2026-12-03 | cerrada: 95/95 con 4 workers | cerrada |
 | DEUDA-HIJO-H1-PARIDAD | H10: H1 (batería paralela) no se puede heredar al hijo v11 sin upgrade de entrega/grafo | herencia_hijo | ensayo en copia: 48 contratos, validate 50/53; OBS-1 porque el hijo v11 no tiene delivery_insert para registrar la nueva entrega y OBS-2 porque faltan 2 aristas usa y el amend v11 no invoca reparar_derivacion_usa. El runner H1 no es la causa; el hijo vivo NO se modificó. · #1890 OBS-3: el ensayo de bateria en la copia del hijo v11 falla con AttributeError (_snapshot_raiz): su tgd_battery no expone la API que el runner paralelo necesita. El upgrade del hijo debe incluir (a) reparar_derivacion_usa en contract_sync, (b) delivery_insert o paquete de instalacion nuevo, (c) adaptador de la API de bateria; despues 95/95 y 9/9. · #1892: upgrade aplicado en el hijo vivo (GSH f4195931): reparar_derivacion_usa en contract_sync, delivery_insert con V4_INSTALACION y runner paralelo con snapshot propio; validate 53/53; micro-test 9/9; HIJO-VERIFIED 9/9 en el padre. La bateria da 67/95, identica a la base 67/95 (0 nuevas, 0 resueltas): el runner queda presente con default serial; el 95/95 literal queda bloqueado por DEUDA-HIJO-BATERIA-BASE. · #1895: cerrada; el hijo vivo tiene el runner H1 (snapshot propio, _SNAP), default 1 (serial) por politica y 95/95 con 4 workers; validate 53/53, micro-test 9/9, padre HIJO-VERIFIED 9/9. | 2026-12-03 | cerrada: runner presente; 95/95 paralelo 4 | cerrada |
 | DEUDA-MEM-TELEMETRIA | tgd_memory --confirmar-consulta crea un changeset por consulta con motivo 'Fase 8 · telemetria...' — sin fase rastreable (cae en SIN-FASE), sin task ancla y sin spec; GATE-PLAN lo caza como eslabon sin cierre (medido: #530 y #531) | ley_motor | Cierre: que el op (a) herede la fase del changeset/sesion en curso, (b) cree su propia task ancla, o (c) registre la consulta sin crear changeset. Mientras: cada consulta confirmada exige ancla manual (este changeset). | CIERRE MEDIDO (O3): el hallazgo 'sin task ancla' quedo REFUTADO por la fuente: la op de memoria (linea 124) crea id_tarea=MEM-TELEMETRIA-<cid>; la copia preservada de P24.7 muestra tasks MEM-TELEMETRIA-585 con fase F22-Q-V8.5 anclada al changeset 585 de telemetria, y GATE-PLAN no nombra #585 (solo #586, el caso CONSTRUCTOR). Condicion (b) cumplida. | 2026-11-15 | proximo uso de --confirmar-consulta | cerrada |
-| DEUDA-MOLDE-VIVO-72 | Hijo fresco desde molde vivo: validate 61/72 (11 rojos: F09, A01, A03, NEW-02, NEW-03, PREFLIGHT, OBS-1, HIJO-VERIFIED, AGENTS-NUCLEO, CAP-01, CAP-05); instalacion fail-closed verificada (activar, pared, refuerzos R1-R8, microtest 9/9) | herencia_hijo | Los checks del motor vivo que asumen dominio o artefactos de taller (bindings A01/A03, AGENTS.md firmado, paquete hijo evolutivo, ZIP de entrega OBS-1, mapa de capacidades CAP) nacen rojos en el hijo agnostico sin dominio sembrado; NEW-02/NEW-03/PREFLIGHT ya eran rojos con el molde anterior. Los remedia la gobernanza propia de cada hijo, no el molde. [2026-12-10 · genesis v2 #2096] Resueltos en la genesis: NEW-02, NEW-03, PREFLIGHT, F09, H01, OBS-1, AGENTS-NUCLEO, HIJO-VERIFIED (hijo fresco 68/72). Restan solo dominio propio: A01 (quien testea al tester), A03 (SLA/fallback humano), CAP-01 (mapa C01-C05), CAP-05 (excepcion de techo centinela) — los declara cada hijo en su gobernanza, sin plantillas del molde. | 2026-12-10 | 2027-06-30 | declarada |
+| DEUDA-MOLDE-VIVO-72 | Hijo fresco desde molde vivo: validate 61/72 (11 rojos: F09, A01, A03, NEW-02, NEW-03, PREFLIGHT, OBS-1, HIJO-VERIFIED, AGENTS-NUCLEO, CAP-01, CAP-05); instalacion fail-closed verificada (activar, pared, refuerzos R1-R8, microtest 9/9) | herencia_hijo | Los checks del motor vivo que asumen dominio o artefactos de taller (bindings A01/A03, AGENTS.md firmado, paquete hijo evolutivo, ZIP de entrega OBS-1, mapa de capacidades CAP) nacen rojos en el hijo agnostico sin dominio sembrado; NEW-02/NEW-03/PREFLIGHT ya eran rojos con el molde anterior. Los remedia la gobernanza propia de cada hijo, no el molde. [2026-12-10 · genesis v2 #2096] Resueltos en la genesis: NEW-02, NEW-03, PREFLIGHT, F09, H01, OBS-1, AGENTS-NUCLEO, HIJO-VERIFIED (hijo fresco 68/72). Restan solo dominio propio: A01 (quien testea al tester), A03 (SLA/fallback humano), CAP-01 (mapa C01-C05), CAP-05 (excepcion de techo centinela) — los declara cada hijo en su gobernanza, sin plantillas del molde. [2026-12-10 · sync V62] Cerrada: genesis v2 (#2096) resolvio lo estructural (NEW-02/03, PREFLIGHT, F09, H01, OBS-1) y #2101 declaro el dominio NO_APLICA por perfil agnostico con opt-in PERFIL_EXIGIR_DOMINIO; hijo fresco 72/72 VERDE medido. El dominio de cada proyecto se exige cuando el declara su ventana/bindings (sin plantillas del molde). | 2026-12-10 | 2027-06-30 | cerrada |
 | DEUDA-N03 | N03 | escritores_no_declarados | Omisiones del auditor respecto de H08: además de D6, los almacenes D2 (P2.3 escribe la matriz de cobertura) y D9 (E2 escribe la resolución firmada) tenían escritores reales sin declarar. Corregido en esta misma enmienda declarando el multiconjunto completo en store_writers (ADR-013); la deuda queda como registro del hallazgo para el siguiente auditor. (Fase 4): los escritores omitidos por el auditor (D2: P2 y P2.3; D9: P2.3 y E2) están declarados en store_writers desde el changeset #16 y el check H08 los verifica en verde contra los flujos reales. Deuda cerrada. | 2026-11-02 | — | cerrada |
 | DEUDA-OPS-MUERTAS | P4.10 | operaciones_muertas | Los checks validan estado, no vida de operaciones del amend (lección de dependency_deprecate, changeset #14): una operación puede estar rota sin que ningún check lo note. Mitigación parcial: prueba P12 futura que ejerza cada operación al menos una vez en copia. · F15 (Evaluador 14): cerrada por ADR-026 §5 — P12 demostrado 25/25 en sandbox dual (VERDE 36/36); la aplicacion al real fue autorizada por enmienda ADR-026 | 2026-11-03 | fase 6 (prueba P12) | cerrada |
 | DEUDA-PATTERN-SIN-FORMAS | PATTERN_CONFORMANCE: 0 formas (36 operation con operation_type NULL) | ley_motor | El hardening P04 cierra el VERDE 0/0: ahora emite PATTERN_SIN_FORMAS (ROJO honesto). Condicion de cierre: sembrar operation_type en los 36 patrones operation + canonical_shape/semantic_rules por op; el check examinara 750 unidades post-umbral por primera vez. Fase propia G0-G6 (arbitro + AST + semantic_rules). | COBERTURA PARCIAL MEDIDA (O2b, #586): PATTERN examina 624 unidades post-umbral; solo 215 (34.5%) tienen forma registrada (3 formas, todas de spec); 409 no se examinan (task_upsert 154, decision_upsert 57, criteria_insert 45, pattern_upsert 28, capability_upsert 28, …). O5-paso2 midio 16 divergentes al sembrar 22 formas. La autoria/ventana por forma es RESERVADA: el cierre exige decision del Propietario; hasta entonces el check declara 215/624, no total. | ADR-PATTERN-HASH-1237: drift de hash de 4 formas spec reparado; permanecen 1597 unidades sin forma y el chequeo a?n no publica denominador completa. | ADR-PATTERN-FORMS-1238: 21 tipos y 2 variantes suffix sembrados; PATTERN_CONFORMANCE 2137/2137 en prueba, negativa 1/2137 y ausencia 1617/2137. | ADR-PATTERN-COMPLETE-1239: 35 operaciones registradas cubiertas; 14 formas restantes a?adidas; puente individual y P32/P33 reparados; prueba integral 97/97. | 2026-11-14 | fase propia (no en este lote) | cerrada |
@@ -5859,6 +5869,11 @@ erDiagram
 | 2095 | F22-Q-V62 motor: AGENTS-NUCLEO/HIJO-VERIFIED adaptados al perfil agnostico (sin degradar el taller) | 4 | aplicado | `1c06833796… → 71ef6371b3…` |
 | 2096 | F22-Q-V62 molde: genesis v2 (manifiesto publicado, entrega ZIP real, dataset reconciliado con secuencia, vistas finales) — hijo fresco 68/72 | 4 | aplicado | `71ef6371b3… → b3e9bfad11…` |
 | 2097 | F22-Q-V62 batería: familias en paralelo entre si (solape con pool descartado: timeout f16 medido en corrida final) | 4 | aplicado | `b3e9bfad11… → 9703da7902…` |
+| 2098 | F22-Q-V62 batería: snapshot con pycache CHECKED_HASH heredado por copias (rancio por timestamp descartado por medido) | 4 | aplicado | `9703da7902… → c303de1ff1…` |
+| 2099 | F22-Q-V62 algoritmo: check_54 reusa arbol_cacheado (detalle identico, 1.19->0.85s en caliente) | 4 | aplicado | `c303de1ff1… → 9d834d722a…` |
+| 2100 | F22-Q-V62 grafo: derivar aristas usa desde contracts (contract_sync raiz) — OBS-2 tras #2099 | 5 | aplicado | `9d834d722a… → bc0f93b0e5…` |
+| 2101 | F22-Q-V62 motor: A01/A03/CAP-01/CAP-05 NO_APLICA por perfil agnostico sin opt-in (dominio no se siembra) | 4 | aplicado | `bc0f93b0e5… → 6b7f0119c2…` |
+| 2102 | F22-Q-V62 molde: sincronizar nucleo con motor mejorado (extraer-tree, familias, workers, hash-pyc, check54-tree, perfil) — hijo fresco 72/72 | 4 | aplicado | `6b7f0119c2… → 30bc615167…` |
 
-Contadores al render: changesets **2097** · defect_log **76801** · views **16** · changeset_outcome **2015** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
+Contadores al render: changesets **2102** · defect_log **76801** · views **16** · changeset_outcome **2020** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
 

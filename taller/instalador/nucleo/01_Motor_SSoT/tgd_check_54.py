@@ -89,7 +89,9 @@ def _es_fuente_normativa(nombre):
 def _literales_semilla():
     ruta = Path(__file__).with_name("tgd_seed_data.py")
     try:
-        arbol = ast.parse(ruta.read_text(encoding="utf-8"))
+        # F22-Q-V62: árbol cacheado del proceso en vez de re-parsear la semilla.
+        import tgd_contract_scan as _SCAN
+        arbol = _SCAN.arbol_cacheado(str(ruta))
     except (OSError, SyntaxError):
         return set()
     return {n.value for n in ast.walk(arbol)
@@ -121,7 +123,7 @@ def _programa_literal(call):
     return None
 
 
-def _examinar_archivo(nombre, src, binds=None, valores_dominio=None):
+def _examinar_archivo(nombre, src, binds=None, valores_dominio=None, tree=None):
     """Un archivo → hallazgos H1-H12 con línea exacta (AST, no grep).
     binds: dict {clave: valor} de domain_bindings — para H10 (constante
     donde hay binding: el valor debía RESOLVER, no repetirse)."""
@@ -130,10 +132,13 @@ def _examinar_archivo(nombre, src, binds=None, valores_dominio=None):
     _valores = ({str(v) for v in valores_dominio} if valores_dominio is not None else
                 {str(v) for v in (binds or {}).values()
                  if len(str(v)) < 40 and " " not in str(v)})
-    try:
-        tree = ast.parse(src)
-    except SyntaxError:
-        return h
+    # F22-Q-V62: árbol cacheado del proceso si el caller lo trae (mismo
+    # árbol que parsea ast_sha256; aquí solo se lee, nunca se muta).
+    if tree is None:
+        try:
+            tree = ast.parse(src)
+        except SyntaxError:
+            return h
     # Una pasada BFS construye padres, docstrings, guardas H9, dumps de If y
     # listas de llamadas/funciones (antes: 5 walks + dump por funcion en H3).
     docs = set()
@@ -419,8 +424,15 @@ def check_54(conn):
                 src = p.read_text(encoding="utf-8")
             except OSError:
                 continue
+            _tree = None
+            try:
+                import tgd_contract_scan as _SCAN54
+                _tree = _SCAN54.arbol_cacheado(str(p))
+            except Exception:
+                _tree = None
             hallazgos.extend(_examinar_archivo(p.name, src, binds=_binds,
-                                               valores_dominio=valores_dominio))
+                                               valores_dominio=valores_dominio,
+                                               tree=_tree))
     hallazgos = _h10_h11(conn, hallazgos)
     bloqueantes = [x for x in hallazgos
                    if x[0] in ("H1", "H2", "H3", "H4", "H5", "H6", "H9", "H12")]

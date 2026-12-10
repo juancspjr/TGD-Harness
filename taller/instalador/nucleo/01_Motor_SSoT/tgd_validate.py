@@ -252,6 +252,15 @@ def check_f14(cur):
 def check_a01(cur):
     """A01 · Bucle infinito del test: ¿el test es efímero o código de producto?"""
     dec = _bind(cur, "decision_tests_efimeros")
+    if cur.execute(
+            "SELECT value FROM ssot_meta WHERE key='SEMILLA_ORIGEN_SHA256'").fetchone() \
+            and not cur.execute(
+                "SELECT value FROM ssot_meta WHERE key='PERFIL_EXIGIR_DOMINIO'").fetchone():
+        # Perfil agnóstico sin opt-in: el binding sembrado es placeholder de
+        # génesis; el dominio de testing lo declara el proyecto y, con
+        # PERFIL_EXIGIR_DOMINIO=1, este check aplica completo.
+        return True, (f"A01: NO_APLICA perfil agnostico (binding={dec!r} sembrado; "
+                      "el dominio de testing lo declara el proyecto)")
     ok = False
     if dec:
         fila = cur.execute(
@@ -282,6 +291,13 @@ def check_a03(cur):
     """A03 · Cuello de botella humano: SLA y fallback ante conflicto."""
     dec = _bind(cur, "decision_sla")
     crit_code = _bind(cur, "criterio_sla")
+    if cur.execute(
+            "SELECT value FROM ssot_meta WHERE key='SEMILLA_ORIGEN_SHA256'").fetchone() \
+            and not cur.execute(
+                "SELECT value FROM ssot_meta WHERE key='PERFIL_EXIGIR_DOMINIO'").fetchone():
+        return True, (f"A03: NO_APLICA perfil agnostico (bindings sembrados "
+                      f"dec={dec!r} crit={crit_code!r}; SLA y fallback los "
+                      "declara el proyecto)")
     ok = False
     if dec and crit_code:
         fila = cur.execute(

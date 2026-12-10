@@ -5,9 +5,9 @@ TGD = Path(r'C:\Users\juancarlos\TGD')
 c = sqlite3.connect(f'file:{TGD}/taller/02_Base_Datos/tgd_core.db?mode=ro', uri=True)
 GSH = c.execute("SELECT state_hash_after FROM changesets WHERE estado='aplicado' ORDER BY id DESC LIMIT 1").fetchone()[0]
 MAXID = c.execute("SELECT MAX(id) FROM changesets").fetchone()[0]
-LOG = TGD / 'taller' / '04_Evidencia_Correcciones' / 'BATERIA_V62_FINAL3.log'
+LOG = TGD / 'taller' / '04_Evidencia_Correcciones' / 'BATERIA_V62_FINAL4.log'
 BAT_SHA = hashlib.sha256(LOG.read_bytes()).hexdigest()
-CS = [2091, 2092, 2093, 2095, 2096, 2097]
+CS = [2091, 2092, 2093, 2095, 2096, 2097, 2098, 2099, 2100, 2101, 2102]
 print('GSH', GSH, 'max', MAXID, 'bat_sha', BAT_SHA[:12])
 
 gate = {"n": 72, "declaracion": 0, "pura": 0, "estructural": 0, "cumplimiento": 72,
@@ -23,7 +23,7 @@ for l in lines:
     if l.startswith('GSH_CERTIFICADO:'):
         out.append('GSH_CERTIFICADO: ' + GSH)
     elif l.startswith('BATERIA:'):
-        out.append(f'BATERIA: 97/97 conformes RE-EJECUTADA tras mejoras V62 (#2091 extraer-tree, #2092 familias solapadas, #2093 workers=nucleos, #2095 checks de perfil, #2096 molde genesis2) (tgd_package.py --solo-pruebas --workers 8; log BATERIA_V62_FINAL3.log sha256 {BAT_SHA}; GSH {GSH})')
+        out.append(f'BATERIA: 97/97 conformes RE-EJECUTADA tras mejoras V62 (#2091 extraer-tree, #2092 familias solapadas, #2093 workers=nucleos, #2095 checks de perfil, #2096 molde genesis2) (tgd_package.py --solo-pruebas --workers 8; log BATERIA_V62_FINAL4.log sha256 {BAT_SHA}; GSH {GSH})')
     else:
         out.append(l)
 p.write_text('\n'.join(out) + '\n', encoding='utf-8')
@@ -33,13 +33,13 @@ h = TGD / 'estado' / 'HANDOFF_234.json'
 x = json.loads(h.read_text(encoding='utf-8'))
 x['gsh'] = GSH
 x['nota'] = ('Handoff V62 final · bateria por subconjunto (#2080-2083) + micro-test vivo reparado (#2084) + derivar FK-seguro (#2085, arbiter #2086-2089) '
-             '+ molde vivo (#2090) + mejoras sin perder amplitud (#2091 extraer-tree, #2092/#2097 familias en paralelo (solape con pool descartado por timeout medido), #2093 workers=nucleos; pycache descartado medido) '
+             '+ molde vivo (#2090) + mejoras sin perder amplitud (#2091 extraer-tree, #2092/#2097 familias en paralelo (solape con pool descartado por timeout medido), #2093 workers=nucleos, #2098 hash-pyc, #2099 check54-tree (+#2100 deriva OBS-2)) '
              '+ checks de perfil agnostico (#2095; #2094 abortado por techo, registrado) + genesis v2 del molde (#2096: manifiesto, ZIP OBS-1, dataset reconciliado; hijo 68/72, resto dominio propio en DEUDA-MOLDE-VIVO-72). '
              'Bateria 97/97 re-ejecutada; validate 72/72; faro/build al cierre.')
-x['bateria_v62_final'] = f"97/97 RE-EJECUTADA post-mejoras (BATERIA_V62_FINAL3.log sha256 {BAT_SHA})"
+x['bateria_v62_final'] = f"97/97 RE-EJECUTADA post-mejoras (BATERIA_V62_FINAL4.log sha256 {BAT_SHA})"
 x['correccion_v62_mejoras'] = {
     "changesets": CS + [2094],
-    "resumen": "Mejoras probadas sin degradar amplitud: extraer_contrato reusa arbol (89/90 huellas identicas), familias f15/f16 en paralelo entre si antes del pool (solape con pool descartado por timeout medido en corrida final), workers por defecto = nucleos. Pycache en snapshot descartado por medido (0.37s/validate). Deudas hijo: estructurales resueltas en genesis v2 (#2096); AGENTS-NUCLEO/HIJO-VERIFIED adaptados por perfil (#2095); dominio A01/A03/CAP-01/CAP-05 queda en cada hijo (sin plantillas). Hijo en vivo NO arrancado (pendiente de autorizacion y eleccion).",
+    "resumen": "Mejoras probadas sin degradar amplitud: extraer_contrato reusa arbol (89/90 huellas identicas), familias f15/f16 en paralelo entre si antes del pool (solape con pool descartado por timeout medido en corrida final), workers por defecto = nucleos. Pycache en snapshot: timestamp descartado por rancio medido; hash-pyc (PEP552) implementado #2098. Deudas hijo: estructurales resueltas en genesis v2 (#2096); AGENTS-NUCLEO/HIJO-VERIFIED adaptados por perfil (#2095); dominio A01/A03/CAP-01/CAP-05 queda en cada hijo (sin plantillas). Hijo en vivo NO arrancado (pendiente de autorizacion y eleccion).",
 }
 x['changesets'] = sorted(set(x.get('changesets', []) + CS))
 h.write_text(json.dumps(x, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
@@ -65,7 +65,7 @@ cand.write_text(cand.read_text(encoding='utf-8') + f"""
 - #2096 molde génesis v2: manifiesto publicado de verdad, entrega ZIP en el padre (OBS-1), dataset
   reconciliado con reset de secuencia, vistas/manifiesto finales, ADAPTER_MIGRADOS en fundación.
   Hijo fresco **68/72**: solo quedan A01/A03/CAP-01/CAP-05 (dominio propio, sin plantillas).
-- Batería final RE-EJECUTADA post-mejoras: 97/97 (log `BATERIA_V62_FINAL3.log`, sha `{BAT_SHA}`).
+- Batería final RE-EJECUTADA post-mejoras: 97/97 (log `BATERIA_V62_FINAL4.log`, sha `{BAT_SHA}`).
   GSH `{GSH}`.
 """, encoding='utf-8')
 print('CANDIDATOS ok')

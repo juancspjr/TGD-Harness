@@ -191,6 +191,19 @@ def _snapshot_raiz():
     dst = os.path.join(d, "taller")
     shutil.copytree(RAIZ, dst, ignore=_ignorar_copias)
     _snapshot_db(RAIZ, dst)
+    # F22-Q-V62 (slice P): bytecode precompilado del snapshot con HASH del
+    # fuente (PEP 552 CHECKED_HASH), nunca por timestamp: medido que el pyc
+    # por timestamp sirve código rancio en silencio si una mutación conserva
+    # mtime+y tamaño; el hash se recalcula al importar y sí lo detecta.
+    # Cada subproceso de copia ahorra el compileall de ~314 módulos (~0,8 s
+    # por validate medido). Si compilar falla, las copias simplemente
+    # recompilan al vuelo: degrada velocidad, jamás corrección.
+    subprocess.run([sys.executable, "-c",
+                    "import py_compile; from pathlib import Path; "
+                    "[py_compile.compile(str(p), invalidation_mode="
+                    "py_compile.PycInvalidationMode.CHECKED_HASH, quiet=2) "
+                    "for p in Path('01_Motor_SSoT').glob('*.py')]"],
+                   cwd=dst, capture_output=True, text=True, timeout=300)
     # recalculado EN SUBPROCESO (no contamina sys.modules: leccion f15 #548)
     _r = subprocess.run([sys.executable, "-B", "-c",
                          "import sys; sys.path.insert(0, '01_Motor_SSoT'); import tgd_common as C; "
@@ -216,6 +229,12 @@ def _copia():
     tmp = tempfile.mkdtemp(prefix="tgd_adversarial_")
     copia = os.path.join(tmp, "TGD_Audit_Package")
     shutil.copytree(base, copia, ignore=_ignorar_copias)
+    # F22-Q-V62: la copia hereda el __pycache__ hash-validado del snapshot
+    # (solo el del motor; el resto de __pycache__ sigue excluido arriba).
+    _pyc_snap = os.path.join(base, "01_Motor_SSoT", "__pycache__")
+    if os.path.isdir(_pyc_snap):
+        shutil.copytree(_pyc_snap, os.path.join(copia, "01_Motor_SSoT", "__pycache__"),
+                        dirs_exist_ok=True)
     # #105: la copia conserva el ZIP entregado en su RA?Z; OBS-1 verifica
     # registro vs ZIP y la copia no debe perder el artefacto al cambiar el GSH.
     # #106: la copia lleva TODOS los ZIP de entrega, no un v6 fijo; la fila

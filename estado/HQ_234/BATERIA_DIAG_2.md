@@ -124,3 +124,11 @@ Deudas del hijo abordadas (DEUDA-MOLDE-VIVO-72, actualizada en #2096):
 - **Dominio propio (queda en el hijo, declarado)**: A01, A03, CAP-01, CAP-05. No se siembran: son la ley de cada proyecto.
 
 Hijo en vivo: **no arrancado** (orden expresa). Queda el checklist de §8 para cuando se autorice.
+
+## 10 · Segunda tanda ejecutada: bytecode rancio, ecosistema y deudas (2026-12-10)
+
+**Qué es el bytecode rancio**: un `.pyc` cuyo fuente cambió sin que Python lo note (misma mtime + mismo tamaño ⇒ el intérprete sirve el código viejo en silencio). Medido: con pyc por timestamp, una mutación así sirvió `viejo`; con **CHECKED_HASH** (hash del fuente, PEP 552, stdlib) la misma mutación se detecta y recompila (`nuevo`). Ahorro por subproceso ~0,8 s (validate 2 checks: 2,85→2,07 s). Implementado así en #2098 (snapshot hash-pyc heredado por copias; si compilar falla, degrada velocidad, jamás corrección). En el taller vivo el `__pycache__` normal es por timestamp — Python valida mtime+tamaño en cada import y las ediciones por la puerta cambian ambos, así que el riesgo ahí es teórico; el mecanismo seguro queda en la batería, donde las copias preservan mtimes.
+
+Mejoras gobernadas esta tanda: #2091 extraer-tree · #2092/#2097 familias (solape con pool **descartado por medido**: timeout de f16 bajo contención en la batería final; forma segura = familias en paralelo entre sí) · #2093 workers=núcleos · #2098 hash-pyc · #2099 check54-tree (+#2100 derivación OBS-2 con contract_sync raíz).
+
+Deudas del hijo abordadas: estructurales resueltas en génesis v2 (#2096: manifiesto `--publicar` real, ZIP de entrega en el padre, dataset reconciliado con reset de secuencia, vistas/manifiesto finales, ADAPTER_MIGRADOS); perfil decidido en #2095/#2101 (AGENTS-NUCLEO/HIJO-VERIFIED/A01/A03/CAP-01/CAP-05 NO_APLICA declarado en agnóstico sin opt-in `PERFIL_EXIGIR_DOMINIO`; el taller no pierde ni un check). Molde sincronizado al motor mejorado en #2102: **hijo fresco 72/72 VERDE** medido (instalación completa fail-closed). DEUDA-MOLDE-VIVO-72 **cerrada**. Hijo en vivo: sigue sin arrancar, por orden expresa.

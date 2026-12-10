@@ -1,4 +1,4 @@
-> Firmada: b0c9c02d3e811c51b71a2c22
+> Firmada: e6c3b768784040cc0ac454cc
 # AGENTS.md · Taller TGD · tarjeta de arranque (60 segundos)
 
 > Firmada por bloques: invariante (ley) · derivado (vista BD,
@@ -45,14 +45,14 @@ determinista: Chao1 `f1=0` AND mutation score 100%.
 La tarjeta CONSULTA, no ejecuta.
 <!-- BLOQUE_INVARIANTE_END -->
 
-<!-- BLOQUE_DERIVADO_BEGIN · generado:<C2> · gsh:9703da7902150754… -->
+<!-- BLOQUE_DERIVADO_BEGIN · generado:<C2> · gsh:30bc615167505669… -->
 # Estado vivo del taller — VISTA, no snapshot
 
-- **GSH**: `9703da7902150754677788ad88cc6e1795d5d4ce4e136336644587dbccf64770`
-- **Eslabones**: 2097 (1951 aplicados · 146 abortados leídos
+- **GSH**: `30bc615167505669f8c93bd7f17dbf556bbf014853e01ba2b04d426a5eb9f9de`
+- **Eslabones**: 2102 (1956 aplicados · 146 abortados leídos
   como spec)
 - **Criterios**: 314 (5 superseded) · **Contratos AST**: 90 · **Checks del gate**: 72 · **Disparadores**: 167
-- **Deudas abiertas**: 10 · **Tareas pendientes**: 17
+- **Deudas abiertas**: 9 · **Tareas pendientes**: 17
 - **Cobertura por check**: VERDE_PARCIAL por diseño — el check 54
   examina 66 de ~601 archivos (ventana contratable, ADR-069)
 - **Ops observadas en specs aplicadas** (38): absorcion_abrir absorcion_cerrar bindings_upsert capability_declare capability_retire capability_upsert capability_ventana contract_sync criteria_evidence_upsert criteria_insert criteria_supersede debt_insert debt_update decision_upsert delivery_insert delivery_update dependency_add dependency_deprecate element_insert entity_retire entity_upsert exception_upsert flow_add flow_set journal_checkpoint_append label_deprecate literal_insert meta_set pattern_upsert pattern_usage_log process_drop process_insert spec_proof_link store_insert store_record_upsert store_writer_declare task_link_correct task_upsert

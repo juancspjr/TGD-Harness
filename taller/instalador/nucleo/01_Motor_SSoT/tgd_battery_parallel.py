@@ -49,10 +49,12 @@ def pruebas_paralelas(workers=None, log=print):
     # Antes, con 8 workers, P29-P34 lanzaban 6 familias f16 en paralelo y
     # agotaban el timeout de 600 s (91/97). El resultado es el mismo para el
     # mismo taller; la cache es por corrida, no persiste entre ciclos.
-    # F22-Q-V62: las familias corren en hilos concurrentes entre sí y
-    # SOLAPADAS con el pool de los demás tests (antes en serie: ~212 s de
-    # pared muerta antes de empezar). Los tests de familia se envían al pool
-    # solo cuando su cache está lista; cada prueba sigue atacando SU copia.
+    # F22-Q-V62: las familias corren en hilos concurrentes ENTRE SÍ, antes
+    # del pool (antes en serie: 28s + 184s). El solape con el pool se probó
+    # y se descartó medido: bajo contención (8 workers sobre 4 núcleos) la
+    # familia f16 superó su timeout de 900 s (crash de la corrida final);
+    # en serie dedicada completa en ~184 s. Cada prueba sigue atacando SU
+    # copia; la cache por corrida es la misma de H11.
     from concurrent.futures import ThreadPoolExecutor as _TPE
 
     def _corre_familia(mod):
@@ -83,14 +85,14 @@ def pruebas_paralelas(workers=None, log=print):
     fam_payloads = [p for p in payloads if p[1] in _ids_fam]
     otros_payloads = [p for p in payloads if p[1] not in _ids_fam]
     resultados = []
-    with ProcessPoolExecutor(max_workers=workers) as ex, _TPE(max_workers=2) as tex:
-        futs_fam = [tex.submit(_corre_familia, m) for m in _mods_fam]
-        futs = [ex.submit(_worker, p) for p in otros_payloads]
+    with _TPE(max_workers=2) as tex:
         fam = {}
-        for f in futs_fam:
+        for f in [tex.submit(_corre_familia, m) for m in _mods_fam]:
             mod, res = f.result()
             if res is not None:
                 fam[mod] = res
+    with ProcessPoolExecutor(max_workers=workers) as ex:
+        futs = [ex.submit(_worker, p) for p in otros_payloads]
         futs += [ex.submit(_worker, (i, pid, snap, evid, fam))
                  for (i, pid, snap, evid, _x) in fam_payloads]
         for f in as_completed(futs):

@@ -1,0 +1,4 @@
+[CONFORME] instalacion fresca desde nucleo sincronizado rc=0 (activar completo fail-closed)
+[CONFORME] hijo validate 72/72 VERDE (rc=0, 3.7s): dominio en NO_APLICA declarado por perfil, opt-in PERFIL_EXIGIR_DOMINIO disponible
+[CONFORME] refuerzos R1-R8 VERDE y micro-test 9/9 en la instalacion
+BATERIA sandbox slice S (molde sync): 3/3 conformes

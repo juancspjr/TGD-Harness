@@ -666,7 +666,7 @@
     "tgd_battery_f11d.py": 1,
     "tgd_battery_f15.py": 2,
     "tgd_battery_f16.py": 1,
-    "tgd_capability_check.py": 2,
+    "tgd_capability_check.py": 7,
     "tgd_capability_registry.py": 2,
     "tgd_checkpoint_integration.py": 1,
     "tgd_checkpoint_legacy.py": 3,
@@ -698,7 +698,7 @@
     "tgd_restore.py": 1,
     "tgd_sanitize.py": 1,
     "tgd_telemetry.py": 7,
-    "tgd_validate.py": 4
+    "tgd_validate.py": 8
    },
    "lectores_gate": [
     "tgd_amend.py",
@@ -907,7 +907,7 @@
   {
    "alimenta_gate": false,
    "lectores": {
-    "tgd_capability_check.py": 1,
+    "tgd_capability_check.py": 4,
     "tgd_estado.py": 1
    },
    "lectores_gate": [],

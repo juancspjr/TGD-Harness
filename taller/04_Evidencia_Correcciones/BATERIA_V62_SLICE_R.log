@@ -1,0 +1,4 @@
+[CONFORME] taller (copia): A01/A03/CAP-01/CAP-05 VERDE por ruta completa (sin SEMILLA, sin cambio de exigencia)
+[CONFORME] hijo agnostico: A01/A03 NO_APLICA declarado (bindings sembrados nombrados), CAP-01 NO_APLICA con faltan visibles, CAP-05 NO_APLICA sin ventana declarada
+[CONFORME] opt-in PERFIL_EXIGIR_DOMINIO=1 devuelve los cuatro checks a exigencia completa en el hijo (diseno declarado en decision)
+BATERIA sandbox slice R: 2/2 conformes (ambos perfiles)

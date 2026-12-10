@@ -1,0 +1,1 @@
+{"veredicto": "ROJO", "n_conformes": 71, "n_total": 72, "rojos": [{"code": "OBS-2", "detalle": "DERIVATION != REALITY: CONEXIONES SIN ARISTA: 1 (p. ej. [('tgd_check_54.py', 'tgd_contract_scan.py')])"}], "gsh": "9d834d722ad0506b47575a6b758193c884bbfd556e758d3bece0a38ecd16c78b", "toctou": false}

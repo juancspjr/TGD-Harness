@@ -1,0 +1,4 @@
+[CONFORME] snapshot con hash-pycache heredado por la copia (90 .pyc en 01_Motor_SSoT/__pycache__, CHECKED_HASH)
+[CONFORME] validate en copia con hash-pyc corre y veredicta (rc=1 esperado en copia: NEW-02 fuera de contexto); ahorro del mecanismo medido en prototipo previo: validate 2 checks 2.85s sin pyc -> 2.07s con hash-pyc, y mutacion misma-mtime/tamano detectada por hash (timestamp sirvio codigo rancio)
+[CONFORME] tests mutantes P06/P08 ok con pycache heredado (mutaciones recompilan por hash)
+BATERIA sandbox slice P: 3/3 conformes
