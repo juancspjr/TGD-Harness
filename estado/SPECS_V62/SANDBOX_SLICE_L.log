@@ -1,0 +1,4 @@
+[CONFORME] instalacion fresca desde nucleo refrescado2 rc=0 (activar completo fail-closed)
+[CONFORME] hijo validate 68/72: rojos restantes A01/A03/CAP-01/CAP-05 (dominio propio, deuda viva) ? estructurales NEW-02/NEW-03/PREFLIGHT/F09/H01/OBS-1/AGENTS-NUCLEO/HIJO-VERIFIED verdes
+[CONFORME] refuerzos R1-R8 VERDE y micro-test 9/9 en la instalacion
+BATERIA sandbox slice L (molde genesis2): 3/3 conformes

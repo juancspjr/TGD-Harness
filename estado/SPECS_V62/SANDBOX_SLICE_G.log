@@ -1,0 +1,3 @@
+[CONFORME] extraer_contrato reusa arbol_cacheado: huella identica en 89/90 archivos; la unica distinta es tgd_contract_scan.py por su propio edit (la re-ancla contract_sync)
+[CONFORME] tiempo extraer x90: antes 1.36s despues 0.92s (con ast_sha256 caliente en ambos; -32%)
+BATERIA sandbox slice G: 2/2 conformes

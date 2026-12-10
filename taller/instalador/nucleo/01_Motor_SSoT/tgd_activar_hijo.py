@@ -333,6 +333,12 @@ conn.execute("INSERT INTO ssot_meta VALUES ('SCHEMA_VERSION', '11')")
 conn.execute("INSERT INTO ssot_meta VALUES ('FUNDACION', ?)",
              (datetime.date.today().isoformat(),))
 conn.execute("INSERT INTO ssot_meta VALUES ('TX_OWNER', '')")
+# El scan vivo exige la fuente de adaptadores migrados en ssot_meta
+# (ADAPTER_REGRESSION_SIN_FUENTE): misma lista sembrada por la puerta en el
+# taller de origen; son módulos del núcleo que no importan sqlite3 directo.
+conn.execute("INSERT INTO ssot_meta VALUES ('ADAPTER_MIGRADOS', ?)",
+             ('["tgd_orchestrator", "tgd_sanitize", "tgd_evolve", '
+              '"tgd_restore", "tgd_broker"]',))
 import tgd_telemetry as _T  # noqa: E402
 conn.execute("INSERT INTO ssot_meta VALUES ('PROYECTO_ID', ?)",
              (_T.proyecto_id_anon("TGD_Core_Evolution"),))
@@ -735,35 +741,76 @@ if not h07_ok:
     sys.exit("V3_H07_FALLO: no se cerraron los huérfanos (fail-closed)")
 conn.close()
 
-# entrega de instalación (OBS-1): el instalador registra ESTE estado vivo
-# como primera entrega verificable (nombre V3_INSTALACION, sha256 del .db).
+# cierre de publicación V3 (F22-Q-V62), orden medido por sus consecuencias:
+# 1) manifiesto PUBLICADO (--publicar: sin el flag tgd_manifest solo imprime
+#    la ayuda y sale 0 — NEW-02 nacía roto porque nunca se publicaba);
+# 2) entrega OBS-1 como ZIP real en el PADRE del proyecto (ahí lo busca
+#    OBS-1: raíz/entregas del workspace), con el manifiesto publicado dentro;
+# 3) dataset PREFLIGHT reconciliado a 0=0 CON reset de la secuencia
+#    AUTOINCREMENT (borrar filas sin reset deja MAX(id) futuro descuadrado
+#    del conteo jsonl para siempre: medido en el micro-test del hijo);
+# 4) vistas + índice + manifiesto FINAL sobre el estado ya cerrado
+#    (TGD_07 cuenta deliverables y el dataset: generarlos antes los deja
+#    rancios — H01).
+for _tool in ("tgd_generate_views.py", "tgd_connections_index.py"):
+    code, out = subprocess.getstatusoutput(
+        sys.executable + " 01_Motor_SSoT/" + _tool)
+    print("[ACTIVAR] %s:" % _tool, ("ok" if code == 0 else out[-200:]))
+code, out = subprocess.getstatusoutput(
+    sys.executable + " 01_Motor_SSoT/tgd_manifest.py --publicar")
+print("[ACTIVAR] tgd_manifest.py:", ("ok" if code == 0 else out[-200:]))
+if code != 0:
+    sys.exit("V3_MANIFEST_PRELIM_FALLO: sin manifiesto publicado no hay "
+             "entrega verificable — instalación abortada (fail-closed)")
+
+import zipfile as _zipf
+_zip_ruta = os.path.join(os.path.dirname(RAIZ), "V3_INSTALACION")
+_EXCL_ZIP = {"venv_juez", "restore", "__pycache__", "node_modules"}
+with _zipf.ZipFile(_zip_ruta, "w", _zipf.ZIP_DEFLATED) as _z:
+    for _dirpath, _dirs, _files in os.walk(RAIZ):
+        _dirs[:] = [d for d in _dirs if d not in _EXCL_ZIP]
+        for _fn in _files:
+            if _fn == "LLAVE_HIJO.txt" or _fn.endswith(".pyc"):
+                continue
+            _full = os.path.join(_dirpath, _fn)
+            _rel = os.path.relpath(_full, RAIZ).replace(os.sep, "/")
+            _z.write(_full, "taller/" + _rel)
 conn = C.connect()
 C.abrir_sesion_escritura(conn)
 _gsh = C.state_hash(conn)
 _cs = conn.execute("SELECT MAX(id) FROM changesets").fetchone()[0]
-_db_sha = C.file_sha256(os.path.join(RAIZ, "02_Base_Datos", "tgd_core.db")) \
-    if os.path.exists(os.path.join(RAIZ, "02_Base_Datos", "tgd_core.db")) \
-    else "viva"
+_zip_sha = C.file_sha256(_zip_ruta)
 conn.execute("INSERT INTO deliverables (nombre, sha256, gsh, changeset_id) "
-             "VALUES (?,?,?,?)", ("V3_INSTALACION", _db_sha, _gsh, _cs))
+             "VALUES (?,?,?,?)", ("V3_INSTALACION", _zip_sha, _gsh, _cs))
 conn.execute("UPDATE ssot_meta SET value=? WHERE key='GLOBAL_STATE_HASH'",
              (C.state_hash(conn),))
 C.cerrar_sesion_escritura(conn)
 C.checkpoint_cerrado(conn)
-print("[ACTIVAR] entrega V3_INSTALACION registrada · GSH %s…" % _gsh[:16])
+print("[ACTIVAR] entrega V3_INSTALACION registrada (ZIP) · GSH %s…" % _gsh[:16])
 
-# tras la entrega: vistas RE-generadas con el estado final (la entrega
-# muta TGD_07_SSoT_DB.md — las vistas van DESPUÉS), índice y manifiesto.
-for _tool in ("tgd_generate_views.py", "tgd_connections_index.py",
-              "tgd_manifest.py"):
+# dataset de intentos de la propia instalación: nace reconciliado (0 = 0,
+# con secuencia reseteada). La evidencia de los intentos de génesis vive en
+# este log de instalación; el dataset del hijo arranca limpio.
+conn = C.connect()
+C.abrir_sesion_escritura(conn)
+conn.execute("DELETE FROM preflight_rejects")
+conn.execute("DELETE FROM sqlite_sequence WHERE name='preflight_rejects'")
+C.cerrar_sesion_escritura(conn)
+_jl = os.path.join(RAIZ, "04_Evidencia_Correcciones", "preflight_rejected.jsonl")
+if os.path.exists(_jl):
+    open(_jl, "w", encoding="utf-8").close()
+print("[ACTIVAR] dataset PREFLIGHT reconciliado (0=0 al nacer)")
+
+# publicación final sobre el estado cerrado (vistas cuentan entrega y
+# dataset: van DESPUÉS, con su manifiesto `--publicar`)
+for _tool, _extra in (("tgd_generate_views.py", ""),
+                      ("tgd_connections_index.py", ""),
+                      ("tgd_manifest.py", " --publicar")):
     code, out = subprocess.getstatusoutput(
-        sys.executable + " 01_Motor_SSoT/" + _tool)
+        sys.executable + " 01_Motor_SSoT/" + _tool + _extra)
     print("[ACTIVAR] %s:" % _tool, ("ok" if code == 0 else out[-200:]))
 
-# 7) manifiesto firmado con ESTA llave + micro-test de 5 minutos
-code, out = subprocess.getstatusoutput(
-    sys.executable + " 01_Motor_SSoT/tgd_manifest.py")
-print("[ACTIVAR] manifiesto:", ("firmado" if code == 0 else out[-300:]))
+# micro-test de 5 minutos sobre el estado ya publicado
 code, out = subprocess.getstatusoutput(
     sys.executable + " 01_Motor_SSoT/tgd_microtest_f11.py")
 ok = '"ok": true' in out

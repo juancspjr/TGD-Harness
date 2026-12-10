@@ -1,5 +1,5 @@
-GSH_CERTIFICADO: 67349a3dac12c9c6e37a0ab40757b4119c95b57afb8999e6b9625a58dbac740e
-BATERIA: 97/97 conformes RE-EJECUTADA tras lote V62 (#2080 validate --solo, #2081-2083 bateria migrada por caso, #2084 micro-test reparado, #2085 derivar FK-seguro + micro-test autocontenido, #2086-2089 arbiter, #2090 molde vivo) (tgd_package.py --solo-pruebas --workers 8; pared 903.8s; suma por test 5412.6s vs 7826.3s pre-solo; log BATERIA_V62_FINAL2.log sha256 cecde06e8db5710fdcd3fb1ddd498bf9be4c9e764686739b2b5753faa19590ae; GSH 67349a3dac12c9c6e37a0ab40757b4119c95b57afb8999e6b9625a58dbac740e)
+GSH_CERTIFICADO: 9703da7902150754677788ad88cc6e1795d5d4ce4e136336644587dbccf64770
+BATERIA: 97/97 conformes RE-EJECUTADA tras mejoras V62 (#2091 extraer-tree, #2092 familias solapadas, #2093 workers=nucleos, #2095 checks de perfil, #2096 molde genesis2) (tgd_package.py --solo-pruebas --workers 8; log BATERIA_V62_FINAL3.log sha256 31eac41c050038c9ec9fec205d380a76b754716245fe1c041a6cf61d15894a4d; GSH 9703da7902150754677788ad88cc6e1795d5d4ce4e136336644587dbccf64770)
 sha256 del zip: ver RECIBO_GITHUB_V40_233.json
 FRONTEND: taller/10_Frontend · 7431/7433 padre · 7432/7434 hijo · read-only
 ANCLA_0025: d60a1648951ced6c84fe670ff49e028e6016c510d94823487a2875a883677cb3

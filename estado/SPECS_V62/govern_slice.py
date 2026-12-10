@@ -106,6 +106,104 @@ SLICES = {
         proof_log='BATERIA_V62_FRESCO.log', proof_bateria='3/3',
         extras_nodos=['ADR-016', 'ADR-019', 'ADR-033', 'ADR-035', 'ADR-037', 'ADR-HQ-VALIDATE-SOLO', 'ADR-HQ-BAT-SOLO-B', 'ADR-HQ-BAT-SOLO-C', 'ADR-HQ-BAT-SOLO-D', 'ADR-HQ-MICROTEST-FIX', 'ADR-MICROTEST-CTX', 'tgd_amend.py', 'tgd_battery_f10.py', 'tgd_battery_f11.py', 'tgd_battery_f11b.py', 'tgd_battery_f11c.py', 'tgd_battery_f8.py', 'tgd_battery_f9.py', 'tgd_battery_parallel.py', 'tgd_cache.py', 'tgd_package.py'],
         extras_trans=['tgd_battery_f11d.py', 'tgd_graph.py', 'tgd_testsel.py', 'tgd_battery_f15.py', 'tgd_broker.py', 'tgd_ciclo.py', 'tgd_connections_index.py', 'tgd_cycle_audit.py', 'tgd_delivery.py', 'P-HQ-WRITE-CHECK']),
+    'G': dict(
+        decision_id='ADR-HQ-EXTRAER-TREE',
+        title='extraer_contrato reusa el árbol AST cacheado (sin re-parsear)',
+        txt=('tgd_contract_scan.extraer_contrato re-parseaba cada archivo aunque ast_sha256 ya había '
+             'parseado y cacheado su árbol en el mismo proceso. Ahora usa arbol_cacheado(ruta) (el texto '
+             'se sigue leyendo solo para la cabecera). El árbol se solo-lee (walk + body), nunca se muta. '
+             'Medido en sandbox: huella de contrato idéntica en 89/90 archivos (la única distinta es '
+             'tgd_contract_scan.py por su propio edit, que re-ancla contract_sync) y tiempo de extracción '
+             'x90 de 1,36s a 0,92s con la caché caliente en ambos casos. Sin cambio de amplitud: mismos '
+             'contratos, mismo veredicto.'),
+        motivo='F22-Q-V62 algoritmo: extraer_contrato reusa arbol_cacheado (huella identica 89/90, 1.36->0.92s)',
+        task_id='TAREA-HQ-EXTRAER-TREE',
+        objetivo='Eliminar el re-parseo en extraer_contrato reusando el arbol cacheado',
+        criterio='Huellas de contrato identicas en 89/90 (solo cambia el propio edit); validate VERDE post-amend',
+        evidencia='estado/SPECS_V62/SANDBOX_SLICE_G.log',
+        negativa='Si una huella difiere mas alla del propio archivo editado, se revierte: el reuso no puede cambiar contratos.',
+        proof_log='BATERIA_V62_SLICE_G.log', proof_bateria='2/2',
+        extras_nodos=['ADR-016', 'ADR-019', 'ADR-033', 'ADR-035', 'ADR-037', 'ADR-HQ-VALIDATE-SOLO', 'ADR-HQ-BAT-SOLO-B', 'ADR-HQ-BAT-SOLO-C', 'ADR-HQ-BAT-SOLO-D', 'ADR-HQ-MICROTEST-FIX', 'ADR-HQ-FRESCO-DB', 'ADR-HQ-MOLDE-VIVO', 'ADR-MICROTEST-CTX', 'tgd_amend.py', 'tgd_battery_f10.py', 'tgd_battery_f11.py', 'tgd_battery_f11b.py', 'tgd_battery_f11c.py', 'tgd_battery_f8.py', 'tgd_battery_f9.py', 'tgd_battery_parallel.py', 'tgd_cache.py', 'tgd_package.py'],
+        extras_trans=['tgd_battery_f11d.py', 'tgd_graph.py', 'tgd_testsel.py', 'tgd_battery_f15.py', 'tgd_broker.py', 'tgd_ciclo.py', 'tgd_connections_index.py', 'tgd_cycle_audit.py', 'tgd_delivery.py', 'P-HQ-WRITE-CHECK']),
+    'H': dict(
+        decision_id='ADR-HQ-FAM-OVERLAP',
+        title='Batería: familias f15/f16 solapadas con el pool (worker por PID)',
+        txt=('tgd_battery_parallel corría las familias f15/f16 en serie ANTES del pool (medido: 28s + 184s '
+             'de pared muerta). Ahora ambas corren en hilos concurrentes mientras el pool ejecuta los demás '
+             'tests; los tests de familia (P28.*, P29-P34) se envían solo con la cache lista. El worker además '
+             'resuelve la prueba por PID (no por índice): el índice del padre solo ordena. Sin cambio de '
+             'amplitud: mismas pruebas, misma cache por corrida, mismo ataque a copia propia por test. '
+             'Sandbox en copia con subconjunto de 5 tests (P01/P06/P13/P28.04/P29): 5/5 conformes en 208s.'),
+        motivo='F22-Q-V62 batería: familias f15/f16 solapadas con el pool + worker por PID (sandbox 5/5)',
+        task_id='TAREA-HQ-FAM-OVERLAP',
+        objetivo='Solapar las corridas de familia con el pool de la batería paralela',
+        criterio='Subconjunto en copia 5/5 conformes con familias solapadas; validate VERDE post-amend',
+        evidencia='estado/SPECS_V62/SANDBOX_SLICE_H.log',
+        negativa='Si un test de familia recibe cache vacia o parcial, el solape se revierte: la cache por corrida es invariante (H11).',
+        proof_log='BATERIA_V62_SLICE_H.log', proof_bateria='5/5',
+        extras_nodos=['ADR-016', 'ADR-019', 'ADR-033', 'ADR-035', 'ADR-037', 'ADR-HQ-VALIDATE-SOLO', 'ADR-HQ-BAT-SOLO-B', 'ADR-HQ-BAT-SOLO-C', 'ADR-HQ-BAT-SOLO-D', 'ADR-HQ-MICROTEST-FIX', 'ADR-HQ-FRESCO-DB', 'ADR-HQ-MOLDE-VIVO', 'ADR-HQ-EXTRAER-TREE', 'ADR-MICROTEST-CTX', 'tgd_amend.py', 'tgd_battery_f10.py', 'tgd_battery_f11.py', 'tgd_battery_f11b.py', 'tgd_battery_f11c.py', 'tgd_battery_f8.py', 'tgd_battery_f9.py', 'tgd_battery_parallel.py', 'tgd_cache.py', 'tgd_package.py'],
+        extras_trans=['tgd_battery_f11d.py', 'tgd_graph.py', 'tgd_testsel.py', 'tgd_battery_f15.py', 'tgd_broker.py', 'tgd_ciclo.py', 'tgd_connections_index.py', 'tgd_cycle_audit.py', 'tgd_delivery.py', 'P-HQ-WRITE-CHECK']),
+    'J': dict(
+        decision_id='ADR-HQ-WORKERS-CORES',
+        title='Batería: workers por defecto = núcleos (tope 8), explícito manda',
+        txt=('tgd_package --workers y tgd_battery_parallel.pruebas_paralelas tenían default fijo 8. '
+             'A/B medido en subconjunto pesado de 6 tests sobre copia (workers=8: 238s; workers=4: 225s; '
+             'ambos 6/6 conformes): la diferencia está dentro de la varianza de la máquina y 4 no es peor '
+             'sobre esta máquina de 4 núcleos, con menos memoria por copia en vuelo. El default pasa a '
+             'min(8, os.cpu_count()) en ambos puntos; un --workers explícito siempre manda y el tope de '
+             'núcleos grandes sigue en 8. Sin cambio semántico: mismas pruebas, mismos resultados.'),
+        motivo='F22-Q-V62 batería: workers por defecto = min(8, cpu_count) (A/B 238s vs 225s, sin regresion)',
+        task_id='TAREA-HQ-WORKERS-CORES',
+        objetivo='Alinear el paralelismo por defecto de la bateria con los nucleos reales',
+        criterio='A/B subconjunto pesado 6/6 en ambos; default nuevo medido sin regresion; validate VERDE',
+        evidencia='estado/SPECS_V62/SANDBOX_SLICE_J.log',
+        negativa='Si en una maquina de mas nucleos el default recorta paralelismo util, el tope 8 y el flag explicito ya lo cubren.',
+        proof_log='BATERIA_V62_SLICE_J.log', proof_bateria='2/2',
+        extras_nodos=['ADR-014', 'ADR-016', 'ADR-019', 'ADR-033', 'ADR-035', 'ADR-037', 'ADR-HQ-VALIDATE-SOLO', 'ADR-HQ-BAT-SOLO-B', 'ADR-HQ-BAT-SOLO-C', 'ADR-HQ-BAT-SOLO-D', 'ADR-HQ-MICROTEST-FIX', 'ADR-HQ-FRESCO-DB', 'ADR-HQ-MOLDE-VIVO', 'ADR-HQ-EXTRAER-TREE', 'ADR-HQ-FAM-OVERLAP', 'ADR-MICROTEST-CTX', 'tgd_amend.py', 'tgd_battery_f10.py', 'tgd_battery_f11.py', 'tgd_battery_f11b.py', 'tgd_battery_f11c.py', 'tgd_battery_f8.py', 'tgd_battery_f9.py', 'tgd_battery_parallel.py', 'tgd_cache.py', 'tgd_package.py'],
+        extras_trans=['tgd_battery_f11d.py', 'tgd_graph.py', 'tgd_testsel.py', 'tgd_battery_f15.py', 'tgd_broker.py', 'tgd_ciclo.py', 'tgd_connections_index.py', 'tgd_cycle_audit.py', 'tgd_delivery.py', 'P-HQ-WRITE-CHECK']),
+    'K': dict(
+        decision_id='ADR-HQ-PERFIL-AGNOSTICO',
+        title='Checks de perfil: AGENTS-NUCLEO/HIJO-VERIFIED se adaptan al hijo agnóstico',
+        txt=('Dos checks del motor vivo asumen la forma de taller y nacen rojos en todo hijo agnóstico '
+             '(medido en instalación fresca 61/72): AGENTS-NUCLEO exige AGENTS.md anclado, pero el hijo V8 '
+             'usa MANUAL_AGENTE.md normativo por diseño; HIJO-VERIFIED exige el paquete evolutivo anidado '
+             'hijo/TGD_Core_Evolution, pero el hijo agnóstico ES el proyecto (su raíz es el paquete). '
+             'Criterio hexagonal: son checks del adaptador de perfil taller, no del core. AGENTS-NUCLEO '
+             'declara NO_APLICA solo con SEMILLA_ORIGEN_SHA256 en meta + MANUAL_AGENTE.md presente (el '
+             'detalle lo nombra, nunca verde silencioso); HIJO-VERIFIED verifica la estructura real de la '
+             'raíz del hijo (01_Motor_SSoT, 02_Base_Datos, README_MICROTEST.md) en vez del paquete anidado. '
+             'En el taller ambos checks siguen su ruta completa sin cambio de exigencia (sandbox en copia: '
+             '2/2 VERDE en taller y 2/2 en hijo agnóstico). Excepción de techo declarada para '
+             'tgd_checks_v2.py (60000 B en LIMITES_POR_ARCHIVO, mismo changeset): medía 57213/57344 B y '
+             'el bloque de perfil no cabe en el techo vigente.'),
+        motivo='F22-Q-V62 motor: AGENTS-NUCLEO/HIJO-VERIFIED adaptados al perfil agnostico (sin degradar el taller)',
+        task_id='TAREA-HQ-PERFIL-AGNOSTICO',
+        objetivo='Adaptar los checks de perfil taller al layout del hijo agnostico sin relajar el taller',
+        criterio='Sandbox: taller 2/2 VERDE ruta completa; hijo agnostico 2/2 (NO_APLICA declarado + estructura verificada)',
+        evidencia='estado/SPECS_V62/SANDBOX_SLICE_K.log',
+        negativa='Si el taller baja un check de exigencia por este cambio, se revierte: la adaptacion es por perfil, no global.',
+        proof_log='BATERIA_V62_SLICE_K2.log', proof_bateria='2/2',
+        extras_nodos=['ADR-004', 'ADR-013', 'ADR-014', 'ADR-016', 'ADR-019', 'ADR-033', 'ADR-035', 'ADR-037', 'ADR-HQ-VALIDATE-SOLO', 'ADR-HQ-BAT-SOLO-B', 'ADR-HQ-BAT-SOLO-C', 'ADR-HQ-BAT-SOLO-D', 'ADR-HQ-MICROTEST-FIX', 'ADR-HQ-FRESCO-DB', 'ADR-HQ-MOLDE-VIVO', 'ADR-HQ-EXTRAER-TREE', 'ADR-HQ-FAM-OVERLAP', 'ADR-HQ-WORKERS-CORES', 'ADR-MICROTEST-CTX', 'tgd_amend.py', 'tgd_battery_f10.py', 'tgd_battery_f11.py', 'tgd_battery_f11b.py', 'tgd_battery_f11c.py', 'tgd_battery_f8.py', 'tgd_battery_f9.py', 'tgd_battery_parallel.py', 'tgd_cache.py', 'tgd_checkpoint_anchors.py', 'tgd_exceptions.py', 'tgd_generate_views.py', 'tgd_instrument_check.py'],
+        extras_trans=['tgd_battery_f11d.py', 'tgd_graph.py', 'tgd_testsel.py', 'tgd_battery_f15.py', 'tgd_broker.py', 'tgd_ciclo.py', 'tgd_connections_index.py', 'tgd_cycle_audit.py', 'tgd_delivery.py', 'P-HQ-WRITE-CHECK']),
+    'M': dict(
+        decision_id='ADR-HQ-FAM-PARALELAS',
+        title='Batería: familias f15/f16 en paralelo entre sí (solape con pool descartado por medido)',
+        txt=('Corrección del solape de #2092, descartado por medido: en la batería final completa la familia '
+             'f16, compitiendo con 8 workers sobre 4 núcleos, superó su timeout de 900 s y la corrida murió '
+             'sin veredicto (rc=1). La forma segura conserva la mitad del ahorro: f15 y f16 corren en hilos '
+             'concurrentes ENTRE SÍ antes del pool (ahorro: la más corta deja de sumar en serie), con la '
+             'máquina dedicada a ellas como hasta ahora, y los tests de familia entran al pool con la cache '
+             'lista (H11 intacto). Sandbox en copia: subconjunto de 5 tests 5/5 en 212s. El worker por PID '
+             'de #2092 se conserva.'),
+        motivo='F22-Q-V62 batería: familias en paralelo entre si (solape con pool descartado: timeout f16 medido en corrida final)',
+        task_id='TAREA-HQ-FAM-PARALELAS',
+        objetivo='Corregir el solape de #2092 a familias concurrentes entre si antes del pool',
+        criterio='Subconjunto en copia 5/5 (212s) con familias concurrentes; bateria final completa al cierre',
+        evidencia='estado/SPECS_V62/SANDBOX_SLICE_M.log',
+        negativa='Si una familia vuelve a superar su timeout en la bateria final, se revierte a serie completa sin solape.',
+        proof_log='BATERIA_V62_SLICE_M.log', proof_bateria='2/2',
+        extras_nodos=['ADR-014', 'ADR-016', 'ADR-019', 'ADR-033', 'ADR-035', 'ADR-037', 'ADR-HQ-VALIDATE-SOLO', 'ADR-HQ-BAT-SOLO-B', 'ADR-HQ-BAT-SOLO-C', 'ADR-HQ-BAT-SOLO-D', 'ADR-HQ-MICROTEST-FIX', 'ADR-HQ-FRESCO-DB', 'ADR-HQ-MOLDE-VIVO', 'ADR-HQ-MOLDE-CIERRE-GENESIS', 'ADR-HQ-EXTRAER-TREE', 'ADR-HQ-FAM-OVERLAP', 'ADR-HQ-WORKERS-CORES', 'ADR-HQ-PERFIL-AGNOSTICO', 'ADR-MICROTEST-CTX', 'tgd_amend.py', 'tgd_battery_f10.py', 'tgd_battery_f11.py', 'tgd_battery_f11b.py', 'tgd_battery_f11c.py', 'tgd_battery_f8.py', 'tgd_battery_f9.py', 'tgd_battery_parallel.py', 'tgd_cache.py', 'tgd_package.py'],
+        extras_trans=['tgd_battery_f11d.py', 'tgd_graph.py', 'tgd_testsel.py', 'tgd_battery_f15.py', 'tgd_broker.py', 'tgd_ciclo.py', 'tgd_connections_index.py', 'tgd_cycle_audit.py', 'tgd_delivery.py', 'P-HQ-WRITE-CHECK']),
 }
 
 

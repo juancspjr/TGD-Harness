@@ -105,3 +105,22 @@ No todos los rojos del hijo son «dominio nuevo». Se separan en tres clases:
 3. Arrancar `node 10_Frontend/start.mjs --profile child` con la llave del destino desde su `LLAVE_HIJO.txt` (canal separado; no imprimirla), bajo watchdog con cierre garantizado (lección del cuelgue E2E: verificar PID padre+hijos antes de terminar, nunca kill a ciegas).
 4. Verificar endpoints (`/api/needs`, `/api/reasoning`, SSE, negativas 405) con el verificador E2E existente adaptado a esos puertos; dejar constancia medida (salidas + sha) y detener los servidores.
 5. Sin tocar: GSH del hijo, su llave maestra más allá de pasarla por entorno, ni nada del padre. Arrancar el monitor es lectura; no se sincroniza ningún estado.
+
+## 9 · Ejecución de mejoras + deudas (2026-12-10, orden del Propietario: mejoras primero, hijo después, sin arrancar hijos)
+
+Mejoras probadas una a una, sin degradación de amplitud (el validate completo sigue siendo la aceptación):
+
+| # | mejora | resultado medido |
+|---|---|---|
+| #2091 (G) | `extraer_contrato` reusa `arbol_cacheado` | huella idéntica 89/90 (solo cambia el propio edit); 1,36→0,92 s (×90, −32 %) |
+| #2092 (H) | familias f15/f16 solapadas con el pool + worker por PID | subconjunto en copia 5/5 en 208 s — **corregido en #2097**: en la batería final completa f16 superó su timeout de 900 s bajo contención y la corrida murió; forma segura = familias en paralelo entre sí antes del pool (subconjunto 5/5, 212 s) |
+| — (I) | pycache precompilado en snapshot | **descartado medido**: ahorro 0,37 s/validate (~3 %) frente a riesgo de pyc rancio |
+| #2093 (J) | workers por defecto = `min(8, cpu_count)` | A/B subconjunto pesado: 8→238 s, 4→225 s (sin regresión; diferencia dentro de varianza, declarada) |
+
+Deudas del hijo abordadas (DEUDA-MOLDE-VIVO-72, actualizada en #2096):
+
+- **Génesis (arreglado en el molde, verificado instalando)**: manifiesto publicado de verdad (`--publicar`; sin flag el instalador no publicaba nada), entrega OBS-1 como ZIP real en el padre con manifiesto dentro, dataset PREFLIGHT reconciliado 0=0 **con reset de secuencia** (el borrado simple descuadra el conteo para siempre), vistas/manifiesto finales tras entrega+reconciliación, `ADAPTER_MIGRADOS` sembrado en fundación. Hijo fresco: **68/72**.
+- **Perfil (decisión #2095, hexagonal)**: AGENTS-NUCLEO declara NO_APLICA solo con perfil agnóstico (SEMILLA_ORIGEN_SHA256 + MANUAL_AGENTE.md); HIJO-VERIFIED verifica la estructura real de la raíz del hijo. En el taller ambos checks siguen exigiendo igual (sandbox 2/2 en ambos perfiles). Sin plantillas.
+- **Dominio propio (queda en el hijo, declarado)**: A01, A03, CAP-01, CAP-05. No se siembran: son la ley de cada proyecto.
+
+Hijo en vivo: **no arrancado** (orden expresa). Queda el checklist de §8 para cuando se autorice.

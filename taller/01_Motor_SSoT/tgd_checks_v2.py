@@ -933,6 +933,17 @@ def check_agents_nucleo(cur):
     from pathlib import Path as _P
     p = _P(C.BASE_DIR).parent / "AGENTS.md"
     if not p.is_file():
+        # F22-Q-V62 · perfil agnóstico (hexagonal: el check es del adaptador
+        # de taller, no del core): un hijo instalado V8 trae MANUAL_AGENTE.md
+        # normativo y SEMILLA_ORIGEN_SHA256 en meta — sin AGENTS.md de taller
+        # por diseño, no por defecto. NO_APLICA declarado, jamás verde falso:
+        # el detalle nombra el perfil y la evidencia.
+        _sem = cur.execute(
+            "SELECT value FROM ssot_meta WHERE key='SEMILLA_ORIGEN_SHA256'").fetchone()
+        _man = _P(C.BASE_DIR).parent / "MANUAL_AGENTE.md"
+        if _sem and _man.is_file():
+            return True, ("AGENTS-NUCLEO: NO_APLICA perfil agnostico "
+                          "(MANUAL_AGENTE.md normativo, SEMILLA_ORIGEN_SHA256 presente)")
         return False, "AGENTS-NUCLEO: AGENTS.md ausente"
     texto = p.read_text(encoding="utf-8")
     m = _re.search(r"<!-- BLOQUE_INVARIANTE_BEGIN.*?<!-- BLOQUE_INVARIANTE_END -->", texto, _re.S)

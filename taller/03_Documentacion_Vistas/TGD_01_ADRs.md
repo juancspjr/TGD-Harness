@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `67349a3dac12c9c6e37a0ab40757b4119c95b57afb8999e6b9625a58dbac740e` · 182 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `9703da7902150754677788ad88cc6e1795d5d4ce4e136336644587dbccf64770` · 188 registros · 199 criterios verificables
 
 ## Índice
 
@@ -119,11 +119,15 @@
 | ADR-HQ-DELTA-GOB | Gobernanza del delta de la negativa controlada de escritura | accepted | 0 |
 | ADR-HQ-DICT-JSON | Registros JSON estructurados fuera de la amnistía de tokens del diccionario | accepted | 0 |
 | ADR-HQ-DRILL-FRESH | Frescura visible del drill de restauración con alerta a 90 días | accepted | 0 |
+| ADR-HQ-EXTRAER-TREE | extraer_contrato reusa el árbol AST cacheado (sin re-parsear) | accepted | 0 |
+| ADR-HQ-FAM-OVERLAP | Batería: familias f15/f16 solapadas con el pool (worker por PID) | accepted | 0 |
+| ADR-HQ-FAM-PARALELAS | Batería: familias f15/f16 en paralelo entre sí (solape con pool descartado por medido) | accepted | 0 |
 | ADR-HQ-FRESCO-DB | Base fresca: derivación FK-segura y micro-test autocontenido (DIAG/H06) | accepted | 0 |
 | ADR-HQ-FRONTEND-CICLO | Frontend y flujo en vivo: campos declarados, aristas explicadas y movimiento real | accepted | 0 |
 | ADR-HQ-HANDOFF-HEAD | Correcci?n gobernada de cabeceras de HANDOFF y HQ | accepted | 0 |
 | ADR-HQ-MICROTEST-FIX | Micro-test vivo: revisores en su fundación y E3c caza SQL en operación | accepted | 0 |
 | ADR-HQ-MODULO-RENAME | Nombre propio del check de escritura gobernada y reparación de arista | accepted | 0 |
+| ADR-HQ-MOLDE-CIERRE-GENESIS | Génesis v2 del molde: manifiesto, entrega ZIP, dataset reconciliado y publicación final | accepted | 0 |
 | ADR-HQ-MOLDE-VIVO | Molde del instalador refrescado al motor vivo con deuda declarada (hijo 61/72 al nacer) | accepted | 0 |
 | ADR-HQ-NEC-COBERTURA-2063 | Viabilidad gobernada de N-COBERTURA | accepted | 0 |
 | ADR-HQ-NEC-CONTRATOS-DOMINIO-2063 | Viabilidad gobernada de N-CONTRATOS-DOMINIO | accepted | 0 |
@@ -133,6 +137,7 @@
 | ADR-HQ-NEC-PUERTOS-2063 | Viabilidad gobernada de N-PUERTOS | accepted | 0 |
 | ADR-HQ-NEEDS-SELECT | Selección de necesidades sin veredicto como propuesta a estudiar | accepted | 0 |
 | ADR-HQ-OBS3-BATCH | Conteo OBS-3 en una pasada con semantica identica | accepted | 0 |
+| ADR-HQ-PERFIL-AGNOSTICO | Checks de perfil: AGENTS-NUCLEO/HIJO-VERIFIED se adaptan al hijo agnóstico | accepted | 0 |
 | ADR-HQ-PROOF-LINK | Reparación gobernada del enlace battery_proof↔estado | accepted | 0 |
 | ADR-HQ-RETIRE | Retiro event-sourced de declaraciones redundantes y escritor del check de escritura | accepted | 0 |
 | ADR-HQ-SPEC-HQ-ARB-CACHE | Cache de modulos en el arbitro de patrones | accepted | 0 |
@@ -141,6 +146,7 @@
 | ADR-HQ-UI-ZONE | Zona horaria del navegador, fuente única de necesidades y procedencia legible | accepted | 0 |
 | ADR-HQ-VALIDATE-SOLO | validate --solo: subconjunto declarado de checks para la batería, default intacto | accepted | 0 |
 | ADR-HQ-VIABILIDAD-2061 | Veredicto de viabilidad gobernado de las necesidades abiertas | accepted | 0 |
+| ADR-HQ-WORKERS-CORES | Batería: workers por defecto = núcleos (tope 8), explícito manda | accepted | 0 |
 | ADR-HSM-ENTORNO-UMBRAL-1261 | H15: clave de entorno y separación de umbrales HSM/retención | accepted | 0 |
 | ADR-IMPACT-EVIDENCE-1731 | IMPACT-EVIDENCE en el validador | accepted | 0 |
 | ADR-INTER-157 | ADR-INTER-157 | accepted | 0 |
@@ -1328,6 +1334,24 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** El drill de restauración se muestra con días transcurridos desde el artefacto HG_DRILL_*.json más nuevo (mtime declarado), alerta ROJA si supera 90 días y ámbar entre 61 y 90, siempre con el sha256 del artefacto. La función drillState es pura para que el umbral se verifique con fecha simulada sin tocar la evidencia real.
 
+## ADR-HQ-EXTRAER-TREE — extraer_contrato reusa el árbol AST cacheado (sin re-parsear)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** tgd_contract_scan.extraer_contrato re-parseaba cada archivo aunque ast_sha256 ya había parseado y cacheado su árbol en el mismo proceso. Ahora usa arbol_cacheado(ruta) (el texto se sigue leyendo solo para la cabecera). El árbol se solo-lee (walk + body), nunca se muta. Medido en sandbox: huella de contrato idéntica en 89/90 archivos (la única distinta es tgd_contract_scan.py por su propio edit, que re-ancla contract_sync) y tiempo de extracción x90 de 1,36s a 0,92s con la caché caliente en ambos casos. Sin cambio de amplitud: mismos contratos, mismo veredicto.
+
+## ADR-HQ-FAM-OVERLAP — Batería: familias f15/f16 solapadas con el pool (worker por PID)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** tgd_battery_parallel corría las familias f15/f16 en serie ANTES del pool (medido: 28s + 184s de pared muerta). Ahora ambas corren en hilos concurrentes mientras el pool ejecuta los demás tests; los tests de familia (P28.*, P29-P34) se envían solo con la cache lista. El worker además resuelve la prueba por PID (no por índice): el índice del padre solo ordena. Sin cambio de amplitud: mismas pruebas, misma cache por corrida, mismo ataque a copia propia por test. Sandbox en copia con subconjunto de 5 tests (P01/P06/P13/P28.04/P29): 5/5 conformes en 208s.
+
+## ADR-HQ-FAM-PARALELAS — Batería: familias f15/f16 en paralelo entre sí (solape con pool descartado por medido)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Corrección del solape de #2092, descartado por medido: en la batería final completa la familia f16, compitiendo con 8 workers sobre 4 núcleos, superó su timeout de 900 s y la corrida murió sin veredicto (rc=1). La forma segura conserva la mitad del ahorro: f15 y f16 corren en hilos concurrentes ENTRE SÍ antes del pool (ahorro: la más corta deja de sumar en serie), con la máquina dedicada a ellas como hasta ahora, y los tests de familia entran al pool con la cache lista (H11 intacto). Sandbox en copia: subconjunto de 5 tests 5/5 en 212s. El worker por PID de #2092 se conserva.
+
 ## ADR-HQ-FRESCO-DB — Base fresca: derivación FK-segura y micro-test autocontenido (DIAG/H06)
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -1357,6 +1381,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-06 · **Dominio:** arquitectura
 
 **Decisión.** El check TALLER_WRITE_GOVERNED es un módulo interno del motor (tgd_taller_write_gate.py), no una herramienta externa absorbida. Se retira la declaración de capability duplicada, se declara el módulo real y se decae la arista sin extremo declarado introducida en #2012.
+
+## ADR-HQ-MOLDE-CIERRE-GENESIS — Génesis v2 del molde: manifiesto, entrega ZIP, dataset reconciliado y publicación final
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** La genesis del molde (tgd_activar_hijo, solo en el núcleo) se corrige en los puntos medidos uno a uno instalando desde staging: (1) el manifiesto se publica de verdad (--publicar tras regenerar vistas; sin flag solo imprimía ayuda y NEW-02 nacía roto); (2) la entrega OBS-1 es un ZIP real en el padre del proyecto (donde OBS-1 lo busca) con el manifiesto publicado dentro, registrado con su sha — no el sha del .db; (3) el dataset PREFLIGHT nace reconciliado 0=0 CON reset de la secuencia AUTOINCREMENT (borrar filas sin reset descuadra el conteo para siempre, medido en el micro-test del hijo); (4) vistas/índice/manifiesto finales DESPUÉS de entrega y reconciliación (TGD_07 los cuenta: generarlos antes los deja rancios, H01); (5) ssot_meta.ADAPTER_MIGRADOS sembrado en fundación (la lista que el scan vivo exige como fuente, F09). Instalación fresca medida: rc=0, pared cazada+aplicada, refuerzos VERDE, micro-test 9/9, hijo 68/72 — los 4 rojos restantes son dominio propio del proyecto (A01/A03/CAP-01/CAP-05), que no se siembran (sin plantillas): los declara la gobernanza de cada hijo y quedan en DEUDA-MOLDE-VIVO-72 revisada.
 
 ## ADR-HQ-MOLDE-VIVO — Molde del instalador refrescado al motor vivo con deuda declarada (hijo 61/72 al nacer)
 
@@ -1412,6 +1442,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** verificar_postcommit precuenta aristas activas por extremo en una sola lectura (auto-arista cuenta 1, como el OR original) y suma por token desde el diccionario. Medido: 2,31 s -> 0,01 s, mismo resultado [] y equivalencia 0 discrepancias contra la logica antigua por token.
 
+## ADR-HQ-PERFIL-AGNOSTICO — Checks de perfil: AGENTS-NUCLEO/HIJO-VERIFIED se adaptan al hijo agnóstico
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Dos checks del motor vivo asumen la forma de taller y nacen rojos en todo hijo agnóstico (medido en instalación fresca 61/72): AGENTS-NUCLEO exige AGENTS.md anclado, pero el hijo V8 usa MANUAL_AGENTE.md normativo por diseño; HIJO-VERIFIED exige el paquete evolutivo anidado hijo/TGD_Core_Evolution, pero el hijo agnóstico ES el proyecto (su raíz es el paquete). Criterio hexagonal: son checks del adaptador de perfil taller, no del core. AGENTS-NUCLEO declara NO_APLICA solo con SEMILLA_ORIGEN_SHA256 en meta + MANUAL_AGENTE.md presente (el detalle lo nombra, nunca verde silencioso); HIJO-VERIFIED verifica la estructura real de la raíz del hijo (01_Motor_SSoT, 02_Base_Datos, README_MICROTEST.md) en vez del paquete anidado. En el taller ambos checks siguen su ruta completa sin cambio de exigencia (sandbox en copia: 2/2 VERDE en taller y 2/2 en hijo agnóstico). Excepción de techo declarada para tgd_checks_v2.py (60000 B en LIMITES_POR_ARCHIVO, mismo changeset): medía 57213/57344 B y el bloque de perfil no cabe en el techo vigente.
+
 ## ADR-HQ-PROOF-LINK — Reparación gobernada del enlace battery_proof↔estado
 
 **Estado:** accepted · **Fecha:** 2026-12-06 · **Dominio:** arquitectura
@@ -1459,6 +1495,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-07 · **Dominio:** arquitectura
 
 **Decisión.** Se declara viabilidad de las 6 necesidades abiertas con evidencia medida y condici?n de cierre. Ninguna se cierra por decreto: el cambio sigue exigiendo preflight?amend y la deuda Node permanece hasta contrato AST real.
+
+## ADR-HQ-WORKERS-CORES — Batería: workers por defecto = núcleos (tope 8), explícito manda
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** tgd_package --workers y tgd_battery_parallel.pruebas_paralelas tenían default fijo 8. A/B medido en subconjunto pesado de 6 tests sobre copia (workers=8: 238s; workers=4: 225s; ambos 6/6 conformes): la diferencia está dentro de la varianza de la máquina y 4 no es peor sobre esta máquina de 4 núcleos, con menos memoria por copia en vuelo. El default pasa a min(8, os.cpu_count()) en ambos puntos; un --workers explícito siempre manda y el tope de núcleos grandes sigue en 8. Sin cambio semántico: mismas pruebas, mismos resultados.
 
 ## ADR-HSM-ENTORNO-UMBRAL-1261 — H15: clave de entorno y separación de umbrales HSM/retención
 

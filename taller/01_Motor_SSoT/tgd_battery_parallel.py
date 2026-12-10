@@ -23,12 +23,15 @@ import tgd_battery as B
 
 
 def _worker(payload):
-    idx, snap, evid, fam = payload
+    idx, pid, snap, evid, fam = payload
     import tgd_battery as W
     W._SNAP = [snap]
     W.EVID = evid
     W._FAMILIA_CACHE.update(fam)
-    pid, desc, fn = W.PRUEBAS[idx]
+    # F22-Q-V62: el worker resuelve por PID (no por índice): el índice del
+    # padre sigue sirviendo para ordenar, pero el fn se busca por id — un
+    # subconjunto de PRUEBAS en el padre ya no desalineaba los workers.
+    pid, desc, fn = next(t for t in W.PRUEBAS if t[0] == pid)
     t0 = time.time()
     try:
         ok, detalle = fn()
@@ -38,7 +41,7 @@ def _worker(payload):
             "observado": detalle, "segundos": round(time.time() - t0, 3)}
 
 
-def pruebas_paralelas(workers=8, log=print):
+def pruebas_paralelas(workers=None, log=print):
     """97 pruebas en procesos; mismo formato de log/JSON que el serial."""
     os.makedirs(B.EVID, exist_ok=True)
     snap = B._snapshot_raiz()
@@ -46,23 +49,53 @@ def pruebas_paralelas(workers=8, log=print):
     # Antes, con 8 workers, P29-P34 lanzaban 6 familias f16 en paralelo y
     # agotaban el timeout de 600 s (91/97). El resultado es el mismo para el
     # mismo taller; la cache es por corrida, no persiste entre ciclos.
-    fam = {}
-    for mod in ("tgd_battery_f15.py", "tgd_battery_f16.py"):
+    # F22-Q-V62: las familias corren en hilos concurrentes ENTRE SÍ, antes
+    # del pool (antes en serie: 28s + 184s). El solape con el pool se probó
+    # y se descartó medido: bajo contención (8 workers sobre 4 núcleos) la
+    # familia f16 superó su timeout de 900 s (crash de la corrida final);
+    # en serie dedicada completa en ~184 s. Cada prueba sigue atacando SU
+    # copia; la cache por corrida es la misma de H11.
+    from concurrent.futures import ThreadPoolExecutor as _TPE
+
+    def _corre_familia(mod):
         ruta = os.path.join(os.path.dirname(os.path.abspath(__file__)), mod)
-        if os.path.isfile(ruta):
-            r = subprocess.run(
-                [sys.executable, "-B", os.path.join("01_Motor_SSoT", mod), "--json"],
-                cwd=B.RAIZ, capture_output=True, text=True, timeout=900)
-            fam[mod] = (r.returncode, r.stdout, r.stderr)
+        if not os.path.isfile(ruta):
+            return mod, None
+        r = subprocess.run(
+            [sys.executable, "-B", os.path.join("01_Motor_SSoT", mod), "--json"],
+            cwd=B.RAIZ, capture_output=True, text=True, timeout=900)
+        return mod, (r.returncode, r.stdout, r.stderr)
+
+    _mods_fam = [m for m in ("tgd_battery_f15.py", "tgd_battery_f16.py")
+                 if os.path.isfile(os.path.join(
+                     os.path.dirname(os.path.abspath(__file__)), m))]
+    _ids_fam = {pid for pid, _desc, _fn in B.PRUEBAS
+                if pid.startswith("P28.") or pid in
+                ("P29", "P30", "P31", "P32", "P33", "P34")}
+    # F22-Q-V62: default por núcleos (tope 8): 8 workers sobre 4 núcleos no
+    # midió mejor que 4 (A/B en subconjunto pesado: 238s vs 225s, varianza
+    # declarada) y multiplica memoria por copia. Explícito siempre manda.
+    if workers is None:
+        workers = min(8, os.cpu_count() or 8)
     workers = max(1, min(int(workers), len(B.PRUEBAS)))
     payloads = []
     for i, (_pid, _desc, _fn) in enumerate(B.PRUEBAS):
         edir = tempfile.mkdtemp(prefix=f"tgd_evid_{i:02d}_")
-        payloads.append((i, snap, os.path.join(edir, "evid"), fam))
+        payloads.append((i, _pid, snap, os.path.join(edir, "evid"), {}))
+    fam_payloads = [p for p in payloads if p[1] in _ids_fam]
+    otros_payloads = [p for p in payloads if p[1] not in _ids_fam]
     resultados = []
+    with _TPE(max_workers=2) as tex:
+        fam = {}
+        for f in [tex.submit(_corre_familia, m) for m in _mods_fam]:
+            mod, res = f.result()
+            if res is not None:
+                fam[mod] = res
     with ProcessPoolExecutor(max_workers=workers) as ex:
-        fut = [ex.submit(_worker, p) for p in payloads]
-        for f in as_completed(fut):
+        futs = [ex.submit(_worker, p) for p in otros_payloads]
+        futs += [ex.submit(_worker, (i, pid, snap, evid, fam))
+                 for (i, pid, snap, evid, _x) in fam_payloads]
+        for f in as_completed(futs):
             resultados.append(f.result())
     resultados.sort(key=lambda r: r["idx"])
     conformes = sum(1 for r in resultados if r["conforme"])

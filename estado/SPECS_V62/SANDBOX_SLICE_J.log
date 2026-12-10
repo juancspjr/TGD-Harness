@@ -1,0 +1,3 @@
+[CONFORME] subconjunto pesado 6 tests: workers=8 pared 237.9s, workers=4 pared 224.6s (ambos 6/6)
+[CONFORME] recomendacion workers por defecto: 4 (nucleos) — diferencia declarada con varianza de maquina
+BATERÍA sandbox slice J: 2/2 conformes (A/B workers)

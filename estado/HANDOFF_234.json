@@ -3,7 +3,7 @@
   "fase": "F22-Q-V60 ? ciclo propio, chat?puerta y paquete fresco",
   "desde": "estado/CIERRE_234.md",
   "fecha": "2026-12-07",
-  "gsh": "67349a3dac12c9c6e37a0ab40757b4119c95b57afb8999e6b9625a58dbac740e",
+  "gsh": "9703da7902150754677788ad88cc6e1795d5d4ce4e136336644587dbccf64770",
   "validate": "VERDE 72/72",
   "hijo_restore": "53/53",
   "estado_previo": {
@@ -82,7 +82,7 @@
     "Conservar HO.json y BUILD.json como evidencia de reproducible."
   ],
   "dueno": "Propietario",
-  "nota": "Handoff V62 · bateria por subconjunto (--solo gobernado #2080-2083: pared ~22min->15.1min, suma 7826->5413s, 97/97 re-ejecutada x2) + micro-test vivo reparado (#2084) + derivar FK-seguro en bases frescas (#2085, arbiter #2086-2089) + molde del instalador refrescado al motor vivo (#2090, hijo fresco 61/72, deuda DEUDA-MOLDE-VIVO-72). GSH 67349a3d; validate 72/72 ~10.7s; faro y build al cierre en estado/SPECS_V62 + HQ_234/regresiones.",
+  "nota": "Handoff V62 final · bateria por subconjunto (#2080-2083) + micro-test vivo reparado (#2084) + derivar FK-seguro (#2085, arbiter #2086-2089) + molde vivo (#2090) + mejoras sin perder amplitud (#2091 extraer-tree, #2092/#2097 familias en paralelo (solape con pool descartado por timeout medido), #2093 workers=nucleos; pycache descartado medido) + checks de perfil agnostico (#2095; #2094 abortado por techo, registrado) + genesis v2 del molde (#2096: manifiesto, ZIP OBS-1, dataset reconciliado; hijo 68/72, resto dominio propio en DEUDA-MOLDE-VIVO-72). Bateria 97/97 re-ejecutada; validate 72/72; faro/build al cierre.",
   "faro": {
     "compuesto": 0.9809,
     "publicable": true
@@ -165,7 +165,13 @@
     2087,
     2088,
     2089,
-    2090
+    2090,
+    2091,
+    2092,
+    2093,
+    2095,
+    2096,
+    2097
   ],
   "correccion": {
     "changeset_id": 2062,
@@ -205,5 +211,18 @@
     "resumen": "Bateria migrada a validate --solo por caso (default 72 intacto); micro-test vivo reparado (revisores + E3c en operacion); derivar_grafo FK-seguro en bases frescas; molde instalador refrescado con genesis adaptada (hijo 61/72, deuda DEUDA-MOLVE-VIVO-72).",
     "molde": "Instalacion fresca medida desde staging: rc=0, pared negativa cazada + positiva aplicada, refuerzos R1-R8 VERDE, microtest 9/9. Hijos existentes sin cambios.",
     "nota": "Bloque siguiente original conservado; se anade esta correccion, no se reescribe el historial."
+  },
+  "bateria_v62_final": "97/97 RE-EJECUTADA post-mejoras (BATERIA_V62_FINAL3.log sha256 31eac41c050038c9ec9fec205d380a76b754716245fe1c041a6cf61d15894a4d)",
+  "correccion_v62_mejoras": {
+    "changesets": [
+      2091,
+      2092,
+      2093,
+      2095,
+      2096,
+      2097,
+      2094
+    ],
+    "resumen": "Mejoras probadas sin degradar amplitud: extraer_contrato reusa arbol (89/90 huellas identicas), familias f15/f16 en paralelo entre si antes del pool (solape con pool descartado por timeout medido en corrida final), workers por defecto = nucleos. Pycache en snapshot descartado por medido (0.37s/validate). Deudas hijo: estructurales resueltas en genesis v2 (#2096); AGENTS-NUCLEO/HIJO-VERIFIED adaptados por perfil (#2095); dominio A01/A03/CAP-01/CAP-05 queda en cada hijo (sin plantillas). Hijo en vivo NO arrancado (pendiente de autorizacion y eleccion)."
   }
 }

@@ -49,3 +49,17 @@ Conclusión Rust: el cuello ya se atacó en Python (cachés + batching: validate
   (log `BATERIA_V62_FINAL2.log`, sha `cecde06e8db5710fdcd3fb1ddd498bf9be4c9e764686739b2b5753faa19590ae`); suma por test 7826→5413 s (−31 %), mediana 66→44 s,
   tests >120 s: 23→8. La pared anterior (~22 min) era derivada por timestamps; declarar el rango, no un número único.
 - Validate final ×2: VERDE 72/72 (~10,7 s), GSH `67349a3dac12c9c6e37a0ab40757b4119c95b57afb8999e6b9625a58dbac740e`. Detalle del diagnóstico en `estado/HQ_234/BATERIA_DIAG_2.md`.
+
+
+## Cierre mejoras + deudas (2026-12-10, tras el lote V62)
+
+- #2091 extraer-tree (1,36→0,92 s, huellas 89/90), #2092 familias solapadas (sandbox 5/5, 208 s),
+  #2093 workers=núcleos (A/B 238→225 s sin regresión). Pycache de snapshot: descartado por medido (0,37 s/validate).
+- #2095 checks de perfil agnóstico (AGENTS-NUCLEO NO_APLICA declarado con SEMILLA+MANUAL; HIJO-VERIFIED
+  verifica la raíz real del hijo) — en el taller sin cambio de exigencia; excepción de techo para
+  tgd_checks_v2.py declarada. #2094 abortó por ese techo y quedó registrado como abortado.
+- #2096 molde génesis v2: manifiesto publicado de verdad, entrega ZIP en el padre (OBS-1), dataset
+  reconciliado con reset de secuencia, vistas/manifiesto finales, ADAPTER_MIGRADOS en fundación.
+  Hijo fresco **68/72**: solo quedan A01/A03/CAP-01/CAP-05 (dominio propio, sin plantillas).
+- Batería final RE-EJECUTADA post-mejoras: 97/97 (log `BATERIA_V62_FINAL3.log`, sha `31eac41c050038c9ec9fec205d380a76b754716245fe1c041a6cf61d15894a4d`).
+  GSH `9703da7902150754677788ad88cc6e1795d5d4ce4e136336644587dbccf64770`.

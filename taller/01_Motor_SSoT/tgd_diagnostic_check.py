@@ -204,7 +204,16 @@ def check_hijo_verificado(conn):
     # el paquete del hijo: el directorio que contiene al registro (scoreboard
     # vive DENTRO del hijo en el layout del paquete) o la forma externa
     _rh = str(REGISTRO_HIJO).replace(chr(92), "/")
-    if "/08_Hijo/" in _rh or "/hijo_generado/" in _rh:
+    _sem_h = conn.execute(
+        "SELECT value FROM ssot_meta WHERE key='SEMILLA_ORIGEN_SHA256'").fetchone()
+    if _sem_h:
+        # F22-Q-V62 · perfil agnóstico: el propio proyecto ES el hijo (sin
+        # paquete evolutivo anidado): la verificación se adapta a su layout
+        # real (raíz del proyecto), no se declara NO_APLICA a ciegas — la
+        # estructura se sigue cotejando abajo (01_Motor_SSoT, 02_Base_Datos,
+        # README_MICROTEST.md en la raíz).
+        dir_hijo = os.path.dirname(C.BASE_DIR)
+    elif "/08_Hijo/" in _rh or "/hijo_generado/" in _rh:
         dir_hijo = os.path.dirname(os.path.dirname(REGISTRO_HIJO))
     else:
         dir_hijo = os.path.join(os.path.dirname(REGISTRO_HIJO), "hijo",

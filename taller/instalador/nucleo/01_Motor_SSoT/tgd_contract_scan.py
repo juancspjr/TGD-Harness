@@ -58,7 +58,11 @@ LIMITES_POR_ARCHIVO = {"tgd_amend.py": 61440,
                        # de checks; default = los 72, intacto). Excepción de
                        # techo declarada en ADR-HQ-VALIDATE-SOLO; sin ella el
                        # flag no cabe (57307/57344 B medido).
-                       "tgd_validate.py": {"limite_fanout": 10, "limite_tamano": 60000}}
+                       "tgd_validate.py": {"limite_fanout": 10, "limite_tamano": 60000},
+                       # F22-Q-V62: NO_APLICA de perfil en AGENTS-NUCLEO; el
+                       # archivo medía 57213/57344 B y el flag no cabe sin
+                       # excepción declarada en ADR-HQ-PERFIL-AGNOSTICO.
+                       "tgd_checks_v2.py": {"limite_tamano": 60000}}
 REF_RE = re.compile(r"(?:ADR|PDR)-\d{3}")
 
 
@@ -141,9 +145,13 @@ def arbol_cacheado(ruta: str):
 
 def extraer_contrato(ruta: str) -> dict:
     """Extrae símbolos, conexiones y refs al Nivel 1 de un archivo .py vía AST."""
+    # F22-Q-V62 · reusa el árbol cacheado por ast_sha256 en este proceso en
+    # vez de re-parsear el archivo (medido: misma huella de contrato, menos
+    # tiempo). El árbol se solo-lee aquí (walk + body), nunca se muta; el
+    # texto se sigue leyendo solo para la cabecera de conexiones.
     with open(ruta, encoding="utf-8") as f:
         src = f.read()
-    tree = ast.parse(src)
+    tree = arbol_cacheado(ruta)
     simbolos = []
     for nodo in tree.body:
         if isinstance(nodo, (ast.FunctionDef, ast.AsyncFunctionDef)):

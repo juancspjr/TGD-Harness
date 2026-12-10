@@ -1,0 +1,3 @@
+[CONFORME] familias f15/f16 en paralelo entre si antes del pool: subconjunto 5/5 en copia (pared 212s)
+[CONFORME] solape con el pool DESCARTADO por medido: en la bateria final completa f16 supero su timeout de 900s bajo contencion (8 workers / 4 nucleos) y la corrida murio rc=1 sin veredicto
+BATERIA sandbox slice M: 2/2 conformes
