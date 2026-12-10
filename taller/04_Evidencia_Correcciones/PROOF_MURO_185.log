@@ -1,0 +1,22 @@
+[CONFORME] TGD #1132 ? ratificaci?n MURO de los 13 techos.
+
+[GSH] 036e53591592ec649477e96de8770749b183a36a5edddcc82764f174da6e508b
+[CONTEO] 272/285 EJECUTADO; 13 TECHO_DECLARADO.
+[DECISI?N] Los techos no se convierten en EJECUTADO; se ratifican como l?mites con raz?n, ventana y precedente.
+[VENTANA] 2026-12-31; re-verificar al vencer o cuando exista evidencia externa/or?culo/segundo SO/dominio.
+
+- ANCHOR_STALE: razon: 6 INVERIFICABLE → TECHO_DECLARADO con razón/ventana/precedente. · ventana: 2026-12-31 · precedente: A13-N06
+- C-MULTIMEDIA_USB-MOD-10: razon: Techos de dominio y vacuidad: 5 criterios con razón/ventana/precedente. · ventana: 2026-12-31 · precedente: A13-N06
+- C-MULTIMEDIA_USB-MOD-ACT: razon: Techos de dominio y vacuidad: 5 criterios con razón/ventana/precedente. · ventana: 2026-12-31 · precedente: A13-N06
+- C-MULTIMEDIA_USB-MOD-CICLO: razon: Techos de dominio y vacuidad: 5 criterios con razón/ventana/precedente. · ventana: 2026-12-31 · precedente: A13-N06
+- CACHE_KEY_AMBIGUOUS: razon: 6 INVERIFICABLE → TECHO_DECLARADO con razón/ventana/precedente. · ventana: 2026-12-31 · precedente: A13-N06
+- CACHE_STALE: razon: 6 INVERIFICABLE → TECHO_DECLARADO con razón/ventana/precedente. · ventana: 2026-12-31 · precedente: A13-N06
+- CRIT-067-1: TECHO_DECLARADO razon: F11_ops.json historico no esta en el artefacto (0 archivos); los 5 manuales si existen; el conteo no es recuperable; ventana: 2026-12-31; precedente: A13-N06
+- CRIT-068-2: TECHO: razon: solo hay un sistema operativo disponible (Windows); no es posible la extracción cruzada Windows/Linux sin inventar el resultado · ventana: 2026-12-31 · precedente: AD
+- ENTREGA-AUTOCERT-C5: TECHO_DECLARADO razon: no hay canal externo de subida; el recibo externo es RESERVADO; el campo subida del agente es ROJO ENTREGA_AUTOCERTIFICADA; ventana: 2026-12-31; precedente: 
+- GATE_DOUBLE_MISMATCH: razon: 6 INVERIFICABLE → TECHO_DECLARADO con razón/ventana/precedente. · ventana: 2026-12-31 · precedente: A13-N06
+- NUMBERING_GAP: TECHO: razon: 11 huecos históricos de ADR (29,36,40,41,54,55,62,63,83,115,119) retirados antes de la disciplina append-only; no se rellenan con registros fabricados · ventana: 2026
+- ROOT_MISMATCH: razon: 6 INVERIFICABLE → TECHO_DECLARADO con razón/ventana/precedente. · ventana: 2026-12-31 · precedente: A13-N06
+- SIGNATURE_INVALID: razon: 6 INVERIFICABLE → TECHO_DECLARADO con razón/ventana/precedente. · ventana: 2026-12-31 · precedente: A13-N06
+
+[NO FABRICADO] No se cambia el faro ni se inventa ejecuci?n; el MURO queda documentado.

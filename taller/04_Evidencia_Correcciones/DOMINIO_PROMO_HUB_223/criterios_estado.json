@@ -1,0 +1,178 @@
+{
+ "criterios_estado": [
+  {
+   "code": "C-PROMO_HUB-HUB-18",
+   "codigo": "HUB-18",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 1 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB-HUB-ADULTO-PUBLICO",
+   "codigo": "HUB-ADULTO-PUBLICO",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 5 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB-HUB-TIKTOK-SEP",
+   "codigo": "HUB-TIKTOK-SEP",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 5 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB-HUB-INSTA-SEP",
+   "codigo": "HUB-INSTA-SEP",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 5 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB-HUB-ENLACE-HTTPS",
+   "codigo": "HUB-ENLACE-HTTPS",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 5 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB-HUB-ENLACE-SIN-TOKEN",
+   "codigo": "HUB-ENLACE-SIN-TOKEN",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 5 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB-HUB-SECCION-TITULO",
+   "codigo": "HUB-SECCION-TITULO",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 5 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB-HUB-SECCION-ORDEN",
+   "codigo": "HUB-SECCION-ORDEN",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 5 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB-HUB-SECCION-CONTIGUA",
+   "codigo": "HUB-SECCION-CONTIGUA",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 5 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB-HUB-SECCION-VACIA",
+   "codigo": "HUB-SECCION-VACIA",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 5 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB-HUB-MEDIA-TITULARIDAD",
+   "codigo": "HUB-MEDIA-TITULARIDAD",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 3 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB-HUB-MEDIA-CONSENTIMIENTO",
+   "codigo": "HUB-MEDIA-CONSENTIMIENTO",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 3 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB-HUB-MEDIA-ALT",
+   "codigo": "HUB-MEDIA-ALT",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 3 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB-HUB-MEDIA-LICENCIA",
+   "codigo": "HUB-MEDIA-LICENCIA",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 3 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB-HUB-COMENTARIO-MODERADOR",
+   "codigo": "HUB-COMENTARIO-MODERADOR",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 3 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB-HUB-COMENTARIO-TEXTO",
+   "codigo": "HUB-COMENTARIO-TEXTO",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 3 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB-HUB-COMENTARIO-SECCION",
+   "codigo": "HUB-COMENTARIO-SECCION",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 3 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB-HUB-ADMIN-EDAD",
+   "codigo": "HUB-ADMIN-EDAD",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 3 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB-HUB-EFECTO-FALLBACK",
+   "codigo": "HUB-EFECTO-FALLBACK",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 3 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB-HUB-LCP",
+   "codigo": "HUB-LCP",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 2 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB-HUB-INP",
+   "codigo": "HUB-INP",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 2 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB-HUB-CLS",
+   "codigo": "HUB-CLS",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 2 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB-HUB-SUSTITUCION",
+   "codigo": "HUB-SUSTITUCION",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 1 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB-HUB-PRIVACIDAD",
+   "codigo": "HUB-PRIVACIDAD",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 1 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  }
+ ],
+ "dominio": "promo_hub",
+ "eval3_ok": true,
+ "m3_archivo": "m3_cotejos.json",
+ "m3_sha256": "1a2aaa406d05bb4017e6afe9ab9c9b086160ddd63372656c09513c7c47c3273f",
+ "motor": "tgd_criteria_runner",
+ "schema": "EVAL3_SEED_V1"
+}

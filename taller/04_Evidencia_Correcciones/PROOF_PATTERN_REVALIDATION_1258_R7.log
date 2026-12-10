@@ -1,0 +1,39 @@
+PROOF_PATTERN_REVALIDATION_1258
+[CONFORME] base: GSH/nid derivados de la BD y drifts medidos :: {"gsh": "b83acf4a46c5f228352f3511a79db354883da7169964ac3ae2b344a2827a1ee3", "nid": 1257, "drift": 6, "checkpoint_stale": true}
+[CONFORME] conservación: canonical_shape no se degrada :: ["449", "PAT-FORM-CHAIN-001", "PAT-FORM-DECRET-004", "PAT-FORM-EXPECTHASH-003", "PAT-FORM-PROCESS-DROP", "PAT-FORM-SPEC-RECOVERY-1251"]
+[CONFORME] variantes: 449 sigue estricto y recuperación sigue opcional
+[CONFORME] negativa: patrón viejo produce drift stale :: {"drift_derivados": 6, "menciones_visibles": 3}
+[CONFORME] rollback: pattern_upsert abortado no muta hashes ni formas
+[CONFORME] spec final: expect_hash y patrones exactos
+[CONFORME] preflight: revalidación admitida :: {"code": null, "detalle": null}
+[CONFORME] amend: 6 formas re-ancladas en copia ::    
+[TX]   op 04 · task_upsert            
+[TX]   op 05 · meta_set               
+[F16] formas: 6 éxito(s) deduplicado(s) por (patrón, changeset) · 0 propuesta(s) de variante
+[TX] COMMIT · changeset #1258 · 5 operaciones · hash final: 3f28a8500d9e4ce79419cf22d76ad3a561e96db419fe3edaafda6496a440785c
+
+[CONFORME] positivo: PATTERN_CONFORMANCE vuelve VERDE :: 2257/2257 unidad(es) post-umbral (>709) examinadas contra 43 patrón(es) de forma: 0 divergencias · 0 drift · 5 regla(s) semántica(s) ejecutables conformes — el diario previo al umbral queda exento por ley (grandfathering, ADR-027 §3)
+[CONFORME] historia: formas/reglas conservadas, hash vivo y flag limpio :: {"nid": 1258, "patrones": 6}
+[CONFORME] auditoría: razonamientos prospectivos registrados :: [{"finding_id": "CICLO-1258-TAREA-CICLO-1258", "filas": 4, "idempotente": false}]
+
+[CONFORME] publicación: tgd_generate_views.py :: VIEWS] DETERMINISMO: las 16 vistas son funciones puras de la DB (regeneradas dos veces, byte a byte idénticas).
+[VIEWS] publicación registrada ANTES del render y anclada (16 rutas con sha256; una sola corrida — NEW-H cerrado, H09: contadores vivos).
+
+[CONFORME] publicación: mapa_min.py :: mapa 1258 278/285 22/23 19 78
+
+[CONFORME] publicación: tgd_manifest.py :: ST.json del paquete, FIX_REPORT de la fase — reescribirlos sin re-firmar es ROJO, INSTRUCCIONES_ANCLA)
+   informativo NO ancla (H09)          : sha archivo f109ccb635a3177f… · 25743360 bytes
+   firma HMAC-SHA256                   : 654edecb3fdc18b3…
+
+[FALLA] validate 1: VERDE total :: {"veredicto": "ROJO", "n_conformes": 62, "n_total": 63, "rojos": [{"code": "CICLO-7-PUERTAS", "detalle": "tarea TAREA-CICLO-1257-SIN-FASE (#1257): 0 fila(s) en audit_reasoning (<4) - registro prospectivo V7"}], "gsh": "3f28a8500d9e4ce79419cf22d76ad3a561e96db419fe3edaafda6496a440785c", "toctou": false}
+[FALLA] validate 2: VERDE total :: {"veredicto": "ROJO", "n_conformes": 62, "n_total": 63, "rojos": [{"code": "CICLO-7-PUERTAS", "detalle": "tarea TAREA-CICLO-1257-SIN-FASE (#1257): 0 fila(s) en audit_reasoning (<4) - registro prospectivo V7"}], "gsh": "3f28a8500d9e4ce79419cf22d76ad3a561e96db419fe3edaafda6496a440785c", "toctou": false}
+[CONFORME] validate×2: mismo GSH :: 3f28a8500d9e4ce79419cf22d76ad3a561e96db419fe3edaafda6496a440785c
+[FALLA] batería: total literal conforme :: {"resultado": "93/97", "rc": 1, "bytes": 25780}
+[CONFORME] post-batería: tgd_contract_scan.py ::    contratos verificados conformes: 78 · drifts: 0
+[SCAN] verificación contract-first: VERDE
+VEREDICTO: VERDE — contratos AST: 0 drift(s) de código del motor contra el ancla firmada
+
+[CONFORME] post-batería: tgd_manifest.py :: el auditor anclado (10 archivos: NEW-D) y herramientas de auditoría ancladas (26 archivos: F4/ADR-053). El informativo (sha del archivo binario, contadores vivos H09, evidencia viva DEUDA-H18) no es ancla por diseño: crece con cada corrida del juez.
+
+[CONFORME] rollback/vivo intacto por GSH, filas y sha256 :: {"gsh": "b83acf4a46c5f228352f3511a79db354883da7169964ac3ae2b344a2827a1ee3", "nid": 1257}
+VEREDICTO=ROJO

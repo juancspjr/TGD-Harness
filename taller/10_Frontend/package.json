@@ -1,0 +1,18 @@
+{
+  "name": "tgd-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "TGD · superficie local de auditoría y proyección read-only (sin dependencias npm)",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node start.mjs",
+    "start:parent": "node start.mjs --profile parent",
+    "start:child": "node start.mjs --profile child",
+    "check": "node tools/check.mjs --json",
+    "check:ports": "node tools/check.mjs --ports",
+    "measure": "node tools/measure_cwv.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

@@ -81,7 +81,7 @@ def _contar(copia, resultado=None, code=None):
 def _spec_p26(copia, nombre, obj):
     """O6: toda spec P26 se cierra con el impacto COMPUTADO en la copia (subproceso:
     sin modulos cacheados, leccion f15 #548) y con el proof de bateria de la copia
-    cuando el impacto toca modulos contratados. No fabrica: cita la pared."""
+    cuando el impacto toca modulos contratados. El proof del fixture es sintetico y declarado."""
     if isinstance(obj, dict) and "operations" in obj:
         prov = os.path.join(copia, "_p26_prov.json")
         with open(prov, "w", encoding="utf-8") as f:
@@ -100,13 +100,15 @@ def _spec_p26(copia, nombre, obj):
         if _ic != 0:
             raise RuntimeError(f"no se pudo computar el impacto: {_io[-300:]}")
         obj["impacto"] = json.loads(_io.strip().splitlines()[-1])
-        _log = os.path.join(copia, "04_Evidencia_Correcciones", "BATTERY_O1O2.log")
-        if os.path.isfile(_log):
-            import hashlib
-            obj["battery_proof"] = {
-                "bateria": "P26", "log": "BATTERY_O1O2.log",
-                "gsh": obj.get("expect_hash"),
-                "log_sha256": hashlib.sha256(open(_log, "rb").read()).hexdigest()}
+        import hashlib
+        _nombre_log = "_p26_proof_" + os.path.splitext(os.path.basename(nombre))[0] + ".log"
+        _log = os.path.join(copia, "04_Evidencia_Correcciones", _nombre_log)
+        with open(_log, "w", encoding="utf-8") as _f:
+            _f.write("[CONFORME] P26 fixture proof (sintetico declarado)\n")
+        obj["battery_proof"] = {
+            "bateria": "P26", "log": _nombre_log,
+            "gsh": obj.get("expect_hash"),
+            "log_sha256": hashlib.sha256(open(_log, "rb").read()).hexdigest()}
     return _spec(copia, nombre, obj=obj)
 
 
@@ -152,7 +154,7 @@ def _sembrar_herramienta(copia):
                                  "Absorción (ADR-011) para la batería P26 del carril B de "
                                  "fase 11: regeneración de vistas y conteo de nodos, con "
                                  "comando destructivo borrar grafo sujeto a snapshot previo. "
-                                 "Se retira al cierre de la batería (capability_retire)."},
+                                 "Se retira al cierre de la batería (capability_retire).", "proponente_id": "bateria", "evaluador_id": "Propietario"},
                 {"op": "capability_declare", "capabilities": [
                     {"archivo": HERRAMIENTA, "autoriza": "ADR-P26",
                      "name": "mcp_grafos",
@@ -292,11 +294,16 @@ def _p26_2():
         _spec_p26(copia, "_p26_deroga.json", obj={"spec_version": "11.0",
             "motivo": "P26.2: derogación de la autorización — el permiso del bóker es vivo",
             "expect_hash": padre,
-            "operations": [{"op": "decision_upsert", "id": "ADR-P26", "domain": "arquitectura",
-                            "title": "Absorción de mcp_grafos.py (prueba P26)",
-                            "estado": "superseded",
-                            "decision_txt": "Derogada para P26.2: la autorización viva "
-                                            "revoca el permiso sin tocar el bóker."}],
+            "operations": [
+                {"op": "decision_upsert", "id": "ADR-P26-V2", "domain": "arquitectura",
+                 "title": "Absorci?n de mcp_grafos.py (prueba P26)",
+                 "estado": "accepted", "supersedes": "ADR-P26",
+                 "nota_enmienda": "sustituta para retiro gobernado P26.2",
+                 "decision_txt": "Sustituta de la autorizaci?n P26 para retiro gobernado.",
+                 "proponente_id": "bateria", "evaluador_id": "Propietario"},
+                {"op": "decision_retire", "id": "ADR-P26",
+                 "replaced_by": "ADR-P26-V2", "nota_enmienda": "retiro gobernado P26.2",
+                 "proponente_id": "bateria", "evaluador_id": "Propietario"}],
             # F21 (ADR-031): derogar toca ADR-P26 — nodo cubierto con
             # dependiente (la entidad de la herramienta); se declara.
             # F22-C (CS-B, ADR-035): la exigencia transitiva aplica igual

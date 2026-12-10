@@ -1,0 +1,9 @@
+{
+  "schema": "TGD_BACKUP_SOURCE_V1",
+  "archivo": "TGD_Backup_6d180731_normal.zip",
+  "bytes": 472230625,
+  "sha256": "37503833103a2ec94a26c18d9fcb3c6b6f915d87f2d5ac7b159b6bde42986453",
+  "alcance": "auditoría bajo demanda; salida acotada; deriva acumulada, NO progreso gobernado",
+  "negativa": "BACKUP_SHA_DIVERGE: si el sha del ZIP no coincide, se marca ROJO y no se muestra ningún diff",
+  "nota": "Fuente nombrada + sha. No se crea snapshot ni se escribe en la BD."
+}

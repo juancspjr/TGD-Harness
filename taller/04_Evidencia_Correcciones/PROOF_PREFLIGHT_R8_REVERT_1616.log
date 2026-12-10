@@ -1,0 +1,11 @@
+﻿python.exe :   File "<string>", line 3
+En línea: 1 Carácter: 36
++ cd C:\Users\juancarlos\TGD\taller; & C:\Python315\python.exe -B -c "
++                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (  File "<string>", line 3:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    assert 'cadenas = _cadenas_espec(spec.get(" operations\)
+           ^
+SyntaxError: unterminated string literal (detected at line 3)
+[CONFORME] R8 restaurado a operations-only para P25.9/P25.10/P23.10

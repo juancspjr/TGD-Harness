@@ -1,0 +1,26 @@
+{
+ "version": "ciclo-136",
+ "capacidades": [],
+ "criterios_estado": {
+  "C-MULTIMEDIA_USB-MOD-10": [
+   "TECHO_DECLARADO",
+   "razon: Techos de dominio y vacuidad: 5 criterios con razón/ventana/precedente. · ventana: 2026-12-31 · precedente: A13-N06"
+  ],
+  "C-MULTIMEDIA_USB-MOD-ACT": [
+   "TECHO_DECLARADO",
+   "razon: Techos de dominio y vacuidad: 5 criterios con razón/ventana/precedente. · ventana: 2026-12-31 · precedente: A13-N06"
+  ],
+  "C-MULTIMEDIA_USB-MOD-CICLO": [
+   "TECHO_DECLARADO",
+   "razon: Techos de dominio y vacuidad: 5 criterios con razón/ventana/precedente. · ventana: 2026-12-31 · precedente: A13-N06"
+  ],
+  "F13-TECHO-52K-NOTA": [
+   "TECHO_DECLARADO",
+   "razon: Techos de dominio y vacuidad: 5 criterios con razón/ventana/precedente. · ventana: 2026-12-31 · precedente: A13-N06"
+  ],
+  "GATE_EDIT_REQUIRES_AMENDMENT": [
+   "TECHO_DECLARADO",
+   "razon: Techos de dominio y vacuidad: 5 criterios con razón/ventana/precedente. · ventana: 2026-12-31 · precedente: A13-N06"
+  ]
+ }
+}

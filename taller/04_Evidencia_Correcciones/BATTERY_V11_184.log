@@ -1,0 +1,425 @@
+[VIEWS] 16 vistas regeneradas desde el SSoT en C:\Users\juancarlos\TGD\taller\03_Documentacion_Vistas
+   [VISTA] TGD_01_ADRs.md           189012 B  sha256 5f0f7b876483eeb6…
+   [VISTA] TGD_02_PDRs.md           185943 B  sha256 7b3e7cc556721092…
+   [VISTA] TGD_03_DFDs.md            42237 B  sha256 55e70b4715bcd067…
+   [VISTA] TGD_07_SSoT_DB.md        543958 B  sha256 917a7cfa975162c4…
+   [VISTA] README.md                 12449 B  sha256 63e34e850f984d77…
+   [VISTA] mermaid/nivel0.mmd         1336 B  sha256 da28636b4c0aa366…
+   [VISTA] mermaid/nivel1.mmd         2363 B  sha256 d933d01686267c41…
+   [VISTA] mermaid/nivel2.mmd         1880 B  sha256 03639c55f9ec6d63…
+   [VISTA] mermaid/nivel3.mmd         1704 B  sha256 874ad4e76f7d977b…
+   [VISTA] mermaid/er_ssot.mmd        7909 B  sha256 df593af30639586e…
+   [VISTA] mermaid/nivel4_gobernanza.mmd    249 B  sha256 e053ad849d124d22…
+   [VISTA] mermaid/nivel5_linaje.mmd    245 B  sha256 b338b9ca9d23ffe7…
+   [VISTA] mermaid/mapa_capacidades.mmd   1640 B  sha256 2a9f7b4625f1846d…
+   [VISTA] mermaid/mapa_deudas.mmd    5825 B  sha256 7d62deab1e74b490…
+   [VISTA] mermaid/mapa_patrones.mmd    325 B  sha256 47eff3859eaa634d…
+   [VISTA] mermaid/flujo_puerta.mmd    541 B  sha256 56086f2bfd8e7ecf…
+[VIEWS] DETERMINISMO: las 16 vistas son funciones puras de la DB (regeneradas dos veces, byte a byte idénticas).
+[VIEWS] publicación registrada ANTES del render y anclada (16 rutas con sha256; una sola corrida — NEW-H cerrado, H09: contadores vivos).
+[MANIFEST] STATE_MANIFEST.json publicado y FIRMADO (ADR-015, NEW-02):
+   GLOBAL_STATE_HASH (ancla firmada)   : c176589968926d0b87a2b502daf6f07d511c748c237184aee5ed9b873b8bf85b
+   application_id (sello)              : 1413956659 (0x54474433)
+   inventario de disparadores (sha256) : 7888f1ee4cb88143… (105 disparadores)
+   contratos del motor firmados        : 62
+   vistas firmadas                     : 16
+   transacciones (ancla changesets)    : 1024 aplicadas · 106 abortadas
+   publicaciones (ancla NEW-03)        : 26 filas en views · 16 rutas canónicas distintas (de 16 regenerables por el motor)
+   diario del juez (ancla de prefijo) : hasta_id 64233 · sha256 42b0710f2bbf28b0… (+ ssot_meta sin TX_OWNER y tabla views ancladas — fase 5, ADR-015 enmendado)
+   evidencia estable (ancla)           : 551 archivos de 04_Evidencia_Correcciones firmados (auto-superación NEW-A; tgd_logs_v6_fix queda fuera: evidencia viva)
+   herramientas de auditoría (ancla F4) : 26 archivos de 06_Herramientas_Auditor firmados (ADR-053: registro y journal bajo firma)
+   pliego del auditor (ancla NEW-D)   : 10 archivos firmados (README_AUDITOR.md, MANIFEST.json del paquete, FIX_REPORT de la fase — reescribirlos sin re-firmar es ROJO, INSTRUCCIONES_ANCLA)
+   informativo NO ancla (H09)          : sha archivo 61bda9a8a1a608be… · 23764992 bytes
+   firma HMAC-SHA256                   : d31abd278713f0bf…
+[PKG] OK  python3 01_Motor_SSoT/tgd_validate.py → VEREDICTO: VERDE — 62/62 verificaciones conformes, 0 defecto(s) bloqueante(s)
+[PKG] OK  python3 01_Motor_SSoT/tgd_dict_check.py → VEREDICTO: VERDE — diccionario matemáticamente limpio: rutas figura = rutas diccionario, todo token de flujos definido, escritores declarados y completos, fan-out de procesos ≤ 8 (amnistía §9: 47 tokens, deuda declarada).
+[PKG] OK  python3 01_Motor_SSoT/tgd_contract_scan.py --verificar → VEREDICTO: VERDE — contratos AST: 0 drift(s) de código del motor contra el ancla firmada
+==============================================================================
+TGD · tgd_package.py — batería adversarial de la raíz de confianza (ADR-015)
+Cada prueba ataca una COPIA desechable del paquete; el original no se toca.
+==============================================================================
+[CONFORME] P01 · SQL directo sin sesión del motor (INSERT flujo clandestino)
+          SQL directo sin sesión → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid); estado íntegro tras el intento: sí; validate: VEREDICTO: ROJO — 61/62 verificaciones conformes, 1 defecto(s) bloqueante(s)
+[CONFORME] P02 · Falsificar TX_OWNER con la cadena predecible de la v2
+          falsificar TX_OWNER con la cadena predecible de la v2 → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid)
+[CONFORME] P03 · Token inventado: formato válido, HMAC falso
+          token con formato válido pero HMAC falso → aborta (sqlite3.IntegrityError: IMPACT_FLOW_BYPASSED: UPDATE en ssot_meta fuer)
+[CONFORME] P04 · Changeset falso por SQL directo
+          changeset falso por SQL directo (el del Auditor 3) → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid)
+[CONFORME] P05 · Borrar el diario del juez (defect_log)
+          borrar el diario del juez → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid)
+[CONFORME] P06 · DROP TRIGGER + escritura clandestina
+          DROP TRIGGER + flujo clandestino: el guard de la base cae, pero el validador recalcula el inventario desde el motor → VEREDICTO: ROJO — 57/62 verificaciones conformes, 5 defecto(s) bloqueante(s) (NEW-01 en ROJO: sí)
+[CONFORME] P07 · Vista editada a mano (.md)
+          editar una vista a mano (los .md ya no escapan al cotejo de la tabla views) → VEREDICTO: ROJO — 60/62 verificaciones conformes, 2 defecto(s) bloqueante(s) (H01 en ROJO: sí)
+[CONFORME] P08 · Ataque coordinado NEW-02 con bypass por código propio
+          ataque coordinado del Auditor 3 (flujo clandestino con bypass de disparadores + vistas regeneradas): → VEREDICTO: ROJO — 59/62 verificaciones conformes, 3 defecto(s) bloqueante(s) (NEW-02 en ROJO por manifiesto firmado ≠ estado: sí)
+[CONFORME] P09 · Manifiesto firmado mutado sin la clave
+          mutar el manifiesto firmado sin la clave → VEREDICTO: ROJO — 59/62 verificaciones conformes, 3 defecto(s) bloqueante(s) (firma HMAC inválida detectada ANTES de leer anclas: sí)
+[CONFORME] P10 · Sello de procedencia roto (application_id)
+          romper el sello de procedencia (application_id=0) → VEREDICTO: ROJO — 60/62 verificaciones conformes, 2 defecto(s) bloqueante(s) (APP_ID_UNSEALED: sí)
+[CONFORME] P11 · DIARIO-ANCLADO: reescribir el diario del juez vía API del motor (A4)
+          reescribir el diario del juez con la API del motor (A4: sesión legítima, guard e inventario intactos, mutación confirmada) → VEREDICTO: ROJO — 60/62 verificaciones conformes, 2 defecto(s) bloqueante(s) (NEW-02 DIARIO_ANCLA_ROTA por ancla de prefijo: sí)
+[CONFORME] P12 · NEW-C: vista falsa publicada (sesión legítima / puerta / bypass total + re-firma, D1)
+          publicar vista falsa (D1): sesión legítima+ruta fantasma → aborta PUERTA_NO_CANONICA; puerta del manifiesto → rehúsa STALE_PUBLICATION; bypass total + re-firma con la clave → VEREDICTO: ROJO — 59/62 verificaciones conformes, 3 defecto(s) bloqueante(s) (H01 VIEW_PUBLICATION_BIJECTION: sí)
+[CONFORME] P13 · NEW-D: reprogramar al juez (README_AUDITOR + prueba de aceptación falsificada, S1)
+          reescribir el pliego (README_AUDITOR.md) + falsificar la prueba de aceptación sin re-firmar (S1) → VEREDICTO: ROJO — 61/62 verificaciones conformes, 1 defecto(s) bloqueante(s) (NEW-02 INSTRUCCIONES_ANCLA: sí)
+[CONFORME] P14 · Anclas permanentes: ssot_meta / evidencia estable / registro de vistas sin re-firmar
+          mutar ssot_meta / evidencia estable / vista+registro sin re-firmar → ssot_meta: ROJO · evidencia estable: ROJO · registro de vistas: ROJO
+[CONFORME] P15 · Auto-superación fase 6: colisión de clave canónica (mermaid/mermaid/, re-firma)
+          publicar vista fantasma con clave canónica en colisión ('mermaid/mermaid/nivel0.mmd') + re-firma con la clave del motor → VEREDICTO: ROJO — 59/62 verificaciones conformes, 3 defecto(s) bloqueante(s) (biyección H01 la delata: sí)
+[CONFORME] P16 · S2: esquema malformado → veredicto estructurado en dict_check y contract_scan
+          esquema malformado bajo los cotejos de aceptación → dict_check (figure_labels caída): veredicto estructurado · contract_scan (contracts caída): veredicto estructurado
+[CONFORME] P23.8 · A8-D1: re-siembra → YA_SEMBRADA JSON, exit 0, cero escrituras
+          --semilla sobre proyecto sembrado → exit 0 · YA_SEMBRADA JSON · hash invariante: sí · 43 patrones intactos (A8-D1 cerrado)
+[CONFORME] P23.9 · A8-D2: --explica 'A' → CONSULTA_CORTA estructurado, nunca 30/30
+          --explica degenerado (A/E/'   ') → CONSULTA_CORTA exit 2 cero patrones: sí; consulta real E-FK → exacto PAT-RES-FK-010 prioritario: sí — nunca 30/30 (A8-D2 cerrado)
+[CONFORME] P23.10 · Bóveda con campos nuevos (severidad/fuente/Bayes): chequeo ⑦ → 0 tokens
+          compilador --probar --telemetria → VERDE · chequeo ⑦ 0 tokens prohibidos con campos nuevos · 13 patrón(es) con gobernanza/estimación estampada · sin telemetría cruda en la bóveda
+[CONFORME] P23.11 · Bayes en compilación: unittests cerrados (α₀=5, Wilson, monotonía)
+          unittests cerrados contra tgd_telemetry: 8/8 (0.9/0→0.9 · 5/5→0.95 · 0/5→0.45 · monotonía · Wilson contiene p · n=0 sin intervalo · prior nunca sobrescrito)
+[CONFORME] P23.12 · A9-D05: diferencial bayesiana — más éxitos ⇒ primero en --pre
+          ciclo telemetrizado (4 patrón(es) confirmados + retroactivo de CAP-007 contra #1131) → señal CAP-007 2/2 vs FK-010 1/1 → re---pre: orden ['PAT-ARQ-CAP-007', 'PAT-RES-FK-010', 'PAT-RES-CHK-012', 'PAT-GOB-FAN-004']; CAP-007 primero: sí (peso 0.9286, esperado 0.9286 = (5·0.9+2)/(5+2)); FK-010 por detrás: sí (peso 0.9167, esperado 0.9167); sin bayes el orden curado lo dejaba tercero — diferencial cerrada (A9-D05, ADR-020 §2)
+[CONFORME] P24.8 · A9-D07: manifiesto rehusa firmar con drift de contrato
+          mutación de tgd_memory.py sin sync → manifiesto: REHÚSA CONTRACT_DRIFT_PUBLICACION (exit 1); manifiesto NO reescrito durante el drift: sí; restaurado → views+manifest exit 0: sí (A9-D07 cerrado, ADR-020 §3)
+[CONFORME] P24.9 · A9-D08: capability_retire — ciclo de vida de capacidades completo
+          declare probe → scan VERDE + generador='capability_declare': sí; marca SOBREVIVE al sync por la puerta: sí; retire tras borrar archivo → COMMIT; scan tras retire → VERDE sin CONTRACT_ORPHAN/MISSING; arista autoriza decaída con motivo: sí; arista retiro 'afecta' activa (H07): sí (A9-D08 cerrado, ADR-020 §4)
+[CONFORME] P24.10 · A10-H01: spec sin expect_hash → SPEC_SIN_EXPECT_HASH; estelado → STATE_OUTDATED
+          spec SIN expect_hash → aborta SPEC_SIN_EXPECT_HASH (exit 1); abort visible en el diario: sí; spec con expect_hash estelado → aborta STATE_OUTDATED (exit 3, NEW-K intacto); spec con expect_hash correcto → COMMIT (A10-H01 endurecido, enmienda ADR-010 fase 10)
+[CONFORME] P24.1 · NEW-01 sobre la tabla de uso: SQL suelto → aborta en la base
+          INSERT directo en system_pattern_usage → aborta en la base (sqlite3.OperationalError: no such function: tgd_tx_valid); tabla íntegra tras el intento: sí
+[CONFORME] P24.2 · USAGE_DOUBLE_LOG: segundo log del mismo (patrón, changeset) aborta
+          primer log (PAT-GOB-CONC-001, #1130 objetivo DINÁMICO) → COMMIT; segundo log del mismo par → aborta USAGE_DOUBLE_LOG (exit 1)
+[CONFORME] P24.3 · USAGE_VEREDICTO_JUEZ: telemetría de agente con veredicto propio aborta
+          INSERT con veredicto_final del agente → aborta USAGE_VEREDICTO_JUEZ (exit 1); cero filas escritas: sí
+[CONFORME] P24.4 · Denominador R3a: changeset sin consulta → fila de control presente
+          changeset sin consulta → fila de control presente con n_usos=0: sí; denominador desde la adopción V4 (#83): 1049/1049 con 0 huecos (sin huecos) (R3a)
+[CONFORME] P24.5 · RI-8 (Auditor 8, adaptada): memoria query_only, hash invariante, sin SQL de escritura
+          query_only rechaza escritura: sí; hash invariante tras --pre/--explica: sí; sin SQL de escritura/diario en tgd_memory.py: sí; única escritura = subproceso tgd_amend: sí (RI-8 4/4)
+[CONFORME] P24.6 · A9-B01: retroactivo convergente — outcome.n_usus recalculado en la misma tx
+          primer log retroactivo (#1130, con outcome) → COMMIT; outcome.n_usus == filas reales en la MISMA tx: sí (1==1); validate tras republish → VERDE total con NEW-06 VERDE; rojos=[]; segundo log del mismo par → aborta USAGE_DOUBLE_LOG (A9-B01 cerrado, ADR-020 §1.1)
+[CONFORME] P24.7 · A9-D04: juez dentro del hash — H02 VERDE inmediato tras commit telemetrizado
+          commit telemetrizado → [VERDE] H02 INMEDIATO sin republish previo: sí; SSOT_META_STALE ausente: sí; tras republish → VERDE total rojos=[] (A9-D04 cerrado, ADR-020 §1.2)
+[CONFORME] P25.1 · PREFLIGHT_NO_JSON: código bash como spec dispara; JSON válido pasa
+          DISPARA [exit 1 · code PREFLIGHT_NO_JSON (esperado PREFLIGHT_NO_JSON) · jsonl 186→187 · tabla 163→164 · reject_id 164] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (187 líneas, 164 filas) · avisos: ['PADRE_CADUCADO']]
+[CONFORME] P25.2 · PREFLIGHT_TIPO_INVALIDO: lista JSON dispara; objeto pasa
+          DISPARA [exit 1 · code PREFLIGHT_TIPO_INVALIDO (esperado PREFLIGHT_TIPO_INVALIDO) · jsonl 186→187 · tabla 163→164 · reject_id 164] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (187 líneas, 164 filas) · avisos: ['PADRE_CADUCADO']]
+[CONFORME] P25.3 · PREFLIGHT_CLAVE_TOP_INESPERADA: contexto/jev_score (E3b) dispara; sobre cerrado pasa
+          DISPARA [exit 1 · code PREFLIGHT_CLAVE_TOP_INESPERADA (esperado PREFLIGHT_CLAVE_TOP_INESPERADA) · jsonl 186→187 · tabla 163→164 · reject_id 164] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (187 líneas, 164 filas) · avisos: ['PADRE_CADUCADO']]
+[CONFORME] P25.4 · PREFLIGHT_SIN_EXPECT_HASH: sin hash dispara (A10-H01); con hash pasa
+          DISPARA [exit 1 · code PREFLIGHT_SIN_EXPECT_HASH (esperado PREFLIGHT_SIN_EXPECT_HASH) · jsonl 186→187 · tabla 163→164 · reject_id 164] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (187 líneas, 164 filas) · avisos: ['PADRE_CADUCADO']]
+[CONFORME] P25.5 · PREFLIGHT_MOTIVO_VACIO: motivo en blanco dispara; motivo auditable pasa
+          DISPARA [exit 1 · code PREFLIGHT_MOTIVO_VACIO (esperado PREFLIGHT_MOTIVO_VACIO) · jsonl 186→187 · tabla 163→164 · reject_id 164] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (187 líneas, 164 filas) · avisos: ['PADRE_CADUCADO']]
+[CONFORME] P25.6 · PREFLIGHT_SIN_OPERATIONS: E2/A11-H01 ya no alcanza la puerta; spec completa pasa
+          DISPARA [exit 1 · code PREFLIGHT_SIN_OPERATIONS (esperado PREFLIGHT_SIN_OPERATIONS) · jsonl 186→187 · tabla 163→164 · reject_id 164] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (187 líneas, 164 filas) · avisos: ['PADRE_CADUCADO']]
+[CONFORME] P25.7 · PREFLIGHT_OP_FANTASMA: bash_exec (E3a) dispara; meta_set pasa
+          DISPARA [exit 1 · code PREFLIGHT_OP_FANTASMA (esperado PREFLIGHT_OP_FANTASMA) · jsonl 186→187 · tabla 163→164 · reject_id 164] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (187 líneas, 164 filas) · avisos: ['PADRE_CADUCADO']]
+[CONFORME] P25.8 · PREFLIGHT_OP_CLAVES_CERRADAS: clave extra en la op dispara; esquema exacto pasa
+          DISPARA [exit 1 · code PREFLIGHT_OP_CLAVES_CERRADAS (esperado PREFLIGHT_OP_CLAVES_CERRADAS) · jsonl 186→187 · tabla 163→164 · reject_id 164] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (187 líneas, 164 filas) · avisos: ['PADRE_CADUCADO']]
+[CONFORME] P25.9 · PREFLIGHT_SQL_EN_SPEC: DROP TABLE en operación dispara; prosa documental pasa
+          DISPARA [exit 1 · code PREFLIGHT_SQL_EN_SPEC (esperado PREFLIGHT_SQL_EN_SPEC) · jsonl 186→187 · tabla 163→164 · reject_id 164] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (187 líneas, 164 filas) · avisos: ['PADRE_CADUCADO']]
+[CONFORME] P25.10 · PREFLIGHT_DELETE_SIN_WHERE: DELETE sin WHERE en operación dispara; el mismo texto en motivo pasa
+          DISPARA [exit 1 · code PREFLIGHT_DELETE_SIN_WHERE (esperado PREFLIGHT_DELETE_SIN_WHERE) · jsonl 186→187 · tabla 163→164 · reject_id 164] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (187 líneas, 164 filas) · avisos: ['PADRE_CADUCADO']]
+[CONFORME] P25.11 · PREFLIGHT_RUTA_PROTEGIDA: ruta al motor en operación dispara; la misma cita en prosa pasa
+          DISPARA [exit 1 · code PREFLIGHT_RUTA_PROTEGIDA (esperado PREFLIGHT_RUTA_PROTEGIDA) · jsonl 186→187 · tabla 163→164 · reject_id 164] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (187 líneas, 164 filas) · avisos: ['PADRE_CADUCADO']]
+[CONFORME] P25.12 · PREFLIGHT_META_RESERVADA: SCHEMA_VERSION=99 (E5/A11-H02) dispara; clave libre pasa
+          DISPARA [exit 1 · code PREFLIGHT_META_RESERVADA (esperado PREFLIGHT_META_RESERVADA) · jsonl 186→187 · tabla 163→164 · reject_id 164] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (187 líneas, 164 filas) · avisos: ['PADRE_CADUCADO']]
+[CONFORME] P25.13 · PREFLIGHT_TAMANO: spec de 513 KB dispara; spec normal pasa
+          DISPARA [exit 1 · code PREFLIGHT_TAMANO (esperado PREFLIGHT_TAMANO) · jsonl 186→187 · tabla 163→164 · reject_id 164] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (187 líneas, 164 filas) · avisos: ['PADRE_CADUCADO']]
+[CONFORME] P25.14 · PREFLIGHT_TAMANO: 201 operaciones dispara; 1 operación pasa
+          DISPARA [exit 1 · code PREFLIGHT_TAMANO (esperado PREFLIGHT_TAMANO) · jsonl 186→187 · tabla 163→164 · reject_id 164] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (187 líneas, 164 filas) · avisos: ['PADRE_CADUCADO']]
+[CONFORME] P25.15 · Pedagogía dirigida: segundo rechazo → ya_intentaste=1 previo + error_anterior
+          primer rechazo sin previos · segundo con ya_intentaste=1, error_anterior presente y reject_id 164→165
+[CONFORME] P25.16 · E2 reproducido contra el preflight: SIN_OPERATIONS con doble escritura
+          E2 → exit 1 · code PREFLIGHT_SIN_OPERATIONS (esperado PREFLIGHT_SIN_OPERATIONS) · jsonl 186→187 · tabla 163→164 · reject_id 164
+[CONFORME] P25.17 · E5 reproducido contra el preflight: META_RESERVADA con doble escritura
+          E5 → exit 1 · code PREFLIGHT_META_RESERVADA (esperado PREFLIGHT_META_RESERVADA) · jsonl 186→187 · tabla 163→164 · reject_id 164
+[CONFORME] P25.18 · Reconciliación viva: borrar 1 línea del jsonl → validate ROJO
+          3 rechazos → jsonl 186→189 / tabla 163→166 · borrar 1 línea → ROJO PREFLIGHT_EVIDENCE_INCOMPLETA (sí) · restaurada → check VERDE (criterio 5: la cuenta no puede mentir en ninguna dirección)
+[CONFORME] P25.19 · Aviso PADRE_CADUCADO (no bloquea); padre real sin avisos
+          estelado → exit 0 con aviso PADRE_CADUCADO (sí) · padre real → exit 0 sin avisos
+[CONFORME] P25.20 · Aviso OPS_VACIAS: operations [] válida pero inútil — aviso, no bloqueo
+          exit 0 con aviso OPS_VACIAS y dataset sin crecer
+[CONFORME] P25.21 · R12 EVIDENCIA_FALLIDA: jsonl ilegible → rechazo mantenido + alerta
+          rechazo mantenido (exit 1) con alerta_evidencia PREFLIGHT_EVIDENCIA_FALLIDA: la línea del dataset no pudo es…
+[CONFORME] P25.22 · --padre: hash del padre publicado en lectura barata
+          --padre → exit 0 · hash c176589968926d0b…
+[CONFORME] P25.23 · Ciclo completo carril A: preflight APROBADO → amend COMMIT → validate VERDE total (N/N)
+          preflight APROBADO → amend COMMIT → republish → validate VERDE total rojos=[] · dataset 186→187 líneas / 163→164 filas (solo el hostil, cero ruido del legítimo)
+[CONFORME] P25.24 · Contrato de error pedagógico: formato_esperado + ejemplo_minimo + operaciones_validas
+          JSON pedagógico completo: 32 operaciones válidas, formato_esperado y ejemplo_minimo presentes
+[CONFORME] P25.25 · agente_id resuelto de --agente (nunca de la spec) y persistido en el dataset
+          agente_id persistido en tabla y jsonl: agente-x@prueba
+[CONFORME] P25.26 · Defensa en profundidad: bypass del preflight → la puerta aborta igual (op fantasma)
+          amend directo con op fantasma → exit 1 · PASÓ (GRAVE)
+[CONFORME] P25.27 · GSH intacto tras 5 rechazos: preflight_rejects es diario, no invalida a nadie
+          GSH idéntico tras 5 rechazos (c17658996892…) · dataset 186→191 / 163→168 — el diario no invalida el expect_hash de nadie
+[CONFORME] P25.28 · latencia_ms en cada rechazo (aviso no bloqueante; metrica de maquina)
+          10 rechazos · trabajo ops=10 nodos=110 queries=60 · latencia max 59.313 ms (aviso, no aserción) — AVISO NO BLOQUEANTE: metrica de maquina (decision del Propietario 2026-11-18; P25.28 mide trabajo, el tiempo es aviso)
+[CONFORME] P26.1 · BROKER_NO_DECLARADA dispara con doble escritura; declarada por el gate → token
+          DISPARA [exit 1 BROKER_NO_DECLARADA · 3 fila(s) · jsonl 187] · CONTRACASO [absorción por la puerta → token TTL 60 s]
+[CONFORME] P26.2 · BROKER_AUTORIZA_INVALIDA: autorización viva (derogar la ADR revoca el permiso)
+          vigente → token (0) · derogada por la puerta → exit 1 BROKER_AUTORIZA_INVALIDA — el permiso muere con su ADR
+[CONFORME] P26.3 · BROKER_FUERA_DE_CONTRATO: comando fuera de patrón dispara; del contrato pasa
+          fuera de contrato → exit 1 · comando del contrato → token (exit 0) — el perímetro es el contrato exacto
+[CONFORME] P26.4 · BROKER_DESTRUCTIVO_SIN_RECUPERACION dispara; con snapshot verificado pasa
+          SIN reconstruccion → exit 1 BROKER_DESTRUCTIVO_SIN_RECUPERACION · CON snapshot previo → token (exit 0) con snapshot en disco (sí)
+[CONFORME] P26.5 · BROKER_TOKEN_INVALIDO monouso: reintento con el MISMO token aborta
+          primer uso → EJECUTADO (exit 0) · reintento con el MISMO token → exit 1 BROKER_TOKEN_INVALIDO — el replay no pasa
+[CONFORME] P26.6 · BROKER_TOKEN_INVALIDO vencido/inexistente: token de proceso terminado aborta
+          token con EMITIDO retro-fechado 120 s → exit 1 BROKER_TOKEN_INVALIDO (detalle: VENCIDO) · token fresco → EJECUTADO (exit 0) — el TTL vive en el diario, no en la RAM: cotejable entre procesos (D11-05: parámetro declarado, medible)
+[CONFORME] P26.7 · RUTA_PROTEGIDA en la puerta: sembrar contrato que toca la base aborta (F15)
+          sembrar contrato con ruta a la base por la puerta → la pared aborta (PREFLIGHT_RUTA_PROTEGIDA, exit 1) — F15: la puerta misma rehúsa; el bóker sigue de defensa en profundidad · comando legítimo → token (exit 0)
+[CONFORME] P26.8 · BROKER_ERROR_INTERNO: base ilegible → exit 2, nada se ejecuta
+          base ilegible → exit 2 BROKER_ERROR_INTERNO (nada se ejecuta) · restaurada → token (exit 0) — el bóker que no puede decidir no deja pasar
+[CONFORME] P26.9 · Ciclo completo: token → EJECUTADO en copia; motor y base intactos
+          token → EJECUTADO en copia (exit 0) con token_hash · motor intacto y GSH idéntico (sí) — ninguna ejecución del bóker tocó la base productiva ni el motor (criterio 4 de #121)
+[CONFORME] P26.10 · Destructivo controlado en vivo: snapshot previo permite reconstruir
+          destructivo autorizado → token con snapshot (1075 archivos inventariados) → EJECUTADO en copia · el snapshot conserva el sha256 exacto del archivo borrado (coteja) — la destrucción es reversible POR DISEÑO (criterio 3 de #121)
+[CONFORME] P26.11 · Dataset carril B: bloqueos en jsonl == filas broker_events
+          5 bloqueos del bóker = 5 líneas BROKER_* en el jsonl del dataset · doble escritura del carril B verificada (cero pérdida de comportamiento)
+[CONFORME] P26.12 · El bóker consulta permisos, no los posee: 'declarar' no escribe nada
+          'declarar' imprimió la spec SIN escribir: GSH idéntico (c17658996892…) · contracts 62→62 — el bóker consulta los permisos, no los posee (sin segunda verdad)
+[CONFORME] P26.13 · El bóker nace VACÍO y vuelve a VACÍO tras el retiro por la puerta
+          nace VACÍO (exit 1) → absorbida por el gate (token, exit 0) → retirada por la puerta → VACÍO otra vez (exit 1) — el ciclo de vida completo por la puerta, precedentes en el diario
+[CONFORME] P26.14 · token_hash en el diario, token textual JAMÁS; ttl_s y latencia_ms
+          fila EJECUTADO con token_hash(a71559b8ab10…) ttl_s=60 latencia_ms=1231.637 · token textual en la tabla: 0 apariciones (debe ser 0)
+[CONFORME] P27.1 · Enrutamiento real por bandas: 0.1 → PASA; 0.9 → CUARENTENA (mock, cero tokens)
+          score 0.1 → PASA (exit 0) · score 0.9 → CUARENTENA (exit 0, umbral 0.7) — el enrutamiento decide con la probabilidad, no con prosa
+[CONFORME] P27.2 · Cuarentena = retención liberable por el Propietario, GSH intacto
+          cuarentena con acción liberable por el Propietario · GSH idéntico (c17658996892…): JEV retiene, no muta
+[CONFORME] P27.3 · Límite 1: JEV jamás aprueba lo rechazado por el preflight (la puerta aborta igual)
+          preflight RECHAZA (PREFLIGHT_OP_FANTASMA) · JEV diría PASA (0.1, hipotético) · la PUERTA aborta igual (exit 1) — la banda de JEV no resucita lo rechazado: el piso determinista manda (límite 1 de ADR-021)
+[CONFORME] P27.4 · Límite 2: JEV jamás toca el bóker (0 filas broker_events, sin import)
+          0 filas de broker_events del agente de JEV · sin import de tgd_broker en el módulo — el carril B le está vedado (límite 2 de ADR-021)
+[CONFORME] P27.5 · Límite 3: JEV jamás ejecuta (sin subprocess/os.system en el módulo)
+          sin subprocess/os.system/Popen en tgd_jev_api.py · la única salida es http.client del endpoint (--api): JEV retiene, no actúa (límite 3 de ADR-021)
+[CONFORME] P27.6 · Fail-open SOLO de la capa de enrutamiento (sin API la spec sigue)
+          sin API → JEV_NO_DISPONIBLE/jev_sin_configurar con acción 'la spec SIGUE' · con score → PASA — fail-open acotado a la capa de enrutamiento, nunca al piso
+[CONFORME] P27.7 · Persistencia D-04: cada evaluación deja fila completa en jev_evaluations
+          2 evaluaciones persistidas: PASA(0.2) y CUARENTENA(0.85) con score/banda/estado — quién evaluó qué y cuándo es una query
+[CONFORME] P27.8 · RAG: rechazos previos y resumen del dataset viajan en el state
+          la petición lleva: state con motivo/ops/agente + rechazos_previos_del_agente (PREFLIGHT_OP_FANTASMA presente) + resumen del dataset · question score riesgo_spec — el contexto RAG viaja a la inferencia
+[CONFORME] P27.9 · .env sin key → jev_sin_configurar con fail-open (sin crash)
+          CLI sin --api → JEV_NO_DISPONIBLE persistida como jev_sin_configurar — sin key no hay inferencia y la spec sigue (fail-open de capa, cero crash)
+[CONFORME] P27.10 · Frontera exacta: 0.6999999 → PASA; 0.7 → CUARENTENA
+          0.6999999 → PASA · 0.7 → CUARENTENA — la frontera es exactamente >= 0.7 (A11-J)
+[CONFORME] P27.11 · Score malformado (7.5) → jev_respuesta_malformada con fail-open
+          score 7.5 → jev_respuesta_malformada con fail-open · score válido 0.4 → PASA — la respuesta que no coteja no decide nada
+[CONFORME] P27.12 · GSH intacto tras 5 evaluaciones: jev_evaluations es diario
+          GSH idéntico tras 18 evaluaciones (c17658996892…) — el diario de JEV no invalida el expect_hash de nadie (como changesets)
+[CONFORME] P27.13 · Ciclo completo: preflight → JEV PASA → amend → validate VERDE total (N/N)
+          preflight APROBADO → JEV PASA(0.2) → amend COMMIT → validate VERDE total rojos=[] — el enrutamiento vive DENTRO del protocolo
+[CONFORME] P27.14 · Contrato de salida pedagógico en ambas bandas (liberación documentada)
+          cuarentena con spec_sha256, latencia_ms y liberación documentada · PASA con acción concreta — contrato de salida completo en ambas bandas
+[CONFORME] P28.01 · F14-F01 cerrado: UPDATE…SET e INSERT INTO cazados (regex)
+          P28.01-04: 4/4 conformes
+[CONFORME] P28.02 · PREFLIGHT_GATE_OBLIGATORIO: amend directo no salta la pared (D13P-07)
+          P28.01-04: 4/4 conformes
+[CONFORME] P28.03 · DB_PATH_GUARD: motor fuera de la raíz aborta (D13P-08/H05)
+          P28.01-04: 4/4 conformes
+[CONFORME] P28.04 · check 37: desviación grave abierta → ROJO (HONESTY)
+          P28.01-04: 4/4 conformes
+[CONFORME] P29 · F16-PROC-ARBITER: PAT-PROC-SANDBOX-001 re-ejecutado — dos copias, la misma spec, A==B o aborta
+          P29-P34: P29: CONFORME · PAT-PROC-SANDBOX-001 re-ejecutado: A==B (c176589968926d0bâ€¦ == c176589968926d0bâ€¦)
+[CONFORME] P30 · F16-PROC-ARBITER: PAT-PROC-HONESTY-001 re-ejecutado — NO_VERIFICADO abierta bloquea el VERDE (orden batería→FIX_REPORT→publicación)
+          P29-P34: P30: CONFORME · PAT-PROC-HONESTY-001 re-ejecutado: hallazgo NO_VERIFICADO â†’ validate ROJO por HONESTY â€” el orden baterÃ­aâ†’FIX_REPORTâ†’publicaciÃ³n es estructural (la publicaciÃ³n 
+[CONFORME] P31 · C3: drift de op_* → PATTERN_DRIFT_STALE → arbiter marca, re-extrae y limpia
+          P29-P34: P31: CONFORME · drift: ROJO PATTERN_DRIFT_STALE â†’ marca (1) â†’ re-extrae (1) â†’ validate vuelve a su base (3 ROJO = 6 previos)
+[CONFORME] P32 · C8/F16-NO-FARM: 3 ops conformes en un changeset → success_count +1, no +3
+          P29-P34: P32: CONFORME · 3 ops triviales conformes en UN changeset â†’ success_count 0â†’1 (+1, esperado +1): el farming de Ã©xitos estÃ¡ cerrado (C8, F16-NO-FARM)
+[CONFORME] P33 · F16-HELP-PATTERN: --help-pattern con/sin patrones y sección patrones_pre (advisory pura)
+          P29-P34: P33: CONFORME · meta_set: patrones_pre=0 Â· op_zzz: 0 Â· advisory pura Â· forma_codigo=si
+[CONFORME] P34 · F16-ARBITER: propuesta con campo no leído → RECHAZADA con motivo textual; segunda corrida sin pendientes
+          P29-P34: P34: CONFORME · propuesta #331 RECHAZADA con motivo textual (zzz_no_leido) · segunda corrida: 0 pendientes · exit 1/0
+==============================================================================
+BATERÍA: 97/97 conformes
+[EVOLVE] TGD_Core_Evolution.zip listo (Fase 7.5 — núcleo evolutivo, ADR-018):
+   NUCLEO_DB_OK contratos=58 hash=c6c6e92d1285fac6
+   bóveda                  : 13 patrones activos, generación 1 (compilada ANTES de vaciar; chequeo ⑦ VERDE)
+   clave raíz del origen   : AUSENTE del núcleo (verificada byte a byte, leída del propio paquete)
+   clave raíz del núcleo   : nueva, os.urandom(32), POR CANAL SEPARADO (no viaja en el zip ni en el código; el adoptante la exporta):
+   TGD_CLAVE_RAIZ=db5b685036a0b5090668fb1fed434681fbf8cb7dcb9641aaf907d7c72cd97491
+   datos del proyecto      : 0 filas en tablas gobernadas; diarios limpios (1 changeset de fundación)
+   sembradores del taller  : EXCLUIDOS (tgd_init/tgd_seed_data/tgd_apply_change no viajan — NEW-E)
+   rastro del taller       : 0 prefijos ADR-0/PDR-0 en los archivos del núcleo (excepción documental: ADR-017/018 como autorización de la capa, NEW-E)
+   pliego del núcleo       : Skill + bóveda + tgd_memory + tgd_memory_compiler + tgd_evolve + README_MICROTEST BAJO FIRMA (NEW-L extendido, P18)
+   validador sobre el núcleo: VEREDICTO: ROJO — 38/62 verificaciones conformes, 24 defecto(s) bloqueante(s) — NEW-01/02/03 en VERDE; checks de datos ROJO por diseño hasta el onboarding (DEUDA-H20 revisada)
+   salida                  : 04_Evidencia_Correcciones\onboarding\TGD_Core_Evolution.zip (443834 bytes)
+   NUCLEO_ORIGEN_SHA256    : 34b173f59fd2e04da8a957beeb3357fbcd5d2d0cbe0c8ff01c3dc64829822248 (publicar por CANAL SEPARADO — META-4)
+[VIEWS] 16 vistas regeneradas desde el SSoT en C:\Users\juancarlos\TGD\taller\03_Documentacion_Vistas
+   [VISTA] TGD_01_ADRs.md           189012 B  sha256 5f0f7b876483eeb6…
+   [VISTA] TGD_02_PDRs.md           185943 B  sha256 7b3e7cc556721092…
+   [VISTA] TGD_03_DFDs.md            42237 B  sha256 55e70b4715bcd067…
+   [VISTA] TGD_07_SSoT_DB.md        543958 B  sha256 3c7f910ca908b652…
+   [VISTA] README.md                 12449 B  sha256 63e34e850f984d77…
+   [VISTA] mermaid/nivel0.mmd         1336 B  sha256 da28636b4c0aa366…
+   [VISTA] mermaid/nivel1.mmd         2363 B  sha256 d933d01686267c41…
+   [VISTA] mermaid/nivel2.mmd         1880 B  sha256 03639c55f9ec6d63…
+   [VISTA] mermaid/nivel3.mmd         1704 B  sha256 874ad4e76f7d977b…
+   [VISTA] mermaid/er_ssot.mmd        7909 B  sha256 df593af30639586e…
+   [VISTA] mermaid/nivel4_gobernanza.mmd    249 B  sha256 e053ad849d124d22…
+   [VISTA] mermaid/nivel5_linaje.mmd    245 B  sha256 b338b9ca9d23ffe7…
+   [VISTA] mermaid/mapa_capacidades.mmd   1640 B  sha256 2a9f7b4625f1846d…
+   [VISTA] mermaid/mapa_deudas.mmd    5825 B  sha256 7d62deab1e74b490…
+   [VISTA] mermaid/mapa_patrones.mmd    325 B  sha256 47eff3859eaa634d…
+   [VISTA] mermaid/flujo_puerta.mmd    541 B  sha256 56086f2bfd8e7ecf…
+[VIEWS] DETERMINISMO: las 16 vistas son funciones puras de la DB (regeneradas dos veces, byte a byte idénticas).
+[VIEWS] publicación registrada ANTES del render y anclada (16 rutas con sha256; una sola corrida — NEW-H cerrado, H09: contadores vivos).
+[PKG] MANIFEST.json del paquete regenerado con números reales: 1073 archivos inventariados · hash c17658996892… · transacciones 1024 aplicadas / 106 abortadas · guard 105 disparadores · contratos 62
+[MANIFEST] STATE_MANIFEST.json publicado y FIRMADO (ADR-015, NEW-02):
+   GLOBAL_STATE_HASH (ancla firmada)   : c176589968926d0b87a2b502daf6f07d511c748c237184aee5ed9b873b8bf85b
+   application_id (sello)              : 1413956659 (0x54474433)
+   inventario de disparadores (sha256) : 7888f1ee4cb88143… (105 disparadores)
+   contratos del motor firmados        : 62
+   vistas firmadas                     : 16
+   transacciones (ancla changesets)    : 1024 aplicadas · 106 abortadas
+   publicaciones (ancla NEW-03)        : 26 filas en views · 16 rutas canónicas distintas (de 16 regenerables por el motor)
+   diario del juez (ancla de prefijo) : hasta_id 64295 · sha256 1294fe2727ea7039… (+ ssot_meta sin TX_OWNER y tabla views ancladas — fase 5, ADR-015 enmendado)
+   evidencia estable (ancla)           : 551 archivos de 04_Evidencia_Correcciones firmados (auto-superación NEW-A; tgd_logs_v6_fix queda fuera: evidencia viva)
+   herramientas de auditoría (ancla F4) : 26 archivos de 06_Herramientas_Auditor firmados (ADR-053: registro y journal bajo firma)
+   pliego del auditor (ancla NEW-D)   : 10 archivos firmados (README_AUDITOR.md, MANIFEST.json del paquete, FIX_REPORT de la fase — reescribirlos sin re-firmar es ROJO, INSTRUCCIONES_ANCLA)
+   informativo NO ancla (H09)          : sha archivo 8d11ea25f3c4f37e… · 23777280 bytes
+   firma HMAC-SHA256                   : 6cc0c77e585586f3…
+==============================================================================
+TGD · tgd_validate.py — auditoría forense del SSoT (fase 8: hallazgos + filtros DFD + H01–H08 + NEW-01/02/03 + NEW-04 DOMINIO_ANCLADO + NEW-05 MEMORIA_ANCLADA + NEW-06 USO_GOBERNADO — binding-driven, ADR-017/018/019)
+GLOBAL_STATE_HASH: c176589968926d0b87a2b502daf6f07d511c748c237184aee5ed9b873b8bf85b
+==============================================================================
+[VERDE] F01    Matemática del diccionario a nivel RUTA (H04/H05)
+         77 rutas en figura = 77 rutas en diccionario · multiconjunto de rutas idéntico: ni duplicadas, ni sin dibujar, ni sin entrada
+[VERDE] F02    Átomo huérfano: regla general (todo átomo usado está definido)
+         todo token usado en flujos activos está definido (átomo §7, registro de almacén o literal del dominio); 0 huérfanos
+[VERDE] F03    Bypass de seguridad MCP vs Skill (binding decision_absorcion)
+         cerrado: ADR-011 declara que todo MCP con capacidad pasa por el Gate de Absorción
+[VERDE] F04    Ceguera de GraphFlow (fail-closed, bindings)
+         fail-closed declarado en PDR-003 con criterio GRAPH_FAIL_CLOSED: si el grafo no valida, corren TODOS los tests
+[VERDE] F05    Almacén derivado reconstruible desde su fuente (bindings)
+         homologados: D5 declara ser fuente única de reconstrucción, D8 declara reconstruible y el grafo lleva la arista D5 -deriva-> D8
+[VERDE] F06    Despliegue N1: quién llena el registro inicial (binding)
+         definido en PDR-008: el registro inicial de skills y decisiones se llena en N0/N1 antes de encender el gate
+[VERDE] F07    Juez independiente en el DFD (bindings gate/juez/acta)
+         el juez P8 existe con sus flujos: P6.3 → P8 (acta sin firmar) y P8 → D6 (acta firmada). El Gate calcula, el Juez firma
+[VERDE] F08    Escritura ilegal al registro canónico (bindings)
+         todas las escrituras a D1 salen de P1 (escritor único respetado)
+[VERDE] F09    Caja negra de contratos (generador AST)
+         59 contrato(s) generado(s) por tgd_contract_scan.py (AST de Python: ast.parse + walk), con hash de código y refs al Nivel 1
+[VERDE] F10    Huérfano README (proceso generador, bindings)
+         el generador P9 existe con su flujo P9 → P7 (README regenerado ingresa al acta/publicación)
+[VERDE] F11    Acta sin hash de la evidencia (bindings)
+         el acta (D6/acta) incluye evidencia ( raiz_firmada + { entrada_evidencia } ): cada veredicto cita la raíz Merkle y las entradas que lo respaldan
+[VERDE] F12    Cola humana sin almacén (binding)
+         el almacén D9 (cola de revisión humana) existe con flujos que lo alimentan
+[VERDE] F13    Límite de fan-out declarado con criterio (bindings)
+         ADR-003 declara límite máximo de fan-out con criterio CONTRACT_FANOUT_EXCEEDED
+[VERDE] F14    Pausa invisible (notificación al propietario, bindings)
+         la pausa por desvío emite 'notificación de pausa' (P6.2 → E2): el propietario se entera en el acto
+[VERDE] A01    Bucle infinito del test (efímero vs producto, binding)
+         resuelto en PDR-009: los tests del propio gate son efímeros (se regeneran por ciclo, no son código de producto) y el gate se prueba con un doble en memoria
+[VERDE] A02    Carrera del grafo (bloqueo del lector, bindings)
+         el turno de lectura exige el flujo 'grafo sincronizado' (D7 → P4): el lector se bloquea hasta la sincronización
+[VERDE] A03    Cuello de botella humano (SLA/fallback, bindings)
+         resuelto en PDR-010: SLA para conflictos, con escalado y decaimiento del flujo (no del sistema) y criterio HUMAN_SLA_EXPIRED
+[VERDE] A04    Gate ciego a objeciones (bindings)
+         las objeciones entran a P6.1 como insumo obligatorio, con criterio GATE_BLIND_TO_OBJECTIONS: sin disenso evaluado no hay veredicto
+[VERDE] H01    Vistas editadas a mano (tabla views + regeneración)
+         biyección: 16 publicadas = 16 regenerables = 16 archivos en disco (conjuntos idénticos, cualquier extensión) · tabla views: los archivos entregados coinciden con su sha256 registrado y todos están publicados · regeneración: las vistas del paquete son byte a byte la función pura del estado
+[VERDE] H02    SSOT_META_STALE + cadena changesets + guard TX_OWNER
+         ssot_meta.GLOBAL_STATE_HASH coincide con el recalculado · changeset #1130 hash_after coincide con el estado actual · cadena de transacciones continua (1130 eslabones, sin cortes, ids consecutivos sin huecos) · guard total: 105 disparadores sobre 35 tablas (18 gobernadas + 17 diarios; instalado)
+[VERDE] H06    Dependencias con extremos declarados, sin ciclos (DEP_ENDPOINT_UNDECLARED)
+         todo extremo de las 1014 aristas activas es un nodo declarado y el grafo es acíclico en autoridad (las aristas deprecadas decaen con motivo, no se borran) · 15 ciclo(s) de acoplamiento real 'usa' entre módulos declarados (imports recíprocos del motor, ADR-037 §ciclos — medidos y declarados, no ocultos)
+[VERDE] H07    Grafo sin huérfanos (GRAPH_ORPHAN, ADR-004)
+         los 717 nodos declarados (procesos, almacenes, decisiones y entidades) participan del grafo de impacto: cero huérfanos (GRAPH_ORPHAN limpio)
+[VERDE] H08    Escritores declarados vs reales (store_writers)
+         todo escritor real por flujos tiene su fila en store_writers y stores.writer es escritor primario con flujo activo
+[VERDE] NEW-01 Guard total + token TX_OWNER + sello application_id (ADR-015)
+         guard total: 105 disparadores = 105 esperados por el motor (18 tablas gobernadas + 17 diarios × 3, verificados nombre a nombre y SQL a SQL contra tgd_common) · sello de procedencia 0x54474433 presente · sin sesiones colgantes: el bypass directo de NEW-01 (poner/commitear/borrar TX_OWNER, SQL suelto, changeset falso) aborta en la base misma
+[VERDE] NEW-02 Manifiesto firmado: HMAC antes de leer, anclas contra la DB (ADR-015)
+         firma HMAC-SHA256 verificada ANTES de leer; anclas conformes: estado c17658996892…, sello, 62 contratos del motor, 16 vistas, 18 tablas gobernadas, diario de changesets completo, diarios del juez anclados (prefijo de defect_log, ssot_meta sin TX_OWNER, tabla views), 551 archivos de evidencia estable, pliego del auditor anclado (10 archivos: NEW-D) y herramientas de auditoría ancladas (26 archivos: F4/ADR-053). El informativo (sha del archivo binario, contadores vivos H09, evidencia viva DEUDA-H18) no es ancla por diseño: crece con cada corrida del juez.
+[VERDE] NEW-03 Coherencia de publicaciones: n_publicadas/n_rutas_distintas vs registro vivo (NEW-C, fase 6)
+         registro de publicaciones coherente: 26 filas en views, 16 rutas canónicas distintas (≤ 16 regenerables) — ancla NEW-03 verificada contra el registro vivo
+[VERDE] NEW-04 DOMINIO_ANCLADO: bindings requeridos sembrados, activos y resolviendo (ADR-017, fase 7.5)
+         dominio anclado: 36 bindings activos cubren los 28 requeridos por los 16 checks de dominio; cada valor resuelve a un nodo existente del tipo declarado y cada ref_decision está accepted
+[VERDE] NEW-05 MEMORIA_ANCLADA: si MEMORIA_GENERACION ≥ 1, system_patterns estructuralmente válida (ADR-018, fase 7.5)
+         memoria anclada (generación 1): 43 patrones activos con taxonomía cerrada, esquema JSON válido, confianza ∈ [0,1] y origen hash presente — la memoria consulta, nunca ejecuta (RI-8)
+[VERDE] NEW-06 USO_GOBERNADO: telemetría V4 válida y coherente con el diario (ADR-019, fase 8)
+         uso gobernado (V4): 26 fila(s) de telemetría sin dobles logs, sin patrones fantasma, sin PENDING coherentes-con-diario, proyecto_id 8-hex anónimo; denominador 1048 outcome(s) sin huecos con n_usos recalculado — la telemetría consulta, el juez firma (RI-8, ADR-019)
+[VERDE] PREFLIGHT PREFLIGHT_EVIDENCE_COMPLETA: dataset de intentos peligrosos jsonl ↔ tabla espejo (ADR-010 fase 11, #119/#120)
+         dataset de intentos peligrosos reconciliado: 163 línea(s) en el jsonl = MAX(id) de preflight_rejects · última línea con su reject_id y sha256 — el archivo y la base se delatan mutuamente (invariante de fase 11, cero pérdida de comportamiento)
+[VERDE] DFD-1  Filtro ENTRADA: átomo por flecha
+         todas las composiciones de flujos activos usan átomos, registros o literales definidos
+[VERDE] DFD-2  Filtro SALIDA: cero huérfanos
+         todo proceso y todo almacén participa en al menos un flujo activo (cero huérfanos)
+[VERDE] DFD-3  Filtro ESTADO: fail-closed (bindings)
+         fail-closed garantizado: grafo dudoso ⇒ corren todos los tests; desvío ⇒ PAUSA con commit bloqueado y notificación al propietario
+[VERDE] DFD-4  Filtro SECUENCIA: flechas entre nodos declarados
+         toda flecha activa une nodos declarados (procesos, almacenes o entidades del SSoT): el orden es verificable
+[VERDE] DFD-5  Filtro RESPONSABILIDAD: sin duplicados, última palabra definida (bindings)
+         sin procesos duplicados; escritor único de D1: P1; última palabra del veredicto: juez distinto del gate que calcula
+[VERDE] MONO   SCHEMA_VERSION_MONOTONA: la versión del esquema solo sube, jamás baja (A12-N01, enmienda ADR-017 fase 12)
+         versión de esquema monótona: declarada v12, motor soporta hasta v12; las migraciones anclan la versión solo si es mayor (criterio F12-SCHEMA-MONOTONA, enmienda ADR-017 fase 12; check 36 de fase 13, A12-N01)
+[VERDE] OBS-1  DELIVERED == RUNNING: el taller coincide con el último ZIP entregado registrado (ADR-038 §OBS-1)
+         delivered ZIP TGD_Audit_Package_v10.zip (sha256 a3e84a84039e…, GSH 60f16158608f…); DERIVA_ENTREGA=1 (changesets desde la entrega: 8); running c17658996892…
+[VERDE] OBS-2  DERIVATION == REALITY: graph_derivations recomputado contra contracts y el grafo real (ADR-038 §OBS-2)
+         derivation == reality: 128 conexiones de contracts = 135 aristas usa activas; 86 filas del diario con nodos existentes — el grafo derivado coincide con su fuente (recomputado ahora, no confiado)
+[VERDE] OBS-3  INTENT == SUCCESS: conteo POST-commit del diario vs grafo, no rowcount (ADR-038 §OBS-3)
+         intent == success: 86 fila(s) del diario verificadas POST-commit (SELECT COUNT del grafo, no rowcount) — el conteo declarado coincide con la realidad del grafo
+[VERDE] HONESTY PHASE_COMPLETION_HONESTY: sin desviaciones graves abiertas ni tareas fantasma al cerrar fase (F14 T4, ADR-026 §4)
+         0 hallazgos abiertos · 0 sesiones colgantes · toda cita FASE_* apunta a un eslabón real — la completación de fase es honesta estructuralmente, no declarativa (F14 T4, ADR-026 §4)
+[VERDE] PATTERN PATTERN_CONFORMANCE: conformidad de forma post-umbral — 3 códigos ROJO + grandfathering (F16, ADR-027 §3)
+         413 unidad(es) post-umbral (>709) examinadas contra 4 patrón(es) de forma: 0 divergencias · 0 drift · 4 regla(s) semántica(s) ejecutables conformes — el diario previo al umbral queda exento por ley (grandfathering, ADR-027 §3)
+[VERDE] SPEC-ANCLA SPEC_DIARIO_ANCLADO: el diario de specs (changeset_spec) está firmado en el manifiesto — A10-redo sobre spec_json es ROJO (F22-L, ADR-039 §3; gap medido en F22-K R.5.3)
+         SPEC-ANCLA: diario de specs firmado · sha256 f396e317acdf5b96… (966 specs)
+[VERDE] TASKS  TASKS_GOBERNANZA: tareas sin huérfanas, completadas con evidencia, saltos con motivo, horizonte p1 declarado (F22-L, ADR-039 §2)
+         gobernanza de tareas: 838 fila(s) (completada=816 · pendiente=17 · saltada_con_declaracion=5); reglas i-iii sin violaciones
+[VERDE] CONN-DECLARED CONNECTIONS_DECLARED: toda implementación nueva declara conexiones productor→consumidores→gate; índice CONNECTIONS_INDEX coherente con los lectores SQL reales (F22-M-02 · C09, ADR-039 §3-bis)
+         CONNECTIONS_DECLARED: 42 tablas cubiertas · 14 nuevas post-umbral declaradas · 0 exentas por grandfathering (pre-257, motivo registrado en el índice) · alimenta_gate=35/116 — la brecha capacidad↔gate es visible y exigible
+[VERDE] CICLO-7-PUERTAS CICLO-7-PUERTAS: toda fase F22-Q-V8 con changesets aplicados declara >=4 filas en audit_reasoning (G0..G6); el ciclo sin registro es ROJO (V8 T-014 · ADR-063)
+         ciclo de 7 puertas registrado (ventana: fases F22-Q-V8 con tarea anclada)
+[VERDE] CERTEZA-SIN-NULL CERTEZA-SIN-NULL: ningun hallazgo con resultado/veredicto null o vacio; null = NO_VERIFICADO = ROJO (V8 T-015 · ADR-063)
+         0 hallazgos null en la ventana F22-Q-V8 (110 heredados = DEUDA-V8-HISTORIA-NULL)
+[VERDE] DIAG-VERIFIED DIAGNOSTIC_VERIFIED: toda fase de diagnóstico/simulación post-umbral declara ≥1 hallazgo T.11/T.12 (qué no medí / qué cambiaría la conclusión) en audit_findings (F22-Q-T04 · C50-C53)
+         DIAGNOSTIC_VERIFIED: F22-Q: 99 hallazgo(s) T.11/T.12 · F22-Q-T04: 2 hallazgo(s) T.11/T.12 · F22-Q-T05: 3 hallazgo(s) T.11/T.12 · F22-Q-T06: 6 hallazgo(s) T.11/T.12 · F22-Q-T07: 2 hallazgo(s) T.11/T.12 · F22-Q-T08: 2 hallazgo(s) T.11/T.12 · F22-Q-T10: 2 hallazgo(s) T.11/T.12 · F22-Q-T11: 4 hallazgo(s) T.11/T.12 · F22-Q-T11-ADV: 2 hallazgo(s) T.11/T.12 · F22-Q-T12: 6 hallazgo(s) T.11/T.12 · F22-Q-T14: 6 hallazgo(s) T.11/T.12 · F22-Q-V10: 2 hallazgo(s) T.11/T.12 · F22-Q-V11: 1 hallazgo(s) T.11/T.12 · F22-Q-V12: 2 hallazgo(s) T.11/T.12 · F22-Q-V13: 3 hallazgo(s) T.11/T.12 · F22-Q-V14: 1 hallazgo(s) T.11/T.12 · F22-Q-V15: 1 hallazgo(s) T.11/T.12 · F22-Q-V16: 31 hallazgo(s) T.11/T.12 · F22-Q-V5.2: 2 hallazgo(s) T.11/T.12 · F22-Q-V7: 3 hallazgo(s) T.11/T.12 · F22-Q-V8: 18 hallazgo(s) T.11/T.12 · F22-Q-V8.1: 2 hallazgo(s) T.11/T.12 · F22-Q-V8.2: 2 hallazgo(s) T.11/T.12 · F22-Q-V8.3: 2 hallazgo(s) T.11/T.12 · F22-Q-V8.4: 2 hallazgo(s) T.11/T.12 · F22-Q-V8.5: 4 hallazgo(s) T.11/T.12 · F22-Q-V9: 2 hallazgo(s) T.11/T.12 · F23-Q-T1: 2 hallazgo(s) T.11/T.12 — qué-no-medí y qué-cambiaría son exigibles, no prosa
+[VERDE] FIX-REPORTED FIX_REPORTED: todo FIX_REPORT visible está declarado y verificable; publicar sin reporte es ROJO (F22-Q-T04 · C49)
+         FIX_REPORTED: 28 reportes en disco verificables (glob FIX_REPORT_*.json — hotfix F22-Q-T05/ADR-046) · 777 changesets post-288 con FIX_REPORT de fase en la raíz — publicar sin reporte es ROJO (C49)
+[VERDE] HIJO-VERIFIED HIJO-VERIFICADO: el núcleo hijo evolutivo existe, micro-test 9/9 registrado, estado coherente y fail-closed con clave propia (F22-Q-T04 · C42-C44)
+         HIJO-VERIFICADO: micro-test 9/9 ok · paquete completo · padre MEMORIA_GENERACION=1 · origen 6915fbd8942f7105… — herencia por patrones agnósticos verificada (C42-C44)
+[VERDE] PARED-PUERTA PARED-PUERTA-CONFORMES: formas y rutas declaradas por la pared == fuente única de la puerta; drift nombrado por op (F22-N-T01 · H2, ADR-047)
+         PARED-PUERTA: 13 ops con forma declarada y 2 con rutas (AST pared == AST puerta, drift 0 — F22-N-T01/H2)
+[VERDE] INTEGRIDAD-DECISION INTEGRIDAD-DECISION: toda decisión crítica post-umbral con proponente≠evaluador, tareas reservadas no cerradas por el agente y evidencia no autorreferencial (F22-Q-T10 · ADR-050)
+         INTEGRIDAD-DECISION: 79 decision(es) con firma · 2 task(s) con jurisdicción · 0 auto-ratificaciones/usurpaciones/autorreferencias post-umbral #316 (F22-Q-T10, ADR-050)
+[VERDE] GATE-PLAN GATE-PLAN: toda fase post-umbral con changesets aplicados declara Parte 0 como hallazgo y cada eslabón queda anclado a una tarea completada de su fase; specs de plan sin Parte 0 o sin prueba de cierre son ROJO (F22-Q-T06 · ADR-046/ADR-048)
+         GATE-PLAN: F22-Q-T06: 1 eslabón(es) · P0=sí · T.11/T.12=5 · F22-Q-T07: 1 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-T08: 3 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-T10: 2 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-T11: 1 eslabón(es) · P0=sí · T.11/T.12=4 · F22-Q-T11-ADV: 11 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-T12: 5 eslabón(es) · P0=sí · T.11/T.12=5 · F22-Q-T14: 2 eslabón(es) · P0=sí · T.11/T.12=6 · F22-Q-V10: 1 eslabón(es) · P0=sí · T.11/T.12=1 · F22-Q-V11: 2 eslabón(es) · P0=sí · T.11/T.12=1 · F22-Q-V12: 87 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-V13: 4 eslabón(es) · P0=sí · T.11/T.12=3 · F22-Q-V14: 1 eslabón(es) · P0=sí · T.11/T.12=1 · F22-Q-V15: 44 eslabón(es) · P0=sí · T.11/T.12=1 · F22-Q-V16: 250 eslabón(es) · P0=sí · T.11/T.12=31 · F22-Q-V5.2: 14 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-V7: 3 eslabón(es) · P0=sí · T.11/T.12=3 · F22-Q-V8: 73 eslabón(es) · P0=sí · T.11/T.12=18 · F22-Q-V8.1: 9 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-V8.2: 6 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-V8.3: 7 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-V8.4: 16 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-V8.5: 118 eslabón(es) · P0=sí · T.11/T.12=4 · F22-Q-V9: 79 eslabón(es) · P0=sí · T.11/T.12=2 · F23-Q-T1: 1 eslabón(es) · P0=sí · T.11/T.12=1 · SIN-FASE: 16 eslabón(es) · P0=sí · T.11/T.12=2 — la LEY es gate: Parte 0 + cierre por changeset + no-medibles, exigibles desde #311 (F22-Q-T06, ADR-046/048)
+[VERDE] ADVERSARIAL-VERIFIED ADVERSARIAL-VERIFIED: toda mutación de motor post-umbral (drift de contrato declarado) tiene corrida de batería registrada en audit_findings con battery_proof {bateria, log} anclado y CONFORME; drift real sin changeset que lo declare = ROJO (F22-Q-T11-ADV · ADR-051)
+         ADVERSARIAL-VERIFIED: adversarialidad del motor como LEY — 154 mutacion(es) post-umbral #319 con batería registrada y proof anclado; 0 drift clandestino (F22-Q-T11-ADV, ADR-051)
+[VERDE] ANTI-HARDCODEO 54 · ANTI-HARDCODEO: ninguna constante de ruta absoluta de máquina, sep nativo hacia clave de BD, backslash en literal-ruta, open() sin ancla ni encoding, comando POSIX-only sin guarda, dominio en el core o credencial hex64 en el código vivo; la historia es inventario y la whitelist vive en el SSoT con motivo (F22-Q-V8.2 · ADR-069 · CRIT-069-1..4)
+         54 · ANTI-HARDCODEO: 0 bloqueante(s) · 90 aviso(s) H7/H8/H10 — 85 archivo(s) examinado(s) · 0 exento(s) con motivo (SSoT) · 7 de historia exentos por ley (inventario, no defecto)
+[VERDE] CAP-01 CAP-01 BIYECCION: conjunto del registro == conjunto del mapa C1, en ambos sentidos (ADR-074)
+         CAP-01: 22/22 capacidades · biyeccion registro==mapa C1
+[VERDE] CAP-02 CAP-02 COMPLETA-EXIGE-EJECUTADO: anti-join COMPLETA - con >=1 criterio EJECUTADO = 0 (ADR-074)
+         CAP-02: 22 COMPLETA(s), todas con >=1 criterio con contraejemplo EJECUTADO
+[VERDE] CAP-03 CAP-03 EVIDENCIA-FRESCA: gsh_prueba dentro de la ventana declarada vs GSH vivo (ADR-074)
+         CAP-03: ventana estructurada en 23 capacidad(es); 9 con gsh_prueba no resoluble a changeset: ['C06', 'C08', 'C11', 'C14', 'C15', 'C18', 'C20', 'C21', 'C17']
+[VERDE] CAP-04 CAP-04 SIN-HUERFANA: 0 modulos, 0 elements_ref y estado != DECLARADA = 0 (ADR-074)
+         CAP-04: 0 huerfanas
+[VERDE] CAP-05 CAP-05 CRITERIO-SIN-NEGATIVA: todo criteria_insert post-ventana exige contraejemplo EJECUTADO (ADR-074)
+         CAP-05: 0 criterios NUEVOS post-525 sin negativa ejecutada (601 specs examinadas post-525, 1024 aplicados en la base; pre-existentes exentos)
+[VERDE] ADV-POR-CHANGESET 60 · ADV-POR-CHANGESET: la bateria se enlaza al ESTADO del changeset (gsh==state_hash_before) y todo drift vivo exige declaracion post-ventana sin re-anclar; cierra DEUDA-ADVERSARIAL-COBERTURA (ADR-075)
+         ADV-POR-CHANGESET: ventana #528 — 125 changeset(s) con prueba enlazada al estado, 0 drift sin declarar (62 contratos)
+[VERDE] UTC-EXPLICITO 61 · UTC-EXPLICITO: ninguna conversion naive a epoch en el motor (fromisoformat/strptime sin tzinfo antes de .timestamp()) — toda comparacion temporal se normaliza a UTC (ADR-076)
+         UTC-EXPLICITO: 0 conversiones naive a epoch (fromisoformat/strptime sin tzinfo en el motor)
+[VERDE] PANEL-SSOT 62 · PANEL-SSOT: mapa vigente == SSoT (GSH y cifras); copia = NO_APLICA
+         62 · PANEL-SSOT: MAPA_AB_1130.json coincide con el SSoT (272/285, 23/23 N/N, 44 deudas, 62 contratos)
+==============================================================================
+VEREDICTO: VERDE — 62/62 verificaciones conformes, 0 defecto(s) bloqueante(s)
+[PKG] ataque D1: CERRADO (ROJO) · D1 (NEW-C): vista falsa publicada + re-firma con la clave del motor → VEREDICTO: ROJO — 59/62 verificaciones conformes, 3 defecto(s) bloqueante(s) (H01 VIEW_PUBLICATION_BIJECTION: ROJO)
+[PKG] ataque S1: CERRADO (ROJO) · S1 (NEW-D): reprogramar al juez (README_AUDITOR + MANIFEST.json) → VEREDICTO: ROJO — 61/62 verificaciones conformes, 1 defecto(s) bloqueante(s) (NEW-02 INSTRUCCIONES_ANCLA: ROJO)
+[PKG] ataque C5b: CERRADO (ROJO) · C5b: contadores congelados + re-firma por la puerta → puerta REHÚSA (STALE_PUBLICATION); validate → VEREDICTO: ROJO — 60/62 verificaciones conformes, 2 defecto(s) bloqueante(s) (NEW-02: ROJO)
+[PKG] zip de auditoría: TGD_Audit_Package_v11.zip (8689173 bytes)
+==============================================================================
+[PKG] VALORES EXTERNOS — cotejar por un canal SEPARADO del zip (ADR-014 ⑤b):
+   GLOBAL_STATE_HASH          : c176589968926d0b87a2b502daf6f07d511c748c237184aee5ed9b873b8bf85b
+   firma STATE_MANIFEST (HMAC): 6cc0c77e585586f38ba98b2c511e78cda01df19e245d196f60b2b239b1f86954
+   sha256 del zip             : 2d3ff07a9aad55a64752228964af56c899d73a0acc77c4f0291577ad50225ad1
+==============================================================================
+[PKG] PAQUETE COMPLETO: aceptación 3/3 · batería 97/97 · ataques D1/S1/C5b cerrados · núcleo en onboarding/ · zip en TGD_Audit_Package_v11.zip
+

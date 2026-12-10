@@ -1,0 +1,30 @@
+{
+ "version": "123-techos",
+ "capacidades": [],
+ "criterios_estado": {
+  "BINARY_ARTIFACT_UNHASHED": [
+   "TECHO_DECLARADO",
+   "razon: F22I_REPARACION.zip y F22C_CS-B_CLAUSURA.zip no existen en el arbol ni con su sha; v8 es la entrega vigente; reconstruirlos seria fabricar evidencia · ventana: 2026-12-31 · precedente: A13-N06"
+  ],
+  "IMPACT_FLOW_BYPASSED": [
+   "TECHO_DECLARADO",
+   "razon: 86 de 310 specs historicas con impacto declarado sin filas; el guard TX_OWNER si esta verificado · ventana: 2026-12-31 · precedente: A13-N06"
+  ],
+  "CONTEXT_TABLE_MISSING": [
+   "TECHO_DECLARADO",
+   "razon: 1031 changesets sin agente y 929 sin sesion; la atribucion historica no se reconstruye · ventana: 2026-12-31 · precedente: A13-N06"
+  ],
+  "HUMAN_GATE_SKIPPED": [
+   "TECHO_DECLARADO",
+   "razon: 205 ADRs sin evaluador humano previos a la instrumentacion; firmar en bloque seria fabricar · ventana: 2026-12-31 · precedente: ADR-050/A13-N06"
+  ],
+  "DEBT_UNSIGNED": [
+   "TECHO_DECLARADO",
+   "razon: el schema debts no tiene dueno ni firma; PDR-007 declarativo; un hash propio no es firma · ventana: 2026-12-31 · precedente: A13-N06"
+  ],
+  "F13-COBERTURA-COMPLETA": [
+   "TECHO_DECLARADO",
+   "razon: 9 changesets sin spec y 11 contract_sync sin battery, historia pre-instrumentacion; no se reconstruye · ventana: 2026-12-31 · precedente: A13-N06"
+  ]
+ }
+}

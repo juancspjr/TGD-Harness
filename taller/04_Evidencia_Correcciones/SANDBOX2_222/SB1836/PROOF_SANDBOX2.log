@@ -1,0 +1,7 @@
+TGD SANDBOX2 · SB1836 · spec spec_absorcion.json
+[ALCANCE] COPIA_DETERMINISTA; aislamiento_de_seguridad=NO_VERIFICADO
+[CONFORME] A/B base GSH 31036d58a9b0 · changeset esperado #1836
+[CONFORME] A==B · GSH 4fbeeb3e7ae6 · fila [1836, '31036d58a9b023887aed0a17fea2d4dd2fcd2ec5ff446f4a358488f332c9ff8f', '4fbeeb3e7ae601e9c731a1430e0c3ba61426dfdd2e15a70f298ed3bdf06c3d2f', 18, 'aplicado', 'F22-Q-V46 (runner T14, dominio generico): absorción automática vía mecanismos M0-M4 — 3 regla(s), 2 proceso(s) de ingesta, 2 almacén(es), evaluador autoeval@instalador (nivel medicion_reproducible); fuentes ancladas por M1 (1); EVAL3 3/3 EJECUTADO (positiva+negativa ROJA+ausencia).'] · 82 contratos
+[CONFORME] rollback probado en C (FK rota abortada, GSH intacto)
+[CONFORME] el vivo quedó byte-idéntico (DB, registro y cierres)
+VEREDICTO: CONFORME · sandbox² SB1836

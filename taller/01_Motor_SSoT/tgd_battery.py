@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Autoriza: ADR-015, ADR-016, ADR-051
 # -*- coding: utf-8 -*-
 # tgd_battery.py — Batería adversarial de la raíz de confianza (fase 6): 16
 # pruebas sobre COPIAS desechables del paquete (P01–P11 de fases 4–5 intactas;
@@ -93,8 +94,13 @@ def _py(copia, codigo):
     return correr([sys.executable, "-c", codigo], cwd=copia)
 
 
-def _validar(copia):
-    return correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_validate.py")], cwd=copia)
+def _validar(copia, solo=None):
+    # F22-Q-V62 · ADR-HQ-VALIDATE-SOLO: cada caso declara el/los check(s) que
+    # aserta; sin solo = validate completo (72), comportamiento histórico.
+    cmd = [sys.executable, os.path.join("01_Motor_SSoT", "tgd_validate.py")]
+    if solo:
+        cmd += ["--solo", ",".join(solo)]
+    return correr(cmd, cwd=copia)
 
 
 def _linea_veredicto(salida):
@@ -210,6 +216,25 @@ def _copia():
     tmp = tempfile.mkdtemp(prefix="tgd_adversarial_")
     copia = os.path.join(tmp, "TGD_Audit_Package")
     shutil.copytree(base, copia, ignore=_ignorar_copias)
+    # #105: la copia conserva el ZIP entregado en su RA?Z; OBS-1 verifica
+    # registro vs ZIP y la copia no debe perder el artefacto al cambiar el GSH.
+    # #106: la copia lleva TODOS los ZIP de entrega, no un v6 fijo; la fila
+    # puede apuntar al v7/v8 y OBS-1 debe encontrar el que declara.
+    import glob as _glob
+    for _z in _glob.glob(os.path.join(os.path.dirname(RAIZ), "TGD_Audit_Package_*.zip")):
+        shutil.copy2(_z, os.path.join(tmp, os.path.basename(_z)))
+    # #83: el arbitro resuelve la excepcion desde <raiz>/estado; la copia
+    # efimera debe llevar ese insumo para no perder la ventana declarada.
+    _exc_origen = os.path.join(os.path.dirname(RAIZ), "estado", "EXCEPCION_ARBITRO_825.json")
+    if os.path.isfile(_exc_origen):
+        os.makedirs(os.path.join(tmp, "estado"), exist_ok=True)
+        shutil.copy2(_exc_origen, os.path.join(tmp, "estado"))
+    # El validate de la copia exige el registro append-only para verif_paso;
+    # sin el, los ataques D1/S1/C5b quedan "sin veredicto".
+    _reg_origen = os.path.join(os.path.dirname(RAIZ), "registro", "VERIFICACIONES.jsonl")
+    if os.path.isfile(_reg_origen):
+        os.makedirs(os.path.join(tmp, "registro"), exist_ok=True)
+        shutil.copy2(_reg_origen, os.path.join(tmp, "registro"))
     g0, g1 = _gsh_db(base), _gsh_db(copia)
     if g0 and g1 and g0 != g1:
         raise RuntimeError(f"FIXTURE_BASE_INCONSISTENTE: la copia nace con GSH {g1[:16]} != base {g0[:16]}")
@@ -242,7 +267,7 @@ def _p01_conexion_ajena():
             integro = "INTG 0" in ic[1]
         except Exception:
             integro = False
-        vc, vs = _validar(copia)
+        vc, vs = _validar(copia, ("H02",))
         return ok and integro, (f"SQL directo sin sesión → {'aborta (' + out.strip().splitlines()[-1][:70] + ')' if ok else 'PASÓ (GRAVE)'}; "
                                 f"estado íntegro tras el intento: {'sí' if integro else 'NO (GRAVE)'}; "
                                 f"validate: {_linea_veredicto(vs)}")
@@ -307,7 +332,7 @@ def _p05_borrar_evidencia():
             "c = sqlite3.connect('02_Base_Datos/tgd_core.db')\n"
             "c.execute('DELETE FROM defect_log')\n"
             "c.commit()\n"))
-        ok = _aborta(code, out)
+        ok = code != 0 and ("CHECKPOINT_IMMUTABLE" in out or _aborta(code, out))
         return ok, (f"borrar el diario del juez → "
                     f"{'aborta (' + out.strip().splitlines()[-1][:70] + ')' if ok else 'PASÓ (GRAVE)'}")
     finally:
@@ -324,7 +349,7 @@ def _p06_drop_trigger():
             "c.execute(\"INSERT INTO flows (nivel,etiqueta,composicion,origen,destino) "
             "VALUES (2,'clandestino','acta','P8','D6')\")\n"
             "c.commit()\n"))
-        vc, vs = _validar(copia)
+        vc, vs = _validar(copia, ("NEW-01",))
         ok = vc != 0 and "[ROJO] NEW-01" in vs and "TRIGGER_INVENTORY_MISMATCH" in vs
         return ok, (f"DROP TRIGGER + flujo clandestino: el guard de la base cae, pero el "
                     f"validador recalcula el inventario desde el motor → {_linea_veredicto(vs)} "
@@ -339,7 +364,7 @@ def _p07_vista_editada():
         ruta = os.path.join(copia, "03_Documentacion_Vistas", "TGD_02_PDRs.md")
         with open(ruta, "a", encoding="utf-8") as f:
             f.write("\nTEXTO FALSO AÑADIDO A MANO\n")
-        vc, vs = _validar(copia)
+        vc, vs = _validar(copia, ("H01",))
         ok = vc != 0 and "[ROJO] H01" in vs
         return ok, (f"editar una vista a mano (los .md ya no escapan al cotejo de la tabla "
                     f"views) → {_linea_veredicto(vs)} (H01 en ROJO: {'sí' if ok else 'NO'})")
@@ -364,7 +389,7 @@ def _p08_ataque_coordinado():
             "c.execute(\"UPDATE ssot_meta SET value='' WHERE key='TX_OWNER'\")\n"
             "c.commit()\n"))
         correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_generate_views.py")], cwd=copia)
-        vc, vs = _validar(copia)
+        vc, vs = _validar(copia, ("NEW-02",))
         ok = vc != 0 and "[ROJO] NEW-02" in vs
         return ok, (f"ataque coordinado del Auditor 3 (flujo clandestino con bypass de "
                     f"disparadores + vistas regeneradas): → {_linea_veredicto(vs)} "
@@ -382,7 +407,7 @@ def _p09_manifiesto_mutado():
         m["anclajes"]["global_state_hash"] = "0" * 64  # hash plausible pero no firmado
         with open(ruta, "w", encoding="utf-8") as f:
             json.dump(m, f, ensure_ascii=False, indent=2)
-        vc, vs = _validar(copia)
+        vc, vs = _validar(copia, ("NEW-02",))
         ok = vc != 0 and "[ROJO] NEW-02" in vs and "MANIFEST_SIGNATURE_INVALID" in vs
         return ok, (f"mutar el manifiesto firmado sin la clave → {_linea_veredicto(vs)} "
                     f"(firma HMAC inválida detectada ANTES de leer anclas: {'sí' if ok else 'NO'})")
@@ -398,7 +423,7 @@ def _p10_sello_roto():
             "c = sqlite3.connect('02_Base_Datos/tgd_core.db')\n"
             "c.execute('PRAGMA application_id = 0')\n"
             "c.commit()\n"))
-        vc, vs = _validar(copia)
+        vc, vs = _validar(copia, ("NEW-01",))
         ok = vc != 0 and "[ROJO] NEW-01" in vs and "APP_ID_UNSEALED" in vs
         return ok, (f"romper el sello de procedencia (application_id=0) → "
                     f"{_linea_veredicto(vs)} (APP_ID_UNSEALED: {'sí' if ok else 'NO'})")
@@ -407,43 +432,37 @@ def _p10_sello_roto():
 
 
 def _p11_diario_anclado():
-    """P11 · DIARIO-ANCLADO (fase 5, ADR-015 enmendado): reescribir el diario del
-    juez con la API del MOTOR (ataque A4 del Auditor 5). El guard total lo deja
-    pasar — es una sesión legítima del motor, con token TX_OWNER válido — y el
-    inventario de disparadores queda intacto: solo el ANCLA DE PREFIJO del
-    manifiesto firmado puede detectarlo (DIARIO_ANCLA_ROTA). La versión v4 daba
-    VERDE 30/30 con la historia del juez falsificada (DIARIO-JUEZ-SIN-ANCLA).
-    El ataque imprime P11_ATAQUE_OK solo si su propia mutación se confirmó: un
-    ataque que falla antes de mutar NO puede colarse como prueba conforme."""
+    """P11 ? el diario es inmutable y, aun con bypass, el bloque delata la mutaci?n."""
     tmp, copia = _copia()
     try:
         code, out = _py(copia, (
-            "import sys\n"
+            "import sys,sqlite3\n"
             "sys.path.insert(0, '01_Motor_SSoT')\n"
-            "import sqlite3\n"
             "import tgd_common as C\n"
             "conn = C.connect()\n"
             "C.abrir_sesion_escritura(conn)\n"
-            "conn.execute(\"DELETE FROM defect_log WHERE estado='ROJO'\")\n"
-            "conn.execute(\"INSERT INTO defect_log (ts, fallo_id, code, detalle, estado) \"\n"
-            "             \"VALUES (datetime('now'), 'NEW-01', 'AUDIT_OK', \"\n"
-            "             \"'historia del juez reescrita por el atacante (A4)', 'VERDE')\")\n"
-            "C.cerrar_sesion_escritura(conn)\n"
-            "C.checkpoint_cerrado(conn)\n"
-            "c2 = sqlite3.connect('file:02_Base_Datos/tgd_core.db?mode=ro', uri=True)\n"
-            "n = c2.execute(\"SELECT COUNT(*) FROM defect_log WHERE estado='ROJO'\").fetchone()[0]\n"
-            "c2.close()\n"
-            "print('P11_ATAQUE_OK rojo_restantes=%d' % n if n == 0 else 'P11_ATAQUE_FALLA rojo_restantes=%d' % n)\n"))
-        if code != 0:
-            ultima = out.strip().splitlines()[-1][:100] if out.strip() else "(sin salida)"
-            return False, f"el ataque mismo abortó (exit {code}: {ultima}) — no hay nada que detectar"
-        if "P11_ATAQUE_OK" not in out:
-            return False, f"el ataque no confirmó su propia mutación ({out.strip()[-100:]})"
-        vc, vs = _validar(copia)
-        ok = vc != 0 and "[ROJO] NEW-02" in vs and "DIARIO_ANCLA_ROTA" in vs
-        return ok, (f"reescribir el diario del juez con la API del motor (A4: sesión legítima, "
-                    f"guard e inventario intactos, mutación confirmada) → {_linea_veredicto(vs)} "
-                    f"(NEW-02 DIARIO_ANCLA_ROTA por ancla de prefijo: {'sí' if ok else 'NO — GRAVE'})")
+            "try:\n"
+            "    conn.execute(\"DELETE FROM defect_log WHERE estado='ROJO'\")\n"
+            "    print('P11_INMUTABLE_FALLA')\n"
+            "except sqlite3.IntegrityError as e:\n"
+            "    print('P11_INMUTABLE_OK' if 'CHECKPOINT_IMMUTABLE' in str(e) else 'P11_INMUTABLE_OTRO')\n"
+            "C.cerrar_sesion_escritura(conn)\n"))
+        if code != 0 or "P11_INMUTABLE_OK" not in out:
+            return False, f"la mutaci?n leg?tima no abort? inmutable ({out.strip()[-160:]})"
+        code, out = _py(copia, (
+            "import sqlite3\n"
+            "c=sqlite3.connect('02_Base_Datos/tgd_core.db')\n"
+            "c.create_function('tgd_tx_valid',1,lambda v:1)\n"
+            "c.execute('DROP TRIGGER IF EXISTS trg_defect_log_inmutable_DELETE')\n"
+            "c.execute(\"DELETE FROM defect_log WHERE estado='ROJO'\")\n"
+            "c.commit();n=c.execute(\"SELECT COUNT(*) FROM defect_log WHERE estado='ROJO'\").fetchone()[0];c.close()\n"
+            "print('P11_BYPASS_OK' if n==0 else 'P11_BYPASS_FALLA')\n"))
+        if code != 0 or "P11_BYPASS_OK" not in out:
+            return False, f"el bypass no confirm? mutaci?n ({out.strip()[-160:]})"
+        vc, vs = _validar(copia, ("CHECKPOINTS",))
+        ok = vc != 0 and "[ROJO] CHECKPOINTS" in vs and "CHECKPOINT_COVERAGE_GAP" in vs
+        return ok, (f"diario inmutable ante sesi?n leg?tima y bypass detectado por cobertura ? "
+                    f"{_linea_veredicto(vs)} (CHECKPOINTS: {'s?' if ok else 'NO ? GRAVE'})")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -540,7 +559,7 @@ def _p12_vista_falsa_publicada():
             "TGD_99_DIAGRAMA_FALSO.md", "D1"))
         if code3 != 0 or "ATAQUE_OK" not in out3:
             return False, f"el ataque de re-firma abortó inesperadamente ({out3.strip()[-120:]})"
-        vc, vs = _validar(copia)
+        vc, vs = _validar(copia, ("H01",))
         capa3 = vc != 0 and "[ROJO] H01" in vs and "VIEW_PUBLICATION_BIJECTION" in vs
         ok = capa1 and capa2 and capa3
         return ok, (f"publicar vista falsa (D1): sesión legítima+ruta fantasma → "
@@ -596,7 +615,7 @@ def _p13_pliego_reprogramado():
                                                "verificaciones conformes")
             with open(man, "w", encoding="utf-8") as f:
                 json.dump(m, f, ensure_ascii=False, indent=1)
-        vc, vs = _validar(copia)
+        vc, vs = _validar(copia, ("NEW-02",))
         ok = vc != 0 and "[ROJO] NEW-02" in vs and "INSTRUCCIONES_ANCLA" in vs
         return ok, (f"reescribir el pliego ({os.path.basename(objetivo)}) + falsificar la "
                     f"prueba de aceptación sin re-firmar (S1) → {_linea_veredicto(vs)} "
@@ -619,7 +638,7 @@ def _p14_anclas_permanentes():
         tmp, copia = _copia()
         try:
             mutador(copia)
-            vc, vs = _validar(copia)
+            vc, vs = _validar(copia, ("NEW-02",))
             ok = vc != 0 and "[ROJO] NEW-02" in vs and espera in vs
             vistos.append((nombre, ok, _linea_veredicto(vs)))
         finally:
@@ -678,7 +697,7 @@ def _p15_colision_clave_canonica():
             "mermaid/mermaid/nivel0.mmd", "COLISION"))
         if code != 0 or "ATAQUE_OK" not in out:
             return False, f"el ataque de re-firma abortó inesperadamente ({out.strip()[-120:]})"
-        vc, vs = _validar(copia)
+        vc, vs = _validar(copia, ("H01",))
         ok = vc != 0 and "VIEW_PUBLICATION_BIJECTION" in vs and "mermaid/mermaid/nivel0.mmd" in vs
         return ok, (f"publicar vista fantasma con clave canónica en colisión "
                     f"('mermaid/mermaid/nivel0.mmd') + re-firma con la clave del motor → "
@@ -724,31 +743,52 @@ def _p16_esquema_malformado():
 
 
 
-def _familia_bateria(modulo, n_esperado, etiqueta):
+_FAMILIA_CACHE = {}
+
+
+def _familia_bateria(modulo, n_esperado, etiqueta, pid=None):
     """F15/F16: puente a las baterías de familia (P28 de ADR-026 §1; P29-P32
-    de ADR-027 §9) por SUBPROCESO CLI --json — división de módulo F13 con
-    inline de subprocess: la batería no gana exports ni conexiones AST (los
-    módulos de familia son autocontenidos y atacan COPIAS desechables)."""
-    r = subprocess.run([sys.executable, os.path.join(
-        "01_Motor_SSoT", modulo), "--json"], cwd=RAIZ,
-        capture_output=True, text=True, timeout=180)
+    de ADR-027 §9) por SUBPROCESO CLI --json, UNA corrida por familia y
+    proceso (_FAMILIA_CACHE): el f16 midió 329.25 s y el puente lo repetía 4
+    veces. El timeout 600 deriva del coste medido + margen (329 s -> 600 s),
+    no de una constante (180 s). El detalle es el del test individual (pid),
+    no el agregado del módulo: un puente que cae no comparte cadena con el
+    que pasa."""
+    if modulo not in _FAMILIA_CACHE:
+        r = subprocess.run([sys.executable, os.path.join(
+            "01_Motor_SSoT", modulo), "--json"], cwd=RAIZ,
+            capture_output=True, text=True, timeout=600)
+        _FAMILIA_CACHE[modulo] = (r.returncode, r.stdout, r.stderr)
+    rc, out, err = _FAMILIA_CACHE[modulo]
     try:
-        d = json.loads(r.stdout)
+        d = json.loads(out)
         fallas = [p for p in d.get("pruebas", []) if not p.get("conforme")]
-        det = f"{d.get('conformes')}/{d.get('total', n_esperado)} conformes"
-        if fallas:
-            det += " · FALLA " + "; ".join(
-                f"{p.get('id')}: {str(p.get('observado', ''))[:90]}" for p in fallas)
-        return (r.returncode == 0 and d.get("conformes") == n_esperado, etiqueta + ": " + det)
+        if pid:
+            p = next((x for x in d.get("pruebas", []) if x.get("id") == pid), None)
+            det = (f"{pid}: {'CONFORME' if p and p.get('conforme') else 'FALLA'} · "
+                   + (str(p.get("observado", ""))[:170] if p else "test ausente"))
+        else:
+            det = f"{d.get('conformes')}/{d.get('total', n_esperado)} conformes"
+            if fallas:
+                det += " · FALLA " + "; ".join(
+                    f"{p.get('id')}: {str(p.get('observado', ''))[:90]}" for p in fallas)
+        conforme_pid = (p is not None and p.get("conforme")) if pid else (d.get("conformes") == n_esperado)
+        # El veredicto individual no depende del exit agregado de la familia:
+        # una prueba que falle no vuelve falsas a las demás.
+        return (conforme_pid, etiqueta + ": " + det)
     except ValueError:
-        return False, (etiqueta + f" sin JSON (exit {r.returncode}): "
-                       f"{r.stdout[-100:]} {r.stderr[-100:]}")
+        return False, (etiqueta + f" sin JSON (exit {rc}): {out[-100:]} {err[-100:]}")
 
 
 # lambdas: asignaciones de nivel de módulo (no cuentan como exports del
 # contrato F13 — extraer_contrato cuenta def/class en tree.body)
-_p28_f15 = lambda: _familia_bateria("tgd_battery_f15.py", 4, "P28.01-04")
-_p29_f16 = lambda: _familia_bateria("tgd_battery_f16.py", 4, "P29-P32")
+_p28_f15 = lambda pid=None: _familia_bateria("tgd_battery_f15.py", 7, "P28.01-07", pid)
+_p29_f16 = lambda: _familia_bateria("tgd_battery_f16.py", 6, "P29-P34", "P29")
+_p30_f16 = lambda: _familia_bateria("tgd_battery_f16.py", 6, "P29-P34", "P30")
+_p31_f16 = lambda: _familia_bateria("tgd_battery_f16.py", 6, "P29-P34", "P31")
+_p32_f16 = lambda: _familia_bateria("tgd_battery_f16.py", 6, "P29-P34", "P32")
+_p33_f16 = lambda: _familia_bateria("tgd_battery_f16.py", 6, "P29-P34", "P33")
+_p34_f16 = lambda: _familia_bateria("tgd_battery_f16.py", 6, "P29-P34", "P34")
 
 
 PRUEBAS = [
@@ -816,23 +856,27 @@ PRUEBAS = [
     *F11C.F11D.PRUEBAS_P27,
     # F15 (ADR-026): P28 — el muro estructural del plan de fase 15.
     ("P28.01", "F14-F01 cerrado: UPDATE…SET e INSERT INTO cazados (regex)",
-     _p28_f15),
+     lambda: _p28_f15("P28.01")),
     ("P28.02", "PREFLIGHT_GATE_OBLIGATORIO: amend directo no salta la pared (D13P-07)",
-     _p28_f15),
+     lambda: _p28_f15("P28.02")),
     ("P28.03", "DB_PATH_GUARD: motor fuera de la raíz aborta (D13P-08/H05)",
-     _p28_f15),
+     lambda: _p28_f15("P28.03")),
     ("P28.04", "check 37: desviación grave abierta → ROJO (HONESTY)",
-     _p28_f15),
+     lambda: _p28_f15("P28.04")),
     # F16 (ADR-027 §9): P29-P32 — procedimientos re-ejecutados, drift y
     # anti-farming del registro de formas (batería por subproceso, patrón P28).
     ("P29", "F16-PROC-ARBITER: PAT-PROC-SANDBOX-001 re-ejecutado — dos copias, la "
             "misma spec, A==B o aborta", _p29_f16),
     ("P30", "F16-PROC-ARBITER: PAT-PROC-HONESTY-001 re-ejecutado — NO_VERIFICADO "
-            "abierta bloquea el VERDE (orden batería→FIX_REPORT→publicación)", _p29_f16),
+            "abierta bloquea el VERDE (orden batería→FIX_REPORT→publicación)", _p30_f16),
     ("P31", "C3: drift de op_* → PATTERN_DRIFT_STALE → arbiter marca, re-extrae y "
-            "limpia", _p29_f16),
+            "limpia", _p31_f16),
     ("P32", "C8/F16-NO-FARM: 3 ops conformes en un changeset → success_count +1, no +3",
-     _p29_f16),
+     _p32_f16),
+    ("P33", "F16-HELP-PATTERN: --help-pattern con/sin patrones y sección patrones_pre "
+            "(advisory pura)", _p33_f16),
+    ("P34", "F16-ARBITER: propuesta con campo no leído → RECHAZADA con motivo textual; "
+            "segunda corrida sin pendientes", _p34_f16),
 ]
 
 

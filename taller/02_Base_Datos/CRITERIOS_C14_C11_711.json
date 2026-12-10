@@ -1,0 +1,60 @@
+{
+ "criterios_estado": {
+  "N1_BASELINE_MISSING": [
+   "EJECUTADO",
+   "PROOF_711_BASELINE_C11.log: gate N1 en op_absorcion_abrir: base congelada OK; hash mutado -> N1_BASELINE_MISSING; capacidad nueva sin enmienda -> N1_BASELINE_MISSING; con enmienda -> ABS_OK"
+  ],
+  "CRIT-064-1": [
+   "EJECUTADO",
+   "PROOF_711_BASELINE_C11.log: biyección H01 16=16=16; editar README -> ROJO; borrar TGD_03_DFDs.md -> ausente; regenerar -> VERDE"
+  ],
+  "CRIT-064-2": [
+   "EJECUTADO",
+   "PROOF_711_BASELINE_C11.log: 6 MMD existen 6/6; mutar la categoría de una deuda -> mapa_deudas.mmd cambia de sha y contiene la categoría nueva (derivación por código)"
+  ],
+  "CRIT-083-6": [
+   "EJECUTADO",
+   "PROOF_711_BASELINE_C11.log: nid_mermaid('D-STOCK')='D_STOCK'; nivel0 0 fantasmas; inyectar id crudo produce 1 fantasma detectado (D-STOCK)"
+  ],
+  "DELETE_PHYSICAL": [
+   "EJECUTADO",
+   "PROOF_711_BASELINE_C11.log: dependency_deprecate conserva la fila (1/deprecated); DELETE fuera de sesión aborta por tgd_tx_valid; 803 filas antes == 803 después"
+  ],
+  "DICT_DRIFT": [
+   "EJECUTADO",
+   "PROOF_711_BASELINE_C11.log: tgd_dict_check VERDE; deprecar una figure_label -> DICT_DRIFT (1 defecto)"
+  ],
+  "VIEW_EDITED_BY_HAND": [
+   "EJECUTADO",
+   "PROOF_711_BASELINE_C11.log: editar README.md a mano -> H01 ROJO VIEW_EDITED_BY_HAND; regenerar -> H01 VERDE; sha publicado == regeneración"
+  ]
+ },
+ "capacidades": [
+  {
+   "id": "C14",
+   "nombre": "adquisición de skills/MCP/plugins/tools con registro permisivo",
+   "capa": 3,
+   "adr_autoriza": "ADR-011,ADR-053,PDR-004,PDR-008",
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "PROOF_711_BASELINE_C11.log",
+   "gsh_prueba": "4d5ce27a0f96aefecce6024991b168c5d010a6c7c65d485ee4a856721b5cb16a",
+   "ventana": "2026-12-31",
+   "motivo_estado": "N1 EJECUTADO: baseline N0 congelada y firmada en ssot_meta; gate N1 con negativas de hash y de item sin enmienda; C14 7/7 EJECUTADO, funcional VERDE",
+   "elements_ref": null
+  },
+  {
+   "id": "C11",
+   "nombre": "documentación gestionada por modificación de archivos",
+   "capa": 5,
+   "adr_autoriza": "ADR-010,ADR-064,ADR-067,ADR-028",
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "PROOF_711_BASELINE_C11.log",
+   "gsh_prueba": "4d5ce27a0f96aefecce6024991b168c5d010a6c7c65d485ee4a856721b5cb16a",
+   "ventana": "16/16 vistas; biyeccion; gate 61/61 #599; zip 85d38a75",
+   "motivo_estado": "C11 22/22 EJECUTADO: los 6 criterios restantes (biyección, 6 MMD, fantasmas, DELETE físico, DICT_DRIFT, vista a mano) con negativas propias en #711",
+   "elements_ref": null
+  }
+ ]
+}

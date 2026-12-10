@@ -1,0 +1,14 @@
+{
+  "schema": "PROOF_FALLA_V1",
+  "changeset": 1250,
+  "ciclo": 209,
+  "gsh": "efa91e5f42d156ffdd250d66a65ec3209e74d50b03e2eb8f80788f85517e50ae",
+  "bateria": "97/97",
+  "validate": "ROJO 62/63",
+  "rojo": "PATTERN_VARIANTE_PENDIENTE: changeset #1248 sin verif_paso",
+  "causa": "la propuesta #380 no incorpora el campo faltante; se requiere variante de recuperación específica sin relajar el patrón estricto",
+  "log": "BATTERY_FINAL_STEP_1250.log",
+  "log_sha256": "c928261c9d95ee89fc34dad4bcc67b12231634bca8afffabf47145aea5fe3217",
+  "veredicto": "FALLA",
+  "no_reescribir": true
+}

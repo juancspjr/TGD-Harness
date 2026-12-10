@@ -1,0 +1,23 @@
+﻿C:\Python315\python.exe : [CONFORME] P28.01 ┬À F14-F01 cerrado: UPDATEÔÇªSET e INSERT INTO cazados, prosa libre
+En línea: 1 Carácter: 175
++ ... battery.py; C:\Python315\python.exe -B 01_Motor_SSoT\tgd_battery_f15. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([CONFORME] P28....os, prosa libre:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+          regex F14-F01: hostiles cazados 2/2, prosa leg├¡tima libre 2/2
+[CONFORME] P28.02 ┬À PREFLIGHT_GATE_OBLIGATORIO: amend directo no salta la pared (D13P-07)
+          amend directo con operacion hostil ÔåÆ abort pared/gate: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza 
+esta spec (PREFLIGHT_SQL_EN_SPEC) ÔÇö el amend no aplica nad
+[CONFORME] P28.03 ┬À DB_PATH_GUARD: motor fuera de la ra├¡z aborta (D13P-08/H05)
+          desde fuera ÔåÆ aborta; desde la ra├¡z ÔåÆ exit 0; cwd ajeno + TGD_RAIZ ajeno ÔåÆ aborta
+[CONFORME] P28.04 ┬À check 37: desviaci├│n grave abierta ÔåÆ ROJO (HONESTY)
+          hallazgo grave abierto ÔåÆ validate ROJO por HONESTY
+[CONFORME] P28.05 ┬À R15: spec F22-Q sin tarea de cierre propia ÔåÆ rechazo
+          spec F22-Q sin tarea de cierre ÔåÆ rechazo correcto
+[CONFORME] P28.06 ┬À R15: necesidad sin entidad ÔåÆ rechazo
+          necesidad sin entity_upsert ÔåÆ rechazo correcto
+[CONFORME] P28.07 ┬À R15: necesidad sin arista de su decisi├│n ÔåÆ rechazo
+          necesidad sin arista ÔåÆ rechazo correcto
+P28: 7/7 conformes
+{"conformes": 7, "total": 7, "resumen": "7/7 conformes", "pruebas": [{"id": "P28.01", "ataque": "F14-F01 cerrado: UPDATEÔÇªSET e INSERT INTO cazados, prosa libre", "observado": "regex F14-F01: hostiles cazados 2/2, prosa leg├¡tima libre 2/2", "conforme": true}, {"id": "P28.02", "ataque": "PREFLIGHT_GATE_OBLIGATORIO: amend directo no salta la pared (D13P-07)", "observado": "amend directo con operacion hostil ÔåÆ abort pared/gate: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_SQL_EN_SPEC) ÔÇö el amend no aplica nad", "conforme": true}, {"id": "P28.03", "ataque": "DB_PATH_GUARD: motor fuera de la ra├¡z aborta (D13P-08/H05)", "observado": "desde fuera ÔåÆ aborta; desde la ra├¡z ÔåÆ exit 0; cwd ajeno + TGD_RAIZ ajeno ÔåÆ aborta", "conforme": true}, {"id": "P28.04", "ataque": "check 37: desviaci├│n grave abierta ÔåÆ ROJO (HONESTY)", "observado": "hallazgo grave abierto ÔåÆ validate ROJO por HONESTY", "conforme": true}, {"id": "P28.05", "ataque": "R15: spec F22-Q sin tarea de cierre propia ÔåÆ rechazo", "observado": "spec F22-Q sin tarea de cierre ÔåÆ rechazo correcto", "conforme": true}, {"id": "P28.06", "ataque": "R15: necesidad sin entidad ÔåÆ rechazo", "observado": "necesidad sin entity_upsert ÔåÆ rechazo correcto", "conforme": true}, {"id": "P28.07", "ataque": "R15: necesidad sin arista de su decisi├│n ÔåÆ rechazo", "observado": "necesidad sin arista ÔåÆ rechazo correcto", "conforme": true}]}

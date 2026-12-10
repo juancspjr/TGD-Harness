@@ -1,0 +1,17 @@
+{
+ "criterios_estado": {
+  "CRIT-070-1": [
+   "EJECUTADO",
+   "PROOF_84_LEYES.log sha 788fdd6f9d04581f: positiva PANEL-SSOT VERDE; negativa PANEL_STALE en copia; ausencia plantilla"
+  ],
+  "CRIT-070-3": [
+   "EJECUTADO",
+   "PROOF_84_LEYES.log sha 788fdd6f9d04581f: positiva vista re-derivada; negativa NO_VERIFICADO exit 2 aislada; ausencia plantilla"
+  ],
+  "CRIT-066-2": [
+   "EJECUTADO",
+   "PROOF_84_LEYES.log sha 788fdd6f9d04581f: positiva ADV-POR-CHANGESET VERDE; negativa ADV_PROOF_SIN_ESTADO en copia; ausencia plantilla"
+  ]
+ },
+ "capacidades": []
+}

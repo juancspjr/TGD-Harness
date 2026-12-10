@@ -1,0 +1,52 @@
+﻿node : node:internal/modules/run_main:107
+En línea: 1 Carácter: 123
++ ... easure.mjs','hl_measure.mjs','ho_measure.mjs')){ node $s 2>&1 | Out-F ...
++                                                      ~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (node:internal/modules/run_main:107:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    triggerUncaughtException(
+    ^
+
+locator.check: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-next-need]').first()[22m
+[2m    - locator resolved to <input disabled type="checkbox" data-next-need="N-DRILL-EDAD" title="sin veredicto de 
+viabilidad; no accionable"/>[22m
+[2m  - attempting click action[22m
+[2m    2 ├ù waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 ├ù waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    54 ├ù waiting for element to be visible, enabled and stable[22m
+[2m       - element is not enabled[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at C:\Users\juancarlos\TGD\estado\FRONTEND_234\e2e\hm_measure.mjs:54:48 {
+  log: [
+    "  - waiting for locator('[data-next-need]').first()",
+    '    - locator resolved to <input disabled type="checkbox" data-next-need="N-DRILL-EDAD" title="sin veredicto de 
+viabilidad; no accionable"/>',
+    '  - attempting click action',
+    '    2 ├ù waiting for element to be visible, enabled and stable',
+    '      - element is not enabled',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 ├ù waiting for element to be visible, enabled and stable',
+    '      - element is not enabled',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    54 ├ù waiting for element to be visible, enabled and stable',
+    '       - element is not enabled',
+    '     - retrying click action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.0

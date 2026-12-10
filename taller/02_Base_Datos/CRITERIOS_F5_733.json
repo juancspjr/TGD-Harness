@@ -1,0 +1,9 @@
+{
+ "criterios_estado": {
+  "CRIT-070-2": [
+   "EJECUTADO",
+   "PROOF_733_F5.log sha 8dda45b461afe394: positiva/negativa/ausencia + snapshot en paquete"
+  ]
+ },
+ "capacidades": []
+}

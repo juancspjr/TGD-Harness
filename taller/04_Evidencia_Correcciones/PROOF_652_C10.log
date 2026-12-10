@@ -1,0 +1,8 @@
+TGD PROOF #652 · C10 4/4: H07 + OBS-2 + deuda de impactos no tipados
+[CONFORME] gate previo #651 · 62/62 · CIERRE_651 sha 5aee16180cd2 == registro 57
+[CONFORME] H07 vivo · los 572 nodos declarados (procesos, almacenes, decisiones y entidades) participan del grafo de impacto: cero huérfanos (GRAPH_ORPHAN limpio)
+[CONFORME] OBS-2 vivo · derivation == reality: 115 conexiones de contracts = 119 aristas usa activas; 81 filas del diario con nodos existentes — el grafo derivado coincide con su fuente (recompu
+[CONFORME] H07 copia · decisión sin aristas -> nodos sin ninguna arista (blast radius ciego para ellos): ADR-ORPHAN-652
+[CONFORME] OBS-2 copia · derivación con nodo inexistente -> DERIVATION != REALITY: graph_derivations #82 (changeset 651) declara nodo 'NO-EXISTE-652' que NO existe en el grafo
+[CONFORME] IMPACT_UNRESOLVED · 282 filas (215 nodos) + 21147 tipadas = 21429 · deuda IMPACTOS_NO_VISIBLES_282 con condición/ventana/precedente
+VEREDICTO: CONFORME · C10 4/4 · N/N de capacidades 7/23 -> 8/23

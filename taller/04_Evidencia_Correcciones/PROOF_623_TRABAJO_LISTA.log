@@ -1,0 +1,8 @@
+TGD PROOF #623 · arbol=vivo · fix P25.2 (spec lista no crashea)
+[CONFORME] medir lista -> {'nodos': 2, 'ops': 0, 'queries': 0}
+[CONFORME] medir escalar -> {'nodos': 1, 'ops': 0, 'queries': 1}
+[CONFORME] medir ilegible -> {'nodos': 0, 'ops': 0, 'queries': 0}
+[CONFORME] medir dict -> {'nodos': 5, 'ops': 1, 'queries': 2}
+[CONFORME] P25.2 real · DISPARA [exit 1 · code PREFLIGHT_TIPO_INVALIDO (esperado PREFLIGHT_TIPO_INVALIDO) · jsonl 143→144 · tabla 138→139 · reject_id 139] · CONTRACASO [exit 0 APROBADO · dataset
+[CONFORME] P25.28 real · 10 rechazos · trabajo ops=10 nodos=80 queries=50 · latencia max 4.566 ms (aviso, no aserción)
+VEREDICTO: CONFORME · lista dispara el codigo, no crashea

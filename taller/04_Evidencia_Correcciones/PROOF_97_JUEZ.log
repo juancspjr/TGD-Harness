@@ -1,0 +1,13 @@
+[CONFORME] TGD #97 · nombramiento de juez ADR-050 y activación de C13 con identidad real.
+
+[AUTORIZACIÓN] El Propietario (Juan Carlos Salgado Perez) aprueba el nombramiento de juez en el ciclo 97. La identidad se toma del precedente medido ADR-050, cuyo evaluador es «Propietario» (17 decisiones); no se inventa persona ni slug: se reutiliza la identidad existente y se le asigna hash sha256:82001fa2ec57ac59a4fa21f1ccdf7f5c9e353e268f6e440b62e02532c0cc3bd1 (sha256 de la cadena «Propietario», medido).
+
+[SEPARACIÓN] La decisión ADR-224 se registra con proponente_id='agente@f22qv97' y evaluador_id='Propietario' — distintos, como exige ADR-050 y el check de diagnóstico I1. El ejecutor no se autoevalúa.
+
+[EVIDENCIA] C13 tenía 15/15 criterios EJECUTADO (medido) y funcional CANARY. La certificación funcional VERDE se sustenta en: (a) 15/15 criterios ejecutados; (b) prueba positiva de activación en copia; (c) aprobación del Propietario registrada. gsh_prueba se fija al GSH padre 6ba266ce42dcdc8545aa4640db95842e1252f665e14d45ee45ed81bdb86fefd0, contra el que se ejecutó la prueba.
+
+[NEGATIVA] Sin juez con identidad y separación, la activación no se aplica: C13 queda CANARY y el compuesto 0.8696. La decisión sin evaluador distinto sería rechazada por el check ADR-050.
+
+[RESULTADO ESPERADO] C13 COMPLETA/VERDE; funcion 21/23 = 0.9130; compuesto 0.8702 con cuello en leyes (no se declara suficiencia: N6 sigue 0).
+
+[NO FABRICADO] Identidad y hash derivados de cadenas y decisiones existentes; ninguna persona nueva ni veredicto simulado.

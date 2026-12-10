@@ -1,0 +1,30 @@
+{
+ "nota": "C19 17/18 (#654): 6 criterios ejecutados; MT-CONTEXTO pendiente (microtest parcial)",
+ "criterios_estado": {
+  "F18-REGIMEN": [
+   "EJECUTADO",
+   "PROOF_654_C19.log (vivo STALE/1 sección; copia FRESCO; tocada intacta -> SE TOCÓ DE MÁS)"
+  ],
+  "MEMORIA_NO_EJECUTA": [
+   "EJECUTADO",
+   "PROOF_654_C19.log (no importa gate/checks; el patrón no amnistía)"
+  ],
+  "MEMORIA_QUERY_ONLY": [
+   "EJECUTADO",
+   "PROOF_654_C19.log (0 escrituras; query_only 6; readonly aborta; GSH invariante)"
+  ],
+  "PATTERN_ORIGEN_GOBERNADO": [
+   "EJECUTADO",
+   "PROOF_654_C19.log (ref_decision inexistente y origen sin ref abortan; 42 vivos)"
+  ],
+  "SIN LENGUAJE EN MEMORIA": [
+   "EJECUTADO",
+   "PROOF_654_C19.log (origen de prosa y disparador de 2 claves abortan; compilador sin detalle/motivo)"
+  ],
+  "SIN_AMNISTIAS_FASE8": [
+   "EJECUTADO",
+   "PROOF_654_C19.log (33 del zip v7.5 presentes; NEW-06; 0 removals)"
+  ]
+ },
+ "capacidades": []
+}

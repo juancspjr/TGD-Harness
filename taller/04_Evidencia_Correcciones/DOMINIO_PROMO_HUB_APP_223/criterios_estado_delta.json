@@ -1,0 +1,38 @@
+{
+ "schema": "EVAL3_SEED_V1",
+ "motor": "tgd_criteria_runner",
+ "dominio": "promo_hub_app",
+ "m3_archivo": "m3_cotejos.json",
+ "m3_sha256": "749a72cc2892bba733657280388dc7cdbdbe7db3447ab389d5e93e2426ccac7f",
+ "eval3_ok": true,
+ "criterios_estado": [
+  {
+   "code": "C-PROMO_HUB-HUB-SECC-CENSO",
+   "codigo": "HUB-SECC-CENSO",
+   "lado": "completa",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 1 · negativa ROJA · ausencia 0"
+  },
+  {
+   "code": "C-PROMO_HUB-HUB-SECC-ACTIVA",
+   "codigo": "HUB-SECC-ACTIVA",
+   "lado": "completa",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 1 · negativa ROJA · ausencia 0"
+  },
+  {
+   "code": "C-PROMO_HUB-HUB-ANCLA-EXT",
+   "codigo": "HUB-ANCLA-EXT",
+   "lado": "completa",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 1 · negativa ROJA · ausencia 0"
+  },
+  {
+   "code": "C-PROMO_HUB-HUB-RECIBO-EXT",
+   "codigo": "HUB-RECIBO-EXT",
+   "lado": "completa",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 1 · negativa ROJA · ausencia 0"
+  }
+ ]
+}

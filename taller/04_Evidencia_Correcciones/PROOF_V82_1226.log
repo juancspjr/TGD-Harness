@@ -1,0 +1,11 @@
+PROOF_V82_1226
+CHECK_OK=True
+AVISOS=84
+EXENTOS=2
+BLOQUEANTES=0
+DETALLE=54 · ANTI-HARDCODEO: 0 bloqueante(s) · 84 aviso(s) H7/H8/H10 — 97 archivo(s) examinado(s) · 2 exento(s) con motivo (SSoT) · 7 de historia exentos por ley (inventario, no defecto)
+DEUDA=["revisada", "2026-12-01"]
+NEGATIVA_H1_REF=PROOF_WHITELIST_1221.log
+AUSENCIA_DEUDA=False
+NOTA_PROPUESTA= | reconciliado por ADR-V82-1226: residual actual 84 avisos H7/H8/H10, 2 archivos exentos con motivo, 0 bloqueantes. La whitelist ya es efectiva; el residual no se cierra por decreto y mantiene plazo 2026-12-01.
+VEREDICTO=CONFORME

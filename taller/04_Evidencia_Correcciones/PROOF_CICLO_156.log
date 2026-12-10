@@ -1,0 +1,6 @@
+[CONFORME] TGD ciclo 156 · enlazar 11 techos a capacidades: criterio→capacidad 285/285
+
+[GSH] cf0d62ae9c2f8973c87413c8a65dfe16b067b199e6ba876da8c6f8f0a69bada4
+[EVIDENCIA] Derivada del SSoT, faro y artefactos; rutas relativas.
+[NEGATIVA] Des-enlazar un techo o borrar el TREN dispara su check.
+[NO FABRICADO] Ningún TECHO se cuenta como EJECUTADO; N6 sigue 0.

@@ -1,0 +1,29 @@
+[CONFORME] TGD #105 · la entrega se ancla al ZIP real y OBS-1 deja de auto-certificarse.
+
+[MEDICIÓN ANTES] deliverables fila 7: nombre/sha del ZIP TGD_Audit_Package_EXCEPCION_77.zip
+(sha df876f0f…) pero gsh 4c5ce42…; ese ZIP declara 2abe13eb… en su manifiesto. El campo
+gsh lo escribía tgd_amend.py en cada commit (auto-avance) y OBS-1 lo comparaba con el vivo:
+tautología. El paquete 104 (ZIP v6, sha 3e6b9397…, manifiesto 4c5ce42…) terminó 97/97.
+
+[POSITIVA EN SB105] Se registró el ZIP v6 y se aplicó el changeset #1032:
+- deliverables.gsh quedó en 4c5ce42… (NO auto-avanzó al GSH nuevo 2d1a84fb…).
+- OBS-1 → True: "delivered ZIP TGD_Audit_Package_v6.zip (sha256 3e6b9397…, GSH
+  4c5ce42…); DERIVA_ENTREGA=1 (changesets desde la entrega: 2); running 2d1a84fb…".
+- El registro coincide con el manifiesto del ZIP; la distancia al vivo es métrica.
+
+[NEGATIVA · REGISTRO FALSO] check_obs1 sobre la fila vieja → False: "el registro declara
+GSH 4c5ce42… pero el ZIP 'TGD_Audit_Package_EXCEPCION_77.zip' declara 2abe13eb…".
+
+[NEGATIVA · AUSENCIA] Con el ZIP v6 renombrado → False: "el ZIP registrado no existe en
+la raíz de entregas — el diario apunta a un artefacto ausente; fail-closed".
+
+[CONSUMIDORES] tgd_amend.op_delivery_update recalcula sha256 y lee el GSH del manifiesto;
+tgd_battery_f11d P27.13 entrega un ZIP real (no un JSON). El commit ya no mueve la entrega.
+
+[ENSAYO COMPLETO SB105B] El mismo spec (m?s 3 pattern_upsert) se aplic? como #1032:
+- GSH 4c5ce42? -> 4eac0a52?; validate -> VERDE 62/62.
+- deliverables.gsh sigui? en 4c5ce42?; OBS-1 VERDE con DERIVA_ENTREGA=1.
+- PAT-FORM-CHAIN-001/DECRET-004/EXPECTHASH-003 re-anclados a 4d1af76d? (hash vivo).
+- Hallazgo test #1032 registrado; mapa 1032 generado; panel 62 verde.
+
+[NO FABRICADO] Salidas ejecutadas en SB105/SB105B; el ZIP v6 es el del paquete 104 real.

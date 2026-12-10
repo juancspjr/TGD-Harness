@@ -1,0 +1,5 @@
+TGD PROOF #619 · arbol=copia (H07) · ADR-126 -> ADR-125
+[CONFORME] pre: ADR-126 con 0 arista(s) (esperado 0)
+[CONFORME] destino ADR-125 existe
+[CONFORME] copia con la arista: check_h06 VERDE · todo extremo de las 715 aristas activas es un nodo declarado y el grafo es acíclico en autoridad (las aristas deprecadas
+VEREDICTO: CONFORME · la arista cierra H07 sin tocar el vivo

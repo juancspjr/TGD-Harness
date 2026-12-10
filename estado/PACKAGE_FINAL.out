@@ -1,0 +1,15 @@
+GSH_CERTIFICADO: 67349a3dac12c9c6e37a0ab40757b4119c95b57afb8999e6b9625a58dbac740e
+BATERIA: 97/97 conformes RE-EJECUTADA tras lote V62 (#2080 validate --solo, #2081-2083 bateria migrada por caso, #2084 micro-test reparado, #2085 derivar FK-seguro + micro-test autocontenido, #2086-2089 arbiter, #2090 molde vivo) (tgd_package.py --solo-pruebas --workers 8; pared 903.8s; suma por test 5412.6s vs 7826.3s pre-solo; log BATERIA_V62_FINAL2.log sha256 cecde06e8db5710fdcd3fb1ddd498bf9be4c9e764686739b2b5753faa19590ae; GSH 67349a3dac12c9c6e37a0ab40757b4119c95b57afb8999e6b9625a58dbac740e)
+sha256 del zip: ver RECIBO_GITHUB_V40_233.json
+FRONTEND: taller/10_Frontend · 7431/7433 padre · 7432/7434 hijo · read-only
+ANCLA_0025: d60a1648951ced6c84fe670ff49e028e6016c510d94823487a2875a883677cb3
+BACKUP_NORMAL: TGD_Backup_6d180731_normal.zip sha256 37503833103a2ec94a26c18d9fcb3c6b6f915d87f2d5ac7b159b6bde42986453
+ANCLA_0019: sha256 5da5246849cf1e0fe6291304c15179baabc3ff1e3942243ce38981e1d3a7130c
+BACKUP_CASESENSITIVE: TGD_Backup_6d180731_direct.zip sha256 28963ecfe714994ac40fd554f8cb500642e4b9ed206497bc304b18633ccb53e9
+CURADO: TGD_Audit_Package_v38_curated.zip sha256 fb8fb37acacfb484444a01b2f7b67be548ccc7eed62c5c3286a0b378ad10866b
+ANCLA_0018: sha256 f3defd2013cb6dd75e7660fe4f5939030239376825bdfd94c581b45ad9b7ed0e
+RELEASE: v40-frontend-233 id 468991103 asset 831620467 ancla 831606630
+NOTA_HA: H-Q cierra en GSH a18dc031e7efce9b7d425274a9e54f0c62dd75da669b398c825c3bab5f31abdf con validate 71/71 y bater?a 97/97 fresca; build local NO es entrega (sin recibo externo)
+NOTA_HI: V54 no gener? ZIP nuevo; el sha256 del zip es referencia hist?rica v40. Estado, bater?a y juez certificados al GSH a3722ac6.
+NOTA_PROXIMA: V57 no gener? ZIP nuevo; el sha del zip es referencia hist?rica v40. Estado, bater?a y juez certificados al GSH e2e67656.
+NOTA_HANDOFF_CHECK: V59 no gener? ZIP nuevo; el sha del zip es referencia hist?rica v40. Estado, bater?a y juez certificados al GSH 2c7e22f4.

@@ -492,11 +492,12 @@ def _analisis_de_impacto(conn_ro, spec):
         for op in spec.get("operations", []))
     drift_no_entidad = []
     if sync:
+        from tgd_contract_scan import ast_sha256 as _ast_h
         for ruta, h_almacenado in conn_ro.execute(
                 "SELECT ruta_archivo, hash_codigo FROM contracts"):
             base = os.path.basename(ruta)
             ruta_abs = os.path.join(dir_motor, base)
-            if os.path.isfile(ruta_abs) and C.file_sha256(ruta_abs) != h_almacenado:
+            if os.path.isfile(ruta_abs) and _ast_h(ruta_abs) != h_almacenado:
                 if base in nodos:
                     tocados.setdefault(base, "contract_sync:drift")
                 else:

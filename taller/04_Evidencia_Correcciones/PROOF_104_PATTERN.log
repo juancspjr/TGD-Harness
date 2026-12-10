@@ -1,0 +1,9 @@
+[CONFORME] TGD #104 · reparación verificada de los 3 patrones de forma y anclaje del changeset 1028.
+
+[MEDICIÓN] PAT-FORM-CHAIN-001, PAT-FORM-DECRET-004 y PAT-FORM-EXPECTHASH-003 tenían hash_codigo c2719a92… mientras el módulo vivo (tgd_amend.py) da 4e2b3494…. Las revalidaciones #1024–#1026 escribieron c2719a92… otra vez: «fix aplicado ≠ fix verificado».
+
+[CORRECCIÓN] Se construye pattern_upsert desde la fila viva y se fija hash_codigo al sha256 del módulo vivo, con requiere_revalidacion=0. No se reescribe canonical_shape ni la ley; sólo se re-ancla el hash. Se ancla el changeset 1028 (Contract-First, SIN-FASE) con una tarea completada para GATE-PLAN.
+
+[NEGATIVA] Si el hash no coincide con el módulo vivo, PATTERN sigue ROJO con PATTERN_DRIFT_STALE; la prueba es validate.
+
+[NO FABRICADO] El hash se deriva del archivo vivo; no se copia de la fila.

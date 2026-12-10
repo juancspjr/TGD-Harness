@@ -1,0 +1,31 @@
+{
+ "criterios_estado": [
+  {
+   "code": "EVAL3-POSITIVA",
+   "codigo": "R-MIN-01",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 3 · 0 violaciones",
+   "lado": "positiva"
+  },
+  {
+   "code": "EVAL3-NEGATIVA",
+   "codigo": "R-MIN-01",
+   "estado": "EJECUTADO",
+   "fuente": "negativa ROJA 1 ≥ 1 · mutación declarada",
+   "lado": "negativa"
+  },
+  {
+   "code": "EVAL3-AUSENCIA",
+   "codigo": "R-MIN-01",
+   "estado": "EJECUTADO",
+   "fuente": "ausencia universo 0 · acreditable False",
+   "lado": "ausencia"
+  }
+ ],
+ "dominio": "generico",
+ "eval3_ok": true,
+ "m3_archivo": "m3_cotejos.json",
+ "m3_sha256": "c064c93b04ab54fff72bc9210aae718ac32eed5179c4da59fe0da77b18ef8230",
+ "motor": "tgd_criteria_runner",
+ "schema": "EVAL3_SEED_V1"
+}

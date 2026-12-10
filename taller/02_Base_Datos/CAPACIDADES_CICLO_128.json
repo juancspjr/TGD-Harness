@@ -1,0 +1,10 @@
+{
+ "version": "ciclo-128",
+ "capacidades": [],
+ "criterios_estado": {
+  "DEBT_UNSIGNED": [
+   "EJECUTADO",
+   "PROOF_CICLO_128.log"
+  ]
+ }
+}

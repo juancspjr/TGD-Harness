@@ -99,6 +99,19 @@ TABLES = [
     # expect_hash de un agente en vuelo; una tarea pendiente que no invalida
     # al agente es una tarea que nadie gobierna — F22-L la hace exigible).
     ("tasks", "id"),
+    # Correcciones append-only de enlaces tarea→changeset: conservan el original
+    # abortado y el aplicado equivalente sin reescribir la tarea.
+    ("task_link_corrections", "id"),
+    # F22-Q-V45: registro de capacidades GOBERNADO (guard de escritura + GSH).
+    # Antes: 0 triggers trg_guard_*, mutables por SQL directo sin TX_OWNER, y
+    # capabilities/capability_criteria fuera del dump canonico.
+    ("capabilities", "id"),
+    ("capability_criteria", "capability_id, criterion_code"),
+    ("capability_modules", "capability_id, ruta_archivo"),
+    ("capability_ops", "capability_id, op"),
+    ("capability_checks", "capability_id, check_code"),
+    ("capability_edges", "origen, destino, tipo"),
+    ("capability_coverage", "capability_id, lenguaje, dominio"),
 ]
 # Diarios y metadatos (ADR-015, NEW-01): también llevan guard de disparadores.
 # Fase 8 (ADR-019): changeset_outcome es un DIARIO DEL JUEZ (una fila por
@@ -134,6 +147,8 @@ TABLAS_DIARIO = ("ssot_meta", "changesets", "views", "defect_log", "changeset_ou
                  # que los diarios de fase 16: registrar el análisis no
                  # invalida el expect_hash de un agente en vuelo).
                  "impact_analyses",
+                  # Bloques append-only de diarios/evidencia (ADR-CHECKPOINT-BLOCKS-1244).
+                  "checkpoint_blocks", "checkpoint_coverage", "checkpoint_artifacts",
                  # F22-I (ADR-038 §OBS-1): registro de ZIPs entregados — el
                  # taller sabe cuál es su último estado entregado y validate
                  # lo coteja (DELIVERED == RUNNING). Guard total 96 → 99
@@ -141,7 +156,9 @@ TABLAS_DIARIO = ("ssot_meta", "changesets", "views", "defect_log", "changeset_ou
                  # una entrega no invalida el expect_hash de un agente en
                  # vuelo; mismos precedentes #131/#156/impact_analyses).
                  "deliverables",
-                 "graph_derivations")
+                 "graph_derivations",
+                 # Excepciones/techos tipados, firmados y caducos.
+                 "exception_registry", "cache_entries", "cache_access")
 
 # ── Fase 7.5 (ADR-017, Oleada C — NEW-F/META-3) ─────────────────────────────
 # BINDINGS_REQUERIDOS: mapa check → tupla de claves que ese check de dominio
@@ -226,7 +243,7 @@ TAXONOMIA_CERRADA = {
 # introduce la migración soporta lo que migra (precedente v4–v8).
 # F22-C (CS-B, ADR-035): SCHEMA_V10 — el enum de rol de impact_analyses
 # gana 'dependiente_transitivo' (misma técnica de tabla recreada).
-SCHEMA_VERSION_SOPORTADA = 12
+SCHEMA_VERSION_SOPORTADA = 17
 
 # ── Raíz de confianza (ADR-015) ──────────────────────────────────────────────
 # Sello de procedencia: marca el archivo como producido por este motor. Lo fijan
@@ -457,6 +474,20 @@ def dump_canonico(conn: sqlite3.Connection) -> str:
             partes.append(f"{tabla}|{campos}")
         partes.append(f"# columnas {tabla}: {','.join(columnas)}")
     return "\x1e".join(partes)
+
+
+def proof_log_anclado(conn, nombre):
+    """O3: changeset_id que ya cita este battery_proof.log, o None."""
+    import json as _j
+    import os as _o
+    for cid, sj in conn.execute("SELECT changeset_id, spec_json FROM changeset_spec"):
+        try:
+            bp = (_j.loads(sj) or {}).get("battery_proof") or {}
+        except ValueError:
+            continue
+        if _o.path.basename(str(bp.get("log", ""))) == nombre:
+            return cid
+    return None
 
 
 def state_hash(conn: sqlite3.Connection) -> str:

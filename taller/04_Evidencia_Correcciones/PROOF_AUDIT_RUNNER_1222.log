@@ -1,0 +1,11 @@
+PROOF_AUDIT_RUNNER_1222
+HISTORICO=133 razonamientos/1008 hallazgos; sin=982
+POSITIVA=[{"finding_id": "CICLO-1222-TAREA-CICLO-PROOF-1222", "filas": 4, "idempotente": false}]
+IDEMPOTENTE=[{"finding_id": "CICLO-1222-TAREA-CICLO-PROOF-1222", "filas": 4, "idempotente": true}]
+CHECK_POSITIVO={"ok": true, "detalle": "ciclo de 7 puertas registrado (fases V8 + tareas prospectivas ?4 filas)"}
+NEGATIVA_3_4={"ok": false, "detalle": "tarea TAREA-CICLO-PROOF-1222 (#1223): 3 fila(s) en audit_reasoning (<4) ? registro prospectivo V7"}
+AUSENCIA={"ok": true, "detalle": "ciclo de 7 puertas: NO_APLICA prospectivo (umbral #9999, 0 tareas)"}
+CALL_SITE_PASO_RUNNER=True
+PASO_COMPLETO_RC=0
+PASO_COMPLETO={"f5": {"exit": 1, "checkpoint": "estado/CHECKPOINT_VERAZ.json", "documentacion": {"archivo": "estado/DOC_STATUS.json", "resumen": {"AUSENTE": 1, "HISTORICO_DECLARADO": 3, "SIN_GSH": 7}}, "epistemico": {"archivo": "estado/GATE_EPISTEMIC_STATUS.json", "conteo": {"NO_VERIFICADO": 18, "VERDE_VERIFICADO": 44}}, "snapshot": {"gsh": "338f33e3063066c5cbc72ce4c87ce0b36bdd39a976f95d0dcb03b5c51deb8aa9", "eslabones": 1222}}, "razonamientos": 4, "changeset": 1222}
+VEREDICTO=CONFORME

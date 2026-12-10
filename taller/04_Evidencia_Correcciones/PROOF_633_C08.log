@@ -1,0 +1,6 @@
+TGD PROOF #633 · arbol=copia · C08: CRIT-066-1 + F12-AUTHORIZER
+[CONFORME] CRIT-066-1 · comentario igual=True · simbolo distinto=True
+[CONFORME] F12-AUTHORIZER · DDL denegado + conexion viva + ventana OK · DDL_DENEGADO DatabaseError not authorized
+SELECT_VIVA 1
+VENTANA_OK
+VEREDICTO: CONFORME · dos criterios C08 con dos lados

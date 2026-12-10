@@ -1,0 +1,6 @@
+UMBRAL_NO_APLICA={"rc": 0, "estado": "NO_APLICADO_UMBRAL", "ok": true}
+APPLY_CLASIFICACION={"rc": 0, "estado": "APLICADA", "error": null, "eliminados": ["SB100X", "SB101X", "SB103X"], "conservados": ["SB102", "SB104X", "SB105X", "SB106X", "SB999X"], "ok": true}
+CUSTODIA_SHA={"manifiestos": 1, "archivados": ["FALLA.log", "HISTORIAL.log", "RESULTADO.json", "unica.db"], "secreto": "secreto_no_archivado", "ok": true}
+RUNNER_VEREDICTO={"no_op": {"estado": "NO_APLICADO_UMBRAL", "exit": 0, "limpieza": {"estado": "NO_APLICADO_UMBRAL", "bytes_liberados": 0}, "tail": "{\"estado\": \"NO_APLICADO_UMBRAL\", \"bytes_liberados\": 0}"}, "aplicada": {"estado": "CONFORME", "exit": 0, "limpieza": {"estado": "APLICADA", "bytes_liberados": 0}, "tail": "{\"estado\": \"APLICADA\", \"bytes_liberados\": 0}"}, "falla": {"estado": "FALLA", "exit": 1, "limpieza": {"estado": "FALLA", "bytes_liberados": 0}, "tail": "{\"estado\": \"FALLA\", \"bytes_liberados\": 0}"}, "ok": true}
+AUSENCIA_CANDIDATOS={"rc": 0, "estado": "NO_APLICADO_UMBRAL", "bytes_liberables": 0, "ok": true}
+VEREDICTO=VERDE

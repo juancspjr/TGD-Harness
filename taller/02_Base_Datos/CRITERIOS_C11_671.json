@@ -1,0 +1,20 @@
+{
+ "criterios_estado": {
+  "AGENTS-STALE-C1": [
+   "EJECUTADO",
+   "PROOF_671_F2_AGENTS.log: AGENTS.md antes ROJO (gsh 8edbae0b, eslabones 656) -> --generar -> VERDE; C1 GSH vivo"
+  ],
+  "AGENTS-STALE-C2": [
+   "EJECUTADO",
+   "PROOF_671_F2_AGENTS.log: el mismo --generar corrige eslabones 656 -> 670 y contadores; --check stale VERDE"
+  ],
+  "AGENTS-NUCLEO-C3": [
+   "EJECUTADO",
+   "PROOF_671_F2_AGENTS.log: mutar una prohibición del bloque invariante -> AGENTS_NUCLEO_DRIFT; el vivo VERDE"
+  ],
+  "AGENTS-DOMINIO-C4": [
+   "EJECUTADO",
+   "PROOF_671_F2_AGENTS.log: quitar runner: de un criterio de dominio -> AGENTS_DOMINIO_SCHEMA; el vivo VERDE"
+  ]
+ }
+}

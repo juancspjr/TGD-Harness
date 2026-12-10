@@ -1,0 +1,12 @@
+[CONFORME] TGD #1051 · arista del veredicto C23 para cerrar H07.
+
+[MEDICIÓN] #1050 aplicó JUEZ-C23-001 (decisión del Propietario) y validate dio
+61/62: H07 "nodos sin ninguna arista" para JUEZ-C23-001. El veredicto era un
+nodo aislado en el grafo.
+
+[CORRECCIÓN] dependency_add JUEZ-C23-001 -deriva-> PDR-002 (los roles y el acta
+son la autoridad del veredicto). La decisión queda conectada; no se borra ni se
+reescribe el veredicto.
+[NEGATIVA] Sin la arista, H07 sigue ROJO; con ella, el nodo deja de estar aislado.
+[NO FABRICADO] El rojo y el nodo se leen del validate y del grafo; la arista es
+la relación documental ya declarada en el texto del veredicto.

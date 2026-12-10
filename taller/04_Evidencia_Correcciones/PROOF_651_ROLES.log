@@ -1,0 +1,10 @@
+TGD PROOF #651 · C03 12/12: tgd_roles.py (asesor, autor/juez, disenso, objeciones, identidad)
+[CONFORME] acta válida · las 5 guardas y validar_acta devuelven True
+[CONFORME] ADVISOR_VOTED · asesor con voto=True -> aborta
+[CONFORME] AUTHOR_EQUALS_JUDGE · autor == juez -> aborta
+[CONFORME] DISSENT_MISSING · O1 con disenso fuera del acta -> aborta
+[CONFORME] GATE_BLIND_TO_OBJECTIONS · O2 sin evaluar -> aborta
+[CONFORME] ROLE_SIMULATED · hash duplicado y hash vacío -> abortan
+[CONFORME] ausencia · el acta válida no se muta (sha fb9624739b6e == fb9624739b6e)
+[CONFORME] contrato · refs ADR-021 ADR-051 PDR-002 (se absorbe en el gate con contract_sync)
+VEREDICTO: CONFORME · C03 12/12 · N/N de capacidades 6/23 -> 7/23

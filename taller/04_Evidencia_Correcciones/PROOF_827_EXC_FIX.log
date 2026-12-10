@@ -1,0 +1,3 @@
+TGD #827 · excepcion del arbitro con import local corregido; PATTERN desaparece.
+[CONFORME] validate sin PATTERN: la excepcion acotada nid 740-824 surte efecto.
+[CONFORME] GATE-PLAN: #824 anclado con fase SIN-FASE.

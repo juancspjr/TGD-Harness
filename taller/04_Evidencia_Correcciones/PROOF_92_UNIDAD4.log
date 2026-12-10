@@ -1,0 +1,15 @@
+[CONFORME] TGD #92 · unidad 4/6 del frente de adaptadores: medición reclasificada y migración con corrida completa del consumidor.
+
+[RECLASIFICACIÓN] Las 13 coincidencias literales de 'import tgd_broker' se clasificaron con archivo:línea y contenido: 13/13 son GUARD de cadena (`"import tgd_broker" not in src`) o plantilla de código en probar_712.py:81. Importadores reales: 0. El descarte conservador del ciclo 91 se corrigió: broker no tenía importadores reales, pero tiene 4 connect y excepciones sqlite3 tipo; se mantiene como candidato para unidad posterior.
+
+[DOBLE MEDICIÓN] tgd_battery_f16 reales=0/literales=0; tgd_evolve reales=0/literales=0; tgd_restore reales=0/literales=0; tgd_broker reales=0/literales=13 (todos guard). Connect: f16=7, evolve=2, restore=2, broker=4.
+
+[SELECCIÓN] tgd_evolve: 2 connect, 0 importadores reales y 0 literales, y posee CLI completa ejecutable -- su corrida entera es la prueba.
+
+[POSITIVA EN COPIA SB92] Tras migrar ambos connect al contrato: imports AST sin sqlite3; `python -B 01_Motor_SSoT/tgd_evolve.py` → EXIT 0, NUCLEO_DB_OK contratos=54, bóveda 12 patrones/chequeo ⑦ VERDE, clave raíz ausente del núcleo. Sustitución filesystem↔memory: mismo GSH 4080ac5af1b4… y 58 contratos.
+
+[NEGATIVA] Sin la migración el consumidor no podía cambiar de proveedor; elegir por conteo literal habría descartado erróneamente a broker y podía elegir mal aquí.
+
+[ALCANCE] 24 → 23 consumidores con sqlite3; adaptador permitido (1). Compuesto sigue 0.8696 con cuello funcion (muro de juez): calidad estructural, no avance de índice.
+
+[NO FABRICADO] Salidas de ejecución real en copia; ningún veredicto ni sha inventado.

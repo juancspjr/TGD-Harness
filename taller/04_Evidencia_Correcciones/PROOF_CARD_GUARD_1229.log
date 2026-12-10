@@ -1,0 +1,12 @@
+PROOF_CARD_GUARD_1229
+POSITIVA_RC=0
+NEGATIVA_STALE_RC=1
+AUSENCIA_RC=1
+STEP_GENERA=True
+STEP_CHECK=True
+NEGATIVA_SALIDA=[ROJO] AGENTS_STALE: GSH del bloque derivado (<!-- BLOQUE_DERIVADO_BEGIN · generado:<C2> · gsh:0000000000000000… -->
+# Estado vivo del taller — VISTA, no snapshot
+
+- …) ≠ vivo c841e3562508e9c3… — la tarjeta describe OTRO estado
+AUSENCIA_SALIDA=[ROJO] AGENTS_STALE: AGENTS.md ausente
+VEREDICTO=CONFORME

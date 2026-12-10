@@ -1,0 +1,38 @@
+{
+ "capacidades": [
+  {
+   "id": "C13",
+   "nombre": "multi-lenguaje",
+   "capa": 3,
+   "adrs": [
+    "ADR-008",
+    "ADR-003",
+    "ADR-069"
+   ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "PROOF_97_JUEZ.log",
+   "gsh_prueba": "6ba266ce42dcdc8545aa4640db95842e1252f665e14d45ee45ed81bdb86fefd0",
+   "ventana": "44 contratos Python; 0 TS/Rust; activaci?n autorizada por juez ADR-050 en #97",
+   "motivo_estado": "#97: juez Propietario (ADR-050) aprob? la activaci?n; 15/15 criterios EJECUTADO; gsh_prueba fijado al padre de la prueba",
+   "elements_ref": "CAP:EXTRACTOR_CSV_STDLIB,CAP:EXTRACTOR_JSON_STDLIB,CAP:EXTRACTOR_MARKDOWN_STDLIB",
+   "criteria": [
+    "ADAPTER_UNDECLARED",
+    "BUILD_MODE_SCOPE",
+    "CONTRACT_DRIFT",
+    "CONTRACT_FANOUT_EXCEEDED",
+    "CONTRACT_MISSING",
+    "CORE_LEAK",
+    "CRIT-069-1",
+    "CRIT-069-2",
+    "CRIT-069-3",
+    "CRIT-069-4",
+    "CRIT-083-1",
+    "CRIT-083-2",
+    "CRIT-083-4",
+    "FILE_TOO_LARGE",
+    "HEADER_LINE_MISSING"
+   ]
+  }
+ ]
+}

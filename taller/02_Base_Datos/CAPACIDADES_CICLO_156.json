@@ -1,0 +1,91 @@
+{
+ "version": "ciclo-156",
+ "capacidades": [
+  {
+   "id": "C15",
+   "nombre": "gestión de decisiones",
+   "capa": 1,
+   "adrs": [
+    "ADR-000",
+    "ADR-001",
+    "ADR-006",
+    "ADR-050"
+   ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "PROOF_712_C15.log",
+   "gsh_prueba": "960c18849824a0875cbd6b42f9cb0a053127c6ff277802a16879fabbecff6c8b",
+   "ventana": "2026-11-01..2026-12-31",
+   "motivo_estado": "C15 12/12 cubiertos: 11 EJECUTADO + 1 TECHO medido (NUMBERING_GAP, 11 huecos históricos con razón/ventana/precedente); funcional VERDE sin cambio (ya era VERDE en #711)",
+   "elements_ref": null,
+   "criteria": [
+    "AGENT_FOR_HUMAN",
+    "ANCHOR_STALE",
+    "BACKDATE_ATTEMPT",
+    "CACHE_KEY_AMBIGUOUS",
+    "CACHE_STALE",
+    "CODE_AHEAD_OF_DOCS",
+    "CRIT-083-3",
+    "CRIT-083-5",
+    "DEBT_EXPIRED_BLOCKING",
+    "DEBT_UNSIGNED",
+    "DOCS_MISSING",
+    "F13-HSM-TRIGGERS",
+    "GATE_DOUBLE_MISMATCH",
+    "GATE_NONDETERMINISTIC",
+    "HIERARCHY_VIOLATION",
+    "HUMAN_GATE_SKIPPED",
+    "LEVEL1_DIRECT_WRITE",
+    "NUMBERING_GAP",
+    "PRINCIPLE_BROKEN",
+    "RECORD_SCHEMA_INVALID",
+    "ROOT_MISMATCH",
+    "SIGNATURE_INVALID",
+    "SKILL_UNAUTHORIZED",
+    "STATE_UNKNOWN",
+    "SUPERSEDE_MISSING",
+    "UNDECLARED_HUMAN_POINT",
+    "WAIVER_UNSIGNED"
+   ],
+   "modules": [
+    "01_Motor_SSoT/tgd_amend.py",
+    "01_Motor_SSoT/tgd_diagnostic_check.py"
+   ]
+  },
+  {
+   "id": "C21",
+   "nombre": "gestión de cualquier arquitectura",
+   "capa": 2,
+   "adrs": [
+    "ADR-008",
+    "ADR-017"
+   ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "PROOF_721_SUSTRATO.log",
+   "gsh_prueba": "83b759aa96c097b87f89d387cfc5ee0cae628c6d76d7463c29b403211b2f7e91",
+   "ventana": "2026-11-01..2026-12-31",
+   "motivo_estado": "C21 3/3 con adaptador de E/S declarado y sustituible; se corrige CAP-04 con modulo y elements_ref",
+   "elements_ref": "tgd_sustrato_adapter.py",
+   "criteria": [
+    "ADAPTER_UNDECLARED",
+    "BUILD_MODE_SCOPE",
+    "C-MULTIMEDIA_USB-MOD-10",
+    "C-MULTIMEDIA_USB-MOD-ACT",
+    "C-MULTIMEDIA_USB-MOD-CICLO",
+    "CORE_LEAK",
+    "DOMINIO_SIN_ANCLAR",
+    "F13-TECHO-52K-NOTA",
+    "GATE_EDIT_REQUIRES_AMENDMENT",
+    "IMPACT_FLOW_BYPASSED",
+    "REPOSITORY_BYPASS",
+    "SCHEMA_FUTURE_REJECTED",
+    "SCOPE_CREEP",
+    "UNDECLARED_FLOW"
+   ],
+   "modules": [
+    "tgd_sustrato_adapter.py"
+   ]
+  }
+ ]
+}

@@ -30,8 +30,8 @@ def _sha(p):
 
 
 def _gsh_de(taller):
-    import sqlite3
-    c = sqlite3.connect(f"file:{taller}/02_Base_Datos/tgd_core.db?mode=ro", uri=True)
+    import tgd_persistence_adapter as _PERS
+    c = _PERS.connect(readonly=True, raiz=taller)
     try:
         fila = c.execute("SELECT value FROM ssot_meta WHERE "
                          "key='GLOBAL_STATE_HASH'").fetchone()
@@ -82,16 +82,15 @@ def restaurar(zip_path, taller_destino, gsh_declarado=None, log=print):
         esperado = gsh_declarado
         if esperado is None and os.path.isdir(os.path.join(taller_destino,
                                                            "02_Base_Datos")):
-            import sqlite3
+            import tgd_persistence_adapter as _PERS
             try:
-                c = sqlite3.connect(f"file:{taller_destino}/02_Base_Datos/"
-                                    "tgd_core.db?mode=ro", uri=True)
+                c = _PERS.connect(readonly=True, raiz=taller_destino)
                 fila = c.execute("SELECT gsh FROM deliverables ORDER BY id DESC "
                                  "LIMIT 1").fetchone()
                 c.close()
                 if fila:
                     esperado = fila[0]
-            except sqlite3.OperationalError:
+            except _PERS.OperationalError:
                 pass  # sin tabla deliverables (taller pre-V9)
         if esperado is None:
             log("[RESTORE] ABORTA: sin GSH esperado (ni --gsh ni deliverables) "

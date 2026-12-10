@@ -1,0 +1,18 @@
+{
+ "nota": "C08 batch 634: criteria-only, capacidades vacias",
+ "criterios_estado": {
+  "MANIFEST_SIGNATURE_INVALID": [
+   "EJECUTADO",
+   "PROOF_634_SELLO.log (firma viva/tampered)"
+  ],
+  "APP_ID_UNSEALED": [
+   "EJECUTADO",
+   "PROOF_634_SELLO.log (1413956659 / 0)"
+  ],
+  "CRIT-034-16": [
+   "EJECUTADO",
+   "PROOF_634_SELLO.log (4 casos)"
+  ]
+ },
+ "capacidades": []
+}

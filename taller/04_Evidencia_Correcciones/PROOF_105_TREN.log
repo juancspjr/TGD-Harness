@@ -1,0 +1,38 @@
+[CONFORME] TGD #105 · tren externo con estado persistido, plan consumido y 5 guardas probadas.
+
+[MEDICIÓN · EL DEFECTO] tgd_ciclo.py:445 inicializa no_progreso=0 dentro de bucle(); el
+contador no se persiste. La regla "2 sin avance → parar" sólo funcionaba dentro de una
+invocación. El runner tampoco leía PLAN_*.presupuesto. Un plan JSON que nadie consume es prosa.
+
+[POSITIVA · PAGO a] SB105T (copia del vivo d72b417a), spec 201 con motivo F22-Q-V16,
+task+meta (sin motor), paso_a.py:
+  [TREN] 201 pago=a gsh=e10b1fda103f cambios=1 no_progreso=0/2
+  [TREN] fin · consumidos 1/5 · ultimo_gsh_verde e10b1fda103f
+El GSH cambió y validate quedó verde: el pago a no es hardcodeado.
+
+[NEGATIVA · PERSISTENCIA ENTRE INVOCACIONES SEPARADAS] mismo estado TREN_TTEST.json:
+  [TREN] 202 pago=b gsh=e10b1fda103f cambios=0 no_progreso=1/2   (exit 0, sigue)
+  [TREN] 203 pago=b gsh=e10b1fda103f cambios=0 no_progreso=2/2   (exit 1, para)
+  [TREN] parada por 2 ciclos sin avance
+  [TREN] 204 -> TREN_DETENIDO: SIN_AVANCE (no ejecutó el runner)
+La segunda invocación leyó el contador de la primera: el estado sobrevive a la sesión.
+
+[PRESUPUESTO] plan_budget.json con max_ciclos=1:
+  [TREN] 205 pago=b ... consumidos 1/1
+  [TREN] 206 -> PRESUPUESTO_AGOTADO (no ejecutó)
+El presupuesto del plan se CONSUME; no es un campo decorativo.
+
+[AUSENCIA] plan no_existe.json -> "PLAN_AUSENTE: ..." exit 2. El tren no arranca sin plan.
+
+[ROJO] SB104B (base 2d0bc2bae6f4 con F09/NEW-02/PATTERN):
+  [TREN] 401 pago=c gsh=2d0bc2bae6f4 cambios=0
+  [TREN] parada por pago c (rojo)
+Una base roja no paga a aunque el paso salga 0.
+
+[CONSUMIDORES] tgd_tren.py (externo) lee el plan, invoca tgd_ciclo.py una vez por ciclo
+(--desde n --hasta n), lee el pago del CONTEXTO_CICLO_n.json y persiste TREN_<tren>.json
+con ciclos_consumidos, no_progreso, ultimo_gsh_verde, hipotesis e historial. No toca el
+motor ni la base.
+
+[NO FABRICADO] Salidas literales de las invocaciones en SB105T/SB104B; el historial vive en
+sandbox/SB105T/estado/TREN_TTEST.json y sandbox/SB104B/estado/TREN_RED.json.

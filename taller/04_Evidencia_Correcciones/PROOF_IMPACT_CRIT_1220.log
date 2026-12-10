@@ -1,0 +1,10 @@
+PROOF_IMPACT_CRIT_1220
+HISTORICO_CRITERIOS=123 filas/119 nodos
+HISTORICO_TOTAL_NO_VISIBLE=499
+EXISTENTE={"tocado": true, "invisibles": []}
+NUEVO={"tocado": true, "invisibles": []}
+NEGATIVA_CODIGO_AUSENTE={"tocados": {}, "invisibles": []}
+AUSENCIA={"tocados": {}, "invisibles": []}
+FIXTURE_AMEND_RC=0
+FIXTURE_FILAS=[["dependiente", "PDR-009", "grafo:CRIT:GATE_DOUBLE_MISMATCH"], ["tocado", "CRIT:GATE_DOUBLE_MISMATCH", "op:criteria_insert"]]
+VEREDICTO=CONFORME

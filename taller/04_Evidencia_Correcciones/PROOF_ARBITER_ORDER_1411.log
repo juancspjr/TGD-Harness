@@ -1,0 +1,9 @@
+﻿python.exe : <string>:3: SyntaxWarning: "\)" is an invalid escape sequence. Such sequences will not work in the 
+future. Did you mean "\\)"? A raw string is also an option.
+En línea: 1 Carácter: 36
++ cd C:\Users\juancarlos\TGD\taller; & C:\Python315\python.exe -B -c "
++                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (<string>:3: Syn...also an option.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[CONFORME] la propuesta se marca aceptada antes del amend; la guarda no regenera

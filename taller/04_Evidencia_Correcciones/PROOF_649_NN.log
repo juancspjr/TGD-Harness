@@ -1,0 +1,7 @@
+TGD PROOF #648/#649 · N/N: capacidad COMPLETA exige todos sus criterios EJECUTADO (PROOF_649_NN.log)
+[CONFORME] gate previo #647 · 62/62 · CIERRE_647 sha f24f21ca3c6f == registro 54
+[CONFORME] medicion · estado COMPLETA 9/23 vs N/N 5/23 · 4 sin N/N: [('C03', '7/12'), ('C11', '4/22'), ('C12', '3/5'), ('C19', '11/18')]
+[CONFORME] faro N/N · capacidades 0.2174 (5/23) · compuesto 0.2174 cuello capacidades · base NUEVO N/N (#648; serie previa por estado
+[CONFORME] guard · 2/2 COMPLETA pasa; 1/2 COMPLETA -> CAPACITY_COMPLETA_SIN_N_N y la fila no persiste (rollback)
+[CONFORME] panel 62 · línea por estado 9/23 -> False 62 · PANEL-SSOT: PANEL_DESVIADO capacidades='piso 9/23 (C01,C02,C03,C' != piso 5/23 (N/N) · línea N/N 5/23 -> verde
+VEREDICTO: CONFORME · N/N 5/23; 4 históricas declaradas en deuda; el compuesto baja a 0.2174 (corrección de medición)

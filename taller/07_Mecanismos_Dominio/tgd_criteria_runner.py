@@ -1,23 +1,33 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# tgd_criteria_runner.py — M3 · F22-Q-T14: RUNTIME DE COTEJO.
+# tgd_criteria_runner.py — M3 · F22-Q-T14: RUNTIME DE COTEJO + EVAL3.
 # Ejecuta las reglas declaradas en el descriptor (reglas[].cotejo_sql)
 # contra una BASE DE DATOS EN MEMORIA llenada con la INGESTA adquirida por
 # M1 (tablas declaradas en el descriptor: ingesta.tablas[].columnas), NO
-# solo las valida por forma. Cada regla produce veredicto REPRODUCIDO /
-# REFUTADO con evidencia (filas que la violan). AGNÓSTICO: reglas y tablas
-# son DATOS del descriptor; el runner solo sabe ejecutar SQL parametrizado
-# y reportar. Cero escritura al motor: es un evaluador de dominio externo.
+# solo las valida por forma. AGNÓSTICO: reglas y tablas son DATOS del
+# descriptor; el runner solo sabe ejecutar SQL parametrizado y reportar.
+# EVAL3 (F22-Q-V46): ninguna regla se acredita con el solo lado positivo.
+# Por cada regla se ejecutan TRES lados, todos declarados en el descriptor:
+#   · positiva  — cotejo_sql == esperado y cobertura_sql >= universo_minimo;
+#   · negativa  — las mutaciones declaradas producen >= esperado_min
+#                 violaciones (ROJA observada) dentro de un SAVEPOINT;
+#   · ausencia  — con las tablas de ingesta vaciadas el cotejo da 0
+#                 violaciones y la cobertura 0: el criterio NO se acredita
+#                 (anti-vacuidad). El savepoint se revierte siempre.
+# Solo si los TRES lados pasan la regla queda EJECUTADO. Sin mutación ROJA
+# observada no hay acreditación; una regla REFUTADA aborta el plan.
+# Cero escritura al motor: es un evaluador de dominio externo.
 # Determinismo: misma ingesta + mismas reglas → mismo veredicto/contador;
 # SELECT ordenado para filas de evidencia estables.
-# Fail-closed (exit 2): regla sin cotejo_sql, tabla sin datos, SQL inválido,
-# o REFUTADO en regla 'bloqueante' → RUNTIME_* nombrado. Nunca VERDE mudo.
-# Autoriza: dictamen F22QT14_DICTAMEN.json c.2/c.5 — T14 (D-ADAP-03 T13).
+# Fail-closed (exit 2): regla sin cotejo/cobertura/negativa, SQL inválido,
+# mutación no DML, o EVAL3 REFUTADO → RUNTIME_* nombrado. Nunca VERDE mudo.
+# Autoriza: dictamen F22QT14_DICTAMEN.json c.2/c.5 — T14; ADR-EVAL3.
 import argparse
 import csv
 import io
 import json
 import os
+import re
 import sqlite3
 import sys
 
@@ -25,6 +35,64 @@ EXIT_OK = 0
 EXIT_RUNTIME = 2
 
 VEREDICTOS = ("REPRODUCIDO", "REFUTADO", "NO_VERIFICADO")
+LADOS = ("positiva", "negativa", "ausencia")
+
+_IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+_SOLO_LECTURA = re.compile(r"^\s*(SELECT|WITH)\b", re.I)
+_SOLO_MUTACION = re.compile(r"^\s*(INSERT|UPDATE|DELETE|REPLACE)\b", re.I)
+_PROHIBIDO_LECTURA = re.compile(
+    r"\b(ATTACH|DETACH|PRAGMA|CREATE|DROP|ALTER|INSERT|UPDATE|DELETE|REPLACE|"
+    r"VACUUM|REINDEX|ANALYZE)\b", re.I)
+_PROHIBIDO_MUTACION = re.compile(
+    r"\b(ATTACH|DETACH|PRAGMA|CREATE|DROP|ALTER|VACUUM|REINDEX|ANALYZE)\b", re.I)
+
+
+def _ident(nombre, contexto):
+    if not isinstance(nombre, str) or not _IDENT.match(nombre):
+        raise SystemExit(f"RUNTIME_IDENTIFICADOR_INVALIDO: {contexto}: {nombre!r} "
+                         "(fail-closed: solo [A-Za-z_][A-Za-z0-9_]*)")
+    return nombre
+
+
+def _sql_lectura(sql, contexto):
+    if not isinstance(sql, str) or not _SOLO_LECTURA.match(sql) or ";" in sql \
+            or _PROHIBIDO_LECTURA.search(sql):
+        raise SystemExit(f"RUNTIME_SQL_NO_LECTURA: {contexto}: el descriptor solo "
+                         "declara SELECT/WITH de una sola sentencia (fail-closed)")
+    return sql
+
+
+def _sql_mutacion(sql, contexto):
+    if not isinstance(sql, str) or not _SOLO_MUTACION.match(sql) or ";" in sql \
+            or _PROHIBIDO_MUTACION.search(sql):
+        raise SystemExit(f"RUNTIME_MUTACION_INVALIDA: {contexto}: la negativa solo "
+                         "declara INSERT/UPDATE/DELETE/REPLACE de una sentencia "
+                         "(fail-closed)")
+    return sql
+
+
+def _escalar(con, sql, contexto):
+    """Ejecuta un SELECT que debe devolver 1 fila × 1 columna entera."""
+    _sql_lectura(sql, contexto)
+    try:
+        filas = con.execute(sql).fetchall()
+    except sqlite3.Error as exc:
+        raise SystemExit(f"RUNTIME_SQL_INVALIDO: {contexto}: {exc} "
+                         "(fail-closed: cotejo malformado)")
+    if len(filas) != 1 or len(filas[0]) != 1:
+        forma = f"{len(filas)} fila(s)"
+        if filas:
+            forma += f" × {len(filas[0])} columna(s)"
+        raise SystemExit(f"RUNTIME_SQL_FORMA: {contexto}: se exige 1 fila × 1 "
+                         f"columna entera y llegó {forma} (fail-closed)")
+    valor = filas[0][0]
+    if valor is None:
+        return 0
+    try:
+        return int(valor)
+    except (TypeError, ValueError):
+        raise SystemExit(f"RUNTIME_SQL_TIPO: {contexto}: valor {valor!r} no es "
+                         "entero (fail-closed)")
 
 
 def _levantar_ingesta(descriptor: dict, journal_adquisicion: dict,
@@ -40,7 +108,9 @@ def _levantar_ingesta(descriptor: dict, journal_adquisicion: dict,
                   if r.get("ok")}
     cargadas = {}
     for t in tablas:
-        nombre, columnas, fuente = t["tabla"], t["columnas"], t.get("fuente")
+        nombre = _ident(t.get("tabla"), "ingesta.tablas[].tabla")
+        columnas = [_ident(c, f"ingesta.tablas[{nombre}].columnas") for c in t["columnas"]]
+        fuente = t.get("fuente")
         # tipos DECLARADOS por columna (data-driven): INTEGER/REAL/TEXT — sin
         # declaración todo es TEXT y los cotejos numéricos comparan como
         # texto ("9.2" > "30" sería cierto — bug medido en T14)
@@ -82,9 +152,107 @@ def _levantar_ingesta(descriptor: dict, journal_adquisicion: dict,
     return cargadas
 
 
+def _lado(con, sql, contexto):
+    """Un lado de EVAL3: violaciones + universo, ambos escalares."""
+    return {"violaciones": _escalar(con, sql, contexto)}
+
+
+def _evaluar_regla(con, r, idx, tablas):
+    """EVAL3 de UNA regla. Devuelve el bloque eval3 con los tres lados."""
+    codigo = str(r.get("codigo") or "").strip()
+    if not codigo:
+        raise SystemExit("RUNTIME_REGLA_SIN_CODIGO: toda regla exige reglas[].codigo "
+                         "(fail-closed)")
+    cotejo = r.get("cotejo_sql")
+    cobertura = r.get("cobertura_sql")
+    negativa = r.get("negativa") if isinstance(r.get("negativa"), dict) else {}
+    mutaciones = negativa.get("mutaciones") or []
+    faltan = [k for k, v in (("cotejo_sql", cotejo),
+                             ("cobertura_sql", cobertura),
+                             ("negativa.mutaciones", mutaciones)) if not v]
+    if faltan:
+        raise SystemExit(f"RUNTIME_EVAL3_INCOMPLETO: regla {codigo}: falta "
+                         f"{faltan} — sin los tres lados declarados no se acredita "
+                         "(fail-closed)")
+    try:
+        esperado = int(r.get("esperado", 0))
+        universo_min = int(r.get("universo_minimo", 1))
+        esperado_min = int(negativa.get("esperado_min", 1))
+    except (TypeError, ValueError):
+        raise SystemExit(f"RUNTIME_EVAL3_NUMERICO: regla {codigo}: esperado/"
+                         "universo_minimo/esperado_min deben ser enteros (fail-closed)")
+    if esperado < 0 or universo_min < 1 or esperado_min < 1:
+        raise SystemExit(f"RUNTIME_EVAL3_NUMERICO: regla {codigo}: se exige "
+                         "esperado >= 0, universo_minimo >= 1 y esperado_min >= 1 "
+                         "(sin universo no hay acreditación; fail-closed)")
+
+    positiva = _lado(con, cotejo, f"{codigo}.positiva.cotejo_sql")
+    positiva["universo"] = _escalar(con, cobertura, f"{codigo}.positiva.cobertura_sql")
+    positiva["esperado"] = esperado
+    positiva["universo_minimo"] = universo_min
+    positiva["ok"] = (positiva["violaciones"] == esperado
+                      and positiva["universo"] >= universo_min)
+
+    # ── negativa: mutación declarada → ROJA observada → SIEMPRE rollback ──
+    sp_neg = f"eval3_neg_{idx}"
+    con.execute(f"SAVEPOINT {sp_neg}")
+    try:
+        for m in mutaciones:
+            _sql_mutacion(m, f"{codigo}.negativa.mutaciones")
+            try:
+                con.execute(m)
+            except sqlite3.Error as exc:
+                raise SystemExit(f"RUNTIME_EVAL3_MUTACION: regla {codigo}: {exc} "
+                                 "(fail-closed)")
+        neg_sql = negativa.get("cotejo_sql") or cotejo
+        negativa_res = _lado(con, neg_sql, f"{codigo}.negativa.cotejo_sql")
+        negativa_res["universo"] = _escalar(
+            con, cobertura, f"{codigo}.negativa.cobertura_sql")
+    finally:
+        con.execute(f"ROLLBACK TO {sp_neg}")
+        con.execute(f"RELEASE {sp_neg}")
+    negativa_res["mutaciones"] = list(mutaciones)
+    negativa_res["esperado_min"] = esperado_min
+    negativa_res["roja_observada"] = negativa_res["violaciones"] >= esperado_min
+    negativa_res["ok"] = (negativa_res["roja_observada"]
+                          and negativa_res["universo"] >= universo_min)
+
+    # ── ausencia: sin universo la regla no puede acreditarse ──
+    sp_aus = f"eval3_aus_{idx}"
+    con.execute(f"SAVEPOINT {sp_aus}")
+    try:
+        for tabla in tablas:
+            con.execute(f"DELETE FROM {tabla}")
+        ausencia = _lado(con, cotejo, f"{codigo}.ausencia.cotejo_sql")
+        ausencia["universo"] = _escalar(con, cobertura,
+                                        f"{codigo}.ausencia.cobertura_sql")
+    finally:
+        con.execute(f"ROLLBACK TO {sp_aus}")
+        con.execute(f"RELEASE {sp_aus}")
+    ausencia["acreditable"] = (ausencia["violaciones"] == esperado
+                               and ausencia["universo"] >= universo_min)
+    ausencia["ok"] = (ausencia["universo"] == 0 and ausencia["violaciones"] == 0
+                      and not ausencia["acreditable"])
+
+    motivos = []
+    if not positiva["ok"]:
+        motivos.append(f"positiva: {positiva['violaciones']} != {esperado} o "
+                       f"universo {positiva['universo']} < {universo_min}")
+    if not negativa_res["ok"]:
+        motivos.append(f"negativa: {negativa_res['violaciones']} < {esperado_min} "
+                       "sin ROJA observada")
+    if not ausencia["ok"]:
+        motivos.append(f"ausencia: universo {ausencia['universo']} / "
+                       f"violaciones {ausencia['violaciones']} — no es vacío "
+                       "no-acreditable")
+    veredicto = "EJECUTADO" if not motivos else "REFUTADO"
+    return {"veredicto": veredicto, "motivos": motivos,
+            "positiva": positiva, "negativa": negativa_res, "ausencia": ausencia}
+
+
 def correr_cotejos(descriptor: dict, journal_adquisicion: dict,
                    veredictos_ruta: str) -> dict:
-    """Ejecuta TODAS las reglas con cotejo_sql contra la ingesta en memoria."""
+    """Ejecuta TODAS las reglas con EVAL3 contra la ingesta en memoria."""
     reglas = [r for r in descriptor.get("reglas", []) if isinstance(r, dict)]
     ejecutables = [r for r in reglas if r.get("cotejo_sql")]
     if not ejecutables:
@@ -92,37 +260,40 @@ def correr_cotejos(descriptor: dict, journal_adquisicion: dict,
                          "fue requerido — declarar reglas[].cotejo_sql (fail-closed)")
     con = sqlite3.connect(":memory:")
     cargadas = _levantar_ingesta(descriptor, journal_adquisicion, con)
+    tablas = [t["tabla"] for t in descriptor.get("ingesta", {}).get("tablas", [])]
     resultados, refutadas_bloqueantes = [], []
-    for r in ejecutables:
-        codigo, regla_txt, severidad = (r["codigo"], r["regla"],
+    for idx, r in enumerate(ejecutables, 1):
+        codigo, regla_txt, severidad = (str(r.get("codigo") or "").strip(),
+                                        r.get("regla", ""),
                                         r.get("severidad", "advertencia"))
-        try:
-            cur = con.execute(r["cotejo_sql"])
-            violaciones = cur.fetchall()
-        except sqlite3.Error as exc:
-            raise SystemExit(f"RUNTIME_SQL_INVALIDO: regla {codigo}: {exc} "
-                             "(fail-closed: cotejo malformado)")
-        veredicto = "REPRODUCIDO" if not violaciones else "REFUTADO"
+        eval3 = _evaluar_regla(con, r, idx, tablas)
         fila = {
             "codigo": codigo,
             "regla": regla_txt,
             "severidad": severidad,
             "cotejo_sql": r["cotejo_sql"],
-            "veredicto": veredicto,
-            "violaciones": len(violaciones),
-            "evidencia": [list(v) for v in violaciones[:10]],
+            "veredicto": ("REPRODUCIDO" if eval3["positiva"]["ok"]
+                          and eval3["positiva"]["violaciones"] == eval3["positiva"]["esperado"]
+                          else "REFUTADO"),
+            "violaciones": eval3["positiva"]["violaciones"],
+            "evidencia": [],
+            "eval3": eval3,
         }
-        if veredicto == "REFUTADO" and severidad == "bloqueante":
+        if fila["veredicto"] == "REFUTADO" and severidad == "bloqueante":
             refutadas_bloqueantes.append(codigo)
         resultados.append(fila)
     salida = {
-        "mecanismo": "M3_runtime_cotejo",
+        "mecanismo": "M3_runtime_cotejo_eval3",
         "dominio": descriptor["dominio"],
         "tablas_cargadas": cargadas,
         "reglas": resultados,
         "reproducidas": sum(1 for r in resultados if r["veredicto"] == "REPRODUCIDO"),
         "refutadas": sum(1 for r in resultados if r["veredicto"] == "REFUTADO"),
         "refutadas_bloqueantes": refutadas_bloqueantes,
+        "eval3_ejecutados": sum(1 for r in resultados
+                                if r["eval3"]["veredicto"] == "EJECUTADO"),
+        "eval3_refutados": [r["codigo"] for r in resultados
+                            if r["eval3"]["veredicto"] != "EJECUTADO"],
     }
     with open(veredictos_ruta, "w", encoding="utf-8") as fh:
         json.dump(salida, fh, ensure_ascii=False, indent=1, sort_keys=True)
@@ -132,7 +303,7 @@ def correr_cotejos(descriptor: dict, journal_adquisicion: dict,
 
 def main():
     ap = argparse.ArgumentParser(
-        description="M3 · runtime de cotejo de reglas contra ingesta (F22-Q-T14). "
+        description="M3 · runtime de cotejo EVAL3 contra ingesta (F22-Q-T14/V46). "
                     "Sin argumentos no hace nada.")
     ap.add_argument("--descriptor", required=True)
     ap.add_argument("--journal-adquisicion", required=True)
@@ -144,7 +315,8 @@ def main():
         journal = json.load(f)
     out = correr_cotejos(descriptor, journal, args.salida)
     print(json.dumps(out, ensure_ascii=False, indent=1, sort_keys=True))
-    return EXIT_RUNTIME if out["refutadas_bloqueantes"] else EXIT_OK
+    return EXIT_RUNTIME if (out["refutadas_bloqueantes"]
+                            or out["eval3_refutados"]) else EXIT_OK
 
 
 if __name__ == "__main__":

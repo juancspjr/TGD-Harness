@@ -1,0 +1,15 @@
+[CONFORME] TGD #84 · tres criterios PLANTILLA_NO_EJECUTADA convertidos con positiva, negativa y ausencia reales.
+
+[POSITIVA] validate --json --sin-diario -> VERDE 62/62; PANEL-SSOT 62 MAPA_AB_939.json coincide con el SSoT (244/285); ADVERSARIAL-VERIFIED y ADV-POR-CHANGESET VERDE; vista tgd_view_progreso.py --json -> GSH 3bedfbe71d07, eslabones 939, criteria 285/285 con ADR.
+
+[NEGATIVA · CRIT-070-1] copia SB84A: MAPA_AB_939.json.gsh = 'f'*64 -> validate ROJO con PANEL-SSOT «PANEL_STALE MAPA_AB_939.json: ffffffffffff != 3bedfbe71d07». El check puede fallar: no es métrica.
+
+[NEGATIVA · CRIT-070-3] copia SB84B/aislado: vista copiada sin taller accesible + TGD_RAIZ=C:\NO_EXISTE_TGD -> stderr «NO_VERIFICADO: ... sin BD — buscó ...» y exit 2. La portabilidad de la resolución falla cerrado.
+
+[NEGATIVA · CRIT-066-2] copia SB84C: battery_proof.gsh del changeset #939 = 'f'*64 -> validate ROJO con ADV-POR-CHANGESET «ADV_PROOF_SIN_ESTADO: battery_proof de #939 no se enlaza al estado (gsh=ffffffffffff != state_hash_before=d37c71dfcc7d)».
+
+[AUSENCIA] Antes de #84 los 3 códigos tenían contraejemplo_estado=PLANTILLA_NO_EJECUTADA y contraejemplo_fuente='plantilla' (SQL exhaustivo sobre criteria). No había proof propio con su código.
+
+[REFUTACIONES] BINARY_ARTIFACT_UNHASHED: el sha del binario es informativo, NO ancla (tgd_checks_v2.py:826-827); no existe check que enrojezca al faltar -> NO convertible sin fabricar. DEBT_EXPIRED_BLOCKING: existe deuda vencida 2026-11-20 abierta y validate sigue VERDE -> no enforcement -> NO convertible. Por eso se convierten 3, no 4: el compuesto sube a 0.8667 pero el cuello sigue en leyes, sin forzar la rotación a funcion (C09/C13/C23 exigen juez real y gsh_prueba fresca en BD; hoy 833f1bd3... vs vivo 3bedfbe7...).
+
+[NO FABRICADO] Todas las salidas son de ejecución real; los códigos, shas y rutas se derivan de la fuente.

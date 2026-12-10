@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "faro": {
+    "chars_full": 5871,
+    "chars_resumen": 1130,
+    "reduccion_pct": 80.8
+  },
+  "preflight": {
+    "chars_full": 15549,
+    "chars_resumen": 658,
+    "reduccion_pct": 95.8
+  },
+  "negativa": "PREFLIGHT_TIPO_INVALIDO",
+  "diagnostico": {
+    "faro_full_rc": 0,
+    "faro_resumen_rc": 0,
+    "faro_full_tail": "7b2fff758c2a17090fdb5bf773dd47480663365\",\n  \"firma_valida\": true,\n  \"vigente\": true\n },\n \"termino\": {\n  \"n6\": 0,\n  \"suficiencia\": \"CAPA DE INTEGRIDAD\",\n  \"nota\": \"N6=0: ningún dominio nuevo absorbido, gobernado y entregado con resultado verificado sin planificación del chat; el uso se limita a lo probado (autonomia ejecutada por call-sites 7/7)\"\n },\n \"nota\": \"compuesto = MIN(indices live; techos declarados excluidos); autonomia por fases = 7/7 (call-sites ejecutados en tgd_ciclo.bucle; #734)\"\n}\n",
+    "faro_resumen_tail": "5c585305be109849cf6f87\", \"bateria_gsh\": \"5ec4742ab41507d9bb0bb04dd88dc0c13d7a9aa3475c585305be109849cf6f87\", \"juez_gsh\": \"5ec4742ab41507d9bb0bb04dd88dc0c13d7a9aa3475c585305be109849cf6f87\", \"excepciones_vencidas\": [], \"excepciones_invalidas\": []}, \"termino\": {\"n6\": 0, \"suficiencia\": \"CAPA DE INTEGRIDAD\", \"nota\": \"N6=0: ningún dominio nuevo absorbido, gobernado y entregado con resultado verificado sin planificación del chat; el uso se limita a lo probado (autonomia ejecutada por call-sites 7/7)\"}}\n",
+    "preflight_full_rc": 0,
+    "preflight_resumen_rc": 0,
+    "preflight_full_tail": "at.py\",\n   \"tgd_seed_data.py\",\n   \"tgd_spec_gob.py\",\n   \"tgd_sustrato_adapter.py\",\n   \"tgd_tasks_check.py\",\n   \"tgd_telemetry.py\",\n   \"tgd_testsel.py\",\n   \"tgd_trabajo.py\",\n   \"tgd_trigger_engine.py\",\n   \"tgd_validate.py\",\n   \"tgd_verif_reg.py\",\n   \"tgd_view_progreso.py\",\n   \"vistas\"\n  ],\n  \"nodos_transitivos\": [],\n  \"nodos_transitivos_total\": 0,\n  \"tocados\": {},\n  \"dependientes\": {},\n  \"requeridos\": [],\n  \"no_visibles_requeridos\": [],\n  \"no_visibles_por_tipo\": [],\n  \"contract_sync\": false\n }\n}\n",
+    "preflight_resumen_tail": "ations vacía — válida pero inútil: la puerta la aplicaría como no-op con cambios=0\"}], \"spec_sha256\": \"48e13bd7f2ada89f62b0c9f726a206e672d1473f8e401abe759f256103972ab7\", \"latencia_ms\": 10.224, \"agente_id\": \"desconocido:x@x\", \"docs\": \"SKILL_TGD_ONBOARDING.md#paso-2\", \"impacto\": {\"tocados\": {}, \"dependientes\": {}, \"requeridos\": [], \"nodos_transitivos\": [], \"nodos_transitivos_total\": 0, \"no_visibles_requeridos\": [], \"no_visibles_por_tipo\": [], \"contract_sync\": false, \"nodos_del_grafo_total\": 800}}\n",
+    "negativa_rc": 1,
+    "negativa_tail": "{\"estado\": \"RECHAZADO\", \"code\": \"PREFLIGHT_TIPO_INVALIDO\", \"detalle\": \"la spec es list, no un objeto JSON — el sobre existe para ser leído: keys spec_version/motivo/expect_hash/operations\", \"latencia_ms\": 4.75, \"agente_id\": \"desconocido:x@x\", \"docs\": \"SKILL_TGD_ONBOARDING.md#paso-2\", \"reject_id\": 167}\n"
+  },
+  "gate_clasificacion": {
+    "ok": true,
+    "rc": 0,
+    "salida": "{\"ok\": true, \"ya_cumplimiento_sin_conversion\": true, \"conversion_declarada\": true, \"ausencia_fail_closed\": true}\n"
+  },
+  "ausencia_fail_closed": true,
+  "fuentes_sha256": {
+    "tgd_faro.py": "9454ea753ff1248d6e33fc61401d07eff11b475b8bee8019f597bc7b68fc4daa",
+    "tgd_preflight.py": "5e54c2bef8b1f47fc1076ff09be1ef1ea7fe1ceb7b2f0d8ace03978dd728a53b",
+    "tgd_json_out.py": "b132d5a379ee653bee8e4b86325f11766ebcecaacd2cf06a24c6c0ba9f7624eb",
+    "tgd_gate_classification.py": "9e5ee87e38ada9e33be8a12e21a7ab8b8139bcd4677fb4ec5885199f5a331c73"
+  },
+  "veredicto": "CONFORME"
+}

@@ -1,0 +1,5 @@
+[CONFORME] TGD #1128 ? guard ESTADO_NO_VERDE portable.
+
+[FIX] si el checkpoint no existe (sandbox/bater?a), el guard no bloquea; si existe y no certifica el GSH, bloquea.
+[BATER?A] 97/97 en 9370aea9 (BATTERY_184_COPY.log).
+[NEGATIVA] checkpoint de otro GSH sigue abortando.

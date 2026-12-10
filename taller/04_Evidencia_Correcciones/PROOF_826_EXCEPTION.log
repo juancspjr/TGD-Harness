@@ -1,0 +1,3 @@
+TGD #826 ? excepcion acotada nid 740-824, campo verif_paso.
+[CONFORME] negativa armada PROOF_825: sin reparar no emite verif_paso; con reparacion si.
+[CONFORME] excepcion con nombre, ruta, sha y ventana; historia intacta.

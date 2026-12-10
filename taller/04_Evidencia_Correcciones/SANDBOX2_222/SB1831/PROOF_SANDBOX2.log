@@ -1,0 +1,7 @@
+TGD SANDBOX2 · SB1831 · spec spec_1831_eval3.json
+[ALCANCE] COPIA_DETERMINISTA; aislamiento_de_seguridad=NO_VERIFICADO
+[CONFORME] A/B base GSH f098aeff65bc · changeset esperado #1831
+[CONFORME] A==B · GSH fcea94e8b0fe · fila [1831, 'f098aeff65bcbdadc702074d09c962d00f44953e10bf3c99d72c8e1637f01e3b', 'fcea94e8b0fe143e5ba4dbe0cc6af9775637c9c9d3810ffa7cfe3641b266bfe3', 4, 'aplicado', 'F22-Q-V46 · EVAL3: acreditacion de criterios por positiva + negativa ROJA observada + ausencia; la op criteria_evidence_upsert verifica seed->m3 antes de EJECUTADO'] · 82 contratos
+[CONFORME] rollback probado en C (FK rota abortada, GSH intacto)
+[CONFORME] el vivo quedó byte-idéntico (DB, registro y cierres)
+VEREDICTO: CONFORME · sandbox² SB1831

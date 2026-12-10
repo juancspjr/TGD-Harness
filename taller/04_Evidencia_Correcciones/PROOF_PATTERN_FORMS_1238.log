@@ -1,0 +1,8 @@
+GSH=2de22c56081f80157bb28f2865efb7a631f5638578198560eebd97ca88278129
+[CONFORME] PATTERN-FORMS-1238
+CENSO={"umbral": 709, "operaciones": 1617, "con_forma": 0, "sin_forma": 1617, "tipos": {"capability_upsert": 59, "capability_ventana": 2, "contract_sync": 97, "criteria_insert": 5, "debt_insert": 10, "debt_update": 56, "decision_upsert": 181, "delivery_insert": 2, "delivery_update": 31, "dependency_add": 178, "dependency_deprecate": 1, "element_insert": 1, "entity_upsert": 2, "exception_upsert": 1, "label_deprecate": 12, "meta_set": 132, "pattern_upsert": 320, "process_drop": 1, "process_insert": 1, "store_writer_declare": 5, "task_upsert": 520}}
+BASE={"ok": false, "detalle": "[520/2137 unidad(es) post-umbral (>709) · 4 forma(s)] PATTERN_SIN_FORMAS: 1617/2137 unidad(es) post-umbral (>709) sin forma registrada; 520/2137 examinadas contra 4 patrón(es)"}
+POSITIVA={"ok": true, "detalle": "2137/2137 unidad(es) post-umbral (>709) examinadas contra 27 patrón(es) de forma: 0 divergencias · 0 drift · 4 regla(s) semántica(s) ejecutables conformes — el diario previo al umbral queda exento por ley (grandfathering, ADR-027 §3)"}
+NEGATIVA_UNA={"ok": false, "detalle": "[2136/2137 unidad(es) post-umbral (>709) · 26 forma(s)] PATTERN_SIN_FORMAS: 1/2137 unidad(es) post-umbral (>709) sin forma registrada; 2136/2137 examinadas contra 26 patrón(es)"}
+AUSENCIA_TOTAL={"ok": false, "detalle": "[520/2137 unidad(es) post-umbral (>709) · 4 forma(s)] PATTERN_SIN_FORMAS: 1617/2137 unidad(es) post-umbral (>709) sin forma registrada; 520/2137 examinadas contra 4 patrón(es)"}
+VEREDICTO=CONFORME

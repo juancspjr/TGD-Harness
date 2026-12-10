@@ -1,0 +1,291 @@
+{
+ "ciclo": 99,
+ "total_no_ejecutados": 36,
+ "con_check_que_lo_nombra": 3,
+ "sin_check": 33,
+ "detalle": [
+  {
+   "code": "AGENT_FOR_HUMAN",
+   "estado": "PLANTILLA_NO_EJECUTADA",
+   "en_motor": [],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "ANCHOR_STALE",
+   "estado": "INVERIFICABLE_HOY",
+   "en_motor": [],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "BACKDATE_ATTEMPT",
+   "estado": "PLANTILLA_NO_EJECUTADA",
+   "en_motor": [],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "BINARY_ARTIFACT_UNHASHED",
+   "estado": "PLANTILLA_NO_EJECUTADA",
+   "en_motor": [],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "BUDGET_EXCEEDED",
+   "estado": "PLANTILLA_NO_EJECUTADA",
+   "en_motor": [],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "C-MULTIMEDIA_USB-MOD-10",
+   "estado": "PLANTILLA_NO_EJECUTADA",
+   "en_motor": [],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "C-MULTIMEDIA_USB-MOD-ACT",
+   "estado": "PLANTILLA_NO_EJECUTADA",
+   "en_motor": [],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "C-MULTIMEDIA_USB-MOD-CICLO",
+   "estado": "PLANTILLA_NO_EJECUTADA",
+   "en_motor": [],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "CACHE_KEY_AMBIGUOUS",
+   "estado": "INVERIFICABLE_HOY",
+   "en_motor": [
+    "tgd_apply_change.py"
+   ],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "CACHE_STALE",
+   "estado": "INVERIFICABLE_HOY",
+   "en_motor": [
+    "tgd_testsel.py"
+   ],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "CONTEXT_TABLE_MISSING",
+   "estado": "PLANTILLA_NO_EJECUTADA",
+   "en_motor": [],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "CRIT-067-1",
+   "estado": "TECHO_DECLARADO",
+   "en_motor": [],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "CRIT-068-2",
+   "estado": "TECHO_DECLARADO",
+   "en_motor": [],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "D8_RECONSTRUCTIBLE",
+   "estado": "PLANTILLA_NO_EJECUTADA",
+   "en_motor": [
+    "tgd_apply_change.py"
+   ],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "DEBT_EXPIRED_BLOCKING",
+   "estado": "PLANTILLA_NO_EJECUTADA",
+   "en_motor": [],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "DEBT_UNSIGNED",
+   "estado": "PLANTILLA_NO_EJECUTADA",
+   "en_motor": [],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "ENTREGA-AUTOCERT-C5",
+   "estado": "TECHO_DECLARADO",
+   "en_motor": [],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "F12-VERDAD-ANTES-CODIGO",
+   "estado": "PLANTILLA_NO_EJECUTADA",
+   "en_motor": [],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "F13-COBERTURA-COMPLETA",
+   "estado": "PLANTILLA_NO_EJECUTADA",
+   "en_motor": [],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "F13-HSM-TRIGGERS",
+   "estado": "PLANTILLA_NO_EJECUTADA",
+   "en_motor": [],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "F13-TECHO-52K-NOTA",
+   "estado": "PLANTILLA_NO_EJECUTADA",
+   "en_motor": [],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "GATE_DOUBLE_MISMATCH",
+   "estado": "INVERIFICABLE_HOY",
+   "en_motor": [
+    "tgd_apply_change.py"
+   ],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "GATE_EDIT_REQUIRES_AMENDMENT",
+   "estado": "PLANTILLA_NO_EJECUTADA",
+   "en_motor": [],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "HUMAN_GATE_SKIPPED",
+   "estado": "PLANTILLA_NO_EJECUTADA",
+   "en_motor": [],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "HUMAN_REVIEW_PENDING",
+   "estado": "PLANTILLA_NO_EJECUTADA",
+   "en_motor": [
+    "tgd_apply_change.py",
+    "tgd_validate.py"
+   ],
+   "en_check": [
+    "tgd_validate.py"
+   ],
+   "convertible_hoy": true
+  },
+  {
+   "code": "HUMAN_SLA_EXPIRED",
+   "estado": "PLANTILLA_NO_EJECUTADA",
+   "en_motor": [
+    "tgd_apply_change.py"
+   ],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "IMPACT_FLOW_BYPASSED",
+   "estado": "PLANTILLA_NO_EJECUTADA",
+   "en_motor": [
+    "tgd_amend.py",
+    "tgd_apply_change.py",
+    "tgd_battery.py",
+    "tgd_checks_v2.py",
+    "tgd_common.py",
+    "tgd_generate_views.py"
+   ],
+   "en_check": [
+    "tgd_checks_v2.py"
+   ],
+   "convertible_hoy": true
+  },
+  {
+   "code": "NUMBERING_GAP",
+   "estado": "TECHO_DECLARADO",
+   "en_motor": [],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "PRINCIPLE_BROKEN",
+   "estado": "PLANTILLA_NO_EJECUTADA",
+   "en_motor": [],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "REPOSITORY_BYPASS",
+   "estado": "PLANTILLA_NO_EJECUTADA",
+   "en_motor": [],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "ROOT_MISMATCH",
+   "estado": "INVERIFICABLE_HOY",
+   "en_motor": [],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "SCOPE_CREEP",
+   "estado": "PLANTILLA_NO_EJECUTADA",
+   "en_motor": [],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "SIGNATURE_INVALID",
+   "estado": "INVERIFICABLE_HOY",
+   "en_motor": [
+    "tgd_battery.py",
+    "tgd_checks_v2.py"
+   ],
+   "en_check": [
+    "tgd_checks_v2.py"
+   ],
+   "convertible_hoy": true
+  },
+  {
+   "code": "UNDECLARED_FLOW",
+   "estado": "PLANTILLA_NO_EJECUTADA",
+   "en_motor": [],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "UNDECLARED_HUMAN_POINT",
+   "estado": "PLANTILLA_NO_EJECUTADA",
+   "en_motor": [],
+   "en_check": [],
+   "convertible_hoy": false
+  },
+  {
+   "code": "WAIVER_UNSIGNED",
+   "estado": "PLANTILLA_NO_EJECUTADA",
+   "en_motor": [],
+   "en_check": [],
+   "convertible_hoy": false
+  }
+ ],
+ "lectura": "33 de los 36 criterios no ejecutados no tienen ning?n check que los lea. Los otros 3 aparecen en archivos de check pero no cubren el cotejo: SIGNATURE_INVALID exige Ed25519 (no implementado), HUMAN_REVIEW_PENDING s?lo prueba persistencia de D9, IMPACT_FLOW_BYPASSED tiene guard parcial de SQL directo.",
+ "no_fabricado": true
+}

@@ -1,0 +1,10 @@
+{
+ "version": "ciclo-135",
+ "capacidades": [],
+ "criterios_estado": {
+  "HUMAN_REVIEW_PENDING": [
+   "EJECUTADO",
+   "PROOF_CICLO_135.log"
+  ]
+ }
+}

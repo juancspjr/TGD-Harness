@@ -1,0 +1,5 @@
+TGD PROOF #646 · GATE: test #645 enlazado; vistas/spec se re-publican
+[CONFORME] ADVERSARIAL-VERIFIED: ADVERSARIAL-VERIFIED: adversarialidad del motor como LEY — 83 mutacion(es) post-umbral #319 con batería registrada y proof anclado; 0 drift clandestino (F22-Q-T11-ADV, ADR-051)
+[CONFORME] ADV-POR-CHANGESET: ADV-POR-CHANGESET: ventana #528 — 54 changeset(s) con prueba enlazada al estado, 0 drift sin declarar (54 contratos)
+[ESPERADO-ROJO] validate pre-gate: ['H01'] — H01/SPEC-ANCLA son transitorios de la regeneración; #646 los cierra en el gate
+VEREDICTO: CONFORME · el rojo de #645 queda reparado y enlazado; el gate cierra vistas y manifiesto

@@ -1,0 +1,5 @@
+TGD PROOF #645 · GATE: instrumento corregido; F23-Q-T1 conforme en 45/49
+[CONFORME] DIAG-VERIFIED: F23-Q-T1 con T.11/T.12 (22-Q-V8.5: 4 hallazgo(s) T.11/T.12 · F22-Q-V9: 2 hallazgo(s) T.11/T.12 · F23-Q-T1: 2 hallazgo(s) T.11/T.12 — qué-no-medí y qué-cambiaría son exigibles, no prosa)
+[CONFORME] GATE-PLAN: F23-Q-T1 con Parte 0 + T.11/T.12 (· T.11/T.12=2 · F23-Q-T1: 1 eslabón(es) · P0=sí · T.11/T.12=1 · SIN-FASE: 12 eslabón(es) · P0=sí · T.11/T.12=2 — la LEY es gate: Parte 0 + cierre por changeset + no-medibles, exigibles desde #311 (F22-Q-T06, ADR-046/048))
+[ESPERADO-ROJO] validate pre-amend: ['H01', 'NEW-02', 'PATTERN', 'SPEC-ANCLA', 'ADV-POR-CHANGESET'] — H01 vista stale, NEW-02/PATTERN/ADV por el drift del regex, SPEC-ANCLA por el diario de specs; #645 los cierra con contract_sync + regeneración
+VEREDICTO: CONFORME · 45/49 verdes; rojos pre-amend declarados y atacados en el mismo changeset

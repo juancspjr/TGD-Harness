@@ -1,0 +1,9 @@
+{
+  "nota": "GATE_DOUBLE_MISMATCH ejecutado con doble de coherencia independiente",
+  "criterios_estado": {
+    "GATE_DOUBLE_MISMATCH": [
+      "EJECUTADO",
+      "PROOF_GATE_DOUBLE_1216.log: inventario AST 62/62, parsing independiente, recuento/veredicto propios y negativas de ausencia, duplicado y payload manipulado"
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+TGD PROOF #641 · C01: cadena de relevo y no re-ejecución
+[CONFORME] vivo · 4 eventos subagente · duplicados=[] · sin_padre=0
+[CONFORME] cadena · el acumulado del siguiente contiene el aporte del predecesor (3→4→5→6)
+[CONFORME] copia rota · duplicados=1 · sin_padre=1 (ambos detectados)
+VEREDICTO: CONFORME · C01 2/2

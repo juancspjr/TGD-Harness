@@ -1,0 +1,7 @@
+TGD PROOF #672 · traspaso de código del #671 + contract_sync
+[CONFORME] el Copy-Item del #671 falló con cwd=taller; el #671 aplicó datos (ADR-170, C11 seed) pero no el código de F2/guard
+[CONFORME] el código parcheado está ahora en el motor: tgd_ciclo.py (F2 + FASES_RUNNER), tgd_faro.py (guard F2), tgd_amend.py (DECISION_SIN_ARISTA)
+[CONFORME] sandbox² SB671 A==B 31b7e787 con los mismos tres archivos y la spec #671; el A/B no cambió
+[CONFORME] guard: ADR nuevo sin arista -> ['ADR-TEST-671']; con dependency_add -> [] (función de amend)
+[CONFORME] el contract_sync de #672 re-ancla los AST y el manifiesto; el #671 queda como rojo intermedio declarado
+VEREDICTO: CONFORME · el código se traspasa byte a byte y se re-ancla; no se reescribe la historia

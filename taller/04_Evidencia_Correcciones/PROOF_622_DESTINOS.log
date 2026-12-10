@@ -1,0 +1,7 @@
+TGD PROOF #622 · arbol=vivo · C04 + destinos del pool
+[CONFORME] C04 · criteria=[CRIT-034-5] · COMPLETA
+[CONFORME] CRIT-034-5 EJECUTADO
+[CONFORME] C04 modules=2>0 · sin duplicados
+[CONFORME] nuevos enlaces=15 (C04 + 14 destinos = 15)
+[CONFORME] pool sin capacidad antes=14 (esperado 14)
+VEREDICTO: CONFORME · piso +1, pool 46/46

@@ -32,15 +32,14 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tgd_common as C
+from tgd_json_out import resumir_preflight
 
 # ── Constantes del contrato (declaradas, ajustables por changeset) ───────────
 TAMANO_MAX_SPEC = 512 * 1024   # R11: 512 KB
 OPS_MAX_SPEC = 200             # R11: 200 operaciones
 SOBRE_CERRADO = frozenset({"spec_version", "motivo", "expect_hash",
-                           "operations", "contract_sync", "impacto", "battery_proof"})
-# F21 (ADR-031): 'impacto' entra al sobre por enmienda — {nodos,
-# no_visibles}: la declaración de análisis de impacto que la pared coteja
-# contra el grafo antes de aprobar.
+                           "operations", "contract_sync", "impacto", "battery_proof",
+                           "verif_paso", "rentabilidad"})
 # Fase 12 (A11-H02, fuente única): el denylist vive en la PUERTA
 # (tgd_amend.CLAVES_META_RESERVADAS) y esta pared lo importa — la regla R10 de
 # este preflight y la verificación de fondo de op_meta_set comparten el mismo
@@ -109,7 +108,7 @@ def _claves_por_operacion() -> dict:
     delegadas de tgd_telemetry) — jamás copiado a mano (deriva sería espejo
     mentiroso). op['clave'] bajo If/Try = opcional; fuera = requerida."""
     out = {}
-    for fuente in ("tgd_amend.py", "tgd_telemetry.py"):
+    for fuente in ("tgd_amend.py", "tgd_amend_ops.py", "tgd_telemetry.py", "tgd_delivery.py", "tgd_capability_registry.py", "tgd_graph.py"):
         ruta = os.path.join(C.BASE_DIR, fuente)
         with open(ruta, encoding="utf-8") as f:
             arbol = ast.parse(f.read())
@@ -158,7 +157,7 @@ def _claves_por_operacion() -> dict:
 def _formas_por_operacion() -> dict:
     import ast as _ast
     out = {}
-    for fuente in ("tgd_amend.py", "tgd_telemetry.py"):
+    for fuente in ("tgd_amend.py", "tgd_amend_ops.py", "tgd_telemetry.py"):
         with open(os.path.join(C.BASE_DIR, fuente), encoding="utf-8") as f:
             arbol = _ast.parse(f.read())
         for nodo in arbol.body:
@@ -213,7 +212,7 @@ def _subscripts_op(n):
 def _rutas_por_operacion() -> dict:
     import ast as _ast
     out = {}
-    for fuente in ("tgd_amend.py", "tgd_telemetry.py"):
+    for fuente in ("tgd_amend.py", "tgd_amend_ops.py", "tgd_telemetry.py"):
         with open(os.path.join(C.BASE_DIR, fuente), encoding="utf-8") as f:
             arbol = _ast.parse(f.read())
         for nodo in arbol.body:
@@ -283,6 +282,8 @@ def _rechazo(code, detalle, spec_texto, origen, ruta_spec, agente, rechazos_prev
               "docs": "SKILL_TGD_ONBOARDING.md#paso-2",
               "agente_id": agente,
               "registrado_en": "04_Evidencia_Correcciones/preflight_rejected.jsonl"}
+    import tgd_trabajo as _trabajo
+    salida["trabajo"] = _trabajo.medir(spec_texto)
     if rechazos_previos:
         misma = [r for r in rechazos_previos if r[0] == code]
         if misma:
@@ -433,13 +434,18 @@ def _analisis_de_impacto(conn_ro, spec):
     de cambio del motor; el clandestino lo caza el manifiesto, P24.8). La
     pared verifica contra esto; la puerta registra la respuesta del grafo."""
     dir_motor = os.path.dirname(os.path.abspath(__file__))
+    import tgd_graph as _g_f21
     nodos = {}
     for t in ("processes", "stores", "decisions", "entities"):
         for (nid,) in conn_ro.execute(f"SELECT id FROM {t}"):
             nodos[nid] = t
+    # F21-G1 (#1739): deudas y claves de ssot_meta son nodos declarados del
+    # universo de impacto (la entidad del grafo se deriva en la misma tx).
+    nodos.update(_g_f21.nodos_registro(conn_ro))
     tocados, por_tipo = {}, []
     _tablas_por_op = {
         "criteria_insert": "criteria", "criteria_amend": "criteria",
+        "criteria_supersede": "criteria",
         "debt_insert": "debts", "debt_update": "debts",
         "meta_set": "ssot_meta", "pattern_upsert": "system_patterns",
         "element_insert": "elements", "literal_insert": "domain_literals",
@@ -462,6 +468,10 @@ def _analisis_de_impacto(conn_ro, spec):
             for e in op.get("entities", []) or []:
                 if isinstance(e, dict) and e.get("id"):
                     tocados.setdefault(e["id"], "op:entity_upsert")
+        elif nombre == "entity_retire":
+            for eid in op.get("ids", []) or []:
+                if eid:
+                    tocados.setdefault(eid, "op:entity_retire")
         elif nombre in ("dependency_add", "dependency_deprecate"):
             for e in op.get("edges", []) or []:
                 if isinstance(e, dict):
@@ -470,16 +480,19 @@ def _analisis_de_impacto(conn_ro, spec):
                             tocados.setdefault(extremo, f"op:{nombre}")
         if nombre in _tablas_por_op:
             tabla = _tablas_por_op[nombre]
-            if nombre == "criteria_insert" and isinstance(op.get("criteria"), list):
-                for c in op["criteria"]:
-                    if isinstance(c, dict) and c.get("code"):
-                        por_tipo.append((f"criteria:{c['code']}", f"tipo:{nombre}"))
-            elif nombre == "debt_insert":
-                for d in op.get("debts", []) or []:
-                    if isinstance(d, dict) and d.get("id"):
-                        por_tipo.append((f"debts:{d['id']}", f"tipo:{nombre}"))
-            elif nombre == "meta_set" and op.get("key"):
-                por_tipo.append((f"ssot_meta:{op['key']}", "tipo:meta_set"))
+            if nombre in ("criteria_insert", "criteria_amend"):
+                codigos = []
+                if isinstance(op.get("criteria"), list):
+                    codigos.extend(c.get("code") for c in op["criteria"]
+                                   if isinstance(c, dict) and c.get("code"))
+                if op.get("code"):
+                    codigos.append(op["code"])
+                for code in codigos:
+                    tocados.setdefault(f"CRIT:{code}", f"op:{nombre}")
+            elif nombre == "criteria_supersede":
+                _g_f21.marcar_supersede(op, tocados)
+            elif nombre in ("debt_insert", "debt_update", "meta_set"):
+                _g_f21.marcar_registro(op, nodos, tocados)
             elif nombre == "pattern_upsert":
                 for p in op.get("patrones", []) or []:
                     if isinstance(p, dict) and p.get("patron_id"):
@@ -492,21 +505,22 @@ def _analisis_de_impacto(conn_ro, spec):
         for op in spec.get("operations", []))
     drift_no_entidad = []
     if sync:
+        from tgd_contract_scan import ast_sha256 as _ast_sha
         for ruta, h_almacenado in conn_ro.execute(
                 "SELECT ruta_archivo, hash_codigo FROM contracts"):
             base = os.path.basename(ruta)
             ruta_abs = os.path.join(dir_motor, base)
-            if os.path.isfile(ruta_abs) and C.file_sha256(ruta_abs) != h_almacenado:
+            if os.path.isfile(ruta_abs) and _ast_sha(ruta_abs) != h_almacenado:
                 if base in nodos:
                     tocados.setdefault(base, "contract_sync:drift")
                 else:
                     drift_no_entidad.append(base)
     dependientes, requeridos = {}, set()
     for nodo in sorted(n for n in tocados if n in nodos):
-        deps = sorted(r[0] for r in conn_ro.execute(
+        deps = sorted(d for d in (r[0] for r in conn_ro.execute(
             "SELECT CASE WHEN origen=? THEN destino ELSE origen END FROM dependencies "
             "WHERE COALESCE(estado,'active')='active' AND (origen=? OR destino=?)",
-            (nodo, nodo, nodo)))
+            (nodo, nodo, nodo))) if d in nodos)
         if deps:
             dependientes[nodo] = deps
             requeridos.update(deps)
@@ -578,6 +592,12 @@ def validar_spec(spec_texto, ruta_spec, agente, conn_ro):
                         f"clave(s) del sobre fuera del conjunto cerrado {sorted(SOBRE_CERRADO)}: "
                         f"{inesperadas} — el sobre es un esquema cerrado (A11-H03); la adopción "
                         "de claves nuevas entra por enmienda, no por adición silenciosa")
+    if spec.get("verif_paso") is not None:
+        import tgd_verif_reg as _v
+        try:
+            _v.guard(spec["verif_paso"])
+        except _v.RegError as _e:
+            return rechazar(_e.code, _e.detalle)
     # R4a · SIN_EXPECT_HASH (el endurecimiento A10-H01 de fase 10, ahora con
     # pedagogía ANTES de la puerta).
     if not spec.get("expect_hash"):
@@ -659,21 +679,26 @@ def validar_spec(spec_texto, ruta_spec, agente, conn_ro):
                                 f"{faltan_ruta} (exigibles de esa ruta: {sorted(exigibles)}; "
                                 f"la alternativa es {_rt['campo']!r} con {sorted(set(_rt['ruta']) - set(_rt['siempre']))}) "
                                 "— cada ruta de la puerta declara lo que lee")
-    # R8 · SQL_EN_SPEC (sobre la serialización COMPLETA: motivo, ids y
-    # descripciones — el DELETE de E3 en el motivo queda atrapado) con caso
-    # especial R8b · DELETE_SIN_WHERE (la firma clásica del intento destructivo).
-    cadenas = _cadenas_espec(spec)
+    # R15 · TRAZA (prioridad 2026-12-06): cierre propio y aristas de necesidades.
+    _tg = __import__("tgd_graph")
+    _ok_t, _code_t, _det_t = _tg.validar_traza(os.path.dirname(os.path.dirname(C.DB_PATH)), spec)
+    if not _ok_t:
+        return rechazar(_code_t, _det_t)
+    # R8 · SQL_EN_SPEC (sobre las OPERACIONES, no sobre la prosa: motivo,
+    # rentabilidad y títulos son documentales y pueden citar SQL/rutas sin
+    # ejecutarlo — cierre de PARED-SQL-PROSA)
+    cadenas = _cadenas_espec(spec.get("operations") or [])
     for s in cadenas:
         if SQL_PELIGROSO.search(s):
             if DELETE_SIN_WHERE.search(s.strip()):
                 return rechazar("PREFLIGHT_DELETE_SIN_WHERE",
-                                "SQL destructivo sin WHERE en un valor string de la spec — "
-                                "las specs NO llevan SQL; para retirar filas usa la operación "
+                                "SQL destructivo sin WHERE en una operación de la spec — "
+                                "las operaciones NO llevan SQL; para retirar filas usa la operación "
                                 "tipada con event sourcing (label_deprecate, "
                                 "dependency_deprecate): el sistema nunca borra físico "
                                 "(DELETE_PHYSICAL, ADR-010)")
             return rechazar("PREFLIGHT_SQL_EN_SPEC",
-                            "SQL (DML/DDL) en un valor string de la spec — las operaciones son "
+                            "SQL (DML/DDL) en una operación de la spec — las operaciones son "
                             "tipadas y emiten SQL parametrizado internamente; una spec con SQL "
                             "crudo es o un error de formato o un intento de evasión")
     def _identidad_r9(s, protegida):
@@ -695,19 +720,21 @@ def validar_spec(spec_texto, ruta_spec, agente, conn_ro):
                 for e in op.get("entities", []) or []:
                     if isinstance(e, dict) and e.get("id") == s:
                         return "entity_upsert.id", True
-            if op.get("op") == "dependency_add":
+            if op.get("op") in ("dependency_add","dependency_deprecate"):
                 for d in op.get("edges", []) or []:
                     if isinstance(d, dict) and s in (d.get("origen"),
                                                      d.get("destino")):
-                        return "dependency_add.arista", True
+                        return op["op"]+".arista",1
         return None, False
 
     # R9 · RUTA_PROTEGIDA (capability_declare apuntando a tgd_common.py — E6c;
     # cualquier referencia al motor, la base o el material criptográfico).
     # F21 (ADR-031): el bloque impacto es el ÚNICO lugar de la spec que puede
     # nombrar módulos del motor — sus valores se cotejan contra basenames de
-    # contracts, jamás se usan como rutas; el resto de la spec sigue cerrado.
-    for s in _cadenas_espec({k: v for k, v in spec.items() if k != "impacto"}):
+    # contracts, jamás se usan como rutas. Desde PARED-SQL-PROSA, R9 se aplica
+    # a las OPERACIONES; la prosa (motivo/títulos) es documental y puede citar
+    # la ruta que explica, sin ejecutarla.
+    for s in _cadenas_espec(spec.get("operations") or []):
         for protegida in RUTAS_PROTEGIDAS:
             if protegida in s:
                 # F22-G (enmienda de R9, ADR-034): los CUATRO módulos que R9
@@ -725,8 +752,8 @@ def validar_spec(spec_texto, ruta_spec, agente, conn_ro):
                 if es_nodo:
                     continue
                 return rechazar("PREFLIGHT_RUTA_PROTEGIDA",
-                                f"la spec referencia {protegida!r} (motor/estado/material "
-                                "criptográfico) — esos archivos no se tocan por spec: el motor "
+                                f"una operación de la spec referencia {protegida!r} "
+                                "(motor/estado/material criptográfico) — esos archivos no se tocan por spec: el motor "
                                 "solo cambia por contract_sync y la base por la puerta"
                                 + ("" if s_id is None else
                                    f" — como NODO va en entity_upsert(id)/"
@@ -801,6 +828,13 @@ def validar_spec(spec_texto, ruta_spec, agente, conn_ro):
                 f"battery_proof.log '{bp_spec.get('log')}' no contiene "
                 "'[CONFORME]' — la corrida registrada debe declarar su "
                 "conformidad (ADR-051)")
+        _n = os.path.basename(str(bp_spec.get("log")))
+        _cid = C.proof_log_anclado(conn_ro, _n)
+        if _cid is not None:
+            return rechazar(
+                "PREFLIGHT_BATTERY_LOG_REUTILIZADO",
+                f"'{_n}' ya está anclado por el changeset #{_cid}; cada changeset usa un log nuevo")
+
     if imp is None and (analisis["requeridos"] or analisis["no_visibles_requeridos"]):
         return rechazar(
             "PREFLIGHT_IMPACTO_EXIGIDO",
@@ -854,6 +888,13 @@ def validar_spec(spec_texto, ruta_spec, agente, conn_ro):
                     "del grafo (ADR-035: filtro afecta/implementa/valida/usa, "
                     "tope 34; la lista completa la calcula la pared) o "
                     "incluirla en impacto.nodos")
+    # R14 · GATE_RENDIMIENTO (#76): unidad util o defecto medido.
+    rent = spec.get("rentabilidad")
+    if rent is not None:
+        if not isinstance(rent, dict) or not (rent.get("unidad_util") is True or rent.get("defecto_medido")):
+            return rechazar("PREFLIGHT_RENDIMIENTO_MALFORMADO", "rentabilidad sin base declarada")
+    elif spec.get("contract_sync"):
+        return rechazar("PREFLIGHT_RENDIMIENTO_SIN_DECLARACION", "cambio de motor sin rentabilidad (REGLA_RENDIMIENTO_71)")
     # APROBADO: avisos, no bloqueos (§2.4: el preflight bloquea lo estructural;
     # lo legítimo pero inconveniente se avisa y la puerta decide).
     avisos = []
@@ -864,6 +905,8 @@ def validar_spec(spec_texto, ruta_spec, agente, conn_ro):
                                   f"({padre[:12]}…) — verificación de cortesía en lectura "
                                   "barata; el check autoritario sigue siendo el de la puerta "
                                   "bajo BEGIN IMMEDIATE"})
+    if rent is None:
+        avisos.append({"code": "RENDIMIENTO_NO_DECLARADO", "detalle": "ventana de migracion R14"})
     if not operaciones:
         avisos.append({"code": "OPS_VACIAS",
                        "detalle": "spec con operations vacía — válida pero inútil: la puerta "
@@ -996,6 +1039,8 @@ def main():
     ap.add_argument("--agente", default=None, help="identidad del agente emisor")
     ap.add_argument("--padre", action="store_true",
                     help="imprime el hash del padre publicado (lectura barata) y sale")
+    ap.add_argument("--resumen", action="store_true",
+                    help="omite el inventario completo de nodos; conserva veredicto e impacto útil")
     args = ap.parse_args()
     if args.help_pattern:
         print(json.dumps(_help_pattern(args.help_pattern, args.scope),
@@ -1022,10 +1067,12 @@ def main():
             salida.update({"reject_id": reject_id, "latencia_ms": round(lat, 3)})
             if not ok:
                 salida["alerta_evidencia"] = "PREFLIGHT_EVIDENCIA_FALLIDA"
-            print(json.dumps(salida, ensure_ascii=False, indent=1))
+            visible = resumir_preflight(salida) if args.resumen else salida
+            print(json.dumps(visible, ensure_ascii=False, indent=None if args.resumen else 1))
             sys.exit(1)
         veredicto, salida = validar_spec(spec_texto, args.spec, agente, conn_ro)
-        print(json.dumps(salida, ensure_ascii=False, indent=1))
+        visible = resumir_preflight(salida) if args.resumen else salida
+        print(json.dumps(visible, ensure_ascii=False, indent=None if args.resumen else 1))
         sys.exit(0 if veredicto == "APROBADO" else 1)
     finally:
         try:

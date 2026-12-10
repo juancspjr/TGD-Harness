@@ -1,0 +1,108 @@
+{
+ "nota": "C03+C19 COMPLETA con denominador (#611); C09 DUPLICADA no se toca",
+ "criterios_estado": {
+  "CRIT-034-2": [
+   "EJECUTADO",
+   "PROOF_611_CAPS.log + PANEL_AUDIT_611.json"
+  ]
+ },
+ "capacidades": [
+  {
+   "id": "C03",
+   "nombre": "ataques con medición de suficiencia",
+   "capa": 4,
+   "adrs": [
+    "ADR-051",
+    "ADR-021",
+    "PDR-002"
+   ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "9653ad42a787f5ac2d1b4238a0301c07e21cda33bbb58d4c3296d0acab5e5d8d",
+   "gsh_prueba": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+   "ventana": "5/12 criterios EJECUTADO; 7 restantes declarados (cobertura adversarial adicional / reservado externo); precedente C12 1/4 ADR-114",
+   "motivo_estado": "C03 COMPLETA: 5/12 criterios EJECUTADO; CAP-02 exige >=1; los 7 no ejecutados quedan declarados con denominador, no amnistiados; la suficiencia JEV real sigue externa (C05)",
+   "elements_ref": null,
+   "criteria": [
+    "ADVISOR_VOTED",
+    "AUTHOR_EQUALS_JUDGE",
+    "DISSENT_MISSING",
+    "F12-JEV-GUARD-TOTAL",
+    "GATE_BLIND_TO_OBJECTIONS",
+    "JEV_BANDA_UMBRAL",
+    "JEV_CUARENTENA_LIBERABLE",
+    "JEV_EJE_CRITERIOS",
+    "JEV_EVIDENCIA_COMPLETA",
+    "JEV_FAIL_OPEN_CAPA",
+    "JEV_PISO_DETERMINISTA",
+    "ROLE_SIMULATED"
+   ],
+   "modules": [
+    "01_Motor_SSoT/tgd_battery.py",
+    "01_Motor_SSoT/tgd_battery_f10.py",
+    "01_Motor_SSoT/tgd_battery_f11.py",
+    "01_Motor_SSoT/tgd_battery_f11b.py",
+    "01_Motor_SSoT/tgd_battery_f11c.py",
+    "01_Motor_SSoT/tgd_battery_f11d.py",
+    "01_Motor_SSoT/tgd_battery_f15.py",
+    "01_Motor_SSoT/tgd_battery_f16.py",
+    "01_Motor_SSoT/tgd_battery_f8.py",
+    "01_Motor_SSoT/tgd_battery_f9.py",
+    "01_Motor_SSoT/tgd_jev_api.py"
+   ],
+   "checks": [
+    "ADVERSARIAL-VERIFIED"
+   ],
+   "ops": [],
+   "edges": []
+  },
+  {
+   "id": "C19",
+   "nombre": "memoria de proyecto",
+   "capa": 4,
+   "adrs": [
+    "ADR-018",
+    "ADR-019",
+    "ADR-MICROTEST-CTX",
+    "ADR-028"
+   ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "9c2fcf3fdf3b9f63314d11ea4275d4300b778b714875079d4c7b729b8f766e4a",
+   "gsh_prueba": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+   "ventana": "11/18 criterios EJECUTADO; 7 restantes declarados (cobertura adversarial adicional / reservado externo); precedente C12 1/4 ADR-114",
+   "motivo_estado": "C19 COMPLETA: 11/18 criterios EJECUTADO; CAP-02 exige >=1; los 7 no ejecutados quedan declarados con denominador, no amnistiados",
+   "elements_ref": null,
+   "criteria": [
+    "A8_D1_YA_SEMBRADA_JSON",
+    "A8_D2_EXPLICA_ACOTADO",
+    "BAYES_EN_COMPILACION",
+    "BOVEDA_SIN_TELEMETRIA_CRUDA",
+    "BOVEDA_SIN_TOKENS_PROHIBIDOS",
+    "DENOMINADOR_COMPLETO",
+    "DUMP_NO_ES_USO",
+    "F18-REGIMEN",
+    "MEMORIA_ANCLA_ROTA",
+    "MEMORIA_NO_EJECUTA",
+    "MEMORIA_QUERY_ONLY",
+    "MT-CONTEXTO-HONESTO",
+    "PATTERN_ORIGEN_GOBERNADO",
+    "SIN LENGUAJE EN MEMORIA",
+    "SIN_AMNISTIAS_FASE8",
+    "USAGE_DOUBLE_LOG",
+    "USAGE_VEREDICTO_JUEZ",
+    "USO_GOBERNADO_V4"
+   ],
+   "modules": [
+    "01_Motor_SSoT/tgd_memory.py",
+    "01_Motor_SSoT/tgd_memory_compiler.py"
+   ],
+   "checks": [
+    "NEW-05",
+    "NEW-06"
+   ],
+   "ops": [],
+   "edges": []
+  }
+ ]
+}

@@ -33,7 +33,8 @@ CREATE TABLE IF NOT EXISTS criteria (
   decision_id TEXT NOT NULL REFERENCES decisions(id),
   criterion   TEXT NOT NULL,
   severity    TEXT NOT NULL CHECK (severity IN ('bloqueante','advertencia')),
-  cotejo      TEXT NOT NULL
+  cotejo      TEXT NOT NULL,
+  superseded_by TEXT
 );
 CREATE TABLE IF NOT EXISTS processes (
   id          TEXT PRIMARY KEY,

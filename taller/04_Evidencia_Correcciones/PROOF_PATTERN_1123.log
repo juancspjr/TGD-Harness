@@ -1,0 +1,5 @@
+[CONFORME] TGD #1123 ? re-ancla PAT-FORM-CHAIN-001 al file_sha256 vivo.
+
+[PATRON] 09752c69 -> 1395089d (tgd_amend.py).
+[REGLA] pattern_upsert con forma completa; no se inventa forma.
+[NEGATIVA] hash distinto mantiene PATTERN ROJO.

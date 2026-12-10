@@ -1,0 +1,31 @@
+{
+ "criterios_estado": {
+  "ADAPTER_UNDECLARED": [
+   "EJECUTADO",
+   "PROOF_721_SUSTRATO.log: PROOF_721_SUSTRATO.log: accesos directos de E/S en el nucleo bajan de 3 a 0 y dos proveedores del adaptador (filesystem y memoria) producen el mismo faro sin cambiar el nucleo"
+  ],
+  "BUILD_MODE_SCOPE": [
+   "EJECUTADO",
+   "PROOF_721_SUSTRATO.log: PROOF_721_SUSTRATO.log: el contexto del runner declara modo='build' y orden F0..F6; la inversion es detectable"
+  ],
+  "CORE_LEAK": [
+   "EJECUTADO",
+   "PROOF_721_SUSTRATO.log: PROOF_721_SUSTRATO.log: 0 imports de lenguaje concreto (ctypes/winreg/msvcrt/cffi) en 4 modulos del nucleo; inyectar ctypes lo detecta"
+  ]
+ },
+ "capacidades": [
+  {
+   "id": "C21",
+   "nombre": "gestión de cualquier arquitectura",
+   "capa": 2,
+   "adr_autoriza": "ADR-008",
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "PROOF_721_SUSTRATO.log",
+   "gsh_prueba": "83b759aa96c097b87f89d387cfc5ee0cae628c6d76d7463c29b403211b2f7e91",
+   "ventana": "hexagonal declarada; solo Python",
+   "motivo_estado": "C21 3/3 y funcional VERDE: adaptador de E/S declarado y sustituible, sin acceso directo en el nucleo; cero imports de lenguaje concreto; modo y orden del build declarados y probados",
+   "elements_ref": null
+  }
+ ]
+}

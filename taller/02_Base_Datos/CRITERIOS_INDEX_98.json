@@ -1,0 +1,9 @@
+{
+ "criterios_estado": {
+  "INDEX_AS_TRUTH": [
+   "EJECUTADO",
+   "PROOF_98_INDEX.log sha 0f6fb771d59eb0b6: positiva F11 VERDE; negativa acta sin raiz -> ROJO con INDEX_AS_TRUTH en copia; ausencia plantilla"
+  ]
+ },
+ "capacidades": []
+}

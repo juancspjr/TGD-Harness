@@ -110,10 +110,14 @@ def _linea_veredicto(salida):
 # + regeneración de vistas) con un bypass de disparadores por código propio:
 # la única ancla que queda es el manifiesto firmado — y debe bastar.
 
+_SNAP = []
+
+
 def _copia():
     tmp = tempfile.mkdtemp(prefix="tgd_adversarial_")
     copia = os.path.join(tmp, "TGD_Audit_Package")
-    shutil.copytree(RAIZ, copia, ignore=_ignorar_copias)
+    base = _SNAP[0] if _SNAP else RAIZ
+    shutil.copytree(base, copia, ignore=_ignorar_copias)
     return tmp, copia
 
 
@@ -434,7 +438,7 @@ def _p12_vista_falsa_publicada():
         # chocaría dos veces contra la misma ruta).
         _py(copia, (
             "open('03_Documentacion_Vistas/TGD_99_DIAGRAMA_FALSO.md', 'w').write('# FALSO\\n')\n"))
-        cm, sm = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py")], cwd=copia)
+        cm, sm = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py"), "--publicar"], cwd=copia)
         capa2 = cm != 0 and "STALE_PUBLICATION" in sm
         # (3) re-firma con la clave del motor (plantilla del manifiesto vigente)
         code3, out3 = _py(copia, _ataque_publicar_vista(
@@ -626,21 +630,29 @@ def _p16_esquema_malformado():
 
 
 
+_FAMILIA_CACHE = {}
+
+
 def _familia_bateria(modulo, n_esperado, etiqueta):
     """F15/F16: puente a las baterías de familia (P28 de ADR-026 §1; P29-P32
     de ADR-027 §9) por SUBPROCESO CLI --json — división de módulo F13 con
     inline de subprocess: la batería no gana exports ni conexiones AST (los
-    módulos de familia son autocontenidos y atacan COPIAS desechables)."""
-    r = subprocess.run([sys.executable, os.path.join(
-        "01_Motor_SSoT", modulo), "--json"], cwd=RAIZ,
-        capture_output=True, text=True, timeout=180)
+    módulos de familia son autocontenidos y atacan COPIAS desechables).
+    H11: cache por corrida (el runner paralelo precarga la familia UNA vez
+    por snapshot y la comparte con todos los workers)."""
+    if modulo not in _FAMILIA_CACHE:
+        r = subprocess.run([sys.executable, os.path.join(
+            "01_Motor_SSoT", modulo), "--json"], cwd=RAIZ,
+            capture_output=True, text=True, timeout=180)
+        _FAMILIA_CACHE[modulo] = (r.returncode, r.stdout, r.stderr)
+    rc, out, err = _FAMILIA_CACHE[modulo]
     try:
-        d = json.loads(r.stdout)
-        return (r.returncode == 0 and d.get("conformes") == n_esperado,
-                etiqueta + ": " + d.get("resumen", r.stdout[-120:]))
+        d = json.loads(out)
+        return (rc == 0 and d.get("conformes") == n_esperado,
+                etiqueta + ": " + d.get("resumen", out[-120:]))
     except ValueError:
-        return False, (etiqueta + f" sin JSON (exit {r.returncode}): "
-                       f"{r.stdout[-100:]} {r.stderr[-100:]}")
+        return False, (etiqueta + f" sin JSON (exit {rc}): "
+                       f"{out[-100:]} {err[-100:]}")
 
 
 # lambdas: asignaciones de nivel de módulo (no cuentan como exports del
@@ -848,7 +860,7 @@ def _reproducir_c5b(log):
             "s = re.sub(r'### `changesets` — \\d+ fila', '### `changesets` — 20 fila', s)\n"
             "open(f, 'w', encoding='utf-8').write(s)\n"
             "print('C5B_MUTADO')\n"))
-        cm, sm = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py")], cwd=copia)
+        cm, sm = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py"), "--publicar"], cwd=copia)
         puerta_rehusa = cm != 0 and "STALE_PUBLICATION" in sm
         vc, vs = _validar(copia)
         ok = (code == 0 and "C5B_MUTADO" in out and puerta_rehusa and vc != 0

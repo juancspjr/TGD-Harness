@@ -1,0 +1,16 @@
+[CONFORME] OBS-1 positivo con denominador real :: delivered ZIP TGD_Audit_Package_test.zip (sha256 f861094e38f9ÔÇª, GSH 111111111111ÔÇª); DERIVA_ENTREGA=1 (changesets desde la entrega: 1); running 222222222222ÔÇª; APLICACION=1/1; DENOMINADOR=1 (├║ltima entrega registrada, ZIP+sha+GSH verificados ahora)
+[CONFORME] OBS-1 rollback: copia BD intacta :: d77b5b4befa120ae065694c988406bc2b1c2569977d7ce503d4ca33f4f0483f6
+[CONFORME] OBS-1 negativo: placeholder :: OBS-1: sha256 del entregable 'TGD_Audit_Package_test.zip' es placeholder (fixtureÔÇª) ÔÇö el diario exige el hash real del ZIP entregado; re-registrar la entrega con su sha256; APLICACION=0/1; DENOMINADOR=1 (├║ltima entrega registrada)
+[CONFORME] OBS-1 ausencia: denominador cero no es VERDE :: deliverables vac├¡o ÔÇö ning├║n ZIP entregado registrado: la primera entrega (empaquetado) siembra el diario; un taller sin entregas verificables no pasa OBS-1 (fail-closed, ADR-038 ┬ºOBS-1); APLICACION=0/0; DENOMINADOR=0; NO_APLICABLE_NO_PERMITIDO
+[CONFORME] check_entrega positivo :: {"estado": "VERDE", "numerador": 1, "denominador": 1, "aplicacion": "1/1", "mensajes": []}
+[CONFORME] check_entrega rollback positivo
+[CONFORME] check_entrega negativa :: {"estado": "ROJO", "numerador": 0, "denominador": 1, "aplicacion": "0/1", "mensajes": ["ENTREGA_AUTOCERTIFICADA: entrega 1/1 declara subida sin recibo externo verificable (ADR-050 ?3)"]}
+[CONFORME] check_entrega rollback negativa
+[CONFORME] check_entrega ausencia :: {"estado": "NO_VERIFICADO", "numerador": 0, "denominador": null, "aplicacion": "NO_DERIVABLE", "mensajes": ["ENTREGA_APLICABILIDAD_NO_DECLARADA: declare entrega=true/false o entrega_aplicable=true/false; la ausencia no es VERDE"]}
+[CONFORME] check_entrega rollback ausencia
+[CONFORME] check_entrega no-aplicaci├│n expl├¡cita :: {"estado": "NO_APLICABLE", "numerador": 0, "denominador": 0, "aplicacion": "0/0", "mensajes": ["ENTREGA_NO_APLICABLE: sin subida en este ciclo; DENOMINADOR=0"]}
+[CONFORME] check_entrega rollback no-aplicaci├│n expl├¡cita
+[CONFORME] check_entrega denominador parcial :: {"estado": "NO_VERIFICADO", "numerador": 1, "denominador": 2, "aplicacion": "1/2", "mensajes": ["ENTREGA_NO_SUBIDA: entrega 2/2 sin recibo externo verificable; NO_VERIFICADO, no VERDE"]}
+[CONFORME] check_entrega rollback denominador parcial
+[CONFORME] NO_APLICABLE no se convierte en VERDE :: ['ENTREGA_NO_APLICABLE: sin subida en este ciclo; DENOMINADOR=0']
+VEREDICTO=CONFORME

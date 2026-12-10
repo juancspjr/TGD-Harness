@@ -1,0 +1,5 @@
+[CONFORME] TGD #1121 ? repara anclaje GATE-PLAN de #1120.
+
+[CAUSA] #1120 (contract_sync) qued? sin tarea de cierre; TAREA-1119 apuntaba a 1119.
+[REPARO] TAREA-1120 y TAREA-1121 completadas, cada una anclada a su changeset.
+[NO FABRICADO] No se toca v10 ni el guard; solo anclaje.

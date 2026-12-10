@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="TGD · superficie local de auditoría: proyección read-only del SSoT, intake de dominio, registro aditivo y detección de harness.">
+  <title>TGD · Atlas de gobierno</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="session.css">
+  <script type="module" src="perf.mjs"></script>
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#view">Saltar al contenido</a>
+  <div id="app">
+    <aside class="rail" aria-label="Navegación principal">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span>T</span><span>G</span><span>D</span></div>
+        <div class="brand-word">
+          <strong>atlas</strong>
+          <span>de gobierno</span>
+        </div>
+      </div>
+      <nav class="nav" id="nav"></nav>
+      <div class="rail-foot">
+        <div class="rail-rule"></div>
+        <p class="rail-kicker">Lectura</p>
+        <p class="rail-note">El frontend <strong>no escribe</strong> el SSoT. Intake y altas producen propuestas; la puerta decide.</p>
+        <div class="rail-meta" id="rail-meta">
+          <span class="dot" id="live-dot" aria-hidden="true"></span>
+          <span id="rail-status">conectando…</span>
+        </div>
+      </div>
+    </aside>
+
+    <header class="topbar">
+      <div class="crumb">
+        <span class="crumb-root">TGD</span>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span id="crumb-view">Atlas</span>
+      </div>
+      <div class="topbar-mid">
+        <span class="pill pill-quiet" id="snapshot-pill" title="Estado del snapshot">—</span>
+        <span class="pill pill-mono" id="gsh-pill" title="Global State Hash">GSH …</span>
+        <div class="live-wave" id="live-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="pill pill-mono" id="live-activity" title="Actividad del gateway en vivo">gateway · idle</span>
+      </div>
+      <div class="topbar-actions">
+        <div class="scope" role="group" aria-label="Perfil proyectado">
+          <button type="button" class="scope-btn is-on" data-scope="parent" aria-pressed="true">padre</button>
+          <button type="button" class="scope-btn" data-scope="child" aria-pressed="false">hijo</button>
+        </div>
+        <button type="button" class="icon-btn" id="btn-ports" title="Puertos declarados y verificados" aria-label="Puertos">7431·7433</button>
+        <button type="button" class="icon-btn" id="btn-motion" title="Reducir movimiento" aria-pressed="false" aria-label="Reducir movimiento">calma</button>
+        <button type="button" class="icon-btn" id="btn-simple" title="Modo simple: traduce códigos y reduce densidad" aria-pressed="false" data-testid="btn-simple">modo simple</button>
+        <button type="button" class="icon-btn" id="btn-guide" title="Guía paso a paso de esta vista" aria-label="¿Cómo uso esto?" data-testid="btn-guide">¿cómo uso esto?</button>
+      </div>
+    </header>
+
+    <main id="view" class="view" tabindex="-1" aria-live="polite"></main>
+
+    <footer class="timeline-wrap" id="timeline-wrap" aria-label="Estela de eventos">
+      <div class="timeline-head">
+        <span class="timeline-title">estela</span>
+        <span class="timeline-sub" id="timeline-sub">cadena · rechazos · incidentes</span>
+        <div class="timeline-legend" aria-hidden="true">
+          <span><i class="mk mk-apply"></i>aplicado</span>
+          <span><i class="mk mk-abort"></i>abortado</span>
+          <span><i class="mk mk-reject"></i>rechazo</span>
+          <span><i class="mk mk-incident"></i>incidente</span>
+        </div>
+        <button type="button" class="link-btn" id="timeline-expand">abrir flujo</button>
+      </div>
+      <div class="timeline-canvas" id="timeline"></div>
+    </footer>
+  </div>
+
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer-scrim" data-close-drawer></div>
+    <section class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <header class="drawer-head">
+        <div>
+          <p class="eyebrow" id="drawer-kicker">procedencia</p>
+          <h2 id="drawer-title">Fuente</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-drawer aria-label="Cerrar">cerrar</button>
+      </header>
+      <div class="drawer-body" id="drawer-body"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="glossary-tip" id="glossary-tip" role="tooltip" hidden></div>
+  <div class="help-tip" id="help-tip" role="tooltip" hidden></div>
+  <div id="guide-root"></div>
+  <div id="onboarding-root"></div>
+</body>
+</html>

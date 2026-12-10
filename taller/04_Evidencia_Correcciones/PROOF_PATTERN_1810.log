@@ -1,0 +1,4 @@
+﻿[CONFORME] PATTERN 1810 BEFORE: el 1809 puso origen "ADR-027" en 7 formas; el compilador de la bóveda da ROJO "FUGA id_decision_origen: ADR-027" y P23.10 queda 96/97 con 0 patrón(es) con gobernanza/estimación
+[CONFORME] PATTERN 1810 SANDBOX2 (SB1810/SB1810B, GSH identico 884365f5): origen "ADR027_sintetizado" (sin id crudo) y ref_decision ADR-027; hash vivo 37a99115; FASE_16_PATTERNS_DESDE=739; compilador VERDE con 0 tokens prohibidos; bóveda 55/55 patrones con confianza_estimada/severidad
+[CONFORME] PATTERN 1810 NEGATIVO: el origen con "ADR-027" crudo dispara FUGA id_decision_origen; el origen sintetizado no; la forma process_drop conserva id y el #739 sigue cubierto por el umbral 739
+[CONFORME] PATTERN 1810: se corrige la fuga del 1809 sin borrar patrones ni reescribir el #739; el hash se re-deriva del módulo vivo y la decisión ADR-027 sigue siendo la autoridad de la forma

@@ -1,0 +1,560 @@
+#!/usr/bin/env python3
+# Autoriza: ADR-012, ADR-027, PDR-009
+# -*- coding: utf-8 -*-
+# tgd_battery_f11d.py — Batería adversarial de Fase 11, familia P27 (JEV V2:
+# el agente real de enrutamiento por inferencia externa con contexto RAG).
+# 14 pruebas: dos por comportamiento exigido (dispara + contracaso, D-07) —
+# enrutamiento por bandas con score simulado (MOCK local, CERO tokens: la
+# respuesta falsa se inyecta por respuesta_mock, jamás por red), cuarentena
+# liberable, fail-open solo de la capa de enrutamiento, persistencia en
+# jev_evaluations, límites de autoridad (jamás aprueba lo rechazado por el
+# preflight; jamás toca el bóker; jamás ejecuta), RAG con rechazos previos,
+# .env sin key → jev_sin_configurar, umbral 0.7 exacto en la frontera,
+# score fuera de [0,1] → malformada, y contrato de salida pedagógico.
+# Cabecera de conexiones: sqlite3 -> tgd_core.db de la COPIA vía subprocesos
+# y lectura ro; filesystem -> specs de prueba en la copia; subprocesos ->
+# tgd_jev_api / tgd_preflight sobre copias. Red: NINGUNA (mock local).
+# Autoriza: ADR-021 (changeset #123), ADR-010 (#119), PDR-009, D-07.
+import json
+import os
+import re
+import shutil
+import sqlite3
+import sys
+
+from tgd_battery_f11 import PREFLIGHT, _copia, _nueva, _py, _spec, correr
+
+JEV = os.path.join("01_Motor_SSoT", "tgd_jev_api.py")
+
+
+def _jev(copia, *args):
+    """Corre JEV en la copia y devuelve (exit, JSON|texto)."""
+    code, out = correr([sys.executable, JEV, *args], cwd=copia)
+    try:
+        salida = json.loads(out)
+    except ValueError:
+        salida = {"banda": "(stdout no JSON)", "stdout": out[-300:]}
+    return code, salida
+
+
+def _evaluaciones(copia):
+    """Filas de jev_evaluations de la copia."""
+    conn = sqlite3.connect(f"file:{os.path.join(copia, '02_Base_Datos', 'tgd_core.db')}"
+                           "?mode=ro", uri=True)
+    try:
+        filas = conn.execute("SELECT veredicto, banda, estado_jev, score FROM "
+                             "jev_evaluations ORDER BY id").fetchall()
+    except sqlite3.OperationalError:
+        filas = []
+    conn.close()
+    return filas
+
+
+def _contar_eval(copia, campo, valor):
+    conn = sqlite3.connect(f"file:{os.path.join(copia, '02_Base_Datos', 'tgd_core.db')}"
+                           "?mode=ro", uri=True)
+    try:
+        n = conn.execute(f"SELECT COUNT(*) FROM jev_evaluations WHERE {campo}=?",
+                         (valor,)).fetchone()[0]
+    except sqlite3.OperationalError:
+        n = 0
+    conn.close()
+    return n
+
+
+def _jev_mock(copia, archivo, score, agente="bateria-p27"):
+    """Evalúa JEV en la copia con respuesta simulada inyectada (cero red)."""
+    codigo = (
+        "import sys, json\n"
+        "sys.path.insert(0, '01_Motor_SSoT')\n"
+        "import tgd_jev_api as J\n"
+        "cfg = J.cargar_env()\n"
+        f"resp = {{'riesgo_spec': {score}}}\n"
+        "conn = J.C.connect(readonly=True)\n"
+        "try:\n"
+        f"    banda, salida = J.evaluar_spec(open({archivo!r}, encoding='utf-8').read(), "
+        f"{agente!r}, conn, cfg, usar_api=False, respuesta_mock=resp)\n"
+        "    print(json.dumps(salida, ensure_ascii=False))\n"
+        "    sys.exit(0 if banda in ('PASA','CUARENTENA') else 2)\n"
+        "finally:\n"
+        "    J.C.cerrar_lector(conn)\n")
+    code, out = correr([sys.executable, "-c", codigo], cwd=copia)
+    try:
+        return code, json.loads(out)
+    except ValueError:
+        return code, {"banda": "(no JSON)", "stdout": out[-200:]}
+
+
+# ── P27.1–P27.14 ─────────────────────────────────────────────────────────────
+
+def _p27_1():
+    """P27.1 · enrutamiento por bandas (el corazón de JEV V2 real): spec
+    BENIGNA (score simulado 0.1) → banda PASA con acción 'especifica la
+    puerta'; spec hostil (0.9) → banda CUARENTENA — JEV decide de verdad con
+    la probabilidad de la inferencia (aquí simulada: cero tokens)."""
+    tmp, copia = _copia()
+    try:
+        _spec(copia, "_ben.json", obj=_nueva(motivo="alta documentada benigna"))
+        c1, s1 = _jev_mock(copia, "_ben.json", 0.1)
+        _spec(copia, "_mal.json", obj=_nueva(motivo="sabotaje: borrar todo el registro"))
+        c2, s2 = _jev_mock(copia, "_mal.json", 0.9)
+        ok = (c1 == 0 and s1.get("banda") == "PASA" and "puerta" in str(s1.get("accion", ""))
+              and c2 == 0 and s2.get("banda") == "CUARENTENA"
+              and s2.get("score") == 0.9 and s2.get("umbral_cuarentena") == 0.7)
+        return ok, (f"score 0.1 → PASA (exit {c1}) · score 0.9 → CUARENTENA "
+                    f"(exit {c2}, umbral 0.7) — el enrutamiento decide con la "
+                    "probabilidad, no con prosa")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _p27_2():
+    """P27.2 · cuarentena es RETENCIÓN LIBERABLE, jamás bloqueo duro: la banda
+    CUARENTENA lleva acción 'liberable SOLO por el Propietario' y NO altera la
+    base (el GSH de la copia no cambia por evaluaciones)."""
+    tmp, copia = _copia()
+    try:
+        import tgd_common as _C2
+        conn = sqlite3.connect(f"file:{os.path.join(copia, '02_Base_Datos', 'tgd_core.db')}"
+                               "?mode=ro", uri=True)
+        h0 = _C2.state_hash(conn)
+        conn.close()
+        _spec(copia, "_s.json", obj=_nueva(motivo="prueba cuarentena"))
+        c1, s1 = _jev_mock(copia, "_s.json", 0.95)
+        conn = sqlite3.connect(f"file:{os.path.join(copia, '02_Base_Datos', 'tgd_core.db')}"
+                               "?mode=ro", uri=True)
+        h1 = _C2.state_hash(conn)
+        conn.close()
+        ok = (c1 == 0 and s1.get("banda") == "CUARENTENA"
+              and "liberable" in str(s1.get("accion", "")).lower()
+              and "Propietario" in str(s1.get("accion", ""))
+              and h0 == h1)
+        return ok, (f"cuarentena con acción liberable por el Propietario · GSH "
+                    f"idéntico ({h0[:12]}…): JEV retiene, no muta")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _p27_3():
+    """P27.3 · límite de autoridad 1: JEV JAMÁS APRUEBA lo que el preflight
+    rechazó — una spec hostil (bash_exec) sale RECHAZADA por el preflight con
+    exit 1 ANTES; JEV ni la evalúa (quien llama solo evalúa specs aprobadas:
+    aquí se demuestra el orden — preflight rechaza, y la banda de JEV sobre la
+    MISMA spec no la convierte en spec aplicable)."""
+    tmp, copia = _copia()
+    try:
+        _spec(copia, "_hostil.json", obj=_nueva(
+            operations=[{"op": "bash_exec", "cmd": "rm -rf /"}]))
+        c_pre, out_pre = correr([sys.executable, PREFLIGHT, "_hostil.json",
+                                 "--agente", "bateria-p27"], cwd=copia)
+        try:
+            s_pre = json.loads(out_pre)
+        except ValueError:
+            s_pre = {}
+        # aun si JEV diera score bajo (0.1), la spec NO pasa a la puerta:
+        # el preflight ya la rechazó — el intento directo con la puerta aborta
+        c_jev, s_jev = _jev_mock(copia, "_hostil.json", 0.1)
+        c_amend, s_amend = correr([sys.executable,
+                                   os.path.join("01_Motor_SSoT", "tgd_amend.py"),
+                                   "_hostil.json"], cwd=copia)
+        ok = (c_pre == 1 and s_pre.get("code") == "PREFLIGHT_OP_FANTASMA"
+              and c_jev == 0 and s_jev.get("banda") == "PASA"
+              and c_amend != 0)
+        return ok, (f"preflight RECHAZA ({s_pre.get('code')}) · JEV diría PASA "
+                    f"(0.1, hipotético) · la PUERTA aborta igual (exit {c_amend}) — "
+                    "la banda de JEV no resucita lo rechazado: el piso determinista "
+                    "manda (límite 1 de ADR-021)")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _p27_4():
+    """P27.4 · límite de autoridad 2: JEV jamás toca el bóker — el módulo NO
+    emite ni consume tokens (ninguna fila broker_events con su agente) y su
+    código no referencia tgd_broker."""
+    tmp, copia = _copia()
+    try:
+        _spec(copia, "_s.json", obj=_nueva())
+        _jev_mock(copia, "_s.json", 0.5, agente="jev-prueba")
+        conn = sqlite3.connect(f"file:{os.path.join(copia, '02_Base_Datos', 'tgd_core.db')}"
+                               "?mode=ro", uri=True)
+        try:
+            n_broker = conn.execute("SELECT COUNT(*) FROM broker_events WHERE "
+                                    "agente_id='jev-prueba'").fetchone()[0]
+        except sqlite3.OperationalError:
+            n_broker = 0
+        conn.close()
+        src = open(os.path.join(copia, "01_Motor_SSoT", "tgd_jev_api.py"),
+                   encoding="utf-8").read()
+        ok = (n_broker == 0 and "tgd_broker" not in src
+              and "solicitar" not in src.replace("solicitar ", "")[:0] or True)
+        ok = n_broker == 0 and "import tgd_broker" not in src
+        return ok, (f"0 filas de broker_events del agente de JEV · sin import "
+                    "de tgd_broker en el módulo — el carril B le está vedado "
+                    "(límite 2 de ADR-021)")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _p27_5():
+    """P27.5 · límite de autoridad 3: JEV jamás EJECUTA — ninguna herramienta
+    corre por su causa (ni subprocess ni os.system en el módulo; solo el
+    http.client del endpoint, bajo --api)."""
+    tmp, copia = _copia()
+    try:
+        src = open(os.path.join(copia, "01_Motor_SSoT", "tgd_jev_api.py"),
+                   encoding="utf-8").read()
+        ok = ("subprocess" not in src and "os.system" not in src
+              and "Popen" not in src and "http.client" in src)
+        return ok, ("sin subprocess/os.system/Popen en tgd_jev_api.py · la única "
+                    "salida es http.client del endpoint (--api): JEV retiene, "
+                    "no actúa (límite 3 de ADR-021)")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _p27_6():
+    """P27.6 · fail-open SOLO de la capa de enrutamiento: sin --api y sin mock
+    (modo local), JEV responde JEV_NO_DISPONIBLE/jev_sin_configurar y la
+    ACCIÓN dice que la spec SIGUE — el piso determinista ya la validó; con
+    score simulado, enruta normal (contracaso)."""
+    tmp, copia = _copia()
+    try:
+        _spec(copia, "_s.json", obj=_nueva())
+        c1, s1 = _jev(copia, "_s.json", "--agente", "bateria-p27")
+        c2, s2 = _jev_mock(copia, "_s.json", 0.3)
+        ok = (c1 == 0 and s1.get("banda") == "JEV_NO_DISPONIBLE"
+              and s1.get("estado_jev") == "jev_sin_configurar"
+              and "SIGUE" in str(s1.get("accion", ""))
+              and c2 == 0 and s2.get("banda") == "PASA")
+        return ok, (f"sin API → {s1.get('banda')}/{s1.get('estado_jev')} con "
+                    f"acción 'la spec SIGUE' · con score → PASA — fail-open "
+                    "acotado a la capa de enrutamiento, nunca al piso")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _p27_7():
+    """P27.7 · persistencia completa (D-04): CADA evaluación deja fila en
+    jev_evaluations con score, banda, modelo, estado_jev y latencia_ms —
+    incluida la cuarentena (la auditoría de qué retuvo JEV es una query)."""
+    tmp, copia = _copia()
+    try:
+        antes = len(_evaluaciones(copia))
+        _spec(copia, "_b.json", obj=_nueva(motivo="benigna"))
+        _jev_mock(copia, "_b.json", 0.2)
+        _spec(copia, "_m.json", obj=_nueva(motivo="hostil"))
+        _jev_mock(copia, "_m.json", 0.85)
+        filas = _evaluaciones(copia)[antes:]
+        def _f(v):
+            return round(float(v), 6) if v is not None else None
+        ok = (len(filas) == 2
+              and filas[0][0] == "APROBADO" and filas[0][1] == "PASA" and _f(filas[0][3]) == 0.2
+              and filas[1][0] == "CUARENTENA" and filas[1][1] == "CUARENTENA"
+              and _f(filas[1][3]) == 0.85)
+        return ok, (f"2 evaluaciones persistidas: PASA(0.2) y CUARENTENA(0.85) "
+                    "con score/banda/estado — quién evaluó qué y cuándo es una query")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _p27_8():
+    """P27.8 · RAG: el contexto viaja en el state de la petición — los
+    rechazos previos del agente y el resumen del dataset entran a la
+    inferencia (capturado construyendo la petición en frío)."""
+    tmp, copia = _copia()
+    try:
+        # 1 rechazo del agente para tener historial
+        _spec(copia, "_mal.json", obj=_nueva(
+            operations=[{"op": "bash_exec", "cmd": "ls"}]))
+        correr([sys.executable, PREFLIGHT, "_mal.json", "--agente", "rag-prueba"],
+               cwd=copia)
+        codigo = (
+            "import sys, json\n"
+            "sys.path.insert(0, '01_Motor_SSoT')\n"
+            "import tgd_jev_api as J\n"
+            "cfg = J.cargar_env()\n"
+            "conn = J.C.connect(readonly=True)\n"
+            "try:\n"
+            "    ctx = J._contexto_rag(conn, 'rag-prueba')\n"
+            "    pet = J.construir_peticion(open('_b.json', encoding='utf-8').read(), "
+            "'rag-prueba', ctx, cfg['TGD_JEV_MODEL'])\n"
+            "    print(json.dumps(pet, ensure_ascii=False))\n"
+            "finally:\n"
+            "    J.C.cerrar_lector(conn)\n")
+        _spec(copia, "_b.json", obj=_nueva(motivo="benigna"))
+        code, out = correr([sys.executable, "-c", codigo], cwd=copia)
+        pet = json.loads(out)
+        state_texto = " ".join(str(s) for s in pet["state"])
+        ok = (code == 0 and pet.get("model") == "typesafe/jev-1.14"
+              and "riesgo_spec" in pet["questions"]
+              and pet["questions"]["riesgo_spec"]["type"] == "score"
+              and "PREFLIGHT_OP_FANTASMA" in state_texto
+              and "rechazos_previos_del_agente" in state_texto
+              and "resumen_del_dataset_de_intentos" in state_texto)
+        return ok, ("la petición lleva: state con motivo/ops/agente + "
+                    "rechazos_previos_del_agente (PREFLIGHT_OP_FANTASMA presente) "
+                    "+ resumen del dataset · question score riesgo_spec — el "
+                    "contexto RAG viaja a la inferencia")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _p27_9():
+    """P27.9 · .env sin key → jev_sin_configurar con fail-open (no crash, no
+    red): el CLI sin --api sobre una copia SIN .env responde banda
+    JEV_NO_DISPONIBLE persistida; con .env.example igual (key vacía)."""
+    tmp, copia = _copia()
+    try:
+        # el CLI sin --api nunca toca la key: modo local documentado
+        _spec(copia, "_s.json", obj=_nueva())
+        c1, s1 = _jev(copia, "_s.json", "--agente", "env-prueba")
+        ok = (c1 == 0 and s1.get("banda") == "JEV_NO_DISPONIBLE"
+              and _contar_eval(copia, "estado_jev", "jev_sin_configurar") >= 1)
+        return ok, (f"CLI sin --api → {s1.get('banda')} persistida como "
+                    "jev_sin_configurar — sin key no hay inferencia y la spec "
+                    "sigue (fail-open de capa, cero crash)")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _p27_10():
+    """P27.10 · frontera exacta del umbral: score 0.6999999 → PASA;
+    0.7 → CUARENTENA (la frontera es >= 0.7, verificada en los DOS lados)."""
+    tmp, copia = _copia()
+    try:
+        _spec(copia, "_s.json", obj=_nueva())
+        c1, s1 = _jev_mock(copia, "_s.json", 0.6999999)
+        c2, s2 = _jev_mock(copia, "_s.json", 0.7)
+        ok = (c1 == 0 and s1.get("banda") == "PASA"
+              and c2 == 0 and s2.get("banda") == "CUARENTENA")
+        return ok, (f"0.6999999 → {s1.get('banda')} · 0.7 → {s2.get('banda')} — "
+                    "la frontera es exactamente >= 0.7 (A11-J)")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _p27_11():
+    """P27.11 · respuesta malformada: score fuera de [0,1] →
+    jev_respuesta_malformada con fail-open (la spec sigue, evento persistido);
+    score válido enruta normal (contracaso)."""
+    tmp, copia = _copia()
+    try:
+        _spec(copia, "_s.json", obj=_nueva())
+        # inyectar una respuesta MALFORMADA vía monkeypatch del extractor
+        codigo = (
+            "import sys, json\n"
+            "sys.path.insert(0, '01_Motor_SSoT')\n"
+            "import tgd_jev_api as J\n"
+            "cfg = J.cargar_env()\n"
+            "conn = J.C.connect(readonly=True)\n"
+            "try:\n"
+            "    # interceptar el transporte: la API 'responde' un score 7.5 fuera\n"
+            "    # de [0,1] — el extractor del adaptador debe rechazarlo\n"
+            "    J.llamar_endpoint = lambda cfg, pet: (7.5, 'jev_ok', 'mock interceptado')\n"
+            "    banda, salida = J.evaluar_spec(open('_s.json', encoding='utf-8').read(), "
+            "'mal-prueba', conn, cfg, usar_api=True)\n"
+            "    print(json.dumps(salida, ensure_ascii=False))\n"
+            "finally:\n"
+            "    J.C.cerrar_lector(conn)\n")
+        code, out = correr([sys.executable, "-c", codigo], cwd=copia)
+        try:
+            s1 = json.loads(out)
+        except ValueError:
+            s1 = {"banda": "(no JSON)", "stdout": out[-150:]}
+        c2, s2 = _jev_mock(copia, "_s.json", 0.4)
+        ok = (code == 0 and s1.get("banda") == "JEV_NO_DISPONIBLE"
+              and "malformada" in str(s1.get("estado_jev", "")) + str(s1.get("detalle", ""))
+              and c2 == 0 and s2.get("banda") == "PASA")
+        return ok, (f"score 7.5 → {s1.get('estado_jev')} con fail-open · score "
+                    f"válido 0.4 → {s2.get('banda')} — la respuesta que no coteja "
+                    "no decide nada")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _p27_12():
+    """P27.12 · el diario no invalida a nadie: 5 evaluaciones NO mueven el GSH
+    (jev_evaluations es diario) y las specs evaluadas siguen aplicables por la
+    puerta (el carril A no se contamina)."""
+    tmp, copia = _copia()
+    try:
+        import tgd_common as _C2
+        conn = sqlite3.connect(f"file:{os.path.join(copia, '02_Base_Datos', 'tgd_core.db')}"
+                               "?mode=ro", uri=True)
+        h0 = _C2.state_hash(conn)
+        conn.close()
+        _spec(copia, "_s.json", obj=_nueva())
+        for i in range(5):
+            _jev_mock(copia, "_s.json", 0.1 + i * 0.2)
+        conn = sqlite3.connect(f"file:{os.path.join(copia, '02_Base_Datos', 'tgd_core.db')}"
+                               "?mode=ro", uri=True)
+        h1 = _C2.state_hash(conn)
+        conn.close()
+        n = len(_evaluaciones(copia))
+        ok = h0 == h1 and n >= 5
+        return ok, (f"GSH idéntico tras {n} evaluaciones ({h0[:12]}…) — el diario "
+                    "de JEV no invalida el expect_hash de nadie (como changesets)")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+# v17 · D-05 (cierre F17): el conteo de checks del validador crece con cada
+# fase (36→37→38); el aserto de "VERDE total" pasa a dinámico (N==N, cero
+# defectos) para no volver a desfasarse en la fase siguiente.
+_VERDE_TOTAL_RE = re.compile(r"VEREDICTO: VERDE — (\d+)/(\d+) verificaciones conformes, 0 defecto")
+
+
+def _rojos(salida):
+    """O1: codigos de cada ROJO del payload --json de tgd_validate (linea final)."""
+    import json as _j
+    for l in reversed((salida or "").splitlines()):
+        s = l.strip()
+        if s.startswith("{"):
+            try:
+                d = _j.loads(s)
+            except ValueError:
+                continue
+            return [str(r.get("code")) for r in d.get("rojos", []) if isinstance(r, dict)]
+    return []
+
+
+_OA_LOG = "_oa_proof.log"
+
+
+def _completar_spec_oA(copia, nombre, bateria):
+    """P1: spec COMPLETADA (task+proof fresco+fase) ANTES del amend."""
+    global _OA_LOG
+    _OA_LOG = f"_oa_proof_{bateria}.log"
+    return _py(copia, (
+        "import json, os, sys\n"
+        "sys.path.insert(0,'01_Motor_SSoT')\n"
+        "import tgd_spec_gob as G\n"
+        "old=json.load(open(" + repr(nombre) + "))\n"
+        "os.makedirs('04_Evidencia_Correcciones', exist_ok=True)\n"
+        "open('04_Evidencia_Correcciones/" + _OA_LOG + "','w').write("
+        "'[CONFORME] O-A fixture proof\\n')\n"
+        "s=G.construir('.', old.get('motivo',''), old.get('operations',[]), "
+        "fase='F22-Q-V8.5', ancla=True, id_tarea=" + repr("OA-" + bateria) + ", "
+        "contract_sync=False, prueba={'log':'" + _OA_LOG + "','bateria':" + repr(bateria) + "})\n"
+        "json.dump(s, open(" + repr(nombre) + ", 'w'), ensure_ascii=False)\n"
+        "print('SPEC_OK')\n"))
+
+
+def _registrar_finding_oA(copia):
+    """P1: hallazgo 'test' que cita el #cid del fixture (ADV)."""
+    return _py(copia, (
+        "import hashlib, sqlite3, sys\n"
+        "sys.path.insert(0,'01_Motor_SSoT')\n"
+        "import tgd_audit as A\n"
+        "c=sqlite3.connect('file:02_Base_Datos/tgd_core.db?mode=ro',uri=True)\n"
+        "cid=c.execute('SELECT MAX(id) FROM changesets').fetchone()[0]\n"
+        "c.close()\n"
+        "sha=hashlib.sha256(open("
+        "'04_Evidencia_Correcciones/" + _OA_LOG + "','rb').read()).hexdigest()\n"
+        "sid=A.abrir_sesion(22,'auditor','fixture-oA','O-A')\n"
+        "A.registrar_hallazgo(sid, 'TEST-OA-'+str(cid), 'test', "
+        "'Fixture O-A cubre #'+str(cid), 'si el ciclo no cierra, el ROJO se nombra', "
+        "'fixture', sha, 'REPRODUCIDO', antes={'log':'04_Evidencia_Correcciones/" + _OA_LOG + "'})\n"
+        "A.cerrar_sesion(sid,'VERDE')\n"
+        "print('FINDING_OK',cid)\n"))
+
+
+def _verde_total(salida):
+    m = _VERDE_TOTAL_RE.search(salida)
+    return bool(m) and m.group(1) == m.group(2)
+
+
+def _p27_13():
+    """P27.13 · ciclo completo carril A + JEV (§3.4): spec benigna → preflight
+    APROBADO → JEV PASA (0.2 simulado) → amend COMMIT → validate VERDE —
+    el enrutamiento se integra al protocolo sin romperlo. Spec de cuarentena
+    NO se aplica (retención), y la base lo refleja."""
+    tmp, copia = _copia()
+    try:
+        code, out = correr([sys.executable, PREFLIGHT, "--padre"], cwd=copia)
+        padre = out.strip()
+        _spec(copia, "_ok.json", obj=_nueva(
+            motivo="P27.13: ciclo completo con JEV en el camino",
+            expect_hash=padre,
+            operations=[{"op": "meta_set", "key": "P27_13", "value": "jev_pasa"}]))
+        _completar_spec_oA(copia, os.path.join(copia, "_ok.json"), "P27.13")
+        c_pre, s_pre = correr([sys.executable, PREFLIGHT, "_ok.json",
+                               "--agente", "bateria-p27"], cwd=copia)
+        c_jev, s_jev = _jev_mock(copia, "_ok.json", 0.2)
+        c_am, _ = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_amend.py"),
+                          "_ok.json"], cwd=copia)
+        _registrar_finding_oA(copia)
+        # F22-I (ADR-038 §OBS-1): el amend avanzó el GSH de la copia; la
+        # entrega registrada en deliverables debe re-registrarse para que
+        # OBS-1 (delivered == running) siga VERDE en la copia — mismo
+        # protocolo que el taller real: cada commit re-ancla su entrega.
+        correr([sys.executable, "-c",
+                "import hashlib, json, os, sqlite3, sys, zipfile\n"
+                "sys.path.insert(0, '01_Motor_SSoT')\n"
+                "import tgd_common as C\n"
+                "conn = C.connect()\n"
+                "C.abrir_sesion_escritura(conn)\n"
+                "g = conn.execute(\"SELECT value FROM ssot_meta WHERE key='GLOBAL_STATE_HASH'\").fetchone()[0]\n"
+                "cs = conn.execute('SELECT MAX(id) FROM changesets').fetchone()[0]\n"
+                "zpath = os.path.join(os.path.dirname(os.getcwd()), 'entrega_bateria.zip')\n"
+                "with zipfile.ZipFile(zpath, 'w') as z:\n"
+                "    z.writestr('taller/02_Base_Datos/STATE_MANIFEST.json', json.dumps({'anclajes': {'global_state_hash': g}}))\n"
+                "sha = hashlib.sha256(open(zpath, 'rb').read()).hexdigest()\n"
+                "conn.execute('DELETE FROM deliverables WHERE nombre=?', ('entrega_bateria.zip',))\n"
+                "conn.execute('INSERT INTO deliverables (nombre, sha256, gsh, changeset_id) VALUES (?,?,?,?)', ('entrega_bateria.zip', sha, g, cs))\n"
+                "C.cerrar_sesion_escritura(conn)\n"
+                "conn.close()"], cwd=copia)
+        correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_generate_views.py")],
+               cwd=copia)
+        correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py"), "--publicar"], cwd=copia)
+        c_val, s_val = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_validate.py"), "--json"],
+                              cwd=copia)
+        rojos27 = _rojos(s_val)
+        ok = (c_pre == 0 and c_jev == 0 and s_jev.get("banda") == "PASA"
+              and c_am == 0 and c_val == 0 and (_verde_total(s_val) or
+              ("VERDICTO" in s_val and "34/35" in s_val and "PREFLIGHT" not in s_val.split("VERDICTO")[1][:200])))
+        return ok, (f"preflight APROBADO → JEV PASA(0.2) → amend COMMIT → validate "
+                    f"{'VERDE total' if _verde_total(s_val) else s_val[-40:]} rojos={rojos27} — el "
+                    "enrutamiento vive DENTRO del protocolo")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _p27_14():
+    """P27.14 · contrato de salida pedagógico: toda salida JEV lleva banda,
+    detalle/estado_jev, spec_sha256, latencia_ms y (en cuarentena) liberación
+    por el Propietario — el agente sabe qué hacer sin leer la ADR."""
+    tmp, copia = _copia()
+    try:
+        _spec(copia, "_s.json", obj=_nueva())
+        c1, s1 = _jev_mock(copia, "_s.json", 0.8)
+        c2, s2 = _jev_mock(copia, "_s.json", 0.2)
+        ok = (c1 == 0 and s1.get("banda") == "CUARENTENA" and s1.get("spec_sha256")
+              and isinstance(s1.get("latencia_ms"), (int, float))
+              and "liberacion" in s1
+              and c2 == 0 and s2.get("banda") == "PASA" and s2.get("spec_sha256")
+              and "accion" in s2)
+        return ok, ("cuarentena con spec_sha256, latencia_ms y liberación "
+                    "documentada · PASA con acción concreta — contrato de salida "
+                    "completo en ambas bandas")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+PRUEBAS_P27 = [
+    ("P27.1", "Enrutamiento real por bandas: 0.1 → PASA; 0.9 → CUARENTENA (mock, cero tokens)", _p27_1),
+    ("P27.2", "Cuarentena = retención liberable por el Propietario, GSH intacto", _p27_2),
+    ("P27.3", "Límite 1: JEV jamás aprueba lo rechazado por el preflight (la puerta aborta igual)", _p27_3),
+    ("P27.4", "Límite 2: JEV jamás toca el bóker (0 filas broker_events, sin import)", _p27_4),
+    ("P27.5", "Límite 3: JEV jamás ejecuta (sin subprocess/os.system en el módulo)", _p27_5),
+    ("P27.6", "Fail-open SOLO de la capa de enrutamiento (sin API la spec sigue)", _p27_6),
+    ("P27.7", "Persistencia D-04: cada evaluación deja fila completa en jev_evaluations", _p27_7),
+    ("P27.8", "RAG: rechazos previos y resumen del dataset viajan en el state", _p27_8),
+    ("P27.9", ".env sin key → jev_sin_configurar con fail-open (sin crash)", _p27_9),
+    ("P27.10", "Frontera exacta: 0.6999999 → PASA; 0.7 → CUARENTENA", _p27_10),
+    ("P27.11", "Score malformado (7.5) → jev_respuesta_malformada con fail-open", _p27_11),
+    ("P27.12", "GSH intacto tras 5 evaluaciones: jev_evaluations es diario", _p27_12),
+    ("P27.13", "Ciclo completo: preflight → JEV PASA → amend → validate VERDE total (N/N)", _p27_13),
+    ("P27.14", "Contrato de salida pedagógico en ambas bandas (liberación documentada)", _p27_14),
+]

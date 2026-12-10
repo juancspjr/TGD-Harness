@@ -1,0 +1,18 @@
+{
+ "adquiridas": 1,
+ "dominio": "fixture_negativo",
+ "fallidas": 0,
+ "fuentes": [
+  {
+   "clase": "inline",
+   "detalle": "fuente inline leída",
+   "fuente": "pares",
+   "ok": true,
+   "resumen": {
+    "bytes": 21
+   },
+   "sha256": "149ed792bc4cc2665fc46b0f2de6f0bf8226a4c158f5bf22c59a2abcd0e22634"
+  }
+ ],
+ "mecanismo": "M1_adquisicion"
+}

@@ -1,0 +1,19 @@
+{
+ "binding": {
+  "clave": "dominio_evaluador::generico",
+  "descripcion": "evaluador de dominio generico · nivel medicion_reproducible · instrumentos: cotejos SQL ejecutables, mutación declarada con violación observada, cobertura por regla",
+  "tipo_valor": "entidad",
+  "valor": "autoeval@instalador"
+ },
+ "dominio": "generico",
+ "evaluador": "autoeval@instalador",
+ "instrumentos": [
+  "cotejos SQL ejecutables",
+  "mutación declarada con violación observada",
+  "cobertura por regla"
+ ],
+ "mecanismo": "M4_evaluador",
+ "nivel_probatorio": "medicion_reproducible",
+ "proponente": "instalador@v83",
+ "techo_adr050": "identidad externa sin verificación criptográfica; el motor registra separación + jerarquía; colusión de firmantes fuera por diseño"
+}

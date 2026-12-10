@@ -1,0 +1,53 @@
+{
+  "at": "2026-12-06T20:56:09.597Z",
+  "session": {
+    "clock": "inactiva · último artefacto hace 294s · America/Caracas",
+    "zone": "America/Caracas",
+    "board": [
+      {
+        "label": "Propuestapropuesta",
+        "n": 7
+      },
+      {
+        "label": "En puerta",
+        "n": 1
+      },
+      {
+        "label": "Aplicada",
+        "n": 0
+      },
+      {
+        "label": "Verificada",
+        "n": 6
+      }
+    ],
+    "branches": 40,
+    "firstBranchDate": "04/12/2026, 05:51",
+    "flowDates": [
+      "N-HANDOFFnecesidad handoff · etapa Preflightpreflight · desde 05/12/2026, 20:31 · sin changesetchangeset · fuente AGENTS.md · estado/HANDOFF_*.json · estado/CIERRE_*.md · harnessharness.config.json",
+      "sin evidenciaevidencia de archivos completos: solo hash, operación y checkcheck"
+    ]
+  },
+  "snapshot": {
+    "board": {
+      "en_puerta": 1,
+      "propuesta": 7,
+      "verificada": 6
+    },
+    "branches": 524,
+    "lastEventTs": "2026-12-06T20:51:23.000Z",
+    "flowNeeds": 14
+  },
+  "battery": {
+    "code": "ADVERSARIAL-VERIFIED",
+    "status": "green",
+    "detail": "corrida registrada en evidencia; no se fuerza verde",
+    "artifact": "estado/PACKAGE_FINAL.out",
+    "sha256": "c68406d08ef7c661af43665644887680bf4f8097252b4c9ae823cd933283118b"
+  },
+  "audit": {
+    "incidents": 80,
+    "batteryDisplay": "",
+    "beforeAfter": "leyendo expediente…"
+  }
+}

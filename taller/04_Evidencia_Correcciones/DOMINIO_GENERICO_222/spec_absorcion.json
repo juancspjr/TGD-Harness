@@ -1,0 +1,274 @@
+{
+ "expect_hash": "31036d58a9b023887aed0a17fea2d4dd2fcd2ec5ff446f4a358488f332c9ff8f",
+ "impacto": {
+  "no_visibles": [
+   "ADR-T14-GENERICO-001",
+   "d_generico_fuentes",
+   "d_items",
+   "p_generico_fuentes",
+   "p_items"
+  ],
+  "nodos": [],
+  "nodos_transitivos": []
+ },
+ "motivo": "F22-Q-V46 (runner T14, dominio generico): absorción automática vía mecanismos M0-M4 — 3 regla(s), 2 proceso(s) de ingesta, 2 almacén(es), evaluador autoeval@instalador (nivel medicion_reproducible); fuentes ancladas por M1 (1); EVAL3 3/3 EJECUTADO (positiva+negativa ROJA+ausencia).",
+ "operations": [
+  {
+   "decision_txt": "Demostración de absorción sin dominio real: 3 reglas triviales verificables por cotejo SQL directo. Cada regla declara positiva, mutación negativa y cobertura para EVAL3: el hijo nace sabiendo absorber y sabiendo fallar.",
+   "domain": "arquitectura",
+   "estado": "accepted",
+   "evaluador_id": "autoeval@instalador",
+   "fecha": "2026-12-02",
+   "id": "ADR-T14-GENERICO-001",
+   "op": "decision_upsert",
+   "proponente_id": "instalador@v83",
+   "title": "Dominio mínimo neutro (instalación desnuda)"
+  },
+  {
+   "criteria": [
+    {
+     "code": "C-GENERICO-R-MIN-01",
+     "cotejo": "SELECT COUNT(*) FROM items WHERE valor > umbral",
+     "criterion": "todo valor ≤ umbral",
+     "decision_id": "ADR-T14-GENERICO-001",
+     "severity": "advertencia"
+    },
+    {
+     "code": "C-GENERICO-R-MIN-02",
+     "cotejo": "SELECT COUNT(*) FROM items WHERE umbral <= 0",
+     "criterion": "umbral estrictamente positivo",
+     "decision_id": "ADR-T14-GENERICO-001",
+     "severity": "advertencia"
+    },
+    {
+     "code": "C-GENERICO-R-MIN-03",
+     "cotejo": "SELECT COUNT(*) FROM items WHERE item IS NULL OR valor IS NULL",
+     "criterion": "sin celdas vacías",
+     "decision_id": "ADR-T14-GENERICO-001",
+     "severity": "advertencia"
+    }
+   ],
+   "op": "criteria_insert"
+  },
+  {
+   "fuente": "04_Evidencia_Correcciones/DOMINIO_GENERICO_222/criterios_estado.json",
+   "fuente_sha256": "b262dc31e18d6d7613107f28727e65a5e94b669a67dd211ea4522dae008ab9b7",
+   "op": "criteria_evidence_upsert"
+  },
+  {
+   "elements": [
+    {
+     "formato_dominio": "64 hex (sha256)",
+     "id": "generico_fuente_sha256",
+     "ref_decision": "ADR-T14-GENERICO-001",
+     "regla": "ancla criptográfica de fuente adquirida por M1 (dominio generico)"
+    },
+    {
+     "formato_dominio": "markdown · csv · json · inline",
+     "id": "generico_fuente_clase",
+     "ref_decision": "ADR-T14-GENERICO-001",
+     "regla": "clase de la fuente adquirida por M1 (dominio generico)"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "items_item",
+     "ref_decision": "ADR-T14-GENERICO-001",
+     "regla": "columna item de la tabla de ingesta items del dominio generico"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "items_valor",
+     "ref_decision": "ADR-T14-GENERICO-001",
+     "regla": "columna valor de la tabla de ingesta items del dominio generico"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "items_umbral",
+     "ref_decision": "ADR-T14-GENERICO-001",
+     "regla": "columna umbral de la tabla de ingesta items del dominio generico"
+    }
+   ],
+   "op": "element_insert"
+  },
+  {
+   "literals": [
+    {
+     "fuente": "tabla_generico",
+     "literal": "fuentes_generico"
+    },
+    {
+     "fuente": "tabla_generico",
+     "literal": "items"
+    }
+   ],
+   "op": "literal_insert"
+  },
+  {
+   "description": "proceso de adquisición M1: ancla las fuentes del dominio generico por sha256",
+   "id": "p_generico_fuentes",
+   "level": 1,
+   "name": "fuentes_generico",
+   "op": "process_insert"
+  },
+  {
+   "description": "proceso de ingesta de items (dominio generico, fuente items)",
+   "id": "p_items",
+   "level": 1,
+   "name": "items",
+   "op": "process_insert"
+  },
+  {
+   "description": "almacén de fuentes ancladas por M1 (dominio generico): un registro por sha256",
+   "id": "d_generico_fuentes",
+   "name": "fuentes_generico",
+   "op": "store_insert",
+   "tech": "sqlite",
+   "writer": "p_generico_fuentes"
+  },
+  {
+   "description": "almacén de ingesta items (dominio generico)",
+   "id": "d_items",
+   "name": "items",
+   "op": "store_insert",
+   "tech": "sqlite",
+   "writer": "p_items"
+  },
+  {
+   "motivo": "escritor primario: anclas de fuentes M1 (dominio generico)",
+   "op": "store_writer_declare",
+   "primario": true,
+   "registro": "*",
+   "store_id": "d_generico_fuentes",
+   "writer": "p_generico_fuentes"
+  },
+  {
+   "motivo": "escritor primario: ingesta de items por M1 (dominio generico)",
+   "op": "store_writer_declare",
+   "primario": true,
+   "registro": "*",
+   "store_id": "d_items",
+   "writer": "p_items"
+  },
+  {
+   "composicion": "generico_fuente_sha256 + generico_fuente_clase",
+   "destino": "d_generico_fuentes",
+   "etiqueta": "F-GENERICO-FUENTES",
+   "nivel": 3,
+   "op": "flow_add",
+   "origen": "p_generico_fuentes"
+  },
+  {
+   "composicion": "items_item + items_valor + items_umbral",
+   "destino": "d_items",
+   "etiqueta": "F-GENERICO-items",
+   "nivel": 3,
+   "op": "flow_add",
+   "origen": "p_items"
+  },
+  {
+   "entities": [
+    {
+     "descripcion": "evaluador de dominio generico · nivel medicion_reproducible · instrumentos: cotejos SQL ejecutables, mutación declarada con violación observada, cobertura por regla · nivel probatorio medicion_reproducible",
+     "id": "autoeval@instalador",
+     "kind": "rol",
+     "name": "Evaluador de dominio generico",
+     "ref_decision": "ADR-T14-GENERICO-001"
+    }
+   ],
+   "op": "entity_upsert"
+  },
+  {
+   "composicion": "generico_fuente_sha256 + generico_fuente_clase",
+   "op": "store_record_upsert",
+   "registro": "1ff13cb1d9d214a346f1d942b85ba5afc3e4693bd33357f33a9e56a9014df37e",
+   "store_id": "d_generico_fuentes"
+  },
+  {
+   "bindings": [
+    {
+     "clave": "generico_norma",
+     "descripcion": "norma rectora del dominio generico",
+     "ref_decision": "ADR-T14-GENERICO-001",
+     "tipo_valor": "decision",
+     "valor": "ADR-T14-GENERICO-001"
+    },
+    {
+     "clave": "dominio_evaluador::generico",
+     "descripcion": "evaluador de dominio generico · nivel medicion_reproducible · instrumentos: cotejos SQL ejecutables, mutación declarada con violación observada, cobertura por regla",
+     "ref_decision": "ADR-T14-GENERICO-001",
+     "tipo_valor": "entidad",
+     "valor": "autoeval@instalador"
+    },
+    {
+     "clave": "generico_fuente_01",
+     "descripcion": "fuente items anclada por M1 (dominio generico)",
+     "ref_decision": "ADR-T14-GENERICO-001",
+     "tipo_valor": "registro",
+     "valor": "1ff13cb1d9d214a346f1d942b85ba5afc3e4693bd33357f33a9e56a9014df37e"
+    }
+   ],
+   "op": "bindings_upsert"
+  },
+  {
+   "edges": [
+    {
+     "destino": "p_generico_fuentes",
+     "origen": "ADR-T14-GENERICO-001",
+     "tipo_arista": "autoriza"
+    },
+    {
+     "destino": "d_generico_fuentes",
+     "origen": "p_generico_fuentes",
+     "tipo_arista": "usa"
+    },
+    {
+     "destino": "p_items",
+     "origen": "ADR-T14-GENERICO-001",
+     "tipo_arista": "autoriza"
+    },
+    {
+     "destino": "d_items",
+     "origen": "p_items",
+     "tipo_arista": "usa"
+    },
+    {
+     "destino": "CRIT:C-GENERICO-R-MIN-01",
+     "origen": "ADR-T14-GENERICO-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "CRIT:C-GENERICO-R-MIN-02",
+     "origen": "ADR-T14-GENERICO-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "CRIT:C-GENERICO-R-MIN-03",
+     "origen": "ADR-T14-GENERICO-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "autoeval@instalador",
+     "origen": "ADR-T14-GENERICO-001",
+     "tipo_arista": "valida"
+    }
+   ],
+   "op": "dependency_add"
+  },
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "changeset_id": 1836,
+     "criterio_completitud": "criteria 3 + processes 2 + stores 2 + bindings 3 + EVAL3 (3/3 EJECUTADO: positiva+negativa ROJA+ausencia) + M4 formalizado",
+     "estado": "completada",
+     "evidencia": "journal M1/M2/M3/M4 (m1_adquisicion.json, m2_contratos.json, m3_cotejos.json, m4_evaluador.json, criterios_estado.json) + changeset por la puerta (tgd_amend)",
+     "fase": "F22-Q-V46",
+     "id": "F22-Q-V46-GENERICO",
+     "objetivo": "Absorber el dominio generico por los mecanismos T14 (M0-M4) — spec generada por el runner",
+     "prioridad": 1
+    }
+   ]
+  }
+ ],
+ "spec_version": "1.0"
+}

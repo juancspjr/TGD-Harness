@@ -1,0 +1,6 @@
+TGD #829 · cierre de deuda de documentación de los ciclos 68/69
+[CONFORME] INFORME_CICLO_68/69 y PLAN_CICLO_69/70 escritos en estado/ con O_EXCL
+[CONFORME] CIERRE_736_SUPERSEDE_AMEND: tail derivado 662e9109 == state_hash_after(#736)
+[CONFORME] EXCEPCION_ARBITRO_825.cierre_ventana: nid 828, fecha 2026-11-22
+[CONFORME] inventario 0 fuera, 297 históricos; clases EXCEPCION y CONTEXTO_FALLA2
+[CONFORME] OBS-1 NO fabricado: recibo externo escalado

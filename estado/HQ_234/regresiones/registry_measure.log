@@ -1,0 +1,22 @@
+﻿{
+  "file": "estado/FRONTEND_233/REGISTRY.json",
+  "sha256": "3501c988b49d12bcb5eeb3af77bf52ee3f32788922f5be30518d6857d69ebc23",
+  "resumen": {
+    "gobernadas": 23,
+    "gobernadas_instaladas": 21,
+    "gobernadas_usadas": 16,
+    "entorno": 8,
+    "entorno_instalado": 8,
+    "instrumentados": 26,
+    "no_instrumentados": 5,
+    "probados_ahora": 3,
+    "sin_evidencia_uso": 0,
+    "sin_contrato": 13
+  },
+  "gates": {
+    "sin_dependencia_ciega": true,
+    "pin_obligatorio": true,
+    "adr_obligatoria": true,
+    "propuesta_valida": true
+  }
+}

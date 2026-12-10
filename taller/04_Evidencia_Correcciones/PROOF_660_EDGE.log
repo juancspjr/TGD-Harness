@@ -1,0 +1,6 @@
+TGD PROOF #660 · H07 ADR-162 y cierre de H01
+[CONFORME] H07: la arista ADR-162 -valida-> CRIT:CRIT-083-3 une dos nodos declarados (ADR y entidad CRIT); ADR-162 deja de ser huérfano
+[CONFORME] H01: las vistas se regeneran después del último write (finding #659) y el manifiesto firma la versión vigente; TGD_07 deja de estar stale
+[CONFORME] GATE-PLAN: task CIERRE-660 completada en F22-Q-V9 con changeset_id 660 y evidencia PROOF_660_EDGE.log
+[REGISTRADO] el proof nace antes de la spec; el sandbox² A==B se certifica en SB660
+VEREDICTO: CONFORME · cierre de H07/H01 sin tocar la ley

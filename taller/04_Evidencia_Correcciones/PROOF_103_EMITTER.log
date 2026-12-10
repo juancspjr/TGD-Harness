@@ -1,0 +1,11 @@
+[CONFORME] TGD #103 · la reposición del árbitro se corta en el emisor: sin divergencia real no hay propuesta.
+
+[CAUSA MEDIDA] tgd_amend.py:868-871 crea una pattern_proposal cuando clasificar_op devuelve «variante», incluso con `campos_divergentes=[]`. El resolver acepta esa variante vacía, el nuevo changeset vuelve a disparar el gate y genera otra propuesta vacía: reposición infinita (56 pendientes estables).
+
+[NEGATIVA ANTES] En copia SB102: 56 pendientes, 1020 changesets; aceptar una propuesta dejaba 56 pendientes y añadía un changeset (la aceptada generaba otra).
+
+[POSITIVA DESPUÉS] Con el corte en el emisor (variante sin divergencia = conforme, suma éxito y no crea propuesta): dos invocaciones consecutivas del resolver dejan 56→55→54 pendientes y 1020→1021→1022 changesets; una propuesta y un changeset por invocación, sin reposición.
+
+[ALCANCE] No se borran las 56 propuestas históricas: se drenan de una en una con el presupuesto. No se toca el juez.
+
+[NO FABRICADO] Salidas de ejecución real en copia; contadores derivados de SQL.

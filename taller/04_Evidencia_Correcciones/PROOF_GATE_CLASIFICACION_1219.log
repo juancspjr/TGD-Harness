@@ -1,0 +1,12 @@
+PROOF_GATE_CLASIFICACION_1219
+GSH=5bff13f5381bd02817f302059e059728bac791e892cbd2a40c2f90a1c4342f11
+FIXTURE_PACKAGE=SOLO_FARO_FRESHNESS
+FIXTURE_PANEL=SOLO_FARO_FRESHNESS
+POSITIVA={"checks": "sandbox/SB1219_CLASS_TEST/GATE_CHECKS_1219.json", "clasificacion": "sandbox/SB1219_CLASS_TEST/GATE_CLASIFICACION_1219.json", "conversiones": ["DFD-5", "NEW-04"], "cumplimiento": 62, "declaracion": 0, "gsh": "5bff13f5381bd02817f302059e059728bac791e892cbd2a40c2f90a1c4342f11", "n": 62}
+NEGATIVA_UNION=True
+NEGATIVA_PROOF=True
+AUSENCIA_BASE=True
+FARO_HISTORICO={"juez": 0.0, "publicable": false, "motivos": ["JUEZ_HISTORICO"]}
+FARO_ACTUAL={"juez": 1.0, "publicable": true, "compuesto": 0.9754}
+FARO_MUTADO={"juez": 0.0, "publicable": false}
+VEREDICTO=CONFORME

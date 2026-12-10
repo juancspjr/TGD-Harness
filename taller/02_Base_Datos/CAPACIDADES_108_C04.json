@@ -1,0 +1,45 @@
+{
+ "version": "108-C04",
+ "capacidades": [
+  {
+   "id": "C04",
+   "nombre": "plan adaptativo por ciclo",
+   "capa": 4,
+   "adrs": [
+    "ADR-060",
+    "ADR-046",
+    "ADR-048",
+    "ADR-043"
+   ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "6f4f6349f892a6c0a0eb35dabad903707fbc950cf715618709102325335e461a",
+   "gsh_prueba": "48476b0d5c19910aa430015a1c491d2a0ca250914c489a649abb0edc42aaae82",
+   "ventana": "nid:621",
+   "motivo_estado": "C04 COMPLETA: 1/1 criterio EJECUTADO; el plan adaptativo se ejerce en cada ciclo F0-F6 con contexto persistido",
+   "elements_ref": null,
+   "criteria": [
+    "CRIT-021-1",
+    "CRIT-022-1",
+    "CRIT-023-1",
+    "CRIT-024-1",
+    "CRIT-025-1",
+    "CRIT-026-1",
+    "CRIT-027-1",
+    "CRIT-028-1",
+    "CRIT-029-1",
+    "CRIT-030-1",
+    "CRIT-031-1",
+    "CRIT-032-1",
+    "CRIT-034-1",
+    "CRIT-034-10",
+    "CRIT-034-11",
+    "CRIT-034-12",
+    "CRIT-034-13",
+    "CRIT-034-14",
+    "CRIT-034-15",
+    "CRIT-034-16"
+   ]
+  }
+ ]
+}

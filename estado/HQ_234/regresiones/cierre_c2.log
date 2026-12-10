@@ -1,0 +1,9 @@
+﻿C:\Python315\python.exe : [CIERRE] ABORTA en C2 ÔÇö checkpoint guardado; reinvocar reanuda aqu├¡
+En línea: 1 Carácter: 165
++ ... tion).Path; C:\Python315\python.exe -B 06_Herramientas_Auditor\tgd_ci ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([CIERRE] ABORTA...r reanuda aqu├¡:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[CIERRE] F22-Q-V61 ┬À ra├¡z C:\Users\juancarlos\TGD\taller ┬À reanuda en C2
+[CIERRE] C2: FALLO ÔÇö {'aborta': [{'cmd': '01_Motor_SSoT/tgd_generate_views.py', 'code': 0}, {'cmd': '01_Motor_SSoT/tgd_co

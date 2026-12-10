@@ -1,0 +1,30 @@
+{
+ "nota": "C02 COMPLETA 5/5 (#643): criteria + capacidad; contract_sync re-ancla 9 cabeceras",
+ "criterios_estado": {
+  "GATE_NONDETERMINISTIC": ["EJECUTADO", "PROOF_643_C02.log (CIERRE_642 62/62 x2; copia alterada -> META_ANCLA_ROTA)"],
+  "EVIDENCE_CURATION_BIAS": ["EJECUTADO", "PROOF_643_C02.log (2 corridas -> +124 filas = 2x62 checks)"],
+  "SCOPE_LIMITS_DECLARED": ["EJECUTADO", "PROOF_643_C02.log (README con ADR-014; editado -> H01)"],
+  "CODE_AHEAD_OF_DOCS": ["EJECUTADO", "PROOF_643_C02.log (9/9 con Autoriza; sin linea -> refs vacio)"],
+  "SKILL_UNAUTHORIZED": ["EJECUTADO", "PROOF_643_C02.log (4/4 con enmienda; rol fantasma -> 1 detectado)"]
+ },
+ "capacidades": [
+  {
+   "id": "C02",
+   "nombre": "validación multi-elemento por tarea atómica",
+   "capa": 1,
+   "adrs": ["ADR-048", "ADR-060", "ADR-006"],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "741e78df0d0ea102bf26d40484c03691fddf9dabdd53dd7067feb1d935447005",
+   "gsh_prueba": "e0ed0eacac09a968334153e88c0d156271d83c98a7cddb79d63095e3c2547675",
+   "ventana": "5/5 criterios EJECUTADO con dos lados + negativo en copia; gate 62/62 x2; evidencia 2x62 filas; alcance README ADR-014; code-ahead 9 cabeceras; skill 4/4",
+   "motivo_estado": "C02 COMPLETA 5/5 (#643): cada criterio probado con su negativo; el drift NEW-02 pre-sync lo re-ancla contract_sync en el mismo changeset",
+   "elements_ref": null,
+   "criteria": ["GATE_NONDETERMINISTIC", "EVIDENCE_CURATION_BIAS", "SCOPE_LIMITS_DECLARED", "CODE_AHEAD_OF_DOCS", "SKILL_UNAUTHORIZED"],
+   "modules": ["01_Motor_SSoT/tgd_check_54.py", "01_Motor_SSoT/tgd_checks_v2.py", "01_Motor_SSoT/tgd_diagnostic_check.py", "01_Motor_SSoT/tgd_dict_check.py", "01_Motor_SSoT/tgd_tasks_check.py", "01_Motor_SSoT/tgd_validate.py"],
+   "checks": ["ANTI-HARDCODEO", "CICLO-7-PUERTAS", "GATE-PLAN", "TASKS"],
+   "ops": [],
+   "edges": []
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+[CONFORME] TGD ciclo 161 · verificación sin daño colateral: validate y checkpoint
+
+[GSH] 01a1c8f26f4399d51e894c501d109bac2f41d6a4bb72b5ea9d228b14aaa9c883
+[EVIDENCIA] Derivada del SSoT, faro y artefactos; rutas relativas.
+[NEGATIVA] Des-enlazar un techo o borrar el TREN dispara su check.
+[NO FABRICADO] Ningún TECHO se cuenta como EJECUTADO; N6 sigue 0.

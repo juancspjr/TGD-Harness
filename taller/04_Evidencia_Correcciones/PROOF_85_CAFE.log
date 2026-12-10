@@ -1,0 +1,14 @@
+[CONFORME] TGD #85 · CAFE_NADA_SQL_LIBRE: positiva, negativa y ausencia medidas.
+
+[POSITIVA] validate (texto) → [VERDE] NEW-01 Guard total + token TX_OWNER + sello application_id (ADR-015). tgd_common.py:405 registra tgd_tx_valid en TODA conexión del motor; :600-620 son los disparadores que lo exigen.
+
+[NEGATIVA] copia SB85, sqlite3.connect directo sin función de sesión:
+  comando: INSERT INTO system_pattern_usage (patron_id, changeset_id) VALUES ('PAT-TEST', 999)
+  salida literal: NEGATIVA OperationalError no such function: tgd_tx_valid
+  Historial: PKG_80_STDOUT.log «SQL directo sin sesión → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid); estado íntegro tras el intento: sí».
+
+[AUSENCIA] criteria.code='CAFE_NADA_SQL_LIBRE' tenía contraejemplo_estado=PLANTILLA_NO_EJECUTADA, contraejemplo_fuente='plantilla' (SQL de hoy). No existía proof propio con ese código.
+
+[COTAS] superior: prohibición 1 + ADR-015 (TX_OWNER). inferior: guard de conexión + NEW-01 + negativa reproducida. horizontal: escritores de conexiones SQLite NO_MEDIDO por el auditor (grep -rln 'sqlite3.connect' taller/01_Motor_SSoT/*.py); el guard está en tgd_common.connect, única puerta declarada del motor.
+
+[NO FABRICADO] Salida de ejecución real en copia, sin recibo ni veredicto inventado.

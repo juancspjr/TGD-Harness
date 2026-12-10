@@ -1,0 +1,9 @@
+{
+  "nota": "Reauditoría #1193: manuales frescos y cuatro deudas cumplidas",
+  "criterios_estado": {
+    "CRIT-067-1": [
+      "EJECUTADO",
+      "PROOF_REAUDITORIA_1193.log + PROOF_MANUALES_VERIF_1191.log + EVIDENCIAS/F11_ops.json con GSH 70e161f3d5e1: 5 manuales, 12 bloques, rehash y negativas"
+    ]
+  }
+}

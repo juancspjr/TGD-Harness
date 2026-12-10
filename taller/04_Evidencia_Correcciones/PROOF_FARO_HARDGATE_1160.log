@@ -1,0 +1,6 @@
+PROOF_FARO_HARDGATE_1160
+[CONFORME] base verde publicable
+[CONFORME] validate rojo bloquea score
+[CONFORME] batería de otro GSH bloquea score
+[CONFORME] excepción vencida bloquea score
+VEREDICTO=CONFORME

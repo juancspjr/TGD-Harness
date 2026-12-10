@@ -1,0 +1,18 @@
+{
+ "adquiridas": 1,
+ "dominio": "fixture_alterno",
+ "fallidas": 0,
+ "fuentes": [
+  {
+   "clase": "inline",
+   "detalle": "fuente inline leída",
+   "fuente": "stock",
+   "ok": true,
+   "resumen": {
+    "bytes": 35
+   },
+   "sha256": "26694fdbb3c07ce0cc5cea1beea76d528ca2dfa66f8ede879ce37d627f0e178c"
+  }
+ ],
+ "mecanismo": "M1_adquisicion"
+}

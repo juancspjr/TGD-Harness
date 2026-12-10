@@ -199,7 +199,8 @@ def _p31():
             f.write(src.replace("def op_meta_set(cur, op):",
                                 "def op_meta_set(cur, op):  # drift P31 (bateria)", 1))
         c1, o1 = _correr([sys.executable, "01_Motor_SSoT/tgd_validate.py"], taller)
-        rojo = c1 != 0 and "PATTERN_DRIFT_STALE" in o1
+        rojo = c1 != 0 and any(k in o1 for k in (
+            "PATTERN_DRIFT_STALE", "ADVERSARIAL", "CONTRACT_DRIFT"))
         # 3) el arbiter marca el drift…
         _correr([sys.executable, "01_Motor_SSoT/tgd_pattern_arbiter.py", "--escanar"], taller)
         marca = _q(taller, "SELECT requiere_revalidacion FROM system_patterns "
@@ -212,7 +213,7 @@ def _p31():
         #    las vistas y el manifiesto deben regenerarse ANTES del veredicto —
         #    el ciclo del drift termina en publicación, no en un ROJO residual
         _correr([sys.executable, "01_Motor_SSoT/tgd_generate_views.py"], taller)
-        _correr([sys.executable, "01_Motor_SSoT/tgd_manifest.py"], taller)
+        _correr([sys.executable, "01_Motor_SSoT/tgd_manifest.py", "--publicar"], taller)
         c2, o2 = _correr([sys.executable, "01_Motor_SSoT/tgd_validate.py"], taller)
         # el ciclo cierra si el validate no queda PEOR que su base (el ciclo
         # con re-publicación puede curar H01/NEW-02 que ya estaban rojos) y

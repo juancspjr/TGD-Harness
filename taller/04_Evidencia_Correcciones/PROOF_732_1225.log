@@ -1,0 +1,10 @@
+PROOF_732_1225
+SCHEMA=["id", "hallazgo", "categoria", "motivo", "fecha", "plazo", "estado"]
+ABIERTAS=24
+CRITERIO=["EJECUTADO", "PROOF_CICLO_128.log"]
+CHECK_CANONICO=False
+DEUDA=["declarada", "2026-12-05"]
+NEGATIVA_ESQUEMA_SIN_DUENO_FIRMA=True
+AUSENCIA_DEUDA=False
+NOTA_PROPUESTA= | reconciliado por ADR-DEUDA-732-1225: schema real 7 columnas, sin dueño/firma; 24 deudas abiertas; DEBT_UNSIGNED figura EJECUTADO pero no existe check canónico. RESERVADA: requiere decisión firmada del Propietario sobre semántica y tratamiento histórico; no se cierra ni se rellena evidencia ficticia.
+VEREDICTO=CONFORME

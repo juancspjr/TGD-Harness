@@ -1,0 +1,4 @@
+[FALLA] P24.7 (32.9s) :: commit telemetrizado → [VERDE] H02 INMEDIATO sin republish previo: sí; SSOT_META_STALE ausente: sí; tras republish → VEREDICTO: ROJO — 67/72 verificaciones conformes, 5 defecto(s) bloqueante(s) rojos=
+[CONFORME] P25.18 (7.7s) :: 3 rechazos → jsonl 285→288 / tabla 280→283 · borrar 1 línea → ROJO PREFLIGHT_EVIDENCE_INCOMPLETA (sí) · restaurada → check VERDE (criterio 5: la cuenta no puede mentir en ninguna dirección)
+BATERÍA sandbox slice C: PARCIAL/2 conformes
+SANDBOX_C_FALLA

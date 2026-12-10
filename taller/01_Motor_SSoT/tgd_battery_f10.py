@@ -61,6 +61,47 @@ def _rojos(salida):
     return []
 
 
+_OA_LOG = "_oa_proof.log"
+
+
+def _completar_spec_oA(copia, nombre, bateria):
+    """P1: spec COMPLETADA (task+proof fresco+fase) ANTES del amend."""
+    global _OA_LOG
+    _OA_LOG = f"_oa_proof_{bateria}.log"
+    return _py(copia, (
+        "import json, os, sys\n"
+        "sys.path.insert(0,'01_Motor_SSoT')\n"
+        "import tgd_spec_gob as G\n"
+        "old=json.load(open(" + repr(nombre) + "))\n"
+        "os.makedirs('04_Evidencia_Correcciones', exist_ok=True)\n"
+        "open('04_Evidencia_Correcciones/" + _OA_LOG + "','w').write("
+        "'[CONFORME] O-A fixture proof\\n')\n"
+        "s=G.construir('.', old.get('motivo',''), old.get('operations',[]), "
+        "fase='F22-Q-V8.5', ancla=True, id_tarea=" + repr("OA-" + bateria) + ", "
+        "contract_sync=False, prueba={'log':'" + _OA_LOG + "','bateria':" + repr(bateria) + "})\n"
+        "json.dump(s, open(" + repr(nombre) + ", 'w'), ensure_ascii=False)\n"
+        "print('SPEC_OK')\n"))
+
+
+def _registrar_finding_oA(copia):
+    """P1: hallazgo 'test' que cita el #cid del fixture (ADV)."""
+    return _py(copia, (
+        "import hashlib, sqlite3, sys\n"
+        "sys.path.insert(0,'01_Motor_SSoT')\n"
+        "import tgd_audit as A\n"
+        "c=sqlite3.connect('file:02_Base_Datos/tgd_core.db?mode=ro',uri=True)\n"
+        "cid=c.execute('SELECT MAX(id) FROM changesets').fetchone()[0]\n"
+        "c.close()\n"
+        "sha=hashlib.sha256(open("
+        "'04_Evidencia_Correcciones/" + _OA_LOG + "','rb').read()).hexdigest()\n"
+        "sid=A.abrir_sesion(22,'auditor','fixture-oA','O-A')\n"
+        "A.registrar_hallazgo(sid, 'TEST-OA-'+str(cid), 'test', "
+        "'Fixture O-A cubre #'+str(cid), 'si el ciclo no cierra, el ROJO se nombra', "
+        "'fixture', sha, 'REPRODUCIDO', antes={'log':'04_Evidencia_Correcciones/" + _OA_LOG + "'})\n"
+        "A.cerrar_sesion(sid,'VERDE')\n"
+        "print('FINDING_OK',cid)\n"))
+
+
 def _linea(salida):
     import tgd_battery_f8 as F8
     return F8._linea(salida)
@@ -102,13 +143,17 @@ def _p24_7_juez_dentro_del_hash():
             "'P24.7: enmienda real para el ciclo telemetrizado (A9-D04)', "
             "'operations': [{'op': 'meta_set', 'key': 'P24_7', "
             "'value': 'juez_dentro_del_hash'}]}, open(" + repr(os.path.join(copia, "_p247_spec.json")) + ", 'w'))\n"))
-        # 1) consulta confirmada: la telemetría PENDING acompaña a la spec real
+        # 1) consulta confirmada: la telemetría PENDING acompaña a la spec real.
+        #    A9-D04 bis: el --pre APLICA su propio changeset (consume el id); el
+        #    constructor debe correr DESPUÉS para que la tarea ancle el changeset
+        #    real, no el previsto.
         r_pre = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_memory.py"),
                         "--pre", os.path.join(copia, "_p247_spec.json"),
                         "--confirmar-consulta"], cwd=copia)
         if r_pre[0] != 0 or '"telemetria":{"solicitada":true' not in r_pre[1].replace(" ", ""):
             return False, (f"la consulta confirmada abortó o no delegó telemetría: "
                            f"exit {r_pre[0]} · {r_pre[1].strip()[-160:]}")
+        _completar_spec_oA(copia, os.path.join(copia, "_p247_spec.json"), "P24.7")
         # 2) re-draft de la spec real con el state_hash_after del último APLICADO
         #    (regla de oro A9-D03: el padre publicado, no el dump del validador)
         code, out = _py(copia, (
@@ -136,10 +181,11 @@ def _p24_7_juez_dentro_del_hash():
         if r_ap[0] != 0:
             return False, (f"la spec real abortó inesperadamente: exit {r_ap[0]} · "
                            f"{r_ap[1].strip()[-160:]}")
+        _registrar_finding_oA(copia)
         # 4) H02 VERDE INMEDIATO (sin republish previo) y sin SSOT_META_STALE
         #    real: la mención de la columna no basta — se exige la LÍNEA de
         #    defecto (check_h02 la añade solo cuando ok es False).
-        r_val = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_validate.py"), "--json"],
+        r_val = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_validate.py"), "--json", "--solo", "H02"],
                        cwd=copia)
         h02_verde = "[VERDE] H02" in r_val[1]
         sin_stale = not any(l.strip().startswith("— escritura fuera de la transacción atómica")
@@ -179,15 +225,18 @@ def _p24_7_juez_dentro_del_hash():
 
 def _completar_spec(copia, nombre, bateria):
     """O10: cierra una spec de fixture con impacto COMPUTADO + battery_proof de la
-    copia. El constructor usa la pared (no fabrica) y no agrega tarea (ancla=False)."""
+    copia. El constructor usa la pared (no fabrica) y no agrega tarea (ancla=False).
+    El proof del fixture es sintetico y declarado, con nombre unico por bateria."""
     return _py(copia, (
         "import json, sys\n"
         "sys.path.insert(0,'01_Motor_SSoT')\n"
         "import tgd_spec_gob as G\n"
         "old=json.load(open(" + repr(nombre) + "))\n"
+        "open('04_Evidencia_Correcciones/_oa_proof_" + str(bateria) + ".log','w').write("
+        "'[CONFORME] O-A fixture proof\\n')\n"
         "s=G.construir('.', old.get('motivo',''), old.get('operations',[]), "
         "ancla=False, contract_sync=bool(old.get('contract_sync')), "
-        "prueba={'log':'BATTERY_O6.log','bateria':" + repr(bateria) + "})\n"
+        "prueba={'log':'_oa_proof_" + str(bateria) + ".log','bateria':" + repr(bateria) + "})\n"
         "json.dump(s, open(" + repr(nombre) + ", 'w'), ensure_ascii=False)\n"
         "print('SPEC_OK', s['expect_hash'])\n"))
 

@@ -1,0 +1,5 @@
+[CONFORME] LIMPIEZA 222 etapa 1: limpiar_sandboxes_automatico 86→84 · 2 SB · SB1833/SB1836 · CONFORME
+[CONFORME] LIMPIEZA 222 etapa 2: APLICADA · 31 SB · 7.23 GB liberados · 70.8 MB archivados · 84 entradas · 44 fuera de ventana
+[CONFORME] LIMPIEZA 222 archivo: custodia/sandbox/1858_16cd529666a1/MANIFEST_SANDBOX_1858.jsonl.gz · sha256 84910362464be1cd… · diagnostico estado/DIAGNOSTICO_SANDBOX_1858_COMPLETO.json
+[CONFORME] LIMPIEZA 222 TEMP: 141049 archivos · 14817.2 MB · 52 en uso (no tocados) · excluido opencode/ de la sesión
+[CONFORME] LIMPIEZA 222: candidatos sin referencia dura; evidencia única archivada antes de borrar; retención de últimos 3 + referencias

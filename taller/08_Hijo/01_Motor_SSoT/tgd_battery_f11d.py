@@ -346,6 +346,7 @@ def _p27_11():
             "sys.path.insert(0, '01_Motor_SSoT')\n"
             "import tgd_jev_api as J\n"
             "cfg = J.cargar_env()\n"
+            "cfg['TGD_JEV_API_KEY'] = 'mock-p27'\n"
             "conn = J.C.connect(readonly=True)\n"
             "try:\n"
             "    # interceptar el transporte: la API 'responde' un score 7.5 fuera\n"
@@ -448,7 +449,7 @@ def _p27_13():
                 "conn.close()"], cwd=copia)
         correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_generate_views.py")],
                cwd=copia)
-        correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py")], cwd=copia)
+        correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py"), "--publicar"], cwd=copia)
         c_val, s_val = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_validate.py")],
                               cwd=copia)
         ok = (c_pre == 0 and c_jev == 0 and s_jev.get("banda") == "PASA"

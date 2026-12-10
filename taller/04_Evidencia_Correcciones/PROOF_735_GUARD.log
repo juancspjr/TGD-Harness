@@ -1,0 +1,9 @@
+[CONFORME] F5 · bloque de inserción localizado
+SHA tgd_ciclo=8c45f6e5bc83e0e2 · cierre_guard=87ac445bbc500a9f
+SHA tgd_faro=1024945c6e4899ed
+[CONFORME] PROSA · formula/anti_trampa/docstring derivadas de call-sites
+[CONFORME] F5+ · cotejo de casas pasa con supersede 734
+[CONFORME] F5- · sin supersede -> F5_CASAS_SIN_FUENTE: CIERRE_CASAS_DIVERGENTE {'total': 1706, 'en_casa'
+[CONFORME] F5 ausencia · delta manipulado rechazado
+[CONFORME] validate · ROJO 60/62 rojos=['NEW-02', 'ADV-POR-CHANGESET']
+VEREDICTO: CONFORME

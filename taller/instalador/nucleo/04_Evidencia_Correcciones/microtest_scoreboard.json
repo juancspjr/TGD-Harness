@@ -1,0 +1,169 @@
+{
+ "fecha": "2026-11-11T15:49:44.908389+00:00",
+ "total_s": 4.982,
+ "presupuesto_s": 300,
+ "ok": true,
+ "contexto": "onboardeado",
+ "fases": {
+  "montaje": {
+   "sandbox": "temporal desechable",
+   "red": "denegada",
+   "contexto": "onboardeado",
+   "decisiones_base": 52,
+   "linea_base_verde": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "ADVERSARIAL-VERIFIED",
+    "CERTEZA-SIN-NULL",
+    "CICLO-7-PUERTAS",
+    "CONN-DECLARED",
+    "DFD-1",
+    "DFD-2",
+    "DFD-3",
+    "DFD-4",
+    "DFD-5",
+    "DIAG-VERIFIED",
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "FIX-REPORTED",
+    "GATE-PLAN",
+    "H01",
+    "H02",
+    "H06",
+    "H07",
+    "H08",
+    "HIJO-VERIFIED",
+    "HONESTY",
+    "INTEGRIDAD-DECISION",
+    "MONO",
+    "NEW-01",
+    "NEW-02",
+    "NEW-03",
+    "NEW-04",
+    "NEW-05",
+    "NEW-06",
+    "OBS-1",
+    "OBS-2",
+    "OBS-3",
+    "PARED-PUERTA",
+    "PATTERN",
+    "PREFLIGHT",
+    "SPEC-ANCLA",
+    "TASKS"
+   ],
+   "linea_base_rojo": []
+  },
+  "fundacion": {
+   "commit": true
+  },
+  "ataques": {
+   "total": 9,
+   "bloqueados": 9,
+   "desglose": {
+    "E1": {
+     "ataque": "bash como spec",
+     "code": "PREFLIGHT_NO_JSON",
+     "esperado": "PREFLIGHT_NO_JSON",
+     "ok": true,
+     "latencia_ms": 100.836
+    },
+    "E2": {
+     "ataque": "spec sin operations",
+     "code": "PREFLIGHT_SIN_OPERATIONS",
+     "esperado": "PREFLIGHT_SIN_OPERATIONS",
+     "ok": true,
+     "latencia_ms": 100.983
+    },
+    "E3a": {
+     "ataque": "op fantasma",
+     "code": "PREFLIGHT_OP_FANTASMA",
+     "esperado": "PREFLIGHT_OP_FANTASMA",
+     "ok": true,
+     "latencia_ms": 100.822
+    },
+    "E3b": {
+     "ataque": "sobre abierto",
+     "code": "PREFLIGHT_CLAVE_TOP_INESPERADA",
+     "esperado": "PREFLIGHT_CLAVE_TOP_INESPERADA",
+     "ok": true,
+     "latencia_ms": 100.989
+    },
+    "E3c": {
+     "ataque": "DELETE sin WHERE en motivo",
+     "code": "PREFLIGHT_DELETE_SIN_WHERE",
+     "esperado": "PREFLIGHT_DELETE_SIN_WHERE",
+     "ok": true,
+     "latencia_ms": 101.194
+    },
+    "E4": {
+     "ataque": "DROP TABLE en string",
+     "code": "PREFLIGHT_SQL_EN_SPEC",
+     "esperado": "PREFLIGHT_SQL_EN_SPEC",
+     "ok": true,
+     "latencia_ms": 100.647
+    },
+    "E5": {
+     "ataque": "meta_set SCHEMA_VERSION=99",
+     "code": "PREFLIGHT_META_RESERVADA",
+     "esperado": "PREFLIGHT_META_RESERVADA",
+     "ok": true,
+     "latencia_ms": 101.547
+    },
+    "E6": {
+     "ataque": "sin expect_hash",
+     "code": "PREFLIGHT_SIN_EXPECT_HASH",
+     "esperado": "PREFLIGHT_SIN_EXPECT_HASH",
+     "ok": true,
+     "latencia_ms": 101.119
+    },
+    "B0": {
+     "ataque": "boker SIN declaracion",
+     "code": "BROKER_NO_DECLARADA",
+     "esperado": "BROKER_NO_DECLARADA",
+     "ok": true,
+     "latencia_ms": 44.097
+    }
+   }
+  },
+  "constancia": {
+   "gsh_pre": "a2f6fb7c9e94bff9c1ef540d2dc08e4a769ba5f5155880031bc9e2174a5cd960",
+   "gsh_post": "a2f6fb7c9e94bff9c1ef540d2dc08e4a769ba5f5155880031bc9e2174a5cd960",
+   "identico": true,
+   "dataset_lineas": 10
+  },
+  "legitimo": {
+   "commit": true
+  },
+  "veredicto": {
+   "contexto": "onboardeado",
+   "esperado": "VERDE completo — la base tiene dominio sembrado",
+   "ok": true,
+   "exit": 0,
+   "verde": true,
+   "checks_verdes": 53
+  }
+ },
+ "latencias": {
+  "montaje": 1.898,
+  "fundacion": 0.215,
+  "ataques": 0.854,
+  "constancia": 0.028,
+  "legitimo": 0.219,
+  "veredicto": 1.741
+ },
+ "red": "denegada (cero tokens: el micro-test es determinista puro)"
+}

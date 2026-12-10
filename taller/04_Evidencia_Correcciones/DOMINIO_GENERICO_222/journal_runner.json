@@ -1,0 +1,23 @@
+{
+ "diagnostico": {
+  "M1_adquisicion": "REQUERIDO",
+  "M2_extraccion": "REQUERIDO",
+  "M3_runtime_cotejo": "REQUERIDO",
+  "M4_evaluador": "REQUERIDO"
+ },
+ "dominio": "generico",
+ "eval3_seed": "04_Evidencia_Correcciones/DOMINIO_GENERICO_222/criterios_estado.json",
+ "eval3_seed_sha256": "b262dc31e18d6d7613107f28727e65a5e94b669a67dd211ea4522dae008ab9b7",
+ "m1_fuentes": 1,
+ "m2_contratos": 1,
+ "m3": {
+  "eval3_ejecutados": 3,
+  "eval3_refutados": [],
+  "refutadas": 0,
+  "reproducidas": 3
+ },
+ "m4_evaluador": "autoeval@instalador",
+ "n_operaciones": 18,
+ "no_requeridos": [],
+ "spec": "spec_absorcion.json"
+}

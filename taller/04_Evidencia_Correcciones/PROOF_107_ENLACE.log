@@ -1,0 +1,13 @@
+[CONFORME] TGD #107 · 20 enlaces ejecutados a C02/C04.
+
+[MEDICIÓN] interconexion_criterios 172/285 = 0,6035 -> 192/285 = 0,6737.
+[C02 · 4] CAP-02 (COMPLETA-EXIGE-EJECUTADO), CAP-03 (EVIDENCIA-FRESCA),
+CAP-04 (SIN-HUERFANA), CAP-05 (CRITERIO-SIN-NEGATIVA).
+[C04 · 16] CRIT-010-1, CRIT-010-2, CRIT-011-1, CRIT-012-1, CRIT-013-1,
+CRIT-014-1, CRIT-015-1, CRIT-015-2, CRIT-016-1, CRIT-016-2, CRIT-016-3,
+CRIT-017-1, CRIT-018-1, CRIT-018-2, CRIT-019-1, CRIT-020-1.
+[ESTADO] los 20 son EJECUTADO; C02/C04 COMPLETA exigen N/N y lo cumplen;
+gsh_prueba/ventana se preservan (no se re-firma); C02/C04 funcional no cambia.
+[NEGATIVA] Un enlace a PLANTILLA en una capacidad COMPLETA aborta por
+CAPACITY_COMPLETA_SIN_N_N (REG.upsert). Este lote no toca motor ni batería.
+[NO FABRICADO] Códigos y estados leídos del SSoT; seed CAPACIDADES_107_C04_C02.json.

@@ -1,0 +1,11 @@
+[CONFORME] TGD #87 · C09 NO se retira: antipatrón medido.
+
+[NEGATIVA AL RETIRO] Select: los 6 módulos de C09 (no 4) están citados en STATE_MANIFEST.json, 00_Instrucciones_Auditor/MANIFEST.json, FIX_REPORT_F22QT14.json, F22QT14_INFORME.md y vistas_unificadas.md. tgd_telemetry.py:557 lanza CAPABILITY_STILL_PRESENT si el archivo sigue; borrarlos rompería las anclas del manifiesto (EVIDENCIA_ANCLA_ROTA/NEW-02). Coste medido 2 changesets para +0.0006 de compuesto: MURO de rendimiento, no de juez. Se descarta con razón, no se omiten lecturas.
+
+[POSITIVA] C20: funcional=VERDE, 15/15 criterios EJECUTADO, evidencia PROOF_718_LEY9.log, gsh_prueba 478de6f0… preservada. Estado DUPLICADA contradice la realidad: es el superviviente declarado de la deduplicación concedida por el Propietario.
+
+[MECANISMO] capability_upsert con CAPACIDAD_C20_SANEADA_87.json sha 667068448664e1b8...: conserva TODOS los campos, sólo cambia estado DUPLICADA → COMPLETA. El guard N/N (tgd_capability_registry.py:99-110) verifica 15/15 antes de acreditar.
+
+[RESULTADO ESPERADO] Capacidad coherente; sin borrar archivos ni tocar juez; el retiro de C09 queda como deuda con condición de cierre (desanclar 6 archivos citados).
+
+[NO FABRICADO] Datos derivados de SQL y lectura de código; ninguna ancla re-firmada para apagar rojo.

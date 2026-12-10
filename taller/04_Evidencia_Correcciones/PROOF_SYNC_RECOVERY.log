@@ -1,0 +1,5 @@
+[CONFORME] TGD #1119 ? contract_sync de recuperaci?n.
+
+[CAUSA] C?digo restaurado != contratos firmados (F09/NEW-02).
+[REMEDIO] contract_sync re-ancla los contratos AST al c?digo actual; no cambia l?gica.
+[NO FABRICADO] No se registra v10 ni se toca N6.

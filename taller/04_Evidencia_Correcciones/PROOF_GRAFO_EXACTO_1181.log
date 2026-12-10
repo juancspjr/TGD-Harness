@@ -1,0 +1,4 @@
+PROOF_GRAFO_EXACTO_1181
+[CONFORME] dinámico/extra/reconciliación: {"dynamic": true, "extra": true, "before": 41, "after": 0, "det": "DERIVATION != REALITY: ARISTAS USA SIN CONEXION: 9 (p. ej. [('ADR-175', 'tgd_ciclo.py'), ('ADR-176', 'tgd_ciclo.py'), ('ADR-182', 'C21')])", "repair": 8, "exact": true, "det_exact": "derivation == reality: 148 conexiones de contracts = 148 aristas usa activas; 92 filas del diario con nodos existentes \u2014 el grafo derivado coincide con su fuente (recomputado ahora, no confiado)"}
+
+VEREDICTO=CONFORME

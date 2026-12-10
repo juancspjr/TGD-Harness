@@ -1,0 +1,17 @@
+[CONFORME] TGD #1049 · C23-FUNC: juez de contexto benigno + 5 hostiles.
+
+[GSH] 2cf5a3fe7ce7bb86f81b51c39625f02ff5b68ee5c64b0d87ad926854ec3ac146
+[BENIGNO] CONTEXTO_COMPLETO · faltantes=[]
+[OK] benigno
+[OK] H1_sin_sesion
+[OK] H2_sin_reasoning
+[OK] H3_finding_sin_proof
+[OK] H4_autor_igual_juez
+[OK] H4_asesor_con_voto
+[OK] H4_disenso_fuera
+[OK] H4_objecion_sin_evaluar
+[OK] H5_rol_simulado
+
+[NEGATIVA] Cada hostil devuelve CONTEXTO_INCOMPLETO con su falta; el juez
+no escribe, no firma y no sustituye al juez independiente.
+[NO FABRICADO] Fixture sobre copia; el vivo no se toca.

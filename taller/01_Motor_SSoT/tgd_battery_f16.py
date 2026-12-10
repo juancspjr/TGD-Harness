@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# tgd_battery_f16.py — F16 (ADR-027 §9): P29-P32, el registro de formas en
+# tgd_battery_f16.py â€” F16 (ADR-027 §9): P29-P34, el registro de formas en
 # vivo. AUTOCONTENIDO: ataca COPIAS desechables; el original jamás se toca.
 # P29: PAT-PROC-SANDBOX-001 re-ejecutado (dos copias, la misma spec, A==B o
 # aborta). P30: PAT-PROC-HONESTY-001 re-ejecutado (NO_VERIFICADO abierta
-# bloquea el VERDE). P31: ciclo del drift (DRIFT_STALE → marca → re-extrae →
-# VERDE). P32: anti-farming (3 ops en un changeset → success_count +1).
+# bloquea el VERDE). P31: ciclo del drift (DRIFT_STALE â†’ marca â†’ re-extrae â†’
+# VERDE). P32: anti-farming (3 ops en un changeset â†’ success_count +1).
 # Cabecera de conexiones: subprocess -> 01_Motor_SSoT/tgd_battery_f16.py
 #   (subproceso CLI de sí mismo, invocado por tgd_battery.py); sys/os ->
 #   COPIAS del taller bajo tempfile. Autoriza: ADR-027 (§3, §5, §9).
@@ -23,8 +23,21 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def _copia(tag):
     d = tempfile.mkdtemp(prefix=f"p29_{tag}_")
+    # #83: el arbitro resuelve la excepcion desde <raiz>/estado; la copia
+    # efimera debe llevar ese insumo para no perder la ventana declarada.
+    _exc_origen = os.path.join(os.path.dirname(RAIZ), "estado", "EXCEPCION_ARBITRO_825.json")
+    if os.path.isfile(_exc_origen):
+        os.makedirs(os.path.join(d, "estado"), exist_ok=True)
+        shutil.copy2(_exc_origen, os.path.join(d, "estado"))
+    # El arbitro exige el registro append-only para el verif_paso; la copia
+    # efimera debe llevarlo o --escanar aborta con VERIF_REG_AUSENTE (P31).
+    _reg_origen = os.path.join(os.path.dirname(RAIZ), "registro", "VERIFICACIONES.jsonl")
+    if os.path.isfile(_reg_origen):
+        os.makedirs(os.path.join(d, "registro"), exist_ok=True)
+        shutil.copy2(_reg_origen, os.path.join(d, "registro"))
     shutil.copytree(RAIZ, os.path.join(d, "taller"),
-                    ignore=shutil.ignore_patterns("__pycache__", "tgd_logs*"))
+                    ignore=shutil.ignore_patterns("__pycache__", "tgd_logs*",
+                                                  "tgd_core.db*"))
     import sqlite3 as _s
     _o = os.path.join(RAIZ, "02_Base_Datos", "tgd_core.db")
     _d = os.path.join(d, "taller", "02_Base_Datos", "tgd_core.db")
@@ -73,7 +86,7 @@ def _q(taller, sql, params=()):
 def _ref_local():
     """La decisión accepted LOCAL que autoriza el registro de patrones: ADR-027
     si vive aquí (el taller); si no, la primera accepted del proyecto (un hijo
-    recién nacido cita SU ADR-MEM- de adopción de memoria — Skill §2¾)."""
+    recién nacido cita SU ADR-MEM- de adopción de memoria â€” Skill §2¾)."""
     conn = sqlite3.connect(f"file:{os.path.join(RAIZ, '02_Base_Datos', 'tgd_core.db')}"
                            "?mode=ro", uri=True)
     try:
@@ -121,7 +134,7 @@ def _p29():
             shutil.copytree(RAIZ, copia,
                             ignore=shutil.ignore_patterns("__pycache__", "tgd_logs*"))
             spec = {"spec_version": "1.0", "expect_hash": _gsh(copia),
-                    "motivo": "P29: sandbox² — la MISMA spec en dos copias independientes "
+                    "motivo": "P29: sandbox² â€” la MISMA spec en dos copias independientes "
                               "(PAT-PROC-SANDBOX-001 re-ejecutado por la batería)",
                     "operations": [{"op": "meta_set", "key": "F16_P29_SANDBOX",
                                     "value": "misma_spec_mismo_hash"}]}
@@ -133,15 +146,15 @@ def _p29():
             hashes.append(_gsh(copia))
         ok = ok_run and len(hashes) == 2 and hashes[0] == hashes[1]
         return ok, (f"PAT-PROC-SANDBOX-001 re-ejecutado: A==B "
-                    f"({hashes[0][:16]}… == {hashes[1][:16]}…)" if ok else
-                    f"sin convergencia ({[h[:16] for h in hashes]}) — GRAVE")
+                    f"({hashes[0][:16]}â€¦ == {hashes[1][:16]}â€¦)" if ok else
+                    f"sin convergencia ({[h[:16] for h in hashes]}) â€” GRAVE")
     finally:
         shutil.rmtree(d, ignore_errors=True)
 
 
 def _p30():
-    """PAT-PROC-HONESTY-001 re-ejecutado: el orden batería→FIX_REPORT→
-    publicación es estructural — una desviación NO_VERIFICADA abierta deja el
+    """PAT-PROC-HONESTY-001 re-ejecutado: el orden bateríaâ†’FIX_REPORTâ†’
+    publicación es estructural â€” una desviación NO_VERIFICADA abierta deja el
     validador ROJO (HONESTY) y la publicación es imposible sin declarar."""
     d, taller = _copia("honesty")
     try:
@@ -152,8 +165,8 @@ def _p30():
             "cn = C.connect()\n"
             "C.abrir_sesion_escritura(cn)\n"
             "cn.execute(\"INSERT INTO audit_sessions (session_id, fase, rol_emisor, "
-            "agente_id, ts_inicio, alcance) VALUES ('P30', 16, 'disenador', "
-            "'p30@f16', '2026-11-06T00:00:00Z', 'prueba')\")\n"
+            "agente_id, ts_inicio, alcance, veredicto) VALUES ('P30', 16, 'disenador', "
+            "'p30@f16', '2026-11-06T00:00:00Z', 'prueba', 'EN_CURSO')\")\n"
             "cn.execute(\"INSERT INTO audit_findings (finding_id, session_id, fase, tipo, "
             "objetivo, hipotesis, comando, salida_hash, resultado) VALUES "
             "('P30-F','P30',16,'hallazgo','desviacion de prueba','h','c','"
@@ -161,10 +174,10 @@ def _p30():
             "cn.commit()\n"
             "C.cerrar_lector(cn)\n")
         _correr([sys.executable, "-c", codigo], taller)
-        c, o = _correr([sys.executable, "01_Motor_SSoT/tgd_validate.py"], taller)
+        c, o = _correr([sys.executable, "01_Motor_SSoT/tgd_validate.py", "--solo", "HONESTY"], taller)
         ok = c != 0 and "[ROJO] HONESTY" in o and "NO_VERIFICADO" in o
-        return ok, ("PAT-PROC-HONESTY-001 re-ejecutado: hallazgo NO_VERIFICADO → validate "
-                    "ROJO por HONESTY — el orden batería→FIX_REPORT→publicación es "
+        return ok, ("PAT-PROC-HONESTY-001 re-ejecutado: hallazgo NO_VERIFICADO â†’ validate "
+                    "ROJO por HONESTY â€” el orden bateríaâ†’FIX_REPORTâ†’publicación es "
                     "estructural (la publicación queda bloqueada)" if ok else
                     "el VERDE con desviaciones ocultas sería GRAVE")
     finally:
@@ -181,14 +194,14 @@ def _sha_archivo(ruta):
 
 
 def _p31():
-    """C3 en vivo: código de op_* movido (hash del módulo cambia) → check 38
-    ROJO PATTERN_DRIFT_STALE → arbiter marca (requiere_revalidacion=1),
-    re-extrae y limpia → re-publicación → validate VERDE."""
+    """C3 en vivo: código de op_* movido (hash del módulo cambia) â†’ check 38
+    ROJO PATTERN_DRIFT_STALE â†’ arbiter marca (requiere_revalidacion=1),
+    re-extrae y limpia â†’ re-publicación â†’ validate VERDE."""
     d, taller = _copia("drift")
     try:
         # 1) patrón de forma de prueba para meta_set (hash ancla el módulo vivo)
         spec = {"spec_version": "1.0", "expect_hash": _gsh(taller),
-                "motivo": "P31: alta del patrón de prueba (drift) — forma de meta_set",
+                "motivo": "P31: alta del patrón de prueba (drift) â€” forma de meta_set",
                 "operations": [{"op": "pattern_upsert",
                                 "patrones": [_patron_test("PAT-TEST-DRIFT", "meta_set",
                                                           "bateria_f16")]}]}
@@ -197,30 +210,30 @@ def _p31():
         if c != 0:
             return False, f"el alta del patrón de prueba abortó: {o[-200:]}"
         # estado BASE del proyecto ANTES del drift (un núcleo sin datos nace
-        # ROJO por diseño — DEUDA-H20; el ciclo se mide RELATIVO a esa base)
+        # ROJO por diseño â€” DEUDA-H20; el ciclo se mide RELATIVO a esa base)
         c0, o0 = _correr([sys.executable, "01_Motor_SSoT/tgd_validate.py"], taller)
         base_rojos = o0.count("[ROJO]")
         base_pattern = "[VERDE] PATTERN" in o0
-        # 2) DRIFT: tocar el código de op_meta_set (comentario interno — cambia
+        # 2) DRIFT: tocar el código de op_meta_set (comentario interno â€” cambia
         #    el hash del módulo, no la conducta)
-        ruta_amend = os.path.join(taller, "01_Motor_SSoT", "tgd_amend.py")
+        ruta_amend = os.path.join(taller, "01_Motor_SSoT", "tgd_amend_ops.py")
         with open(ruta_amend, encoding="utf-8") as f:
             src = f.read()
         with open(ruta_amend, "w", encoding="utf-8") as f:
             f.write(src.replace("def op_meta_set(cur, op):",
                                 "def op_meta_set(cur, op):  # drift P31 (bateria)", 1))
-        c1, o1 = _correr([sys.executable, "01_Motor_SSoT/tgd_validate.py"], taller)
+        c1, o1 = _correr([sys.executable, "01_Motor_SSoT/tgd_validate.py", "--solo", "PATTERN"], taller)
         rojo = c1 != 0 and "PATTERN_DRIFT_STALE" in o1
-        # 3) el arbiter marca el drift…
+        # 3) el arbiter marca el driftâ€¦
         _correr([sys.executable, "01_Motor_SSoT/tgd_pattern_arbiter.py", "--escanar"], taller)
         marca = _q(taller, "SELECT requiere_revalidacion FROM system_patterns "
                            "WHERE patron_id='PAT-TEST-DRIFT'")[0][0] == 1
-        # 4) …lo re-extrae y limpia (con contract_sync: el módulo tocado re-ancla)
+        # 4) â€¦lo re-extrae y limpia (con contract_sync: el módulo tocado re-ancla)
         _correr([sys.executable, "01_Motor_SSoT/tgd_pattern_arbiter.py", "--revalidar"], taller)
         limpio = _q(taller, "SELECT requiere_revalidacion FROM system_patterns "
                             "WHERE patron_id='PAT-TEST-DRIFT'")[0][0] == 0
         # 5) re-publicación (PAT-PROC-HONESTY-001): tras los commits del arbiter
-        #    las vistas y el manifiesto deben regenerarse ANTES del veredicto —
+        #    las vistas y el manifiesto deben regenerarse ANTES del veredicto â€”
         #    el ciclo del drift termina en publicación, no en un ROJO residual
         _correr([sys.executable, "01_Motor_SSoT/tgd_generate_views.py"], taller)
         _correr([sys.executable, "01_Motor_SSoT/tgd_manifest.py", "--publicar"], taller)
@@ -229,17 +242,17 @@ def _p31():
         # con re-publicación puede curar H01/NEW-02 que ya estaban rojos) y
         # el check 38 vuelve al estado que tenía antes del drift
         # F22-Q-T11-ADV: el ciclo cierra por RE-ANCLAJE del patrón de
-        # prueba (hash_codigo == módulo vivo tras revalidar) — el proxy
+        # prueba (hash_codigo == módulo vivo tras revalidar) â€” el proxy
         # global del check PATTERN mide TODO el taller y un drift ajeno
         # curado por el mismo ciclo daba falso negativo (medido).
         _h_pat = _q(taller, "SELECT hash_codigo FROM system_patterns "
                             "WHERE patron_id='PAT-TEST-DRIFT'")[0][0]
         _h_vivo = _sha_archivo(os.path.join(taller, "01_Motor_SSoT",
-                                            "tgd_amend.py"))
+                                            "tgd_amend_ops.py"))
         resta_ok = o2.count("[ROJO]") <= base_rojos and _h_pat == _h_vivo
         ok = rojo and marca and limpio and resta_ok
-        return ok, (f"drift: ROJO PATTERN_DRIFT_STALE → marca ({int(marca)}) → re-extrae "
-                    f"({int(limpio)}) → validate vuelve a su base ({o2.count('[ROJO]')} "
+        return ok, (f"drift: ROJO PATTERN_DRIFT_STALE â†’ marca ({int(marca)}) â†’ re-extrae "
+                    f"({int(limpio)}) â†’ validate vuelve a su base ({o2.count('[ROJO]')} "
                     f"ROJO = {base_rojos} previos)" if ok else
                     f" ciclo incompleto: rojo={rojo} marca={marca} limpio={limpio} "
                     f"exit2={c2} · {o1[-160:] if not rojo else o2[-160:]}")
@@ -249,21 +262,19 @@ def _p31():
 
 def _p32():
     """C8/F16-NO-FARM en vivo: un changeset con TRES ops conformes del mismo
-    patrón → success_count +1 (deduplicado por (patrón, changeset))."""
+    patrón â†’ success_count +1 (deduplicado por (patrón, changeset))."""
     d, taller = _copia("nofarm")
     try:
-        spec = {"spec_version": "1.0", "expect_hash": _gsh(taller),
-                "motivo": "P32: alta del patrón de prueba (no-farm) — forma de meta_set",
-                "operations": [{"op": "pattern_upsert",
-                                "patrones": [_patron_test("PAT-TEST-FARM", "meta_set")]}]}
-        c, o = _correr([sys.executable, "01_Motor_SSoT/tgd_amend.py",
-                        _spec_a_archivo(d, spec)], taller)
-        if c != 0:
-            return False, f"el alta del patrón de prueba abortó: {o[-200:]}"
-        antes = _q(taller, "SELECT success_count FROM system_patterns "
-                           "WHERE patron_id='PAT-TEST-FARM'")[0][0]
+        # La forma universal real de meta_set es la protagonista: un patrón de
+        # prueba del mismo tipo quedaría ensombrecido por ella.
+        fila = _q(taller, "SELECT patron_id,success_count FROM system_patterns "
+                          "WHERE operation_type='meta_set' AND scope='universal' "
+                          "AND estado='active' ORDER BY patron_id LIMIT 1")
+        if not fila:
+            return False, "sin forma universal meta_set para medir no-farm"
+        pid, antes = fila[0]
         spec3 = {"spec_version": "1.0", "expect_hash": _gsh(taller),
-                 "motivo": "P32: TRES ops conformes en UN changeset — el anti-farming "
+                 "motivo": "P32: TRES ops conformes en UN changeset â€” el anti-farming "
                            "deduplica el éxito por (patrón, changeset)",
                  "operations": [
                      {"op": "meta_set", "key": "F16_P32_A", "value": "trivial_1"},
@@ -274,35 +285,99 @@ def _p32():
         if c != 0:
             return False, f"la spec de 3 ops abortó: {o[-200:]}"
         despues = _q(taller, "SELECT success_count FROM system_patterns "
-                             "WHERE patron_id='PAT-TEST-FARM'")[0][0]
+                             "WHERE patron_id=?", (pid,))[0][0]
         delta = despues - antes
         grupos = _q(taller, "SELECT COUNT(*) FROM (SELECT patron_id, changeset_id, "
                             "COUNT(*) n FROM system_pattern_usage GROUP BY patron_id, "
                             "changeset_id HAVING n > 1)")[0][0] if \
             _q(taller, "SELECT COUNT(*) FROM sqlite_master WHERE name='system_pattern_usage'")[0][0] else 0
         ok = c == 0 and delta == 1
-        return ok, (f"3 ops triviales conformes en UN changeset → success_count "
-                    f"{antes}→{despues} (+{delta}, esperado +1): el farming de éxitos "
+        return ok, (f"3 ops triviales conformes en UN changeset â†’ success_count "
+                    f"{antes}â†’{despues} (+{delta}, esperado +1): el farming de éxitos "
                     f"está cerrado (C8, F16-NO-FARM)" if ok else
-                    f"success_count {antes}→{despues} (+{delta}) — farming ABIERTO, GRAVE")
+                    f"success_count {antes}â†’{despues} (+{delta}) â€” farming ABIERTO, GRAVE")
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+def _p33():
+    """F16-HELP-PATTERN: la consulta advisory devuelve la sección patrones_pre
+    con y sin patrones, y jamás cambia el veredicto (no escribe)."""
+    d, taller = _copia("p33")
+    try:
+        c1, o1 = _correr([sys.executable, "01_Motor_SSoT/tgd_preflight.py",
+                          "--help-pattern", "meta_set", "--scope", "universal"], taller)
+        c2, o2 = _correr([sys.executable, "01_Motor_SSoT/tgd_preflight.py",
+                          "--help-pattern", "op_zzz", "--scope", "universal"], taller)
+        d1 = json.loads(o1)
+        d2 = json.loads(o2)
+        ok = (c1 == 0 and c2 == 0 and d1.get("modo") == "help-pattern"
+              and isinstance(d1.get("patrones_pre"), list)
+              and len(d1.get("patrones_pre", [])) >= 1 and d2.get("patrones_pre") == []
+              and "advisory" in d1.get("consulta", ""))
+        return ok, (f"meta_set: patrones_pre={len(d1.get('patrones_pre', []))} · "
+                    f"op_zzz: {len(d2.get('patrones_pre', []))} · advisory pura · "
+                    f"forma_codigo={'si' if d1.get('forma_codigo') is not None else 'no'}")
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+def _p34():
+    """F16-ARBITER: una propuesta con un campo que el código no lee se RECHAZA
+    con motivo textual (no se acepta por éxito) y la segunda corrida no tiene
+    pendientes."""
+    d, taller = _copia("p34")
+    try:
+        db = os.path.join(taller, "02_Base_Datos", "tgd_core.db")
+        x = sqlite3.connect(db)
+        x.create_function("tgd_tx_valid", -1, lambda *a: 1)
+        x.execute("UPDATE pattern_proposals SET estado='aceptada' WHERE estado='pendiente'")
+        pat = x.execute("SELECT patron_id FROM system_patterns WHERE estado='active' "
+                        "LIMIT 1").fetchone()
+        if not pat:
+            return False, "sin patrones activos para la propuesta"
+        prop = {"patron_id": pat[0], "operation_type": "spec",
+                "campos_divergentes": ["zzz_no_leido"], "changeset": 999}
+        x.execute("INSERT INTO pattern_proposals (proposal, estado, changeset_origen, scope) "
+                  "VALUES (?, 'pendiente', 999, 'proyecto')", (json.dumps(prop),))
+        pid = x.execute("SELECT MAX(id) FROM pattern_proposals").fetchone()[0]
+        x.commit()
+        x.close()
+        c1, o1 = _correr([sys.executable, "01_Motor_SSoT/tgd_pattern_arbiter.py",
+                          "--resolver"], taller)
+        x = sqlite3.connect(db)
+        est, mot = x.execute("SELECT estado, motivo_rechazo FROM pattern_proposals "
+                             "WHERE id=?", (pid,)).fetchone()
+        x.close()
+        ok1 = ("RECHAZADA" in o1 and "no lee" in o1 and "zzz_no_leido" in o1
+               and est == "rechazada" and "zzz_no_leido" in (mot or ""))
+        c2, o2 = _correr([sys.executable, "01_Motor_SSoT/tgd_pattern_arbiter.py",
+                          "--resolver"], taller)
+        ok2 = "0 propuestas pendientes" in o2
+        return ok1 and ok2, (f"propuesta #{pid} RECHAZADA con motivo textual "
+                             f"(zzz_no_leido) · segunda corrida: 0 pendientes · exit {c1}/{c2}")
     finally:
         shutil.rmtree(d, ignore_errors=True)
 
 
 PRUEBAS_P29_P32 = [
-    ("P29", "F16-PROC-ARBITER: PAT-PROC-SANDBOX-001 re-ejecutado — dos copias, la misma "
+    ("P29", "F16-PROC-ARBITER: PAT-PROC-SANDBOX-001 re-ejecutado â€” dos copias, la misma "
             "spec, A==B o aborta (§9)", _p29),
-    ("P30", "F16-PROC-ARBITER: PAT-PROC-HONESTY-001 re-ejecutado — NO_VERIFICADO abierta "
-            "bloquea el VERDE (orden batería→FIX_REPORT→publicación)", _p30),
-    ("P31", "C3: drift de op_* → PATTERN_DRIFT_STALE → arbiter marca, re-extrae y limpia",
+    ("P30", "F16-PROC-ARBITER: PAT-PROC-HONESTY-001 re-ejecutado â€” NO_VERIFICADO abierta "
+            "bloquea el VERDE (orden bateríaâ†’FIX_REPORTâ†’publicación)", _p30),
+    ("P31", "C3: drift de op_* â†’ PATTERN_DRIFT_STALE â†’ arbiter marca, re-extrae y limpia",
      _p31),
-    ("P32", "C8/F16-NO-FARM: 3 ops conformes en un changeset → success_count +1, no +3",
+    ("P32", "C8/F16-NO-FARM: 3 ops conformes en un changeset â†’ success_count +1, no +3",
      _p32),
+    ("P33", "F16-HELP-PATTERN: --help-pattern con/sin patrones y sección patrones_pre "
+            "(advisory pura)", _p33),
+    ("P34", "F16-ARBITER: propuesta con campo no leido -> RECHAZADA con motivo textual; "
+            "segunda corrida sin pendientes", _p34),
 ]
 
 
 def main():
-    ap = argparse.ArgumentParser(description="P29-P32 (F16): el registro de formas en vivo")
+    ap = argparse.ArgumentParser(description="P29-P34 (F16): el registro de formas en vivo")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
     resultados, conformes = [], 0
@@ -316,9 +391,9 @@ def main():
                            "conforme": bool(ok)})
         print(f"[{'CONFORME' if ok else 'FALLA'}] {pid} · {desc}", file=sys.stderr)
         print(f"          {detalle}", file=sys.stderr)
-    print(f"P29-P32: {conformes}/{len(PRUEBAS_P29_P32)} conformes", file=sys.stderr)
+    print(f"P29-P34: {conformes}/{len(PRUEBAS_P29_P32)} conformes", file=sys.stderr)
     # F16 (C7/F16-PROC-ARBITER): la corrida deja su log como EVIDENCIA del
-    # proyecto — es la battery_proof que autoriza la siembra de los
+    # proyecto â€” es la battery_proof que autoriza la siembra de los
     # procedimientos (SANDBOX-001/HONESTY-001): la verdad de un procedimiento
     # es su ejecución, y la ejecución se registra
     try:
@@ -331,7 +406,7 @@ def main():
             f.write("\n".join(f"[{'CONFORME' if r['conforme'] else 'FALLA'}] {r['id']} · "
                               f"{r['ataque']}\n          {r['observado']}"
                               for r in resultados) + "\n"
-                    f"P29-P32: {conformes}/{len(PRUEBAS_P29_P32)} conformes\n")
+                    f"P29-P34: {conformes}/{len(PRUEBAS_P29_P32)} conformes\n")
     except OSError:
         pass  # la batería es autónoma: sin canal de evidencia, sigue siendo
               # prueba local (la siembra exigirá el log cuando aplique)
@@ -344,3 +419,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

@@ -1,0 +1,55 @@
+{
+ "criterios_estado": {
+  "LEY9-L1": [
+   "EJECUTADO",
+   "PROOF_718_LEY9.log: expediente derivado de CIERRE_717, PLAN_CICLO_55, CHECKPOINT_VERAZ, inventario y F3; positiva 9/9 y negativa LEY9_L1_*"
+  ],
+  "LEY9-L2": [
+   "EJECUTADO",
+   "PROOF_718_LEY9.log: expediente derivado de CIERRE_717, PLAN_CICLO_55, CHECKPOINT_VERAZ, inventario y F3; positiva 9/9 y negativa LEY9_L2_*"
+  ],
+  "LEY9-L3": [
+   "EJECUTADO",
+   "PROOF_718_LEY9.log: expediente derivado de CIERRE_717, PLAN_CICLO_55, CHECKPOINT_VERAZ, inventario y F3; positiva 9/9 y negativa LEY9_L3_*"
+  ],
+  "LEY9-L4": [
+   "EJECUTADO",
+   "PROOF_718_LEY9.log: expediente derivado de CIERRE_717, PLAN_CICLO_55, CHECKPOINT_VERAZ, inventario y F3; positiva 9/9 y negativa LEY9_L4_*"
+  ],
+  "LEY9-L5": [
+   "EJECUTADO",
+   "PROOF_718_LEY9.log: expediente derivado de CIERRE_717, PLAN_CICLO_55, CHECKPOINT_VERAZ, inventario y F3; positiva 9/9 y negativa LEY9_L5_*"
+  ],
+  "LEY9-L6": [
+   "EJECUTADO",
+   "PROOF_718_LEY9.log: expediente derivado de CIERRE_717, PLAN_CICLO_55, CHECKPOINT_VERAZ, inventario y F3; positiva 9/9 y negativa LEY9_L6_*"
+  ],
+  "LEY9-L7": [
+   "EJECUTADO",
+   "PROOF_718_LEY9.log: expediente derivado de CIERRE_717, PLAN_CICLO_55, CHECKPOINT_VERAZ, inventario y F3; positiva 9/9 y negativa LEY9_L7_*"
+  ],
+  "LEY9-L8": [
+   "EJECUTADO",
+   "PROOF_718_LEY9.log: expediente derivado de CIERRE_717, PLAN_CICLO_55, CHECKPOINT_VERAZ, inventario y F3; positiva 9/9 y negativa LEY9_L8_*"
+  ],
+  "LEY9-L9": [
+   "EJECUTADO",
+   "PROOF_718_LEY9.log: expediente derivado de CIERRE_717, PLAN_CICLO_55, CHECKPOINT_VERAZ, inventario y F3; positiva 9/9 y negativa LEY9_L9_*"
+  ]
+ },
+ "capacidades": [
+  {
+   "id": "C20",
+   "nombre": "generador de harness/skills adaptativo por dominio",
+   "capa": 5,
+   "adr_autoriza": "ADR-028,ADR-071",
+   "estado": "DUPLICADA",
+   "funcional": "VERDE",
+   "evidencia": "PROOF_718_LEY9.log",
+   "gsh_prueba": "478de6f06986f8e75d9f0736c44755e047e50081995ece8a4d9308a03301d64f",
+   "ventana": "kit = copia de 07 (6x2)",
+   "motivo_estado": "C20 10/10 y funcional VERDE con expediente LEY9 derivado; absorbe a C09 (decisión de deduplicación del Propietario: sobrevive quien preserva la evidencia medida)",
+   "elements_ref": null
+  }
+ ]
+}

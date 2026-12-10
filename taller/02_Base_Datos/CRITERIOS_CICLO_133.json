@@ -1,0 +1,10 @@
+{
+ "version": "ciclo-133",
+ "capacidades": [],
+ "criterios_estado": {
+  "HUMAN_SLA_EXPIRED": [
+   "EJECUTADO",
+   "PROOF_CICLO_133.log"
+  ]
+ }
+}

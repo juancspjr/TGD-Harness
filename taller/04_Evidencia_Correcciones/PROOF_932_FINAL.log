@@ -1,0 +1,4 @@
+TGD #932 · sincronización final de la entrega con el GSH vivo.
+[CONFORME] recibo externo verificado (PROOF_80_RECIBO.log sha eda88b69cf19)
+[CONFORME] fila 7 con sha df876f0f y GSH del commit → OBS-1 verde
+[CONFORME] sin recibos fabricados, sin tocar #825-828

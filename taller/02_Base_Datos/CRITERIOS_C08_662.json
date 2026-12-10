@@ -1,0 +1,20 @@
+{
+ "criterios_estado": {
+  "STATE_OUTDATED": [
+   "EJECUTADO",
+   "PROOF_662_C08.log: spec con expect_hash H0 aplicada; re-aplicada con H0 -> STATE_OUTDATED exit 3; A==B 55087746"
+  ],
+  "DIARY_FROM_READONLY_PASS": [
+   "EJECUTADO",
+   "PROOF_662_C08.log: dos corridas del validador; 0 filas nuevas defect_log fallo_id=NEW-01 estado=ROJO"
+  ],
+  "PREFLIGHT_EVIDENCE_COMPLETA": [
+   "EJECUTADO",
+   "PROOF_662_C08.log: línea PREFLIGHT_SB662 extra en el jsonl sin fila espejo -> validate ROJO PREFLIGHT"
+  ],
+  "CHAIN_ID_GAP": [
+   "EJECUTADO",
+   "PROOF_662_C08.log: changeset abortado #648 borrado con el guard DELETE caído -> H02 ROJO por hueco de ids"
+  ]
+ }
+}

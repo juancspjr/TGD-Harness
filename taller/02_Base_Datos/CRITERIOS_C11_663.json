@@ -1,0 +1,20 @@
+{
+ "criterios_estado": {
+  "DICT_FLOW_MISSING": [
+   "EJECUTADO",
+   "PROOF_663_C11.log: flow 1 borrado con su figure_label → tgd_dict_check ROJO DICT_FLOW_MISSING"
+  ],
+  "FIGURE_ROUTE_MISSING": [
+   "EJECUTADO",
+   "PROOF_663_C11.log: figure_label 1 borrado con su flow → tgd_dict_check ROJO FIGURE_ROUTE_MISSING"
+  ],
+  "FIGURE_LABEL_DUPLICATE": [
+   "EJECUTADO",
+   "PROOF_663_C11.log: figure_label activo duplicado → tgd_dict_check ROJO FIGURE_LABEL_DUPLICATE"
+  ],
+  "DICT_ATOM_UNDEFINED": [
+   "EJECUTADO",
+   "PROOF_663_C11.log: flow 1 con TOKEN_SB663 inexistente → tgd_dict_check ROJO DICT_ATOM_UNDEFINED"
+  ]
+ }
+}

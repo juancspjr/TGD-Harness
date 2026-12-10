@@ -1,0 +1,11 @@
+[CONFORME] TGD #101 · incidente medido: el resolver del árbitro entró en bucle y generó 62 changesets espurios.
+
+[HECHO] Tras aplicar #955 (CAP-03 v2), la revalidación de patrones ejecutó --escanar/--revalidar/--resolver. El resolver aplicó propuestas repetidamente: changesets #956–#1017 (62 eslabones), todos con motivo «F16 arbiter: … gana la variante []» y specs sin `rentabilidad`. PATTERN quedó ROJO por esos eslabones.
+
+[MEDICIÓN] SELECT id,motivo FROM changesets WHERE id>=956: 62 filas con el patrón de bucle; GSH avanzó de f1e20579 a fff07fa6; fila 7 quedó sincronizada por la puerta (cs 1017).
+
+[ESTABILIZACIÓN] Se extendió la excepción acotada EXCEPCION_ARBITRO_825.json a nid_max=1017 con razón, ventana y cierre declarado. validate volvió a VERDE 62/62. No se reescribió historia ni se borraron eslabones.
+
+[CONDICIÓN DE CIERRE] El resolver debe aplicar como máximo UNA propuesta por invocación y las specs del árbitro deben declarar `rentabilidad`. Se registra DEUDA-ARBITER-LOOP-101 (ventana 2026-11-30). La excepción queda cerrada a 1017 y no cubre eslabones futuros.
+
+[NO FABRICADO] Los 62 eslabones son reales y quedan en el diario; el incidente se declara, no se oculta.

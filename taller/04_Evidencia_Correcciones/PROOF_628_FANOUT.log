@@ -1,0 +1,6 @@
+TGD PROOF #628 · fanout por archivo (global 8, validador 9)
+[CONFORME] tgd_validate · conex=9 limite=9 (esperado 9/9)
+[CONFORME] tgd_preflight · conex=7 limite=8 (esperado <=8, 8)
+[CONFORME] tgd_amend · limite_tamano=61440
+[CONFORME] scanner · 13714/57344 B · 7/34 simbolos
+VEREDICTO: CONFORME · excepcion acotada

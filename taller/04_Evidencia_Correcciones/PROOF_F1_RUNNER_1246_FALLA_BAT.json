@@ -1,0 +1,15 @@
+{
+  "schema": "PROOF_FALLA_V1",
+  "changeset": 1246,
+  "ciclo": 208,
+  "gsh": "9a14d438239977364bd6a3fa87d5653c79f9a647c104d230438301059eac4326",
+  "bateria": "93/97",
+  "fallos": ["P24.6", "P24.7", "P25.23", "P27.13"],
+  "causas": [
+    "changeset motivo sin fase reconocible: GATE-PLAN lo clasifica como SIN-FASE",
+    "tgd_ciclo_runner.py usa regex de ruta con backslash: ANTI-HARDCODEO H4"
+  ],
+  "log": "BATTERY_FINAL_STEP_1246.log",
+  "veredicto": "FALLA",
+  "no_reescribir": true
+}

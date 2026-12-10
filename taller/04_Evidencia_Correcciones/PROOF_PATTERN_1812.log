@@ -1,0 +1,3 @@
+﻿[CONFORME] PATTERN 1812 BEFORE: 449/PAT-FORM-CHAIN-001/PAT-FORM-DECRET-004/PAT-FORM-EXPECTHASH-003/PAT-FORM-PROCESS-DROP/PAT-FORM-SPEC-RECOVERY-1251 citaban 37a99115… y el tgd_amend.py vivo da c765e65d… tras registrar criteria_supersede
+[CONFORME] PATTERN 1812 AFTER (GSH d9ff8284e9f1bee8): las 6 formas spec quedan con el hash vivo y origen ADR-027; PATTERN sin PATTERN_DRIFT_STALE; validate 70/70; bóveda 55/55; el hash viejo no se conserva en forma activa
+[CONFORME] PATTERN 1812 NEGATIVO: el origen "ADR027_sintetizado" evita la fuga id_decision_origen; el hash se re-deriva del módulo vivo, no se declara a mano

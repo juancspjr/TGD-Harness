@@ -1,0 +1,6 @@
+TGD PROOF #644 · instrumento: PATRON_FASE deriva fases F##-Q-*
+[CONFORME] cambios de fase post-311: [(643, 'SIN-FASE', 'F23-Q-T1')] (solo 643; F16 no-Q queda fuera y F22 intacta)
+[CONFORME] muestra: F22-Q-V8.5=F22-Q-V8.5 · F23-Q-T1=F23-Q-T1 · F16=SIN-FASE
+[ESPERADO-ROJO] DIAG-VERIFIED pre-hallazgo: DIAGNOSTIC_VERIFIED: fase F23-Q-T1: sin hallazgo T.11/T.12 en audit_findings — el diagnóstico no declaró qué no midió ni qué cambiaría su conclusión
+[ESPERADO-ROJO] GATE-PLAN pre-hallazgo: GATE-PLAN: fase F23-Q-T1: sin hallazgo 'Parte 0 · F23-Q-T1' en audit_findings — el plan no nació de lo medido (I1, ADR-046: specs de plan sin Parte 0 son ROJO); fase F23-Q-T1: sin hallazgo T.11/T.12 — qué-no-medí y qué-cambiaría son exigibles (I7)
+VEREDICTO: CONFORME · instrumento corregido; F23-Q-T1 ahora es visible y exige Parte 0 + T.11 (se registran en esta misma ventana)

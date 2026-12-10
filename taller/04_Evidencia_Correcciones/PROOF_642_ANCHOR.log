@@ -1,0 +1,6 @@
+TGD PROOF #642 · C08: META_ANCLA_ROTA + DIARIO_ANCLA_ROTA + VIEWS_ANCLA_ROTA
+[CONFORME] gate previo 62/62; pre-gate EVIDENCIA_ANCLA_ROTA=True (este proof lo re-ancla en #642)
+[CONFORME] meta · exit 1 · META_ANCLA_ROTA
+[CONFORME] diario · frontera 52887 · exit 1 · DIARIO_ANCLA_ROTA=True
+[CONFORME] views · exit 1 · VIEWS_ANCLA_ROTA
+VEREDICTO: CONFORME · C08 11/29

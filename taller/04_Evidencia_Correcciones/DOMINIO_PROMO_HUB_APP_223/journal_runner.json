@@ -1,0 +1,25 @@
+{
+ "diagnostico": {
+  "M1_adquisicion": "REQUERIDO",
+  "M2_extraccion": "NO_REQUERIDO",
+  "M3_runtime_cotejo": "REQUERIDO",
+  "M4_evaluador": "REQUERIDO"
+ },
+ "dominio": "promo_hub_app",
+ "eval3_seed": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_APP_223/criterios_estado.json",
+ "eval3_seed_sha256": "61ec5e7a6100cc4ed00b1351629ad22035aa962c963c8cd1eed0836b9437987f",
+ "m1_fuentes": 10,
+ "m2_contratos": 0,
+ "m3": {
+  "eval3_ejecutados": 28,
+  "eval3_refutados": [],
+  "refutadas": 0,
+  "reproducidas": 28
+ },
+ "m4_evaluador": "promo-evaluador@dominio",
+ "n_operaciones": 63,
+ "no_requeridos": [
+  "M2_extraccion"
+ ],
+ "spec": "spec_absorcion.json"
+}

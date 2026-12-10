@@ -1,0 +1,4 @@
+DEBT-UNSIGNED POSITIVA={"ok": true, "detalle": {"ok": true, "detalle": null}}
+DEBT-UNSIGNED NEGATIVA_FIRMA={"ok": false, "detalle": {"ok": true, "detalle": null}}
+DEBT-UNSIGNED AUSENCIA_PLAZO={"ok": false, "detalle": {"ok": true, "detalle": null}}
+VEREDICTO=CONFORME

@@ -1,0 +1,38 @@
+﻿python.exe : concurrent.futures.process._RemoteTraceback: 
+En línea: 1 Carácter: 127
++ ... StartNew(); & C:\Python315\python.exe -B 01_Motor_SSoT\tgd_package.py ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (concurrent.futu...moteTraceback: :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+"""
+Traceback (most recent call last):
+  File "C:\Python315\Lib\concurrent\futures\process.py", line 255, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "C:\Users\juancarlos\TGD\taller\08_Hijo\01_Motor_SSoT\tgd_battery_parallel.py", line 32, in _worker
+    W._FAMILIA_CACHE.update(fam)
+    ^^^^^^^^^^^^^^^^
+AttributeError: module 'tgd_battery' has no attribute '_FAMILIA_CACHE'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\juancarlos\TGD\taller\08_Hijo\01_Motor_SSoT\tgd_package.py", line 293, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\juancarlos\TGD\taller\08_Hijo\01_Motor_SSoT\tgd_package.py", line 197, in main
+    conformes, total, _ = _correr_bateria(args.workers)
+                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\juancarlos\TGD\taller\08_Hijo\01_Motor_SSoT\tgd_package.py", line 178, in _correr_bateria
+    return _P.pruebas_paralelas(int(workers))
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\juancarlos\TGD\taller\08_Hijo\01_Motor_SSoT\tgd_battery_parallel.py", line 110, in pruebas_paralelas
+    resultados.append(f.result())
+                      ~~~~~~~~^^
+  File "C:\Python315\Lib\concurrent\futures\_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python315\Lib\concurrent\futures\_base.py", line 396, in __get_result
+    raise self._exception
+AttributeError: module 'tgd_battery' has no attribute '_FAMILIA_CACHE'

@@ -11,6 +11,11 @@ flowchart TB
     E1(["Cliente"])
     E2(["Propietario"])
     E3(["Autoridad externa"])
+    P_FRONTEND["Superficie local gobernada"]
+    P_FRONTEND_HARNESS["DetecciÃ³n de harness"]
+    P_FRONTEND_INTAKE["Intake documentoâ†’propuesta"]
+    P_FRONTEND_PROY["ProyecciÃ³n read-only"]
+    P_FRONTEND_REG["Registro aditivo"]
     P1["Gobierno documental"]
     P2["Motor de compatibilidad"]
     P3["Contratos y sincronización"]
@@ -20,8 +25,18 @@ flowchart TB
     P7["Publicación y acta"]
     P8["Juez independiente"]
     P9["Generador de README"]
+    REGISTRO_SSOT_META(["Registro de metadatos de estado"])
 
-    P2 -->|"RC + conflictos"| D2
+    P_FRONTEND_INTAKE -->|"FRONTEND · intake → puerta"| P4
+    REGISTRO_SSOT_META -->|"FRONTEND Â· SSoT â†’ proyecciÃ³n"| P_FRONTEND_PROY
+    E1 -->|"FRONTEND Â· documento â†’ intake"| P_FRONTEND_INTAKE
+    P_FRONTEND_HARNESS -->|"FRONTEND Â· harness â†’ registro"| P_FRONTEND_REG
+    P_FRONTEND_INTAKE -->|"FRONTEND Â· intake â†’ puerta"| P4
+    P_FRONTEND_PROY -->|"FRONTEND Â· proyecciÃ³n â†’ registro"| P_FRONTEND_REG
+    P_FRONTEND -->|"FRONTEND Â· superficie â†’ harness"| P_FRONTEND_HARNESS
+    P_FRONTEND -->|"FRONTEND Â· superficie â†’ intake"| P_FRONTEND_INTAKE
+    P_FRONTEND -->|"FRONTEND Â· superficie â†’ proyecciÃ³n"| P_FRONTEND_PROY
+    P_FRONTEND -->|"FRONTEND Â· superficie â†’ registro"| P_FRONTEND_REG
     D2 -->|"RC cubiertos o cubribles"| P1
     P7 -->|"acta + README"| E2
     P8 -->|"acta firmada por el juez"| D6
@@ -52,11 +67,10 @@ flowchart TB
     E2 -->|"resolución firmada"| P2
     D5 -->|"respaldo"| P6
     D3 -->|"símbolos y características"| P9
-    P6 -->|"veredicto VERDE·ROJO·PAUSA"| D6
 
     classDef proc fill:#EFF6FF,stroke:#3B82F6,stroke-width:1.5px
     classDef store fill:#F0FDF4,stroke:#10B981,stroke-width:1.5px
     classDef ent fill:#FFF7ED,stroke:#F59E0B,stroke-width:1.5px
-    class P1,P2,P3,P4,P5,P6,P7,P8,P9 proc;
+    class P_FRONTEND,P_FRONTEND_HARNESS,P_FRONTEND_INTAKE,P_FRONTEND_PROY,P_FRONTEND_REG,P1,P2,P3,P4,P5,P6,P7,P8,P9 proc;
     class D1,D2,D3,D4,D5,D6,D7,D8 store;
-    class E1,E2,E3 ent;
+    class E1,E2,E3,REGISTRO_SSOT_META ent;

@@ -1,0 +1,6 @@
+TGD PROOF #709 · ventana de formas post-revalidación (PATTERN_FORMAS_DESDE=#709)
+[CONFORME] la revalidación del arbiter re-ancló los patrones a la era de verif_paso/battery_proof; los changesets #320/#321 y las specs meta del propio arbiter (#673-#707) no son comparables con el shape actual
+[CONFORME] se re-ancla la ventana a #709 y el changeset #709 que la declara trae verif_paso + battery_proof, por lo que a partir de él el check sigue activo
+[CONFORME] historia intacta: no se reescriben las specs antiguas; se declaran grandfathering y la serie anterior incomparable
+[CONFORME] cobertura futura: todo changeset >= #709 se examina con el shape re-anclado; la ventana anterior queda declarada
+VEREDICTO: CONFORME · era de formas re-anclada; el check no se apaga, se fecha

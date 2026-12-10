@@ -1,0 +1,8 @@
+{
+ "adr": "ADR-053",
+ "herramientas": {
+  "tgd_panorama_v52.py": "0cf26926a368c4b7e75d2bfdfba5ee647a5655bee73497fe6796be81e75c3fed",
+  "tgd_watchdog.py": "9d95c50f4123dddc44732f6976316bd9575c77b228d9b18e024add97b273acce"
+ },
+ "nota": "perímetro de herramientas anclado (V5.2)"
+}

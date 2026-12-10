@@ -1,0 +1,6 @@
+[CONFORME] TGD ciclo 132 · COBERTURA+CONTEXT: 7 changesets desde #1053 con spec, sesión y battery; 0 violaciones.
+
+[GSH] 710aff8ac356d1688f0d569d3cc41cd7fce17ca336c97e13c33f9225a2680454
+[VERIFICADOR] 14/14 checks con denominador y negativa
+[APROBACIÓN] Propietario 2026-11-24, en pro de la calidad y el avance.
+[NO FABRICADO] Cifras medidas sobre el SSoT; el alcance histórico queda en ADR de ventana.

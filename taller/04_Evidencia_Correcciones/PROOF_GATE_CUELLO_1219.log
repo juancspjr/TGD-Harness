@@ -1,0 +1,8 @@
+PROOF_GATE_CUELLO_1219
+DFD-5 POSITIVA={"code": "DFD-5", "ok": true, "detalle": "sin procesos duplicados; escritor único de D1: P1; última palabra del veredicto: juez distinto del gate que calcula"}
+NEW-04 POSITIVA={"code": "NEW-04", "ok": true, "detalle": "dominio anclado: 36 bindings activos cubren los 28 requeridos por los 16 checks de dominio; cada valor resuelve a un nodo existente del tipo declarado y cada ref_decision está accepted"}
+DFD-5 NEGATIVA_DUPLICADO={"code": "DFD-5", "ok": false, "detalle": "duplicados: inventario (bodega) x2; escritor único de D1: P1; última palabra del veredicto: juez distinto del gate que calcula"}
+DFD-5 AUSENCIA_ESCRITOR={"code": "DFD-5", "ok": false, "detalle": "sin procesos duplicados; almacen_registro_canonico sin sembrar (NEW-04 lo reporta); última palabra del veredicto: juez distinto del gate que calcula"}
+NEW-04 NEGATIVA_VALOR={"code": "NEW-04", "ok": false, "detalle": "DOMINIO_SIN_ANCLAR: binding 'decision_absorcion' → '__NO_EXISTE_1219__' no existe en decisions (decision): el nombre debe resolver a un nodo real del proyecto"}
+NEW-04 AUSENCIA_BINDINGS={"code": "NEW-04", "ok": false, "detalle": "DOMINIO_SIN_ANCLAR: falta el binding 'decision_tests_efimeros' exigido por A01 — sembrar la configuración de dominio (Paso 2½) · DOMINIO_SIN_ANCLAR: falta el binding 'almacen_grafo' exigido por A02 — sembrar la configuración de dominio (Paso 2½) · DOMINIO_SIN_ANCLAR: falta el binding 'proceso_sincronizador' exigido por A02 — sembrar la configuración de dominio (Paso 2½) · DOMINIO_SIN_ANCLAR: falta el binding 'decision_sla' exigido por A03 — sembrar la configuración de dominio (Paso 2½) · DOMINIO"}
+VEREDICTO=CONFORME

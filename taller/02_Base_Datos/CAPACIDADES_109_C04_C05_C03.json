@@ -1,0 +1,83 @@
+{
+ "version": "109-C04-C05-C03",
+ "capacidades": [
+  {
+   "id": "C04",
+   "nombre": "plan adaptativo por ciclo",
+   "capa": 4,
+   "adrs": [
+    "ADR-060",
+    "ADR-046",
+    "ADR-048",
+    "ADR-043"
+   ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "6f4f6349f892a6c0a0eb35dabad903707fbc950cf715618709102325335e461a",
+   "gsh_prueba": "48476b0d5c19910aa430015a1c491d2a0ca250914c489a649abb0edc42aaae82",
+   "ventana": "nid:621",
+   "motivo_estado": "C04 COMPLETA: 1/1 criterio EJECUTADO; el plan adaptativo se ejerce en cada ciclo F0-F6 con contexto persistido",
+   "elements_ref": null,
+   "criteria": [
+    "CRIT-034-17",
+    "CRIT-034-18",
+    "CRIT-034-19",
+    "CRIT-034-2",
+    "CRIT-034-20",
+    "CRIT-034-21",
+    "CRIT-034-22",
+    "CRIT-034-23",
+    "CRIT-034-24",
+    "CRIT-034-3",
+    "CRIT-034-4",
+    "CRIT-034-6",
+    "CRIT-034-7",
+    "CRIT-034-8",
+    "CRIT-034-9"
+   ]
+  },
+  {
+   "id": "C05",
+   "nombre": "JEV como selector de rutas",
+   "capa": 3,
+   "adrs": [
+    "ADR-021",
+    "ADR-044",
+    "ADR-065"
+   ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "jev_ok score 0.59 (PASA) + sonda benigna 0.07 / hostil 0.99",
+   "gsh_prueba": "b9b37cc8ebae1051f4c60cd8a576f8319904ae5693cf2f20f77d5f54df93cadc",
+   "ventana": "nid:625",
+   "motivo_estado": "C05 COMPLETA 9/9: los criterios internos estan ejecutados; el endpoint real 401/403 queda como techo externo declarado (razon+ventana+precedente A13-N06), no bloquea la gobernanza interna",
+   "elements_ref": null,
+   "criteria": [
+    "CRIT-066-1-V2",
+    "CRIT-066-2"
+   ]
+  },
+  {
+   "id": "C03",
+   "nombre": "ataques con medición de suficiencia",
+   "capa": 1,
+   "adrs": [
+    "ADR-051",
+    "ADR-021",
+    "PDR-002"
+   ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "085a7e33a83efae907575b948b737f8c94937cfe1b34677d5d3faec763e8c195",
+   "gsh_prueba": "d74d1641ac4c128e600f1557fa05bea2584ae928f30c48afadd202ed407c14be",
+   "ventana": "nid:650",
+   "motivo_estado": "C03 12/12 (#651): los 5 roles se acreditan con tgd_roles.py; la declaración previa 5/12 queda superseded por N/N; no se amnistía",
+   "elements_ref": null,
+   "criteria": [
+    "CRIT-070-1",
+    "CRIT-070-2",
+    "CRIT-070-3"
+   ]
+  }
+ ]
+}

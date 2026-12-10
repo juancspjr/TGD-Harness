@@ -1,0 +1,30 @@
+{
+ "version": "ciclo-139",
+ "capacidades": [],
+ "criterios_estado": {
+  "ANCHOR_STALE": [
+   "TECHO_DECLARADO",
+   "razon: 6 INVERIFICABLE → TECHO_DECLARADO con razón/ventana/precedente. · ventana: 2026-12-31 · precedente: A13-N06"
+  ],
+  "CACHE_KEY_AMBIGUOUS": [
+   "TECHO_DECLARADO",
+   "razon: 6 INVERIFICABLE → TECHO_DECLARADO con razón/ventana/precedente. · ventana: 2026-12-31 · precedente: A13-N06"
+  ],
+  "CACHE_STALE": [
+   "TECHO_DECLARADO",
+   "razon: 6 INVERIFICABLE → TECHO_DECLARADO con razón/ventana/precedente. · ventana: 2026-12-31 · precedente: A13-N06"
+  ],
+  "GATE_DOUBLE_MISMATCH": [
+   "TECHO_DECLARADO",
+   "razon: 6 INVERIFICABLE → TECHO_DECLARADO con razón/ventana/precedente. · ventana: 2026-12-31 · precedente: A13-N06"
+  ],
+  "ROOT_MISMATCH": [
+   "TECHO_DECLARADO",
+   "razon: 6 INVERIFICABLE → TECHO_DECLARADO con razón/ventana/precedente. · ventana: 2026-12-31 · precedente: A13-N06"
+  ],
+  "SIGNATURE_INVALID": [
+   "TECHO_DECLARADO",
+   "razon: 6 INVERIFICABLE → TECHO_DECLARADO con razón/ventana/precedente. · ventana: 2026-12-31 · precedente: A13-N06"
+  ]
+ }
+}

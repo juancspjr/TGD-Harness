@@ -1,15 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# tgd_checks_v2.py — Checks de la auditoría externa v2 (H01–H08) y de la raíz de
-# confianza (NEW-01/NEW-02, auditoría fase 3). Módulo separado de tgd_validate.py
-# por el límite de exports del propio sistema (F13: 31 símbolos > 30).
-# Cabecera de conexiones: sqlite3 -> tgd_core.db (SOLO LECTURA via tgd_common);
-# filesystem -> vistas y STATE_MANIFEST.json (lectura de hashes y firma).
-# Autoriza: ADR-012 (enmienda retrospectiva), ADR-010 (SSoT), ADR-013 (escritores
-# declarados), ADR-004 (GRAPH_ORPHAN), ADR-015 (raíz de confianza NEW-01/NEW-02:
-# ninguna verificación de seguridad confía en tablas que un atacante pudiera
-# mutar — el inventario de disparadores se recalcula desde el motor y la firma
-# del manifiesto se comprueba ANTES de leer cualquier ancla).
+# tgd_checks_v2.py - checks H01-H08 y raiz de confianza (NEW-01/02).
+# Cabecera de conexiones: sqlite3 -> tgd_core.db (ro); filesystem -> vistas y manifiesto.
+# Autoriza: ADR-012, ADR-010, ADR-013, ADR-004, ADR-015. La firma se comprueba ANTES de leer.
 import json
 import os
 import re
@@ -63,16 +56,9 @@ def _hash_vistas_registradas(cur):
     return out
 
 
-# Fase 5, auto-superación (defecto nuevo EVIDENCIA-SIN-ANCLA, vector NEW-A): la
-# carpeta de evidencia ESTABLE (FIX_REPORTs, changespecs, logs históricos de
-# fases cerradas) también se ancla en el manifiesto firmado. La evidencia VIVA
-# de la fase en curso crece tras cada firma y queda fuera del ancla por diseño
-# (DEUDA-H18), igual que el apéndice del diario (H16). Fase 6: la exclusión es
-# una LISTA (la fase cerrada se congela y pasa bajo ancla: tgd_logs_v5_fix ya
-# es evidencia estable; la viva de la fase 6 es tgd_logs_v6_fix).
-# Fase 10 (A10-H01, cierre de fricción de protocolo): tgd_logs_v10 es la
-# evidencia viva de la fase 10 — el log de cada changeset registra el veredicto
-# del validador de SU PROPIA publicación, que solo existe tras el manifiesto
+# Fase 5/6/10: la evidencia ESTABLE se ancla en el manifiesto firmado; la VIVA
+# de la fase en curso queda fuera por diseno (DEUDA-H18/H16), con lista de fases
+# cerradas congeladas y su log de veredicto propio.
 # que debería firmarlo (autoreferencia); sin la exclusión, cada changeset deja
 # el taller en ROJO EVIDENCIA_ANCLA_ROTA hasta la publicación siguiente. Mismo
 # mecanismo y precedentes que tgd_logs_v6_fix (fase 6) y tgd_logs_v7_5 (fase
@@ -606,8 +592,9 @@ def check_new01(cur):
         problemas.append(f"GOVERNED_TABLE_MISSING: tabla(s) del esquema esperado sin crear o "
                          f"borradas: {', '.join(faltan_tablas)} — DROP TABLE es DDL no guardado "
                          "(A13b); el hash de estado (H02) y este inventario son ROJO")
-    esperado = {f"trg_guard_{t}_{op}": sql for (t, op), sql in C.guard_esperado().items()}
-    presentes = C.inventario_guard(conn)
+    import tgd_checkpoint_anchors as _A
+    esperado = _A.esperado_inventario(conn)
+    presentes = _A.inventario_completo(conn)
     faltan = sorted(set(esperado) - set(presentes))
     extra = sorted(set(presentes) - set(esperado))
     difieren = sorted(n for n in set(presentes) & set(esperado) if presentes[n] != esperado[n])
@@ -638,14 +625,11 @@ def check_new01(cur):
     return ok, det
 
 
-def check_new02(cur):
-    """NEW-02 · Manifiesto firmado (ADR-015): la firma HMAC-SHA256 se verifica
-    ANTES de leer cualquier ancla; luego hash de estado, sello, inventario de
-    disparadores, contratos del motor, vistas, contadores gobernados y diario
-    de transacciones se cotejan contra lo firmado. Adulterar la base y
-    regenerar las vistas sin re-firmar es ROJO."""
+def check_new02(cur, ruta_manifiesto=None):
+    """NEW-02: verifica HMAC antes de leer anclas y coteja estado, motor,
+    vistas, tablas, diarios y checkpoints contra el manifiesto firmado."""
     conn = cur.connection
-    ruta = os.path.join(os.path.dirname(C.DB_PATH), "STATE_MANIFEST.json")
+    ruta = ruta_manifiesto or os.path.join(os.path.dirname(C.DB_PATH), "STATE_MANIFEST.json")
     if not os.path.exists(ruta):
         return False, ("MANIFEST_MISSING: STATE_MANIFEST.json no existe — no hay ancla firmada "
                        "del estado entregado; publicar con tgd_manifest.py (ADR-015)")
@@ -663,13 +647,14 @@ def check_new02(cur):
                        "(mutado o producido sin la clave del motor) — no se lee NINGUNA ancla "
                        "de un manifiesto sin firma válida (ADR-015)")
     anclas = manifiesto.get("anclajes", {})
-    desajustes = []
+    desajustes = __import__("tgd_checkpoint_anchors").cotejar(conn, anclas)
     if anclas.get("global_state_hash") != C.state_hash(conn):
         desajustes.append("hash de estado del SSoT ≠ firmado (MANIFEST_STATE_MISMATCH): la base "
                           "cambió desde la publicación sin re-firmar")
     if anclas.get("application_id") != conn.execute("PRAGMA application_id").fetchone()[0]:
         desajustes.append("sello application_id ≠ firmado")
-    if anclas.get("trigger_inventory_sha256") != C.hash_inventario_guard(conn):
+    if anclas.get("trigger_inventory_sha256") != __import__(
+            "tgd_checkpoint_anchors").hash_inventario(conn):
         desajustes.append("inventario de disparadores ≠ firmado (DROP/CREATE TRIPLE post-publicación)")
     firm_contratos = anclas.get("contratos", {})
     contratos_reales = {nombre: C.file_sha256(os.path.join(C.BASE_DIR, nombre))
@@ -758,6 +743,8 @@ def check_new02(cur):
             desajustes.append("OUTCOME_ANCLA_ROTA: el diario de outcomes del juez ≠ firmado "
                               "— el denominador de telemetría se reescribió tras la publicación "
                               "sin re-firmar (ADR-019, NEW-02)")
+        import tgd_exceptions as _ex
+        desajustes.extend(_ex.verificar_ancla(conn, firm_diarios))
     # Fase 5, auto-superación (EVIDENCIA-SIN-ANCLA, vector NEW-A): la evidencia
     # ESTABLE del paquete (FIX_REPORTs, changespecs, logs de fases cerradas,
     # STATE_MANIFEST histórico, TGD_06) está anclada en el manifiesto firmado;
@@ -939,3 +926,27 @@ def check_phase_completion_honesty(cur):
                   "apunta a un eslabón real — la completación de fase es honesta "
                   "estructuralmente, no declarativa (F14 T4, ADR-026 §4)")
 
+def check_agents_nucleo(cur):
+    """AGENTS-NUCLEO: sha256 del bloque invariante de AGENTS.md == ancla en ssot_meta."""
+    import hashlib as _h
+    import re as _re
+    from pathlib import Path as _P
+    p = _P(C.BASE_DIR).parent / "AGENTS.md"
+    if not p.is_file():
+        return False, "AGENTS-NUCLEO: AGENTS.md ausente"
+    texto = p.read_text(encoding="utf-8")
+    m = _re.search(r"<!-- BLOQUE_INVARIANTE_BEGIN.*?<!-- BLOQUE_INVARIANTE_END -->", texto, _re.S)
+    if not m:
+        return False, "AGENTS-NUCLEO: sin BLOQUE_INVARIANTE"
+    sha = _h.sha256(m.group(0).encode("utf-8")).hexdigest()
+    fila = cur.execute("SELECT value FROM ssot_meta WHERE key='AGENTS_NUCLEO_ANCLA'").fetchone()
+    if not fila:
+        return False, "AGENTS-NUCLEO: sin ancla AGENTS_NUCLEO_ANCLA"
+    if sha != fila[0]:
+        return False, f"AGENTS-NUCLEO: sha {sha[:12]} != ancla {fila[0][:12]}"
+    return True, f"AGENTS-NUCLEO: bloque invariante fijado ({sha[:12]})"
+
+def check_impact_evidence(cur):
+    """IMPACT-EVIDENCE: contexto, impacto y cobertura sin gaps (ADR-031)."""
+    import tgd_instrument_check as _inst
+    return _inst.check_impact_evidence(cur)

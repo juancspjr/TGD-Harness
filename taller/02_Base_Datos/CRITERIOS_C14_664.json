@@ -1,0 +1,53 @@
+{
+ "criterios_estado": {
+  "ABSORPTION_GATE_BYPASS": [
+   "EJECUTADO",
+   "PROOF_664_C14.log: P26.1 BROKER_NO_DECLARADA (sin absorción) + contracaso token; P26.13 ciclo vacío→absorción→retiro"
+  ],
+  "MCP_UNAUTHORIZED": [
+   "EJECUTADO",
+   "PROOF_664_C14.log: P26.1 MCP/herramienta no declarada → BROKER_NO_DECLARADA; declarada por el gate → token"
+  ],
+  "AMENDMENT_UNSIGNED": [
+   "EJECUTADO",
+   "PROOF_664_C14.log: P26.2 la autorización es viva; derogar la ADR revoca el permiso (BROKER_AUTORIZA_INVALIDA)"
+  ],
+  "SKILL_ON_PROBATION_WRITE": [
+   "EJECUTADO",
+   "PROOF_664_C14.log: P26.7 contrato con ruta a la base → PREFLIGHT_RUTA_PROTEGIDA; comando legítimo → token"
+  ],
+  "ADVISORY_EXECUTED": [
+   "EJECUTADO",
+   "PROOF_664_C14.log: P27.5 tgd_jev_api.py sin subprocess/os.system/Popen; solo http.client (JEV retiene, no actúa)"
+  ],
+  "VIEW_READ_FROM_PDF": [
+   "EJECUTADO",
+   "PROOF_664_C14.log: 0 lectores PDF en el motor y 0 PDFs en las vistas; la verdad se lee del SSoT"
+  ],
+  "N1_BASELINE_MISSING": [
+   "TECHO_DECLARADO",
+   "TECHO: P26.13 prueba el ciclo vacío→absorción→retiro, pero no hay hash N0 congelado dedicado · razon: el manifiesto firma el estado vivo, no una línea base N0 separada · ventana: 2026-12-31 · precedente: ADR-025 (techos), A13-N06 (7 hashes irrecuperables)"
+  ]
+ },
+ "capacidades": [
+  {
+   "id": "C14",
+   "nombre": "adquisición de skills/MCP/plugins/tools con registro permisivo",
+   "capa": 3,
+   "adrs": ["ADR-011", "ADR-053", "PDR-004", "PDR-008"],
+   "estado": "COMPLETA",
+   "funcional": "PARCIAL",
+   "evidencia": "PROOF_664_C14.log",
+   "gsh_prueba": "acc191583b974084662a346427c1ec6447df762f4459bf64d6517e47f67fd266",
+   "ventana": "6 ejecutados con P26/P27 + 1 techo N1; ventana 2026-12-31",
+   "motivo_estado": "C14 7/7 por COBERTURA: 6 ejecutados con ataques canónicos + N1 techo (no hay hash N0 dedicado); funcional PARCIAL",
+   "elements_ref": null,
+   "criteria": ["ABSORPTION_GATE_BYPASS", "ADVISORY_EXECUTED", "AMENDMENT_UNSIGNED",
+                "MCP_UNAUTHORIZED", "N1_BASELINE_MISSING", "SKILL_ON_PROBATION_WRITE",
+                "VIEW_READ_FROM_PDF"],
+   "modules": ["01_Motor_SSoT/tgd_broker.py",
+               "06_Herramientas_Auditor/tgd_scanner_contexto.py"],
+   "checks": [], "ops": [], "edges": []
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "version": "117-repository",
+ "criterios_estado": {
+  "REPOSITORY_BYPASS": [
+   "EJECUTADO",
+   "PROOF_117_REPOSITORY.log + estado/REPOSITORY_117.json"
+  ]
+ },
+ "capacidades": [
+  {
+   "id": "C21",
+   "nombre": "gestión de cualquier arquitectura",
+   "capa": 2,
+   "adrs": [
+    "ADR-008",
+    "ADR-017"
+   ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "PROOF_721_SUSTRATO.log",
+   "gsh_prueba": "83b759aa96c097b87f89d387cfc5ee0cae628c6d76d7463c29b403211b2f7e91",
+   "ventana": "2026-11-01..2026-12-31",
+   "motivo_estado": "C21 3/3 con adaptador de E/S declarado y sustituible; se corrige CAP-04 con modulo y elements_ref",
+   "elements_ref": "tgd_sustrato_adapter.py",
+   "criteria": [
+    "ADAPTER_UNDECLARED",
+    "BUILD_MODE_SCOPE",
+    "CORE_LEAK",
+    "DOMINIO_SIN_ANCLAR",
+    "SCHEMA_FUTURE_REJECTED",
+    "SCOPE_CREEP",
+    "REPOSITORY_BYPASS"
+   ]
+  }
+ ]
+}

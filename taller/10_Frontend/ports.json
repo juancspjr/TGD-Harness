@@ -1,0 +1,10 @@
+{
+  "schema": "TGD_FRONTEND_PORTS_V1",
+  "bind": "127.0.0.1",
+  "profiles": {
+    "parent": { "ui": 7431, "gateway": 7433 },
+    "child":  { "ui": 7432, "gateway": 7434 }
+  },
+  "avoid": [3000, 5173, 8080, 8000],
+  "nota": "Puertos propios, no habituales. start.mjs comprueba que estén libres antes de abrir; tools/check.mjs lo verifica por perfil."
+}

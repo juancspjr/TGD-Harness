@@ -1,0 +1,29 @@
+{
+  "schema": "TGD_DRILL_MEASURE_V1",
+  "at": "2026-12-06T21:26:47.835Z",
+  "live": {
+    "display": "hace 2 día(s) · 70/70 · hijo VERDE · subset 3/3",
+    "check": {
+      "code": "HG_DRILL",
+      "status": "green",
+      "detail": "drill vigente: 2 días ≤ 90 (alerta a los 90) · backup extraído en Windows normal + MTIME + clave de gestor",
+      "artifact": "estado/HG_DRILL_232.json",
+      "sha256": "cc6928e2035cdff2f1dac18249682980f2f929aa94c16e7e7078c100010f0ac8"
+    }
+  },
+  "casos": {
+    "hoy": {
+      "dias": 2,
+      "vencido": false,
+      "nivel": "green",
+      "detalle": "drill vigente: 2 días ≤ 90 (alerta a los 90)"
+    },
+    "vencido": {
+      "dias": 120,
+      "vencido": true,
+      "nivel": "red",
+      "detalle": "drill VENCIDO: 120 días > 90; repetir restauración"
+    }
+  },
+  "ok": true
+}

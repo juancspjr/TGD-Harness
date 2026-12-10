@@ -1,0 +1,19 @@
+[CONFORME] TGD #1052 · techos declarados para las 6 leyes sin evidencia.
+
+[MEDICIÓN] GSH 84157ac26f02db8be447debd62c77f212b76cfb97177553b46e443970542830f
+- leyes 259/285 = 0,9088; funcion 22/23 = 0,9565; compuesto 0,9088.
+- BINARY: 2/3 deliverables sin archivo (F22I, F22C).
+- IMPACT: 86/310 specs historicas con impacto declarado sin filas; el guard TX_OWNER si verificado.
+- CONTEXT: 1031 changesets sin agente y 929 sin sesion.
+- HUMAN_GATE: 205 ADRs sin evaluador humano previos a la instrumentacion.
+- DEBT_UNSIGNED: el schema debts no tiene dueno ni firma.
+- COBERTURA: 9 changesets sin spec y 11 contract_sync sin battery.
+
+[TECHOS] Se declaran TECHO_DECLARADO con razon, ventana 2026-12-31 y precedente A13-N06/ADR-050.
+No se marcan EJECUTADO; el faro NO sube. Los techos documentan el limite y permiten
+que el guard de cobertura los cuente sin fingir una ejecucion.
+
+[NEGATIVA] Un techo sin razon/ventana/precedente no cubre; el guard lo trataría como
+faltante. Un EJECUTADO sin proof sería amnistía; no se hace.
+[NO FABRICADO] Conteos derivados del SSoT; las causas y ventanas son las ya declaradas
+en los informes 111-117 y en la deuda LEYES-0.9158-BLOQUEADO.

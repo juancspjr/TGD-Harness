@@ -1,0 +1,4 @@
+[CONFORME] TECHO 1262 BEFORE: tgd_audit --verificar ROJO por 1 hash no cotejable (CICLO-220-TAREA-CICLO-1262); H16 repetia "cada publicacion re-ancla" (ya cubierto por H4); H21/H22/H23/SIN-CUOTAS con fecha 2027
+[CONFORME] TECHO 1262 SANDBOX2 (SB1807/SB1807B, GSH identico d20f8ac4): techo_declarado reconoce el finding + sha 42e74365; sha distinto NO lo reconoce; H16 queda "condicion: ancla externa del head"; las 4 fechas pasan a condicion; 12 abiertas / 92 cerradas; H06/H07 VERDE; validar_techos=[]
+[CONFORME] TECHO 1262 NEGATIVO: _techo_declarado con sha 0*64 devuelve None — el techo no amnistia cualquier hash, solo el del finding declarado
+[CONFORME] TECHO 1262 1807: el hash no se reconstruye ni se reescribe; se declara como techo historico con razon/ventana/precedente (A13-N06) y el audit del diario pasa a VERDE en el vivo

@@ -1,0 +1,9 @@
+﻿[GATE] preflight re-ejecutado sobre la MISMA spec: APROBADO ÔÇö la puerta no abre sin pared (D13P-07, ADR-026 ┬º2)
+[JEV] advisory=PASA estado=PASA receipt=80 ÔÇö no resucita preflight rechazado
+[TX] BEGIN IMMEDIATE ┬À guardia NEW-K: el hash se lee DENTRO del bloqueo de escritura
+[TX] hash del padre bajo bloqueo: efbc58a639cf868e98271465dd3b7cd35a624cbb14300d5ee2435049ffb3eef5
+[TX]   op 01 ┬À pattern_upsert         
+[TX]   op 02 ┬À meta_set               
+[TX]   op 03 ┬À task_upsert            
+[F16] formas: 4 ├®xito(s) deduplicado(s) por (patr├│n, changeset) ┬À 0 propuesta(s) de variante
+[TX] COMMIT ┬À changeset #1809 ┬À 3 operaciones ┬À hash final: ab779b348c8753a91345ac0d5fb109eee83ee9aad57aedce3938038f39caf8f4

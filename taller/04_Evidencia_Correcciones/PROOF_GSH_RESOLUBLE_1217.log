@@ -1,0 +1,28 @@
+FASE=ANTES
+CAPS=9
+C06 evidencia=PROOF_713_FUNCION_JUEZ.log log_sha_coincide=True gsh_prueba_actual=0948ae9c304de83e resuelve=False ancla=#713 cbcfc2bfc7dcd5f5
+C08 evidencia=PROOF_717_C08.log log_sha_coincide=True gsh_prueba_actual=6bc8f081bdcc6413 resuelve=False ancla=#717 c7356e150140a285
+C11 evidencia=PROOF_711_BASELINE_C11.log log_sha_coincide=True gsh_prueba_actual=4d5ce27a0f96aefe resuelve=False ancla=#711 570ee571301b52b9
+C14 evidencia=PROOF_711_BASELINE_C11.log log_sha_coincide=True gsh_prueba_actual=4d5ce27a0f96aefe resuelve=False ancla=#711 570ee571301b52b9
+C15 evidencia=PROOF_712_C15.log log_sha_coincide=True gsh_prueba_actual=960c18849824a087 resuelve=False ancla=#712 861485bdf0810bf9
+C17 evidencia=PROOF_720_DOC_C17.log log_sha_coincide=True gsh_prueba_actual=3a03c596d89f49d6 resuelve=False ancla=#720 46c3074ea08e1b14
+C18 evidencia=PROOF_719_F12_F16.log log_sha_coincide=True gsh_prueba_actual=56d74111c805f43e resuelve=False ancla=#719 8b37cc805f8299ac
+C20 evidencia=PROOF_718_LEY9.log log_sha_coincide=True gsh_prueba_actual=478de6f06986f8e7 resuelve=False ancla=#718 f2b12c52b5330666
+C21 evidencia=PROOF_721_SUSTRATO.log log_sha_coincide=True gsh_prueba_actual=83b759aa96c097b8 resuelve=False ancla=#721 28f523c292024a22
+NEGATIVA hash_mutado_resuelve=False
+RESUELVEN=0/9
+VEREDICTO=CONFORME
+FASE=DESPUES
+CAPS=9
+C06 evidencia=PROOF_713_FUNCION_JUEZ.log log_sha_coincide=True gsh_prueba=cbcfc2bfc7dcd5f5 resuelve=True cita=#713
+C08 evidencia=PROOF_717_C08.log log_sha_coincide=True gsh_prueba=c7356e150140a285 resuelve=True cita=#717
+C11 evidencia=PROOF_711_BASELINE_C11.log log_sha_coincide=True gsh_prueba=570ee571301b52b9 resuelve=True cita=#711
+C14 evidencia=PROOF_711_BASELINE_C11.log log_sha_coincide=True gsh_prueba=570ee571301b52b9 resuelve=True cita=#711
+C15 evidencia=PROOF_712_C15.log log_sha_coincide=True gsh_prueba=861485bdf0810bf9 resuelve=True cita=#712
+C17 evidencia=PROOF_720_DOC_C17.log log_sha_coincide=True gsh_prueba=46c3074ea08e1b14 resuelve=True cita=#720
+C18 evidencia=PROOF_719_F12_F16.log log_sha_coincide=True gsh_prueba=8b37cc805f8299ac resuelve=True cita=#719
+C20 evidencia=PROOF_718_LEY9.log log_sha_coincide=True gsh_prueba=f2b12c52b5330666 resuelve=True cita=#718
+C21 evidencia=PROOF_721_SUSTRATO.log log_sha_coincide=True gsh_prueba=28f523c292024a22 resuelve=True cita=#721
+NEGATIVA hash_mutado_resuelve=False
+RESUELVEN=9/9 CITAS=9/9
+VEREDICTO=CONFORME

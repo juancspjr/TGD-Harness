@@ -2,7 +2,7 @@
 
 > Este documento describe `tgd_core.db`, la fuente única de verdad del Taller 3.0. Se genera desde la propia base (ADR-010): el esquema se lee con PRAGMA, no se recuerda de memoria.
 >
-> GLOBAL_STATE_HASH: `a88f319fdbf2ebc1002ed9938989e8fd3ffddd4d57afefd253af158fff4f5e09`
+> GLOBAL_STATE_HASH: `67349a3dac12c9c6e37a0ab40757b4119c95b57afb8999e6b9625a58dbac740e`
 
 ## El paradigma
 
@@ -21,7 +21,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 
 ## Esquema — tablas y columnas
 
-### `audit_findings` — 409 fila(s)
+### `audit_findings` — 2446 fila(s)
 
 
 
@@ -40,7 +40,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | despues | TEXT | — |
 | veredicto | TEXT | — |
 
-### `audit_reasoning` — 133 fila(s)
+### `audit_reasoning` — 2145 fila(s)
 
 
 
@@ -53,7 +53,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | contenido | TEXT | — |
 | referencia | TEXT | — |
 
-### `audit_sessions` — 152 fila(s)
+### `audit_sessions` — 2596 fila(s)
 
 
 
@@ -92,6 +92,34 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | rol | TEXT | — |
 | pasada | INTEGER | — |
 | id_padre | INTEGER | — |
+
+### `cache_access` — 0 fila(s)
+
+
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| id | INTEGER | PK |
+| particion | TEXT | — |
+| clave | TEXT | — |
+| contexto_hash | TEXT | — |
+| estado | TEXT | — |
+| ts | TEXT | — |
+
+### `cache_entries` — 1 fila(s)
+
+
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| particion | TEXT | PK |
+| clave | TEXT | PK |
+| contexto_hash | TEXT | — |
+| salida_sha256 | TEXT | — |
+| salida_json | TEXT | — |
+| obsoleto | INTEGER | — |
+| creada | TEXT | — |
+| actualizada | TEXT | — |
 
 ### `capabilities` — 23 fila(s)
 
@@ -132,7 +160,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | cubierto | INTEGER | — |
 | total | INTEGER | — |
 
-### `capability_criteria` — 249 fila(s)
+### `capability_criteria` — 424 fila(s)
 
 
 
@@ -151,7 +179,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | destino | TEXT | PK |
 | tipo | TEXT | PK |
 
-### `capability_modules` — 76 fila(s)
+### `capability_modules` — 80 fila(s)
 
 
 
@@ -169,11 +197,11 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | capability_id | TEXT | PK |
 | op | TEXT | PK |
 
-### `changeset_outcome` — 495 fila(s) al render de esta vista
+### `changeset_outcome` — 2008 fila(s) al render de esta vista
 
 denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin consulta de memoria (ADR-019; diario del juez). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
-### `changeset_spec` — 417 fila(s)
+### `changeset_spec` — 1926 fila(s)
 
 
 
@@ -184,11 +212,60 @@ denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin con
 | spec_json | TEXT | — |
 | ts | TEXT | — |
 
-### `changesets` — 577 fila(s) al render de esta vista
+### `changesets` — 2090 fila(s) al render de esta vista
 
 transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
-### `contracts` — 48 fila(s)
+### `checkpoint_artifacts` — 0 fila(s)
+
+
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| id | INTEGER | PK |
+| block_id | TEXT | — |
+| kind | TEXT | — |
+| source_path | TEXT | — |
+| snapshot_path | TEXT | — |
+| sha256 | TEXT | — |
+| bytes | INTEGER | — |
+| finding_id | TEXT | — |
+
+### `checkpoint_blocks` — 5147 fila(s)
+
+
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| block_id | TEXT | PK |
+| seq | INTEGER | — |
+| kind | TEXT | — |
+| mode | TEXT | — |
+| prev_hash | TEXT | — |
+| cuerpo_json | TEXT | — |
+| block_hash | TEXT | — |
+| firma_hmac | TEXT | — |
+| gsh | TEXT | — |
+| origen_tipo | TEXT | — |
+| origen_id | TEXT | — |
+| policy_ref | TEXT | — |
+| created_at | TEXT | — |
+
+### `checkpoint_coverage` — 5151 fila(s)
+
+
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| id | INTEGER | PK |
+| block_id | TEXT | — |
+| scope | TEXT | — |
+| key_from | INTEGER | — |
+| key_to | INTEGER | — |
+| sha256 | TEXT | — |
+| n_items | INTEGER | — |
+
+### `contracts` — 90 fila(s)
 
 contratos por archivo generados por AST (ADR-003, F09)
 
@@ -206,7 +283,7 @@ contratos por archivo generados por AST (ADR-003, F09)
 | generador | TEXT | — |
 | ts_sincronizado | TEXT | — |
 
-### `criteria` — 239 fila(s)
+### `criteria` — 319 fila(s)
 
 criterios verificables con código estable, por decisión
 
@@ -219,8 +296,9 @@ criterios verificables con código estable, por decisión
 | cotejo | TEXT | — |
 | contraejemplo_estado | TEXT | — |
 | contraejemplo_fuente | TEXT | — |
+| superseded_by | TEXT | — |
 
-### `debts` — 59 fila(s)
+### `debts` — 108 fila(s)
 
 
 
@@ -233,8 +311,11 @@ criterios verificables con código estable, por decisión
 | fecha | TEXT | — |
 | plazo | TEXT | — |
 | estado | TEXT | — |
+| dueno | TEXT | — |
+| firma | TEXT | — |
+| firmada_en | TEXT | — |
 
-### `decisions` — 104 fila(s)
+### `decisions` — 456 fila(s)
 
 Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 
@@ -252,11 +333,11 @@ Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 | proponente_id | TEXT | — |
 | evaluador_id | TEXT | — |
 
-### `defect_log` — 50628 fila(s) al render de esta vista
+### `defect_log` — 76801 fila(s) al render de esta vista
 
 observaciones del juez (diario; crece con cada validación). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
-### `deliverables` — 3 fila(s)
+### `deliverables` — 9 fila(s)
 
 
 
@@ -268,8 +349,11 @@ observaciones del juez (diario; crece con cada validación). Contador vivo recal
 | gsh | TEXT | — |
 | changeset_id | INTEGER | — |
 | ts | TEXT | — |
+| dominio | TEXT | — |
+| recibo | TEXT | — |
+| estado | TEXT | — |
 
-### `dependencies` — 687 fila(s)
+### `dependencies` — 1696 fila(s)
 
 grafo de impacto: aristas tipadas autoriza/implementa/valida/afecta/deriva; decaen con estado/motivo (event sourcing, ADR-015), jamás DELETE físico
 
@@ -281,7 +365,7 @@ grafo de impacto: aristas tipadas autoriza/implementa/valida/afecta/deriva; deca
 | estado | TEXT | — |
 | motivo | TEXT | — |
 
-### `domain_bindings` — 36 fila(s)
+### `domain_bindings` — 50 fila(s)
 
 
 
@@ -294,7 +378,7 @@ grafo de impacto: aristas tipadas autoriza/implementa/valida/afecta/deriva; deca
 | ref_decision | TEXT | — |
 | estado | TEXT | — |
 
-### `domain_literals` — 59 fila(s)
+### `domain_literals` — 71 fila(s)
 
 alfabetos cerrados de literales de dominio
 
@@ -303,7 +387,7 @@ alfabetos cerrados de literales de dominio
 | literal | TEXT | PK |
 | fuente | TEXT | — |
 
-### `elements` — 46 fila(s)
+### `elements` — 169 fila(s)
 
 átomos del diccionario §7 (estado active/deprecated/retired)
 
@@ -315,7 +399,7 @@ alfabetos cerrados de literales de dominio
 | ref_decision | TEXT | — |
 | estado | TEXT | — |
 
-### `entities` — 318 fila(s)
+### `entities` — 682 fila(s)
 
 
 
@@ -328,7 +412,29 @@ alfabetos cerrados de literales de dominio
 | hash_identidad | TEXT | — |
 | ref_decision | TEXT | — |
 
-### `figure_labels` — 88 fila(s)
+### `exception_registry` — 35 fila(s)
+
+
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| id | TEXT | PK |
+| tipo | TEXT | — |
+| metrica | TEXT | — |
+| alcance | TEXT | — |
+| motivo | TEXT | — |
+| riesgo | TEXT | — |
+| controles | TEXT | — |
+| dueno | TEXT | — |
+| revisor | TEXT | — |
+| evidencia | TEXT | — |
+| creada | TEXT | — |
+| expira | TEXT | — |
+| estado | TEXT | — |
+| supersedes | TEXT | — |
+| firma | TEXT | — |
+
+### `figure_labels` — 113 fila(s)
 
 etiquetas dibujadas en las figuras (el cotejo contra flows caza DICT_FLOW_MISSING/DICT_DRIFT)
 
@@ -342,7 +448,7 @@ etiquetas dibujadas en las figuras (el cotejo contra flows caza DICT_FLOW_MISSIN
 | estado | TEXT | — |
 | motivo | TEXT | — |
 
-### `flows` — 88 fila(s)
+### `flows` — 113 fila(s)
 
 entradas del diccionario por nivel (etiqueta + composición + ruta)
 
@@ -357,7 +463,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | estado | TEXT | — |
 | motivo | TEXT | — |
 
-### `graph_derivations` — 37 fila(s)
+### `graph_derivations` — 208 fila(s)
 
 
 
@@ -371,7 +477,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | detalle | TEXT | — |
 | ts | TEXT | — |
 
-### `impact_analyses` — 17821 fila(s)
+### `impact_analyses` — 41157 fila(s)
 
 
 
@@ -404,6 +510,36 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | version_motor | TEXT | — |
 | evaluado_id | TEXT | — |
 
+### `jev_receipts_v2` — 81 fila(s)
+
+
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| id | INTEGER | PK |
+| ts | TEXT | — |
+| espec_sha256 | TEXT | — |
+| expect_hash | TEXT | — |
+| agente_id | TEXT | — |
+| evaluador_id | TEXT | — |
+| evaluado_id | TEXT | — |
+| modelo_solicitado | TEXT | — |
+| modelo_servido | TEXT | — |
+| n_criterios | INTEGER | — |
+| orientacion | TEXT | — |
+| score | REAL | — |
+| confidence | REAL | — |
+| banda | TEXT | — |
+| estado_jev | TEXT | — |
+| http_status | INTEGER | — |
+| peticion_sha256 | TEXT | — |
+| respuesta_sha256 | TEXT | — |
+| transporte | TEXT | — |
+| latencia_ms | REAL | — |
+| version_motor | TEXT | — |
+| prob_benigna | REAL | — |
+| prob_hostil | REAL | — |
+
 ### `pattern_absorptions` — 1 fila(s)
 
 
@@ -421,7 +557,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | ops_dominio_verificadas | INTEGER | — |
 | changeset_cierre | INTEGER | — |
 
-### `pattern_proposals` — 28 fila(s)
+### `pattern_proposals` — 567 fila(s)
 
 
 
@@ -435,7 +571,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | scope | TEXT | — |
 | proyecto_id | TEXT | — |
 
-### `preflight_rejects` — 132 fila(s)
+### `preflight_rejects` — 286 fila(s)
 
 
 
@@ -453,7 +589,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | latencia_ms | REAL | — |
 | version_motor | TEXT | — |
 
-### `processes` — 22 fila(s)
+### `processes` — 40 fila(s)
 
 procesos del DFD por nivel (P1–P9, P2.x, P6.x, P4.x)
 
@@ -466,7 +602,7 @@ procesos del DFD por nivel (P1–P9, P2.x, P6.x, P4.x)
 | description | TEXT | — |
 | rol | TEXT | — |
 
-### `ssot_meta` — 74 fila(s)
+### `ssot_meta` — 111 fila(s)
 
 metadatos del SSoT (versión, hash global publicado, fundación)
 
@@ -475,7 +611,7 @@ metadatos del SSoT (versión, hash global publicado, fundación)
 | key | TEXT | PK |
 | value | TEXT | — |
 
-### `store_records` — 36 fila(s)
+### `store_records` — 64 fila(s)
 
 registros de almacén §9 con su composición gramatical
 
@@ -485,7 +621,7 @@ registros de almacén §9 con su composición gramatical
 | registro | TEXT | PK |
 | composicion | TEXT | — |
 
-### `store_writers` — 20 fila(s)
+### `store_writers` — 37 fila(s)
 
 
 
@@ -496,7 +632,7 @@ registros de almacén §9 con su composición gramatical
 | registro | TEXT | PK |
 | motivo | TEXT | — |
 
-### `stores` — 16 fila(s)
+### `stores` — 29 fila(s)
 
 almacenes D1–D9 y particiones de D4, con escritor único
 
@@ -527,7 +663,7 @@ almacenes D1–D9 y particiones de D4, con escritor único
 | created_at | TEXT | — |
 | updated_at | TEXT | — |
 
-### `system_patterns` — 42 fila(s)
+### `system_patterns` — 89 fila(s)
 
 
 
@@ -558,7 +694,21 @@ almacenes D1–D9 y particiones de D4, con escritor único
 | proyecto_id | TEXT | — |
 | requiere_revalidacion | INTEGER | — |
 
-### `tasks` — 292 fila(s)
+### `task_link_corrections` — 3 fila(s)
+
+
+
+| Columna | Tipo | Clave |
+|---|---|---|
+| id | INTEGER | PK |
+| task_id | TEXT | — |
+| original_changeset_id | INTEGER | — |
+| corrected_changeset_id | INTEGER | — |
+| ref_decision | TEXT | — |
+| motivo | TEXT | — |
+| fecha | TEXT | — |
+
+### `tasks` — 1915 fila(s)
 
 
 
@@ -636,6 +786,24 @@ erDiagram
     int pasada
     int id_padre
   }
+  cache_access {
+    int id PK
+    string particion
+    string clave
+    string contexto_hash
+    string estado
+    string ts
+  }
+  cache_entries {
+    string particion PK
+    string clave PK
+    string contexto_hash
+    string salida_sha256
+    string salida_json
+    int obsoleto
+    string creada
+    string actualizada
+  }
   capabilities {
     string id PK
     string nombre
@@ -704,6 +872,40 @@ erDiagram
     string estado
     string agente_id
   }
+  checkpoint_artifacts {
+    int id PK
+    string block_id
+    string kind
+    string source_path
+    string snapshot_path
+    string sha256
+    int bytes
+    string finding_id
+  }
+  checkpoint_blocks {
+    string block_id PK
+    int seq
+    string kind
+    string mode
+    string prev_hash
+    string cuerpo_json
+    string block_hash
+    string firma_hmac
+    string gsh
+    string origen_tipo
+    string origen_id
+    string policy_ref
+    string created_at
+  }
+  checkpoint_coverage {
+    int id PK
+    string block_id
+    string scope
+    int key_from
+    int key_to
+    string sha256
+    int n_items
+  }
   contracts {
     string ruta_archivo PK
     int limite_tamano
@@ -725,6 +927,7 @@ erDiagram
     string cotejo
     string contraejemplo_estado
     string contraejemplo_fuente
+    string superseded_by
   }
   debts {
     string id PK
@@ -734,6 +937,9 @@ erDiagram
     string fecha
     string plazo
     string estado
+    string dueno
+    string firma
+    string firmada_en
   }
   decisions {
     string id PK
@@ -763,6 +969,9 @@ erDiagram
     string gsh
     int changeset_id
     string ts
+    string dominio
+    string recibo
+    string estado
   }
   dependencies {
     string origen PK
@@ -797,6 +1006,23 @@ erDiagram
     string descripcion
     string hash_identidad
     string ref_decision
+  }
+  exception_registry {
+    string id PK
+    string tipo
+    string metrica
+    string alcance
+    string motivo
+    string riesgo
+    string controles
+    string dueno
+    string revisor
+    string evidencia
+    string creada
+    string expira
+    string estado
+    string supersedes
+    string firma
   }
   figure_labels {
     int id PK
@@ -848,6 +1074,31 @@ erDiagram
     string latencia_ms
     string version_motor
     string evaluado_id
+  }
+  jev_receipts_v2 {
+    int id PK
+    string ts
+    string espec_sha256
+    string expect_hash
+    string agente_id
+    string evaluador_id
+    string evaluado_id
+    string modelo_solicitado
+    string modelo_servido
+    int n_criterios
+    string orientacion
+    string score
+    string confidence
+    string banda
+    string estado_jev
+    int http_status
+    string peticion_sha256
+    string respuesta_sha256
+    string transporte
+    string latencia_ms
+    string version_motor
+    string prob_benigna
+    string prob_hostil
   }
   pattern_absorptions {
     int id PK
@@ -953,6 +1204,15 @@ erDiagram
     string proyecto_id
     int requiere_revalidacion
   }
+  task_link_corrections {
+    int id PK
+    string task_id
+    int original_changeset_id
+    int corrected_changeset_id
+    string ref_decision
+    string motivo
+    string fecha
+  }
   tasks {
     string id PK
     string fase
@@ -976,6 +1236,8 @@ erDiagram
   audit_findings ||--o{ audit_reasoning : "finding_id -> finding_id"
   broker_events ||--o{ broker_events : "id_padre -> id"
   changesets ||--o{ changeset_spec : "changeset_id -> id"
+  checkpoint_blocks ||--o{ checkpoint_artifacts : "block_id -> block_id"
+  checkpoint_blocks ||--o{ checkpoint_coverage : "block_id -> block_id"
   decisions ||--o{ criteria : "decision_id -> id"
   decisions ||--o{ domain_bindings : "ref_decision -> id"
   decisions ||--o{ elements : "ref_decision -> id"
@@ -984,6 +1246,8 @@ erDiagram
   stores ||--o{ store_records : "store_id -> id"
   stores ||--o{ store_writers : "store_id -> id"
   processes ||--o{ stores : "writer -> id"
+  decisions ||--o{ task_link_corrections : "ref_decision -> id"
+  tasks ||--o{ task_link_corrections : "task_id -> id"
 
 ```
 
@@ -1012,6 +1276,7 @@ erDiagram
 | ADR-002 | CRIT:ROOT_MISMATCH | deriva | active |
 | ADR-002 | CRIT:SIGNATURE_INVALID | deriva | active |
 | ADR-002 | D5 | autoriza | active |
+| ADR-002 | tgd_generate_project_docs.py | autoriza | active |
 | ADR-002 | tgd_manifest.py | autoriza | active |
 | ADR-003 | CRIT:CONTRACT_DRIFT | deriva | active |
 | ADR-003 | CRIT:CONTRACT_FANOUT_EXCEEDED | deriva | active |
@@ -1022,6 +1287,7 @@ erDiagram
 | ADR-003 | tgd_common.py | autoriza | active |
 | ADR-003 | tgd_contract_scan.py | autoriza | active |
 | ADR-003 | tgd_contract_scan.py | implementa | deprecated — deprecada: Herencia agnóstica v11.1, corrección de forma: ídem — decae la 'implementa' de extremo no declarado; renace 'autoriza' con entity_upsert del scan madurado. |
+| ADR-003 | tgd_generate_project_docs.py | autoriza | active |
 | ADR-004 | CRIT:GRAPH_CYCLE | deriva | active |
 | ADR-004 | CRIT:GRAPH_ORPHAN | deriva | active |
 | ADR-004 | CRIT:GRAPH_SYNC_STALE | deriva | active |
@@ -1037,12 +1303,15 @@ erDiagram
 | ADR-006 | CRIT:SKILL_UNAUTHORIZED | deriva | active |
 | ADR-006 | P6 | autoriza | active |
 | ADR-006 | tgd_apply_change.py | autoriza | active |
+| ADR-006 | tgd_validate.py | autoriza | active |
 | ADR-007 | CRIT:CACHE_KEY_AMBIGUOUS | deriva | active |
 | ADR-007 | CRIT:CACHE_STALE | deriva | active |
 | ADR-007 | CRIT:CONTEXT_TABLE_MISSING | deriva | active |
 | ADR-007 | CRIT:DOUBLE_WRITE | deriva | active |
 | ADR-007 | CRIT:STORE_WRITER_UNDECLARED | deriva | active |
 | ADR-007 | D4 | autoriza | active |
+| ADR-007 | tgd_instrument_check.py | autoriza | active |
+| ADR-007 | tgd_instrument_write.py | autoriza | active |
 | ADR-008 | CRIT:ADAPTER_UNDECLARED | deriva | active |
 | ADR-008 | CRIT:BUILD_MODE_SCOPE | deriva | active |
 | ADR-008 | CRIT:CORE_LEAK | deriva | active |
@@ -1076,6 +1345,7 @@ erDiagram
 | ADR-010 | CRIT:STATE_OUTDATED | deriva | active |
 | ADR-010 | CRIT:VIEW_EDITED_BY_HAND | deriva | active |
 | ADR-010 | tgd_amend.py | autoriza | active |
+| ADR-010 | tgd_amend_ops.py | autoriza | active |
 | ADR-010 | tgd_apply_change.py | autoriza | active |
 | ADR-010 | tgd_battery.py | autoriza | active |
 | ADR-010 | tgd_battery_f10.py | autoriza | active |
@@ -1084,24 +1354,51 @@ erDiagram
 | ADR-010 | tgd_battery_f11c.py | autoriza | active |
 | ADR-010 | tgd_battery_f11d.py | autoriza | active |
 | ADR-010 | tgd_battery_f9.py | autoriza | active |
+| ADR-010 | tgd_battery_parallel.py | autoriza | active |
 | ADR-010 | tgd_broker.py | autoriza | active |
+| ADR-010 | tgd_cache.py | autoriza | active |
+| ADR-010 | tgd_canon.py | autoriza | active |
+| ADR-010 | tgd_checkpoint_anchors.py | autoriza | active |
+| ADR-010 | tgd_checkpoint_integration.py | autoriza | active |
+| ADR-010 | tgd_checkpoint_legacy.py | autoriza | active |
 | ADR-010 | tgd_checks_v2.py | autoriza | active |
+| ADR-010 | tgd_ciclo_runner.py | autoriza | active |
+| ADR-010 | tgd_cierre.py | autoriza | active |
 | ADR-010 | tgd_common.py | autoriza | active |
 | ADR-010 | tgd_connections_check.py | autoriza | active |
 | ADR-010 | tgd_connections_index.py | autoriza | active |
+| ADR-010 | tgd_contract_scan.py | autoriza | active |
+| ADR-010 | tgd_cycle_audit.py | autoriza | active |
+| ADR-010 | tgd_delivery.py | autoriza | active |
 | ADR-010 | tgd_dict_check.py | autoriza | active |
+| ADR-010 | tgd_doc_status.py | autoriza | active |
+| ADR-010 | tgd_epistemic_status.py | autoriza | active |
+| ADR-010 | tgd_estado.py | autoriza | active |
+| ADR-010 | tgd_exceptions.py | autoriza | active |
+| ADR-010 | tgd_faro.py | autoriza | active |
+| ADR-010 | tgd_gate_classification.py | autoriza | active |
+| ADR-010 | tgd_gate_double.py | autoriza | active |
 | ADR-010 | tgd_generate_project_docs.py | autoriza | active |
 | ADR-010 | tgd_generate_project_docs.py | implementa | deprecated — deprecada: Herencia agnóstica v11.1, corrección de forma: la arista nació 'implementa' con extremo no declarado como entidad (H06 DEP_ENDPOINT_UNDECLARED, cazado por el juez en el changeset #147 — el diario enseña). Se decae y renace como 'autoriza' con el comando declarado como entidad lógica, el precedente canónico del taller (ADR-012 -autoriza-> tgd_validate.py). |
 | ADR-010 | tgd_generate_views.py | autoriza | active |
 | ADR-010 | tgd_init.py | autoriza | active |
+| ADR-010 | tgd_jev_api.py | autoriza | active |
+| ADR-010 | tgd_jev_auto.py | autoriza | active |
+| ADR-010 | tgd_jev_gate.py | autoriza | active |
+| ADR-010 | tgd_logref.py | autoriza | active |
 | ADR-010 | tgd_manifest.py | autoriza | active |
+| ADR-010 | tgd_merkle.py | autoriza | active |
 | ADR-010 | tgd_microtest_f11.py | autoriza | active |
 | ADR-010 | tgd_obs.py | autoriza | active |
 | ADR-010 | tgd_package.py | autoriza | active |
+| ADR-010 | tgd_panel_check.py | autoriza | active |
 | ADR-010 | tgd_preflight.py | autoriza | active |
 | ADR-010 | tgd_restore.py | autoriza | active |
 | ADR-010 | tgd_sanitize.py | autoriza | active |
 | ADR-010 | tgd_seed_data.py | autoriza | active |
+| ADR-010 | tgd_tasks_check.py | autoriza | active |
+| ADR-010 | tgd_trabajo.py | autoriza | active |
+| ADR-010 | tgd_validate.py | autoriza | active |
 | ADR-010 | tgd_view_progreso.py | autoriza | active |
 | ADR-010 | vistas | autoriza | active |
 | ADR-011 | ADR-008 | deriva | active |
@@ -1112,6 +1409,8 @@ erDiagram
 | ADR-011 | PDR-004 | deriva | active |
 | ADR-011 | tgd_battery_f11c.py | autoriza | active |
 | ADR-011 | tgd_broker.py | autoriza | active |
+| ADR-011 | tgd_persistence_adapter.py | autoriza | active |
+| ADR-011 | tgd_sustrato_adapter.py | autoriza | active |
 | ADR-012 | ADR-010 | deriva | active |
 | ADR-012 | CRIT:DEP_ENDPOINT_UNDECLARED | deriva | active |
 | ADR-012 | CRIT:EVIDENCE_CURATION_BIAS | deriva | active |
@@ -1120,14 +1419,18 @@ erDiagram
 | ADR-012 | PDR-002 | deriva | active |
 | ADR-012 | PDR-011 | deriva | deprecated — deprecada: CICLO-PDR-011 (auditoría fase 3): PDR-011 es ANTERIOR a ADR-012 (sembrado en la remediación 1; ADR-012 nació en el changeset #16) y la arista ADR-012→PDR-011 introducida en #16 cerró el ciclo PDR-011↔ADR-012 del grafo de impacto. La derivación real ya declarada es PDR-011→ADR-012 (la enmienda retrospectiva documenta el flujo de impacto, no al revés); esta arista decae y el check H06 prohíbe ciclos desde ahora (GRAPH_ACYCLIC). |
 | ADR-012 | tgd_amend.py | autoriza | active |
+| ADR-012 | tgd_battery_f11.py | autoriza | active |
 | ADR-012 | tgd_battery_f11b.py | autoriza | active |
 | ADR-012 | tgd_battery_f11c.py | autoriza | active |
+| ADR-012 | tgd_battery_f11d.py | autoriza | active |
 | ADR-012 | tgd_battery_f8.py | autoriza | active |
 | ADR-012 | tgd_broker.py | autoriza | active |
 | ADR-012 | tgd_checks_v2.py | autoriza | active |
 | ADR-012 | tgd_common.py | autoriza | active |
 | ADR-012 | tgd_dict_check.py | autoriza | active |
 | ADR-012 | tgd_generate_views.py | autoriza | active |
+| ADR-012 | tgd_jev_api.py | autoriza | active |
+| ADR-012 | tgd_microtest_f11.py | autoriza | active |
 | ADR-012 | tgd_sanitize.py | autoriza | active |
 | ADR-012 | tgd_validate.py | autoriza | active |
 | ADR-013 | ADR-007 | deriva | active |
@@ -1142,8 +1445,10 @@ erDiagram
 | ADR-014 | CRIT:F12-EVID-VIVAS-POR-NOMBRE | deriva | active |
 | ADR-014 | CRIT:SCOPE_CREEP | deriva | active |
 | ADR-014 | CRIT:SCOPE_LIMITS_DECLARED | deriva | active |
+| ADR-014 | tgd_anchor.py | autoriza | active |
 | ADR-014 | tgd_audit.py | autoriza | active |
 | ADR-014 | tgd_generate_views.py | autoriza | active |
+| ADR-014 | tgd_package.py | autoriza | active |
 | ADR-015 | ADR-010 | deriva | active |
 | ADR-015 | ADR-012 | deriva | active |
 | ADR-015 | CRIT:AMNISTIA_ARITMETICA | deriva | active |
@@ -1167,24 +1472,34 @@ erDiagram
 | ADR-015 | CRIT:VIEW_UNPUBLISHED_FILE | deriva | active |
 | ADR-015 | PDR-011 | deriva | active |
 | ADR-015 | tgd_amend.py | autoriza | active |
+| ADR-015 | tgd_battery.py | autoriza | active |
 | ADR-015 | tgd_broker.py | autoriza | active |
+| ADR-015 | tgd_checkpoints.py | autoriza | active |
 | ADR-015 | tgd_checks_v2.py | autoriza | active |
 | ADR-015 | tgd_common.py | autoriza | active |
 | ADR-015 | tgd_connections_check.py | autoriza | active |
 | ADR-015 | tgd_connections_index.py | autoriza | active |
+| ADR-015 | tgd_debt_governance.py | autoriza | active |
 | ADR-015 | tgd_generate_views.py | autoriza | active |
 | ADR-015 | tgd_manifest.py | autoriza | active |
 | ADR-015 | tgd_obs.py | autoriza | active |
+| ADR-015 | tgd_orchestrator.py | autoriza | active |
+| ADR-015 | tgd_package.py | autoriza | active |
 | ADR-015 | tgd_restore.py | autoriza | active |
 | ADR-015 | tgd_sanitize.py | autoriza | active |
+| ADR-015 | tgd_tasks_check.py | autoriza | active |
 | ADR-015 | tgd_telemetry.py | autoriza | active |
+| ADR-015 | tgd_validate.py | autoriza | active |
 | ADR-015 | tgd_view_progreso.py | autoriza | active |
 | ADR-016 | ADR-010 | deriva | active |
 | ADR-016 | ADR-014 | implementa | active |
 | ADR-016 | CRIT:CORE_LIMPIO | deriva | active |
 | ADR-016 | CRIT:ONBOARDING_AUTORIZADO | deriva | active |
+| ADR-016 | tgd_battery.py | autoriza | active |
 | ADR-016 | tgd_evolve.py | autoriza | active |
+| ADR-016 | tgd_package.py | autoriza | active |
 | ADR-016 | tgd_sanitize.py | autoriza | active |
+| ADR-016 | tgd_testsel.py | autoriza | active |
 | ADR-017 | ADR-010 | deriva | active |
 | ADR-017 | ADR-016 | implementa | active |
 | ADR-017 | CRIT:DOMINIO_SIN_ANCLAR | deriva | active |
@@ -1194,6 +1509,7 @@ erDiagram
 | ADR-017 | tgd_evolve.py | autoriza | active |
 | ADR-017 | tgd_memory.py | autoriza | active |
 | ADR-017 | tgd_memory_compiler.py | autoriza | active |
+| ADR-017 | tgd_validate.py | autoriza | active |
 | ADR-018 | ADR-010 | deriva | active |
 | ADR-018 | ADR-016 | implementa | active |
 | ADR-018 | CRIT:BOVEDA_SIN_TOKENS_PROHIBIDOS | deriva | active |
@@ -1201,10 +1517,12 @@ erDiagram
 | ADR-018 | CRIT:MEMORIA_NO_EJECUTA | deriva | active |
 | ADR-018 | CRIT:PATTERN_ORIGEN_GOBERNADO | deriva | active |
 | ADR-018 | CRIT:SIN LENGUAJE EN MEMORIA | deriva | active |
+| ADR-018 | tgd_diagnostic_check.py | autoriza | active |
 | ADR-018 | tgd_evolve.py | autoriza | active |
 | ADR-018 | tgd_memory.py | autoriza | active |
 | ADR-018 | tgd_memory_compiler.py | autoriza | active |
 | ADR-018 | tgd_telemetry.py | autoriza | active |
+| ADR-018 | tgd_validate.py | autoriza | active |
 | ADR-019 | ADR-010 | deriva | active |
 | ADR-019 | ADR-016 | implementa | active |
 | ADR-019 | ADR-018 | deriva | active |
@@ -1220,6 +1538,7 @@ erDiagram
 | ADR-019 | CRIT:USAGE_VEREDICTO_JUEZ | deriva | active |
 | ADR-019 | CRIT:USO_GOBERNADO_V4 | deriva | active |
 | ADR-019 | tgd_battery_f8.py | autoriza | active |
+| ADR-019 | tgd_microtest_f11.py | autoriza | active |
 | ADR-019 | tgd_telemetry.py | autoriza | active |
 | ADR-020 | CRIT:USO_RETROACTIVO_CONVERGENTE | deriva | active |
 | ADR-020 | D6 | autoriza | active |
@@ -1234,12 +1553,15 @@ erDiagram
 | ADR-021 | CRIT:JEV_PISO_DETERMINISTA | deriva | active |
 | ADR-021 | tgd_audit.py | autoriza | active |
 | ADR-021 | tgd_jev_api.py | autoriza | active |
+| ADR-021 | tgd_roles.py | autoriza | active |
 | ADR-022 | ADR-014 | deriva | active |
 | ADR-022 | CRIT:F13-HSM-TRIGGERS | deriva | active |
 | ADR-023 | ADR-017 | deriva | active |
 | ADR-023 | CRIT:F13-COBERTURA-COMPLETA | deriva | active |
 | ADR-023 | CRIT:F13-TECHO-52K-NOTA | deriva | active |
 | ADR-023 | D3 | autoriza | active |
+| ADR-023 | tgd_instrument_check.py | autoriza | active |
+| ADR-023 | tgd_instrument_write.py | autoriza | active |
 | ADR-024 | ADR-021 | deriva | active |
 | ADR-024 | CRIT:F13-CANAL-JSON | deriva | active |
 | ADR-024 | CRIT:F13-GUARD-87 | deriva | active |
@@ -1248,6 +1570,7 @@ erDiagram
 | ADR-024 | CRIT:F13-QUERY-EJECUTADA | deriva | active |
 | ADR-024 | D1 | autoriza | active |
 | ADR-024 | tgd_audit.py | autoriza | active |
+| ADR-024 | tgd_checkpoints.py | autoriza | active |
 | ADR-024 | tgd_contract_scan.py | autoriza | active |
 | ADR-025 | ADR-014 | deriva | active |
 | ADR-025 | ADR-022 | deriva | active |
@@ -1260,8 +1583,10 @@ erDiagram
 | ADR-026 | docs_f15.py | afecta | active |
 | ADR-026 | docs_f15.py | autoriza | deprecated — deprecada: retiro de capacidad absorbida (ADR-020 §4) |
 | ADR-026 | tgd_battery_f15.py | autoriza | active |
+| ADR-026 | tgd_diagnostic_check.py | autoriza | active |
 | ADR-026 | tgd_sandbox.py | afecta | active |
 | ADR-026 | tgd_sandbox.py | autoriza | deprecated — deprecada: retiro de capacidad absorbida (ADR-020 §4) |
+| ADR-026 | tgd_testsel.py | autoriza | active |
 | ADR-026 | tgd_validate.py | autoriza | active |
 | ADR-027 | ADR-018 | deriva | active |
 | ADR-027 | ADR-019 | deriva | active |
@@ -1278,8 +1603,10 @@ erDiagram
 | ADR-027 | D3 | deriva | active |
 | ADR-027 | P6 | autoriza | active |
 | ADR-027 | P8 | autoriza | active |
+| ADR-027 | tgd_battery_f11d.py | autoriza | active |
 | ADR-027 | tgd_battery_f16.py | autoriza | active |
 | ADR-027 | tgd_check_54.py | autoriza | active |
+| ADR-027 | tgd_n6.py | autoriza | active |
 | ADR-027 | tgd_pattern_arbiter.py | autoriza | active |
 | ADR-027 | tgd_telemetry.py | autoriza | active |
 | ADR-027 | tgd_validate.py | autoriza | active |
@@ -1291,9 +1618,12 @@ erDiagram
 | ADR-028 | tgd_generate_estado.py | implementa | active |
 | ADR-030 | ADR-026 | deriva | active |
 | ADR-030 | ADR-027 | deriva | active |
+| ADR-030 | REGISTRO:DEUDAS | autoriza | active |
 | ADR-031 | ADR-030 | deriva | active |
 | ADR-031 | CRIT:F21-IMPACTO | deriva | active |
+| ADR-031 | tgd_instrument_write.py | autoriza | active |
 | ADR-032 | D7 | autoriza | active |
+| ADR-033 | REGISTRO:SSOT_META | autoriza | active |
 | ADR-033 | tgd_ficticio.py | afecta | active |
 | ADR-033 | tgd_ficticio.py | autoriza | deprecated — deprecada: retiro del ficticio de prueba F22-G (prueba de auto-derivación completada y evidenciada) |
 | ADR-033 | tgd_graph.py | autoriza | active |
@@ -1307,11 +1637,13 @@ erDiagram
 | ADR-035 | tgd_graph.py | autoriza | active |
 | ADR-035 | tgd_pattern_arbiter.py | autoriza | active |
 | ADR-035 | tgd_preflight.py | autoriza | active |
+| ADR-037 | tgd_graph.py | autoriza | active |
 | ADR-037 | tgd_obs.py | autoriza | active |
 | ADR-038 | tgd_obs.py | autoriza | active |
 | ADR-038 | tgd_restore.py | autoriza | active |
 | ADR-039 | tgd_connections_check.py | autoriza | active |
 | ADR-039 | tgd_connections_index.py | autoriza | active |
+| ADR-039 | tgd_diagnostic_check.py | autoriza | active |
 | ADR-039 | tgd_tasks_check.py | autoriza | active |
 | ADR-042 | ADR-039 | deriva | active |
 | ADR-042 | tgd_check_54.py | autoriza | active |
@@ -1323,19 +1655,24 @@ erDiagram
 | ADR-044 | P4.3 | autoriza | active |
 | ADR-045 | ORQ-FLUJO-SECUENCIAL | autoriza | active |
 | ADR-045 | P4.3 | deriva | active |
+| ADR-045 | tgd_schema_compat.py | autoriza | active |
 | ADR-046 | ADR-043 | deriva | active |
 | ADR-046 | CRIT:ROLE_SIMULATED | deriva | active |
 | ADR-046 | ORQ-FLUJO-SECUENCIAL | autoriza | active |
 | ADR-046 | P4.3 | autoriza | active |
+| ADR-046 | tgd_diagnostic_check.py | autoriza | active |
+| ADR-046 | tgd_orchestrator.py | autoriza | active |
 | ADR-047 | ADR-043 | deriva | active |
 | ADR-047 | ADR-046 | deriva | active |
 | ADR-047 | P-CONSTRUCCION-PLANES-001 | autoriza | active |
 | ADR-047 | tgd_amend.py | afecta | active |
 | ADR-047 | tgd_diagnostic_check.py | afecta | active |
+| ADR-047 | tgd_diagnostic_check.py | autoriza | active |
 | ADR-047 | tgd_preflight.py | afecta | active |
 | ADR-048 | ADR-046 | deriva | active |
 | ADR-048 | P-CONSTRUCCION-PLANES-001 | autoriza | active |
 | ADR-048 | tgd_diagnostic_check.py | afecta | active |
+| ADR-048 | tgd_orchestrator.py | autoriza | active |
 | ADR-048 | tgd_validate.py | afecta | active |
 | ADR-049 | ADR-018 | deriva | active |
 | ADR-049 | ADR-046 | deriva | active |
@@ -1345,19 +1682,27 @@ erDiagram
 | ADR-050 | CRIT:CRIT-083-5 | deriva | active |
 | ADR-050 | P-INTEGRIDAD-DECISION-001 | autoriza | active |
 | ADR-050 | tgd_amend.py | afecta | active |
+| ADR-050 | tgd_debt_governance.py | autoriza | active |
+| ADR-050 | tgd_delivery.py | autoriza | active |
 | ADR-050 | tgd_diagnostic_check.py | afecta | active |
 | ADR-050 | tgd_validate.py | afecta | active |
 | ADR-051 | ADR-050 | deriva | active |
 | ADR-051 | P-CONSTRUCCION-PLANES-001 | autoriza | active |
+| ADR-051 | tgd_battery.py | autoriza | active |
 | ADR-051 | tgd_battery_f16.py | afecta | active |
+| ADR-051 | tgd_context_judge.py | autoriza | active |
 | ADR-051 | tgd_diagnostic_check.py | afecta | active |
 | ADR-051 | tgd_orchestrator.py | afecta | active |
+| ADR-051 | tgd_orchestrator.py | autoriza | active |
 | ADR-051 | tgd_preflight.py | afecta | active |
+| ADR-051 | tgd_roles.py | autoriza | active |
 | ADR-051 | tgd_validate.py | afecta | active |
 | ADR-052 | ADR-051 | deriva | active |
 | ADR-052 | PDR-041 | deriva | active |
 | ADR-053 | 06_Herramientas_Auditor | afecta | active |
 | ADR-053 | tgd_check_54.py | autoriza | active |
+| ADR-053 | tgd_persistence_adapter.py | autoriza | active |
+| ADR-053 | tgd_sustrato_adapter.py | autoriza | active |
 | ADR-053 | tgd_trigger_engine.py | afecta | active |
 | ADR-056 | padre_t14_congelado | afecta | active |
 | ADR-056 | padre_v5_2 | afecta | active |
@@ -1445,19 +1790,576 @@ erDiagram
 | ADR-093 | CRIT:CRIT-012-1 | deriva | active |
 | ADR-094 | CRIT:CRIT-013-1 | deriva | active |
 | ADR-095 | CRIT:CRIT-014-1 | deriva | active |
+| ADR-096 | CRIT:CRIT-015-1 | deriva | active |
+| ADR-097 | CRIT:CRIT-015-2 | deriva | active |
+| ADR-098 | CRIT:CRIT-016-1 | deriva | active |
+| ADR-099 | CRIT:CRIT-016-2 | deriva | active |
+| ADR-100 | CRIT:CRIT-016-3 | deriva | active |
+| ADR-101 | CRIT:CRIT-017-1 | deriva | active |
+| ADR-102 | CRIT:CRIT-018-1 | deriva | active |
+| ADR-103 | CRIT:CRIT-018-2 | deriva | active |
+| ADR-104 | CRIT:CRIT-019-1 | deriva | active |
+| ADR-105 | CRIT:CRIT-020-1 | deriva | active |
+| ADR-106 | CRIT:CRIT-021-1 | deriva | active |
+| ADR-107 | CRIT:CRIT-022-1 | deriva | active |
+| ADR-108 | CRIT:CRIT-023-1 | deriva | active |
+| ADR-109 | CRIT:CRIT-024-1 | deriva | active |
+| ADR-110 | CRIT:CRIT-025-1 | deriva | active |
+| ADR-111 | CRIT:CRIT-026-1 | deriva | active |
+| ADR-112 | CRIT:CRIT-027-1 | deriva | active |
+| ADR-112 | tgd_verif_reg.py | autoriza | active |
+| ADR-113 | CRIT:CRIT-028-1 | deriva | active |
+| ADR-114 | CRIT:CRIT-029-1 | deriva | active |
+| ADR-116 | CRIT:CRIT-030-1 | deriva | active |
+| ADR-117 | CRIT:CRIT-031-1 | deriva | active |
+| ADR-118 | CRIT:CRIT-032-1 | deriva | active |
+| ADR-120 | CRIT:CRIT-034-1 | deriva | active |
+| ADR-121 | CRIT:CRIT-034-2 | deriva | active |
+| ADR-122 | CRIT:CRIT-034-3 | deriva | active |
+| ADR-123 | ADR-122 | deriva | active |
+| ADR-124 | CRIT:CRIT-034-4 | deriva | active |
+| ADR-124 | tgd_checkpoints.py | autoriza | active |
+| ADR-125 | CRIT:CRIT-034-5 | deriva | active |
+| ADR-125 | tgd_ciclo.py | autoriza | active |
+| ADR-126 | ADR-125 | deriva | active |
+| ADR-127 | ADR-126 | deriva | active |
+| ADR-127 | CRIT:CRIT-034-6 | deriva | active |
+| ADR-128 | ADR-127 | deriva | active |
+| ADR-128 | CRIT:CRIT-034-7 | deriva | active |
+| ADR-128 | tgd_trabajo.py | autoriza | active |
+| ADR-129 | ADR-128 | deriva | active |
+| ADR-130 | ADR-129 | deriva | active |
+| ADR-130 | CRIT:CRIT-034-8 | deriva | active |
+| ADR-131 | ADR-130 | deriva | active |
+| ADR-132 | ADR-131 | deriva | active |
+| ADR-133 | ADR-132 | deriva | active |
+| ADR-133 | CRIT:CRIT-034-9 | deriva | active |
+| ADR-133 | tgd_panel_check.py | autoriza | active |
+| ADR-134 | ADR-133 | deriva | active |
+| ADR-134 | CRIT:CRIT-034-10 | deriva | active |
+| ADR-134 | tgd_panel_check.py | autoriza | active |
+| ADR-135 | ADR-134 | deriva | active |
+| ADR-135 | CRIT:CRIT-034-11 | deriva | active |
+| ADR-136 | ADR-135 | deriva | active |
+| ADR-136 | CRIT:CRIT-034-12 | deriva | active |
+| ADR-137 | ADR-136 | deriva | active |
+| ADR-137 | CRIT:CRIT-034-13 | deriva | active |
+| ADR-138 | ADR-137 | deriva | active |
+| ADR-138 | CRIT:CRIT-034-14 | deriva | active |
+| ADR-139 | ADR-138 | deriva | active |
+| ADR-139 | CRIT:CRIT-034-15 | deriva | active |
+| ADR-140 | ADR-139 | deriva | active |
+| ADR-140 | CRIT:CRIT-034-16 | deriva | active |
+| ADR-141 | ADR-140 | deriva | active |
+| ADR-141 | CRIT:CRIT-034-17 | deriva | active |
+| ADR-142 | ADR-141 | deriva | active |
+| ADR-142 | CRIT:CRIT-034-18 | deriva | active |
+| ADR-142 | CRIT:CRIT-034-19 | deriva | active |
+| ADR-142 | tgd_faro.py | autoriza | active |
+| ADR-143 | ADR-142 | deriva | active |
+| ADR-143 | CRIT:CRIT-034-20 | deriva | active |
+| ADR-143 | CRIT:CRIT-034-21 | deriva | active |
+| ADR-143 | tgd_faro.py | autoriza | active |
+| ADR-143 | tgd_logref.py | autoriza | active |
+| ADR-144 | ADR-143 | deriva | active |
+| ADR-144 | CRIT:CRIT-034-22 | deriva | active |
+| ADR-144 | tgd_faro.py | autoriza | active |
+| ADR-145 | ADR-144 | deriva | active |
+| ADR-145 | CRIT:CRIT-034-23 | deriva | active |
+| ADR-145 | CRIT:CRIT-034-24 | deriva | active |
+| ADR-146 | ADR-145 | deriva | active |
+| ADR-147 | ADR-146 | deriva | active |
+| ADR-148 | ADR-147 | deriva | active |
+| ADR-149 | ADR-148 | deriva | active |
+| ADR-150 | ADR-149 | deriva | active |
+| ADR-151 | ADR-150 | deriva | active |
+| ADR-152 | ADR-151 | deriva | active |
+| ADR-153 | ADR-152 | deriva | active |
+| ADR-154 | ADR-153 | deriva | active |
+| ADR-155 | ADR-154 | deriva | active |
+| ADR-156 | ADR-155 | deriva | active |
+| ADR-157 | ADR-156 | deriva | active |
+| ADR-158 | ADR-157 | deriva | active |
+| ADR-159 | ADR-158 | deriva | active |
+| ADR-160 | ADR-159 | deriva | active |
+| ADR-161 | CIERRE-INMUTABLE | implementa | active |
+| ADR-162 | CRIT:CRIT-083-3 | valida | active |
+| ADR-163 | CRIT:MT-CONTEXTO-HONESTO | valida | active |
+| ADR-164 | CRIT:CHAIN_ID_GAP | valida | active |
+| ADR-165 | CRIT:DICT_FLOW_MISSING | valida | active |
+| ADR-166 | CRIT:ABSORPTION_GATE_BYPASS | valida | active |
+| ADR-167 | CRIT:DENOMINADOR_COMPLETO | valida | active |
+| ADR-168 | CRIT:DENOMINADOR_COMPLETO | valida | active |
+| ADR-169 | CRIT:DENOMINADOR_COMPLETO | valida | active |
+| ADR-170 | CRIT:AGENTS-STALE-C1 | valida | active |
+| ADR-171 | CRIT:CRIT-064-1 | valida | active |
+| ADR-171 | CRIT:CRIT-064-2 | valida | active |
+| ADR-171 | CRIT:CRIT-083-6 | valida | active |
+| ADR-171 | CRIT:DELETE_PHYSICAL | valida | active |
+| ADR-171 | CRIT:DICT_DRIFT | valida | active |
+| ADR-171 | CRIT:N1_BASELINE_MISSING | valida | active |
+| ADR-171 | CRIT:VIEW_EDITED_BY_HAND | valida | active |
+| ADR-172 | CRIT:DOCS_MISSING | valida | active |
+| ADR-172 | CRIT:HIERARCHY_VIOLATION | valida | active |
+| ADR-172 | CRIT:LEVEL1_DIRECT_WRITE | valida | active |
+| ADR-172 | CRIT:NUMBERING_GAP | valida | active |
+| ADR-172 | CRIT:RECORD_SCHEMA_INVALID | valida | active |
+| ADR-172 | CRIT:STATE_UNKNOWN | valida | active |
+| ADR-172 | CRIT:SUPERSEDE_MISSING | valida | active |
+| ADR-173 | CRIT:ABSORPTION_GATE_BYPASS | valida | active |
+| ADR-173 | CRIT:LEVEL1_DIRECT_WRITE | valida | active |
+| ADR-174 | CRIT:CRIT-068-3 | valida | active |
+| ADR-174 | CRIT:EVIDENCIA_ANCLA_ROTA | valida | active |
+| ADR-174 | CRIT:F21-IMPACTO | valida | active |
+| ADR-174 | CRIT:INSTRUCCIONES_ANCLA | valida | active |
+| ADR-174 | CRIT:PUERTA_NO_CANONICA | valida | active |
+| ADR-174 | CRIT:TRIGGER_INVENTORY_MISMATCH | valida | active |
+| ADR-175 | CRIT:ABSORPTION_GATE_BYPASS | valida | active |
+| ADR-175 | CRIT:BUILD_MODE_SCOPE | valida | active |
+| ADR-175 | tgd_ciclo.py | usa | deprecated — deprecada: usa sin conexi?n AST: reconciliaci?n contract_sync |
+| ADR-176 | CRIT:ABSORPTION_GATE_BYPASS | valida | active |
+| ADR-176 | CRIT:BUILD_MODE_SCOPE | valida | active |
+| ADR-176 | tgd_ciclo.py | usa | deprecated — deprecada: usa sin conexi?n AST: reconciliaci?n contract_sync |
+| ADR-177 | CRIT:AMNISTIA_ARITMETICA | valida | active |
+| ADR-177 | CRIT:CRIT-068-1 | valida | active |
+| ADR-177 | CRIT:CRIT-068-2 | valida | active |
+| ADR-177 | CRIT:EMPTY_STORE | valida | active |
+| ADR-177 | CRIT:STATE_CHANGED_MID_VALIDATION | valida | active |
+| ADR-177 | CRIT:VEREDICTO_ESTRUCTURADO_HERRAMIENTAS | valida | active |
+| ADR-178 | CRIT:LEY9-L1 | valida | active |
+| ADR-178 | CRIT:LEY9-L2 | valida | active |
+| ADR-178 | CRIT:LEY9-L3 | valida | active |
+| ADR-178 | CRIT:LEY9-L4 | valida | active |
+| ADR-178 | CRIT:LEY9-L5 | valida | active |
+| ADR-178 | CRIT:LEY9-L6 | valida | active |
+| ADR-178 | CRIT:LEY9-L7 | valida | active |
+| ADR-178 | CRIT:LEY9-L8 | valida | active |
+| ADR-178 | CRIT:LEY9-L9 | valida | active |
+| ADR-179 | CRIT:F12-EVID-VIVAS-POR-NOMBRE | valida | active |
+| ADR-179 | CRIT:F16-ARBITER | valida | active |
+| ADR-179 | CRIT:F16-BUDGET | valida | active |
+| ADR-179 | CRIT:F16-FOUNDERS | valida | active |
+| ADR-179 | CRIT:F16-HELP-PATTERN | valida | active |
+| ADR-179 | CRIT:F16-METRIC | valida | active |
+| ADR-179 | CRIT:F16-PROC-ARBITER | valida | active |
+| ADR-179 | CRIT:F16-RULES-EXEC | valida | active |
+| ADR-180 | CRIT:BUILD_ORDER_VIOLATION | valida | active |
+| ADR-180 | CRIT:DOMINIO_SIN_ANCLAR | valida | active |
+| ADR-180 | CRIT:MODE_UNDECLARED | valida | active |
+| ADR-180 | CRIT:README_DRIFT | valida | active |
+| ADR-181 | CRIT:ADAPTER_UNDECLARED | valida | active |
+| ADR-181 | CRIT:BUILD_MODE_SCOPE | valida | active |
+| ADR-181 | CRIT:CORE_LEAK | valida | active |
+| ADR-182 | C21 | autoriza | active |
+| ADR-182 | C21 | usa | deprecated — deprecada: usa sin conexi?n AST: reconciliaci?n contract_sync |
+| ADR-183 | CRIT:CORE_LEAK | valida | active |
+| ADR-184 | ADR-183 | valida | active |
+| ADR-185 | CRIT:CORE_LEAK | valida | active |
+| ADR-186 | CRIT:CORE_LEAK | valida | active |
+| ADR-187 | CRIT:CORE_LEAK | valida | active |
+| ADR-188 | CRIT:CONTRACT_FANOUT_EXCEEDED | valida | active |
+| ADR-188 | CRIT:CONTRACT_MISSING | valida | active |
+| ADR-188 | CRIT:CRIT-083-1 | valida | active |
+| ADR-188 | CRIT:FILE_TOO_LARGE | valida | active |
+| ADR-188 | CRIT:HEADER_LINE_MISSING | valida | active |
+| ADR-189 | CRIT:CONTRACT_DRIFT | valida | active |
+| ADR-189 | CRIT:CRIT-069-1 | valida | active |
+| ADR-189 | CRIT:CRIT-069-2 | valida | active |
+| ADR-189 | CRIT:CRIT-069-3 | valida | active |
+| ADR-189 | CRIT:CRIT-069-4 | valida | active |
+| ADR-189 | CRIT:CRIT-083-2 | valida | active |
+| ADR-189 | CRIT:CRIT-083-4 | valida | active |
+| ADR-190 | CRIT:CORE_LEAK | valida | active |
+| ADR-191 | CRIT:CANON_REQ_UNMAPPED | valida | active |
+| ADR-191 | CRIT:INDEX_ROOT_MISMATCH | valida | active |
+| ADR-191 | CRIT:SOURCE_CITATION_MISSING | valida | active |
+| ADR-191 | CRIT:WAL_MODE_OFF | valida | active |
+| ADR-192 | CRIT:CAFE_ESCRITOR_UNICO | valida | active |
+| ADR-192 | CRIT:DEP_ENDPOINT_UNDECLARED | valida | active |
+| ADR-192 | CRIT:PROCESS_FANOUT_EXCEEDED | valida | active |
+| ADR-192 | CRIT:SCHEMA_FUTURE_REJECTED | valida | active |
+| ADR-192 | CRIT:STORE_WRITER_UNDECLARED | valida | active |
+| ADR-193 | CRIT:CRIT-070-2 | valida | active |
+| ADR-194 | ADR-070 | valida | active |
+| ADR-194 | ADR-125 | valida | active |
+| ADR-194 | CRIT:F15-HONESTY | valida | active |
+| ADR-195 | ADR-001 | valida | active |
+| ADR-195 | ADR-015 | valida | active |
+| ADR-195 | CRIT:F15-HONESTY | valida | active |
+| ADR-196 | CRIT:DOUBLE_WRITE | valida | active |
+| ADR-197 | ADR-196 | valida | active |
+| ADR-199 | ADR-027 | valida | active |
+| ADR-200 | ADR-027 | valida | active |
+| ADR-201 | ADR-200 | valida | active |
+| ADR-202 | ADR-201 | valida | active |
+| ADR-203 | ADR-046 | valida | active |
+| ADR-204 | ADR-046 | valida | active |
+| ADR-205 | ADR-038 | valida | active |
+| ADR-206 | ADR-038 | valida | active |
+| ADR-207 | ADR-038 | valida | active |
+| ADR-208 | ADR-038 | valida | active |
+| ADR-208 | ADR-046 | valida | active |
+| ADR-209 | ADR-046 | valida | active |
+| ADR-210 | ADR-209 | deriva | active |
+| ADR-211 | ADR-027 | valida | active |
+| ADR-212 | ADR-193 | deriva | active |
+| ADR-213 | ADR-015 | valida | active |
+| ADR-214 | ADR-071 | deriva | active |
+| ADR-215 | ADR-214 | deriva | active |
+| ADR-216 | ADR-053 | deriva | active |
+| ADR-217 | ADR-216 | deriva | active |
+| ADR-218 | ADR-217 | deriva | active |
+| ADR-219 | ADR-218 | deriva | active |
+| ADR-220 | ADR-219 | deriva | active |
+| ADR-221 | ADR-220 | deriva | active |
+| ADR-222 | ADR-221 | deriva | active |
+| ADR-223 | ADR-222 | deriva | active |
+| ADR-224 | ADR-050 | valida | active |
+| ADR-224 | Propietario | valida | active |
+| ADR-225 | ADR-006 | valida | active |
+| ADR-226 | PDR-007 | valida | active |
+| ADR-227 | ADR-074 | valida | active |
+| ADR-228 | ADR-227 | deriva | active |
+| ADR-229 | ADR-228 | deriva | active |
+| ADR-230 | ADR-229 | deriva | active |
+| ADR-231 | ADR-027 | valida | active |
+| ADR-232 | ADR-125 | valida | active |
+| ADR-233 | ADR-038 | valida | active |
+| ADR-234 | ADR-142 | valida | active |
+| ADR-AGENTS-NUCLEO-1727 | ADR-072 | deriva | active |
+| ADR-AMEND-GUARD-1580 | ADR-010 | deriva | active |
+| ADR-AMEND-GUARD2-1593 | ADR-010 | deriva | active |
+| ADR-ARBITER-FIX-1394 | ADR-010 | deriva | active |
+| ADR-ARBITER-ORDER-1411 | ADR-010 | deriva | active |
+| ADR-ATAQUES-REG-1658 | ADR-015 | deriva | active |
+| ADR-AUDIT-RUNNER-1222 | ADR-060 | deriva | active |
+| ADR-AUDIT-RUNNER-1222 | ADR-063 | deriva | deprecated — deprecada: ADR-063 inexistente; autoridad correcta ADR-060 |
+| ADR-AUDIT-RUNNER-CORR-1223 | ADR-060 | deriva | active |
+| ADR-AUTOCLEAN-1149 | PDR-000 | deriva | active |
+| ADR-C09-RETIRO-180 | PDR-002 | deriva | active |
+| ADR-CACHE-1205 | PDR-000 | deriva | active |
 | ADR-CAFE-01 | CRIT:CAFE_ESCRITOR_UNICO | deriva | active |
 | ADR-CAFE-01 | CRIT:CAFE_NADA_SQL_LIBRE | deriva | active |
 | ADR-CAFE-01 | P-BODEGA | autoriza | active |
 | ADR-CAFE-01 | P-CAJA | autoriza | active |
+| ADR-CAP-CHECKS-1726 | ADR-074 | deriva | active |
+| ADR-CAP-GSH-1217 | PDR-000 | deriva | active |
+| ADR-CAP-GUARD-1725 | ADR-010 | deriva | active |
+| ADR-CARD-GUARD-1229 | ADR-072 | deriva | active |
+| ADR-CHECKPOINT-BLOCKS-1244 | ADR-015 | deriva | active |
+| ADR-CHECKPOINT-BLOCKS-1244 | ADR-024 | deriva | active |
+| ADR-CHECKPOINT-BLOCKS-1244 | ADR-026 | deriva | active |
+| ADR-CHECKPOINT-BLOCKS-1244 | ADR-050 | deriva | active |
+| ADR-CHECKPOINT-CORE-V15 | ADR-015 | deriva | active |
+| ADR-CHECKPOINT-CORE-V15 | ADR-024 | deriva | active |
+| ADR-CHECKPOINT-CORE-V15 | ADR-CHECKPOINT-BLOCKS-1244 | deriva | active |
+| ADR-CHECKPOINTS-NUCLEO-1651 | ADR-010 | deriva | active |
+| ADR-CICLO-166 | PDR-000 | deriva | active |
+| ADR-CICLO-167 | PDR-000 | deriva | active |
+| ADR-CICLO-168 | PDR-000 | deriva | active |
+| ADR-CICLO-169 | PDR-000 | deriva | active |
+| ADR-CICLO-170 | PDR-000 | deriva | active |
+| ADR-CICLO-171 | PDR-000 | deriva | active |
+| ADR-CICLO-172 | PDR-000 | deriva | active |
+| ADR-CICLO-173 | PDR-000 | deriva | active |
+| ADR-CICLO-174 | PDR-000 | deriva | active |
+| ADR-CICLO-175 | PDR-000 | deriva | active |
+| ADR-CICLO-176 | PDR-000 | deriva | active |
+| ADR-CICLO-177 | PDR-000 | deriva | active |
+| ADR-CICLO-178 | PDR-000 | deriva | active |
+| ADR-CICLO-179 | PDR-000 | deriva | active |
+| ADR-CIERRE-AUDITHASH-1218 | PDR-000 | deriva | active |
+| ADR-CIERRE-B3-148 | PDR-000 | deriva | active |
+| ADR-CIERRE-DEUDA-141 | PDR-007 | deriva | active |
+| ADR-CIERRE-DEUDAS-1135 | PDR-000 | deriva | active |
+| ADR-CIERRE-RUNNER-1195 | PDR-000 | deriva | active |
+| ADR-CONTEXT-COMPACT-1248 | ADR-031 | deriva | active |
+| ADR-CONTEXT-COMPACT-1248 | ADR-077 | deriva | active |
+| ADR-CONTEXT-COMPACT-1248 | ADR-142 | deriva | active |
+| ADR-CONTEXT-HOTFIX-1250 | ADR-046 | deriva | active |
+| ADR-CONTEXT-HOTFIX-1250 | ADR-077 | deriva | active |
+| ADR-CONTEXT-HOTFIX-1250 | ADR-CONTEXT-COMPACT-1248 | deriva | active |
+| ADR-CONTINUIDAD-153 | PDR-000 | deriva | active |
+| ADR-CORE-CIERRE-ESTADO-1159 | PDR-000 | deriva | active |
+| ADR-CORRELACION-142 | PDR-000 | deriva | active |
+| ADR-CORRELACION-151 | PDR-000 | deriva | active |
+| ADR-D5-ORDEN-1215 | PDR-000 | deriva | active |
+| ADR-DEBT-SIGNED-1236 | ADR-015 | deriva | active |
+| ADR-DEBT-SIGNED-1236 | ADR-050 | deriva | active |
+| ADR-DEBT-SIGNED-1236 | PDR-007 | deriva | active |
+| ADR-DEUDA-732-1225 | PDR-007 | deriva | active |
+| ADR-DIVISION-AMEND-1137 | PDR-000 | deriva | active |
+| ADR-DOC-STATUS-1163 | PDR-000 | deriva | active |
+| ADR-ENLACES-140 | PDR-000 | deriva | active |
+| ADR-ENLACES-155 | PDR-000 | deriva | active |
+| ADR-EPISTEMICO-1176 | PDR-000 | deriva | active |
+| ADR-ESTADO-VERAZ-1134 | PDR-000 | deriva | active |
+| ADR-EVAL3-001 | CRIT:EVAL3-AUSENCIA | deriva | active |
+| ADR-EVAL3-001 | CRIT:EVAL3-NEGATIVA | deriva | active |
+| ADR-EVAL3-001 | CRIT:EVAL3-POSITIVA | deriva | active |
+| ADR-EVOLVE-SCHEMA-1232 | ADR-019 | deriva | active |
+| ADR-EVOLVE-SCHEMA-1232 | ADR-035 | deriva | active |
+| ADR-EVOLVE-SCHEMA-1232 | ADR-037 | deriva | active |
+| ADR-EXCEPCIONES-1166 | PDR-000 | deriva | active |
+| ADR-EXCEPCIONES-MIGRACION-1167 | PDR-000 | deriva | active |
+| ADR-EXCEPTIONS-LIFECYCLE-1659 | ADR-025 | deriva | active |
+| ADR-F13-PREFLIGHT-183 | PDR-000 | deriva | active |
+| ADR-F16-DIVISION-1148 | PDR-000 | deriva | active |
+| ADR-F16-UTF8-1194 | PDR-000 | deriva | active |
+| ADR-F3-UNIDAD-1177 | PDR-000 | deriva | active |
+| ADR-F4-EVIDENCIA-1226 | ADR-031 | deriva | active |
+| ADR-F4-PATCH-1242 | ADR-026 | deriva | active |
+| ADR-F4-UNIDAD-1164 | PDR-000 | deriva | active |
+| ADR-FARO-HARDGATE-1160 | PDR-000 | deriva | active |
+| ADR-FINAL-143 | PDR-000 | deriva | active |
+| ADR-FINAL-154 | PDR-000 | deriva | active |
+| ADR-FINAL-165 | PDR-000 | deriva | active |
+| ADR-FIRMAS-FORWARD | PDR-002 | deriva | active |
+| ADR-FRONTEND-233 | tgd_frontend_check | autoriza | active |
+| ADR-FRONTEND-233 | tgd_frontend_gateway | autoriza | active |
+| ADR-FRONTEND-233 | tgd_frontend_graph | autoriza | active |
+| ADR-FRONTEND-233 | tgd_frontend_harness | autoriza | active |
+| ADR-FRONTEND-233 | tgd_frontend_intake | autoriza | active |
+| ADR-FRONTEND-233 | tgd_frontend_ports | autoriza | active |
+| ADR-FRONTEND-233 | tgd_frontend_registry | autoriza | active |
+| ADR-FRONTEND-233 | tgd_frontend_ui | autoriza | active |
+| ADR-GARANTIAS-NATIVAS-1165 | PDR-000 | deriva | active |
+| ADR-GATE-CLASIFICACION-1219 | PDR-000 | deriva | active |
+| ADR-GATE-CLASIFICACION-186 | PDR-000 | deriva | active |
+| ADR-GATE-DOUBLE-1216 | PDR-009 | deriva | active |
+| ADR-GATE-EDIT-181 | PDR-002 | deriva | active |
+| ADR-GRAFO-158 | PDR-000 | deriva | active |
+| ADR-GRAFO-CONEXION-1190 | PDR-000 | deriva | active |
+| ADR-GRAFO-EXACTO-1181 | PDR-000 | deriva | active |
+| ADR-GUARD-184 | PDR-000 | deriva | active |
+| ADR-H11-1230 | ADR-012 | deriva | active |
+| ADR-H11-1230 | ADR-014 | deriva | active |
+| ADR-H25-REFUTADO-1235 | ADR-019 | deriva | active |
+| ADR-H25-REFUTADO-1235 | ADR-022 | deriva | active |
+| ADR-H25-REFUTADO-1235 | ADR-025 | deriva | active |
+| ADR-HA-1 | tgd_adapters_gate.py | autoriza | active |
+| ADR-HA-2 | tgd_diagram_gate.py | autoriza | active |
+| ADR-HI-1 | tgd_startup_stabilizer.py | autoriza | active |
+| ADR-HQ-ADV-LOADONCE | tgd_taller_write | autoriza | active |
+| ADR-HQ-ADV-MUTA | tgd_taller_write | autoriza | active |
+| ADR-HQ-AST-CACHE | tgd_contract_scan.py | implementa | active |
+| ADR-HQ-AST-CACHE | tgd_taller_write | autoriza | active |
+| ADR-HQ-AUDIT-FIX | tgd_taller_write | autoriza | active |
+| ADR-HQ-BAT-REAL | tgd_taller_write | autoriza | active |
+| ADR-HQ-BAT-REAL-2 | ADR-HQ-BAT-REAL | deriva | active |
+| ADR-HQ-BAT-REAL-2 | tgd_taller_write | autoriza | active |
+| ADR-HQ-BAT-SOLO-B | tgd_taller_write | autoriza | active |
+| ADR-HQ-BAT-SOLO-C | tgd_taller_write | autoriza | active |
+| ADR-HQ-BAT-SOLO-D | tgd_taller_write | autoriza | active |
+| ADR-HQ-CARD-DERIVED | tgd_taller_write | autoriza | active |
+| ADR-HQ-CHECK | P-HQ-WRITE-CHECK | autoriza | active |
+| ADR-HQ-CHECK | tgd_taller_write | autoriza | active |
+| ADR-HQ-CHECK | tgd_taller_write_check.py | afecta | active |
+| ADR-HQ-CHECK | tgd_taller_write_check.py | autoriza | deprecated — deprecada: Declaración duplicada: el check tiene módulo propio tgd_taller_write_gate.py; se retira el par archivo-contrato por ADR-020 §4 |
+| ADR-HQ-CHECK | tgd_taller_write_gate.py | autoriza | active |
+| ADR-HQ-CHECK54-1P | tgd_taller_write | autoriza | active |
+| ADR-HQ-CKPT-BISECT | tgd_taller_write | autoriza | active |
+| ADR-HQ-DELTA-GOB | 10_Frontend/README.md | autoriza | deprecated — deprecada: Extremo no declarado en el grafo (H06): la gobernanza del delta se registra en store_records, no como arista hacia un archivo de UI |
+| ADR-HQ-DELTA-GOB | tgd_taller_write | autoriza | active |
+| ADR-HQ-DICT-JSON | tgd_dict_check.py | autoriza | active |
+| ADR-HQ-DRILL-FRESH | N-DRILL-EDAD | autoriza | active |
+| ADR-HQ-DRILL-FRESH | tgd_taller_write | autoriza | active |
+| ADR-HQ-FRESCO-DB | tgd_taller_write | autoriza | active |
+| ADR-HQ-FRONTEND-CICLO | tgd_taller_write | autoriza | active |
+| ADR-HQ-HANDOFF-HEAD | tgd_taller_write | autoriza | active |
+| ADR-HQ-MICROTEST-FIX | tgd_taller_write | autoriza | active |
+| ADR-HQ-MODULO-RENAME | tgd_taller_write_gate.py | autoriza | active |
+| ADR-HQ-MOLDE-VIVO | tgd_taller_write | autoriza | active |
+| ADR-HQ-NEC-COBERTURA-2063 | N-COBERTURA | autoriza | active |
+| ADR-HQ-NEC-CONTRATOS-DOMINIO-2063 | N-CONTRATOS-DOMINIO | autoriza | active |
+| ADR-HQ-NEC-EVIDENCIA-FRESCA-2063 | N-EVIDENCIA-FRESCA | autoriza | active |
+| ADR-HQ-NEC-IMPACTO-2063 | N-IMPACTO | autoriza | active |
+| ADR-HQ-NEC-NEGATIVAS-2063 | N-NEGATIVAS | autoriza | active |
+| ADR-HQ-NEC-PUERTOS-2063 | N-PUERTOS | autoriza | active |
+| ADR-HQ-NEEDS-SELECT | tgd_taller_write | autoriza | active |
+| ADR-HQ-OBS3-BATCH | tgd_taller_write | autoriza | active |
+| ADR-HQ-PROOF-LINK | tgd_taller_write | autoriza | active |
+| ADR-HQ-RETIRE | P-HQ-WRITE-CHECK | autoriza | active |
+| ADR-HQ-RETIRE | tgd_taller_write:retirado:1995 | autoriza | active |
+| ADR-HQ-SPEC-HQ-ARB-CACHE | tgd_taller_write | autoriza | active |
+| ADR-HQ-TRAZA-GATE | tgd_preflight.py | implementa | active |
+| ADR-HQ-TRAZA-GATE | tgd_taller_write | autoriza | active |
+| ADR-HQ-TREE-CACHE | tgd_taller_write | autoriza | active |
+| ADR-HQ-UI-ZONE | tgd_taller_write | autoriza | active |
+| ADR-HQ-VALIDATE-SOLO | tgd_taller_write | autoriza | active |
+| ADR-HQ-VIABILIDAD-2061 | tgd_taller_write | autoriza | active |
+| ADR-HSM-ENTORNO-UMBRAL-1261 | ADR-022 | deriva | active |
+| ADR-HSM-ENTORNO-UMBRAL-1261 | ADR-025 | deriva | active |
+| ADR-HSM-ENTORNO-UMBRAL-1261 | ADR-082 | deriva | active |
+| ADR-HSM-ENTORNO-UMBRAL-1261 | ADR-116 | deriva | active |
+| ADR-IMPACT-190-1228 | ADR-031 | deriva | active |
+| ADR-IMPACT-190-1228 | ADR-032 | deriva | active |
+| ADR-IMPACT-CRIT-1220 | ADR-032 | deriva | active |
+| ADR-IMPACT-EVIDENCE-1731 | ADR-031 | deriva | active |
+| ADR-IMPACTO-APLICADOS-1240 | ADR-007 | deriva | active |
+| ADR-IMPACTO-APLICADOS-1240 | ADR-031 | deriva | active |
+| ADR-INTER-157 | PDR-000 | deriva | active |
+| ADR-INVENTARIO-PERIMETRO-1254 | ADR-026 | deriva | active |
+| ADR-JEV-ADVISORY-1150 | PDR-000 | deriva | active |
+| ADR-JEV-CIERRE-1180 | PDR-000 | deriva | active |
+| ADR-JEV-MIGRACION-PUERTA-1257 | ADR-031 | deriva | active |
+| ADR-JEV-MIGRACION-PUERTA-1257 | ADR-JEV-SCHEMA-1179 | deriva | active |
+| ADR-JEV-PRODUCTOR-V2-1178 | PDR-000 | deriva | active |
+| ADR-JEV-RAG-1263 | ADR-010 | deriva | active |
+| ADR-JEV-RAG-1263 | ADR-021 | deriva | active |
+| ADR-JEV-SCHEMA-1179 | PDR-000 | deriva | active |
+| ADR-JEV-V2-FAIL-CLOSED-1256 | ADR-082 | deriva | active |
+| ADR-JEV-V2-FAIL-CLOSED-1256 | ADR-JEV-ADVISORY-1150 | deriva | active |
+| ADR-JEV-V2-FAIL-CLOSED-1256 | ADR-JEV-PRODUCTOR-V2-1178 | deriva | active |
+| ADR-LEYES-CICLO-VIDA-1162 | PDR-000 | deriva | active |
+| ADR-LEYES-INMUTABLES-1161 | PDR-000 | deriva | active |
+| ADR-LIMITES-DISENO-1806 | DEUDA-H20 | autoriza | active |
+| ADR-LIMITES-DISENO-1806 | DEUDA-H24 | autoriza | active |
+| ADR-LOGREF-145 | PDR-000 | deriva | active |
+| ADR-LOGREF-146 | PDR-000 | deriva | active |
+| ADR-MANUALES-1191 | PDR-000 | deriva | active |
+| ADR-MERKLE-1214 | PDR-000 | deriva | active |
 | ADR-MICROTEST-CTX | CRIT:MT-CONTEXTO-HONESTO | deriva | active |
 | ADR-MICROTEST-CTX | README_MICROTEST.md | autoriza | active |
 | ADR-MICROTEST-CTX | tgd_microtest_f11.py | autoriza | active |
+| ADR-MURO-1224 | ADR-MURO-185 | deriva | active |
+| ADR-MURO-150 | PDR-000 | deriva | active |
+| ADR-MURO-162 | PDR-000 | deriva | active |
+| ADR-MURO-185 | PDR-000 | deriva | active |
+| ADR-MURO-CRYPTO-139 | PDR-000 | deriva | active |
+| ADR-N6-INVENTARIO-159 | PDR-000 | deriva | active |
+| ADR-N6-RECURSO-160 | PDR-000 | deriva | active |
+| ADR-NECESIDAD-HANDOFF-1979 | N-HANDOFF | autoriza | active |
+| ADR-NECESIDAD-HANDOFF-1984 | N-HANDOFF | autoriza | active |
+| ADR-NUMBERING-GAP-1741 | CRIT:NUMBERING_GAP | autoriza | active |
+| ADR-OBS-ENTREGA-DENOM-1252 | ADR-038 | deriva | active |
+| ADR-OBS-ENTREGA-DENOM-1252 | ADR-050 | deriva | active |
+| ADR-OBSERVACION-234 | tgd_frontend_check | autoriza | active |
+| ADR-P24-FIX-1636 | ADR-010 | deriva | active |
+| ADR-P28-FIX-1622 | ADR-026 | deriva | active |
+| ADR-P31-REG-1623 | ADR-027 | deriva | active |
+| ADR-P5-LEGACY-1735 | ADR-010 | deriva | active |
+| ADR-PARED-PUERTA-1146 | PDR-000 | deriva | active |
+| ADR-PATTERN-COMPLETE-1239 | ADR-027 | deriva | active |
+| ADR-PATTERN-COMPLETE-1239 | ADR-051 | deriva | active |
+| ADR-PATTERN-COVER-1413 | ADR-027 | deriva | active |
+| ADR-PATTERN-FORMS-1238 | ADR-027 | deriva | active |
+| ADR-PATTERN-HASH-1237 | ADR-027 | deriva | active |
+| ADR-PATTERN-NOPROP-1579 | ADR-027 | deriva | active |
+| ADR-PATTERN-PROP-1578 | ADR-027 | deriva | active |
+| ADR-PATTERN-RECOVERY-1251 | ADR-027 | deriva | active |
+| ADR-PATTERN-RECOVERY-1251 | ADR-PATTERN-HASH-1237 | deriva | active |
+| ADR-PATTERN-REVALID-1258 | ADR-027 | deriva | active |
+| ADR-PATTERN-REVALID-1258 | ADR-JEV-MIGRACION-PUERTA-1257 | afecta | active |
+| ADR-PATTERN-REVALID-1258 | ADR-PATTERN-HASH-1237 | deriva | active |
+| ADR-PATTERN-REVALID-1258 | ADR-PATTERN-RECOVERY-1251 | deriva | active |
+| ADR-PORTABILIDAD-1196 | PDR-000 | deriva | active |
+| ADR-PREFLIGHT-R8-1615 | ADR-010 | deriva | active |
+| ADR-PREFLIGHT-R8-REVERT-1616 | ADR-010 | deriva | active |
+| ADR-RACE-FIX-1398 | ADR-010 | deriva | active |
+| ADR-REAUDITORIA-1193 | PDR-000 | deriva | active |
+| ADR-REAUDITORIA-163 | PDR-000 | deriva | active |
+| ADR-RETIRO-F22I-F22C | PDR-002 | deriva | active |
+| ADR-REVIEW-135 | PDR-002 | deriva | active |
+| ADR-RUNNER-COMPAT-1259 | ADR-026 | deriva | active |
+| ADR-RUNNER-COMPAT-1259 | ADR-051 | deriva | active |
+| ADR-RUNNER-COMPAT-1259 | ADR-125 | deriva | active |
+| ADR-RUNNER-GOBERNANZA-1246 | ADR-026 | deriva | active |
+| ADR-RUNNER-GOBERNANZA-1246 | ADR-050 | deriva | active |
+| ADR-RUNNER-GOBERNANZA-1246 | ADR-125 | deriva | active |
+| ADR-RUNNER-HOTFIX-1247 | ADR-046 | deriva | active |
+| ADR-RUNNER-HOTFIX-1247 | ADR-GATE-DOUBLE-1216 | deriva | active |
+| ADR-RUNNER-HOTFIX-1247 | ADR-RUNNER-GOBERNANZA-1246 | deriva | active |
+| ADR-RUNNER-TREN-VACIO-1260 | ADR-125 | deriva | active |
+| ADR-RUNNER-TREN-VACIO-1260 | ADR-RUNNER-COMPAT-1259 | deriva | active |
+| ADR-SANDBOX-CUSTODIA-1234 | ADR-015 | deriva | active |
+| ADR-SANDBOX-CUSTODIA-1234 | ADR-026 | deriva | active |
+| ADR-SANDBOX-CUSTODIA-1234 | ADR-050 | deriva | active |
+| ADR-SEGMENTACION-DIARIO-1808 | DEUDA-H22 | autoriza | active |
+| ADR-SEGMENTACION-DIARIO-1808 | DEUDA-SIN-CUOTAS | autoriza | active |
+| ADR-SELLO-DEBT-128 | PDR-002 | deriva | active |
+| ADR-SESIONES-AMEND-1192 | PDR-000 | deriva | active |
+| ADR-SIN-DANO-161 | PDR-000 | deriva | active |
+| ADR-SLA-133 | PDR-010 | deriva | active |
+| ADR-SPEC-SIN-HASH-1617 | ADR-010 | deriva | active |
+| ADR-SUPERSEDE-TECHO-155 | PDR-000 | deriva | active |
+| ADR-SUPERSEDES-CIERRE-1255 | ADR-015 | deriva | active |
+| ADR-SUPERSEDES-CIERRE-1255 | ADR-CIERRE-RUNNER-1195 | deriva | active |
+| ADR-T14-GENERICO-001 | CRIT:C-GENERICO-R-MIN-01 | deriva | active |
+| ADR-T14-GENERICO-001 | CRIT:C-GENERICO-R-MIN-02 | deriva | active |
+| ADR-T14-GENERICO-001 | CRIT:C-GENERICO-R-MIN-03 | deriva | active |
+| ADR-T14-GENERICO-001 | autoeval@instalador | valida | active |
+| ADR-T14-GENERICO-001 | p_generico_fuentes | autoriza | active |
+| ADR-T14-GENERICO-001 | p_items | autoriza | active |
 | ADR-T14-MULTIMEDIA_USB-001 | CRIT:C-MULTIMEDIA_USB-MOD-10 | deriva | active |
 | ADR-T14-MULTIMEDIA_USB-001 | CRIT:C-MULTIMEDIA_USB-MOD-ACT | deriva | active |
 | ADR-T14-MULTIMEDIA_USB-001 | CRIT:C-MULTIMEDIA_USB-MOD-CICLO | deriva | active |
 | ADR-T14-MULTIMEDIA_USB-001 | p_modulos | autoriza | active |
 | ADR-T14-MULTIMEDIA_USB-001 | p_multimedia_usb_fuentes | autoriza | active |
 | ADR-T14-MULTIMEDIA_USB-001 | propietario-evaluador@f22qt14 | valida | active |
+| ADR-T14-PROMO_HUB-001 | CRIT:C-PROMO_HUB-HUB-18 | deriva | active |
+| ADR-T14-PROMO_HUB-001 | CRIT:C-PROMO_HUB-HUB-ADMIN-EDAD | deriva | active |
+| ADR-T14-PROMO_HUB-001 | CRIT:C-PROMO_HUB-HUB-ADULTO-PUBLICO | deriva | active |
+| ADR-T14-PROMO_HUB-001 | CRIT:C-PROMO_HUB-HUB-ANCLA-EXT | deriva | active |
+| ADR-T14-PROMO_HUB-001 | CRIT:C-PROMO_HUB-HUB-CLS | deriva | active |
+| ADR-T14-PROMO_HUB-001 | CRIT:C-PROMO_HUB-HUB-COMENTARIO-MODERADOR | deriva | active |
+| ADR-T14-PROMO_HUB-001 | CRIT:C-PROMO_HUB-HUB-COMENTARIO-SECCION | deriva | active |
+| ADR-T14-PROMO_HUB-001 | CRIT:C-PROMO_HUB-HUB-COMENTARIO-TEXTO | deriva | active |
+| ADR-T14-PROMO_HUB-001 | CRIT:C-PROMO_HUB-HUB-EFECTO-FALLBACK | deriva | active |
+| ADR-T14-PROMO_HUB-001 | CRIT:C-PROMO_HUB-HUB-ENLACE-HTTPS | deriva | active |
+| ADR-T14-PROMO_HUB-001 | CRIT:C-PROMO_HUB-HUB-ENLACE-SIN-TOKEN | deriva | active |
+| ADR-T14-PROMO_HUB-001 | CRIT:C-PROMO_HUB-HUB-INP | deriva | active |
+| ADR-T14-PROMO_HUB-001 | CRIT:C-PROMO_HUB-HUB-INSTA-SEP | deriva | active |
+| ADR-T14-PROMO_HUB-001 | CRIT:C-PROMO_HUB-HUB-LCP | deriva | active |
+| ADR-T14-PROMO_HUB-001 | CRIT:C-PROMO_HUB-HUB-MEDIA-ALT | deriva | active |
+| ADR-T14-PROMO_HUB-001 | CRIT:C-PROMO_HUB-HUB-MEDIA-CONSENTIMIENTO | deriva | active |
+| ADR-T14-PROMO_HUB-001 | CRIT:C-PROMO_HUB-HUB-MEDIA-LICENCIA | deriva | active |
+| ADR-T14-PROMO_HUB-001 | CRIT:C-PROMO_HUB-HUB-MEDIA-TITULARIDAD | deriva | active |
+| ADR-T14-PROMO_HUB-001 | CRIT:C-PROMO_HUB-HUB-PRIVACIDAD | deriva | active |
+| ADR-T14-PROMO_HUB-001 | CRIT:C-PROMO_HUB-HUB-RECIBO-EXT | deriva | active |
+| ADR-T14-PROMO_HUB-001 | CRIT:C-PROMO_HUB-HUB-SECC-ACTIVA | deriva | active |
+| ADR-T14-PROMO_HUB-001 | CRIT:C-PROMO_HUB-HUB-SECC-CENSO | deriva | active |
+| ADR-T14-PROMO_HUB-001 | CRIT:C-PROMO_HUB-HUB-SECCION-CONTIGUA | deriva | active |
+| ADR-T14-PROMO_HUB-001 | CRIT:C-PROMO_HUB-HUB-SECCION-ORDEN | deriva | active |
+| ADR-T14-PROMO_HUB-001 | CRIT:C-PROMO_HUB-HUB-SECCION-TITULO | deriva | active |
+| ADR-T14-PROMO_HUB-001 | CRIT:C-PROMO_HUB-HUB-SECCION-VACIA | deriva | active |
+| ADR-T14-PROMO_HUB-001 | CRIT:C-PROMO_HUB-HUB-SUSTITUCION | deriva | active |
+| ADR-T14-PROMO_HUB-001 | CRIT:C-PROMO_HUB-HUB-TIKTOK-SEP | deriva | active |
+| ADR-T14-PROMO_HUB-001 | p_comentarios | autoriza | active |
+| ADR-T14-PROMO_HUB-001 | p_efectos | autoriza | active |
+| ADR-T14-PROMO_HUB-001 | p_enlaces | autoriza | active |
+| ADR-T14-PROMO_HUB-001 | p_media | autoriza | active |
+| ADR-T14-PROMO_HUB-001 | p_metricas | autoriza | active |
+| ADR-T14-PROMO_HUB-001 | p_perfiles | autoriza | active |
+| ADR-T14-PROMO_HUB-001 | p_promo_hub_fuentes | autoriza | active |
+| ADR-T14-PROMO_HUB-001 | p_secciones | autoriza | active |
+| ADR-T14-PROMO_HUB-001 | p_sitio | autoriza | active |
+| ADR-T14-PROMO_HUB-001 | p_sustituciones | autoriza | active |
+| ADR-T14-PROMO_HUB-001 | promo-evaluador@dominio | valida | active |
+| ADR-TASK-LINKS-1241 | ADR-039 | deriva | active |
+| ADR-TASK-LINKS-1241 | ADR-050 | deriva | active |
+| ADR-TECHO-DOMINIO-136 | PDR-000 | deriva | active |
+| ADR-TECHO-SSOT-1730 | ADR-003 | deriva | active |
+| ADR-TECHO-TRAZ-147 | PDR-000 | deriva | active |
+| ADR-TECHOS-FAIL-CLOSED-1253 | ADR-025 | deriva | active |
+| ADR-TECHOS-FAIL-CLOSED-1253 | ADR-TECHOS-VIGENTES-1233 | deriva | active |
+| ADR-TECHOS-VIGENTES-1233 | ADR-025 | deriva | active |
+| ADR-TRAZABILIDAD-144 | PDR-000 | deriva | active |
+| ADR-TREN-149 | PDR-000 | deriva | active |
+| ADR-TREN-CIERRE-164 | PDR-000 | deriva | active |
+| ADR-TREN-RUNNER-1136 | PDR-000 | deriva | active |
+| ADR-V82-1227 | ADR-069 | deriva | active |
+| ADR-V82-CONTEXT-1243 | ADR-069 | deriva | active |
+| ADR-V82-H8-SAFE-1245 | ADR-069 | deriva | active |
+| ADR-VALIDATE-JSON-1736 | ADR-010 | deriva | active |
+| ADR-VENTANA-COBERTURA-CONTEXT | PDR-002 | deriva | active |
+| ADR-VENTANA-HUMAN-GATE | PDR-002 | deriva | active |
+| ADR-VENTANA-IMPACT | PDR-002 | deriva | active |
+| ADR-VERIF-PASO-1412 | ADR-010 | deriva | active |
+| ADR-VERIFICACION-152 | PDR-000 | deriva | active |
+| ADR-WAIVER-POLITICA-134 | PDR-007 | deriva | active |
+| ADR-WHITELIST-1221 | ADR-069 | deriva | active |
+| ADV-SYNC-EXENCION-1147 | PDR-000 | deriva | active |
 | ARQ-JEFE | D1 | afecta | active |
 | D1 | vistas | afecta | active |
 | D1 | vistas | deriva | active |
@@ -1467,11 +2369,31 @@ erDiagram
 | D5 | D8 | deriva | active |
 | D7 | D4 | afecta | active |
 | E1 | P2 | afecta | active |
+| JUEZ-C06-C08-137 | PDR-002 | deriva | active |
+| JUEZ-C23-001 | PDR-002 | deriva | active |
+| N6-DISENO-138 | PDR-000 | deriva | active |
 | ORQ-FLUJO-SECUENCIAL | CRIT:ROLE_SIMULATED | valida | active |
 | ORQ-FLUJO-SECUENCIAL | P4 | deriva | active |
 | ORQ-FLUJO-SECUENCIAL | PDR-001 | deriva | active |
 | P-BODEGA | D-STOCK | afecta | active |
 | P-CAJA | D-VENTAS | afecta | active |
+| P-FRONTEND | P-FRONTEND-HARNESS | deriva | active |
+| P-FRONTEND | P-FRONTEND-INTAKE | deriva | active |
+| P-FRONTEND | P-FRONTEND-PROY | deriva | active |
+| P-FRONTEND | P-FRONTEND-REG | deriva | active |
+| P-FRONTEND-HARNESS | tgd_frontend_harness | implementa | active |
+| P-FRONTEND-HARNESS | tgd_frontend_harness | usa | deprecated — deprecada: OBS-2: usa se reserva para imports de contracts; esta arista es implementación de proceso |
+| P-FRONTEND-INTAKE | tgd_frontend_intake | implementa | active |
+| P-FRONTEND-INTAKE | tgd_frontend_intake | usa | deprecated — deprecada: OBS-2: usa se reserva para imports de contracts; esta arista es implementación de proceso |
+| P-FRONTEND-PROY | tgd_frontend_gateway | implementa | active |
+| P-FRONTEND-PROY | tgd_frontend_gateway | usa | deprecated — deprecada: OBS-2: usa se reserva para imports de contracts; esta arista es implementación de proceso |
+| P-FRONTEND-PROY | tgd_frontend_graph | implementa | active |
+| P-FRONTEND-PROY | tgd_frontend_graph | usa | deprecated — deprecada: OBS-2: usa se reserva para imports de contracts; esta arista es implementación de proceso |
+| P-FRONTEND-PROY | tgd_frontend_ui | implementa | active |
+| P-FRONTEND-PROY | tgd_frontend_ui | usa | deprecated — deprecada: OBS-2: usa se reserva para imports de contracts; esta arista es implementación de proceso |
+| P-FRONTEND-REG | tgd_frontend_registry | implementa | active |
+| P-FRONTEND-REG | tgd_frontend_registry | usa | deprecated — deprecada: OBS-2: usa se reserva para imports de contracts; esta arista es implementación de proceso |
+| P-HQ-WRITE-CHECK | tgd_taller_write_check.py | implementa | active |
 | P2 | P2.1 | implementa | active |
 | P2 | P2.2 | implementa | active |
 | P2 | P2.3 | implementa | active |
@@ -1515,12 +2437,15 @@ erDiagram
 | PDR-002 | CRIT:GATE_BLIND_TO_OBJECTIONS | deriva | active |
 | PDR-002 | CRIT:ROLE_SIMULATED | deriva | active |
 | PDR-002 | P6 | autoriza | active |
+| PDR-002 | tgd_context_judge.py | autoriza | active |
+| PDR-002 | tgd_roles.py | autoriza | active |
 | PDR-003 | CRIT:GRAPH_FAIL_CLOSED | deriva | active |
 | PDR-003 | CRIT:IMPACT_CACHE_STALE | deriva | active |
 | PDR-003 | CRIT:SILENT_RETIRE | deriva | active |
 | PDR-003 | CRIT:TEST_STATE_INVALID | deriva | active |
 | PDR-003 | CRIT:TIMEOUT_AS_PASS | deriva | active |
 | PDR-003 | D4/C3 | autoriza | active |
+| PDR-003 | tgd_testsel.py | autoriza | active |
 | PDR-004 | CRIT:ABSORPTION_GATE_BYPASS | deriva | active |
 | PDR-004 | CRIT:ADVISORY_EXECUTED | deriva | active |
 | PDR-004 | CRIT:AMENDMENT_UNSIGNED | deriva | active |
@@ -1544,11 +2469,16 @@ erDiagram
 | PDR-008 | CRIT:N1_BASELINE_MISSING | deriva | active |
 | PDR-008 | D1 | autoriza | active |
 | PDR-008 | P6 | autoriza | active |
+| PDR-008 | tgd_persistence_adapter.py | autoriza | active |
+| PDR-008 | tgd_sustrato_adapter.py | autoriza | active |
 | PDR-009 | CRIT:GATE_DOUBLE_MISMATCH | deriva | active |
 | PDR-009 | P6 | autoriza | active |
 | PDR-009 | PDR-003 | deriva | active |
+| PDR-009 | tgd_battery_f11.py | autoriza | active |
 | PDR-009 | tgd_battery_f11c.py | autoriza | active |
+| PDR-009 | tgd_battery_f11d.py | autoriza | active |
 | PDR-009 | tgd_battery_f8.py | autoriza | active |
+| PDR-009 | tgd_context_judge.py | autoriza | active |
 | PDR-010 | CRIT:HUMAN_SLA_EXPIRED | deriva | active |
 | PDR-010 | D9 | autoriza | active |
 | PDR-010 | PDR-006 | deriva | active |
@@ -1561,24 +2491,274 @@ erDiagram
 | PDR-011 | P3 | autoriza | active |
 | PDR-011 | P6 | autoriza | active |
 | PDR-011 | tgd_amend.py | autoriza | active |
+| PDR-011 | tgd_instrument_check.py | autoriza | active |
 | PDR-040 | ADR-010 | deriva | active |
 | PDR-041 | ADR-038 | deriva | active |
+| REGISTRO:DEUDAS | AUDIT-HASH-ENC | deriva | active |
+| REGISTRO:DEUDAS | AUDIT-HASH-F84S2 | deriva | active |
+| REGISTRO:DEUDAS | AUDIT-HASH-HISTORICO | deriva | active |
+| REGISTRO:DEUDAS | AUDIT-HASH-MAPA-B | deriva | active |
+| REGISTRO:DEUDAS | AUDIT-LOGREF-183 | deriva | active |
+| REGISTRO:DEUDAS | B3-ARTICULADO | deriva | active |
+| REGISTRO:DEUDAS | BATERIA-COPY-ZIP | deriva | active |
+| REGISTRO:DEUDAS | C5-F16-SIN-EJECUTAR | deriva | active |
+| REGISTRO:DEUDAS | CAP-02-VACUO | deriva | active |
+| REGISTRO:DEUDAS | CAPACIDADES_COMPLETA_SIN_N_N | deriva | active |
+| REGISTRO:DEUDAS | CONSTRUCTOR-NID-ABORTO | deriva | active |
+| REGISTRO:DEUDAS | DEBT-PLAZO-NO-ACTUALIZABLE | deriva | active |
+| REGISTRO:DEUDAS | DEFECTO-ENCODING-F16 | deriva | active |
+| REGISTRO:DEUDAS | DEFECTO-INTEGRIDAD-316 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-732-C70 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-732-DU | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-732-DW | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-A10-H02 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-A10-H03 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-A12-N01 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-A12-N02 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-A12-N03 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-A13-C01 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-A13-N03 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-A13-N04 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-A13-N05 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-A13-N06 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-A13-N07 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-ADVERSARIAL-COBERTURA | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-ARBITER-LOOP-101 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-ARBITER-REPOSICION-102 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-AUDIT-LOGPATH | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-BATERIA-PREFLIGHT | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-D11-06 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-D11-07 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-DIVISION-AMEND | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-ENFORCEMENT-100 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-F20-H1 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-F20-H2 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-F20-H4 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-F20-H5 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-F21-G1 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-F22C-01 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-F22F-01 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-F22G-01 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-F22I-01 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-F22L-TECHO-56K | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-FRONTEND-NODE-CONTRACT | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-GSH-NO-RESOLUBLE-101 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-H11 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-H12 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-H15 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-H16 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-H18 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-H20 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-H21 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-H22 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-H23 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-H24 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-H25 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-HIJO-BATERIA-BASE | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-HIJO-H1-PARIDAD | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-MEM-TELEMETRIA | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-MOLDE-VIVO-72 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-N03 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-OPS-MUERTAS | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-PATTERN-SIN-FORMAS | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-PREFLIGHT-DRIFT-ARCHIVO | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-PROOF-FRESCURA | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-SIN-CUOTAS | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-SIN-IDENTIDAD-DE-OPERADOR | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-V52-CUSTODIA-01 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-V52-CUSTODIA-02 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-V7-CICLO-REGISTRO | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-V7-MOTOR-AST | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-V7-PROOF-GSH | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-V8-HISTORIA-NULL | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-V82-AVISOS-H7 | deriva | active |
+| REGISTRO:DEUDAS | GATE-TECHO-DECLARACION | deriva | active |
+| REGISTRO:DEUDAS | GOBERNADOR-SIN-CHECK | deriva | active |
+| REGISTRO:DEUDAS | H9-LISTA-NEGRA | deriva | active |
+| REGISTRO:DEUDAS | HIJO-CHECK-RUTA-EVAL | deriva | active |
+| REGISTRO:DEUDAS | HIJO-MANIFIESTO-VIEJO | deriva | active |
+| REGISTRO:DEUDAS | HISTORIA-CIERRE-655 | deriva | active |
+| REGISTRO:DEUDAS | IMPACTOS_NO_VISIBLES_282 | deriva | active |
+| REGISTRO:DEUDAS | JEV-GATE-SIN-LECTORES | deriva | active |
+| REGISTRO:DEUDAS | LEYES-0.9158-BLOQUEADO | deriva | active |
+| REGISTRO:DEUDAS | MICROTEST-ONBOARDED-PARCIAL | deriva | active |
+| REGISTRO:DEUDAS | MURO-13-TECHOS | deriva | active |
+| REGISTRO:DEUDAS | O2-PRUEBA-DECISIVA | deriva | active |
+| REGISTRO:DEUDAS | P25.28-LATENCIA-ABSOLUTA | deriva | active |
+| REGISTRO:DEUDAS | P25.28-MEDIR-TRABAJO | deriva | active |
+| REGISTRO:DEUDAS | PARED-SQL-PROSA | deriva | active |
+| REGISTRO:DEUDAS | PROOF-NOMBRE-REUTILIZADO | deriva | active |
+| REGISTRO:DEUDAS | PROOF-RANCIO-FIXTURES | deriva | active |
+| REGISTRO:DEUDAS | PROOF-UTF16-POWERSHELL | deriva | active |
+| REGISTRO:DEUDAS | RECIBO-EXTERNO-AUSENTE | deriva | active |
+| REGISTRO:DEUDAS | TECHO-CICLO-1262-HASH | deriva | active |
+| REGISTRO:DEUDAS | TECHO-EVIDENCIA-365 | deriva | active |
+| REGISTRO:DEUDAS | TECHO-HASH-ENC-P1B | deriva | active |
+| REGISTRO:DEUDAS | TECHO-HASH-ENC-P1D | deriva | active |
+| REGISTRO:DEUDAS | TECHO-HASH-F84S2 | deriva | active |
+| REGISTRO:DEUDAS | TECHO-HASH-H18-C2D2 | deriva | active |
+| REGISTRO:DEUDAS | TECHO-HASH-H18-MAPAB | deriva | active |
+| REGISTRO:DEUDAS | TECHO-HASH-H18-PATTERN | deriva | active |
+| REGISTRO:DEUDAS | TECHO-TRAZABILIDAD-1102 | deriva | active |
+| REGISTRO:DEUDAS | TECHO-TRAZABILIDAD-147 | deriva | active |
+| REGISTRO:DEUDAS | VERIF-REG-AUSENTE | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:ADAPTER_MIGRADOS | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:ADV_FRESCURA_DESDE | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:ADV_UMBRAL | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:AGENTS_NUCLEO_ANCLA | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:AUDIT_REASONING_UMBRAL | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:BAT-2064-CORRECCION | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:CAPACIDADES_SIN_NEGATIVA_DESDE | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:CARRIL_B_ACTIVO | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:CHECKPOINT_ARTIFACT_ROOT | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:CHECKPOINT_LEGACY_CONTROL_SHA256 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:CHECKPOINT_LEGACY_COUNT | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:CHECKPOINT_LEGACY_METADATA | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:CHECKPOINT_LEGACY_SET_SHA256 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:CIERRE_CASAS_SUPERSEDE_733 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:CIERRE_CASAS_SUPERSEDE_734 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:CIERRE_FASE_10 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:CONTEXT_COMPACT_1248 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:CONTEXT_HOTFIX_1250 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:DIVISION_F13_BATERIA_F10 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:DOMINIO_V52_DIAG | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:DOMINIO_V52_EVAL | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:DOMINIO_V52_RUN | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:ENDURECIMIENTO_A10_H01 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:ENTREGA_V52 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:ERRATA_A10_H02 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:ERRATA_A10_H03 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:EVID_VIVA_FASE_10 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:F1_INSTR_CAUSA_2 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:F1_INSTR_CAUSA_3 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:F1_INSTR_CAUSA_4 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:F1_INSTR_CAUSA_5 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:F1_INSTR_CAUSA_6 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:F1_INSTR_CAUSA_6_HOTFIX | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:F22C_CS_B_CLAUSURA | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:F22C_EVOLVE_V10 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:F22C_FIXTURE_P2312 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:F22F_NEWE_FIX | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:F22G_AUTOGRAFO | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:F22G_PRUEBA_MODULO_NUEVO | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:F22I_FIXTURE_P2713 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:F22I_HOOK_OBS1 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:F22I_REPARACION | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:F22L_GOBERNANZA_TAREAS | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:F22NT01_CIERRE | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:F22NT01_H2_RESUELTO | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:F22QT04R_SYNC | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:F22QT05_SYNC | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:F22QT06_GATE_PLAN | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:F22QT07_AUDITORIA | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:F22QT08_LIMPIEZA | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:F22QT08_REMEDIACION_BOVEDA | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:F22QT08_REMEDIACION_NEWE | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:F22QT10_LEY_INTEGRIDAD | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:FASE_12_ENMIENDA | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:FASE_12_FIXES | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:FASE_12_T13 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:FASE_13_T02 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:FASE_13_T02B | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:FASE_13_T03 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:FASE_13_T05 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:FASE_13_T06 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:FASE_13_T07 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:FASE_13_T08 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:FASE_15_T01 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:FASE_15_T05 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:FASE_15_T06 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:FASE_15_T07 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:FASE_16_PATTERNS_DESDE | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:FUNDACION | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:GLOBAL_STATE_HASH | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:HANDOFF_CORRECCION_ABIERTAS | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:HANDOFF_CORRECCION_CERRADO_ORIGINAL | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:HANDOFF_CORRECCION_FECHA | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:HANDOFF_CORRECCION_VALIDATE | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:HERENCIA_AGNOSTICA_V11_1 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:HERENCIA_AGNOSTICA_V11_1C | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:MEMORIA_GENERACION | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:MEMORIA_ORIGEN_SHA256 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:MICROTEST_CONTEXTO_V11_2 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:MICROTEST_EVIDENCIA_VIVA_V11_2 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:MICROTEST_FUNDACION_AGNOSTICA_V11_2 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:MICROTEST_LINEA_BASE_PUBLICADA_V11_2 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:MOTOR_V8_CHECKS_F2 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:N0_BASELINE_JSON | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:N0_BASELINE_SHA256 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:NECESIDAD_VIABILIDAD_N-COBERTURA | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:NECESIDAD_VIABILIDAD_N-CONTRATOS-DOMINIO | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:NECESIDAD_VIABILIDAD_N-EVIDENCIA-FRESCA | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:NECESIDAD_VIABILIDAD_N-IMPACTO | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:NECESIDAD_VIABILIDAD_N-NEGATIVAS | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:NECESIDAD_VIABILIDAD_N-PUERTOS | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:NEXT_SESSION_PLAN_SHA | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:PATTERN_FORMAS_DESDE | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:PATTERN_RECOVERY_1251 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:PATTERN_REVALIDATION_1258 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:PROYECTO_ID | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:REMEDIACION_V2 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:REMEDIACION_V4 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:REMEDIACION_V6 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:RUNNER_COMPAT_1259 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:RUNNER_GOBERNANZA_1246 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:RUNNER_HOTFIX_1247 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:RUNNER_TREN_VACIO_1260 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:SCHEMA_VERSION | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:SKILL_PROYECTO_V17_PROBADA | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:SKILL_PROYECTO_V18_HASH | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:SSOT_VERSION | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:TECHO_AMEND | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:TECHO_AMEND_PROXIMO | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:TX_OWNER | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:VENTANA_HISTORIA_EXENTA | deriva | active |
+| TAREA-CICLO-1264 | ADR-JEV-RAG-1263 | implementa | deprecated — deprecada: extremo TAREA no declarado en el grafo; la tarea se ancla por changeset_id, no por arista |
 | TGD | ADR-010 | implementa | active |
 | elements | flows | afecta | active |
 | entrada del ciclo | PDR-001 | deriva | active |
 | flows | vistas | afecta | active |
 | motor_v8 | padre_t14_congelado | valida | active |
-| p_modulos | d_modulos | usa | active |
-| p_multimedia_usb_fuentes | d_multimedia_usb_fuentes | usa | active |
+| p_comentarios | d_comentarios | deriva | active |
+| p_efectos | d_efectos | deriva | active |
+| p_enlaces | d_enlaces | deriva | active |
+| p_generico_fuentes | d_generico_fuentes | deriva | active |
+| p_generico_fuentes | d_generico_fuentes | usa | deprecated — deprecada: arista de dominio reclasificada a deriva (OBS-2: usa es import de contracts) |
+| p_items | d_items | deriva | active |
+| p_items | d_items | usa | deprecated — deprecada: arista de dominio reclasificada a deriva (OBS-2: usa es import de contracts) |
+| p_media | d_media | deriva | active |
+| p_metricas | d_metricas | deriva | active |
+| p_modulos | d_modulos | afecta | active |
+| p_modulos | d_modulos | usa | deprecated — deprecada: usa sin conexi?n AST: reconciliaci?n contract_sync |
+| p_multimedia_usb_fuentes | d_multimedia_usb_fuentes | afecta | active |
+| p_multimedia_usb_fuentes | d_multimedia_usb_fuentes | usa | deprecated — deprecada: usa sin conexi?n AST: reconciliaci?n contract_sync |
+| p_perfiles | d_perfiles | deriva | active |
+| p_promo_hub_fuentes | d_promo_hub_fuentes | deriva | active |
+| p_secciones | d_secciones | deriva | active |
+| p_sitio | d_sitio | deriva | active |
+| p_sustituciones | d_sustituciones | deriva | active |
+| tgd_amend.py | tgd_amend_ops.py | usa | active |
 | tgd_amend.py | tgd_capability_registry.py | usa | active |
 | tgd_amend.py | tgd_common.py | usa | active |
-| tgd_amend.py | tgd_contract_scan.py | usa | active |
+| tgd_amend.py | tgd_contract_scan.py | usa | deprecated — deprecada: usa sin conexi?n AST: reconciliaci?n contract_sync |
+| tgd_amend.py | tgd_delivery.py | usa | active |
 | tgd_amend.py | tgd_graph.py | usa | active |
+| tgd_amend.py | tgd_instrument_write.py | usa | active |
 | tgd_amend.py | tgd_pattern_arbiter.py | usa | active |
 | tgd_amend.py | tgd_preflight.py | usa | active |
-| tgd_amend.py | tgd_telemetry.py | usa | active |
+| tgd_amend.py | tgd_telemetry.py | usa | deprecated — deprecada: usa sin conexi?n AST: reconciliaci?n contract_sync |
+| tgd_amend_ops.py | tgd_capability_registry.py | usa | active |
+| tgd_amend_ops.py | tgd_checkpoint_integration.py | usa | active |
+| tgd_amend_ops.py | tgd_checkpoint_legacy.py | usa | active |
+| tgd_amend_ops.py | tgd_checkpoints.py | usa | active |
+| tgd_amend_ops.py | tgd_common.py | usa | active |
+| tgd_amend_ops.py | tgd_contract_scan.py | usa | active |
+| tgd_amend_ops.py | tgd_debt_governance.py | usa | active |
+| tgd_amend_ops.py | tgd_exceptions.py | usa | active |
+| tgd_anchor.py | tgd_common.py | usa | active |
 | tgd_apply_change.py | tgd_common.py | usa | active |
 | tgd_apply_change.py | tgd_contract_scan.py | usa | active |
+| tgd_audit.py | tgd_checkpoints.py | usa | active |
 | tgd_audit.py | tgd_common.py | usa | active |
 | tgd_audit.py | tgd_telemetry.py | usa | active |
 | tgd_battery.py | tgd_battery_f10.py | usa | active |
@@ -1603,79 +2783,172 @@ erDiagram
 | tgd_battery_f11c.py | tgd_graph.py | usa | active |
 | tgd_battery_f11d.py | tgd_battery_f11.py | usa | active |
 | tgd_battery_f11d.py | tgd_common.py | usa | active |
-| tgd_battery_f15.py | tgd_battery.py | usa | active |
+| tgd_battery_f15.py | tgd_battery.py | usa | deprecated — deprecada: usa sin conexi?n AST: reconciliaci?n contract_sync |
 | tgd_battery_f15.py | tgd_common.py | usa | active |
 | tgd_battery_f15.py | tgd_preflight.py | usa | active |
-| tgd_battery_f16.py | tgd_battery.py | usa | active |
+| tgd_battery_f16.py | tgd_battery.py | usa | deprecated — deprecada: usa sin conexi?n AST: reconciliaci?n contract_sync |
 | tgd_battery_f8.py | tgd_battery.py | usa | active |
 | tgd_battery_f8.py | tgd_common.py | usa | active |
 | tgd_battery_f9.py | tgd_battery.py | usa | active |
 | tgd_battery_f9.py | tgd_common.py | usa | active |
+| tgd_battery_parallel.py | tgd_battery.py | usa | active |
 | tgd_broker.py | tgd_common.py | usa | active |
+| tgd_broker.py | tgd_persistence_adapter.py | usa | active |
+| tgd_cache.py | tgd_battery.py | usa | active |
+| tgd_cache.py | tgd_common.py | usa | active |
+| tgd_cache.py | tgd_testsel.py | usa | active |
+| tgd_capability_check.py | tgd_amend_ops.py | usa | active |
+| tgd_capability_check.py | tgd_checkpoints.py | usa | active |
+| tgd_capability_check.py | tgd_debt_governance.py | usa | active |
+| tgd_capability_check.py | tgd_exceptions.py | usa | active |
+| tgd_capability_check.py | tgd_persistence_adapter.py | usa | active |
 | tgd_capability_registry.py | tgd_common.py | usa | active |
 | tgd_check_54.py | tgd_common.py | usa | active |
+| tgd_checkpoint_anchors.py | tgd_checkpoints.py | usa | active |
+| tgd_checkpoint_anchors.py | tgd_common.py | usa | active |
+| tgd_checkpoint_integration.py | tgd_checkpoints.py | usa | active |
+| tgd_checkpoint_legacy.py | tgd_checkpoints.py | usa | active |
+| tgd_checkpoint_legacy.py | tgd_common.py | usa | active |
+| tgd_checkpoints.py | tgd_common.py | usa | active |
+| tgd_checks_v2.py | tgd_checkpoint_anchors.py | usa | active |
 | tgd_checks_v2.py | tgd_common.py | usa | active |
 | tgd_checks_v2.py | tgd_dict_check.py | usa | active |
+| tgd_checks_v2.py | tgd_exceptions.py | usa | active |
 | tgd_checks_v2.py | tgd_generate_views.py | usa | active |
+| tgd_checks_v2.py | tgd_instrument_check.py | usa | active |
 | tgd_checks_v2.py | tgd_pattern_arbiter.py | usa | active |
+| tgd_ciclo.py | tgd_capability_registry.py | usa | active |
+| tgd_ciclo.py | tgd_ciclo_runner.py | usa | active |
+| tgd_ciclo.py | tgd_cierre.py | usa | deprecated — deprecada: usa sin conexi?n AST: reconciliaci?n contract_sync |
+| tgd_ciclo.py | tgd_common.py | usa | active |
+| tgd_ciclo.py | tgd_doc_status.py | usa | active |
+| tgd_ciclo.py | tgd_epistemic_status.py | usa | active |
+| tgd_ciclo.py | tgd_estado.py | usa | active |
+| tgd_ciclo.py | tgd_faro.py | usa | active |
+| tgd_ciclo.py | tgd_gate_double.py | usa | active |
+| tgd_ciclo_runner.py | tgd_cierre.py | usa | active |
 | tgd_connections_check.py | tgd_common.py | usa | active |
 | tgd_connections_index.py | tgd_common.py | usa | active |
+| tgd_context_judge.py | tgd_roles.py | usa | active |
 | tgd_contract_scan.py | tgd_common.py | usa | active |
 | tgd_contract_scan.py | tgd_telemetry.py | usa | active |
+| tgd_cycle_audit.py | tgd_audit.py | usa | active |
+| tgd_cycle_audit.py | tgd_common.py | usa | active |
+| tgd_debt_governance.py | tgd_common.py | usa | active |
+| tgd_delivery.py | tgd_common.py | usa | active |
 | tgd_diagnostic_check.py | tgd_capability_check.py | usa | active |
 | tgd_diagnostic_check.py | tgd_check_54.py | usa | active |
+| tgd_diagnostic_check.py | tgd_checkpoints.py | usa | active |
 | tgd_diagnostic_check.py | tgd_common.py | usa | active |
 | tgd_diagnostic_check.py | tgd_contract_scan.py | usa | active |
 | tgd_diagnostic_check.py | tgd_json_out.py | usa | active |
 | tgd_diagnostic_check.py | tgd_preflight.py | usa | active |
+| tgd_diagnostic_check.py | tgd_taller_write_check.py | usa | deprecated — deprecada: El módulo se llama tgd_taller_write_gate.py desde #2013; la arista vieja apunta a un archivo que ya no existe |
+| tgd_diagnostic_check.py | tgd_taller_write_gate.py | usa | active |
 | tgd_dict_check.py | tgd_common.py | usa | active |
+| tgd_doc_status.py | tgd_common.py | usa | active |
+| tgd_epistemic_status.py | tgd_common.py | usa | active |
+| tgd_epistemic_status.py | tgd_exceptions.py | usa | active |
+| tgd_estado.py | tgd_capability_registry.py | usa | active |
+| tgd_estado.py | tgd_common.py | usa | active |
+| tgd_estado.py | tgd_faro.py | usa | active |
 | tgd_evolve.py | tgd_common.py | usa | active |
+| tgd_evolve.py | tgd_persistence_adapter.py | usa | active |
+| tgd_exceptions.py | tgd_common.py | usa | active |
+| tgd_faro.py | tgd_capability_registry.py | usa | active |
+| tgd_faro.py | tgd_common.py | usa | active |
+| tgd_faro.py | tgd_exceptions.py | usa | active |
+| tgd_faro.py | tgd_logref.py | usa | active |
+| tgd_faro.py | tgd_n6.py | usa | active |
+| tgd_faro.py | tgd_panel_check.py | usa | active |
+| tgd_faro.py | tgd_sustrato_adapter.py | usa | active |
+| tgd_frontend_check | tgd_frontend_gateway | valida | active |
+| tgd_frontend_check | tgd_frontend_ports | valida | active |
+| tgd_gate_classification.py | tgd_common.py | usa | active |
+| tgd_gate_classification.py | tgd_gate_double.py | usa | active |
 | tgd_generate_estado.py | tgd_common.py | usa | active |
 | tgd_generate_project_docs.py | tgd_common.py | usa | active |
 | tgd_generate_views.py | tgd_common.py | usa | active |
 | tgd_graph.py | tgd_common.py | usa | active |
+| tgd_graph.py | tgd_spec_gob.py | usa | active |
 | tgd_init.py | tgd_common.py | usa | active |
 | tgd_init.py | tgd_seed_data.py | usa | active |
+| tgd_instrument_write.py | tgd_cache.py | usa | active |
+| tgd_instrument_write.py | tgd_checkpoints.py | usa | active |
+| tgd_instrument_write.py | tgd_common.py | usa | active |
+| tgd_instrument_write.py | tgd_contract_scan.py | usa | active |
+| tgd_instrument_write.py | tgd_exceptions.py | usa | active |
+| tgd_instrument_write.py | tgd_jev_auto.py | usa | active |
+| tgd_instrument_write.py | tgd_jev_gate.py | usa | deprecated — deprecada: usa sin conexi?n AST: reconciliaci?n contract_sync |
+| tgd_instrument_write.py | tgd_schema_compat.py | usa | active |
+| tgd_instrument_write.py | tgd_telemetry.py | usa | active |
 | tgd_jev_api.py | tgd_common.py | usa | active |
+| tgd_jev_api.py | tgd_jev_gate.py | usa | active |
+| tgd_jev_auto.py | tgd_jev_api.py | usa | active |
+| tgd_jev_auto.py | tgd_jev_gate.py | usa | active |
+| tgd_jev_gate.py | tgd_common.py | usa | active |
+| tgd_manifest.py | tgd_checkpoint_anchors.py | usa | active |
+| tgd_manifest.py | tgd_checkpoints.py | usa | active |
 | tgd_manifest.py | tgd_checks_v2.py | usa | active |
 | tgd_manifest.py | tgd_common.py | usa | active |
 | tgd_manifest.py | tgd_contract_scan.py | usa | active |
 | tgd_manifest.py | tgd_generate_views.py | usa | active |
+| tgd_manifest.py | tgd_merkle.py | usa | active |
 | tgd_memory.py | tgd_common.py | usa | active |
 | tgd_memory.py | tgd_spec_gob.py | usa | active |
 | tgd_memory.py | tgd_telemetry.py | usa | active |
 | tgd_memory_compiler.py | tgd_common.py | usa | active |
 | tgd_memory_compiler.py | tgd_telemetry.py | usa | active |
+| tgd_merkle.py | tgd_canon.py | usa | active |
+| tgd_n6.py | tgd_common.py | usa | active |
 | tgd_obs.py | tgd_common.py | usa | active |
 | tgd_obs.py | tgd_graph.py | usa | active |
+| tgd_orchestrator.py | tgd_persistence_adapter.py | usa | active |
 | tgd_package.py | tgd_battery.py | usa | active |
+| tgd_package.py | tgd_battery_parallel.py | usa | active |
 | tgd_package.py | tgd_common.py | usa | active |
+| tgd_panel_check.py | tgd_capability_registry.py | usa | active |
 | tgd_pattern_arbiter.py | tgd_amend.py | usa | active |
 | tgd_pattern_arbiter.py | tgd_audit.py | usa | active |
 | tgd_pattern_arbiter.py | tgd_common.py | usa | active |
 | tgd_pattern_arbiter.py | tgd_contract_scan.py | usa | active |
 | tgd_pattern_arbiter.py | tgd_preflight.py | usa | active |
 | tgd_pattern_arbiter.py | tgd_spec_gob.py | usa | active |
+| tgd_pattern_arbiter.py | tgd_verif_reg.py | usa | active |
 | tgd_preflight.py | tgd_amend.py | usa | active |
 | tgd_preflight.py | tgd_common.py | usa | active |
+| tgd_preflight.py | tgd_contract_scan.py | usa | active |
 | tgd_preflight.py | tgd_graph.py | usa | active |
+| tgd_preflight.py | tgd_json_out.py | usa | active |
 | tgd_preflight.py | tgd_pattern_arbiter.py | usa | active |
+| tgd_preflight.py | tgd_trabajo.py | usa | active |
+| tgd_preflight.py | tgd_verif_reg.py | usa | active |
 | tgd_restore.py | tgd_common.py | usa | active |
+| tgd_restore.py | tgd_persistence_adapter.py | usa | active |
 | tgd_sanitize.py | tgd_common.py | usa | active |
+| tgd_sanitize.py | tgd_persistence_adapter.py | usa | active |
+| tgd_schema_compat.py | tgd_common.py | usa | active |
 | tgd_spec_gob.py | tgd_common.py | usa | active |
 | tgd_spec_gob.py | tgd_diagnostic_check.py | usa | active |
 | tgd_spec_gob.py | tgd_preflight.py | usa | active |
+| tgd_taller_write_check.py | tgd_common.py | usa | deprecated — deprecada: La arista se traslada a tgd_taller_write_gate.py en #2013 (event sourcing: se decae, no se borra) |
+| tgd_taller_write_check.py | tgd_taller_write | valida | active |
+| tgd_taller_write_gate.py | tgd_common.py | usa | active |
 | tgd_tasks_check.py | tgd_common.py | usa | active |
 | tgd_telemetry.py | tgd_capability_registry.py | usa | active |
 | tgd_telemetry.py | tgd_common.py | usa | active |
 | tgd_telemetry.py | tgd_contract_scan.py | usa | active |
 | tgd_telemetry.py | tgd_pattern_arbiter.py | usa | active |
+| tgd_testsel.py | tgd_cache.py | usa | active |
+| tgd_testsel.py | tgd_common.py | usa | active |
 | tgd_validate.py | tgd_checks_v2.py | usa | active |
 | tgd_validate.py | tgd_common.py | usa | active |
 | tgd_validate.py | tgd_connections_check.py | usa | active |
+| tgd_validate.py | tgd_contract_scan.py | usa | active |
 | tgd_validate.py | tgd_diagnostic_check.py | usa | active |
 | tgd_validate.py | tgd_dict_check.py | usa | active |
 | tgd_validate.py | tgd_obs.py | usa | active |
+| tgd_validate.py | tgd_panel_check.py | usa | active |
 | tgd_validate.py | tgd_preflight.py | usa | active |
 | tgd_validate.py | tgd_tasks_check.py | usa | active |
 
@@ -1684,7 +2957,23 @@ erDiagram
 | Id | Tipo | Nombre | Descripción | Ref |
 |---|---|---|---|---|
 | 06_Herramientas_Auditor | almacen_logico | Perímetro de herramientas de auditoría (ancla F4) | Carpeta de herramientas de auditoría del taller: validar_json_v2.py (162), scanner y sugeridor (FASE 2), motor de triggers + journal (FASE 3) y registro de herramientas. Bajo firma desde ADR-053 (T.10) | ADR-053 |
+| ADR-HQ-CHECK | entidad_externa | Decisión del check de escritura gobernada | Decisión accepted que autoriza CAP:TALLER_WRITE_GOVERNED. | ADR-HQ-CHECK |
+| ADR-NECESIDAD-HANDOFF-1979 | entidad_externa | Necesidad N-HANDOFF aceptada para la próxima sesión | Decisión accepted #1979 que absorbe la propuesta b356d75118f0265f1029db60974113fab945480e99f71b36e09ac19b011ec9bf. | ADR-NECESIDAD-HANDOFF-1979 |
+| ADR-NECESIDAD-HANDOFF-1984 | entidad_externa | Propuesta marcada en Auditoría re-anclada para la próxima sesión | Decisión accepted #1984 con sha de propuesta bceb0efe; extremo de la arista autoriza a N-HANDOFF. | ADR-NECESIDAD-HANDOFF-1984 |
 | ARQ-JEFE | humano | Arquitecto Jefe | Humano que llena el registro inicial de skills y decisiones en N0 y firma el acta de terreno con el propietario (PDR-008). Es identidad distinta del proceso P4.1 'Constructor (Arquitecto)' (agente). La ambigüedad 'Arquitecto' humano vs agente queda resuelta por este registro (observación 9.4 del informe) | PDR-008 |
+| AUDIT-HASH-ENC | almacen_logico | Deuda gobernada AUDIT-HASH-ENC | Nodo declarado (ADR-033-REG): deuda categoria evidencia_anclada; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| AUDIT-HASH-F84S2 | almacen_logico | Deuda gobernada AUDIT-HASH-F84S2 | Nodo declarado (ADR-033-REG): deuda categoria evidencia_anclada; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| AUDIT-HASH-HISTORICO | almacen_logico | Deuda gobernada AUDIT-HASH-HISTORICO | Nodo declarado (ADR-033-REG): deuda categoria evidencia_anclada; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| AUDIT-HASH-MAPA-B | almacen_logico | Deuda gobernada AUDIT-HASH-MAPA-B | Nodo declarado (ADR-033-REG): deuda categoria evidencia_anclada; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| AUDIT-LOGREF-183 | almacen_logico | Deuda gobernada AUDIT-LOGREF-183 | Nodo declarado (ADR-033-REG): deuda categoria evidencia_anclada; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| B3-ARTICULADO | almacen_logico | Deuda gobernada B3-ARTICULADO | Nodo declarado (ADR-033-REG): deuda categoria reservado; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| BATERIA-COPY-ZIP | almacen_logico | Deuda gobernada BATERIA-COPY-ZIP | Nodo declarado (ADR-033-REG): deuda categoria inconsistencia_bateria; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| C21 | almacen_logico | capacidad C21 | nodo declarado para resolver la arista ADR-182 -usa-> C21 | ADR-182 |
+| C5-F16-SIN-EJECUTAR | almacen_logico | Deuda gobernada C5-F16-SIN-EJECUTAR | Nodo declarado (ADR-033-REG): deuda categoria ley_motor; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| CAP-02-VACUO | almacen_logico | Deuda gobernada CAP-02-VACUO | Nodo declarado (ADR-033-REG): deuda categoria cobertura; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| CAPACIDADES_COMPLETA_SIN_N_N | almacen_logico | Deuda gobernada CAPACIDADES_COMPLETA_SIN_N_N | Nodo declarado (ADR-033-REG): deuda categoria deuda; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| CIERRE-INMUTABLE | almacen_logico | Cierre inmutable | Artefacto estado/CIERRE_<n>.json: ruta derivada del changeset, changeset==n y creación O_EXCL; el runner lo restaura si cambia (ADR-161). | ADR-161 |
+| CONSTRUCTOR-NID-ABORTO | almacen_logico | Deuda gobernada CONSTRUCTOR-NID-ABORTO | Nodo declarado (ADR-033-REG): deuda categoria cadena_estado; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
 | CRIT:A8_D1_YA_SEMBRADA_JSON | almacen_logico | Criterio verificable A8_D1_YA_SEMBRADA_JSON (bloqueante) | Nodo de cobertura ADR-032: criterio A8_D1_YA_SEMBRADA_JSON de la decisión ADR-019 (derivado de criteria.decision_id; bloqueante). | ADR-019 |
 | CRIT:A8_D2_EXPLICA_ACOTADO | almacen_logico | Criterio verificable A8_D2_EXPLICA_ACOTADO (bloqueante) | Nodo de cobertura ADR-032: criterio A8_D2_EXPLICA_ACOTADO de la decisión ADR-019 (derivado de criteria.decision_id; bloqueante). | ADR-019 |
 | CRIT:ABSORPTION_GATE_BYPASS | almacen_logico | Criterio verificable ABSORPTION_GATE_BYPASS (bloqueante) | Nodo de cobertura ADR-032: criterio ABSORPTION_GATE_BYPASS de la decisión PDR-004 (derivado de criteria.decision_id; bloqueante). | PDR-004 |
@@ -1709,9 +2998,40 @@ erDiagram
 | CRIT:BUDGET_EXCEEDED | almacen_logico | Criterio verificable BUDGET_EXCEEDED (bloqueante) | Nodo de cobertura ADR-032: criterio BUDGET_EXCEEDED de la decisión PDR-007 (derivado de criteria.decision_id; bloqueante). | PDR-007 |
 | CRIT:BUILD_MODE_SCOPE | almacen_logico | Criterio verificable BUILD_MODE_SCOPE (bloqueante) | Nodo de cobertura ADR-032: criterio BUILD_MODE_SCOPE de la decisión ADR-008 (derivado de criteria.decision_id; bloqueante). | ADR-008 |
 | CRIT:BUILD_ORDER_VIOLATION | almacen_logico | Criterio verificable BUILD_ORDER_VIOLATION (bloqueante) | Nodo de cobertura ADR-032: criterio BUILD_ORDER_VIOLATION de la decisión PDR-005 (derivado de criteria.decision_id; bloqueante). | PDR-005 |
+| CRIT:C-GENERICO-R-MIN-01 | almacen_logico | Criterio C-GENERICO-R-MIN-01 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-GENERICO-001. | ADR-T14-GENERICO-001 |
+| CRIT:C-GENERICO-R-MIN-02 | almacen_logico | Criterio C-GENERICO-R-MIN-02 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-GENERICO-001. | ADR-T14-GENERICO-001 |
+| CRIT:C-GENERICO-R-MIN-03 | almacen_logico | Criterio C-GENERICO-R-MIN-03 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-GENERICO-001. | ADR-T14-GENERICO-001 |
 | CRIT:C-MULTIMEDIA_USB-MOD-10 | almacen_logico | Criterio C-MULTIMEDIA_USB-MOD-10 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-MULTIMEDIA_USB-001. | ADR-T14-MULTIMEDIA_USB-001 |
 | CRIT:C-MULTIMEDIA_USB-MOD-ACT | almacen_logico | Criterio C-MULTIMEDIA_USB-MOD-ACT | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-MULTIMEDIA_USB-001. | ADR-T14-MULTIMEDIA_USB-001 |
 | CRIT:C-MULTIMEDIA_USB-MOD-CICLO | almacen_logico | Criterio C-MULTIMEDIA_USB-MOD-CICLO | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-MULTIMEDIA_USB-001. | ADR-T14-MULTIMEDIA_USB-001 |
+| CRIT:C-PROMO_HUB-HUB-18 | almacen_logico | Criterio C-PROMO_HUB-HUB-18 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-PROMO_HUB-001. | ADR-T14-PROMO_HUB-001 |
+| CRIT:C-PROMO_HUB-HUB-ADMIN-EDAD | almacen_logico | Criterio C-PROMO_HUB-HUB-ADMIN-EDAD | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-PROMO_HUB-001. | ADR-T14-PROMO_HUB-001 |
+| CRIT:C-PROMO_HUB-HUB-ADULTO-PUBLICO | almacen_logico | Criterio C-PROMO_HUB-HUB-ADULTO-PUBLICO | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-PROMO_HUB-001. | ADR-T14-PROMO_HUB-001 |
+| CRIT:C-PROMO_HUB-HUB-ANCLA-EXT | almacen_logico | Criterio C-PROMO_HUB-HUB-ANCLA-EXT | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-PROMO_HUB-001. | ADR-T14-PROMO_HUB-001 |
+| CRIT:C-PROMO_HUB-HUB-CLS | almacen_logico | Criterio C-PROMO_HUB-HUB-CLS | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-PROMO_HUB-001. | ADR-T14-PROMO_HUB-001 |
+| CRIT:C-PROMO_HUB-HUB-COMENTARIO-MODERADOR | almacen_logico | Criterio C-PROMO_HUB-HUB-COMENTARIO-MODERADOR | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-PROMO_HUB-001. | ADR-T14-PROMO_HUB-001 |
+| CRIT:C-PROMO_HUB-HUB-COMENTARIO-SECCION | almacen_logico | Criterio C-PROMO_HUB-HUB-COMENTARIO-SECCION | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-PROMO_HUB-001. | ADR-T14-PROMO_HUB-001 |
+| CRIT:C-PROMO_HUB-HUB-COMENTARIO-TEXTO | almacen_logico | Criterio C-PROMO_HUB-HUB-COMENTARIO-TEXTO | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-PROMO_HUB-001. | ADR-T14-PROMO_HUB-001 |
+| CRIT:C-PROMO_HUB-HUB-EFECTO-FALLBACK | almacen_logico | Criterio C-PROMO_HUB-HUB-EFECTO-FALLBACK | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-PROMO_HUB-001. | ADR-T14-PROMO_HUB-001 |
+| CRIT:C-PROMO_HUB-HUB-ENLACE-HTTPS | almacen_logico | Criterio C-PROMO_HUB-HUB-ENLACE-HTTPS | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-PROMO_HUB-001. | ADR-T14-PROMO_HUB-001 |
+| CRIT:C-PROMO_HUB-HUB-ENLACE-SIN-TOKEN | almacen_logico | Criterio C-PROMO_HUB-HUB-ENLACE-SIN-TOKEN | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-PROMO_HUB-001. | ADR-T14-PROMO_HUB-001 |
+| CRIT:C-PROMO_HUB-HUB-INP | almacen_logico | Criterio C-PROMO_HUB-HUB-INP | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-PROMO_HUB-001. | ADR-T14-PROMO_HUB-001 |
+| CRIT:C-PROMO_HUB-HUB-INSTA-SEP | almacen_logico | Criterio C-PROMO_HUB-HUB-INSTA-SEP | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-PROMO_HUB-001. | ADR-T14-PROMO_HUB-001 |
+| CRIT:C-PROMO_HUB-HUB-LCP | almacen_logico | Criterio C-PROMO_HUB-HUB-LCP | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-PROMO_HUB-001. | ADR-T14-PROMO_HUB-001 |
+| CRIT:C-PROMO_HUB-HUB-MEDIA-ALT | almacen_logico | Criterio C-PROMO_HUB-HUB-MEDIA-ALT | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-PROMO_HUB-001. | ADR-T14-PROMO_HUB-001 |
+| CRIT:C-PROMO_HUB-HUB-MEDIA-CONSENTIMIENTO | almacen_logico | Criterio C-PROMO_HUB-HUB-MEDIA-CONSENTIMIENTO | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-PROMO_HUB-001. | ADR-T14-PROMO_HUB-001 |
+| CRIT:C-PROMO_HUB-HUB-MEDIA-LICENCIA | almacen_logico | Criterio C-PROMO_HUB-HUB-MEDIA-LICENCIA | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-PROMO_HUB-001. | ADR-T14-PROMO_HUB-001 |
+| CRIT:C-PROMO_HUB-HUB-MEDIA-TITULARIDAD | almacen_logico | Criterio C-PROMO_HUB-HUB-MEDIA-TITULARIDAD | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-PROMO_HUB-001. | ADR-T14-PROMO_HUB-001 |
+| CRIT:C-PROMO_HUB-HUB-PRIVACIDAD | almacen_logico | Criterio C-PROMO_HUB-HUB-PRIVACIDAD | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-PROMO_HUB-001. | ADR-T14-PROMO_HUB-001 |
+| CRIT:C-PROMO_HUB-HUB-RECIBO-EXT | almacen_logico | Criterio C-PROMO_HUB-HUB-RECIBO-EXT | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-PROMO_HUB-001. | ADR-T14-PROMO_HUB-001 |
+| CRIT:C-PROMO_HUB-HUB-SECC-ACTIVA | almacen_logico | Criterio C-PROMO_HUB-HUB-SECC-ACTIVA | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-PROMO_HUB-001. | ADR-T14-PROMO_HUB-001 |
+| CRIT:C-PROMO_HUB-HUB-SECC-CENSO | almacen_logico | Criterio C-PROMO_HUB-HUB-SECC-CENSO | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-PROMO_HUB-001. | ADR-T14-PROMO_HUB-001 |
+| CRIT:C-PROMO_HUB-HUB-SECCION-CONTIGUA | almacen_logico | Criterio C-PROMO_HUB-HUB-SECCION-CONTIGUA | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-PROMO_HUB-001. | ADR-T14-PROMO_HUB-001 |
+| CRIT:C-PROMO_HUB-HUB-SECCION-ORDEN | almacen_logico | Criterio C-PROMO_HUB-HUB-SECCION-ORDEN | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-PROMO_HUB-001. | ADR-T14-PROMO_HUB-001 |
+| CRIT:C-PROMO_HUB-HUB-SECCION-TITULO | almacen_logico | Criterio C-PROMO_HUB-HUB-SECCION-TITULO | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-PROMO_HUB-001. | ADR-T14-PROMO_HUB-001 |
+| CRIT:C-PROMO_HUB-HUB-SECCION-VACIA | almacen_logico | Criterio C-PROMO_HUB-HUB-SECCION-VACIA | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-PROMO_HUB-001. | ADR-T14-PROMO_HUB-001 |
+| CRIT:C-PROMO_HUB-HUB-SUSTITUCION | almacen_logico | Criterio C-PROMO_HUB-HUB-SUSTITUCION | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-PROMO_HUB-001. | ADR-T14-PROMO_HUB-001 |
+| CRIT:C-PROMO_HUB-HUB-TIKTOK-SEP | almacen_logico | Criterio C-PROMO_HUB-HUB-TIKTOK-SEP | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-T14-PROMO_HUB-001. | ADR-T14-PROMO_HUB-001 |
 | CRIT:CACHE_KEY_AMBIGUOUS | almacen_logico | Criterio verificable CACHE_KEY_AMBIGUOUS (bloqueante) | Nodo de cobertura ADR-032: criterio CACHE_KEY_AMBIGUOUS de la decisión ADR-007 (derivado de criteria.decision_id; bloqueante). | ADR-007 |
 | CRIT:CACHE_STALE | almacen_logico | Criterio verificable CACHE_STALE (bloqueante) | Nodo de cobertura ADR-032: criterio CACHE_STALE de la decisión ADR-007 (derivado de criteria.decision_id; bloqueante). | ADR-007 |
 | CRIT:CAFE_ESCRITOR_UNICO | almacen_logico | Criterio verificable CAFE_ESCRITOR_UNICO (bloqueante) | Nodo de cobertura ADR-032: criterio CAFE_ESCRITOR_UNICO de la decisión ADR-CAFE-01 (derivado de criteria.decision_id; bloqueante). | ADR-CAFE-01 |
@@ -1736,6 +3056,52 @@ erDiagram
 | CRIT:CRIT-012-1 | almacen_logico | Criterio CRIT-012-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-093. | ADR-093 |
 | CRIT:CRIT-013-1 | almacen_logico | Criterio CRIT-013-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-094. | ADR-094 |
 | CRIT:CRIT-014-1 | almacen_logico | Criterio CRIT-014-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-095. | ADR-095 |
+| CRIT:CRIT-015-1 | almacen_logico | Criterio CRIT-015-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-096. | ADR-096 |
+| CRIT:CRIT-015-2 | almacen_logico | Criterio CRIT-015-2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-097. | ADR-097 |
+| CRIT:CRIT-016-1 | almacen_logico | Criterio CRIT-016-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-098. | ADR-098 |
+| CRIT:CRIT-016-2 | almacen_logico | Criterio CRIT-016-2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-099. | ADR-099 |
+| CRIT:CRIT-016-3 | almacen_logico | Criterio CRIT-016-3 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-100. | ADR-100 |
+| CRIT:CRIT-017-1 | almacen_logico | Criterio CRIT-017-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-101. | ADR-101 |
+| CRIT:CRIT-018-1 | almacen_logico | Criterio CRIT-018-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-102. | ADR-102 |
+| CRIT:CRIT-018-2 | almacen_logico | Criterio CRIT-018-2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-103. | ADR-103 |
+| CRIT:CRIT-019-1 | almacen_logico | Criterio CRIT-019-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-104. | ADR-104 |
+| CRIT:CRIT-020-1 | almacen_logico | Criterio CRIT-020-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-105. | ADR-105 |
+| CRIT:CRIT-021-1 | almacen_logico | Criterio CRIT-021-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-106. | ADR-106 |
+| CRIT:CRIT-022-1 | almacen_logico | Criterio CRIT-022-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-107. | ADR-107 |
+| CRIT:CRIT-023-1 | almacen_logico | Criterio CRIT-023-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-108. | ADR-108 |
+| CRIT:CRIT-024-1 | almacen_logico | Criterio CRIT-024-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-109. | ADR-109 |
+| CRIT:CRIT-025-1 | almacen_logico | Criterio CRIT-025-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-110. | ADR-110 |
+| CRIT:CRIT-026-1 | almacen_logico | Criterio CRIT-026-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-111. | ADR-111 |
+| CRIT:CRIT-027-1 | almacen_logico | Criterio CRIT-027-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-112. | ADR-112 |
+| CRIT:CRIT-028-1 | almacen_logico | Criterio CRIT-028-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-113. | ADR-113 |
+| CRIT:CRIT-029-1 | almacen_logico | Criterio CRIT-029-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-114. | ADR-114 |
+| CRIT:CRIT-030-1 | almacen_logico | Criterio CRIT-030-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-116. | ADR-116 |
+| CRIT:CRIT-031-1 | almacen_logico | Criterio CRIT-031-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-117. | ADR-117 |
+| CRIT:CRIT-032-1 | almacen_logico | Criterio CRIT-032-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-118. | ADR-118 |
+| CRIT:CRIT-034-1 | almacen_logico | Criterio CRIT-034-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-120. | ADR-120 |
+| CRIT:CRIT-034-10 | almacen_logico | Criterio CRIT-034-10 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-134. | ADR-134 |
+| CRIT:CRIT-034-11 | almacen_logico | Criterio CRIT-034-11 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-135. | ADR-135 |
+| CRIT:CRIT-034-12 | almacen_logico | Criterio CRIT-034-12 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-136. | ADR-136 |
+| CRIT:CRIT-034-13 | almacen_logico | Criterio CRIT-034-13 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-137. | ADR-137 |
+| CRIT:CRIT-034-14 | almacen_logico | Criterio CRIT-034-14 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-138. | ADR-138 |
+| CRIT:CRIT-034-15 | almacen_logico | Criterio CRIT-034-15 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-139. | ADR-139 |
+| CRIT:CRIT-034-16 | almacen_logico | Criterio CRIT-034-16 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-140. | ADR-140 |
+| CRIT:CRIT-034-17 | almacen_logico | Criterio CRIT-034-17 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-141. | ADR-141 |
+| CRIT:CRIT-034-18 | almacen_logico | Criterio CRIT-034-18 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-142. | ADR-142 |
+| CRIT:CRIT-034-19 | almacen_logico | Criterio CRIT-034-19 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-142. | ADR-142 |
+| CRIT:CRIT-034-2 | almacen_logico | Criterio CRIT-034-2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-121. | ADR-121 |
+| CRIT:CRIT-034-20 | almacen_logico | Criterio CRIT-034-20 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-143. | ADR-143 |
+| CRIT:CRIT-034-21 | almacen_logico | Criterio CRIT-034-21 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-143. | ADR-143 |
+| CRIT:CRIT-034-22 | almacen_logico | Criterio CRIT-034-22 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-144. | ADR-144 |
+| CRIT:CRIT-034-23 | almacen_logico | Criterio CRIT-034-23 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-145. | ADR-145 |
+| CRIT:CRIT-034-24 | almacen_logico | Criterio CRIT-034-24 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-145. | ADR-145 |
+| CRIT:CRIT-034-3 | almacen_logico | Criterio CRIT-034-3 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-122. | ADR-122 |
+| CRIT:CRIT-034-4 | almacen_logico | Criterio CRIT-034-4 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-124. | ADR-124 |
+| CRIT:CRIT-034-5 | almacen_logico | Criterio CRIT-034-5 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-125. | ADR-125 |
+| CRIT:CRIT-034-6 | almacen_logico | Criterio CRIT-034-6 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-127. | ADR-127 |
+| CRIT:CRIT-034-7 | almacen_logico | Criterio CRIT-034-7 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-128. | ADR-128 |
+| CRIT:CRIT-034-8 | almacen_logico | Criterio CRIT-034-8 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-130. | ADR-130 |
+| CRIT:CRIT-034-9 | almacen_logico | Criterio CRIT-034-9 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-133. | ADR-133 |
 | CRIT:CRIT-064-1 | almacen_logico | Criterio CRIT-064-1 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-064. | ADR-064 |
 | CRIT:CRIT-064-1-V2 | almacen_logico | Criterio CRIT-064-1-V2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-064. | ADR-064 |
 | CRIT:CRIT-064-2 | almacen_logico | Criterio CRIT-064-2 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-064. | ADR-064 |
@@ -1797,6 +3163,9 @@ erDiagram
 | CRIT:DUMP_NO_ES_USO | almacen_logico | Criterio verificable DUMP_NO_ES_USO (bloqueante) | Nodo de cobertura ADR-032: criterio DUMP_NO_ES_USO de la decisión ADR-019 (derivado de criteria.decision_id; bloqueante). | ADR-019 |
 | CRIT:EMPTY_STORE | almacen_logico | Criterio verificable EMPTY_STORE (bloqueante) | Nodo de cobertura ADR-032: criterio EMPTY_STORE de la decisión ADR-002 (derivado de criteria.decision_id; bloqueante). | ADR-002 |
 | CRIT:ENTREGA-AUTOCERT-C5 | almacen_logico | Criterio ENTREGA-AUTOCERT-C5 | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-072. | ADR-072 |
+| CRIT:EVAL3-AUSENCIA | almacen_logico | Criterio EVAL3-AUSENCIA | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-EVAL3-001. | ADR-EVAL3-001 |
+| CRIT:EVAL3-NEGATIVA | almacen_logico | Criterio EVAL3-NEGATIVA | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-EVAL3-001. | ADR-EVAL3-001 |
+| CRIT:EVAL3-POSITIVA | almacen_logico | Criterio EVAL3-POSITIVA | Nodo derivado (ADR-033): criterio insertado por la spec — arista deriva de ADR-EVAL3-001. | ADR-EVAL3-001 |
 | CRIT:EVIDENCE_CURATION_BIAS | almacen_logico | Criterio verificable EVIDENCE_CURATION_BIAS (bloqueante) | Nodo de cobertura ADR-032: criterio EVIDENCE_CURATION_BIAS de la decisión ADR-012 (derivado de criteria.decision_id; bloqueante). | ADR-012 |
 | CRIT:EVIDENCIA_ANCLA_ROTA | almacen_logico | Criterio verificable EVIDENCIA_ANCLA_ROTA (bloqueante) | Nodo de cobertura ADR-032: criterio EVIDENCIA_ANCLA_ROTA de la decisión ADR-015 (derivado de criteria.decision_id; bloqueante). | ADR-015 |
 | CRIT:F12-AUTHORIZER-DEFENSA-PROFUNDIDAD | almacen_logico | Criterio verificable F12-AUTHORIZER-DEFENSA-PROFUNDIDAD (bloqueante) | Nodo de cobertura ADR-032: criterio F12-AUTHORIZER-DEFENSA-PROFUNDIDAD de la decisión ADR-014 (derivado de criteria.decision_id; bloqueante). | ADR-014 |
@@ -1924,20 +3293,124 @@ erDiagram
 | CRIT:VIEW_UNPUBLISHED_FILE | almacen_logico | Criterio verificable VIEW_UNPUBLISHED_FILE (advertencia) | Nodo de cobertura ADR-032: criterio VIEW_UNPUBLISHED_FILE de la decisión ADR-015 (derivado de criteria.decision_id; advertencia). | ADR-015 |
 | CRIT:WAIVER_UNSIGNED | almacen_logico | Criterio verificable WAIVER_UNSIGNED (bloqueante) | Nodo de cobertura ADR-032: criterio WAIVER_UNSIGNED de la decisión PDR-007 (derivado de criteria.decision_id; bloqueante). | PDR-007 |
 | CRIT:WAL_MODE_OFF | almacen_logico | Criterio verificable WAL_MODE_OFF (bloqueante) | Nodo de cobertura ADR-032: criterio WAL_MODE_OFF de la decisión ADR-009 (derivado de criteria.decision_id; bloqueante). | ADR-009 |
+| DEBT-PLAZO-NO-ACTUALIZABLE | almacen_logico | Deuda gobernada DEBT-PLAZO-NO-ACTUALIZABLE | Nodo declarado (ADR-033-REG): deuda categoria instrumento; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEFECTO-ENCODING-F16 | almacen_logico | Deuda gobernada DEFECTO-ENCODING-F16 | Nodo declarado (ADR-033-REG): deuda categoria calidad; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEFECTO-INTEGRIDAD-316 | almacen_logico | Deuda gobernada DEFECTO-INTEGRIDAD-316 | Nodo declarado (ADR-033-REG): deuda categoria calidad; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-732-C70 | almacen_logico | Deuda gobernada DEUDA-732-C70 | Nodo declarado (ADR-033-REG): deuda categoria continuidad_snapshot; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-732-DU | almacen_logico | Deuda gobernada DEUDA-732-DU | Nodo declarado (ADR-033-REG): deuda categoria esquema_deudas; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-732-DW | almacen_logico | Deuda gobernada DEUDA-732-DW | Nodo declarado (ADR-033-REG): deuda categoria escritor_multiple; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-A10-H02 | almacen_logico | Deuda gobernada DEUDA-A10-H02 | Nodo declarado (ADR-033-REG): deuda categoria errata_documental; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-A10-H03 | almacen_logico | Deuda gobernada DEUDA-A10-H03 | Nodo declarado (ADR-033-REG): deuda categoria errata_documental; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-A12-N01 | almacen_logico | Deuda gobernada DEUDA-A12-N01 | Nodo declarado (ADR-033-REG): deuda categoria cadena_estado; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-A12-N02 | almacen_logico | Deuda gobernada DEUDA-A12-N02 | Nodo declarado (ADR-033-REG): deuda categoria escritura_gobernada; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-A12-N03 | almacen_logico | Deuda gobernada DEUDA-A12-N03 | Nodo declarado (ADR-033-REG): deuda categoria desincronizacion_publicaciones; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-A13-C01 | almacen_logico | Deuda gobernada DEUDA-A13-C01 | Nodo declarado (ADR-033-REG): deuda categoria techo_f13; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-A13-N03 | almacen_logico | Deuda gobernada DEUDA-A13-N03 | Nodo declarado (ADR-033-REG): deuda categoria reproducibilidad_prevuelo; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-A13-N04 | almacen_logico | Deuda gobernada DEUDA-A13-N04 | Nodo declarado (ADR-033-REG): deuda categoria diario_auditoria; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-A13-N05 | almacen_logico | Deuda gobernada DEUDA-A13-N05 | Nodo declarado (ADR-033-REG): deuda categoria evidencia_anclada; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-A13-N06 | almacen_logico | Deuda gobernada DEUDA-A13-N06 | Nodo declarado (ADR-033-REG): deuda categoria hueco_forense; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-A13-N07 | almacen_logico | Deuda gobernada DEUDA-A13-N07 | Nodo declarado (ADR-033-REG): deuda categoria cronologia_proceso; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-ADVERSARIAL-COBERTURA | almacen_logico | Deuda gobernada DEUDA-ADVERSARIAL-COBERTURA | Nodo declarado (ADR-033-REG): deuda categoria ley_motor; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-ARBITER-LOOP-101 | almacen_logico | Deuda gobernada DEUDA-ARBITER-LOOP-101 | Nodo declarado (ADR-033-REG): deuda categoria instrumento; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-ARBITER-REPOSICION-102 | almacen_logico | Deuda gobernada DEUDA-ARBITER-REPOSICION-102 | Nodo declarado (ADR-033-REG): deuda categoria instrumento; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-AUDIT-LOGPATH | almacen_logico | Deuda gobernada DEUDA-AUDIT-LOGPATH | Nodo declarado (ADR-033-REG): deuda categoria ley_motor; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-BATERIA-PREFLIGHT | almacen_logico | Deuda gobernada DEUDA-BATERIA-PREFLIGHT | Nodo declarado (ADR-033-REG): deuda categoria ley_motor; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-D11-06 | almacen_logico | Deuda gobernada DEUDA-D11-06 | Nodo declarado (ADR-033-REG): deuda categoria evidencia_viva; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-D11-07 | almacen_logico | Deuda gobernada DEUDA-D11-07 | Nodo declarado (ADR-033-REG): deuda categoria seguridad_perimetro; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-DIVISION-AMEND | almacen_logico | Deuda gobernada DEUDA-DIVISION-AMEND | Nodo declarado (ADR-033-REG): deuda categoria ley_motor; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-ENFORCEMENT-100 | almacen_logico | Deuda gobernada DEUDA-ENFORCEMENT-100 | Nodo declarado (ADR-033-REG): deuda categoria instrumento; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-F20-H1 | almacen_logico | Deuda gobernada DEUDA-F20-H1 | Nodo declarado (ADR-033-REG): deuda categoria cobertura_gsh; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-F20-H2 | almacen_logico | Deuda gobernada DEUDA-F20-H2 | Nodo declarado (ADR-033-REG): deuda categoria inconsistencia_pared_puerta; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-F20-H4 | almacen_logico | Deuda gobernada DEUDA-F20-H4 | Nodo declarado (ADR-033-REG): deuda categoria diario_juez_por_diseno; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-F20-H5 | almacen_logico | Deuda gobernada DEUDA-F20-H5 | Nodo declarado (ADR-033-REG): deuda categoria telemetria_patrones; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-F21-G1 | almacen_logico | Deuda gobernada DEUDA-F21-G1 | Nodo declarado (ADR-033-REG): deuda categoria cobertura_grafo_impacto; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-F22C-01 | almacen_logico | Deuda gobernada DEUDA-F22C-01 | Nodo declarado (ADR-033-REG): deuda categoria mantenimiento_patrones; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-F22F-01 | almacen_logico | Deuda gobernada DEUDA-F22F-01 | Nodo declarado (ADR-033-REG): deuda categoria nucleo_limpio; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-F22G-01 | almacen_logico | Deuda gobernada DEUDA-F22G-01 | Nodo declarado (ADR-033-REG): deuda categoria mantenimiento_patrones; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-F22I-01 | almacen_logico | Deuda gobernada DEUDA-F22I-01 | Nodo declarado (ADR-033-REG): deuda categoria mantenimiento_patrones; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-F22L-TECHO-56K | almacen_logico | Deuda gobernada DEUDA-F22L-TECHO-56K | Nodo declarado (ADR-033-REG): deuda categoria techo_contrato; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-FRONTEND-NODE-CONTRACT | almacen_logico | Deuda gobernada DEUDA-FRONTEND-NODE-CONTRACT | Nodo declarado (ADR-033-REG): deuda categoria supply_chain; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-GSH-NO-RESOLUBLE-101 | almacen_logico | Deuda gobernada DEUDA-GSH-NO-RESOLUBLE-101 | Nodo declarado (ADR-033-REG): deuda categoria instrumento; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-H11 | almacen_logico | Deuda gobernada DEUDA-H11 | Nodo declarado (ADR-033-REG): deuda categoria amnistia_de_tokens; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-H12 | almacen_logico | Deuda gobernada DEUDA-H12 | Nodo declarado (ADR-033-REG): deuda categoria fanout_de_proceso; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-H15 | almacen_logico | Deuda gobernada DEUDA-H15 | Nodo declarado (ADR-033-REG): deuda categoria criptografia_declarativa; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-H16 | almacen_logico | Deuda gobernada DEUDA-H16 | Nodo declarado (ADR-033-REG): deuda categoria diario_residual; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-H18 | almacen_logico | Deuda gobernada DEUDA-H18 | Nodo declarado (ADR-033-REG): deuda categoria evidencia_viva; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-H20 | almacen_logico | Deuda gobernada DEUDA-H20 | Nodo declarado (ADR-033-REG): deuda categoria nucleo_limpio; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-H21 | almacen_logico | Deuda gobernada DEUDA-H21 | Nodo declarado (ADR-033-REG): deuda categoria identidad_de_operador; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-H22 | almacen_logico | Deuda gobernada DEUDA-H22 | Nodo declarado (ADR-033-REG): deuda categoria diario_sin_cuotas; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-H23 | almacen_logico | Deuda gobernada DEUDA-H23 | Nodo declarado (ADR-033-REG): deuda categoria identidad_de_operador; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-H24 | almacen_logico | Deuda gobernada DEUDA-H24 | Nodo declarado (ADR-033-REG): deuda categoria nucleo_limpio; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-H25 | almacen_logico | Deuda gobernada DEUDA-H25 | Nodo declarado (ADR-033-REG): deuda categoria criptografia_declarativa; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-HIJO-BATERIA-BASE | almacen_logico | Deuda gobernada DEUDA-HIJO-BATERIA-BASE | Nodo declarado (ADR-033-REG): deuda categoria bateria_hijo; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-HIJO-H1-PARIDAD | almacen_logico | Deuda gobernada DEUDA-HIJO-H1-PARIDAD | Nodo declarado (ADR-033-REG): deuda categoria herencia_hijo; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-MEM-TELEMETRIA | almacen_logico | Deuda gobernada DEUDA-MEM-TELEMETRIA | Nodo declarado (ADR-033-REG): deuda categoria ley_motor; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-MOLDE-VIVO-72 | almacen_logico | Deuda gobernada DEUDA-MOLDE-VIVO-72 | Nodo declarado (ADR-033-REG): deuda categoria herencia_hijo; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-N03 | almacen_logico | Deuda gobernada DEUDA-N03 | Nodo declarado (ADR-033-REG): deuda categoria escritores_no_declarados; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-OPS-MUERTAS | almacen_logico | Deuda gobernada DEUDA-OPS-MUERTAS | Nodo declarado (ADR-033-REG): deuda categoria operaciones_muertas; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-PATTERN-SIN-FORMAS | almacen_logico | Deuda gobernada DEUDA-PATTERN-SIN-FORMAS | Nodo declarado (ADR-033-REG): deuda categoria ley_motor; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-PREFLIGHT-DRIFT-ARCHIVO | almacen_logico | Deuda gobernada DEUDA-PREFLIGHT-DRIFT-ARCHIVO | Nodo declarado (ADR-033-REG): deuda categoria ley_motor; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-PROOF-FRESCURA | almacen_logico | Deuda gobernada DEUDA-PROOF-FRESCURA | Nodo declarado (ADR-033-REG): deuda categoria ley_motor; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-SIN-CUOTAS | almacen_logico | Deuda gobernada DEUDA-SIN-CUOTAS | Nodo declarado (ADR-033-REG): deuda categoria diario_sin_cuotas; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-SIN-IDENTIDAD-DE-OPERADOR | almacen_logico | Deuda gobernada DEUDA-SIN-IDENTIDAD-DE-OPERADOR | Nodo declarado (ADR-033-REG): deuda categoria identidad_de_operador; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
 | DEUDA-V52-CUSTODIA-01 | almacen_logico | Deuda: linaje V5.1 irrecuperable | Entidad para anclar la arista ADR-057→DEUDA (H06). | ADR-057 |
 | DEUDA-V52-CUSTODIA-02 | almacen_logico | Deuda: llave en prosa (H-04) | Entidad para anclar arista (H07). | ADR-057 |
 | DEUDA-V7-CICLO-REGISTRO | almacen_logico | Deuda: registro del ciclo | ≥4 filas audit_reasoning por tarea (G0..G6). | ADR-060 |
 | DEUDA-V7-MOTOR-AST | almacen_logico | Deuda: hash AST del árbitro | Churn 16,4% medido; condición de cierre: enmienda con motor mutable. | ADR-060 |
 | DEUDA-V7-PROOF-GSH | almacen_logico | Deuda: proof ligado a estado | battery_proof.gsh == state_hash_before; exige motor mutable. | ADR-060 |
+| DEUDA-V8-HISTORIA-NULL | almacen_logico | Deuda gobernada DEUDA-V8-HISTORIA-NULL | Nodo declarado (ADR-033-REG): deuda categoria observabilidad; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-V82-AVISOS-H7 | almacen_logico | Deuda gobernada DEUDA-V82-AVISOS-H7 | Nodo declarado (ADR-033-REG): deuda categoria calidad; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
 | E1 | entidad_externa | Cliente | Entrega requerimientos solo en el formato estricto validado; lo que no valida se rechaza con motivo exacto (ADR-005) | ADR-005 |
 | E2 | entidad_externa | Propietario | Resuelve puntos humanos declarados; firma waivers y enmiendas constitucionales (PDR-006); escribe la resolución firmada en D9 (ADR-013) | PDR-006 |
 | E3 | entidad_externa | Autoridad externa | Ancla raíces Merkle con frescura máxima; un ancla vencido no respalda nada (ADR-002) | ADR-002 |
 | E4 | entidad_externa | Ecosistema técnico | Provee lenguajes y servicios; se accede solo por adaptadores con contrato (ADR-008) | ADR-008 |
+| GATE-TECHO-DECLARACION | almacen_logico | Deuda gobernada GATE-TECHO-DECLARACION | Nodo declarado (ADR-033-REG): deuda categoria cobertura; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| GOBERNADOR-SIN-CHECK | almacen_logico | Deuda gobernada GOBERNADOR-SIN-CHECK | Nodo declarado (ADR-033-REG): deuda categoria observabilidad; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| H9-LISTA-NEGRA | almacen_logico | Deuda gobernada H9-LISTA-NEGRA | Nodo declarado (ADR-033-REG): deuda categoria calidad; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| HIJO-CHECK-RUTA-EVAL | almacen_logico | Deuda gobernada HIJO-CHECK-RUTA-EVAL | Nodo declarado (ADR-033-REG): deuda categoria portabilidad; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| HIJO-MANIFIESTO-VIEJO | almacen_logico | Deuda gobernada HIJO-MANIFIESTO-VIEJO | Nodo declarado (ADR-033-REG): deuda categoria evidencia_anclada; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| HISTORIA-CIERRE-655 | almacen_logico | Deuda gobernada HISTORIA-CIERRE-655 | Nodo declarado (ADR-033-REG): deuda categoria deuda; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| IMPACTOS_NO_VISIBLES_282 | almacen_logico | Deuda gobernada IMPACTOS_NO_VISIBLES_282 | Nodo declarado (ADR-033-REG): deuda categoria deuda; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| JEV-GATE-SIN-LECTORES | almacen_logico | Deuda gobernada JEV-GATE-SIN-LECTORES | Nodo declarado (ADR-033-REG): deuda categoria cobertura_gate; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| LEYES-0.9158-BLOQUEADO | almacen_logico | Deuda gobernada LEYES-0.9158-BLOQUEADO | Nodo declarado (ADR-033-REG): deuda categoria cobertura_gate; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| MICROTEST-ONBOARDED-PARCIAL | almacen_logico | Deuda gobernada MICROTEST-ONBOARDED-PARCIAL | Nodo declarado (ADR-033-REG): deuda categoria deuda; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| MURO-13-TECHOS | almacen_logico | Deuda gobernada MURO-13-TECHOS | Nodo declarado (ADR-033-REG): deuda categoria cobertura_gate; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| N-COBERTURA | entidad_externa | Necesidad N-COBERTURA | GET /api/process-coverage 40/40 procesos ? 12 aristas de 1625 ? 113 flujos ? 524 ramas | ADR-HQ-NEC-COBERTURA-2063 |
+| N-CONTRATOS-DOMINIO | entidad_externa | Necesidad N-CONTRATOS-DOMINIO | 90 contratos AST .py; 0 .mjs; DEUDA-FRONTEND-NODE-CONTRACT declarada | ADR-HQ-NEC-CONTRATOS-DOMINIO-2063 |
+| N-DRILL-EDAD | entidad_externa | Necesidad N-DRILL-EDAD | Necesidad gobernada: edad y frescura del último drill de restauración, con alerta a 90 días y sha visible. | ADR-HQ-DRILL-FRESH |
+| N-EVIDENCIA-FRESCA | entidad_externa | Necesidad N-EVIDENCIA-FRESCA | m?trica restore: d?as desde HG_DRILL m?s nuevo + sha256 del artefacto; alerta >90 verificada con fecha simulada | ADR-HQ-NEC-EVIDENCIA-FRESCA-2063 |
+| N-HANDOFF | almacen_logico | Estabilizador de arranque con handoff y presupuesto | Necesidad priorizada para la próxima sesión; verifica HANDOFF_AUSENTE y PRESUPUESTO_EXCEDIDO con desaparición al corregir. | ADR-NECESIDAD-HANDOFF-1979 |
+| N-IMPACTO | entidad_externa | Necesidad N-IMPACTO | preflight APROBADO con bloque impacto {nodos,no_visibles,nodos_transitivos}; aristas declaradas | ADR-HQ-NEC-IMPACTO-2063 |
+| N-NEGATIVAS | entidad_externa | Necesidad N-NEGATIVAS | GET /api/session by_kind.negative=272; preflight_rejects=30; negative visible en UI | ADR-HQ-NEC-NEGATIVAS-2063 |
+| N-PUERTOS | entidad_externa | Necesidad N-PUERTOS | /api/healthy ok en 7433; check:ports con 7431/7433 padre y 7436/7438 hijo | ADR-HQ-NEC-PUERTOS-2063 |
+| O2-PRUEBA-DECISIVA | almacen_logico | Deuda gobernada O2-PRUEBA-DECISIVA | Nodo declarado (ADR-033-REG): deuda categoria evidencia_anclada; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
 | ORQ-FLUJO-SECUENCIAL | rol | Orquestación secuencial 3-5 roles × 2 pasadas (ADR-043) | protocolo vivo de PDR-001: roles por el carril B, JSON acumulativo encadenado por id_padre, evaluador≠evaluado (ADR-044), cadena blindada (ADR-045) | ADR-043 |
 | P-CONSTRUCCION-PLANES-001 | almacen_logico | Almacén lógico del patrón P-CONSTRUCCION-PLANES-001 (bóveda ADR-046) — visible en el grafo | Forma de construcción de planes (Parte 0 verificación→consecuencia, sandbox² A==B, puerta, corrida única, 0 retiradas, negativas, T.11/T.12, FIX_REPORT antes de publicar) declarada como entidad porque las decisiones la citan como objeto de anclaje (H06/H07) | ADR-046 |
 | P-INTEGRIDAD-DECISION-001 | almacen_logico | Almacén lógico del patrón P-INTEGRIDAD-DECISION-001 (bóveda ADR-050) — visible en el grafo | Separación de funciones con jerarquía probatoria (I1-I8: proponente≠evaluador, jerarquía probatoria, anti-autorreferencia, TECHO con medición, jurisdicción reservada, no-mutación demostrable, borradores hasta evaluador distinto, red-team obligatorio) declarada como entidad porque las decisiones la citan como objeto de anclaje (H06/H07) | ADR-050 |
+| P25.28-LATENCIA-ABSOLUTA | almacen_logico | Deuda gobernada P25.28-LATENCIA-ABSOLUTA | Nodo declarado (ADR-033-REG): deuda categoria reproducibilidad_prevuelo; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| P25.28-MEDIR-TRABAJO | almacen_logico | Deuda gobernada P25.28-MEDIR-TRABAJO | Nodo declarado (ADR-033-REG): deuda categoria reproducibilidad_prevuelo; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| PARED-SQL-PROSA | almacen_logico | Deuda gobernada PARED-SQL-PROSA | Nodo declarado (ADR-033-REG): deuda categoria inconsistencia_pared_puerta; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| PROOF-NOMBRE-REUTILIZADO | almacen_logico | Deuda gobernada PROOF-NOMBRE-REUTILIZADO | Nodo declarado (ADR-033-REG): deuda categoria evidencia_anclada; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| PROOF-RANCIO-FIXTURES | almacen_logico | Deuda gobernada PROOF-RANCIO-FIXTURES | Nodo declarado (ADR-033-REG): deuda categoria evidencia_anclada; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| PROOF-UTF16-POWERSHELL | almacen_logico | Deuda gobernada PROOF-UTF16-POWERSHELL | Nodo declarado (ADR-033-REG): deuda categoria evidencia_anclada; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| Propietario | humano | Propietario · Juan Carlos Salgado Perez | Juez ADR-050 nombrado por el Propietario en el ciclo 97; evalúa C13 y C23 | ADR-050 |
 | README_MICROTEST.md | almacen_logico | readme-microtest | Documento de lectura del micro-test (raíz del paquete): declara el supuesto de la fase de veredicto por contexto (onboardeado exige VERDE 35/35; semilla/parcial, cero regresión de seguridad/estructura con dominio fuera de alcance) y la tabla de cómo leer ok:false. Viaja en taller, núcleo evolutivo y proyectos derivados, anclado BAJO FIRMA en el pliego del manifiesto (PLIEGO_ARCHIVOS): reprogramar la interpretación del comprador sin re-firmar es el vector S1 cerrado. | ADR-MICROTEST-CTX |
+| RECIBO-EXTERNO-AUSENTE | almacen_logico | Deuda gobernada RECIBO-EXTERNO-AUSENTE | Nodo declarado (ADR-033-REG): deuda categoria evidencia_anclada; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| REGISTRO:DEUDAS | almacen_logico | Registro de deudas gobernadas | Nodo de registro (ADR-033-REG): agrupa las deudas gobernadas para que cada una tenga procedencia en el grafo de impacto; no aporta autoridad semantica. | ADR-030 |
+| REGISTRO:SSOT_META | almacen_logico | Registro de metadatos de estado | Nodo de registro (ADR-033-REG): agrupa las claves de ssot_meta para que cada una tenga procedencia en el grafo de impacto; no aporta autoridad semantica. | ADR-033 |
+| TECHO-CICLO-1262-HASH | almacen_logico | Deuda gobernada TECHO-CICLO-1262-HASH | Nodo declarado (ADR-033-REG): deuda categoria techo_declarado; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| TECHO-EVIDENCIA-365 | almacen_logico | Deuda gobernada TECHO-EVIDENCIA-365 | Nodo declarado (ADR-033-REG): deuda categoria techo_declarado; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| TECHO-HASH-ENC-P1B | almacen_logico | Deuda gobernada TECHO-HASH-ENC-P1B | Nodo declarado (ADR-033-REG): deuda categoria techo_declarado; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| TECHO-HASH-ENC-P1D | almacen_logico | Deuda gobernada TECHO-HASH-ENC-P1D | Nodo declarado (ADR-033-REG): deuda categoria techo_declarado; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| TECHO-HASH-F84S2 | almacen_logico | Deuda gobernada TECHO-HASH-F84S2 | Nodo declarado (ADR-033-REG): deuda categoria techo_declarado; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| TECHO-HASH-H18-C2D2 | almacen_logico | Deuda gobernada TECHO-HASH-H18-C2D2 | Nodo declarado (ADR-033-REG): deuda categoria techo_declarado; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| TECHO-HASH-H18-MAPAB | almacen_logico | Deuda gobernada TECHO-HASH-H18-MAPAB | Nodo declarado (ADR-033-REG): deuda categoria techo_declarado; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| TECHO-HASH-H18-PATTERN | almacen_logico | Deuda gobernada TECHO-HASH-H18-PATTERN | Nodo declarado (ADR-033-REG): deuda categoria techo_declarado; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| TECHO-TRAZABILIDAD-1102 | almacen_logico | Deuda gobernada TECHO-TRAZABILIDAD-1102 | Nodo declarado (ADR-033-REG): deuda categoria techo_declarado; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| TECHO-TRAZABILIDAD-147 | almacen_logico | Deuda gobernada TECHO-TRAZABILIDAD-147 | Nodo declarado (ADR-033-REG): deuda categoria techo_declarado; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
 | TGD | rol | TGD (el taller) | El taller completo actuando como un proceso único frente al mundo: frontera del sistema en el nivel 0 (E1↔TGD, TGD↔E2/E3/E4). Declarado en el SSoT para retirar la whitelist hardcodeada del validador y del generador de vistas (pseudo-nodo, auditoría fase 4). | ADR-010 |
+| VERIF-REG-AUSENTE | almacen_logico | Deuda gobernada VERIF-REG-AUSENTE | Nodo declarado (ADR-033-REG): deuda categoria observabilidad; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| autoeval@instalador | rol | Evaluador de dominio generico | evaluador de dominio generico · nivel medicion_reproducible · instrumentos: cotejos SQL ejecutables, mutación declarada con violación observada, cobertura por regla · nivel probatorio medicion_reproducible | ADR-T14-GENERICO-001 |
 | docs_f15.py | almacen_logico | Regenerador documental F15 | Herramienta externa declarada ante el gate de absorción (capability_declare): la documentación de 05_ es vista regenerada del estado vivo (ADR-010) | ADR-026 |
 | elements | almacen_logico | Tabla elements (átomos §7) | Artefacto lógico: la tabla gobernada del diccionario de átomos. Declarado como entidad para que la arista elements -afecta-> flows tenga extremos declarados (H06) | ADR-010 |
 | entrada del ciclo | entidad_externa | entrada del ciclo | La consigna que abre el turno de P4.1 (PDR-001): frontera del ciclo de agentes en el nivel 3. Declarada en el SSoT para retirar la whitelist hardcodeada del validador (pseudo-nodo, auditoría fase 4). | PDR-001 |
@@ -1947,8 +3420,123 @@ erDiagram
 | padre_v5_2 | almacen_logico | Linaje de trabajo V5.2 | Taller de trabajo F22-Q-V5.2, nacido del congelado; muta SOLO por la puerta. | ADR-056 |
 | padre_v7 | almacen_logico | Tronco sucesor V7 | Linaje de trabajo continuo desde padre_v5_2 (371); motor 43/43 byte-idéntico al congelado; muta solo por la puerta bajo el ciclo de 7 puertas (ADR-060). | ADR-059 |
 | padre_v8_datos | almacen_logico | Tronco de datos V8 | Motor byte-idéntico al congelado; datos del taller. | ADR-061 |
+| promo-evaluador@dominio | rol | Evaluador de dominio promo_hub | evaluador de dominio promo_hub · nivel medicion_reproducible · instrumentos: cotejos SQL sobre el export del hub, mutacion declarada con violacion observada, cobertura por regla · nivel probatorio medicion_reproducible | ADR-T14-PROMO_HUB-001 |
 | propietario-evaluador@f22qt14 | rol | Evaluador de dominio multimedia_usb | evaluador de dominio multimedia_usb · nivel medicion_reproducible · instrumentos: sha256 de las 6 fuentes (00-VISION..05-DISENO), conteo de identificadores MM/DU/INT/SEG/CAL/R medidos en Parte 0, cotejos SQL ejecutados por M3 sobre la ingesta · nivel probatorio medicion_reproducible | ADR-T14-MULTIMEDIA_USB-001 |
+| ssot_meta:ADAPTER_MIGRADOS | almacen_logico | Metadato de estado ADAPTER_MIGRADOS | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:ADV_FRESCURA_DESDE | almacen_logico | Metadato de estado ADV_FRESCURA_DESDE | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:ADV_UMBRAL | almacen_logico | Metadato de estado ADV_UMBRAL | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:AGENTS_NUCLEO_ANCLA | almacen_logico | Metadato de estado AGENTS_NUCLEO_ANCLA | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:AUDIT_REASONING_UMBRAL | almacen_logico | Metadato de estado AUDIT_REASONING_UMBRAL | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:BAT-2064-CORRECCION | almacen_logico | Metadato de estado BAT-2064-CORRECCION | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:CAPACIDADES_SIN_NEGATIVA_DESDE | almacen_logico | Metadato de estado CAPACIDADES_SIN_NEGATIVA_DESDE | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:CARRIL_B_ACTIVO | almacen_logico | Metadato de estado CARRIL_B_ACTIVO | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:CHECKPOINT_ARTIFACT_ROOT | almacen_logico | Metadato de estado CHECKPOINT_ARTIFACT_ROOT | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:CHECKPOINT_LEGACY_CONTROL_SHA256 | almacen_logico | Metadato de estado CHECKPOINT_LEGACY_CONTROL_SHA256 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:CHECKPOINT_LEGACY_COUNT | almacen_logico | Metadato de estado CHECKPOINT_LEGACY_COUNT | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:CHECKPOINT_LEGACY_METADATA | almacen_logico | Metadato de estado CHECKPOINT_LEGACY_METADATA | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:CHECKPOINT_LEGACY_SET_SHA256 | almacen_logico | Metadato de estado CHECKPOINT_LEGACY_SET_SHA256 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:CIERRE_CASAS_SUPERSEDE_733 | almacen_logico | Metadato de estado CIERRE_CASAS_SUPERSEDE_733 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:CIERRE_CASAS_SUPERSEDE_734 | almacen_logico | Metadato de estado CIERRE_CASAS_SUPERSEDE_734 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:CIERRE_FASE_10 | almacen_logico | Metadato de estado CIERRE_FASE_10 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:CONTEXT_COMPACT_1248 | almacen_logico | Metadato de estado CONTEXT_COMPACT_1248 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:CONTEXT_HOTFIX_1250 | almacen_logico | Metadato de estado CONTEXT_HOTFIX_1250 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:DIVISION_F13_BATERIA_F10 | almacen_logico | Metadato de estado DIVISION_F13_BATERIA_F10 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:DOMINIO_V52_DIAG | almacen_logico | Metadato de estado DOMINIO_V52_DIAG | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:DOMINIO_V52_EVAL | almacen_logico | Metadato de estado DOMINIO_V52_EVAL | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:DOMINIO_V52_RUN | almacen_logico | Metadato de estado DOMINIO_V52_RUN | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:ENDURECIMIENTO_A10_H01 | almacen_logico | Metadato de estado ENDURECIMIENTO_A10_H01 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:ENTREGA_V52 | almacen_logico | Metadato de estado ENTREGA_V52 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:ERRATA_A10_H02 | almacen_logico | Metadato de estado ERRATA_A10_H02 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:ERRATA_A10_H03 | almacen_logico | Metadato de estado ERRATA_A10_H03 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:EVID_VIVA_FASE_10 | almacen_logico | Metadato de estado EVID_VIVA_FASE_10 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:F1_INSTR_CAUSA_2 | almacen_logico | Metadato de estado F1_INSTR_CAUSA_2 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:F1_INSTR_CAUSA_3 | almacen_logico | Metadato de estado F1_INSTR_CAUSA_3 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:F1_INSTR_CAUSA_4 | almacen_logico | Metadato de estado F1_INSTR_CAUSA_4 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:F1_INSTR_CAUSA_5 | almacen_logico | Metadato de estado F1_INSTR_CAUSA_5 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:F1_INSTR_CAUSA_6 | almacen_logico | Metadato de estado F1_INSTR_CAUSA_6 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:F1_INSTR_CAUSA_6_HOTFIX | almacen_logico | Metadato de estado F1_INSTR_CAUSA_6_HOTFIX | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:F22C_CS_B_CLAUSURA | almacen_logico | Metadato de estado F22C_CS_B_CLAUSURA | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:F22C_EVOLVE_V10 | almacen_logico | Metadato de estado F22C_EVOLVE_V10 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:F22C_FIXTURE_P2312 | almacen_logico | Metadato de estado F22C_FIXTURE_P2312 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:F22F_NEWE_FIX | almacen_logico | Metadato de estado F22F_NEWE_FIX | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:F22G_AUTOGRAFO | almacen_logico | Metadato de estado F22G_AUTOGRAFO | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:F22G_PRUEBA_MODULO_NUEVO | almacen_logico | Metadato de estado F22G_PRUEBA_MODULO_NUEVO | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:F22I_FIXTURE_P2713 | almacen_logico | Metadato de estado F22I_FIXTURE_P2713 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:F22I_HOOK_OBS1 | almacen_logico | Metadato de estado F22I_HOOK_OBS1 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:F22I_REPARACION | almacen_logico | Metadato de estado F22I_REPARACION | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:F22L_GOBERNANZA_TAREAS | almacen_logico | Metadato de estado F22L_GOBERNANZA_TAREAS | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:F22NT01_CIERRE | almacen_logico | Metadato de estado F22NT01_CIERRE | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:F22NT01_H2_RESUELTO | almacen_logico | Metadato de estado F22NT01_H2_RESUELTO | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:F22QT04R_SYNC | almacen_logico | Metadato de estado F22QT04R_SYNC | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:F22QT05_SYNC | almacen_logico | Metadato de estado F22QT05_SYNC | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:F22QT06_GATE_PLAN | almacen_logico | Metadato de estado F22QT06_GATE_PLAN | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:F22QT07_AUDITORIA | almacen_logico | Metadato de estado F22QT07_AUDITORIA | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:F22QT08_LIMPIEZA | almacen_logico | Metadato de estado F22QT08_LIMPIEZA | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:F22QT08_REMEDIACION_BOVEDA | almacen_logico | Metadato de estado F22QT08_REMEDIACION_BOVEDA | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:F22QT08_REMEDIACION_NEWE | almacen_logico | Metadato de estado F22QT08_REMEDIACION_NEWE | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:F22QT10_LEY_INTEGRIDAD | almacen_logico | Metadato de estado F22QT10_LEY_INTEGRIDAD | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:FASE_12_ENMIENDA | almacen_logico | Metadato de estado FASE_12_ENMIENDA | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:FASE_12_FIXES | almacen_logico | Metadato de estado FASE_12_FIXES | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:FASE_12_T13 | almacen_logico | Metadato de estado FASE_12_T13 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:FASE_13_T02 | almacen_logico | Metadato de estado FASE_13_T02 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:FASE_13_T02B | almacen_logico | Metadato de estado FASE_13_T02B | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:FASE_13_T03 | almacen_logico | Metadato de estado FASE_13_T03 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:FASE_13_T05 | almacen_logico | Metadato de estado FASE_13_T05 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:FASE_13_T06 | almacen_logico | Metadato de estado FASE_13_T06 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:FASE_13_T07 | almacen_logico | Metadato de estado FASE_13_T07 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:FASE_13_T08 | almacen_logico | Metadato de estado FASE_13_T08 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:FASE_15_T01 | almacen_logico | Metadato de estado FASE_15_T01 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:FASE_15_T05 | almacen_logico | Metadato de estado FASE_15_T05 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:FASE_15_T06 | almacen_logico | Metadato de estado FASE_15_T06 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:FASE_15_T07 | almacen_logico | Metadato de estado FASE_15_T07 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:FASE_16_PATTERNS_DESDE | almacen_logico | Metadato de estado FASE_16_PATTERNS_DESDE | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:FUNDACION | almacen_logico | Metadato de estado FUNDACION | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:GLOBAL_STATE_HASH | almacen_logico | Metadato de estado GLOBAL_STATE_HASH | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:HANDOFF_CORRECCION_ABIERTAS | almacen_logico | Metadato de estado HANDOFF_CORRECCION_ABIERTAS | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:HANDOFF_CORRECCION_CERRADO_ORIGINAL | almacen_logico | Metadato de estado HANDOFF_CORRECCION_CERRADO_ORIGINAL | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:HANDOFF_CORRECCION_FECHA | almacen_logico | Metadato de estado HANDOFF_CORRECCION_FECHA | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:HANDOFF_CORRECCION_VALIDATE | almacen_logico | Metadato de estado HANDOFF_CORRECCION_VALIDATE | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:HERENCIA_AGNOSTICA_V11_1 | almacen_logico | Metadato de estado HERENCIA_AGNOSTICA_V11_1 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:HERENCIA_AGNOSTICA_V11_1C | almacen_logico | Metadato de estado HERENCIA_AGNOSTICA_V11_1C | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:MEMORIA_GENERACION | almacen_logico | Metadato de estado MEMORIA_GENERACION | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:MEMORIA_ORIGEN_SHA256 | almacen_logico | Metadato de estado MEMORIA_ORIGEN_SHA256 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:MICROTEST_CONTEXTO_V11_2 | almacen_logico | Metadato de estado MICROTEST_CONTEXTO_V11_2 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:MICROTEST_EVIDENCIA_VIVA_V11_2 | almacen_logico | Metadato de estado MICROTEST_EVIDENCIA_VIVA_V11_2 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:MICROTEST_FUNDACION_AGNOSTICA_V11_2 | almacen_logico | Metadato de estado MICROTEST_FUNDACION_AGNOSTICA_V11_2 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:MICROTEST_LINEA_BASE_PUBLICADA_V11_2 | almacen_logico | Metadato de estado MICROTEST_LINEA_BASE_PUBLICADA_V11_2 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:MOTOR_V8_CHECKS_F2 | almacen_logico | Metadato de estado MOTOR_V8_CHECKS_F2 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:N0_BASELINE_JSON | almacen_logico | Metadato de estado N0_BASELINE_JSON | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:N0_BASELINE_SHA256 | almacen_logico | Metadato de estado N0_BASELINE_SHA256 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:NECESIDAD_VIABILIDAD_N-COBERTURA | almacen_logico | Metadato de estado NECESIDAD_VIABILIDAD_N-COBERTURA | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:NECESIDAD_VIABILIDAD_N-CONTRATOS-DOMINIO | almacen_logico | Metadato de estado NECESIDAD_VIABILIDAD_N-CONTRATOS-DOMINIO | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:NECESIDAD_VIABILIDAD_N-EVIDENCIA-FRESCA | almacen_logico | Metadato de estado NECESIDAD_VIABILIDAD_N-EVIDENCIA-FRESCA | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:NECESIDAD_VIABILIDAD_N-IMPACTO | almacen_logico | Metadato de estado NECESIDAD_VIABILIDAD_N-IMPACTO | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:NECESIDAD_VIABILIDAD_N-NEGATIVAS | almacen_logico | Metadato de estado NECESIDAD_VIABILIDAD_N-NEGATIVAS | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:NECESIDAD_VIABILIDAD_N-PUERTOS | almacen_logico | Metadato de estado NECESIDAD_VIABILIDAD_N-PUERTOS | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:NEXT_SESSION_PLAN_SHA | almacen_logico | Metadato de estado NEXT_SESSION_PLAN_SHA | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:PATTERN_FORMAS_DESDE | almacen_logico | Metadato de estado PATTERN_FORMAS_DESDE | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:PATTERN_RECOVERY_1251 | almacen_logico | Metadato de estado PATTERN_RECOVERY_1251 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:PATTERN_REVALIDATION_1258 | almacen_logico | Metadato de estado PATTERN_REVALIDATION_1258 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:PROYECTO_ID | almacen_logico | Metadato de estado PROYECTO_ID | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:REMEDIACION_V2 | almacen_logico | Metadato de estado REMEDIACION_V2 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:REMEDIACION_V4 | almacen_logico | Metadato de estado REMEDIACION_V4 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:REMEDIACION_V6 | almacen_logico | Metadato de estado REMEDIACION_V6 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:RUNNER_COMPAT_1259 | almacen_logico | Metadato de estado RUNNER_COMPAT_1259 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:RUNNER_GOBERNANZA_1246 | almacen_logico | Metadato de estado RUNNER_GOBERNANZA_1246 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:RUNNER_HOTFIX_1247 | almacen_logico | Metadato de estado RUNNER_HOTFIX_1247 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:RUNNER_TREN_VACIO_1260 | almacen_logico | Metadato de estado RUNNER_TREN_VACIO_1260 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:SCHEMA_VERSION | almacen_logico | Metadato de estado SCHEMA_VERSION | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:SKILL_PROYECTO_V17_PROBADA | almacen_logico | Metadato de estado SKILL_PROYECTO_V17_PROBADA | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:SKILL_PROYECTO_V18_HASH | almacen_logico | Metadato de estado SKILL_PROYECTO_V18_HASH | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:SSOT_VERSION | almacen_logico | Metadato de estado SSOT_VERSION | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:TECHO_AMEND | almacen_logico | Metadato de estado TECHO_AMEND | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:TECHO_AMEND_PROXIMO | almacen_logico | Metadato de estado TECHO_AMEND_PROXIMO | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:TX_OWNER | almacen_logico | Metadato de estado TX_OWNER | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:VENTANA_HISTORIA_EXENTA | almacen_logico | Metadato de estado VENTANA_HISTORIA_EXENTA | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| tgd_adapters_gate.py | almacen_logico | CAP:ADAPTADORES_RELOJ | Herramienta externa declarada ante el gate de absorción (capability_declare): Puerta de lectura del registro de adaptadores: valida firmas, negativa de hardcode fuera del registro y negativa de zombie como trabajo. | ADR-HA-1 |
 | tgd_amend.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-012 ADR-015 PDR-011 | ADR-010 |
+| tgd_amend_ops.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| tgd_anchor.py | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-014 | ADR-014 |
 | tgd_apply_change.py | almacen_logico | Módulo del motor (contrato v1 · 25 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-001 de contracts.refs_nivel1. | ADR-001 |
 | tgd_audit.py | almacen_logico | Módulo del motor (contrato v1 · 10 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-014 de contracts.refs_nivel1. | ADR-014 |
 | tgd_battery.py | almacen_logico | Módulo del motor (contrato v1 · 30 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-010 de contracts.refs_nivel1. | ADR-010 |
@@ -1961,44 +3549,93 @@ erDiagram
 | tgd_battery_f16.py | almacen_logico | Módulo del motor (contrato v1 · 12 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-027 de contracts.refs_nivel1. | ADR-027 |
 | tgd_battery_f8.py | almacen_logico | Módulo del motor (contrato v1 · 17 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-012 de contracts.refs_nivel1. | ADR-012 |
 | tgd_battery_f9.py | almacen_logico | Módulo del motor (contrato v1 · 5 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-010 de contracts.refs_nivel1. | ADR-010 |
+| tgd_battery_parallel.py | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 | tgd_broker.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-011 ADR-012 ADR-015 | ADR-010 |
+| tgd_cache.py | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| tgd_canon.py | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 | tgd_capability_check.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-074 | ADR-074 |
 | tgd_capability_registry.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-074 | ADR-074 |
 | tgd_check_54.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-027 ADR-042 ADR-053 ADR-068 ADR-069 | ADR-027 |
+| tgd_checkpoint_anchors.py | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| tgd_checkpoint_integration.py | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| tgd_checkpoint_legacy.py | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| tgd_checkpoints.py | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-015 ADR-024 | ADR-015 |
 | tgd_checks_v2.py | almacen_logico | Módulo del motor (contrato v1 · 21 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-004 de contracts.refs_nivel1. | ADR-004 |
+| tgd_ciclo.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-125 | ADR-125 |
+| tgd_ciclo_runner.py | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| tgd_cierre.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 | tgd_common.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-001 ADR-003 ADR-010 ADR-012 ADR-015 | ADR-001 |
 | tgd_connections_check.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-015 ADR-039 | ADR-010 |
 | tgd_connections_index.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-015 ADR-039 | ADR-010 |
+| tgd_context_judge.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-051 PDR-002 PDR-009 | ADR-051 |
 | tgd_contract_scan.py | almacen_logico | contract-scan | Herramienta del motor declarada como entidad (precedente ADR-012 -autoriza-> tgd_validate.py, H06): el Contract-First que ancla los contratos AST de cada archivo del motor. Madurado por la herencia agnóstica v11.1: sincronizar() cierra su changeset con el juez (changeset_outcome, NEW-06) y retira por event sourcing los contratos de archivos retirados del motor. | ADR-003 |
+| tgd_cycle_audit.py | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| tgd_debt_governance.py | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-015 ADR-050 | ADR-015 |
+| tgd_delivery.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 | tgd_diagnostic_check.py | almacen_logico | checks_diagnosticos_c07 | Herramienta externa declarada ante el gate de absorción (capability_declare): checks 45/46/47: práctica→gate de C07 — DIAGNOSTIC_VERIFIED, FIX_REPORTED, HIJO-VERIFICADO (límite F13 de tgd_validate.py) | ADR-043 |
+| tgd_diagram_gate.py | almacen_logico | CAP:DIAGRAM_DESIGN | Herramienta externa declarada ante el gate de absorción (capability_declare): Puerta supply-chain del subconjunto de Diagram Design: commit fijado, sha por archivo, sin red ni sombras en el código absorbido. | ADR-HA-2 |
 | tgd_dict_check.py | almacen_logico | Módulo del motor (contrato v1 · 3 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-010 de contracts.refs_nivel1. | ADR-010 |
+| tgd_doc_status.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| tgd_epistemic_status.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| tgd_estado.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 | tgd_evolve.py | almacen_logico | Módulo del motor (contrato v1 · 5 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-016 de contracts.refs_nivel1. | ADR-016 |
+| tgd_exceptions.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| tgd_faro.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 | tgd_ficticio.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-033 | ADR-033 |
+| tgd_frontend_check | almacen_logico | Checker local tools/check.mjs | Mide puertos, read-only, placeholders, dependencias y negativa de supply-chain; escribe CHECK.json. | ADR-FRONTEND-233 |
+| tgd_frontend_gateway | almacen_logico | Gateway read-only Node 24 (node:sqlite) | API local readOnly+query_only; SSE; solo GET/HEAD; propuestas escriben fuera del SSoT. | ADR-FRONTEND-233 |
+| tgd_frontend_graph | almacen_logico | Motor de grafo 2D/3D nativo (Canvas) | Force-directed con rejilla espacial, clusters, LOD y degradaciÃ³n por fps; sin librerÃ­as externas. | ADR-FRONTEND-233 |
+| tgd_frontend_harness | almacen_logico | Detector de harness y adaptadores CLI | Detecta IDE/harness por entorno, procesos y configs; distingue instalado de usado; cli-anything sin MCP. | ADR-FRONTEND-233 |
+| tgd_frontend_intake | almacen_logico | Intake determinista documentoâ†’reglas | Extrae reglas citadas, entidades y gaps M0â€“M4; suficiencia medida; no escribe el SSoT. | ADR-FRONTEND-233 |
+| tgd_frontend_ports | almacen_logico | DeclaraciÃ³n de puertos 7431/7433/7432/7434 | ports.json + comprobaciÃ³n de colisiÃ³n antes de abrir; bind 127.0.0.1. | ADR-FRONTEND-233 |
+| tgd_frontend_registry | almacen_logico | Registro aditivo y supply-chain | Censo instalado-vs-usado; propuestas con contrato+negativa+ADR; rechazo de dependencia ciega. | ADR-FRONTEND-233 |
+| tgd_frontend_ui | almacen_logico | Atlas de gobierno (HTML/CSS/ESM) | Superficie de auditorÃ­a sin bundler ni framework; vistas Atlas, Flujo, Intake, Registro, AuditorÃ­a y Harness. | ADR-FRONTEND-233 |
+| tgd_gate_classification.py | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| tgd_gate_double.py | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 | tgd_generate_estado.py | almacen_logico | generate-estado | Generador determinista de la documentación de estado epistémico por capacidad (5 clases cerradas, anclas GSH/firma/changeset máximo, digest por sección, --verificar FRESCO/STALE). Lectura renderizada de la base y del manifiesto vigente; no escribe en la base (no es publicación). | ADR-028 |
 | tgd_generate_project_docs.py | almacen_logico | generate-project-docs | Herramienta del motor declarada como entidad (precedente ADR-012 -autoriza-> tgd_validate.py, H06): el generador de expedientes de proyecto — documentación de dominio (PROYECTO_*.md + VERIFICACION_*.md) como función pura del SSoT para CUALQUIER decisión (--decision <ID>): dominio descubierto por tablas, determinismo render doble, cotejo SQL exacto. Herencia agnóstica v11.1 absorbida del demostrador comercial. | ADR-010 |
 | tgd_generate_views.py | almacen_logico | Módulo del motor (contrato v1 · 13 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-001 de contracts.refs_nivel1. | ADR-001 |
 | tgd_graph.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-033 | ADR-033 |
 | tgd_init.py | almacen_logico | Módulo del motor (contrato v1 · 1 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-001 de contracts.refs_nivel1. | ADR-001 |
+| tgd_instrument_check.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-007 ADR-023 PDR-011 | ADR-007 |
+| tgd_instrument_write.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-007 ADR-023 ADR-031 | ADR-007 |
 | tgd_jev_api.py | almacen_logico | jev-v2-api | Herramienta externa declarada ante el gate de absorción (capability_declare): Agente real de enrutamiento por inferencia externa con contexto RAG (API de Decisiones TypeSafe JEV 1.14; mock local en batería: cero tokens) | ADR-021 |
+| tgd_jev_auto.py | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| tgd_jev_gate.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 | tgd_json_out.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-077 | ADR-077 |
+| tgd_logref.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 | tgd_manifest.py | almacen_logico | Módulo del motor (contrato v1 · 3 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-002 de contracts.refs_nivel1. | ADR-002 |
 | tgd_memory.py | almacen_logico | Módulo del motor (contrato v1 · 11 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-017 de contracts.refs_nivel1. | ADR-017 |
 | tgd_memory_compiler.py | almacen_logico | Módulo del motor (contrato v1 · 5 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-017 de contracts.refs_nivel1. | ADR-017 |
+| tgd_merkle.py | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 | tgd_microtest_f11.py | almacen_logico | microtest-f11 | Herramienta externa declarada ante el gate de absorción (capability_declare): Prueba de 5 minutos del núcleo: sandbox desechable, ataques E1-E6, happy path del bóker, GSH pre/post, scoreboard JSON (plan maestro §5) | ADR-010 |
+| tgd_n6.py | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-027 | ADR-027 |
 | tgd_obs.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-015 ADR-033 ADR-037 ADR-038 | ADR-010 |
 | tgd_orchestrator.py | almacen_logico | Módulo del motor (contrato v1 · 9 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-015 de contracts.refs_nivel1. Orquestador del cierre canónico de fase (F22-Q-T12 FASE 1, Opción B). | ADR-015 |
 | tgd_package.py | almacen_logico | Módulo del motor (contrato v1 · 4 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-010 de contracts.refs_nivel1. | ADR-010 |
+| tgd_panel_check.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 | tgd_pattern_arbiter.py | almacen_logico | Módulo del motor (contrato v1 · 24 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-027 de contracts.refs_nivel1. | ADR-027 |
+| tgd_persistence_adapter.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-011 ADR-053 PDR-008 | ADR-011 |
 | tgd_preflight.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 | ADR-010 |
 | tgd_restore.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-015 ADR-038 | ADR-010 |
+| tgd_roles.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-021 ADR-051 PDR-002 | ADR-021 |
 | tgd_sandbox.py | almacen_logico | Sandbox² nativo | Herramienta externa declarada ante el gate de absorción (capability_declare): certificación A==B de specs de riesgo antes de la puerta (promoción del prototipo F14, ADR-026 §1) | ADR-026 |
 | tgd_sanitize.py | almacen_logico | Módulo del motor (contrato v1 · 4 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-010 de contracts.refs_nivel1. | ADR-010 |
+| tgd_schema_compat.py | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-045 | ADR-045 |
 | tgd_seed_data.py | almacen_logico | Módulo del motor (contrato v1 · 1 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-000 de contracts.refs_nivel1. | ADR-000 |
 | tgd_spec_gob.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-078 | ADR-078 |
+| tgd_startup_stabilizer.py | almacen_logico | CAP:ESTABILIZADOR_ARRANQUE | Herramienta externa declarada ante el gate de absorción (capability_declare): Comprueba handoff y presupuesto de contexto; alerta y desaparece al corregir. Sin escritura ni red. | ADR-HI-1 |
+| tgd_sustrato_adapter.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-011 ADR-053 PDR-008 | ADR-011 |
+| tgd_taller_write:retirado:1995 | almacen_logico | Store de escrituras gobernadas (retirada) | Baseline y correcciones file:<ruta> con sha y changeset. · RETIRO: Declaración duplicada: el almacén vivo se declaró por store_insert en #1988; la entidad de #1994 hacía invisible al nodo para DFD-2 | ADR-HQ-CHECK |
+| tgd_taller_write_check.py | almacen_logico | CAP:TALLER_WRITE_GOVERNED | Herramienta externa declarada ante el gate de absorción (capability_declare): Caza de deltas de archivos en 10_Frontend sin changeset; bloquea el cierre. | ADR-HQ-CHECK |
+| tgd_taller_write_gate.py | almacen_logico | CAP:TALLER_WRITE_GOVERNED | Herramienta externa declarada ante el gate de absorción (capability_declare): Check interno que caza deltas de 10_Frontend sin changeset y bloquea el cierre. | ADR-HQ-CHECK |
 | tgd_tasks_check.py | almacen_logico | tgd_tasks_check.py | Check TASKS de gobernanza (F22-L): reglas i-iii + horizonte p1 | ADR-039 |
 | tgd_telemetry.py | almacen_logico | Módulo del motor (contrato v1 · 22 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-015 de contracts.refs_nivel1. | ADR-015 |
+| tgd_testsel.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-016 ADR-026 PDR-003 | ADR-016 |
+| tgd_trabajo.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 | tgd_trigger_engine.py | almacen_logico | Herramienta de auditoría del taller (anclada F4) | Nodo de cobertura del ancla F4 (ADR-053): motor de triggers adversariales con journal anti-cascada (FASE 3, dictamen c.1-c.5); vive en 06_Herramientas_Auditor, fuera del core; ahora bajo firma del manifiesto (HERRAMIENTAS_ANCLA_ROTA) | ADR-053 |
 | tgd_validate.py | almacen_logico | Validador forense (P6.1) | Artefacto lógico: el script del juez. Declarado como entidad para que la arista ADR-012 -autoriza-> tgd_validate.py tenga extremo declarado (H06): la edición del validador exige enmienda previa desde ADR-012 | ADR-012 |
+| tgd_verif_reg.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-112 | ADR-112 |
 | tgd_view_progreso.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-015 ADR-027 ADR-070 | ADR-010 |
 | vistas | almacen_logico | Vistas publicadas | Artefacto lógico: los documentos generados (tríada, mermaid, README) publicados en 03_Documentacion_Vistas; su registro con sha256 vive en la tabla views. Declarado como entidad para que las aristas del grafo que lo citan (ADR-010 autoriza, D1 afecta, flows afecta) tengan extremo declarado (H06) | ADR-010 |
 
@@ -2006,7 +3643,23 @@ erDiagram
 
 | Id | Hallazgo | Categoría | Motivo | Fecha | Plazo | Estado |
 |---|---|---|---|---|---|---|
-| CONSTRUCTOR-NID-ABORTO | 13 de 281 tareas apuntan a changesets abortados (467/474/480/482/510/553): el constructor calcula el nid antes del aborto | cadena_estado | regla: construir la spec DESPUES del rollback y verificar el ancla contra el changeset aplicado; cierre: negativa spec abortada -> 0 tareas nuevas con ese id | 2026-11-16 | 2026-11-18 | declarada |
+| AUDIT-HASH-ENC | TEST-P1B-581 y TEST-P1D-586 declaran los hashes de los logs del momento (f60643ed/d84b4e1f); los logs actuales son 42ef6c56/c3a2c1fd por las conversiones/restauraciones UTF-16<->UTF-8 de los proofs | evidencia_anclada | Cierre: recuperar los bytes exactos de los logs del finding o decision del Propietario sobre la evidencia de encoding; prohibido reescribir el salida_hash | cerrada por ADR-CIERRE-AUDITHASH-1218: TECHO-HASH-ENC-P1B/P1D cerradas cubren f60643eb y d84b4e1f; verificar VERDE, shas intactos y negativo con sha mutado. | 2026-11-18 | 2026-11-27 | cerrada |
+| AUDIT-HASH-F84S2 | el hallazgo CS499 declara salida_hash 248643cd… para BATTERY_F84S2_EXTRACTORES.log, pero las 100+ copias (viva, _descartes, sandbox) dan 574fd8d2… (931 B); el archivo original del #499 no aparece | evidencia_anclada | Cierre: recuperar el archivo con sha 248643cd… (evidencia historica) o decision del Propietario sobre el hash historico; prohibido reescribir el salida_hash. Mientras, tgd_audit --verificar sigue ROJO por ese hash. | cerrada por ADR-CIERRE-AUDITHASH-1218: TECHO-HASH-F84S2 cerrada cubre 248643cd; verificar VERDE, sha intacto y negativo con sha mutado. | 2026-11-18 | 2026-11-27 | cerrada |
+| AUDIT-HASH-HISTORICO | TEST-F22-Q-V8.5-A1A10 y HALLAZGO-F22-Q-V8.5-ADVERSARIAL-INERCIAL declaran hashes de evidencia que cambio despues del finding | evidencia_anclada | Cierre: recuperar los archivos originales o decision del Propietario sobre la evidencia historica; sin reescribir salida_hash | #610: consolidada en DEUDA-H18 (3 instancias: A1A10, ADVERSARIAL-INERCIAL, PATTERN-ESTRUCTURAL); remedio de clase: snapshot congelado en la cita; sin reescribir salida_hash. | 2026-11-18 | 2026-12-15 | cerrada |
+| AUDIT-HASH-MAPA-B | TEST-MAPB-589 declaro el hash 36efceaa de estado/MAPA_B.json; las actualizaciones del mapa (#607 y O0) cambiaron el archivo | evidencia_anclada | Cierre: recuperar los bytes del MAPA_B del #589 o decision del Propietario; el mapa vigente es MAPA_AB_608; sin reescribir salida_hash | #610: consolidada en DEUDA-H18 (1 instancia: MAPA_B cambio por las actualizaciones legitimas del mapa #607/O0); remedio de clase: snapshot congelado en la cita; sin reescribir salida_hash. | 2026-11-18 | 2026-12-15 | cerrada |
+| AUDIT-LOGREF-183 | 183 hallazgos con comando de archivo y sin log_ref en antes: 168 con archivo disponible, 15 prosa/ausencia (de 446 hallazgos; 81 con log) | evidencia_anclada | Cierre: por finding, anadir log_ref citable o declarar prosa/ausencia con ventana; artefacto estado/AUDIT_LOGREF_621.json; prohibido reescribir salida_hash | cerrada por ADR-REAUDITORIA-1193: 170 v?lidas, 0 inv?lidas, 0 ausentes, 13 prosa declarada. | 2026-11-19 | 2026-11-27 | cerrada |
+| B3-ARTICULADO | B3 (articulado de leyes / denominador 'O-C pendiente') no tenia fila propia; solo el criterio DENOMINADOR_COMPLETO y deudas dispersas | reservado | RESERVADO: el articulado lo decide el Propietario; mientras no se invoca B3 como cierre | cerrada por ADR-CIERRE-B3-148: techo de trazabilidad vigente y 2 archivos reales. | 2026-11-17 | 2026-12-31 | cerrada |
+| BATERIA-COPY-ZIP | la copia de batería no llevaba el ZIP que la fila declara: #1032 copió solo v6; 106A 94/97 con la fila v7 | inconsistencia_bateria | prevención: tgd_battery._copia copia todos los TGD_Audit_Package_*.zip; si falta el declarado, OBS-1 sigue fail-closed | cerrada por ADR-CIERRE-DEUDAS-1135: _copia copia TGD_Audit_Package_*.zip; PROOF_106_BAT2.log. | 2026-11-24 | 2026-11-25 | cerrada |
+| C5-F16-SIN-EJECUTAR | plan C: C3 implementado (check 38 verde) con cobertura 216/635 formas; C4 cumple (0 columnas temporales); C5 NO cerrada: 9 criterios F16 sin EJECUTADO (RULES-EXEC, FOUNDERS, PROC-ARBITER, NO-FARM, BUDGET, METRIC, HELP-PATTERN, CONFORMANCE, ARBITER) | ley_motor | Cierre: ejecutar los 9 criterios con contraejemplo o exencion con ventana; la autoria/ventana por forma es RESERVADA | O2: 2 de 9 registrados con prueba existente (F16-PROC-ARBITER por P29/P30; F16-NO-FARM por P32) contra el log de la bateria sha 062adb2b…; quedan 7: RULES-EXEC (semantic_rules ejecutables por op), FOUNDERS (referencias/evidencia de fundadores), BUDGET (holgura medida contra techo), METRIC (iteraciones_hasta_primer_commit), HELP-PATTERN (ayuda pedagogica por patron), CONFORMANCE (bateria de formas), ARBITER (validacion contra el codigo). | O2: F16-CONFORMANCE registrado EJECUTADO (check 38 + P31/P32 + gate #597). Quedan 5 gaps con su condicion: ARBITER (aislar el motivo textual del rechazo), RULES-EXEC (36 operation sin forma/regla; autoria RESERVADA), BUDGET (test que mida modulos tocados vs 53248 y cite el precedente de division), FOUNDERS (sha del log de origen por ref), METRIC (archivo de iteraciones_hasta_primer_commit), HELP-PATTERN (cotejo con/sin patrones y seccion patrones_pre). | CORRECCION (E): son 6 gaps, no 5. EJECUTADO: F16-CONFORMANCE, F16-PROC-ARBITER, F16-NO-FARM. Gaps: ARBITER (motivo textual), RULES-EXEC (36 operation sin forma; autoria RESERVADA), BUDGET (test vs 53248 + precedente), FOUNDERS (sha del log de origen), METRIC (archivo de iteraciones), HELP-PATTERN (cotejo con/sin patrones). | cerrada por ADR-CIERRE-DEUDAS-1135: 9/9 criterios F16 EJECUTADO; PROOF_719_F12_F16.log. | 2026-11-17 | 2026-11-25 | cerrada |
+| CAP-02-VACUO | 0 de 23 capacidades COMPLETA (15 SIN_JUEZ, 5 PARCIAL, 2 DUPLICADA, 1 DECLARADA): el lado VERDE de CAP-02 (COMPLETA exige >=1 EJECUTADO) es vacuo | cobertura | Cierre: llevar >=1 capacidad a COMPLETA con criterio EJECUTADO o exencion declarada con ventana; mientras CAP-02 declara 0/23 COMPLETA, no 'todas conformes' | CIERRE MEDIDO (C): C11 COMPLETA con 4 criterios EJECUTADO; CAP-02 pasa de 0/23 a 1/23 COMPLETA y el check declara el conteo. La poblacion del lado VERDE ya no es vacia. | 2026-11-17 | 2026-11-30 | cerrada |
+| CAPACIDADES_COMPLETA_SIN_N_N | 4 capacidades declaradas COMPLETA sin sus criterios N/N | deuda | {"medicion": "9/23 estado COMPLETA vs 5/23 N/N", "offenders": {"C03": "7/12", "C11": "4/22", "C12": "3/5", "C19": "11/18"}, "condicion": "N/N o re-apertura por ADR-154 con evidencia; no amnistía", "precedente": "auto-auditoria: estado completo con cobertura mínima leído como total", "ventana": "2026-11-19 · ciclo 25"} | C03 cerrada N/N 12/12 (#651); quedan C11 4/22, C12 3/5, C19 11/18 | C10 cerrada N/N 4/4 (#652); quedan C11 4/22, C12 3/5, C19 11/18 | C12 N/N 5/5 con 2 techos (#653); quedan C11 4/22, C19 11/18 | C19 17/18 (#654): MT-CONTEXTO pendiente (microtest parcial); el próximo ciclo lo repara | C19 17/18 (MT deuda); C23 6/7 (A1 289!=316); próxima C21 0/3 | C22 N/N 13/13 (#656); quedan C11 6/22, C19 17/18; C06 6/7 (A1) | cerrada por ADR-REAUDITORIA-1193: capacidades activas N/N 1.0 y faro publicable. | 2026-11-19 | 2026-11-27 | cerrada |
+| CONSTRUCTOR-NID-ABORTO | 13 de 281 tareas apuntan a changesets abortados (467/474/480/482/510/553): el constructor calcula el nid antes del aborto | cadena_estado | regla: construir la spec DESPUES del rollback y verificar el ancla contra el changeset aplicado; cierre: negativa spec abortada -> 0 tareas nuevas con ese id | AMPLIACION O2a (medida): no solo el aborto consume id; el --pre --confirmar-consulta tambien (P24.7: OA-P24.7 anclo 585 y el changeset real fue 586; GATE-PLAN lo nombro). Regla: construir la spec DESPUES de todo paso que consuma id (rollback, --pre, telemetria) y verificar el ancla contra el changeset aplicado. Negativa: construir antes del --pre deja GATE-PLAN (pre-#586); construir despues lo cierra (post-#586 95/95). Censo: 13 de 298 tareas anclan abortados (467/474/480/482/510/553). | CIERRE MEDIDO (O3): 13/13 tareas re-ancladas a los aplicados reales (468/476/477/481/486/516/554); 0 tareas con changeset_id abortado. Negativa: construir antes del --pre deja GATE-PLAN (pre-#586) y después lo cierra (post-#586 95/95). El call-site f10 quedó corregido en #586. | ADR-TASK-LINKS-1241: recurrencia reparada con registry append-only; tareas originales conservadas y enlaces efectivos aplicados. | 2026-11-16 | 2026-11-18 | cerrada |
+| DEBT-PLAZO-NO-ACTUALIZABLE | la op debt_update solo escribe estado y motivo (en la puerta); la columna plazo no es actualizable: 11 deudas abiertas tienen plazo NULL y el mapa no puede completarlo | instrumento | Cierre: extender debt_update (o un op debt_window) para escribir plazo con validacion y negativa (plazo invalido -> aborta), sandbox2. Mientras: la condicion/ventana se declara en motivo y el mapa marca las 11 con plazo propuesto. | CIERRE MEDIDO (O2): la op escribe plazo con validacion (no vacio, <=60, sin saltos, ISO valida si aplica; si no, DEBT_PLAZO_INVALIDO). Los 11 plazos NULL del mapa quedan escritos. Negativa: vacio/2026-13-99/>60 abortan. | 2026-11-17 | 2026-11-25 | cerrada |
+| DEFECTO-ENCODING-F16 | tgd_battery_f16.py tiene mojibake en descripciones/comentarios (Ã³/â€) por un Set-Content de PowerShell; la logica y 6/6 pasan | calidad | Cierre: restaurar las cadenas desde el historial/evidencia y verificar 6/6; no reescribir la logica; ventana 2026-12-15 | cerrada por ADR-F16-UTF8-1194: 0 mojibake y P29-P34 6/6. | 2026-11-19 | 2026-11-27 | cerrada |
+| DEFECTO-INTEGRIDAD-316 | el validate imprime post-umbral #289 y #319; CRIT-083-3 exige #316 (ADR-050); la constante y la salida no coinciden | calidad | Cierre: itemizar el umbral de INTEGRIDAD-DECISION por check y corregir la salida o la constante con ADR; prohibido cambiar la constante solo para pasar el criterio | cerrada por ADR-CIERRE-DEUDAS-1135: CRIT-083-3 EJECUTADO y salida post-umbral #316; PROOF_659_A1.log. | 2026-11-19 | 2026-11-25 | cerrada |
+| DEUDA-732-C70 | CRIT-070-2 | continuidad_snapshot | ESTADO_PROGRESO.json quedó en F22-Q-V8.5 (GSH c585cabe) mientras el vivo es 83d3cc42; el snapshot viaja en el paquete pero no se regenera al cierre. Este ciclo lo regenera; la automatización en F5 es condición para declarar CRIT-070-2 EJECUTADO. Ventana: 2026-11-28. #733: F5 regenera la vista; snapshot verificado en el paquete; CRIT-070-2 EJECUTADO | 2026-11-21 | 2026-11-21 | cerrada |
+| DEUDA-732-DU | DEBT_UNSIGNED | esquema_deudas | El esquema debts no tiene columnas dueño ni firma (solo id, hallazgo, categoria, motivo, fecha, plazo, estado); 4 deudas cerradas no tienen plazo y las 44 abiertas sí. No se rellenan campos para aprobar. Ventana: 2026-12-05. Precedente: PDR-007, ADR-012. | reconciliado por ADR-DEUDA-732-1225: schema real 7 columnas, sin due?o/firma; 24 deudas abiertas; DEBT_UNSIGNED figura EJECUTADO pero no existe check can?nico. RESERVADA: requiere decisi?n firmada del Propietario sobre sem?ntica y tratamiento hist?rico; no se cierra ni se rellena evidencia ficticia. | ADR-DEBT-SIGNED-1236: schema v13, due?o y sello de estado, backfill Propietario sin fingir autor?a, check DEBT-UNSIGNED y prueba PROOF_732_DEBT_SIGNED_1236.log. | 2026-11-21 | 2026-12-05 | cerrada |
+| DEUDA-732-DW | DOUBLE_WRITE | escritor_multiple | D2 (P2 y P2.3), D6 (P6, P8 y P6.3) y D9 (P2.3 y E2) tienen 2+ flujos activos al mismo almacén. H08 pasa porque cada escritor real está declarado, pero DOUBLE_WRITE exige escritor único: la reparación requiere partir el almacén o declarar exclusividad por atributo/nivel. Ventana: 2026-12-05. Precedente: ADR-007, H08. #737: 0 almacenes con >1 escritor activo; DOUBLE_WRITE EJECUTADO | 2026-11-21 | 2026-11-22 | cerrada |
 | DEUDA-A10-H02 | A10-H02 (Auditor 10): la sección valores_externos del FIX_REPORT_PHASE_9.json cita los 4 valores externos PRE-changeset #105 en vez de los re-publicados | errata_documental | El FIX_REPORT_PHASE_9.json (canal del handoff, FUERA del zip del taller — desviación D10-01: el archivo no viaja en el paquete ni fue recibido) quedó citando GSH 66c0b568…, HMAC b28b3b51…, zip 23ae7040… (1323258 bytes) y núcleo 9742c6fc…, la línea base PRE-#105, en vez de los vigentes cbf98b3c…, d052c392…, 7a73f636… (1332580 bytes) y 942b7661…. Los valores correctos están publicados en VALORES_EXTERNOS_FASE_9.txt (canal separado); el riesgo residual es un cotejo contra el FIX_REPORT (no contra el canal) que reporte un falso no-coincide. Errata declarada por la puerta: meta ERRATA_A10_H02 (ssot_meta, firmada por el manifiesto) + FIX_REPORT_PHASE_10.json §errata_a10_h02 + VALORES_EXTERNOS_FASE_10.txt. Severidad BAJA (cosmetética documental, hallazgo del Auditor 10). Cierre fase 10: errata declarada por la puerta (cs#107, meta ERRATA_A10_H02 firmada) y publicada en FIX_REPORT_PHASE_10.json §errata_a10_h02, que viaja en el zip del taller v10 y en la entrega por canal separado (desviación D10-01 cerrada). | 2026-11-04 | — | cerrada |
 | DEUDA-A10-H03 | A10-H03 (Auditor 10): la prosa del paquete declara «189 archivos» y el zip del taller v9 contiene 190 (3893171 bytes sin comprimir) | errata_documental | Conteo desfasado en la prosa de entregables del canal externo (FIX_REPORT de fase 9 y VALORES_EXTERNOS): declaraba 189 archivos cuando el zip v9 contiene 190 (un archivo de log añadido en la re-publicación del changeset #105 sin actualizar la prosa, según evidencia del Auditor 10). El sha256 del zip (7a73f636…) ancla el contenido real, así que no hay manipulación — solo prosa desfasada. Corrección en la publicación de fase 10: el conteo lo calcula el motor (MANIFEST.json del paquete, campo archivos) y el conteo real del zip v10 se declara en VALORES_EXTERNOS_FASE_10.txt (canal separado) y FIX_REPORT_PHASE_10.json §errata_a10_h03. Severidad BAJA (cosmetética, hallazgo del Auditor 10). Cierre fase 10: regla declarada por la puerta (cs#109): el conteo lo calcula el MOTOR (MANIFEST.json campo archivos); la publicación v10 mide el conteo real del zip con unzip -l y lo declara en VALORES_EXTERNOS_FASE_10.txt (canal separado) — sin números a mano (ADR-002). | 2026-11-04 | — | cerrada |
 | DEUDA-A12-N01 | A12-N01 (Auditor 12): preparar_schema_v3/v4 pisoteaban SCHEMA_VERSION hacia abajo en cada abrir_tx (5→3→4); el canal externo v11.2 declaraba SCHEMA_VERSION=5 sobre bytes que traen '4' (AT-13: downgrade vivo demostrado). Ningún check del juez lo detectaba. | cadena_estado | Cerrada en el motor por los fixes de fase 12 (anclaje monótono de versión en v3/v4/v5/v6); falta el check nuevo SCHEMA_VERSION_MONOTONA (verificación 36) por enmienda. · Cierre de fase 13 (Diseñador 13, changeset #163): check 36 SCHEMA_VERSION_MONOTONA implementado en el módulo del validador (46876 B, bajo 48000: sin necesidad del techo 52 KiB ni de mover helpers); AT-13 re-run sobre copia con veredicto REPRODUCIDO (log de la fase 13 AT-13 re-run); aserciones de batería actualizadas a 36/36 por esta enmienda (REGLA 2 del plan). | 2026-11-05 | fase 12 (Diseñador 12) | cerrada |
@@ -2016,55 +3669,88 @@ erDiagram
 | DEUDA-A13-N03 | A13-N03 (Auditor 13): el validador JSON citado por el FIX_REPORT 12 no viajaba en el paquete | reproducibilidad_prevuelo | Cierre en P5 de este mismo plan: el validador JSON v2 (25/25 selftest, del handoff del Auditor 13) se incorpora al paquete por la puerta con la regla de canal externo (todo JSON publicado pasa el validador). Registrada aquí para que el registro de deudas la refleje desde fase 13. · Cierre de fase 13 (Diseñador 13, changeset #162): el validador JSON v2 del Auditor 13 viaja EN el paquete (06_Herramientas_Auditor/validar_json_v2.py) — selftest 25/25 VERDE re-verificado sobre v13 (log fase13/validar_json_v2_selftest_v13.log) y regla de canal externo activa: todo JSON publicado pasa el validador (specs de fase 13: 5/5 valido:true; FIX_REPORT_PHASE_13.json del Auditor 13: valido:true). | 2026-11-06 | fase 13 (Diseñador 13) — P5 | cerrada |
 | DEUDA-A13-N04 | A13-N04 (Auditor 13): diario de auditoría nativo no implementado — diseño validado 4/5 | diario_auditoria | Ataque que la demuestra: SELECT count(*) FROM sqlite_master WHERE name='audit_findings' → 0 (antes de este changeset). Este changeset #159 la cierra: DDL V7 EAGER + módulo tgd-audit + TABLAS_DIARIO+3 + contract_sync. Cierre verificado por criterios medibles 1-6 de PLAN_MAESTRO P2. La apertura y el cierre viajan en la MISMA spec para que la deuda exista en el registro con su ataque antes de constatarse cerrada (la cadena de cambiosets es la evidencia). | 2026-11-06 | fase 13 (Diseñador 13) — changeset #159 | cerrada |
 | DEUDA-A13-N05 | A13-N05 (Auditor 13): hallazgo con hash falso no detectable (CR6: hash ffff… no cotejado por sistema alguno) | evidencia_anclada | Se cierra CON A13-N04 (changeset #159): el diario audit_findings persiste salida_hash por hallazgo y tgd-audit --verificar coteja cada hash contra el archivo de evidencia referenciado — el hash falso pasa a ser detectable por query. Primera prueba viva: la sesión de fase 13 (P4) registra ≥3 hallazgos REPRODUCIDO con hash cotejado contra archivo. | 2026-11-06 | fase 13 (Diseñador 13) — con el changeset #159 | cerrada |
-| DEUDA-A13-N06 | A13-N06 (Auditor 13): hueco forense histórico 1-155 (157 changesets vs 2 specs en diario) | hueco_forense | Techo declarable, no deuda cerrable: reinsertar las specs históricas 1-155 sería reconstrucción (fabricar evidencia), no recuperación. Desde #156 toda spec viaja persistida (D11-06). Se formaliza como techo en el changeset de ADRs (P7). · Techo formalizado por ADR-025 (fase 13, changeset #164): hueco forense 1-155 declarado — 163 changesets vs 8 specs persistidas (la persistencia nació en #156); reinsertar sería fabricar evidencia. | 2026-11-06 | techo por ADR en fase 13 (P7) | revisada |
+| DEUDA-A13-N06 | A13-N06 (Auditor 13): hueco forense histórico 1-155 (157 changesets vs 2 specs en diario) | hueco_forense | Techo declarable, no deuda cerrable: reinsertar las specs históricas 1-155 sería reconstrucción (fabricar evidencia), no recuperación. Desde #156 toda spec viaja persistida (D11-06). Se formaliza como techo en el changeset de ADRs (P7). · Techo formalizado por ADR-025 (fase 13, changeset #164): hueco forense 1-155 declarado — 163 changesets vs 8 specs persistidas (la persistencia nació en #156); reinsertar sería fabricar evidencia. [PERMANENTE 1806] hueco forense 1-155 irrecuperable; reinsertar seria fabricar evidencia (ADR-025). Sin condicion de cierre. | 2026-11-06 | permanente | declarada |
 | DEUDA-A13-N07 | A13-N07 (Auditor 13): cronología de proceso del Diseñador no verificable (0 logs datados) | cronologia_proceso | Se cierra CON A13-N04 (changeset #159): audit_sessions exige ts_inicio/ts_fin por sesión y audit_reasoning ordena la cadena de decisiones con paso secuencial — la cronología fina del proceso pasa a ser una query. Las sesiones de fase 13 (P4 en adelante) nacen con timestamps. | 2026-11-06 | fase 13 (Diseñador 13) — con el changeset #159 | cerrada |
 | DEUDA-ADVERSARIAL-COBERTURA | ADVERSARIAL-VERIFIED (i) mide cobertura de drift como 'algun changeset post-319 declaro ese modulo alguna vez', no 'el changeset que trae la mutacion lo declara'. Medido en A9: mutar tgd_generate_views.py y borrar las specs #525/#526 SIGUE VERDE; solo dispara al borrar las 206 specs >=319. Combinado con el sobre-declarar del preflight (todos los modulos en cada contract_sync), (i) es inercial para cualquier caso real | ley_motor | Cierre: cotejar el AST del modulo al padre del changeset contra el actual y exigir que EL changeset lo declare (o que su spec lo liste); criterio de cierre: A9 dispara borrando solo las specs que declaran el modulo, sin tocar la historia. — CERRADA 2026-11-15 por ADR-075/check 60: la prueba se enlaza al estado (gsh==state_hash_before) y el drift solo lo cubre una declaracion post-ventana sin re-anclar. N1-N4 ejecutadas: N1 ROJO nombrando #528, N2/N4 VERDE, N3 ROJO | 2026-11-15 | proximo changeset que toque el motor | cerrada |
-| DEUDA-AUDIT-LOGPATH | 8 hallazgos historicos (#457..#522) referencian su evidencia por basename y tgd_audit --verificar la resuelve contra la raiz del taller: 'log de evidencia ausente' aunque el log viva en 04_Evidencia_Correcciones (medido 2026-11-15) | ley_motor | Saneamiento del diario: re-apuntar antes.log al subdirectorio real en una pasada unica, o ensenar al verificador a resolver por basename en 04_Evidencia_Correcciones (preferible: lo segundo, sin reescribir historia). Cierre: tgd_audit --verificar VERDE con 0 'log de evidencia ausente'. | 2026-11-15 | proxima pasada de saneamiento del diario | declarada |
-| DEUDA-BATERIA-PREFLIGHT | la bateria pre-publicacion (95 casos) da 73/95 en el estado #526: 22 casos construyen specs sin bloque impacto y el preflight los rechaza (PREFLIGHT_IMPACTO_EXIGIDO, ADR-026/031); tgd_package.py exige 95/95 y aborta fail-closed, asi que no se puede emitir paquete certificado. Medido: baseline 26 fallas, #525 26, #526 22 — 0 regresiones, 4 corregidas (P25.28, P30, P31, P32). Causa raiz historica: el 2026-11-13 16:05 se uso como prueba un log de 95/95 previo al endurecimiento | ley_motor | Cierre: anadir a cada spec de la bateria el bloque impacto que el preflight exige (o un helper que lo calcule con _analisis_de_impacto) y volver a 95/95 sobre estado publicado; entonces tgd_package.py vuelve a poder emitir paquete. Mientras: 0 regresiones y resguardo sin certificar (DEUDA-PROOF-FRESCURA impide ademas detectar proofs rancios). | 2026-11-15 | antes del proximo paquete certificado | declarada |
+| DEUDA-ARBITER-LOOP-101 | ARBITER-LOOP | instrumento | El resolver aplicó 62 propuestas en una invocación (#956-#1017) y las specs del árbitro no declaran rentabilidad. Condición de cierre: límite de UNA propuesta por invocación + rentabilidad en _spec_patron + proof en copia + validate ×2. Ventana: 2026-11-30. Precedente: ADR-027 §3, DEUDA-ENFORCEMENT-100. #1021: tope de 1 propuesta por invocación, corte por no-progreso y rentabilidad de primer nivel; proof en copia | 2026-11-23 | 2026-11-30 | cerrada |
+| DEUDA-ARBITER-REPOSICION-102 | ARBITER-REPOSICION | instrumento | Cada propuesta aceptada por el resolver genera una nueva pendiente: el contador se mantiene en 56 entre invocaciones. Condición de cierre: identificar el emisor de la reposición y cortar el ciclo en la fuente; proof en copia de dos invocaciones sin crecimiento. Ventana: 2026-12-10. Precedente: DEUDA-ARBITER-LOOP-101. #1020: corte en el emisor; proof en copia 56→55→54 con una propuesta por invocación | 2026-11-23 | 2026-12-10 | cerrada |
+| DEUDA-AUDIT-LOGPATH | 8 hallazgos historicos (#457..#522) referencian su evidencia por basename y tgd_audit --verificar la resuelve contra la raiz del taller: 'log de evidencia ausente' aunque el log viva en 04_Evidencia_Correcciones (medido 2026-11-15) | ley_motor | Saneamiento del diario: re-apuntar antes.log al subdirectorio real en una pasada unica, o ensenar al verificador a resolver por basename en 04_Evidencia_Correcciones (preferible: lo segundo, sin reescribir historia). Cierre: tgd_audit --verificar VERDE con 0 'log de evidencia ausente'. | AVANCE MEDIDO (O1-1): el verificador resuelve por basename (viva/_descartes) y prefiere sha == salida_hash: 7/8 resueltos y cotejados; 0 'log de evidencia ausente' para ellos. El 8.º (CS499 F84S2) declara 248643cd… y todas las copias dan 574fd8d2…: es hash historico, no ruta → AUDIT-HASH-F84S2. | O1 (7/7): el resolver gano estado/; las 2 rutas (PAT_NEG_LADOS, MAPA_B) resueltas; 0 'log de evidencia ausente'. Los 5 hashes son 4 clases: AUDIT-HASH-F84S2, AUDIT-HASH-ENC (P1B/P1D), AUDIT-HASH-HISTORICO (A1A10/ADVERSARIAL), AUDIT-HASH-MAPA-B. El --verificar sigue ROJO solo por ellos. | cerrada por ADR-CIERRE-DEUDAS-1135: tgd_audit --verificar sin log de evidencia ausente. | 2026-11-15 | 2026-11-25 | cerrada |
+| DEUDA-BATERIA-PREFLIGHT | la bateria pre-publicacion (95 casos) da 73/95 en el estado #526: 22 casos construyen specs sin bloque impacto y el preflight los rechaza (PREFLIGHT_IMPACTO_EXIGIDO, ADR-026/031); tgd_package.py exige 95/95 y aborta fail-closed, asi que no se puede emitir paquete certificado. Medido: baseline 26 fallas, #525 26, #526 22 — 0 regresiones, 4 corregidas (P25.28, P30, P31, P32). Causa raiz historica: el 2026-11-13 16:05 se uso como prueba un log de 95/95 previo al endurecimiento | ley_motor | Cierre: anadir a cada spec de la bateria el bloque impacto que el preflight exige (o un helper que lo calcule con _analisis_de_impacto) y volver a 95/95 sobre estado publicado; entonces tgd_package.py vuelve a poder emitir paquete. Mientras: 0 regresiones y resguardo sin certificar (DEUDA-PROOF-FRESCURA impide ademas detectar proofs rancios). | CIERRE MEDIDO (O3): la bateria da 95/95 sobre el estado publicado #586 (BATTERY_P1D_POST.log sha256 062adb2bd4411af4…); el empaquetador corrio exit 0 (aceptacion 3/3, ataques D1/S1/C5b cerrados, zip sha ec47b914…). Los 22 casos que el preflight rechazaba ya no fallan; condicion de cierre cumplida. | 2026-11-15 | antes del proximo paquete certificado | cerrada |
 | DEUDA-D11-06 | A11-H06: la spec ACEPTADA no se persiste en el diario (changesets.cambios guarda solo el conteo de operaciones) | evidencia_viva | El dataset de fase 11 persiste la spec completa de todo RECHAZADO (carril A) y de todo retenido por JEV; para las aceptadas el hueco forense sigue abierto (confirmación del Auditor 10 t2_2 y A11-H08). Reparación propuesta: tabla diario changeset_spec con spec_sha256 + spec canónica comprimida, en el changeset que la acepta, con enmienda previa. Heredada íntegra por el Diseñador 12. · Cierre fase 12 (Diseñador 12, T-04/T-13): el diario changeset_spec (SCHEMA_V6) persiste la spec aceptada y la del aborto — qué entró por la puerta es una query (verificado: la spec del changeset #156 es recuperable por SELECT desde el diario; la del aborto de una spec sin operations también). | 2026-11-04 | fase 12+ | cerrada |
 | DEUDA-D11-07 | A11-H05 residual: el guard total protege DML, no DDL — DROP TABLE fuera de la puerta se ejecuta | seguridad_perimetro | El bóker (#121) cierra este flanco POR GOBERNANZA (camino legítimo tokenizado con snapshot para SQL contra copia; el camino ilegítimo sigue detectado por validate ROJO y manifiesto que rehusa firmar). La prevención TOTAL exige el kernel de las propuestas 1–5 (aislamiento de proceso): fuera de alcance de F11, declarado en ADR-014 por esta enmienda. · Cierre fase 12 (Diseñador 12, T-05/T-13, PARCIAL POR DISEÑO): el autorizador de conexiones del motor deniega DDL fuera de las ventanas declaradas (verificado en AT-04b: denegado con código estable; migraciones y convergencia del guard íntegras — batería 87/87 y absorción 5/5 a ratio 1.05). La conexión cruda del atacante SIGUE ejecutando DDL por diseño: sigue siendo techo ⑤ del ADR-014, detectado post-hoc (validador ROJO y manifiesto que rehusa firmar). No maquillado: el residual es límite del modelo N6, no descuido del código. | 2026-11-04 | fase 12+ | cerrada |
-| DEUDA-DIVISION-AMEND | el modulo de dispatch de la puerta es un monolito de 58577 B con 23+ ops y solo 9 B libres antes del techo 57344 | ley_motor | Division en <=3 modulos por dominio funcional cuando se acumule la proxima op que no quepa o el archivo supere 61440 B (tope autorizado ADR-074); proximo tope duro 65536 B sin excepciones. Precedentes: tgd_telemetry (5 ops), tgd_pattern_arbiter, tgd_battery->f8-f11. | 2026-11-14 | proximo tope 65536 B o proxima op que no quepa | declarada |
-| DEUDA-F20-H1 | H1 (F19-B · severidad ALTA): el GSH no cubre ssot_meta — dos meta_set distintos desde el mismo padre llegan al mismo GSH 67cadca9cde57489e3e25687f5dc1bcb89fe9399b2a76cb3bf7b09df828c36fc | cobertura_gsh | REPRODUCIDO en F20-A (copias h1a/h1b desde el estado #184): meta_set ALFA y meta_set BETA → mismo GSH final en ambas. Causa: la lista TABLES del dump canónico del motor no incluye ssot_meta; la contención de un meta_set falso vive hoy en evidencia viva re-derivable, no en el hash del estado | 2026-11-07 | condición de cierre: TABLES incluye ssot_meta (cambio de core, sandbox² obligatorio) O ADR explícito que declare que la contención de meta vive en evidencia viva | declarada |
-| DEUDA-F20-H2 | H2 (F19-B · severidad MEDIA): la pared aprueba criteria como dict y la puerta aborta con TypeError — bug real entre dos componentes del mismo motor | inconsistencia_pared_puerta | REPRODUCIDO en F20-A (copia h2): spec con criteria dict → preflight APROBADO (exit 0) y amend TypeError string indices (exit 1, ROLLBACK TOTAL) | 2026-11-07 | condición de cierre: la pared rechaza la forma que la puerta no acepta, o la puerta acepta ambas formas | declarada |
-| DEUDA-F20-H4 | H4 (F19-B · severidad BAJA): el juez escribe filas en su diario con cada corrida (H09, por diseño) — el verificador muta el diario que verifica | diario_juez_por_diseno | REPRODUCIDO en F20-A: diario del juez 14246 → 14284 filas (+38 AUDIT_OK por corrida) con GSH intacto b5243957dbafa7b4093016a44b6e5319d09d758035d88767dec39a08e6e2fb70 | 2026-11-07 | aceptada como deuda declarada — no requiere fix (H09 por diseño); registrar no es cerrar | declarada |
-| DEUDA-F20-H5 | H5 (F19-B · severidad MEDIA): la telemetría de uso de patrones cesó en el changeset #118 — F17 y F18 operaron sin ella | telemetria_patrones | REPRODUCIDO en F20-A: MAX(changeset_id)=118 con 16 filas totales y 0 filas posteriores pese a 57 changesets aplicados después de #118 (últimos usos: PAT-RES-PUB-014 y PAT-GOB-DOM-005 en el cierre de la fase 10) | 2026-11-07 | condición de cierre: investigar por qué cesó y reactivar la telemetría de uso, o declarar aceptado por ADR | declarada |
-| DEUDA-F21-G1 | el grafo de impacto no cubre deudas (0 de 32), criterios (0 de 167), claves de metadatos de estado (0 de 41) ni los cuatro módulos señalados por las deudas F20-A (pared, puerta, común y telemetría: 0 aristas activas) — el análisis de impacto de ADR-031 sobre ellos es no visible por diseño y vive solo en la declaración de la spec y en el diario | cobertura_grafo_impacto | REPRODUCIDO en F21 (I.1, salida cruda): SELECT de ids de deudas/criterios/metadatos contra las cuatro tablas de nodos → 0 solapamientos; SELECT de aristas activas sobre los cuatro módulos → 0 filas; el acoplamiento entre módulos vive en los contratos AST (conexiones por archivo), no en el grafo | 2026-11-07 | condición de cierre: extender los nodos declarados del grafo a deudas/criterios/metadatos/módulos del motor (cambio de core con sandbox cuadrado) o ADR explícito que declare aceptado el no visible por diseño | declarada |
-| DEUDA-F22C-01 | la pared, la puerta y el árbitro cambian en este changeset y los PAT-FORM anclan hash de la pared/puerta: PATTERN_DRIFT_STALE hasta re-extraer | mantenimiento_patrones | remedio canónico P31: arbiter --escanear → --revalidar → re-publicación → validate VERDE; se ejecuta a continuación de este changeset | 2026-11-07 | — | declarada |
+| DEUDA-DIVISION-AMEND | el modulo de dispatch de la puerta es un monolito de 58577 B con 23+ ops y solo 9 B libres antes del techo 57344 | ley_motor | Division en <=3 modulos por dominio funcional cuando se acumule la proxima op que no quepa o el archivo supere 61440 B (tope autorizado ADR-074); proximo tope duro 65536 B sin excepciones. Precedentes: tgd_telemetry (5 ops), tgd_pattern_arbiter, tgd_battery->f8-f11. | cerrada por ADR-DIVISION-AMEND-1137: dispatch dividido; ambos m?dulos bajo F13; 32 operaciones y 5 claves reservadas conservadas. | 2026-11-14 | 2026-11-25 | cerrada |
+| DEUDA-ENFORCEMENT-100 | ENFORCEMENT-LEYES | instrumento | 36 criterios no ejecutados; 33/36 sin check que los lea; 3 con check parcial (SIGNATURE_INVALID sin Ed25519, HUMAN_REVIEW_PENDING sólo persistencia, IMPACT_FLOW_BYPASSED guard parcial). Condición de cierre: check que enrojezca con el nombre del criterio en el detalle o MURO declarado. Ventana: 2026-12-15. Precedente: PDR-007, DEUDA-732-DU. | 111-116 (2026-11-24): 7 leyes EJECUTADO con positiva+negativa (F12, HSM, BUDGET, BACKDATE, AGENT, D8, SCOPE). Bloqueadas por rojo medido: BINARY 2/3 entregables sin archivo; IMPACT 86/310 specs con impacto sin filas; CONTEXT 1023 changesets sin agente / 921 sin sesion; REPOSITORY SQL directo en tgd_capability_check y tgd_ciclo; DEBT_EXPIRED PARED-SQL-PROSA vencida; DEBT_UNSIGNED sin columnas dueno/firma; HUMAN_GATE 205 ADRs sin evaluador; PRINCIPLE 2 enmiendas sin nota; COBERTURA 9 changesets sin spec / 11 contract_sync sin battery. No se amnistia ninguna. | 117-118: REPOSITORY_BYPASS cerrado (#1045); quedan 4 leyes para 261/285 y funcion 21/23. Ver LEYES-0.9158-BLOQUEADO. | Cerrada por ADR-FINAL (ADR-CIERRE-DEUDA-141, #1075): 270/285 leyes, 274/285 interconexión, MURO 15. | 2026-11-23 | 2026-12-31 | cerrada |
+| DEUDA-F20-H1 | H1 (F19-B · severidad ALTA): el GSH no cubre ssot_meta — dos meta_set distintos desde el mismo padre llegan al mismo GSH 67cadca9cde57489e3e25687f5dc1bcb89fe9399b2a76cb3bf7b09df828c36fc | cobertura_gsh | REPRODUCIDO en F20-A (copias h1a/h1b desde el estado #184): meta_set ALFA y meta_set BETA → mismo GSH final en ambas. Causa: la lista TABLES del dump canónico del motor no incluye ssot_meta; la contención de un meta_set falso vive hoy en evidencia viva re-derivable, no en el hash del estado | CIERRE MEDIDO (O1): dos copias desde #606, meta_set ALFA/BETA -> GSH final IDENTICO 2d2f76b3 (TABLES no incluye ssot_meta) y ssot_meta sha DISTINTO (6dae vs fb52); la contencion vive en el manifiesto (anclajes.diarios.ssot_meta.sha256, sin TX_OWNER) y NEW-02: ROJO antes de publicar, VERDE tras regenerar vistas+publicar. Condicion (b) cumplida; ADR-116. | 2026-11-07 | condición de cierre: TABLES incluye ssot_meta (cambio de core, sandbox² obligatorio) O ADR explícito que declare que la contención de meta vive en evidencia viva | cerrada |
+| DEUDA-F20-H2 | H2 (F19-B · severidad MEDIA): la pared aprueba criteria como dict y la puerta aborta con TypeError — bug real entre dos componentes del mismo motor | inconsistencia_pared_puerta | REPRODUCIDO en F20-A (copia h2): spec con criteria dict → preflight APROBADO (exit 0) y amend TypeError string indices (exit 1, ROLLBACK TOTAL) | cerrada por ADR-CIERRE-DEUDAS-1135: PARED-PUERTA VERDE, 13 ops con forma y drift 0. | 2026-11-07 | 2026-11-25 | cerrada |
+| DEUDA-F20-H4 | H4 (F19-B · severidad BAJA): el juez escribe filas en su diario con cada corrida (H09, por diseño) — el verificador muta el diario que verifica | diario_juez_por_diseno | REPRODUCIDO en F20-A: diario del juez 14246 → 14284 filas (+38 AUDIT_OK por corrida) con GSH intacto b5243957dbafa7b4093016a44b6e5319d09d758035d88767dec39a08e6e2fb70 | ADR-CHECKPOINT-BLOCKS-1244: lectura/escritura ya separadas; falta bloque por corrida y prueba de GSH invariante. [CIERRE 1739] bloque por corrida en tgd_validate.py:878 + prueba de GSH invariante en PROOF_F21_H4_1739.log: 2 corridas, mismo GSH, +70 filas de diario selladas por bloque | 2026-11-07 | cerrada con prueba 1739 | cerrada |
+| DEUDA-F20-H5 | H5 (F19-B · severidad MEDIA): la telemetría de uso de patrones cesó en el changeset #118 — F17 y F18 operaron sin ella | telemetria_patrones | REPRODUCIDO en F20-A: MAX(changeset_id)=118 con 16 filas totales y 0 filas posteriores pese a 57 changesets aplicados después de #118 (últimos usos: PAT-RES-PUB-014 y PAT-GOB-DOM-005 en el cierre de la fase 10) | cerrada por ADR-REAUDITORIA-1193: 26 usos reales y 1110 outcomes; NEW-06 VERDE. | 2026-11-07 | 2026-11-27 | cerrada |
+| DEUDA-F21-G1 | el grafo de impacto no cubre deudas (0 de 32), criterios (0 de 167), claves de metadatos de estado (0 de 41) ni los cuatro módulos señalados por las deudas F20-A (pared, puerta, común y telemetría: 0 aristas activas) — el análisis de impacto de ADR-031 sobre ellos es no visible por diseño y vive solo en la declaración de la spec y en el diario | cobertura_grafo_impacto | REPRODUCIDO en F21 (I.1, salida cruda): SELECT de ids de deudas/criterios/metadatos contra las cuatro tablas de nodos → 0 solapamientos; SELECT de aristas activas sobre los cuatro módulos → 0 filas; el acoplamiento entre módulos vive en los contratos AST (conexiones por archivo), no en el grafo | reconciliado por ADR-IMPACT-190-1228: deudas 5/103 nodos; criterios 285/285; metadatos 0/80; m?dulos 76/76. Criterios y m?dulos cubiertos; deudas sin procedencia y metadatos siguen RESERVADOS. | ADR-IMPACTO-APLICADOS-1240: check_impacto deja de se?alar abortados; la procedencia de deudas/metadatos sigue pendiente. [CIERRE 1739] deudas y ssot_meta son nodos del universo de impacto (tgd_preflight) y entidades con arista deriva del registro (tgd_graph ADR-033-REG); medicion post-amend en PROOF_F21_COBERTURA_1739.log | 2026-11-07 | cerrada con grafo 1739 | cerrada |
+| DEUDA-F22C-01 | la pared, la puerta y el árbitro cambian en este changeset y los PAT-FORM anclan hash de la pared/puerta: PATTERN_DRIFT_STALE hasta re-extraer | mantenimiento_patrones | remedio canónico P31: arbiter --escanear → --revalidar → re-publicación → validate VERDE; se ejecuta a continuación de este changeset | O2: plazo 2026-12-01 escrito por la op (antes NULL). | CIERRE MEDIDO: las 3 formas PAT-FORM re-extraidas en #593 y #599 (con verif_paso); PATTERN VERDE en 61/61; el remedio P31 (re-extraccion) ejecutado. | 2026-11-07 | 2026-12-01 | cerrada |
 | DEUDA-F22F-01 | tgd_evolve.py abortaba con NEW-E: rastro del taller en tgd_generate_estado.py ('ADR-028') — el módulo se añadió en F18 sin entrar en la lista de excepciones del scan; el hijo no podía regenerarse (defecto preexistente declarado como F21-D2 y F22B-D3) | nucleo_limpio | el Vaciador Evolutivo exige núcleo universal (NEW-E) y mantiene una lista de excepciones documentales por módulo que cita ADRs normativos en cabecera; F18 añadió el generador de documentación de estado sin actualizar la lista [cerrada por este changeset: el módulo entra a la lista permitir con el precedente F18; evolve completa sin NEW-E, hijo regenerado y validado — evidencia en F22F_NEW-E_FIX.zip] | 2026-11-07 | — | cerrada |
-| DEUDA-F22G-01 | la puerta, la pared y el Vaciador cambian en este changeset y 4 PAT-FORM-* anclan el hash de la puerta (7a4e0909…): el check 38 dará PATTERN_DRIFT_STALE hasta re-extraer | mantenimiento_patrones | remedio canónico P31 (ADR-027 §3 iii): arbiter --escanear (marca) → --revalidar (re-extrae con contract_sync y limpia) → re-publicación (views+manifest) → validate VERDE; se ejecuta a continuación de este changeset | 2026-11-07 | — | declarada |
-| DEUDA-F22I-01 | la puerta, la pared, el validador y el derivador cambian en este changeset y los PAT-FORM anclan el hash de la puerta: PATTERN_DRIFT_STALE hasta re-extraer | mantenimiento_patrones | remedio canónico P31: arbiter --escanear → --revalidar → re-publicación → validate VERDE; se ejecuta a continuación de este changeset | 2026-11-07 | — | declarada |
-| DEUDA-F22L-TECHO-56K | A39 | techo_contrato | Techo de contrato subido 53248→57344B y exports 30→34 para alojar la gobernanza de tareas (F22-L): revisar al próximo cambio de motor (precedente F13-TECHO-52K-NOTA). | 2026-11-07 | — | declarada |
-| DEUDA-H11 | H11 | amnistia_de_tokens | 47 tokens usados en composiciones de REGISTROS §9 sin fila en elements (campos estructurales internos). Política de amnistía declarada en ADR-012: exigibles solo cuando un FLUJO los usa como componente. Deuda: cerrar el alfabeto de registros convirtiendo los campos estructurales recurrentes en átomos §7 o en literales de dominio tipados; el átomo modo_operacion está definido y sin uso (candidato a deprecación). · Techo formalizado por ADR-025 (fase 13): amnistía de 47 tokens estructurales — dict_check VERDE con amnistía §9 declarada; cerrar exige reescribir 47 composiciones REG. | 2026-11-02 | próximo ciclo de gobierno documental (P1) | revisada |
-| DEUDA-H12 | H12 | fanout_de_proceso | P6 acumula 9 vecinos por flujos activos (5 in, 4 out), por encima del límite estético-funcamental de 8 (F13). El check PROCESS_FANOUT_EXCEEDED ya lo vigila como advertencia; el refactor (extraer el registro del veredicto ya existe como P6.3 y re-enrutar los flujos de nivel 1 hacia los subprocesos) queda como deuda con plazo. (Fase 4, auditoría de sanidad): el chequeo 4 del diccionario ahora exige que la deuda de fan-out NOMBRE al proceso concreto que amortiza (antes la mera existencia de DEUDA-H12 amortizaba a cualquier proceso excedido). P6 sigue con 9 vecinos por flujos cardinales del Nivel 1. | 2026-11-02 | refactor del gate del próximo ciclo Build | declarada |
-| DEUDA-H15 | H15 | criptografia_declarativa | La criptografía declarada (Merkle RFC 6962, Ed25519 RFC 8032, anclaje RFC 3161, firma_humana, raiz_firmada) es prosa de ADRs y definiciones de diccionario: el motor no implementa ninguna función criptográfica. Los únicos hashes reales son sha256 de archivos y del dump canónico. El SSoT DOCUMENTA un taller con evidencia firmada; no lo OPERA todavía. La implementación queda como deuda explícita: hasta entonces, todo texto que cite firmas debe leerse como especificación, no como evidencia. (Fase 4, ADR-015): implementado HMAC-SHA256 con clave simétrica embebida en el motor — firma del manifiesto (NEW-02) y token de sesión TX_OWNER (NEW-01). Sigue siendo criptografía declarativa: sin gestión de claves ni firmas asimétricas operativas; la frontera completa está declarada en ADR-014. Pasa a 'revisada'. · Techo formalizado por ADR-025 (fase 13): criptografía declarativa — demostrado por AT-07 (VERDE fabricado, log sha256 aa1b07b7…); cierre real diferido con triggers T1-T4 (ADR-022). | 2026-11-02 | hoja de ruta de producción (post-skill de encauzamiento) | revisada |
-| DEUDA-H16 | H16 | diario_residual | Con el ancla de prefijo del manifiesto firmado (ADR-015 enmienda fase 5), las filas del diario del juez AÑADIDAS tras la publicación (id > hasta_id) siguen siendo borrables sin detección: el event-sourcing vivo exige append posterior a la firma. Mitigación: cada publicación re-ancla hasta el último id (el vector F09 lo demuestra en copia). · Techo formalizado por ADR-025 (fase 13): diario residual por diseño event-sourcing — ancla de prefijo del manifiesto; compactar destruiría evidencia. | 2026-11-03 | cada publicación re-ancla; cierre real exige firma por bloque | revisada |
-| DEUDA-H18 | NEW-A-residual | evidencia_viva | La evidencia VIVA de la fase en curso (04_Evidencia_Correcciones/tgd_logs_v5_fix: logs de aceptación y batería) se escribe DESPUÉS de cada publicación y no puede anclarse en el manifiesto que la precede — análoga al apéndice del diario (DEUDA-H16). Mitigación: cada publicación re-ancla la carpeta completa una vez congelada; el canal externo (hash del zip) cubre la entrega final. FASE 6: la evidencia viva pasa a tgd_logs_v6_fix/ (fase 6); tgd_logs_v5_fix quedó congelada y bajo ancla al cerrarse la fase 5. La zona sin ancla sigue siendo la falsificación más barata del paquete (los logs de la fase en curso son reescribibles sin re-firma) — declarada, no maquillada. · Techo formalizado por ADR-025 (fase 13): evidencia viva de la fase en curso — exclusiones EVID_VIVAS por directorio y nombre (protocolo de publicación). | 2026-11-03 | cada publicación re-ancla; revisar en fase 6 | revisada |
-| DEUDA-H20 | H20 | nucleo_limpio | CORE-LIMPIO-ROJO-ESPERADO: el núcleo limpio nace con validate en ROJO esperado (los checks F/A exigen las filas de gobernanza del proyecto: P8, D1–D9, ADR-003, clave_caché…); el protocolo de onboarding (SKILL_TGD_ONBOARDING.md, paso 3) las crea por changesets y el ROJO se apaga con el mapeo. No es un defecto del motor: es el estado 'caos' hecho visible por diseño. FASE 7.5: el núcleo ya no nace en ROJO-esperado por datos ausentes en proyectos ajenos — la parametrización NEW-04/ADR-017 permite el veredicto completo con nombres propios (P19); el ROJO de origen del NÚCLEO recién vaciado (antes de su onboarding) sigue siendo el estado legítimo declarado. · Techo formalizado por ADR-025 (fase 13): núcleo ROJO-esperado al nacer — documentado en README_MICROTEST (interpretación por contexto, v11.2). | 2026-11-03 | — | revisada |
-| DEUDA-H21 | ⑤b/H15 | identidad_de_operador | Deuda ABIERTA (ADR-014) que la Fase 7.5 NO cierra y declara: la memoria NO resuelve la identidad de operador y NO puede heredar la clave. Mitigación del lado memoria: la lista prohibida del compilador (ninguna clave viaja en la bóveda). La defensa sigue siendo el canal externo (ahora 4 valores: + sha256 de la bóveda). · Techo formalizado por ADR-025 (fase 13): identidad de operador declarativa — bloqueada por H15; cierre diferido con ADR-022 (triggers T1-T4). | 2026-11-03 | — | revisada |
-| DEUDA-H22 | ⑥/META-6 | diario_sin_cuotas | Cuotas e índice completo del diario SIGUEN como deuda con plazo: la Fase 7.5 solo adelanta parcialmente el índice estructurado (pattern_upsert exige origen con referencia verificable); las cuotas de retención NO se maquillan como cerradas. | 2026-11-03 | — | declarada |
-| DEUDA-H23 | La telemetría del motor es señal difícil de falsificar, no criptografía de operadores | identidad_de_operador | ADR-019 §10: la variante ⑤b (operador legítimo con la clave fabrica contenido) no la resuelve la telemetría; la defensa sigue siendo el gate de export y la auditoría. Límite declarado, no escondido. · Techo formalizado por ADR-025 (fase 13): atribución de rechazos suplantable (AT-06) — bloqueada por H15; ADR-022. | 2026-11-04 | — | revisada |
-| DEUDA-H24 | NEW-06 USO_GOBERNADO es sustantivo solo con datos: un núcleo recién nacido con SCHEMA_V4 y sin filas de uso no puede demostrar el denominador | nucleo_limpio | ADR-019 §9a: análogo exacto de DEUDA-H20 — el núcleo nace ROJO-esperado en los checks de datos hasta su onboarding; NEW-06 verifica ESTRUCTURA V4 (tablas, guard, CHECKs) también en vacío. · Techo formalizado por ADR-025 (fase 13): NEW-06 sin denominador en núcleo recién nacido — mismo régimen que H20. | 2026-11-04 | — | revisada |
-| DEUDA-H25 | El piso ε de exploración del Buscador usa muestreo determinista por semilla (reproducibilidad de batería), no aleatoriedad criptográfica | criptografia_declarativa | ADR-019 §5d: ε=0.1 con random.Random(semilla=prior+id) para que la batería sea reproducible; un atacante que conozca la semilla puede predecir el slot de exploración. Aceptable: el piso es de exploración, no de defensa. · Techo formalizado por ADR-025 (fase 13): semilla ε predecible — bloqueada por H15; ADR-022. | 2026-11-04 | — | revisada |
-| DEUDA-MEM-TELEMETRIA | tgd_memory --confirmar-consulta crea un changeset por consulta con motivo 'Fase 8 · telemetria...' — sin fase rastreable (cae en SIN-FASE), sin task ancla y sin spec; GATE-PLAN lo caza como eslabon sin cierre (medido: #530 y #531) | ley_motor | Cierre: que el op (a) herede la fase del changeset/sesion en curso, (b) cree su propia task ancla, o (c) registre la consulta sin crear changeset. Mientras: cada consulta confirmada exige ancla manual (este changeset). | 2026-11-15 | proximo uso de --confirmar-consulta | declarada |
+| DEUDA-F22G-01 | la puerta, la pared y el Vaciador cambian en este changeset y 4 PAT-FORM-* anclan el hash de la puerta (7a4e0909…): el check 38 dará PATTERN_DRIFT_STALE hasta re-extraer | mantenimiento_patrones | remedio canónico P31 (ADR-027 §3 iii): arbiter --escanear (marca) → --revalidar (re-extrae con contract_sync y limpia) → re-publicación (views+manifest) → validate VERDE; se ejecuta a continuación de este changeset | O2: plazo 2026-12-01 escrito por la op (antes NULL). | CIERRE MEDIDO: las 3 formas PAT-FORM re-extraidas en #593 y #599; PATTERN VERDE; el remedio P31 ejecutado y el gate 61/61. | 2026-11-07 | 2026-12-01 | cerrada |
+| DEUDA-F22I-01 | la puerta, la pared, el validador y el derivador cambian en este changeset y los PAT-FORM anclan el hash de la puerta: PATTERN_DRIFT_STALE hasta re-extraer | mantenimiento_patrones | remedio canónico P31: arbiter --escanear → --revalidar → re-publicación → validate VERDE; se ejecuta a continuación de este changeset | O2: plazo 2026-12-01 escrito por la op (antes NULL). | CIERRE MEDIDO: las 3 formas PAT-FORM re-extraidas en #593 y #599; PATTERN VERDE; el remedio P31 ejecutado y el gate 61/61. | 2026-11-07 | 2026-12-01 | cerrada |
+| DEUDA-F22L-TECHO-56K | A39 | techo_contrato | Techo de contrato subido 53248→57344B y exports 30→34 para alojar la gobernanza de tareas (F22-L): revisar al próximo cambio de motor (precedente F13-TECHO-52K-NOTA). | O2: plazo 2027-01-31 escrito por la op (antes NULL). | cerrada por ADR-REAUDITORIA-1193: tgd_amend 40510 B y 9 exports, bajo l?mite. | 2026-11-07 | 2026-11-27 | cerrada |
+| DEUDA-FRONTEND-NODE-CONTRACT | H-P3 | supply_chain | El contract_scan del motor es AST de Python; el gateway/checker Node no produce contrato AST. Se compensa con tools/check.mjs y con la propuesta por puerta (contrato+negativa), pero la absorciÃ³n del adaptador Node como capability_declare queda DIFERIDA. No se declara verde de contrato AST. | 2026-12-04 | condicion: contrato AST para Node o adaptador Python | declarada |
+| DEUDA-GSH-NO-RESOLUBLE-101 | CAP03-GSH-NO-RESOLUBLE | instrumento | 9 capacidades con gsh_prueba que no resuelve a changesets.state_hash_after: ['C06', 'C08', 'C11', 'C14', 'C15', 'C17', 'C18', 'C20', 'C21']. Su ventana queda declarada 2026-11-01..2026-12-31 pero sin cotejo temporal exacto. Condición de cierre: re-anclar su evidencia a un changeset de la cadena o declarar techo con razón. Ventana: 2026-12-15. Precedente: DEUDA-ENFORCEMENT-100. | cerrada por ADR-CAP-GSH-1217: 9/9 gsh_prueba resuelven al changeset aplicado que cito su proof; evidencia con sha verificado y negativa de hash mutado. | 2026-11-23 | 2026-11-27 | cerrada |
+| DEUDA-H11 | H11 | amnistia_de_tokens | 47 tokens usados en composiciones de REGISTROS §9 sin fila en elements (campos estructurales internos). Política de amnistía declarada en ADR-012: exigibles solo cuando un FLUJO los usa como componente. Deuda: cerrar el alfabeto de registros convirtiendo los campos estructurales recurrentes en átomos §7 o en literales de dominio tipados; el átomo modo_operacion está definido y sin uso (candidato a deprecación). · Techo formalizado por ADR-025 (fase 13): amnistía de 47 tokens estructurales — dict_check VERDE con amnistía §9 declarada; cerrar exige reescribir 47 composiciones REG. | ADR-H11-1230 aceptado: autoriza reconocer literales, insertar los 44 ?tomos derivados y hacer ROJO cualquier amnist?a residual. Implementaci?n y cierre en changeset siguiente con proof fresco. | cerrada por ADR-H11-1230: amnist?a ?9 0; 44 ?tomos derivados, literales reconocidos y proof A/B/negativa/ausencia. | 2026-11-02 | 2026-11-27 | cerrada |
+| DEUDA-H12 | H12 | fanout_de_proceso | P6 acumula 9 vecinos por flujos activos (5 in, 4 out), por encima del límite estético-funcamental de 8 (F13). El check PROCESS_FANOUT_EXCEEDED ya lo vigila como advertencia; el refactor (extraer el registro del veredicto ya existe como P6.3 y re-enrutar los flujos de nivel 1 hacia los subprocesos) queda como deuda con plazo. (Fase 4, auditoría de sanidad): el chequeo 4 del diccionario ahora exige que la deuda de fan-out NOMBRE al proceso concreto que amortiza (antes la mera existencia de DEUDA-H12 amortizaba a cualquier proceso excedido). P6 sigue con 9 vecinos por flujos cardinales del Nivel 1. | cerrada por ADR-CIERRE-DEUDAS-1135: PROCESS_FANOUT_EXCEEDED EJECUTADO; dict_check VERDE; PROOF_732_CRITERIOS.log. | 2026-11-02 | 2026-11-25 | cerrada |
+| DEUDA-H15 | H15 | criptografia_declarativa | La criptografía declarada (Merkle RFC 6962, Ed25519 RFC 8032, anclaje RFC 3161, firma_humana, raiz_firmada) es prosa de ADRs y definiciones de diccionario: el motor no implementa ninguna función criptográfica. Los únicos hashes reales son sha256 de archivos y del dump canónico. El SSoT DOCUMENTA un taller con evidencia firmada; no lo OPERA todavía. La implementación queda como deuda explícita: hasta entonces, todo texto que cite firmas debe leerse como especificación, no como evidencia. (Fase 4, ADR-015): implementado HMAC-SHA256 con clave simétrica embebida en el motor — firma del manifiesto (NEW-02) y token de sesión TX_OWNER (NEW-01). Sigue siendo criptografía declarativa: sin gestión de claves ni firmas asimétricas operativas; la frontera completa está declarada en ADR-014. Pasa a 'revisada'. · Techo formalizado por ADR-025 (fase 13): criptografía declarativa — demostrado por AT-07 (VERDE fabricado, log sha256 aa1b07b7…); cierre real diferido con triggers T1-T4 (ADR-022). | ADR-HSM-ENTORNO-UMBRAL-1261: la frase 'clave simétrica embebida' es histórica; la clave raíz vigente se lee de la variable de entorno de la clave raíz —nombre exacto en el motivo de la spec— y no viaja en el paquete. H15 no se cierra: el proceso/root puede leerla y sigue sin HSM/KMS ni no-repudio. [RE-ACOTADA 1807] HMAC-SHA256 y cadena de bloques ya operan con la llave padre en mano; Ed25519/HSM queda reservado para no-repudio, no para integridad. | 2026-11-02 | condicion: llave externa; HMAC cadena | revisada |
+| DEUDA-H16 | H16 | diario_residual | Con el ancla de prefijo del manifiesto firmado (ADR-015 enmienda fase 5), las filas del diario del juez AÑADIDAS tras la publicación (id > hasta_id) siguen siendo borrables sin detección: el event-sourcing vivo exige append posterior a la firma. Mitigación: cada publicación re-ancla hasta el último id (el vector F09 lo demuestra en copia). · Techo formalizado por ADR-025 (fase 13): diario residual por diseño event-sourcing — ancla de prefijo del manifiesto; compactar destruiría evidencia. | ADR-CHECKPOINT-BLOCKS-1244: dise?o de bloque por corrida autorizado; implementaci?n y ancla externa pendientes. [RE-ACOTADA 1807] H4 cubre bloque por corrida, cobertura exacta y prev_hash; H16 queda SOLO en el ancla externa del head (publicar block_hash fuera del paquete). No se paga dos veces. [ANCLA 1808] tgd_anchor.py entrega el ancla encadenada (GSH + digest del manifiesto + head) firmada con la llave padre; falta publicarla por canal separado. H4 ya cubre bloque/cobertura/prev_hash. · CERRADA 2026-12-03: ANCLA_EXTERNA_0005.json publicada como asset 824858299 (sha256 aa428dceb870bf29999ea27dcdd6b525303789f317e6fa4195f7707ec950e49f) en release v21-audit-16cd5296 | 2026-11-03 | condicion: ancla externa publicada | cerrada |
+| DEUDA-H18 | NEW-A-residual | evidencia_viva | La evidencia VIVA de la fase en curso (04_Evidencia_Correcciones/tgd_logs_v5_fix: logs de aceptación y batería) se escribe DESPUÉS de cada publicación y no puede anclarse en el manifiesto que la precede — análoga al apéndice del diario (DEUDA-H16). Mitigación: cada publicación re-ancla la carpeta completa una vez congelada; el canal externo (hash del zip) cubre la entrega final. FASE 6: la evidencia viva pasa a tgd_logs_v6_fix/ (fase 6); tgd_logs_v5_fix quedó congelada y bajo ancla al cerrarse la fase 5. La zona sin ancla sigue siendo la falsificación más barata del paquete (los logs de la fase en curso son reescribibles sin re-firma) — declarada, no maquillada. · Techo formalizado por ADR-025 (fase 13): evidencia viva de la fase en curso — exclusiones EVID_VIVAS por directorio y nombre (protocolo de publicación). | #610: 4 instancias medidas de evidencia viva anclada por hash que cambio legitimamente: A1A10, ADVERSARIAL-INERCIAL, PATTERN-ESTRUCTURAL (estado/*.json) y MAPA-B (mapa actualizado por #607/O0). Remedio unico: snapshot congelado en el momento de la cita; jamas anclar el archivo vivo. AUDIT-HASH-HISTORICO y AUDIT-HASH-MAPA-B quedan consolidadas aqui. | ADR-CHECKPOINT-BLOCKS-1244: snapshots inmutables y resoluci?n por hash/finding autorizados; siete hashes hist?ricos siguen irrecuperados. [CIERRE 220] evidencia viva re-anclada tras cada amend 1264-1267; manifest publica 801 archivos de evidencia estable; la carpeta 04_Evidencia_Correcciones se re-ancla en cada publicacion | 2026-11-03 | cada publicación re-ancla; revisar en fase 6 | cerrada |
+| DEUDA-H20 | H20 | nucleo_limpio | CORE-LIMPIO-ROJO-ESPERADO: el núcleo limpio nace con validate en ROJO esperado (los checks F/A exigen las filas de gobernanza del proyecto: P8, D1–D9, ADR-003, clave_caché…); el protocolo de onboarding (SKILL_TGD_ONBOARDING.md, paso 3) las crea por changesets y el ROJO se apaga con el mapeo. No es un defecto del motor: es el estado 'caos' hecho visible por diseño. FASE 7.5: el núcleo ya no nace en ROJO-esperado por datos ausentes en proyectos ajenos — la parametrización NEW-04/ADR-017 permite el veredicto completo con nombres propios (P19); el ROJO de origen del NÚCLEO recién vaciado (antes de su onboarding) sigue siendo el estado legítimo declarado. · Techo formalizado por ADR-025 (fase 13): núcleo ROJO-esperado al nacer — documentado en README_MICROTEST (interpretación por contexto, v11.2). | O2: plazo 2026-12-15 escrito por la op (antes NULL). | instrumento por ADR-EVOLVE-SCHEMA-1232: n?cleo fresco schema 12, 1 spec de fundaci?n, D5/manifiesto conformes y validate 38/62 ROJO esperado con NEW-01/02/03/06 verdes. La deuda sigue revisada: el ROJO de datos es comportamiento declarado, no cierre por decreto. [RE-VENTANA 221] el ROJO de datos es techo declarado (ADR-025); sin predicado de cierre, no se cierra por decreto [CIERRE 1806] ADR-LIMITES-DISENO-1806: el nucleo limpio nace ROJO-esperado; el onboarding lo apaga. No es defecto del motor. | 2026-11-03 | limite de diseno aceptado | cerrada |
+| DEUDA-H21 | ⑤b/H15 | identidad_de_operador | Deuda ABIERTA (ADR-014) que la Fase 7.5 NO cierra y declara: la memoria NO resuelve la identidad de operador y NO puede heredar la clave. Mitigación del lado memoria: la lista prohibida del compilador (ninguna clave viaja en la bóveda). La defensa sigue siendo el canal externo (ahora 4 valores: + sha256 de la bóveda). · Techo formalizado por ADR-025 (fase 13): identidad de operador declarativa — bloqueada por H15; cierre diferido con ADR-022 (triggers T1-T4). | O2: plazo 2027-01-15 escrito por la op (antes NULL). [CONDICION 1807] la identidad de operador depende de la llave externa; no hay fecha de calendario. | 2026-11-03 | condicion: llave externa del Propietario | revisada |
+| DEUDA-H22 | ⑥/META-6 | diario_sin_cuotas | Cuotas e índice completo del diario SIGUEN como deuda con plazo: la Fase 7.5 solo adelanta parcialmente el índice estructurado (pattern_upsert exige origen con referencia verificable); las cuotas de retención NO se maquillan como cerradas. | O2: plazo 2026-12-15 escrito por la op (antes NULL). | ADR-CHECKPOINT-BLOCKS-1244: ?ndice y bloques proceden; cuotas/rotaci?n requieren pol?tica externa. [RE-VENTANA 221] cuotas/rotacion requieren politica externa; alineado con DEUDA-SIN-CUOTAS [CONDICION 1807] cuotas/retencion: la politica es segmentacion append-only con resumen firmado; no se borra el diario. [CIERRE 1808] ADR-SEGMENTACION-DIARIO-1808: el diario no se compacta; se segmenta por checkpoint_blocks y el head se ancla externamente con la llave padre. Cuota = tamano de segmento. | 2026-11-03 | politica de segmentacion 1808 | cerrada |
+| DEUDA-H23 | La telemetría del motor es señal difícil de falsificar, no criptografía de operadores | identidad_de_operador | ADR-019 §10: la variante ⑤b (operador legítimo con la clave fabrica contenido) no la resuelve la telemetría; la defensa sigue siendo el gate de export y la auditoría. Límite declarado, no escondido. · Techo formalizado por ADR-025 (fase 13): atribución de rechazos suplantable (AT-06) — bloqueada por H15; ADR-022. | O2: plazo 2027-01-15 escrito por la op (antes NULL). [CONDICION 1807] la atribucion de rechazos depende de la llave externa; no hay fecha de calendario. | 2026-11-04 | condicion: llave externa del Propietario | revisada |
+| DEUDA-H24 | NEW-06 USO_GOBERNADO es sustantivo solo con datos: un núcleo recién nacido con SCHEMA_V4 y sin filas de uso no puede demostrar el denominador | nucleo_limpio | ADR-019 §9a: análogo exacto de DEUDA-H20 — el núcleo nace ROJO-esperado en los checks de datos hasta su onboarding; NEW-06 verifica ESTRUCTURA V4 (tablas, guard, CHECKs) también en vacío. · Techo formalizado por ADR-025 (fase 13): NEW-06 sin denominador en núcleo recién nacido — mismo régimen que H20. | O2: plazo 2026-12-15 escrito por la op (antes NULL). | instrumento por ADR-EVOLVE-SCHEMA-1232: NEW-06 estructural VERDE en n?cleo vac?o schema 12; 0 usos/0 outcomes siguen sin denominador sustantivo. No se cierra por decreto. [RE-VENTANA 221] NEW-06 sin denominador en nucleo recien nacido (ADR-019 9a); no se cierra por decreto [CIERRE 1806] ADR-LIMITES-DISENO-1806: NEW-06 estructural VERDE en vacio; el denominador nace con el primer changeset. No se simula. | 2026-11-04 | limite de diseno aceptado | cerrada |
+| DEUDA-H25 | El piso ε de exploración del Buscador usa muestreo determinista por semilla (reproducibilidad de batería), no aleatoriedad criptográfica | criptografia_declarativa | ADR-019 §5d: ε=0.1 con random.Random(semilla=prior+id) para que la batería sea reproducible; un atacante que conozca la semilla puede predecir el slot de exploración. Aceptable: el piso es de exploración, no de defensa. · Techo formalizado por ADR-025 (fase 13): semilla ε predecible — bloqueada por H15; ADR-022. | O2: plazo reservado (Propietario) escrito por la op (antes NULL). | ADR-H25-REFUTADO-1235: AST sin random/Random, orden determinista por peso/frecuencia/id y ausencia de rama epsilon; prueba PROOF_H25_REFUTACION_1234.log. No cierra la familia HSM/KMS. | 2026-11-04 | reservado (Propietario) | cerrada |
+| DEUDA-HIJO-BATERIA-BASE | La bateria del hijo v11 ya era 67/95 antes del upgrade H10 | bateria_hijo | La copia sin cambios (HIJO_BASE) dio 67/95 y la copia con upgrade (HIJO_225, workers=4) dio 67/95 con exactamente las mismas 28 fallas: P12, P23.9, P23.12, P24.8, P24.9, P24.2, P24.6, P24.7, P25.23, P26.1-P26.11/P26.13/P26.14, P27.11, P27.13, P29-P32. Causas: faltan los patrones PAT-GOB-CONC-001 y PAT-RES-FK-010 en system_patterns; el check HIJO-VERIFIED no reconoce copias que no se llaman 08_Hijo; los specs del broker no declaran impacto. No es regresion del upgrade. · #1893: aplicados en el hijo vivo los fixes del ciclo 226 (check 47 resuelve copias por la raiz del arbol; preflight compara drift con ast_sha256; sembrados PAT-GOB-CONC-001, PAT-RES-FK-010 y PAT-ARQ-CAP-007). Bateria 69/95 (antes 67/95): 2 resueltas (P23.9, P24.2), 0 nuevas. Quedan 26 fallas de tests/insumos del hijo (P26.x FK del broker, P24.x/P25.23/P27.13 ciclos, P12 y familia F16 P29-P32) que exigen adaptar los tests/seed, no el motor. · #1895: cerrada con 95/95 en el hijo vivo (GSH 931d5e5c, changesets 31-38, validate 53/53). Las 26 fallas se clasificaron A=24 (arnes/codigo del hijo), B=2 (fixture de capacidad declarada), C=0 (ninguna capacidad no declarada); cero retiros y denominador 95. Fixes: --publicar en el arnes, writer GOB1 del hijo, LIKE nativo, key JEV mock, mutacion AST, hash portatil, snapshot nativo, battery_proof. Los 3 patrones de 226 se re-fundaron en evidencia del hijo (#38) y pattern_upsert preserva success_count. | 2026-12-03 | cerrada: 95/95 con 4 workers | cerrada |
+| DEUDA-HIJO-H1-PARIDAD | H10: H1 (batería paralela) no se puede heredar al hijo v11 sin upgrade de entrega/grafo | herencia_hijo | ensayo en copia: 48 contratos, validate 50/53; OBS-1 porque el hijo v11 no tiene delivery_insert para registrar la nueva entrega y OBS-2 porque faltan 2 aristas usa y el amend v11 no invoca reparar_derivacion_usa. El runner H1 no es la causa; el hijo vivo NO se modificó. · #1890 OBS-3: el ensayo de bateria en la copia del hijo v11 falla con AttributeError (_snapshot_raiz): su tgd_battery no expone la API que el runner paralelo necesita. El upgrade del hijo debe incluir (a) reparar_derivacion_usa en contract_sync, (b) delivery_insert o paquete de instalacion nuevo, (c) adaptador de la API de bateria; despues 95/95 y 9/9. · #1892: upgrade aplicado en el hijo vivo (GSH f4195931): reparar_derivacion_usa en contract_sync, delivery_insert con V4_INSTALACION y runner paralelo con snapshot propio; validate 53/53; micro-test 9/9; HIJO-VERIFIED 9/9 en el padre. La bateria da 67/95, identica a la base 67/95 (0 nuevas, 0 resueltas): el runner queda presente con default serial; el 95/95 literal queda bloqueado por DEUDA-HIJO-BATERIA-BASE. · #1895: cerrada; el hijo vivo tiene el runner H1 (snapshot propio, _SNAP), default 1 (serial) por politica y 95/95 con 4 workers; validate 53/53, micro-test 9/9, padre HIJO-VERIFIED 9/9. | 2026-12-03 | cerrada: runner presente; 95/95 paralelo 4 | cerrada |
+| DEUDA-MEM-TELEMETRIA | tgd_memory --confirmar-consulta crea un changeset por consulta con motivo 'Fase 8 · telemetria...' — sin fase rastreable (cae en SIN-FASE), sin task ancla y sin spec; GATE-PLAN lo caza como eslabon sin cierre (medido: #530 y #531) | ley_motor | Cierre: que el op (a) herede la fase del changeset/sesion en curso, (b) cree su propia task ancla, o (c) registre la consulta sin crear changeset. Mientras: cada consulta confirmada exige ancla manual (este changeset). | CIERRE MEDIDO (O3): el hallazgo 'sin task ancla' quedo REFUTADO por la fuente: la op de memoria (linea 124) crea id_tarea=MEM-TELEMETRIA-<cid>; la copia preservada de P24.7 muestra tasks MEM-TELEMETRIA-585 con fase F22-Q-V8.5 anclada al changeset 585 de telemetria, y GATE-PLAN no nombra #585 (solo #586, el caso CONSTRUCTOR). Condicion (b) cumplida. | 2026-11-15 | proximo uso de --confirmar-consulta | cerrada |
+| DEUDA-MOLDE-VIVO-72 | Hijo fresco desde molde vivo: validate 61/72 (11 rojos: F09, A01, A03, NEW-02, NEW-03, PREFLIGHT, OBS-1, HIJO-VERIFIED, AGENTS-NUCLEO, CAP-01, CAP-05); instalacion fail-closed verificada (activar, pared, refuerzos R1-R8, microtest 9/9) | herencia_hijo | Los checks del motor vivo que asumen dominio o artefactos de taller (bindings A01/A03, AGENTS.md firmado, paquete hijo evolutivo, ZIP de entrega OBS-1, mapa de capacidades CAP) nacen rojos en el hijo agnostico sin dominio sembrado; NEW-02/NEW-03/PREFLIGHT ya eran rojos con el molde anterior. Los remedia la gobernanza propia de cada hijo, no el molde. | 2026-12-10 | 2027-06-30 | declarada |
 | DEUDA-N03 | N03 | escritores_no_declarados | Omisiones del auditor respecto de H08: además de D6, los almacenes D2 (P2.3 escribe la matriz de cobertura) y D9 (E2 escribe la resolución firmada) tenían escritores reales sin declarar. Corregido en esta misma enmienda declarando el multiconjunto completo en store_writers (ADR-013); la deuda queda como registro del hallazgo para el siguiente auditor. (Fase 4): los escritores omitidos por el auditor (D2: P2 y P2.3; D9: P2.3 y E2) están declarados en store_writers desde el changeset #16 y el check H08 los verifica en verde contra los flujos reales. Deuda cerrada. | 2026-11-02 | — | cerrada |
 | DEUDA-OPS-MUERTAS | P4.10 | operaciones_muertas | Los checks validan estado, no vida de operaciones del amend (lección de dependency_deprecate, changeset #14): una operación puede estar rota sin que ningún check lo note. Mitigación parcial: prueba P12 futura que ejerza cada operación al menos una vez en copia. · F15 (Evaluador 14): cerrada por ADR-026 §5 — P12 demostrado 25/25 en sandbox dual (VERDE 36/36); la aplicacion al real fue autorizada por enmienda ADR-026 | 2026-11-03 | fase 6 (prueba P12) | cerrada |
-| DEUDA-PATTERN-SIN-FORMAS | PATTERN_CONFORMANCE: 0 formas (36 operation con operation_type NULL) | ley_motor | El hardening P04 cierra el VERDE 0/0: ahora emite PATTERN_SIN_FORMAS (ROJO honesto). Condicion de cierre: sembrar operation_type en los 36 patrones operation + canonical_shape/semantic_rules por op; el check examinara 750 unidades post-umbral por primera vez. Fase propia G0-G6 (arbitro + AST + semantic_rules). | 2026-11-14 | fase propia (no en este lote) | declarada |
-| DEUDA-PREFLIGHT-DRIFT-ARCHIVO | _analisis_de_impacto compara file_sha256 del disco contra contracts.hash_codigo, que desde ADR-066 guarda el hash AST: todo contrato aparece 'driftado' y cada spec con contract_sync declara los 46 modulos (medido en #526: impacto.nodos = 46 modulos + nodos) | ley_motor | Sobre-declaracion conservadora (no produce falso VERDE: exige bateria de mas), pero vacia de contenido el blast-radius de las specs de motor. Cierre: comparar con ast_sha256 igual que el check ADVERSARIAL (i) y el manifiesto. | 2026-11-15 | proxima spec de motor | declarada |
+| DEUDA-PATTERN-SIN-FORMAS | PATTERN_CONFORMANCE: 0 formas (36 operation con operation_type NULL) | ley_motor | El hardening P04 cierra el VERDE 0/0: ahora emite PATTERN_SIN_FORMAS (ROJO honesto). Condicion de cierre: sembrar operation_type en los 36 patrones operation + canonical_shape/semantic_rules por op; el check examinara 750 unidades post-umbral por primera vez. Fase propia G0-G6 (arbitro + AST + semantic_rules). | COBERTURA PARCIAL MEDIDA (O2b, #586): PATTERN examina 624 unidades post-umbral; solo 215 (34.5%) tienen forma registrada (3 formas, todas de spec); 409 no se examinan (task_upsert 154, decision_upsert 57, criteria_insert 45, pattern_upsert 28, capability_upsert 28, …). O5-paso2 midio 16 divergentes al sembrar 22 formas. La autoria/ventana por forma es RESERVADA: el cierre exige decision del Propietario; hasta entonces el check declara 215/624, no total. | ADR-PATTERN-HASH-1237: drift de hash de 4 formas spec reparado; permanecen 1597 unidades sin forma y el chequeo a?n no publica denominador completa. | ADR-PATTERN-FORMS-1238: 21 tipos y 2 variantes suffix sembrados; PATTERN_CONFORMANCE 2137/2137 en prueba, negativa 1/2137 y ausencia 1617/2137. | ADR-PATTERN-COMPLETE-1239: 35 operaciones registradas cubiertas; 14 formas restantes a?adidas; puente individual y P32/P33 reparados; prueba integral 97/97. | 2026-11-14 | fase propia (no en este lote) | cerrada |
+| DEUDA-PREFLIGHT-DRIFT-ARCHIVO | _analisis_de_impacto compara file_sha256 del disco contra contracts.hash_codigo, que desde ADR-066 guarda el hash AST: todo contrato aparece 'driftado' y cada spec con contract_sync declara los 46 modulos (medido en #526: impacto.nodos = 46 modulos + nodos) | ley_motor | Sobre-declaracion conservadora (no produce falso VERDE: exige bateria de mas), pero vacia de contenido el blast-radius de las specs de motor. Cierre: comparar con ast_sha256 igual que el check ADVERSARIAL (i) y el manifiesto. | CIERRE MEDIDO (#590): antes 48/48 contratos con file_sha != hash AST y toda spec con contract_sync declaraba 48 tocados + 92 requeridos; despues 0 tocados + 0 requeridos (O1_SANDBOX.json) y la negativa muta un modulo real -> 1 tocado. La comparacion es ahora ast_sha256. P25.28 aislado 9.859 ms max / 7.736 ms media: el drift no era su causa (P25.28 no usa contract_sync); el umbral sigue RESERVADO. | 2026-11-15 | proxima spec de motor | cerrada |
 | DEUDA-PROOF-FRESCURA | el battery_proof de una spec no declara el estado (GSH) sobre el que corrio: un log viejo satisface ADVERSARIAL-VERIFIED. Caso medido: la prueba de #525 citaba un log de 2026-11-13 16:05 (95/95) copiado con el arbol, anterior al lote; la corrida real del estado #525 da 69/95 (0 regresiones vs baseline 69/95) | ley_motor | Cierre: battery_proof {bateria, log, gsh} y el check coteja gsh contra el estado del changeset (o la frescura: mtime del log posterior al padre). Mientras: cada lote verifica la frescura a mano y el log se preserva junto al paquete. — CERRADA 2026-11-15 por ADR-076/checks 60-61: log_sha256 + ventana temporal UTC y prohibicion de conversiones naive | 2026-11-15 | proximo lote que anada un proof | cerrada |
-| DEUDA-SIN-CUOTAS | P9.8 | diario_sin_cuotas | defect_log crece 30 filas por corrida del validador sin compactación, cuotas ni timeouts; compactar destruiría evidencia (event sourcing del veredicto). Umbral de revisión declarado: ~10⁴ filas. · F15 (Evaluador 14): umbral ~10⁴ cruzado (12505 filas en el zip v13); techo formalizado por ADR-026 §6 (compactar destruiria evidencia); HSM/KMS pasa a evaluacion por errata ADR-022 (T1 activo) | 2026-11-03 | revisar al superar 10^4 filas | revisada |
-| DEUDA-SIN-IDENTIDAD-DE-OPERADOR | A7 | identidad_de_operador | El motor no distingue operador legítimo de atacante: la clave de firma viaja dentro del perímetro que defiende y las puertas legítimas (changespec + amend + views + manifest) fabrican un paquete VERDE completo con contenido arbitrario (ataque A7; límite ADR-014⑤b demostrado extremo a extremo). Mitigación operativa: el propietario publica el hash del STATE_MANIFEST de cada fase por un canal EXTERNO al paquete; esa cadena es lo único que un poseedor del paquete no puede falsificar. | 2026-11-03 | hoja de ruta de producción (junto a DEUDA-H15) | declarada |
-| DEUDA-V52-CUSTODIA-01 | CUSTODIA-01 | custodia_durable | Linaje V5/V5.1 (355/222113dc) irrecuperable: 0/52 BDs; audit_v41 evaporado. Condición de cierre: ninguna (perdido); el congelado evita la 6ª pérdida. | 2026-11-11 | permanente | declarada |
-| DEUDA-V52-CUSTODIA-02 | CUSTODIA-02 | custodia_durable | H-04 confirmado real: llave hex64 del hijo V6 embebida en prosa → validate ROJO 48/51. Corrección F2: LLAVES/*.txt una línea hex64. | 2026-11-11 | V5.2 F2 | declarada |
-| DEUDA-V7-CICLO-REGISTRO | V7-R1 | observabilidad | El ciclo G0→G6 se registra en audit_reasoning (28 filas tras V5.2): V7 añade ≥4 filas por tarea hasta cerrar la brecha 12→117 hallazgos. | 2026-11-11 | V7 F10 | declarada |
-| DEUDA-V7-MOTOR-AST | V7-M1 | ley_motor | hash_codigo ancla el módulo completo → churn del árbitro (56/342 = 16,4% medido). Anclar al AST de op_<name>. Condición de cierre: enmienda del motor en un linaje donde el motor sea mutable (en V7 el motor es intocable: 43/43 byte-congelado). | 2026-11-11 | enmienda futura | declarada |
-| DEUDA-V7-PROOF-GSH | V7-M2 | ley_motor | battery_proof no liga el proof al estado (gsh == state_hash_before). Condición de cierre: igual — exige motor mutable. | 2026-11-11 | enmienda futura | declarada |
-| DEUDA-V8-HISTORIA-NULL | V8-F2-M2 | observabilidad | 110/304 hallazgos heredados (fases previas al umbral V8) nacieron sin veredicto — ventana: audit_findings.veredicto IS NULL GROUP BY tipo (55 hallazgo, 39 mejora, 7 test, 3 ataque/deuda/techo). No amnistía: deuda nombrada; el check CERTEZA-SIN-NULL los deja fuera de su ventana pero el T.11 del informe los cita. | 2026-11-11 | llenado progresivo por el juez | declarada |
-| DEUDA-V82-AVISOS-H7 | 88 avisos H7/H8/H10 en el código vivo (IDs de decisión citados como valores y claves de binding repetidas en el módulo común): advertencias declaradas, no bloqueantes — el gate exige 0 bloqueantes | calidad | además: H7 dominios en docstrings del detector (whitelist con motivo), H10 claves compuestas duplicadas por diseño del diccionario de semillas | 2026-11-11 | — | declarada |
-| H9-LISTA-NEGRA | H9 detecta comandos POSIX por enumeracion (grep/sed/chmod/tee/find/sha256sum) | calidad | La propiedad es 'comando externo sin guarda de plataforma'. Mientras sea lista, el proximo comando POSIX no listado pasa (md5sum/awk/cut). Cierre: detector por propiedad + negativa md5sum/awk/cut sin guarda -> ROJO; con guarda -> VERDE. | 2026-11-17 | 2026-11-20 | declarada |
-| HIJO-MANIFIESTO-VIEJO | 08_Hijo conserva el tgd_manifest.py sin --publicar; una invocacion sin args en el hijo todavia publica | evidencia_anclada | el hijo se regenera desde el padre; hasta entonces su copia conserva el comportamiento viejo; cierre: regenerar y verificar --verificar/no-args | 2026-11-16 | 2026-11-18 | declarada |
+| DEUDA-SIN-CUOTAS | P9.8 | diario_sin_cuotas | defect_log crece 30 filas por corrida del validador sin compactación, cuotas ni timeouts; compactar destruiría evidencia (event sourcing del veredicto). Umbral de revisión declarado: ~10⁴ filas. · F15 (Evaluador 14): umbral ~10⁴ cruzado (12505 filas en el zip v13); techo formalizado por ADR-026 §6 (compactar destruiria evidencia); HSM/KMS pasa a evaluacion por errata ADR-022 (T1 activo) | REVISION (O1, 2026-11-18): defect_log 51421 filas (max id 51421); el umbral ~10^4 se cruzo 5x. El diario es append-only y el manifiesto ancla el prefijo (hasta_id + sha256); compactar romperia el ancla (H16). Se re-declara el umbral 10^5 con plazo 2027-01-31; la retencion/rotacion exige ADR propio. | ADR-CHECKPOINT-BLOCKS-1244: medici?n y bloques proceden; retenci?n/archivo quedan reservados. | ADR-HSM-ENTORNO-UMBRAL-1261: 10^5 es el umbral operativo de retención/rotación; el trigger HSM T1 sigue siendo 10^4 y ya cruzado. No hay reinicio ni prórroga de HSM. [CONDICION 1807] el diario no se compacta; la cuota se gobierna por segmentos con raiz firmada y el log completo se conserva. [CIERRE 1808] ADR-SEGMENTACION-DIARIO-1808: sin compactacion destructiva; segmentos con raiz firmada y ancla externa; el log completo se conserva. | 2026-11-03 | politica de segmentacion 1808 | cerrada |
+| DEUDA-SIN-IDENTIDAD-DE-OPERADOR | A7 | identidad_de_operador | El motor no distingue operador legítimo de atacante: la clave de firma viaja dentro del perímetro que defiende y las puertas legítimas (changespec + amend + views + manifest) fabrican un paquete VERDE completo con contenido arbitrario (ataque A7; límite ADR-014⑤b demostrado extremo a extremo). Mitigación operativa: el propietario publica el hash del STATE_MANIFEST de cada fase por un canal EXTERNO al paquete; esa cadena es lo único que un poseedor del paquete no puede falsificar. [CONDICION 1807] sin no-repudio de operador; la integridad HMAC/cadena no sustituye la identidad. | 2026-11-03 | condicion: llave externa del Propietario | declarada |
+| DEUDA-V52-CUSTODIA-01 | CUSTODIA-01 | custodia_durable | Linaje V5/V5.1 (355/222113dc) irrecuperable: 0/52 BDs; audit_v41 evaporado. Condición de cierre: ninguna (perdido); el congelado evita la 6ª pérdida. [PERMANENTE 1806] linaje V5/V5.1 perdido 0/52 BDs; condicion de cierre: ninguna. El congelado evita la 6a perdida. | 2026-11-11 | permanente | declarada |
+| DEUDA-V52-CUSTODIA-02 | CUSTODIA-02 | custodia_durable | H-04 confirmado real: llave hex64 del hijo V6 embebida en prosa → validate ROJO 48/51. Corrección F2: LLAVES/*.txt una línea hex64. | cerrada por ADR-CIERRE-DEUDAS-1135: validate 62/62; ANTI-HARDCODEO 0 bloqueantes; sin reescribir historia. | 2026-11-11 | 2026-11-25 | cerrada |
+| DEUDA-V7-CICLO-REGISTRO | V7-R1 | observabilidad | El ciclo G0→G6 se registra en audit_reasoning (28 filas tras V5.2): V7 añade ≥4 filas por tarea hasta cerrar la brecha 12→117 hallazgos. | avance por ADR-AUDIT-RUNNER-1222: paso can?nico con helper idempotente y check prospectivo ?4 filas por TAREA-CICLO-*; umbral #1223. Prueba completa en copia con bater?a 97/97 y F5 conforme. Hist?rico 133 razonamientos/1008 hallazgos (982 sin razonamiento) no se reconstruye; cierre hist?rico reservado. | correcci?n por ADR-AUDIT-RUNNER-CORR-1223: arista a ADR-063 deprecada, ADR-060 enlazada, diagn?stico UTF-8 limpio y dependientes inexistentes filtrados del impacto. Runner prospectivo activo. | instrumento F4 corregido por ADR-F4-EVIDENCIA-1226: A/B copian la evidencia del taller; prueba A/B=0, rollback y vivo intacto. El reintento 189 s?lo ocurre con base verde. [CIERRE 220] helper idempotente registrar_auditoria_ciclo aplicado a TAREA-CICLO-1262/1264/1265/1266/1267 con 4 filas cada una; total 20 filas en audit_reasoning; check prospectivo >=4 por tarea implementado y verde | 2026-11-11 | V7 F10 | cerrada |
+| DEUDA-V7-MOTOR-AST | V7-M1 | ley_motor | hash_codigo ancla el módulo completo → churn del árbitro (56/342 = 16,4% medido). Anclar al AST de op_<name>. Condición de cierre: enmienda del motor en un linaje donde el motor sea mutable (en V7 el motor es intocable: 43/43 byte-congelado). | cerrada por ADR-CIERRE-DEUDAS-1135: contract_scan VERDE, 0 drift; AST vigente anclado. | 2026-11-11 | 2026-11-25 | cerrada |
+| DEUDA-V7-PROOF-GSH | V7-M2 | ley_motor | battery_proof no liga el proof al estado (gsh == state_hash_before). Condición de cierre: igual — exige motor mutable. | cerrada por ADR-CIERRE-DEUDAS-1135: ADV-POR-CHANGESET VERDE; 0 drift sin declarar. | 2026-11-11 | 2026-11-25 | cerrada |
+| DEUDA-V8-HISTORIA-NULL | V8-F2-M2 | observabilidad | 110/304 hallazgos heredados (fases previas al umbral V8) nacieron sin veredicto — ventana: audit_findings.veredicto IS NULL GROUP BY tipo (55 hallazgo, 39 mejora, 7 test, 3 ataque/deuda/techo). No amnistía: deuda nombrada; el check CERTEZA-SIN-NULL los deja fuera de su ventana pero el T.11 del informe los cita. [PERMANENTE 1806] 110 hallazgos heredados sin veredicto; el diario es append-only y no se reescribe. Sin condicion de cierre. | 2026-11-11 | permanente | declarada |
+| DEUDA-V82-AVISOS-H7 | 88 avisos H7/H8/H10 en el código vivo (IDs de decisión citados como valores y claves de binding repetidas en el módulo común): advertencias declaradas, no bloqueantes — el gate exige 0 bloqueantes | calidad | además: H7 dominios en docstrings del detector (whitelist con motivo), H10 claves compuestas duplicadas por diseño del diccionario de semillas | O2: plazo 2026-12-01 escrito por la op (antes NULL). | revisada por ADR-WHITELIST-1221: whitelist 0/2?2/2 efectiva; 90?84 avisos H7/H8/H10, 0 bloqueantes. Negativa de clave inexistente, whitelist vac?a y H1 real. No se declara cerrada: no hay predicado de cierre ni aceptaci?n del residual. | reconciliado por ADR-V82-1227: residual actual 84 avisos H7/H8/H10, 2 archivos exentos con motivo, 0 bloqueantes. La whitelist ya es efectiva; el residual no se cierra por decreto y mantiene plazo 2026-12-01. | ADR-V82-CONTEXT-1243: 84 avisos reclasificados por contexto; H10 mantiene negativa de valor real y H8 valida default seguro; prueba integral 97/97. | ADR-V82-H8-SAFE-1245: residual H8 del scanner cerrado; 0 avisos H7/H8/H10. | 2026-11-11 | 2026-12-01 | cerrada |
+| GATE-TECHO-DECLARACION | 18 de 61 checks verifican DECLARACION (7 de texto puro: F03/F04/F06/F13/A01/A03/A04; 11 estructurales: F05/F07/F08/F10/F11/F12/F14/A02/DFD-3/DFD-5/NEW-04); 43 verifican CUMPLIMIENTO. El gate no distingue en su mensaje | cobertura | Cierre: elevar los 18 a cumplimiento o marcar cada uno DECLARACION/CUMPLIMIENTO en su linea; mientras el gate declara 18/61 (techo 29.5%) | O3 (techo cruzado): 18 declaracion + 1 vacuo (CAP-02, 0/23 COMPLETA) + 42 cumplimiento efectivo; el 61/61 no se lee como 61 cumplimientos. | O4 (techo medido): 18/61 declaración = 7 texto puro (F03/F04/F06/F13/A01/A03/A04) + 11 estructural (F05/F07/F08/F10/F11/F12/F14/A02/DFD-3/DFD-5/NEW-04); 43 cumplimiento. No se eleva sin prueba nueva; el techo se declara 18/61. | cerrada por ADR-GATE-CLASIFICACION-186: 62 checks etiquetados (18 DECLARACION, 44 CUMPLIMIENTO) en su l?nea. | 2026-11-17 | 2026-11-25 | cerrada |
+| GOBERNADOR-SIN-CHECK | el gobernador (checkpoint veraz + pago a/b/c) vive en un script externo; no es check del gate y no tenia fila en debts/capabilities (pieza invisible) | observabilidad | Cierre: integrarlo como check del core o declararlo externo con ventana y evidencia; mientras su verificacion no tiene denominador en el gate | TREN_144 persistido y consumido; continuidad verificada. | 2026-11-17 | 2026-12-31 | cerrada |
+| H9-LISTA-NEGRA | H9 detecta comandos POSIX por enumeracion (grep/sed/chmod/tee/find/sha256sum) | calidad | La propiedad es 'comando externo sin guarda de plataforma'. Mientras sea lista, el proximo comando POSIX no listado pasa (md5sum/awk/cut). Cierre: detector por propiedad + negativa md5sum/awk/cut sin guarda -> ROJO; con guarda -> VERDE. | #613: H9 por propiedad AST; 1 violacion real (ps aux en tgd_scanner_contexto) corregida con guarda sys.platform; negativa 4/4 + motor 0 H9 en PROOF_612_H9.log. | 2026-11-17 | 2026-11-20 | cerrada |
+| HIJO-CHECK-RUTA-EVAL | el check HIJO-VERIFIED del hijo usa la ruta absoluta /home/z/my-project/eval_f16/cierre/hijo_estado.json; en Windows no existe y el hijo queda 52/53 (el padre sigue 61/61) | portabilidad | Cierre: portar la ruta a relativa/configuracion del hijo y verificar 53/53 en su propia puerta; el manifiesto del hijo ya esta regenerado (GSH e04f33ba). | CIERRE MEDIDO (O5): el check del hijo ya resuelve su registro con ruta relativa (_AQUI_HIJO/04_Evidencia_Correcciones/microtest_scoreboard.json) y usa la funcion robusta (microtest/fases + /08_Hijo/); hijo #19 GSH bcd55d8a, validate 53/53 (exit 0), manifiesto republicado (HMAC 93d1f185); padre 61/61. | 2026-11-18 | 2026-11-25 | cerrada |
+| HIJO-MANIFIESTO-VIEJO | 08_Hijo conserva el tgd_manifest.py sin --publicar; una invocacion sin args en el hijo todavia publica | evidencia_anclada | el hijo se regenera desde el padre; hasta entonces su copia conserva el comportamiento viejo; cierre: regenerar y verificar --verificar/no-args | CIERRE MEDIDO (O1): hijo #18 GSH e04f33ba, manifiesto c0ec97f9, 47 contratos; --verificar VERDE y sin-args no escribe (sha identico); el manifiesto del PADRE en el hijo da ROJO; el padre sigue 61/61. | 2026-11-16 | 2026-11-18 | cerrada |
+| HISTORIA-CIERRE-655 | el cierre del #655 fue sobrescrito por el #656: la ruta de salida era un literal copiado y el registro no cotejaba la identidad del cierre | deuda | {"comando": "python herramientas_externas/cierre_656_c22.py", "salida": "estado/CIERRE_655.json quedó con changeset 656 (N/N 10, C22 13/13); el cierre del #655 (N/N 9, C19 17/18, faro 0.3913, zip 2e622e07) perdió sus bytes", "alternativas": ["(a) estado/CIERRE_655.out (2516 B): solo los campos visibles, no el JSON completo", "(b) estado/INFORME_CICLO_32.json + PANORAMA_CALIDAD_655.json + registro paso 61: reconstruyen las cifras pero no el orden ni los hashes internos", "(c) TGD_Audit_Package_v6.zip (2e622e07): es el paquete del #655, no el cierre"], "por_que_no": "la ruta de salida era un literal copiado del cierre anterior; el nid no gobernaba la ruta y el registro no cotejaba la identidad del artefacto", "condicion": "CIERRE_655 reconstruido con sha original declarado + guards de identidad en runner y registro + escritor O_EXCL + PROOF_657_PREVENCION + re-firma; validate 62/62", "ventana": "2026-12-15", "precedente": "historia intacta (ADR-015), INTEGRIDAD-DECISION (ADR-050), registro como enforcement (ADR-112)"} | cerrada por ADR-CIERRE-RUNNER-1195: bucle_tren verifica y restaura cierres; prueba de sobrescritura conforme. | 2026-11-20 | 2026-11-27 | cerrada |
+| IMPACTOS_NO_VISIBLES_282 | 282 impactos no_visible_por_tipo (215 nodos) sin tipo en el grafo | deuda | {"medicion": "282 filas rol=no_visible_por_tipo (215 nodos) de 21,429 impact_analyses", "resto": "21,147 filas tipadas (tocado/dependiente/dependiente_transitivo) sobre el grafo", "condicion": "tipar o resolver en el ciclo 30; no se borra la historia", "ventana": "2026-11-19 · ciclo 29", "precedente": "C10 1/4; ADR-004 grafo de impacto; H07/OBS-2 verdes"} | avance por ADR-IMPACT-CRIT-1220: 123 filas hist?ricas tipo:criteria (119 nodos) sobre 498 no_visible_por_tipo; predictor corregido y fixture con tocado CRIT sin invisible. No se borra historia; cierre completo pendiente de deudas/metadatos. | reconciliado por ADR-IMPACT-190-1228: 507 filas no_visible_por_tipo (239 nodos); 123 (119 nodos) son tipo:criteria hist?rico. Predictor prospectivo ya no genera nuevas filas de criterio; no se borra historia. Cierre completo sigue pendiente de deudas/metadatos. | ADR-IMPACTO-APLICADOS-1240: filtro aplicado/abortado corregido; persiste el residual hist?rico no visible. [CIERRE 1739] causa prospectiva cerrada: debt_update y meta_set ya no generan no_visible_por_tipo; el residual historico (553 filas/253 nodos) queda como historia, no se borra ni se amnistia | 2026-11-19 | cerrada; residual historico declarado | cerrada |
+| JEV-GATE-SIN-LECTORES | C05 PARCIAL: endpoint JEV 401/403 y 0 lectores de gate; la pieza 'JEV integrado al gate' no tenia deuda propia (solo la capability C05) | cobertura_gate | Cierre: integrar C05 al gate con lector y negativa, o exencion declarada con ventana; mientras JEV no decide rutas del gate | cerrada por ADR-JEV-CIERRE-1180: lector advisory, productor v2, mock y calibraci?n real PASA/CUARENTENA con receipts. | 2026-11-17 | 2026-11-26 | cerrada |
+| LEYES-0.9158-BLOQUEADO | El compuesto 0,9158 exige 4 leyes y una capacidad más VERDE; ambas decisiones son reservadas | cobertura_gate | Cierre 111-117: 0,9158 de compuesto no alcanzable sin decisión reservada. leyes 257/285 = 0,9018; interconexion 261/285 = 0,9158; funcion 21/23 = 0,9130. Para 0,9158 hacen falta 4 leyes (261/285) Y una capacidad más VERDE (22/23), porque funcion quedaría como MIN en 0,9130. Leyes bloqueadas: BINARY 2/3 entregables sin archivo; IMPACT 86/310 specs sin filas; CONTEXT 1023 changesets sin agente/921 sin sesion; DEBT_EXPIRED PARED-SQL-PROSA vencida; DEBT_UNSIGNED sin dueno/firma; HUMAN_GATE 205 ADRs sin evaluador; PRINCIPLE 2 enmiendas sin nota; COBERTURA 9 specs/11 battery. Capacidad: C23 SIN_JUEZ (7/7 criterios) exige juez independiente; C09 DUPLICADA exige dedup. El tren no espera por reservadas; se registra y se para en 0,9018. | 120: C23-FUNC especificado (#1048). funcion 21/23 = 0,913; el juez de contexto no está implementado; el veredicto C23 sigue reservado. Leyes 259/285 = 0,9088. | 122: C23 COMPLETA/VERDE por JUEZ-C23-001; funcion 22/23 = 0,9565. leyes 259/285 = 0,9088; faltan 2 leyes para 261/285 y el compuesto sigue 0,9088. | 123: 6 techos declarados (BINARY, IMPACT, CONTEXT, HUMAN_GATE, DEBT_UNSIGNED, COBERTURA) con razon/ventana/precedente. leyes 259/285; el compuesto sigue 0,9088; 0,9158 exige 2 EJECUTADO reales, no techos. | Cerrada por ADR-FINAL (ADR-CIERRE-DEUDA-141, #1075): 270/285 leyes, 274/285 interconexión, MURO 15. | 2026-11-24 | 2026-12-31 | cerrada |
+| MICROTEST-ONBOARDED-PARCIAL | el test onboardeado del microtest FALLA: contexto parcial (61→59, CAP-05/GATE-PLAN) | deuda | {"comando": "python 04_Evidencia_Correcciones/onboarding/test_microtest_onboardeado.py", "salida": "CASO ONBOARDEADO: FALLO · contexto parcial · 61→59 · regresión [CAP-05, GATE-PLAN] · GSH intacto", "alternativas": ["(a) scoreboard/README: contexto parcial, ok=false", "(b) validate vivo 62/62 no alcanza al staging", "(c) el test copia el taller (parcial) y espera un onboardeado"], "por_que_no": "el staging no es onboardeado y el microtest usa specs que trip CAP-05/GATE-PLAN", "condicion": "reparar staging/contexto y specs; test VERDE onboardeado; MT-CONTEXTO -> C19 18/18", "ventana": "2026-12-15", "precedente": "HIJO-VERIFIED 9/9; README_MICROTEST v11.2; FIX_REPORT_MICROTEST_CONTEXTO"} | cerrada por #661: test onboardeado VERDE y C19 18/18 | 2026-11-19 | 2026-12-15 | cerrada |
+| MURO-13-TECHOS | 13 techos ratificados: ANCHOR_STALE, C-MULTIMEDIA_USB-MOD-10, C-MULTIMEDIA_USB-MOD-ACT, C-MULTIMEDIA_USB-MOD-CICLO, CACHE_KEY_AMBIGUOUS, CACHE_STALE, CRIT-067-1, CRIT-068-2, ENTREGA-AUTOCERT-C5, GATE_DOUBLE_MISMATCH, NUMBERING_GAP, ROOT_MISMATCH, SIGNATURE_INVALID | cobertura_gate | MURO con ventana 2026-12-31; no son EJECUTADO ni se amnist?an. Re-verificar con evidencia real. | actualizado por ADR-MANUALES-1191: CRIT-067-1 EJECUTADO con 5 manuales y F11_ops; permanecen 12 techos. | reconciliado por ADR-MURO-1224: censo vivo 7 TECHO_DECLARADO [ANCHOR_STALE, C-MULTIMEDIA_USB-MOD-10, C-MULTIMEDIA_USB-MOD-ACT, C-MULTIMEDIA_USB-MOD-CICLO, ENTREGA-AUTOCERT-C5, NUMBERING_GAP, SIGNATURE_INVALID]; todos con raz?n/ventana/precedente. No son EJECUTADO ni se amnist?an; prerequisitos externos MURO. | ADR-TECHOS-VIGENTES-1233: 7/7 techos con excepci?n activa, firma y ventana 2026-12-31; cobertura y manifiesto los vuelven exigibles. No son EJECUTADO. [REVISION 220] censo vivo: 7 TECHO_DECLARADO (ANCHOR_STALE, C-MULTIMEDIA_USB-MOD-10/ACT/CICLO, NUMBERING_GAP, SIGNATURE_INVALID, ENTREGA-AUTOCERT-C5) + 2 EXC-TECHO con firma (EVIDENCIA-365, TRAZABILIDAD-1102); CRIT-067-1 ejecutado; ventana 2026-12-31 [RE-VENTANA 221] 17 excepciones renovadas con supersede; techos vigentes hasta 2027-03-31 [CIERRE 1741] NUMBERING_GAP EJECUTADO por ADR-NUMBERING-GAP-1741: censo 12 (incluye 198), excepcion retired; quedan 6 techos externos (ANCHOR_STALE, C-MULTIMEDIA x3, ENTREGA, SIGNATURE_INVALID) · 5/6 techos superseded 2026-12-03: C-MULTIMEDIA x3 + ANCHOR_STALE + ENTREGA; queda SIGNATURE_INVALID (llave) | 2026-11-25 | 1 techo: SIGNATURE_INVALID (llave externa) | revisada |
 | O2-PRUEBA-DECISIVA | O2: clasificacion aplicada; la negativa decisiva (bateria x2 con NEW-02 VERDE) solo puede ejecutarse tras O3 | evidencia_anclada | dependencia logica O2->O3 declarada; se cierra con las corridas 2 y 3 · cerrada por medicion: RUN2 sha e4db0387… y RUN3 sha 16ae2bc7…, 75/95 con 20 fallas identicas, manifiesto da246b3b… identico antes/despues y --verificar VERDE | 2026-11-16 | 2026-11-17 | cerrada |
-| P25.28-LATENCIA-ABSOLUTA | P25.28 exige 50 ms absolutos por rechazo; mide la maquina | reproducibilidad_prevuelo | Una corrida dio max 334.265 ms y la re-ejecucion 5.688 ms. Propiedad: si es responsividad absoluta, el umbral va contra baseline anclada por sha, no contra la mediana de la propia corrida; si es outlier, umbral relativo o aviso declarado. Prohibido re-ejecutar hasta que pase: una sola corrida decide. | 2026-11-17 | 2026-11-20 | declarada |
-| PARED-SQL-PROSA | La pared aplica reglas de SQL y de rutas del motor al TEXTO de la decision | inconsistencia_pared_puerta | Un ADR no puede nombrar el archivo que corrige: #563 fue rechazado por PREFLIGHT_SQL_EN_SPEC/PREFLIGHT_RUTA_PROTEGIDA y se reescribio la prosa para pasar. Es la clase B5 (citar vs ejecutar). Cierre: la regla se aplica a operations, no a prosa; negativa en ambos lados; medir el alcance antes. Perimetro de seguridad: solo se presenta al Propietario. | 2026-11-17 | 2026-11-20 | declarada |
+| P25.28-LATENCIA-ABSOLUTA | P25.28 exige 50 ms absolutos por rechazo; mide la maquina | reproducibilidad_prevuelo | Una corrida dio max 334.265 ms y la re-ejecucion 5.688 ms. Propiedad: si es responsividad absoluta, el umbral va contra baseline anclada por sha, no contra la mediana de la propia corrida; si es outlier, umbral relativo o aviso declarado. Prohibido re-ejecutar hasta que pase: una sola corrida decide. | CIERRE POR DECISION DEL PROPIETARIO (2026-11-18): P25.28 pasa a aviso no bloqueante (metrica de maquina, no invariante); el test imprime max/media y AVISO. Medido 61.969 ms max / 17.604 media en la corrida completa y 5.004 ms max aislado. La deuda de clase mide trabajo, no tiempo. | 2026-11-17 | 2026-11-20 | cerrada |
+| P25.28-MEDIR-TRABAJO | el aviso no bloqueante deja el tiempo como metrica; falta medir TRABAJO por rechazo (nodos visitados, ops, queries) para detectar regresiones reales | reproducibilidad_prevuelo | Cierre: instrumentar el trabajo por rechazo y anclar un baseline; el tiempo queda como aviso. Decision del Propietario 2026-11-18. | #621: tgd_trabajo mide nodos/ops/queries; P25.28 aserta 10 rechazos con ops=1, nodos>=3, queries>=1; latencia aviso; sandbox2 A==B. | 2026-11-18 | 2026-12-15 | cerrada |
+| PARED-SQL-PROSA | La pared aplica reglas de SQL y de rutas del motor al TEXTO de la decision | inconsistencia_pared_puerta | Un ADR no puede nombrar el archivo que corrige: #563 fue rechazado por PREFLIGHT_SQL_EN_SPEC/PREFLIGHT_RUTA_PROTEGIDA y se reescribio la prosa para pasar. Es la clase B5 (citar vs ejecutar). Cierre: la regla se aplica a operations, no a prosa; negativa en ambos lados; medir el alcance antes. Perimetro de seguridad: solo se presenta al Propietario. | PARED-SQL-PROSA cerrada 2026-11-24 (#1047): R8/R9 se aplican a operations; la prosa documental puede citar SQL/rutas; P25.9/10/11 con negativa en ambos lados; batería 97/97. | 2026-11-17 | 2026-11-20 | cerrada |
+| PROOF-NOMBRE-REUTILIZADO | el preflight acepta un battery_proof.log cuyo nombre ya esta anclado por otro changeset: reutilizarlo reescribe la evidencia historica (BATTERY_O1_F11B.log, sha 54db2c21 del #571, paso a b8b7d812 al usarlo como baseline de #590); el ADV lo caza despues, no la puerta | evidencia_anclada | Cierre: la puerta rechaza un log ya citado por otro changeset_spec (guard) o exige nombre nuevo por changeset; sandbox2 y negativa (nombre repetido -> aborta). Mientras: cada changeset usa un nombre de log nuevo. Reparado el #571 restaurando los bytes exactos desde sandbox/P1E y moviendo el baseline a BATTERY_O1_AST_BASE.log. | CIERRE MEDIDO (O2): el guard #594 rechaza el log ya anclado del #571 (PREFLIGHT_BATTERY_LOG_REUTILIZADO) y acepta un nombre nuevo; los fixtures usan nombres unicos (#596/#597). La condicion de cierre se cumple. | 2026-11-18 | 2026-11-25 | cerrada |
+| PROOF-RANCIO-FIXTURES | los fixtures reutilizaban BATTERY_O6.log (vivo #573) como battery_proof; la ventana de frescura lo rechazaba | evidencia_anclada | el fixture ahora escribe _oa_proof.log sintetico en su copia (diseno aceptado) y el changeset usa la corrida real BATTERY_P1.log; el finding cita el changeset. Cierre: 4 targets post-amend + bateria completa, sin ADVERSARIAL_SIN_BATERIA/ADV_DRIFT/ADV_PROOF_RANCIO | 2026-11-17 | 2026-11-18 | cerrada |
+| PROOF-UTF16-POWERSHELL | el agente capturo BATTERY_P1B_F11D.log en UTF-16 por redireccion PowerShell y calculo el log_sha256 sobre esos bytes; la conversion posterior a UTF-8 rompio el enlace proof-spec del #581 | evidencia_anclada | el juez fue hecho encoding-aware (encoding declarado o BOM) como remedio unico; el sha sigue sobre bytes crudos. Cierre: toda captura nueva se hace en UTF-8 y el sha se calcula DESPUES de la conversion; los negativos UTF-16 sin [CONFORME] y sha distinto siguen ROJO (CRIT-016-1) | CIERRE MEDIDO (O2): el encoding UTF-16 ya no rompe el proof: el juez lee battery_proof.encoding/BOM y el sha va sobre bytes (ADR-098/CRIT-016-1); el guard PROOF-NOMBRE #594 impide reutilizar un log anclado; la captura nueva es UTF-8 y el sha se calcula DESPUES de convertir. Los negativos N1/N2 siguen ROJO. | 2026-11-17 | 2026-11-24 | cerrada |
+| RECIBO-EXTERNO-AUSENTE | LEY 9: el zip de auditoria no tiene recibo externo verificable (archivo_id o ruta de descarga con sha256); solo existe el criterio ENTREGA-AUTOCERT-C5 | evidencia_anclada | Cierre: recibo del canal externo o decision del Propietario (RESERVADO); mientras el paquete no se declara entrega · CERRADA 2026-12-03: release GitHub v21-audit-16cd5296, asset 824858199, sha256 3c37eafb3e5af65611dba8807be8d2e452cfbeae3922501bd43462171ffc7fdf, descarga verificada | 2026-11-17 | reservado (Propietario) | cerrada |
+| TECHO-CICLO-1262-HASH | hash de salida no persistido (A13-N05) | techo_declarado | {"finding": "CICLO-220-TAREA-CICLO-1262", "sha256": "42e7436524771b0485d4cf48f6c047e54e1e5f67b3b45295267635f8abbf736f", "razon": "la salida de integration_v15_real.py no se persistio como archivo; el log PRE tiene sha 65064810..., distinto del salida_hash", "ventana": "2026-12-02 · ciclo 221", "precedente": "A13-N06"} | 2026-12-02 | 2027-12-31 | cerrada |
+| TECHO-EVIDENCIA-365 | techo de la serie estricta | techo_declarado | {"metrica": "evidencia_estricta", "razon": "365 sin log_ref: 87 con log + 183 candidatos (169 archivo/14 prosa) + 182 no-archivo; reescribir antes es prohibido", "ventana": "2026-11-19 \u00b7 ciclo 18", "precedente": "A13-N06; 7 techos de hash; H18 evidencia viva"} | 2026-11-19 | 2026-12-31 | cerrada |
+| TECHO-HASH-ENC-P1B | BATTERY_P1B_F11D.log (TEST-P1B-581) | techo_declarado | {"findings": ["TEST-P1B-581"], "sha256": "f60643ebdfa357928ded5716b3b586d7bb8f421152156dcce846c2ba4e3af366", "razon": "log convertido UTF-16->UTF-8 tras el finding; los bytes f60643eb no existen; reconstruirlos seria fabricar evidencia", "ventana": "#581 (P1B)", "precedente": "A13-N06; 110 hashes NULL pre-V7; 47 tokens §9"} | 2026-11-18 | 2026-12-31 | cerrada |
+| TECHO-HASH-ENC-P1D | BATTERY_P1D_F10.log (TEST-P1D-586) | techo_declarado | {"findings": ["TEST-P1D-586"], "sha256": "d84b4e1f4051f54d291f1c57d448781abc3a27d01f8ec782f6aa5d7c90aa078a", "razon": "log convertido UTF-16->UTF-8 tras el finding; los bytes d84b4e1f no existen; reconstruirlos seria fabricar evidencia", "ventana": "#586 (P1D)", "precedente": "A13-N06; 110 hashes NULL pre-V7; 47 tokens §9"} | 2026-11-18 | 2026-12-31 | cerrada |
+| TECHO-HASH-F84S2 | BATTERY_F84S2_EXTRACTORES.log (CS499) | techo_declarado | {"findings": ["TEST-F22-Q-V8.4-CS499"], "sha256": "248643cdae74dc7d40e0be60541e4b31ec07318bbd457c5eae26b62341109270", "razon": "las 114 copias dan 574fd8d2; los bytes 248643cd no existen en el arbol; reconstruirlos seria fabricar evidencia", "ventana": "#499 (F22-Q-V8.2)", "precedente": "A13-N06; 110 hashes NULL pre-V7; 47 tokens §9"} | 2026-11-18 | 2026-12-31 | cerrada |
+| TECHO-HASH-H18-C2D2 | BATTERY_C2_FIX_D2.log (A1A10 + ADVERSARIAL) | techo_declarado | {"findings": ["TEST-F22-Q-V8.5-A1A10", "HALLAZGO-F22-Q-V8.5-ADVERSARIAL-INERCIAL"], "sha256": "66cc8d8e8a72a6f60d6fc2cb3bafad2c61d3a6ef0e514c3aea3e59e077618f5d", "razon": "evidencia viva: 81 copias dan f29b6714; el hash 66cc8d8e es del momento de la cita", "ventana": "#583/#585 (C2 FIX D2)", "precedente": "A13-N06; 110 hashes NULL pre-V7; 47 tokens §9"} | 2026-11-18 | 2026-12-31 | cerrada |
+| TECHO-HASH-H18-MAPAB | estado/MAPA_B.json (TEST-MAPB-589) | techo_declarado | {"findings": ["TEST-MAPB-589"], "sha256": "36efceaaa581d61a24a34e061391580b1bc52bd3e8adca5e524b78a192beb360", "razon": "MAPA_B cambio legitimamente por #607/O0; el hash 36efceaa es del momento de la cita", "ventana": "#589 (MAPA_B)", "precedente": "A13-N06; 110 hashes NULL pre-V7; 47 tokens §9"} | 2026-11-18 | 2026-12-31 | cerrada |
+| TECHO-HASH-H18-PATTERN | estado/PAT_NEG_LADOS.json (PATTERN) | techo_declarado | {"findings": ["TEST-LOTE2-PATTERN-ESTRUCTURAL"], "sha256": "bc81f01f02e1ad64d8c33e40bd46b60666a3d66f6f41cb8c8b48c534492ce3ca", "razon": "evidencia viva: el JSON cambio tras la cita; el hash bc81f01f es del momento", "ventana": "#589 (LOTE2 PATTERN)", "precedente": "A13-N06; 110 hashes NULL pre-V7; 47 tokens §9"} | 2026-11-18 | 2026-12-31 | cerrada |
+| TECHO-TRAZABILIDAD-1102 | trazabilidad B3: 13 prosas irrecuperables | techo_declarado | {"metrica": "trazabilidad", "razon": "13 de 183 candidatos B3 son prosa hist?rica sin archivo ni sha; no se fabrica evidencia", "ventana": "2026-11-24", "precedente": "A13-N06/ADR-143", "plazo": "2026-12-31"} | 2026-11-24 | 2026-12-31 | cerrada |
+| TECHO-TRAZABILIDAD-147 | trazabilidad B3: 12 prosas irrecuperables | techo_declarado | {"metrica": "trazabilidad", "razon": "12 de 183 candidatos B3 son prosa histórica sin archivo ni sha; no se fabrica", "ventana": "2026-11-24", "precedente": "A13-N06/ADR-143", "plazo": "2026-12-31"} | corregido por ADR-SUPERSEDE-TECHO-155: 13 prosas medidas, no 12. | corregido por PROOF_CORRECCION_166: 13 de 183 candidatos B3 son prosa hist?rica sin archivo ni sha; raz?n, ventana 2026-12-31 y precedente A13-N06. | 2026-11-24 | 2026-12-31 | cerrada |
+| VERIF-REG-AUSENTE | el registro append-only de verificaciones de 10 campos (codigo, comando, salida+sha256, ventana, ts_utc, gsh_antes→gsh_despues, changeset_id, ubicacion persistente, lado FN/FP/ANTI, profundidad/denominador) NO existe: grep VERIF_REG/registro_verificacion vacio en el motor | observabilidad | Cierre: crear el registro append-only fuera de la copia + guarda fail-closed VERIF_REG_PREVIA_AUSENTE + bootstrap declarado; sandbox2 y negativa (paso N+1 sin la entrada N -> aborta). Mientras: la evidencia vive en estado/ y logs, sin sha de registro. | CIERRE MEDIDO (O4/B): registro append-only en registro/VERIFICACIONES.jsonl (9 entradas 0..8, cadena prev_sha/entry_sha); la puerta #599 exige verif_paso N con la entrada N-1 y aborta VERIF_REG_AUSENTE/CORRUPTA/PREVIA_AUSENTE; bootstrap declarado en la entrada 0; negativas ejecutadas (ENF_SANDBOX.json). Las specs sin verif_paso no se tocan: las negativas existentes siguen. | #610: append resuelve la salida desde 3 cwd (R/taller/estado), prefiere el candidato con sha coincidente y aborta VERIF_REG_SALIDA_AUSENTE / VERIF_REG_SALIDA_SHA; negativa en estado/O610_APPEND_NEG.json (5/5 casos). | 2026-11-17 | 2026-11-25 | cerrada |
 
 ## Diario de transacciones (event sourcing)
 
@@ -2647,6 +4333,1519 @@ erDiagram
 | 575 | F22-Q-V8.5 · A: OBS-1 sha real del entregable en f11d | 5 | aplicado | `3c2389f92e… → b6810c9b69…` |
 | 576 | ABORT tgd_amend: STATE_OUTDATED: la spec se redactó sobre 000000000000… y el estado actual es b6810c9b690b… — re-redactar la enmienda | 0 | abortado | `b6810c9b69… → b6810c9b69…` |
 | 577 | F22-Q-V8.5 · PASO 2 (R1): anclar las 3 deudas de clase | 5 | aplicado | `b6810c9b69… → a88f319fdb…` |
+| 578 | ABORT tgd_amend: STATE_OUTDATED: la spec se redactó sobre 000000000000… y el estado actual es a88f319fdbf2… — re-redactar la enmienda | 0 | abortado | `a88f319fdb… → a88f319fdb…` |
+| 579 | F22-Q-V8.5 · P1: cuatro fixtures con ciclo completo y proof real del lote | 6 | aplicado | `a88f319fdb… → 09ce3e2fda…` |
+| 580 | ABORT tgd_amend: STATE_OUTDATED: la spec se redactó sobre 000000000000… y el estado actual es 09ce3e2fda1b… — re-redactar la enmienda | 0 | abortado | `09ce3e2fda… → 09ce3e2fda…` |
+| 581 | F22-Q-V8.5 · O-2: f11d importa _py + contract_sync | 5 | aplicado | `09ce3e2fda… → d5a24493fe…` |
+| 582 | ABORT tgd_amend: STATE_OUTDATED: la spec se redactó sobre 000000000000… y el estado actual es d5a24493fe94… — re-redactar la enmienda | 0 | abortado | `d5a24493fe… → d5a24493fe…` |
+| 583 | F22-Q-V8.5 · P1-C: encoding-aware en [CONFORME] + log UTF-16 #581 | 6 | aplicado | `d5a24493fe… → ac92315af2…` |
+| 584 | F22-Q-V8.5 · P1-C bis: anclar #583 (id 582 consumido por el rollback de prueba) | 2 | aplicado | `ac92315af2… → f9ee24ab96…` |
+| 585 | F22-Q-V8.5 · P1-D: f11b importa _py (P25.23) + contract_sync | 5 | aplicado | `f9ee24ab96… → db9008f5c0…` |
+| 586 | F22-Q-V8.5 · P1-D bis: P24.7 ancla el changeset real + contract_sync | 5 | aplicado | `db9008f5c0… → c02e722184…` |
+| 587 | F22-Q-V8.5 · O3: mapa de dirección — correcciones de registro del lote 1 | 10 | aplicado | `c02e722184… → 52c881a63b…` |
+| 588 | F22-Q-V8.5 · O3: cierre de CONSTRUCTOR-NID-ABORTO (13 tareas re-ancladas) | 6 | aplicado | `52c881a63b… → 0414e71e4f…` |
+| 589 | F22-Q-V8.5 · O1/O2: mapa B — piezas invisibles y techo del gate | 5 | aplicado | `0414e71e4f… → 3798c5b000…` |
+| 590 | F22-Q-V8.5 · O1: impacto de motor por AST (ast_sha256) | 5 | aplicado | `3798c5b000… → 02e164cfb7…` |
+| 591 | F22-Q-V8.5 · O2/O3: registro F16 y techo honesto | 6 | aplicado | `02e164cfb7… → c2d1508865…` |
+| 592 | F22-Q-V8.5 · #592: cierre drift de impacto + nombre de log reutilizado | 3 | aplicado | `c2d1508865… → df9368661a…` |
+| 593 | F22-Q-V8.5 · O2: debt_update con plazo validado + 11 plazos | 18 | aplicado | `df9368661a… → 20b4e76d59…` |
+| 594 | F22-Q-V8.5 · O3: guard de nombre de log de proof | 5 | aplicado | `20b4e76d59… → 7f53e02e2d…` |
+| 595 | F22-Q-V8.5 · O4: P25.28 aviso no bloqueante + deuda de clase | 7 | aplicado | `7f53e02e2d… → 9a518018b7…` |
+| 596 | F22-Q-V8.5 · O3-bis: fixtures con proof unico + contract_sync | 5 | aplicado | `9a518018b7… → 8eac851500…` |
+| 597 | F22-Q-V8.5 · O3-bis-2: P23.12 con proof unico + contract_sync | 5 | aplicado | `8eac851500… → cbc83b5122…` |
+| 598 | F22-Q-V8.5 · O2/O3: cierres formales y denominador honesto | 7 | aplicado | `cbc83b5122… → e1278496a2…` |
+| 599 | F22-Q-V8.5 · B: registro de verificaciones en la puerta | 6 | aplicado | `e1278496a2… → 26d89d43e6…` |
+| 600 | ABORT tgd_amend: FOREIGN KEY constraint failed | 0 | abortado | `26d89d43e6… → 26d89d43e6…` |
+| 601 | ABORT tgd_amend: FOREIGN KEY constraint failed | 0 | abortado | `26d89d43e6… → 26d89d43e6…` |
+| 602 | ABORT tgd_amend: FOREIGN KEY constraint failed | 0 | abortado | `26d89d43e6… → 26d89d43e6…` |
+| 603 | F22-Q-V8.5 · C/E: C11 COMPLETA y CAP-02 con poblacion + cierres | 12 | aplicado | `26d89d43e6… → 3e2e40da57…` |
+| 604 | F22-Q-V8.5 · E: cierre de VERIF-REG-AUSENTE (registro + guard) | 2 | aplicado | `3e2e40da57… → 489a2932f0…` |
+| 605 | F22-Q-V8.5 · O2/O3/O4: C12 COMPLETA + 17 criterios + techo 18/61 | 6 | aplicado | `489a2932f0… → 77d20e5541…` |
+| 606 | F22-Q-V8.5 · O5: cierre HIJO-CHECK-RUTA-EVAL (hijo 53/53) | 2 | aplicado | `77d20e5541… → 40eae20e86…` |
+| 607 | F22-Q-V8.5 · O1/O2/O5: F20-H1 por manifiesto, SIN-CUOTAS y PROOF-UTF16 | 7 | aplicado | `40eae20e86… → 72742c4cda…` |
+| 608 | F22-Q-V8.5 · O1-1: AUDIT-LOGPATH por basename+sha (7/8) | 7 | aplicado | `72742c4cda… → 674e007335…` |
+| 609 | F22-Q-V8.5 · O1: auditoria 7/7 (resolver estado/ + 3 deudas de hash) | 7 | aplicado | `674e007335… → 2afb0655e8…` |
+| 610 | F22-Q-V8.5 · O1/O2/O3: puente cacheado+pid, contadores derivados y H18 | 9 | aplicado | `2afb0655e8… → 8700063da5…` |
+| 611 | ABORT tgd_amend: CHECK constraint failed: domain IN ('arquitectura','proceso','flujo de datos') | 0 | abortado | `8700063da5… → 8700063da5…` |
+| 612 | F22-Q-V8.5 · T10/T12: C03 y C19 COMPLETA con denominador; C09 duplicada | 4 | aplicado | `8700063da5… → fd3512d50e…` |
+| 613 | F22-Q-V8.5 · T3: H9 por propiedad AST (no lista) + ps aux con guarda | 5 | aplicado | `fd3512d50e… → babc023f2d…` |
+| 614 | F22-Q-V8.5 · CAP-05: CRIT-034-3 EJECUTADO (cierra rojo de #613) | 3 | aplicado | `babc023f2d… → 01c36c0173…` |
+| 615 | F22-Q-V8.5 · H07: ADR-123 deriva de ADR-122 (arista de grafo) | 2 | aplicado | `01c36c0173… → d694db2cab…` |
+| 616 | F22-Q-V8.5 · T20: techo declarado A13-N06 (6 artefactos / 7 hallazgos) | 6 | aplicado | `d694db2cab… → a60a1f8762…` |
+| 617 | F22-Q-V8.5 · C0: runner de ciclo F0-F6 y contexto persistido | 5 | aplicado | `a60a1f8762… → b910eff4ad…` |
+| 618 | F22-Q-V8.5 · A2-A6: 5 criterios del pool ejecutados (A1 defecto medido) | 4 | aplicado | `b910eff4ad… → f90ced2f3f…` |
+| 619 | F22-Q-V8.5 · H07: ADR-126 deriva de ADR-125 (arista de grafo) | 2 | aplicado | `f90ced2f3f… → c150824ed3…` |
+| 620 | F22-Q-V8.5 · Clase 13: arista derivada en decision_upsert | 6 | aplicado | `c150824ed3… → 79fbd37a6a…` |
+| 621 | F22-Q-V8.5 · D1/D2: trabajo medido y P25.28 como asercion | 7 | aplicado | `79fbd37a6a… → 48476b0d5c…` |
+| 622 | F22-Q-V8.5 · D3/D4: C04 COMPLETA 1/1 + 14 destinos del pool | 4 | aplicado | `48476b0d5c… → 10f11e8108…` |
+| 623 | F22-Q-V8.5 · Fix P25.2: medir() con spec no-dict | 6 | aplicado | `10f11e8108… → fce7b70da6…` |
+| 624 | F22-Q-V8.5 · B3: deuda AUDIT-LOGREF-183 (168 archivo / 15 prosa) | 2 | aplicado | `fce7b70da6… → dfb2e5bcc2…` |
+| 625 | F22-Q-V8.5 · C05: guard JEV + eje de criterios (2 criterios) | 4 | aplicado | `dfb2e5bcc2… → b9b37cc8eb…` |
+| 626 | F22-Q-V8.5 · C05 COMPLETA 9/9: CRIT-065-1 re-cotejado | 4 | aplicado | `b9b37cc8eb… → dad555caea…` |
+| 627 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_validate.py excede límites: CONTRACT_FANOUT_EXCEEDED: 9 > 8 | 0 | abortado | `dad555caea… → dad555caea…` |
+| 628 | F22-Q-V8.5 · B4: check 62 PANEL-SSOT + fanout 9 acotado | 7 | aplicado | `dad555caea… → d5ac77abd3…` |
+| 629 | F22-Q-V8.5 · C05 reparada: seed COMPLETA 9/9 y estados vigentes | 5 | aplicado | `d5ac77abd3… → 052b665f44…` |
+| 630 | F22-Q-V8.5 · F16-HELP-PATTERN P33 (5/5) y gaps medidos | 6 | aplicado | `052b665f44… → 3d4b03754e…` |
+| 631 | F22-Q-V8.5 · Guard CAPACITY_DOWNGRADE_SIN_ADR + C05 restaurada | 6 | aplicado | `3d4b03754e… → 4ae7b7fa7a…` |
+| 632 | F22-Q-V8.5 · F16-ARBITER P34 (6/6) y deuda de encoding | 7 | aplicado | `4ae7b7fa7a… → b95b2d35fe…` |
+| 633 | F22-Q-V8.5 · C08 primer lote: ast_sha256 + autorizador (seed criteria-only) | 5 | aplicado | `b95b2d35fe… → 0313b51aa2…` |
+| 634 | F22-Q-V8.5 · C08: firma HMAC + sello application_id | 5 | aplicado | `0313b51aa2… → deefc52308…` |
+| 635 | F22-Q-V8.5 · C08: VIEW_PUBLICATION_BIJECTION (archivo ajeno) | 5 | aplicado | `deefc52308… → 4d539a183d…` |
+| 636 | F22-Q-V8.5 · Faro compuesto + loop del runner | 6 | aplicado | `4d539a183d… → bbf86b632f…` |
+| 637 | F22-Q-V8.5 · B3: suplemento de trazabilidad + techo de evidencia | 7 | aplicado | `bbf86b632f… → 0e9bec089f…` |
+| 638 | F22-Q-V8.5 · Faro: base del juez 18/43 -> 43/61 | 6 | aplicado | `0e9bec089f… → a01251b175…` |
+| 639 | F22-Q-V8.5 · C16 5/5: núcleo limpio v17 + SKILL onboarding | 6 | aplicado | `a01251b175… → 25cb842707…` |
+| 640 | F22-Q-V8.5 · C08: vista no publicada + esquema monótono | 4 | aplicado | `25cb842707… → 310be316eb…` |
+| 641 | F22-Q-V8.5 · C01 2/2: cadena de relevo y no re-ejecución | 4 | aplicado | `310be316eb… → 6e81ba76e9…` |
+| 642 | F22-Q-V8.5 · C08: META/DIARIO/VIEWS ancla rota | 4 | aplicado | `6e81ba76e9… → e0ed0eacac…` |
+| 643 | F23-Q-T1 · C02 5/5: validacion multi-elemento por tarea atomica | 5 | aplicado | `e0ed0eacac… → e7d69cb04e…` |
+| 644 | ABORT tgd_amend: CHECK constraint failed: domain IN ('arquitectura','proceso','flujo de datos') | 0 | abortado | `e7d69cb04e… → e7d69cb04e…` |
+| 645 | F22-Q-V8.5 · instrumento: PATRON_FASE deriva fases F##-Q-* | 4 | aplicado | `e7d69cb04e… → 7a834219fc…` |
+| 646 | F22-Q-V8.5 · cierre ciclo 23: test #645 enlazado y regeneracion | 3 | aplicado | `7a834219fc… → c551a79c78…` |
+| 647 | F22-Q-V8.5 · C08 14/29: token, inventario y publicacion | 4 | aplicado | `c551a79c78… → 2bbdddc4a4…` |
+| 648 | ABORT tgd_amend: CHECK constraint failed: estado IN ('declarada','revisada','cerrada') | 0 | abortado | `2bbdddc4a4… → 2bbdddc4a4…` |
+| 649 | F22-Q-V8.5 · N/N: capacidad COMPLETA exige cobertura total | 5 | aplicado | `2bbdddc4a4… → a25b931ae8…` |
+| 650 | F22-Q-V8.5 · C07 10/10: motor de seleccion de tests | 5 | aplicado | `a25b931ae8… → d74d1641ac…` |
+| 651 | F22-Q-V8.5 · C03 12/12: guardas del acta de roles | 6 | aplicado | `d74d1641ac… → 3c713618fc…` |
+| 652 | F22-Q-V8.5 · C10 4/4: H07 + OBS-2 + deuda de impactos | 6 | aplicado | `3c713618fc… → ac5551dd1b…` |
+| 653 | F22-Q-V8.5 · C12 5/5: techos declarados (F11_ops y recibo externo) | 6 | aplicado | `ac5551dd1b… → c7198c9441…` |
+| 654 | F22-Q-V8.5 · C19 17/18: memoria y SIN_AMNISTIAS; MT-CONTEXTO pendiente | 5 | aplicado | `c7198c9441… → bb75651b32…` |
+| 655 | F22-Q-V8.5 · Panorama de calidad y deuda del microtest onboardeado | 5 | aplicado | `bb75651b32… → 849c2f2a68…` |
+| 656 | F22-Q-V8.5 · C22 13/13: 8 adversariales + 5 F13 | 5 | aplicado | `849c2f2a68… → 8edbae0bcb…` |
+| 657 | F22-Q-V9 · #657: cierres inmutables ligados a su changeset (HISTORIA-CIERRE-655) | 3 | aplicado | `8edbae0bcb… → fbf7e4d6c0…` |
+| 658 | F22-Q-V9 · #658: cierre de los rojos del #657 (H4/H07/GATE-PLAN/ADV) | 4 | aplicado | `fbf7e4d6c0… → 86e6c12709…` |
+| 659 | F22-Q-V9 · #659: A1 — el umbral impreso deriva de la ley (316) | 4 | aplicado | `86e6c12709… → d8d4e6d5fd…` |
+| 660 | F22-Q-V9 · #660: H07 ADR-162 con arista y H01 vistas vigentes | 2 | aplicado | `d8d4e6d5fd… → 79cef1e211…` |
+| 661 | F22-Q-V9 · #661: MT-CONTEXTO-HONESTO — staging íntegro del paquete | 6 | aplicado | `79cef1e211… → e953aed51a…` |
+| 662 | F22-Q-V9 · #662: C08/C11 4 criterios con negativa real (leyes 160/285) | 4 | aplicado | `e953aed51a… → bf5d04c5db…` |
+| 663 | F22-Q-V9 · #663: C11 4 criterios con mutación real (leyes 164/285) | 4 | aplicado | `bf5d04c5db… → acc191583b…` |
+| 664 | F22-Q-V9 · #664: C14 7/7 (6 ataques + techo N1); N/N 14/23 | 4 | aplicado | `acc191583b… → 104922b71f…` |
+| 665 | F22-Q-V9 · #665: faro función/autonomía/N6 y casas (instrumento) | 3 | aplicado | `104922b71f… → d64a7486f8…` |
+| 666 | F22-Q-V9 · #666: H07 ADR-167 con arista y task de cierre | 2 | aplicado | `d64a7486f8… → 7d0ce5f9be…` |
+| 667 | F22-Q-V9 · #667: F1 al runner; autonomía 2/7 -> 3/7 | 3 | aplicado | `7d0ce5f9be… → 67b3a876d6…` |
+| 668 | F22-Q-V9 · #668: H07 ADR-168 con arista y task de cierre | 2 | aplicado | `67b3a876d6… → 6c978e59c6…` |
+| 669 | F22-Q-V9 · #669: F5 al runner; autonomía 3/7 -> 4/7 | 3 | aplicado | `6c978e59c6… → 3bb2581ddf…` |
+| 670 | F22-Q-V9 · #670: H07 ADR-169 con arista y task de cierre | 2 | aplicado | `3bb2581ddf… → 9b7975db9d…` |
+| 671 | F22-Q-V9 · #671: F2 runner + AGENTS 4 + guard H07 | 5 | aplicado | `9b7975db9d… → de106a6702…` |
+| 672 | F22-Q-V9 · #672: traspaso de código F2/guard + contract_sync | 2 | aplicado | `de106a6702… → 1033d278f5…` |
+| 673 | F22-Q-V9 · F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado requiere_revalidacion=1 (hash citado 14bff652caca… ≠ vivo 41aa4b8c2291…) | 2 | aplicado | `1033d278f5… → 7235f2bac3…` |
+| 674 | F22-Q-V9 · F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado 14bff652caca… ≠ vivo 41aa4b8c2291…) | 2 | aplicado | `7235f2bac3… → 558ae0b582…` |
+| 675 | F22-Q-V9 · F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado 14bff652caca… ≠ vivo 41aa4b8c2291…) | 2 | aplicado | `558ae0b582… → fc346e1404…` |
+| 676 | F22-Q-V9 · F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `fc346e1404… → 54e8f09c9f…` |
+| 677 | F22-Q-V9 · F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `54e8f09c9f… → 09c3457414…` |
+| 678 | F22-Q-V9 · F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `09c3457414… → 3a38c8cbde…` |
+| 679 | F22-Q-V9 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante ['battery_proof', 'contract_sync', 'expect_hash', 'impacto', 'motivo', 'operations', 'spec_version'] (propuesta #19, validada contra el código local — changeset por la puerta) | 2 | aplicado | `3a38c8cbde… → 5aee90887a…` |
+| 680 | F22-Q-V9 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante ['expect_hash', 'motivo', 'operations', 'spec_version'] (propuesta #20, validada contra el código local — changeset por la puerta) | 2 | aplicado | `5aee90887a… → ac5e9fd8c5…` |
+| 681 | F22-Q-V9 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante ['expect_hash', 'motivo', 'operations', 'spec_version'] (propuesta #21, validada contra el código local — changeset por la puerta) | 2 | aplicado | `ac5e9fd8c5… → 1129d44641…` |
+| 682 | F22-Q-V9 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante ['expect_hash', 'motivo', 'operations', 'spec_version'] (propuesta #22, validada contra el código local — changeset por la puerta) | 2 | aplicado | `1129d44641… → f2419b49a5…` |
+| 683 | F22-Q-V9 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante ['expect_hash', 'motivo', 'operations', 'spec_version'] (propuesta #23, validada contra el código local — changeset por la puerta) | 2 | aplicado | `f2419b49a5… → 8dcfda60b1…` |
+| 684 | F22-Q-V9 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante ['expect_hash', 'motivo', 'operations', 'spec_version'] (propuesta #24, validada contra el código local — changeset por la puerta) | 2 | aplicado | `8dcfda60b1… → e45dbb2101…` |
+| 685 | F22-Q-V9 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #25, validada contra el código local — changeset por la puerta) | 2 | aplicado | `e45dbb2101… → 8fc33c8fc5…` |
+| 686 | F22-Q-V9 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #26, validada contra el código local — changeset por la puerta) | 2 | aplicado | `8fc33c8fc5… → 356e523bc6…` |
+| 687 | F22-Q-V9 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #27, validada contra el código local — changeset por la puerta) | 2 | aplicado | `356e523bc6… → fc929fa141…` |
+| 688 | F22-Q-V9 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #28, validada contra el código local — changeset por la puerta) | 2 | aplicado | `fc929fa141… → 0ab0f26bc0…` |
+| 689 | F22-Q-V9 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #29, validada contra el código local — changeset por la puerta) | 2 | aplicado | `0ab0f26bc0… → a1408c7244…` |
+| 690 | F22-Q-V9 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #30, validada contra el código local — changeset por la puerta) | 2 | aplicado | `a1408c7244… → 6acb3eab54…` |
+| 691 | F22-Q-V9 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #31, validada contra el código local — changeset por la puerta) | 2 | aplicado | `6acb3eab54… → fe2c3be7a7…` |
+| 692 | F22-Q-V9 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #32, validada contra el código local — changeset por la puerta) | 2 | aplicado | `fe2c3be7a7… → 69df96faf0…` |
+| 693 | F22-Q-V9 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #33, validada contra el código local — changeset por la puerta) | 2 | aplicado | `69df96faf0… → d42f56b5da…` |
+| 694 | F22-Q-V9 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #34, validada contra el código local — changeset por la puerta) | 2 | aplicado | `d42f56b5da… → 1a063da9e7…` |
+| 695 | F22-Q-V9 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #35, validada contra el código local — changeset por la puerta) | 2 | aplicado | `1a063da9e7… → 3cd2aeeb74…` |
+| 696 | F22-Q-V9 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #36, validada contra el código local — changeset por la puerta) | 2 | aplicado | `3cd2aeeb74… → 368887ac95…` |
+| 697 | F22-Q-V9 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #37, validada contra el código local — changeset por la puerta) | 2 | aplicado | `368887ac95… → 688d6244a2…` |
+| 698 | F22-Q-V9 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #38, validada contra el código local — changeset por la puerta) | 2 | aplicado | `688d6244a2… → 901c3114ef…` |
+| 699 | F22-Q-V9 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #39, validada contra el código local — changeset por la puerta) | 2 | aplicado | `901c3114ef… → d903cca3db…` |
+| 700 | F22-Q-V9 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #40, validada contra el código local — changeset por la puerta) | 2 | aplicado | `d903cca3db… → 2cd0639d3a…` |
+| 701 | F22-Q-V9 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #41, validada contra el código local — changeset por la puerta) | 2 | aplicado | `2cd0639d3a… → cde850e8a7…` |
+| 702 | F22-Q-V9 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #42, validada contra el código local — changeset por la puerta) | 2 | aplicado | `cde850e8a7… → 29d6daf91b…` |
+| 703 | F22-Q-V9 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #43, validada contra el código local — changeset por la puerta) | 2 | aplicado | `29d6daf91b… → b353961d25…` |
+| 704 | F22-Q-V9 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #44, validada contra el código local — changeset por la puerta) | 2 | aplicado | `b353961d25… → e16d0d0dfe…` |
+| 705 | F22-Q-V9 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #45, validada contra el código local — changeset por la puerta) | 2 | aplicado | `e16d0d0dfe… → 76c638382b…` |
+| 706 | F22-Q-V9 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #46, validada contra el código local — changeset por la puerta) | 2 | aplicado | `76c638382b… → efd5b91a05…` |
+| 707 | F22-Q-V9 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #47, validada contra el código local — changeset por la puerta) | 2 | aplicado | `efd5b91a05… → 7f7b270313…` |
+| 708 | F22-Q-V9 · #708: ventana PATTERN_FORMAS_DESDE=#599 (verif_paso) | 2 | aplicado | `7f7b270313… → 53bf284ad6…` |
+| 709 | F22-Q-V9 · #709: ventana de formas re-anclada (era verif_paso) | 2 | aplicado | `53bf284ad6… → db07cb041d…` |
+| 710 | F22-Q-V9 · #710: PAT-FORM con verif_paso opcional (test/battery) | 2 | aplicado | `db07cb041d… → caab94a0e6…` |
+| 711 | F22-Q-V9 · #711: baseline N0 + C11 6/6 (cobertura declarativa) | 7 | aplicado | `caab94a0e6… → 570ee57130…` |
+| 712 | F22-Q-V9 · #712: C15 12/12 + corrección de texto C11 + enmienda baseline | 6 | aplicado | `570ee57130… → 861485bdf0…` |
+| 713 | F22-Q-V9 · #713: funcion C06 + frente juez + sello/step derivados | 7 | aplicado | `861485bdf0… → cbcfc2bfc7…` |
+| 714 | F22-Q-V9 · #714: C08 6/6 + juez 50/62 | 6 | aplicado | `cbcfc2bfc7… → 24a993966b…` |
+| 715 | F22-Q-V9 · #715: F3 al runner (6/7) + enmienda N0 | 6 | aplicado | `24a993966b… → 4b6032743d…` |
+| 716 | F22-Q-V9 · #716: F4 al runner (7/7) + enmienda N0 | 6 | aplicado | `4b6032743d… → b649be1c83…` |
+| 717 | F22-Q-V9 · #717: C08 5 ejecutados + 1 techo medido | 6 | aplicado | `b649be1c83… → c7356e1501…` |
+| 718 | F22-Q-V9 · #718: LEY9 L1..L9 + C20 VERDE | 6 | aplicado | `c7356e1501… → f2b12c52b5…` |
+| 719 | F22-Q-V9 · #719: F12 + F16 6/6 y C18 VERDE | 6 | aplicado | `f2b12c52b5… → 8b37cc805f…` |
+| 720 | F22-Q-V9 · #720: C17 3/3 + dominio + documentación .mmd | 7 | aplicado | `8b37cc805f… → 46c3074ea0…` |
+| 721 | F22-Q-V9 · #721: C21 desacoplamiento real + documentación | 7 | aplicado | `46c3074ea0… → 28f523c292…` |
+| 722 | F22-Q-V9 · #722: corrección CAP-04 (C21 enlazada a su módulo) | 6 | aplicado | `28f523c292… → 252622eb60…` |
+| 723 | F22-Q-V9 ? #723: declarar C21 como nodo para cerrar H06 | 5 | aplicado | `252622eb60… → 8536d4d5d5…` |
+| 724 | F22-Q-V9 ? #724: cerrar H07 de ADR-183 | 5 | aplicado | `8536d4d5d5… → 3f57b7049c…` |
+| 725 | F22-Q-V9 · #725: H07 preventivo en toda ruta de decision | 7 | aplicado | `3f57b7049c… → 085a01afa3…` |
+| 726 | F22-Q-V9 ? #726: revert H07 por bater?a P26 (13 fallos) | 6 | aplicado | `085a01afa3… → 476e12390b…` |
+| 727 | F22-Q-V9 ? #727: re-anclar formas PAT-FORM tras revert | 6 | aplicado | `476e12390b… → 666ebcfd71…` |
+| 728 | F22-Q-V9 · #728: 5 criterios C13 + mmd | 6 | aplicado | `666ebcfd71… → b0a90beafc…` |
+| 729 | F22-Q-V9 · #729: C13 7/7 y faro 0.8175 | 6 | aplicado | `b0a90beafc… → 2c42a12b90…` |
+| 730 | F22-Q-V9 · #730: 10 checks del juez con probe | 5 | aplicado | `2c42a12b90… → 4ac69378bf…` |
+| 731 | F22-Q-V9 · #731: 4 criterios sueltos + mmd | 6 | aplicado | `4ac69378bf… → 83d3cc4250…` |
+| 732 | F22-Q-V9 · #732: 5 criterios de integridad con negativa real + 3 deudas medidas | 7 | aplicado | `83d3cc4250… → 3e42ab84b9…` |
+| 733 | F22-Q-V9 · #733: F5 ejecuta la vista de progreso; CRIT-070-2 cerrada; calidad antes que N6 | 9 | aplicado | `3e42ab84b9… → 494393fb46…` |
+| 734 | F22-Q-V10 · #734: clase 'cifra sin fuente sostenida' — autonomía por call-sites + cotejo casas | 9 | aplicado | `494393fb46… → f2b0631935…` |
+| 735 | F22-Q-V11 · #735: CASAS-SIN-FUENTE cerrada — guard cableado en F5 con negativa | 9 | aplicado | `f2b0631935… → 1373ab0ea3…` |
+| 736 | F22-Q-V11 · #736: corrige el ancla de cierre de #735 | 1 | aplicado | `1373ab0ea3… → 662e9109e7…` |
+| 737 | F22-Q-V12 · #737: DOUBLE_WRITE ejecutado con escritor unico por almacen | 19 | aplicado | `662e9109e7… → 98228bd5e5…` |
+| 738 | F22-Q-V12 · #738: corrige DFD-2 de #738 (E2 entidad no proceso) | 13 | aplicado | `98228bd5e5… → c795f1151f…` |
+| 739 | F22-Q-V12 · #739: retira el proceso E2 duplicado (correccion de #738) | 2 | aplicado | `c795f1151f… → 644b56e830…` |
+| 740 | F22-Q-V12 · F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado 41aa4b8c2291… ≠ vivo 26d12c02e1d9…) | 2 | aplicado | `644b56e830… → 0d92648321…` |
+| 741 | F22-Q-V12 · F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado 41aa4b8c2291… ≠ vivo 26d12c02e1d9…) | 2 | aplicado | `0d92648321… → 6c2761b136…` |
+| 742 | F22-Q-V12 · F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado requiere_revalidacion=1 (hash citado 41aa4b8c2291… ≠ vivo 26d12c02e1d9…) | 2 | aplicado | `6c2761b136… → 96496efb4a…` |
+| 743 | F22-Q-V12 · F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `96496efb4a… → df940afbb6…` |
+| 744 | F22-Q-V12 · F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `df940afbb6… → ef2cfce9fb…` |
+| 745 | F22-Q-V12 · F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `ef2cfce9fb… → de53234235…` |
+| 746 | F22-Q-V12 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #48, validada contra el código local — changeset por la puerta) | 2 | aplicado | `de53234235… → 873a3e7a81…` |
+| 747 | F22-Q-V12 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #49, validada contra el código local — changeset por la puerta) | 2 | aplicado | `873a3e7a81… → ce42da85b0…` |
+| 748 | F22-Q-V12 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #50, validada contra el código local — changeset por la puerta) | 2 | aplicado | `ce42da85b0… → d03803bca0…` |
+| 749 | F22-Q-V12 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #51, validada contra el código local — changeset por la puerta) | 2 | aplicado | `d03803bca0… → 598f844a86…` |
+| 750 | F22-Q-V12 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #52, validada contra el código local — changeset por la puerta) | 2 | aplicado | `598f844a86… → 8ed823488e…` |
+| 751 | F22-Q-V12 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #53, validada contra el código local — changeset por la puerta) | 2 | aplicado | `8ed823488e… → 1955de4863…` |
+| 752 | F22-Q-V12 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #54, validada contra el código local — changeset por la puerta) | 2 | aplicado | `1955de4863… → 189b242170…` |
+| 753 | F22-Q-V12 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #55, validada contra el código local — changeset por la puerta) | 2 | aplicado | `189b242170… → 8745786adc…` |
+| 754 | F22-Q-V12 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #56, validada contra el código local — changeset por la puerta) | 2 | aplicado | `8745786adc… → 4b5a38fd46…` |
+| 755 | F22-Q-V12 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #57, validada contra el código local — changeset por la puerta) | 2 | aplicado | `4b5a38fd46… → 477ab21e3a…` |
+| 756 | F22-Q-V12 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #58, validada contra el código local — changeset por la puerta) | 2 | aplicado | `477ab21e3a… → a41eef56fd…` |
+| 757 | F22-Q-V12 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #59, validada contra el código local — changeset por la puerta) | 2 | aplicado | `a41eef56fd… → 45a2632e68…` |
+| 758 | F22-Q-V12 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #60, validada contra el código local — changeset por la puerta) | 2 | aplicado | `45a2632e68… → 8db129eba4…` |
+| 759 | F22-Q-V12 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #61, validada contra el código local — changeset por la puerta) | 2 | aplicado | `8db129eba4… → df29201480…` |
+| 760 | F22-Q-V12 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #62, validada contra el código local — changeset por la puerta) | 2 | aplicado | `df29201480… → 38ebe3f6a4…` |
+| 761 | F22-Q-V12 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #63, validada contra el código local — changeset por la puerta) | 2 | aplicado | `38ebe3f6a4… → 20023e0586…` |
+| 762 | F22-Q-V12 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #64, validada contra el código local — changeset por la puerta) | 2 | aplicado | `20023e0586… → 8f6d04f727…` |
+| 763 | F22-Q-V12 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #65, validada contra el código local — changeset por la puerta) | 2 | aplicado | `8f6d04f727… → bf75ca4ee0…` |
+| 764 | F22-Q-V12 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #66, validada contra el código local — changeset por la puerta) | 2 | aplicado | `bf75ca4ee0… → 8414193579…` |
+| 765 | F22-Q-V12 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #67, validada contra el código local — changeset por la puerta) | 2 | aplicado | `8414193579… → 29c3c4eacb…` |
+| 766 | F22-Q-V12 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #68, validada contra el código local — changeset por la puerta) | 2 | aplicado | `29c3c4eacb… → 9d1b74a573…` |
+| 767 | F22-Q-V12 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #69, validada contra el código local — changeset por la puerta) | 2 | aplicado | `9d1b74a573… → 3251369280…` |
+| 768 | F22-Q-V12 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #70, validada contra el código local — changeset por la puerta) | 2 | aplicado | `3251369280… → c29e3037c4…` |
+| 769 | F22-Q-V12 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #71, validada contra el código local — changeset por la puerta) | 2 | aplicado | `c29e3037c4… → 0f55604f85…` |
+| 770 | F22-Q-V12 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #72, validada contra el código local — changeset por la puerta) | 2 | aplicado | `0f55604f85… → c8b2eebb97…` |
+| 771 | F22-Q-V12 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #73, validada contra el código local — changeset por la puerta) | 2 | aplicado | `c8b2eebb97… → 30c6be5154…` |
+| 772 | F22-Q-V12 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #74, validada contra el código local — changeset por la puerta) | 2 | aplicado | `30c6be5154… → 4c9225a7a8…` |
+| 773 | F22-Q-V12 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #75, validada contra el código local — changeset por la puerta) | 2 | aplicado | `4c9225a7a8… → 35f4ec90a5…` |
+| 774 | F22-Q-V12 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #76, validada contra el código local — changeset por la puerta) | 2 | aplicado | `35f4ec90a5… → 56cb41cbe6…` |
+| 775 | F22-Q-V12 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #77, validada contra el código local — changeset por la puerta) | 2 | aplicado | `56cb41cbe6… → 4e9cb84fbe…` |
+| 776 | F22-Q-V12 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #78, validada contra el código local — changeset por la puerta) | 2 | aplicado | `4e9cb84fbe… → 96462f2d51…` |
+| 777 | F22-Q-V12 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #79, validada contra el código local — changeset por la puerta) | 2 | aplicado | `96462f2d51… → 601aeb0e15…` |
+| 778 | F22-Q-V12 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #80, validada contra el código local — changeset por la puerta) | 2 | aplicado | `601aeb0e15… → f6135466f8…` |
+| 779 | F22-Q-V12 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #81, validada contra el código local — changeset por la puerta) | 2 | aplicado | `f6135466f8… → f18461db37…` |
+| 780 | F22-Q-V12 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #82, validada contra el código local — changeset por la puerta) | 2 | aplicado | `f18461db37… → d4451f59a3…` |
+| 781 | F22-Q-V12 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #83, validada contra el código local — changeset por la puerta) | 2 | aplicado | `d4451f59a3… → eb6ed034a6…` |
+| 782 | F22-Q-V12 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #84, validada contra el código local — changeset por la puerta) | 2 | aplicado | `eb6ed034a6… → 51303c7a0d…` |
+| 783 | F22-Q-V12 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #85, validada contra el código local — changeset por la puerta) | 2 | aplicado | `51303c7a0d… → 431956ef3a…` |
+| 784 | F22-Q-V12 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #86, validada contra el código local — changeset por la puerta) | 2 | aplicado | `431956ef3a… → 2bf40c6357…` |
+| 785 | F22-Q-V12 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #87, validada contra el código local — changeset por la puerta) | 2 | aplicado | `2bf40c6357… → aea6fb8293…` |
+| 786 | F22-Q-V12 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #88, validada contra el código local — changeset por la puerta) | 2 | aplicado | `aea6fb8293… → f4b5bcc880…` |
+| 787 | F22-Q-V12 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #89, validada contra el código local — changeset por la puerta) | 2 | aplicado | `f4b5bcc880… → 7fb5b253f5…` |
+| 788 | F22-Q-V12 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #90, validada contra el código local — changeset por la puerta) | 2 | aplicado | `7fb5b253f5… → 1bea7848c9…` |
+| 789 | F22-Q-V12 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #91, validada contra el código local — changeset por la puerta) | 2 | aplicado | `1bea7848c9… → 4b460f2f1c…` |
+| 790 | F22-Q-V12 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #92, validada contra el código local — changeset por la puerta) | 2 | aplicado | `4b460f2f1c… → f5db9c1f58…` |
+| 791 | F22-Q-V12 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #93, validada contra el código local — changeset por la puerta) | 2 | aplicado | `f5db9c1f58… → b2e2f5be66…` |
+| 792 | F22-Q-V12 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #94, validada contra el código local — changeset por la puerta) | 2 | aplicado | `b2e2f5be66… → 4b11b20f25…` |
+| 793 | F22-Q-V12 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #95, validada contra el código local — changeset por la puerta) | 2 | aplicado | `4b11b20f25… → e6f5677641…` |
+| 794 | F22-Q-V12 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #96, validada contra el código local — changeset por la puerta) | 2 | aplicado | `e6f5677641… → 491ffd8786…` |
+| 795 | F22-Q-V12 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #97, validada contra el código local — changeset por la puerta) | 2 | aplicado | `491ffd8786… → cc1c6eac11…` |
+| 796 | F22-Q-V12 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #98, validada contra el código local — changeset por la puerta) | 2 | aplicado | `cc1c6eac11… → 21551326aa…` |
+| 797 | F22-Q-V12 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #99, validada contra el código local — changeset por la puerta) | 2 | aplicado | `21551326aa… → cf387822aa…` |
+| 798 | F22-Q-V12 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #100, validada contra el código local — changeset por la puerta) | 2 | aplicado | `cf387822aa… → e84e48b980…` |
+| 799 | F22-Q-V12 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #101, validada contra el código local — changeset por la puerta) | 2 | aplicado | `e84e48b980… → 918469124f…` |
+| 800 | F22-Q-V12 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #102, validada contra el código local — changeset por la puerta) | 2 | aplicado | `918469124f… → 8a4d63c711…` |
+| 801 | F22-Q-V12 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #103, validada contra el código local — changeset por la puerta) | 2 | aplicado | `8a4d63c711… → d1856b8347…` |
+| 802 | F22-Q-V12 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #104, validada contra el código local — changeset por la puerta) | 2 | aplicado | `d1856b8347… → 67700c2a18…` |
+| 803 | F22-Q-V12 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #105, validada contra el código local — changeset por la puerta) | 2 | aplicado | `67700c2a18… → ea27f7e6e9…` |
+| 804 | F22-Q-V12 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #106, validada contra el código local — changeset por la puerta) | 2 | aplicado | `ea27f7e6e9… → db7666f800…` |
+| 805 | F22-Q-V12 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #107, validada contra el código local — changeset por la puerta) | 2 | aplicado | `db7666f800… → 0a364d4a22…` |
+| 806 | F22-Q-V12 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #108, validada contra el código local — changeset por la puerta) | 2 | aplicado | `0a364d4a22… → e9788e9c88…` |
+| 807 | F22-Q-V12 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #109, validada contra el código local — changeset por la puerta) | 2 | aplicado | `e9788e9c88… → a392e0cf8a…` |
+| 808 | F22-Q-V12 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #110, validada contra el código local — changeset por la puerta) | 2 | aplicado | `a392e0cf8a… → 37717ac115…` |
+| 809 | F22-Q-V12 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #111, validada contra el código local — changeset por la puerta) | 2 | aplicado | `37717ac115… → f539b53f77…` |
+| 810 | F22-Q-V12 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #112, validada contra el código local — changeset por la puerta) | 2 | aplicado | `f539b53f77… → d5b0b94f33…` |
+| 811 | F22-Q-V12 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #113, validada contra el código local — changeset por la puerta) | 2 | aplicado | `d5b0b94f33… → 3c261296ba…` |
+| 812 | F22-Q-V12 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #114, validada contra el código local — changeset por la puerta) | 2 | aplicado | `3c261296ba… → dfe737f1c1…` |
+| 813 | F22-Q-V12 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #115, validada contra el código local — changeset por la puerta) | 2 | aplicado | `dfe737f1c1… → 26c2d458ea…` |
+| 814 | F22-Q-V12 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #116, validada contra el código local — changeset por la puerta) | 2 | aplicado | `26c2d458ea… → 659dd8d404…` |
+| 815 | F22-Q-V12 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #117, validada contra el código local — changeset por la puerta) | 2 | aplicado | `659dd8d404… → 8b96643b10…` |
+| 816 | F22-Q-V12 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #118, validada contra el código local — changeset por la puerta) | 2 | aplicado | `8b96643b10… → 2d53522243…` |
+| 817 | F22-Q-V12 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #119, validada contra el código local — changeset por la puerta) | 2 | aplicado | `2d53522243… → e1730583ae…` |
+| 818 | F22-Q-V12 · F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado requiere_revalidacion=1 (hash citado 26d12c02e1d9… ≠ vivo 41aa4b8c2291…) | 2 | aplicado | `e1730583ae… → 73c5faf834…` |
+| 819 | F22-Q-V12 · F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado 26d12c02e1d9… ≠ vivo 41aa4b8c2291…) | 2 | aplicado | `73c5faf834… → 4f857fce75…` |
+| 820 | F22-Q-V12 · F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado 26d12c02e1d9… ≠ vivo 41aa4b8c2291…) | 2 | aplicado | `4f857fce75… → 772e0d1798…` |
+| 821 | F22-Q-V12 · F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `772e0d1798… → 11c82caa92…` |
+| 822 | F22-Q-V12 · F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `11c82caa92… → 288e31be8e…` |
+| 823 | F22-Q-V12 · F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `288e31be8e… → 41d37d8513…` |
+| 824 | Contract-First: regeneración AST de contratos | 57 | aplicado | `41d37d8513… → cafa879f95…` |
+| 825 | F22-Q-V13 · #825: generador de specs del arbitro deriva campos de la forma canonica | 7 | aplicado | `cafa879f95… → 3542877c61…` |
+| 826 | F22-Q-V13 · #826: excepcion acotada a la cascada del arbitro + cierre de #824 | 7 | aplicado | `3542877c61… → 1deee1e6ab…` |
+| 827 | F22-Q-V13 · #827:_ancla la excepcion del arbitro y cierra #824 | 7 | aplicado | `1deee1e6ab… → 9d94d25a98…` |
+| 828 | F22-Q-V13 · #828: cierre de la cascada del arbitro (tareas y entrega) | 5 | aplicado | `9d94d25a98… → fc561126e9…` |
+| 829 | F22-Q-V14 · #829: ancla documental y trazabilidad de los ciclos 68/69 | 5 | aplicado | `fc561126e9… → 912ba99ba7…` |
+| 830 | F22-Q-V15 · #830: cablear el gate de rendimiento en el validador de entrada (R14) | 7 | aplicado | `912ba99ba7… → 73913c2537…` |
+| 831 | F22-Q-V15 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #120, validada contra el código local — changeset por la puerta) | 2 | aplicado | `73913c2537… → c3447161c1…` |
+| 832 | F22-Q-V15 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #121, validada contra el código local — changeset por la puerta) | 2 | aplicado | `c3447161c1… → 26c791618b…` |
+| 833 | F22-Q-V15 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #122, validada contra el código local — changeset por la puerta) | 2 | aplicado | `26c791618b… → 795cecf894…` |
+| 834 | F22-Q-V15 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #123, validada contra el código local — changeset por la puerta) | 2 | aplicado | `795cecf894… → f18f6750ca…` |
+| 835 | F22-Q-V15 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #124, validada contra el código local — changeset por la puerta) | 2 | aplicado | `f18f6750ca… → 4b98a4dae8…` |
+| 836 | F22-Q-V15 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #125, validada contra el código local — changeset por la puerta) | 2 | aplicado | `4b98a4dae8… → 170de6d8fa…` |
+| 837 | F22-Q-V15 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #126, validada contra el código local — changeset por la puerta) | 2 | aplicado | `170de6d8fa… → 22cf834ca9…` |
+| 838 | F22-Q-V15 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #127, validada contra el código local — changeset por la puerta) | 2 | aplicado | `22cf834ca9… → 951610886e…` |
+| 839 | F22-Q-V15 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #128, validada contra el código local — changeset por la puerta) | 2 | aplicado | `951610886e… → ec28319a22…` |
+| 840 | F22-Q-V15 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #129, validada contra el código local — changeset por la puerta) | 2 | aplicado | `ec28319a22… → 053e3f1a46…` |
+| 841 | F22-Q-V15 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #130, validada contra el código local — changeset por la puerta) | 2 | aplicado | `053e3f1a46… → a5e8a158a9…` |
+| 842 | F22-Q-V15 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #131, validada contra el código local — changeset por la puerta) | 2 | aplicado | `a5e8a158a9… → f1c22faa55…` |
+| 843 | F22-Q-V15 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #132, validada contra el código local — changeset por la puerta) | 2 | aplicado | `f1c22faa55… → b493beef24…` |
+| 844 | F22-Q-V15 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #133, validada contra el código local — changeset por la puerta) | 2 | aplicado | `b493beef24… → 99aad60f0a…` |
+| 845 | F22-Q-V15 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #134, validada contra el código local — changeset por la puerta) | 2 | aplicado | `99aad60f0a… → a33e09ac26…` |
+| 846 | F22-Q-V15 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #135, validada contra el código local — changeset por la puerta) | 2 | aplicado | `a33e09ac26… → c47b934bff…` |
+| 847 | F22-Q-V15 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #136, validada contra el código local — changeset por la puerta) | 2 | aplicado | `c47b934bff… → 163a5c1e2b…` |
+| 848 | F22-Q-V15 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #137, validada contra el código local — changeset por la puerta) | 2 | aplicado | `163a5c1e2b… → 18313550d0…` |
+| 849 | F22-Q-V15 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #138, validada contra el código local — changeset por la puerta) | 2 | aplicado | `18313550d0… → 5b1f73498c…` |
+| 850 | F22-Q-V15 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #139, validada contra el código local — changeset por la puerta) | 2 | aplicado | `5b1f73498c… → 702c45bdc9…` |
+| 851 | F22-Q-V15 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #140, validada contra el código local — changeset por la puerta) | 2 | aplicado | `702c45bdc9… → d9d080609f…` |
+| 852 | F22-Q-V15 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #141, validada contra el código local — changeset por la puerta) | 2 | aplicado | `d9d080609f… → e3711955df…` |
+| 853 | F22-Q-V15 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #142, validada contra el código local — changeset por la puerta) | 2 | aplicado | `e3711955df… → 9bc06a8689…` |
+| 854 | F22-Q-V15 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #143, validada contra el código local — changeset por la puerta) | 2 | aplicado | `9bc06a8689… → a2200b7cf0…` |
+| 855 | F22-Q-V15 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #144, validada contra el código local — changeset por la puerta) | 2 | aplicado | `a2200b7cf0… → 29cac47b8b…` |
+| 856 | F22-Q-V15 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #145, validada contra el código local — changeset por la puerta) | 2 | aplicado | `29cac47b8b… → 80ddac8ca3…` |
+| 857 | F22-Q-V15 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #146, validada contra el código local — changeset por la puerta) | 2 | aplicado | `80ddac8ca3… → a80d019561…` |
+| 858 | F22-Q-V15 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #147, validada contra el código local — changeset por la puerta) | 2 | aplicado | `a80d019561… → 7879460c1d…` |
+| 859 | F22-Q-V15 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #148, validada contra el código local — changeset por la puerta) | 2 | aplicado | `7879460c1d… → 0e32a82218…` |
+| 860 | F22-Q-V15 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #149, validada contra el código local — changeset por la puerta) | 2 | aplicado | `0e32a82218… → 5705dc184c…` |
+| 861 | F22-Q-V15 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #150, validada contra el código local — changeset por la puerta) | 2 | aplicado | `5705dc184c… → 4c5ec558ea…` |
+| 862 | F22-Q-V15 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #151, validada contra el código local — changeset por la puerta) | 2 | aplicado | `4c5ec558ea… → 87a0bfb6e6…` |
+| 863 | F22-Q-V15 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #152, validada contra el código local — changeset por la puerta) | 2 | aplicado | `87a0bfb6e6… → a7e73af330…` |
+| 864 | F22-Q-V15 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #153, validada contra el código local — changeset por la puerta) | 2 | aplicado | `a7e73af330… → 1d23ca04d9…` |
+| 865 | F22-Q-V15 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #154, validada contra el código local — changeset por la puerta) | 2 | aplicado | `1d23ca04d9… → e5e86d5e5c…` |
+| 866 | F22-Q-V15 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #155, validada contra el código local — changeset por la puerta) | 2 | aplicado | `e5e86d5e5c… → 67cfba7da6…` |
+| 867 | F22-Q-V15 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #156, validada contra el código local — changeset por la puerta) | 2 | aplicado | `67cfba7da6… → 2ce2598cc4…` |
+| 868 | F22-Q-V15 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #157, validada contra el código local — changeset por la puerta) | 2 | aplicado | `2ce2598cc4… → 036924f57b…` |
+| 869 | F22-Q-V15 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #158, validada contra el código local — changeset por la puerta) | 2 | aplicado | `036924f57b… → 1ad02e9d6b…` |
+| 870 | F22-Q-V15 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #159, validada contra el código local — changeset por la puerta) | 2 | aplicado | `1ad02e9d6b… → cf48d1abb8…` |
+| 871 | F22-Q-V15 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #160, validada contra el código local — changeset por la puerta) | 2 | aplicado | `cf48d1abb8… → 672fc31ae5…` |
+| 872 | F22-Q-V15 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #161, validada contra el código local — changeset por la puerta) | 2 | aplicado | `672fc31ae5… → 54820a2d70…` |
+| 873 | F22-Q-V15 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante ['rentabilidad'] (propuesta #162, validada contra el código local — changeset por la puerta) | 2 | aplicado | `54820a2d70… → 2abe13eb5f…` |
+| 874 | F22-Q-V16 · #874: re-registro de la entrega OBS-1 con recibo externo verificado | 8 | aplicado | `2abe13eb5f… → be10023a3e…` |
+| 875 | F22-Q-V16 · F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado 41aa4b8c2291… ≠ vivo a5bb69f160d5…) | 2 | aplicado | `be10023a3e… → 7b6e7e5f52…` |
+| 876 | F22-Q-V16 · F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado 41aa4b8c2291… ≠ vivo a5bb69f160d5…) | 2 | aplicado | `7b6e7e5f52… → 3763eca10c…` |
+| 877 | F22-Q-V16 · F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado requiere_revalidacion=1 (hash citado 41aa4b8c2291… ≠ vivo a5bb69f160d5…) | 2 | aplicado | `3763eca10c… → 821d281799…` |
+| 878 | F22-Q-V16 · F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `821d281799… → 0e232c3052…` |
+| 879 | F22-Q-V16 · F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `0e232c3052… → f46798e8e4…` |
+| 880 | F22-Q-V16 · F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `f46798e8e4… → 5870bf1d9f…` |
+| 881 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #163, validada contra el código local — changeset por la puerta) | 2 | aplicado | `5870bf1d9f… → d6df039184…` |
+| 882 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #164, validada contra el código local — changeset por la puerta) | 2 | aplicado | `d6df039184… → 6350360708…` |
+| 883 | F22-Q-V16 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #165, validada contra el código local — changeset por la puerta) | 2 | aplicado | `6350360708… → 867d2cf4d5…` |
+| 884 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #166, validada contra el código local — changeset por la puerta) | 2 | aplicado | `867d2cf4d5… → 57d4af389b…` |
+| 885 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #167, validada contra el código local — changeset por la puerta) | 2 | aplicado | `57d4af389b… → 923b271431…` |
+| 886 | F22-Q-V16 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #168, validada contra el código local — changeset por la puerta) | 2 | aplicado | `923b271431… → 73ebb83e5b…` |
+| 887 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #169, validada contra el código local — changeset por la puerta) | 2 | aplicado | `73ebb83e5b… → 24c4b6b813…` |
+| 888 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #170, validada contra el código local — changeset por la puerta) | 2 | aplicado | `24c4b6b813… → e163819148…` |
+| 889 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #171, validada contra el código local — changeset por la puerta) | 2 | aplicado | `e163819148… → f0ced844a6…` |
+| 890 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #172, validada contra el código local — changeset por la puerta) | 2 | aplicado | `f0ced844a6… → 5af3c57c95…` |
+| 891 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #173, validada contra el código local — changeset por la puerta) | 2 | aplicado | `5af3c57c95… → 601e744555…` |
+| 892 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #174, validada contra el código local — changeset por la puerta) | 2 | aplicado | `601e744555… → 796e0d8642…` |
+| 893 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #175, validada contra el código local — changeset por la puerta) | 2 | aplicado | `796e0d8642… → 8cc6c9bbf8…` |
+| 894 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #176, validada contra el código local — changeset por la puerta) | 2 | aplicado | `8cc6c9bbf8… → 1d3ffaa4e5…` |
+| 895 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #177, validada contra el código local — changeset por la puerta) | 2 | aplicado | `1d3ffaa4e5… → 49e9efae5f…` |
+| 896 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #178, validada contra el código local — changeset por la puerta) | 2 | aplicado | `49e9efae5f… → 8069c9cc4e…` |
+| 897 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #179, validada contra el código local — changeset por la puerta) | 2 | aplicado | `8069c9cc4e… → 4d169642aa…` |
+| 898 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #180, validada contra el código local — changeset por la puerta) | 2 | aplicado | `4d169642aa… → 2ad66755b0…` |
+| 899 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #181, validada contra el código local — changeset por la puerta) | 2 | aplicado | `2ad66755b0… → f5048abcf0…` |
+| 900 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #182, validada contra el código local — changeset por la puerta) | 2 | aplicado | `f5048abcf0… → 99b5e29697…` |
+| 901 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #183, validada contra el código local — changeset por la puerta) | 2 | aplicado | `99b5e29697… → 871a371b1f…` |
+| 902 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #184, validada contra el código local — changeset por la puerta) | 2 | aplicado | `871a371b1f… → 8d65c2aa41…` |
+| 903 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #185, validada contra el código local — changeset por la puerta) | 2 | aplicado | `8d65c2aa41… → 3744d9db85…` |
+| 904 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #186, validada contra el código local — changeset por la puerta) | 2 | aplicado | `3744d9db85… → a4be207394…` |
+| 905 | F22-Q-V16 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #187, validada contra el código local — changeset por la puerta) | 2 | aplicado | `a4be207394… → 02df164414…` |
+| 906 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #188, validada contra el código local — changeset por la puerta) | 2 | aplicado | `02df164414… → 1adf1c67f1…` |
+| 907 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #189, validada contra el código local — changeset por la puerta) | 2 | aplicado | `1adf1c67f1… → d528355b15…` |
+| 908 | F22-Q-V16 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #190, validada contra el código local — changeset por la puerta) | 2 | aplicado | `d528355b15… → 28d010e1f9…` |
+| 909 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #191, validada contra el código local — changeset por la puerta) | 2 | aplicado | `28d010e1f9… → 7a21cdfb5e…` |
+| 910 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #192, validada contra el código local — changeset por la puerta) | 2 | aplicado | `7a21cdfb5e… → ad7afe76bd…` |
+| 911 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #193, validada contra el código local — changeset por la puerta) | 2 | aplicado | `ad7afe76bd… → cac5f84b86…` |
+| 912 | F22-Q-V16 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #194, validada contra el código local — changeset por la puerta) | 2 | aplicado | `cac5f84b86… → 98ecf056be…` |
+| 913 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #195, validada contra el código local — changeset por la puerta) | 2 | aplicado | `98ecf056be… → 99b46e6f61…` |
+| 914 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #196, validada contra el código local — changeset por la puerta) | 2 | aplicado | `99b46e6f61… → c9e0ba42b7…` |
+| 915 | F22-Q-V16 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #197, validada contra el código local — changeset por la puerta) | 2 | aplicado | `c9e0ba42b7… → c9c17d2321…` |
+| 916 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #198, validada contra el código local — changeset por la puerta) | 2 | aplicado | `c9c17d2321… → e8815f6024…` |
+| 917 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #199, validada contra el código local — changeset por la puerta) | 2 | aplicado | `e8815f6024… → 689ec1cd3f…` |
+| 918 | F22-Q-V16 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #200, validada contra el código local — changeset por la puerta) | 2 | aplicado | `689ec1cd3f… → e5ee53f25c…` |
+| 919 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #201, validada contra el código local — changeset por la puerta) | 2 | aplicado | `e5ee53f25c… → bc7e609f97…` |
+| 920 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #202, validada contra el código local — changeset por la puerta) | 2 | aplicado | `bc7e609f97… → 07bdc32bfb…` |
+| 921 | F22-Q-V16 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #203, validada contra el código local — changeset por la puerta) | 2 | aplicado | `07bdc32bfb… → 1a61c8c028…` |
+| 922 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #204, validada contra el código local — changeset por la puerta) | 2 | aplicado | `1a61c8c028… → 25c9f0d524…` |
+| 923 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #205, validada contra el código local — changeset por la puerta) | 2 | aplicado | `25c9f0d524… → d39709c0d2…` |
+| 924 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante ['rentabilidad'] (propuesta #206, validada contra el código local — changeset por la puerta) | 2 | aplicado | `d39709c0d2… → 0437585a6f…` |
+| 925 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #207, validada contra el código local — changeset por la puerta) | 2 | aplicado | `0437585a6f… → 3e3cb43d40…` |
+| 926 | F22-Q-V16 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #208, validada contra el código local — changeset por la puerta) | 2 | aplicado | `3e3cb43d40… → 3cf6db861b…` |
+| 927 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #209, validada contra el código local — changeset por la puerta) | 2 | aplicado | `3cf6db861b… → 866700cdc0…` |
+| 928 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #210, validada contra el código local — changeset por la puerta) | 2 | aplicado | `866700cdc0… → 56b50b8b20…` |
+| 929 | F22-Q-V16 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #211, validada contra el código local — changeset por la puerta) | 2 | aplicado | `56b50b8b20… → 42cd831ee1…` |
+| 930 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #212, validada contra el código local — changeset por la puerta) | 2 | aplicado | `42cd831ee1… → 8cea989a4a…` |
+| 931 | Contract-First: regeneración AST de contratos | 57 | aplicado | `8cea989a4a… → f104b3d4b7…` |
+| 932 | F22-Q-V16 · #932: sincronizar GSH de la entrega re-registrada | 7 | aplicado | `f104b3d4b7… → a226651435…` |
+| 933 | F22-Q-V16 · #933: anclar GSH de entrega al padre publicado | 6 | aplicado | `a226651435… → 106d74315d…` |
+| 934 | Contract-First: regeneración AST de contratos | 57 | aplicado | `106d74315d… → dc86086d7f…` |
+| 935 | F22-Q-V16 · #935: anclar GSH de entrega al padre publicado | 6 | aplicado | `dc86086d7f… → 3bc8b42134…` |
+| 936 | F22-Q-V16 · #936: tareas de cierre y entrega sincronizada | 6 | aplicado | `3bc8b42134… → fea523afef…` |
+| 937 | F22-Q-V16 · #937: reparar la batería 38/97 — declaración de rendimiento en specs de fixture y log único por prueba | 8 | aplicado | `fea523afef… → cc301a9912…` |
+| 938 | F22-Q-V16 · #938: reparar los parches de fixture de #937 (P24.9, P25.19) | 8 | aplicado | `cc301a9912… → d37c71dfcc…` |
+| 939 | F22-Q-V16 · #939: copias de batería autocontenidas y veredicto individual | 8 | aplicado | `d37c71dfcc… → 3bedfbe71d…` |
+| 940 | F22-Q-V16 · #940: ejecutar 3 criterios de leyes con negativa armada en copia | 9 | aplicado | `3bedfbe71d… → 43b19004f5…` |
+| 941 | F22-Q-V16 · #941: ejecutar CAFE_NADA_SQL_LIBRE con negativa tgd_tx_valid | 9 | aplicado | `43b19004f5… → 495e1561db…` |
+| 942 | F22-Q-V16 · #942: completar la absorción C09 por C20 con evidencia preservada | 9 | aplicado | `495e1561db… → 959b146343…` |
+| 943 | F22-Q-V16 · #943: sanear el estado de C20 tras la deduplicación | 9 | aplicado | `959b146343… → 29ded90254…` |
+| 944 | F22-Q-V16 · #944: primera unidad del frente de adaptadores — contrato de persistencia sustituible | 8 | aplicado | `29ded90254… → c97c6d22eb…` |
+| 945 | F22-Q-V16 · #945: unidad 2 del frente — primer consumidor migrado al contrato de persistencia | 8 | aplicado | `c97c6d22eb… → e085a76529…` |
+| 946 | F22-Q-V16 · #946: unidad 3 — migrar consumidor y corregir proveedor filesystem del adaptador | 8 | aplicado | `e085a76529… → 4080ac5af1…` |
+| 947 | F22-Q-V16 · #947: unidad 4 — migrar consumidor con medición reclasificada | 8 | aplicado | `4080ac5af1… → 0c22b28687…` |
+| 948 | F22-Q-V16 · #948: cierre del frente de adaptadores — excepciones confinadas | 8 | aplicado | `0c22b28687… → 3cafa15001…` |
+| 949 | F22-Q-V16 · #949: criterio del frente precisado y guard de no-regresión | 8 | aplicado | `3cafa15001… → c981f87f52…` |
+| 950 | F22-Q-V16 · #950: cerrar el alcance del guard de adaptadores (4 huecos, fanout validate 9→10 declarado) | 9 | aplicado | `c981f87f52… → 728120617b…` |
+| 951 | F22-Q-V16 · #951: el guard de adaptadores viaja al núcleo limpio y distingue ausencia intencional | 8 | aplicado | `728120617b… → 6ba266ce42…` |
+| 952 | F22-Q-V16 · #952: nombrar juez ADR-050 (Propietario) y activar C13 con identidad real | 10 | aplicado | `6ba266ce42… → f66012fede…` |
+| 953 | F22-Q-V16 · #953: convertir INDEX_AS_TRUTH con negativa F11 en copia | 7 | aplicado | `f66012fede… → 030e348fa8…` |
+| 954 | F22-Q-V16 · #954: registrar deuda activa de enforcement de criterios (33/36 sin check) | 7 | aplicado | `030e348fa8… → a132e5dd23…` |
+| 955 | F22-Q-V16 · #955: CAP-03 v2 — ventana estructurada y cotejo temporal de evidencia | 10 | aplicado | `a132e5dd23… → f1e2057970…` |
+| 956 | F22-Q-V16 · F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado a5bb69f160d5… ≠ vivo 4e2b349450cf…) | 2 | aplicado | `f1e2057970… → e9358b1c5e…` |
+| 957 | F22-Q-V16 · F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado requiere_revalidacion=1 (hash citado a5bb69f160d5… ≠ vivo 4e2b349450cf…) | 2 | aplicado | `e9358b1c5e… → 9ee69ca58a…` |
+| 958 | F22-Q-V16 · F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado a5bb69f160d5… ≠ vivo 4e2b349450cf…) | 2 | aplicado | `9ee69ca58a… → 15d9444c87…` |
+| 959 | F22-Q-V16 · F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `15d9444c87… → 13a34c73e2…` |
+| 960 | F22-Q-V16 · F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `13a34c73e2… → a7be6aa8b9…` |
+| 961 | F22-Q-V16 · F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `a7be6aa8b9… → 1a5ed701c0…` |
+| 962 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #213, validada contra el código local — changeset por la puerta) | 2 | aplicado | `1a5ed701c0… → 539401880d…` |
+| 963 | F22-Q-V16 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #214, validada contra el código local — changeset por la puerta) | 2 | aplicado | `539401880d… → f148e327f9…` |
+| 964 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #215, validada contra el código local — changeset por la puerta) | 2 | aplicado | `f148e327f9… → 719439f15b…` |
+| 965 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #216, validada contra el código local — changeset por la puerta) | 2 | aplicado | `719439f15b… → 19cfd43f47…` |
+| 966 | F22-Q-V16 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #217, validada contra el código local — changeset por la puerta) | 2 | aplicado | `19cfd43f47… → 1f30047854…` |
+| 967 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #218, validada contra el código local — changeset por la puerta) | 2 | aplicado | `1f30047854… → ddbe493f75…` |
+| 968 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #219, validada contra el código local — changeset por la puerta) | 2 | aplicado | `ddbe493f75… → 0f544188a8…` |
+| 969 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #220, validada contra el código local — changeset por la puerta) | 2 | aplicado | `0f544188a8… → 10c74e0f0d…` |
+| 970 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #221, validada contra el código local — changeset por la puerta) | 2 | aplicado | `10c74e0f0d… → 875274ab62…` |
+| 971 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #222, validada contra el código local — changeset por la puerta) | 2 | aplicado | `875274ab62… → 4e0412645b…` |
+| 972 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #223, validada contra el código local — changeset por la puerta) | 2 | aplicado | `4e0412645b… → 4091b91e4b…` |
+| 973 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #224, validada contra el código local — changeset por la puerta) | 2 | aplicado | `4091b91e4b… → 252070ac55…` |
+| 974 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #225, validada contra el código local — changeset por la puerta) | 2 | aplicado | `252070ac55… → c47d0e2211…` |
+| 975 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #226, validada contra el código local — changeset por la puerta) | 2 | aplicado | `c47d0e2211… → 96d30d274e…` |
+| 976 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #227, validada contra el código local — changeset por la puerta) | 2 | aplicado | `96d30d274e… → 3da83f31df…` |
+| 977 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #228, validada contra el código local — changeset por la puerta) | 2 | aplicado | `3da83f31df… → b67b0931b2…` |
+| 978 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #229, validada contra el código local — changeset por la puerta) | 2 | aplicado | `b67b0931b2… → 8c9caf40fd…` |
+| 979 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #230, validada contra el código local — changeset por la puerta) | 2 | aplicado | `8c9caf40fd… → 0b6bf03194…` |
+| 980 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #231, validada contra el código local — changeset por la puerta) | 2 | aplicado | `0b6bf03194… → 4ad53ff534…` |
+| 981 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #232, validada contra el código local — changeset por la puerta) | 2 | aplicado | `4ad53ff534… → dce2616bb3…` |
+| 982 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #233, validada contra el código local — changeset por la puerta) | 2 | aplicado | `dce2616bb3… → 7ca350ab3e…` |
+| 983 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #234, validada contra el código local — changeset por la puerta) | 2 | aplicado | `7ca350ab3e… → 8dbd7b816e…` |
+| 984 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #235, validada contra el código local — changeset por la puerta) | 2 | aplicado | `8dbd7b816e… → e96940d9c9…` |
+| 985 | F22-Q-V16 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #236, validada contra el código local — changeset por la puerta) | 2 | aplicado | `e96940d9c9… → 6d2118397f…` |
+| 986 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #237, validada contra el código local — changeset por la puerta) | 2 | aplicado | `6d2118397f… → 44fde8005f…` |
+| 987 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #238, validada contra el código local — changeset por la puerta) | 2 | aplicado | `44fde8005f… → c0a7702a91…` |
+| 988 | F22-Q-V16 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #239, validada contra el código local — changeset por la puerta) | 2 | aplicado | `c0a7702a91… → 43eecfab0e…` |
+| 989 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #240, validada contra el código local — changeset por la puerta) | 2 | aplicado | `43eecfab0e… → d73bc17e48…` |
+| 990 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #241, validada contra el código local — changeset por la puerta) | 2 | aplicado | `d73bc17e48… → e4b2080299…` |
+| 991 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #242, validada contra el código local — changeset por la puerta) | 2 | aplicado | `e4b2080299… → 7979cd4d54…` |
+| 992 | F22-Q-V16 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #243, validada contra el código local — changeset por la puerta) | 2 | aplicado | `7979cd4d54… → e737c61a57…` |
+| 993 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #244, validada contra el código local — changeset por la puerta) | 2 | aplicado | `e737c61a57… → 9f74b333be…` |
+| 994 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #245, validada contra el código local — changeset por la puerta) | 2 | aplicado | `9f74b333be… → 90c79c010b…` |
+| 995 | F22-Q-V16 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #246, validada contra el código local — changeset por la puerta) | 2 | aplicado | `90c79c010b… → ff7f2bd42d…` |
+| 996 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #247, validada contra el código local — changeset por la puerta) | 2 | aplicado | `ff7f2bd42d… → 5fc8eed9bf…` |
+| 997 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #248, validada contra el código local — changeset por la puerta) | 2 | aplicado | `5fc8eed9bf… → 9a8a444061…` |
+| 998 | F22-Q-V16 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #249, validada contra el código local — changeset por la puerta) | 2 | aplicado | `9a8a444061… → 7b4d4e875a…` |
+| 999 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #250, validada contra el código local — changeset por la puerta) | 2 | aplicado | `7b4d4e875a… → f7db6696d3…` |
+| 1000 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #251, validada contra el código local — changeset por la puerta) | 2 | aplicado | `f7db6696d3… → cc3d9bf382…` |
+| 1001 | F22-Q-V16 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #252, validada contra el código local — changeset por la puerta) | 2 | aplicado | `cc3d9bf382… → 0c87f16eec…` |
+| 1002 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #253, validada contra el código local — changeset por la puerta) | 2 | aplicado | `0c87f16eec… → c3b83fd1f4…` |
+| 1003 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #254, validada contra el código local — changeset por la puerta) | 2 | aplicado | `c3b83fd1f4… → fe5a0ac474…` |
+| 1004 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #255, validada contra el código local — changeset por la puerta) | 2 | aplicado | `fe5a0ac474… → 087293ca2a…` |
+| 1005 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #256, validada contra el código local — changeset por la puerta) | 2 | aplicado | `087293ca2a… → d51dca6f60…` |
+| 1006 | F22-Q-V16 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #257, validada contra el código local — changeset por la puerta) | 2 | aplicado | `d51dca6f60… → badc0cb2d7…` |
+| 1007 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #258, validada contra el código local — changeset por la puerta) | 2 | aplicado | `badc0cb2d7… → 7f4fb85afa…` |
+| 1008 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #259, validada contra el código local — changeset por la puerta) | 2 | aplicado | `7f4fb85afa… → 583a800b96…` |
+| 1009 | F22-Q-V16 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #260, validada contra el código local — changeset por la puerta) | 2 | aplicado | `583a800b96… → 1f12949090…` |
+| 1010 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #261, validada contra el código local — changeset por la puerta) | 2 | aplicado | `1f12949090… → d8eb9c5200…` |
+| 1011 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #262, validada contra el código local — changeset por la puerta) | 2 | aplicado | `d8eb9c5200… → 70a0d39262…` |
+| 1012 | F22-Q-V16 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #263, validada contra el código local — changeset por la puerta) | 2 | aplicado | `70a0d39262… → 726a51d3ff…` |
+| 1013 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #264, validada contra el código local — changeset por la puerta) | 2 | aplicado | `726a51d3ff… → aa886844b0…` |
+| 1014 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #265, validada contra el código local — changeset por la puerta) | 2 | aplicado | `aa886844b0… → 1ba7f04d34…` |
+| 1015 | F22-Q-V16 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #266, validada contra el código local — changeset por la puerta) | 2 | aplicado | `1ba7f04d34… → 761014d231…` |
+| 1016 | F22-Q-V16 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #267, validada contra el código local — changeset por la puerta) | 2 | aplicado | `761014d231… → 31640e3040…` |
+| 1017 | F22-Q-V16 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #268, validada contra el código local — changeset por la puerta) | 2 | aplicado | `31640e3040… → fff07fa601…` |
+| 1018 | F22-Q-V16 · #1018: registrar incidente de bucle del árbitro y su deuda de prevención | 7 | aplicado | `fff07fa601… → 59bc00b57b…` |
+| 1019 | F22-Q-V16 · #1021: presupuesto de automatización (1 propuesta por invocación) y rentabilidad del árbitro | 10 | aplicado | `59bc00b57b… → d7993017e2…` |
+| 1020 | F22-Q-V16 · #1020: cortar la reposición del árbitro en el emisor | 9 | aplicado | `d7993017e2… → 036ba3837a…` |
+| 1021 | F22-Q-V16 · F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado requiere_revalidacion=1 (hash citado 4e2b349450cf… ≠ vivo c2719a92bdfb…) | 2 | aplicado | `036ba3837a… → dae23246bc…` |
+| 1022 | F22-Q-V16 · F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado 4e2b349450cf… ≠ vivo c2719a92bdfb…) | 2 | aplicado | `dae23246bc… → 6151e7df32…` |
+| 1023 | F22-Q-V16 · F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado 4e2b349450cf… ≠ vivo c2719a92bdfb…) | 2 | aplicado | `6151e7df32… → 4256bb4570…` |
+| 1024 | F22-Q-V16 · F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `4256bb4570… → 91bf8e4256…` |
+| 1025 | F22-Q-V16 · F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `91bf8e4256… → 14d83f9264…` |
+| 1026 | F22-Q-V16 · F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `14d83f9264… → df0c0c9a70…` |
+| 1027 | F22-Q-V16 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #269, validada contra el código local — changeset por la puerta) | 2 | aplicado | `df0c0c9a70… → d08fef97de…` |
+| 1028 | Contract-First: regeneración AST de contratos | 58 | aplicado | `d08fef97de… → 2857d08cb5…` |
+| 1029 | F22-Q-V16 · #1029: re-anclar los 3 patrones de forma y cerrar el changeset 1028 | 9 | aplicado | `2857d08cb5… → 2d0bc2bae6…` |
+| 1030 | F22-Q-V16 · #1030: planificador completo y contrato de cierre por delta | 8 | aplicado | `2d0bc2bae6… → 4c5ce42ae8…` |
+| 1031 | F22-Q-V16 · #105: entrega anclada al ZIP v6 y derivas como métrica | 11 | aplicado | `4c5ce42ae8… → d72b417a90…` |
+| 1032 | F22-Q-V16 · #1032: la copia de batería conserva el ZIP entregado | 3 | aplicado | `d72b417a90… → 35b50b1017…` |
+| 1033 | F22-Q-V16 · #1033: registrar la entrega v7 certificada por la batería 105B | 2 | aplicado | `35b50b1017… → 787a4c5fd8…` |
+| 1034 | F22-Q-V16 · #1034: faro honesto — interconexión inversa, techo con plazo, denominadores derivados | 7 | aplicado | `787a4c5fd8… → bb4e1433c3…` |
+| 1035 | F22-Q-V16 · #1035: piloto de 10 enlaces ejecutados a C10/C09/C02 | 2 | aplicado | `bb4e1433c3… → 26f2d1d00d…` |
+| 1036 | F22-Q-V16 · #1036: la copia de batería lleva el ZIP que la fila declara | 4 | aplicado | `26f2d1d00d… → fb01b0a264…` |
+| 1037 | F22-Q-V16 · #1037: registrar la entrega v8 certificada por la batería 106B | 2 | aplicado | `fb01b0a264… → ea440a7549…` |
+| 1038 | F22-Q-V16 · #1038: 107 ENLACE-20 (C02 4 + C04 16) | 2 | aplicado | `ea440a7549… → f2405ecdb3…` |
+| 1039 | F22-Q-V16 · #1040: 108 ENLACE-20 (C04 20) | 2 | aplicado | `f2405ecdb3… → 091ddd5670…` |
+| 1040 | F22-Q-V16 · #1040: 109 ENLACE-20 (C04 15 + C05 2 + C03 3) | 2 | aplicado | `091ddd5670… → 4e7cbb752b…` |
+| 1041 | F22-Q-V16 · #1041: ancla TAREA-1039 (GATE-PLAN 109) | 1 | aplicado | `4e7cbb752b… → 0f7b0b876e…` |
+| 1042 | F22-Q-V16 · #1042: ancla 1041+1042 (GATE-PLAN) | 1 | aplicado | `0f7b0b876e… → f5fc06ff6d…` |
+| 1043 | F22-Q-V16 · #1043: 110 ENLACE-21 final (253/285) | 2 | aplicado | `f5fc06ff6d… → d273fd190a…` |
+| 1044 | F22-Q-V16 · #1044: 111-116 LEYES-7 verdes + SCOPE_CREEP; 5 bloqueos medidos | 3 | aplicado | `d273fd190a… → 59fb0e53d5…` |
+| 1045 | F22-Q-V16 · #1045: REPOSITORY_BYPASS · tgd_capability_check por el adaptador | 4 | aplicado | `59fb0e53d5… → c08b623330…` |
+| 1046 | F22-Q-V16 · #1046: cierre 111-117 · bloqueo 0,9158 (leyes + funcion) | 3 | aplicado | `c08b623330… → 64a314e877…` |
+| 1047 | F22-Q-V16 · #1047: PARED-SQL-PROSA (R8/R9 a operations) + PRINCIPLE | 7 | aplicado | `64a314e877… → 5514dc4c26…` |
+| 1048 | F22-Q-V16 · #1048: C23-FUNC especificado; juez de contexto pendiente | 2 | aplicado | `5514dc4c26… → 2cf5a3fe7c…` |
+| 1049 | F22-Q-V16 · #1049: C23-FUNC juez de contexto (benigno + 5 hostiles) | 4 | aplicado | `2cf5a3fe7c… → d794d0bd39…` |
+| 1050 | F22-Q-V16 · #1050: C23 VERDE por veredicto del Propietario | 4 | aplicado | `d794d0bd39… → f78f7fd572…` |
+| 1051 | F22-Q-V16 · #1051: arista JUEZ-C23-001 -> PDR-002 (H07) | 2 | aplicado | `f78f7fd572… → 84157ac26f…` |
+| 1052 | F22-Q-V16 · #1052: techos de 6 leyes sin evidencia; no EJECUTADO | 3 | aplicado | `84157ac26f… → b54b93106a…` |
+| 1053 | F22-Q-V16 · #1053: 125 instrumentación base (sesión + impacto + checks) | 3 | aplicado | `b54b93106a… → d4b50f45d6…` |
+| 1054 | F22-Q-V16 · F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado requiere_revalidacion=1 (hash citado 4d1af76d92b5… ≠ vivo 09752c69e73b…) | 2 | aplicado | `d4b50f45d6… → f04a2fd179…` |
+| 1055 | F22-Q-V16 · F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado 4d1af76d92b5… ≠ vivo 09752c69e73b…) | 2 | aplicado | `f04a2fd179… → a3706ce7b7…` |
+| 1056 | F22-Q-V16 · F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado 4d1af76d92b5… ≠ vivo 09752c69e73b…) | 2 | aplicado | `a3706ce7b7… → 95293f6d23…` |
+| 1057 | F22-Q-V16 · F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `95293f6d23… → e5a7f44b73…` |
+| 1058 | F22-Q-V16 · F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `e5a7f44b73… → cdd459fe0c…` |
+| 1059 | F22-Q-V16 · F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `cdd459fe0c… → 614e2202fc…` |
+| 1060 | F22-Q-V16 · #1059: ciclo 127 cierre de brecha | 4 | aplicado | `614e2202fc… → e49d8863ab…` |
+| 1061 | F22-Q-V16 ? #1061: repara anclaje de tareas del ciclo 127 | 1 | aplicado | `e49d8863ab… → b9ad51f3f3…` |
+| 1062 | F22-Q-V16 · #1062: ciclo 128 cierre de brecha | 4 | aplicado | `b9ad51f3f3… → 5fcff40deb…` |
+| 1063 | F22-Q-V16 · #1063: ciclo 129 cierre de brecha | 4 | aplicado | `5fcff40deb… → 5ca5ca5c5c…` |
+| 1064 | F22-Q-V16 · #1064: ciclo 130 cierre de brecha | 4 | aplicado | `5ca5ca5c5c… → c5bf46ec01…` |
+| 1065 | F22-Q-V16 · #1065: ciclo 131 cierre de brecha | 4 | aplicado | `c5bf46ec01… → 710aff8ac3…` |
+| 1066 | F22-Q-V16 · #1066: ciclo 132 cierre de brecha | 4 | aplicado | `710aff8ac3… → 3481232530…` |
+| 1067 | F22-Q-V16 · #1067: ciclo 133 | 4 | aplicado | `3481232530… → d3b0c09cfc…` |
+| 1068 | F22-Q-V16 · #1068: ciclo 134 | 4 | aplicado | `d3b0c09cfc… → 2f4c4edd71…` |
+| 1069 | F22-Q-V16 · #1069: ciclo 135 | 4 | aplicado | `2f4c4edd71… → 25bc801830…` |
+| 1070 | F22-Q-V16 · #1070: ciclo 136 | 4 | aplicado | `25bc801830… → 46248c229c…` |
+| 1071 | F22-Q-V16 · #1071: ciclo 137 | 4 | aplicado | `46248c229c… → 71b0830f61…` |
+| 1072 | F22-Q-V16 · #1072: ciclo 138 | 3 | aplicado | `71b0830f61… → 826459f222…` |
+| 1073 | F22-Q-V16 · #1073: ciclo 139 | 4 | aplicado | `826459f222… → dba8a89b65…` |
+| 1074 | F22-Q-V16 · #1074: ciclo 140 | 4 | aplicado | `dba8a89b65… → 5f1f1e45ae…` |
+| 1075 | F22-Q-V16 · #1075: ciclo 141 | 5 | aplicado | `5f1f1e45ae… → 0160569400…` |
+| 1076 | F22-Q-V16 · #1076: ciclo 142 | 3 | aplicado | `0160569400… → f2e39da2af…` |
+| 1077 | F22-Q-V16 · #1077: ciclo 143 | 3 | aplicado | `f2e39da2af… → 2caaa65b6a…` |
+| 1078 | F22-Q-V16 · #1078: ciclo 144 | 5 | aplicado | `2caaa65b6a… → 4a948b7825…` |
+| 1079 | F22-Q-V16 · #1079: ciclo 145 | 3 | aplicado | `4a948b7825… → ad337b3b41…` |
+| 1080 | F22-Q-V16 · #1080: ciclo 146 | 3 | aplicado | `ad337b3b41… → fe7843ed4f…` |
+| 1081 | F22-Q-V16 · #1081: ciclo 147 | 4 | aplicado | `fe7843ed4f… → c53dd0f69f…` |
+| 1082 | F22-Q-V16 · #1082: ciclo 148 | 4 | aplicado | `c53dd0f69f… → a8e0514e2d…` |
+| 1083 | F22-Q-V16 · #1083: ciclo 149 | 4 | aplicado | `a8e0514e2d… → ba9c4bdb31…` |
+| 1084 | F22-Q-V16 · #1084: ciclo 150 | 3 | aplicado | `ba9c4bdb31… → 801b2a3152…` |
+| 1085 | F22-Q-V16 · #1085: ciclo 151 | 3 | aplicado | `801b2a3152… → ffe91bb096…` |
+| 1086 | F22-Q-V16 · #1086: ciclo 152 | 3 | aplicado | `ffe91bb096… → 07f166bedb…` |
+| 1087 | F22-Q-V16 · #1087: ciclo 153 | 3 | aplicado | `07f166bedb… → 6bd8e91723…` |
+| 1088 | F22-Q-V16 · #1088: ciclo 154 | 3 | aplicado | `6bd8e91723… → fa1075e257…` |
+| 1089 | F22-Q-V16 · #1089: ciclo 155 | 4 | aplicado | `fa1075e257… → cf0d62ae9c…` |
+| 1090 | F22-Q-V16 · #1090: ciclo 156 | 4 | aplicado | `cf0d62ae9c… → a7bd861c29…` |
+| 1091 | F22-Q-V16 · #1091: ciclo 157 | 3 | aplicado | `a7bd861c29… → 6fdacda433…` |
+| 1092 | F22-Q-V16 ? #1092: ciclo 158 re-aplicado (grafo v?lido) | 3 | aplicado | `6fdacda433… → fb7c507b3e…` |
+| 1093 | F22-Q-V16 · #1093: ciclo 159 | 3 | aplicado | `fb7c507b3e… → 53bdcb69a1…` |
+| 1094 | F22-Q-V16 · #1094: ciclo 160 | 3 | aplicado | `53bdcb69a1… → 01a1c8f26f…` |
+| 1095 | F22-Q-V16 · #1095: ciclo 161 | 3 | aplicado | `01a1c8f26f… → 0b134c869d…` |
+| 1096 | F22-Q-V16 · #1096: ciclo 162 | 3 | aplicado | `0b134c869d… → f00a258834…` |
+| 1097 | F22-Q-V16 · #1097: ciclo 163 | 3 | aplicado | `f00a258834… → d9d9add5ca…` |
+| 1098 | F22-Q-V16 · #1098: ciclo 164 | 3 | aplicado | `d9d9add5ca… → 66a96a7bd3…` |
+| 1099 | F22-Q-V16 · #1099: ciclo 165 | 3 | aplicado | `66a96a7bd3… → ba2bfe1801…` |
+| 1100 | ABORT tgd_amend: STATE_OUTDATED: la spec se redactó sobre ba2bfe1801f5… y el estado actual es ba2bfe1801f5… — re-redactar la enmienda | 0 | abortado | `ba2bfe1801… → ba2bfe1801…` |
+| 1101 | F22-Q-V16 ? #1101: corrige techo de trazabilidad (reintento con hash completo) | 2 | aplicado | `ba2bfe1801… → ccc88ab0d8…` |
+| 1102 | F22-Q-V16 ? #1102: techo vigente de trazabilidad | 2 | aplicado | `ccc88ab0d8… → f06f134fe5…` |
+| 1103 | F22-Q-V16 · #1103: ciclo 166 | 3 | aplicado | `f06f134fe5… → fa7bc44217…` |
+| 1104 | F22-Q-V16 · #1104: ciclo 167 | 3 | aplicado | `fa7bc44217… → 55b6dd718f…` |
+| 1105 | F22-Q-V16 · #1105: ciclo 168 | 3 | aplicado | `55b6dd718f… → a386600916…` |
+| 1106 | F22-Q-V16 · #1106: ciclo 169 | 3 | aplicado | `a386600916… → 3ed8609038…` |
+| 1107 | F22-Q-V16 · #1107: ciclo 170 | 3 | aplicado | `3ed8609038… → 43db1e7957…` |
+| 1108 | F22-Q-V16 · #1108: ciclo 171 | 3 | aplicado | `43db1e7957… → e45dd8929a…` |
+| 1109 | F22-Q-V16 · #1109: ciclo 172 | 3 | aplicado | `e45dd8929a… → 7a3052f2ee…` |
+| 1110 | F22-Q-V16 · #1110: ciclo 173 | 3 | aplicado | `7a3052f2ee… → 57dfc1056a…` |
+| 1111 | F22-Q-V16 · #1111: ciclo 174 | 3 | aplicado | `57dfc1056a… → f2b7b3d8f2…` |
+| 1112 | F22-Q-V16 · #1112: ciclo 175 | 3 | aplicado | `f2b7b3d8f2… → c13445819c…` |
+| 1113 | F22-Q-V16 · #1113: ciclo 176 | 3 | aplicado | `c13445819c… → 71b0d884f7…` |
+| 1114 | F22-Q-V16 · #1114: ciclo 177 | 3 | aplicado | `71b0d884f7… → b34d1ef517…` |
+| 1115 | F22-Q-V16 · #1115: ciclo 178 | 4 | aplicado | `b34d1ef517… → c15ef6101a…` |
+| 1116 | F22-Q-V16 · #1116: ciclo 179 | 4 | aplicado | `c15ef6101a… → 0325a085f1…` |
+| 1117 | F22-Q-V16 ? #1117: dedup real C09?C20 | 6 | aplicado | `0325a085f1… → bf4219833d…` |
+| 1118 | F22-Q-V16 ? #1118: GATE_EDIT_REQUIRES_AMENDMENT | 4 | aplicado | `bf4219833d… → 60f1615860…` |
+| 1119 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_delivery.py excede límites: HEADER_LINE_MISSING: sin línea de cabecera de conexiones | 0 | abortado | `60f1615860… → 60f1615860…` |
+| 1120 | F22-Q-V16 ? #1119: contract_sync de recuperaci?n | 3 | aplicado | `60f1615860… → 6b4ecc475d…` |
+| 1121 | F22-Q-V16 ? #1121: repara anclaje GATE-PLAN | 1 | aplicado | `6b4ecc475d… → a12cd47216…` |
+| 1122 | F22-Q-V16 ? #1122: alta v10 + guard + F13 m?nima | 6 | aplicado | `a12cd47216… → 69f66ea9ba…` |
+| 1123 | ABORT tgd_amend: 'id' | 0 | abortado | `69f66ea9ba… → 69f66ea9ba…` |
+| 1124 | F22-Q-V16 ? #1123: re-ancla PAT-FORM-CHAIN-001 | 4 | aplicado | `69f66ea9ba… → d330de332e…` |
+| 1125 | F22-Q-V16 ? #1125: re-ancla PAT-FORM-CHAIN-001 (id string) | 4 | aplicado | `d330de332e… → f9ac098baf…` |
+| 1126 | F22-Q-V16 ? #1126: re-ancla patrones 09752c69 | 4 | aplicado | `f9ac098baf… → cd62df51fb…` |
+| 1127 | F22-Q-V16 ? #1127: ancla GATE-PLAN 1124 | 2 | aplicado | `cd62df51fb… → 9370aea980…` |
+| 1128 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_amend.py excede límites: FILE_TOO_LARGE: 61516B > 61440B | 0 | abortado | `9370aea980… → 9370aea980…` |
+| 1129 | F22-Q-V16 ? #1128: guard portable + patrones | 6 | aplicado | `9370aea980… → 402f9a5066…` |
+| 1130 | F22-Q-V16 ? #1130: ancla GATE-PLAN 1129 | 3 | aplicado | `402f9a5066… → c176589968…` |
+| 1131 | F22-Q-V16 ? #1131: alta formal v11 | 2 | aplicado | `c176589968… → 036e535915…` |
+| 1132 | F22-Q-V16 ? #1132: ratificar 13 techos MURO | 4 | aplicado | `036e535915… → 7a408877ac…` |
+| 1133 | F22-Q-V16 ? #1133: clasificar checks del gate | 6 | aplicado | `7a408877ac… → 2caebb3b6c…` |
+| 1134 | F22-Q-V16 ? #1134: checkpoint derivado sin examen hist?rico | 5 | aplicado | `2caebb3b6c… → 587f5bedee…` |
+| 1135 | F22-Q-V16 ? #1135: cerrar deudas cumplidas | 14 | aplicado | `587f5bedee… → feb05ba12a…` |
+| 1136 | F22-Q-V16 ? #1136: runner consume plan y persiste TREN | 5 | aplicado | `feb05ba12a… → ed256615a4…` |
+| 1137 | F22-Q-V16 ? #1137: dividir dispatch de tgd_amend | 6 | aplicado | `ed256615a4… → 6782660ac6…` |
+| 1138 | F22-Q-V16 · F16 arbiter: drift de módulo en 449 — marcado requiere_revalidacion=1 (hash citado ba13c4a61b45… ≠ vivo 55a70502cf1c…) | 2 | aplicado | `6782660ac6… → 722ad41093…` |
+| 1139 | F22-Q-V16 · F16 arbiter: revalidación de 449 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `722ad41093… → 61b89033b0…` |
+| 1140 | F22-Q-V16 · F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado requiere_revalidacion=1 (hash citado ba13c4a61b45… ≠ vivo 55a70502cf1c…) | 2 | aplicado | `61b89033b0… → 9068e08d6f…` |
+| 1141 | F22-Q-V16 · F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado ba13c4a61b45… ≠ vivo 55a70502cf1c…) | 2 | aplicado | `9068e08d6f… → 5830057ec5…` |
+| 1142 | F22-Q-V16 · F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado ba13c4a61b45… ≠ vivo 55a70502cf1c…) | 2 | aplicado | `5830057ec5… → c8cce923ae…` |
+| 1143 | F22-Q-V16 · F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `c8cce923ae… → 28db5bb913…` |
+| 1144 | F22-Q-V16 · F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `28db5bb913… → 4cf9ffcedd…` |
+| 1145 | F22-Q-V16 · F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `4cf9ffcedd… → 9584df5944…` |
+| 1146 | F22-Q-V16 ? #1146: pared y puerta sobre fuente unica | 5 | aplicado | `9584df5944… → 8d9fbe1f3f…` |
+| 1147 | F22-Q-V16 ? #1147: exencion ADV de re-anclo | 5 | aplicado | `8d9fbe1f3f… → 8edc1f3c7d…` |
+| 1148 | F22-Q-V16 ? #1148: F16 sobre fuente dividida | 5 | aplicado | `8edc1f3c7d… → 95a9875910…` |
+| 1149 | F22-Q-V16 ? #1149: limpieza automatica de sandbox | 5 | aplicado | `95a9875910… → aa320caf1d…` |
+| 1150 | F22-Q-V16 ? #1150: JEV advisory en puerta | 5 | aplicado | `aa320caf1d… → c3607e32a5…` |
+| 1151 | F22-Q-V16 · F16 arbiter: drift de módulo en 449 — marcado requiere_revalidacion=1 (hash citado 55a70502cf1c… ≠ vivo 4c8e900fa5ee…) | 2 | aplicado | `c3607e32a5… → 2b5a9f8421…` |
+| 1152 | F22-Q-V16 · F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado requiere_revalidacion=1 (hash citado 55a70502cf1c… ≠ vivo 4c8e900fa5ee…) | 2 | aplicado | `2b5a9f8421… → 628c9c9c5c…` |
+| 1153 | F22-Q-V16 · F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado 55a70502cf1c… ≠ vivo 4c8e900fa5ee…) | 2 | aplicado | `628c9c9c5c… → 1aa0a9e6f9…` |
+| 1154 | F22-Q-V16 · F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado 55a70502cf1c… ≠ vivo 4c8e900fa5ee…) | 2 | aplicado | `1aa0a9e6f9… → d5cf5f59a2…` |
+| 1155 | F22-Q-V16 · F16 arbiter: revalidación de 449 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `d5cf5f59a2… → 9792cd26ed…` |
+| 1156 | F22-Q-V16 · F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `9792cd26ed… → 88d3e35079…` |
+| 1157 | F22-Q-V16 · F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `88d3e35079… → 29e4cf348e…` |
+| 1158 | F22-Q-V16 · F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `29e4cf348e… → 9b8d76e636…` |
+| 1159 | F22-Q-V16 ? #1159: cierre y estado en core | 5 | aplicado | `9b8d76e636… → f40d860ef9…` |
+| 1160 | F22-Q-V16 ? #1160: faro con hard gate | 5 | aplicado | `f40d860ef9… → c0ab17c121…` |
+| 1161 | F22-Q-V16 ? #1161: leyes inmutables | 5 | aplicado | `c0ab17c121… → f0aa61bb28…` |
+| 1162 | F22-Q-V16 ? #1162: retiro gobernado de decisiones | 5 | aplicado | `f0aa61bb28… → 8aed6189a8…` |
+| 1163 | F22-Q-V16 ? #1163: documentaci?n por GSH | 5 | aplicado | `8aed6189a8… → b31c8883c9…` |
+| 1164 | F22-Q-V16 ? #1164: F4 unidad exacta | 5 | aplicado | `b31c8883c9… → e966ce4837…` |
+| 1165 | F22-Q-V16 ? #1165: garant?as nativas | 5 | aplicado | `e966ce4837… → a2c94182e6…` |
+| 1166 | F22-Q-V16 ? #1166: excepciones firmadas | 5 | aplicado | `a2c94182e6… → c34f6849f4…` |
+| 1167 | F22-Q-V16 ? #1167: migraci?n completa de excepciones | 5 | aplicado | `c34f6849f4… → 9f50eb7eff…` |
+| 1168 | F22-Q-V16 · F16 arbiter: drift de módulo en 449 — marcado requiere_revalidacion=1 (hash citado 4c8e900fa5ee… ≠ vivo b2b5364135ee…) | 2 | aplicado | `9f50eb7eff… → 2e49c88faf…` |
+| 1169 | F22-Q-V16 · F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado requiere_revalidacion=1 (hash citado 4c8e900fa5ee… ≠ vivo b2b5364135ee…) | 2 | aplicado | `2e49c88faf… → 8f5c296742…` |
+| 1170 | F22-Q-V16 · F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado 4c8e900fa5ee… ≠ vivo b2b5364135ee…) | 2 | aplicado | `8f5c296742… → 6954c3f6a6…` |
+| 1171 | F22-Q-V16 · F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado 4c8e900fa5ee… ≠ vivo b2b5364135ee…) | 2 | aplicado | `6954c3f6a6… → bd099cfd60…` |
+| 1172 | F22-Q-V16 · F16 arbiter: revalidación de 449 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `bd099cfd60… → 8ad758434e…` |
+| 1173 | F22-Q-V16 · F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `8ad758434e… → 9ba1c4b50f…` |
+| 1174 | F22-Q-V16 · F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `9ba1c4b50f… → deb2bcc69f…` |
+| 1175 | F22-Q-V16 · F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `deb2bcc69f… → 1e3b686686…` |
+| 1176 | F22-Q-V16 ? #1176: estados epist?micos | 5 | aplicado | `1e3b686686… → 3929825e44…` |
+| 1177 | F22-Q-V16 ? #1177: F3 unidad exacta | 5 | aplicado | `3929825e44… → 3aff01ee06…` |
+| 1178 | F22-Q-V16 ? #1178: productor JEV v2 | 5 | aplicado | `3aff01ee06… → b6dc4fe7a9…` |
+| 1179 | F22-Q-V16 ? #1179: migraci?n JEV v2 | 5 | aplicado | `b6dc4fe7a9… → 11ee8e0fcd…` |
+| 1180 | F22-Q-V16 ? #1180: cerrar JEV-GATE-SIN-LECTORES | 4 | aplicado | `11ee8e0fcd… → b13d7e4568…` |
+| 1181 | F22-Q-V16 ? #1181: grafo exacto | 5 | aplicado | `b13d7e4568… → d8ba4e6da4…` |
+| 1182 | F22-Q-V16 · F16 arbiter: drift de módulo en 449 — marcado requiere_revalidacion=1 (hash citado b2b5364135ee… ≠ vivo 8a27381b3a47…) | 2 | aplicado | `d8ba4e6da4… → 83191692a7…` |
+| 1183 | F22-Q-V16 · F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado requiere_revalidacion=1 (hash citado b2b5364135ee… ≠ vivo 8a27381b3a47…) | 2 | aplicado | `83191692a7… → a6cd156225…` |
+| 1184 | F22-Q-V16 · F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado b2b5364135ee… ≠ vivo 8a27381b3a47…) | 2 | aplicado | `a6cd156225… → 4b5976d43e…` |
+| 1185 | F22-Q-V16 · F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado b2b5364135ee… ≠ vivo 8a27381b3a47…) | 2 | aplicado | `4b5976d43e… → b82f9468ac…` |
+| 1186 | F22-Q-V16 · F16 arbiter: revalidación de 449 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `b82f9468ac… → 7a3d6ee0a0…` |
+| 1187 | F22-Q-V16 · F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `7a3d6ee0a0… → ed84023f32…` |
+| 1188 | F22-Q-V16 · F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `ed84023f32… → 3f556a4df1…` |
+| 1189 | F22-Q-V16 · F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `3f556a4df1… → 51c7d93a57…` |
+| 1190 | F22-Q-V16 ? #1190: reconectar grafo | 5 | aplicado | `51c7d93a57… → 46622d8739…` |
+| 1191 | F22-Q-V16 ? #1191: manuales y F11 real | 7 | aplicado | `46622d8739… → 69959e1921…` |
+| 1192 | F22-Q-V16 ? #1192: sesiones AMEND cerradas | 5 | aplicado | `69959e1921… → 70e161f3d5…` |
+| 1193 | F22-Q-V16 ? #1193: reauditor?a y cierres + sincronizaci?n de excepciones idempotente | 10 | aplicado | `70e161f3d5… → 5fdffa5c5d…` |
+| 1194 | F22-Q-V16 ? #1194: F16 UTF-8 | 6 | aplicado | `5fdffa5c5d… → 2e4711e618…` |
+| 1195 | F22-Q-V16 ? #1195: cierres inmutables en runner | 6 | aplicado | `2e4711e618… → 84e91c21c2…` |
+| 1196 | F22-Q-V16 ? #1196: portabilidad Windows/WSL | 7 | aplicado | `84e91c21c2… → 1da9c8fa9d…` |
+| 1197 | F22-Q-V16 · F16 arbiter: drift de módulo en 449 — marcado requiere_revalidacion=1 (hash citado 8a27381b3a47… ≠ vivo 0f9a38d739af…) | 2 | aplicado | `1da9c8fa9d… → 39fe74aca6…` |
+| 1198 | F22-Q-V16 · F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado requiere_revalidacion=1 (hash citado 8a27381b3a47… ≠ vivo 0f9a38d739af…) | 2 | aplicado | `39fe74aca6… → 1def4e0396…` |
+| 1199 | F22-Q-V16 · F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado 8a27381b3a47… ≠ vivo 0f9a38d739af…) | 2 | aplicado | `1def4e0396… → ccc8c68cbc…` |
+| 1200 | F22-Q-V16 · F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado 8a27381b3a47… ≠ vivo 0f9a38d739af…) | 2 | aplicado | `ccc8c68cbc… → 7e75db92dc…` |
+| 1201 | F22-Q-V16 · F16 arbiter: revalidación de 449 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `7e75db92dc… → 74d259fea5…` |
+| 1202 | F22-Q-V16 · F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `74d259fea5… → 6c8ae796a6…` |
+| 1203 | F22-Q-V16 · F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `6c8ae796a6… → 6954ad6f4e…` |
+| 1204 | F22-Q-V16 · F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `6954ad6f4e… → c9ceab0ca4…` |
+| 1205 | F22-Q-V16 ? #1205: cach? determinista | 8 | aplicado | `c9ceab0ca4… → be36a0d462…` |
+| 1206 | F22-Q-V16 · F16 arbiter: drift de módulo en 449 — marcado requiere_revalidacion=1 (hash citado 0f9a38d739af… ≠ vivo 791a07e60729…) | 2 | aplicado | `be36a0d462… → 930e999a84…` |
+| 1207 | F22-Q-V16 · F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado requiere_revalidacion=1 (hash citado 0f9a38d739af… ≠ vivo 791a07e60729…) | 2 | aplicado | `930e999a84… → bbecaf364d…` |
+| 1208 | F22-Q-V16 · F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado 0f9a38d739af… ≠ vivo 791a07e60729…) | 2 | aplicado | `bbecaf364d… → 4152d2d6f5…` |
+| 1209 | F22-Q-V16 · F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado 0f9a38d739af… ≠ vivo 791a07e60729…) | 2 | aplicado | `4152d2d6f5… → 78a39b2e03…` |
+| 1210 | F22-Q-V16 · F16 arbiter: revalidación de 449 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `78a39b2e03… → e9d72a2cd6…` |
+| 1211 | F22-Q-V16 · F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `e9d72a2cd6… → e8fafc3d35…` |
+| 1212 | F22-Q-V16 · F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `e8fafc3d35… → a15a9b15e5…` |
+| 1213 | F22-Q-V16 · F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `a15a9b15e5… → 19933a6c45…` |
+| 1214 | F22-Q-V16 ? #1214: D5 Merkle RFC 6962 | 7 | aplicado | `19933a6c45… → 7ef20006ad…` |
+| 1215 | F22-Q-V16 ? #1215: orden D5/manifiesto | 5 | aplicado | `7ef20006ad… → 0a10e68169…` |
+| 1216 | F22-Q-V16 ? #1216: doble de coherencia del gate | 7 | aplicado | `0a10e68169… → a29e70ccc5…` |
+| 1217 | F22-Q-V16 ? #1217: anclaje GSH de capacidades | 7 | aplicado | `a29e70ccc5… → fbb11035df…` |
+| 1218 | F22-Q-V16 ? #1218: cierre de deudas por techo A13-N06 | 7 | aplicado | `fbb11035df… → 2381bb1661…` |
+| 1219 | F22-Q-V16 ? #1219: clasificaci?n can?nica del gate | 5 | aplicado | `2381bb1661… → 5bff13f538…` |
+| 1220 | F22-Q-V16 ? #1220: criterios visibles en impacto | 6 | aplicado | `5bff13f538… → 60ce8fbe09…` |
+| 1221 | F22-Q-V16 ? #1221: whitelist ANTI-HARDCODEO | 6 | aplicado | `60ce8fbe09… → 6d1947509f…` |
+| 1222 | F22-Q-V16 ? #1222: auditor?a prospectiva por tarea | 7 | aplicado | `6d1947509f… → cb71b617fd…` |
+| 1223 | F22-Q-V16 ? #1223: recuperaci?n H06 y ciclo 187 | 7 | aplicado | `cb71b617fd… → f49b918c19…` |
+| 1224 | F22-Q-V16 ? #1224: reconciliar MURO y ciclo 187 | 4 | aplicado | `f49b918c19… → 8fe2b23603…` |
+| 1225 | F22-Q-V16 ? #1225: reconciliar 732-DU y ciclo 188 | 4 | aplicado | `8fe2b23603… → 03cc23388a…` |
+| 1226 | F22-Q-V16 ? #1226: corregir F4 evidencia | 6 | aplicado | `03cc23388a… → 5758aaf6b6…` |
+| 1227 | F22-Q-V16 ? #1227: reconciliar V82 y reintento 189 | 4 | aplicado | `5758aaf6b6… → 01e3b2dece…` |
+| 1228 | F22-Q-V16 ? #1228: reconciliar impacto/F21 y ciclo 190 | 5 | aplicado | `01e3b2dece… → c841e35625…` |
+| 1229 | F22-Q-V16 ? #1229: guard AGENTS y ciclo 191 | 3 | aplicado | `c841e35625… → 03979c0a23…` |
+| 1230 | F22-Q-V16 ? #1230: ADR cierre H11 y ciclo 192 | 4 | aplicado | `03979c0a23… → c540cdf5d0…` |
+| 1231 | F22-Q-V16 ? #1231: cierre H11 y ciclo 193 | 5 | aplicado | `c540cdf5d0… → af54b7b008…` |
+| 1232 | F22-Q-V16 ? #1232: n?cleo schema/spec y ciclo 194 | 7 | aplicado | `af54b7b008… → ffc772697a…` |
+| 1233 | F22-Q-V16 ? #1233: techos vigentes y ciclo 195 | 7 | aplicado | `ffc772697a… → d1de866da9…` |
+| 1234 | F22-Q-V17 ? #1234: sandbox temporal, custodia selectiva y runner honesto | 5 | aplicado | `d1de866da9… → ce93b25a65…` |
+| 1235 | F22-Q-V18 ? #1235: H25 refutado por AST y cierre de deuda | 6 | aplicado | `ce93b25a65… → ce54b39a8c…` |
+| 1236 | F22-Q-V19 ? #1236: deudas firmadas por estado y cierre 732-DU | 6 | aplicado | `ce54b39a8c… → 123a5195d2…` |
+| 1237 | F22-Q-V20 ? #1237: re-anclar hashes PATTERN tras schema v13 | 7 | aplicado | `123a5195d2… → 2de22c5608…` |
+| 1238 | F22-Q-V21 ? #1238: formas AST completas y cierre PATTERN-SIN-FORMAS | 7 | aplicado | `2de22c5608… → 91b6ebbcca…` |
+| 1239 | F22-Q-V22 ? #1239: PATTERN completo y veredictos individuales | 7 | aplicado | `91b6ebbcca… → e8bc4cb1dd…` |
+| 1240 | F22-Q-V23 ? #1240: impacto s?lo de especificaciones aplicadas | 7 | aplicado | `e8bc4cb1dd… → 27701e9887…` |
+| 1241 | F22-Q-V24 ? #1241: correcciones append-only de tareas | 8 | aplicado | `27701e9887… → b7390fbd2c…` |
+| 1242 | F22-Q-V25 ? #1242: F4 prueba el parche real | 5 | aplicado | `b7390fbd2c… → 3c691c77b6…` |
+| 1243 | F22-Q-V26 ? #1243: cerrar V82 por contexto | 6 | aplicado | `3c691c77b6… → 69bbf74c44…` |
+| 1244 | F22-Q-V27 ? #1244: ADR de bloques append-only | 8 | aplicado | `69bbf74c44… → 861d5a2c72…` |
+| 1245 | F22-Q-V28 ? #1245: cerrar residual H8 | 6 | aplicado | `861d5a2c72… → 4a12f451d6…` |
+| 1246 | F1-RUNNER #1246: gobernanza integral del tren, cierre tras gate doble, proof contractual, rollback real y presupuesto de contexto persistido | 5 | aplicado | `4a12f451d6… → 9a14d43823…` |
+| 1247 | F22-Q-V29 · #1247: hotfix append-only del runner #1246; regex H4, clasificador gate y cierre de incidencia SIN-FASE | 5 | aplicado | `9a14d43823… → 5ec4742ab4…` |
+| 1248 | F1-CONTEXTO #1248: proyecciones canónicas token-aware de faro y preflight sin ocultar veredictos ni denominadores | 5 | aplicado | `5ec4742ab4… → 31d0c7a35d…` |
+| 1249 | F22-Q-V29 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #270, validada contra el código local — changeset por la puerta) | 2 | aplicado | `31d0c7a35d… → 6dc05d470f…` |
+| 1250 | F22-Q-V30 · #1250: hotfix append-only de contexto #1248; JSON acotado al validador y cierre SIN-FASE | 5 | aplicado | `6dc05d470f… → efa91e5f42…` |
+| 1251 | F22-Q-V30 ? #1251: variante de recuperaci?n PATTERN para #1248 sin relajar el patr?n estricto 449 | 5 | aplicado | `efa91e5f42… → 257a188b85…` |
+| 1252 | F22-Q-V31 · causa 2: OBS-1 y entrega con aplicación y denominador reales | 5 | aplicado | `257a188b85… → 484f7d03d1…` |
+| 1253 | F22-Q-V32 · causa 3: EXC-TECHO-ENFORCEMENT fail-closed si falta | 5 | aplicado | `484f7d03d1… → 5653aeb755…` |
+| 1254 | F22-Q-V33 · causa 4: inventario con nid/ciclo derivados y perímetro denominado | 4 | aplicado | `5653aeb755… → d2525faffa…` |
+| 1255 | F22-Q-V34 · causa 5: supersedes append-only CIERRE_1224..1228 | 4 | aplicado | `d2525faffa… → ef7a92fb88…` |
+| 1256 | F22-Q-V35 · causa 6: JEV V2 con TTL/HTTP/modelo/complementariedad fail-closed | 5 | aplicado | `ef7a92fb88… → 1f7453dbe3…` |
+| 1257 | F22-Q-V36 · hotfix #1257: migración JEV V2 dentro del amend | 5 | aplicado | `1f7453dbe3… → b83acf4a46…` |
+| 1258 | F22-Q-V36 · #1258: revalidación PATTERN tras drift de tgd_amend | 5 | aplicado | `b83acf4a46… → 3f28a8500d…` |
+| 1259 | F22-Q-V38 · #1259: compatibilidad del runner con cierres legacy y registro F4 | 5 | aplicado | `3f28a8500d… → 0ecb029a00…` |
+| 1260 | F22-Q-V40 · #1260: runner reconoce TREN nuevo vacío al derivar ciclo | 5 | aplicado | `0ecb029a00… → 7b628d0e58…` |
+| 1261 | F22-Q-V41 · #1261 causa 7: reconciliar H15/entorno y umbrales HSM 10^4 vs 10^5; nombre exacto de la variable: TGD_CLAVE_RAIZ | 5 | aplicado | `7b628d0e58… → 355c68d985…` |
+| 1262 | F22-Q-V42 · integración CORE real v15 y backfill CONTROL 69/17 | 7 | aplicado | `355c68d985… → 131f9dd2f5…` |
+| 1263 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_amend.py excede límites: CONTRACT_FANOUT_EXCEEDED: 9 > 8 | 0 | abortado | `131f9dd2f5… → 131f9dd2f5…` |
+| 1264 | F22-Q-V43 · JEV V2 RAG acotado al agente: el resumen global del dataset bajaba la confidence a 0.1 y producía JEV_NO_VERIFICADO; acotado al agente sube a 0.9 y emite advisory PASA con receipt real | 4 | aplicado | `131f9dd2f5… → b07630fbc9…` |
+| 1265 | F22-Q-V43 · anclar TAREA-CICLO-1264 al eslabón JEV RAG acotado y declarar Parte 0 para GATE-PLAN | 4 | aplicado | `b07630fbc9… → 7fc4e63840…` |
+| 1266 | F22-Q-V43 · cerrar anclaje de tareas 1265 y 1266 y Parte 0 del ciclo 220 | 3 | aplicado | `7fc4e63840… → 4ec263ea72…` |
+| 1267 | F22-Q-V43 · retirar arista TAREA-CICLO-1264 -> ADR-JEV-RAG-1263 (extremo no declarado, H06) y anclar tarea 1267 | 4 | aplicado | `4ec263ea72… → 10094b3b8f…` |
+| 1268 | ABORT tgd_amend: DEBT_INEXISTENTE: DEUDA-MURO-13-TECHOS | 0 | abortado | `10094b3b8f… → 10094b3b8f…` |
+| 1269 | ABORT tgd_amend: TASK_CHANGESET_NO_APLICADO:TAREA-CICLO-1268:1268 | 0 | abortado | `10094b3b8f… → 10094b3b8f…` |
+| 1270 | F22-Q-V43 · cerrar deudas V7-CICLO-REGISTRO y H18 con evidencia medida; actualizar MURO-13-TECHOS a 7 vigentes | 6 | aplicado | `10094b3b8f… → eed1b3adef…` |
+| 1271 | F22-Q-V43 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #271, validada contra el código local — changeset por la puerta) | 2 | aplicado | `eed1b3adef… → 3c416f463b…` |
+| 1272 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #272, validada contra el código local — changeset por la puerta) | 2 | aplicado | `3c416f463b… → 11ea0cd718…` |
+| 1273 | F22-Q-V43 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #273, validada contra el código local — changeset por la puerta) | 2 | aplicado | `11ea0cd718… → 947c1b3f44…` |
+| 1274 | F22-Q-V43 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #274, validada contra el código local — changeset por la puerta) | 2 | aplicado | `947c1b3f44… → 9f2a52622a…` |
+| 1275 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #275, validada contra el código local — changeset por la puerta) | 2 | aplicado | `9f2a52622a… → ff8e660ee5…` |
+| 1276 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #276, validada contra el código local — changeset por la puerta) | 2 | aplicado | `ff8e660ee5… → 548cdc7069…` |
+| 1277 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #277, validada contra el código local — changeset por la puerta) | 2 | aplicado | `548cdc7069… → 9851e0a175…` |
+| 1278 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #278, validada contra el código local — changeset por la puerta) | 2 | aplicado | `9851e0a175… → 870197f319…` |
+| 1279 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #279, validada contra el código local — changeset por la puerta) | 2 | aplicado | `870197f319… → 0156a53ce8…` |
+| 1280 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #280, validada contra el código local — changeset por la puerta) | 2 | aplicado | `0156a53ce8… → e3ce965a87…` |
+| 1281 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #281, validada contra el código local — changeset por la puerta) | 2 | aplicado | `e3ce965a87… → e3fd44c1c1…` |
+| 1282 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #282, validada contra el código local — changeset por la puerta) | 2 | aplicado | `e3fd44c1c1… → 49fe6ff50c…` |
+| 1283 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #283, validada contra el código local — changeset por la puerta) | 2 | aplicado | `49fe6ff50c… → f382add1c7…` |
+| 1284 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #284, validada contra el código local — changeset por la puerta) | 2 | aplicado | `f382add1c7… → 7fd310289e…` |
+| 1285 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #285, validada contra el código local — changeset por la puerta) | 2 | aplicado | `7fd310289e… → c214f738b4…` |
+| 1286 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #286, validada contra el código local — changeset por la puerta) | 2 | aplicado | `c214f738b4… → 38ea89dc14…` |
+| 1287 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #287, validada contra el código local — changeset por la puerta) | 2 | aplicado | `38ea89dc14… → 7455905364…` |
+| 1288 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #288, validada contra el código local — changeset por la puerta) | 2 | aplicado | `7455905364… → 043cbcd3ea…` |
+| 1289 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #289, validada contra el código local — changeset por la puerta) | 2 | aplicado | `043cbcd3ea… → af89d308b7…` |
+| 1290 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #290, validada contra el código local — changeset por la puerta) | 2 | aplicado | `af89d308b7… → d055151971…` |
+| 1291 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #291, validada contra el código local — changeset por la puerta) | 2 | aplicado | `d055151971… → cbe040fc1f…` |
+| 1292 | F22-Q-V43 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #292, validada contra el código local — changeset por la puerta) | 2 | aplicado | `cbe040fc1f… → c18f8a1e23…` |
+| 1293 | F22-Q-V43 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #293, validada contra el código local — changeset por la puerta) | 2 | aplicado | `c18f8a1e23… → dda7e036e6…` |
+| 1294 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #294, validada contra el código local — changeset por la puerta) | 2 | aplicado | `dda7e036e6… → c7a2d2eb06…` |
+| 1295 | F22-Q-V43 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #295, validada contra el código local — changeset por la puerta) | 2 | aplicado | `c7a2d2eb06… → a3f0a7dfb3…` |
+| 1296 | F22-Q-V43 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #296, validada contra el código local — changeset por la puerta) | 2 | aplicado | `a3f0a7dfb3… → 656afbfa23…` |
+| 1297 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #297, validada contra el código local — changeset por la puerta) | 2 | aplicado | `656afbfa23… → d19df110fc…` |
+| 1298 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #298, validada contra el código local — changeset por la puerta) | 2 | aplicado | `d19df110fc… → 9de70f5c3c…` |
+| 1299 | F22-Q-V43 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #299, validada contra el código local — changeset por la puerta) | 2 | aplicado | `9de70f5c3c… → 5429343d17…` |
+| 1300 | F22-Q-V43 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #300, validada contra el código local — changeset por la puerta) | 2 | aplicado | `5429343d17… → 98bed8d482…` |
+| 1301 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #301, validada contra el código local — changeset por la puerta) | 2 | aplicado | `98bed8d482… → 0e674f6f6c…` |
+| 1302 | F22-Q-V43 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #302, validada contra el código local — changeset por la puerta) | 2 | aplicado | `0e674f6f6c… → 3fcd78ef58…` |
+| 1303 | F22-Q-V43 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #303, validada contra el código local — changeset por la puerta) | 2 | aplicado | `3fcd78ef58… → e3d79b2be2…` |
+| 1304 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #304, validada contra el código local — changeset por la puerta) | 2 | aplicado | `e3d79b2be2… → 0d4e6c384d…` |
+| 1305 | F22-Q-V43 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #305, validada contra el código local — changeset por la puerta) | 2 | aplicado | `0d4e6c384d… → 800cdac53a…` |
+| 1306 | F22-Q-V43 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #306, validada contra el código local — changeset por la puerta) | 2 | aplicado | `800cdac53a… → fcb79cbcd2…` |
+| 1307 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #307, validada contra el código local — changeset por la puerta) | 2 | aplicado | `fcb79cbcd2… → ad617bfe1c…` |
+| 1308 | F22-Q-V43 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #308, validada contra el código local — changeset por la puerta) | 2 | aplicado | `ad617bfe1c… → e904b6e1c0…` |
+| 1309 | F22-Q-V43 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #309, validada contra el código local — changeset por la puerta) | 2 | aplicado | `e904b6e1c0… → 2bdd4f6169…` |
+| 1310 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #310, validada contra el código local — changeset por la puerta) | 2 | aplicado | `2bdd4f6169… → 7058b129ef…` |
+| 1311 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #311, validada contra el código local — changeset por la puerta) | 2 | aplicado | `7058b129ef… → fe8e075e87…` |
+| 1312 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #312, validada contra el código local — changeset por la puerta) | 2 | aplicado | `fe8e075e87… → 3603e381a0…` |
+| 1313 | F22-Q-V43 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #313, validada contra el código local — changeset por la puerta) | 2 | aplicado | `3603e381a0… → 32d087b54c…` |
+| 1314 | F22-Q-V43 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #314, validada contra el código local — changeset por la puerta) | 2 | aplicado | `32d087b54c… → aacc8fcf0b…` |
+| 1315 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #315, validada contra el código local — changeset por la puerta) | 2 | aplicado | `aacc8fcf0b… → 027f917b67…` |
+| 1316 | F22-Q-V43 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #316, validada contra el código local — changeset por la puerta) | 2 | aplicado | `027f917b67… → 8494424cd6…` |
+| 1317 | F22-Q-V43 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #317, validada contra el código local — changeset por la puerta) | 2 | aplicado | `8494424cd6… → 7f2581352c…` |
+| 1318 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #318, validada contra el código local — changeset por la puerta) | 2 | aplicado | `7f2581352c… → 04ae87226f…` |
+| 1319 | F22-Q-V43 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #319, validada contra el código local — changeset por la puerta) | 2 | aplicado | `04ae87226f… → 3dec22f404…` |
+| 1320 | F22-Q-V43 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #320, validada contra el código local — changeset por la puerta) | 2 | aplicado | `3dec22f404… → f015ccdbc6…` |
+| 1321 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #321, validada contra el código local — changeset por la puerta) | 2 | aplicado | `f015ccdbc6… → 06d846d9cf…` |
+| 1322 | F22-Q-V43 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #322, validada contra el código local — changeset por la puerta) | 2 | aplicado | `06d846d9cf… → 3296ea7195…` |
+| 1323 | F22-Q-V43 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #323, validada contra el código local — changeset por la puerta) | 2 | aplicado | `3296ea7195… → d0554fb2be…` |
+| 1324 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #324, validada contra el código local — changeset por la puerta) | 2 | aplicado | `d0554fb2be… → 93b5a09548…` |
+| 1325 | F22-Q-V43 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #325, validada contra el código local — changeset por la puerta) | 2 | aplicado | `93b5a09548… → b292c0a377…` |
+| 1326 | F22-Q-V43 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #326, validada contra el código local — changeset por la puerta) | 2 | aplicado | `b292c0a377… → 51b68ddfc7…` |
+| 1327 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #327, validada contra el código local — changeset por la puerta) | 2 | aplicado | `51b68ddfc7… → 0e490a6257…` |
+| 1328 | F22-Q-V43 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #328, validada contra el código local — changeset por la puerta) | 2 | aplicado | `0e490a6257… → bcb70f8349…` |
+| 1329 | F22-Q-V43 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #329, validada contra el código local — changeset por la puerta) | 2 | aplicado | `bcb70f8349… → fad2418587…` |
+| 1330 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #330, validada contra el código local — changeset por la puerta) | 2 | aplicado | `fad2418587… → 6def30a4a9…` |
+| 1331 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #331, validada contra el código local — changeset por la puerta) | 2 | aplicado | `6def30a4a9… → 985b7d9ea8…` |
+| 1332 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #332, validada contra el código local — changeset por la puerta) | 2 | aplicado | `985b7d9ea8… → 576066de7d…` |
+| 1333 | F22-Q-V43 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #333, validada contra el código local — changeset por la puerta) | 2 | aplicado | `576066de7d… → 854fa5f708…` |
+| 1334 | F22-Q-V43 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #334, validada contra el código local — changeset por la puerta) | 2 | aplicado | `854fa5f708… → ea3d5355a2…` |
+| 1335 | F22-Q-V43 · F16 arbiter: 449 gana la variante [] (propuesta #335, validada contra el código local — changeset por la puerta) | 2 | aplicado | `ea3d5355a2… → 1dc2eefc6b…` |
+| 1336 | F22-Q-V43 · F16 arbiter: 449 gana la variante [] (propuesta #336, validada contra el código local — changeset por la puerta) | 2 | aplicado | `1dc2eefc6b… → dfb24a529a…` |
+| 1337 | F22-Q-V43 · F16 arbiter: 449 gana la variante [] (propuesta #337, validada contra el código local — changeset por la puerta) | 2 | aplicado | `dfb24a529a… → 2e96d2740a…` |
+| 1338 | F22-Q-V43 · F16 arbiter: 449 gana la variante [] (propuesta #338, validada contra el código local — changeset por la puerta) | 2 | aplicado | `2e96d2740a… → edde3d9a02…` |
+| 1339 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #339, validada contra el código local — changeset por la puerta) | 2 | aplicado | `edde3d9a02… → e879828bd1…` |
+| 1340 | F22-Q-V43 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #340, validada contra el código local — changeset por la puerta) | 2 | aplicado | `e879828bd1… → 1cecac3724…` |
+| 1341 | F22-Q-V43 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #341, validada contra el código local — changeset por la puerta) | 2 | aplicado | `1cecac3724… → 3ea6e48f2d…` |
+| 1342 | F22-Q-V43 · F16 arbiter: 449 gana la variante [] (propuesta #342, validada contra el código local — changeset por la puerta) | 2 | aplicado | `3ea6e48f2d… → 1fd9712abd…` |
+| 1343 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #343, validada contra el código local — changeset por la puerta) | 2 | aplicado | `1fd9712abd… → 293ebccfed…` |
+| 1344 | F22-Q-V43 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #344, validada contra el código local — changeset por la puerta) | 2 | aplicado | `293ebccfed… → b3119a37a2…` |
+| 1345 | F22-Q-V43 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #345, validada contra el código local — changeset por la puerta) | 2 | aplicado | `b3119a37a2… → fc44302068…` |
+| 1346 | F22-Q-V43 · F16 arbiter: 449 gana la variante [] (propuesta #346, validada contra el código local — changeset por la puerta) | 2 | aplicado | `fc44302068… → d079c9f777…` |
+| 1347 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #347, validada contra el código local — changeset por la puerta) | 2 | aplicado | `d079c9f777… → fd54b29f3e…` |
+| 1348 | F22-Q-V43 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #348, validada contra el código local — changeset por la puerta) | 2 | aplicado | `fd54b29f3e… → 0d8142dc3c…` |
+| 1349 | F22-Q-V43 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #349, validada contra el código local — changeset por la puerta) | 2 | aplicado | `0d8142dc3c… → ff984623e4…` |
+| 1350 | F22-Q-V43 · F16 arbiter: 449 gana la variante [] (propuesta #350, validada contra el código local — changeset por la puerta) | 2 | aplicado | `ff984623e4… → d5923340db…` |
+| 1351 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #351, validada contra el código local — changeset por la puerta) | 2 | aplicado | `d5923340db… → a0d920e4eb…` |
+| 1352 | F22-Q-V43 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #352, validada contra el código local — changeset por la puerta) | 2 | aplicado | `a0d920e4eb… → 742a645c93…` |
+| 1353 | F22-Q-V43 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #353, validada contra el código local — changeset por la puerta) | 2 | aplicado | `742a645c93… → 684756c8ab…` |
+| 1354 | F22-Q-V43 · F16 arbiter: 449 gana la variante [] (propuesta #354, validada contra el código local — changeset por la puerta) | 2 | aplicado | `684756c8ab… → 00910bf2ab…` |
+| 1355 | F22-Q-V43 · F16 arbiter: 449 gana la variante [] (propuesta #355, validada contra el código local — changeset por la puerta) | 2 | aplicado | `00910bf2ab… → 4f5a16f37f…` |
+| 1356 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #356, validada contra el código local — changeset por la puerta) | 2 | aplicado | `4f5a16f37f… → de8769bd15…` |
+| 1357 | F22-Q-V43 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #357, validada contra el código local — changeset por la puerta) | 2 | aplicado | `de8769bd15… → d696b5e3f4…` |
+| 1358 | F22-Q-V43 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #358, validada contra el código local — changeset por la puerta) | 2 | aplicado | `d696b5e3f4… → 8652e905ab…` |
+| 1359 | F22-Q-V43 · F16 arbiter: 449 gana la variante [] (propuesta #359, validada contra el código local — changeset por la puerta) | 2 | aplicado | `8652e905ab… → 4a9107aee8…` |
+| 1360 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #360, validada contra el código local — changeset por la puerta) | 2 | aplicado | `4a9107aee8… → 995e97479a…` |
+| 1361 | F22-Q-V43 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #361, validada contra el código local — changeset por la puerta) | 2 | aplicado | `995e97479a… → b818a5ccc5…` |
+| 1362 | F22-Q-V43 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #362, validada contra el código local — changeset por la puerta) | 2 | aplicado | `b818a5ccc5… → 6079c0e2b5…` |
+| 1363 | F22-Q-V43 · F16 arbiter: 449 gana la variante [] (propuesta #363, validada contra el código local — changeset por la puerta) | 2 | aplicado | `6079c0e2b5… → 322d30ffd0…` |
+| 1364 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #364, validada contra el código local — changeset por la puerta) | 2 | aplicado | `322d30ffd0… → 9159993f6c…` |
+| 1365 | F22-Q-V43 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #365, validada contra el código local — changeset por la puerta) | 2 | aplicado | `9159993f6c… → e58e54068a…` |
+| 1366 | F22-Q-V43 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #366, validada contra el código local — changeset por la puerta) | 2 | aplicado | `e58e54068a… → 368d123a4d…` |
+| 1367 | F22-Q-V43 · F16 arbiter: 449 gana la variante [] (propuesta #367, validada contra el código local — changeset por la puerta) | 2 | aplicado | `368d123a4d… → 7ea0c11be5…` |
+| 1368 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #368, validada contra el código local — changeset por la puerta) | 2 | aplicado | `7ea0c11be5… → 9b6c670883…` |
+| 1369 | F22-Q-V43 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #369, validada contra el código local — changeset por la puerta) | 2 | aplicado | `9b6c670883… → ed50cab45f…` |
+| 1370 | F22-Q-V43 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #370, validada contra el código local — changeset por la puerta) | 2 | aplicado | `ed50cab45f… → 462fd09dcc…` |
+| 1371 | F22-Q-V43 · F16 arbiter: 449 gana la variante [] (propuesta #371, validada contra el código local — changeset por la puerta) | 2 | aplicado | `462fd09dcc… → 8fb5edd71e…` |
+| 1372 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #372, validada contra el código local — changeset por la puerta) | 2 | aplicado | `8fb5edd71e… → 783b429103…` |
+| 1373 | F22-Q-V43 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #373, validada contra el código local — changeset por la puerta) | 2 | aplicado | `783b429103… → 2b2101dce1…` |
+| 1374 | F22-Q-V43 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #374, validada contra el código local — changeset por la puerta) | 2 | aplicado | `2b2101dce1… → 6e3aea3c14…` |
+| 1375 | F22-Q-V43 · F16 arbiter: 449 gana la variante [] (propuesta #375, validada contra el código local — changeset por la puerta) | 2 | aplicado | `6e3aea3c14… → bcc830338f…` |
+| 1376 | F22-Q-V43 · F16 arbiter: PAT-FORM-CHAIN-001 gana la variante [] (propuesta #376, validada contra el código local — changeset por la puerta) | 2 | aplicado | `bcc830338f… → 7b0a7e9f35…` |
+| 1377 | F22-Q-V43 · F16 arbiter: PAT-FORM-DECRET-004 gana la variante [] (propuesta #377, validada contra el código local — changeset por la puerta) | 2 | aplicado | `7b0a7e9f35… → 6b816f575d…` |
+| 1378 | F22-Q-V43 · F16 arbiter: PAT-FORM-EXPECTHASH-003 gana la variante [] (propuesta #378, validada contra el código local — changeset por la puerta) | 2 | aplicado | `6b816f575d… → 524c45908c…` |
+| 1379 | F22-Q-V43 · F16 arbiter: 449 gana la variante [] (propuesta #379, validada contra el código local — changeset por la puerta) | 2 | aplicado | `524c45908c… → 3570b16a9a…` |
+| 1380 | F22-Q-V43 · F16 arbiter: 449 gana la variante [] (propuesta #381, validada contra el código local — changeset por la puerta) | 2 | aplicado | `3570b16a9a… → 5467751e94…` |
+| 1381 | F22-Q-V43 · F16 arbiter: 449 gana la variante [] (propuesta #382, validada contra el código local — changeset por la puerta) | 2 | aplicado | `5467751e94… → c96186a0b3…` |
+| 1382 | F22-Q-V43 · F16 arbiter: 449 gana la variante [] (propuesta #383, validada contra el código local — changeset por la puerta) | 2 | aplicado | `c96186a0b3… → 1163df3741…` |
+| 1383 | F22-Q-V43 · F16 arbiter: 449 gana la variante [] (propuesta #384, validada contra el código local — changeset por la puerta) | 2 | aplicado | `1163df3741… → 705dfe5ac3…` |
+| 1384 | F22-Q-V43 · F16 arbiter: 449 gana la variante [] (propuesta #385, validada contra el código local — changeset por la puerta) | 2 | aplicado | `705dfe5ac3… → 6f0abe5c01…` |
+| 1385 | F22-Q-V43 · F16 arbiter: 449 gana la variante [] (propuesta #386, validada contra el código local — changeset por la puerta) | 2 | aplicado | `6f0abe5c01… → d30f701071…` |
+| 1386 | F22-Q-V43 · F16 arbiter: 449 gana la variante [] (propuesta #387, validada contra el código local — changeset por la puerta) | 2 | aplicado | `d30f701071… → d3ba51f155…` |
+| 1387 | F22-Q-V43 · F16 arbiter: 449 gana la variante [] (propuesta #388, validada contra el código local — changeset por la puerta) | 2 | aplicado | `d3ba51f155… → 03aa36a7bb…` |
+| 1388 | F22-Q-V43 · F16 arbiter: 449 gana la variante [] (propuesta #389, validada contra el código local — changeset por la puerta) | 2 | aplicado | `03aa36a7bb… → cae8d86b99…` |
+| 1389 | F22-Q-V43 · F16 arbiter: 449 gana la variante [] (propuesta #390, validada contra el código local — changeset por la puerta) | 2 | aplicado | `cae8d86b99… → 1a57c6f530…` |
+| 1390 | F22-Q-V43 · F16 arbiter: 449 gana la variante [] (propuesta #391, validada contra el código local — changeset por la puerta) | 2 | aplicado | `1a57c6f530… → 8ca2485fc2…` |
+| 1391 | F22-Q-V43 · F16 arbiter: 449 gana la variante [] (propuesta #392, validada contra el código local — changeset por la puerta) | 2 | aplicado | `8ca2485fc2… → cd656a6723…` |
+| 1392 | F22-Q-V43 · F16 arbiter: 449 gana la variante [] (propuesta #393, validada contra el código local — changeset por la puerta) | 2 | aplicado | `cd656a6723… → 652b6bd91d…` |
+| 1393 | F22-Q-V43 · F16 arbiter: 449 gana la variante [] (propuesta #394, validada contra el código local — changeset por la puerta) | 2 | aplicado | `652b6bd91d… → c17dda457d…` |
+| 1394 | F22-Q-V44 · reparar el arbitro de patrones: no regenerar propuestas de variante ya arbitradas (MURO-ARBITER-PATRONES-220) | 5 | aplicado | `c17dda457d… → 0d59fa4e4a…` |
+| 1395 | F22-Q-V44 · reparar deadlock: anclar las 120 tareas del bucle de arbitraje (1274-1393) para GATE-PLAN | 3 | aplicado | `0d59fa4e4a… → c2145c0dc4…` |
+| 1396 | F22-Q-V44 · anclar TAREA-CICLO-1395 al changeset de reparacion y cerrar GATE-PLAN | 3 | aplicado | `c2145c0dc4… → 1aa4129624…` |
+| 1397 | F22-Q-V44 · F16 arbiter: drift de módulo en PAT-FORM-PROCESS-DROP — marcado requiere_revalidacion=1 (hash citado c6fd0ebaabb2… ≠ vivo 21d6e508e07b…) | 2 | aplicado | `1aa4129624… → bf74549776…` |
+| 1398 | F22-Q-V44 · F16 arbiter: drift de módulo en PAT-FORM-SPEC-RECOVERY-1251 — marcado requiere_revalidacion=1 (hash citado c6fd0ebaabb2… ≠ vivo 21d6e508e07b…) | 2 | aplicado | `bf74549776… → 4a902a0246…` |
+| 1399 | F22-Q-V44 · reparar el race del arbiter: el amend coteja el GSH vivo de ssot_meta, no el snapshot CHECKPOINT_VERAZ | 5 | aplicado | `4a902a0246… → 108b7c774c…` |
+| 1400 | F22-Q-V44 · F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado requiere_revalidacion=1 (hash citado c6fd0ebaabb2… ≠ vivo 0074bb6d3058…) | 2 | aplicado | `108b7c774c… → 6c863b86e5…` |
+| 1401 | F22-Q-V44 · F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado c6fd0ebaabb2… ≠ vivo 0074bb6d3058…) | 2 | aplicado | `6c863b86e5… → fa6d796be6…` |
+| 1402 | F22-Q-V44 · F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado c6fd0ebaabb2… ≠ vivo 0074bb6d3058…) | 2 | aplicado | `fa6d796be6… → c5106c5c85…` |
+| 1403 | F22-Q-V44 · F16 arbiter: drift de módulo en 449 — marcado requiere_revalidacion=1 (hash citado c6fd0ebaabb2… ≠ vivo 0074bb6d3058…) | 2 | aplicado | `c5106c5c85… → aa81d36bea…` |
+| 1404 | F22-Q-V44 · F16 arbiter: revalidación de PAT-FORM-PROCESS-DROP — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `aa81d36bea… → 343bed8cd2…` |
+| 1405 | F22-Q-V44 · F16 arbiter: revalidación de PAT-FORM-SPEC-RECOVERY-1251 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `343bed8cd2… → a8271b8e82…` |
+| 1406 | F22-Q-V44 · F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `a8271b8e82… → 38a9e32758…` |
+| 1407 | F22-Q-V44 · F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `38a9e32758… → 3bb6dc848e…` |
+| 1408 | F22-Q-V44 · F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `3bb6dc848e… → b60eb4f410…` |
+| 1409 | F22-Q-V44 · F16 arbiter: revalidación de 449 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `b60eb4f410… → 0984451306…` |
+| 1410 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #395, validada contra el código local — changeset por la puerta) | 2 | aplicado | `0984451306… → cd936aeece…` |
+| 1411 | F22-Q-V44 · arbiter: marcar la propuesta aceptada antes del amend para que la guarda no regenere la variante | 5 | aplicado | `cd936aeece… → e5edcd7313…` |
+| 1412 | F22-Q-V44 · arbitro: derivar verif_paso del registro para no divergir del patron 449 | 5 | aplicado | `e5edcd7313… → 4318bad554…` |
+| 1413 | F22-Q-V44 · PATTERN: una propuesta aceptada cubre el faltante si la forma canonica ya lo exige (ops historicas sin verif_paso) | 5 | aplicado | `4318bad554… → 449d1d8955…` |
+| 1414 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #396, validada contra el código local — changeset por la puerta) | 2 | aplicado | `449d1d8955… → 1dda297973…` |
+| 1415 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #397, validada contra el código local — changeset por la puerta) | 2 | aplicado | `1dda297973… → f6d80be894…` |
+| 1416 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #398, validada contra el código local — changeset por la puerta) | 2 | aplicado | `f6d80be894… → 68733a66d9…` |
+| 1417 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #399, validada contra el código local — changeset por la puerta) | 2 | aplicado | `68733a66d9… → 6b6c85dcd4…` |
+| 1418 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #400, validada contra el código local — changeset por la puerta) | 2 | aplicado | `6b6c85dcd4… → 41ad439190…` |
+| 1419 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #401, validada contra el código local — changeset por la puerta) | 2 | aplicado | `41ad439190… → 6fa468bfa1…` |
+| 1420 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #402, validada contra el código local — changeset por la puerta) | 2 | aplicado | `6fa468bfa1… → 8e92851806…` |
+| 1421 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #403, validada contra el código local — changeset por la puerta) | 2 | aplicado | `8e92851806… → 5a24fb1976…` |
+| 1422 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #404, validada contra el código local — changeset por la puerta) | 2 | aplicado | `5a24fb1976… → 253cdfd640…` |
+| 1423 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #405, validada contra el código local — changeset por la puerta) | 2 | aplicado | `253cdfd640… → 41f30d09a4…` |
+| 1424 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #406, validada contra el código local — changeset por la puerta) | 2 | aplicado | `41f30d09a4… → c92ac8d461…` |
+| 1425 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #407, validada contra el código local — changeset por la puerta) | 2 | aplicado | `c92ac8d461… → b59a6f47fb…` |
+| 1426 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #408, validada contra el código local — changeset por la puerta) | 2 | aplicado | `b59a6f47fb… → 6d61935aed…` |
+| 1427 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #409, validada contra el código local — changeset por la puerta) | 2 | aplicado | `6d61935aed… → 881baba213…` |
+| 1428 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #410, validada contra el código local — changeset por la puerta) | 2 | aplicado | `881baba213… → c5b5d7a7c1…` |
+| 1429 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #411, validada contra el código local — changeset por la puerta) | 2 | aplicado | `c5b5d7a7c1… → 58c3437f51…` |
+| 1430 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #412, validada contra el código local — changeset por la puerta) | 2 | aplicado | `58c3437f51… → f23a033d90…` |
+| 1431 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #413, validada contra el código local — changeset por la puerta) | 2 | aplicado | `f23a033d90… → 88001e89d6…` |
+| 1432 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #414, validada contra el código local — changeset por la puerta) | 2 | aplicado | `88001e89d6… → 7f24e9a94e…` |
+| 1433 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #415, validada contra el código local — changeset por la puerta) | 2 | aplicado | `7f24e9a94e… → 92c1e6cb7f…` |
+| 1434 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #416, validada contra el código local — changeset por la puerta) | 2 | aplicado | `92c1e6cb7f… → d66dd3daaa…` |
+| 1435 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #417, validada contra el código local — changeset por la puerta) | 2 | aplicado | `d66dd3daaa… → 42910e35a5…` |
+| 1436 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #418, validada contra el código local — changeset por la puerta) | 2 | aplicado | `42910e35a5… → aae6f452be…` |
+| 1437 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #419, validada contra el código local — changeset por la puerta) | 2 | aplicado | `aae6f452be… → 843c5133a1…` |
+| 1438 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #420, validada contra el código local — changeset por la puerta) | 2 | aplicado | `843c5133a1… → 17d3ced3b9…` |
+| 1439 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #421, validada contra el código local — changeset por la puerta) | 2 | aplicado | `17d3ced3b9… → a54071240c…` |
+| 1440 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #422, validada contra el código local — changeset por la puerta) | 2 | aplicado | `a54071240c… → 7e7e333766…` |
+| 1441 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #423, validada contra el código local — changeset por la puerta) | 2 | aplicado | `7e7e333766… → 0467b591bc…` |
+| 1442 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #424, validada contra el código local — changeset por la puerta) | 2 | aplicado | `0467b591bc… → 2f35f9dca4…` |
+| 1443 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #425, validada contra el código local — changeset por la puerta) | 2 | aplicado | `2f35f9dca4… → 41fc422918…` |
+| 1444 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #426, validada contra el código local — changeset por la puerta) | 2 | aplicado | `41fc422918… → 39fe1f7000…` |
+| 1445 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #427, validada contra el código local — changeset por la puerta) | 2 | aplicado | `39fe1f7000… → e0cdee727e…` |
+| 1446 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #428, validada contra el código local — changeset por la puerta) | 2 | aplicado | `e0cdee727e… → a4f1894306…` |
+| 1447 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #429, validada contra el código local — changeset por la puerta) | 2 | aplicado | `a4f1894306… → 67232f6dbe…` |
+| 1448 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #430, validada contra el código local — changeset por la puerta) | 2 | aplicado | `67232f6dbe… → ea73dd3d64…` |
+| 1449 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #431, validada contra el código local — changeset por la puerta) | 2 | aplicado | `ea73dd3d64… → d71beb979e…` |
+| 1450 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #432, validada contra el código local — changeset por la puerta) | 2 | aplicado | `d71beb979e… → d5e72ee709…` |
+| 1451 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #433, validada contra el código local — changeset por la puerta) | 2 | aplicado | `d5e72ee709… → 1984fb3a5e…` |
+| 1452 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #434, validada contra el código local — changeset por la puerta) | 2 | aplicado | `1984fb3a5e… → 7fd18c6f4c…` |
+| 1453 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #435, validada contra el código local — changeset por la puerta) | 2 | aplicado | `7fd18c6f4c… → d37a384a3a…` |
+| 1454 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #436, validada contra el código local — changeset por la puerta) | 2 | aplicado | `d37a384a3a… → 36a73e1af3…` |
+| 1455 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #437, validada contra el código local — changeset por la puerta) | 2 | aplicado | `36a73e1af3… → 606d08a607…` |
+| 1456 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #438, validada contra el código local — changeset por la puerta) | 2 | aplicado | `606d08a607… → 80692b5181…` |
+| 1457 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #439, validada contra el código local — changeset por la puerta) | 2 | aplicado | `80692b5181… → 592a353e16…` |
+| 1458 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #440, validada contra el código local — changeset por la puerta) | 2 | aplicado | `592a353e16… → 8571431d5f…` |
+| 1459 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #441, validada contra el código local — changeset por la puerta) | 2 | aplicado | `8571431d5f… → e7943b6dc2…` |
+| 1460 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #442, validada contra el código local — changeset por la puerta) | 2 | aplicado | `e7943b6dc2… → e836352287…` |
+| 1461 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #443, validada contra el código local — changeset por la puerta) | 2 | aplicado | `e836352287… → 362430d588…` |
+| 1462 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #444, validada contra el código local — changeset por la puerta) | 2 | aplicado | `362430d588… → 2cb2b945a7…` |
+| 1463 | F22-Q-V44 · F16 arbiter: 449 gana la variante [] (propuesta #445, validada contra el código local — changeset por la puerta) | 2 | aplicado | `2cb2b945a7… → d02b2ad68c…` |
+| 1464 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #446, validada contra el código local — changeset por la puerta) | 2 | aplicado | `d02b2ad68c… → 7b3bc2fab8…` |
+| 1465 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #447, validada contra el código local — changeset por la puerta) | 2 | aplicado | `7b3bc2fab8… → 3e9eae52ca…` |
+| 1466 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #448, validada contra el código local — changeset por la puerta) | 2 | aplicado | `3e9eae52ca… → 87442be491…` |
+| 1467 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #449, validada contra el código local — changeset por la puerta) | 2 | aplicado | `87442be491… → 7fddc26773…` |
+| 1468 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #450, validada contra el código local — changeset por la puerta) | 2 | aplicado | `7fddc26773… → 90276fda57…` |
+| 1469 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #451, validada contra el código local — changeset por la puerta) | 2 | aplicado | `90276fda57… → 73eb477684…` |
+| 1470 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #452, validada contra el código local — changeset por la puerta) | 2 | aplicado | `73eb477684… → 5e68ecf272…` |
+| 1471 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #453, validada contra el código local — changeset por la puerta) | 2 | aplicado | `5e68ecf272… → 7652d05a86…` |
+| 1472 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #454, validada contra el código local — changeset por la puerta) | 2 | aplicado | `7652d05a86… → d19e21001e…` |
+| 1473 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #455, validada contra el código local — changeset por la puerta) | 2 | aplicado | `d19e21001e… → 48974855b2…` |
+| 1474 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #456, validada contra el código local — changeset por la puerta) | 2 | aplicado | `48974855b2… → 61032116d7…` |
+| 1475 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #457, validada contra el código local — changeset por la puerta) | 2 | aplicado | `61032116d7… → 41f4508928…` |
+| 1476 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #458, validada contra el código local — changeset por la puerta) | 2 | aplicado | `41f4508928… → 3ef51e815b…` |
+| 1477 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #459, validada contra el código local — changeset por la puerta) | 2 | aplicado | `3ef51e815b… → c9ad7426d8…` |
+| 1478 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #460, validada contra el código local — changeset por la puerta) | 2 | aplicado | `c9ad7426d8… → 5d08682667…` |
+| 1479 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #461, validada contra el código local — changeset por la puerta) | 2 | aplicado | `5d08682667… → 44966ccab8…` |
+| 1480 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #462, validada contra el código local — changeset por la puerta) | 2 | aplicado | `44966ccab8… → 600ab10155…` |
+| 1481 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #463, validada contra el código local — changeset por la puerta) | 2 | aplicado | `600ab10155… → fc4d2ba144…` |
+| 1482 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #464, validada contra el código local — changeset por la puerta) | 2 | aplicado | `fc4d2ba144… → 727f2937f1…` |
+| 1483 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #465, validada contra el código local — changeset por la puerta) | 2 | aplicado | `727f2937f1… → a7946d9e1e…` |
+| 1484 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #466, validada contra el código local — changeset por la puerta) | 2 | aplicado | `a7946d9e1e… → 04400f6c1b…` |
+| 1485 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #467, validada contra el código local — changeset por la puerta) | 2 | aplicado | `04400f6c1b… → 95ba05f214…` |
+| 1486 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #468, validada contra el código local — changeset por la puerta) | 2 | aplicado | `95ba05f214… → 468fd2b963…` |
+| 1487 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #469, validada contra el código local — changeset por la puerta) | 2 | aplicado | `468fd2b963… → e74df587f4…` |
+| 1488 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #470, validada contra el código local — changeset por la puerta) | 2 | aplicado | `e74df587f4… → 6449b2d280…` |
+| 1489 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #471, validada contra el código local — changeset por la puerta) | 2 | aplicado | `6449b2d280… → f4c9b2690e…` |
+| 1490 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #472, validada contra el código local — changeset por la puerta) | 2 | aplicado | `f4c9b2690e… → 07f6b29f4e…` |
+| 1491 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #473, validada contra el código local — changeset por la puerta) | 2 | aplicado | `07f6b29f4e… → 1eab699db3…` |
+| 1492 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #474, validada contra el código local — changeset por la puerta) | 2 | aplicado | `1eab699db3… → ec51a989b7…` |
+| 1493 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #475, validada contra el código local — changeset por la puerta) | 2 | aplicado | `ec51a989b7… → 83707f5f4d…` |
+| 1494 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #476, validada contra el código local — changeset por la puerta) | 2 | aplicado | `83707f5f4d… → a554f65061…` |
+| 1495 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #477, validada contra el código local — changeset por la puerta) | 2 | aplicado | `a554f65061… → 4bd517af20…` |
+| 1496 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #478, validada contra el código local — changeset por la puerta) | 2 | aplicado | `4bd517af20… → be2eb4a624…` |
+| 1497 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #479, validada contra el código local — changeset por la puerta) | 2 | aplicado | `be2eb4a624… → d5e28f95d7…` |
+| 1498 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #480, validada contra el código local — changeset por la puerta) | 2 | aplicado | `d5e28f95d7… → 47e9d3ba6d…` |
+| 1499 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #481, validada contra el código local — changeset por la puerta) | 2 | aplicado | `47e9d3ba6d… → 41186834d2…` |
+| 1500 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #482, validada contra el código local — changeset por la puerta) | 2 | aplicado | `41186834d2… → 4f0a573e3f…` |
+| 1501 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #483, validada contra el código local — changeset por la puerta) | 2 | aplicado | `4f0a573e3f… → 662d5260eb…` |
+| 1502 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #484, validada contra el código local — changeset por la puerta) | 2 | aplicado | `662d5260eb… → aee51d1db0…` |
+| 1503 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #485, validada contra el código local — changeset por la puerta) | 2 | aplicado | `aee51d1db0… → 292b90f2d4…` |
+| 1504 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #486, validada contra el código local — changeset por la puerta) | 2 | aplicado | `292b90f2d4… → cf43ffb245…` |
+| 1505 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #487, validada contra el código local — changeset por la puerta) | 2 | aplicado | `cf43ffb245… → 28a7a2e52b…` |
+| 1506 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #488, validada contra el código local — changeset por la puerta) | 2 | aplicado | `28a7a2e52b… → 481eb998f9…` |
+| 1507 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #489, validada contra el código local — changeset por la puerta) | 2 | aplicado | `481eb998f9… → dcedb434d5…` |
+| 1508 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #490, validada contra el código local — changeset por la puerta) | 2 | aplicado | `dcedb434d5… → a589ce90e6…` |
+| 1509 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #491, validada contra el código local — changeset por la puerta) | 2 | aplicado | `a589ce90e6… → ea3d28f476…` |
+| 1510 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #492, validada contra el código local — changeset por la puerta) | 2 | aplicado | `ea3d28f476… → 712e5d0c1e…` |
+| 1511 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #493, validada contra el código local — changeset por la puerta) | 2 | aplicado | `712e5d0c1e… → d82f8a3842…` |
+| 1512 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #494, validada contra el código local — changeset por la puerta) | 2 | aplicado | `d82f8a3842… → 2af904dfe6…` |
+| 1513 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #495, validada contra el código local — changeset por la puerta) | 2 | aplicado | `2af904dfe6… → f71f39e5c4…` |
+| 1514 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #496, validada contra el código local — changeset por la puerta) | 2 | aplicado | `f71f39e5c4… → 725b6393ea…` |
+| 1515 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #497, validada contra el código local — changeset por la puerta) | 2 | aplicado | `725b6393ea… → 416df443b3…` |
+| 1516 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #498, validada contra el código local — changeset por la puerta) | 2 | aplicado | `416df443b3… → fc6ced7b4e…` |
+| 1517 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #499, validada contra el código local — changeset por la puerta) | 2 | aplicado | `fc6ced7b4e… → 2a53b32b90…` |
+| 1518 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #500, validada contra el código local — changeset por la puerta) | 2 | aplicado | `2a53b32b90… → 58d868e63f…` |
+| 1519 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #501, validada contra el código local — changeset por la puerta) | 2 | aplicado | `58d868e63f… → 048f033181…` |
+| 1520 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #502, validada contra el código local — changeset por la puerta) | 2 | aplicado | `048f033181… → b4790061bf…` |
+| 1521 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #503, validada contra el código local — changeset por la puerta) | 2 | aplicado | `b4790061bf… → 2e1a147014…` |
+| 1522 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #504, validada contra el código local — changeset por la puerta) | 2 | aplicado | `2e1a147014… → ef8540f0ac…` |
+| 1523 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #505, validada contra el código local — changeset por la puerta) | 2 | aplicado | `ef8540f0ac… → 88aef5aca8…` |
+| 1524 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #506, validada contra el código local — changeset por la puerta) | 2 | aplicado | `88aef5aca8… → c97209359b…` |
+| 1525 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #507, validada contra el código local — changeset por la puerta) | 2 | aplicado | `c97209359b… → 1716fd81a6…` |
+| 1526 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #508, validada contra el código local — changeset por la puerta) | 2 | aplicado | `1716fd81a6… → deedd7dbbc…` |
+| 1527 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #509, validada contra el código local — changeset por la puerta) | 2 | aplicado | `deedd7dbbc… → 181808cdd1…` |
+| 1528 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #510, validada contra el código local — changeset por la puerta) | 2 | aplicado | `181808cdd1… → 83018aecca…` |
+| 1529 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #511, validada contra el código local — changeset por la puerta) | 2 | aplicado | `83018aecca… → 590b4b0e8c…` |
+| 1530 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #512, validada contra el código local — changeset por la puerta) | 2 | aplicado | `590b4b0e8c… → 0d2ed9b722…` |
+| 1531 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #513, validada contra el código local — changeset por la puerta) | 2 | aplicado | `0d2ed9b722… → 3e11059b5c…` |
+| 1532 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #514, validada contra el código local — changeset por la puerta) | 2 | aplicado | `3e11059b5c… → c7822a5fa6…` |
+| 1533 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #515, validada contra el código local — changeset por la puerta) | 2 | aplicado | `c7822a5fa6… → bbc68a8d8b…` |
+| 1534 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #516, validada contra el código local — changeset por la puerta) | 2 | aplicado | `bbc68a8d8b… → c8669b8c3f…` |
+| 1535 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #517, validada contra el código local — changeset por la puerta) | 2 | aplicado | `c8669b8c3f… → 3dcafec6f1…` |
+| 1536 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #518, validada contra el código local — changeset por la puerta) | 2 | aplicado | `3dcafec6f1… → c69ef2bbab…` |
+| 1537 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #519, validada contra el código local — changeset por la puerta) | 2 | aplicado | `c69ef2bbab… → 41da53548e…` |
+| 1538 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #520, validada contra el código local — changeset por la puerta) | 2 | aplicado | `41da53548e… → e855bcdda4…` |
+| 1539 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #521, validada contra el código local — changeset por la puerta) | 2 | aplicado | `e855bcdda4… → 2fd70f46df…` |
+| 1540 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #522, validada contra el código local — changeset por la puerta) | 2 | aplicado | `2fd70f46df… → 0165be3cc7…` |
+| 1541 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #523, validada contra el código local — changeset por la puerta) | 2 | aplicado | `0165be3cc7… → 1e7d6338b0…` |
+| 1542 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #524, validada contra el código local — changeset por la puerta) | 2 | aplicado | `1e7d6338b0… → dddb285cf9…` |
+| 1543 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #525, validada contra el código local — changeset por la puerta) | 2 | aplicado | `dddb285cf9… → e284cabaf1…` |
+| 1544 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #526, validada contra el código local — changeset por la puerta) | 2 | aplicado | `e284cabaf1… → cb65f229c8…` |
+| 1545 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #527, validada contra el código local — changeset por la puerta) | 2 | aplicado | `cb65f229c8… → e2538e1c19…` |
+| 1546 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #528, validada contra el código local — changeset por la puerta) | 2 | aplicado | `e2538e1c19… → 2a229328c6…` |
+| 1547 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #529, validada contra el código local — changeset por la puerta) | 2 | aplicado | `2a229328c6… → af812d7c71…` |
+| 1548 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #530, validada contra el código local — changeset por la puerta) | 2 | aplicado | `af812d7c71… → 78643d8b4f…` |
+| 1549 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #531, validada contra el código local — changeset por la puerta) | 2 | aplicado | `78643d8b4f… → 9a3929d142…` |
+| 1550 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #532, validada contra el código local — changeset por la puerta) | 2 | aplicado | `9a3929d142… → 0dc6007214…` |
+| 1551 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #533, validada contra el código local — changeset por la puerta) | 2 | aplicado | `0dc6007214… → 04c8a8091a…` |
+| 1552 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #534, validada contra el código local — changeset por la puerta) | 2 | aplicado | `04c8a8091a… → 21082e0072…` |
+| 1553 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #535, validada contra el código local — changeset por la puerta) | 2 | aplicado | `21082e0072… → f175598970…` |
+| 1554 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #536, validada contra el código local — changeset por la puerta) | 2 | aplicado | `f175598970… → ddc49c6086…` |
+| 1555 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #537, validada contra el código local — changeset por la puerta) | 2 | aplicado | `ddc49c6086… → fb4b8c7ad8…` |
+| 1556 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #538, validada contra el código local — changeset por la puerta) | 2 | aplicado | `fb4b8c7ad8… → 614a9af9a3…` |
+| 1557 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #539, validada contra el código local — changeset por la puerta) | 2 | aplicado | `614a9af9a3… → 34cbd5a9e7…` |
+| 1558 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #540, validada contra el código local — changeset por la puerta) | 2 | aplicado | `34cbd5a9e7… → 755a911c30…` |
+| 1559 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #541, validada contra el código local — changeset por la puerta) | 2 | aplicado | `755a911c30… → 06e89301b8…` |
+| 1560 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #542, validada contra el código local — changeset por la puerta) | 2 | aplicado | `06e89301b8… → 51cc907186…` |
+| 1561 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #543, validada contra el código local — changeset por la puerta) | 2 | aplicado | `51cc907186… → e3a334e8a4…` |
+| 1562 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #544, validada contra el código local — changeset por la puerta) | 2 | aplicado | `e3a334e8a4… → 15e830a82e…` |
+| 1563 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #545, validada contra el código local — changeset por la puerta) | 2 | aplicado | `15e830a82e… → ea73325820…` |
+| 1564 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #546, validada contra el código local — changeset por la puerta) | 2 | aplicado | `ea73325820… → b1d52e768a…` |
+| 1565 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #547, validada contra el código local — changeset por la puerta) | 2 | aplicado | `b1d52e768a… → 413fba8ade…` |
+| 1566 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #548, validada contra el código local — changeset por la puerta) | 2 | aplicado | `413fba8ade… → 8f0a569727…` |
+| 1567 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #549, validada contra el código local — changeset por la puerta) | 2 | aplicado | `8f0a569727… → 4a5068fd4e…` |
+| 1568 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #550, validada contra el código local — changeset por la puerta) | 2 | aplicado | `4a5068fd4e… → 06f28b0c90…` |
+| 1569 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #551, validada contra el código local — changeset por la puerta) | 2 | aplicado | `06f28b0c90… → de2162325e…` |
+| 1570 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #552, validada contra el código local — changeset por la puerta) | 2 | aplicado | `de2162325e… → 352131f53e…` |
+| 1571 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #553, validada contra el código local — changeset por la puerta) | 2 | aplicado | `352131f53e… → 43a7f66cde…` |
+| 1572 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #554, validada contra el código local — changeset por la puerta) | 2 | aplicado | `43a7f66cde… → 30bbf35d4d…` |
+| 1573 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #555, validada contra el código local — changeset por la puerta) | 2 | aplicado | `30bbf35d4d… → 3f21ffbdc2…` |
+| 1574 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #556, validada contra el código local — changeset por la puerta) | 2 | aplicado | `3f21ffbdc2… → 6115a40bc5…` |
+| 1575 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #557, validada contra el código local — changeset por la puerta) | 2 | aplicado | `6115a40bc5… → b9cf32c060…` |
+| 1576 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #558, validada contra el código local — changeset por la puerta) | 2 | aplicado | `b9cf32c060… → 6d4b6bea0d…` |
+| 1577 | F22-Q-V44 · F16 arbiter: PAT-FORM-SPEC-RECOVERY-1251 gana la variante [] (propuesta #559, validada contra el código local — changeset por la puerta) | 2 | aplicado | `6d4b6bea0d… → 0b6615bdbd…` |
+| 1578 | F22-Q-V44 · PATTERN: cualquier propuesta aceptada del changeset cubre la variante (el resolver puede elegir otro patron) | 5 | aplicado | `0b6615bdbd… → f7835d4513…` |
+| 1579 | F22-Q-V44 · PATTERN: sin propuesta pero el faltante ya esta en la forma canonica (op historica) | 5 | aplicado | `f7835d4513… → be3b054240…` |
+| 1580 | F22-Q-V44 · amend: guardia ssot_meta con fallback CHECKPOINT_VERAZ para restaurar la bateria en sandbox | 5 | aplicado | `be3b054240… → dcf14ad726…` |
+| 1581 | F22-Q-V44 · F16 arbiter: drift de módulo en PAT-FORM-PROCESS-DROP — marcado requiere_revalidacion=1 (hash citado 0074bb6d3058… ≠ vivo 101a8f864be4…) | 2 | aplicado | `dcf14ad726… → 1ce7bfec14…` |
+| 1582 | F22-Q-V44 · F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado requiere_revalidacion=1 (hash citado 0074bb6d3058… ≠ vivo 101a8f864be4…) | 2 | aplicado | `1ce7bfec14… → 1d4ca7ecdb…` |
+| 1583 | F22-Q-V44 · F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado 0074bb6d3058… ≠ vivo 101a8f864be4…) | 2 | aplicado | `1d4ca7ecdb… → 98575ac38d…` |
+| 1584 | F22-Q-V44 · F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado 0074bb6d3058… ≠ vivo 101a8f864be4…) | 2 | aplicado | `98575ac38d… → 6dca29e824…` |
+| 1585 | F22-Q-V44 · F16 arbiter: drift de módulo en 449 — marcado requiere_revalidacion=1 (hash citado 0074bb6d3058… ≠ vivo 101a8f864be4…) | 2 | aplicado | `6dca29e824… → d667e43422…` |
+| 1586 | F22-Q-V44 · F16 arbiter: drift de módulo en PAT-FORM-SPEC-RECOVERY-1251 — marcado requiere_revalidacion=1 (hash citado 0074bb6d3058… ≠ vivo 101a8f864be4…) | 2 | aplicado | `d667e43422… → 0aeb2dd4b0…` |
+| 1587 | F22-Q-V44 · F16 arbiter: revalidación de PAT-FORM-PROCESS-DROP — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `0aeb2dd4b0… → 2cc6bc091a…` |
+| 1588 | F22-Q-V44 · F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `2cc6bc091a… → 59bf242229…` |
+| 1589 | F22-Q-V44 · F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `59bf242229… → 41c1e483e3…` |
+| 1590 | F22-Q-V44 · F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `41c1e483e3… → 1b21a59436…` |
+| 1591 | F22-Q-V44 · F16 arbiter: revalidación de 449 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `1b21a59436… → a4066f47b3…` |
+| 1592 | F22-Q-V44 · F16 arbiter: revalidación de PAT-FORM-SPEC-RECOVERY-1251 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `a4066f47b3… → b001c50934…` |
+| 1593 | F22-Q-V44 · amend: restaurar SPEC_SIN_EXPECT_HASH (guardia expect_hash None) | 5 | aplicado | `b001c50934… → 44ec1d7518…` |
+| 1594 | ABORT tgd_amend: 'ref_decision' | 0 | abortado | `44ec1d7518… → 44ec1d7518…` |
+| 1595 | ABORT tgd_amend: pattern_upsert: disparador no es JSON de objeto válido (Expecting value: line 1 column 1 (char 0)) — sin lenguaje humano en la memoria (ADR-018) | 0 | abortado | `44ec1d7518… → 44ec1d7518…` |
+| 1596 | ABORT tgd_amend: pattern_upsert: antipatron no es JSON de objeto válido (Expecting value: line 1 column 1 (char 0)) — sin lenguaje humano en la memoria (ADR-018) | 0 | abortado | `44ec1d7518… → 44ec1d7518…` |
+| 1597 | ABORT tgd_amend: pattern_upsert: antipatron falta las claves ['causa', 'efecto'] | 0 | abortado | `44ec1d7518… → 44ec1d7518…` |
+| 1598 | ABORT tgd_amend: pattern_upsert: solucion falta las claves ['macro_accion', 'pasos', 'verificacion'] | 0 | abortado | `44ec1d7518… → 44ec1d7518…` |
+| 1599 | ABORT tgd_amend: pattern_upsert: origen no es JSON de objeto válido (Expecting value: line 1 column 1 (char 0)) — sin lenguaje humano en la memoria (ADR-018) | 0 | abortado | `44ec1d7518… → 44ec1d7518…` |
+| 1600 | ABORT tgd_amend: pattern_upsert: origen falta las claves ['fuente', 'ref'] | 0 | abortado | `44ec1d7518… → 44ec1d7518…` |
+| 1601 | ABORT tgd_amend: TASK_CHANGESET_NO_APLICADO:TAREA-CICLO-1594:1594 | 0 | abortado | `44ec1d7518… → 44ec1d7518…` |
+| 1602 | F22-Q-V44 · PATTERN: patrón 449 sin hash_codigo (el hash se deriva en runtime, no se cita) | 4 | aplicado | `44ec1d7518… → 1b606fdee9…` |
+| 1603 | F22-Q-V44 · F16 arbiter: drift de módulo en PAT-FORM-PROCESS-DROP — marcado requiere_revalidacion=1 (hash citado 101a8f864be4… ≠ vivo ee46f4682d74…) | 2 | aplicado | `1b606fdee9… → 6c92810552…` |
+| 1604 | F22-Q-V44 · F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado requiere_revalidacion=1 (hash citado 101a8f864be4… ≠ vivo ee46f4682d74…) | 2 | aplicado | `6c92810552… → 8d2430c6d3…` |
+| 1605 | F22-Q-V44 · F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado 101a8f864be4… ≠ vivo ee46f4682d74…) | 2 | aplicado | `8d2430c6d3… → 6d89cea631…` |
+| 1606 | F22-Q-V44 · F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado 101a8f864be4… ≠ vivo ee46f4682d74…) | 2 | aplicado | `6d89cea631… → 1cf7bd5698…` |
+| 1607 | F22-Q-V44 · F16 arbiter: drift de módulo en PAT-FORM-SPEC-RECOVERY-1251 — marcado requiere_revalidacion=1 (hash citado 101a8f864be4… ≠ vivo ee46f4682d74…) | 2 | aplicado | `1cf7bd5698… → bdf8a27f18…` |
+| 1608 | F22-Q-V44 · F16 arbiter: revalidación de PAT-FORM-PROCESS-DROP — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `bdf8a27f18… → 3ce575c7b7…` |
+| 1609 | F22-Q-V44 · F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `3ce575c7b7… → c532160154…` |
+| 1610 | F22-Q-V44 · F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `c532160154… → b5e1d33705…` |
+| 1611 | F22-Q-V44 · F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `b5e1d33705… → d662d46d3a…` |
+| 1612 | F22-Q-V44 · F16 arbiter: revalidación de PAT-FORM-SPEC-RECOVERY-1251 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `d662d46d3a… → e1140a17ed…` |
+| 1613 | F22-Q-V44 · PATTERN: patrones stale con hash NULL (el hash se deriva en runtime, no se cita) | 4 | aplicado | `e1140a17ed… → 0edbbb96da…` |
+| 1614 | F22-Q-V44 · PATTERN: añadir forma para process_drop (changeset 739 sin forma) | 4 | aplicado | `0edbbb96da… → 11db162ded…` |
+| 1615 | F22-Q-V44 · preflight: R8 escanea spec completa incluyendo motivo (PARED-SQL-PROSA cierre) | 5 | aplicado | `11db162ded… → d0c6dabcfa…` |
+| 1616 | F22-Q-V44 · preflight: R8 restaurado a operations-only (PARED-SQL-PROSA) para las pruebas P25.9/P25.10/P23.10 | 5 | aplicado | `d0c6dabcfa… → ca3129df9b…` |
+| 1617 | F22-Q-V44 · amend: restaurar SPEC_SIN_EXPECT_HASH en la guardia ssot_meta | 5 | aplicado | `ca3129df9b… → cf729b2cd9…` |
+| 1618 | F22-Q-V44 · PATTERN: 3 patrones stale con hash NULL (el hash se deriva en runtime, no se cita) | 4 | aplicado | `cf729b2cd9… → 5738c43937…` |
+| 1619 | F22-Q-V44 · PATTERN: patrones spec con hash NULL (el hash se deriva en runtime, no se cita) | 4 | aplicado | `5738c43937… → 6cf88e4547…` |
+| 1620 | F22-Q-V44 · F16 arbiter: drift de módulo en PAT-FORM-PROCESS-DROP — marcado requiere_revalidacion=1 (hash citado ee46f4682d74… ≠ vivo b35c9d0891e8…) | 2 | aplicado | `6cf88e4547… → d8730e27ee…` |
+| 1621 | F22-Q-V44 · F16 arbiter: revalidación de PAT-FORM-PROCESS-DROP — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `d8730e27ee… → 9ad8ada7ab…` |
+| 1622 | F22-Q-V44 · bateria: P28.02 usa GSH real y operacion hostil (PARED-SQL-PROSA); abort visible en amend | 5 | aplicado | `9ad8ada7ab… → 37afd6d4e9…` |
+| 1623 | F22-Q-V44 · P31: la copia efimera lleva registro/VERIFICACIONES.jsonl y excluye los archivos de la base (WinError 33) | 5 | aplicado | `37afd6d4e9… → da047cedb6…` |
+| 1624 | F22-Q-V44 · F16 arbiter: drift de módulo en 449 — marcado requiere_revalidacion=1 (hash citado b35c9d0891e8… ≠ vivo ad0bfe44a3e8…) | 2 | aplicado | `da047cedb6… → 61e5acd758…` |
+| 1625 | F22-Q-V44 · F16 arbiter: drift de módulo en PAT-FORM-SPEC-RECOVERY-1251 — marcado requiere_revalidacion=1 (hash citado b35c9d0891e8… ≠ vivo ad0bfe44a3e8…) | 2 | aplicado | `61e5acd758… → dd03e819fa…` |
+| 1626 | F22-Q-V44 · F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado requiere_revalidacion=1 (hash citado b35c9d0891e8… ≠ vivo ad0bfe44a3e8…) | 2 | aplicado | `dd03e819fa… → a47d1b9edc…` |
+| 1627 | F22-Q-V44 · F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado b35c9d0891e8… ≠ vivo ad0bfe44a3e8…) | 2 | aplicado | `a47d1b9edc… → ecb2dfeecd…` |
+| 1628 | F22-Q-V44 · F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado b35c9d0891e8… ≠ vivo ad0bfe44a3e8…) | 2 | aplicado | `ecb2dfeecd… → 16c8d6781b…` |
+| 1629 | F22-Q-V44 · F16 arbiter: drift de módulo en PAT-FORM-PROCESS-DROP — marcado requiere_revalidacion=1 (hash citado b35c9d0891e8… ≠ vivo ad0bfe44a3e8…) | 2 | aplicado | `16c8d6781b… → e79accc1d6…` |
+| 1630 | F22-Q-V44 · F16 arbiter: revalidación de 449 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `e79accc1d6… → 704be8f16e…` |
+| 1631 | F22-Q-V44 · F16 arbiter: revalidación de PAT-FORM-SPEC-RECOVERY-1251 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `704be8f16e… → e58a5f5a25…` |
+| 1632 | F22-Q-V44 · F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `e58a5f5a25… → f364db4866…` |
+| 1633 | F22-Q-V44 · F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `f364db4866… → a452167c8e…` |
+| 1634 | F22-Q-V44 · F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `a452167c8e… → d43523b236…` |
+| 1635 | F22-Q-V44 · F16 arbiter: revalidación de PAT-FORM-PROCESS-DROP — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `d43523b236… → 792b3eb2b8…` |
+| 1636 | F22-Q-V44 · P24.10: STATE_OUTDATED para hash estelado y preflight registra el abort sin expect_hash | 5 | aplicado | `792b3eb2b8… → 6c063594f0…` |
+| 1637 | F22-Q-V44 · F16 arbiter: drift de módulo en 449 — marcado requiere_revalidacion=1 (hash citado ad0bfe44a3e8… ≠ vivo 04aafdd38d92…) | 2 | aplicado | `6c063594f0… → 807f2e1ff7…` |
+| 1638 | F22-Q-V44 · F16 arbiter: drift de módulo en PAT-FORM-SPEC-RECOVERY-1251 — marcado requiere_revalidacion=1 (hash citado ad0bfe44a3e8… ≠ vivo 04aafdd38d92…) | 2 | aplicado | `807f2e1ff7… → ee6b7eecc4…` |
+| 1639 | F22-Q-V44 · F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado requiere_revalidacion=1 (hash citado ad0bfe44a3e8… ≠ vivo 04aafdd38d92…) | 2 | aplicado | `ee6b7eecc4… → 080d983521…` |
+| 1640 | F22-Q-V44 · F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado ad0bfe44a3e8… ≠ vivo 04aafdd38d92…) | 2 | aplicado | `080d983521… → 0b855c6550…` |
+| 1641 | F22-Q-V44 · F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado ad0bfe44a3e8… ≠ vivo 04aafdd38d92…) | 2 | aplicado | `0b855c6550… → 55b0978ead…` |
+| 1642 | F22-Q-V44 · F16 arbiter: drift de módulo en PAT-FORM-PROCESS-DROP — marcado requiere_revalidacion=1 (hash citado ad0bfe44a3e8… ≠ vivo 04aafdd38d92…) | 2 | aplicado | `55b0978ead… → a3d8ee088a…` |
+| 1643 | F22-Q-V44 · F16 arbiter: revalidación de 449 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `a3d8ee088a… → cf5f0feccd…` |
+| 1644 | F22-Q-V44 · F16 arbiter: revalidación de PAT-FORM-SPEC-RECOVERY-1251 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `cf5f0feccd… → 97c7963f5c…` |
+| 1645 | F22-Q-V44 · F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `97c7963f5c… → 48d741af5f…` |
+| 1646 | F22-Q-V44 · F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `48d741af5f… → f9d0fa49df…` |
+| 1647 | F22-Q-V44 · F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `f9d0fa49df… → dc961ca714…` |
+| 1648 | F22-Q-V44 · F16 arbiter: revalidación de PAT-FORM-PROCESS-DROP — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `dc961ca714… → 9241caaa51…` |
+| 1649 | F22-Q-V44 · boveda: origen sintetizado en los 6 patrones spec (sin ADR-0xx crudo) | 4 | aplicado | `9241caaa51… → d5cdb9ab42…` |
+| 1650 | F22-Q-V44 · PATTERN: forma para process_drop (changeset 739) | 4 | aplicado | `d5cdb9ab42… → 140d6f3019…` |
+| 1651 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_checkpoints.py excede límites: FILE_TOO_LARGE: 57450B > 57344B | 0 | abortado | `140d6f3019… → 140d6f3019…` |
+| 1652 | ABORT tgd_amend: TASK_CHANGESET_NO_APLICADO:TAREA-CICLO-1651:1651 | 0 | abortado | `140d6f3019… → 140d6f3019…` |
+| 1653 | ABORT tgd_amend: TASK_CHANGESET_NO_APLICADO:TAREA-CICLO-1652:1652 | 0 | abortado | `140d6f3019… → 140d6f3019…` |
+| 1654 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_checkpoints.py excede límites: HEADER_LINE_MISSING: sin línea de cabecera de conexiones | 0 | abortado | `140d6f3019… → 140d6f3019…` |
+| 1655 | F22-Q-V44 · CHECKPOINTS: NO_APLICA en nucleo limpio sin checkpoint_blocks (el paquete no aborta) | 5 | aplicado | `140d6f3019… → 7dee434629…` |
+| 1656 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_checkpoints.py excede límites: FILE_TOO_LARGE: 58581B > 57344B | 0 | abortado | `7dee434629… → 7dee434629…` |
+| 1657 | F22-Q-V44 · CHECKPOINTS: NO_APLICA en nucleo limpio sin checkpoint_blocks (el paquete no aborta) | 5 | aplicado | `7dee434629… → 0683d5c679…` |
+| 1658 | F22-Q-V44 · paquete: la copia de los ataques D1/S1/C5b lleva registro/VERIFICACIONES.jsonl | 5 | aplicado | `0683d5c679… → 9a25e2e1a7…` |
+| 1659 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_amend_ops.py excede límites: FILE_TOO_LARGE(exports): 35 > 34 | 0 | abortado | `9a25e2e1a7… → 9a25e2e1a7…` |
+| 1660 | F22-Q-V45 · excepciones: ciclo de vida exception_retire + centinela por alcance (renovar sin duplicar) | 5 | aplicado | `9a25e2e1a7… → dd47ef3ce5…` |
+| 1661 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-TASK-LINK-CORRECT — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `dd47ef3ce5… → 4db8931724…` |
+| 1662 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-TASK-UPSERT — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `4db8931724… → a975fe4d81…` |
+| 1663 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-DECISION-UPSERT — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `a975fe4d81… → e6dad925d8…` |
+| 1664 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-DEPENDENCY-ADD — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `e6dad925d8… → 4728b9160c…` |
+| 1665 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-META-SET — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `4728b9160c… → f19e0d58c2…` |
+| 1666 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-CONTRACT-SYNC — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `f19e0d58c2… → b794c5958a…` |
+| 1667 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-DEBT-UPDATE — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `b794c5958a… → 2ca847db20…` |
+| 1668 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-DELIVERY-UPDATE — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `2ca847db20… → a17fb6c9a0…` |
+| 1669 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-LABEL-DEPRECATE — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `a17fb6c9a0… → 992f9f8317…` |
+| 1670 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-DEBT-INSERT — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `992f9f8317… → 8a0b2ebc6d…` |
+| 1671 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-CRITERIA-INSERT — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `8a0b2ebc6d… → 4e27f7658d…` |
+| 1672 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-STORE-WRITER-DECLARE — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `4e27f7658d… → fe59ae3c66…` |
+| 1673 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-CAPABILITY-VENTANA — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `fe59ae3c66… → ac699d9448…` |
+| 1674 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-ENTITY-UPSERT — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `ac699d9448… → c522c2e8ec…` |
+| 1675 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-DEPENDENCY-DEPRECATE — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `c522c2e8ec… → 27a1a89817…` |
+| 1676 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-ELEMENT-INSERT — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `27a1a89817… → ec9756563b…` |
+| 1677 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-EXCEPTION-UPSERT — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `ec9756563b… → ccd41da1ea…` |
+| 1678 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-PROCESS-INSERT — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `ccd41da1ea… → ddb506731b…` |
+| 1679 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-CRITERIA-INSERT-SUFFIX — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `ddb506731b… → fa70cb5096…` |
+| 1680 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-PROCESS-INSERT-SUFFIX — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `fa70cb5096… → fa95f4a866…` |
+| 1681 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-BINDINGS-UPSERT — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `fa95f4a866… → 020d1912a7…` |
+| 1682 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-CAPABILITY-DECLARE — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `020d1912a7… → 34877be7e0…` |
+| 1683 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-DECISION-RETIRE — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `34877be7e0… → 5b779bd412…` |
+| 1684 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-FLOW-ADD — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `5b779bd412… → a27512c66a…` |
+| 1685 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-FLOW-ROUTE-ADD — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `a27512c66a… → 1fc5fa3e44…` |
+| 1686 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-FLOW-SET — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `1fc5fa3e44… → f859bd5bec…` |
+| 1687 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-LITERAL-INSERT — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `f859bd5bec… → 07f2eafad2…` |
+| 1688 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-STORE-AMEND — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `07f2eafad2… → 7b4cd2f529…` |
+| 1689 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-STORE-INSERT — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `7b4cd2f529… → a54401c41f…` |
+| 1690 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-STORE-RECORD-UPSERT — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `a54401c41f… → 78e40146f9…` |
+| 1691 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-CHECKPOINT-JOURNAL — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `78e40146f9… → 2decc0331e…` |
+| 1692 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-CHECKPOINT-EVIDENCE — marcado requiere_revalidacion=1 (hash citado 588ce248e5b2… ≠ vivo b7e8d09866a4…) | 2 | aplicado | `2decc0331e… → 570a74809b…` |
+| 1693 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-TASK-LINK-CORRECT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `570a74809b… → 679464b474…` |
+| 1694 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-TASK-UPSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `679464b474… → 0c59f87c38…` |
+| 1695 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-DECISION-UPSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `0c59f87c38… → 4b0b362a2a…` |
+| 1696 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-DEPENDENCY-ADD — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `4b0b362a2a… → e69e4442d0…` |
+| 1697 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-META-SET — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `e69e4442d0… → ef80fc37ea…` |
+| 1698 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-CONTRACT-SYNC — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `ef80fc37ea… → f7de6d8cf3…` |
+| 1699 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-DEBT-UPDATE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `f7de6d8cf3… → 4e14ca03ae…` |
+| 1700 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-DELIVERY-UPDATE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `4e14ca03ae… → de0ab8dec2…` |
+| 1701 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-LABEL-DEPRECATE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `de0ab8dec2… → a9bf74ff54…` |
+| 1702 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-DEBT-INSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `a9bf74ff54… → ee723bcd60…` |
+| 1703 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-CRITERIA-INSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `ee723bcd60… → 205935c10a…` |
+| 1704 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-STORE-WRITER-DECLARE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `205935c10a… → ab9bd11957…` |
+| 1705 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-CAPABILITY-VENTANA — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `ab9bd11957… → 5e9d53b51b…` |
+| 1706 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-ENTITY-UPSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `5e9d53b51b… → 9ee9eddb78…` |
+| 1707 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-DEPENDENCY-DEPRECATE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `9ee9eddb78… → ff5d00bd97…` |
+| 1708 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-ELEMENT-INSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `ff5d00bd97… → 4bae077272…` |
+| 1709 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-EXCEPTION-UPSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `4bae077272… → a84f05d5f6…` |
+| 1710 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-PROCESS-INSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `a84f05d5f6… → 01e54008c4…` |
+| 1711 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-CRITERIA-INSERT-SUFFIX — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `01e54008c4… → 2293f77278…` |
+| 1712 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-PROCESS-INSERT-SUFFIX — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `2293f77278… → 987cee0c0b…` |
+| 1713 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-BINDINGS-UPSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `987cee0c0b… → 3e46a063c4…` |
+| 1714 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-CAPABILITY-DECLARE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `3e46a063c4… → be59bc9a44…` |
+| 1715 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-DECISION-RETIRE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `be59bc9a44… → 10dbeefc6a…` |
+| 1716 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-FLOW-ADD — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `10dbeefc6a… → 4bb9f1e5fd…` |
+| 1717 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-FLOW-ROUTE-ADD — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `4bb9f1e5fd… → 0c4599e7cd…` |
+| 1718 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-FLOW-SET — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `0c4599e7cd… → de30374de4…` |
+| 1719 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-LITERAL-INSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `de30374de4… → 04ac5103be…` |
+| 1720 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-STORE-AMEND — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `04ac5103be… → 04dcfae6fa…` |
+| 1721 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-STORE-INSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `04dcfae6fa… → b803dc72d8…` |
+| 1722 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-STORE-RECORD-UPSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `b803dc72d8… → c4784e73cb…` |
+| 1723 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-CHECKPOINT-JOURNAL — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `c4784e73cb… → 0b30e53735…` |
+| 1724 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-CHECKPOINT-EVIDENCE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `0b30e53735… → 396c95598b…` |
+| 1725 | F22-Q-V45 · P0: las 7 tablas del registro de capacidades entran al guard de escritura y al GSH (antes 0 triggers y mutables por SQL directo) | 5 | aplicado | `396c95598b… → c2b479ea8c…` |
+| 1726 | F22-Q-V45 · P1: 4 checks del registro de capacidades (CAP-CHECKS, CAP-DAG, CAP-OPS, CAP-MODULES) | 5 | aplicado | `c2b479ea8c… → 46b9b68c65…` |
+| 1727 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_checks_v2.py excede límites: FILE_TOO_LARGE: 58191B > 57344B | 0 | abortado | `46b9b68c65… → 46b9b68c65…` |
+| 1728 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_validate.py excede límites: FILE_TOO_LARGE: 58331B > 57344B | 0 | abortado | `46b9b68c65… → 46b9b68c65…` |
+| 1729 | F22-Q-V45 · P2: cablear AGENTS-NUCLEO al validador (check ya escrito y verde) | 5 | aplicado | `46b9b68c65… → 6e6fbc5454…` |
+| 1730 | F22-Q-V45 · P3: TECHO_AMEND se lee de ssot_meta (el literal de LIMITES_POR_ARCHIVO queda como fallback) | 5 | aplicado | `6e6fbc5454… → ed8dd6dbab…` |
+| 1731 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_validate.py excede límites: CONTRACT_FANOUT_EXCEEDED: 11 > 10 | 0 | abortado | `ed8dd6dbab… → ed8dd6dbab…` |
+| 1732 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_validate.py excede límites: FILE_TOO_LARGE: 57363B > 57344B; CONTRACT_FANOUT_EXCEEDED: 11 > 10 | 0 | abortado | `ed8dd6dbab… → ed8dd6dbab…` |
+| 1733 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_validate.py excede límites: CONTRACT_FANOUT_EXCEEDED: 11 > 10; HEADER_LINE_MISSING: sin línea de cabecera de conexiones | 0 | abortado | `ed8dd6dbab… → ed8dd6dbab…` |
+| 1734 | F22-Q-V45 · P4: promover IMPACT-EVIDENCE al validador (contexto, impacto y cobertura sin gaps) | 5 | aplicado | `ed8dd6dbab… → af0947b2cc…` |
+| 1735 | F22-Q-V45 · P5: declarar deprecadas la tabla muerta y las claves legacy (sin borrar historia) | 5 | aplicado | `af0947b2cc… → 58f65c2fd2…` |
+| 1736 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_validate.py excede límites: HEADER_LINE_MISSING: sin línea de cabecera de conexiones | 0 | abortado | `58f65c2fd2… → 58f65c2fd2…` |
+| 1737 | F22-Q-V45 · validate emite JSON con veredicto, rojos, gsh y toctou (el faro lo consume) | 5 | aplicado | `58f65c2fd2… → 52aa60b97b…` |
+| 1738 | F22-Q-V45 · renovar las 17 excepciones con supersede y re-ventanar H20/H22/H24 y MURO-13-TECHOS | 8 | aplicado | `52aa60b97b… → 344b783e39…` |
+| 1739 | F21-G1 + IMPACTOS + H4 (#1739): deudas y ssot_meta como nodos tipados del impacto; H4 con bloque por corrida y GSH invariante | 6 | aplicado | `344b783e39… → a9b6fa3da1…` |
+| 1740 | F22-Q-V45 · GATE-PLAN: la fase se resuelve por la tarea estructurada cuando el motivo del changeset no la declara | 3 | aplicado | `a9b6fa3da1… → ab95a3163b…` |
+| 1741 | F22-Q-V45 · NUMBERING_GAP: frontera append-only, censo completo de 12 huecos y cierre del techo | 9 | aplicado | `ab95a3163b… → 633b9f5cf9…` |
+| 1742 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-TASK-LINK-CORRECT — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `633b9f5cf9… → cb94873c0d…` |
+| 1743 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-TASK-UPSERT — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `cb94873c0d… → 7a5bcf1d3c…` |
+| 1744 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-DECISION-UPSERT — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `7a5bcf1d3c… → 0f425ad841…` |
+| 1745 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-DEPENDENCY-ADD — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `0f425ad841… → b0af5d84d1…` |
+| 1746 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-META-SET — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `b0af5d84d1… → ac0faf21b3…` |
+| 1747 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-CONTRACT-SYNC — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `ac0faf21b3… → 211f6f465c…` |
+| 1748 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-DEBT-UPDATE — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `211f6f465c… → db8276594d…` |
+| 1749 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-DELIVERY-UPDATE — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `db8276594d… → 8396435de1…` |
+| 1750 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-LABEL-DEPRECATE — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `8396435de1… → a3c7b3d287…` |
+| 1751 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-DEBT-INSERT — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `a3c7b3d287… → 1204d90703…` |
+| 1752 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-CRITERIA-INSERT — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `1204d90703… → bfcc557c34…` |
+| 1753 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-STORE-WRITER-DECLARE — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `bfcc557c34… → f4ea037250…` |
+| 1754 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-CAPABILITY-VENTANA — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `f4ea037250… → 5bae2ce48c…` |
+| 1755 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-ENTITY-UPSERT — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `5bae2ce48c… → b4e1b6c86a…` |
+| 1756 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-DEPENDENCY-DEPRECATE — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `b4e1b6c86a… → 4f53df10e6…` |
+| 1757 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-ELEMENT-INSERT — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `4f53df10e6… → 492b4d4ae9…` |
+| 1758 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-EXCEPTION-UPSERT — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `492b4d4ae9… → 4ba8da2ab2…` |
+| 1759 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-PROCESS-INSERT — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `4ba8da2ab2… → 36047c1b16…` |
+| 1760 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-CRITERIA-INSERT-SUFFIX — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `36047c1b16… → 15b77d977c…` |
+| 1761 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-PROCESS-INSERT-SUFFIX — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `15b77d977c… → 6fd7ba56a4…` |
+| 1762 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-BINDINGS-UPSERT — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `6fd7ba56a4… → 61ce60abd4…` |
+| 1763 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-CAPABILITY-DECLARE — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `61ce60abd4… → 16547193f1…` |
+| 1764 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-DECISION-RETIRE — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `16547193f1… → 1393b987da…` |
+| 1765 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-FLOW-ADD — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `1393b987da… → 0cde373b58…` |
+| 1766 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-FLOW-ROUTE-ADD — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `0cde373b58… → 32a1191daa…` |
+| 1767 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-FLOW-SET — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `32a1191daa… → 4e8024b567…` |
+| 1768 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-LITERAL-INSERT — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `4e8024b567… → 106c6ecb9e…` |
+| 1769 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-STORE-AMEND — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `106c6ecb9e… → 7e68d6d070…` |
+| 1770 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-STORE-INSERT — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `7e68d6d070… → d1e2c10dd0…` |
+| 1771 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-STORE-RECORD-UPSERT — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `d1e2c10dd0… → 3937489112…` |
+| 1772 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-CHECKPOINT-JOURNAL — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `3937489112… → 0b0d2493b4…` |
+| 1773 | F22-Q-V45 · F16 arbiter: drift de módulo en PAT-FORM-CHECKPOINT-EVIDENCE — marcado requiere_revalidacion=1 (hash citado b7e8d09866a4… ≠ vivo bd11b13debfd…) | 2 | aplicado | `0b0d2493b4… → 7dde7689cc…` |
+| 1774 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-TASK-LINK-CORRECT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `7dde7689cc… → 9e9b6ff7cd…` |
+| 1775 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-TASK-UPSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `9e9b6ff7cd… → 5ec90dde8d…` |
+| 1776 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-DECISION-UPSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `5ec90dde8d… → 7fb8b2ec0c…` |
+| 1777 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-DEPENDENCY-ADD — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `7fb8b2ec0c… → 37d602402e…` |
+| 1778 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-META-SET — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `37d602402e… → cee394eaec…` |
+| 1779 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-CONTRACT-SYNC — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `cee394eaec… → a9b3f2827e…` |
+| 1780 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-DEBT-UPDATE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `a9b3f2827e… → 7bf723b373…` |
+| 1781 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-DELIVERY-UPDATE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `7bf723b373… → df147f1a39…` |
+| 1782 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-LABEL-DEPRECATE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `df147f1a39… → 1d82dbf660…` |
+| 1783 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-DEBT-INSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `1d82dbf660… → e48534f945…` |
+| 1784 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-CRITERIA-INSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `e48534f945… → be8075bcdf…` |
+| 1785 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-STORE-WRITER-DECLARE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `be8075bcdf… → 65c023b980…` |
+| 1786 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-CAPABILITY-VENTANA — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `65c023b980… → 10c1327409…` |
+| 1787 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-ENTITY-UPSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `10c1327409… → 482fe03f20…` |
+| 1788 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-DEPENDENCY-DEPRECATE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `482fe03f20… → fc6c4412eb…` |
+| 1789 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-ELEMENT-INSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `fc6c4412eb… → 3530c0bee3…` |
+| 1790 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-EXCEPTION-UPSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `3530c0bee3… → 77a30b831b…` |
+| 1791 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-PROCESS-INSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `77a30b831b… → 41d3f967f3…` |
+| 1792 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-CRITERIA-INSERT-SUFFIX — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `41d3f967f3… → 65ce0b5385…` |
+| 1793 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-PROCESS-INSERT-SUFFIX — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `65ce0b5385… → 3f1cc52f39…` |
+| 1794 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-BINDINGS-UPSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `3f1cc52f39… → ee854a05f6…` |
+| 1795 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-CAPABILITY-DECLARE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `ee854a05f6… → 01f1d8b9ec…` |
+| 1796 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-DECISION-RETIRE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `01f1d8b9ec… → b8ee4f175c…` |
+| 1797 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-FLOW-ADD — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `b8ee4f175c… → e82c687813…` |
+| 1798 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-FLOW-ROUTE-ADD — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `e82c687813… → 89415f5859…` |
+| 1799 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-FLOW-SET — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `89415f5859… → 34c25a3bbe…` |
+| 1800 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-LITERAL-INSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `34c25a3bbe… → 7affa4c5da…` |
+| 1801 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-STORE-AMEND — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `7affa4c5da… → e8326ae539…` |
+| 1802 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-STORE-INSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `e8326ae539… → 4b28a2e6a7…` |
+| 1803 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-STORE-RECORD-UPSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `4b28a2e6a7… → 036844219c…` |
+| 1804 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-CHECKPOINT-JOURNAL — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `036844219c… → 02a9b02f65…` |
+| 1805 | F22-Q-V45 · F16 arbiter: revalidación de PAT-FORM-CHECKPOINT-EVIDENCE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `02a9b02f65… → fa558db166…` |
+| 1806 | F22-Q-V45 · limites de diseno y techos permanentes: H20/H24 aceptados por ADR; A13/V52/V8 sin fecha ficticia | 8 | aplicado | `fa558db166… → 9b860c9e6d…` |
+| 1807 | F22-Q-V45 · techo del hash 1262, H16 re-acotada al ancla externa y 4 fechas 2027 convertidas a condiciones | 9 | aplicado | `9b860c9e6d… → d20f8ac425…` |
+| 1808 | F22-Q-V45 · JEV automatico en la puerta, ancla externa encadenada y politica de segmentacion del diario | 8 | aplicado | `d20f8ac425… → efbc58a639…` |
+| 1809 | F22-Q-V45 · re-anclar las formas spec 449/PAT-FORM-* al hash vivo de tgd_amend.py con origen ADR-027 | 3 | aplicado | `efbc58a639… → ab779b348c…` |
+| 1810 | F22-Q-V45 · corregir la fuga id_decision_origen del 1809: origen sintetizado y ref_decision ADR-027 | 2 | aplicado | `ab779b348c… → 884365f506…` |
+| 1811 | F22-Q-V45 · capacidad criteria_supersede: esquema v16, op gobernada, denominador activo y patrones re-anclados | 4 | aplicado | `884365f506… → 77fac4b641…` |
+| 1812 | F22-Q-V45 · re-anclar las 6 formas spec al tgd_amend.py vivo tras el registro de criteria_supersede | 2 | aplicado | `77fac4b641… → d9ff8284e9…` |
+| 1813 | F22-Q-V45 · re-anclar PAT-FORM-PROCESS-DROP-OP al hash vivo del motor | 2 | aplicado | `d9ff8284e9… → 1898a2a953…` |
+| 1814 | F22-Q-V45 · arbitro: resolver el origen sintetizado a ADR-027 para el ref_decision sin meter el id crudo en el origen | 3 | aplicado | `1898a2a953… → 31c1a0aed9…` |
+| 1815 | F22-Q-V45 · N6 medido: predicado data-driven sobre descriptores, criteria, runner y recibo; el faro deja el literal 0 | 3 | aplicado | `31c1a0aed9… → 678eb5cc5b…` |
+| 1816 | F22-Q-V46 · Contract-First por la puerta tras resume v15: los contratos AST del motor se re-anclan en un changeset con spec y tarea (el sync standalone deja gap IMPACT-EVIDENCE); EVAL3 entra a continuacion | 2 | aplicado | `678eb5cc5b… → 7d30645a1b…` |
+| 1817 | F22-Q-V46 · F16 arbiter: drift de módulo en 449 — marcado requiere_revalidacion=1 (hash citado c765e65d6f07… ≠ vivo cc73607d80c5…) | 2 | aplicado | `7d30645a1b… → c0daf14d11…` |
+| 1818 | F22-Q-V46 · F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado requiere_revalidacion=1 (hash citado c765e65d6f07… ≠ vivo cc73607d80c5…) | 2 | aplicado | `c0daf14d11… → ab48a8389d…` |
+| 1819 | F22-Q-V46 · F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado c765e65d6f07… ≠ vivo cc73607d80c5…) | 2 | aplicado | `ab48a8389d… → e3c6a2a8e9…` |
+| 1820 | F22-Q-V46 · F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado c765e65d6f07… ≠ vivo cc73607d80c5…) | 2 | aplicado | `e3c6a2a8e9… → 98c83239dd…` |
+| 1821 | F22-Q-V46 · F16 arbiter: drift de módulo en PAT-FORM-PROCESS-DROP — marcado requiere_revalidacion=1 (hash citado c765e65d6f07… ≠ vivo cc73607d80c5…) | 2 | aplicado | `98c83239dd… → b974431bde…` |
+| 1822 | F22-Q-V46 · F16 arbiter: drift de módulo en PAT-FORM-SPEC-RECOVERY-1251 — marcado requiere_revalidacion=1 (hash citado c765e65d6f07… ≠ vivo cc73607d80c5…) | 2 | aplicado | `b974431bde… → 688bdf59a1…` |
+| 1823 | F22-Q-V46 · F16 arbiter: drift de módulo en PAT-FORM-PROCESS-DROP-OP — marcado requiere_revalidacion=1 (hash citado c765e65d6f07… ≠ vivo cc73607d80c5…) | 2 | aplicado | `688bdf59a1… → 518b322b30…` |
+| 1824 | F22-Q-V46 · F16 arbiter: revalidación de 449 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `518b322b30… → 136a07cd76…` |
+| 1825 | F22-Q-V46 · F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `136a07cd76… → 092264111c…` |
+| 1826 | F22-Q-V46 · F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `092264111c… → 973b2d61d4…` |
+| 1827 | F22-Q-V46 · F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `973b2d61d4… → 2cf302ab0a…` |
+| 1828 | F22-Q-V46 · F16 arbiter: revalidación de PAT-FORM-PROCESS-DROP — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `2cf302ab0a… → 26683ad4cc…` |
+| 1829 | F22-Q-V46 · F16 arbiter: revalidación de PAT-FORM-SPEC-RECOVERY-1251 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `26683ad4cc… → 424f0dedae…` |
+| 1830 | F22-Q-V46 · F16 arbiter: revalidación de PAT-FORM-PROCESS-DROP-OP — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `424f0dedae… → f098aeff65…` |
+| 1831 | F22-Q-V46 · EVAL3: acreditacion de criterios por positiva + negativa ROJA observada + ausencia; la op criteria_evidence_upsert verifica seed->m3 antes de EJECUTADO | 4 | aplicado | `f098aeff65… → fcea94e8b0…` |
+| 1832 | F22-Q-V46 · registrar la forma de la op criteria_evidence_upsert (nueva op EVAL3) para que PATTERN no tenga unidades sin forma | 2 | aplicado | `fcea94e8b0… → 70ad90cab0…` |
+| 1833 | F22-Q-V46 · la forma de criteria_evidence_upsert se extrae de tgd_capability_registry.py: extender MODULOS_OP del arbitro y re-anclar contratos por la puerta | 2 | aplicado | `70ad90cab0… → d74e0065ae…` |
+| 1834 | F22-Q-V46 · F16 arbiter: drift de módulo en PAT-FORM-CRITERIA-EVIDENCE-UPSERT — marcado requiere_revalidacion=1 (hash citado cc73607d80c5… ≠ vivo 5c7eded28022…) | 2 | aplicado | `d74e0065ae… → adf17511c6…` |
+| 1835 | F22-Q-V46 · F16 arbiter: revalidación de PAT-FORM-CRITERIA-EVIDENCE-UPSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `adf17511c6… → 31036d58a9…` |
+| 1836 | F22-Q-V46 (runner T14, dominio generico): absorción automática vía mecanismos M0-M4 — 3 regla(s), 2 proceso(s) de ingesta, 2 almacén(es), evaluador autoeval@instalador (nivel medicion_reproducible); fuentes ancladas por M1 (1); EVAL3 3/3 EJECUTADO (positiva+negativa ROJA+ausencia). | 18 | aplicado | `31036d58a9… → 4fbeeb3e7a…` |
+| 1837 | F22-Q-V46 · el runner de dominio emitia aristas 'usa' para proceso->almacen y OBS-2 las confunde con imports de contracts: se deprecan y se re-emiten como 'deriva' | 3 | aplicado | `4fbeeb3e7a… → 9c85e0dcd4…` |
+| 1838 | F22-Q-V46 · modelo de recibo externo v17 en deliverables y limpieza de sandboxes cableada en F6; contratos re-anclados por la puerta | 2 | aplicado | `9c85e0dcd4… → c5c6b1552d…` |
+| 1839 | F22-Q-V46 · F16 arbiter: drift de módulo en PAT-FORM-DELIVERY-INSERT — marcado requiere_revalidacion=1 (hash citado c0795a2f6234… ≠ vivo 0d90ae5ffd7b…) | 2 | aplicado | `c5c6b1552d… → dbbb50188a…` |
+| 1840 | F22-Q-V46 · F16 arbiter: drift de módulo en 449 — marcado requiere_revalidacion=1 (hash citado cc73607d80c5… ≠ vivo 9448eef69534…) | 2 | aplicado | `dbbb50188a… → 641b8c97f0…` |
+| 1841 | F22-Q-V46 · F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado requiere_revalidacion=1 (hash citado cc73607d80c5… ≠ vivo 9448eef69534…) | 2 | aplicado | `641b8c97f0… → 2000650f66…` |
+| 1842 | F22-Q-V46 · F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado cc73607d80c5… ≠ vivo 9448eef69534…) | 2 | aplicado | `2000650f66… → 9373e12b77…` |
+| 1843 | F22-Q-V46 · F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado cc73607d80c5… ≠ vivo 9448eef69534…) | 2 | aplicado | `9373e12b77… → 51d96d9799…` |
+| 1844 | F22-Q-V46 · F16 arbiter: drift de módulo en PAT-FORM-PROCESS-DROP — marcado requiere_revalidacion=1 (hash citado cc73607d80c5… ≠ vivo 9448eef69534…) | 2 | aplicado | `51d96d9799… → 7588bb18c8…` |
+| 1845 | F22-Q-V46 · F16 arbiter: drift de módulo en PAT-FORM-SPEC-RECOVERY-1251 — marcado requiere_revalidacion=1 (hash citado cc73607d80c5… ≠ vivo 9448eef69534…) | 2 | aplicado | `7588bb18c8… → d830dc41b9…` |
+| 1846 | F22-Q-V46 · F16 arbiter: drift de módulo en PAT-FORM-PROCESS-DROP-OP — marcado requiere_revalidacion=1 (hash citado cc73607d80c5… ≠ vivo 9448eef69534…) | 2 | aplicado | `d830dc41b9… → 45c9c430d1…` |
+| 1847 | F22-Q-V46 · F16 arbiter: drift de módulo en PAT-FORM-CRITERIA-EVIDENCE-UPSERT — marcado requiere_revalidacion=1 (hash citado 5c7eded28022… ≠ vivo 7d1ac3c3b62a…) | 2 | aplicado | `45c9c430d1… → b464882e85…` |
+| 1848 | F22-Q-V46 · F16 arbiter: revalidación de PAT-FORM-DELIVERY-INSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `b464882e85… → 2f813425da…` |
+| 1849 | F22-Q-V46 · F16 arbiter: revalidación de 449 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `2f813425da… → e73272801f…` |
+| 1850 | F22-Q-V46 · F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `e73272801f… → 12c2ddfe99…` |
+| 1851 | F22-Q-V46 · F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `12c2ddfe99… → bc38061aed…` |
+| 1852 | F22-Q-V46 · F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `bc38061aed… → 83fca58dd7…` |
+| 1853 | F22-Q-V46 · F16 arbiter: revalidación de PAT-FORM-PROCESS-DROP — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `83fca58dd7… → 031292ec80…` |
+| 1854 | F22-Q-V46 · F16 arbiter: revalidación de PAT-FORM-SPEC-RECOVERY-1251 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `031292ec80… → f49223bd5c…` |
+| 1855 | F22-Q-V46 · F16 arbiter: revalidación de PAT-FORM-PROCESS-DROP-OP — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `f49223bd5c… → 1578686e03…` |
+| 1856 | F22-Q-V46 · F16 arbiter: revalidación de PAT-FORM-CRITERIA-EVIDENCE-UPSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `1578686e03… → 1ada7cf623…` |
+| 1857 | F22-Q-V46 · registrar el paquete v16 en deliverables con el modelo de recibo externo: sin recibo de plataforma queda NO_VERIFICADO (la copia local no es entrega) | 2 | aplicado | `1ada7cf623… → 7a8388232a…` |
+| 1858 | F22-Q-V46 · cerrar la limpieza de sandboxes: max-dirs 6 para que la ventana inspeccione candidatos; re-anclar contratos por la puerta | 2 | aplicado | `7a8388232a… → 16cd529666…` |
+| 1859 | F22-Q-V46 · recibo externo real del release v21-audit-16cd5296: registrar la entrega, cerrar RECIBO-EXTERNO-AUSENTE y DEUDA-H16, medir N6 con recibo | 4 | aplicado | `16cd529666… → 581a2a685c…` |
+| 1860 | F22-Q-V47 (runner T14, dominio promo_hub): absorción automática vía mecanismos M0-M4 — 24 regla(s), 10 proceso(s) de ingesta, 10 almacén(es), evaluador promo-evaluador@dominio (nivel medicion_reproducible); fuentes ancladas por M1 (9); EVAL3 24/24 EJECUTADO (positiva+negativa ROJA+ausencia). | 58 | aplicado | `581a2a685c… → 29c36a8113…` |
+| 1861 | F22-Q-V47 · enlazar los 24 criterios PROMO-HUB a C20 (generador de harness/skills adaptativo por dominio) para restaurar interconexion_criterios sin crear capacidades fuera del mapa C1 | 2 | aplicado | `29c36a8113… → ca15b5424f…` |
+| 1862 | F22-Q-V47 · entrega del dominio promo_hub: app + export CSV real 24/24 y recibo GitHub; medir N6=2 | 2 | aplicado | `ca15b5424f… → 15835d49b4…` |
+| 1863 | F22-Q-V47 · delta PROMO-HUB: censo/actividad de secciones y ancla/recibo externos con EVAL3 28/28 sobre el export real | 3 | aplicado | `15835d49b4… → e2aaf480d2…` |
+| 1864 | F22-Q-V47 · supersede de 5 techos con criterios PROMO-HUB ejecutados (28/28): 3 C-MULTIMEDIA + ANCHOR_STALE + ENTREGA; queda SIGNATURE_INVALID por llave | 4 | aplicado | `e2aaf480d2… → 00e54b834b…` |
+| 1865 | F22-Q-V47 · registrar la forma de criteria_supersede (op usada en #1864) para que PATTERN no tenga unidades sin forma | 2 | aplicado | `00e54b834b… → 14669f308e…` |
+| 1866 | F22-Q-V47 · corregir el origen de PAT-FORM-CRITERIA-SUPERSEDE: ADR-T14-PROMO_HUB-001 no es citable por REF_RE (underscore); se cita ADR-027, que gobierna las formas | 2 | aplicado | `14669f308e… → 9d1d764f99…` |
+| 1867 | F22-Q-V47 · corregir el origen de PAT-FORM-CRITERIA-SUPERSEDE a ADR-EVAL3-001 (citable y sin FUGA en la bóveda) | 2 | aplicado | `9d1d764f99… → 12989be49f…` |
+| 1868 | F22-Q-V47 · corregir la medida de capacidades: los criterios superseded no cuentan como faltantes en el faro ni en el guard COMPLETA; re-anclar contratos | 2 | aplicado | `12989be49f… → 06974edc9f…` |
+| 1869 | F22-Q-V47 · F16 arbiter: drift de módulo en PAT-FORM-CRITERIA-EVIDENCE-UPSERT — marcado requiere_revalidacion=1 (hash citado 7d1ac3c3b62a… ≠ vivo 72c2c4e0294a…) | 2 | aplicado | `06974edc9f… → 8da7d3c7ec…` |
+| 1870 | F22-Q-V47 · F16 arbiter: drift de módulo en PAT-FORM-CRITERIA-SUPERSEDE — marcado requiere_revalidacion=1 (hash citado 7d1ac3c3b62a… ≠ vivo 72c2c4e0294a…) | 2 | aplicado | `8da7d3c7ec… → d794c60d2f…` |
+| 1871 | F22-Q-V47 · F16 arbiter: revalidación de PAT-FORM-CRITERIA-EVIDENCE-UPSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `d794c60d2f… → f0b88e68fd…` |
+| 1872 | F22-Q-V47 · F16 arbiter: revalidación de PAT-FORM-CRITERIA-SUPERSEDE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `f0b88e68fd… → 325a9d4236…` |
+| 1873 | F22-Q-V48 · H1: batería adversarial en 8 procesos con snapshot compartido solo-lectura; default serial; contract_sync del módulo nuevo y de tgd_package.py | 2 | aplicado | `325a9d4236… → e730a14574…` |
+| 1874 | F22-Q-V48 · H1-C: activar default 8 workers tras igualdad 97/97 (1281.7 s frente a 1898.4 s serial) | 2 | aplicado | `e730a14574… → 0e258f954a…` |
+| 1875 | F22-Q-V48 · H10: la herencia de H1 al hijo v11 queda bloqueada por OBS-1 (sin delivery_insert) y OBS-2 (sin reparar_derivacion_usa); se declara deuda, no se fuerza | 2 | aplicado | `0e258f954a… → 353d6a76ab…` |
+| 1876 | F22-Q-V48 · F16 arbiter: drift de módulo en 449 — marcado requiere_revalidacion=1 (hash citado 9448eef69534… ≠ vivo ad2997fbe2ba…) | 2 | aplicado | `353d6a76ab… → b6ea5af511…` |
+| 1877 | F22-Q-V48 · F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado requiere_revalidacion=1 (hash citado 9448eef69534… ≠ vivo ad2997fbe2ba…) | 2 | aplicado | `b6ea5af511… → 316d2787c7…` |
+| 1878 | F22-Q-V48 · F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado 9448eef69534… ≠ vivo ad2997fbe2ba…) | 2 | aplicado | `316d2787c7… → 829ae4ad53…` |
+| 1879 | F22-Q-V48 · F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado 9448eef69534… ≠ vivo ad2997fbe2ba…) | 2 | aplicado | `829ae4ad53… → 352306aae2…` |
+| 1880 | F22-Q-V48 · F16 arbiter: drift de módulo en PAT-FORM-PROCESS-DROP — marcado requiere_revalidacion=1 (hash citado 9448eef69534… ≠ vivo ad2997fbe2ba…) | 2 | aplicado | `352306aae2… → 32acc5eb15…` |
+| 1881 | F22-Q-V48 · F16 arbiter: drift de módulo en PAT-FORM-SPEC-RECOVERY-1251 — marcado requiere_revalidacion=1 (hash citado 9448eef69534… ≠ vivo ad2997fbe2ba…) | 2 | aplicado | `32acc5eb15… → 63b158dd8e…` |
+| 1882 | F22-Q-V48 · F16 arbiter: drift de módulo en PAT-FORM-PROCESS-DROP-OP — marcado requiere_revalidacion=1 (hash citado 9448eef69534… ≠ vivo ad2997fbe2ba…) | 2 | aplicado | `63b158dd8e… → 34761b5d9c…` |
+| 1883 | F22-Q-V48 · F16 arbiter: revalidación de 449 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `34761b5d9c… → fa14beca5a…` |
+| 1884 | F22-Q-V48 · F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `fa14beca5a… → a740a629ba…` |
+| 1885 | F22-Q-V48 · F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `a740a629ba… → 5363937379…` |
+| 1886 | F22-Q-V48 · F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `5363937379… → f1cf913949…` |
+| 1887 | F22-Q-V48 · F16 arbiter: revalidación de PAT-FORM-PROCESS-DROP — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `f1cf913949… → cffc5f96c9…` |
+| 1888 | F22-Q-V48 · F16 arbiter: revalidación de PAT-FORM-SPEC-RECOVERY-1251 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `cffc5f96c9… → b0a35cc81d…` |
+| 1889 | F22-Q-V48 · F16 arbiter: revalidación de PAT-FORM-PROCESS-DROP-OP — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `b0a35cc81d… → f58b366aa1…` |
+| 1890 | F22-Q-V49 · H8: contract_sync de tgd_amend.py (dedup exacto del par patron/op/campos + TTL del mismo par) y OBS-3 del hijo v11 declarada en la deuda H10 | 3 | aplicado | `f58b366aa1… → 7c25a19f48…` |
+| 1891 | F22-Q-V49 · H8: cierre del ciclo — tareas ancladas a #1890 y #1891; sync del motor y 7 patrones spec revalidados; regresion 97/97 post-sync en el ledger | 1 | aplicado | `7c25a19f48… → cf0837cd3b…` |
+| 1892 | F22-Q-V49 · H10: upgrade del hijo v11 aplicado — OBS-1/OBS-2/OBS-3 cerrados, validate 53/53 y bateria diferencial 67/95=67/95; se declara la deuda de la base 67/95 | 3 | aplicado | `cf0837cd3b… → 5286dcaec1…` |
+| 1893 | F22-Q-V49 · H10-B: fixes del ciclo 226 en el hijo (check 47 ruta de copia, drift AST del preflight, 3 patrones genericos) — bateria 69/95, 2 resueltas y 0 nuevas | 2 | aplicado | `5286dcaec1… → 00c977b2e2…` |
+| 1894 | F22-Q-V49 · H5: entrega unica v34 registrada con recibo externo; OBS-1 DERIVA_ENTREGA 1->0; politica zip solo en entrega | 2 | aplicado | `00c977b2e2… → 982bbbf062…` |
+| 1895 | F22-Q-V49 · 229: hijo vivo 95/95 y 53/53; 26 fallas clasificadas A=24/B=2/C=0 sin retiros; se cierran las deudas H10/H1 | 3 | aplicado | `982bbbf062… → 1cdc691721…` |
+| 1896 | F22-Q-V49 · H11: una sola corrida de las familias f15/f16 por snapshot en el runner paralelo; evita los 6 timeouts de P29-P34 con 8 workers | 2 | aplicado | `1cdc691721… → 3d9d9122b1…` |
+| 1897 | F22-Q-V49 · H11: cierre de tareas y anclaje de #1896 (cache de familia) y #1897 | 1 | aplicado | `3d9d9122b1… → 6d1807314c…` |
+| 1898 | F22-Q-V52 Â· H-P: absorber como dominio gobernado el frontend local (read-only, intake, registro aditivo, harness, grafo 2D/3D) con puertos propios, propuestas por puerta y calidad medida | 20 | aplicado | `6d1807314c… → 90fa5e1de2…` |
+| 1899 | F22-Q-V52 · H-P: corregir las aristas de proceso→módulo del frontend para OBS-2 (no son imports; pasan de usa a implementa) y anclar la tarea de cierre | 3 | aplicado | `90fa5e1de2… → fe93e57036…` |
+| 1900 | F22-Q-V52 · H-P7: sincronizar el frontend final (CWV/flow/audit/check) y declarar el instalador V8 del hijo con modo -Restaurar 53/53 y puertos propios | 2 | aplicado | `fe93e57036… → d9931c6681…` |
+| 1901 | F22-Q-V52 · H-P0/P1: corregir la resolución parent-vs-installed del frontend (workspace root y propuestas fuera del taller) y re-sincronizar el nucleo del hijo | 1 | aplicado | `d9931c6681… → 171ef496aa…` |
+| 1902 | F22-Q-V52 · H-P: re-enrutar el flujo intake→puerta del frontend a P4 (subagentes) para no añadir el 9º vecino de P6; dict_check y batería deben volver a VERDE | 2 | aplicado | `171ef496aa… → d18519c1cc…` |
+| 1903 | F22-Q-V52 ? H-P: deprecar la versi?n legacy del flujo intake?P6 (etiqueta mojibake de 1898) y dejar el intake en P4; P6 vuelve a 8 vecinos | 2 | aplicado | `d18519c1cc… → 1ff541c672…` |
+| 1904 | ABORT tgd_amend: CHECK constraint failed: domain IN ('arquitectura','proceso','flujo de datos') | 0 | abortado | `1ff541c672… → 1ff541c672…` |
+| 1905 | ABORT tgd_amend: TASK_ESTADO_INVALIDO: 'en_curso' | 0 | abortado | `1ff541c672… → 1ff541c672…` |
+| 1906 | F22-Q-V52 · H-E/H-UX: absorber 6 necesidades de observación y el flujo de decisiones en vivo como artefactos gobernados, sin instrumentar el harness ni escribir snapshots | 3 | aplicado | `1ff541c672… → a61875a05a…` |
+| 1907 | F22-Q-V52 · cierre de la puerta #1906: anclar tareas completadas, dar arista a la decisión de observación y limpiar el patrón de forma de task_upsert | 2 | aplicado | `a61875a05a… → 6f273227bb…` |
+| 1908 | F22-Q-V52 · extender op_task_upsert por su puerta para que el extractor AST vea el campo reservada_a ya leido dinamicamente y re-anclar contratos (ADR-012/027) | 2 | aplicado | `6f273227bb… → 5d194b4caa…` |
+| 1909 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-BINDINGS-UPSERT — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `5d194b4caa… → e4a11c330d…` |
+| 1910 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-CAPABILITY-DECLARE — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `e4a11c330d… → 4f6f0fdf15…` |
+| 1911 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-CAPABILITY-VENTANA — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `4f6f0fdf15… → 26e83738f8…` |
+| 1912 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-CHECKPOINT-EVIDENCE — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `26e83738f8… → fb9190e0bb…` |
+| 1913 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-CHECKPOINT-JOURNAL — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `fb9190e0bb… → 4eb3d647cd…` |
+| 1914 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-CONTRACT-SYNC — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `4eb3d647cd… → 5dc01833f2…` |
+| 1915 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-CRITERIA-INSERT — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `5dc01833f2… → 7b67a9ccef…` |
+| 1916 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-CRITERIA-INSERT-SUFFIX — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `7b67a9ccef… → 87ae07a039…` |
+| 1917 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-DEBT-INSERT — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `87ae07a039… → a6061c4bb3…` |
+| 1918 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-DEBT-UPDATE — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `a6061c4bb3… → 926bdfefbc…` |
+| 1919 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-DECISION-RETIRE — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `926bdfefbc… → f23bbc32e4…` |
+| 1920 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-DECISION-UPSERT — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `f23bbc32e4… → a9c3a0c5e7…` |
+| 1921 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-DELIVERY-UPDATE — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `a9c3a0c5e7… → 1e71bef2fd…` |
+| 1922 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-DEPENDENCY-ADD — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `1e71bef2fd… → 7a4d008389…` |
+| 1923 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-DEPENDENCY-DEPRECATE — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `7a4d008389… → 46c02b6330…` |
+| 1924 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-ELEMENT-INSERT — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `46c02b6330… → 3a2356765b…` |
+| 1925 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-ENTITY-UPSERT — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `3a2356765b… → 81e9c4a7d8…` |
+| 1926 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-EXCEPTION-UPSERT — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `81e9c4a7d8… → 3f46dc005e…` |
+| 1927 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-FLOW-ADD — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `3f46dc005e… → f14bcdc339…` |
+| 1928 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-FLOW-ROUTE-ADD — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `f14bcdc339… → 03318589df…` |
+| 1929 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-FLOW-SET — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `03318589df… → e62de1d628…` |
+| 1930 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-LABEL-DEPRECATE — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `e62de1d628… → 42abd4ad7c…` |
+| 1931 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-LITERAL-INSERT — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `42abd4ad7c… → 2ab0e18b32…` |
+| 1932 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-META-SET — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `2ab0e18b32… → 394854cd77…` |
+| 1933 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-PROCESS-INSERT — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `394854cd77… → 265332eec0…` |
+| 1934 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-PROCESS-INSERT-SUFFIX — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `265332eec0… → 5078d930b0…` |
+| 1935 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-STORE-AMEND — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `5078d930b0… → 28b98691ea…` |
+| 1936 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-STORE-INSERT — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `28b98691ea… → 6afb209423…` |
+| 1937 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-STORE-RECORD-UPSERT — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `6afb209423… → 60526c5b11…` |
+| 1938 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-STORE-WRITER-DECLARE — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `60526c5b11… → 2d9dcaea0a…` |
+| 1939 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-TASK-LINK-CORRECT — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `2d9dcaea0a… → 9a2d992a68…` |
+| 1940 | F22-Q-V52 · F16 arbiter: drift de módulo en PAT-FORM-TASK-UPSERT — marcado requiere_revalidacion=1 (hash citado da14222e0026… ≠ vivo 81c31a6cb02a…) | 2 | aplicado | `9a2d992a68… → 0055e3c96f…` |
+| 1941 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-BINDINGS-UPSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `0055e3c96f… → 8099ac4100…` |
+| 1942 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-CAPABILITY-DECLARE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `8099ac4100… → d1aa19cfa8…` |
+| 1943 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-CAPABILITY-VENTANA — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `d1aa19cfa8… → df8b7951fd…` |
+| 1944 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-CHECKPOINT-EVIDENCE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `df8b7951fd… → 8bc1cb140f…` |
+| 1945 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-CHECKPOINT-JOURNAL — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `8bc1cb140f… → edec87563a…` |
+| 1946 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-CONTRACT-SYNC — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `edec87563a… → 05be3654f1…` |
+| 1947 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-CRITERIA-INSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `05be3654f1… → 0fcaa1acc7…` |
+| 1948 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-CRITERIA-INSERT-SUFFIX — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `0fcaa1acc7… → 925f475e5a…` |
+| 1949 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-DEBT-INSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `925f475e5a… → c884bb43e7…` |
+| 1950 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-DEBT-UPDATE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `c884bb43e7… → 32b36072d4…` |
+| 1951 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-DECISION-RETIRE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `32b36072d4… → 94da2c6bdc…` |
+| 1952 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-DECISION-UPSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `94da2c6bdc… → 89135812fd…` |
+| 1953 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-DELIVERY-UPDATE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `89135812fd… → de09999224…` |
+| 1954 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-DEPENDENCY-ADD — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `de09999224… → 1df888609f…` |
+| 1955 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-DEPENDENCY-DEPRECATE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `1df888609f… → 54d8b74f06…` |
+| 1956 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-ELEMENT-INSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `54d8b74f06… → c8aecab2f4…` |
+| 1957 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-ENTITY-UPSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `c8aecab2f4… → b4107b100f…` |
+| 1958 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-EXCEPTION-UPSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `b4107b100f… → 9415c0c814…` |
+| 1959 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-FLOW-ADD — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `9415c0c814… → 1050470126…` |
+| 1960 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-FLOW-ROUTE-ADD — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `1050470126… → 66bc754520…` |
+| 1961 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-FLOW-SET — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `66bc754520… → 50ba3043b9…` |
+| 1962 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-LABEL-DEPRECATE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `50ba3043b9… → e120e60bb9…` |
+| 1963 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-LITERAL-INSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `e120e60bb9… → 370c69f922…` |
+| 1964 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-META-SET — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `370c69f922… → 0a6f8667f6…` |
+| 1965 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-PROCESS-INSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `0a6f8667f6… → ae191688af…` |
+| 1966 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-PROCESS-INSERT-SUFFIX — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `ae191688af… → a2a10cac5e…` |
+| 1967 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-STORE-AMEND — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `a2a10cac5e… → 4e749be2bc…` |
+| 1968 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-STORE-INSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `4e749be2bc… → 8f5bf76161…` |
+| 1969 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-STORE-RECORD-UPSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `8f5bf76161… → 99de5426a9…` |
+| 1970 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-STORE-WRITER-DECLARE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `99de5426a9… → 344ee94750…` |
+| 1971 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-TASK-LINK-CORRECT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `344ee94750… → a25c1eda4f…` |
+| 1972 | F22-Q-V52 · F16 arbiter: revalidación de PAT-FORM-TASK-UPSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `a25c1eda4f… → 3043ddfa63…` |
+| 1973 | F22-Q-V52 · F16 arbiter: PAT-FORM-CRITERIA-INSERT gana la variante [] (propuesta #560, validada contra el código local — changeset por la puerta) | 2 | aplicado | `3043ddfa63… → 6c4db8b2d6…` |
+| 1974 | F22-Q-V53 · H-A3: absorber el registro de adaptadores de reloj de proceso y el subconjunto verificado de Diagram Design como capacidades con contrato y negativa supply-chain; flujo integral nivel 1/2 y diff de backup bajo demanda quedan como proyecciones read-only. | 4 | aplicado | `6c4db8b2d6… → dec575c7bb…` |
+| 1975 | F22-Q-V53 · cierre de gobernanza: tareas completadas que anclan #1974 y #1975, con hallazgo Parte 0 y no-medibles T.11/T.12 ya registrados en F53-SES-002. | 1 | aplicado | `dec575c7bb… → 752160be42…` |
+| 1976 | F22-Q-V53 · cierre 2: ARBITER-1975 gana evidencia verificable y ARBITER-1976 ancla el propio #1976; el mapa del panel se regenera con la herramienta derivada. | 1 | aplicado | `752160be42… → 2c9efa14f4…` |
+| 1977 | F22-Q-V53 · re-anclar contratos AST: las puertas tgd_adapters_gate.py y tgd_diagram_gate.py declaran su cabecera de conexiones; contract_sync elimina el HEADER_LINE_MISSING que hizo fallar P24.8/P24.9/P26.1/P26.13. | 2 | aplicado | `2c9efa14f4… → 8c21a38327…` |
+| 1978 | F22-Q-V54 · H-I8: absorber el estabilizador de arranque (handoff + presupuesto) como capability con contrato AST y negativa de desaparición al corregir; H-I1..I10 quedan medidos en el frontend. | 4 | aplicado | `8c21a38327… → a3722ac657…` |
+| 1979 | F22-Q-V56 · absorber la propuesta gobernada de la próxima sesión: necesidad N-HANDOFF con sha b356d751… y su estabilizador ya declarado en #1978/ADR-HI-1; se registra como decisión y elemento con plan anclado, sin instalar nada desde la UI. | 4 | aplicado | `a3722ac657… → b1f9746dfd…` |
+| 1980 | F22-Q-V56 · reparar el blast radius ciego de la decisión de próxima sesión: arista autoriza de ADR-NECESIDAD-HANDOFF-1979 a N-HANDOFF y cierre del changeset. | 2 | aplicado | `b1f9746dfd… → 34ae3d0ee5…` |
+| 1981 | ABORT tgd_amend: CHECK constraint failed: kind IN ('humano','rol','entidad_externa','almacen_logico') | 0 | abortado | `34ae3d0ee5… → 34ae3d0ee5…` |
+| 1982 | ABORT tgd_amend: TASK_CHANGESET_NO_APLICADO:TAREA-HANDOFF-1981:1981 | 0 | abortado | `34ae3d0ee5… → 34ae3d0ee5…` |
+| 1983 | F22-Q-V56 · declarar los extremos de la arista autoriza para que H06 no quede ciego: entidades de la decisión y de la necesidad N-HANDOFF. | 2 | aplicado | `34ae3d0ee5… → e2e6765655…` |
+| 1984 | F22-Q-V58 · absorber por la puerta la propuesta de próxima sesión marcada con check en Auditoría (sha bceb0efe), re-anclando NEXT_SESSION_PLAN_SHA y con su arista y extremo declarados; no instala nada. | 5 | aplicado | `e2e6765655… → 2c7e22f41e…` |
+| 1985 | ABORT tgd_amend: FOREIGN KEY constraint failed | 0 | abortado | `2c7e22f41e… → 2c7e22f41e…` |
+| 1986 | ABORT tgd_amend: TASK_CHANGESET_NO_APLICADO:TAREA-HQ-1985:1985 | 0 | abortado | `2c7e22f41e… → 2c7e22f41e…` |
+| 1987 | ABORT tgd_amend: TASK_CHANGESET_NO_APLICADO:TAREA-HQ-1985:1986 | 0 | abortado | `2c7e22f41e… → 2c7e22f41e…` |
+| 1988 | F22-Q-V60 ? H-Q1/Q2: gobernar la baseline de escrituras de taller/ y activar TALLER_WRITE_GOVERNED; cumplir con spec+battery_proof | 3 | aplicado | `2c7e22f41e… → 0a167cf5a2…` |
+| 1989 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_taller_write_check.py excede límites: HEADER_LINE_MISSING: sin línea de cabecera de conexiones | 0 | abortado | `0a167cf5a2… → 0a167cf5a2…` |
+| 1990 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_validate.py excede límites: FILE_TOO_LARGE: 57520B > 57344B; CONTRACT_FANOUT_EXCEEDED: 11 > 10 | 0 | abortado | `0a167cf5a2… → 0a167cf5a2…` |
+| 1991 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_validate.py excede límites: CONTRACT_FANOUT_EXCEEDED: 11 > 10 | 0 | abortado | `0a167cf5a2… → 0a167cf5a2…` |
+| 1992 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_validate.py excede límites: CONTRACT_FANOUT_EXCEEDED: 11 > 10 | 0 | abortado | `0a167cf5a2… → 0a167cf5a2…` |
+| 1993 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_validate.py excede límites: CONTRACT_FANOUT_EXCEEDED: 11 > 10 | 0 | abortado | `0a167cf5a2… → 0a167cf5a2…` |
+| 1994 | F22-Q-V61 · gobernar el check TALLER_WRITE_GOVERNED y el store de baseline: contrato AST, decision que autoriza, entidades, aristas, flujo y cierre; sin ruta absoluta | 7 | aplicado | `0a167cf5a2… → 62150412d6…` |
+| 1995 | F22-Q-V61 · corrección gobernada de los 6 ROJOS introducidos por #1994: token de flujo, writer del store, nodo huérfano, conexiones sin arista y evidencia adversarial; sin amnistía ni fabricación de artefactos | 8 | aplicado | `62150412d6… → caa29cc9d6…` |
+| 1996 | F22-Q-V61 · F16 arbiter: drift de módulo en 449 — marcado requiere_revalidacion=1 (hash citado ad2997fbe2ba… ≠ vivo 8af56aaefd23…) | 2 | aplicado | `caa29cc9d6… → 42aecc9d80…` |
+| 1997 | F22-Q-V61 · F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado requiere_revalidacion=1 (hash citado ad2997fbe2ba… ≠ vivo 8af56aaefd23…) | 2 | aplicado | `42aecc9d80… → 459fd99f72…` |
+| 1998 | F22-Q-V61 · F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado ad2997fbe2ba… ≠ vivo 8af56aaefd23…) | 2 | aplicado | `459fd99f72… → 37c30cce3f…` |
+| 1999 | F22-Q-V61 · F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado ad2997fbe2ba… ≠ vivo 8af56aaefd23…) | 2 | aplicado | `37c30cce3f… → 531631447c…` |
+| 2000 | F22-Q-V61 · F16 arbiter: drift de módulo en PAT-FORM-PROCESS-DROP — marcado requiere_revalidacion=1 (hash citado ad2997fbe2ba… ≠ vivo 8af56aaefd23…) | 2 | aplicado | `531631447c… → 5bf4b6c90f…` |
+| 2001 | F22-Q-V61 · F16 arbiter: drift de módulo en PAT-FORM-SPEC-RECOVERY-1251 — marcado requiere_revalidacion=1 (hash citado ad2997fbe2ba… ≠ vivo 8af56aaefd23…) | 2 | aplicado | `5bf4b6c90f… → 456428a545…` |
+| 2002 | F22-Q-V61 · F16 arbiter: drift de módulo en PAT-FORM-PROCESS-DROP-OP — marcado requiere_revalidacion=1 (hash citado ad2997fbe2ba… ≠ vivo 8af56aaefd23…) | 2 | aplicado | `456428a545… → 84afddfbcb…` |
+| 2003 | F22-Q-V61 · F16 arbiter: revalidación de 449 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `84afddfbcb… → 7ed8f6e436…` |
+| 2004 | F22-Q-V61 · F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `7ed8f6e436… → 6df37c5b11…` |
+| 2005 | F22-Q-V61 · F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `6df37c5b11… → 3a7dd4260a…` |
+| 2006 | F22-Q-V61 · F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `3a7dd4260a… → 0554c1a40d…` |
+| 2007 | F22-Q-V61 · F16 arbiter: revalidación de PAT-FORM-PROCESS-DROP — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `0554c1a40d… → 331f46854d…` |
+| 2008 | F22-Q-V61 · F16 arbiter: revalidación de PAT-FORM-SPEC-RECOVERY-1251 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `331f46854d… → f3745d017d…` |
+| 2009 | F22-Q-V61 · F16 arbiter: revalidación de PAT-FORM-PROCESS-DROP-OP — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `f3745d017d… → 33cc9b07c3…` |
+| 2010 | F22-Q-V61 · gobernar la forma de entity_retire y re-anclar el extractor de patrones al módulo que define la op (ADR-027 §3 iii) | 3 | aplicado | `33cc9b07c3… → c9bf1cf3b7…` |
+| 2011 | F22-Q-V61 · gobernar por la puerta el delta de la negativa controlada en 10_Frontend/README.md (sha + changeset + batería), sin amnistiar el ROJO | 3 | aplicado | `c9bf1cf3b7… → d2e1c52505…` |
+| 2012 | F22-Q-V61 · cerrar el blast radius de ADR-HQ-DELTA-GOB con la arista que autoriza el store gobernado | 2 | aplicado | `d2e1c52505… → baa741edbb…` |
+| 2013 | F22-Q-V61 · retirar por la puerta el contrato duplicado del check de escritura (tgd_taller_write_check.py era capability, no módulo propio) y reparar la arista sin extremo declarado de #2012 | 7 | aplicado | `baa741edbb… → 32a7f156ae…` |
+| 2014 | ABORT tgd_amend: contrato de ../01_Motor_SSoT/tgd_preflight.py excede límites: FILE_TOO_LARGE: 59397B > 59392B | 0 | abortado | `32a7f156ae… → 32a7f156ae…` |
+| 2015 | ABORT tgd_amend: TASK_CHANGESET_NO_APLICADO:TAREA-HQ-EDGES:2014 | 0 | abortado | `32a7f156ae… → 32a7f156ae…` |
+| 2016 | F22-Q-V61 · decaer las aristas 'usa' del módulo retirado para que la derivación OBS-2 vuelva a coincidir con la realidad | 3 | aplicado | `32a7f156ae… → 3802b481f3…` |
+| 2017 | F22-Q-V61 · excluir los registros JSON estructurados de la amnistía §9 del diccionario (son dato con esquema, no átomos de prosa) para que P28.03 vuelva a 97/97 | 4 | aplicado | `3802b481f3… → a18dc031e7…` |
+| 2018 | F22-Q-V61 · gobernar los cuatro archivos de UI/gateway que corrigen zona horaria, necesidades, branches, diff y procedencia de batería | 7 | aplicado | `a18dc031e7… → bf62e1ad1a…` |
+| 2019 | F22-Q-V61 · gobernar la selección de necesidades abiertas para la próxima sesión como PROPUESTA (no instalación): sin veredicto de viabilidad se estudia, no se bloquea | 5 | aplicado | `bf62e1ad1a… → b2374765ef…` |
+| 2020 | F22-Q-V61 · N-DRILL-EDAD seleccionada en la próxima sesión: hacer visible la edad del último drill de restauración y alertar a los 90 días, con sha del artefacto; gobernar el cambio de catalog.mjs | 4 | aplicado | `b2374765ef… → 852d064e9a…` |
+| 2021 | F22-Q-V61 · abordar por la puerta la necesidad N-DRILL-EDAD ya trabajada en #2020: declararla como elemento gobernado con su decisión y tarea verificable para que salga de abiertas y pase a historial | 2 | aplicado | `852d064e9a… → a6715b27a7…` |
+| 2022 | F22-Q-V61 · reparar la trazabilidad de N-DRILL-EDAD: arista decisión→necesidad y sha individual de evidencia (no el sha global del plan), citando la propuesta 69e916370ca0… | 3 | aplicado | `a6715b27a7… → 36ed9296b0…` |
+| 2023 | F22-Q-V61 · cerrar la trazabilidad de N-DRILL-EDAD: declarar la entidad que da extremo a la arista y anclar tareas de cierre a #2021 y #2022 | 2 | aplicado | `36ed9296b0… → 899b74ca5e…` |
+| 2024 | F22-Q-V61 · cerrar GATE-PLAN: tarea de cierre para #2023 y para este mismo #2024 | 1 | aplicado | `899b74ca5e… → beea968054…` |
+| 2025 | F22-Q-V61 · PRIORIDAD trazabilidad: reglas de preflight que impiden a cualquier modelo dejar necesidades sin arista/entidad o changesets sin tarea de cierre, y check que impide repetir el sha global en el historial | 4 | aplicado | `beea968054… → 86c7647864…` |
+| 2026 | F22-Q-V61 · F16 arbiter: drift de módulo en PAT-FORM-ENTITY-RETIRE — marcado requiere_revalidacion=1 (hash citado 368ea5e5a236… ≠ vivo 1d6d7590a7cf…) | 2 | aplicado | `86c7647864… → 02cd2feaa1…` |
+| 2027 | F22-Q-V61 · F16 arbiter: revalidación de PAT-FORM-ENTITY-RETIRE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `02cd2feaa1… → a81daab0aa…` |
+| 2028 | F22-Q-V61 · cerrar OBS-2: el nuevo validador de trazabilidad vive en tgd_graph.py y usa tgd_spec_gob.py; declarar la arista usa | 2 | aplicado | `a81daab0aa… → 2a612c8db7…` |
+| 2029 | ABORT tgd_amend: name 'CHECKPOINT_SNAPSHOT_ROLLBACK' is not defined | 0 | abortado | `2a612c8db7… → 2a612c8db7…` |
+| 2030 | F22-Q-V61 · reparar el enlace battery_proof↔estado de #2028 con la op tipada spec_proof_link y registrar su forma | 6 | aplicado | `2a612c8db7… → db9cee9eba…` |
+| 2031 | F22-Q-V61 · corregir el falso positivo de ADV: una arista dependency_add no muta el motor; solo contract_sync o declaración/retiro de contratos cuenta como mutación | 4 | aplicado | `db9cee9eba… → ca2f044981…` |
+| 2032 | F22-Q-V61 · F16 arbiter: drift de módulo en 449 — marcado requiere_revalidacion=1 (hash citado 8af56aaefd23… ≠ vivo 4c553fbd8cf0…) | 2 | aplicado | `ca2f044981… → eba7f7e10b…` |
+| 2033 | F22-Q-V61 · F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado requiere_revalidacion=1 (hash citado 8af56aaefd23… ≠ vivo 4c553fbd8cf0…) | 2 | aplicado | `eba7f7e10b… → 31c42e7258…` |
+| 2034 | F22-Q-V61 · F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado 8af56aaefd23… ≠ vivo 4c553fbd8cf0…) | 2 | aplicado | `31c42e7258… → d59bf3a027…` |
+| 2035 | F22-Q-V61 · F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado 8af56aaefd23… ≠ vivo 4c553fbd8cf0…) | 2 | aplicado | `d59bf3a027… → 4d587f6560…` |
+| 2036 | F22-Q-V61 · F16 arbiter: drift de módulo en PAT-FORM-PROCESS-DROP — marcado requiere_revalidacion=1 (hash citado 8af56aaefd23… ≠ vivo 4c553fbd8cf0…) | 2 | aplicado | `4d587f6560… → 8c6dfff1fd…` |
+| 2037 | F22-Q-V61 · F16 arbiter: drift de módulo en PAT-FORM-SPEC-RECOVERY-1251 — marcado requiere_revalidacion=1 (hash citado 8af56aaefd23… ≠ vivo 4c553fbd8cf0…) | 2 | aplicado | `8c6dfff1fd… → d7488463a0…` |
+| 2038 | F22-Q-V61 · F16 arbiter: drift de módulo en PAT-FORM-PROCESS-DROP-OP — marcado requiere_revalidacion=1 (hash citado 8af56aaefd23… ≠ vivo 4c553fbd8cf0…) | 2 | aplicado | `d7488463a0… → 4e1dee11fb…` |
+| 2039 | F22-Q-V61 · F16 arbiter: drift de módulo en PAT-FORM-ENTITY-RETIRE — marcado requiere_revalidacion=1 (hash citado 1d6d7590a7cf… ≠ vivo 944d172374cb…) | 2 | aplicado | `4e1dee11fb… → cecd5fec96…` |
+| 2040 | F22-Q-V61 · F16 arbiter: revalidación de 449 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `cecd5fec96… → 4a86398bf7…` |
+| 2041 | F22-Q-V61 · F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `4a86398bf7… → e742b99e6a…` |
+| 2042 | F22-Q-V61 · F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `e742b99e6a… → b99e084f2d…` |
+| 2043 | F22-Q-V61 · F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `b99e084f2d… → 41a5f3f0ec…` |
+| 2044 | F22-Q-V61 · F16 arbiter: revalidación de PAT-FORM-PROCESS-DROP — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `41a5f3f0ec… → c9b170d6d6…` |
+| 2045 | F22-Q-V61 · F16 arbiter: revalidación de PAT-FORM-SPEC-RECOVERY-1251 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `c9b170d6d6… → 03cc5a2faa…` |
+| 2046 | F22-Q-V61 · F16 arbiter: revalidación de PAT-FORM-PROCESS-DROP-OP — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `03cc5a2faa… → 333e18f572…` |
+| 2047 | F22-Q-V61 · F16 arbiter: revalidación de PAT-FORM-ENTITY-RETIRE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `333e18f572… → 006bd76aed…` |
+| 2048 | F22-Q-V61 · PRIORIDAD trazabilidad: añadir P28.05-07 a la batería para cubrir las tres negativas de R15 y sostener el denominador 97 | 2 | aplicado | `006bd76aed… → 417479ccb9…` |
+| 2049 | F22-Q-V61 ? R15 no debe romper los fixtures de bater?a: exenci?n declarada para spec_version 9.0 con defecto medido BATERIA_FIXTURE_ | 2 | aplicado | `417479ccb9… → 7127e52bb3…` |
+| 2050 | F22-Q-V61 · F16 arbiter: drift de módulo en PAT-FORM-SPEC-PROOF-LINK — marcado requiere_revalidacion=1 (hash citado 944d172374cb… ≠ vivo a4b78ca9fec0…) | 2 | aplicado | `7127e52bb3… → 3d2b893bf2…` |
+| 2051 | F22-Q-V61 · F16 arbiter: drift de módulo en PAT-FORM-ENTITY-RETIRE — marcado requiere_revalidacion=1 (hash citado 944d172374cb… ≠ vivo a4b78ca9fec0…) | 2 | aplicado | `3d2b893bf2… → 32500f4176…` |
+| 2052 | F22-Q-V61 · F16 arbiter: revalidación de PAT-FORM-SPEC-PROOF-LINK — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `32500f4176… → 49035778e5…` |
+| 2053 | F22-Q-V61 · F16 arbiter: revalidación de PAT-FORM-ENTITY-RETIRE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `49035778e5… → 0861e2c679…` |
+| 2054 | F22-Q-V61 ? R15: la exenci?n de fixtures se identifica por defecto_medido BATERIA_FIXTURE_ (construir ya no usa spec_version 9.0) | 2 | aplicado | `0861e2c679… → 01530fd6ce…` |
+| 2055 | F22-Q-V61 · F16 arbiter: drift de módulo en PAT-FORM-SPEC-PROOF-LINK — marcado requiere_revalidacion=1 (hash citado a4b78ca9fec0… ≠ vivo 13f6fe04ac28…) | 2 | aplicado | `01530fd6ce… → 11cccfe1c5…` |
+| 2056 | F22-Q-V61 · F16 arbiter: drift de módulo en PAT-FORM-ENTITY-RETIRE — marcado requiere_revalidacion=1 (hash citado a4b78ca9fec0… ≠ vivo 13f6fe04ac28…) | 2 | aplicado | `11cccfe1c5… → 5545c60528…` |
+| 2057 | F22-Q-V61 · F16 arbiter: revalidación de PAT-FORM-SPEC-PROOF-LINK — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `5545c60528… → 6145918151…` |
+| 2058 | F22-Q-V61 · F16 arbiter: revalidación de PAT-FORM-ENTITY-RETIRE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `6145918151… → 4d8ecb3988…` |
+| 2059 | F22-Q-V61 ? auditor?a externa convertida en hip?tesis y verificada: corregir ramas N2, documentaci?n PROMO_HUB y script hu?rfano | 10 | aplicado | `4d8ecb3988… → 2de9621348…` |
+| 2060 | F22-Q-V61 ? /api/process-coverage expone el nivel del proceso para que la vista distinga N1/N2/N3 con dato medido | 2 | aplicado | `2de9621348… → 56b5c1a954…` |
+| 2061 | F22-Q-V61 ? siguiente del handoff: veredicto de viabilidad gobernado de las necesidades abiertas (6 vivas; el handoff dec?a 7 y N-DRILL-EDAD ya fue abordada) | 9 | aplicado | `56b5c1a954… → 1c37ecb9d7…` |
+| 2062 | F22-Q-V61 ? F1: corregir cabeceras rancias de HANDOFF_234.json y declarar valor vivo en HQ.json | 7 | aplicado | `1c37ecb9d7… → a53a1f7b2f…` |
+| 2063 | F22-Q-V61 ? F2: ejecutar por la puerta las 6 necesidades con veredicto de viabilidad gobernado | 31 | aplicado | `a53a1f7b2f… → ede0b9067d…` |
+| 2064 | F22-Q-V61 ? F1-F4: tabla de propuestas sin inferencia, aristas declaradas y seleccionables, movimiento SSE real | 9 | aplicado | `ede0b9067d… → b460852d0e…` |
+| 2065 | F22-Q-V61 ? correccion de trazabilidad de bateria: #2064 re-anco 88/97 como 97/97; se re-ejecuta y se declara | 4 | aplicado | `b460852d0e… → 4a775bc7be…` |
+| 2066 | ABORT tgd_amend: DECISION_INMUTABLE: el id ya existe con otro texto o sin sustituta accepted; crear un id nuevo y declarar supersedes | 0 | abortado | `4a775bc7be… → 4a775bc7be…` |
+| 2067 | F22-Q-V61 ? decision sucesora que corrige el texto 97/99 a 97/97 | 3 | aplicado | `4a775bc7be… → cf1cf092dc…` |
+| 2068 | F22-Q-V61 ? algoritmo: cache AST por proceso en ast_sha256 y reuso del arbol en extraer_contrato (misma semantica, hashes identicos) | 4 | aplicado | `cf1cf092dc… → 899a6486ec…` |
+| 2069 | F22-Q-V61 ? algoritmo: OBS-3 en una pasada (conteo por extremo) en vez de 8292 COUNT por token | 4 | aplicado | `899a6486ec… → 1df44383a1…` |
+| 2070 | F22-Q-V61 · F16 arbiter: drift de módulo en PAT-FORM-SPEC-PROOF-LINK — marcado requiere_revalidacion=1 (hash citado 13f6fe04ac28… ≠ vivo d6c5133766df…) | 2 | aplicado | `1df44383a1… → 3fecb59fdd…` |
+| 2071 | F22-Q-V61 · F16 arbiter: drift de módulo en PAT-FORM-ENTITY-RETIRE — marcado requiere_revalidacion=1 (hash citado 13f6fe04ac28… ≠ vivo d6c5133766df…) | 2 | aplicado | `3fecb59fdd… → 2a1a796c9e…` |
+| 2072 | F22-Q-V61 · F16 arbiter: revalidación de PAT-FORM-SPEC-PROOF-LINK — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `2a1a796c9e… → 56fd07a43c…` |
+| 2073 | F22-Q-V61 · F16 arbiter: revalidación de PAT-FORM-ENTITY-RETIRE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `56fd07a43c… → e522a4c4ef…` |
+| 2074 | F22-Q-V61 ? tarjeta de agentes sin constantes rancias: checks derivados por AST (72) y ops observadas en specs (38) | 3 | aplicado | `e522a4c4ef… → 016324513f…` |
+| 2075 | F22-Q-V61 ? algoritmo: check54 en una pasada BFS (padres/docs/guardas/dumps) y H3 sin ast.dump por funcion | 4 | aplicado | `016324513f… → e5c54f1c7e…` |
+| 2076 | F22-Q-V61 ? algoritmo: cobertura de checkpoints por bisect + excepcion de techo autorizada (tamano 60000, exports 72) | 4 | aplicado | `e5c54f1c7e… → 6ea08a5747…` |
+| 2077 | F22-Q-V61 ? algoritmo: cache de textos y arboles por modulo en el arbitro de patrones | 4 | aplicado | `6ea08a5747… → 857b2341c9…` |
+| 2078 | F22-Q-V61 ? algoritmo: cache de arboles AST compartida y de locales por directorio (utc reutiliza arboles) | 4 | aplicado | `857b2341c9… → 5af2d85830…` |
+| 2079 | F22-Q-V61 ? algoritmo: hallazgos test cargados una vez por proceso (sustituye LIKE x4 por changeset, conteos identicos 1914/1914) | 4 | aplicado | `5af2d85830… → 380d6629a8…` |
+| 2080 | F22-Q-V62 batería: tgd_validate --solo <checks> (subconjunto declarado, default los 72 intacto) + excepción de techo 60000 declarada para tgd_validate.py | 4 | aplicado | `380d6629a8… → c9c7b14a72…` |
+| 2081 | F22-Q-V62 batería: _validar(copia, solo) en P01/P06-P15 (11 sitios, sandbox 11/11) + reproducir_* full | 4 | aplicado | `c9c7b14a72… → 5bea27ccb1…` |
+| 2082 | F22-Q-V62 batería: --solo H02 en P24.7 (1ª corrida) y --solo PREFLIGHT en P25.18 (x2); VERDE-total queda full | 4 | aplicado | `5bea27ccb1… → e3bef9e00a…` |
+| 2083 | F22-Q-V62 batería: --solo HONESTY en P28.04/P30 y --solo PATTERN en el drift de P31; base/final full | 4 | aplicado | `e3bef9e00a… → b36c47119f…` |
+| 2084 | F22-Q-V62 motor: micro-test vivo roto (fundación sin revisores DECISION_SIN_REVISION + E3c contra PARED-SQL-PROSA) | 4 | aplicado | `b36c47119f… → 5637eb3e87…` |
+| 2085 | F22-Q-V62 motor: base fresca — derivar_grafo FK-seguro (ADR-030/033) + micro-test autocontenido DIAG/H06 | 4 | aplicado | `5637eb3e87… → 2909fc865a…` |
+| 2086 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-SPEC-PROOF-LINK — marcado requiere_revalidacion=1 (hash citado d6c5133766df… ≠ vivo a590fecf16e5…) | 2 | aplicado | `2909fc865a… → f9f17e9730…` |
+| 2087 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-ENTITY-RETIRE — marcado requiere_revalidacion=1 (hash citado d6c5133766df… ≠ vivo a590fecf16e5…) | 2 | aplicado | `f9f17e9730… → f029053dc1…` |
+| 2088 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-SPEC-PROOF-LINK — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `f029053dc1… → 67222309d2…` |
+| 2089 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-ENTITY-RETIRE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `67222309d2… → 3cd23b2298…` |
+| 2090 | F22-Q-V62 molde: instalador/nucleo refrescado al motor vivo (94 py + frontend) con génesis adaptada y deuda declarada DEUDA-MOLDE-VIVO-72 | 4 | aplicado | `3cd23b2298… → 67349a3dac…` |
 
-Contadores al render: changesets **577** · defect_log **50628** · views **16** · changeset_outcome **495** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
+Contadores al render: changesets **2090** · defect_log **76801** · views **16** · changeset_outcome **2008** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
 

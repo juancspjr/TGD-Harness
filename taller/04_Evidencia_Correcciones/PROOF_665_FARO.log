@@ -1,0 +1,9 @@
+TGD PROOF #665 · FARO: función demostrada + autonomía por fases + N6 + casas
+[CONFORME] faro en copia con el parche (SB665 A): compuesto=0.2857 · cuello=autonomia · funcion=0.6087 · autonomia=0.2857 · n6=0
+[CONFORME] antes (vivo, serie anterior): compuesto=0.5965 · cuello=leyes · autonomía se contaba como booleano 1.0; la serie es INCOMPARABLE y se declara
+[CONFORME] formula funcion: capabilities funcional=VERDE / total = 14/23 = 0.6087; base NUEVO (#665), no se compara con un antes inventado
+[CONFORME] formula autonomia: fases ejecutadas por el runner / 7 = F0 (abrir/derivar) + F6 (cerrar) = 2/7 = 0.2857; F1-F5 los hizo el chat/step y NO se cuentan como runner
+[CONFORME] término de suficiencia: N6=0; ningún dominio nuevo absorbido, gobernado y entregado con resultado verificado sin planificación del chat; el sistema se declara CAPA DE INTEGRIDAD, no agente autónomo de dominio
+[CONFORME] inventario de casas 665: total 963 · en_casa 660 · excepciones declaradas 3 · fuera_de_casa 0 · sin_clase 300 históricos declarados (pre-665, citados/firmados, no se mueven; ventana 2026-12-31; precedente ADR-161)
+[CONFORME] el compuesto CAE de 0.5965 a 0.2857: se publica la caída y el cuello nuevo (autonomía); no se maquilla el número
+VEREDICTO: CONFORME · instrumento listo; el cuello real es autonomía 2/7, no las leyes

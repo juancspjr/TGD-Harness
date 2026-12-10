@@ -1,0 +1,10 @@
+{
+ "version": "ciclo-130",
+ "capacidades": [],
+ "criterios_estado": {
+  "IMPACT_FLOW_BYPASSED": [
+   "EJECUTADO",
+   "PROOF_CICLO_130.log"
+  ]
+ }
+}

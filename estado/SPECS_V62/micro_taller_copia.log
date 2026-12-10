@@ -1,0 +1,118 @@
+{
+ "ok": false,
+ "total_s": 43.42,
+ "contexto": "parcial",
+ "fases": {
+  "montaje": {
+   "sandbox": "temporal desechable",
+   "red": "NO_VERIFICADA",
+   "contexto": "parcial",
+   "decisiones_base": 454,
+   "linea_base_verde": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "ADVERSARIAL-VERIFIED",
+    "AGENTS-NUCLEO",
+    "ANTI-HARDCODEO",
+    "CAP-01",
+    "CAP-02",
+    "CAP-03",
+    "CAP-04",
+    "CAP-05",
+    "CAP-CHECKS",
+    "CAP-DAG",
+    "CAP-MODULES",
+    "CAP-OPS",
+    "CERTEZA-SIN-NULL",
+    "CHECKPOINTS",
+    "CICLO-7-PUERTAS",
+    "CONN-DECLARED",
+    "DEBT-UNSIGNED",
+    "DFD-1",
+    "DFD-2",
+    "DFD-3",
+    "DFD-4",
+    "DFD-5",
+    "DIAG-VERIFIED",
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F08",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "FIX-REPORTED",
+    "GATE-PLAN",
+    "H01",
+    "H02",
+    "H06",
+    "H07",
+    "H08",
+    "HIJO-VERIFIED",
+    "HISTORIAL-SHA",
+    "HONESTY",
+    "IMPACT-EVIDENCE",
+    "INTEGRIDAD-DECISION",
+    "MONO",
+    "NEW-01",
+    "NEW-03",
+    "NEW-04",
+    "NEW-05",
+    "NEW-06",
+    "OBS-2",
+    "OBS-3",
+    "PANEL-SSOT",
+    "PARED-PUERTA",
+    "PREFLIGHT",
+    "SPEC-ANCLA",
+    "TALLER",
+    "TASKS",
+    "UTC-EXPLICITO"
+   ],
+   "linea_base_rojo": [
+    "ADV-POR-CHANGESET",
+    "F09",
+    "NEW-02",
+    "OBS-1",
+    "PATTERN"
+   ]
+  },
+  "fundacion": {
+   "commit": true
+  },
+  "ataques": {
+   "total": 9,
+   "bloqueados": 9
+  },
+  "constancia": {
+   "gsh_pre": "f229eb7faac7ad0001484bc225b39d3c9f6f730dc08f1ce568b5eb2701cde865",
+   "gsh_post": "f229eb7faac7ad0001484bc225b39d3c9f6f730dc08f1ce568b5eb2701cde865",
+   "identico": true,
+   "dataset_lineas": 298
+  },
+  "legitimo": {
+   "commit": true
+  },
+  "veredicto": {
+   "contexto": "parcial",
+   "ok": false,
+   "exit": 1,
+   "checks_base_verde": 67,
+   "checks_fin_verde": 66,
+   "regresion": [
+    "SPEC-ANCLA"
+   ],
+   "fuera_de_alcance": 5
+  }
+ },
+ "scoreboard": "04_Evidencia_Correcciones/microtest_scoreboard.json",
+ "interpretacion": "README_MICROTEST.md (viaja en la raiz del paquete, bajo firma)"
+}

@@ -1,0 +1,9 @@
+usage: tgd_restore_verde.py [-h] --desde DESDE [--aplicar] [--dry-run]
+
+restauración atómica de estado verde
+
+options:
+  -h, --help     show this help message and exit
+  --desde DESDE  copia sandbox B (raíz del taller)
+  --aplicar
+  --dry-run

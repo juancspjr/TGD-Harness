@@ -29,6 +29,9 @@ import tgd_telemetry
 # changeset F22-L, con contrato re-anclado y deuda DEUDA-F22L-TECHO-56K
 # registrada (revisar al próximo cambio de motor).
 LIMITES = {"limite_tamano": 57344, "limite_exports": 34, "limite_fanout": 8}
+# H10: el dispatch del amend del hijo (delivery_insert + graph repair) no cabe
+# en 56 KiB; misma excepción por archivo que el padre (tgd_amend.py 61440).
+LIMITES_POR_ARCHIVO = {"tgd_amend.py": 61440}
 REF_RE = re.compile(r"(?:ADR|PDR)-\d{3}")
 
 
@@ -78,11 +81,17 @@ def extraer_contrato(ruta: str) -> dict:
             if mod in locales:
                 conexiones.add(mod + ".py")
     cabecera = "\n".join(src.splitlines()[:15])
+    _extra = LIMITES_POR_ARCHIVO.get(os.path.basename(ruta))
+    _lim = dict(LIMITES)
+    if isinstance(_extra, dict):
+        _lim.update(_extra)
+    elif _extra:
+        _lim["limite_tamano"] = _extra
     return {
         "ruta_archivo": os.path.relpath(ruta, os.path.dirname(C.DB_PATH)),
-        "limite_tamano": LIMITES["limite_tamano"],
-        "limite_exports": LIMITES["limite_exports"],
-        "limite_fanout": LIMITES["limite_fanout"],
+        "limite_tamano": _lim["limite_tamano"],
+        "limite_exports": _lim["limite_exports"],
+        "limite_fanout": _lim["limite_fanout"],
         "simbolos": "\n".join(simbolos),
         "conexiones": "\n".join(sorted(conexiones)),
         "refs_nivel1": " ".join(sorted(set(REF_RE.findall(cabecera)))),

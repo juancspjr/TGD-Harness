@@ -1,0 +1,7 @@
+TGD PROOF #655 · panorama de calidad y deuda del microtest onboardeado
+[CONFORME] panorama · N/N 9/23 · faro 0.3913 cuello capacidades · 23 capacidades · 6 pasos de crecimiento
+[CONFORME] crecimiento por cobertura: C19 17/18, C23 6/7 (A1), C21 0/3, C22 8/13
+[CONFORME] MT-CONTEXTO · comando test_microtest_onboardeado.py · salida 'CASO ONBOARDEADO: FALLO' (contexto parcial, 61→59, CAP-05/GATE-PLAN) · alternativas scoreboard/README y validate vivo · no resuelven: el staging es parcial
+[CONFORME] A1/C23 · INTEGRIDAD-DECISION imprime post-umbral #289 != #316 (ADR-050); DEFECTO-INTEGRIDAD-316 no se toca la constante
+[CONFORME] deuda MICROTEST-ONBOARDED-PARCIAL con comando, salida, alternativas, por_qué, condición, ventana y precedente
+VEREDICTO: CONFORME · panorama N/N 9/23; C19 17/18 (deuda MT); C23 6/7 (A1); próxima C21 0/3

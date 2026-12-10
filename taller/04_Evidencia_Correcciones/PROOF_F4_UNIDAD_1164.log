@@ -1,0 +1,5 @@
+PROOF_F4_UNIDAD_1164
+[CONFORME] F4 aplica la spec exacta en A/B: ": {"A": {"preflight": 0, "amend": 0}, "B": {"preflight": 0, "amend": 0}}, "A_igual_B": true, "rollback": true, "vivo_intacto": true, "spec_sha256": "ce3a19b872cddefd35e288265112809d3ef748f7a0b698e35b5a4783bfba9689", "spec_path": "C:\\Users\\juancarlos\\TGD\\sandbox\\SB1164_TEST\\spec_unidad.json"}
+
+[CONFORME] spec ausente fail-closed
+VEREDICTO=CONFORME

@@ -1,0 +1,33 @@
+[CONFORME] TGD · cierre 111-117: 0,9158 de compuesto NO alcanzable sin decisión reservada.
+
+[MEDICIÓN] GSH c08b623330934edf55a53b3dc5229cf9c4508d55aa1744968e9d23dac6aa2eee
+- leyes 257/285 = 0,9018 (cuello actual)
+- interconexion_criterios 261/285 = 0,9158 (meta de índice alcanzada)
+- funcion 21/23 = 0,9130 (segundo cuello)
+- compuesto = MIN(leyes, funcion, ...) = 0,9018
+
+[ARITMÉTICA] Para 0,9158 de compuesto NO basta con 4 leyes más:
+- 261/285 = 0,9158 exige 4 criterios EJECUTADO más.
+- Aun así, funcion 21/23 = 0,9130 sería el MIN y el compuesto quedaría en 0,9130.
+- Se necesita además una capacidad más en funcional=VERDE: 22/23 = 0,9565.
+- Candidatas: C23 (SIN_JUEZ, 7/7 criterios EJECUTADO) o C09 (DUPLICADA, 19/19).
+  C23 exige veredicto de juez independiente; C09 exige decisión de deduplicación.
+  Ninguna se simula.
+
+[LEYES BLOQUEADAS · 8]
+- BINARY_ARTIFACT_UNHASHED: 2/3 deliverables sin archivo físico (F22I, F22C).
+- IMPACT_FLOW_BYPASSED: 86/310 specs con impacto declarado sin filas.
+- CONTEXT_TABLE_MISSING: 1023 changesets sin agente; 921 sin sesión.
+- DEBT_EXPIRED_BLOCKING: PARED-SQL-PROSA vencida 2026-11-20.
+- DEBT_UNSIGNED: schema debts sin dueño ni firma.
+- HUMAN_GATE_SKIPPED: 205 ADRs sin evaluador humano.
+- PRINCIPLE_BROKEN: 2 enmiendas sin nota de principios.
+- F13-COBERTURA-COMPLETA: 9 changesets sin spec; 11 contract_sync sin battery.
+
+[DECISIÓN RESERVADA] Sin el Propietario/juez no hay 0,9158 de compuesto:
+- 4 leyes: BINARY (canal externo), DEBT_EXPIRED (remediación), HUMAN_GATE/DEBT_UNSIGNED/PRINCIPLE (firma humana/schema), o techos con razón/ventana/precedente para IMPACT/CONTEXT/COBERTURA.
+- funcion: veredicto C23 o dedup C09.
+El tren no espera por reservadas; se registra la razón y se para en 0,9018.
+
+[NEGATIVA] Declarar EJECUTADO sin proof, reconstruir historia o simular al juez daría un VERDE falso; este cierre NO lo hace.
+[NO FABRICADO] Cifras derivadas del SSoT y del faro; las decisiones pendientes se citan, no se inventan.

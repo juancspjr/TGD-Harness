@@ -1,0 +1,9 @@
+TGD PROOF #712 · C15 7/7 con negativas individuales
+[CONFORME] DOCS_MISSING · refs 56/56 contra decisiones; mutar una cita -> DOCS 55 56 bad 1 [('../01_Motor_SSoT/tgd_amend.py', ['ADR-999'])] (contract_scan verifica hash de código, no resolución de refs)
+[CONFORME] HIERARCHY_VIOLATION · skill declarada pasa, skill que invoca núcleo sin declarar -> BROKER ADR-043 BROKER_NO_DECLARADA: la herramienta no está declarada ante e
+[CONFORME] LEVEL1_DIRECT_WRITE · F08 verde; flujo ajeno a D1 -> itura ilícita" (E1 → D1) — escritura fuera del proceso de gobierno documental (DOUBLE_WRITE / LEVEL1_DIRECT_WRITE) D1 P1
+[CONFORME] NUMBERING_GAP · TECHO_DECLARADO: NUM 161 0 171 gap 11 [29, 36, 40] (11 huecos históricos: razón=retirados antes de la disciplina append-only; ventana=2026-12-31; precedente=ADR-025/A13-N06) · insertar ADR-999 -> NUM 162 0 999 gap 838 [29, 36, 40] (el cotejo SÍ puede fallar)
+[CONFORME] RECORD_SCHEMA_INVALID · audit --verifier VERDE; spec sin expect_hash -> PREFLIGHT_SIN_EXPECT_HASH (exit 1)
+[CONFORME] STATE_UNKNOWN · alfabeto vivo=ESTADOS ['accepted']; estado NO_EXISTE -> CHECK/constraint aborta
+[CONFORME] SUPERSEDE_MISSING · base sin huérfanos; reemplazo roto -> ADR-997 detectado; par bidireccional -> SUP []
+VEREDICTO: CONFORME · 7 criterios C15 con positiva, negativa y detalle propio; el vivo no se toca

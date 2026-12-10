@@ -1,0 +1,14 @@
+[CONFORME] P28.01 (tgd_battery_f15.py, 28s fam) :: regex F14-F01: hostiles cazados 2/2, prosa legítima libre 2/2
+[CONFORME] P28.02 (tgd_battery_f15.py, 28s fam) :: amend directo con operacion hostil → abort pared/gate: [GATE] PREFLIGHT_GATE_OBLIGATORIO: la pared rechaza esta spec (PREFLIGHT_SQL_EN_SPEC) — el amend no aplic
+[CONFORME] P28.03 (tgd_battery_f15.py, 28s fam) :: desde fuera → aborta; desde la raíz → exit 0; cwd ajeno + TGD_RAIZ ajeno → aborta
+[CONFORME] P28.04 (tgd_battery_f15.py, 28s fam) :: hallazgo grave abierto → validate ROJO por HONESTY
+[CONFORME] P28.05 (tgd_battery_f15.py, 28s fam) :: spec F22-Q sin tarea de cierre → rechazo correcto
+[CONFORME] P28.06 (tgd_battery_f15.py, 28s fam) :: necesidad sin entity_upsert → rechazo correcto
+[CONFORME] P28.07 (tgd_battery_f15.py, 28s fam) :: necesidad sin arista → rechazo correcto
+[CONFORME] P29 (tgd_battery_f16.py, 184s fam) :: PAT-PROC-SANDBOX-001 re-ejecutado: A==B (4a0fb93add297062â€¦ == 4a0fb93add297062â€¦)
+[CONFORME] P30 (tgd_battery_f16.py, 184s fam) :: PAT-PROC-HONESTY-001 re-ejecutado: hallazgo NO_VERIFICADO â†’ validate ROJO por HONESTY â€” el orden bateríaâ†’FIX_REPORTâ†’publicación es estructural (la publi
+[CONFORME] P31 (tgd_battery_f16.py, 184s fam) :: drift: ROJO PATTERN_DRIFT_STALE â†’ marca (1) â†’ re-extrae (1) â†’ validate vuelve a su base (7 ROJO = 8 previos)
+[CONFORME] P32 (tgd_battery_f16.py, 184s fam) :: 3 ops triviales conformes en UN changeset â†’ success_count 5â†’6 (+1, esperado +1): el farming de éxitos está cerrado (C8, F16-NO-FARM)
+[CONFORME] P33 (tgd_battery_f16.py, 184s fam) :: meta_set: patrones_pre=1 · op_zzz: 0 · advisory pura · forma_codigo=si
+[CONFORME] P34 (tgd_battery_f16.py, 184s fam) :: propuesta #568 RECHAZADA con motivo textual (zzz_no_leido) · segunda corrida: 0 pendientes · exit 1/0
+BATERÍA sandbox slice D: 13/13 conformes

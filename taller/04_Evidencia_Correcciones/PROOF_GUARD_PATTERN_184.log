@@ -1,0 +1,6 @@
+[CONFORME] TGD #1128 ? guard portable + reparaci?n de patrones integral.
+
+[GUARD] checkpoint ausente se omite; rojo permite contract_sync o pattern_upsert.
+[PATRONES] 4 re-anclados de 1395089d a b1889b2eea58.
+[BATER?A] 97/97 en 9370aea9 (BATTERY_184_COPY.log).
+[NEGATIVA] checkpoint ajeno sigue bloqueando.

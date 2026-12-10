@@ -1,0 +1,78 @@
+# Diagnóstico batería (punto 2) + molde (punto 1) · evaluación previa (2026-12-10)
+
+Orden pedido por el Propietario: **2 primero (batería), 1 después (molde)**.
+Regla cumplida en esta fase: evaluar antes de comenzar; nada en `taller/` tocado.
+Comandos read-only / copias desechables en `%TEMP%` y `estado/PROTO_BATERIA/`.
+
+## 0 · Contexto real contrastado (HANDOFF vs vivo)
+
+| afirmación del HANDOFF (`estado/HANDOFF_234.json`) | vivo medido hoy | veredicto |
+|---|---|---|
+| GSH `380d6629a8d4…` | validate rc=0, mismo GSH, `toctou=False` | COINCIDE |
+| validate `VERDE 72/72`, ~11 s | `VERDE 72/72` en **18,12 s** (corrida única hoy) | COINCIDE en veredicto; **tiempo NO coincide** (varianza de máquina declarada: cierre midió 10,78/10,84 s; hoy 18,12 s solo y 19,5–20,2 s en copia) |
+| batería 97/97 RE-EJECUTADA | `11_pruebas_activas_v7_5.json` fecha 2026-12-10T02:17:36, 97/97, workers=8; log `BATERIA_HQ_ALGO2.log` sha `98da34d8…` | COINCIDE (el campo `bateria` del HANDOFF nombra un log viejo `BATERIA_HQ_POSTDICT.log`; la nota y el JSON mandan) |
+| faro 0.9809 | no re-medido en esta fase | NO_MEDIDO hoy |
+| histórico fuera (`TGD_HISTORICO`) | existe con `sandbox-20261209` + `custodia-sandbox-20261209`; `TGD\sandbox` ya no existe | COINCIDE |
+
+## 1 · Dónde se va el tiempo de la batería (MEDIDO)
+
+- CPU de la máquina: **4 núcleos**. La batería se lanza con **8 workers** (`tgd_package.py --workers` default 8): sobre-subscripción ×2.
+- `tgd_battery._snapshot_raiz()`: **6,62 s una vez** (1.950 archivos, 77,9 MiB), compartida solo-lectura. Bien hecho, no es el cuello.
+- `_copia()` por test: **2,86 s** → ×97 ≈ 277 s agregados de copia.
+- `_validar(copia)` (validate completo en subproceso sobre la copia): **20,24 s** sin mutar; prototipo full **19,51 s**.
+- JSON de la última batería: suma de tiempos por test **7.826,3 s**, mediana **66,2 s**, media 80,7 s; **53 tests >60 s**, 23 >120 s; máx. P14 **335,5 s** (hace 3 casos × copia+validate), P24.7 277,7 s, P26.6 272,1 s, P13 257,8 s.
+- Conclusión: el gasto no es "esperar", es **trabajo CPU repetido**: ~97 tests × (copia 2,9 s + 1–3 validates de ~20 s) ÷ 4 núcleos ≈ 20 min de pared. Cada validate corre los **72 checks** aunque el test solo aserta 1 defecto concreto.
+- cProfile de validate hoy (20,79 s perfilado, inflado): `_valor_ast_estable` cum. 2,61 s; `ast.walk` cum. 4,17 s (852.750 llamadas); `check_54._examinar_archivo` cum. 5,35 s; `extraer_contrato` cum. 3,40 s (90 llamadas, aún con `ast.parse` propio en su línea 142); `compile` 314 llamadas/1,14 s (pycache frío en cada copia); sqlite `execute` 40.895 llamadas/1,59 s.
+
+## 2 · Herramientas evaluadas ANTES de empezar
+
+| palanca | veredicto | motivo medido/declarado |
+|---|---|---|
+| Rust Anything sobre el núcleo AST | **NO para este problema** | la pérdida no es velocidad por operación sino repetición de subprocesos; `ast.parse` ya es C en CPython; portar `_valor_ast_estable` bit-a-bit es proyecto dedicado (bench previo en unidad trivial: 4,8× peor). Queda como proyecto aparte con bench en silencio |
+| Archify | ya usado, no re-ejecutar | hotspots ya mapeados (`_examinar_archivo`, `createServer`); no ataca la repetición entre procesos |
+| Caché de AST en disco entre subprocesos | **RECHAZADA** | un juez no debe fiarse de una caché escribible en temp (envenenable); `tgd_cache.py` es gobernado en BD y mutaría el SSoT desde validate (solo lectura) |
+| Hardlinks snapshot→copia | **RECHAZADO** | mutaciones con `open('w')` corromperían la instantánea compartida |
+| Validate in-process en la batería | **RECHAZADO** | los tests mutan el motor de la copia; in-process usaría el motor real (aislamiento roto) y contaminaría `sys.modules` del worker |
+| workers 8→4 | posible ajuste menor, **no verificado** | no reduce trabajo total; solo si hay thrash de memoria. Medir subconjunto antes de declararlo ganancia |
+| **`tgd_validate.py --solo <checks>`** | **ELEGIDA (prototipada)** | mismo código de checks, subconjunto declarado, default byte-idéntico. Prototipo fuera de `taller/` (copias desechables, `estado/PROTO_BATERIA/proto_solo.py`) |
+
+### Prototipo `--solo` (MEDIDO, copia desechable)
+
+| corrida | tiempo | resultado |
+|---|---|---|
+| FULL sin `--solo` (copia con validate parcheado) | 19,51 s | ROJO (esperado en prototipo: el parche sin `contract_sync` deriva F09/NEW-02) |
+| `--solo NEW-02` | 8,06 s | detalle idéntico al full |
+| `--solo H02,NEW-02` | 7,92 s | detalle idéntico en ambos |
+| `--solo ANTI-HARDCODEO` | 2,89 s | detalle idéntico |
+| `--solo NEW-02,NEW-01,H01` | 8,07 s | detalle idéntico en los tres |
+
+Lectura honesta: suelo de arranque/imports ≈2–3 s por subproceso; NEW-02 sola pesa ~5 s. Ganancia esperada por validate: **2,4× en tests NEW-02-céntricos, hasta ~6× en checks ligeros** — NO_MEDIDO el ahorro de pared total hasta re-correr la batería migrada.
+
+## 3 · Plan punto 2 (gobernado, por la puerta)
+
+1. **2.1 `tgd_validate.py --solo`**: flag aditivo (default = los 72, salida idéntica), id desconocido → exit 2 explícito. Spec: decisión + `contract_sync` + tarea de cierre propio; sandbox de equivalencia previo (líneas full == solo, ya prototipado).
+2. **2.2 Migración por familias** de `tgd_battery*.py`: `_validar(copia, solo={...})` por sitio de aserción, empezando por las familias más caras (P14/P13/P08 en `tgd_battery.py`; P24–P26 en f11b/f11c; P29–P34 en f15/f16 con su caché de familia intacta). Auditoría previa por test: los que asertan líneas `[VERDE] OTRO` (f10: 2, f11b: 2, f16: 1, f8: 1) o el conteo del veredicto deben incluir esos checks en el conjunto. Cada familia: equivalencia full-vs-solo del test aislado antes de gobernar.
+3. **2.3 Batería completa re-ejecutada** como `battery_proof` (nunca re-anclada) + validate cronometrado A/B con la máquina en silencio relativa, declarando rango.
+
+## 4 · Plan punto 1 (molde), DESPUÉS del 2
+
+MEDIDO: `instalador/nucleo/01_Motor_SSoT` tiene **49 .py vs 90 vivos** (45 solo en vivo, 4 solo en núcleo, 38 distintos, 7 iguales). `10_Frontend` del núcleo: 77 archivos (hashes vs vivo: NO_MEDIDO aún). Refresco = copiar motor vivo + frontend vivo al núcleo, retirar los 4 obsoletos, verificar igualdad por hash, changeset gobernado, y prueba de instalación desde el molde en carpetaFRESca de `estado/` (sin tocar hijos existentes; ellos NO heredan solos — por diseño).
+
+## 5 · Ejecución (2026-12-10): batería migrada + molde gobernado
+
+Slices gobernados (preflight → amend → regen → hallazgo test → validate VERDE tras cada uno):
+
+| # | cambio | sandbox |
+|---|---|---|
+| #2080 | `tgd_validate.py --solo` (default 72 intacto) + excepción de techo 60000 declarada | equivalencia detalle full==solo en 6 checks; id desconocido exit 2 |
+| #2081 | `tgd_battery.py`: `_validar(copia, solo)` en P01/P06–P15 | 11/11 aislados OK |
+| #2082 | f10 `--solo H02` (P24.7 1ª corrida) + f11b `--solo PREFLIGHT` (P25.18 ×2); VERDE-total queda full | pre-amend 1/2 (drift interim declarado) → post-amend 2/2 |
+| #2083 | f15/f16 `--solo HONESTY` (P28.04/P30) + `--solo PATTERN` en drift de P31 | familias 13/13 |
+| #2084 | micro-test vivo reparado: revisores en ADR-MT-F11 + E3c mudado a operación (PARED-SQL-PROSA) | copia taller ok_global=true post-amend |
+| #2085 | base fresca: `derivar_grafo` FK-seguro (`_ref_decision` + guardas de aristas autoriza) + micro-test autocontenido (MT-P0/MT-T11) | hijo fresco ok_global=true, regresión=[] |
+| #2086–#2089 | árbitro: re-extracción de PAT-FORM-ENTITY-RETIRE/PAT-FORM-SPEC-PROOF-LINK stale por el cambio de `tgd_graph.py` | validate VERDE x2 |
+| #2090 | **molde**: `instalador/nucleo` = motor vivo (90) + génesis propia (4, adaptada) + frontend vivo; deuda `DEUDA-MOLDE-VIVO-72` | instalación fresca staged rc=0: activar+pared+refuerzos+microtest 9/9, hijo **61/72** |
+
+Batería completa tras #2080–#2083 (re-ejecutada, workers=8): **97/97 en 1021 s** (suma por test 7826→6349 s, mediana 66→48 s, >120 s: 23→12) vs corrida anterior ~22 min derivada por timestamps. Re-corrida final post-#2084/#2085/#2090 al cierre de esta fase.
+
+Molde: la copia ingenua del motor vivo rompía la génesis en 6 puntos medidos uno a uno (DECISION_SIN_REVISION en ley/semilla, redefiniciones ADR-101/103, FK de derivación con refs ADR no sembradas, esquema v11 vs migraciones v13–v15, metadata de legado de checkpoints, micro-test roto en el propio motor vivo). Todo quedó adaptado y probado en staging (`estado/MOLDE_REF/`); el hijo refrescado nace 61/72: 3 rojos preexistentes (NEW-02/NEW-03/PREFLIGHT) + 8 de checks vivos que asumen dominio de taller (F09/A01/A03/OBS-1/HIJO-VERIFIED/AGENTS-NUCLEO/CAP-01/CAP-05), declarados en DEUDA-MOLDE-VIVO-72. Hijos ya instalados: sin cambios (no heredan solos, por diseño).

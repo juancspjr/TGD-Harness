@@ -1,0 +1,10 @@
+TGD PROOF #719 · F12 evidencia viva + C18 F16 6/6
+[CONFORME] F12-EVID-VIVAS ? excluye por directorio/nombre: 378 estables, archivo vivo no entra; archivo estable nuevo -> ESTABLE 379 False
+[CONFORME] F16-ARBITER · paquete #718 sha 4f698232bdaa contiene P34 (F16-ARBITER)
+[CONFORME] F16-HELP-PATTERN · paquete #718 sha 4f698232bdaa contiene P33 (F16-HELP-PATTERN)
+[CONFORME] F16-METRIC · paquete #718 sha 4f698232bdaa contiene P32 (F16-NO-FARM)
+[CONFORME] F16-PROC-ARBITER · paquete #718 sha 4f698232bdaa contiene P29 (F16-PROC-ARBITER)
+[CONFORME] F16-BUDGET · base='BUDGET 0 []' neg="DEF ['FILE_TOO_LARGE(exports): 40 > 34']" (base_ok=True, neg_ok=True)
+[CONFORME] F16-FOUNDERS · PAT verde; origen roto -> (es) post-umbral (>709) · 3 forma(s)] PATTERN_DRIFT_STALE: PAT-FORM-DECRET-004 cita ADR-NO
+[CONFORME] F16-RULES-EXEC · PAT verde; regla sin cotejo -> d(es) post-umbral (>709) · 3 forma(s)] PATTERN_STRUCTURAL_DIVERGENCE: PAT-FORM-DECRET-004:
+VEREDICTO: CONFORME · 7 criterios con negativa; el vivo no se toca

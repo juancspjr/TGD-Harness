@@ -1,0 +1,7 @@
+TGD SANDBOX2 · SB1857 · spec spec_1857_delivery.json
+[ALCANCE] COPIA_DETERMINISTA; aislamiento_de_seguridad=NO_VERIFICADO
+[CONFORME] A/B base GSH 1ada7cf623a3 · changeset esperado #1857
+[CONFORME] A==B · GSH 7a8388232a39 · fila [1857, '1ada7cf623a3b938815e829a9760218664248e7eb81dc8fd6b1aca0baa0e8fd6', '7a8388232a39d46688fcf3a6787290ebba9f17b8816da363aa37962d54ef51ab', 2, 'aplicado', 'F22-Q-V46 · registrar el paquete v16 en deliverables con el modelo de recibo externo: sin recibo de plataforma queda NO_VERIFICADO (la copia local no es entrega)'] · 82 contratos
+[CONFORME] rollback probado en C (FK rota abortada, GSH intacto)
+[CONFORME] el vivo quedó byte-idéntico (DB, registro y cierres)
+VEREDICTO: CONFORME · sandbox² SB1857

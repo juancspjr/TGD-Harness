@@ -1,0 +1,7 @@
+TGD PROOF #713 · C06 + juez + sello + step derivado
+[CONFORME] C06 · audit --verifier VERDE (397 sin log legítimos), 7/7 criterios; hash falso -> ROJO detectado
+[CONFORME] JUEZ · F03/F08 verdes y con negativa (binding roto / flujo ajeno) -> GATE_CHECKS_713: cumplimiento 44->46, juez 46/62=0.7419
+[CONFORME] faro deriva el gate más reciente: JUEZ 0.7419
+[CONFORME] SELLO · od_estado deriva contratos.code_contract: ROJO; tail=VEREDICTO: ROJO — contratos AST: 1 drift(s) de código del motor contra
+[CONFORME] STEP · aserción literal 0.6522 fallaría con el valor real 0.7419; la aserción derivada (cierre vs SSoT/faro) pasa
+VEREDICTO: CONFORME · C06, juez, sello y step; el vivo no se toca

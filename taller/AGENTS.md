@@ -1,3 +1,4 @@
+> Firmada: ac1f88e40ae27e27691c78d4
 # AGENTS.md · Taller TGD · tarjeta de arranque (60 segundos)
 
 > Firmada por bloques: invariante (ley) · derivado (vista BD,
@@ -44,24 +45,17 @@ determinista: Chao1 `f1=0` AND mutation score 100%.
 La tarjeta CONSULTA, no ejecuta.
 <!-- BLOQUE_INVARIANTE_END -->
 
-<!-- BLOQUE_DERIVADO_BEGIN · generado:<C2> · gsh:a88f319fdbf2ebc1… -->
+<!-- BLOQUE_DERIVADO_BEGIN · generado:<C2> · gsh:67349a3dac12c9c6… -->
 # Estado vivo del taller — VISTA, no snapshot
 
-- **GSH**: `a88f319fdbf2ebc1002ed9938989e8fd3ffddd4d57afefd253af158fff4f5e09`
-- **Eslabones**: 577 (485 aplicados · 92 abortados leídos
+- **GSH**: `67349a3dac12c9c6e37a0ab40757b4119c95b57afb8999e6b9625a58dbac740e`
+- **Eslabones**: 2090 (1945 aplicados · 145 abortados leídos
   como spec)
-- **Criterios**: 239 · **Contratos AST**: 48 · **Checks del gate**: 54 · **Disparadores**: 109
-- **Deudas abiertas**: 41 · **Tareas pendientes**: 17
+- **Criterios**: 314 (5 superseded) · **Contratos AST**: 90 · **Checks del gate**: 72 · **Disparadores**: 167
+- **Deudas abiertas**: 10 · **Tareas pendientes**: 17
 - **Cobertura por check**: VERDE_PARCIAL por diseño — el check 54
   examina 66 de ~601 archivos (ventana contratable, ADR-069)
-- **Ops por AST** (28 tipadas): absorcion_abrir absorcion_cerrar
-  bindings_upsert capability_declare capability_retire
-  contract_sync criteria_insert debt_insert debt_update
-  decision_upsert dependency_add dependency_deprecate
-  element_insert entity_upsert flow_add flow_route_add flow_set
-  label_deprecate literal_insert meta_set pattern_upsert
-  pattern_usage_log process_insert store_amend store_insert
-  store_record_upsert store_writer_declare task_upsert
+- **Ops observadas en specs aplicadas** (38): absorcion_abrir absorcion_cerrar bindings_upsert capability_declare capability_retire capability_upsert capability_ventana contract_sync criteria_evidence_upsert criteria_insert criteria_supersede debt_insert debt_update decision_upsert delivery_insert delivery_update dependency_add dependency_deprecate element_insert entity_retire entity_upsert exception_upsert flow_add flow_set journal_checkpoint_append label_deprecate literal_insert meta_set pattern_upsert pattern_usage_log process_drop process_insert spec_proof_link store_insert store_record_upsert store_writer_declare task_link_correct task_upsert
 - **Lo que NO existe (medido, no afirmado)**: instalador Windows
   standalone fuera del durable (viaja en `instalador/` + zip
   aparte), endpoint JEV real (región 401/403 — ver
@@ -92,7 +86,7 @@ La tarjeta CONSULTA, no ejecuta.
   - `AGENTS-DOMINIO-C4` → runner: tgd_agents_card.py --check
     dominio (schema + runner por criterio)
 - **Extractores activos**: CAP:EXTRACTOR_CSV_STDLIB, CAP:EXTRACTOR_JSON_STDLIB, CAP:EXTRACTOR_MARKDOWN_STDLIB
-  (48 contratos Python; json/md/csv en canary)
+  (90 contratos Python; json/md/csv en canary)
 <!-- BLOQUE_DOMINIO_END -->
 
 ## Comandos (todos ejecutados o marcados NO_VERIFICADO)

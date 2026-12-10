@@ -31,7 +31,7 @@ import tgd_common as C
 
 GATE_MODS = ("tgd_validate.py", "tgd_preflight.py", "tgd_amend.py",
              "tgd_manifest.py", "tgd_checks_v2.py", "tgd_obs.py",
-             "tgd_tasks_check.py", "tgd_connections_check.py")
+             "tgd_tasks_check.py", "tgd_connections_check.py", "tgd_jev_gate.py")
 UMBRAL_CHANGESET = 257          # grandfathering: previas a F22-M-02
 UMBRAL_FECHA = "2026-11-08"
 RUTA_INDICE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),

@@ -1,0 +1,8 @@
+TGD PROOF #612 · arbol=vivo · H9 por propiedad AST (no lista de 6)
+[CONFORME] literal sin guarda · H9=1 (esperado >0)
+[CONFORME] literal con guarda · H9=0 (esperado 0)
+[CONFORME] python ejecutable · H9=0 (esperado 0)
+[CONFORME] comando dinamico (declarado) · H9=0 (esperado 0)
+[CONFORME] motor · 49 archivos · H9=0 · check_54=VERDE · 54 · ANTI-HARDCODEO: 0 bloqueante(s) · 90 aviso(s) H7/H8/H10 — 72 archivo(s) examinado(s) 
+cobertura H9: literales externos; dinamicos declarados no concluyentes
+VEREDICTO: CONFORME · 4 casos + motor

@@ -1,0 +1,5 @@
+[CONFORME] NUMBERING_GAP BEFORE: criterio TECHO_DECLARADO; censo real 12 huecos (29,36,40,41,54,55,62,63,83,115,119,198); la ventana anterior omitia 198; leyes 278/285; excepcion EXC-TECHO-NUMBERING_GAP-2027-03 activa
+[CONFORME] NUMBERING_GAP SANDBOX2 (SB1741/SB1741B, GSH identico 633b9f5c): criterio EJECUTADO; texto con ENMIENDA ADR-NUMBERING-GAP-1741; excepcion retired; 16 excepciones activas; validar_techos=[]; criterios 279/285; H06/H07 VERDE; ADR accepted; arista autoriza->CRIT
+[CONFORME] NUMBERING_GAP NEGATIVO: cerrar la excepcion con el criterio aun TECHO aborta EXCEPCION_TECHO_VIVO:NUMBERING_GAP (copia de la base viva, sin escribir)
+[CONFORME] NUMBERING_GAP NEGATIVO DE HUECO: insertar 236 sin 235 sobre el censo actual produce el hueco nuevo [235] — la ley sigue fallando ante un hueco despues de la frontera
+[CONFORME] NUMBERING_GAP 1741: 12 huecos historicos declarados en el ADR, no rellenados; la excepcion se conserva retired (no se borra) y el techo deja de existir

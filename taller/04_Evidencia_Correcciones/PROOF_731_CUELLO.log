@@ -1,0 +1,7 @@
+TGD PROOF #731 · 4 criterios limpios + mmd
+[CONFORME] WAL_MODE_OFF · wal vs delete
+[CONFORME] INDEX_ROOT_MISMATCH · raiz firmada == GSH; mutar -> falso
+[CONFORME] CANON_REQ_UNMAPPED · 0 sin estado; inyectar -> CANON 1
+[CONFORME] SOURCE_CITATION_MISSING · 0 sin fuente; inyectar -> SRC 1
+[CONFORME] DOC/MMD · DOC 16 11 11
+VEREDICTO: CONFORME · 4/4

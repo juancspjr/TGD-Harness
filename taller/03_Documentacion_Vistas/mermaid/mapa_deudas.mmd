@@ -1,84 +1,108 @@
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#EFF6FF","primaryBorderColor":"#3B82F6","primaryTextColor":"#1E293B","lineColor":"#94A3B8","fontSize":"14px","fontFamily":"sans-serif"}}}%%
 flowchart TB
 %% Mapa de deudas (V8 ADR-064)
-    D("deudas — 59 totales")
-    amnistia_de_tokens_revisada["amnistia_de_tokens · revisada: 1"]
-    D --> amnistia_de_tokens_revisada
-    cadena_estado_cerrada["cadena_estado · cerrada: 1"]
+    D("deudas — 108 totales")
+    amnistia_de_tokens_cerrada["amnistia_de_tokens · cerrada: 1"]
+    D --> amnistia_de_tokens_cerrada
+    bateria_hijo_cerrada["bateria_hijo · cerrada: 1"]
+    D --> bateria_hijo_cerrada
+    cadena_estado_cerrada["cadena_estado · cerrada: 2"]
     D --> cadena_estado_cerrada
-    cadena_estado_declarada["cadena_estado · declarada: 1"]
-    D --> cadena_estado_declarada
-    calidad_declarada["calidad · declarada: 2"]
-    D --> calidad_declarada
-    cobertura_grafo_impacto_declarada["cobertura_grafo_impacto · declarada: 1"]
-    D --> cobertura_grafo_impacto_declarada
-    cobertura_gsh_declarada["cobertura_gsh · declarada: 1"]
-    D --> cobertura_gsh_declarada
-    criptografia_declarativa_revisada["criptografia_declarativa · revisada: 2"]
+    calidad_cerrada["calidad · cerrada: 4"]
+    D --> calidad_cerrada
+    cobertura_cerrada["cobertura · cerrada: 2"]
+    D --> cobertura_cerrada
+    cobertura_gate_cerrada["cobertura_gate · cerrada: 2"]
+    D --> cobertura_gate_cerrada
+    cobertura_gate_revisada["cobertura_gate · revisada: 1"]
+    D --> cobertura_gate_revisada
+    cobertura_grafo_impacto_cerrada["cobertura_grafo_impacto · cerrada: 1"]
+    D --> cobertura_grafo_impacto_cerrada
+    cobertura_gsh_cerrada["cobertura_gsh · cerrada: 1"]
+    D --> cobertura_gsh_cerrada
+    continuidad_snapshot_cerrada["continuidad_snapshot · cerrada: 1"]
+    D --> continuidad_snapshot_cerrada
+    criptografia_declarativa_cerrada["criptografia_declarativa · cerrada: 1"]
+    D --> criptografia_declarativa_cerrada
+    criptografia_declarativa_revisada["criptografia_declarativa · revisada: 1"]
     D --> criptografia_declarativa_revisada
     cronologia_proceso_cerrada["cronologia_proceso · cerrada: 1"]
     D --> cronologia_proceso_cerrada
-    custodia_durable_declarada["custodia_durable · declarada: 2"]
+    custodia_durable_cerrada["custodia_durable · cerrada: 1"]
+    D --> custodia_durable_cerrada
+    custodia_durable_declarada["custodia_durable · declarada: 1"]
     D --> custodia_durable_declarada
     desincronizacion_publicaciones_cerrada["desincronizacion_publicaciones · cerrada: 1"]
     D --> desincronizacion_publicaciones_cerrada
+    deuda_cerrada["deuda · cerrada: 4"]
+    D --> deuda_cerrada
     diario_auditoria_cerrada["diario_auditoria · cerrada: 1"]
     D --> diario_auditoria_cerrada
-    diario_juez_por_diseno_declarada["diario_juez_por_diseno · declarada: 1"]
-    D --> diario_juez_por_diseno_declarada
-    diario_residual_revisada["diario_residual · revisada: 1"]
-    D --> diario_residual_revisada
-    diario_sin_cuotas_declarada["diario_sin_cuotas · declarada: 1"]
-    D --> diario_sin_cuotas_declarada
-    diario_sin_cuotas_revisada["diario_sin_cuotas · revisada: 1"]
-    D --> diario_sin_cuotas_revisada
+    diario_juez_por_diseno_cerrada["diario_juez_por_diseno · cerrada: 1"]
+    D --> diario_juez_por_diseno_cerrada
+    diario_residual_cerrada["diario_residual · cerrada: 1"]
+    D --> diario_residual_cerrada
+    diario_sin_cuotas_cerrada["diario_sin_cuotas · cerrada: 2"]
+    D --> diario_sin_cuotas_cerrada
     errata_documental_cerrada["errata_documental · cerrada: 2"]
     D --> errata_documental_cerrada
+    escritor_multiple_cerrada["escritor_multiple · cerrada: 1"]
+    D --> escritor_multiple_cerrada
     escritores_no_declarados_cerrada["escritores_no_declarados · cerrada: 1"]
     D --> escritores_no_declarados_cerrada
     escritura_gobernada_cerrada["escritura_gobernada · cerrada: 1"]
     D --> escritura_gobernada_cerrada
-    evidencia_anclada_cerrada["evidencia_anclada · cerrada: 2"]
+    esquema_deudas_cerrada["esquema_deudas · cerrada: 1"]
+    D --> esquema_deudas_cerrada
+    evidencia_anclada_cerrada["evidencia_anclada · cerrada: 12"]
     D --> evidencia_anclada_cerrada
-    evidencia_anclada_declarada["evidencia_anclada · declarada: 1"]
-    D --> evidencia_anclada_declarada
-    evidencia_viva_cerrada["evidencia_viva · cerrada: 1"]
+    evidencia_viva_cerrada["evidencia_viva · cerrada: 2"]
     D --> evidencia_viva_cerrada
-    evidencia_viva_revisada["evidencia_viva · revisada: 1"]
-    D --> evidencia_viva_revisada
-    fanout_de_proceso_declarada["fanout_de_proceso · declarada: 1"]
-    D --> fanout_de_proceso_declarada
-    hueco_forense_revisada["hueco_forense · revisada: 1"]
-    D --> hueco_forense_revisada
+    fanout_de_proceso_cerrada["fanout_de_proceso · cerrada: 1"]
+    D --> fanout_de_proceso_cerrada
+    herencia_hijo_cerrada["herencia_hijo · cerrada: 1"]
+    D --> herencia_hijo_cerrada
+    herencia_hijo_declarada["herencia_hijo · declarada: 1"]
+    D --> herencia_hijo_declarada
+    hueco_forense_declarada["hueco_forense · declarada: 1"]
+    D --> hueco_forense_declarada
     identidad_de_operador_declarada["identidad_de_operador · declarada: 1"]
     D --> identidad_de_operador_declarada
     identidad_de_operador_revisada["identidad_de_operador · revisada: 2"]
     D --> identidad_de_operador_revisada
-    inconsistencia_pared_puerta_declarada["inconsistencia_pared_puerta · declarada: 2"]
-    D --> inconsistencia_pared_puerta_declarada
-    ley_motor_cerrada["ley_motor · cerrada: 2"]
+    inconsistencia_bateria_cerrada["inconsistencia_bateria · cerrada: 1"]
+    D --> inconsistencia_bateria_cerrada
+    inconsistencia_pared_puerta_cerrada["inconsistencia_pared_puerta · cerrada: 2"]
+    D --> inconsistencia_pared_puerta_cerrada
+    instrumento_cerrada["instrumento · cerrada: 5"]
+    D --> instrumento_cerrada
+    ley_motor_cerrada["ley_motor · cerrada: 11"]
     D --> ley_motor_cerrada
-    ley_motor_declarada["ley_motor · declarada: 8"]
-    D --> ley_motor_declarada
-    mantenimiento_patrones_declarada["mantenimiento_patrones · declarada: 3"]
-    D --> mantenimiento_patrones_declarada
-    nucleo_limpio_cerrada["nucleo_limpio · cerrada: 1"]
+    mantenimiento_patrones_cerrada["mantenimiento_patrones · cerrada: 3"]
+    D --> mantenimiento_patrones_cerrada
+    nucleo_limpio_cerrada["nucleo_limpio · cerrada: 3"]
     D --> nucleo_limpio_cerrada
-    nucleo_limpio_revisada["nucleo_limpio · revisada: 2"]
-    D --> nucleo_limpio_revisada
-    observabilidad_declarada["observabilidad · declarada: 2"]
+    observabilidad_cerrada["observabilidad · cerrada: 3"]
+    D --> observabilidad_cerrada
+    observabilidad_declarada["observabilidad · declarada: 1"]
     D --> observabilidad_declarada
     operaciones_muertas_cerrada["operaciones_muertas · cerrada: 1"]
     D --> operaciones_muertas_cerrada
-    reproducibilidad_prevuelo_cerrada["reproducibilidad_prevuelo · cerrada: 1"]
+    portabilidad_cerrada["portabilidad · cerrada: 1"]
+    D --> portabilidad_cerrada
+    reproducibilidad_prevuelo_cerrada["reproducibilidad_prevuelo · cerrada: 3"]
     D --> reproducibilidad_prevuelo_cerrada
-    reproducibilidad_prevuelo_declarada["reproducibilidad_prevuelo · declarada: 1"]
-    D --> reproducibilidad_prevuelo_declarada
+    reservado_cerrada["reservado · cerrada: 1"]
+    D --> reservado_cerrada
     seguridad_perimetro_cerrada["seguridad_perimetro · cerrada: 1"]
     D --> seguridad_perimetro_cerrada
-    techo_contrato_declarada["techo_contrato · declarada: 1"]
-    D --> techo_contrato_declarada
+    supply_chain_declarada["supply_chain · declarada: 1"]
+    D --> supply_chain_declarada
+    techo_contrato_cerrada["techo_contrato · cerrada: 1"]
+    D --> techo_contrato_cerrada
+    techo_declarado_cerrada["techo_declarado · cerrada: 10"]
+    D --> techo_declarado_cerrada
     techo_f13_cerrada["techo_f13 · cerrada: 1"]
     D --> techo_f13_cerrada
-    telemetria_patrones_declarada["telemetria_patrones · declarada: 1"]
-    D --> telemetria_patrones_declarada
+    telemetria_patrones_cerrada["telemetria_patrones · cerrada: 1"]
+    D --> telemetria_patrones_cerrada

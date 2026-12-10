@@ -3,9 +3,15 @@
   {
    "alimenta_gate": true,
    "lectores": {
-    "tgd_audit.py": 2,
+    "tgd_amend_ops.py": 1,
+    "tgd_audit.py": 3,
+    "tgd_checkpoints.py": 3,
     "tgd_checks_v2.py": 1,
-    "tgd_diagnostic_check.py": 9,
+    "tgd_context_judge.py": 2,
+    "tgd_cycle_audit.py": 1,
+    "tgd_diagnostic_check.py": 8,
+    "tgd_estado.py": 2,
+    "tgd_faro.py": 2,
     "tgd_generate_estado.py": 2,
     "tgd_generate_views.py": 1
    },
@@ -19,7 +25,9 @@
    "alimenta_gate": false,
    "lectores": {
     "tgd_audit.py": 1,
-    "tgd_diagnostic_check.py": 1,
+    "tgd_context_judge.py": 1,
+    "tgd_cycle_audit.py": 1,
+    "tgd_diagnostic_check.py": 2,
     "tgd_generate_estado.py": 2,
     "tgd_generate_views.py": 1
    },
@@ -31,9 +39,13 @@
    "alimenta_gate": true,
    "lectores": {
     "tgd_audit.py": 4,
+    "tgd_checkpoint_legacy.py": 12,
+    "tgd_checkpoints.py": 7,
     "tgd_checks_v2.py": 1,
+    "tgd_context_judge.py": 1,
     "tgd_diagnostic_check.py": 1,
-    "tgd_generate_estado.py": 2
+    "tgd_generate_estado.py": 2,
+    "tgd_instrument_check.py": 1
    },
    "lectores_gate": [
     "tgd_checks_v2.py"
@@ -48,7 +60,8 @@
     "tgd_battery_f11d.py": 1,
     "tgd_broker.py": 2,
     "tgd_generate_estado.py": 1,
-    "tgd_generate_project_docs.py": 2
+    "tgd_generate_project_docs.py": 2,
+    "tgd_schema_compat.py": 1
    },
    "lectores_gate": [],
    "productor": "broker_events",
@@ -57,7 +70,31 @@
   {
    "alimenta_gate": false,
    "lectores": {
-    "tgd_capability_check.py": 4
+    "tgd_cache.py": 2
+   },
+   "lectores_gate": [],
+   "productor": "cache_access",
+   "tipo": "tabla"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {
+    "tgd_cache.py": 4
+   },
+   "lectores_gate": [],
+   "productor": "cache_entries",
+   "tipo": "tabla"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {
+    "tgd_capability_check.py": 7,
+    "tgd_capability_registry.py": 1,
+    "tgd_ciclo.py": 3,
+    "tgd_estado.py": 5,
+    "tgd_faro.py": 7,
+    "tgd_panel_check.py": 2,
+    "tgd_telemetry.py": 1
    },
    "lectores_gate": [],
    "productor": "capabilities",
@@ -65,7 +102,9 @@
   },
   {
    "alimenta_gate": false,
-   "lectores": {},
+   "lectores": {
+    "tgd_capability_check.py": 1
+   },
    "lectores_gate": [],
    "productor": "capability_checks",
    "tipo": "tabla"
@@ -80,17 +119,15 @@
   {
    "alimenta_gate": false,
    "lectores": {
-    "tgd_capability_check.py": 1
+    "tgd_capability_check.py": 1,
+    "tgd_capability_registry.py": 2,
+    "tgd_ciclo.py": 3,
+    "tgd_estado.py": 5,
+    "tgd_faro.py": 6,
+    "tgd_panel_check.py": 2
    },
    "lectores_gate": [],
    "productor": "capability_criteria",
-   "tipo": "tabla"
-  },
-  {
-   "alimenta_gate": false,
-   "lectores": {},
-   "lectores_gate": [],
-   "productor": "capability_edges",
    "tipo": "tabla"
   },
   {
@@ -99,12 +136,23 @@
     "tgd_capability_check.py": 1
    },
    "lectores_gate": [],
+   "productor": "capability_edges",
+   "tipo": "tabla"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {
+    "tgd_capability_check.py": 2
+   },
+   "lectores_gate": [],
    "productor": "capability_modules",
    "tipo": "tabla"
   },
   {
    "alimenta_gate": false,
-   "lectores": {},
+   "lectores": {
+    "tgd_capability_check.py": 1
+   },
    "lectores_gate": [],
    "productor": "capability_ops",
    "tipo": "tabla"
@@ -132,8 +180,13 @@
    "alimenta_gate": true,
    "lectores": {
     "tgd_capability_check.py": 2,
+    "tgd_common.py": 1,
     "tgd_diagnostic_check.py": 2,
     "tgd_generate_estado.py": 1,
+    "tgd_graph.py": 1,
+    "tgd_instrument_check.py": 2,
+    "tgd_merkle.py": 1,
+    "tgd_n6.py": 1,
     "tgd_pattern_arbiter.py": 1,
     "tgd_telemetry.py": 1,
     "tgd_validate.py": 1
@@ -148,28 +201,42 @@
    "alimenta_gate": true,
    "lectores": {
     "tgd_amend.py": 4,
+    "tgd_amend_ops.py": 3,
+    "tgd_anchor.py": 1,
     "tgd_battery.py": 1,
-    "tgd_battery_f10.py": 6,
-    "tgd_battery_f11d.py": 1,
-    "tgd_battery_f8.py": 6,
+    "tgd_battery_f10.py": 7,
+    "tgd_battery_f11b.py": 1,
+    "tgd_battery_f11d.py": 2,
+    "tgd_battery_f15.py": 1,
+    "tgd_battery_f8.py": 7,
     "tgd_battery_f9.py": 7,
-    "tgd_capability_check.py": 1,
+    "tgd_capability_check.py": 2,
+    "tgd_checkpoint_legacy.py": 4,
+    "tgd_checkpoints.py": 3,
     "tgd_checks_v2.py": 4,
+    "tgd_ciclo.py": 4,
     "tgd_connections_check.py": 1,
     "tgd_diagnostic_check.py": 8,
+    "tgd_doc_status.py": 1,
+    "tgd_estado.py": 2,
     "tgd_evolve.py": 1,
     "tgd_generate_estado.py": 6,
     "tgd_generate_project_docs.py": 5,
     "tgd_generate_views.py": 2,
-    "tgd_graph.py": 1,
+    "tgd_graph.py": 3,
+    "tgd_instrument_check.py": 3,
     "tgd_manifest.py": 3,
     "tgd_memory.py": 3,
+    "tgd_merkle.py": 1,
+    "tgd_microtest_f11.py": 1,
+    "tgd_n6.py": 1,
+    "tgd_obs.py": 1,
     "tgd_package.py": 2,
     "tgd_pattern_arbiter.py": 2,
     "tgd_preflight.py": 1,
     "tgd_sanitize.py": 1,
     "tgd_spec_gob.py": 2,
-    "tgd_tasks_check.py": 1,
+    "tgd_tasks_check.py": 2,
     "tgd_telemetry.py": 7,
     "tgd_validate.py": 4
    },
@@ -178,6 +245,7 @@
     "tgd_checks_v2.py",
     "tgd_connections_check.py",
     "tgd_manifest.py",
+    "tgd_obs.py",
     "tgd_preflight.py",
     "tgd_tasks_check.py",
     "tgd_validate.py"
@@ -186,20 +254,55 @@
    "tipo": "tabla"
   },
   {
+   "alimenta_gate": false,
+   "lectores": {
+    "tgd_checkpoints.py": 4,
+    "tgd_evolve.py": 1
+   },
+   "lectores_gate": [],
+   "productor": "checkpoint_artifacts",
+   "tipo": "tabla"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {
+    "tgd_amend_ops.py": 3,
+    "tgd_anchor.py": 3,
+    "tgd_checkpoints.py": 11,
+    "tgd_evolve.py": 2
+   },
+   "lectores_gate": [],
+   "productor": "checkpoint_blocks",
+   "tipo": "tabla"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {
+    "tgd_checkpoints.py": 6,
+    "tgd_evolve.py": 1
+   },
+   "lectores_gate": [],
+   "productor": "checkpoint_coverage",
+   "tipo": "tabla"
+  },
+  {
    "alimenta_gate": true,
    "lectores": {
     "tgd_battery_f11c.py": 2,
     "tgd_battery_f9.py": 2,
     "tgd_broker.py": 1,
-    "tgd_contract_scan.py": 4,
+    "tgd_ciclo.py": 1,
+    "tgd_contract_scan.py": 5,
     "tgd_diagnostic_check.py": 2,
+    "tgd_estado.py": 1,
     "tgd_generate_estado.py": 2,
     "tgd_generate_views.py": 1,
     "tgd_graph.py": 2,
-    "tgd_obs.py": 1,
+    "tgd_obs.py": 2,
+    "tgd_panel_check.py": 1,
     "tgd_pattern_arbiter.py": 2,
     "tgd_preflight.py": 2,
-    "tgd_telemetry.py": 1,
+    "tgd_telemetry.py": 2,
     "tgd_validate.py": 1
    },
    "lectores_gate": [
@@ -215,9 +318,17 @@
    "lectores": {
     "tgd_apply_change.py": 1,
     "tgd_capability_check.py": 2,
+    "tgd_capability_registry.py": 4,
+    "tgd_check_54.py": 1,
+    "tgd_ciclo.py": 5,
+    "tgd_estado.py": 7,
+    "tgd_exceptions.py": 2,
+    "tgd_faro.py": 6,
     "tgd_generate_estado.py": 4,
     "tgd_generate_project_docs.py": 2,
     "tgd_generate_views.py": 1,
+    "tgd_n6.py": 1,
+    "tgd_panel_check.py": 3,
     "tgd_validate.py": 4
    },
    "lectores_gate": [
@@ -229,10 +340,18 @@
   {
    "alimenta_gate": false,
    "lectores": {
+    "tgd_amend_ops.py": 1,
+    "tgd_audit.py": 1,
+    "tgd_ciclo.py": 2,
+    "tgd_debt_governance.py": 2,
     "tgd_dict_check.py": 1,
+    "tgd_estado.py": 2,
+    "tgd_exceptions.py": 1,
     "tgd_generate_estado.py": 1,
     "tgd_generate_views.py": 2,
-    "tgd_memory_compiler.py": 1
+    "tgd_graph.py": 2,
+    "tgd_memory_compiler.py": 1,
+    "tgd_panel_check.py": 1
    },
    "lectores_gate": [],
    "productor": "debts",
@@ -242,24 +361,31 @@
    "alimenta_gate": true,
    "lectores": {
     "tgd_amend.py": 1,
-    "tgd_battery_f11.py": 2,
+    "tgd_amend_ops.py": 7,
+    "tgd_battery_f11.py": 3,
     "tgd_battery_f16.py": 2,
     "tgd_broker.py": 1,
+    "tgd_check_54.py": 1,
     "tgd_checks_v2.py": 1,
-    "tgd_diagnostic_check.py": 2,
+    "tgd_diagnostic_check.py": 5,
     "tgd_generate_estado.py": 1,
     "tgd_generate_project_docs.py": 2,
     "tgd_generate_views.py": 1,
+    "tgd_graph.py": 1,
     "tgd_microtest_f11.py": 2,
+    "tgd_n6.py": 1,
     "tgd_obs.py": 1,
     "tgd_pattern_arbiter.py": 1,
-    "tgd_telemetry.py": 3,
+    "tgd_spec_gob.py": 1,
+    "tgd_tasks_check.py": 1,
+    "tgd_telemetry.py": 4,
     "tgd_validate.py": 7
    },
    "lectores_gate": [
     "tgd_amend.py",
     "tgd_checks_v2.py",
     "tgd_obs.py",
+    "tgd_tasks_check.py",
     "tgd_validate.py"
    ],
    "productor": "decisions",
@@ -268,7 +394,7 @@
   {
    "alimenta_gate": true,
    "lectores": {
-    "tgd_battery.py": 3,
+    "tgd_battery.py": 4,
     "tgd_checks_v2.py": 1,
     "tgd_evolve.py": 1,
     "tgd_generate_estado.py": 1,
@@ -287,6 +413,8 @@
    "alimenta_gate": true,
    "lectores": {
     "tgd_battery_f11d.py": 1,
+    "tgd_delivery.py": 1,
+    "tgd_n6.py": 1,
     "tgd_obs.py": 1,
     "tgd_restore.py": 1
    },
@@ -309,6 +437,7 @@
     "tgd_graph.py": 2,
     "tgd_obs.py": 2,
     "tgd_preflight.py": 2,
+    "tgd_spec_gob.py": 1,
     "tgd_validate.py": 1
    },
    "lectores_gate": [
@@ -323,13 +452,12 @@
   {
    "alimenta_gate": true,
    "lectores": {
-    "tgd_amend.py": 1,
-    "tgd_check_54.py": 2,
+    "tgd_amend_ops.py": 1,
+    "tgd_check_54.py": 1,
     "tgd_common.py": 1,
     "tgd_validate.py": 1
    },
    "lectores_gate": [
-    "tgd_amend.py",
     "tgd_validate.py"
    ],
    "productor": "domain_bindings",
@@ -370,7 +498,7 @@
     "tgd_battery_f9.py": 1,
     "tgd_checks_v2.py": 1,
     "tgd_generate_views.py": 1,
-    "tgd_graph.py": 1,
+    "tgd_graph.py": 3,
     "tgd_obs.py": 1,
     "tgd_validate.py": 1
    },
@@ -380,6 +508,16 @@
     "tgd_validate.py"
    ],
    "productor": "entities",
+   "tipo": "tabla"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {
+    "tgd_capability_registry.py": 2,
+    "tgd_exceptions.py": 7
+   },
+   "lectores_gate": [],
+   "productor": "exception_registry",
    "tipo": "tabla"
   },
   {
@@ -398,7 +536,7 @@
   {
    "alimenta_gate": true,
    "lectores": {
-    "tgd_amend.py": 1,
+    "tgd_amend_ops.py": 1,
     "tgd_battery.py": 1,
     "tgd_checks_v2.py": 2,
     "tgd_dict_check.py": 4,
@@ -407,7 +545,6 @@
     "tgd_validate.py": 14
    },
    "lectores_gate": [
-    "tgd_amend.py",
     "tgd_checks_v2.py",
     "tgd_validate.py"
    ],
@@ -428,7 +565,10 @@
   },
   {
    "alimenta_gate": false,
-   "lectores": {},
+   "lectores": {
+    "tgd_instrument_check.py": 1,
+    "tgd_instrument_write.py": 1
+   },
    "lectores_gate": [],
    "productor": "impact_analyses",
    "tipo": "tabla"
@@ -445,6 +585,17 @@
    "tipo": "tabla"
   },
   {
+   "alimenta_gate": true,
+   "lectores": {
+    "tgd_jev_gate.py": 1
+   },
+   "lectores_gate": [
+    "tgd_jev_gate.py"
+   ],
+   "productor": "jev_receipts_v2",
+   "tipo": "tabla"
+  },
+  {
    "alimenta_gate": false,
    "lectores": {
     "tgd_telemetry.py": 2
@@ -454,12 +605,17 @@
    "tipo": "tabla"
   },
   {
-   "alimenta_gate": false,
+   "alimenta_gate": true,
    "lectores": {
+    "tgd_amend.py": 1,
+    "tgd_battery_f16.py": 2,
+    "tgd_ciclo.py": 1,
     "tgd_pattern_arbiter.py": 2,
     "tgd_telemetry.py": 2
    },
-   "lectores_gate": [],
+   "lectores_gate": [
+    "tgd_amend.py"
+   ],
    "productor": "pattern_proposals",
    "tipo": "tabla"
   },
@@ -502,29 +658,46 @@
   {
    "alimenta_gate": true,
    "lectores": {
-    "tgd_amend.py": 4,
+    "tgd_amend.py": 5,
+    "tgd_amend_ops.py": 5,
+    "tgd_anchor.py": 2,
     "tgd_audit.py": 1,
     "tgd_battery.py": 2,
     "tgd_battery_f11d.py": 1,
+    "tgd_battery_f15.py": 2,
     "tgd_battery_f16.py": 1,
     "tgd_capability_check.py": 2,
-    "tgd_capability_registry.py": 1,
-    "tgd_checks_v2.py": 3,
+    "tgd_capability_registry.py": 2,
+    "tgd_checkpoint_integration.py": 1,
+    "tgd_checkpoint_legacy.py": 3,
+    "tgd_checkpoints.py": 5,
+    "tgd_checks_v2.py": 4,
+    "tgd_ciclo.py": 3,
     "tgd_common.py": 5,
     "tgd_connections_index.py": 1,
-    "tgd_diagnostic_check.py": 4,
-    "tgd_evolve.py": 1,
+    "tgd_contract_scan.py": 2,
+    "tgd_debt_governance.py": 1,
+    "tgd_delivery.py": 1,
+    "tgd_diagnostic_check.py": 5,
+    "tgd_doc_status.py": 1,
+    "tgd_estado.py": 5,
+    "tgd_evolve.py": 3,
+    "tgd_faro.py": 1,
+    "tgd_gate_classification.py": 1,
     "tgd_generate_estado.py": 3,
-    "tgd_graph.py": 2,
+    "tgd_graph.py": 4,
     "tgd_manifest.py": 1,
     "tgd_memory.py": 1,
     "tgd_memory_compiler.py": 1,
+    "tgd_n6.py": 1,
     "tgd_obs.py": 1,
     "tgd_orchestrator.py": 1,
+    "tgd_panel_check.py": 1,
     "tgd_pattern_arbiter.py": 3,
     "tgd_preflight.py": 1,
     "tgd_restore.py": 1,
-    "tgd_telemetry.py": 5,
+    "tgd_sanitize.py": 1,
+    "tgd_telemetry.py": 7,
     "tgd_validate.py": 4
    },
    "lectores_gate": [
@@ -545,6 +718,7 @@
     "tgd_dict_check.py": 2,
     "tgd_generate_project_docs.py": 3,
     "tgd_generate_views.py": 1,
+    "tgd_taller_write_gate.py": 1,
     "tgd_validate.py": 3
    },
    "lectores_gate": [
@@ -608,7 +782,7 @@
   {
    "alimenta_gate": true,
    "lectores": {
-    "tgd_battery_f16.py": 5,
+    "tgd_battery_f16.py": 6,
     "tgd_battery_f8.py": 1,
     "tgd_generate_estado.py": 5,
     "tgd_generate_views.py": 1,
@@ -629,8 +803,21 @@
   {
    "alimenta_gate": true,
    "lectores": {
-    "tgd_amend.py": 2,
-    "tgd_diagnostic_check.py": 6,
+    "tgd_tasks_check.py": 1
+   },
+   "lectores_gate": [
+    "tgd_tasks_check.py"
+   ],
+   "productor": "task_link_corrections",
+   "tipo": "tabla"
+  },
+  {
+   "alimenta_gate": true,
+   "lectores": {
+    "tgd_amend.py": 1,
+    "tgd_amend_ops.py": 2,
+    "tgd_ciclo.py": 1,
+    "tgd_diagnostic_check.py": 7,
     "tgd_generate_views.py": 1,
     "tgd_tasks_check.py": 1
    },
@@ -662,7 +849,19 @@
   {
    "alimenta_gate": false,
    "lectores": {
-    "tgd_diagnostic_check.py": 1
+    "tgd_contract_scan.py": 3,
+    "tgd_evolve.py": 2,
+    "tgd_sanitize.py": 2
+   },
+   "lectores_gate": [],
+   "productor": "ADAPTER_MIGRADOS",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {
+    "tgd_diagnostic_check.py": 1,
+    "tgd_estado.py": 1
    },
    "lectores_gate": [],
    "productor": "ADV_FRESCURA_DESDE",
@@ -671,23 +870,45 @@
   {
    "alimenta_gate": false,
    "lectores": {
-    "tgd_diagnostic_check.py": 5
+    "tgd_diagnostic_check.py": 5,
+    "tgd_estado.py": 1
    },
    "lectores_gate": [],
    "productor": "ADV_UMBRAL",
    "tipo": "clave_ssot_meta"
   },
   {
-   "alimenta_gate": false,
-   "lectores": {},
-   "lectores_gate": [],
+   "alimenta_gate": true,
+   "lectores": {
+    "tgd_checks_v2.py": 2
+   },
+   "lectores_gate": [
+    "tgd_checks_v2.py"
+   ],
    "productor": "AGENTS_NUCLEO_ANCLA",
    "tipo": "clave_ssot_meta"
   },
   {
    "alimenta_gate": false,
    "lectores": {
-    "tgd_capability_check.py": 1
+    "tgd_diagnostic_check.py": 1
+   },
+   "lectores_gate": [],
+   "productor": "AUDIT_REASONING_UMBRAL",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "BAT-2064-CORRECCION",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {
+    "tgd_capability_check.py": 1,
+    "tgd_estado.py": 1
    },
    "lectores_gate": [],
    "productor": "CAPACIDADES_SIN_NEGATIVA_DESDE",
@@ -702,9 +923,90 @@
   },
   {
    "alimenta_gate": false,
+   "lectores": {
+    "tgd_amend_ops.py": 6,
+    "tgd_checkpoint_anchors.py": 2,
+    "tgd_checkpoint_integration.py": 1,
+    "tgd_checkpoints.py": 1
+   },
+   "lectores_gate": [],
+   "productor": "CHECKPOINT_ARTIFACT_ROOT",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {
+    "tgd_checkpoint_legacy.py": 1,
+    "tgd_checkpoints.py": 1
+   },
+   "lectores_gate": [],
+   "productor": "CHECKPOINT_LEGACY_CONTROL_SHA256",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {
+    "tgd_checkpoint_legacy.py": 1,
+    "tgd_checkpoints.py": 1
+   },
+   "lectores_gate": [],
+   "productor": "CHECKPOINT_LEGACY_COUNT",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {
+    "tgd_amend_ops.py": 2,
+    "tgd_checkpoint_legacy.py": 1,
+    "tgd_checkpoints.py": 5
+   },
+   "lectores_gate": [],
+   "productor": "CHECKPOINT_LEGACY_METADATA",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {
+    "tgd_checkpoint_legacy.py": 1,
+    "tgd_checkpoints.py": 1
+   },
+   "lectores_gate": [],
+   "productor": "CHECKPOINT_LEGACY_SET_SHA256",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "CIERRE_CASAS_SUPERSEDE_733",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "CIERRE_CASAS_SUPERSEDE_734",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
    "lectores": {},
    "lectores_gate": [],
    "productor": "CIERRE_FASE_10",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "CONTEXT_COMPACT_1248",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "CONTEXT_HOTFIX_1250",
    "tipo": "clave_ssot_meta"
   },
   {
@@ -768,6 +1070,48 @@
    "lectores": {},
    "lectores_gate": [],
    "productor": "EVID_VIVA_FASE_10",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "F1_INSTR_CAUSA_2",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "F1_INSTR_CAUSA_3",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "F1_INSTR_CAUSA_4",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "F1_INSTR_CAUSA_5",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "F1_INSTR_CAUSA_6",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "F1_INSTR_CAUSA_6_HOTFIX",
    "tipo": "clave_ssot_meta"
   },
   {
@@ -1038,26 +1382,38 @@
   {
    "alimenta_gate": true,
    "lectores": {
-    "tgd_amend.py": 5,
+    "tgd_amend.py": 4,
+    "tgd_amend_ops.py": 2,
+    "tgd_anchor.py": 2,
     "tgd_apply_change.py": 2,
     "tgd_audit.py": 1,
     "tgd_battery.py": 3,
     "tgd_battery_f11d.py": 1,
+    "tgd_battery_f15.py": 2,
     "tgd_battery_f16.py": 1,
     "tgd_capability_check.py": 1,
+    "tgd_checkpoint_legacy.py": 2,
+    "tgd_checkpoints.py": 1,
     "tgd_checks_v2.py": 2,
+    "tgd_ciclo.py": 3,
     "tgd_common.py": 3,
     "tgd_contract_scan.py": 1,
-    "tgd_evolve.py": 2,
+    "tgd_doc_status.py": 1,
+    "tgd_estado.py": 2,
+    "tgd_evolve.py": 3,
+    "tgd_faro.py": 1,
+    "tgd_gate_classification.py": 1,
     "tgd_generate_estado.py": 2,
     "tgd_generate_project_docs.py": 2,
     "tgd_generate_views.py": 5,
     "tgd_graph.py": 1,
     "tgd_init.py": 2,
     "tgd_manifest.py": 1,
+    "tgd_n6.py": 1,
     "tgd_obs.py": 1,
     "tgd_orchestrator.py": 1,
     "tgd_package.py": 3,
+    "tgd_panel_check.py": 1,
     "tgd_pattern_arbiter.py": 1,
     "tgd_restore.py": 1,
     "tgd_sanitize.py": 2,
@@ -1071,6 +1427,34 @@
     "tgd_validate.py"
    ],
    "productor": "GLOBAL_STATE_HASH",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "HANDOFF_CORRECCION_ABIERTAS",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "HANDOFF_CORRECCION_CERRADO_ORIGINAL",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "HANDOFF_CORRECCION_FECHA",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "HANDOFF_CORRECCION_VALIDATE",
    "tipo": "clave_ssot_meta"
   },
   {
@@ -1092,7 +1476,7 @@
   {
    "alimenta_gate": true,
    "lectores": {
-    "tgd_amend.py": 2,
+    "tgd_amend_ops.py": 2,
     "tgd_battery_f8.py": 1,
     "tgd_connections_index.py": 1,
     "tgd_diagnostic_check.py": 2,
@@ -1102,7 +1486,6 @@
     "tgd_validate.py": 6
    },
    "lectores_gate": [
-    "tgd_amend.py",
     "tgd_validate.py"
    ],
    "productor": "MEMORIA_GENERACION",
@@ -1161,6 +1544,73 @@
   {
    "alimenta_gate": false,
    "lectores": {
+    "tgd_telemetry.py": 3
+   },
+   "lectores_gate": [],
+   "productor": "N0_BASELINE_JSON",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {
+    "tgd_telemetry.py": 2
+   },
+   "lectores_gate": [],
+   "productor": "N0_BASELINE_SHA256",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "NECESIDAD_VIABILIDAD_N-COBERTURA",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "NECESIDAD_VIABILIDAD_N-CONTRATOS-DOMINIO",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "NECESIDAD_VIABILIDAD_N-EVIDENCIA-FRESCA",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "NECESIDAD_VIABILIDAD_N-IMPACTO",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "NECESIDAD_VIABILIDAD_N-NEGATIVAS",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "NECESIDAD_VIABILIDAD_N-PUERTOS",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "NEXT_SESSION_PLAN_SHA",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {
     "tgd_pattern_arbiter.py": 1
    },
    "lectores_gate": [],
@@ -1168,10 +1618,25 @@
    "tipo": "clave_ssot_meta"
   },
   {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "PATTERN_RECOVERY_1251",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "PATTERN_REVALIDATION_1258",
+   "tipo": "clave_ssot_meta"
+  },
+  {
    "alimenta_gate": true,
    "lectores": {
-    "tgd_amend.py": 6,
-    "tgd_evolve.py": 2,
+    "tgd_amend.py": 4,
+    "tgd_amend_ops.py": 2,
+    "tgd_evolve.py": 1,
     "tgd_telemetry.py": 4
    },
    "lectores_gate": [
@@ -1202,15 +1667,47 @@
    "tipo": "clave_ssot_meta"
   },
   {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "RUNNER_COMPAT_1259",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "RUNNER_GOBERNANZA_1246",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "RUNNER_HOTFIX_1247",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "RUNNER_TREN_VACIO_1260",
+   "tipo": "clave_ssot_meta"
+  },
+  {
    "alimenta_gate": true,
    "lectores": {
-    "tgd_amend.py": 10,
+    "tgd_amend.py": 8,
+    "tgd_amend_ops.py": 8,
     "tgd_battery_f11.py": 3,
     "tgd_battery_f11b.py": 2,
     "tgd_broker.py": 1,
-    "tgd_capability_registry.py": 2,
+    "tgd_capability_registry.py": 4,
+    "tgd_checkpoints.py": 1,
     "tgd_common.py": 7,
-    "tgd_evolve.py": 4,
+    "tgd_debt_governance.py": 2,
+    "tgd_delivery.py": 2,
+    "tgd_evolve.py": 6,
     "tgd_graph.py": 4,
     "tgd_microtest_f11.py": 2,
     "tgd_preflight.py": 5,
@@ -1252,7 +1749,9 @@
   },
   {
    "alimenta_gate": false,
-   "lectores": {},
+   "lectores": {
+    "tgd_contract_scan.py": 2
+   },
    "lectores_gate": [],
    "productor": "TECHO_AMEND",
    "tipo": "clave_ssot_meta"
@@ -1267,13 +1766,14 @@
   {
    "alimenta_gate": true,
    "lectores": {
-    "tgd_amend.py": 10,
+    "tgd_amend.py": 8,
+    "tgd_amend_ops.py": 2,
     "tgd_apply_change.py": 3,
     "tgd_audit.py": 1,
-    "tgd_battery.py": 11,
+    "tgd_battery.py": 10,
     "tgd_broker.py": 1,
     "tgd_checks_v2.py": 7,
-    "tgd_common.py": 22,
+    "tgd_common.py": 23,
     "tgd_contract_scan.py": 2,
     "tgd_evolve.py": 1,
     "tgd_generate_estado.py": 1,
@@ -1312,13 +1812,14 @@
   "tgd_checks_v2.py",
   "tgd_obs.py",
   "tgd_tasks_check.py",
-  "tgd_connections_check.py"
+  "tgd_connections_check.py",
+  "tgd_jev_gate.py"
  ],
  "generado_por": "tgd_connections_index.py",
  "resumen": {
-  "alimenta_gate": 35,
-  "productores": 116,
-  "sin_gate": 81
+  "alimenta_gate": 39,
+  "productores": 161,
+  "sin_gate": 122
  },
  "umbral_grandfathering": {
   "changeset_id": 257,

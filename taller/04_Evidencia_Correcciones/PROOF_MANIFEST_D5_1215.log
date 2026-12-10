@@ -1,0 +1,7 @@
+PROOF_MANIFEST_D5_1215
+APPLY=0 registro en graph_derivations
+[TX] COMMIT · changeset #1215 · 5 operaciones · hash final: 7deebcb64729acf8e56e7fd906a76f1ec6e164ab31996a695c6a84afd2b7f901
+('7ef20006ad1fad52a1da3dd70d2355ec38d3aa9136e76ed4a15a59773d1879d9', '7deebcb64729acf8e56e7fd906a76f1ec6e164ab31996a695c6a84afd2b7f901', 1215, 5)
+POSITIVA apply=0 publicar=0 incluidos=True validate=VERDE rojos=[]
+NEGATIVA mutate_D5=ROJO rojos=['NEW-02']
+VEREDICTO=CONFORME

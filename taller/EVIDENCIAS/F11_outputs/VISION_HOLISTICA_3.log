@@ -1,0 +1,14 @@
+[MANIFEST] STATE_MANIFEST.json publicado y FIRMADO (ADR-015, NEW-02):
+   GLOBAL_STATE_HASH (ancla firmada)   : 70e161f3d5e13b68e48ac2c2b4b491d9c30e9b6527f8bc96cb1b74e04507d824
+   application_id (sello)              : 1413956659 (0x54474433)
+   inventario de disparadores (sha256) : f35597547d0e4f33… (108 disparadores)
+   contratos del motor firmados        : 69
+   vistas firmadas                     : 16
+   transacciones (ancla changesets)    : 1086 aplicadas · 106 abortadas
+   publicaciones (ancla NEW-03)        : 26 filas en views · 16 rutas canónicas distintas (de 16 regenerables por el motor)
+   diario del juez (ancla de prefijo) : hasta_id 64543 · sha256 f4b21c96c9dbe8da… (+ ssot_meta sin TX_OWNER y tabla views ancladas — fase 5, ADR-015 enmendado)
+   evidencia estable (ancla)           : 614 archivos de 04_Evidencia_Correcciones firmados (auto-superación NEW-A; tgd_logs_v6_fix queda fuera: evidencia viva)
+   herramientas de auditoría (ancla F4) : 26 archivos de 06_Herramientas_Auditor firmados (ADR-053: registro y journal bajo firma)
+   pliego del auditor (ancla NEW-D)   : 10 archivos firmados (README_AUDITOR.md, MANIFEST.json del paquete, FIX_REPORT de la fase — reescribirlos sin re-firmar es ROJO, INSTRUCCIONES_ANCLA)
+   informativo NO ancla (H09)          : sha archivo 922c5be979053600… · 24461312 bytes
+   firma HMAC-SHA256                   : 515bc5ae146416cd…

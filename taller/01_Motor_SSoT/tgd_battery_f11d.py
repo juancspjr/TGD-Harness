@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Autoriza: ADR-012, ADR-027, PDR-009
 # -*- coding: utf-8 -*-
 # tgd_battery_f11d.py — Batería adversarial de Fase 11, familia P27 (JEV V2:
 # el agente real de enrutamiento por inferencia externa con contexto RAG).
@@ -21,7 +22,7 @@ import shutil
 import sqlite3
 import sys
 
-from tgd_battery_f11 import PREFLIGHT, _copia, _nueva, _spec, correr
+from tgd_battery_f11 import PREFLIGHT, _copia, _nueva, _py, _spec, correr
 
 JEV = os.path.join("01_Motor_SSoT", "tgd_jev_api.py")
 
@@ -418,6 +419,47 @@ def _rojos(salida):
     return []
 
 
+_OA_LOG = "_oa_proof.log"
+
+
+def _completar_spec_oA(copia, nombre, bateria):
+    """P1: spec COMPLETADA (task+proof fresco+fase) ANTES del amend."""
+    global _OA_LOG
+    _OA_LOG = f"_oa_proof_{bateria}.log"
+    return _py(copia, (
+        "import json, os, sys\n"
+        "sys.path.insert(0,'01_Motor_SSoT')\n"
+        "import tgd_spec_gob as G\n"
+        "old=json.load(open(" + repr(nombre) + "))\n"
+        "os.makedirs('04_Evidencia_Correcciones', exist_ok=True)\n"
+        "open('04_Evidencia_Correcciones/" + _OA_LOG + "','w').write("
+        "'[CONFORME] O-A fixture proof\\n')\n"
+        "s=G.construir('.', old.get('motivo',''), old.get('operations',[]), "
+        "fase='F22-Q-V8.5', ancla=True, id_tarea=" + repr("OA-" + bateria) + ", "
+        "contract_sync=False, prueba={'log':'" + _OA_LOG + "','bateria':" + repr(bateria) + "})\n"
+        "json.dump(s, open(" + repr(nombre) + ", 'w'), ensure_ascii=False)\n"
+        "print('SPEC_OK')\n"))
+
+
+def _registrar_finding_oA(copia):
+    """P1: hallazgo 'test' que cita el #cid del fixture (ADV)."""
+    return _py(copia, (
+        "import hashlib, sqlite3, sys\n"
+        "sys.path.insert(0,'01_Motor_SSoT')\n"
+        "import tgd_audit as A\n"
+        "c=sqlite3.connect('file:02_Base_Datos/tgd_core.db?mode=ro',uri=True)\n"
+        "cid=c.execute('SELECT MAX(id) FROM changesets').fetchone()[0]\n"
+        "c.close()\n"
+        "sha=hashlib.sha256(open("
+        "'04_Evidencia_Correcciones/" + _OA_LOG + "','rb').read()).hexdigest()\n"
+        "sid=A.abrir_sesion(22,'auditor','fixture-oA','O-A')\n"
+        "A.registrar_hallazgo(sid, 'TEST-OA-'+str(cid), 'test', "
+        "'Fixture O-A cubre #'+str(cid), 'si el ciclo no cierra, el ROJO se nombra', "
+        "'fixture', sha, 'REPRODUCIDO', antes={'log':'04_Evidencia_Correcciones/" + _OA_LOG + "'})\n"
+        "A.cerrar_sesion(sid,'VERDE')\n"
+        "print('FINDING_OK',cid)\n"))
+
+
 def _verde_total(salida):
     m = _VERDE_TOTAL_RE.search(salida)
     return bool(m) and m.group(1) == m.group(2)
@@ -436,29 +478,31 @@ def _p27_13():
             motivo="P27.13: ciclo completo con JEV en el camino",
             expect_hash=padre,
             operations=[{"op": "meta_set", "key": "P27_13", "value": "jev_pasa"}]))
+        _completar_spec_oA(copia, os.path.join(copia, "_ok.json"), "P27.13")
         c_pre, s_pre = correr([sys.executable, PREFLIGHT, "_ok.json",
                                "--agente", "bateria-p27"], cwd=copia)
         c_jev, s_jev = _jev_mock(copia, "_ok.json", 0.2)
         c_am, _ = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_amend.py"),
                           "_ok.json"], cwd=copia)
+        _registrar_finding_oA(copia)
         # F22-I (ADR-038 §OBS-1): el amend avanzó el GSH de la copia; la
         # entrega registrada en deliverables debe re-registrarse para que
         # OBS-1 (delivered == running) siga VERDE en la copia — mismo
         # protocolo que el taller real: cada commit re-ancla su entrega.
         correr([sys.executable, "-c",
-                "import hashlib, sys, sqlite3\n"
+                "import hashlib, json, os, sqlite3, sys, zipfile\n"
                 "sys.path.insert(0, '01_Motor_SSoT')\n"
                 "import tgd_common as C\n"
                 "conn = C.connect()\n"
                 "C.abrir_sesion_escritura(conn)\n"
-                "g = conn.execute(\"SELECT value FROM ssot_meta WHERE "
-                "key='GLOBAL_STATE_HASH'\").fetchone()[0]\n"
+                "g = conn.execute(\"SELECT value FROM ssot_meta WHERE key='GLOBAL_STATE_HASH'\").fetchone()[0]\n"
                 "cs = conn.execute('SELECT MAX(id) FROM changesets').fetchone()[0]\n"
-                "conn.execute('DELETE FROM deliverables WHERE nombre=?', "
-                "('BATERIA_COPIA',))\n"
-                "sha = hashlib.sha256(open('_ok.json', 'rb').read()).hexdigest()\n"
-                "conn.execute('INSERT INTO deliverables (nombre, sha256, gsh, "
-                "changeset_id) VALUES (?,?,?,?)', ('BATERIA_COPIA', sha, g, cs))\n"
+                "zpath = os.path.join(os.path.dirname(os.getcwd()), 'entrega_bateria.zip')\n"
+                "with zipfile.ZipFile(zpath, 'w') as z:\n"
+                "    z.writestr('taller/02_Base_Datos/STATE_MANIFEST.json', json.dumps({'anclajes': {'global_state_hash': g}}))\n"
+                "sha = hashlib.sha256(open(zpath, 'rb').read()).hexdigest()\n"
+                "conn.execute('DELETE FROM deliverables WHERE nombre=?', ('entrega_bateria.zip',))\n"
+                "conn.execute('INSERT INTO deliverables (nombre, sha256, gsh, changeset_id) VALUES (?,?,?,?)', ('entrega_bateria.zip', sha, g, cs))\n"
                 "C.cerrar_sesion_escritura(conn)\n"
                 "conn.close()"], cwd=copia)
         correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_generate_views.py")],

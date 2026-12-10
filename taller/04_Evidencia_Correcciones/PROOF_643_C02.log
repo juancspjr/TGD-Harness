@@ -1,0 +1,9 @@
+TGD PROOF #643 · C02 5/5: gate + evidencia + scope + code-ahead + skill
+[CONFORME] GATE · CIERRE_642 sha ce3cd4074600 == registro paso 50 · 62/62 en 2 corridas
+[CONFORME] EVIDENCIA · defect_log +124 = 2 corridas x 62 checks {'AUDIT_OK': 122, 'FORENSIC_AUDIT': 2} · 61/62 == 61/62
+[CONFORME] GATE · copia con SSOT_VERSION alterada -> exit 1 · META_ANCLA_ROTA
+[CONFORME] SCOPE · README con ADR-014 y seccion de limites
+[CONFORME] SCOPE · README editado -> exit 1 · H01 ROJO
+[CONFORME] CODE-AHEAD · 9/9 con ADR · sin linea Autoriza -> refs vacio · vivo pre-sync NEW-02 (drift detectable)
+[CONFORME] SKILL · 4/4 EJECUTADO con enmienda o contrato (0 sin documento) · copia con rol fantasma -> 1 detectado
+VEREDICTO: CONFORME · C02 5/5

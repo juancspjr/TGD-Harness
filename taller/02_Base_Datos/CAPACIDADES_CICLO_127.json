@@ -1,0 +1,10 @@
+{
+ "version": "ciclo-127",
+ "capacidades": [],
+ "criterios_estado": {
+  "BINARY_ARTIFACT_UNHASHED": [
+   "EJECUTADO",
+   "PROOF_CICLO_127.log"
+  ]
+ }
+}

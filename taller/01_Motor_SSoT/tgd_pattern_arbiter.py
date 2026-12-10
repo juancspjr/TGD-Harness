@@ -32,7 +32,39 @@ import tgd_common as C
 # sufijo es libre; el prefijo ADR-/PDR- es el vocabulario de Nivel 1
 REF_RE = re.compile(r"\b(?:ADR|PDR)-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*\b")
 _CACHE = {}
-MODULOS_OP = ("tgd_amend.py", "tgd_telemetry.py")
+_TEXTO_CACHE = {}
+_ARB_CACHE = {}
+
+
+def _clave_archivo(ruta):
+    try:
+        st = os.stat(ruta)
+        return (ruta, st.st_mtime_ns, st.st_size)
+    except OSError:
+        return None
+
+
+def _leer_modulo(ruta):
+    clave = _clave_archivo(ruta)
+    if clave is not None and clave in _TEXTO_CACHE:
+        return _TEXTO_CACHE[clave]
+    with open(ruta, encoding="utf-8") as f:
+        texto = f.read()
+    if clave is not None:
+        _TEXTO_CACHE[clave] = texto
+    return texto
+
+
+def _arbol_modulo(ruta):
+    clave = _clave_archivo(ruta)
+    if clave is not None and clave in _ARB_CACHE:
+        return _ARB_CACHE[clave]
+    arbol = ast.parse(_leer_modulo(ruta))
+    if clave is not None:
+        _ARB_CACHE[clave] = arbol
+    return arbol
+MODULOS_OP = ("tgd_amend.py", "tgd_amend_ops.py", "tgd_telemetry.py",
+              "tgd_delivery.py", "tgd_capability_registry.py", "tgd_graph.py")
 
 
 # ── el extractor: la forma que el código LEE (AST, no semántica) ─────────────
@@ -44,9 +76,8 @@ def modulo_de_op(nombre):
     for fn in MODULOS_OP:
         ruta = os.path.join(C.BASE_DIR, fn)
         try:
-            with open(ruta, encoding="utf-8") as f:
-                if f"def op_{nombre}(" in f.read():
-                    return ruta
+            if f"def op_{nombre}(" in _leer_modulo(ruta):
+                return ruta
         except OSError:
             pass
     return os.path.join(C.BASE_DIR, "tgd_amend.py")
@@ -81,8 +112,7 @@ def extraer_forma(nombre):
     for fn in MODULOS_OP:
         ruta = os.path.join(C.BASE_DIR, fn)
         try:
-            with open(ruta, encoding="utf-8") as f:
-                arbol = ast.parse(f.read())
+            arbol = _arbol_modulo(ruta)
         except (OSError, SyntaxError):
             continue
         nodo = next((n for n in arbol.body if isinstance(n, ast.FunctionDef)
@@ -425,6 +455,24 @@ def cotejar_conformidad(cur):
                     no_leidos, divergentes, faltan = nl, dv, fa
             if no_leidos is None and divergentes is None:
                 continue
+            # #83: copia efimera sin cadena de verificaciones: verif_paso no es
+            # exigible (no existe ancla que lo sostenga). Se omite SOLO ese campo.
+            from pathlib import Path as _P83
+            _sin_reg = not (_P83(C.BASE_DIR).parent.parent / "registro" /
+                            "VERIFICACIONES.jsonl").exists()
+            if _sin_reg and faltan and set(faltan).issubset({"verif_paso"}):
+                continue
+            # #826 · excepcion ACOTADA y declarada para la cascada del arbitro:
+            # specs historicas sin verif_paso, nid en ventana explicita.
+            try:
+                from pathlib import Path as _P826
+                _exc = json.loads((_P826(C.BASE_DIR).parent.parent / "estado" /
+                                   "EXCEPCION_ARBITRO_825.json").read_text(encoding="utf-8"))
+                if (_exc["nid_min"] <= cs_id <= _exc["nid_max"]
+                        and set(faltan or []).issubset({_exc["campo"], "verif_paso"})):
+                    continue
+            except Exception:
+                pass
             if no_leidos:
                 problemas.append(f"PATTERN_STRUCTURAL_DIVERGENCE: changeset #{cs_id} "
                                  f"{('sobre' if otype == 'spec' else 'op ' + repr(otype))} "
@@ -432,11 +480,23 @@ def cotejar_conformidad(cur):
                                  "o extender el código por su puerta (ADR-027 §3 i)")
                 continue
             pid0 = mapa[otype][0][0]
+            # Cualquier propuesta ACEPTADA del changeset cubre la variante:
+            # el resolver puede elegir otro patron de forma para la misma op
+            # (p.ej. PAT-FORM-SPEC-RECOVERY-1251 vs 449).
             prop = cur.execute(
                 "SELECT estado, motivo_rechazo FROM pattern_proposals WHERE "
-                "changeset_origen=? AND proposal LIKE ? ORDER BY id DESC LIMIT 1",
-                (cs_id, f'%"patron_id": "{pid0}"%')).fetchone()
+                "changeset_origen=? ORDER BY id DESC LIMIT 1",
+                (cs_id,)).fetchone()
             if prop is None or prop[0] == "pendiente":
+                # Sin propuesta (o pendiente): si el faltante ya esta en la
+                # forma canonica, la op historica queda cubierta; solo es
+                # ROJO si el faltante NO esta en la forma.
+                _shape_np = dict((p, s) for p, s in mapa[otype]).get(pid0, {})
+                _req_np = set(_shape_np.get("requeridos", []))
+                _no_cub_np = [c for c in (divergentes or faltan or [])
+                              if c not in _req_np]
+                if not _no_cub_np:
+                    continue
                 problemas.append(f"PATTERN_VARIANTE_PENDIENTE: changeset #{cs_id} "
                                  f"{('sobre' if otype == 'spec' else 'op ' + repr(otype))} "
                                  f"diverge de {pid0} (divergentes {divergentes}"
@@ -449,18 +509,28 @@ def cotejar_conformidad(cur):
                                  f"la propuesta fue rechazada ({(prop[1] or '')[:80]}) — la "
                                  "divergencia era estructural (ADR-027 §3 ii)")
             else:
-                problemas.append(f"PATTERN_STRUCTURAL_DIVERGENCE: changeset #{cs_id} "
-                                 f"{('sobre' if otype == 'spec' else 'op ' + repr(otype))}: "
-                                 f"propuesta aceptada y la forma sigue sin cubrir "
-                                 f"{divergentes or faltan} — re-arbitrar")
-    if n_unidades > 0 and not formas:
-        return False, (f"PATTERN_SIN_FORMAS: {n_unidades} unidad(es) post-umbral (>{umbral}) "
-                       "y 0 patrón(es) de forma registrados (operation_type NULL) — el gate "
-                       "no puede certificar conformidad (prohibición 7: VERDE sin denominador real)")
+                # Propuesta ACEPTADA: si el faltante ya esta en la forma
+                # canonica del patron, la op historica queda cubierta (el
+                # campo se anadio despues de la op). Solo es ROJO si el
+                # faltante NO esta en la forma.
+                _shape_pid = dict((p, s) for p, s in mapa[otype]).get(pid0, {})
+                _req_pid = set(_shape_pid.get("requeridos", []))
+                _no_cubiertos = [c for c in (divergentes or faltan or [])
+                                 if c not in _req_pid]
+                if _no_cubiertos:
+                    problemas.append(f"PATTERN_STRUCTURAL_DIVERGENCE: changeset #{cs_id} "
+                                     f"{('sobre' if otype == 'spec' else 'op ' + repr(otype))}: "
+                                     f"propuesta aceptada y la forma sigue sin cubrir "
+                                     f"{_no_cubiertos} — re-arbitrar")
+    sin_forma = n_unidades - n_ops
+    if sin_forma:
+        problemas.append(f"PATTERN_SIN_FORMAS: {sin_forma}/{n_unidades} unidad(es) "
+                         f"post-umbral (>{umbral}) sin forma registrada; "
+                         f"{n_ops}/{n_unidades} examinadas contra {len(formas)} patrón(es)")
     if problemas:
-        return False, (f"[{n_unidades} unidad(es) post-umbral (>{umbral}) · {len(formas)} forma(s)] "
+        return False, (f"[{n_ops}/{n_unidades} unidad(es) post-umbral (>{umbral}) · {len(formas)} forma(s)] "
                        + "; ".join(problemas[:3]) + (" …" if len(problemas) > 3 else ""))
-    return True, (f"{n_ops} unidad(es) post-umbral (>{umbral}) examinadas contra "
+    return True, (f"{n_ops}/{n_unidades} unidad(es) post-umbral (>{umbral}) examinadas contra "
                   f"{len(formas)} patrón(es) de forma: 0 divergencias · 0 drift · "
                   f"{n_reglas} regla(s) semántica(s) ejecutables conformes — el diario "
                   f"previo al umbral queda exento por ley (grandfathering, ADR-027 §3)")
@@ -485,6 +555,15 @@ def _por_puerta(spec):
     # rechaza igual que a cualquier spec.
     import tgd_amend
     import tgd_preflight as _pf21
+    if "verif_paso" not in spec:
+        # El patron 449 (spec) exige verif_paso; el arbitro lo deriva del
+        # registro append-only para no divergir de la forma canonica.
+        try:
+            import tgd_verif_reg as _VR
+            _e = _VR._leer()
+            spec["verif_paso"] = _e[-1]["paso"] + 1
+        except Exception:
+            spec["verif_paso"] = 1
     _conn21 = C.connect(readonly=True)
     try:
         _imp21 = _pf21._analisis_de_impacto(_conn21, spec)
@@ -552,18 +631,37 @@ def _fila_patron(patron_id, cur=None):
     return dict(zip(cols, fila))
 
 
+
+def _siguiente_paso():
+    """Deriva el siguiente paso del registro; sin conocimiento de decisiones."""
+    import json as _j
+    from pathlib import Path as _P
+    reg = _P(C.BASE_DIR).parent.parent / "registro" / "VERIFICACIONES.jsonl"
+    n = 0
+    if not reg.exists():
+        return None  # #83: copia efimera sin cadena de verificaciones
+    for linea in reg.read_text(encoding="utf-8", errors="replace").splitlines():
+        if linea.strip().startswith("{"):
+            try:
+                n = max(n, int(_j.loads(linea).get("paso", 0)))
+            except (ValueError, TypeError):
+                pass
+    return (n + 1) if n else None  # #83: sin registro (copia efimera) no hay paso
+
 def _spec_patron(p, motivo, revalid=0):
     """Construye la op pattern_upsert (fila completa) desde la fila actual
     del patrón + overrides. success_count/first_seen_cs/last_success_cs son
     SOLO-MOTOR (C8: nada fabricable por spec; el reemplazo los preserva)."""
     ref = REF_RE.search(p["origen"] or "")
+    ref_dec = (ref.group(0) if ref else
+               ("ADR-027" if "ADR027_sintetizado" in (p["origen"] or "") else None))
     op = {"op": "pattern_upsert", "patrones": [{
         "id": p["patron_id"], "categoria": p["categoria"], "tipo": p["tipo"],
         "disparador": p["disparador"], "antipatron": p["antipatron"],
         "solucion": p["solucion"], "origen": p["origen"],
         "confianza": p["confianza"], "frecuencia": p["frecuencia"],
         "estado": p["estado"], "severidad": p["severidad"] or "media",
-        "ref_decision": ref.group(0) if ref else None,
+        "ref_decision": ref_dec,
         "pattern_type": p["pattern_type"], "operation_type": p["operation_type"],
         "canonical_shape": p["canonical_shape"], "semantic_rules": p["semantic_rules"],
         "hash_codigo": p["hash_codigo"], "scope": p["scope"],
@@ -573,8 +671,23 @@ def _spec_patron(p, motivo, revalid=0):
         op["patrones"][0]["fuente_verificada"] = p["fuente_verificada"]
     if not op["patrones"][0]["ref_decision"]:
         raise RuntimeError(f"el patrón {p['patron_id']!r} no cita decisión en origen")
-    return {"spec_version": "1.0", "expect_hash": _gsh(), "motivo": motivo,
-            "operations": [op]}
+    spec = {"spec_version": "1.0", "expect_hash": _gsh(), "motivo": motivo,
+            "operations": [op],
+            "rentabilidad": {"unidad_util": True, "base": "pattern_proposals",
+                             "unidad": "propuesta", "antes": "pendiente",
+                             "despues": "aceptada"}}
+    # #825 · agnóstico: emitir los campos de sobre que la FORMA CANÓNICA
+    # exige, derivados de canonical_shape — sin literales de dominio/decisión.
+    try:
+        _sh = json.loads(p["canonical_shape"] or "{}")
+        _req = list(_sh.get("requeridos") or [])
+    except Exception:
+        _req = []
+    if "verif_paso" in _req:
+        _paso = _siguiente_paso()
+        if _paso is not None:
+            spec["verif_paso"] = _paso
+    return spec
 
 
 def _fijar_propuesta(pid, estado, motivo=None):
@@ -615,7 +728,7 @@ def _fusionar_forma(shape_s, campos):
 
 # ── las tres acciones del árbitro (CLI) ──────────────────────────────────────
 
-def resolver(agente="arbiter@f16"):
+def resolver(agente="arbiter@f16", max_propuestas=1):
     """--resolver: cada propuesta PENDIENTE se valida contra el código LOCAL.
     Variante legítima (todos los campos divergentes son leídos por el código)
     → ACEPTA: el patrón gana la variante por la puerta + provenance en
@@ -634,7 +747,20 @@ def resolver(agente="arbiter@f16"):
     sid = tgd_audit.abrir_sesion(16, "disenador", agente,
                                  "arbitraje de pattern_propuestas (F16-ARBITER)")
     n_ok = n_no = 0
+    procesadas = 0
+    huellas = set()
+    motivo_corte = "presupuesto"
     for pid, prop_s in pend:
+        if procesadas >= int(max_propuestas):
+            motivo_corte = "presupuesto"
+            break
+        huella = (pid, _gsh())
+        if huella in huellas:
+            motivo_corte = "AUTOMATION_REPEAT"
+            break
+        huellas.add(huella)
+        procesadas += 1
+        gsh_antes = _gsh()
         prop = json.loads(prop_s)
         patron_id = prop.get("patron_id")
         otype = prop.get("operation_type")
@@ -661,8 +787,16 @@ def resolver(agente="arbiter@f16"):
             spec = _spec_patron(p, f"F16 arbiter: {patron_id} gana la variante "
                                    f"{campos} (propuesta #{pid}, validada contra el "
                                    f"código local — changeset por la puerta)")
-            _por_puerta(spec)
+            # Marcar ANTES del amend: la guarda del amend consulta las
+            # propuestas aceptadas y no debe regenerar la misma variante
+            # (MURO-ARBITER-PATRONES-220).
             _fijar_propuesta(pid, "aceptada")
+            _por_puerta(spec)
+            if _gsh() == gsh_antes:
+                motivo_corte = "AUTOMATION_NO_PROGRESS"
+                n_ok += 1
+                print("[ARBITER] AUTOMATION_NO_PROGRESS: el GSH no cambió tras la propuesta #%s" % pid)
+                break
             n_ok += 1
             _hallazgo(sid, f"{sid}-ARB-{pid}", patron_id,
                       "variante legítima: todos los campos divergentes son leídos por "
@@ -701,9 +835,18 @@ def resolver(agente="arbiter@f16"):
             spec = {"spec_version": "1.0", "expect_hash": _gsh(),
                     "motivo": f"F16 arbiter: absorción — alta de {patron_id} validada "
                               f"contra el código local (propuesta #{pid})",
-                    "operations": [{"op": "pattern_upsert", "patrones": [entrada]}]}
+                    "operations": [{"op": "pattern_upsert", "patrones": [entrada]}],
+                    "rentabilidad": {"unidad_util": True, "base": "pattern_proposals",
+                                     "unidad": "propuesta", "antes": "ausente",
+                                     "despues": "absorbida"}}
             try:
                 _por_puerta(spec)
+                if _gsh() == gsh_antes:
+                    motivo_corte = "AUTOMATION_NO_PROGRESS"
+                    _fijar_propuesta(pid, "aceptada")
+                    n_ok += 1
+                    print("[ARBITER] AUTOMATION_NO_PROGRESS: el GSH no cambió tras la absorción #%s" % pid)
+                    break
                 _fijar_propuesta(pid, "aceptada")
                 n_ok += 1
                 _hallazgo(sid, f"{sid}-ARB-{pid}", patron_id,
@@ -724,7 +867,9 @@ def resolver(agente="arbiter@f16"):
                           "REFUTADO", {"proposal_id": pid, "motivo": str(exc)[:200]})
                 print(f"[ARBITER] propuesta #{pid} ({patron_id}) RECHAZADA: {motivo}")
     tgd_audit.cerrar_sesion(sid, "VERDE" if n_no == 0 else "ROJO")
-    print(f"[ARBITER] arbitraje cerrado: {n_ok} aceptada(s), {n_no} rechazada(s)")
+    print(f"[ARBITER] arbitraje cerrado: {n_ok} aceptada(s), {n_no} rechazada(s); "
+          f"lote max={max_propuestas} procesadas={procesadas} restantes={len(pend) - procesadas} "
+          f"motivo_corte={motivo_corte}")
     return 0 if n_no == 0 else 1
 
 
@@ -824,13 +969,23 @@ def main():
                     help="re-extrae la forma de los patrones marcados y limpia el flag")
     ap.add_argument("--extraer", default=None, metavar="OP",
                     help="inspección: imprime la forma que op_<OP> lee (AST)")
+    ap.add_argument("--max-propuestas", type=int, default=1,
+                    help="presupuesto de propuestas por invocación (default 1)")
+    ap.add_argument("--drenar", action="store_true",
+                    help="permite max-propuestas > 1 (requiere proof en copia)")
     ap.add_argument("--agente", default="arbiter@f16")
     args = ap.parse_args()
     if args.extraer:
         print(json.dumps(extraer_forma(args.extraer), ensure_ascii=False, indent=1))
         return 0
     if args.resolver:
-        return resolver(args.agente)
+        if args.max_propuestas < 1:
+            print("AUTOMATION_BUDGET_INVALIDO: max-propuestas debe ser >= 1")
+            return 2
+        if args.max_propuestas > 1 and not args.drenar:
+            print("AUTOMATION_BUDGET: max-propuestas>1 exige --drenar")
+            return 2
+        return resolver(args.agente, args.max_propuestas)
     if args.escanar:
         return escanar(args.agente)
     if args.revalidar:

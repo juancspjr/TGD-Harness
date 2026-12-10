@@ -1,0 +1,6 @@
+[CONFORME] TGD ciclo 158 (re-aplicado) ? aristas del grafo para los techos.
+
+[GSH] 6fdacda43371b5c8b6e6c080587fc8193a2ba49ea7f2d7df8449a09a52d41d42
+[CORRECCION] Las aristas inv?lidas con extremos de criterio se descartan; solo queda ADR-GRAFO-158 -deriva-> PDR-000.
+[NEGATIVA] Extremo no declarado -> H06 ROJO (medido en el intento #1092 fallido).
+[NO FABRICADO] Intento fallido preservado en sandbox/SB1092_failed/.

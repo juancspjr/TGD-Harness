@@ -1,0 +1,4 @@
+[CONFORME] P31 1814: drift de op_meta_set -> validate ROJO PATTERN_DRIFT_STALE; --escanar marca (1); --revalidar re-extrae (1); validate vuelve a su base (5 ROJO = 6 previos)
+[CONFORME] ARBITER 1814: el origen "ADR027_sintetizado" se resuelve a ADR-027 SOLO para el ref_decision de la op; el origen queda sintetizado (sin id crudo, la boveda no fuga); el escanar/revalidar cubren los 32 patrones de operacion + el test
+[CONFORME] ARBITER 1814 NEGATIVO: un origen sin ADR y sin el label sintetizado sigue abortando "no cita decision"; no se amnistia
+[CONFORME] ARBITER 1814: P31 pasa con el codigo nuevo; no se reescribe ningun origen; la boveda queda 55/55

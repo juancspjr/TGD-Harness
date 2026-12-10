@@ -1,0 +1,12 @@
+[CONFORME] EVAL3 1816: el M3 ejecuta TRES lados por regla del descriptor; ninguna regla se acredita con el solo positivo
+[CONFORME] EVAL3 generico/R-MIN-01: positiva 0/0 universo 3 · negativa ROJA 1 (>= 1) · ausencia universo 0 acreditable=False · EVAL3=EJECUTADO
+[CONFORME] EVAL3 generico/R-MIN-02: positiva 0/0 universo 3 · negativa ROJA 1 (>= 1) · ausencia universo 0 acreditable=False · EVAL3=EJECUTADO
+[CONFORME] EVAL3 generico/R-MIN-03: positiva 0/0 universo 3 · negativa ROJA 1 (>= 1) · ausencia universo 0 acreditable=False · EVAL3=EJECUTADO
+[CONFORME] EVAL3 fixture_alterno/R-ALT-01: positiva 0/0 universo 2 · negativa ROJA 1 (>= 1) · ausencia universo 0 acreditable=False · EVAL3=EJECUTADO
+[CONFORME] EVAL3 fixture_alterno/R-ALT-02: positiva 0/0 universo 2 · negativa ROJA 1 (>= 1) · ausencia universo 0 acreditable=False · EVAL3=EJECUTADO
+[CONFORME] EVAL3 NEGATIVO fixture_negativo/R-NEG-01: la mutacion declarada NO produce ROJA (0 < 1); EVAL3=REFUTADO; el runner aborto el plan (exit 1) y no genero spec
+[CONFORME] EVAL3 AUSENCIA: con las tablas vaciadas el universo es 0 y el criterio NO se acredita; el guard exige universo_minimo >= 1 (anti-vacuidad)
+[CONFORME] EVAL3 SEED: criterios_estado_eval3.json cita m3_cotejos.json sha c064c93b04ab…; la op criteria_evidence_upsert rehashea y exige el lado observado antes de EJECUTADO (3 criterio(s) de capacidad)
+[CONFORME] EVAL3 SANDBOX2 SB1831: A==B · GSH fcea94e8b0fe… · changeset #1831 · EVAL3-POSITIVA/NEGATIVA/AUSENCIA EJECUTADO con fuente 'EVAL3 ... m3 c064c93b04ab…'
+[CONFORME] EVAL3 SIN HARDCODEO: el runner itera descriptor.reglas y no cita R-MIN/R-ALT/R-NEG; el fixture alterno (tabla stock, columnas pieza/cantidad/minimo, 2 reglas) corre por el mismo motor
+[CONFORME] EVAL3 BATERIA: BATERIA_222_FINAL2.log 97/97; sha256 ef9ce62dd433…

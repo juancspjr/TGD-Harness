@@ -1,0 +1,8 @@
+[FALLA] CHECKPOINTS-CORE-1246
+PRECHECK={"schema": "14", "checkpoints": false, "defect": 64605}
+VALIDATE={"veredicto": "VERDE", "n_conformes": 64, "n_total": 64, "rojos": [], "gsh": "270418adb2c2ba93e3edfb71637099066b7d05ac7af8bc5afc4c4df7be979136", "toctou": false}
+VALIDATE_DIARIO={"veredicto": "VERDE", "n_conformes": 64, "n_total": 64, "rojos": [], "gsh": "270418adb2c2ba93e3edfb71637099066b7d05ac7af8bc5afc4c4df7be979136", "toctou": false}
+SELLADO={"gsh": "270418adb2c2ba93e3edfb71637099066b7d05ac7af8bc5afc4c4df7be979136", "bloques": 5, "cobertura": 11, "defect_max": 64669, "defect_cubierto": 64669}
+BATERIA=96/97
+BATERIA_FALLOS=["[FALLA] P11 · DIARIO-ANCLADO: reescribir el diario del juez vía API del motor (A4)", "el bypass no confirm? mutaci?n (ELETE FROM defect_log WHERE estado='ROJO'\")"]
+VEREDICTO=FALLA

@@ -1,0 +1,10 @@
+[CONFORME] TGD #1045 · REPOSITORY_BYPASS: capas de produccion sin SQL directo.
+
+[GSH] 59fb0e53d522507d28318a5860c43f8fe77e2273e3e2eea558ab44e145e63c25
+[POSITIVA] 44 modulos de produccion escaneados; 0 con sqlite3 directo.
+[ALLOWLIST] tgd_common.py y tgd_persistence_adapter.py (adaptadores).
+[HARNESS EXCLUIDO] tgd_battery*.py, tgd_ciclo.py, tgd_microtest_f11.py.
+[NEGATIVA] modulo sintetico con import sqlite3 + connect: 1 detectado(s).
+[ADAPTADOR] tgd_capability_check._db() y el adaptador devuelven el mismo GSH;
+la lectura sigue siendo mode=ro y el comportamiento es identico.
+[NO FABRICADO] Arbol de modulos y GSH leidos del disco y del SSoT.

@@ -1,0 +1,5 @@
+H25_AST_ALEATORIEDAD={"imports": [], "llamadas": [], "ok": true}
+H25_NEGATIVA_DETECTOR={"imports": ["random"], "llamadas": ["Random"], "ok": true}
+H25_ORDEN_DETERMINISTA={"sorts": ["avisos.sort(key=lambda a: (-a['peso'], -a['frecuencia'], a['id']))"], "ramas_exploracion": [], "ok": true}
+H25_FUENTE_HISTORICA={"deuda_en_vista": true, "random_en_vista": true, "ok": true}
+VEREDICTO=VERDE

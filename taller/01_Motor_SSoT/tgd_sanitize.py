@@ -38,12 +38,25 @@ SALIDA_DEFAULT = os.path.join(ONBOARDING, "TGD_Core_Clean.zip")
 CLAVE_VIEJA = b"TGD3-SSoT-CLAVE-RAIZ-2026-DECLARATIVA-H15"
 
 
-def _correr(cmd, cwd):
-    r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+def _correr(cmd, cwd, env=None):
+    r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, env=env)
     return r.returncode, (r.stdout or "") + (r.stderr or "")
 
 
-def _construir_db(staging, dump_esquema):
+def _migrados_vivos():
+    try:
+        _c = C.connect(readonly=True)
+        _f = _c.execute("SELECT value FROM ssot_meta WHERE key='ADAPTER_MIGRADOS'").fetchone()
+        C.cerrar_lector(_c)
+        return _f[0] if _f else "[]"
+    except Exception:
+        return "[]"
+
+
+_MIGRADOS_VAL = _migrados_vivos()
+
+
+def _construir_db(staging, dump_esquema, env=None):
     """Crea la base del núcleo con el PROPIO motor del núcleo (clave nueva):
     el ESQUEMA VIVO del taller (DDL completo evolucionado por todos los
     changesets — las constantes SCHEMA/SCHEMA_V2 históricas no bastan porque
@@ -65,6 +78,8 @@ def _construir_db(staging, dump_esquema):
         "conn.execute(\"INSERT INTO ssot_meta VALUES ('FUNDACION', "
         + repr(datetime.date.today().isoformat()) + ")\")\n"
         "conn.execute(\"INSERT INTO ssot_meta VALUES ('TX_OWNER', '')\")\n"
+        "conn.execute(\"INSERT INTO ssot_meta VALUES ('ADAPTER_MIGRADOS', ?)\", "
+        + repr((_MIGRADOS_VAL,)) + ")\n"
         "C.sellar_app_id(conn)\n"
         "conn.commit()\n"
         "C.crear_guard_triggers(conn)\n"
@@ -81,13 +96,13 @@ def _construir_db(staging, dump_esquema):
         "C.cerrar_sesion_escritura(conn)\n"
         "C.checkpoint_cerrado(conn)\n"
         "print('NUCLEO_DB_OK contratos=%d hash=%s' % (n, h1[:16]))\n")
-    code, out = _correr([sys.executable, "-c", codigo], cwd=staging)
+    code, out = _correr([sys.executable, "-c", codigo], cwd=staging, env=env)
     if code != 0 or "NUCLEO_DB_OK" not in out:
         raise RuntimeError(f"la construcción de la base del núcleo falló:\n{out[-800:]}")
     return out.strip().splitlines()[-1]
 
 
-def _verificar(staging):
+def _verificar(staging, env=None, clave_taller=b"", clave_nueva=b""):
     """Chequeos fail-closed sobre una COPIA (el núcleo entregado queda
     prístino: el validador escribe en el diario del juez)."""
     chequeo = tempfile.mkdtemp(prefix="tgd_core_check_")
@@ -95,16 +110,19 @@ def _verificar(staging):
     shutil.copytree(staging, copia,
                     ignore=shutil.ignore_patterns("__pycache__", "*.db-wal", "*.db-shm"))
     try:
-        # (1) la clave del taller no viaja en el núcleo
+        # (1) la clave del taller no viaja en el núcleo (ni la nueva en el zip)
+        claves = [CLAVE_VIEJA] + [c for c in (clave_taller, clave_nueva) if c]
         for raiz, _dirs, archivos in os.walk(copia):
             for nombre in archivos:
                 with open(os.path.join(raiz, nombre), "rb") as f:
-                    if CLAVE_VIEJA in f.read():
-                        raise RuntimeError(f"la clave raíz del TALLER aparece en {nombre} — "
-                                           "el núcleo NO puede salir con la clave de origen")
+                    dato = f.read()
+                for clave in claves:
+                    if clave and clave in dato:
+                        raise RuntimeError(f"una clave raíz aparece en {nombre} — "
+                                           "el núcleo NO puede salir con claves en el zip")
         # (2) tablas gobernadas vacías (excepto contracts) y diarios limpios
-        import sqlite3
-        conn = sqlite3.connect(os.path.join(copia, "02_Base_Datos", "tgd_core.db"))
+        import tgd_persistence_adapter as _PERS
+        conn = _PERS.connect(readonly=False, raiz=copia)
         for tabla, _orden in C.TABLES:
             n = conn.execute(f"SELECT COUNT(*) FROM {tabla}").fetchone()[0]
             if tabla == "contracts":
@@ -119,7 +137,7 @@ def _verificar(staging):
             raise RuntimeError("el núcleo debe salir sin publicaciones")
         conn.close()
         # (3) raíz de confianza VERDE; los checks de datos ROJO por diseño (H20)
-        cv, ov = _correr([sys.executable, "01_Motor_SSoT/tgd_validate.py"], cwd=copia)
+        cv, ov = _correr([sys.executable, "01_Motor_SSoT/tgd_validate.py"], cwd=copia, env=env)
         for nuevo in ("NEW-01", "NEW-02", "NEW-03"):
             if f"[VERDE] {nuevo}" not in ov:
                 raise RuntimeError(f"la raíz de confianza del núcleo no nace VERDE: {nuevo}\n"
@@ -138,12 +156,12 @@ def _verificar(staging):
             "separators=(',', ':'))\n"
             "ok = C.verificar_firma_manifiesto(canon, man['firma']['digest'])\n"
             "print('FIRMA_NUCLEO_OK' if ok else 'FIRMA_NUCLEO_ROTA')\n")
-        cf, of = _correr([sys.executable, "-c", codigo], cwd=copia)
+        cf, of = _correr([sys.executable, "-c", codigo], cwd=copia, env=env)
         if cf != 0 or "FIRMA_NUCLEO_OK" not in of:
             raise RuntimeError(f"la firma del manifiesto del núcleo no verifica:\n{of[-400:]}")
         # (5) contratos del núcleo sin drift
         cc, oc = _correr([sys.executable, "01_Motor_SSoT/tgd_contract_scan.py", "--verificar"],
-                         cwd=copia)
+                         cwd=copia, env=env)
         if cc != 0 or "0 drift(s)" not in oc:
             raise RuntimeError(f"contract_scan del núcleo con drifts:\n{oc[-400:]}")
         linea_rojo = next((l for l in ov.splitlines() if l.startswith("VEREDICTO:")), "")
@@ -166,8 +184,8 @@ def main():
         # 0) volcar el ESQUEMA VIVO del taller (DDL completo de sqlite_master:
         #    tablas e índices, sin disparadores — el guard del núcleo se crea
         #    fresco con el mismo guard_esperado)
-        import sqlite3
-        con_w = sqlite3.connect(f"file:{C.DB_PATH}?mode=ro", uri=True)
+        import tgd_persistence_adapter as _PERS
+        con_w = _PERS.connect(readonly=True)
         ddl = [f[0] + ";" for f in con_w.execute(
             "SELECT sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' "
             "AND sql IS NOT NULL ORDER BY name")]
@@ -177,33 +195,27 @@ def main():
         dump_esquema = os.path.join(staging_padre, "_schema_dump.sql")
         with open(dump_esquema, "w", encoding="utf-8") as f:
             f.write("\n".join(ddl) + "\n")
-        # 1) motor completo, sin pycache; tgd_common parcheado con clave NUEVA.
-        # tgd_sanitize.py NO viaja en el núcleo: su auto-verificación lleva el
-        # LITERAL de la clave del taller (CLAVE_VIEJA) para detectar fugas, y
-        # ese literal no puede salir del taller (lo delata el propio chequeo 1).
-        # El vaciado es una herramienta del taller, no del núcleo.
+        # 1) motor completo, sin pycache; la clave nueva viaja SOLO por entorno
+        #    (v17): no se escribe en el código ni en el zip.
         clave_nueva = os.urandom(32)
+        clave_hex = clave_nueva.hex()
+        env_nueva = dict(os.environ, TGD_CLAVE_RAIZ=clave_hex)
         for nombre in sorted(os.listdir(MOTOR)):
             if not nombre.endswith(".py") or nombre == "tgd_sanitize.py":
                 continue
-            with open(os.path.join(MOTOR, nombre), "rb") as f:
-                contenido = f.read()
-            if nombre == "tgd_common.py":
-                parche = b'CLAVE_RAIZ = bytes.fromhex("' + clave_nueva.hex().encode() + b'")'
-                contenido, n = re.subn(rb'CLAVE_RAIZ = b"[^"]*"', parche, contenido, count=1)
-                if n != 1:
-                    raise RuntimeError("no se encontró la línea CLAVE_RAIZ a parchear")
-            with open(os.path.join(staging, "01_Motor_SSoT", nombre), "wb") as f:
-                f.write(contenido)
+            shutil.copyfile(os.path.join(MOTOR, nombre),
+                            os.path.join(staging, "01_Motor_SSoT", nombre))
         shutil.copyfile(SKILL, os.path.join(staging, "SKILL_TGD_ONBOARDING.md"))
-        # 2) base del núcleo con su propio motor y su clave nueva
-        resumen_db = _construir_db(staging, dump_esquema)
+        # 2) base del núcleo con su propio motor y su clave nueva (por entorno)
+        resumen_db = _construir_db(staging, dump_esquema, env_nueva)
         # 3) manifiesto firmado por el núcleo (publicación vacía, DEUDA-H20)
-        code, out = _correr([sys.executable, "01_Motor_SSoT/tgd_manifest.py", "--publicar"], cwd=staging)
+        code, out = _correr([sys.executable, "01_Motor_SSoT/tgd_manifest.py", "--publicar"],
+                            cwd=staging, env=env_nueva)
         if code != 0:
             raise RuntimeError(f"el núcleo no pudo firmar su manifiesto:\n{out[-800:]}")
-        # 4) verificaciones fail-closed sobre copia
-        linea_rojo = _verificar(staging)
+        # 4) verificaciones fail-closed sobre copia (clave del taller y nueva)
+        linea_rojo = _verificar(staging, env_nueva,
+                                os.environ.get("TGD_CLAVE_RAIZ", "").encode(), clave_hex.encode())
         # 5) zip (el núcleo prístino, sin la corrida de verificación)
         os.makedirs(ONBOARDING, exist_ok=True)
         salida = sys.argv[1] if len(sys.argv) > 1 else SALIDA_DEFAULT
@@ -218,7 +230,13 @@ def main():
         print("[SANITIZE] TGD_Core_Clean.zip listo (Fase F, DEUDA-H20):")
         print(f"   {resumen_db}")
         print("   clave raíz del taller   : AUSENTE del núcleo (verificado byte a byte)")
-        print(f"   clave raíz del núcleo   : nueva, os.urandom(32), solo en su tgd_common.py")
+        clave_path = salida + ".key"
+        if os.path.exists(clave_path):
+            os.remove(clave_path)
+        with open(clave_path, "w", encoding="utf-8") as f:
+            f.write(clave_hex + "\n")
+        print(f"   clave raíz del núcleo   : nueva, os.urandom(32), en "
+              f"{os.path.relpath(clave_path, RAIZ)} (canal separado; NO viaja en el zip)")
         print("   datos del taller        : 0 filas en tablas gobernadas; diarios limpios "
               "(1 changeset de fundación)")
         print(f"   validador sobre el núcleo: {linea_rojo or '(sin veredicto)'} — "

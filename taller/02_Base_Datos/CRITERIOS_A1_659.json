@@ -1,0 +1,8 @@
+{
+ "criterios_estado": {
+  "CRIT-083-3": [
+   "EJECUTADO",
+   "PROOF_659_A1.log: validate imprime 'post-umbral #316' (ADR-050); UMBRAL_INTEGRIDAD=316 y UMBRAL_CHANGESET=289 intactos; veredicto VERDE antes y después"
+  ]
+ }
+}

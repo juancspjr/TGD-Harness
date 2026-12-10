@@ -1,0 +1,4 @@
+[CONFORME] TGD #1127 ? anclaje GATE-PLAN de #1124.
+
+[CAUSA] #1124 re-ancl? PAT-FORM-CHAIN-001 sin tarea de cierre.
+[REPARO] TAREA-1124 y TAREA-1127 completadas, cada una a su changeset.

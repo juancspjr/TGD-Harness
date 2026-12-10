@@ -1,0 +1,5 @@
+[CONFORME] TGD #1119 ? alta formal de TGD_Audit_Package_v10.zip.
+
+[ZIP] TGD_Audit_Package_v10.zip ? 8589256 B ? sha256 a3e84a84039ecc633df0d5907f0e9d006a42b9db804ceb5e8cb59858481acec5
+[GSH] 60f16158608f2db745fdf465db57d5628578c1994f33469df445a8fea2c13148
+[REGLA] delivery_insert exige archivo, sha y GSH; no sobrescribe v8.

@@ -1,0 +1,1288 @@
+{
+ "expect_hash": "581a2a685c2c729bd6b1ac6ed7d7fa2482bc52f5fd918f76e5c3d9888d30bac7",
+ "impacto": {
+  "no_visibles": [
+   "ADR-T14-PROMO_HUB-001",
+   "d_comentarios",
+   "d_efectos",
+   "d_enlaces",
+   "d_media",
+   "d_metricas",
+   "d_perfiles",
+   "d_promo_hub_fuentes",
+   "d_secciones",
+   "d_sitio",
+   "d_sustituciones",
+   "p_comentarios",
+   "p_efectos",
+   "p_enlaces",
+   "p_media",
+   "p_metricas",
+   "p_perfiles",
+   "p_promo_hub_fuentes",
+   "p_secciones",
+   "p_sitio",
+   "p_sustituciones"
+  ],
+  "nodos": [],
+  "nodos_transitivos": []
+ },
+ "motivo": "F22-Q-V47 (runner T14, dominio promo_hub): absorción automática vía mecanismos M0-M4 — 24 regla(s), 10 proceso(s) de ingesta, 10 almacén(es), evaluador promo-evaluador@dominio (nivel medicion_reproducible); fuentes ancladas por M1 (9); EVAL3 24/24 EJECUTADO (positiva+negativa ROJA+ausencia).",
+ "operations": [
+  {
+   "decision_txt": "Absorcion del dominio PROMO-HUB: 18+ gate, secciones contiguas, enlaces TikTok/Instagram separados y enlaces adulto fuera de la vista publica, media con titularidad/consentimiento/alt/licencia, comentarios moderados, rendimiento LCP/INP/CLS y sustitucion de media por el admin. Las imagenes reales las sustituye la administradora con consentimiento; el fixture es de dominio.",
+   "domain": "arquitectura",
+   "estado": "accepted",
+   "evaluador_id": "promo-evaluador@dominio",
+   "fecha": "2026-12-03",
+   "id": "ADR-T14-PROMO_HUB-001",
+   "op": "decision_upsert",
+   "proponente_id": "promo-admin@dominio",
+   "title": "PROMO-HUB · hub promocional con 18+, media con consentimiento y comentarios moderados"
+  },
+  {
+   "criteria": [
+    {
+     "code": "C-PROMO_HUB-HUB-18",
+     "cotejo": "SELECT COUNT(*) FROM sitio WHERE mayor_edad <> 1",
+     "criterion": "el sitio exige mayoria de edad para el contenido adulto",
+     "decision_id": "ADR-T14-PROMO_HUB-001",
+     "severity": "advertencia"
+    },
+    {
+     "code": "C-PROMO_HUB-HUB-ADULTO-PUBLICO",
+     "cotejo": "SELECT COUNT(*) FROM enlaces WHERE adulto = 1 AND publico = 1",
+     "criterion": "ningun enlace adulto aparece en la vista publica/compartible",
+     "decision_id": "ADR-T14-PROMO_HUB-001",
+     "severity": "advertencia"
+    },
+    {
+     "code": "C-PROMO_HUB-HUB-TIKTOK-SEP",
+     "cotejo": "SELECT COUNT(*) FROM enlaces e JOIN secciones s ON s.id=e.seccion_id WHERE e.plataforma='tiktok' AND s.tipo<>'tiktok'",
+     "criterion": "los enlaces de TikTok viven en su seccion TikTok",
+     "decision_id": "ADR-T14-PROMO_HUB-001",
+     "severity": "advertencia"
+    },
+    {
+     "code": "C-PROMO_HUB-HUB-INSTA-SEP",
+     "cotejo": "SELECT COUNT(*) FROM enlaces e JOIN secciones s ON s.id=e.seccion_id WHERE e.plataforma='instagram' AND s.tipo<>'instagram'",
+     "criterion": "los enlaces de Instagram viven en su seccion Instagram",
+     "decision_id": "ADR-T14-PROMO_HUB-001",
+     "severity": "advertencia"
+    },
+    {
+     "code": "C-PROMO_HUB-HUB-ENLACE-HTTPS",
+     "cotejo": "SELECT COUNT(*) FROM enlaces WHERE https <> 1",
+     "criterion": "todo enlace externo usa https",
+     "decision_id": "ADR-T14-PROMO_HUB-001",
+     "severity": "advertencia"
+    },
+    {
+     "code": "C-PROMO_HUB-HUB-ENLACE-SIN-TOKEN",
+     "cotejo": "SELECT COUNT(*) FROM enlaces WHERE lower(url) LIKE '%token=%' OR lower(url) LIKE '%access_token%'",
+     "criterion": "ningun enlace lleva token/credencial en la URL",
+     "decision_id": "ADR-T14-PROMO_HUB-001",
+     "severity": "advertencia"
+    },
+    {
+     "code": "C-PROMO_HUB-HUB-SECCION-TITULO",
+     "cotejo": "SELECT COUNT(*) FROM secciones WHERE publicada=1 AND (trim(titulo)='' OR orden<=0)",
+     "criterion": "toda seccion publicada tiene titulo y orden positivo",
+     "decision_id": "ADR-T14-PROMO_HUB-001",
+     "severity": "advertencia"
+    },
+    {
+     "code": "C-PROMO_HUB-HUB-SECCION-ORDEN",
+     "cotejo": "SELECT COUNT(*) FROM (SELECT orden FROM secciones WHERE publicada=1 GROUP BY orden HAVING COUNT(*) > 1)",
+     "criterion": "no hay dos secciones publicadas con el mismo orden",
+     "decision_id": "ADR-T14-PROMO_HUB-001",
+     "severity": "advertencia"
+    },
+    {
+     "code": "C-PROMO_HUB-HUB-SECCION-CONTIGUA",
+     "cotejo": "SELECT COUNT(*) FROM secciones WHERE publicada=1 AND (orden < 1 OR orden > (SELECT COUNT(*) FROM secciones WHERE publicada=1))",
+     "criterion": "el orden de las secciones publicadas es contiguo 1..N",
+     "decision_id": "ADR-T14-PROMO_HUB-001",
+     "severity": "advertencia"
+    },
+    {
+     "code": "C-PROMO_HUB-HUB-SECCION-VACIA",
+     "cotejo": "SELECT COUNT(*) FROM secciones s WHERE s.publicada=1 AND NOT EXISTS (SELECT 1 FROM enlaces e WHERE e.seccion_id=s.id) AND NOT EXISTS (SELECT 1 FROM media m WHERE m.seccion_id=s.id)",
+     "criterion": "toda seccion publicada tiene al menos un enlace o una media",
+     "decision_id": "ADR-T14-PROMO_HUB-001",
+     "severity": "advertencia"
+    },
+    {
+     "code": "C-PROMO_HUB-HUB-MEDIA-TITULARIDAD",
+     "cotejo": "SELECT COUNT(*) FROM media WHERE publicada=1 AND titularidad<>1",
+     "criterion": "toda media publicada declara titularidad",
+     "decision_id": "ADR-T14-PROMO_HUB-001",
+     "severity": "advertencia"
+    },
+    {
+     "code": "C-PROMO_HUB-HUB-MEDIA-CONSENTIMIENTO",
+     "cotejo": "SELECT COUNT(*) FROM media WHERE publicada=1 AND consentimiento<>1",
+     "criterion": "toda media publicada tiene consentimiento",
+     "decision_id": "ADR-T14-PROMO_HUB-001",
+     "severity": "advertencia"
+    },
+    {
+     "code": "C-PROMO_HUB-HUB-MEDIA-ALT",
+     "cotejo": "SELECT COUNT(*) FROM media WHERE publicada=1 AND trim(alt)=''",
+     "criterion": "toda media publicada tiene texto alternativo",
+     "decision_id": "ADR-T14-PROMO_HUB-001",
+     "severity": "advertencia"
+    },
+    {
+     "code": "C-PROMO_HUB-HUB-MEDIA-LICENCIA",
+     "cotejo": "SELECT COUNT(*) FROM media WHERE publicada=1 AND trim(licencia)=''",
+     "criterion": "toda media publicada declara licencia",
+     "decision_id": "ADR-T14-PROMO_HUB-001",
+     "severity": "advertencia"
+    },
+    {
+     "code": "C-PROMO_HUB-HUB-COMENTARIO-MODERADOR",
+     "cotejo": "SELECT COUNT(*) FROM comentarios WHERE estado='aprobado' AND (moderador IS NULL OR trim(moderador)='')",
+     "criterion": "ningun comentario aprobado queda sin moderador",
+     "decision_id": "ADR-T14-PROMO_HUB-001",
+     "severity": "advertencia"
+    },
+    {
+     "code": "C-PROMO_HUB-HUB-COMENTARIO-TEXTO",
+     "cotejo": "SELECT COUNT(*) FROM comentarios WHERE trim(texto)=''",
+     "criterion": "todo comentario tiene texto",
+     "decision_id": "ADR-T14-PROMO_HUB-001",
+     "severity": "advertencia"
+    },
+    {
+     "code": "C-PROMO_HUB-HUB-COMENTARIO-SECCION",
+     "cotejo": "SELECT COUNT(*) FROM comentarios c JOIN secciones s ON s.id=c.seccion_id WHERE s.publicada<>1",
+     "criterion": "no hay comentarios en secciones no publicadas",
+     "decision_id": "ADR-T14-PROMO_HUB-001",
+     "severity": "advertencia"
+    },
+    {
+     "code": "C-PROMO_HUB-HUB-ADMIN-EDAD",
+     "cotejo": "SELECT COUNT(*) FROM perfiles WHERE rol='admin' AND edad_confirmada<>1",
+     "criterion": "todo admin tiene edad confirmada",
+     "decision_id": "ADR-T14-PROMO_HUB-001",
+     "severity": "advertencia"
+    },
+    {
+     "code": "C-PROMO_HUB-HUB-EFECTO-FALLBACK",
+     "cotejo": "SELECT COUNT(*) FROM efectos WHERE activo=1 AND trim(fallback)=''",
+     "criterion": "todo efecto activo declara fallback",
+     "decision_id": "ADR-T14-PROMO_HUB-001",
+     "severity": "advertencia"
+    },
+    {
+     "code": "C-PROMO_HUB-HUB-LCP",
+     "cotejo": "SELECT COUNT(*) FROM metricas WHERE lcp > 2.5",
+     "criterion": "LCP <= 2.5 s",
+     "decision_id": "ADR-T14-PROMO_HUB-001",
+     "severity": "advertencia"
+    },
+    {
+     "code": "C-PROMO_HUB-HUB-INP",
+     "cotejo": "SELECT COUNT(*) FROM metricas WHERE inp > 200",
+     "criterion": "INP <= 200 ms",
+     "decision_id": "ADR-T14-PROMO_HUB-001",
+     "severity": "advertencia"
+    },
+    {
+     "code": "C-PROMO_HUB-HUB-CLS",
+     "cotejo": "SELECT COUNT(*) FROM metricas WHERE cls > 0.1",
+     "criterion": "CLS <= 0.1",
+     "decision_id": "ADR-T14-PROMO_HUB-001",
+     "severity": "advertencia"
+    },
+    {
+     "code": "C-PROMO_HUB-HUB-SUSTITUCION",
+     "cotejo": "SELECT COUNT(*) FROM sustituciones s WHERE s.admin_id IS NULL OR s.consentimiento<>1 OR NOT EXISTS (SELECT 1 FROM media m WHERE m.id=s.media_id)",
+     "criterion": "toda sustitucion de media tiene admin, consentimiento y media existente",
+     "decision_id": "ADR-T14-PROMO_HUB-001",
+     "severity": "advertencia"
+    },
+    {
+     "code": "C-PROMO_HUB-HUB-PRIVACIDAD",
+     "cotejo": "SELECT COUNT(*) FROM sitio WHERE trim(politica_privacidad)='' OR trim(politica_cookies)=''",
+     "criterion": "el sitio declara politica de privacidad y de cookies",
+     "decision_id": "ADR-T14-PROMO_HUB-001",
+     "severity": "advertencia"
+    }
+   ],
+   "op": "criteria_insert"
+  },
+  {
+   "fuente": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_223/criterios_estado.json",
+   "fuente_sha256": "10a5b0a7257060ff9ea8aa42daa6a65fef28e7e2e4eef2553f57c75c893b2851",
+   "op": "criteria_evidence_upsert"
+  },
+  {
+   "elements": [
+    {
+     "formato_dominio": "64 hex (sha256)",
+     "id": "promo_hub_fuente_sha256",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "ancla criptográfica de fuente adquirida por M1 (dominio promo_hub)"
+    },
+    {
+     "formato_dominio": "markdown · csv · json · inline",
+     "id": "promo_hub_fuente_clase",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "clase de la fuente adquirida por M1 (dominio promo_hub)"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "sitio_id",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna id de la tabla de ingesta sitio del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "sitio_nombre",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna nombre de la tabla de ingesta sitio del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "sitio_mayor_edad",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna mayor_edad de la tabla de ingesta sitio del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "sitio_vista_compartible",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna vista_compartible de la tabla de ingesta sitio del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "sitio_politica_privacidad",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna politica_privacidad de la tabla de ingesta sitio del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "sitio_politica_cookies",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna politica_cookies de la tabla de ingesta sitio del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "sitio_estado",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna estado de la tabla de ingesta sitio del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "secciones_id",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna id de la tabla de ingesta secciones del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "secciones_titulo",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna titulo de la tabla de ingesta secciones del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "secciones_publicada",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna publicada de la tabla de ingesta secciones del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "secciones_orden",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna orden de la tabla de ingesta secciones del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "secciones_tipo",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna tipo de la tabla de ingesta secciones del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "enlaces_id",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna id de la tabla de ingesta enlaces del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "enlaces_seccion_id",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna seccion_id de la tabla de ingesta enlaces del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "enlaces_url",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna url de la tabla de ingesta enlaces del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "enlaces_plataforma",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna plataforma de la tabla de ingesta enlaces del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "enlaces_adulto",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna adulto de la tabla de ingesta enlaces del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "enlaces_publico",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna publico de la tabla de ingesta enlaces del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "enlaces_https",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna https de la tabla de ingesta enlaces del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "media_id",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna id de la tabla de ingesta media del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "media_seccion_id",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna seccion_id de la tabla de ingesta media del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "media_archivo",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna archivo de la tabla de ingesta media del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "media_titularidad",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna titularidad de la tabla de ingesta media del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "media_consentimiento",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna consentimiento de la tabla de ingesta media del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "media_publicada",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna publicada de la tabla de ingesta media del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "media_alt",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna alt de la tabla de ingesta media del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "media_licencia",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna licencia de la tabla de ingesta media del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "comentarios_id",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna id de la tabla de ingesta comentarios del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "comentarios_seccion_id",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna seccion_id de la tabla de ingesta comentarios del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "comentarios_texto",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna texto de la tabla de ingesta comentarios del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "comentarios_estado",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna estado de la tabla de ingesta comentarios del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "comentarios_moderador",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna moderador de la tabla de ingesta comentarios del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "comentarios_origen",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna origen de la tabla de ingesta comentarios del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "perfiles_id",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna id de la tabla de ingesta perfiles del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "perfiles_rol",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna rol de la tabla de ingesta perfiles del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "perfiles_edad_confirmada",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna edad_confirmada de la tabla de ingesta perfiles del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "efectos_id",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna id de la tabla de ingesta efectos del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "efectos_nombre",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna nombre de la tabla de ingesta efectos del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "efectos_activo",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna activo de la tabla de ingesta efectos del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "efectos_fallback",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna fallback de la tabla de ingesta efectos del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "metricas_id",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna id de la tabla de ingesta metricas del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "metricas_pagina",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna pagina de la tabla de ingesta metricas del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "metricas_lcp",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna lcp de la tabla de ingesta metricas del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "metricas_inp",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna inp de la tabla de ingesta metricas del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "metricas_cls",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna cls de la tabla de ingesta metricas del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "sustituciones_id",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna id de la tabla de ingesta sustituciones del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "sustituciones_media_id",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna media_id de la tabla de ingesta sustituciones del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "sustituciones_admin_id",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna admin_id de la tabla de ingesta sustituciones del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "sustituciones_fecha",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna fecha de la tabla de ingesta sustituciones del dominio promo_hub"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "sustituciones_consentimiento",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "regla": "columna consentimiento de la tabla de ingesta sustituciones del dominio promo_hub"
+    }
+   ],
+   "op": "element_insert"
+  },
+  {
+   "literals": [
+    {
+     "fuente": "tabla_promo_hub",
+     "literal": "fuentes_promo_hub"
+    },
+    {
+     "fuente": "tabla_promo_hub",
+     "literal": "sitio"
+    },
+    {
+     "fuente": "tabla_promo_hub",
+     "literal": "secciones"
+    },
+    {
+     "fuente": "tabla_promo_hub",
+     "literal": "enlaces"
+    },
+    {
+     "fuente": "tabla_promo_hub",
+     "literal": "media"
+    },
+    {
+     "fuente": "tabla_promo_hub",
+     "literal": "comentarios"
+    },
+    {
+     "fuente": "tabla_promo_hub",
+     "literal": "perfiles"
+    },
+    {
+     "fuente": "tabla_promo_hub",
+     "literal": "efectos"
+    },
+    {
+     "fuente": "tabla_promo_hub",
+     "literal": "metricas"
+    },
+    {
+     "fuente": "tabla_promo_hub",
+     "literal": "sustituciones"
+    }
+   ],
+   "op": "literal_insert"
+  },
+  {
+   "description": "proceso de adquisición M1: ancla las fuentes del dominio promo_hub por sha256",
+   "id": "p_promo_hub_fuentes",
+   "level": 1,
+   "name": "fuentes_promo_hub",
+   "op": "process_insert"
+  },
+  {
+   "description": "proceso de ingesta de sitio (dominio promo_hub, fuente sitio)",
+   "id": "p_sitio",
+   "level": 1,
+   "name": "sitio",
+   "op": "process_insert"
+  },
+  {
+   "description": "proceso de ingesta de secciones (dominio promo_hub, fuente secciones)",
+   "id": "p_secciones",
+   "level": 1,
+   "name": "secciones",
+   "op": "process_insert"
+  },
+  {
+   "description": "proceso de ingesta de enlaces (dominio promo_hub, fuente enlaces)",
+   "id": "p_enlaces",
+   "level": 1,
+   "name": "enlaces",
+   "op": "process_insert"
+  },
+  {
+   "description": "proceso de ingesta de media (dominio promo_hub, fuente media)",
+   "id": "p_media",
+   "level": 1,
+   "name": "media",
+   "op": "process_insert"
+  },
+  {
+   "description": "proceso de ingesta de comentarios (dominio promo_hub, fuente comentarios)",
+   "id": "p_comentarios",
+   "level": 1,
+   "name": "comentarios",
+   "op": "process_insert"
+  },
+  {
+   "description": "proceso de ingesta de perfiles (dominio promo_hub, fuente perfiles)",
+   "id": "p_perfiles",
+   "level": 1,
+   "name": "perfiles",
+   "op": "process_insert"
+  },
+  {
+   "description": "proceso de ingesta de efectos (dominio promo_hub, fuente efectos)",
+   "id": "p_efectos",
+   "level": 1,
+   "name": "efectos",
+   "op": "process_insert"
+  },
+  {
+   "description": "proceso de ingesta de metricas (dominio promo_hub, fuente metricas)",
+   "id": "p_metricas",
+   "level": 1,
+   "name": "metricas",
+   "op": "process_insert"
+  },
+  {
+   "description": "proceso de ingesta de sustituciones (dominio promo_hub, fuente sustituciones)",
+   "id": "p_sustituciones",
+   "level": 1,
+   "name": "sustituciones",
+   "op": "process_insert"
+  },
+  {
+   "description": "almacén de fuentes ancladas por M1 (dominio promo_hub): un registro por sha256",
+   "id": "d_promo_hub_fuentes",
+   "name": "fuentes_promo_hub",
+   "op": "store_insert",
+   "tech": "sqlite",
+   "writer": "p_promo_hub_fuentes"
+  },
+  {
+   "description": "almacén de ingesta sitio (dominio promo_hub)",
+   "id": "d_sitio",
+   "name": "sitio",
+   "op": "store_insert",
+   "tech": "sqlite",
+   "writer": "p_sitio"
+  },
+  {
+   "description": "almacén de ingesta secciones (dominio promo_hub)",
+   "id": "d_secciones",
+   "name": "secciones",
+   "op": "store_insert",
+   "tech": "sqlite",
+   "writer": "p_secciones"
+  },
+  {
+   "description": "almacén de ingesta enlaces (dominio promo_hub)",
+   "id": "d_enlaces",
+   "name": "enlaces",
+   "op": "store_insert",
+   "tech": "sqlite",
+   "writer": "p_enlaces"
+  },
+  {
+   "description": "almacén de ingesta media (dominio promo_hub)",
+   "id": "d_media",
+   "name": "media",
+   "op": "store_insert",
+   "tech": "sqlite",
+   "writer": "p_media"
+  },
+  {
+   "description": "almacén de ingesta comentarios (dominio promo_hub)",
+   "id": "d_comentarios",
+   "name": "comentarios",
+   "op": "store_insert",
+   "tech": "sqlite",
+   "writer": "p_comentarios"
+  },
+  {
+   "description": "almacén de ingesta perfiles (dominio promo_hub)",
+   "id": "d_perfiles",
+   "name": "perfiles",
+   "op": "store_insert",
+   "tech": "sqlite",
+   "writer": "p_perfiles"
+  },
+  {
+   "description": "almacén de ingesta efectos (dominio promo_hub)",
+   "id": "d_efectos",
+   "name": "efectos",
+   "op": "store_insert",
+   "tech": "sqlite",
+   "writer": "p_efectos"
+  },
+  {
+   "description": "almacén de ingesta metricas (dominio promo_hub)",
+   "id": "d_metricas",
+   "name": "metricas",
+   "op": "store_insert",
+   "tech": "sqlite",
+   "writer": "p_metricas"
+  },
+  {
+   "description": "almacén de ingesta sustituciones (dominio promo_hub)",
+   "id": "d_sustituciones",
+   "name": "sustituciones",
+   "op": "store_insert",
+   "tech": "sqlite",
+   "writer": "p_sustituciones"
+  },
+  {
+   "motivo": "escritor primario: anclas de fuentes M1 (dominio promo_hub)",
+   "op": "store_writer_declare",
+   "primario": true,
+   "registro": "*",
+   "store_id": "d_promo_hub_fuentes",
+   "writer": "p_promo_hub_fuentes"
+  },
+  {
+   "motivo": "escritor primario: ingesta de sitio por M1 (dominio promo_hub)",
+   "op": "store_writer_declare",
+   "primario": true,
+   "registro": "*",
+   "store_id": "d_sitio",
+   "writer": "p_sitio"
+  },
+  {
+   "motivo": "escritor primario: ingesta de secciones por M1 (dominio promo_hub)",
+   "op": "store_writer_declare",
+   "primario": true,
+   "registro": "*",
+   "store_id": "d_secciones",
+   "writer": "p_secciones"
+  },
+  {
+   "motivo": "escritor primario: ingesta de enlaces por M1 (dominio promo_hub)",
+   "op": "store_writer_declare",
+   "primario": true,
+   "registro": "*",
+   "store_id": "d_enlaces",
+   "writer": "p_enlaces"
+  },
+  {
+   "motivo": "escritor primario: ingesta de media por M1 (dominio promo_hub)",
+   "op": "store_writer_declare",
+   "primario": true,
+   "registro": "*",
+   "store_id": "d_media",
+   "writer": "p_media"
+  },
+  {
+   "motivo": "escritor primario: ingesta de comentarios por M1 (dominio promo_hub)",
+   "op": "store_writer_declare",
+   "primario": true,
+   "registro": "*",
+   "store_id": "d_comentarios",
+   "writer": "p_comentarios"
+  },
+  {
+   "motivo": "escritor primario: ingesta de perfiles por M1 (dominio promo_hub)",
+   "op": "store_writer_declare",
+   "primario": true,
+   "registro": "*",
+   "store_id": "d_perfiles",
+   "writer": "p_perfiles"
+  },
+  {
+   "motivo": "escritor primario: ingesta de efectos por M1 (dominio promo_hub)",
+   "op": "store_writer_declare",
+   "primario": true,
+   "registro": "*",
+   "store_id": "d_efectos",
+   "writer": "p_efectos"
+  },
+  {
+   "motivo": "escritor primario: ingesta de metricas por M1 (dominio promo_hub)",
+   "op": "store_writer_declare",
+   "primario": true,
+   "registro": "*",
+   "store_id": "d_metricas",
+   "writer": "p_metricas"
+  },
+  {
+   "motivo": "escritor primario: ingesta de sustituciones por M1 (dominio promo_hub)",
+   "op": "store_writer_declare",
+   "primario": true,
+   "registro": "*",
+   "store_id": "d_sustituciones",
+   "writer": "p_sustituciones"
+  },
+  {
+   "composicion": "promo_hub_fuente_sha256 + promo_hub_fuente_clase",
+   "destino": "d_promo_hub_fuentes",
+   "etiqueta": "F-PROMO_HUB-FUENTES",
+   "nivel": 3,
+   "op": "flow_add",
+   "origen": "p_promo_hub_fuentes"
+  },
+  {
+   "composicion": "sitio_id + sitio_nombre + sitio_mayor_edad + sitio_vista_compartible",
+   "destino": "d_sitio",
+   "etiqueta": "F-PROMO_HUB-sitio",
+   "nivel": 3,
+   "op": "flow_add",
+   "origen": "p_sitio"
+  },
+  {
+   "composicion": "secciones_id + secciones_titulo + secciones_publicada + secciones_orden",
+   "destino": "d_secciones",
+   "etiqueta": "F-PROMO_HUB-secciones",
+   "nivel": 3,
+   "op": "flow_add",
+   "origen": "p_secciones"
+  },
+  {
+   "composicion": "enlaces_id + enlaces_seccion_id + enlaces_url + enlaces_plataforma",
+   "destino": "d_enlaces",
+   "etiqueta": "F-PROMO_HUB-enlaces",
+   "nivel": 3,
+   "op": "flow_add",
+   "origen": "p_enlaces"
+  },
+  {
+   "composicion": "media_id + media_seccion_id + media_archivo + media_titularidad",
+   "destino": "d_media",
+   "etiqueta": "F-PROMO_HUB-media",
+   "nivel": 3,
+   "op": "flow_add",
+   "origen": "p_media"
+  },
+  {
+   "composicion": "comentarios_id + comentarios_seccion_id + comentarios_texto + comentarios_estado",
+   "destino": "d_comentarios",
+   "etiqueta": "F-PROMO_HUB-comentarios",
+   "nivel": 3,
+   "op": "flow_add",
+   "origen": "p_comentarios"
+  },
+  {
+   "composicion": "perfiles_id + perfiles_rol + perfiles_edad_confirmada",
+   "destino": "d_perfiles",
+   "etiqueta": "F-PROMO_HUB-perfiles",
+   "nivel": 3,
+   "op": "flow_add",
+   "origen": "p_perfiles"
+  },
+  {
+   "composicion": "efectos_id + efectos_nombre + efectos_activo + efectos_fallback",
+   "destino": "d_efectos",
+   "etiqueta": "F-PROMO_HUB-efectos",
+   "nivel": 3,
+   "op": "flow_add",
+   "origen": "p_efectos"
+  },
+  {
+   "composicion": "metricas_id + metricas_pagina + metricas_lcp + metricas_inp",
+   "destino": "d_metricas",
+   "etiqueta": "F-PROMO_HUB-metricas",
+   "nivel": 3,
+   "op": "flow_add",
+   "origen": "p_metricas"
+  },
+  {
+   "composicion": "sustituciones_id + sustituciones_media_id + sustituciones_admin_id + sustituciones_fecha",
+   "destino": "d_sustituciones",
+   "etiqueta": "F-PROMO_HUB-sustituciones",
+   "nivel": 3,
+   "op": "flow_add",
+   "origen": "p_sustituciones"
+  },
+  {
+   "entities": [
+    {
+     "descripcion": "evaluador de dominio promo_hub · nivel medicion_reproducible · instrumentos: cotejos SQL sobre el export del hub, mutacion declarada con violacion observada, cobertura por regla · nivel probatorio medicion_reproducible",
+     "id": "promo-evaluador@dominio",
+     "kind": "rol",
+     "name": "Evaluador de dominio promo_hub",
+     "ref_decision": "ADR-T14-PROMO_HUB-001"
+    }
+   ],
+   "op": "entity_upsert"
+  },
+  {
+   "composicion": "promo_hub_fuente_sha256 + promo_hub_fuente_clase",
+   "op": "store_record_upsert",
+   "registro": "d20c914e323f1f0e143343ae7012652a7da2424af6d066dff43c6354a862c2c0",
+   "store_id": "d_promo_hub_fuentes"
+  },
+  {
+   "composicion": "promo_hub_fuente_sha256 + promo_hub_fuente_clase",
+   "op": "store_record_upsert",
+   "registro": "a3e8deb3d1aceaf15dc59922e7f3538bbdb81632b863766096a89024d119757f",
+   "store_id": "d_promo_hub_fuentes"
+  },
+  {
+   "composicion": "promo_hub_fuente_sha256 + promo_hub_fuente_clase",
+   "op": "store_record_upsert",
+   "registro": "f220777b6e5c73bc915a1efda94e2f3ee8411c746024b3ba3f0889772b39145e",
+   "store_id": "d_promo_hub_fuentes"
+  },
+  {
+   "composicion": "promo_hub_fuente_sha256 + promo_hub_fuente_clase",
+   "op": "store_record_upsert",
+   "registro": "466f296612c00f3bd3faf1288024b2311963fec16dae0b3fe7f3030f93742737",
+   "store_id": "d_promo_hub_fuentes"
+  },
+  {
+   "composicion": "promo_hub_fuente_sha256 + promo_hub_fuente_clase",
+   "op": "store_record_upsert",
+   "registro": "e66eeb921485ff6fab2a2f7d49d63ed950c8579cbf1d984c1e410553eac5c799",
+   "store_id": "d_promo_hub_fuentes"
+  },
+  {
+   "composicion": "promo_hub_fuente_sha256 + promo_hub_fuente_clase",
+   "op": "store_record_upsert",
+   "registro": "6d783bfe81040f8276f7709dad26a9775c01ac83a2d96edb5f8375762359552a",
+   "store_id": "d_promo_hub_fuentes"
+  },
+  {
+   "composicion": "promo_hub_fuente_sha256 + promo_hub_fuente_clase",
+   "op": "store_record_upsert",
+   "registro": "515eae7066d6ebc476f20e69d17dc52778d69cd0a0da0c88ca27736620dbce98",
+   "store_id": "d_promo_hub_fuentes"
+  },
+  {
+   "composicion": "promo_hub_fuente_sha256 + promo_hub_fuente_clase",
+   "op": "store_record_upsert",
+   "registro": "6d4781ca6de11b654846249823678e4418c6966965a7e41222348511f816857a",
+   "store_id": "d_promo_hub_fuentes"
+  },
+  {
+   "composicion": "promo_hub_fuente_sha256 + promo_hub_fuente_clase",
+   "op": "store_record_upsert",
+   "registro": "1581ba52da8dc9124edaf34355ee1d41cdd9d6a9b40e835e736d6b5c26b66a7c",
+   "store_id": "d_promo_hub_fuentes"
+  },
+  {
+   "bindings": [
+    {
+     "clave": "promo_hub_norma",
+     "descripcion": "norma rectora del dominio promo_hub",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "tipo_valor": "decision",
+     "valor": "ADR-T14-PROMO_HUB-001"
+    },
+    {
+     "clave": "dominio_evaluador::promo_hub",
+     "descripcion": "evaluador de dominio promo_hub · nivel medicion_reproducible · instrumentos: cotejos SQL sobre el export del hub, mutacion declarada con violacion observada, cobertura por regla",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "tipo_valor": "entidad",
+     "valor": "promo-evaluador@dominio"
+    },
+    {
+     "clave": "promo_hub_fuente_01",
+     "descripcion": "fuente sitio anclada por M1 (dominio promo_hub)",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "tipo_valor": "registro",
+     "valor": "d20c914e323f1f0e143343ae7012652a7da2424af6d066dff43c6354a862c2c0"
+    },
+    {
+     "clave": "promo_hub_fuente_02",
+     "descripcion": "fuente secciones anclada por M1 (dominio promo_hub)",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "tipo_valor": "registro",
+     "valor": "a3e8deb3d1aceaf15dc59922e7f3538bbdb81632b863766096a89024d119757f"
+    },
+    {
+     "clave": "promo_hub_fuente_03",
+     "descripcion": "fuente enlaces anclada por M1 (dominio promo_hub)",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "tipo_valor": "registro",
+     "valor": "f220777b6e5c73bc915a1efda94e2f3ee8411c746024b3ba3f0889772b39145e"
+    },
+    {
+     "clave": "promo_hub_fuente_04",
+     "descripcion": "fuente media anclada por M1 (dominio promo_hub)",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "tipo_valor": "registro",
+     "valor": "466f296612c00f3bd3faf1288024b2311963fec16dae0b3fe7f3030f93742737"
+    },
+    {
+     "clave": "promo_hub_fuente_05",
+     "descripcion": "fuente comentarios anclada por M1 (dominio promo_hub)",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "tipo_valor": "registro",
+     "valor": "e66eeb921485ff6fab2a2f7d49d63ed950c8579cbf1d984c1e410553eac5c799"
+    },
+    {
+     "clave": "promo_hub_fuente_06",
+     "descripcion": "fuente perfiles anclada por M1 (dominio promo_hub)",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "tipo_valor": "registro",
+     "valor": "6d783bfe81040f8276f7709dad26a9775c01ac83a2d96edb5f8375762359552a"
+    },
+    {
+     "clave": "promo_hub_fuente_07",
+     "descripcion": "fuente efectos anclada por M1 (dominio promo_hub)",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "tipo_valor": "registro",
+     "valor": "515eae7066d6ebc476f20e69d17dc52778d69cd0a0da0c88ca27736620dbce98"
+    },
+    {
+     "clave": "promo_hub_fuente_08",
+     "descripcion": "fuente metricas anclada por M1 (dominio promo_hub)",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "tipo_valor": "registro",
+     "valor": "6d4781ca6de11b654846249823678e4418c6966965a7e41222348511f816857a"
+    },
+    {
+     "clave": "promo_hub_fuente_09",
+     "descripcion": "fuente sustituciones anclada por M1 (dominio promo_hub)",
+     "ref_decision": "ADR-T14-PROMO_HUB-001",
+     "tipo_valor": "registro",
+     "valor": "1581ba52da8dc9124edaf34355ee1d41cdd9d6a9b40e835e736d6b5c26b66a7c"
+    }
+   ],
+   "op": "bindings_upsert"
+  },
+  {
+   "edges": [
+    {
+     "destino": "p_promo_hub_fuentes",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "autoriza"
+    },
+    {
+     "destino": "d_promo_hub_fuentes",
+     "origen": "p_promo_hub_fuentes",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "p_sitio",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "autoriza"
+    },
+    {
+     "destino": "d_sitio",
+     "origen": "p_sitio",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "p_secciones",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "autoriza"
+    },
+    {
+     "destino": "d_secciones",
+     "origen": "p_secciones",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "p_enlaces",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "autoriza"
+    },
+    {
+     "destino": "d_enlaces",
+     "origen": "p_enlaces",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "p_media",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "autoriza"
+    },
+    {
+     "destino": "d_media",
+     "origen": "p_media",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "p_comentarios",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "autoriza"
+    },
+    {
+     "destino": "d_comentarios",
+     "origen": "p_comentarios",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "p_perfiles",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "autoriza"
+    },
+    {
+     "destino": "d_perfiles",
+     "origen": "p_perfiles",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "p_efectos",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "autoriza"
+    },
+    {
+     "destino": "d_efectos",
+     "origen": "p_efectos",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "p_metricas",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "autoriza"
+    },
+    {
+     "destino": "d_metricas",
+     "origen": "p_metricas",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "p_sustituciones",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "autoriza"
+    },
+    {
+     "destino": "d_sustituciones",
+     "origen": "p_sustituciones",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "CRIT:C-PROMO_HUB-HUB-18",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "CRIT:C-PROMO_HUB-HUB-ADULTO-PUBLICO",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "CRIT:C-PROMO_HUB-HUB-TIKTOK-SEP",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "CRIT:C-PROMO_HUB-HUB-INSTA-SEP",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "CRIT:C-PROMO_HUB-HUB-ENLACE-HTTPS",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "CRIT:C-PROMO_HUB-HUB-ENLACE-SIN-TOKEN",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "CRIT:C-PROMO_HUB-HUB-SECCION-TITULO",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "CRIT:C-PROMO_HUB-HUB-SECCION-ORDEN",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "CRIT:C-PROMO_HUB-HUB-SECCION-CONTIGUA",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "CRIT:C-PROMO_HUB-HUB-SECCION-VACIA",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "CRIT:C-PROMO_HUB-HUB-MEDIA-TITULARIDAD",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "CRIT:C-PROMO_HUB-HUB-MEDIA-CONSENTIMIENTO",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "CRIT:C-PROMO_HUB-HUB-MEDIA-ALT",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "CRIT:C-PROMO_HUB-HUB-MEDIA-LICENCIA",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "CRIT:C-PROMO_HUB-HUB-COMENTARIO-MODERADOR",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "CRIT:C-PROMO_HUB-HUB-COMENTARIO-TEXTO",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "CRIT:C-PROMO_HUB-HUB-COMENTARIO-SECCION",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "CRIT:C-PROMO_HUB-HUB-ADMIN-EDAD",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "CRIT:C-PROMO_HUB-HUB-EFECTO-FALLBACK",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "CRIT:C-PROMO_HUB-HUB-LCP",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "CRIT:C-PROMO_HUB-HUB-INP",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "CRIT:C-PROMO_HUB-HUB-CLS",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "CRIT:C-PROMO_HUB-HUB-SUSTITUCION",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "CRIT:C-PROMO_HUB-HUB-PRIVACIDAD",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "promo-evaluador@dominio",
+     "origen": "ADR-T14-PROMO_HUB-001",
+     "tipo_arista": "valida"
+    }
+   ],
+   "op": "dependency_add"
+  },
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "changeset_id": 1860,
+     "criterio_completitud": "criteria 24 + processes 10 + stores 10 + bindings 11 + EVAL3 (24/24 EJECUTADO: positiva+negativa ROJA+ausencia) + M4 formalizado",
+     "estado": "completada",
+     "evidencia": "journal M1/M2/M3/M4 (m1_adquisicion.json, m2_contratos.json, m3_cotejos.json, m4_evaluador.json, criterios_estado.json) + changeset por la puerta (tgd_amend)",
+     "fase": "F22-Q-V47",
+     "id": "F22-Q-V47-PROMO_HUB",
+     "objetivo": "Absorber el dominio promo_hub por los mecanismos T14 (M0-M4) — spec generada por el runner",
+     "prioridad": 1
+    }
+   ]
+  }
+ ],
+ "spec_version": "1.0"
+}

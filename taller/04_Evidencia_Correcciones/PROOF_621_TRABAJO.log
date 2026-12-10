@@ -1,0 +1,6 @@
+TGD PROOF #621 · arbol=copia · D1/D2 trabajo (nodos/ops/queries) + sandbox2
+[CONFORME] A · 10 rechazos · ops=1 nodos>=3 queries>=1
+[CONFORME] B · 10 rechazos · idem
+[CONFORME] sandbox2 · A==B ({'nodos': 8, 'ops': 1, 'queries': 5})
+[CONFORME] spec ilegible · ceros (fail-closed)
+VEREDICTO: CONFORME · trabajo medido, tiempo aviso

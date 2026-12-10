@@ -1,0 +1,6 @@
+[CONFORME] LECTURA_CODIGO generador actual omite verif_paso
+[CONFORME] FORMA_EXIGE requeridos sobre=['battery_proof', 'verif_paso']
+[CONFORME] NEGATIVA_ARMADA sha df950dc505f2 · sin reparar NO emite verif_paso
+[CONFORME] REPARACION sha e32c536d9e8e · emite verif_paso=True
+[CONFORME] AGNOSTICO_DECISIONES bloque sin literales de decisiones: []
+VEREDICTO: CONFORME

@@ -1,0 +1,6 @@
+TGD PROOF #725 · H07 guard en toda ruta de decisión
+[CONFORME] H07 · viejo pasa=True; nuevo='07) y exigiría un changeset extra; agregar dependency_add {origen: <id>, destino: <nodo>, tipo_arista: ...} (clase #614/#618/#667/#669/#724)'
+[CONFORME] positiva · ADR con arista -> 'SIN_ERROR'
+[CONFORME] no regresión · spec sin decision_upsert -> exit 0
+[CONFORME] DOC/MMD · 16 vistas y 11 .mmd con sha == regeneración: DOC 16 11 11
+VEREDICTO: CONFORME · H07 preventivo en toda ruta; el vivo no se toca

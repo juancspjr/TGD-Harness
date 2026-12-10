@@ -1,0 +1,43 @@
+{
+ "criterios_estado": {
+  "AMNISTIA_ARITMETICA": [
+   "EJECUTADO",
+   "PROOF_717_C08.log: frontera del diario 57289 con firma íntegra; firma rota -> None y amnistía denegada"
+  ],
+  "CRIT-068-1": [
+   "EJECUTADO",
+   "PROOF_717_C08.log: 0 claves con barra invertida; inyectar una clave con barra -> detectada (BARRAS 1)"
+  ],
+  "EMPTY_STORE": [
+   "EJECUTADO",
+   "PROOF_717_C08.log: P26.13 del paquete #716: el bóker nace VACÍO y vuelve VACÍO; sha paquete 3a2396fd…"
+  ],
+  "STATE_CHANGED_MID_VALIDATION": [
+   "EJECUTADO",
+   "PROOF_717_C08.log: mutación concurrente durante validate -> STATE_CHANGED_MID_VALIDATION y VEREDICTO ROJO"
+  ],
+  "VEREDICTO_ESTRUCTURADO_HERRAMIENTAS": [
+   "EJECUTADO",
+   "PROOF_717_C08.log: esquema roto (flows+contracts) -> tgd_dict_check y tgd_contract_scan emiten VEREDICTO: ROJO sin traceback"
+  ],
+  "CRIT-068-2": [
+   "TECHO_DECLARADO",
+   "TECHO: razon: solo hay un sistema operativo disponible (Windows); no es posible la extracción cruzada Windows/Linux sin inventar el resultado · ventana: 2026-12-31 · precedente: ADR-025/A13-N06 — la consulta de contracts sigue activa y se re-verificará cuando exista el segundo SO"
+  ]
+ },
+ "capacidades": [
+  {
+   "id": "C08",
+   "nombre": "implementación determinista con huella",
+   "capa": 1,
+   "adr_autoriza": "",
+   "estado": "SIN_JUEZ",
+   "funcional": "VERDE",
+   "evidencia": "PROOF_717_C08.log",
+   "gsh_prueba": "6bc8f081bdcc64135e64f72ffe65f3c751d3049624726bceb7617bffbe413f07",
+   "ventana": "9 archivos byte-a-byte; #522/#523",
+   "motivo_estado": "C08: 5 criterios más ejecutados con negativa canónica y CRIT-068-2 TECHO medido por falta de segundo SO; queda F12-EVID-VIVAS-POR-NOMBRE pendiente, por lo que no se declara COMPLETA",
+   "elements_ref": null
+  }
+ ]
+}

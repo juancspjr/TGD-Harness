@@ -1,0 +1,4 @@
+﻿[CONFORME] SUPERSEDE SANDBOX2 (SB1811/SB1811B, GSH identico 77fac4b6): esquema 16 con criteria.superseded_by; op criteria_supersede registrada en OPERACIONES y en la pared; 32 patrones de operacion re-anclados al hash vivo; contract_sync; negativos abortan
+[CONFORME] SUPERSEDE TEST (SB1811, GSH ba8784aa): C-TEST-OLD-1811 EJECUTADO -> superseded_by C-TEST-NEW-1811 con razon/ventana/precedente; el nuevo queda EJECUTADO; activos 286, ejecutados 280, techos 6, leyes 0.9790; validar_techos=[]
+[CONFORME] SUPERSEDE NEGATIVO: missing -> CRITERIA_SUPERSEDE_AUSENTE; again -> CRITERIA_YA_SUPERSEDIDA; self -> CRITERIA_SUPERSEDE_AUTORREFERENTE; sin razon -> CRITERIA_SUPERSEDE_SIN_RAZON; ninguna escribe
+[CONFORME] SUPERSEDE HISTORIA: la fila vieja no se borra; el denominador activo la excluye y el faro/panel/estado/ciclo usan activos; los 3 C-MULTIMEDIA pueden supersederse sin borrado cuando existan los criterios PROMO-HUB

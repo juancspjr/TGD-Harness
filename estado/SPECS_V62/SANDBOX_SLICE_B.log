@@ -1,0 +1,13 @@
+[CONFORME] P01 (20.7s) :: SQL directo sin sesi├│n ÔåÆ aborta (sqlite3.OperationalError: no such function: tgd_tx_valid); estado ├¡ntegro tras el intento: s├¡; validate: VEREDICTO: V
+[CONFORME] P06 (5.8s) :: DROP TRIGGER + flujo clandestino: el guard de la base cae, pero el validador recalcula el inventario desde el motor ÔåÆ VEREDICTO: ROJO ÔÇö 0/1 verificaci
+[CONFORME] P07 (8.6s) :: editar una vista a mano (los .md ya no escapan al cotejo de la tabla views) ÔåÆ VEREDICTO: ROJO ÔÇö 0/1 verificaciones conformes, 1 defecto(s) bloqueante(
+[CONFORME] P08 (11.4s) :: ataque coordinado del Auditor 3 (flujo clandestino con bypass de disparadores + vistas regeneradas): ÔåÆ VEREDICTO: ROJO ÔÇö 0/1 verificaciones conformes,
+[CONFORME] P09 (5.1s) :: mutar el manifiesto firmado sin la clave ÔåÆ VEREDICTO: ROJO ÔÇö 0/1 verificaciones conformes, 1 defecto(s) bloqueante(s) (firma HMAC inv├ílida detectada A
+[CONFORME] P10 (6.0s) :: romper el sello de procedencia (application_id=0) ÔåÆ VEREDICTO: ROJO ÔÇö 0/1 verificaciones conformes, 1 defecto(s) bloqueante(s) (APP_ID_UNSEALED: s├¡)
+[CONFORME] P11 (8.6s) :: diario inmutable ante sesi?n leg?tima y bypass detectado por cobertura ? VEREDICTO: ROJO ÔÇö 0/1 verificaciones conformes, 1 defecto(s) bloqueante(s) (C
+[CONFORME] P12 (7.3s) :: publicar vista falsa (D1): sesi├│n leg├¡tima+ruta fantasma ÔåÆ aborta PUERTA_NO_CANONICA; puerta del manifiesto ÔåÆ reh├║sa STALE_PUBLICATION; bypass total +
+[CONFORME] P13 (23.0s) :: reescribir el pliego (README_AUDITOR.md) + falsificar la prueba de aceptaci├│n sin re-firmar (S1) ÔåÆ VEREDICTO: ROJO ÔÇö 0/1 verificaciones conformes, 1 d
+[CONFORME] P14 (39.5s) :: mutar ssot_meta / evidencia estable / vista+registro sin re-firmar ÔåÆ ssot_meta: ROJO ┬À evidencia estable: ROJO ┬À registro de vistas: ROJO
+[CONFORME] P15 (5.3s) :: publicar vista fantasma con clave can├│nica en colisi├│n ('mermaid/mermaid/nivel0.mmd') + re-firma con la clave del motor ÔåÆ VEREDICTO: ROJO ÔÇö 0/1 verifi
+BATER├ìA sandbox slice B: 11/11 conformes
+SANDBOX_B_OK

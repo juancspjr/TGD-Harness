@@ -1,0 +1,6 @@
+[CONFORME] TGD ciclo 157 · verificación de interconexión bidireccional con negativa
+
+[GSH] a7bd861c29aaf946bb1fbb8cd59044c5140d4c77f49a8e7f1302397a736c4c7f
+[EVIDENCIA] Derivada del SSoT, faro y artefactos; rutas relativas.
+[NEGATIVA] Des-enlazar un techo o borrar el TREN dispara su check.
+[NO FABRICADO] Ningún TECHO se cuenta como EJECUTADO; N6 sigue 0.

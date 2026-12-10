@@ -1,0 +1,14 @@
+[CONFORME] TGD #102 · presupuesto de automatización: una propuesta por invocación y rentabilidad de primer nivel.
+
+[MEDICIÓN] resolver() recorría TODAS las propuestas pendientes en un for sin tope; _spec_patron() emitía spec sin `rentabilidad` (solo anidada en canonical_shape). 56 propuestas pendientes al inicio; el incidente #956–#1017 aplicó 62 en una invocación.
+
+[POSITIVA EN COPIA SB102] Con el parche:
+- `--resolver --max-propuestas 1` → aplica 1 changeset (#1019) y registra «lote max=1 procesadas=1 restantes=55 motivo_corte=presupuesto».
+- Segunda invocación → aplica 1 más (#1020), no 56.
+- Las specs #1019/#1020 incluyen `rentabilidad` de primer nivel con clave `unidad_util`, `base`, `unidad`, `antes`, `despues`.
+
+[NEGATIVA EN COPIA SB102] `--max-propuestas 2` sin `--drenar` → exit 2 «AUTOMATION_BUDGET: max-propuestas>1 exige --drenar». `--max-propuestas 0` → exit 2 «AUTOMATION_BUDGET_INVALIDO». El tope no se puede saltar por CLI.
+
+[RESIDUAL MEDIDO] El contador de pendientes se mantiene en 56 entre invocaciones: cada propuesta aceptada genera una nueva pendiente (reposición del gate). El presupuesto impide el lote de 62, pero la reposición sigue. Se registra DEUDA-ARBITER-REPOSICION-102; no se declara cerrado ese residual.
+
+[NO FABRICADO] Salidas de ejecución real en copia; ninguna propuesta aceptada a mano.

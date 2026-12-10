@@ -1,0 +1,36 @@
+{
+  "schema": "TGD_VIABILIDAD_V1",
+  "changeset_previsto": 2061,
+  "needs": {
+    "N-NEGATIVAS": {
+      "veredicto": "viable",
+      "evidencia": "GET /api/session by_kind.negative=272; preflight_rejects=30; negative visible en UI",
+      "condicion": "badge con censo y enlace al evento real"
+    },
+    "N-COBERTURA": {
+      "veredicto": "viable",
+      "evidencia": "GET /api/process-coverage 40/40 procesos ? 12 aristas de 1625 ? 113 flujos ? 524 ramas",
+      "condicion": "censo con denominador; sin atribuci?n de ramas por texto"
+    },
+    "N-EVIDENCIA-FRESCA": {
+      "veredicto": "viable",
+      "evidencia": "m?trica restore: d?as desde HG_DRILL m?s nuevo + sha256 del artefacto; alerta >90 verificada con fecha simulada",
+      "condicion": "drill vencido debe mostrarse ROJO, nunca verde"
+    },
+    "N-IMPACTO": {
+      "veredicto": "viable",
+      "evidencia": "preflight APROBADO con bloque impacto {nodos,no_visibles,nodos_transitivos}; aristas declaradas",
+      "condicion": "spec sin impacto no pasa"
+    },
+    "N-PUERTOS": {
+      "veredicto": "viable",
+      "evidencia": "/api/healthy ok en 7433; check:ports con 7431/7433 padre y 7436/7438 hijo",
+      "condicion": "puerto ocupado/prohibido aborta"
+    },
+    "N-CONTRATOS-DOMINIO": {
+      "veredicto": "viable_con_condicion",
+      "evidencia": "90 contratos AST .py; 0 .mjs; DEUDA-FRONTEND-NODE-CONTRACT declarada",
+      "condicion": "no cerrar hasta contrato AST para Node o adaptador Python"
+    }
+  }
+}

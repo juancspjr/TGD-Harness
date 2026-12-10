@@ -1,0 +1,8 @@
+TGD PROOF #717 · C08 5/6 + 1 TECHO medido
+[CONFORME] AMNISTIA_ARITMETICA · firma íntegra -> 57289; firma rota -> FRONTERA None (frontera denegada)
+[CONFORME] CRIT-068-1 · claves sin barras=0; inyectar una clave con barra -> BARRAS 1 (detectada)
+[CONFORME] EMPTY_STORE · P26.13 en paquete #716 (sha 3a2396fd8db4): batería re-ejecutada este ciclo
+[CONFORME] STATE_CHANGED_MID_VALIDATION · mutación concurrente durante validate -> detectada (exit validate 1)
+[CONFORME] VEREDICTO_ESTRUCTURADO_HERRAMIENTAS · esquema roto -> dict_check exit 1, contract_scan exit 1, ambos con VEREDICTO: ROJO sin traceback
+[CONFORME] CRIT-068-2 · TECHO_DECLARADO: razón=solo Windows, no hay segundo SO para extraer; ventana=2026-12-31; precedente=ADR-025/A13-N06 (no se inventa un resultado Linux)
+VEREDICTO: CONFORME · 5 criterios con negativa y 1 techo medido; el vivo no se toca

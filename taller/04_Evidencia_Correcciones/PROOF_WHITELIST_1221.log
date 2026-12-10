@@ -1,0 +1,6 @@
+PROOF_WHITELIST_1221
+POSITIVA={"ok": true, "detalle": "54 · ANTI-HARDCODEO: 0 bloqueante(s) · 84 aviso(s) H7/H8/H10 — 96 archivo(s) examinado(s) · 2 exento(s) con motivo (SSoT) · 7 de historia exentos por ley (inventario, no defecto)"}
+NEGATIVA_CLAVE_INEXISTENTE={"ok": true, "detalle": "54 · ANTI-HARDCODEO: 0 bloqueante(s) · 90 aviso(s) H7/H8/H10 — 98 archivo(s) examinado(s) · 0 exento(s) con motivo (SSoT) · 7 de historia exentos por ley (inventario, no defecto)"}
+AUSENCIA_WHITELIST={"ok": true, "detalle": "54 · ANTI-HARDCODEO: 0 bloqueante(s) · 90 aviso(s) H7/H8/H10 — 98 archivo(s) examinado(s) · 0 exento(s) con motivo (SSoT) · 7 de historia exentos por ley (inventario, no defecto)"}
+NEGATIVA_H1_REAL={"ok": false, "detalle": "54 · ANTI-HARDCODEO: 1 bloqueante(s) (H1:SB_H1_1221.py:1…) — 99 archivo(s) examinado(s) · 0 exento(s) con motivo (SSoT) · 7 de historia exentos por ley (inventario, no defecto)"}
+VEREDICTO=CONFORME

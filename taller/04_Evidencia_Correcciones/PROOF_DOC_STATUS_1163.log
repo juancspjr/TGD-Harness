@@ -1,0 +1,5 @@
+PROOF_DOC_STATUS_1163
+[CONFORME] clasificación por GSH: {'actual.md': 'ACTUAL', 'stale.md': 'STALE_SIN_DECLARAR', 'hist.md': 'HISTORICO_DECLARADO', 'falta.md': 'AUSENTE'}
+[CONFORME] DOC_STATUS persistido
+[CONFORME] F5 ejecuta clasificación documental
+VEREDICTO=CONFORME

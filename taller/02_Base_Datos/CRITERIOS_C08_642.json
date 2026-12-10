@@ -1,0 +1,18 @@
+{
+ "nota": "C08 batch 642: criteria-only; capacidades []",
+ "criterios_estado": {
+  "META_ANCLA_ROTA": [
+   "EJECUTADO",
+   "PROOF_642_ANCHOR.log (ssot_meta alterado -> ROJO)"
+  ],
+  "DIARIO_ANCLA_ROTA": [
+   "EJECUTADO",
+   "PROOF_642_ANCHOR.log (frontera 52887 -> ROJO)"
+  ],
+  "VIEWS_ANCLA_ROTA": [
+   "EJECUTADO",
+   "PROOF_642_ANCHOR.log (views alterado -> ROJO)"
+  ]
+ },
+ "capacidades": []
+}

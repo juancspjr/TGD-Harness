@@ -1,0 +1,5 @@
+[CONFORME] TGD #1093 ? repara H06 del ciclo 158.
+
+[CAUSA] Las aristas usaron c?digos de criterio como extremos; el grafo solo declara procesos/almacenes/decisiones/entidades.
+[REMEDIO] dependency_deprecate de las 11 aristas inv?lidas + arista v?lida ADR-GRAFO-158 -deriva-> PDR-000.
+[NO FABRICADO] Se degrada la arista con motivo; no se borra historia.

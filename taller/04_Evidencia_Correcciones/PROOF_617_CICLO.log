@@ -1,0 +1,8 @@
+TGD PROOF #617 · arbol=vivo · runner de ciclo F0-F6 (C0/ADR-125)
+[CONFORME] derivar · gsh=a60a1f876236 crit=265 caps=23
+[CONFORME] abrir · fase F0 · archivo persistido
+[CONFORME] abrir dos veces -> CICLO_YA_ABIERTO
+[CONFORME] cerrar · fase F6 · pago a
+[CONFORME] cerrar inexistente -> CICLO_NO_ABIERTO
+[CONFORME] sandbox² · dos copias · derivar A==B
+VEREDICTO: CONFORME · F0-F6 + contexto persistido

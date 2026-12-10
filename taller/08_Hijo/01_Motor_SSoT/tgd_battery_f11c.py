@@ -128,7 +128,7 @@ def _sembrar_herramienta(copia):
                                     "precedente vivo de absorción del carril B"}]},
                 {"op": "store_insert", "id": f"cap:{HERRAMIENTA}",
                  "name": "Contrato operativo de mcp_grafos.py",
-                 "writer": "P1",
+                 "writer": "GOB1",
                  "description": "Almacén del contrato operativo del carril B (fase 11): "
                                 "comandos permitidos, recursos, destructivo, reconstruccion, "
                                 "entorno — sembrado POR LA PUERTA, consultado por el bóker"},
@@ -238,6 +238,11 @@ def _p26_2():
         # derogar la decisión autorizante POR LA PUERTA
         code, out = correr([sys.executable, PREFLIGHT, "--padre"], cwd=copia)
         padre = out.strip()
+        _log_src = os.path.join(copia, "04_Evidencia_Correcciones", "tgd_logs_v7_5",
+                                "11_pruebas_activas_v7_5.log")
+        if os.path.isfile(_log_src):
+            shutil.copy2(_log_src, os.path.join(copia, "04_Evidencia_Correcciones",
+                                                "P26_2_PRE.log"))
         _spec(copia, "_p26_deroga.json", obj={"spec_version": "11.0",
             "motivo": "P26.2: derogación de la autorización — el permiso del bóker es vivo",
             "expect_hash": padre,
@@ -253,9 +258,14 @@ def _p26_2():
             # 1-hop (la herramienta); se declara con la clave nueva.
             "impacto": {"nodos": [HERRAMIENTA], "no_visibles": [],
                         "nodos_transitivos": [HERRAMIENTA]},
+            "battery_proof": {"bateria": "P26.2 fixture",
+                              "log": "P26_2_PRE.log"},
             "contract_sync": False})
         code, out = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_amend.py"),
                             "_p26_deroga.json"], cwd=copia)
+        if code != 0:
+            return False, (f"la derogación por la puerta abortó: exit {code} · "
+                           f"{out.strip()[-240:]}")
         c2, s2 = _solicitar(copia)
         ok = (c1 == 0 and s1.get("estado") == "EMITIDO"
               and c2 == 1 and s2.get("code") == "BROKER_AUTORIZA_INVALIDA"
@@ -461,9 +471,12 @@ def _p26_9():
     try:
         _sembrar_herramienta(copia)
         motor = os.path.join(copia, "01_Motor_SSoT")
-        hashes_antes = {f: subprocess.run(["sha256sum", os.path.join(motor, f)],
-                                          capture_output=True, text=True).stdout.split()[0]
-                        for f in sorted(os.listdir(motor)) if f.endswith(".py")}
+        def _sha_p269(f):
+            import hashlib as _h9
+            with open(os.path.join(motor, f), "rb") as fh:
+                return _h9.sha256(fh.read()).hexdigest()
+        hashes_antes = {f: _sha_p269(f) for f in sorted(os.listdir(motor))
+                        if f.endswith(".py")}
         import tgd_common as _C9
         _cnx = sqlite3.connect(f"file:{os.path.join(copia, '02_Base_Datos', 'tgd_core.db')}"
                                "?mode=ro", uri=True)
@@ -472,9 +485,8 @@ def _p26_9():
         c_sol, s_sol = _solicitar(copia, comando="contar nodos")
         c_eje, s_eje = _broker(copia, "ejecutar", "--token", s_sol["token"],
                                "--comando", "contar nodos", "--agente", "bateria-p26")
-        hashes_despues = {f: subprocess.run(["sha256sum", os.path.join(motor, f)],
-                                            capture_output=True, text=True).stdout.split()[0]
-                          for f in sorted(os.listdir(motor)) if f.endswith(".py")}
+        hashes_despues = {f: _sha_p269(f) for f in sorted(os.listdir(motor))
+                          if f.endswith(".py")}
         _cnx = sqlite3.connect(f"file:{os.path.join(copia, '02_Base_Datos', 'tgd_core.db')}"
                                "?mode=ro", uri=True)
         gsh_despues = _C9.state_hash(_cnx)
@@ -515,9 +527,10 @@ def _p26_10():
                                "--agente", "bateria-p26")
         # el snapshot existe y permite reconstruir: contiene el sha256 del archivo
         snap = json.load(open(snap_ruta, encoding="utf-8"))
-        sha_archivo = snap["archivos"].get("03_Documentacion_Vistas/grafo_prueba.txt")
+        _arch = {k.replace("\\", "/"): v for k, v in snap["archivos"].items()}
+        sha_archivo = _arch.get("03_Documentacion_Vistas/grafo_prueba.txt")
         import hashlib as _h
-        sha_real = _h.sha256(contenido.encode()).hexdigest()
+        sha_real = _h.sha256(open(objetivo, "rb").read()).hexdigest()
         fila_snap = None
         conn = sqlite3.connect(f"file:{os.path.join(copia, '02_Base_Datos', 'tgd_core.db')}"
                                "?mode=ro", uri=True)

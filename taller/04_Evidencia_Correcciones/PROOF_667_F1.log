@@ -1,0 +1,6 @@
+TGD PROOF #667 · F1 al runner + autonomía derivada (FASES_RUNNER)
+[CONFORME] runner A ejecuta F1: exit 0, [F1]=True, pago=a · ['[F1] cuello=autonomia compuesto=0.4286']
+[CONFORME] faro A/B: {'compuesto': 0.4286, 'cuello': 'autonomia', 'autonomia': 0.4286, 'funcion': 0.6087, 'n6': 0} == {'compuesto': 0.4286, 'cuello': 'autonomia', 'autonomia': 0.4286, 'funcion': 0.6087, 'n6': 0}
+[CONFORME] negativa sin marker: autonomía=0.0 (0/7)
+[CONFORME] negativa sin función F1: autonomía=0.2857 (2/7) — el marker no basta
+VEREDICTO: CONFORME · F1 ejecutada por el runner; autonomía derivada con guard de función; N6=0

@@ -1,0 +1,5 @@
+PROOF_AUTOCLEAN_1149
+[CONFORME] hook invoca limpieza segura: ['--automatico', '--aplicar', '--confirmar', 'LIMPIEZA_SEGURA', '--ultimos', '3']
+[CONFORME] fallo del limpiador queda registrado: {'estado': 'FALLA', 'exit': 3, 'tail': ''}
+[CONFORME] herramienta ausente no inventa verde: {'estado': 'NO_DISPONIBLE', 'herramienta': 'tgd_sandbox_cleanup.py'}
+VEREDICTO=CONFORME

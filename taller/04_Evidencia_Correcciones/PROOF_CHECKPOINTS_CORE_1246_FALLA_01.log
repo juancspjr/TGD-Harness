@@ -1,0 +1,7 @@
+[CONFORME] CHECKPOINTS-CORE-1246
+PRECHECK={"schema": "14", "checkpoints": false, "defect": 64605}
+VALIDATE={"veredicto": "VERDE", "n_conformes": 64, "n_total": 64, "rojos": [], "gsh": "4377fd1df895b51e8e829b86d80214272f81dc5b59c04020d37001301f672278", "toctou": false}
+VALIDATE_DIARIO={"veredicto": "VERDE", "n_conformes": 64, "n_total": 64, "rojos": [], "gsh": "4377fd1df895b51e8e829b86d80214272f81dc5b59c04020d37001301f672278", "toctou": false}
+SELLADO={"gsh": "4377fd1df895b51e8e829b86d80214272f81dc5b59c04020d37001301f672278", "bloques": 5, "cobertura": 11, "defect_max": 64669, "defect_cubierto": 64669}
+BATERIA=96/97
+VEREDICTO=FALLA

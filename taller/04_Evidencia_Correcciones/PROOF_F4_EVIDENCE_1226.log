@@ -1,0 +1,5 @@
+PROOF_F4_EVIDENCE_1226
+BASE_F4_NO_CONFORME=True
+POSITIVA={"copias": 3, "pasos": {"A": {"preflight": 0, "amend": 0}, "B": {"preflight": 0, "amend": 0}}, "A_igual_B": true, "rollback": true, "vivo_intacto": true, "spec_sha256": "92f6bd77d32a132e665f9bb5bb5b13bec5ffe25a41252f198f1b9cdab60ec751", "spec_path": "sandbox/SB1226_F4_EVIDENCE/spec_f4_evidencia.json"}
+AUSENCIA_EVIDENCIA_BASE=True
+VEREDICTO=CONFORME

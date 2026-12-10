@@ -1,0 +1,9 @@
+{
+  "nota": "CRIT-068-2 ejecutado con prueba Windows/WSL del mismo paquete",
+  "criterios_estado": {
+    "CRIT-068-2": [
+      "EJECUTADO",
+      "PROOF_PORTABILIDAD_1196.log: Windows Python 3.15/SQLite 3.53 y WSL Python 3.14/SQLite 3.46, mismo GSH, mismos digests de contracts/dependencies y validate 62/62 en ambos"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+[CONFORME] TGD #1122 ? alta v10 + guard + F13 m?nima.
+
+[ZIP] TGD_Audit_Package_v10.zip sha256 a3e84a84039ecc633df0d5907f0e9d006a42b9db804ceb5e8cb59858481acec5 GSH manifiesto 60f16158 (snapshot)
+[F13] preflight 58091B; excepci?n 59392B; amend 61395B <=61440.
+[GUARD] bloquea rojo sin contract_sync; permite reparaci?n.
+[NEGATIVA] estado ajeno, id repetido o sha falso abortan.

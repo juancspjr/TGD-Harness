@@ -1,0 +1,7 @@
+TGD PROOF #653 · C12 5/5: 3 ejecutados + 2 techos declarados
+[CONFORME] CRIT-067-1 · 5 manuales presentes: ['PROYECTO_ADR-048.md', 'PROYECTO_F22QT04_ORQUESTACION.md', 'PROYECTO_F22QT05_BOVEDA.md', 'PROYECTO_TGD_ADR027.md', 'TGD_ESTADO_CAPACIDADES.md']
+[CONFORME] CRIT-067-1 · F11_ops ausente en el artefacto (0 archivos) -> techo histórico
+[CONFORME] ENTREGA-AUTOCERT-C5 · campo 'subida' del agente -> ROJO · sin recibo -> NO_VERIFICADO · recibo de plataforma (archivo_id+sha256) -> VERDE
+[CONFORME] ENTREGA-AUTOCERT-C5 · recibo externo vivo: NO_VERIFICADO — sin canal de subida; el zip + sha256 es resguardo interno, no entrega (ley 9) -> techo externo
+[CONFORME] guard N/N · TECHO_DECLARADO con razón+ventana+precedente cubre; sin precedente -> CAPACITY_COMPLETA_SIN_N_N
+VEREDICTO: CONFORME · C12 5/5 · 2 techos declarados · N/N de capacidades 8/23 -> 9/23

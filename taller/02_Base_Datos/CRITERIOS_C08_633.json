@@ -1,0 +1,18 @@
+{
+ "nota": "C08 batch (#633): criteria-only seed, capacidades vacias para no re-sembrar",
+ "criterios_estado": {
+  "CRIT-066-1": [
+   "EJECUTADO",
+   "PROOF_633_C08.log (comentario==, simbolo!=)"
+  ],
+  "F12-AUTHORIZER-DEFENSA-PROFUNDIDAD": [
+   "EJECUTADO",
+   "PROOF_633_C08.log (DDL denegado, conexion viva, ventana OK)"
+  ],
+  "CRIT-034-15": [
+   "EJECUTADO",
+   "PROOF_633_C08.log + seed vacio"
+  ]
+ },
+ "capacidades": []
+}

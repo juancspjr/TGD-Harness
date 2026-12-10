@@ -1,0 +1,3 @@
+﻿[CONFORME] PATTERN 1813 BEFORE: PAT-FORM-PROCESS-DROP-OP citaba 37a99115… y el motor vivo da c765e65d…; el one-off process_drop no tiene op viva
+[CONFORME] PATTERN 1813 AFTER (GSH 1898a2a95387d02c): el patron se re-ancla al hash vivo, conserva la forma con id y el origen sintetizado ADR-027; PATTERN sin drift
+[CONFORME] PATTERN 1813 ALCANCE: no se reescribe el changeset #739; el umbral 739 sigue dejando el one-off fuera de la ventana y los changesets >739 bajo la ley de formas

@@ -1,0 +1,8 @@
+TGD PROOF #662 · C08: 4 criterios con negativa real (STAGING A/B/C/D)
+[CONFORME] STATE_OUTDATED A: preflight 0, apply 0, reapply 3 -> [TX] ROLLBACK TOTAL (RuntimeError: STATE_OUTDATED: la spec se redactó sobre e953aed51ada… y el estado actual es 55087746
+[CONFORME] STATE_OUTDATED B: preflight 0, apply 0, reapply 3 -> [TX] ROLLBACK TOTAL (RuntimeError: STATE_OUTDATED: la spec se redactó sobre e953aed51ada… y el estado actual es 55087746
+[CONFORME] A==B tras STATE_OUTDATED: 5508774642ba == 5508774642ba
+[CONFORME] DIARY_FROM_READONLY_PASS: 2 validate (exit 1/1), NEW-01 ROJO nuevos=0 (max0=55429)
+[CONFORME] PREFLIGHT_EVIDENCE_COMPLETA: exit 1, ROJO=True
+[CONFORME] CHAIN_ID_GAP: abortado #648 borrado, exit 1, detalle=[ROJO] H02    SSOT_META_STALE + cadena changesets + guard TX_OWNER
+VEREDICTO: CONFORME · 4 criterios C08 · 156 -> 160/285 si el gate los marca

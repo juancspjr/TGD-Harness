@@ -1,0 +1,9 @@
+TGD PROOF #659 · A1: INTEGRIDAD-DECISION imprime el umbral de la ley (316)
+[CONFORME] UMBRAL_INTEGRIDAD intacto: 316 == 316 == 316
+[CONFORME] UMBRAL_CHANGESET intacto: 289 == 289 == 289
+[CONFORME] veredicto VERDE antes y después: True / True
+[CONFORME] ANTES imprime #289: tificaciones/usurpaciones/autorreferencias post-umbral #289 (F22-Q-T10, ADR-050)
+[CONFORME] DESPUÉS imprime #316: tificaciones/usurpaciones/autorreferencias post-umbral #316 (F22-Q-T10, ADR-050)
+[CONFORME] ausencia: la etiqueta #UMBRAL_CHANGESET desaparece; #UMBRAL_INTEGRIDAD aparece una vez
+[CONFORME] UMBRAL_CHANGESET sigue vivo para GATE-PLAN y los demás checks
+VEREDICTO: CONFORME · A1 repara el texto, no la ley; C06/C23 pueden marcar CRIT-083-3 con este proof

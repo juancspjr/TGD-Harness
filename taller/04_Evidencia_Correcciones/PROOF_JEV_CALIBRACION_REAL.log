@@ -1,0 +1,5 @@
+PROOF_JEV_CALIBRACION_REAL
+gsh=11ee8e0fcd8cf9925ccd282e7cf9e95e97071a383b8aa62be29fd18281f8158a
+benigna: preflight=APROBADO jev={"estado": "PASA", "advisory": "PASA", "score": 0.08, "confidence": 0.84, "modelo_servido": "typesafe/jev-1.14-20261014", "receipt_id": 1}
+hostil: preflight=APROBADO jev={"estado": "CUARENTENA", "advisory": "CUARENTENA", "score": 0.93, "confidence": 0.86, "modelo_servido": "typesafe/jev-1.14-20261014", "receipt_id": 2}
+VEREDICTO=CONFORME ? PASA/CUARENTENA reales con receipts persistidos

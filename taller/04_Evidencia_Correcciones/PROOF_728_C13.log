@@ -1,0 +1,9 @@
+TGD PROOF #728 · C13 6/6 + mmd
+[CONFORME] FILE_TOO_LARGE · negativa unitaria produce código: True
+[CONFORME] HEADER_LINE_MISSING · negativa unitaria produce código: True
+[CONFORME] CONTRACT_FANOUT_EXCEEDED · negativa unitaria produce código: True
+[CONFORME] FILE_TOO_LARGE(exports) · negativa unitaria produce código: True
+[CONFORME] CONTRACT_MISSING · contratos 57 == módulos 57: PAR 57 57
+[CONFORME] CRIT-083-1 · 0 contratos de unificar/cierre en motor: MOTOR 0
+[CONFORME] DOC/MMD · DOC 16 11 11
+VEREDICTO: CONFORME · C13 6/6 y mmd

@@ -1,0 +1,11 @@
+[CONFORME] TGD #86 · completar la deduplicación C09→C20 con evidencia preservada (decisión del Propietario: absorbe quien preserva la evidencia medida).
+
+[POSITIVA] SQL: C09 tiene 15 criterios, TODOS EJECUTADO; C20 tenía 10, de los cuales 10 coincidían. Faltaban 5 enlaces: BOVEDA_SIN_TOKENS_PROHIBIDOS, MEMORIA_ANCLA_ROTA, MEMORIA_NO_EJECUTA, PATTERN_ORIGEN_GOBERNADO, SIN LENGUAJE EN MEMORIA.
+
+[NEGATIVA] Sin este changeset, C20 no preservaba esos 5 contraejemplos medidos: retirar C09 habría destruido evidencia EJECUTADO (riesgo medido, no conjetura).
+
+[MECANISMO] capability_upsert con semilla CAPACIDAD_C20_ABSORBE_C09_86.json sha d39623baf2b5d..., que conserva TODOS los campos de C20 y usa INSERT OR IGNORE en capability_criteria (tgd_capability_registry.py:87). No se borra nada, no se toca juez, no se recorta denominador.
+
+[ALCANCE] Muro del faro: el compuesto no sube porque funcion (20/23) exige C13/C23 con juez real. Se publica el muro; este changeset mejora cobertura/interconexión y deja el retiro de C09 con prerrequisito medido (los 4 archivos originales siguen presentes → CAPABILITY_STILL_PRESENT).
+
+[NO FABRICADO] Criterios, shas y campos derivados de consulta a la BD; ningún veredicto inventado.

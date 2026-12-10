@@ -1,0 +1,19 @@
+[CONFORME] TGD #105 · batería 105B 97/97 y entrega v7 anclada al ZIP real.
+
+[MEDICIÓN · BATERÍA] 105A: 93/97 (P24.6/P24.7/P25.23/P27.13 con OBS-1 por copias sin
+ZIP). #1032: la copia lleva el ZIP v6 a su raíz y el fixture P27.13 a la misma raíz.
+105B: 97/97 conformes, exit 0, PACKAGE_FINAL.out 2026-11-24 06:23:13, GSH 35b50b10,
+ZIP TGD_Audit_Package_v7.zip sha256 d0dcc29ef950a079283169c211c28b59de128b4cebc9e5d399e2185b131ebbac.
+P24.6 reportó "validate tras republish → VERDE total; rojos=[]"; el GATE-PLAN del
+estado extra de SB105B (Contract-First #1035) no apareció en el vivo.
+
+[ENTREGA] El ZIP v7 declara en su STATE_MANIFEST anclajes.global_state_hash =
+35b50b10…; se registra en deliverables id 7 con su sha real. El vivo avanza a #1033
+por el registro; la distancia se publica como DERIVA_ENTREGA=1, no como fallo.
+
+[NEGATIVA] El registro se verifica contra el ZIP: sha distinto, ZIP ausente o
+manifiesto que no coteja abortan la transacción. No se lee el GSH vivo para escribir
+el registro (eso era la tautología que #1031 cerró).
+
+[NO FABRICADO] Salidas literales de PACKAGE_FINAL.out, del sha256 del ZIP v7 y del
+manifiesto del propio ZIP.

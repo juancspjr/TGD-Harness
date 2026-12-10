@@ -1,24 +1,36 @@
 == micro-test sobre staging del TALLER (onboardeado) ==
 {
  "ok": true,
- "total_s": 1.64,
+ "total_s": 26.165,
  "contexto": "onboardeado",
  "fases": {
   "montaje": {
    "sandbox": "temporal desechable",
    "red": "denegada",
    "contexto": "onboardeado",
-   "decisiones_base": 39,
+   "decisiones_base": 170,
    "linea_base_verde": [
     "A01",
     "A02",
     "A03",
     "A04",
+    "ADV-POR-CHANGESET",
+    "ADVERSARIAL-VERIFIED",
+    "ANTI-HARDCODEO",
+    "CAP-01",
+    "CAP-02",
+    "CAP-03",
+    "CAP-04",
+    "CAP-05",
+    "CERTEZA-SIN-NULL",
+    "CICLO-7-PUERTAS",
+    "CONN-DECLARED",
     "DFD-1",
     "DFD-2",
     "DFD-3",
     "DFD-4",
     "DFD-5",
+    "DIAG-VERIFIED",
     "F01",
     "F02",
     "F03",
@@ -33,18 +45,33 @@
     "F12",
     "F13",
     "F14",
+    "FIX-REPORTED",
+    "GATE-PLAN",
     "H01",
     "H02",
     "H06",
     "H07",
     "H08",
+    "HIJO-VERIFIED",
+    "HONESTY",
+    "INTEGRIDAD-DECISION",
+    "MONO",
     "NEW-01",
     "NEW-02",
     "NEW-03",
     "NEW-04",
     "NEW-05",
     "NEW-06",
-    "PREFLIGHT"
+    "OBS-1",
+    "OBS-2",
+    "OBS-3",
+    "PANEL-SSOT",
+    "PARED-PUERTA",
+    "PATTERN",
+    "PREFLIGHT",
+    "SPEC-ANCLA",
+    "TASKS",
+    "UTC-EXPLICITO"
    ],
    "linea_base_rojo": []
   },
@@ -56,10 +83,10 @@
    "bloqueados": 9
   },
   "constancia": {
-   "gsh_pre": "ee61021222b23cc8ff71fe3a00195a3808931e31352f7c497af2198eecfdc371",
-   "gsh_post": "ee61021222b23cc8ff71fe3a00195a3808931e31352f7c497af2198eecfdc371",
+   "gsh_pre": "5327b37e7b51e29256b9fc6e7ac4e95e8e45276f4e60168949ee3528c8494146",
+   "gsh_post": "5327b37e7b51e29256b9fc6e7ac4e95e8e45276f4e60168949ee3528c8494146",
    "identico": true,
-   "dataset_lineas": 19
+   "dataset_lineas": 164
   },
   "legitimo": {
    "commit": true
@@ -78,7 +105,7 @@
 returncode=0 · ok=True · contexto=onboardeado · veredicto.verde=True
 
 == constancia de la base real ==
-GSH antes  : ab9fb4dd2ea7cf749ddcd633c87a0db49ae3de55f034ca27da83e2fe3677ea3c
-GSH después : ab9fb4dd2ea7cf749ddcd633c87a0db49ae3de55f034ca27da83e2fe3677ea3c
+GSH antes  : e953aed51ada5c90b27924fb7bcadb7b384970c0eafc8fc5a70be4b61ef2110f
+GSH después : e953aed51ada5c90b27924fb7bcadb7b384970c0eafc8fc5a70be4b61ef2110f
 base intacta: SÍ
 == CASO ONBOARDEADO: ok:true · contexto onboardeado · veredicto VERDE 35/35 ==

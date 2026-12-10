@@ -1,0 +1,4 @@
+[CONFORME] TGD #83 · copias efímeras autocontenidas y veredicto por pid.
+[CONFORME] P24.6/P24.7/P31 medidos conformes en SB83.
+[CONFORME] F16 --json 6/6 con veredicto individual (antes 5 detalles CONFORME contaban FALLA).
+[CONFORME] Sin veredicto inventado: cada pid reporta su propio resultado.

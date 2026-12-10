@@ -1,0 +1,3 @@
+PROOF_CHECKPOINT_DESIGN_1244
+{"gsh": "69bbf74c44540027308a3b137b7d33aff166efb844aef1f93752f84492262cd8", "schema": "14", "defect_log_filas": 64605, "defect_log_max_id": 64605, "frontera_firmada": 64605, "apendice_posterior": 0, "audit": {"audit_sessions": 718, "audit_findings": 1051, "audit_reasoning": 217}, "diseno_sha256": "6ae74e01dbef3d20f538498730f50d01663db51dc649d2acab16a88abcbdf3a3"}
+VEREDICTO=CONFORME_DISENO_NO_IMPLEMENTACION

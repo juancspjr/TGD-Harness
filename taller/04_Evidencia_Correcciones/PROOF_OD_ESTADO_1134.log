@@ -1,0 +1,1464 @@
+PROOF_OD_ESTADO_1134
+gsh_inicio=2caebb3b6ce86385ed0acec360cfa3e5e85a288de71bfad7b3d6bdaa3c2d8e5e
+denominador_historico_sha256=8046cedea8dcc2d7d1c0678b279bee39fae7aa8960369dbf3a1d926dce4d0437
+$ C:\Python315\python.exe -B C:\Users\juancarlos\TGD\sandbox\SB1134A\herramientas_externas\od_estado.py --estado-dir C:\Users\juancarlos\TGD\sandbox\SB1134A\estado
+exit=1
+{
+ "falsas_del_previo": [
+  {
+   "claim": "bateria.archivo",
+   "afirmado": null,
+   "real": "PACKAGE_FINAL.out",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "bateria.bateria",
+   "afirmado": null,
+   "real": "97/97",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "bateria.sha256",
+   "afirmado": null,
+   "real": "3ed26d868d586cffdc3056024b38612d851a583671f4c03e0a7f9ba076f53847",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "bateria_examen",
+   "afirmado": {
+    "n_conformes": 97,
+    "n_total": 97,
+    "no_asertivas": 0,
+    "fuente": "estado/PACKAGE_FINAL.out",
+    "sha256": "ab1a8efc07fbdca7b79ff8520593296d7b530ef6732a8781764e4d5e085d7984"
+   },
+   "real": null,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "capacidades_activas",
+   "afirmado": null,
+   "real": 22,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "capacidades_nn",
+   "afirmado": null,
+   "real": 22,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "contratos_total",
+   "afirmado": null,
+   "real": 62,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "criterios_estado",
+   "afirmado": null,
+   "real": {
+    "EJECUTADO": 272,
+    "TECHO_DECLARADO": 13
+   },
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "denominador",
+   "afirmado": "bateria 97/97 certificada #736 (zip 77d8af91); N/N 23/23; faro 0.8526 (leyes); N6=0",
+   "real": "criterios 272/285; capacidades N/N 22/22; deudas abiertas 44; gate 60/62; N6=0",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "derivado_de",
+   "afirmado": [
+    "ssot_meta",
+    "changesets",
+    "capabilities",
+    "criteria",
+    "debts",
+    "contracts",
+    "tgd_validate --json"
+   ],
+   "real": [
+    "ssot_meta",
+    "changesets",
+    "capabilities",
+    "capability_criteria",
+    "criteria",
+    "debts",
+    "contracts",
+    "audit_findings",
+    "tgd_validate --json",
+    "tgd_contract_scan --verificar",
+    "tgd_faro.derivar",
+    "tgd_verif_reg verify"
+   ],
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "deudas_estado",
+   "afirmado": null,
+   "real": {
+    "declarada": 32,
+    "revisada": 12
+   },
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "enlaces",
+   "afirmado": null,
+   "real": {
+    "total": 377,
+    "ejecutados": 363,
+    "criterios_enlazados": 285
+   },
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.a1",
+   "afirmado": "check 50 imprime #316; C06/C23 7/7; #659/#660",
+   "real": null,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.ancla",
+   "afirmado": "C0 (ADR-125); A2-A6 (ADR-126); techo A13-N06 (ADR-124); H9 (ADR-122); C02/ADR-149; PATRON_FASE/ADR-150; cierre/ADR-151",
+   "real": null,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.auditoria",
+   "afirmado": "0 no cotejables · 7 techos A13-N06 · 107 con log de 472 · 365 sin log_ref",
+   "real": {
+    "hallazgos": 896,
+    "con_log": 134,
+    "sin_log": 762
+   },
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.auditoria_362",
+   "afirmado": "364 sin log_ref: 183 candidatos a archivo, 181 no-archivo (estado/AUDIT_362_619.json)",
+   "real": null,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.capacidades_completas",
+   "afirmado": "N/N 23/23 (C01,C02,C03,C04,C05,C06,C07,C08,C09,C10,C11,C12,C13,C14,C15,C16,C17,C18,C19,C20,C21,C22,C23); 4 techos; 46 deudas",
+   "real": "N/N 22/22 activas; 23 en registro; 44 deudas abiertas",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.casas.archivo",
+   "afirmado": null,
+   "real": "INVENTARIO_CASAS_1042.json",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.casas.en_casa",
+   "afirmado": 1438,
+   "real": 7578,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.casas.estado",
+   "afirmado": null,
+   "real": "HISTORICO_SIN_GSH",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.casas.historicos_declarados",
+   "afirmado": 298,
+   "real": null,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.casas.nid",
+   "afirmado": null,
+   "real": 1042,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.casas.sha256",
+   "afirmado": null,
+   "real": "794486d771ad84458db2374a1260c3c52487ecd50cb0eb2a46aff9403e0b1a7e",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.casas.sin_clase",
+   "afirmado": null,
+   "real": 0,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.casas.total",
+   "afirmado": 1740,
+   "real": 7582,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.cobertura",
+   "afirmado": "N/N 23/23 · 243/285 (85.3%) · enlaces 259/264",
+   "real": "272/285 criterios EJECUTADO; enlaces 363/377; criterios enlazados 285/285",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.criterios",
+   "afirmado": "0 propuestos / 32 plantilla / 6 infra / 4 techo / 0 sin estado; 243 EJECUTADO",
+   "real": "272/285 EJECUTADO; 13 TECHO_DECLARADO; 0 no ejecutados",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.criterios_total",
+   "afirmado": 285,
+   "real": null,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.faro.autonomia",
+   "afirmado": "7/7",
+   "real": 1.0,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.faro.avance",
+   "afirmado": "+0.0%",
+   "real": null,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.faro.compuesto",
+   "afirmado": 0.8526,
+   "real": 0.9544,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.faro.funcion",
+   "afirmado": "20/23",
+   "real": 1.0,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.faro.nivel_previo",
+   "afirmado": 0.8526,
+   "real": null,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.gate.checks",
+   "afirmado": 62,
+   "real": null,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.gate.cumplimiento",
+   "afirmado": 44,
+   "real": 43,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.gate.estructural",
+   "afirmado": 11,
+   "real": null,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.gate.fuente",
+   "afirmado": "MAPA_B #588 + GATE_CLASIFICACION_619 + check 62 PANEL-SSOT",
+   "real": "AST de CHECKS/CHECKS_ADV/CHECKS_CAP + CHECKS.append(PANEL-SSOT)",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.gate.sin_etiqueta",
+   "afirmado": null,
+   "real": 1,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.gate.texto_puro",
+   "afirmado": 7,
+   "real": null,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.gate.total",
+   "afirmado": null,
+   "real": 62,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.historia",
+   "afirmado": "CIERRE_655 reconstruido; RECONSTRUCCION_658 (UTF-16)",
+   "real": null,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.n6",
+   "afirmado": "8/8 esquemas (7/8 fuentes) · 0/8 ejecutados",
+   "real": 0,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.panorama",
+   "afirmado": "estado/PANORAMA_CALIDAD_736.json",
+   "real": null,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.registro",
+   "afirmado": "117 entradas + bootstrap",
+   "real": {
+    "ok": true,
+    "entradas": 294,
+    "ultimo": 293,
+    "ultimo_sha": "7ed2e2cbfc8937b4cd09d950b06910a11772fb1f5d17664185a272e682432ebd",
+    "exit": 0
+   },
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "faro.indices",
+   "afirmado": null,
+   "real": {
+    "leyes": {
+     "formula": "criteria EJECUTADO / total",
+     "fuente": "criteria",
+     "base": 0.2981,
+     "actual": 0.9544,
+     "meta": 1.0,
+     "anti_trampa": "marcar EJECUTADO sin proof"
+    },
+    "capacidades": {
+     "formula": "capabilities con N/N criterios EJECUTADO / total",
+     "fuente": "capabilities+capability_criteria+criteria",
+     "base": "NUEVO N/N (#648; serie previa por estado COMPLETA, incomparable)",
+     "actual": 1.0,
+     "meta": 1.0,
+     "anti_trampa": "declarar COMPLETA con criterios sin ejecutar"
+    },
+    "cobertura": {
+     "formula": "enlaces con criterio EJECUTADO / enlaces",
+     "fuente": "capability_criteria",
+     "base": "NUEVO (links desde #622)",
+     "actual": 0.9629,
+     "meta": 1.0,
+     "anti_trampa": "podar enlaces para subir el ratio"
+    },
+    "funcion": {
+     "formula": "capabilities funcional=VERDE / total",
+     "fuente": "capabilities.funcional",
+     "base": "NUEVO (#665; el campo funcional ya existía, el índice no)",
+     "actual": 1.0,
+     "meta": 1.0,
+     "anti_trampa": "marcar VERDE sin prueba funcional o contar PARCIAL/CANARY como completo"
+    },
+    "juez": {
+     "formula": "gate cumplimiento / checks",
+     "fuente": "GATE_CHECKS",
+     "base": 0.7049,
+     "actual": 0.9677,
+     "meta": 1.0,
+     "anti_trampa": "bajar la clasificación a declaración"
+    },
+    "aserciones": {
+     "formula": "battery conformes / total",
+     "fuente": "PACKAGE_FINAL.out",
+     "base": 1.0,
+     "actual": 1.0,
+     "meta": 1.0,
+     "anti_trampa": "declarar métrica lo que no puede fallar"
+    },
+    "evidencia_estricta": {
+     "formula": "findings con antes.log / total",
+     "fuente": "audit_findings",
+     "base": 0.1791,
+     "actual": 0.1496,
+     "meta": 1.0,
+     "techo": {
+      "metrica": "evidencia_estricta",
+      "razon": "365 sin log_ref: 87 con log + 183 candidatos (169 archivo/14 prosa) + 182 no-archivo; reescribir antes es prohibido",
+      "ventana": "2026-11-19 · ciclo 18",
+      "precedente": "A13-N06; 7 techos de hash; H18 evidencia viva",
+      "plazo": "2026-12-31",
+      "vigente": true
+     },
+     "anti_trampa": "contar prosa como log"
+    },
+    "trazabilidad": {
+     "formula": "suplemento B3 con archivo+sha / candidatos",
+     "fuente": "tgd_logref",
+     "base": "NUEVO (#637)",
+     "actual": 0.929,
+     "meta": 1.0,
+     "techo": {
+      "metrica": "trazabilidad",
+      "razon": "13 de 183 candidatos B3 son prosa hist?rica sin archivo ni sha; no se fabrica evidencia",
+      "ventana": "2026-11-24",
+      "precedente": "A13-N06/ADR-143",
+      "plazo": "2026-12-31",
+      "vigente": true
+     },
+     "anti_trampa": "declarar sin archivo o sha; contar prosa"
+    },
+    "enforcement": {
+     "formula": "check 62 PANEL-SSOT verde",
+     "fuente": "tgd_panel_check",
+     "base": "NUEVO (#628)",
+     "actual": 1.0,
+     "meta": 1.0,
+     "anti_trampa": "desactivar el check o el mapa"
+    },
+    "autonomia": {
+     "formula": "FASES_RUNNER con call-site ejecutado en tgd_ciclo.bucle / 7",
+     "fuente": "tgd_ciclo.py (AST: llamadas dentro de bucle)",
+     "base": "NUEVO (#665); fórmula de fases derivada #667 (serie previa booleana, incomparable)",
+     "actual": 1.0,
+     "meta": 1.0,
+     "anti_trampa": "contar def sin call-site o F1-F5 del chat como runner"
+    },
+    "interconexion": {
+     "formula": "capabilities con >=1 criterio / total",
+     "fuente": "capability_criteria",
+     "base": 0.9565,
+     "actual": 1.0,
+     "meta": 1.0,
+     "anti_trampa": "capacidad sin criterio contada como enlazada"
+    },
+    "interconexion_criterios": {
+     "formula": "criteria con fila en capability_criteria / total",
+     "fuente": "capability_criteria+criteria",
+     "base": "NUEVO (#106)",
+     "actual": 1.0,
+     "meta": 1.0,
+     "anti_trampa": "enlace vacio sin check"
+    }
+   },
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "faro.interconexion_criterios",
+   "afirmado": 1.0,
+   "real": null,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "faro.nota",
+   "afirmado": null,
+   "real": "compuesto = MIN(indices live; techos declarados excluidos); autonomia por fases = 7/7 (call-sites ejecutados en tgd_ciclo.bucle; #734)",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "faro.termino",
+   "afirmado": null,
+   "real": {
+    "n6": 0,
+    "suficiencia": "CAPA DE INTEGRIDAD",
+    "nota": "N6=0: ningún dominio nuevo absorbido, gobernado y entregado con resultado verificado sin planificación del chat; el uso se limita a lo probado (autonomia ejecutada por call-sites 7/7)"
+   },
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "historico",
+   "afirmado": null,
+   "real": {
+    "denominador_examen": {
+     "estado": "HISTORICO",
+     "archivo": "DENOMINADOR_EXAMEN.json",
+     "sha256": "8046cedea8dcc2d7d1c0678b279bee39fae7aa8960369dbf3a1d926dce4d0437",
+     "gsh": "662e9109e7e94d52c55819c8afab7f859da58456a5fe58c3f4993b58d37a8253",
+     "changeset": 736
+    }
+   },
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "inventario.en_casa",
+   "afirmado": null,
+   "real": 7578,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "inventario.estado",
+   "afirmado": null,
+   "real": "HISTORICO_SIN_GSH",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "inventario.excepciones",
+   "afirmado": null,
+   "real": 4,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "inventario.sha256",
+   "afirmado": null,
+   "real": "794486d771ad84458db2374a1260c3c52487ecd50cb0eb2a46aff9403e0b1a7e",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "inventario_crudo.en_casa",
+   "afirmado": null,
+   "real": 4083,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "inventario_crudo.estado",
+   "afirmado": null,
+   "real": "HISTORICO_SIN_GSH",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "inventario_crudo.excepciones",
+   "afirmado": null,
+   "real": 4,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "inventario_crudo.sha256",
+   "afirmado": null,
+   "real": "c4649d5a48949141d1b3fd457f27a9ebad69f8a5ac0c858b52b44493d17ae628",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "snapshot_consistente",
+   "afirmado": null,
+   "real": true,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "validate.gsh",
+   "afirmado": null,
+   "real": "2caebb3b6ce86385ed0acec360cfa3e5e85a288de71bfad7b3d6bdaa3c2d8e5e",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "validate.n_conformes",
+   "afirmado": 62,
+   "real": 60,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "validate.rojos",
+   "afirmado": [],
+   "real": [
+    "NEW-02",
+    "PATTERN"
+   ],
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "validate.toctou",
+   "afirmado": null,
+   "real": false,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "validate.veredicto",
+   "afirmado": "VERDE",
+   "real": "ROJO",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "generador.sha256",
+   "afirmado": "293b6dcb19a9936c34025a0e985065ad271b9999f6b30e7200bbd6d5c87d2f1c",
+   "real": "72fadace8f4a0902397b9b347b9c4fc6ece279eb9c357a12b2ee07dd643c2b9c",
+   "code": "GENERADOR_NO_REGISTRADO"
+  }
+ ],
+ "negativa": {
+  "manipulado": {
+   "adv_umbral": null,
+   "criterios_ejecutado": 271,
+   "deudas_abiertas": 45,
+   "max_changeset": 1132
+  },
+  "detectadas": [
+   {
+    "claim": "adv_umbral",
+    "afirmado": null,
+    "real": "#528",
+    "code": "ESTADO_FALSO"
+   },
+   {
+    "claim": "criterios_ejecutado",
+    "afirmado": 271,
+    "real": 272,
+    "code": "ESTADO_FALSO"
+   },
+   {
+    "claim": "deudas_abiertas",
+    "afirmado": 45,
+    "real": 44,
+    "code": "ESTADO_FALSO"
+   },
+   {
+    "claim": "examen.criterios",
+    "afirmado": "cifra envenenada",
+    "real": "272/285 EJECUTADO; 13 TECHO_DECLARADO; 0 no ejecutados",
+    "code": "ESTADO_FALSO"
+   },
+   {
+    "claim": "examen.faro.compuesto",
+    "afirmado": -1,
+    "real": 0.9544,
+    "code": "ESTADO_FALSO"
+   },
+   {
+    "claim": "max_changeset",
+    "afirmado": 1132,
+    "real": 1133,
+    "code": "ESTADO_FALSO"
+   },
+   {
+    "claim": "validate.gsh",
+    "afirmado": "0000000000000000000000000000000000000000000000000000000000000000",
+    "real": "2caebb3b6ce86385ed0acec360cfa3e5e85a288de71bfad7b3d6bdaa3c2d8e5e",
+    "code": "ESTADO_FALSO"
+   }
+  ],
+  "armada": true
+ },
+ "escritura": "SI"
+}
+$ C:\Python315\python.exe -B C:\Users\juancarlos\TGD\sandbox\SB1134A\herramientas_externas\od_estado.py --estado-dir C:\Users\juancarlos\TGD\sandbox\SB1134A\estado --verificar
+exit=0
+{
+ "ok": true,
+ "falsas": [],
+ "gsh": "2caebb3b6ce86385ed0acec360cfa3e5e85a288de71bfad7b3d6bdaa3c2d8e5e",
+ "snapshot_consistente": true
+}
+$ C:\Python315\python.exe -B C:\Users\juancarlos\TGD\sandbox\SB1134B\herramientas_externas\od_estado.py --estado-dir C:\Users\juancarlos\TGD\sandbox\SB1134B\estado
+exit=1
+{
+ "falsas_del_previo": [
+  {
+   "claim": "bateria.archivo",
+   "afirmado": null,
+   "real": "PACKAGE_FINAL.out",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "bateria.bateria",
+   "afirmado": null,
+   "real": "97/97",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "bateria.sha256",
+   "afirmado": null,
+   "real": "3ed26d868d586cffdc3056024b38612d851a583671f4c03e0a7f9ba076f53847",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "bateria_examen",
+   "afirmado": {
+    "n_conformes": 97,
+    "n_total": 97,
+    "no_asertivas": 0,
+    "fuente": "estado/PACKAGE_FINAL.out",
+    "sha256": "ab1a8efc07fbdca7b79ff8520593296d7b530ef6732a8781764e4d5e085d7984"
+   },
+   "real": null,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "capacidades_activas",
+   "afirmado": null,
+   "real": 22,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "capacidades_nn",
+   "afirmado": null,
+   "real": 22,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "contratos_total",
+   "afirmado": null,
+   "real": 62,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "criterios_estado",
+   "afirmado": null,
+   "real": {
+    "EJECUTADO": 272,
+    "TECHO_DECLARADO": 13
+   },
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "denominador",
+   "afirmado": "bateria 97/97 certificada #736 (zip 77d8af91); N/N 23/23; faro 0.8526 (leyes); N6=0",
+   "real": "criterios 272/285; capacidades N/N 22/22; deudas abiertas 44; gate 60/62; N6=0",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "derivado_de",
+   "afirmado": [
+    "ssot_meta",
+    "changesets",
+    "capabilities",
+    "criteria",
+    "debts",
+    "contracts",
+    "tgd_validate --json"
+   ],
+   "real": [
+    "ssot_meta",
+    "changesets",
+    "capabilities",
+    "capability_criteria",
+    "criteria",
+    "debts",
+    "contracts",
+    "audit_findings",
+    "tgd_validate --json",
+    "tgd_contract_scan --verificar",
+    "tgd_faro.derivar",
+    "tgd_verif_reg verify"
+   ],
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "deudas_estado",
+   "afirmado": null,
+   "real": {
+    "declarada": 32,
+    "revisada": 12
+   },
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "enlaces",
+   "afirmado": null,
+   "real": {
+    "total": 377,
+    "ejecutados": 363,
+    "criterios_enlazados": 285
+   },
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.a1",
+   "afirmado": "check 50 imprime #316; C06/C23 7/7; #659/#660",
+   "real": null,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.ancla",
+   "afirmado": "C0 (ADR-125); A2-A6 (ADR-126); techo A13-N06 (ADR-124); H9 (ADR-122); C02/ADR-149; PATRON_FASE/ADR-150; cierre/ADR-151",
+   "real": null,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.auditoria",
+   "afirmado": "0 no cotejables · 7 techos A13-N06 · 107 con log de 472 · 365 sin log_ref",
+   "real": {
+    "hallazgos": 896,
+    "con_log": 134,
+    "sin_log": 762
+   },
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.auditoria_362",
+   "afirmado": "364 sin log_ref: 183 candidatos a archivo, 181 no-archivo (estado/AUDIT_362_619.json)",
+   "real": null,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.capacidades_completas",
+   "afirmado": "N/N 23/23 (C01,C02,C03,C04,C05,C06,C07,C08,C09,C10,C11,C12,C13,C14,C15,C16,C17,C18,C19,C20,C21,C22,C23); 4 techos; 46 deudas",
+   "real": "N/N 22/22 activas; 23 en registro; 44 deudas abiertas",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.casas.archivo",
+   "afirmado": null,
+   "real": "INVENTARIO_CASAS_1042.json",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.casas.en_casa",
+   "afirmado": 1438,
+   "real": 7578,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.casas.estado",
+   "afirmado": null,
+   "real": "HISTORICO_SIN_GSH",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.casas.historicos_declarados",
+   "afirmado": 298,
+   "real": null,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.casas.nid",
+   "afirmado": null,
+   "real": 1042,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.casas.sha256",
+   "afirmado": null,
+   "real": "794486d771ad84458db2374a1260c3c52487ecd50cb0eb2a46aff9403e0b1a7e",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.casas.sin_clase",
+   "afirmado": null,
+   "real": 0,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.casas.total",
+   "afirmado": 1740,
+   "real": 7582,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.cobertura",
+   "afirmado": "N/N 23/23 · 243/285 (85.3%) · enlaces 259/264",
+   "real": "272/285 criterios EJECUTADO; enlaces 363/377; criterios enlazados 285/285",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.criterios",
+   "afirmado": "0 propuestos / 32 plantilla / 6 infra / 4 techo / 0 sin estado; 243 EJECUTADO",
+   "real": "272/285 EJECUTADO; 13 TECHO_DECLARADO; 0 no ejecutados",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.criterios_total",
+   "afirmado": 285,
+   "real": null,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.faro.autonomia",
+   "afirmado": "7/7",
+   "real": 1.0,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.faro.avance",
+   "afirmado": "+0.0%",
+   "real": null,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.faro.compuesto",
+   "afirmado": 0.8526,
+   "real": 0.9544,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.faro.funcion",
+   "afirmado": "20/23",
+   "real": 1.0,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.faro.nivel_previo",
+   "afirmado": 0.8526,
+   "real": null,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.gate.checks",
+   "afirmado": 62,
+   "real": null,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.gate.cumplimiento",
+   "afirmado": 44,
+   "real": 43,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.gate.estructural",
+   "afirmado": 11,
+   "real": null,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.gate.fuente",
+   "afirmado": "MAPA_B #588 + GATE_CLASIFICACION_619 + check 62 PANEL-SSOT",
+   "real": "AST de CHECKS/CHECKS_ADV/CHECKS_CAP + CHECKS.append(PANEL-SSOT)",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.gate.sin_etiqueta",
+   "afirmado": null,
+   "real": 1,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.gate.texto_puro",
+   "afirmado": 7,
+   "real": null,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.gate.total",
+   "afirmado": null,
+   "real": 62,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.historia",
+   "afirmado": "CIERRE_655 reconstruido; RECONSTRUCCION_658 (UTF-16)",
+   "real": null,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.n6",
+   "afirmado": "8/8 esquemas (7/8 fuentes) · 0/8 ejecutados",
+   "real": 0,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.panorama",
+   "afirmado": "estado/PANORAMA_CALIDAD_736.json",
+   "real": null,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.registro",
+   "afirmado": "117 entradas + bootstrap",
+   "real": {
+    "ok": true,
+    "entradas": 294,
+    "ultimo": 293,
+    "ultimo_sha": "7ed2e2cbfc8937b4cd09d950b06910a11772fb1f5d17664185a272e682432ebd",
+    "exit": 0
+   },
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "faro.indices",
+   "afirmado": null,
+   "real": {
+    "leyes": {
+     "formula": "criteria EJECUTADO / total",
+     "fuente": "criteria",
+     "base": 0.2981,
+     "actual": 0.9544,
+     "meta": 1.0,
+     "anti_trampa": "marcar EJECUTADO sin proof"
+    },
+    "capacidades": {
+     "formula": "capabilities con N/N criterios EJECUTADO / total",
+     "fuente": "capabilities+capability_criteria+criteria",
+     "base": "NUEVO N/N (#648; serie previa por estado COMPLETA, incomparable)",
+     "actual": 1.0,
+     "meta": 1.0,
+     "anti_trampa": "declarar COMPLETA con criterios sin ejecutar"
+    },
+    "cobertura": {
+     "formula": "enlaces con criterio EJECUTADO / enlaces",
+     "fuente": "capability_criteria",
+     "base": "NUEVO (links desde #622)",
+     "actual": 0.9629,
+     "meta": 1.0,
+     "anti_trampa": "podar enlaces para subir el ratio"
+    },
+    "funcion": {
+     "formula": "capabilities funcional=VERDE / total",
+     "fuente": "capabilities.funcional",
+     "base": "NUEVO (#665; el campo funcional ya existía, el índice no)",
+     "actual": 1.0,
+     "meta": 1.0,
+     "anti_trampa": "marcar VERDE sin prueba funcional o contar PARCIAL/CANARY como completo"
+    },
+    "juez": {
+     "formula": "gate cumplimiento / checks",
+     "fuente": "GATE_CHECKS",
+     "base": 0.7049,
+     "actual": 0.9677,
+     "meta": 1.0,
+     "anti_trampa": "bajar la clasificación a declaración"
+    },
+    "aserciones": {
+     "formula": "battery conformes / total",
+     "fuente": "PACKAGE_FINAL.out",
+     "base": 1.0,
+     "actual": 1.0,
+     "meta": 1.0,
+     "anti_trampa": "declarar métrica lo que no puede fallar"
+    },
+    "evidencia_estricta": {
+     "formula": "findings con antes.log / total",
+     "fuente": "audit_findings",
+     "base": 0.1791,
+     "actual": 0.1496,
+     "meta": 1.0,
+     "techo": {
+      "metrica": "evidencia_estricta",
+      "razon": "365 sin log_ref: 87 con log + 183 candidatos (169 archivo/14 prosa) + 182 no-archivo; reescribir antes es prohibido",
+      "ventana": "2026-11-19 · ciclo 18",
+      "precedente": "A13-N06; 7 techos de hash; H18 evidencia viva",
+      "plazo": "2026-12-31",
+      "vigente": true
+     },
+     "anti_trampa": "contar prosa como log"
+    },
+    "trazabilidad": {
+     "formula": "suplemento B3 con archivo+sha / candidatos",
+     "fuente": "tgd_logref",
+     "base": "NUEVO (#637)",
+     "actual": 0.929,
+     "meta": 1.0,
+     "techo": {
+      "metrica": "trazabilidad",
+      "razon": "13 de 183 candidatos B3 son prosa hist?rica sin archivo ni sha; no se fabrica evidencia",
+      "ventana": "2026-11-24",
+      "precedente": "A13-N06/ADR-143",
+      "plazo": "2026-12-31",
+      "vigente": true
+     },
+     "anti_trampa": "declarar sin archivo o sha; contar prosa"
+    },
+    "enforcement": {
+     "formula": "check 62 PANEL-SSOT verde",
+     "fuente": "tgd_panel_check",
+     "base": "NUEVO (#628)",
+     "actual": 1.0,
+     "meta": 1.0,
+     "anti_trampa": "desactivar el check o el mapa"
+    },
+    "autonomia": {
+     "formula": "FASES_RUNNER con call-site ejecutado en tgd_ciclo.bucle / 7",
+     "fuente": "tgd_ciclo.py (AST: llamadas dentro de bucle)",
+     "base": "NUEVO (#665); fórmula de fases derivada #667 (serie previa booleana, incomparable)",
+     "actual": 1.0,
+     "meta": 1.0,
+     "anti_trampa": "contar def sin call-site o F1-F5 del chat como runner"
+    },
+    "interconexion": {
+     "formula": "capabilities con >=1 criterio / total",
+     "fuente": "capability_criteria",
+     "base": 0.9565,
+     "actual": 1.0,
+     "meta": 1.0,
+     "anti_trampa": "capacidad sin criterio contada como enlazada"
+    },
+    "interconexion_criterios": {
+     "formula": "criteria con fila en capability_criteria / total",
+     "fuente": "capability_criteria+criteria",
+     "base": "NUEVO (#106)",
+     "actual": 1.0,
+     "meta": 1.0,
+     "anti_trampa": "enlace vacio sin check"
+    }
+   },
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "faro.interconexion_criterios",
+   "afirmado": 1.0,
+   "real": null,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "faro.nota",
+   "afirmado": null,
+   "real": "compuesto = MIN(indices live; techos declarados excluidos); autonomia por fases = 7/7 (call-sites ejecutados en tgd_ciclo.bucle; #734)",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "faro.termino",
+   "afirmado": null,
+   "real": {
+    "n6": 0,
+    "suficiencia": "CAPA DE INTEGRIDAD",
+    "nota": "N6=0: ningún dominio nuevo absorbido, gobernado y entregado con resultado verificado sin planificación del chat; el uso se limita a lo probado (autonomia ejecutada por call-sites 7/7)"
+   },
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "historico",
+   "afirmado": null,
+   "real": {
+    "denominador_examen": {
+     "estado": "HISTORICO",
+     "archivo": "DENOMINADOR_EXAMEN.json",
+     "sha256": "8046cedea8dcc2d7d1c0678b279bee39fae7aa8960369dbf3a1d926dce4d0437",
+     "gsh": "662e9109e7e94d52c55819c8afab7f859da58456a5fe58c3f4993b58d37a8253",
+     "changeset": 736
+    }
+   },
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "inventario.en_casa",
+   "afirmado": null,
+   "real": 7578,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "inventario.estado",
+   "afirmado": null,
+   "real": "HISTORICO_SIN_GSH",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "inventario.excepciones",
+   "afirmado": null,
+   "real": 4,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "inventario.sha256",
+   "afirmado": null,
+   "real": "794486d771ad84458db2374a1260c3c52487ecd50cb0eb2a46aff9403e0b1a7e",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "inventario_crudo.en_casa",
+   "afirmado": null,
+   "real": 4083,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "inventario_crudo.estado",
+   "afirmado": null,
+   "real": "HISTORICO_SIN_GSH",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "inventario_crudo.excepciones",
+   "afirmado": null,
+   "real": 4,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "inventario_crudo.sha256",
+   "afirmado": null,
+   "real": "c4649d5a48949141d1b3fd457f27a9ebad69f8a5ac0c858b52b44493d17ae628",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "snapshot_consistente",
+   "afirmado": null,
+   "real": true,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "validate.gsh",
+   "afirmado": null,
+   "real": "2caebb3b6ce86385ed0acec360cfa3e5e85a288de71bfad7b3d6bdaa3c2d8e5e",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "validate.n_conformes",
+   "afirmado": 62,
+   "real": 60,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "validate.rojos",
+   "afirmado": [],
+   "real": [
+    "NEW-02",
+    "PATTERN"
+   ],
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "validate.toctou",
+   "afirmado": null,
+   "real": false,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "validate.veredicto",
+   "afirmado": "VERDE",
+   "real": "ROJO",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "generador.sha256",
+   "afirmado": "293b6dcb19a9936c34025a0e985065ad271b9999f6b30e7200bbd6d5c87d2f1c",
+   "real": "72fadace8f4a0902397b9b347b9c4fc6ece279eb9c357a12b2ee07dd643c2b9c",
+   "code": "GENERADOR_NO_REGISTRADO"
+  }
+ ],
+ "negativa": {
+  "manipulado": {
+   "adv_umbral": null,
+   "criterios_ejecutado": 271,
+   "deudas_abiertas": 45,
+   "max_changeset": 1132
+  },
+  "detectadas": [
+   {
+    "claim": "adv_umbral",
+    "afirmado": null,
+    "real": "#528",
+    "code": "ESTADO_FALSO"
+   },
+   {
+    "claim": "criterios_ejecutado",
+    "afirmado": 271,
+    "real": 272,
+    "code": "ESTADO_FALSO"
+   },
+   {
+    "claim": "deudas_abiertas",
+    "afirmado": 45,
+    "real": 44,
+    "code": "ESTADO_FALSO"
+   },
+   {
+    "claim": "examen.criterios",
+    "afirmado": "cifra envenenada",
+    "real": "272/285 EJECUTADO; 13 TECHO_DECLARADO; 0 no ejecutados",
+    "code": "ESTADO_FALSO"
+   },
+   {
+    "claim": "examen.faro.compuesto",
+    "afirmado": -1,
+    "real": 0.9544,
+    "code": "ESTADO_FALSO"
+   },
+   {
+    "claim": "max_changeset",
+    "afirmado": 1132,
+    "real": 1133,
+    "code": "ESTADO_FALSO"
+   },
+   {
+    "claim": "validate.gsh",
+    "afirmado": "0000000000000000000000000000000000000000000000000000000000000000",
+    "real": "2caebb3b6ce86385ed0acec360cfa3e5e85a288de71bfad7b3d6bdaa3c2d8e5e",
+    "code": "ESTADO_FALSO"
+   }
+  ],
+  "armada": true
+ },
+ "escritura": "SI"
+}
+$ C:\Python315\python.exe -B C:\Users\juancarlos\TGD\sandbox\SB1134B\herramientas_externas\od_estado.py --estado-dir C:\Users\juancarlos\TGD\sandbox\SB1134B\estado --verificar
+exit=0
+{
+ "ok": true,
+ "falsas": [],
+ "gsh": "2caebb3b6ce86385ed0acec360cfa3e5e85a288de71bfad7b3d6bdaa3c2d8e5e",
+ "snapshot_consistente": true
+}
+A_B_SEMANTICAMENTE_IGUAL=True
+$ C:\Python315\python.exe -B C:\Users\juancarlos\TGD\sandbox\SB1134B\herramientas_externas\od_estado.py --estado-dir C:\Users\juancarlos\TGD\sandbox\SB1134B\estado
+exit=1
+{
+ "falsas_del_previo": [
+  {
+   "claim": "historico.denominador_examen.changeset",
+   "afirmado": 736,
+   "real": null,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "historico.denominador_examen.estado",
+   "afirmado": "HISTORICO",
+   "real": "AUSENTE",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "historico.denominador_examen.gsh",
+   "afirmado": "662e9109e7e94d52c55819c8afab7f859da58456a5fe58c3f4993b58d37a8253",
+   "real": null,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "historico.denominador_examen.sha256",
+   "afirmado": "8046cedea8dcc2d7d1c0678b279bee39fae7aa8960369dbf3a1d926dce4d0437",
+   "real": null,
+   "code": "ESTADO_FALSO"
+  }
+ ],
+ "negativa": {
+  "manipulado": {
+   "adv_umbral": null,
+   "criterios_ejecutado": 271,
+   "deudas_abiertas": 45,
+   "max_changeset": 1132
+  },
+  "detectadas": [
+   {
+    "claim": "adv_umbral",
+    "afirmado": null,
+    "real": "#528",
+    "code": "ESTADO_FALSO"
+   },
+   {
+    "claim": "criterios_ejecutado",
+    "afirmado": 271,
+    "real": 272,
+    "code": "ESTADO_FALSO"
+   },
+   {
+    "claim": "deudas_abiertas",
+    "afirmado": 45,
+    "real": 44,
+    "code": "ESTADO_FALSO"
+   },
+   {
+    "claim": "examen.criterios",
+    "afirmado": "cifra envenenada",
+    "real": "272/285 EJECUTADO; 13 TECHO_DECLARADO; 0 no ejecutados",
+    "code": "ESTADO_FALSO"
+   },
+   {
+    "claim": "examen.faro.compuesto",
+    "afirmado": -1,
+    "real": 0.9544,
+    "code": "ESTADO_FALSO"
+   },
+   {
+    "claim": "max_changeset",
+    "afirmado": 1132,
+    "real": 1133,
+    "code": "ESTADO_FALSO"
+   },
+   {
+    "claim": "validate.gsh",
+    "afirmado": "0000000000000000000000000000000000000000000000000000000000000000",
+    "real": "2caebb3b6ce86385ed0acec360cfa3e5e85a288de71bfad7b3d6bdaa3c2d8e5e",
+    "code": "ESTADO_FALSO"
+   }
+  ],
+  "armada": true
+ },
+ "escritura": "SI"
+}
+AUSENCIA_NO_CONTAMINA_METRICAS=True
+AUSENCIA_HISTORICO={"denominador_examen": {"estado": "AUSENTE", "archivo": "DENOMINADOR_EXAMEN.json"}}
+$ C:\Python315\python.exe -B C:\Users\juancarlos\TGD\sandbox\SB1134B\herramientas_externas\od_estado.py --estado-dir C:\Users\juancarlos\TGD\sandbox\SB1134B\estado
+exit=1
+{
+ "falsas_del_previo": [
+  {
+   "claim": "historico.denominador_examen.changeset",
+   "afirmado": null,
+   "real": 999999,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "historico.denominador_examen.estado",
+   "afirmado": "AUSENTE",
+   "real": "HISTORICO",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "historico.denominador_examen.gsh",
+   "afirmado": null,
+   "real": "0000000000000000000000000000000000000000000000000000000000000000",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "historico.denominador_examen.sha256",
+   "afirmado": null,
+   "real": "d393530fff565b6767f7393c9fc57895a8facc5f16a87ac9de2499bbdb764174",
+   "code": "ESTADO_FALSO"
+  }
+ ],
+ "negativa": {
+  "manipulado": {
+   "adv_umbral": null,
+   "criterios_ejecutado": 271,
+   "deudas_abiertas": 45,
+   "max_changeset": 1132
+  },
+  "detectadas": [
+   {
+    "claim": "adv_umbral",
+    "afirmado": null,
+    "real": "#528",
+    "code": "ESTADO_FALSO"
+   },
+   {
+    "claim": "criterios_ejecutado",
+    "afirmado": 271,
+    "real": 272,
+    "code": "ESTADO_FALSO"
+   },
+   {
+    "claim": "deudas_abiertas",
+    "afirmado": 45,
+    "real": 44,
+    "code": "ESTADO_FALSO"
+   },
+   {
+    "claim": "examen.criterios",
+    "afirmado": "cifra envenenada",
+    "real": "272/285 EJECUTADO; 13 TECHO_DECLARADO; 0 no ejecutados",
+    "code": "ESTADO_FALSO"
+   },
+   {
+    "claim": "examen.faro.compuesto",
+    "afirmado": -1,
+    "real": 0.9544,
+    "code": "ESTADO_FALSO"
+   },
+   {
+    "claim": "max_changeset",
+    "afirmado": 1132,
+    "real": 1133,
+    "code": "ESTADO_FALSO"
+   },
+   {
+    "claim": "validate.gsh",
+    "afirmado": "0000000000000000000000000000000000000000000000000000000000000000",
+    "real": "2caebb3b6ce86385ed0acec360cfa3e5e85a288de71bfad7b3d6bdaa3c2d8e5e",
+    "code": "ESTADO_FALSO"
+   }
+  ],
+  "armada": true
+ },
+ "escritura": "SI"
+}
+VENENO_NO_CONTAMINA_METRICAS=True
+VENENO_HISTORICO={"denominador_examen": {"estado": "HISTORICO", "archivo": "DENOMINADOR_EXAMEN.json", "sha256": "d393530fff565b6767f7393c9fc57895a8facc5f16a87ac9de2499bbdb764174", "gsh": "0000000000000000000000000000000000000000000000000000000000000000", "changeset": 999999}}
+$ C:\Python315\python.exe -B C:\Users\juancarlos\TGD\sandbox\SB1134A\herramientas_externas\od_estado.py --estado-dir C:\Users\juancarlos\TGD\sandbox\SB1134A\estado --verificar
+exit=1
+{
+ "ok": false,
+ "falsas": [
+  {
+   "claim": "criterios_ejecutado",
+   "afirmado": 271,
+   "real": 272,
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.criterios",
+   "afirmado": "cifra envenenada",
+   "real": "272/285 EJECUTADO; 13 TECHO_DECLARADO; 0 no ejecutados",
+   "code": "ESTADO_FALSO"
+  },
+  {
+   "claim": "examen.faro.compuesto",
+   "afirmado": -1,
+   "real": 0.9544,
+   "code": "ESTADO_FALSO"
+  }
+ ],
+ "gsh": "2caebb3b6ce86385ed0acec360cfa3e5e85a288de71bfad7b3d6bdaa3c2d8e5e",
+ "snapshot_consistente": true
+}
+NEGATIVA_ANIDADA_DETECTADA=True
+INVARIANTES_BD=True
+RESUMEN={"criterios": "272/285", "deudas_abiertas": 44, "gate": {"declaracion": 18, "cumplimiento": 43, "sin_etiqueta": 1, "total": 62, "fuente": "AST de CHECKS/CHECKS_ADV/CHECKS_CAP + CHECKS.append(PANEL-SSOT)"}, "validate": "ROJO", "snapshot_consistente": true}
+gsh_fin=2caebb3b6ce86385ed0acec360cfa3e5e85a288de71bfad7b3d6bdaa3c2d8e5e
+GSH_ESTABLE=True
+HISTORICO_INTACTO=True
+VEREDICTO=CONFORME

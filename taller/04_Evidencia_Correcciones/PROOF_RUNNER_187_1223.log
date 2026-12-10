@@ -1,0 +1,7 @@
+PROOF_RUNNER_187_1223
+BASE_H06_ROJO=True
+PASO_RC=0
+POSITIVA={"arista_mala": ["deprecated"], "arista_correcta": ["active"], "razonamientos": 4, "changeset": 1223, "utf8_limpio": true, "validate": "VERDE", "n": 62}
+AUSENCIA_ARISTA_ADR063=True
+STEP_INTEGRATION_SHA256=22a3a85194d1dfb8b7e257d6ba81be94da4ba557b434149c0a2e427faa11afba
+VEREDICTO=CONFORME

@@ -1,0 +1,145 @@
+{
+ "criterios_estado": {
+  "C-PROMO_HUB-HUB-18": [
+   "EJECUTADO",
+   "EVAL3 24/24 · m3 1a2aaa406d05"
+  ],
+  "C-PROMO_HUB-HUB-ADMIN-EDAD": [
+   "EJECUTADO",
+   "EVAL3 24/24 · m3 1a2aaa406d05"
+  ],
+  "C-PROMO_HUB-HUB-ADULTO-PUBLICO": [
+   "EJECUTADO",
+   "EVAL3 24/24 · m3 1a2aaa406d05"
+  ],
+  "C-PROMO_HUB-HUB-CLS": [
+   "EJECUTADO",
+   "EVAL3 24/24 · m3 1a2aaa406d05"
+  ],
+  "C-PROMO_HUB-HUB-COMENTARIO-MODERADOR": [
+   "EJECUTADO",
+   "EVAL3 24/24 · m3 1a2aaa406d05"
+  ],
+  "C-PROMO_HUB-HUB-COMENTARIO-SECCION": [
+   "EJECUTADO",
+   "EVAL3 24/24 · m3 1a2aaa406d05"
+  ],
+  "C-PROMO_HUB-HUB-COMENTARIO-TEXTO": [
+   "EJECUTADO",
+   "EVAL3 24/24 · m3 1a2aaa406d05"
+  ],
+  "C-PROMO_HUB-HUB-EFECTO-FALLBACK": [
+   "EJECUTADO",
+   "EVAL3 24/24 · m3 1a2aaa406d05"
+  ],
+  "C-PROMO_HUB-HUB-ENLACE-HTTPS": [
+   "EJECUTADO",
+   "EVAL3 24/24 · m3 1a2aaa406d05"
+  ],
+  "C-PROMO_HUB-HUB-ENLACE-SIN-TOKEN": [
+   "EJECUTADO",
+   "EVAL3 24/24 · m3 1a2aaa406d05"
+  ],
+  "C-PROMO_HUB-HUB-INP": [
+   "EJECUTADO",
+   "EVAL3 24/24 · m3 1a2aaa406d05"
+  ],
+  "C-PROMO_HUB-HUB-INSTA-SEP": [
+   "EJECUTADO",
+   "EVAL3 24/24 · m3 1a2aaa406d05"
+  ],
+  "C-PROMO_HUB-HUB-LCP": [
+   "EJECUTADO",
+   "EVAL3 24/24 · m3 1a2aaa406d05"
+  ],
+  "C-PROMO_HUB-HUB-MEDIA-ALT": [
+   "EJECUTADO",
+   "EVAL3 24/24 · m3 1a2aaa406d05"
+  ],
+  "C-PROMO_HUB-HUB-MEDIA-CONSENTIMIENTO": [
+   "EJECUTADO",
+   "EVAL3 24/24 · m3 1a2aaa406d05"
+  ],
+  "C-PROMO_HUB-HUB-MEDIA-LICENCIA": [
+   "EJECUTADO",
+   "EVAL3 24/24 · m3 1a2aaa406d05"
+  ],
+  "C-PROMO_HUB-HUB-MEDIA-TITULARIDAD": [
+   "EJECUTADO",
+   "EVAL3 24/24 · m3 1a2aaa406d05"
+  ],
+  "C-PROMO_HUB-HUB-PRIVACIDAD": [
+   "EJECUTADO",
+   "EVAL3 24/24 · m3 1a2aaa406d05"
+  ],
+  "C-PROMO_HUB-HUB-SECCION-CONTIGUA": [
+   "EJECUTADO",
+   "EVAL3 24/24 · m3 1a2aaa406d05"
+  ],
+  "C-PROMO_HUB-HUB-SECCION-ORDEN": [
+   "EJECUTADO",
+   "EVAL3 24/24 · m3 1a2aaa406d05"
+  ],
+  "C-PROMO_HUB-HUB-SECCION-TITULO": [
+   "EJECUTADO",
+   "EVAL3 24/24 · m3 1a2aaa406d05"
+  ],
+  "C-PROMO_HUB-HUB-SECCION-VACIA": [
+   "EJECUTADO",
+   "EVAL3 24/24 · m3 1a2aaa406d05"
+  ],
+  "C-PROMO_HUB-HUB-SUSTITUCION": [
+   "EJECUTADO",
+   "EVAL3 24/24 · m3 1a2aaa406d05"
+  ],
+  "C-PROMO_HUB-HUB-TIKTOK-SEP": [
+   "EJECUTADO",
+   "EVAL3 24/24 · m3 1a2aaa406d05"
+  ]
+ },
+ "capacidades": [
+  {
+   "id": "C20",
+   "nombre": "generador de harness/skills adaptativo por dominio",
+   "capa": 5,
+   "adrs": [
+    "ADR-018",
+    "ADR-028",
+    "ADR-071"
+   ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "DOMINIO_PROMO_HUB_223/m3_cotejos.json",
+   "gsh_prueba": "29c36a8113965e677a749d30146eb5644ebc8e7948726b343c9de4066a60d4ba",
+   "ventana": "nid:1860",
+   "motivo_estado": "C20 superviviente de la dedup C09/C20; absorbe 4 criterios únicos de C09 (#1115) | PROMO-HUB 24/24 EVAL3 (#1860): criterios enlazados a C20",
+   "elements_ref": null,
+   "criteria": [
+    "C-PROMO_HUB-HUB-18",
+    "C-PROMO_HUB-HUB-ADMIN-EDAD",
+    "C-PROMO_HUB-HUB-ADULTO-PUBLICO",
+    "C-PROMO_HUB-HUB-CLS",
+    "C-PROMO_HUB-HUB-COMENTARIO-MODERADOR",
+    "C-PROMO_HUB-HUB-COMENTARIO-SECCION",
+    "C-PROMO_HUB-HUB-COMENTARIO-TEXTO",
+    "C-PROMO_HUB-HUB-EFECTO-FALLBACK",
+    "C-PROMO_HUB-HUB-ENLACE-HTTPS",
+    "C-PROMO_HUB-HUB-ENLACE-SIN-TOKEN",
+    "C-PROMO_HUB-HUB-INP",
+    "C-PROMO_HUB-HUB-INSTA-SEP",
+    "C-PROMO_HUB-HUB-LCP",
+    "C-PROMO_HUB-HUB-MEDIA-ALT",
+    "C-PROMO_HUB-HUB-MEDIA-CONSENTIMIENTO",
+    "C-PROMO_HUB-HUB-MEDIA-LICENCIA",
+    "C-PROMO_HUB-HUB-MEDIA-TITULARIDAD",
+    "C-PROMO_HUB-HUB-PRIVACIDAD",
+    "C-PROMO_HUB-HUB-SECCION-CONTIGUA",
+    "C-PROMO_HUB-HUB-SECCION-ORDEN",
+    "C-PROMO_HUB-HUB-SECCION-TITULO",
+    "C-PROMO_HUB-HUB-SECCION-VACIA",
+    "C-PROMO_HUB-HUB-SUSTITUCION",
+    "C-PROMO_HUB-HUB-TIKTOK-SEP"
+   ]
+  }
+ ]
+}

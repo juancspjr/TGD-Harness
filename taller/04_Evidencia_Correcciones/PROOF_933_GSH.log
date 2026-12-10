@@ -1,0 +1,3 @@
+TGD #933 · fijar GSH de la entrega al padre antes del commit.
+[CONFORME] delivery_update gsh = h0; auto-actualización del gate lo eleva a h1
+[CONFORME] sha del ZIP y recibo externo intactos

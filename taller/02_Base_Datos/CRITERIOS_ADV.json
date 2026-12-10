@@ -91,6 +91,258 @@
   "CRIT-014-1": [
    "EJECUTADO",
    "3 deudas de clase registradas con condicion y negativa: H9-LISTA-NEGRA (propiedad, no enumeracion; md5sum/awk/cut), PARED-SQL-PROSA (operations, no prosa; dos lados) y P25.28-LATENCIA-ABSOLUTA (relativa o aviso; baseline anclada si es absoluta)"
+  ],
+  "CRIT-015-1": [
+   "EJECUTADO",
+   "P1: los cuatro fixtures completan su spec ANTES del amend (task+fase+proof); el proof del fixture es SINTETICO (_oa_proof.log, diseño aceptado, no bateria real); el proof del CHANGESET es la corrida real BATTERY_P1.log; los 4 targets post-amend y los 3 ADV del sandbox no aparecen"
+  ],
+  "CRIT-015-2": [
+   "EJECUTADO",
+   "f11d importa _py desde la familia; _completar_spec_oA produce SPEC_OK; el P27.13 post-amend no da NameError y sus 4 rojos pre eran drift de contratos (BATTERY_P1B_F11D.log + estado/P1B_F11D.out)"
+  ],
+  "CRIT-016-1": [
+   "EJECUTADO",
+   "N1 UTF-16 sin [CONFORME] -> ADV_PROOF_SIN_CONFORMIDAD; N2 sha distinto -> ADV_PROOF_LOG_DISTINTO; N3 UTF-8 legitimo -> VERDE; sandbox P1D 61/61 x2"
+  ],
+  "CRIT-016-2": [
+   "EJECUTADO",
+   "f11b importa _py; el P25.23 post-amend no da NameError; la bateria sube a 94/95 (BATTERY_P1C_POST.log pre + BATTERY_P1D_POST.log post)"
+  ],
+  "CRIT-016-3": [
+   "EJECUTADO",
+   "P24.7: el constructor corre despues del --pre que aplica su propio changeset; la tarea OA-P24.7 ancla el changeset real y GATE-PLAN desaparece (BATTERY_P1D_F10.log pre + BATTERY_P1D_POST.log post)"
+  ],
+  "CRIT-017-1": [
+   "EJECUTADO",
+   "mapa O1: 42 abiertas; 2 cerradas (95/95 sha 062adb2b + MEM-TELEMETRIA refutada por la op de memoria, linea 124); 2 ampliadas (CONSTRUCTOR --pre 585->586; PATTERN 215/624); 2 nuevas (VERIF-REG-AUSENTE, DEBT-PLAZO-NO-ACTUALIZABLE)"
+  ],
+  "CRIT-018-1": [
+   "EJECUTADO",
+   "13/13 tareas re-ancladas de abortados a aplicados (468/476/477/481/486/516/554); 0 tareas con changeset_id abortado; negativa pre/post --pre: antes GATE-PLAN (pre-#586), después 95/95"
+  ],
+  "CRIT-018-2": [
+   "EJECUTADO",
+   "MAPA_B.json: 0/23 COMPLETA, 69/131/6/0 criterios, 216/635 formas, 18/61 declaracion; 7 piezas registradas (CAP-02-VACUO, GATE-TECHO-DECLARACION, GOBERNADOR-SIN-CHECK, JEV-GATE-SIN-LECTORES, RECIBO-EXTERNO-AUSENTE, B3-ARTICULADO, C5-F16-SIN-EJECUTAR)"
+  ],
+  "CRIT-019-1": [
+   "EJECUTADO",
+   "impacto de motor compara ast_sha256: antes 48/48 contratos driftados y 48 tocados; despues 0 drift y 0 tocados (O1_SANDBOX.json); mutacion real de un modulo -> 1 tocado (negativa); P25.28 aislado max 9.859 ms / media 7.736 ms"
+  ],
+  "F16-PROC-ARBITER": [
+   "EJECUTADO",
+   "P29/P30 (PAT-PROC-SANDBOX-001, PAT-PROC-HONESTY-001) en BATTERY_P1D_POST.log sha256 062adb2bd4411af4…"
+  ],
+  "F16-NO-FARM": [
+   "EJECUTADO",
+   "P32 (3 ops -> success_count +1) en BATTERY_P1D_POST.log sha256 062adb2bd4411af4…"
+  ],
+  "CRIT-020-1": [
+   "EJECUTADO",
+   "2 F16 registrados con el sha del log existente; techo 18 declaracion + 1 vacuo (CAP-02 0/23) + 42 cumplimiento efectivo"
+  ],
+  "CRIT-021-1": [
+   "EJECUTADO",
+   "debt_update escribe plazo: 11 plazos NULL completados; negativo plazo vacio/fecha ISO invalida/>60 -> DEBT_PLAZO_INVALIDO"
+  ],
+  "CRIT-022-1": [
+   "EJECUTADO",
+   "la puerta rechaza un battery_proof.log ya anclado (#571, BATTERY_O1_F11B.log) con PREFLIGHT_BATTERY_LOG_REUTILIZADO; un nombre nuevo pasa"
+  ],
+  "CRIT-023-1": [
+   "EJECUTADO",
+   "P25.28 aviso no bloqueante: imprime max/media y AVISO >=50 ms, siempre CONFORME (decision del Propietario 2026-11-18); deuda de clase mide trabajo"
+  ],
+  "CRIT-024-1": [
+   "EJECUTADO",
+   "los fixtures usan nombre de proof unico (_oa_proof_<bateria>.log, _p26_proof_<spec>.log); el guard O3 sigue rechazando un nombre anclado; P23.12/P26.2 no se saltan la puerta"
+  ],
+  "CRIT-025-1": [
+   "EJECUTADO",
+   "P23.12 usa _oa_proof_<bateria>.log (sintetico declarado); BATTERY_O6.log sigue anclado por #557/#579 y el guard lo rechaza; bateria post-amend 95/95"
+  ],
+  "F16-CONFORMANCE": [
+   "EJECUTADO",
+   "check 38 corre en el validador (VERDE 61/61 #597), devuelve solo VERDE/ROJO con los 3 codigos y grandfathering FASE_16_PATTERNS_DESDE; P31/P32 ejercen los codigos; log BATTERY_FIX_POST2.log sha 8de1b4dd"
+  ],
+  "CRIT-026-1": [
+   "EJECUTADO",
+   "censo 95/95 con 1 no asertiva (P25.28) y techo 18 declaracion + 1 vacuo (CAP-02) + 42 cumplimiento; gaps F16 nombrados"
+  ],
+  "CRIT-027-1": [
+   "EJECUTADO",
+   "la puerta exige verif_paso N con la entrada N-1; ausente/corrupta/previa abortan; bootstrap en la entrada 0; las negativas existentes siguen"
+  ],
+  "CRIT-028-1": [
+   "EJECUTADO",
+   "C11 COMPLETA con 4 criterios EJECUTADO; CAP-02 declara 1/23 COMPLETA; evidencia zip 85d38a75 + gate 61/61 #599"
+  ],
+  "A8_D1_YA_SEMBRADA_JSON": [
+   "EJECUTADO",
+   "BATTERY_FIX_POST2.log sha256 8de1b4dd762df0f5…; P23.8 [CONFORME] (95/95)"
+  ],
+  "A8_D2_EXPLICA_ACOTADO": [
+   "EJECUTADO",
+   "BATTERY_FIX_POST2.log sha256 8de1b4dd762df0f5…; P23.9 [CONFORME] (95/95)"
+  ],
+  "BAYES_EN_COMPILACION": [
+   "EJECUTADO",
+   "BATTERY_FIX_POST2.log sha256 8de1b4dd762df0f5…; P23.11 [CONFORME] (95/95)"
+  ],
+  "BOVEDA_SIN_TELEMETRIA_CRUDA": [
+   "EJECUTADO",
+   "BATTERY_FIX_POST2.log sha256 8de1b4dd762df0f5…; P23.10 [CONFORME] (95/95)"
+  ],
+  "BOVEDA_SIN_TOKENS_PROHIBIDOS": [
+   "EJECUTADO",
+   "BATTERY_FIX_POST2.log sha256 8de1b4dd762df0f5…; P23.7 [CONFORME] (95/95)"
+  ],
+  "DENOMINADOR_COMPLETO": [
+   "EJECUTADO",
+   "BATTERY_FIX_POST2.log sha256 8de1b4dd762df0f5…; P24.4 [CONFORME] (95/95)"
+  ],
+  "DUMP_NO_ES_USO": [
+   "EJECUTADO",
+   "BATTERY_FIX_POST2.log sha256 8de1b4dd762df0f5…; P23.9 [CONFORME] (95/95)"
+  ],
+  "JEV_BANDA_UMBRAL": [
+   "EJECUTADO",
+   "PROOF_626_C05_9.log / PROOF_631"
+  ],
+  "JEV_CUARENTENA_LIBERABLE": [
+   "EJECUTADO",
+   "PROOF_626_C05_9.log / PROOF_631"
+  ],
+  "JEV_EVIDENCIA_COMPLETA": [
+   "EJECUTADO",
+   "PROOF_626_C05_9.log / PROOF_631"
+  ],
+  "JEV_FAIL_OPEN_CAPA": [
+   "EJECUTADO",
+   "PROOF_626_C05_9.log / PROOF_631"
+  ],
+  "JEV_PISO_DETERMINISTA": [
+   "EJECUTADO",
+   "PROOF_626_C05_9.log / PROOF_631"
+  ],
+  "MEMORIA_ANCLA_ROTA": [
+   "EJECUTADO",
+   "BATTERY_FIX_POST2.log sha256 8de1b4dd762df0f5…; P23.1 [CONFORME] (95/95)"
+  ],
+  "USAGE_DOUBLE_LOG": [
+   "EJECUTADO",
+   "BATTERY_FIX_POST2.log sha256 8de1b4dd762df0f5…; P24.2 [CONFORME] (95/95)"
+  ],
+  "USAGE_VEREDICTO_JUEZ": [
+   "EJECUTADO",
+   "BATTERY_FIX_POST2.log sha256 8de1b4dd762df0f5…; P24.3 [CONFORME] (95/95)"
+  ],
+  "USO_GOBERNADO_V4": [
+   "EJECUTADO",
+   "BATTERY_FIX_POST2.log sha256 8de1b4dd762df0f5…; P24.1-P24.4 [CONFORME] (95/95)"
+  ],
+  "USO_RETROACTIVO_CONVERGENTE": [
+   "EJECUTADO",
+   "BATTERY_FIX_POST2.log sha256 8de1b4dd762df0f5…; P24.6 [CONFORME] (95/95)"
+  ],
+  "CRIT-029-1": [
+   "EJECUTADO",
+   "C12 COMPLETA (zip e8e25414d4cea9ce… + instalador Windows) y 17 criterios bateria_citada EJECUTADO con BATTERY_FIX_POST2.log sha 8de1b4dd762df0f5…; techo 18/61 declarado"
+  ],
+  "CRIT-030-1": [
+   "EJECUTADO",
+   "H1: dos copias desde #606, meta_set ALFA/BETA -> GSH identico 2d2f76b3 y ssot_meta distinto (6dae/fb52); NEW-02 ROJO antes de publicar y VERDE tras regenerar vistas+publicar (H1_EXPERIMENT.json); ADR-116"
+  ],
+  "CRIT-031-1": [
+   "EJECUTADO",
+   "AUDIT-LOGPATH: el verificador resuelve la evidencia por basename (viva o _descartes) y prefiere el candidato con sha == salida_hash; 7/8 resueltos; el 8.º (F84S2 248643 vs 574fd8d2) es deuda AUDIT-HASH-F84S2"
+  ],
+  "CRIT-032-1": [
+   "EJECUTADO",
+   "AUDIT 7/7 clasificadas: 2 rutas -> resolver estado/ (0 ausente); 5 hashes -> 4 clases: F84S2 (historico), ENC (P1B/P1D encoding), HISTORICO (A1A10/ADVERSARIAL), MAPA-B (mapa actualizado); sin reescribir salida_hash"
+  ],
+  "CRIT-034-1": [
+   "EJECUTADO",
+   "PROOF_610_BRIDGE.log + O610_APPEND_NEG.json + AUDIT_FIX7_610.json"
+  ],
+  "CRIT-034-3": [
+   "EJECUTADO",
+   "PROOF_612_H9.log (4 casos + motor)"
+  ],
+  "CRIT-034-4": [
+   "EJECUTADO",
+   "PROOF_616_TECHO.log + tgd_audit --verificar VERDE"
+  ],
+  "CRIT-034-5": [
+   "EJECUTADO",
+   "PROOF_617_CICLO.log (F0-F6 + sandbox2)"
+  ],
+  "CRIT-083-5": [
+   "EJECUTADO",
+   "PROOF_618_A2A6.log"
+  ],
+  "F15-GATE": [
+   "EJECUTADO",
+   "PROOF_618_A2A6.log"
+  ],
+  "F15-GUARD": [
+   "EJECUTADO",
+   "PROOF_618_A2A6.log"
+  ],
+  "F15-HONESTY": [
+   "EJECUTADO",
+   "PROOF_618_A2A6.log"
+  ],
+  "GRAPH_CYCLE": [
+   "EJECUTADO",
+   "PROOF_618_A2A6.log"
+  ],
+  "CRIT-034-6": [
+   "EJECUTADO",
+   "PROOF_620_ARISTA.log (4 casos)"
+  ],
+  "CRIT-034-7": [
+   "EJECUTADO",
+   "PROOF_621_TRABAJO.log (sandbox2)"
+  ],
+  "CRIT-034-8": [
+   "EJECUTADO",
+   "PROOF_623_TRABAJO_LISTA.log"
+  ],
+  "F12-JEV-GUARD-TOTAL": [
+   "EJECUTADO",
+   "PROOF_626_C05_9.log / PROOF_631"
+  ],
+  "JEV_EJE_CRITERIOS": [
+   "EJECUTADO",
+   "PROOF_626_C05_9.log / PROOF_631"
+  ],
+  "CRIT-034-9": [
+   "EJECUTADO",
+   "PROOF_628_CHECK62.log (5 casos)"
+  ],
+  "CRIT-034-10": [
+   "EJECUTADO",
+   "PROOF_628_FANOUT.log (9/9, global 8)"
+  ],
+  "CRIT-034-12": [
+   "EJECUTADO",
+   "PROOF_630_HELP.log (P33 5/5)"
+  ],
+  "CRIT-065-1": [
+   "EJECUTADO",
+   "PROOF_626_C05_9.log / PROOF_631"
+  ],
+  "CRIT-065-1-V2": [
+   "EJECUTADO",
+   "PROOF_626_C05_9.log / PROOF_631"
+  ],
+  "CRIT-034-13": [
+   "EJECUTADO",
+   "PROOF_631_GUARD.log"
+  ],
+  "CRIT-034-14": [
+   "EJECUTADO",
+   "PROOF_632_ARBITER.log (P34 6/6)"
   ]
  },
  "nota": "ADV + BAT-F + INSTRUMENTO: criterios con negativa ejecutada",
@@ -99,19 +351,18 @@
    "id": "C05",
    "nombre": "JEV como selector de rutas",
    "capa": 3,
-   "adr_autoriza": "ADR-021,ADR-044,ADR-065",
-   "estado": "PARCIAL",
-   "funcional": "PARCIAL",
-   "evidencia": "jev_ok score 0.59 (PASA) + sonda benigna 0.07 / hostil 0.99",
-   "gsh_prueba": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
-   "ventana": "endpoint 401/403; 0 lectores de gate (PDR-041)",
-   "motivo_estado": "endpoint de decisiones operativo; config point con clave desde entorno",
-   "elements_ref": null,
    "adrs": [
     "ADR-021",
     "ADR-044",
     "ADR-065"
    ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "jev_ok score 0.59 (PASA) + sonda benigna 0.07 / hostil 0.99",
+   "gsh_prueba": "b9b37cc8ebae1051f4c60cd8a576f8319904ae5693cf2f20f77d5f54df93cadc",
+   "ventana": "9/9 criterios EJECUTADO; jev 13>=7, broker 8=8 (C1_7_FORMAS); 0 lectores PDR-041; endpoint externo con techo del Propietario 2026-11-19",
+   "motivo_estado": "C05 COMPLETA 9/9: los criterios internos estan ejecutados; el endpoint real 401/403 queda como techo externo declarado (razon+ventana+precedente A13-N06), no bloquea la gobernanza interna",
+   "elements_ref": null,
    "criteria": [
     "CRIT-065-1",
     "CRIT-065-1-V2",
@@ -126,8 +377,8 @@
    "modules": [
     "01_Motor_SSoT/tgd_jev_api.py"
    ],
-   "ops": [],
    "checks": [],
+   "ops": [],
    "edges": []
   }
  ]

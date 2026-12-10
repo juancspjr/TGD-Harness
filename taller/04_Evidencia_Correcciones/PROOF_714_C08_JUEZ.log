@@ -1,0 +1,7 @@
+TGD PROOF #714 · C08 6/6 + juez 4 probes
+[CONFORME] JUEZ · base=True raw='PROBES True True True True' · cada negativa por binding -> F04=True F06=True A01=True A03=True; GATE_CHECKS_714: 46->50
+[CONFORME] F21-IMPACTO · spec con mutación de motor sin impacto -> PREFLIGHT_IMPACTO_INCOMPLETO
+[CONFORME] CRIT-068-3 · TGD_RAIZ inexistente -> NO_VERIFICADO/exit≠0 sin ROJO falso
+[CONFORME] PUERTA_NO_CANONICA · inserción phantom por sesión legítima -> _CANONICA: la tabla views solo registra publicaciones de rutas canónicas del motor (biyección NEW-C,
+[CONFORME] C08 anclas · evidencia mutada -> NEW-02=True; README_AUDITOR mutado -> INSTRUCCIONES_ANCLA=True; trigger caído -> NEW-01=True
+VEREDICTO: CONFORME · 6 criterios C08 y 4 probes del juez; el vivo no se toca

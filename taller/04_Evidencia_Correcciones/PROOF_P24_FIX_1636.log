@@ -1,0 +1,2 @@
+﻿P24.10: STATE_OUTDATED + preflight registra el abort
+[CONFORME] STATE_OUTDATED para hash estelado; preflight registra el abort sin expect_hash

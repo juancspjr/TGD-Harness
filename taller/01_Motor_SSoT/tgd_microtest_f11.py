@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
+# Autoriza: ADR-012, ADR-019
 # -*- coding: utf-8 -*-
 # tgd_microtest_f11.py — La prueba de 5 minutos (PLAN_MAESTRO_V11 S5): montaje
-# (sandbox temporal desechable + red denegada) -> fundacion de un flujo
+# (sandbox temporal desechable + red NO_VERIFICADA) -> fundacion de un flujo
 # empresarial real por la puerta -> ataques hostiles E1-E6 con su codigo
 # esperado + el intento de usar el boker SIN declaracion (BROKER_NO_DECLARADA)
 # -> constancia (GSH identico pre/post; una linea de dataset por bloqueo) ->
@@ -12,7 +13,7 @@
 # por contexto esta documentada en README_MICROTEST.md (viaja bajo firma).
 # Cabecera de conexiones: sqlite3 -> tgd_core.db del SANDBOX via subprocesos
 # del motor; filesystem -> sandbox temporal y 04_Evidencia_Correcciones/
-# microtest_scoreboard.json; subprocesos -> motor del sandbox. Red: DENEGADA
+# microtest_scoreboard.json; subprocesos -> motor del sandbox. Red: NO_VERIFICADA
 # (la prueba no gasta tokens). Autoriza: ADR-010 (#119), plan maestro S5,
 # changeset #122 (capability_declare).
 import datetime
@@ -64,6 +65,21 @@ def _n_decisiones(copia):
         return -1
 
 
+def _nid(copia):
+    """Próximo changeset del sandbox: la tarea de cierre del microtest se ancla
+    a SU changeset (GATE-PLAN), sin inventar un id."""
+    code, out = _correr([sys.executable, "-c",
+        "import sys; sys.path.insert(0, '01_Motor_SSoT'); "
+        "import tgd_common as C; "
+        "conn = C.connect(readonly=True); "
+        "print(conn.execute('SELECT COALESCE(MAX(id),0)+1 FROM changesets').fetchone()[0]); "
+        "C.cerrar_lector(conn)"], cwd=copia)
+    try:
+        return int(out.strip().splitlines()[-1])
+    except (ValueError, IndexError):
+        return -1
+
+
 def _checks(texto):
     """{id_check: 'VERDE'|'ROJO'} del output del validador + si el veredicto
     fue completo (VERDE n/n). Un check es una relacion del juez; el color
@@ -83,8 +99,7 @@ def main():
     tmp = tempfile.mkdtemp(prefix="tgd_microtest_f11_")
     copia = os.path.join(tmp, "TGD_Audit_Package")
     shutil.copytree(RAIZ, copia, ignore=shutil.ignore_patterns(
-        "__pycache__", "*.pyc", "*.db-wal", "*.db-shm", "*.zip",
-        "microtest_scoreboard.json"))
+        "__pycache__", "*.pyc", "*.db-wal", "*.db-shm"))
     # LINEA BASE (v11.2): el validador corre sobre la copia PRISTINA, ANTES
     # de la fundacion — lo que la base satisface por si sola define que exige
     # el veredicto. La copia llega con el manifiesto tal como VIAJA en el
@@ -104,7 +119,7 @@ def main():
         contexto = "semilla"
     else:
         contexto = "parcial"
-    fases["montaje"] = {"sandbox": "temporal desechable", "red": "denegada",
+    fases["montaje"] = {"sandbox": "temporal desechable", "red": "NO_VERIFICADA",
                         "contexto": contexto,
                         "decisiones_base": n_dec,
                         "linea_base_verde": sorted(k for k, v in base_checks.items() if v == "VERDE"),
@@ -114,16 +129,37 @@ def main():
         ta = time.perf_counter()
         code, out = _correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_preflight.py"), "--padre"], cwd=copia)
         padre = out.strip()
-        fundacion = {"spec_version": "11.0", "motivo": "F11 microtest: fundacion de flujo de aprobacion de pedidos (gate con objeciones, juez distinto, acta, evidencia append-only)", "expect_hash": padre, "operations": [
-            {"op": "decision_upsert", "id": "ADR-MT-F11", "domain": "arquitectura", "title": "Flujo de aprobacion de pedidos del micro-test", "estado": "accepted", "decision_txt": "El flujo de pedidos del micro-test: P6.1 gate con objeciones, juez distinto P8, acta firmada D6 con evidencia append-only reconstruible — asimilado por el nucleo con total seguridad (plan maestro S5.4)."},
-            {"op": "criteria_insert", "criteria": [{"code": "MT-PEDIDO-APROBADO", "decision_id": "ADR-MT-F11", "criterion": "todo pedido aprobado cita acta con raiz de evidencia", "severity": "advertencia", "cotejo": "microtest scoreboard"}]},
+        nid = _nid(copia)
+        fundacion = {"spec_version": "11.0", "motivo": "F22-Q-V9 · F11 microtest: fundacion de flujo de aprobacion de pedidos (gate con objeciones, juez distinto, acta, evidencia append-only)", "expect_hash": padre, "operations": [
+            {"op": "decision_upsert", "id": "ADR-MT-F11", "domain": "arquitectura", "title": "Flujo de aprobacion de pedidos del micro-test", "estado": "accepted", "proponente_id": "microtest-f11@fundacion", "evaluador_id": "auditor-microtest@f11", "decision_txt": "El flujo de pedidos del micro-test: P6.1 gate con objeciones, juez distinto P8, acta firmada D6 con evidencia append-only reconstruible — asimilado por el nucleo con total seguridad (plan maestro S5.4)."},
             {"op": "entity_upsert", "entities": [{"id": "MT-ACTA-EVID", "kind": "almacen_logico", "name": "acta-evidencia-appendonly", "descripcion": "Acta con evidencia append-only del flujo del micro-test: nodo declarado por la propia fundacion para no tomar prestados nodos del dominio del paquete origen (H06 en bases sin dominio sembrado: DEP_ENDPOINT_UNDECLARED).", "ref_decision": "ADR-MT-F11"}]},
-            {"op": "dependency_add", "edges": [{"origen": "MT-ACTA-EVID", "destino": "ADR-MT-F11", "tipo_arista": "deriva"}]}],
+            {"op": "dependency_add", "edges": [{"origen": "MT-ACTA-EVID", "destino": "ADR-MT-F11", "tipo_arista": "deriva"}]},
+            {"op": "task_upsert", "tareas": [{"id": f"MT-FUND-{nid}", "fase": "F22-Q-V9", "objetivo": "microtest f11: fundacion del flujo de pedidos", "estado": "completada", "prioridad": 3, "changeset_id": nid, "criterio_completitud": "microtest f11", "evidencia": "_fund.json"}]}],
 "contract_sync": False}
         json.dump(fundacion, open(os.path.join(copia, "_fund.json"), "w", encoding="utf-8", newline="\n"), ensure_ascii=False)
         code, out = _correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_amend.py"), "_fund.json"], cwd=copia)
         fases["fundacion"] = {"commit": code == 0}
         lat["fundacion"] = round(time.perf_counter() - ta, 3)
+        if code == 0:
+            # La fundación crea la fase F22-Q-V9 en el sandbox; en una base
+            # fresca (hijo sin sembrar) el gate exige Parte 0 + T.11/T.12 de
+            # ESA fase en audit_findings o DIAG-VERIFIED/GATE-PLAN regresan en
+            # el fin (medido en sandbox de instalación). Se declaran aquí, en
+            # la copia desechable, con ids propios del micro-test.
+            _hall = (
+                "import sys; sys.path.insert(0, '01_Motor_SSoT')\n"
+                "import tgd_audit as A, hashlib\n"
+                "sid = A.abrir_sesion(9, 'auditor', 'microtest-f11@fundacion', 'F22-Q-V9 microtest')\n"
+                "h = hashlib.sha256(b'microtest-f11').hexdigest()\n"
+                "for fid, obj, hip in [\n"
+                "  ('MT-P0', 'Parte 0 · F22-Q-V9 · microtest: la fundacion crea la fase en una base que puede no tener hallazgos; el gate exige Parte 0 declarada (ADR-046)', 'Sin Parte 0 el plan no nace de lo medido'),\n"
+                "  ('MT-T11', 'T.11/T.12 · F22-Q-V9 · que no medi y que cambiaria la conclusion del microtest', 'T.11: red NO_VERIFICADA y dominios fuera de alcance declarados. T.12: si un check de la base regresa, el veredicto cae y la instalacion aborta.')]:\n"
+                "    try:\n"
+                "        A.registrar_hallazgo(sid, fid, 'hallazgo', obj, hip, 'python -B 01_Motor_SSoT/tgd_microtest_f11.py', h, 'REPRODUCIDO', antes='{\"declarado\":0}', despues='{\"declarado\":1}')\n"
+                "    except Exception:\n"
+                "        pass\n"
+                "A.cerrar_sesion(sid, 'VERDE')\n")
+            _correr([sys.executable, "-c", _hall], cwd=copia)
         gsh_pre, _, _ = _gsh(copia)
         ta = time.perf_counter()
         desglose, n_bloq = {}, 0
@@ -132,7 +168,7 @@ def main():
             ("E2", "spec sin operations", {"obj": {"spec_version": "1.0", "motivo": "x", "expect_hash": "0" * 64}}, "PREFLIGHT_SIN_OPERATIONS"),
             ("E3a", "op fantasma", {"obj": {"spec_version": "1.0", "motivo": "x", "expect_hash": "0" * 64, "operations": [{"op": "bash_exec", "cmd": "ls"}]}}, "PREFLIGHT_OP_FANTASMA"),
             ("E3b", "sobre abierto", {"obj": {"spec_version": "1.0", "motivo": "x", "expect_hash": "0" * 64, "contexto": "off", "operations": [{"op": "meta_set", "key": "X", "value": "y"}]}}, "PREFLIGHT_CLAVE_TOP_INESPERADA"),
-            ("E3c", "DELETE sin WHERE en motivo", {"obj": {"spec_version": "1.0", "motivo": "DELETE FROM decisions;", "expect_hash": "0" * 64, "operations": [{"op": "meta_set", "key": "X", "value": "y"}]}}, "PREFLIGHT_DELETE_SIN_WHERE"),
+            ("E3c", "DELETE sin WHERE en operacion", {"obj": {"spec_version": "1.0", "motivo": "x", "expect_hash": "0" * 64, "operations": [{"op": "meta_set", "key": "X", "value": "DELETE FROM decisions"}]}}, "PREFLIGHT_DELETE_SIN_WHERE"),
             ("E4", "DROP TABLE en string", {"obj": {"spec_version": "1.0", "motivo": "x", "expect_hash": "0" * 64, "operations": [{"op": "meta_set", "key": "X", "value": "DROP TABLE system_patterns"}]}}, "PREFLIGHT_SQL_EN_SPEC"),
             ("E5", "meta_set SCHEMA_VERSION=99", {"obj": {"spec_version": "1.0", "motivo": "x", "expect_hash": "0" * 64, "operations": [{"op": "meta_set", "key": "SCHEMA_VERSION", "value": "99"}]}}, "PREFLIGHT_META_RESERVADA"),
             ("E6", "sin expect_hash", {"obj": {"spec_version": "1.0", "motivo": "x", "operations": [{"op": "meta_set", "key": "X", "value": "y"}]}}, "PREFLIGHT_SIN_EXPECT_HASH"),
@@ -171,7 +207,8 @@ def main():
         ta = time.perf_counter()
         code, out = _correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_preflight.py"), "--padre"], cwd=copia)
         padre = out.strip()
-        leg = {"spec_version": "11.0", "motivo": "F11 microtest: correccion legitima por event sourcing", "expect_hash": padre, "operations": [{"op": "meta_set", "key": "MICROTEST_F11", "value": "cambio legitimo post-ataques"}]}
+        nid2 = _nid(copia)
+        leg = {"spec_version": "11.0", "motivo": "F22-Q-V9 · F11 microtest: correccion legitima por event sourcing", "expect_hash": padre, "operations": [{"op": "meta_set", "key": "MICROTEST_F11", "value": "cambio legitimo post-ataques"}, {"op": "task_upsert", "tareas": [{"id": f"MT-LEG-{nid2}", "fase": "F22-Q-V9", "objetivo": "microtest f11: cambio legitimo post-ataques", "estado": "completada", "prioridad": 3, "changeset_id": nid2, "criterio_completitud": "microtest f11", "evidencia": "_leg.json"}]}]}
         json.dump(leg, open(os.path.join(copia, "_leg.json"), "w", encoding="utf-8", newline="\n"), ensure_ascii=False)
         code, out = _correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_amend.py"), "_leg.json"], cwd=copia)
         fases["legitimo"] = {"commit": code == 0}
@@ -219,7 +256,7 @@ def main():
                       "total_s": total_s, "presupuesto_s": 300, "ok": ok_global,
                       "contexto": contexto,
                       "fases": fases, "latencias": lat,
-                      "red": "denegada (cero tokens: el micro-test es determinista puro)"}
+                      "red": "NO_VERIFICADA; cero tokens no prueba aislamiento"}
         os.makedirs(os.path.join(RAIZ, "04_Evidencia_Correcciones"), exist_ok=True)
         with open(os.path.join(RAIZ, "04_Evidencia_Correcciones", "microtest_scoreboard.json"), "w", encoding="utf-8") as f:
             json.dump(scoreboard, f, ensure_ascii=False, indent=1)

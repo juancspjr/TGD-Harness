@@ -1,0 +1,8 @@
+PROOF_AUDIT_HASH_1218
+VERIFICAR_RC=0
+SALIDA=TECHO DECLARADO (A13-N06): 7 hash(es) por bytes irrecuperables: ['TEST-F22-Q-V8.4-CS499', 'TEST-F22-Q-V8.5-A1A10', 'HALLAZGO-F22-Q-V8.5-ADVERSARIAL-INERCIAL', 'TEST-LOTE2-PATTERN-ESTRUCTURAL', 'TEST-P1B-581', 'TEST-P1D-586', 'TEST-MAPB-589']
+TEST-F22-Q-V8.4-CS499 sha_intacto=True deuda=TECHO-HASH-F84S2 cerrada=True techo_reconocido=True sha_mutado_reconocido=False
+TEST-P1B-581 sha_intacto=True deuda=TECHO-HASH-ENC-P1B cerrada=True techo_reconocido=True sha_mutado_reconocido=False
+TEST-P1D-586 sha_intacto=True deuda=TECHO-HASH-ENC-P1D cerrada=True techo_reconocido=True sha_mutado_reconocido=False
+MURO_13_TECHOS=7 techos externos
+VEREDICTO=CONFORME

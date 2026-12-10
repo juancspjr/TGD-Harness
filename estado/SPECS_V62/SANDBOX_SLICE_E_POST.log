@@ -1,0 +1,3 @@
+[CONFORME] microtest post-amend #2084 sobre copia del taller
+fundacion commit=True ataques bloqueados=9/9 legitimo commit=True veredicto ok=True regresion=[] ok_global=True rc=0
+BATERÍA sandbox slice E post: micro-test ok_global=true

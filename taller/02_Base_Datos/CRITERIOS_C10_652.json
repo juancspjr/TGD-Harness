@@ -1,0 +1,53 @@
+{
+ "nota": "C10 COMPLETA 4/4 (#652): H07 + OBS-2 + deuda IMPACTOS_NO_VISIBLES_282",
+ "criterios_estado": {
+  "GRAPH_ORPHAN": [
+   "EJECUTADO",
+   "PROOF_652_C10.log (H07 vivo 572/572; copia con ADR-ORPHAN-652 -> ROJO)"
+  ],
+  "GRAPH_SYNC_STALE": [
+   "EJECUTADO",
+   "PROOF_652_C10.log (OBS-2 vivo; copia con nodo inexistente -> DERIVATION != REALITY)"
+  ],
+  "IMPACT_UNRESOLVED": [
+   "EJECUTADO",
+   "PROOF_652_C10.log (282 no tipadas -> deuda IMPACTOS_NO_VISIBLES_282)"
+  ]
+ },
+ "capacidades": [
+  {
+   "id": "C10",
+   "nombre": "grafos adaptativos por stack",
+   "capa": 1,
+   "adrs": [
+    "ADR-004",
+    "ADR-032",
+    "ADR-033",
+    "ADR-035"
+   ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "44fd993e390371fbf1a442c1e9745796bcfc13cff95cf7b003ca1dfeb9e8c734",
+   "gsh_prueba": "3c713618fccc7eaf44d1633b4228b36e33aa32bf9b7fd111f3b12179b4a35890",
+   "ventana": "4/4 criterios: GRAPH_CYCLE + H07 + OBS-2 + deuda de 282 impactos no tipados",
+   "motivo_estado": "C10 4/4 (#652): H07 y OBS-2 vivos con copia ROJA; los 282 impactos no tipados se declaran deuda con condición, ventana y precedente",
+   "elements_ref": null,
+   "criteria": [
+    "GRAPH_CYCLE",
+    "GRAPH_ORPHAN",
+    "GRAPH_SYNC_STALE",
+    "IMPACT_UNRESOLVED"
+   ],
+   "modules": [
+    "01_Motor_SSoT/tgd_graph.py"
+   ],
+   "checks": [
+    "H07",
+    "OBS-2",
+    "OBS-3"
+   ],
+   "ops": [],
+   "edges": []
+  }
+ ]
+}

@@ -1,0 +1,389 @@
+{
+  "schema": "TGD_ADAPTERS_V1",
+  "default": "generic",
+  "note": "Registro gobernado de firmas de proceso y rutas de log. Ningún nombre de proceso ni ruta de log puede vivir fuera de este archivo (H-A1). Toda firma es observación, no gobernada por la puerta.",
+  "adapters": [
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "confidence": "alta",
+      "level": 0.95,
+      "harness_ids": [
+        "opencode"
+      ],
+      "log_globs": [
+        "{home}/.local/share/opencode/log/*.log"
+      ],
+      "simple": "El reloj reconoce a OpenCode por su nombre de proceso y su log de sesión.",
+      "why": "Así el reloj del proceso no depende de un guardián ni de un instrumento escondido dentro del agente.",
+      "bad": "Si la confianza es baja, el reloj usa el adaptador genérico y lo dice; nunca inventa trabajo.",
+      "liveness": [
+        "cpu",
+        "mtime"
+      ],
+      "harness_signals": [
+        "opencode"
+      ],
+      "work_signals": [
+        "tgd_battery",
+        "tgd_validate",
+        "tgd_check",
+        "tgd_faro",
+        "tgd_package",
+        "tgd_bateria",
+        "pytest",
+        "vitest",
+        "jest",
+        "playwright",
+        "test",
+        "check",
+        "validate",
+        "build",
+        "battery"
+      ],
+      "note": "Un proceso cuenta como trabajo si tiene token de tarea Y es int?rprete/runner declarado; el harness que ejecuta la vista nunca cuenta.",
+      "interpreters": [
+        "python",
+        "node"
+      ],
+      "runners": [
+        "npm",
+        "npx",
+        "pytest",
+        "make",
+        "cargo",
+        "gradle",
+        "dotnet"
+      ],
+      "excluded_processes": [
+        "powershell.exe",
+        "pwsh.exe",
+        "firefox.exe",
+        "chrome.exe",
+        "opencode.exe",
+        "explorer.exe",
+        "leagueclientux.exe"
+      ]
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "confidence": "alta",
+      "level": 0.9,
+      "harness_ids": [
+        "claude-code"
+      ],
+      "log_globs": [
+        "{home}/.claude/**/*.log",
+        "{home}/.claude/projects/**/*.jsonl"
+      ],
+      "simple": "El reloj reconoce a Claude Code por su proceso y por los archivos de su sesión.",
+      "why": "Cada agente guarda la señal de vida en un sitio distinto; el adaptador dice dónde mirar.",
+      "bad": "Si el nombre cambia o el log no aparece, baja a confianza baja y sigue observando procesos del sistema.",
+      "liveness": [
+        "cpu",
+        "mtime"
+      ],
+      "harness_signals": [
+        "claude"
+      ],
+      "work_signals": [
+        "tgd_battery",
+        "tgd_validate",
+        "tgd_check",
+        "tgd_faro",
+        "tgd_package",
+        "tgd_bateria",
+        "pytest",
+        "vitest",
+        "jest",
+        "playwright",
+        "test",
+        "check",
+        "validate",
+        "build",
+        "battery"
+      ],
+      "note": "Un proceso cuenta como trabajo si tiene token de tarea Y es int?rprete/runner declarado; el harness que ejecuta la vista nunca cuenta.",
+      "interpreters": [
+        "python",
+        "node"
+      ],
+      "runners": [
+        "npm",
+        "npx",
+        "pytest",
+        "make",
+        "cargo",
+        "gradle",
+        "dotnet"
+      ],
+      "excluded_processes": [
+        "powershell.exe",
+        "pwsh.exe",
+        "firefox.exe",
+        "chrome.exe",
+        "opencode.exe",
+        "explorer.exe",
+        "leagueclientux.exe"
+      ]
+    },
+    {
+      "id": "codex",
+      "name": "Codex CLI",
+      "confidence": "alta",
+      "level": 0.9,
+      "harness_ids": [
+        "codex"
+      ],
+      "log_globs": [
+        "{home}/.codex/**/*.log",
+        "{home}/.codex/sessions/**/*.jsonl"
+      ],
+      "simple": "El reloj reconoce a Codex CLI por su proceso y por los archivos de su sesión.",
+      "why": "Sin adaptador, un cambio de agente dejaría el reloj en silencio y parecería inactivo.",
+      "bad": "Si no reconoce el proceso, usa el adaptador genérico y lo muestra con confianza baja.",
+      "liveness": [
+        "cpu",
+        "mtime"
+      ],
+      "harness_signals": [
+        "codex"
+      ],
+      "work_signals": [
+        "tgd_battery",
+        "tgd_validate",
+        "tgd_check",
+        "tgd_faro",
+        "tgd_package",
+        "tgd_bateria",
+        "pytest",
+        "vitest",
+        "jest",
+        "playwright",
+        "test",
+        "check",
+        "validate",
+        "build",
+        "battery"
+      ],
+      "note": "Un proceso cuenta como trabajo si tiene token de tarea Y es int?rprete/runner declarado; el harness que ejecuta la vista nunca cuenta.",
+      "interpreters": [
+        "python",
+        "node"
+      ],
+      "runners": [
+        "npm",
+        "npx",
+        "pytest",
+        "make",
+        "cargo",
+        "gradle",
+        "dotnet"
+      ],
+      "excluded_processes": [
+        "powershell.exe",
+        "pwsh.exe",
+        "firefox.exe",
+        "chrome.exe",
+        "opencode.exe",
+        "explorer.exe",
+        "leagueclientux.exe"
+      ]
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "confidence": "media",
+      "level": 0.75,
+      "harness_ids": [
+        "cursor"
+      ],
+      "log_globs": [
+        "{home}/AppData/Roaming/Cursor/logs/**/*.log"
+      ],
+      "simple": "El reloj reconoce a Cursor por su proceso y por los registros de su extensión.",
+      "why": "Un editor also puede ejecutar tareas; el adaptador evita confundir la interfaz con el trabajo.",
+      "bad": "Si solo ve la interfaz y no hay avance de CPU, lo marca como inactivo, no como trabajo.",
+      "liveness": [
+        "cpu",
+        "mtime"
+      ],
+      "harness_signals": [
+        "cursor"
+      ],
+      "work_signals": [
+        "tgd_battery",
+        "tgd_validate",
+        "tgd_check",
+        "tgd_faro",
+        "tgd_package",
+        "tgd_bateria",
+        "pytest",
+        "vitest",
+        "jest",
+        "playwright",
+        "test",
+        "check",
+        "validate",
+        "build",
+        "battery"
+      ],
+      "note": "Un proceso cuenta como trabajo si tiene token de tarea Y es int?rprete/runner declarado; el harness que ejecuta la vista nunca cuenta.",
+      "interpreters": [
+        "python",
+        "node"
+      ],
+      "runners": [
+        "npm",
+        "npx",
+        "pytest",
+        "make",
+        "cargo",
+        "gradle",
+        "dotnet"
+      ],
+      "excluded_processes": [
+        "powershell.exe",
+        "pwsh.exe",
+        "firefox.exe",
+        "chrome.exe",
+        "opencode.exe",
+        "explorer.exe",
+        "leagueclientux.exe"
+      ]
+    },
+    {
+      "id": "dsh",
+      "name": "dsh",
+      "confidence": "media",
+      "level": 0.7,
+      "harness_ids": [
+        "dsh"
+      ],
+      "log_globs": [
+        "{home}/.dsh/**/*.log"
+      ],
+      "simple": "El reloj reconoce a dsh por su proceso y por su carpeta de registros.",
+      "why": "El reloj debe funcionar igual aunque cambie el agente que lo usa.",
+      "bad": "Si no hay señales claras, cae al adaptador genérico y lo dice en la vista.",
+      "liveness": [
+        "cpu",
+        "mtime"
+      ],
+      "harness_signals": [
+        "dsh"
+      ],
+      "work_signals": [
+        "tgd_battery",
+        "tgd_validate",
+        "tgd_check",
+        "tgd_faro",
+        "tgd_package",
+        "tgd_bateria",
+        "pytest",
+        "vitest",
+        "jest",
+        "playwright",
+        "test",
+        "check",
+        "validate",
+        "build",
+        "battery"
+      ],
+      "note": "Un proceso cuenta como trabajo si tiene token de tarea Y es int?rprete/runner declarado; el harness que ejecuta la vista nunca cuenta.",
+      "interpreters": [
+        "python",
+        "node"
+      ],
+      "runners": [
+        "npm",
+        "npx",
+        "pytest",
+        "make",
+        "cargo",
+        "gradle",
+        "dotnet"
+      ],
+      "excluded_processes": [
+        "powershell.exe",
+        "pwsh.exe",
+        "firefox.exe",
+        "chrome.exe",
+        "opencode.exe",
+        "explorer.exe",
+        "leagueclientux.exe"
+      ]
+    },
+    {
+      "id": "generic",
+      "name": "adaptador genérico",
+      "confidence": "baja",
+      "level": 0.4,
+      "harness_ids": [],
+      "log_globs": [
+        "{workspace}/estado/*.log",
+        "{workspace}/estado/*.out",
+        "{workspace}/taller/04_Evidencia_Correcciones/**/*.log"
+      ],
+      "simple": "Adaptador genérico · confianza baja: mira procesos y logs del sistema sin saber qué agente los creó.",
+      "why": "Así un agente desconocido nunca produce silencio ni un 'inactivo' falso.",
+      "bad": "Confianza baja significa que solo se afirma trabajo si un proceso avanza de CPU; un proceso dormido no cuenta.",
+      "liveness": [
+        "cpu",
+        "mtime"
+      ],
+      "harness_signals": [
+        "python",
+        "node",
+        "battery",
+        "check",
+        "validate",
+        "faro",
+        "package",
+        "test",
+        "build"
+      ],
+      "work_signals": [
+        "tgd_battery",
+        "tgd_validate",
+        "tgd_check",
+        "tgd_faro",
+        "tgd_package",
+        "tgd_bateria",
+        "pytest",
+        "vitest",
+        "jest",
+        "playwright",
+        "test",
+        "check",
+        "validate",
+        "build",
+        "battery"
+      ],
+      "note": "Un proceso cuenta como trabajo si tiene token de tarea Y es int?rprete/runner declarado; el harness que ejecuta la vista nunca cuenta.",
+      "interpreters": [
+        "python",
+        "node"
+      ],
+      "runners": [
+        "npm",
+        "npx",
+        "pytest",
+        "make",
+        "cargo",
+        "gradle",
+        "dotnet"
+      ],
+      "excluded_processes": [
+        "powershell.exe",
+        "pwsh.exe",
+        "firefox.exe",
+        "chrome.exe",
+        "opencode.exe",
+        "explorer.exe",
+        "leagueclientux.exe"
+      ]
+    }
+  ]
+}

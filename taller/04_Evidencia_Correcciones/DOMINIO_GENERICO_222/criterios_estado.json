@@ -1,0 +1,31 @@
+{
+ "criterios_estado": [
+  {
+   "code": "C-GENERICO-R-MIN-01",
+   "codigo": "R-MIN-01",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 3 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-GENERICO-R-MIN-02",
+   "codigo": "R-MIN-02",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 3 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-GENERICO-R-MIN-03",
+   "codigo": "R-MIN-03",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 3 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  }
+ ],
+ "dominio": "generico",
+ "eval3_ok": true,
+ "m3_archivo": "m3_cotejos.json",
+ "m3_sha256": "c064c93b04ab54fff72bc9210aae718ac32eed5179c4da59fe0da77b18ef8230",
+ "motor": "tgd_criteria_runner",
+ "schema": "EVAL3_SEED_V1"
+}

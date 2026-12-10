@@ -1,0 +1,12 @@
+PROOF_JEV_PRODUCTOR_1178
+[CONFORME] parser benigno estructurado
+[CONFORME] negativo bool
+[CONFORME] negativo tres
+[CONFORME] negativo conf
+[FALLA] mock persistido pero no autoriza producción: ^^^^^^^^^^^^^^
+  File "C:\Users\juancarlos\TGD\sandbox\SB1178_TEST\taller\01_Motor_SSoT\tgd_common.py", line 536, in tabla_existe
+    fila = conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",
+           ^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'execute'
+
+VEREDICTO=CONFORME

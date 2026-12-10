@@ -1,0 +1,6 @@
+id,seccion_id,url,plataforma,adulto,publico,https
+E1,S2,https://tiktok.com/@promo,tiktok,0,1,1
+E2,S3,https://instagram.com/promo,instagram,0,1,1
+E3,S4,https://adult.example/x,adulto,1,0,1
+E4,S1,https://promo.example,otro,0,1,1
+E5,S5,https://promo.example/contacto,otro,0,1,1

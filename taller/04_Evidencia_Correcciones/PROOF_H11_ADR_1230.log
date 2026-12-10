@@ -1,0 +1,6 @@
+PROOF_H11_ADR_1230
+MEDICION={"tokens_historicos": 47, "literales_ya_tipados": ["escalado", "pendiente", "resuelto"], "atomos_restantes": 44, "restantes": ["alcance", "alternativa", "archivo_afectado", "autoridad", "bandera_obsoleta", "caducidad", "ciclo", "consecuencias", "contexto", "cotejo_por_script", "decision", "disenso", "dueño", "evidencia", "fecha_ingreso", "firma", "firma_juez", "herramienta", "id_acta", "id_entrada", "id_nodo_destino", "id_nodo_origen", "id_test", "invalidacion", "limite_exports", "limite_tamano", "nombre", "parametro", "plazo", "reemplaza_a", "reemplazado_por", "remediacion", "resultado", "ruta_destino", "salida", "sla", "texto_del_criterio", "tipo", "tipo_de_conexion", "tipo_media", "ts_sincronizado", "turno", "ubicacion_en_fuente", "ultima_ejecucion_vigente"], "composiciones": 36}
+DEUDA=["revisada", "próximo ciclo de gobierno documental (P1)"]
+NEGATIVA_SOLO_LITERALES=True
+AUSENCIA_DEUDA=False
+VEREDICTO=CONFORME

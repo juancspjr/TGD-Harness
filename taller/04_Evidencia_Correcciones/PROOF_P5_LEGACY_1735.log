@@ -1,0 +1,11 @@
+﻿python.exe :   File "<string>", line 5
+En línea: 1 Carácter: 36
++ cd C:\Users\juancarlos\TGD\taller; & C:\Python315\python.exe -B -c "
++                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (  File "<string>", line 5:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    print('SSOT_VERSION:', c.execute(" SELECT value FROM ssot_meta WHERE key=SSOT_VERSION\).fetchone())
+                                     ^
+SyntaxError: unterminated string literal (detected at line 5)
+[CONFORME] P5: tabla muerta y claves legacy medidas y declaradas

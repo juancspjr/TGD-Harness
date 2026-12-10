@@ -1,24 +1,303 @@
 {
- "fase": "F22-Q-V8.5",
- "ts": "2026-11-13T00:46:10",
+ "vista": "VISTA_PROGRESO · F22-Q-V8.1",
+ "regla": "re-derivado del diario, no copiado de informes",
+ "fuente_bd": "C:/Users/juancarlos/TGD/taller/02_Base_Datos/tgd_core.db",
  "metricas": {
-  "gsh": "c585cabe9d6a83b9e16663d0d4c72323375adf85a69ff41303023ce4e5935c91",
-  "eslabones": 519,
-  "contratos": 44,
-  "ventana": "SELECT ro · mismo instante del paquete"
- },
- "cierre": {
-  "veredictos": [
+  "eslabones_totales": 1261,
+  "trayectoria": [
    {
-    "corrida": 1,
-    "code": 0,
-    "veredicto": "VEREDICTO: VERDE — 54/54 verificaciones conformes, 0 defecto(s) bloqueante(s)"
+    "fase": "F22-Q-V16",
+    "eslabones": 353
    },
    {
-    "corrida": 2,
-    "code": 0,
-    "veredicto": "VEREDICTO: VERDE — 54/54 verificaciones conformes, 0 defecto(s) bloqueante(s)"
+    "fase": "F22-Q-V8",
+    "eslabones": 229
+   },
+   {
+    "fase": "SIN-FASE",
+    "eslabones": 221
+   },
+   {
+    "fase": "F22-Q-V12",
+    "eslabones": 87
+   },
+   {
+    "fase": "F22-Q-V9",
+    "eslabones": 79
+   },
+   {
+    "fase": "F22-Q-V15",
+    "eslabones": 44
+   },
+   {
+    "fase": "F22-M-02",
+    "eslabones": 27
+   },
+   {
+    "fase": "F22-Q-V5",
+    "eslabones": 14
+   },
+   {
+    "fase": "F22-Q-T04",
+    "eslabones": 13
+   },
+   {
+    "fase": "F22-Q-T11-ADV",
+    "eslabones": 11
+   },
+   {
+    "fase": "F22-G",
+    "eslabones": 5
+   },
+   {
+    "fase": "F22-Q-T12",
+    "eslabones": 5
+   },
+   {
+    "fase": "F22-N-T01",
+    "eslabones": 4
+   },
+   {
+    "fase": "F22-Q-V13",
+    "eslabones": 4
+   },
+   {
+    "fase": "F02",
+    "eslabones": 3
+   },
+   {
+    "fase": "F22-I",
+    "eslabones": 3
+   },
+   {
+    "fase": "F22-C",
+    "eslabones": 3
+   },
+   {
+    "fase": "F22-Q-T05",
+    "eslabones": 3
+   },
+   {
+    "fase": "F22-Q-T08",
+    "eslabones": 3
+   },
+   {
+    "fase": "F22-Q-V7",
+    "eslabones": 3
+   },
+   {
+    "fase": "F22-L",
+    "eslabones": 2
+   },
+   {
+    "fase": "F22-Q-T10",
+    "eslabones": 2
+   },
+   {
+    "fase": "F22-Q-T14",
+    "eslabones": 2
+   },
+   {
+    "fase": "F22-Q-V11",
+    "eslabones": 2
+   },
+   {
+    "fase": "F22-Q-V29",
+    "eslabones": 2
+   },
+   {
+    "fase": "F22-Q-V30",
+    "eslabones": 2
+   },
+   {
+    "fase": "F22-Q-V36",
+    "eslabones": 2
+   },
+   {
+    "fase": "F22-B",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-F",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-Q-T06",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-Q-T07",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-Q-T11",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-Q-V10",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-Q-V14",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-Q-V17",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-Q-V18",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-Q-V19",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-Q-V20",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-Q-V21",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-Q-V22",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-Q-V23",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-Q-V24",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-Q-V25",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-Q-V26",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-Q-V27",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-Q-V28",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-Q-V31",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-Q-V32",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-Q-V33",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-Q-V34",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-Q-V35",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-Q-V38",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-Q-V40",
+    "eslabones": 1
+   },
+   {
+    "fase": "F22-Q-V41",
+    "eslabones": 1
    }
-  ]
+  ],
+  "ventana_eslabones": "changesets JOIN tasks.changeset_id · 1261 eslabones del diario",
+  "criteria": 285,
+  "criteria_con_adr": 285,
+  "cobertura_criteria_adr": {
+   "numerador": 285,
+   "denominador": 285,
+   "valor": 1.0,
+   "ventana": "criteria con decision_id / total criteria (SELECT ro)"
+  },
+  "contratos": 78,
+  "adr": 378,
+  "tasks": 972,
+  "tasks_completadas": 950,
+  "deudas": 103,
+  "deudas_abiertas": 19,
+  "tasa_rojo_diario": {
+   "rojo": 1119,
+   "verde": 63612,
+   "valor": 0.017287,
+   "ventana": "defect_log ROJO/(ROJO+VERDE) · 64731 filas · histórico completo"
+  },
+  "ruido_cadena": {
+   "motivos_duplicados": 45,
+   "autoanclajes": 13,
+   "ventana": "changesets.motivo · 1261 eslabones · duplicados = mismo texto exacto"
+  },
+  "preflight_rejects": 169,
+  "audit_findings": 1113,
+  "audit_sessions": 794,
+  "automatizacion": {
+   "checks_por_corrida": 53,
+   "hallazgos_manuales_acumulados": 1113,
+   "ventana_checks": "los 53 que ejecuta tgd_validate.py por corrida (VERDE ×2 en V8)",
+   "ventana_hallazgos": "audit_findings · 1113 filas acumuladas"
+  },
+  "gsh": "355c68d98568a53811c76b58903e65958453f4a0a78199303ddfba9cabae2340",
+  "sagas_V": {
+   "F22-Q-V5.2": 14,
+   "F22-Q-V9": 79,
+   "F22-Q-V7": 3,
+   "F22-Q-V8": 73,
+   "F22-Q-V8.1": 9,
+   "F22-Q-V8.2": 6,
+   "F22-Q-V8.3": 7,
+   "F22-Q-V8.4": 16,
+   "F22-Q-V8.5": 118,
+   "F22-Q-V10": 1,
+   "F22-Q-V11": 2,
+   "F22-Q-V12": 87,
+   "F22-Q-V13": 4,
+   "F22-Q-V14": 1,
+   "F22-Q-V15": 44,
+   "F22-Q-V16": 353,
+   "F22-Q-V17": 1,
+   "F22-Q-V18": 1,
+   "F22-Q-V19": 1,
+   "F22-Q-V20": 1,
+   "F22-Q-V21": 1,
+   "F22-Q-V22": 1,
+   "F22-Q-V23": 1,
+   "F22-Q-V24": 1,
+   "F22-Q-V25": 1,
+   "F22-Q-V26": 1,
+   "F22-Q-V27": 1,
+   "F22-Q-V28": 1,
+   "F22-Q-V29": 2,
+   "F22-Q-V30": 2,
+   "F22-Q-V31": 1,
+   "F22-Q-V32": 1,
+   "F22-Q-V33": 1,
+   "F22-Q-V34": 1,
+   "F22-Q-V35": 1,
+   "F22-Q-V36": 2,
+   "F22-Q-V38": 1,
+   "F22-Q-V40": 1,
+   "F22-Q-V41": 1
+  }
  }
 }

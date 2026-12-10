@@ -1,0 +1,1 @@
+﻿{"ok":true,"verdicts":{"H_L6":true,"H_L2":true,"H_L5":true,"H_L4":true,"H_L12":true,"H_L3":true,"H_L1":true,"H_L7":true,"H_L8":true,"H_L9":true,"H_L13":true,"H_L14":true},"errors":[],"liveness":{"base":false,"working":true,"idle":false,"adapter":"opencode","reason":"sin proceso con avance de CPU y sin log reciente"}}

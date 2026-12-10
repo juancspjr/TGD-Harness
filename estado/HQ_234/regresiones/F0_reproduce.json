@@ -1,0 +1,82 @@
+{
+  "at": "2026-12-07T06:12:16.258Z",
+  "samples": [
+    {
+      "now": "reproducción · filtro sin eventos · no es en vivo",
+      "count": "0 eventos en el set reproducido",
+      "gate": "modo vivo · checkcheck checkcheck:CWVmétricas web.…",
+      "pulse": 0,
+      "replayClass": false
+    },
+    {
+      "now": "reproducción · filtro sin eventos · no es en vivo",
+      "count": "0 eventos en el set reproducido",
+      "gate": "modo vivo · checkcheck checkcheck:CWVmétricas web.…",
+      "pulse": 0,
+      "replayClass": false
+    },
+    {
+      "now": "reproducción · filtro sin eventos · no es en vivo",
+      "count": "0 eventos en el set reproducido",
+      "gate": "modo vivo · checkcheck checkcheck:CWVmétricas web.…",
+      "pulse": 0,
+      "replayClass": false
+    },
+    {
+      "now": "últimas 24 h: Propuestapropuesta, Preflightpreflight, Changesetchangeset, Hallazgo, Monitor · 14 necesidades · 07/12/2026, 02:12",
+      "count": "0 eventos en el set reproducido",
+      "gate": "modo vivo · checkcheck checkcheck:CWVmétricas web.…",
+      "pulse": 0,
+      "replayClass": false
+    },
+    {
+      "now": "últimas 24 h: Propuestapropuesta, Preflightpreflight, Changesetchangeset, Hallazgo, Monitor · 14 necesidades · 07/12/2026, 02:12",
+      "count": "0 eventos en el set reproducido",
+      "gate": "modo vivo · checkcheck checkcheck:CWVmétricas web.…",
+      "pulse": 0,
+      "replayClass": false
+    },
+    {
+      "now": "últimas 24 h: Propuestapropuesta, Preflightpreflight, Changesetchangeset, Hallazgo, Monitor · 14 necesidades · 07/12/2026, 02:12",
+      "count": "0 eventos en el set reproducido",
+      "gate": "modo vivo · checkcheck checkcheck:CWVmétricas web.…",
+      "pulse": 0,
+      "replayClass": false
+    },
+    {
+      "now": "últimas 24 h: Propuestapropuesta, Preflightpreflight, Changesetchangeset, Hallazgo, Monitor · 14 necesidades · 07/12/2026, 02:12",
+      "count": "0 eventos en el set reproducido",
+      "gate": "modo vivo · checkcheck checkcheck:CWVmétricas web.…",
+      "pulse": 0,
+      "replayClass": false
+    },
+    {
+      "now": "últimas 24 h: Propuestapropuesta, Preflightpreflight, Changesetchangeset, Hallazgo, Monitor · 14 necesidades · 07/12/2026, 02:12",
+      "count": "0 eventos en el set reproducido",
+      "gate": "modo vivo · checkcheck checkcheck:CWVmétricas web.…",
+      "pulse": 0,
+      "replayClass": false
+    },
+    {
+      "now": "últimas 24 h: Propuesta, Preflight, Changeset, Hallazgo, Monitor · 14 necesidades · 07/12/2026, 02:12",
+      "count": "0 eventos en el set reproducido",
+      "gate": "modo vivo · check check:CWV.…",
+      "pulse": 0,
+      "replayClass": false
+    },
+    {
+      "now": "últimas 24 h: Propuestapropuesta, Preflightpreflight, Changesetchangeset, Hallazgo, Monitor · 14 necesidades · 07/12/2026, 02:12",
+      "count": "0 eventos en el set reproducido",
+      "gate": "modo vivo · checkcheck checkcheck:CWVmétricas web.…",
+      "pulse": 0,
+      "replayClass": false
+    }
+  ],
+  "before": {
+    "now": "últimas 24 h: Propuesta, Preflight, Changeset, Hallazgo, Monitor · 14 necesidades · 07/12/2026, 02:12",
+    "count": "—",
+    "gate": "modo vivo · check check:CWV.…",
+    "pulse": 0
+  },
+  "ok": true
+}

@@ -1,0 +1,46 @@
+[CONFORME] F21/IMPACTOS post-amend 1739: medicion sobre el GSH vivo; causa prospectiva cerrada y residual historico declarado
+{
+ "gsh": "ab95a3163b428dc50c2e579a8e37073effd0fec33cdf915bd71a00f4ac253029",
+ "changeset_1739_impactos": [
+  [
+   "tocado",
+   "DEUDA-F20-H4",
+   "op:debt_update"
+  ],
+  [
+   "tocado",
+   "DEUDA-F21-G1",
+   "op:debt_update"
+  ],
+  [
+   "tocado",
+   "IMPACTOS_NO_VISIBLES_282",
+   "op:debt_update"
+  ]
+ ],
+ "changeset_1739_no_visible_por_tipo": 0,
+ "changeset_1740_no_visible_por_tipo": 0,
+ "deudas_cubiertas": "103/103",
+ "metadatos_cubiertos": "99/99",
+ "huerfanos_registro": [],
+ "h06": [
+  true,
+  "todo extremo de las 1492 aristas activas es un nodo declarado y el grafo es acíclico en autoridad (las aristas deprecadas decaen con motivo, no se borran) · 21 ciclo(s) de acoplamiento real 'usa' entre módulos declarados (imports recíprocos del motor, ADR-037 §ciclos — medidos y declarados, no ocultos)"
+ ],
+ "h07": [
+  true,
+  "los 1043 nodos declarados (procesos, almacenes, decisiones y entidades) participan del grafo de impacto: cero huérfanos (GRAPH_ORPHAN limpio)"
+ ],
+ "graph_derivation_reg": [
+  1739,
+  "ADR-033-REG",
+  199,
+  204,
+  "reg:REGISTRO:DEUDAS reg:REGISTRO:SSOT_META"
+ ],
+ "residual_historico_no_visible": {
+  "filas": 553,
+  "nodos": 253,
+  "tratamiento": "historia conservada; no se borra ni se amnistia"
+ }
+}

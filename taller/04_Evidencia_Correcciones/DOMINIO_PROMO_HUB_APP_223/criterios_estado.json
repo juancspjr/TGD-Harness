@@ -1,0 +1,206 @@
+{
+ "criterios_estado": [
+  {
+   "code": "C-PROMO_HUB_APP-HUB-18",
+   "codigo": "HUB-18",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 1 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB_APP-HUB-ADULTO-PUBLICO",
+   "codigo": "HUB-ADULTO-PUBLICO",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 5 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB_APP-HUB-TIKTOK-SEP",
+   "codigo": "HUB-TIKTOK-SEP",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 5 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB_APP-HUB-INSTA-SEP",
+   "codigo": "HUB-INSTA-SEP",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 5 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB_APP-HUB-ENLACE-HTTPS",
+   "codigo": "HUB-ENLACE-HTTPS",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 5 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB_APP-HUB-ENLACE-SIN-TOKEN",
+   "codigo": "HUB-ENLACE-SIN-TOKEN",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 5 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB_APP-HUB-SECCION-TITULO",
+   "codigo": "HUB-SECCION-TITULO",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 5 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB_APP-HUB-SECCION-ORDEN",
+   "codigo": "HUB-SECCION-ORDEN",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 5 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB_APP-HUB-SECCION-CONTIGUA",
+   "codigo": "HUB-SECCION-CONTIGUA",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 5 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB_APP-HUB-SECCION-VACIA",
+   "codigo": "HUB-SECCION-VACIA",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 5 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB_APP-HUB-MEDIA-TITULARIDAD",
+   "codigo": "HUB-MEDIA-TITULARIDAD",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 3 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB_APP-HUB-MEDIA-CONSENTIMIENTO",
+   "codigo": "HUB-MEDIA-CONSENTIMIENTO",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 3 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB_APP-HUB-MEDIA-ALT",
+   "codigo": "HUB-MEDIA-ALT",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 3 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB_APP-HUB-MEDIA-LICENCIA",
+   "codigo": "HUB-MEDIA-LICENCIA",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 3 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB_APP-HUB-COMENTARIO-MODERADOR",
+   "codigo": "HUB-COMENTARIO-MODERADOR",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 3 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB_APP-HUB-COMENTARIO-TEXTO",
+   "codigo": "HUB-COMENTARIO-TEXTO",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 3 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB_APP-HUB-COMENTARIO-SECCION",
+   "codigo": "HUB-COMENTARIO-SECCION",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 3 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB_APP-HUB-ADMIN-EDAD",
+   "codigo": "HUB-ADMIN-EDAD",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 3 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB_APP-HUB-EFECTO-FALLBACK",
+   "codigo": "HUB-EFECTO-FALLBACK",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 3 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB_APP-HUB-LCP",
+   "codigo": "HUB-LCP",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 2 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB_APP-HUB-INP",
+   "codigo": "HUB-INP",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 2 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB_APP-HUB-CLS",
+   "codigo": "HUB-CLS",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 2 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB_APP-HUB-SUSTITUCION",
+   "codigo": "HUB-SUSTITUCION",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 1 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB_APP-HUB-PRIVACIDAD",
+   "codigo": "HUB-PRIVACIDAD",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 1 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB_APP-HUB-SECC-CENSO",
+   "codigo": "HUB-SECC-CENSO",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 5 · negativa ROJA 4 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB_APP-HUB-SECC-ACTIVA",
+   "codigo": "HUB-SECC-ACTIVA",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 5 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB_APP-HUB-ANCLA-EXT",
+   "codigo": "HUB-ANCLA-EXT",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 2 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-PROMO_HUB_APP-HUB-RECIBO-EXT",
+   "codigo": "HUB-RECIBO-EXT",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 2 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  }
+ ],
+ "dominio": "promo_hub_app",
+ "eval3_ok": true,
+ "m3_archivo": "m3_cotejos.json",
+ "m3_sha256": "749a72cc2892bba733657280388dc7cdbdbe7db3447ab389d5e93e2426ccac7f",
+ "motor": "tgd_criteria_runner",
+ "schema": "EVAL3_SEED_V1"
+}

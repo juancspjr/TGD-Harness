@@ -1,0 +1,43 @@
+{
+ "criterios_estado": {
+  "EVIDENCIA_ANCLA_ROTA": [
+   "EJECUTADO",
+   "PROOF_714_C08_JUEZ.log: mutar evidencia estable en copia -> validate NEW-02 ROJO; la firma HMAC la detecta"
+  ],
+  "INSTRUCCIONES_ANCLA": [
+   "EJECUTADO",
+   "PROOF_714_C08_JUEZ.log: mutar README_AUDITOR en copia -> NEW-02 con INSTRUCCIONES_ANCLA"
+  ],
+  "PUERTA_NO_CANONICA": [
+   "EJECUTADO",
+   "PROOF_714_C08_JUEZ.log: INSERT phantom en views por sesión legítima -> PUERTA_NO_CANONICA aborta"
+  ],
+  "F21-IMPACTO": [
+   "EJECUTADO",
+   "PROOF_714_C08_JUEZ.log: spec con contract_sync que toca ADR-010 sin impacto -> PREFLIGHT_IMPACTO_INCOMPLETO"
+  ],
+  "CRIT-068-3": [
+   "EJECUTADO",
+   "PROOF_714_C08_JUEZ.log: TGD_RAIZ inexistente -> NO_VERIFICADO con ruta y exit≠0, sin ROJO falso"
+  ],
+  "TRIGGER_INVENTORY_MISMATCH": [
+   "EJECUTADO",
+   "PROOF_714_C08_JUEZ.log: DROP TRIGGER en copia -> NEW-01 ROJO por inventario recalculado"
+  ]
+ },
+ "capacidades": [
+  {
+   "id": "C08",
+   "nombre": "implementación determinista con huella",
+   "capa": 1,
+   "adr_autoriza": "ADR-015,ADR-068,ADR-031,ADR-039",
+   "estado": "SIN_JUEZ",
+   "funcional": "VERDE",
+   "evidencia": "PROOF_714_C08_JUEZ.log",
+   "gsh_prueba": "5b4ffc76f515c3e55b143a1a331824e5342660d0c2c5a826f08c084078fe2501",
+   "ventana": "9 archivos byte-a-byte; #522/#523",
+   "motivo_estado": "C08: 6 criterios más ejecutados con negativa canónica (anclas, puerta, impacto, resolución de ruta e inventario de triggers); la capacidad sigue con criterios pendientes y no se declara COMPLETA",
+   "elements_ref": null
+  }
+ ]
+}

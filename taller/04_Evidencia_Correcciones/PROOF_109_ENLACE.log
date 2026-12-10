@@ -1,0 +1,13 @@
+[CONFORME] TGD #109 · 20 enlaces ejecutados a C04/C05/C03.
+
+[MEDICIÓN] interconexion_criterios 212/285 = 0,7439 -> 232/285 = 0,8140.
+[C04 · 15] CRIT-034-17, CRIT-034-18, CRIT-034-19, CRIT-034-2, CRIT-034-20,
+CRIT-034-21, CRIT-034-22, CRIT-034-23, CRIT-034-24, CRIT-034-3, CRIT-034-4,
+CRIT-034-6, CRIT-034-7, CRIT-034-8, CRIT-034-9.
+[C05 · 2] CRIT-066-1-V2, CRIT-066-2.
+[C03 · 3] CRIT-070-1, CRIT-070-2, CRIT-070-3.
+[ESTADO] los 20 son EJECUTADO; C04/C05/C03 COMPLETA exigen N/N y lo cumplen;
+gsh_prueba/ventana/evidencia se preservan; funcional no cambia.
+[NEGATIVA] Un enlace a PLANTILLA en una COMPLETA aborta por
+CAPACITY_COMPLETA_SIN_N_N (REG.upsert). No se toca motor ni batería.
+[NO FABRICADO] Códigos/estados del SSoT; seed CAPACIDADES_109_C04_C05_C03.json.

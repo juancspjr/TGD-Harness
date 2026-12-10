@@ -1,0 +1,8 @@
+TGD PROOF #636 · faro + runner loop
+[CONFORME] compuesto==MIN=0.1907 · cuello=evidencia
+[CONFORME] 9 indices en [0,1] · autonomia=1
+[CONFORME] loop 900-902 · 3 contextos · 3 pasos · lineas=3
+[CONFORME] meta leyes>=0 · 1 ciclo y para · exit 0
+[CONFORME] fallo de paso · pago c y para · exit 1
+[CONFORME] sandbox2 · contextos y pasos A==B
+VEREDICTO: CONFORME · faro MIN + loop F0-F6

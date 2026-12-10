@@ -1,0 +1,75 @@
+{
+ "nota": "C03 COMPLETA 12/12 (#651): 5 roles con tgd_roles.py; criteria + capacidad",
+ "criterios_estado": {
+  "ADVISOR_VOTED": [
+   "EJECUTADO",
+   "PROOF_651_ROLES.log (asesor con voto -> aborta)"
+  ],
+  "AUTHOR_EQUALS_JUDGE": [
+   "EJECUTADO",
+   "PROOF_651_ROLES.log (autor == juez -> aborta)"
+  ],
+  "DISSENT_MISSING": [
+   "EJECUTADO",
+   "PROOF_651_ROLES.log (disenso fuera del acta -> aborta)"
+  ],
+  "GATE_BLIND_TO_OBJECTIONS": [
+   "EJECUTADO",
+   "PROOF_651_ROLES.log (objeción sin evaluar -> aborta)"
+  ],
+  "ROLE_SIMULATED": [
+   "EJECUTADO",
+   "PROOF_651_ROLES.log (hash duplicado/vacío -> aborta)"
+  ]
+ },
+ "capacidades": [
+  {
+   "id": "C03",
+   "nombre": "ataques con medición de suficiencia",
+   "capa": 1,
+   "adrs": [
+    "ADR-051",
+    "ADR-021",
+    "PDR-002"
+   ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "085a7e33a83efae907575b948b737f8c94937cfe1b34677d5d3faec763e8c195",
+   "gsh_prueba": "d74d1641ac4c128e600f1557fa05bea2584ae928f30c48afadd202ed407c14be",
+   "ventana": "12/12 criterios EJECUTADO: 7 JEV + 5 roles con tgd_roles.py, dos lados y ausencia",
+   "motivo_estado": "C03 12/12 (#651): los 5 roles se acreditan con tgd_roles.py; la declaración previa 5/12 queda superseded por N/N; no se amnistía",
+   "elements_ref": null,
+   "criteria": [
+    "ADVISOR_VOTED",
+    "AUTHOR_EQUALS_JUDGE",
+    "DISSENT_MISSING",
+    "F12-JEV-GUARD-TOTAL",
+    "GATE_BLIND_TO_OBJECTIONS",
+    "JEV_BANDA_UMBRAL",
+    "JEV_CUARENTENA_LIBERABLE",
+    "JEV_EJE_CRITERIOS",
+    "JEV_EVIDENCIA_COMPLETA",
+    "JEV_FAIL_OPEN_CAPA",
+    "JEV_PISO_DETERMINISTA",
+    "ROLE_SIMULATED"
+   ],
+   "modules": [
+    "01_Motor_SSoT/tgd_battery.py",
+    "01_Motor_SSoT/tgd_battery_f10.py",
+    "01_Motor_SSoT/tgd_battery_f11.py",
+    "01_Motor_SSoT/tgd_battery_f11b.py",
+    "01_Motor_SSoT/tgd_battery_f11c.py",
+    "01_Motor_SSoT/tgd_battery_f11d.py",
+    "01_Motor_SSoT/tgd_battery_f15.py",
+    "01_Motor_SSoT/tgd_battery_f16.py",
+    "01_Motor_SSoT/tgd_battery_f8.py",
+    "01_Motor_SSoT/tgd_battery_f9.py",
+    "01_Motor_SSoT/tgd_jev_api.py",
+    "01_Motor_SSoT/tgd_roles.py"
+   ],
+   "checks": [],
+   "ops": [],
+   "edges": []
+  }
+ ]
+}

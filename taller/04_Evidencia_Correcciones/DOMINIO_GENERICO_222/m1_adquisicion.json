@@ -1,0 +1,18 @@
+{
+ "adquiridas": 1,
+ "dominio": "generico",
+ "fallidas": 0,
+ "fuentes": [
+  {
+   "clase": "inline",
+   "detalle": "fuente inline leída",
+   "fuente": "items",
+   "ok": true,
+   "resumen": {
+    "bytes": 39
+   },
+   "sha256": "1ff13cb1d9d214a346f1d942b85ba5afc3e4693bd33357f33a9e56a9014df37e"
+  }
+ ],
+ "mecanismo": "M1_adquisicion"
+}

@@ -1,0 +1,9 @@
+[CONFORME] TGD #1053 · instrumentación base 125: sesión + impacto + checks.
+
+[BENIGNO] contexto=[] impacto=[] cobertura=[] · ok=True
+[NEG sesion] [1053]
+[NEG impacto] [1053]
+[NEG cobertura] [(1053, 'sin_spec')]
+[NEGATIVA] Borrar la sesión, las filas de impacto o la spec hace que el check
+forward correspondiente devuelva el changeset; no hay falso VERDE.
+[NO FABRICADO] Fixture sobre copia; las escrituras son las del amend inline.

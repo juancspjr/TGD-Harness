@@ -1,0 +1,12 @@
+[CONFORME] TGD #100 · el hueco de enforcement se registra como deuda activa, no se convierte con evidencia parcial.
+
+[MEDICIONES]
+1) HUMAN_REVIEW_PENDING: el criterio exige «ningún flujo avanza sobre conflicto pendiente». No existe tabla de entradas de revisión: `entrada_revision`/`estado_revision` sólo son composición declarativa en tgd_apply_change.py:295-304. F12 (tgd_validate.py:224-233) sólo verifica que D9 exista y reciba flujos. No hay dato que permita armar la negativa exacta; una negativa que borre D9 probaría persistencia, no el cotejo.
+2) IMPACT_FLOW_BYPASSED: `changesets` no tiene campo de enmienda autorizadora (columnas: id, ts, motivo, state_hash_before/after, cambios, estado, agente_id). El guard existente cubre SQL directo, no el cotejo changesets↔enmiendas.
+3) Cobertura: 36 criterios no ejecutados; 33/36 sin ningún check que los lea; 3 aparecen en checks pero no cubren su cotejo. Publicado en taller/02_Base_Datos/CRITERIOS_SIN_ENFORCEMENT_99.json.
+4) PROOF_98_INDEX.log sha re-derivado: 0f6fb771d59eb0b6ae87014f475bb3236726cb0f45f2d6502c897c8c23362fb6.
+5) N6 no entra en el MIN del faro: portarlo no mueve el compuesto; es decisión de dominio, no atajo de índice.
+
+[DECISIÓN] No se convierte ningún criterio con negativa parcial. Se registra la deuda DEUDA-ENFORCEMENT-100 con condición de cierre: cada criterio no ejecutado que aspire a EJECUTADO debe tener un check que enrojezca con su nombre en el detalle, o se declara MURO de instrumento. Ventana: 2026-12-15. Precedente: PDR-007 (deuda declarada), DEUDA-732-DU (esquema de deudas).
+
+[NO FABRICADO] Ninguna conversión; ninguna negativa parcial presentada como prueba completa.

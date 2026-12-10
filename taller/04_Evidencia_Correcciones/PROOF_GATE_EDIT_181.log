@@ -1,0 +1,6 @@
+[CONFORME] TGD #1118 ? GATE_EDIT_REQUIRES_AMENDMENT.
+
+[POSITIVO] changesets con contract_sync desde #1117 sin enmienda: []
+[NEGATIVO] fixture sin decision/criteria: [9999]
+[REGLA] toda mutaci?n declarada de motor exige decision_upsert o criteria_insert en la misma spec.
+[NO FABRICADO] Hist?rico previo a #1117 exento por ADR; no se reescribe.

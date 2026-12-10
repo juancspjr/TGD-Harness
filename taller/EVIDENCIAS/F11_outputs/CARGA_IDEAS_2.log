@@ -1,0 +1,20 @@
+usage: tgd_preflight.py [-h] [--help-pattern OP]
+                        [--scope {universal,proyecto,ambos}] [--agente AGENTE]
+                        [--padre]
+                        [spec]
+
+Carril A de fase 11: preflight pedagógico de changespecs (pared antes de
+tgd_amend.py)
+
+positional arguments:
+  spec                  ruta de la changespec JSON
+
+options:
+  -h, --help            show this help message and exit
+  --help-pattern OP     F16: forma canónica de una operación (advisory pura,
+                        ADR-027)
+  --scope {universal,proyecto,ambos}
+                        F16: filtro de clase epistémica (N3; default ambos)
+  --agente AGENTE       identidad del agente emisor
+  --padre               imprime el hash del padre publicado (lectura barata) y
+                        sale

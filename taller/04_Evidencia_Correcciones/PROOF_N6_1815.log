@@ -1,0 +1,4 @@
+[CONFORME] N6 1815: tgd_n6 --json mide N6=0 con dos dominios: generico (sin ADR-T14, criterios 0/0, sin plan runner, sin modelo de recibo) y Multimedia USB (sin descriptor, criterios 0/3 TECHO, sin recibo); el faro termino n6=0 ya NO es un literal
+[CONFORME] N6 1815: la lista de dominios sale de 07_Mecanismos_Dominio (descriptor_minimo) y de decisions ADR-T14-*; los estados salen de criteria, changeset_spec y deliverables; no hay lista de dominios hardcodeada en el codigo
+[CONFORME] N6 1815 NEGATIVO: un criterio TECHO no cuenta; un dominio sin recibo no cuenta; un dominio sin procedencia runner T14 no cuenta; el 0 es medido y publica sus razones
+[CONFORME] N6 1815: N6_DISTANCIA_1814.json escrito; el faro devuelve n6=0, suficiencia CAPA DE INTEGRIDAD y la nota con los faltantes

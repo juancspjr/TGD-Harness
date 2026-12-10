@@ -1,0 +1,67 @@
+﻿F16_CALL 15:02:54 C:\Python315\python.exe 01_Motor_SSoT/tgd_amend.py C:\Users\JUANCA~1\AppData\Local\Temp\p29_sandbox_sigdktsx\spec.json
+F16_DONE 3.15 C:\Python315\python.exe 01_Motor_SSoT/tgd_amend.py C:\Users\JUANCA~1\AppData\Local\Temp\p2
+F16_CALL 15:03:00 C:\Python315\python.exe 01_Motor_SSoT/tgd_amend.py C:\Users\JUANCA~1\AppData\Local\Temp\p29_sandbox_sigdktsx\spec.json
+F16_DONE 6.02 C:\Python315\python.exe 01_Motor_SSoT/tgd_amend.py C:\Users\JUANCA~1\AppData\Local\Temp\p2
+C:\Python315\python.exe : [CONFORME] P29 ┬À F16-PROC-ARBITER: PAT-PROC-SANDBOX-001 re-ejecutado ├óÔé¼ÔÇØ dos copias, 
+la misma spec, A==B o aborta (┬º9)
+En línea: 20 Carácter: 79
++ ... tion).Path; C:\Python315\python.exe -B ..\estado\HQ_234\diag_f16.py 2 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([CONFORME] P29 ... o aborta (┬º9):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+          PAT-PROC-SANDBOX-001 re-ejecutado: A==B (9478b02220246a29├óÔé¼┬ª == 9478b02220246a29├óÔé¼┬ª)
+F16_CALL 15:03:10 C:\Python315\python.exe -c import sys
+sys.path.insert(0, '01_Motor_SSoT')
+import tgd_common as C
+cn = C.connect()
+C.abrir_sesion_escritura(cn)
+cn.execute("INSERT INTO audit_session
+F16_DONE 0.2 C:\Python315\python.exe -c import sys
+sys.path.insert(0, '01_Motor_SSoT')
+import tgd_commo
+F16_CALL 15:03:10 C:\Python315\python.exe 01_Motor_SSoT/tgd_validate.py
+F16_DONE 67.31 C:\Python315\python.exe 01_Motor_SSoT/tgd_validate.py
+[CONFORME] P30 ┬À F16-PROC-ARBITER: PAT-PROC-HONESTY-001 re-ejecutado ├óÔé¼ÔÇØ NO_VERIFICADO abierta bloquea el VERDE 
+(orden bater├¡a├óÔÇáÔÇÖFIX_REPORT├óÔÇáÔÇÖpublicaci├│n)
+          PAT-PROC-HONESTY-001 re-ejecutado: hallazgo NO_VERIFICADO ├óÔÇáÔÇÖ validate ROJO por HONESTY ├óÔé¼ÔÇØ el 
+orden bater├¡a├óÔÇáÔÇÖFIX_REPORT├óÔÇáÔÇÖpublicaci├│n es estructural (la publicaci├│n queda bloqueada)
+F16_CALL 15:04:22 C:\Python315\python.exe 01_Motor_SSoT/tgd_amend.py C:\Users\JUANCA~1\AppData\Local\Temp\p29_drift_nvpf1a9w\spec.json
+F16_DONE 2.68 C:\Python315\python.exe 01_Motor_SSoT/tgd_amend.py C:\Users\JUANCA~1\AppData\Local\Temp\p2
+F16_CALL 15:04:25 C:\Python315\python.exe 01_Motor_SSoT/tgd_validate.py
+F16_DONE 38.74 C:\Python315\python.exe 01_Motor_SSoT/tgd_validate.py
+F16_CALL 15:05:04 C:\Python315\python.exe 01_Motor_SSoT/tgd_validate.py
+F16_DONE 22.19 C:\Python315\python.exe 01_Motor_SSoT/tgd_validate.py
+F16_CALL 15:05:26 C:\Python315\python.exe 01_Motor_SSoT/tgd_pattern_arbiter.py --escanar
+F16_DONE 43.75 C:\Python315\python.exe 01_Motor_SSoT/tgd_pattern_arbiter.py --escanar
+F16_CALL 15:06:10 C:\Python315\python.exe 01_Motor_SSoT/tgd_pattern_arbiter.py --revalidar
+F16_DONE 74.16 C:\Python315\python.exe 01_Motor_SSoT/tgd_pattern_arbiter.py --revalidar
+F16_CALL 15:07:24 C:\Python315\python.exe 01_Motor_SSoT/tgd_generate_views.py
+F16_DONE 0.53 C:\Python315\python.exe 01_Motor_SSoT/tgd_generate_views.py
+F16_CALL 15:07:24 C:\Python315\python.exe 01_Motor_SSoT/tgd_manifest.py --publicar
+F16_DONE 14.19 C:\Python315\python.exe 01_Motor_SSoT/tgd_manifest.py --publicar
+F16_CALL 15:07:39 C:\Python315\python.exe 01_Motor_SSoT/tgd_validate.py
+F16_DONE 24.3 C:\Python315\python.exe 01_Motor_SSoT/tgd_validate.py
+[CONFORME] P31 ┬À C3: drift de op_* ├óÔÇáÔÇÖ PATTERN_DRIFT_STALE ├óÔÇáÔÇÖ arbiter marca, re-extrae y limpia
+          drift: ROJO PATTERN_DRIFT_STALE ├óÔÇáÔÇÖ marca (1) ├óÔÇáÔÇÖ re-extrae (1) ├óÔÇáÔÇÖ validate vuelve a su base 
+(2 ROJO = 5 previos)
+F16_CALL 15:08:06 C:\Python315\python.exe 01_Motor_SSoT/tgd_amend.py C:\Users\JUANCA~1\AppData\Local\Temp\p29_nofarm_s4rqshn1\spec.json
+F16_DONE 2.61 C:\Python315\python.exe 01_Motor_SSoT/tgd_amend.py C:\Users\JUANCA~1\AppData\Local\Temp\p2
+[CONFORME] P32 ┬À C8/F16-NO-FARM: 3 ops conformes en un changeset ├óÔÇáÔÇÖ success_count +1, no +3
+          3 ops triviales conformes en UN changeset ├óÔÇáÔÇÖ success_count 2├óÔÇáÔÇÖ3 (+1, esperado +1): el farming de 
+├®xitos est├í cerrado (C8, F16-NO-FARM)
+F16_CALL 15:08:13 C:\Python315\python.exe 01_Motor_SSoT/tgd_preflight.py --help-pattern meta_set --scope universal
+F16_DONE 1.3 C:\Python315\python.exe 01_Motor_SSoT/tgd_preflight.py --help-pattern meta_set --scope uni
+F16_CALL 15:08:14 C:\Python315\python.exe 01_Motor_SSoT/tgd_preflight.py --help-pattern op_zzz --scope universal
+F16_DONE 0.47 C:\Python315\python.exe 01_Motor_SSoT/tgd_preflight.py --help-pattern op_zzz --scope unive
+[CONFORME] P33 ┬À F16-HELP-PATTERN: --help-pattern con/sin patrones y secci├│n patrones_pre (advisory pura)
+          meta_set: patrones_pre=1 ┬À op_zzz: 0 ┬À advisory pura ┬À forma_codigo=si
+F16_CALL 15:08:18 C:\Python315\python.exe 01_Motor_SSoT/tgd_pattern_arbiter.py --resolver
+F16_DONE 3.22 C:\Python315\python.exe 01_Motor_SSoT/tgd_pattern_arbiter.py --resolver
+F16_CALL 15:08:21 C:\Python315\python.exe 01_Motor_SSoT/tgd_pattern_arbiter.py --resolver
+F16_DONE 0.21 C:\Python315\python.exe 01_Motor_SSoT/tgd_pattern_arbiter.py --resolver
+[CONFORME] P34 ┬À F16-ARBITER: propuesta con campo no leido -> RECHAZADA con motivo textual; segunda corrida sin 
+pendientes
+          propuesta #566 RECHAZADA con motivo textual (zzz_no_leido) ┬À segunda corrida: 0 pendientes ┬À exit 1/0
+P29-P34: 6/6 conformes
+{"conformes": 6, "total": 6, "resumen": "6/6 conformes", "pruebas": [{"id": "P29", "ataque": "F16-PROC-ARBITER: PAT-PROC-SANDBOX-001 re-ejecutado ├óÔé¼ÔÇØ dos copias, la misma spec, A==B o aborta (┬º9)", "observado": "PAT-PROC-SANDBOX-001 re-ejecutado: A==B (9478b02220246a29├óÔé¼┬ª == 9478b02220246a29├óÔé¼┬ª)", "conforme": true}, {"id": "P30", "ataque": "F16-PROC-ARBITER: PAT-PROC-HONESTY-001 re-ejecutado ├óÔé¼ÔÇØ NO_VERIFICADO abierta bloquea el VERDE (orden bater├¡a├óÔÇáÔÇÖFIX_REPORT├óÔÇáÔÇÖpublicaci├│n)", "observado": "PAT-PROC-HONESTY-001 re-ejecutado: hallazgo NO_VERIFICADO ├óÔÇáÔÇÖ validate ROJO por HONESTY ├óÔé¼ÔÇØ el orden bater├¡a├óÔÇáÔÇÖFIX_REPORT├óÔÇáÔÇÖpublicaci├│n es estructural (la publicaci├│n queda bloqueada)", "conforme": true}, {"id": "P31", "ataque": "C3: drift de op_* ├óÔÇáÔÇÖ PATTERN_DRIFT_STALE ├óÔÇáÔÇÖ arbiter marca, re-extrae y limpia", "observado": "drift: ROJO PATTERN_DRIFT_STALE ├óÔÇáÔÇÖ marca (1) ├óÔÇáÔÇÖ re-extrae (1) ├óÔÇáÔÇÖ validate vuelve a su base (2 ROJO = 5 previos)", "conforme": true}, {"id": "P32", "ataque": "C8/F16-NO-FARM: 3 ops conformes en un changeset ├óÔÇáÔÇÖ success_count +1, no +3", "observado": "3 ops triviales conformes en UN changeset ├óÔÇáÔÇÖ success_count 2├óÔÇáÔÇÖ3 (+1, esperado +1): el farming de ├®xitos est├í cerrado (C8, F16-NO-FARM)", "conforme": true}, {"id": "P33", "ataque": "F16-HELP-PATTERN: --help-pattern con/sin patrones y secci├│n patrones_pre (advisory pura)", "observado": "meta_set: patrones_pre=1 ┬À op_zzz: 0 ┬À advisory pura ┬À forma_codigo=si", "conforme": true}, {"id": "P34", "ataque": "F16-ARBITER: propuesta con campo no leido -> RECHAZADA con motivo textual; segunda corrida sin pendientes", "observado": "propuesta #566 RECHAZADA con motivo textual (zzz_no_leido) ┬À segunda corrida: 0 pendientes ┬À exit 1/0", "conforme": true}]}

@@ -1,0 +1,17 @@
+[CONFORME] TGD #106 · batería 106B 97/97 y entrega v8.
+
+[MEDICIÓN] 106A: 94/97 (P24.6/P24.7/P25.23 con OBS-1 porque _copia copiaba un v6 fijo
+y la fila ya apuntaba al v7). #1036: _copia copia todos los TGD_Audit_Package_*.zip.
+106B: 97/97 conformes, exit 0, PACKAGE_FINAL.out 2026-11-24 12:41:26, GSH fb01b0a2,
+ZIP v8 sha256 a059a58f8c1e2054a38cdce870cc0115ff4de6716e8ac46e09494a571b5c6234.
+P24.6 reportó "validate tras republish → VERDE total con NEW-06 VERDE; rojos=[]".
+
+[ENTREGA] El ZIP v8 declara GSH fb01b0a2; se registra en deliverables id 7 con su sha
+real. El vivo avanza a #1037 por el registro; la distancia se publica como
+DERIVA_ENTREGA=1, no como fallo.
+
+[NEGATIVA] El registro verifica ZIP+sha+manifiesto; un sha/GSH falso o un ZIP ausente
+abortan. La deuda BATERIA-COPY-ZIP queda con plazo 2026-12-31 y prevención "copiar todos".
+
+[NO FABRICADO] Salidas literales de PACKAGE_FINAL.out, del sha256 del ZIP v8 y de su
+manifiesto.

@@ -1,0 +1,31 @@
+{
+  "schema": "TGD_DIAGRAM_DESIGN_ABSORPTION_V1",
+  "fuente": {
+    "nombre": "cathrynlavery/diagram-design",
+    "url": "https://github.com/cathrynlavery/diagram-design.git",
+    "commit": "8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6",
+    "fecha_commit": "2026-12-01T23:45:53Z",
+    "licencia": "MIT",
+    "version_plugin": "2.6.192"
+  },
+  "alcance": "subconjunto verificado: gu?a de estilo, 7 referencias de flujo, self_check.py y verify_geometry.py. No se absorben scripts con descargas de red.",
+  "negativa": "SUPPLY_CHAIN_SHA: si cualquier sha no coincide, o aparece fonts.googleapis / box-shadow / <script en el subconjunto, ROJO.",
+  "offline": true,
+  "archivos": {
+    "LICENSE": "895bfb578a43936a49792ccfea515b0cf1f0f10ac9046186bc267ffc3be480e5",
+    "references/output-spec.md": "1ca451d6b1910008e3c931bafe0e54dcaf207f49747034bdc6c7e1fa1bd1133e",
+    "references/semantic-patterns.md": "1db8010b5cf4dc0d97c8bae0db1c027d7cd735d6c6eadbf2c6815edaa8e83656",
+    "references/style-guide.md": "2fc13c439d3435b701b817bc7e415d4aee0bedcc1e5de3f418c006b15e222d14",
+    "references/type-event-modeling.md": "dbdd1c7b354964c0a1390d24ced6215c84e2e4f905ce74213ba6d9b9f86aff8a",
+    "references/type-flowchart.md": "8d8e9b55bfb58f6abf747963dd7987d93af24682e38c56b72e31893c57022f6c",
+    "references/type-kanban.md": "8fb1e22c4d346d3802ad9ef656e084718149e99be8abef2088d4b8a89a606abd",
+    "references/type-process.md": "690d7c4ddc296ce4deb29b56a6315c59d704a6b73cb2d91dd197b8d2ba3d09c0",
+    "references/type-requirement-traceability.md": "58fc707459ac552ea289f8a1d08f855577a6e8c489e8c79855aa2bf08d3118f3",
+    "references/type-steps.md": "55da24b73bb5902289993ff0f839a48ec03d0f7910db8192e063a48cf6de2c97",
+    "references/type-swimlane.md": "d5d1d0e02d08eeef56b527fae50d9c6ab1006f6e4c51b30d2bee371f3d83663f",
+    "scripts/self_check.py": "df477a1020e61a27e6804d2b2bd4b89f5418fffd742d5e216a123f796985ec9c",
+    "scripts/verify_geometry.py": "1aaa7090fe367cf0768d9d15efdb7173db5eba4f8959017199b035006b45a91d",
+    "SKILL.md": "51e98798ce8a627db766dd02797bbc73054c88f6117d289d866deba3c97cf41a"
+  },
+  "nota": "Skill de autor?a: produce HTML+SVG est?tico. El flujo en vivo se dibuja con ui/diagram.mjs; este subconjunto gobierna el estilo editorial y las comprobaciones."
+}

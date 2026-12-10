@@ -1,0 +1,6 @@
+TGD PROOF #611 · arbol=vivo · gsh=8700063da5d01cb304f32d09b7d8e968d824bedb5436c81e3f2eba18066cc81e · capacidades COMPLETA con denominador
+criterio: el seed no borra junctions, declara N/total y CAP-02 exige >=1 EJECUTADO
+[CONFORME] C03 · 5/12 EJECUTADO · modulos=11 · junctions 12==12 · CAP-02 OK
+[CONFORME] C19 · 11/18 EJECUTADO · modulos=2 · junctions 18==18 · CAP-02 OK
+[CONFORME] C09 · estado DUPLICADA no se toca (duplicada C09<->C20)
+VEREDICTO: CONFORME · 2 capacidades + 1 bloqueada

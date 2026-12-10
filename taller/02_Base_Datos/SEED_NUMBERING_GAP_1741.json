@@ -1,0 +1,8 @@
+{
+  "criterios_estado": {
+    "NUMBERING_GAP": [
+      "EJECUTADO",
+      "ENMIENDA ADR-NUMBERING-GAP-1741: la ley se ejecuta desde la frontera del changeset #1741. Censo completo: 12 huecos historicos (29,36,40,41,54,55,62,63,83,115,119,198) declarados irrecuperables; no se rellenan. Negativa: un hueco nuevo despues de la frontera (235 sin 234->236) es ROJO. Evidencia: PROOF_NUMBERING_GAP_1741.log"
+    ]
+  }
+}

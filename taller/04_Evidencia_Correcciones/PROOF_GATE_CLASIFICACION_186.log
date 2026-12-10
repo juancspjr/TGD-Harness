@@ -1,0 +1,6 @@
+[CONFORME] TGD #1133 ? 62 checks marcados DECLARACION/CUMPLIMIENTO.
+
+[CONTE] 18 DECLARACION + 44 CUMPLIMIENTO = 62.
+[REGLA] etiqueta en la descripci?n de cada check; no cambia el veredicto.
+[BATER?A] 97/97 en 7a408877 (BATTERY_186_PARENT.log).
+[NEGATIVA] un check sin etiqueta no cumple la deuda.

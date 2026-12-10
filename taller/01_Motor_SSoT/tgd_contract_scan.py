@@ -9,6 +9,8 @@
 import argparse
 import ast
 import datetime
+import hashlib
+import json
 import os
 import re
 import sqlite3
@@ -30,27 +32,111 @@ import tgd_telemetry
 # registrada (revisar al próximo cambio de motor).
 LIMITES = {"limite_tamano": 57344, "limite_exports": 34, "limite_fanout": 8}
 # C2 (ADR-074): excepcion de techo para el dispatch de tgd_amend (precedente ADR-058)
-LIMITES_POR_ARCHIVO = {"tgd_amend.py": 61440}
+def _techo_amend_desde_ssot():
+    """Lee TECHO_AMEND de ssot_meta; el literal de LIMITES_POR_ARCHIVO es solo fallback."""
+    try:
+        conn = C.connect(readonly=True)
+        try:
+            fila = conn.execute(
+                "SELECT value FROM ssot_meta WHERE key='TECHO_AMEND'").fetchone()
+        finally:
+            C.cerrar_lector(conn)
+        return int(fila[0]) if fila else None
+    except Exception:
+        return None
+
+
+LIMITES_POR_ARCHIVO = {"tgd_amend.py": 61440,
+                       "tgd_preflight.py": 59392,
+                       # ADR-CHECKPOINT-BLOCKS-1244 / CORE v15: módulo canónico
+                       # único; excepción F13 explícita por exports y tamano
+                       # (autorizada por el Propietario 2026-12-09 para el
+                       # bisect de cobertura sin reescribir el modulo).
+                       "tgd_checkpoints.py": {"limite_exports": 72, "limite_tamano": 60000},
+                       # #95: guard de adaptadores en F09 (+1 import en validate)
+                       # F22-Q-V62: --solo para la batería (subconjunto declarado
+                       # de checks; default = los 72, intacto). Excepción de
+                       # techo declarada en ADR-HQ-VALIDATE-SOLO; sin ella el
+                       # flag no cabe (57307/57344 B medido).
+                       "tgd_validate.py": {"limite_fanout": 10, "limite_tamano": 60000}}
 REF_RE = re.compile(r"(?:ADR|PDR)-\d{3}")
 
 
 
 
+def _valor_ast_estable(v):
+    """Representaci?n AST independiente de la versi?n de Python."""
+    if isinstance(v, ast.AST):
+        campos = {}
+        for nombre, valor in ast.iter_fields(v):
+            if nombre in ("lineno", "col_offset", "end_lineno", "end_col_offset"):
+                continue
+            if nombre in ("type_params", "is_lazy") and not valor:
+                continue
+            estable = _valor_ast_estable(valor)
+            if valor is None or valor == "" or valor == [] or valor == {}:
+                continue
+            campos[nombre] = estable
+        return {"tipo": type(v).__name__, "campos": campos}
+    if isinstance(v, (list, tuple)):
+        return [_valor_ast_estable(x) for x in v]
+    if isinstance(v, dict):
+        return {str(k): _valor_ast_estable(valor) for k, valor in sorted(v.items(), key=lambda kv: str(kv[0]))}
+    if isinstance(v, bytes):
+        return {"bytes": v.hex()}
+    if isinstance(v, float):
+        return {"float": repr(v)}
+    return v
+
+
+def _sha_desde_arbol(arbol) -> str:
+    return hashlib.sha256(json.dumps(_valor_ast_estable(arbol), sort_keys=True,
+                                     ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+# Cache por proceso: el mismo archivo se hashea por AST en varios checks de
+# una sola corrida (medido: 450 llamadas sobre 90 rutas). La clave incluye
+# mtime_ns y tamano: si el archivo cambia en disco, la clave cambia.
+_AST_CACHE = {}
+_TREE_CACHE = {}
+_LOCALES_CACHE = {}
+
+
 def ast_sha256(ruta: str) -> str:
-    """V8 (ADR-066, T-039): hash del AST del módulo — comentario o docstring
-    no cambia el contrato; churn del árbitro medido (56/342 = 16,4%)."""
-    import ast as _a
+    """SHA256 AST canonico portable entre Python 3.14/3.15 (con cache)."""
+    _abs = os.path.abspath(ruta)
+    try:
+        _st = os.stat(_abs)
+        _clave = (_abs, _st.st_mtime_ns, _st.st_size)
+    except OSError:
+        _clave = None
+    if _clave is not None and _clave in _AST_CACHE:
+        return _AST_CACHE[_clave]
     with open(ruta, encoding="utf-8") as f:
-        tree = _a.parse(f.read())
-    for nodo in _a.walk(tree):
-        for campo in ("lineno", "end_lineno", "col_offset", "end_col_offset"):
-            if campo in nodo._fields:
-                try:
-                    setattr(nodo, campo, 0)
-                except Exception:
-                    pass
-    import hashlib as _h
-    return _h.sha256(_a.dump(tree).encode()).hexdigest()
+        _a = ast.parse(f.read())
+    _h = _sha_desde_arbol(_a)
+    if _clave is not None:
+        _AST_CACHE[_clave] = _h
+        _TREE_CACHE[_clave] = _a
+    return _h
+
+
+def arbol_cacheado(ruta: str):
+    """Arbol AST cacheado por (ruta, mtime_ns, tamano): el analisis lo recorre
+    sin mutarlo. Si no esta en cache, lo pobla via ast_sha256."""
+    _abs = os.path.abspath(ruta)
+    try:
+        _st = os.stat(_abs)
+        _clave = (_abs, _st.st_mtime_ns, _st.st_size)
+    except OSError:
+        _clave = None
+    if _clave is not None and _clave in _TREE_CACHE:
+        return _TREE_CACHE[_clave]
+    ast_sha256(ruta)
+    if _clave is not None and _clave in _TREE_CACHE:
+        return _TREE_CACHE[_clave]
+    with open(ruta, encoding="utf-8") as f:
+        return ast.parse(f.read())
 
 
 def extraer_contrato(ruta: str) -> dict:
@@ -67,7 +153,16 @@ def extraer_contrato(ruta: str) -> dict:
             metodos = sum(1 for m in nodo.body if isinstance(m, ast.FunctionDef))
             simbolos.append(f"class {nodo.name}" + (f" · {metodos} métodos" if metodos else ""))
     directorio = os.path.dirname(os.path.abspath(ruta))
-    locales = {os.path.splitext(f)[0] for f in os.listdir(directorio) if f.endswith(".py")}
+    try:
+        _clave_dir = (directorio, os.stat(directorio).st_mtime_ns)
+    except OSError:
+        _clave_dir = None
+    if _clave_dir is not None and _clave_dir in _LOCALES_CACHE:
+        locales = _LOCALES_CACHE[_clave_dir]
+    else:
+        locales = {os.path.splitext(f)[0] for f in os.listdir(directorio) if f.endswith(".py")}
+        if _clave_dir is not None:
+            _LOCALES_CACHE[_clave_dir] = locales
     conexiones = set()
     for nodo in ast.walk(tree):
         if isinstance(nodo, ast.Import):
@@ -79,20 +174,40 @@ def extraer_contrato(ruta: str) -> dict:
             mod = nodo.module.split(".")[0]
             if mod in locales:
                 conexiones.add(mod + ".py")
+        elif isinstance(nodo, ast.Call):
+            fn = nodo.func
+            dinamico = ((isinstance(fn, ast.Name) and fn.id == "__import__") or
+                        (isinstance(fn, ast.Attribute) and fn.attr == "import_module"))
+            if dinamico and nodo.args and isinstance(nodo.args[0], ast.Constant) \
+                    and isinstance(nodo.args[0].value, str):
+                mod = nodo.args[0].value.split(".")[0]
+                if mod in locales:
+                    conexiones.add(mod + ".py")
     cabecera = "\n".join(src.splitlines()[:15])
+    _base = os.path.basename(ruta)
+    _extra = LIMITES_POR_ARCHIVO.get(_base)
+    lim = dict(LIMITES)
+    if isinstance(_extra, dict):
+        lim.update(_extra)
+    elif _extra:
+        lim["limite_tamano"] = _extra
+    if _base == "tgd_amend.py":
+        _techo = _techo_amend_desde_ssot()
+        if _techo:
+            lim["limite_tamano"] = _techo
     return {
         # F22-Q-V8.2 (ADR-068): la clave es IDENTIDAD — canon() POSIX, invariante
         # al SO. El relpath nativo contaminaba la PK con el sep de quien corría
         # (H3: en Windows inserta 43 + retira 43 = 86 defectos, GSH cambia).
         "ruta_archivo": C.canon(os.path.relpath(ruta, os.path.dirname(C.DB_PATH))),
-        "limite_tamano": LIMITES_POR_ARCHIVO.get(os.path.basename(ruta), LIMITES["limite_tamano"]),
-        "limite_exports": LIMITES["limite_exports"],
-        "limite_fanout": LIMITES["limite_fanout"],
+        "limite_tamano": lim["limite_tamano"],
+        "limite_exports": lim["limite_exports"],
+        "limite_fanout": lim["limite_fanout"],
         "simbolos": "\n".join(simbolos),
         "conexiones": "\n".join(sorted(conexiones)),
         "refs_nivel1": " ".join(sorted(set(REF_RE.findall(cabecera)))),
         "version": 1,
-        "hash_codigo": ast_sha256(ruta),
+        "hash_codigo": _sha_desde_arbol(tree),
         "generador": "ast",
         "ts_sincronizado": datetime.date.today().isoformat(),
         "n_simbolos": len(simbolos),
@@ -186,6 +301,37 @@ def verificar(conn, directorio: str, log=print):
                                     for r in archivos_motor(directorio)}
     for r in sorted(huerfanos):
         drifts.append(f"CONTRACT_ORPHAN: contrato de {r} sin archivo vivo (retirar por event sourcing)")
+    # #95 ? guard de NO-REGRESI?N del frente de adaptadores (meta m?vil).
+    # La lista NO est? hardcodeada: se deriva de ssot_meta.ADAPTER_MIGRADOS,
+    # sembrada por la puerta. Cubre Import e ImportFrom y falla cerrado si el
+    # m?dico migrado desaparece (renombrado).
+    _raw = None
+    try:
+        _fila = conn.execute("SELECT value FROM ssot_meta WHERE key='ADAPTER_MIGRADOS'").fetchone()
+        _raw = _fila[0] if _fila else None
+    except sqlite3.Error:
+        _raw = None
+    if not _raw:
+        drifts.append("ADAPTER_REGRESSION_SIN_FUENTE: falta ssot_meta.ADAPTER_MIGRADOS")
+    else:
+        for _stem in json.loads(_raw):
+            _nombre = _stem if _stem.endswith(".py") else _stem + ".py"
+            _ruta = os.path.join(directorio, _nombre)
+            if not os.path.isfile(_ruta):
+                _contratado = conn.execute(
+                    "SELECT COUNT(*) FROM contracts WHERE ruta_archivo LIKE ?",
+                    ("%" + _nombre,)).fetchone()[0]
+                if _contratado:
+                    drifts.append(f"ADAPTER_REGRESSION: {_nombre} no existe (renombrado/ausente)")
+                continue
+            with open(_ruta, encoding="utf-8", errors="replace") as _f:
+                _arbol = ast.parse(_f.read(), filename=_nombre)
+            if any((isinstance(_n, ast.Import)
+                    and any(_a.name.split(".")[0] == "sqlite3" for _a in _n.names))
+                   or (isinstance(_n, ast.ImportFrom)
+                       and (_n.module or "").split(".")[0] == "sqlite3")
+                   for _n in ast.walk(_arbol)):
+                drifts.append(f"ADAPTER_REGRESSION: {_nombre} importa sqlite3 directamente")
     for d in drifts:
         log(f"   [DRIFT] {d}")
     log(f"   contratos verificados conformes: {ok} · drifts: {len(drifts)}")

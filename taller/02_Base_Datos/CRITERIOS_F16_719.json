@@ -1,0 +1,51 @@
+{
+ "criterios_estado": {
+  "F12-EVID-VIVAS-POR-NOMBRE": [
+   "EJECUTADO",
+   "PROOF_719_F12_F16.log: hash de evidencia estable excluye 378 archivos vivos por directorio/nombre; archivo vivo no entra, archivo estable nuevo sí"
+  ],
+  "F16-ARBITER": [
+   "EJECUTADO",
+   "PROOF_719_F12_F16.log: P34 del paquete #718: propuesta con campo no leído rechazada con motivo textual"
+  ],
+  "F16-HELP-PATTERN": [
+   "EJECUTADO",
+   "PROOF_719_F12_F16.log: P33: --help-pattern con/sin patrones no cambia el veredicto"
+  ],
+  "F16-METRIC": [
+   "EJECUTADO",
+   "PROOF_719_F12_F16.log: P32: success_count +1 por changeset, no +3 (farming cerrado)"
+  ],
+  "F16-PROC-ARBITER": [
+   "EJECUTADO",
+   "PROOF_719_F12_F16.log: P29/P30: A==B y NO_VERIFICADO bloquea el VERDE"
+  ],
+  "F16-BUDGET": [
+   "EJECUTADO",
+   "PROOF_719_F12_F16.log: 0 módulos sobre límites; negativa exports 40>34 produce FILE_TOO_LARGE"
+  ],
+  "F16-FOUNDERS": [
+   "EJECUTADO",
+   "PROOF_719_F12_F16.log: PAT con origen accepted; origen roto produce PATTERN_DRIFT_STALE"
+  ],
+  "F16-RULES-EXEC": [
+   "EJECUTADO",
+   "PROOF_719_F12_F16.log: PAT con reglas ejecutables; regla sin cotejo produce PATTERN_STRUCTURAL_DIVERGENCE"
+  ]
+ },
+ "capacidades": [
+  {
+   "id": "C18",
+   "nombre": "memoria de patrones agnósticos",
+   "capa": 4,
+   "adr_autoriza": "ADR-018,ADR-027,ADR-019,ADR-046",
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "PROOF_719_F12_F16.log",
+   "gsh_prueba": "56d74111c805f43e99ceb6dbad6c85a8d87b9fbb39b1514456e93e9f5eff60f0",
+   "ventana": "42 patrones; 36 operation sin operation_type",
+   "motivo_estado": "C18 25/25 criterios cubiertos y funcional VERDE: los 6 criterios F16 restantes se ejecutan con negativa y sus cotejos son instrumentos canónicos",
+   "elements_ref": null
+  }
+ ]
+}

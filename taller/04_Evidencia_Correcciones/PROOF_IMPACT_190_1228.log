@@ -1,0 +1,8 @@
+PROOF_IMPACT_190_1228
+MEDICION={"impacto": {"filas": 507, "nodos": 239, "criterios_hist": 123, "criterios_nodos": 119}, "f21": {"deudas": [5, 103], "criterios": [285, 285], "metadatos": [0, 80], "modulos": [76, 76]}}
+ESTADOS={"DEUDA-F21-G1": "declarada", "IMPACTOS_NO_VISIBLES_282": "declarada"}
+NEGATIVA_HISTORIA_NO_BORRADA=True
+AUSENCIA_DEUDA=False
+NOTA_IMPACTO= | reconciliado por ADR-IMPACT-190-1228: 507 filas no_visible_por_tipo (239 nodos); 123 (119 nodos) son tipo:criteria histórico. Predictor prospectivo ya no genera nuevas filas de criterio; no se borra historia. Cierre completo sigue pendiente de deudas/metadatos.
+NOTA_F21= | reconciliado por ADR-IMPACT-190-1228: deudas 5/103 nodos; criterios 285/285; metadatos 0/80; módulos 76/76. Criterios y módulos cubiertos; deudas sin procedencia y metadatos siguen RESERVADOS.
+VEREDICTO=CONFORME

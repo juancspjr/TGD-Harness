@@ -1,0 +1,10 @@
+{
+ "version": "ciclo-181",
+ "capacidades": [],
+ "criterios_estado": {
+  "GATE_EDIT_REQUIRES_AMENDMENT": [
+   "EJECUTADO",
+   "PROOF_GATE_EDIT_181.log"
+  ]
+ }
+}

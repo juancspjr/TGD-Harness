@@ -1,15 +1,16 @@
 {
  "dominio": "generico",
  "titulo": "Dominio mínimo neutro (instalación desnuda)",
- "descripcion": "Demostración de absorción sin dominio real: 3 reglas triviales verificables por cotejo SQL directo. El hijo nace sabiendo absorber.",
- "fecha": "2026-11-12",
+ "descripcion": "Demostración de absorción sin dominio real: 3 reglas triviales verificables por cotejo SQL directo. Cada regla declara positiva, mutación negativa y cobertura para EVAL3: el hijo nace sabiendo absorber y sabiendo fallar.",
+ "fecha": "2026-12-02",
  "proponente": "instalador@v83",
  "evaluador": {
   "id": "autoeval@instalador",
   "nivel_probatorio": "medicion_reproducible",
   "instrumentos": [
    "cotejos SQL ejecutables",
-   "conteo de violaciones"
+   "mutación declarada con violación observada",
+   "cobertura por regla"
   ]
  },
  "fuentes": [
@@ -19,36 +20,65 @@
    "contenido": "item,valor,umbral\nA,5,10\nB,9,10\nC,10,10"
   }
  ],
+ "ingesta": {
+  "primera_fila_es_datos": false,
+  "tablas": [
+   {
+    "tabla": "items",
+    "columnas": ["item", "valor", "umbral"],
+    "tipos": ["TEXT", "INTEGER", "INTEGER"],
+    "fuente": "items"
+   }
+  ]
+ },
  "reglas": [
   {
-   "id": "R-MIN-01",
+   "codigo": "R-MIN-01",
    "regla": "todo valor ≤ umbral",
    "tipo": "sql",
-   "cotejo": "SELECT COUNT(*) FROM items WHERE valor > umbral",
-   "esperado": 0
+   "cotejo_sql": "SELECT COUNT(*) FROM items WHERE valor > umbral",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM items",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": ["UPDATE items SET valor = 11 WHERE item = 'A'"],
+    "esperado_min": 1
+   }
   },
   {
-   "id": "R-MIN-02",
+   "codigo": "R-MIN-02",
    "regla": "umbral estrictamente positivo",
    "tipo": "sql",
-   "cotejo": "SELECT COUNT(*) FROM items WHERE umbral <= 0",
-   "esperado": 0
+   "cotejo_sql": "SELECT COUNT(*) FROM items WHERE umbral <= 0",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM items",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": ["UPDATE items SET umbral = 0 WHERE item = 'B'"],
+    "esperado_min": 1
+   }
   },
   {
-   "id": "R-MIN-03",
+   "codigo": "R-MIN-03",
    "regla": "sin celdas vacías",
    "tipo": "sql",
-   "cotejo": "SELECT COUNT(*) FROM items WHERE item IS NULL OR valor IS NULL",
-   "esperado": 0
+   "cotejo_sql": "SELECT COUNT(*) FROM items WHERE item IS NULL OR valor IS NULL",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM items",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": ["UPDATE items SET item = NULL WHERE item = 'C'"],
+    "esperado_min": 1
+   }
   }
  ],
  "patrones_contrato": {
   "inline": {
    "simbolos": {
-    "items": "tabla"
+    "items": "items"
    },
    "reglas_min": 3
   }
  },
- "nota_negativa": "negativa demostrada: con valor 12>umbral 10, R-MIN-01 cuenta 1 violación ≠ 0 → el criterio FALLA (fallable ✓)"
+ "nota_negativa": "EVAL3 ejecuta los tres lados por regla: R-MIN-01 muta valor a 11 (> umbral 10) y observa 1 violación ROJA; R-MIN-02 muta umbral a 0; R-MIN-03 muta item a NULL; con las tablas vaciadas el universo es 0 y ningún criterio se acredita."
 }

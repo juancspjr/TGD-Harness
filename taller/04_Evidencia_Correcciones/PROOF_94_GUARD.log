@@ -1,0 +1,13 @@
+[CONFORME] TGD #94 · corrección del criterio del frente y guard de no-regresión del frente de adaptadores.
+
+[CRITERIO CORREGIDO] CIERRE_FRENTE_ADAPTADORES_93.json decía «0 imports de tecnología en consumidores», falso como enunciado global: AST mide 22 módulos con sqlite3 = 21 consumidores + 1 adaptador. SUPERSEDE_CRITERIO_FRENTE_94.json precisa: 0 imports directos en los 5 MIGRADOS (orchestrator, sanitize, evolve, restore, broker); 21 consumidores fuera del frente; 1 adaptador permitido. La unidad 1 creó el contrato; las unidades 2-6 migraron 5.
+
+[GUARD] tgd_contract_scan.verificar() añade ADAPTER_REGRESSION si alguno de los 5 migrados vuelve a importar sqlite3 directo (AST), sin cambiar el denominador de checks (62 siguen siendo 62). Es enforcement de la meta móvil del frente cerrado.
+
+[POSITIVA EN COPIA SB94B] con el guard y contratos sincronizados: verificar → VERDE, 0 drifts.
+
+[NEGATIVA EN COPIA SB94B] inyectar `import sqlite3` en tgd_orchestrator.py → verificar ROJO con `[DRIFT] ADAPTER_REGRESSION: tgd_orchestrator.py volvió a importar sqlite3 directamente`. El guard detecta la regresión exacta que el criterio corregido prohíbe.
+
+[COSTE] 1 changeset + contract_sync; compuesto sigue 0.8696 con cuello funcion (muro de juez). Es calidad estructural: evita que el prerrequisito de N6 se degrade en silencio.
+
+[NO FABRICADO] Salidas de ejecución real en copia y AST derivado; ningún veredicto inventado.

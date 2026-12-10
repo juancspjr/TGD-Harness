@@ -1,0 +1,4 @@
+id,nombre,activo,fallback
+X1,parallax,1,estatico
+X2,carousel,1,lista
+X3,video,0,poster

@@ -1,0 +1,14 @@
+{
+ "nota": "B3 + techo de evidencia (#637): criteria-only",
+ "criterios_estado": {
+  "CRIT-034-20": [
+   "EJECUTADO",
+   "PROOF_637: suplemento 169/183 archivo+sha"
+  ],
+  "CRIT-034-21": [
+   "EJECUTADO",
+   "PROOF_637: techo metrica+razon+ventana+precedente"
+  ]
+ },
+ "capacidades": []
+}

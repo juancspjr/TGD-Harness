@@ -1,0 +1,13 @@
+{
+  "nota": "Caché determinista ejecutada con población real de la batería",
+  "criterios_estado": {
+    "CACHE_KEY_AMBIGUOUS": [
+      "EJECUTADO",
+      "PROOF_CACHE_1197.log: clave determinista, HIT/MISS, duplicado y tamper rechazados; consumidor real tgd_testsel"
+    ],
+    "CACHE_STALE": [
+      "EJECUTADO",
+      "PROOF_CACHE_1197.log: cambio de contexto produce CACHE_STALE, invalida la entrada y no devuelve salida obsoleta"
+    ]
+  }
+}

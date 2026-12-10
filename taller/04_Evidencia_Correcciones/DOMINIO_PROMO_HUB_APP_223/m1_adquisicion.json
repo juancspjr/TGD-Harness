@@ -1,0 +1,198 @@
+{
+ "adquiridas": 10,
+ "dominio": "promo_hub_app",
+ "fallidas": 0,
+ "fuentes": [
+  {
+   "clase": "csv",
+   "detalle": "archivo csv leído (112 B)",
+   "fuente": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_APP_223/export/sitio.csv",
+   "ok": true,
+   "resumen": {
+    "columnas": 7,
+    "encabezado": [
+     "id",
+     "nombre",
+     "mayor_edad",
+     "vista_compartible",
+     "politica_privacidad",
+     "politica_cookies",
+     "estado"
+    ],
+    "filas": 2
+   },
+   "sha256": "a2a59dc683231036275ac87e62d9282a3d1aa0b3881f4a75c92573357052e934"
+  },
+  {
+   "clase": "csv",
+   "detalle": "archivo csv leído (145 B)",
+   "fuente": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_APP_223/export/secciones.csv",
+   "ok": true,
+   "resumen": {
+    "columnas": 5,
+    "encabezado": [
+     "id",
+     "titulo",
+     "publicada",
+     "orden",
+     "tipo"
+    ],
+    "filas": 6
+   },
+   "sha256": "e2451ce3ac240848bed86cc097afe4e13e300dfa3d88f55b3ad374b45347c9e7"
+  },
+  {
+   "clase": "csv",
+   "detalle": "archivo csv leído (275 B)",
+   "fuente": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_APP_223/export/enlaces.csv",
+   "ok": true,
+   "resumen": {
+    "columnas": 7,
+    "encabezado": [
+     "id",
+     "seccion_id",
+     "url",
+     "plataforma",
+     "adulto",
+     "publico",
+     "https"
+    ],
+    "filas": 6
+   },
+   "sha256": "a23b95c51b67b61abd046901a7e856912cdecdd7521ebc9000c198357bece6af"
+  },
+  {
+   "clase": "csv",
+   "detalle": "archivo csv leído (193 B)",
+   "fuente": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_APP_223/export/media.csv",
+   "ok": true,
+   "resumen": {
+    "columnas": 8,
+    "encabezado": [
+     "id",
+     "seccion_id",
+     "archivo",
+     "titularidad",
+     "consentimiento",
+     "publicada",
+     "alt",
+     "licencia"
+    ],
+    "filas": 4
+   },
+   "sha256": "50e9fa421d0c9e0a75a8cf0680b5e34583065036a6dadceb482868671ed2e94a"
+  },
+  {
+   "clase": "csv",
+   "detalle": "archivo csv leído (152 B)",
+   "fuente": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_APP_223/export/comentarios.csv",
+   "ok": true,
+   "resumen": {
+    "columnas": 6,
+    "encabezado": [
+     "id",
+     "seccion_id",
+     "texto",
+     "estado",
+     "moderador",
+     "origen"
+    ],
+    "filas": 4
+   },
+   "sha256": "66f819dc9fcb821782dfb33aef86ffd4ed76de00cccfefa60a5c8016908bf37c"
+  },
+  {
+   "clase": "csv",
+   "detalle": "archivo csv leído (61 B)",
+   "fuente": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_APP_223/export/perfiles.csv",
+   "ok": true,
+   "resumen": {
+    "columnas": 3,
+    "encabezado": [
+     "id",
+     "rol",
+     "edad_confirmada"
+    ],
+    "filas": 4
+   },
+   "sha256": "c26887f57f11a382b4f4b586844ea202f637ae7d0f58ea1f115b23427c05b6ff"
+  },
+  {
+   "clase": "csv",
+   "detalle": "archivo csv leído (87 B)",
+   "fuente": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_APP_223/export/efectos.csv",
+   "ok": true,
+   "resumen": {
+    "columnas": 4,
+    "encabezado": [
+     "id",
+     "nombre",
+     "activo",
+     "fallback"
+    ],
+    "filas": 4
+   },
+   "sha256": "ea6a595351ed745f9d23c43d627e19461902af1e7e0a9b24a5d413af7ebae348"
+  },
+  {
+   "clase": "csv",
+   "detalle": "archivo csv leído (65 B)",
+   "fuente": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_APP_223/export/metricas.csv",
+   "ok": true,
+   "resumen": {
+    "columnas": 5,
+    "encabezado": [
+     "id",
+     "pagina",
+     "lcp",
+     "inp",
+     "cls"
+    ],
+    "filas": 3
+   },
+   "sha256": "f37ba37d0f8a40aed02a9b5106da8b99a4d920b9359ea14a914867d2d4de902d"
+  },
+  {
+   "clase": "csv",
+   "detalle": "archivo csv leído (64 B)",
+   "fuente": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_APP_223/export/sustituciones.csv",
+   "ok": true,
+   "resumen": {
+    "columnas": 5,
+    "encabezado": [
+     "id",
+     "media_id",
+     "admin_id",
+     "fecha",
+     "consentimiento"
+    ],
+    "filas": 2
+   },
+   "sha256": "4c081afa47d4f67f2083add1cacac32e372e5ecdc42b7344cf4d6bace5783bdb"
+  },
+  {
+   "clase": "csv",
+   "detalle": "archivo csv leído (549 B)",
+   "fuente": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_APP_223/export/entregas.csv",
+   "ok": true,
+   "resumen": {
+    "columnas": 10,
+    "encabezado": [
+     "id",
+     "release",
+     "recibo_asset_id",
+     "recibo_digest",
+     "recibo_creado_en",
+     "ancla_archivo",
+     "ancla_sha256",
+     "ancla_verificada",
+     "release_publicado",
+     "n6"
+    ],
+    "filas": 3
+   },
+   "sha256": "9b22d1bfb83fe7d62d37a95801f3de4ae001fc4dc68c20746c798412eb2651db"
+  }
+ ],
+ "mecanismo": "M1_adquisicion"
+}

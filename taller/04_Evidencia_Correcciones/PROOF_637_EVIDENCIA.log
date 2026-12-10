@@ -1,0 +1,7 @@
+TGD PROOF #637 · suplemento B3 + techo de evidencia
+[CONFORME] suplemento · n=183 valid=169 invalid=0 missing=0 prose=14 · sha=4785c2fe76c6
+[CONFORME] sha alterado · invalid=1 valid=168
+[CONFORME] faro live · comp=0.1925 cuello=evidencia_estricta techo=None
+[CONFORME] con techo · comp=0.2609 cuello=capacidades evid=0.1925 traz=0.9235
+[CONFORME] auditor · exit 0 · historia intacta (0 no cotejables, 7 techos)
+VEREDICTO: CONFORME · suplemento 169/183, techo, compuesto MIN .2609 cuello capacidades

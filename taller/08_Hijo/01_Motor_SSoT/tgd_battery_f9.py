@@ -112,8 +112,8 @@ def _p24_9_ciclo_capacidades():
         code_g, out_g = _py(copia, (
             "import sqlite3\n"
             "c = sqlite3.connect('file:02_Base_Datos/tgd_core.db?mode=ro', uri=True)\n"
-            "g = c.execute('SELECT generador FROM contracts WHERE ruta_archivo=?', "
-            "(" + repr("../01_Motor_SSoT/" + probe) + ",)).fetchone()\n"
+            "g = c.execute('SELECT generador FROM contracts WHERE ruta_archivo LIKE ?', "
+            "(" + repr("%" + probe + "%") + ",)).fetchone()\n"
             "print('GEN', g)\n"))
         marca = "capability_declare" in out_g
         # 3) sync POR LA PUERTA: la marca generador SOBREVIVE al re-ancla
@@ -132,8 +132,8 @@ def _p24_9_ciclo_capacidades():
         code_g2, out_g2 = _py(copia, (
             "import sqlite3\n"
             "c = sqlite3.connect('file:02_Base_Datos/tgd_core.db?mode=ro', uri=True)\n"
-            "g = c.execute('SELECT generador FROM contracts WHERE ruta_archivo=?', "
-            "(" + repr("../01_Motor_SSoT/" + probe) + ",)).fetchone()\n"
+            "g = c.execute('SELECT generador FROM contracts WHERE ruta_archivo LIKE ?', "
+            "(" + repr("%" + probe + "%") + ",)).fetchone()\n"
             "print('GEN', g)\n"))
         marca_sobrevive = "capability_declare" in out_g2
         # 4) borrar el archivo probe + capability_retire POR LA PUERTA

@@ -1,0 +1,6 @@
+[CONFORME] F21 BEFORE: debt_update no entraba en tocados (invisible) y meta_set caia en no_visible_por_tipo; ninguno de los dos estaba en nodos_del_grafo (PROOF_F21_BEFORE_1739.log)
+[CONFORME] H4 corrida 1: GSH 344b783e39e77ee4 invariante; defect_log 76381->76451 (+70); bloque seq 4232 cubre [76382,76451] n=70; prev_hash encadenado; cadena VERDE; validate=ROJO
+[CONFORME] H4 corrida 2: GSH 344b783e39e77ee4 invariante; defect_log 76451->76521 (+70); bloque seq 4233 cubre [76452,76521] n=70; prev_hash encadenado; cadena VERDE; validate=ROJO
+[CONFORME] F21 AFTER: debt_update -> DEUDA-H20 (op:debt_update); meta_set -> ssot_meta:F21_FIXTURE_PROBE (op:meta_set); no_visibles_por_tipo=[]; ambos en nodos_del_grafo
+[CONFORME] F21 SANDBOX2: GSH identico a9b6fa3da1445fe2; deudas 103/103; metadatos 99/99; huerfanos 0; graph_derivations (199, 204); impactos ['tocado', 'tocado', 'tocado']; no_visible 0
+[CONFORME] PROOF_F21_H4_1739: H4 con GSH invariante y bloque por corrida; F21/IMPACTOS con deudas y ssot_meta tipados, sin no_visible nuevo; residual historico de impact_analyses se conserva (no se borra ni se amnistia)

@@ -1,0 +1,20 @@
+﻿node : node:internal/modules/run_main:107
+En línea: 1 Carácter: 106
++ ... ach($s in @('ho_measure.mjs','hl_measure.mjs')){ node $s 2>&1 | Out-F ...
++                                                      ~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (node:internal/modules/run_main:107:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    triggerUncaughtException(
+    ^
+
+[TypeError: fetch failed] {
+  [cause]: Error: read ECONNRESET
+      at TCP.onStreamRead (node:internal/stream_base_commons:221:20) {
+    errno: -4077,
+    code: 'ECONNRESET',
+    syscall: 'read'
+  }
+}
+
+Node.js v24.22.0

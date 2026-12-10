@@ -1,0 +1,23 @@
+{
+ "diagnostico": {
+  "M1_adquisicion": "REQUERIDO",
+  "M2_extraccion": "REQUERIDO",
+  "M3_runtime_cotejo": "REQUERIDO",
+  "M4_evaluador": "REQUERIDO"
+ },
+ "dominio": "fixture_alterno",
+ "eval3_seed": "04_Evidencia_Correcciones/EVAL3_ALTERNO/criterios_estado.json",
+ "eval3_seed_sha256": "83498d0dc63fcd619664f4ee52781ef799def79f1622e943d82cae2a2a6c0d4c",
+ "m1_fuentes": 1,
+ "m2_contratos": 1,
+ "m3": {
+  "eval3_ejecutados": 2,
+  "eval3_refutados": [],
+  "refutadas": 0,
+  "reproducidas": 2
+ },
+ "m4_evaluador": "prueba-evaluador@eval3",
+ "n_operaciones": 18,
+ "no_requeridos": [],
+ "spec": "spec_absorcion.json"
+}

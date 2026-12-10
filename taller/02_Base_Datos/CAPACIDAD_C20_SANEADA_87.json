@@ -1,0 +1,34 @@
+{
+ "capacidades": [
+  {
+   "id": "C20",
+   "nombre": "generador de harness/skills adaptativo por dominio",
+   "capa": 5,
+   "adrs": [],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "PROOF_718_LEY9.log",
+   "gsh_prueba": "478de6f06986f8e75d9f0736c44755e047e50081995ece8a4d9308a03301d64f",
+   "ventana": "kit = copia de 07 (6x2)",
+   "motivo_estado": "#87: superviviente de la deduplicaci?n C09?C20; 15/15 criterios EJECUTADO, evidencia PROOF_718_LEY9.log preservada",
+   "elements_ref": null,
+   "criteria": [
+    "BOVEDA_SIN_TOKENS_PROHIBIDOS",
+    "F18-REGIMEN",
+    "LEY9-L1",
+    "LEY9-L2",
+    "LEY9-L3",
+    "LEY9-L4",
+    "LEY9-L5",
+    "LEY9-L6",
+    "LEY9-L7",
+    "LEY9-L8",
+    "LEY9-L9",
+    "MEMORIA_ANCLA_ROTA",
+    "MEMORIA_NO_EJECUTA",
+    "PATTERN_ORIGEN_GOBERNADO",
+    "SIN LENGUAJE EN MEMORIA"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+TGD PROOF #654 · C19: F18 + memoria + patrones + SIN_AMNISTIAS; MT-CONTEXTO pendiente
+[CONFORME] F18-REGIMEN · vivo STALE/1 sección (CAP-AUDITORIA) conforme · copia regenerada FRESCO · sección intacta tocada -> [ESTADO] SE TOCÓ DE MÁS (grave): secciones con digest intacto que cambiaron: CAP-PUERTA
+[CONFORME] MEMORIA_QUERY_ONLY · 0 escrituras literales · query_only 6 · readonly UPDATE aborta · --explica GSH c7198c9441be==c7198c9441be
+[CONFORME] MEMORIA_NO_EJECUTA · memoria/compilador no importan validate/checks · vivo 143 EJECUTADO; el patrón que 'resuelve' un check se rechaza por claves (ver SIN LENGUAJE)
+[CONFORME] PATTERN_ORIGEN_GOBERNADO · ref_decision inexistente aborta · origen sin ref aborta · 42 patrones vivos con {fuente,ref}
+[CONFORME] SIN LENGUAJE EN MEMORIA · origen de prosa aborta · disparador de 2 claves aborta · compilador no lee detalle/motivo en SQL
+[CONFORME] SIN_AMNISTIAS_FASE8 · v7.5 33 checks · actuales 54 · faltan [] · NEW-06 presente · 0 removals
+[PENDIENTE] MT-CONTEXTO-HONESTO · comando `python 04_Evidencia_Correcciones/onboarding/test_microtest_onboardeado.py` · salida literal `CASO ONBOARDEADO: FALLO` (contexto parcial, 61→59, regresión [CAP-05, GATE-PLAN]) · alternativas: (a) scoreboard/README: contexto parcial, ok=false; (b) validate vivo 62/62 no alcanza al staging; ninguna resuelve porque el contexto parcial no es semilla ni onboardeado · C19 17/18; el próximo ciclo repara el microtest
+VEREDICTO: CONFORME · C19 17/18 (6 ejecutados; MT-CONTEXTO pendiente) · N/N sigue 9/23

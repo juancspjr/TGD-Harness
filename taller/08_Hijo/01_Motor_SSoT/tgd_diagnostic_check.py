@@ -33,7 +33,10 @@ FIJOS_FIX = ("FIX_REPORT_F21.json", "FIX_REPORT_F22-G.json", "FIX_REPORT_F22B.js
              "FIX_REPORT_PHASE_12.json", "FIX_REPORT_PHASE_13.json",
              "FIX_REPORT_PHASE_15.json", "FIX_REPORT_PHASE_18.json",
              "FIX_REPORT_PHASE_6.json", "FIX_REPORT_PHASE_7_5.json")
-REGISTRO_HIJO = "/home/z/my-project/eval_f16/cierre/hijo_estado.json"
+_AQUI_HIJO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REGISTRO_HIJO = os.path.join(_AQUI_HIJO, "04_Evidencia_Correcciones", "microtest_scoreboard.json")
+RUTAS_BUSCADAS = [REGISTRO_HIJO]
+DIRS_HIJO = [_AQUI_HIJO]
 
 
 def _fases_diagnostico(conn):
@@ -122,17 +125,47 @@ def check_hijo_verificado(conn):
     corrió 9/9 (C43) y el estado declarado es coherente (C42/C44: fail-closed
     sin clave propia — el registro lo prueba)."""
     problemas = []
-    if not os.path.exists(REGISTRO_HIJO):
-        return False, ("HIJO-VERIFICADO: registro del hijo ausente "
-                       f"({REGISTRO_HIJO}) — el paquete hijo no está verificado")
+    if REGISTRO_HIJO is None or not os.path.exists(REGISTRO_HIJO):
+        # T-006: NO_VERIFICADO con TODAS las rutas que buscó (incluida la
+        # del env si se dio) — jamás ROJO por una sola ruta equivocada.
+        return False, ("HIJO-VERIFICADO: hijo no hallado — rutas buscadas: "
+                       + "; ".join(RUTAS_BUSCADAS[:4])
+                       + " — el paquete hijo no está presente aquí")
     d = json.load(open(REGISTRO_HIJO, encoding="utf-8"))
-    mt = d.get("microtest", {})
-    if not mt.get("ok"):
-        problemas.append(f"micro-test del hijo no ok: {mt}")
-    ataques = str(mt.get("ataques", ""))
+    # scoreboard del paquete (hijo_generado): {'ok': true, 'fases': {'ataques':
+    # {'total': 9, 'bloqueados': 9, ...}}}; registro F22-Q-T14: {'microtest':
+    # {'ok': true, 'ataques': '9/9'}} — ambas formas legítimas, ambas medidas.
+    mt = d.get("microtest", d)
+    if not mt.get("ok", d.get("ok")):
+        problemas.append(f"micro-test del hijo no ok: {mt.get('ok', d.get('ok'))}")
+    fa = (mt.get("ataques") if isinstance(mt.get("ataques"), (str, dict))
+          else d.get("ataques"))
+    if isinstance(fa, dict):
+        ataques = f"{fa.get('bloqueados', 0)}/{fa.get('total', 0)}"
+    elif fa is None:
+        # scoreboard del paquete: fases.ataques {total, bloqueados}
+        _fa2 = d.get("fases", {}).get("ataques")
+        if isinstance(_fa2, dict):
+            ataques = f"{_fa2.get('bloqueados', 0)}/{_fa2.get('total', 0)}"
+        else:
+            ataques = str(_fa2 or "")
+    else:
+        ataques = str(fa or "")
     if "9/9" not in ataques:
         problemas.append(f"ataques del micro-test ≠ 9/9: {ataques!r}")
-    dir_hijo = os.path.join(os.path.dirname(REGISTRO_HIJO), "hijo", "TGD_Core_Evolution")
+    # el paquete del hijo: el directorio que contiene al registro (scoreboard
+    # vive DENTRO del hijo en el layout del paquete) o la forma externa
+    _rh = str(REGISTRO_HIJO).replace(chr(92), "/")
+    if "/08_Hijo/" in _rh or "/hijo_generado/" in _rh:
+        dir_hijo = os.path.dirname(os.path.dirname(REGISTRO_HIJO))
+    else:
+        _root = os.path.dirname(os.path.dirname(REGISTRO_HIJO))
+        if (os.path.isfile(os.path.join(_root, "02_Base_Datos", "tgd_core.db"))
+                and os.path.isdir(os.path.join(_root, "01_Motor_SSoT"))):
+            dir_hijo = _root
+        else:
+            dir_hijo = os.path.join(os.path.dirname(REGISTRO_HIJO), "hijo",
+                                    "TGD_Core_Evolution")
     if not os.path.isdir(dir_hijo):
         problemas.append(f"paquete hijo ausente: {dir_hijo}")
     else:

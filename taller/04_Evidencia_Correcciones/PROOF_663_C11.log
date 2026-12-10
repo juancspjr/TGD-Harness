@@ -1,0 +1,6 @@
+TGD PROOF #663 · C11 diccionario/figura: 4 mutaciones con ROJO canónico
+[CONFORME] DICT_FLOW_MISSING · flow 1 borrado, label 1 queda · exit 1 · DICT_FLOW_MISSING
+[CONFORME] FIGURE_ROUTE_MISSING · label 1 borrado, flow 1 queda · exit 1 · FIGURE_ROUTE_MISSING
+[CONFORME] FIGURE_LABEL_DUPLICATE · label duplicado · exit 1 · FIGURE_LABEL_DUPLICATE
+[CONFORME] DICT_ATOM_UNDEFINED · flow 1 con TOKEN_SB663 · exit 1 · DICT_ATOM_UNDEFINED
+VEREDICTO: CONFORME · 4 criterios C11 · 160 -> 164/285 si el gate los marca

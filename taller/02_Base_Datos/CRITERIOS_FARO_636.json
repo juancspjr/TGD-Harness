@@ -1,0 +1,14 @@
+{
+ "nota": "faro + loop (#636): criteria-only, capacidades vacias",
+ "criterios_estado": {
+  "CRIT-034-18": [
+   "EJECUTADO",
+   "PROOF_636_FARO.log (MIN + 9 indices + bases)"
+  ],
+  "CRIT-034-19": [
+   "EJECUTADO",
+   "PROOF_636_FARO.log (loop/meta/fallo/sandbox2)"
+  ]
+ },
+ "capacidades": []
+}

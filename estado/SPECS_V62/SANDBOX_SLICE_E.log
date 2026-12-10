@@ -1,0 +1,5 @@
+[CONFORME] microtest fundacion commit=True
+[CONFORME] microtest ataques bloqueados=9/9
+[CONFORME] microtest legitimo commit=True
+veredicto pre-amend: contexto=parcial ok=False regresion=['SPEC-ANCLA'] (drift interim de contratos del propio fix, se resuelve con contract_sync de #2084; re-corrida post-amend en SANDBOX_SLICE_E_POST.log)
+BATERÍA sandbox slice E: 3/3 conformes (fases commit/bloqueo/commit)

@@ -1,0 +1,5 @@
+{"ok": true, "proof": "sandbox/SB1246_F1_INSTR/test/logs/PROOF_JEV_PRODUCTOR_1178.log", "bytes": 3356}
+[CONFORME] proof 1178 fail-closed + rollback en copia :: PROOF_JEV_PRODUCTOR_1178.log
+[CONFORME] CLI legacy declarado expl├¡citamente :: {"banda": "PASA", "estado_jev": "jev_sin_configurar", "protocolo": "JEV_LEGACY_V1", "advertencia": "adaptador legacy: fail-open de capa, sin receipt V2 ni advisory fresco; usar --v2 --ttl-s para producci├│n"}
+[CONFORME] CLI V2 TTL ausente sale fail-closed :: {"estado": "JEV_TTL_INVALIDO", "advisory": "NO_VERIFICADO"}
+VEREDICTO=CONFORME

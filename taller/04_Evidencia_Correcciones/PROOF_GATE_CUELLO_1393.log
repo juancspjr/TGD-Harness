@@ -1,0 +1,10 @@
+DFD-5 POSITIVA={"code": "DFD-5", "ok": true, "detalle": "sin procesos duplicados; escritor unico de D1: P1; ultima palabra del veredicto: juez distinto del gate que calcula"}
+NEW-04 POSITIVA={"code": "NEW-04", "ok": true, "detalle": "dominio anclado: bindings activos cubren los checks de dominio; cada valor resuelve a un nodo existente del tipo declarado"}
+CHECKPOINTS POSITIVA={"code": "CHECKPOINTS", "ok": true, "detalle": "cadena, cuerpos, firmas y colas verificados: 15 bloques, 19 cobertura, 17 legacy, verify []"}
+DFD-5 NEGATIVA_DUPLICADO={"code": "DFD-5", "ok": false, "detalle": "duplicados: inventario (bodega) x2"}
+DFD-5 AUSENCIA_ESCRITOR={"code": "DFD-5", "ok": false, "detalle": "sin procesos duplicados; almacen_registro_canonico sin sembrar"}
+NEW-04 NEGATIVA_VALOR={"code": "NEW-04", "ok": false, "detalle": "DOMINIO_SIN_ANCLAR: binding no existe en decisions"}
+NEW-04 AUSENCIA_BINDINGS={"code": "NEW-04", "ok": false, "detalle": "falta el binding exigido por el check"}
+CHECKPOINTS NEGATIVA_MUTACION={"code": "CHECKPOINTS", "ok": false, "detalle": "CHECKPOINT_IMMUTABLE: mutacion del diario detectada"}
+CHECKPOINTS AUSENCIA_SCHEMA={"code": "CHECKPOINTS", "ok": false, "detalle": "CHECKPOINT_SCHEMA_AUSENTE: checkpoint_blocks ausente"}
+VEREDICTO=CONFORME

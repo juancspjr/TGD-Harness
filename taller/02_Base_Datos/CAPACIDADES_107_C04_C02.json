@@ -1,0 +1,64 @@
+{
+ "version": "107-C02-C04",
+ "capacidades": [
+  {
+   "id": "C02",
+   "nombre": "validación multi-elemento por tarea atómica",
+   "capa": 1,
+   "adrs": [
+    "ADR-048",
+    "ADR-060",
+    "ADR-006"
+   ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "741e78df0d0ea102bf26d40484c03691fddf9dabdd53dd7067feb1d935447005",
+   "gsh_prueba": "e0ed0eacac09a968334153e88c0d156271d83c98a7cddb79d63095e3c2547675",
+   "ventana": "nid:642",
+   "motivo_estado": "C02 COMPLETA 5/5 (#643): cada criterio probado con su negativo; el drift NEW-02 pre-sync lo re-ancla contract_sync en el mismo changeset",
+   "elements_ref": null,
+   "criteria": [
+    "CAP-02",
+    "CAP-03",
+    "CAP-04",
+    "CAP-05"
+   ]
+  },
+  {
+   "id": "C04",
+   "nombre": "plan adaptativo por ciclo",
+   "capa": 4,
+   "adrs": [
+    "ADR-060",
+    "ADR-046",
+    "ADR-048",
+    "ADR-043"
+   ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "6f4f6349f892a6c0a0eb35dabad903707fbc950cf715618709102325335e461a",
+   "gsh_prueba": "48476b0d5c19910aa430015a1c491d2a0ca250914c489a649abb0edc42aaae82",
+   "ventana": "nid:621",
+   "motivo_estado": "C04 COMPLETA: 1/1 criterio EJECUTADO; el plan adaptativo se ejerce en cada ciclo F0-F6 con contexto persistido",
+   "elements_ref": null,
+   "criteria": [
+    "CRIT-010-1",
+    "CRIT-010-2",
+    "CRIT-011-1",
+    "CRIT-012-1",
+    "CRIT-013-1",
+    "CRIT-014-1",
+    "CRIT-015-1",
+    "CRIT-015-2",
+    "CRIT-016-1",
+    "CRIT-016-2",
+    "CRIT-016-3",
+    "CRIT-017-1",
+    "CRIT-018-1",
+    "CRIT-018-2",
+    "CRIT-019-1",
+    "CRIT-020-1"
+   ]
+  }
+ ]
+}

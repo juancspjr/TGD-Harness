@@ -1,0 +1,15 @@
+[CONFORME] TGD #90 · unidad 2 del frente de adaptadores: primer consumidor migrado al contrato, con selección por radio medido.
+
+[AClaración 55/58] SQL: contracts 58 filas, 58 rutas distintas, generador ast=55 + capability_declare=3. No es divergencia: son fuentes distintas y suman 58. contract_scan --verificar 0 drift.
+
+[CRITERIO PRECISADO] AST: 27 módulos con sqlite3 = 26 consumidores + 1 adaptador (tgd_persistence_adapter.py, tecnología confinada con comentario). El criterio «imports directos = 0» es inalcanzable tal como está escrito: se precisa «0 en consumidores; 1 permitido en el adaptador».
+
+[SELECCIÓN] 26 consumidores; 9 con 0 importadores internos; HORIZONTAL medido por AST en todo el workspace (excluyendo sandbox): 6 con 0 importadores externos (tgd_battery_f16, tgd_broker, tgd_evolve, tgd_orchestrator, tgd_restore, tgd_sanitize). Elegido tgd_orchestrator: 240 líneas, 1 sola llamada connect, 0 importadores internos y 0 externos (menor blast-radius medido).
+
+[POSITIVA EN COPIA SB90] Tras sustituir `import sqlite3` por el contrato y `_gsh()` por `_PERS.connect(readonly=True, raiz=RAIZ)`: imports AST del consumidor = argparse, os, re, subprocess, sys, tgd_persistence_adapter (sin sqlite3). Mismo GSH c97c6d22eb2e… con proveedor filesystem y con memory. CLI `--help` sigue respondiendo.
+
+[NEGATIVA] Sin la migración el consumidor no podía cambiar de proveedor; el criterio sin precisar habría declarado fracaso falso al contar el adaptador.
+
+[ALCANCE] Un consumidor de 26. No se afirma desacoplamiento completo. Compuesto sigue 0.8696 con cuello funcion (muro de juez): calidad estructural, no avance de índice.
+
+[NO FABRICADO] Salidas de ejecución real en copia y consultas SQL/AST derivadas; ningún recibo ni veredicto inventado.

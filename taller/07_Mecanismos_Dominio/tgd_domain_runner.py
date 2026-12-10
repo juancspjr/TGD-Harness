@@ -25,6 +25,7 @@ import hashlib
 import json
 import os
 import sys
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tgd_domain_diag as M0
@@ -55,8 +56,54 @@ def _fase_tag(s: str) -> str:
     return s.upper().replace("_", "-")
 
 
+TALLER = Path(__file__).resolve().parents[1]
+
+
+def _escribir_seed_eval3(descriptor: dict, cotejos: dict, out_dir: str,
+                         tag: str) -> tuple:
+    """Escribe el seed EVAL3 que la puerta consume: cada criterio cita la
+    regla del descriptor y el m3_cotejos.json hermano (con su sha256). El
+    seed es DATO medido; la op de la puerta vuelve a hashear y exige EVAL3
+    EJECUTADO con ROJA observada. Fuera del taller no se escribe: la op
+    resuelve rutas relativas al taller y no puede citar el filesystem suelto."""
+    out = Path(out_dir).resolve()
+    base = TALLER.resolve()
+    if not out.is_relative_to(base):
+        raise SystemExit("RUNNER_EVIDENCIA_FUERA_DEL_TALLER: el out-dir debe "
+                         f"vivir bajo {base} (fail-closed)")
+    m3 = out / "m3_cotejos.json"
+    m3_sha = hashlib.sha256(m3.read_bytes()).hexdigest()
+    entradas = []
+    for r in cotejos["reglas"]:
+        ev = r["eval3"]
+        entradas.append({
+            "code": f"C-{tag.upper()}-{r['codigo']}",
+            "codigo": r["codigo"],
+            "lado": "completa",
+            "estado": ev["veredicto"],
+            "fuente": (f"positiva universo {ev['positiva']['universo']} · "
+                       f"negativa ROJA {ev['negativa']['violaciones']} · "
+                       f"ausencia universo {ev['ausencia']['universo']}"),
+        })
+    seed = {
+        "schema": "EVAL3_SEED_V1",
+        "motor": "tgd_criteria_runner",
+        "dominio": descriptor["dominio"],
+        "m3_archivo": m3.name,
+        "m3_sha256": m3_sha,
+        "eval3_ok": True,
+        "criterios_estado": entradas,
+    }
+    ruta = out / "criterios_estado.json"
+    ruta.write_text(json.dumps(seed, ensure_ascii=False, indent=1, sort_keys=True),
+                    encoding="utf-8")
+    return (ruta.relative_to(base).as_posix(),
+            hashlib.sha256(ruta.read_bytes()).hexdigest(), len(entradas))
+
+
 def correr_plan(descriptor: dict, out_dir: str, prefijo_fase: str,
-                registrar=None, log=print) -> dict:
+                registrar=None, log=print, expect_hash=None,
+                next_changeset=None) -> dict:
     """Ejecuta M0→M4 sobre el descriptor y escribe journal + spec canónica."""
     os.makedirs(out_dir, exist_ok=True)
     dominio = descriptor["dominio"]
@@ -95,27 +142,51 @@ def correr_plan(descriptor: dict, out_dir: str, prefijo_fase: str,
             log(f"     · {c['ruta_archivo']}: {c['n_simbolos']} símbolos, "
                 f"{c['n_conexiones']} conexiones")
 
-    # ── M3 · runtime de cotejo (si requerido) ──────────────────────────
+    # ── M3 · runtime de cotejo + EVAL3 (si requerido) ──────────────────
     cotejos = None
-    if diag["mecanismos"]["M3_runtime_cotejo"]["requerido"]:
+    seed_rel = seed_sha = None
+    reglas_decl = [r for r in descriptor.get("reglas", []) if isinstance(r, dict)]
+    for r in reglas_decl:
+        faltan = [k for k, v in (
+            ("codigo", r.get("codigo")),
+            ("cotejo_sql", r.get("cotejo_sql")),
+            ("cobertura_sql", r.get("cobertura_sql")),
+            ("negativa.mutaciones", (r.get("negativa") or {}).get("mutaciones")),
+        ) if not v]
+        if faltan:
+            raise SystemExit(f"PLAN_ABORTADO: regla {r.get('codigo')!r} sin "
+                             f"{faltan} — EVAL3 exige positiva+negativa+ausencia "
+                             "declaradas (fail-closed)")
+    if reglas_decl and not diag["mecanismos"]["M3_runtime_cotejo"]["requerido"]:
+        raise SystemExit("PLAN_ABORTADO: hay reglas y M0 no requiere M3 — sin "
+                         "EVAL3 ningún criterio se acredita (fail-closed)")
+    if reglas_decl:
         if journal_m1 is None:
             raise SystemExit("PLAN_INCONSISTENTE: M3 requerido sin M1")
         cotejos = M3.correr_cotejos(descriptor, journal_m1,
                                     f"{out_dir}/m3_cotejos.json")
         log(f"[M3] tablas: {cotejos['tablas_cargadas']} · reglas: "
             f"{cotejos['reproducidas']} REPRODUCIDO / {cotejos['refutadas']} REFUTADO")
-        if cotejos["refutadas_bloqueantes"]:
+        log(f"[M3] EVAL3: {cotejos['eval3_ejecutados']}/{len(cotejos['reglas'])} "
+            f"EJECUTADO · refutados {cotejos['eval3_refutados']}")
+        if cotejos["refutadas_bloqueantes"] or cotejos["eval3_refutados"]:
             raise SystemExit(
-                f"PLAN_ABORTADO: M3 REFUTÓ reglas bloqueantes "
-                f"{cotejos['refutadas_bloqueantes']} — la verdad del dominio "
-                "no admite la absorción (fail-closed, c.5)")
+                f"PLAN_ABORTADO: M3 EVAL3 REFUTÓ {cotejos['eval3_refutados'] or cotejos['refutadas_bloqueantes']} "
+                "— sin positiva+negativa ROJA+ausencia no hay absorción "
+                "(fail-closed, c.5)")
+        seed_rel, seed_sha, n_seed = _escribir_seed_eval3(descriptor, cotejos,
+                                                          out_dir, tag)
+        log(f"[EVAL3] seed {seed_rel} · sha {seed_sha[:12]} · {n_seed} criterio(s)")
         if registrar is not None:
             for r in cotejos["reglas"]:
+                ev = r["eval3"]
                 registrar(f"{tag.upper()}-COTEJO-{r['codigo']}", "test",
-                          f"Cotejo ejecutado · {dominio}: {r['codigo']}",
-                          f"{r['veredicto']} · {r['violaciones']} violación(es) · "
-                          f"severidad {r['severidad']}",
-                          "tgd_criteria_runner (M3, ingesta en memoria)",
+                          f"Cotejo EVAL3 ejecutado · {dominio}: {r['codigo']}",
+                          f"{r['veredicto']} · positiva {ev['positiva']['violaciones']}/"
+                          f"{ev['positiva']['esperado']} · negativa ROJA "
+                          f"{ev['negativa']['violaciones']} · ausencia universo "
+                          f"{ev['ausencia']['universo']} · severidad {r['severidad']}",
+                          "tgd_criteria_runner (M3, EVAL3, ingesta en memoria)",
                           hashlib.sha256(r["cotejo_sql"].encode()).hexdigest(),
                           r["veredicto"])
 
@@ -133,8 +204,12 @@ def correr_plan(descriptor: dict, out_dir: str, prefijo_fase: str,
 
     # contexto de la puerta: lo provee el INVOCADOR (datos, no código): hash
     # del padre + id del changeset que ESTA spec creará (max+1) — el runner
-    # es agnóstico: no lee la base, recibe el contexto
-    ctx = descriptor.get("contexto_puerta") or {}
+    # es agnóstico: no lee la base, recibe el contexto (CLI o descriptor).
+    ctx = dict(descriptor.get("contexto_puerta") or {})
+    if expect_hash:
+        ctx["expect_hash"] = expect_hash
+    if next_changeset is not None:
+        ctx["next_changeset"] = int(next_changeset)
     next_changeset = ctx.get("next_changeset")
     flows = []
 
@@ -162,7 +237,7 @@ def correr_plan(descriptor: dict, out_dir: str, prefijo_fase: str,
                     "motivo": f"escritor primario: anclas de fuentes M1 (dominio {dominio})",
                     "primario": True})
     deps.append({"origen": adr_id, "destino": p_fuentes, "tipo_arista": "autoriza"})
-    deps.append({"origen": p_fuentes, "destino": d_fuentes, "tipo_arista": "usa"})
+    deps.append({"origen": p_fuentes, "destino": d_fuentes, "tipo_arista": "deriva"})
     literals.append({"literal": f"fuentes_{dominio}", "fuente": f"tabla_{dominio}"})
     flows.append({"nivel": 3, "etiqueta": f"F-{tag.upper()}-FUENTES",
                   "composicion": f"{at_fsha} + {at_fclase}",
@@ -189,7 +264,7 @@ def correr_plan(descriptor: dict, out_dir: str, prefijo_fase: str,
                         "motivo": f"escritor primario: ingesta de {t['tabla']} "
                                   f"por M1 (dominio {dominio})", "primario": True})
         deps.append({"origen": adr_id, "destino": proceso, "tipo_arista": "autoriza"})
-        deps.append({"origen": proceso, "destino": almacen, "tipo_arista": "usa"})
+        deps.append({"origen": proceso, "destino": almacen, "tipo_arista": "deriva"})
         literals.append({"literal": t["tabla"], "fuente": f"tabla_{dominio}"})
         # flujo canónico: proceso → almacén con átomos de la gramática §6
         atomos = " + ".join(_norm(f"{t['tabla']}_{c}") for c in t["columnas"][:4])
@@ -261,6 +336,11 @@ def correr_plan(descriptor: dict, out_dir: str, prefijo_fase: str,
         {"op": "element_insert", "elements": elements},
         {"op": "literal_insert", "literals": literals},
     ]
+    if seed_rel:
+        # EVAL3: el seed medido por M3 entra en la MISMA transacción que los
+        # criterios; la op vuelve a hashear el m3 y exige ROJA observada.
+        operations.insert(2, {"op": "criteria_evidence_upsert",
+                             "fuente": seed_rel, "fuente_sha256": seed_sha})
     # process_insert / store_insert / store_writer_declare / flow_add son ops
     # de DICT ÚNICO en la puerta (esquema cerrado R5, medido): una op por fila
     for p in procs:
@@ -292,12 +372,13 @@ def correr_plan(descriptor: dict, out_dir: str, prefijo_fase: str,
             "changeset_id": next_changeset,
             "criterio_completitud": f"criteria {len(crits)} + processes "
                                     f"{len(procs)} + stores {len(stores)} + "
-                                    f"bindings {len(bindings)} + M3 "
-                                    f"({cotejos['reproducidas'] if cotejos else 0}/"
-                                    f"{len(crits)} REPRODUCIDO) + M4 formalizado",
+                                    f"bindings {len(bindings)} + EVAL3 "
+                                    f"({cotejos['eval3_ejecutados'] if cotejos else 0}/"
+                                    f"{len(crits)} EJECUTADO: positiva+negativa ROJA+ausencia) "
+                                    f"+ M4 formalizado",
             "evidencia": "journal M1/M2/M3/M4 (m1_adquisicion.json, "
-                         "m2_contratos.json, m3_cotejos.json, m4_evaluador.json) "
-                         "+ changeset por la puerta (tgd_amend)"}]})
+                         "m2_contratos.json, m3_cotejos.json, m4_evaluador.json, "
+                         "criterios_estado.json) + changeset por la puerta (tgd_amend)"}]})
 
     spec = {
         "spec_version": "1.0",
@@ -307,9 +388,8 @@ def correr_plan(descriptor: dict, out_dir: str, prefijo_fase: str,
                   f"evaluador {firma_m4['evaluador']} (nivel "
                   f"{firma_m4['nivel_probatorio']}); fuentes ancladas por M1 "
                   f"({journal_m1['adquiridas'] if journal_m1 else 0}); "
-                  f"cotejos ejecutados por M3 "
-                  f"({cotejos['reproducidas'] if cotejos else 0} REPRODUCIDO / "
-                  f"{cotejos['refutadas'] if cotejos else 0} REFUTADO).",
+                  f"EVAL3 {cotejos['eval3_ejecutados'] if cotejos else 0}/"
+                  f"{len(crits)} EJECUTADO (positiva+negativa ROJA+ausencia).",
         "expect_hash": ctx.get("expect_hash") or descriptor.get("expect_hash"),
         "impacto": {"nodos": nodos_impacto, "no_visibles": sorted({adr_id} | {p["id"] for p in procs} | {s["id"] for s in stores}),
                     "nodos_transitivos": []},
@@ -326,8 +406,12 @@ def correr_plan(descriptor: dict, out_dir: str, prefijo_fase: str,
         "m1_fuentes": journal_m1["adquiridas"] if journal_m1 else 0,
         "m2_contratos": len(contratos["contratos"]) if contratos else 0,
         "m3": ({"reproducidas": cotejos["reproducidas"],
-                "refutadas": cotejos["refutadas"]}
+                "refutadas": cotejos["refutadas"],
+                "eval3_ejecutados": cotejos["eval3_ejecutados"],
+                "eval3_refutados": cotejos["eval3_refutados"]}
                if cotejos else None),
+        "eval3_seed": seed_rel,
+        "eval3_seed_sha256": seed_sha,
         "m4_evaluador": firma_m4["evaluador"],
         "spec": os.path.basename(spec_ruta),
         "n_operaciones": len(spec["operations"]),
@@ -345,10 +429,16 @@ def main():
     ap.add_argument("--descriptor", required=True)
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--fase", default="F22-Q-T14")
+    ap.add_argument("--expect-hash", default=None,
+                    help="GSH del padre publicado (contexto de la puerta)")
+    ap.add_argument("--changeset", type=int, default=None,
+                    help="id del changeset que la spec creará (contexto)")
     args = ap.parse_args()
     with open(args.descriptor, encoding="utf-8") as f:
         descriptor = json.load(f)
-    journal = correr_plan(descriptor, args.out_dir, args.fase)
+    journal = correr_plan(descriptor, args.out_dir, args.fase,
+                          expect_hash=args.expect_hash,
+                          next_changeset=args.changeset)
     print(json.dumps(journal, ensure_ascii=False, indent=1, sort_keys=True))
     return EXIT_OK
 

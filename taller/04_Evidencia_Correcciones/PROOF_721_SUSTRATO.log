@@ -1,0 +1,7 @@
+TGD PROOF #721 · C21 desacoplamiento con sustitucion real
+[CONFORME] ADAPTER_UNDECLARED · accesos directos en nucleo: antes OS 3 [65, 129, 28], despues DIRECTOS 0 []
+[CONFORME] SUSTITUCION · con proveedor filesystem y con memoria el nucleo da el mismo resultado sin cambiar una linea: SUST True 1488 FALLOS 0 []
+[CONFORME] CORE_LEAK · 0 imports de lenguaje concreto en 4 modulos del nucleo; inyectar ctypes -> LEAK 1 ['ctypes']
+[CONFORME] BUILD_MODE_SCOPE · contexto declara modo/orden: True
+[CONFORME] DOC/MMD · 16 vistas y 11 .mmd con sha publicado == regeneracion: DOC 16 11 11
+VEREDICTO: CONFORME · C21 3/3 con desacoplamiento real y documentacion cotejada; el vivo no se toca

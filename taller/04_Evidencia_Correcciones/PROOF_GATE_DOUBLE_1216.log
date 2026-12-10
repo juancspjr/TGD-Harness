@@ -1,0 +1,7 @@
+PROOF_GATE_DOUBLE_1216
+REAL={"veredicto": "VERDE", "n_total": 62, "n_conformes": 62, "rojos": [], "cobertura": 1.0, "faltantes": [], "sobrantes": [], "duplicados": [], "mismatches": [], "gsh": "0a10e6816995c1ef0157374e79fd581bef243b60366770387822ef347853b99e"}
+AUSENCIA={"veredicto": "ROJO", "n_total": 62, "n_conformes": 61, "rojos": [], "cobertura": 0.9838709677419355, "faltantes": ["F01"], "sobrantes": [], "duplicados": [], "mismatches": ["COBERTURA_INCOMPLETA", "N_CONFORMES_DISTINTO", "VEREDICTO_DISTINTO"], "gsh": "0a10e6816995c1ef0157374e79fd581bef243b60366770387822ef347853b99e"}
+DUPLICADO={"veredicto": "ROJO", "n_total": 62, "n_conformes": 62, "rojos": [], "cobertura": 1.0, "faltantes": [], "sobrantes": [], "duplicados": ["F01"], "mismatches": ["COBERTURA_INCOMPLETA", "VEREDICTO_DISTINTO"], "gsh": "0a10e6816995c1ef0157374e79fd581bef243b60366770387822ef347853b99e"}
+VEREDICTO={"veredicto": "ROJO", "n_total": 62, "n_conformes": 62, "rojos": [], "cobertura": 1.0, "faltantes": [], "sobrantes": [], "duplicados": [], "mismatches": ["VEREDICTO_DISTINTO"], "gsh": "0a10e6816995c1ef0157374e79fd581bef243b60366770387822ef347853b99e"}
+INTEGRACION_RUNNER=True
+VEREDICTO=CONFORME

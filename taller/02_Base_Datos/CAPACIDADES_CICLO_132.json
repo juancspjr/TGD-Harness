@@ -1,0 +1,14 @@
+{
+ "version": "ciclo-132",
+ "capacidades": [],
+ "criterios_estado": {
+  "F13-COBERTURA-COMPLETA": [
+   "EJECUTADO",
+   "PROOF_CICLO_132.log"
+  ],
+  "CONTEXT_TABLE_MISSING": [
+   "EJECUTADO",
+   "PROOF_CICLO_132.log"
+  ]
+ }
+}

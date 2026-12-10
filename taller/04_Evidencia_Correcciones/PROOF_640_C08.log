@@ -1,0 +1,5 @@
+TGD PROOF #640 · C08: vista no publicada + esquema monótono
+[CONFORME] vivo · validate 0 · 62/62
+[CONFORME] vista · H01 ROJO · archivo ajeno en disco, no en views (0)
+[CONFORME] esquema · baja a 1 · validate 1 · SCHEMA_VERSION_MONOTONA presente
+VEREDICTO: CONFORME · C08 +3 (8/29)

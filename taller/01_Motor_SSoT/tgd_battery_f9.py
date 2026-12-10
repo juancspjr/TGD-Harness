@@ -56,9 +56,11 @@ def _completar_spec(copia, nombre, bateria):
         "sys.path.insert(0,'01_Motor_SSoT')\n"
         "import tgd_spec_gob as G\n"
         "old=json.load(open(" + repr(nombre) + "))\n"
+        "log=" + repr('_oa_proof_' + str(bateria) + '.log') + "\n"
+        "open('04_Evidencia_Correcciones/' + log, 'w').write('[CONFORME] O-A fixture proof\\n')\n"
         "s=G.construir('.', old.get('motivo',''), old.get('operations',[]), "
         "ancla=False, contract_sync=bool(old.get('contract_sync')), "
-        "prueba={'log':'BATTERY_O6.log','bateria':" + repr(bateria) + "})\n"
+        "prueba={'log':log,'bateria':" + repr(bateria) + "})\n"
         "json.dump(s, open(" + repr(nombre) + ", 'w'), ensure_ascii=False)\n"
         "print('SPEC_OK', s['expect_hash'])\n"))
 
@@ -111,7 +113,7 @@ def _p24_9_ciclo_capacidades():
             "'expect_hash': padre, 'operations': [\n"
             "  {'op': 'decision_upsert', 'id': 'ADR-P249', 'domain': 'arquitectura', "
             "'title': 'Autoriza probe P24.9', 'estado': 'accepted', 'fecha': '2026-11-04', "
-            "'decision_txt': 'ADR de prueba del ciclo de vida de capacidades (P24.9).'},\n"
+            "'decision_txt': 'ADR de prueba del ciclo de vida de capacidades (P24.9).', 'proponente_id': 'bateria', 'evaluador_id': 'Propietario'},\n"
             "  {'op': 'capability_declare', 'capabilities': [\n"
             "    {'archivo': " + repr(probe) + ", 'autoriza': 'ADR-P249', "
             "'name': 'probe', 'descripcion': 'herramienta probe de prueba'}]}]}\n"

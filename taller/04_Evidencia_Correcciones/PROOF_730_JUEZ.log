@@ -1,0 +1,15 @@
+TGD PROOF #730 · juez 12 probes
+[CONFORME] F13 · probe base=True negativa=True 'ximo de fan-out con criterio CONTRACT_FANOUT_'
+[CONFORME] A04 · probe base=True negativa=True '6.1 como insumo obligatorio, con criterio GAT'
+[CONFORME] F05 · probe base=True negativa=True 'er fuente única de reconstrucción, D8 declara'
+[CONFORME] F07 · probe base=True negativa=True ' flujos: P6.3 → P8 (acta sin firmar) y P8 → D'
+[CONFORME] F10 · probe base=True negativa=True 'n su flujo P9 → P7 (README regenerado ingresa'
+[CONFORME] F11 · probe base=True negativa=True ' evidencia ( raiz_firmada + { entrada_evidenc'
+[CONFORME] F12 · probe base=True negativa=True 'visión humana) existe con flujos que lo alime'
+[CONFORME] F14 · probe base=True negativa=True " 'notificación de pausa' (P6.2 → E2): el prop"
+[CONFORME] A02 · probe base=True negativa=True "e el flujo 'grafo sincronizado' (D7 → P4): el"
+[CONFORME] DFD-3 · probe base=True negativa=True 'grafo dudoso ⇒ corren todos los tests; desvío'
+[PENDIENTE] DFD-5 · probe base=True; la negativa por binding no lo mueve — se deja declarado y se mide la razón
+[PENDIENTE] NEW-04 · probe base=True; la negativa por binding no lo mueve — se deja declarado y se mide la razón
+[CONFORME] DOC/MMD · DOC 16 11 11
+VEREDICTO: CONFORME · 10/12 checks convertidos

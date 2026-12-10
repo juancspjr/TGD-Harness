@@ -1,0 +1,8 @@
+PROOF_RUNNER_FIX_1260
+[CONFORME] blocker medido en vivo: [TREN] CICLO_INCONSISTENTE:207,217
+[CONFORME] causa: bucle_tren pasa un TREN nuevo vacío, no None; la condición previa sólo cubría None
+[CONFORME] parche: tren_sin_ciclos detecta ciclo_actual=None, ultimo_ciclo_cerrado=None e historial vacío
+[CONFORME] derivación con objeto TREN nuevo: ciclo 218, modo nuevo, fuentes {"cierre":217,"contexto":null,"tren":null}, pago_previo a
+[CONFORME] patch acotado a tgd_ciclo_runner.py; sin cambios de dominio
+[CONFORME] vivo intacto: GSH 0ecb029a009b032f111042d5638f297145af6477d3fc6514c2381c6fefb6f78c, nid 1259
+VEREDICTO=CONFORME

@@ -1,0 +1,6 @@
+GSH=861d5a2c72e100b18f7ed409a313e0b2d06dbc857288b01f9e0ced31a2cca74b
+[CONFORME] V82-H8-RESIDUAL-1245
+PRECHECK={"default_seguro": true, "sin_default": true}
+VALIDATE={"veredicto": "VERDE", "n_conformes": 63, "n_total": 63, "rojos": [], "gsh": "e5597dd72a8ebfa97dde9b320000f9715f4bd462d2971e420990062f52ea07d5", "toctou": false}
+BATERIA=97/97
+VEREDICTO=CONFORME

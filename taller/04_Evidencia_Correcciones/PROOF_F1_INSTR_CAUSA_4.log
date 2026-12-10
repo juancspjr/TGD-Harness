@@ -1,0 +1,11 @@
+[CONFORME] negativa est├ítica: sin ciclo 43 ni nid por defecto
+[CONFORME] positivo: ciclo derivado del contexto/nid :: 7 desde estado/CONTEXTO_CICLO_7.json
+[CONFORME] positivo: ventana derivada :: nid 100 ┬À ciclo 7
+[CONFORME] positivo: per├¡metro y denominador expl├¡citos :: {"total": 7, "aplicables": 7, "unidad": "archivos/directorios del per\u00edmetro", "formula": "len(candidatos)"}
+[CONFORME] per├¡metro: pruebas del nid, no literales ajenos
+[CONFORME] rollback: inventario de lectura no muta la copia
+[CONFORME] negativa: nid inv├ílido :: NID_INVALIDO
+[CONFORME] ausencia: ciclo no derivable :: CICLO_NO_DERIVABLE:nid=101
+[CONFORME] rollback: artefacto nuevo creado en copia
+[CONFORME] rollback: borrado del output restaura hashes
+VEREDICTO=CONFORME

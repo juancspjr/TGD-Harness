@@ -1,0 +1,12 @@
+TGD PROOF #657 · HISTORIA-CIERRE-655: la clase no puede repetirse
+[CONFORME] registro · CIERRE_656.json + changeset 656: ACEPTADO
+[CONFORME] registro · CIERRE_655.json + 656 rechazado con VERIF_REG_CIERRE_NID
+[CONFORME] registro · CIERRE_657.json con changeset 656 rechazado con VERIF_REG_CIERRE_CHANGESET
+[CONFORME] registro · JSON sin campo changeset: no se inventa identidad
+[CONFORME] runner · cierre reescrito detectado y restaurado byte a byte (['CIERRE_656.json: reescrito (restaurado)'])
+[CONFORME] runner · cierre nuevo CIERRE_999 con changeset 656 detectado (['CIERRE_999.json: changeset 656 != 999'])
+[CONFORME] escritor · ruta derivada CIERRE_657.json sha e960f5f2ee6a
+[CONFORME] escritor · segunda escritura rechazada (CIERRE_INMUTABLE: CIERRE_657.json ya existe y difiere; la historia no )
+[CONFORME] escritor · el contenido original quedó intacto
+[CONFORME] escritor · identidad 656/657 rechazada (CIERRE_IDENTIDAD: datos.changeset=657 != nid=656)
+VEREDICTO: CONFORME · 7 pruebas · la clase del #656 queda cerrada por instrumento

@@ -1,0 +1,163 @@
+{
+ "battery_proof": {
+  "bateria": "97/97",
+  "gsh": "380d6629a8d4d8eae3f0f21216af2516660f5042c8f04838350115b63c578d09",
+  "log": "BATERIA_HQ_ALGO2.log",
+  "log_sha256": "98da34d841f8ff6dd131c8bf9ee67d77cb59035e9b046013a04720f0775e67f1"
+ },
+ "expect_hash": "380d6629a8d4d8eae3f0f21216af2516660f5042c8f04838350115b63c578d09",
+ "impacto": {
+  "no_visibles": [],
+  "nodos": [
+   "ADR-003",
+   "ADR-006",
+   "ADR-010",
+   "ADR-012",
+   "ADR-015",
+   "ADR-017",
+   "ADR-018",
+   "ADR-024",
+   "ADR-026",
+   "ADR-027",
+   "ADR-039",
+   "ADR-043",
+   "ADR-046",
+   "ADR-047",
+   "ADR-048",
+   "ADR-050",
+   "ADR-051",
+   "ADR-058",
+   "ADR-HQ-ADV-LOADONCE",
+   "ADR-HQ-ADV-MUTA",
+   "ADR-HQ-AST-CACHE",
+   "ADR-HQ-AUDIT-FIX",
+   "ADR-HQ-BAT-REAL",
+   "ADR-HQ-BAT-REAL-2",
+   "ADR-HQ-CARD-DERIVED",
+   "ADR-HQ-CHECK",
+   "ADR-HQ-CHECK54-1P",
+   "ADR-HQ-CKPT-BISECT",
+   "ADR-HQ-DELTA-GOB",
+   "ADR-HQ-DRILL-FRESH",
+   "ADR-HQ-FRONTEND-CICLO",
+   "ADR-HQ-HANDOFF-HEAD",
+   "ADR-HQ-NEEDS-SELECT",
+   "ADR-HQ-OBS3-BATCH",
+   "ADR-HQ-PROOF-LINK",
+   "ADR-HQ-SPEC-HQ-ARB-CACHE",
+   "ADR-HQ-TRAZA-GATE",
+   "ADR-HQ-TREE-CACHE",
+   "ADR-HQ-UI-ZONE",
+   "ADR-HQ-VIABILIDAD-2061",
+   "tgd_amend_ops.py",
+   "tgd_apply_change.py",
+   "tgd_battery.py",
+   "tgd_capability_check.py",
+   "tgd_check_54.py",
+   "tgd_checkpoints.py",
+   "tgd_checks_v2.py",
+   "tgd_common.py",
+   "tgd_connections_check.py",
+   "tgd_contract_scan.py",
+   "tgd_diagnostic_check.py",
+   "tgd_dict_check.py",
+   "tgd_instrument_write.py",
+   "tgd_json_out.py",
+   "tgd_manifest.py",
+   "tgd_obs.py",
+   "tgd_panel_check.py",
+   "tgd_pattern_arbiter.py",
+   "tgd_preflight.py",
+   "tgd_spec_gob.py",
+   "tgd_taller_write_check.py",
+   "tgd_taller_write_gate.py",
+   "tgd_tasks_check.py",
+   "tgd_telemetry.py",
+   "tgd_validate.py"
+  ],
+  "nodos_transitivos": [
+   "ADR-047",
+   "ADR-048",
+   "ADR-050",
+   "ADR-051",
+   "ADR-224",
+   "tgd_amend.py",
+   "tgd_amend_ops.py",
+   "tgd_anchor.py",
+   "tgd_apply_change.py",
+   "tgd_audit.py",
+   "tgd_battery.py",
+   "tgd_battery_f10.py",
+   "tgd_battery_f11.py",
+   "tgd_battery_f16.py",
+   "tgd_capability_check.py",
+   "tgd_capability_registry.py",
+   "tgd_check_54.py",
+   "tgd_checkpoint_anchors.py",
+   "tgd_checkpoint_integration.py",
+   "tgd_checkpoint_legacy.py",
+   "tgd_checkpoints.py",
+   "tgd_common.py",
+   "tgd_contract_scan.py",
+   "tgd_debt_governance.py",
+   "tgd_exceptions.py",
+   "tgd_instrument_write.py",
+   "tgd_json_out.py",
+   "tgd_manifest.py",
+   "tgd_orchestrator.py",
+   "tgd_persistence_adapter.py",
+   "tgd_preflight.py",
+   "tgd_spec_gob.py",
+   "tgd_taller_write_check.py",
+   "tgd_taller_write_gate.py",
+   "tgd_validate.py"
+  ]
+ },
+ "motivo": "F22-Q-V62 batería: tgd_validate --solo <checks> (subconjunto declarado, default los 72 intacto) + excepción de techo 60000 declarada para tgd_validate.py",
+ "operations": [
+  {
+   "decision_txt": "tgd_validate.py acepta --solo ID[,ID...] (o --solo=ID): corre exactamente los checks pedidos, con el mismo código y el mismo detalle por check; el denominador del veredicto es lo corrido (sin flag: 72, comportamiento histórico). Id desconocido = exit 2 explícito, sin veredicto. Medido en copia desechable (estado/PROTO_BATERIA/EQUIV_SOLO_REAL.log): detalle idéntico full-vs-solo en NEW-02, H02, NEW-01, H01, F09 y ANTI-HARDCODEO; full 20,35 s vs solo NEW-02 6,97 s y ANTI-HARDCODEO 2,66 s en la misma copia. Excepción de techo: tgd_validate.py medía 57307/57344 B — el flag no cabe en el techo vigente; se declara limite_tamano 60000 en LIMITES_POR_ARCHIVO en este mismo changeset (precedente ADR-CHECKPOINTS-BISECT). La batería adversarial consume el flag por caso en los slices siguientes; el uso humano sin flag no cambia.",
+   "domain": "arquitectura",
+   "estado": "accepted",
+   "evaluador_id": "auditor-dominio@fase236",
+   "fecha": "2026-12-10",
+   "id": "ADR-HQ-VALIDATE-SOLO",
+   "op": "decision_upsert",
+   "proponente_id": "auditor-hq@fase62",
+   "title": "validate --solo: subconjunto declarado de checks para la batería, default intacto"
+  },
+  {
+   "edges": [
+    {
+     "destino": "tgd_taller_write",
+     "origen": "ADR-HQ-VALIDATE-SOLO",
+     "tipo_arista": "autoriza"
+    }
+   ],
+   "op": "dependency_add"
+  },
+  {
+   "op": "contract_sync"
+  },
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "changeset_id": 2080,
+     "criterio_completitud": "EQUIV_OK en copia desechable: detalle full==solo en 6 checks; id desconocido exit 2; validate VERDE tras contract_sync",
+     "estado": "completada",
+     "evidencia": "estado/PROTO_BATERIA/EQUIV_SOLO_REAL.log",
+     "fase": "F22-Q-V62",
+     "id": "TAREA-HQ-VALIDATE-SOLO",
+     "objetivo": "validate --solo declarado para acelerar la batería sin cambiar el default de 72 checks",
+     "prioridad": 1
+    }
+   ]
+  }
+ ],
+ "rentabilidad": {
+  "negativa": "Si el detalle de un check difiere entre full y solo, se revierte el flag: el subconjunto no puede cambiar veredictos.",
+  "unidad_util": true
+ },
+ "spec_version": "1.0"
+}

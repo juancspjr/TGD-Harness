@@ -1,0 +1,47 @@
+{
+ "nota": "C01 COMPLETA 2/2 (#641)",
+ "criterios_estado": {
+  "REEXECUTION_WASTE": [
+   "EJECUTADO",
+   "PROOF_641_C01.log (0 duplicados)"
+  ],
+  "SEQUENCE_BYPASS": [
+   "EJECUTADO",
+   "PROOF_641_C01.log (cadena 3→4→5→6)"
+  ]
+ },
+ "capacidades": [
+  {
+   "id": "C01",
+   "nombre": "flujos automáticos con intervención mínima",
+   "capa": 4,
+   "adrs": [
+    "ADR-043",
+    "PDR-001",
+    "ADR-060"
+   ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "6f4f6349f892a6c0a0eb35dabad903707fbc950cf715618709102325335e461a",
+   "gsh_prueba": "310be316eba016a15f1c9fefe34372a4516751f576740af8b9c287c19f8ca5b1",
+   "ventana": "2/2 criterios EJECUTADO: cadena 3→4→5→6 con el aporte del predecesor en el acumulado; 0 duplicados (rol,pasada) y 0 eventos sin padre",
+   "motivo_estado": "C01 COMPLETA 2/2: REEXECUTION_WASTE (0 duplicados) y SEQUENCE_BYPASS (cadena de contexto) probados sobre broker_events; copia rota detectada",
+   "elements_ref": null,
+   "criteria": [
+    "REEXECUTION_WASTE",
+    "SEQUENCE_BYPASS"
+   ],
+   "modules": [
+    "01_Motor_SSoT/tgd_orchestrator.py",
+    "06_Herramientas_Auditor/tgd_cierre_sesion.py",
+    "06_Herramientas_Auditor/tgd_trigger_engine.py"
+   ],
+   "checks": [
+    "CICLO-7-PUERTAS",
+    "GATE-PLAN"
+   ],
+   "ops": [],
+   "edges": []
+  }
+ ]
+}

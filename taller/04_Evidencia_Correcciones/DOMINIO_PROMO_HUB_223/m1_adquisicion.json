@@ -1,0 +1,98 @@
+{
+ "adquiridas": 9,
+ "dominio": "promo_hub",
+ "fallidas": 0,
+ "fuentes": [
+  {
+   "clase": "inline",
+   "detalle": "fuente inline leída",
+   "fuente": "sitio",
+   "ok": true,
+   "resumen": {
+    "bytes": 111
+   },
+   "sha256": "d20c914e323f1f0e143343ae7012652a7da2424af6d066dff43c6354a862c2c0"
+  },
+  {
+   "clase": "inline",
+   "detalle": "fuente inline leída",
+   "fuente": "secciones",
+   "ok": true,
+   "resumen": {
+    "bytes": 144
+   },
+   "sha256": "a3e8deb3d1aceaf15dc59922e7f3538bbdb81632b863766096a89024d119757f"
+  },
+  {
+   "clase": "inline",
+   "detalle": "fuente inline leída",
+   "fuente": "enlaces",
+   "ok": true,
+   "resumen": {
+    "bytes": 274
+   },
+   "sha256": "f220777b6e5c73bc915a1efda94e2f3ee8411c746024b3ba3f0889772b39145e"
+  },
+  {
+   "clase": "inline",
+   "detalle": "fuente inline leída",
+   "fuente": "media",
+   "ok": true,
+   "resumen": {
+    "bytes": 192
+   },
+   "sha256": "466f296612c00f3bd3faf1288024b2311963fec16dae0b3fe7f3030f93742737"
+  },
+  {
+   "clase": "inline",
+   "detalle": "fuente inline leída",
+   "fuente": "comentarios",
+   "ok": true,
+   "resumen": {
+    "bytes": 151
+   },
+   "sha256": "e66eeb921485ff6fab2a2f7d49d63ed950c8579cbf1d984c1e410553eac5c799"
+  },
+  {
+   "clase": "inline",
+   "detalle": "fuente inline leída",
+   "fuente": "perfiles",
+   "ok": true,
+   "resumen": {
+    "bytes": 60
+   },
+   "sha256": "6d783bfe81040f8276f7709dad26a9775c01ac83a2d96edb5f8375762359552a"
+  },
+  {
+   "clase": "inline",
+   "detalle": "fuente inline leída",
+   "fuente": "efectos",
+   "ok": true,
+   "resumen": {
+    "bytes": 80
+   },
+   "sha256": "515eae7066d6ebc476f20e69d17dc52778d69cd0a0da0c88ca27736620dbce98"
+  },
+  {
+   "clase": "inline",
+   "detalle": "fuente inline leída",
+   "fuente": "metricas",
+   "ok": true,
+   "resumen": {
+    "bytes": 64
+   },
+   "sha256": "6d4781ca6de11b654846249823678e4418c6966965a7e41222348511f816857a"
+  },
+  {
+   "clase": "inline",
+   "detalle": "fuente inline leída",
+   "fuente": "sustituciones",
+   "ok": true,
+   "resumen": {
+    "bytes": 63
+   },
+   "sha256": "1581ba52da8dc9124edaf34355ee1d41cdd9d6a9b40e835e736d6b5c26b66a7c"
+  }
+ ],
+ "mecanismo": "M1_adquisicion"
+}

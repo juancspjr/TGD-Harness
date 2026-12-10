@@ -1,0 +1,5 @@
+[CONFORME] RECIBO 222: modelo v17 en deliverables (dominio, recibo, estado) y migracion gobernada
+[CONFORME] RECIBO 222: N6 VIVO = 0 · generico criterios 3/3 · runner True · recibos 0 · faltan ['recibo externo']
+[CONFORME] RECIBO 222 SANDBOX: copia desechable con recibo sintetico sandbox-test → N6=1 (AGENTE DE DOMINIO); NO se escribio en la base viva
+[CONFORME] RECIBO 222 NEGATIVO: url file:// → delivery_insert: recibo.url no es http(s) — ruta local no es entrega · recibo incompleto → delivery_insert: recibo sin ['created_at'] (ADR-050 §3)
+[CONFORME] RECIBO 222: entrega v16 id 10 registrada NO_VERIFICADO (la copia local no es entrega); el recibo externo real sigue AUSENTE y N6 no se declara

@@ -1,0 +1,92 @@
+{
+ "version": "ciclo-137",
+ "capacidades": [
+  {
+   "id": "C06",
+   "nombre": "análisis de hipótesis",
+   "capa": 1,
+   "adrs": [
+    "ADR-024",
+    "ADR-050"
+   ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "PROOF_713_FUNCION_JUEZ.log",
+   "gsh_prueba": "0948ae9c304de83ef2b276bd27db648a54986da463848f8b1eb7bcd6d2555e35",
+   "ventana": "2026-11-01..2026-12-31",
+   "motivo_estado": "Veredicto del Propietario JUEZ-C06-C08-137 (#1071)",
+   "elements_ref": null,
+   "criteria": [
+    "CRIT-083-3",
+    "CRIT-083-5",
+    "F13-CANAL-JSON",
+    "F13-GUARD-87",
+    "F13-NACIMIENTO-EAGER",
+    "F13-NUCLEO-UNIVERSAL",
+    "F13-QUERY-EJECUTADA"
+   ],
+   "modules": [
+    "01_Motor_SSoT/tgd_audit.py",
+    "01_Motor_SSoT/tgd_diagnostic_check.py"
+   ]
+  },
+  {
+   "id": "C08",
+   "nombre": "implementación determinista con huella",
+   "capa": 1,
+   "adrs": [
+    "ADR-002",
+    "ADR-014",
+    "ADR-015",
+    "ADR-017",
+    "ADR-031",
+    "ADR-066",
+    "ADR-068"
+   ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "PROOF_717_C08.log",
+   "gsh_prueba": "6bc8f081bdcc64135e64f72ffe65f3c751d3049624726bceb7617bffbe413f07",
+   "ventana": "2026-11-01..2026-12-31",
+   "motivo_estado": "Veredicto del Propietario JUEZ-C06-C08-137 (#1071)",
+   "elements_ref": null,
+   "criteria": [
+    "AMNISTIA_ARITMETICA",
+    "APP_ID_UNSEALED",
+    "CHAIN_ID_GAP",
+    "CRIT-066-1",
+    "CRIT-068-1",
+    "CRIT-068-2",
+    "CRIT-068-3",
+    "DIARIO_ANCLA_ROTA",
+    "DIARY_FROM_READONLY_PASS",
+    "EMPTY_STORE",
+    "EVIDENCIA_ANCLA_ROTA",
+    "F12-AUTHORIZER-DEFENSA-PROFUNDIDAD",
+    "F12-EVID-VIVAS-POR-NOMBRE",
+    "F12-SCHEMA-MONOTONA",
+    "F13-SCHEMA-MONOTONA-CHECK36",
+    "F21-IMPACTO",
+    "GOVERNED_TABLE_MISSING",
+    "INSTRUCCIONES_ANCLA",
+    "MANIFEST_SIGNATURE_INVALID",
+    "META_ANCLA_ROTA",
+    "PROTOCOLO_PUBLICACION",
+    "PUERTA_NO_CANONICA",
+    "STATE_CHANGED_MID_VALIDATION",
+    "TRIGGER_INVENTORY_MISMATCH",
+    "TX_TOKEN_FORGERY",
+    "VEREDICTO_ESTRUCTURADO_HERRAMIENTAS",
+    "VIEWS_ANCLA_ROTA",
+    "VIEW_PUBLICATION_BIJECTION",
+    "VIEW_UNPUBLISHED_FILE"
+   ],
+   "modules": [
+    "01_Motor_SSoT/tgd_amend.py",
+    "01_Motor_SSoT/tgd_apply_change.py",
+    "01_Motor_SSoT/tgd_contract_scan.py",
+    "01_Motor_SSoT/tgd_preflight.py"
+   ]
+  }
+ ]
+}

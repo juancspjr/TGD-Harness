@@ -1,0 +1,63 @@
+{
+  "schema": "PROOF_F1_RUNNER_V1",
+  "base_gsh": "4a12f451d6d824c6f0db0107359526e2986512cb4a5e5e9041caa6b78876de56",
+  "base_changeset": 1245,
+  "ok": true,
+  "fuentes": {
+    "tgd_ciclo.py": "aecf46c7fee9acd08df0975fb78a96d73fe6a460a011ff2726a235dcc74fee24",
+    "tgd_ciclo_runner.py": "c00952c69fade8858269d360265a6555f210cbea972fd7f3bb2fc6bfed7b2caa",
+    "paso_cierre_tgd.py": "908412a09e2e1e7f7f9a02c9961e7528722b3f7d26639545b40d4c57ec632e25"
+  },
+  "pruebas": [
+    {
+      "nombre": "test_01_positiva_cierre_tras_gate_y_presupuesto",
+      "veredicto": "VERDE"
+    },
+    {
+      "nombre": "test_02_negativa_comando_fallido",
+      "veredicto": "VERDE"
+    },
+    {
+      "nombre": "test_03_ausencia_proof_no_ejecuta",
+      "veredicto": "VERDE"
+    },
+    {
+      "nombre": "test_04_gate_rojo_no_cierra",
+      "veredicto": "VERDE"
+    },
+    {
+      "nombre": "test_05_derivacion_estricta",
+      "veredicto": "VERDE"
+    },
+    {
+      "nombre": "test_06_historial_append_only_reintento",
+      "veredicto": "VERDE"
+    },
+    {
+      "nombre": "test_07_presupuesto_contexto_y_subagentes",
+      "veredicto": "VERDE"
+    },
+    {
+      "nombre": "test_08_cierre_prematuro_rechazado",
+      "veredicto": "VERDE"
+    },
+    {
+      "nombre": "test_09_rollback_real_sobre_copia_aplicada",
+      "veredicto": "VERDE"
+    },
+    {
+      "nombre": "test_10_f13_y_lado_registro",
+      "veredicto": "VERDE"
+    },
+    {
+      "nombre": "test_11_bateria_total_final_no_parcial",
+      "veredicto": "VERDE"
+    }
+  ],
+  "resumen": {
+    "total": 11,
+    "verdes": 11,
+    "rojos": 0
+  },
+  "log_pruebas": "test_01_positiva_cierre_tras_gate_y_presupuesto (__main__.Pruebas.test_01_positiva_cierre_tras_gate_y_presupuesto) ... ok\ntest_02_negativa_comando_fallido (__main__.Pruebas.test_02_negativa_comando_fallido) ... ok\ntest_03_ausencia_proof_no_ejecuta (__main__.Pruebas.test_03_ausencia_proof_no_ejecuta) ... ok\ntest_04_gate_rojo_no_cierra (__main__.Pruebas.test_04_gate_rojo_no_cierra) ... ok\ntest_05_derivacion_estricta (__main__.Pruebas.test_05_derivacion_estricta) ... ok\ntest_06_historial_append_only_reintento (__main__.Pruebas.test_06_historial_append_only_reintento) ... ok\ntest_07_presupuesto_contexto_y_subagentes (__main__.Pruebas.test_07_presupuesto_contexto_y_subagentes) ... ok\ntest_08_cierre_prematuro_rechazado (__main__.Pruebas.test_08_cierre_prematuro_rechazado) ... ok\ntest_09_rollback_real_sobre_copia_aplicada (__main__.Pruebas.test_09_rollback_real_sobre_copia_aplicada) ... ok\ntest_10_f13_y_lado_registro (__main__.Pruebas.test_10_f13_y_lado_registro) ... ok\ntest_11_bateria_total_final_no_parcial (__main__.Pruebas.test_11_bateria_total_final_no_parcial) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 2.714s\n\nOK\n"
+}

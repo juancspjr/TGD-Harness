@@ -1,0 +1,23 @@
+[CONFORME] TGD #105 · la copia de batería conserva el ZIP entregado; OBS-1 no da falso rojo.
+
+[MEDICIÓN · BATERÍA 105 · 93/97] El paquete 105 (GSH d72b417a) falló en 4 pruebas:
+P24.6, P24.7, P25.23 y P27.13. Las cuatro aplican un amend en una COPIA y validan;
+el único rojo era OBS-1. Causa: la copia no lleva el ZIP entregado (v6, sha 3e6b9397,
+manifiesto 4c5ce42) y el nuevo OBS-1 —correctamente— exige el artefacto; el registro
+de la copia apunta a un ZIP que no está en la raíz de la copia.
+
+[FIX · FIXTURE, NO CHECK] tgd_battery._copia() copia el ZIP v6 real a la RAÍZ de la
+copia (tmp), no dentro del taller; tgd_battery_f11d P27.13 escribe su ZIP fixture en
+la misma raíz. El check no se relaja: sigue fail-closed ante registro falso o ZIP ausente.
+
+[PRUEBA EN SB105B] Tras el fix, las 4 pruebas dejan de reportar OBS-1:
+  P24.6 rojos=['GATE-PLAN'] (antes ['OBS-1'])
+  P24.7 rojos=['GATE-PLAN'] (antes ['OBS-1'])
+  P25.23 rojos=['GATE-PLAN'] (antes ['OBS-1'])
+  P27.13 rojos=['GATE-PLAN'] (antes ['OBS-1'])
+El GATE-PLAN restante es del estado extra de SB105B (changeset Contract-First #1035 sin
+tarea de fase), no del fix del ZIP; se verifica en la batería 105B sobre el vivo #1032.
+No se aplica el prefijo de fase a los fixtures en este changeset: se separa la causa.
+
+[NO FABRICADO] Salidas literales de la batería 105 (93/97) y de las 4 pruebas en SB105B.
+La batería 105B queda pendiente; no se declara 97/97.

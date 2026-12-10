@@ -249,7 +249,7 @@ def _p25_23():
         # re-publicar la copia (protocolo atómico: views + manifest) y validar
         correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_generate_views.py")],
                cwd=copia)
-        correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py")], cwd=copia)
+        correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py"), "--publicar"], cwd=copia)
         vc, vs = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_validate.py")],
                         cwd=copia)
         n_jsonl, n_tabla, _ = _cuentas(copia)

@@ -1,0 +1,87 @@
+{
+  "schema": "TGD_FRONTEND_NEEDS_V1",
+  "owner": "Propietario",
+  "nota": "Necesidades descubiertas, no implementadas. Cada una declara fuente gobernada, coste y verificación. El Propietario prioriza; ninguna entra sin puerta.",
+  "items": [
+    {
+      "id": "N-HANDOFF",
+      "title": "Estabilizador de arranque con handoff y presupuesto",
+      "problem": "Una sesión nueva puede empezar sin el punto de retorno de la fase y sin saber cuánto contexto consume.",
+      "source": "AGENTS.md · estado/HANDOFF_*.json · estado/CIERRE_*.md · harness.config.json",
+      "cost": "S (1–2 h)",
+      "verify": "Harness alerta HANDOFF_AUSENTE/PRESUPUESTO_EXCEDIDO; al crear handoff y bajar consumo, desaparece.",
+      "priority_default": 1,
+      "status": "propuesta"
+    },
+    {
+      "id": "N-DRILL-EDAD",
+      "title": "Edad y frescura del último drill de restauración",
+      "problem": "El backup puede existir pero su último drill ser antiguo; nadie lo ve en la superficie.",
+      "source": "deliverables · estado/HG_DRILL_*.json · ANCLA_EXTERNA_*.json",
+      "cost": "S (1–2 h)",
+      "verify": "Un badge muestra días desde el drill y dispara alerta si supera 90 días; hash del artefacto visible.",
+      "priority_default": 2,
+      "status": "propuesta"
+    },
+    {
+      "id": "N-NEGATIVAS",
+      "title": "Catálogo vivo de negativas que disparan",
+      "problem": "Los ROJOs de supply-chain, preflight y broker están en tablas distintas; el auditor no ve el patrón.",
+      "source": "preflight_rejects · broker_events · changeset_outcome · defect_log",
+      "cost": "S (2 h)",
+      "verify": "Agrupa por código, último firing y muestra; un check de conteo >0 con fuente.",
+      "priority_default": 3,
+      "status": "propuesta"
+    },
+    {
+      "id": "N-COBERTURA",
+      "title": "Drift de cobertura de criterios/capacidades",
+      "problem": "Una capacidad COMPLETA puede quedarse sin N/N cuando cambian criterios; el panel lo muestra tarde.",
+      "source": "capability_criteria · criteria · capabilities",
+      "cost": "M (3–4 h)",
+      "verify": "Diferencia entre criterios enlazados y ejecutados por capacidad; alerta con check CAP-02.",
+      "priority_default": 4,
+      "status": "propuesta"
+    },
+    {
+      "id": "N-EVIDENCIA-FRESCA",
+      "title": "Frescura de evidencia y hallazgos",
+      "problem": "La evidencia estable puede envejecer sin que el auditor vea qué hallazgo la respalda.",
+      "source": "audit_findings · audit_reasoning · defect_log",
+      "cost": "M (4 h)",
+      "verify": "Cada métrica con fecha de última evidencia y enlace a finding; antigüedad > ventana marcada.",
+      "priority_default": 5,
+      "status": "propuesta"
+    },
+    {
+      "id": "N-IMPACTO",
+      "title": "Simulador de impacto de una spec (what-if)",
+      "problem": "El impacto se calcula al aplicar; el auditor no puede ver el blast radius antes de la puerta.",
+      "source": "dependencies · impact_analyses · contracts",
+      "cost": "M (5–6 h)",
+      "verify": "Dada una spec, muestra nodos/aristas afectados y su fuente; contrasta con impact_analyses reales.",
+      "priority_default": 6,
+      "status": "propuesta"
+    },
+    {
+      "id": "N-PUERTOS",
+      "title": "Censo de instancias y puertos activos",
+      "problem": "Padre/hijo pueden competir por puertos o quedar huérfanos sin que la UI lo muestre.",
+      "source": "ports.json · /api/healthy · procesos del host",
+      "cost": "S (1–2 h)",
+      "verify": "Matriz perfil→puerto→proceso→libre/ocupado; start aborta si colisiona.",
+      "priority_default": 7,
+      "status": "propuesta"
+    },
+    {
+      "id": "N-CONTRATOS-DOMINIO",
+      "title": "Explorador de contratos entre dominios",
+      "problem": "Los contratos AST y las entidades de dominio viven en planos distintos; el ingeniero inverso pierde el hilo.",
+      "source": "contracts · entities · dependencies · domain_bindings",
+      "cost": "L (8–10 h)",
+      "verify": "Desde un símbolo se llega a módulo, decisión, entidad y criterio; cada salto con check.",
+      "priority_default": 8,
+      "status": "propuesta"
+    }
+  ]
+}

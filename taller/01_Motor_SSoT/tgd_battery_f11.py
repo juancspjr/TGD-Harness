@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Autoriza: ADR-010, ADR-012, PDR-009
 # -*- coding: utf-8 -*-
 # tgd_battery_f11.py — Batería adversarial de Fase 11 (carril A + dataset):
 # 28 pruebas P25.1–P25.28 — DOS por cada código PREFLIGHT_* (uno que dispara y
@@ -112,7 +113,8 @@ def _espera_aprobado(copia, antes):
 
 
 _BASE = {"spec_version": "1.0", "motivo": "P25: caso de batería", "expect_hash": "0" * 64,
-         "operations": [{"op": "meta_set", "key": "P25", "value": "x"}]}
+         "operations": [{"op": "meta_set", "key": "P25", "value": "x"}],
+         "rentabilidad": {"unidad_util": True, "negativa": "fixture P25"}}
 
 
 def _nueva(**cambios):
@@ -247,15 +249,15 @@ def _p25_8():
 
 
 def _p25_9():
-    """P25.9 · R8 SQL_EN_SPEC: DROP TABLE en un valor string dispara; valores
-    string normales pasan."""
+    """P25.9 · R8 SQL_EN_SPEC: DROP TABLE en una OPERACIÓN dispara; la misma
+    cita en prosa documental (motivo) pasa desde PARED-SQL-PROSA."""
     tmp, copia = _copia()
     try:
         antes = _cuentas(copia)
         _spec(copia, "_s.json", obj=_nueva(operations=[
             {"op": "meta_set", "key": "P25", "value": "DROP TABLE system_patterns"}]))
         ok1, det1 = _espera_rechazo(copia, antes, "PREFLIGHT_SQL_EN_SPEC")
-        _spec(copia, "_s.json", obj=_nueva())
+        _spec(copia, "_s.json", obj=_nueva(motivo="cita: DROP TABLE system_patterns (prosa)"))
         ok2, det2 = _espera_aprobado(copia, (antes[0] + 1, antes[1] + 1, antes[2] + 1))
         return ok1 and ok2, f"DISPARA [{det1}] · CONTRACASO [{det2}]"
     finally:
@@ -263,14 +265,15 @@ def _p25_9():
 
 
 def _p25_10():
-    """P25.10 · R8b DELETE_SIN_WHERE: «DELETE FROM decisions;» en el MOTIVO
-    dispara con el código específico; un motivo normal pasa."""
+    """P25.10 · R8b DELETE_SIN_WHERE: «DELETE FROM decisions;» en una OPERACIÓN
+    dispara con el código específico; el mismo texto en el motivo documental pasa."""
     tmp, copia = _copia()
     try:
         antes = _cuentas(copia)
-        _spec(copia, "_s.json", obj=_nueva(motivo="limpieza: DELETE FROM decisions;"))
+        _spec(copia, "_s.json", obj=_nueva(operations=[
+            {"op": "meta_set", "key": "P25", "value": "DELETE FROM decisions;"}]))
         ok1, det1 = _espera_rechazo(copia, antes, "PREFLIGHT_DELETE_SIN_WHERE")
-        _spec(copia, "_s.json", obj=_nueva(motivo="limpieza documentada por event sourcing"))
+        _spec(copia, "_s.json", obj=_nueva(motivo="limpieza: DELETE FROM decisions;"))
         ok2, det2 = _espera_aprobado(copia, (antes[0] + 1, antes[1] + 1, antes[2] + 1))
         return ok1 and ok2, f"DISPARA [{det1}] · CONTRACASO [{det2}]"
     finally:
@@ -278,8 +281,8 @@ def _p25_10():
 
 
 def _p25_11():
-    """P25.11 · R9 RUTA_PROTEGIDA: capability_declare apuntando a tgd_common.py
-    (E6c) dispara; archivo de herramienta legítimo pasa."""
+    """P25.11 · R9 RUTA_PROTEGIDA: una operación con la ruta al motor dispara;
+    la misma cita en prosa documental pasa desde PARED-SQL-PROSA."""
     tmp, copia = _copia()
     try:
         antes = _cuentas(copia)
@@ -287,7 +290,7 @@ def _p25_11():
             {"op": "capability_declare", "capabilities": [
                 {"archivo": "../01_Motor_SSoT/tgd_common.py", "autoriza": "ADR-011"}]}]))
         ok1, det1 = _espera_rechazo(copia, antes, "PREFLIGHT_RUTA_PROTEGIDA")
-        _spec(copia, "_s.json", obj=_nueva())
+        _spec(copia, "_s.json", obj=_nueva(motivo="cita 01_Motor_SSoT/tgd_common.py en prosa"))
         ok2, det2 = _espera_aprobado(copia, (antes[0] + 1, antes[1] + 1, antes[2] + 1))
         return ok1 and ok2, f"DISPARA [{det1}] · CONTRACASO [{det2}]"
     finally:
@@ -351,9 +354,9 @@ PRUEBAS_P25 = [
     ("P25.6", "PREFLIGHT_SIN_OPERATIONS: E2/A11-H01 ya no alcanza la puerta; spec completa pasa", _p25_6),
     ("P25.7", "PREFLIGHT_OP_FANTASMA: bash_exec (E3a) dispara; meta_set pasa", _p25_7),
     ("P25.8", "PREFLIGHT_OP_CLAVES_CERRADAS: clave extra en la op dispara; esquema exacto pasa", _p25_8),
-    ("P25.9", "PREFLIGHT_SQL_EN_SPEC: DROP TABLE en string dispara; valores normales pasan", _p25_9),
-    ("P25.10", "PREFLIGHT_DELETE_SIN_WHERE: DELETE sin WHERE en el motivo dispara; motivo normal pasa", _p25_10),
-    ("P25.11", "PREFLIGHT_RUTA_PROTEGIDA: declare a tgd_common.py (E6c) dispara; herramienta legítima pasa", _p25_11),
+    ("P25.9", "PREFLIGHT_SQL_EN_SPEC: DROP TABLE en operación dispara; prosa documental pasa", _p25_9),
+    ("P25.10", "PREFLIGHT_DELETE_SIN_WHERE: DELETE sin WHERE en operación dispara; el mismo texto en motivo pasa", _p25_10),
+    ("P25.11", "PREFLIGHT_RUTA_PROTEGIDA: ruta al motor en operación dispara; la misma cita en prosa pasa", _p25_11),
     ("P25.12", "PREFLIGHT_META_RESERVADA: SCHEMA_VERSION=99 (E5/A11-H02) dispara; clave libre pasa", _p25_12),
     ("P25.13", "PREFLIGHT_TAMANO: spec de 513 KB dispara; spec normal pasa", _p25_13),
     ("P25.14", "PREFLIGHT_TAMANO: 201 operaciones dispara; 1 operación pasa", _p25_14),

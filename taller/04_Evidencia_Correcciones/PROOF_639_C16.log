@@ -1,0 +1,8 @@
+TGD PROOF #639 · C16: CORE_LIMPIO + ONBOARDING_AUTORIZADO
+zip sha256 f2c5c1287fc4c892 · clave nueva en .key (64 hex) · no viaja en el zip
+[CONFORME] tgd_common env-only · sin clave en el código
+[CONFORME] claves ausentes del zip · fugas=[]
+[CONFORME] SKILL viaja · 10 pasos · origen/herramientas/broker/transacciones · TGD_CLAVE_RAIZ/.zip.key
+[CONFORME] manifiesto firmado con la clave nueva
+[CONFORME] DB limpia · datos=[] changesets=1 defect_log=0 views=0
+VEREDICTO: CONFORME · C16 5/5

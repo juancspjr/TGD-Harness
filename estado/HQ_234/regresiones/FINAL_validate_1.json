@@ -1,0 +1,1 @@
+{"veredicto": "ROJO", "n_conformes": 71, "n_total": 72, "rojos": [{"code": "NEW-02", "detalle": "EVIDENCIA_ANCLA_ROTA: la evidencia estable (FIX_REPORTs, changespecs, logs históricos) ≠ firmada — la historia de remediación se reescribió tras la publicación (vector NEW-A) sin re-firmar"}], "gsh": "016324513ff0f351c2d45e1cf6208a9d6e3b9fb0cb5d99c28b4fbedd661b9c82", "toctou": false}

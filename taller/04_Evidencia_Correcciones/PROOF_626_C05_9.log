@@ -1,0 +1,9 @@
+TGD PROOF #626 · arbol=vivo · CRIT-065-1 (C05 9/9)
+fuente: estado/C1_7_FORMAS.json · criterios[139] · ventana: {"total": 212, "por_grupo": {"E": 132, "B": 6, "A": 67, "C": 2, "D": 5}, "por_estado": {"PLANTILLA_NO_EJECUTADA": 132, "
+live: jev=13 broker=8 · publicado: jev=7 broker=8
+[CONFORME] live 13/8 vs 7/8 -> True (esperado True)
+[CONFORME] broker 9 (tampered) -> False (esperado False)
+[CONFORME] jev 6 (bajo lo publicado) -> False (esperado False)
+[CONFORME] texto publicado -> True (esperado True)
+[CONFORME] PDR-041 0 lectores -> True (esperado True)
+VEREDICTO: CONFORME · conteos conservados; 0 lectores PDR-041; C05 9/9

@@ -1,0 +1,28 @@
+[CONFORME] TGD #83 · 12 aserciones residuales medidas una a una en copia SB83 (baseline validate 62/62).
+
+[CAUSA 1] P24.9 · mis parches de #937 generaban código Python inválido:
+  coma final: "log='...log', " → log era TUPLA → G.construir nunca corría → R14.
+  escape: write('[CONFORME] ... proof\n') → salto literal dentro del literal → SyntaxError.
+  bateria: str(bateria) quedaba como nombre libre en el snippet → NameError.
+  Comando: python -B -c "import tgd_battery_f9 as F; F._p24_9_ciclo_capacidades()"
+  Antes: PREFLIGHT_RENDIMIENTO_SIN_DECLARACION → PREFLIGHT_IMPACTO_EXIGIDO.
+  Después (SB83): True · capability_declare → scan VERDE → retire → H07 (A9-D08 cerrado).
+
+[CAUSA 2] P25.19 · _BASE de fixtures P25 sin rentabilidad → aviso RENDIMIENTO_NO_DECLARADO rompe «padre real sin avisos».
+  Antes: False. Después (SB83 con rentabilidad en _BASE): True.
+
+[CAUSA 3] P29–P34 · tgd_battery.py:757 devolvía el veredicto de TODA la familia para cada pid.
+  Medido: F16 --json → 5/6 conformes; 5 detalles decían CONFORME pero contaban FALLA.
+  Después (SB83 con veredicto por pid): 6/6, P31 es el único fallo real.
+
+[CAUSA 4] P31 · tgd_pattern_arbiter._siguiente_paso() leía <workspace>/registro/VERIFICACIONES.jsonl sin guard; en copia efímera FileNotFoundError → --escanar abortaba → marca=False.
+  Salida literal: FileNotFoundError: ...\p29_drift_...\registro\VERIFICACIONES.jsonl
+  Después (SB83 con guard + None): P31 True · drift → marca(1) → re-extrae(1) → validate base.
+
+[CAUSA 5] P24.6/P24.7/P25.23/P27.13 · PATTERN exigía verif_paso en changesets nuevos de copia, donde no existe cadena que lo ancle, y la excepción 1..933 no estaba presente en la copia.
+  Después (SB83 con excepción portable + salto de verif_paso sin registro): P24.6 True, P24.7 True.
+
+[REFUTACIÓN PARCIAL AL AUDITOR]
+  Su hipótesis «falta estado/EXCEPCION_ARBITRO_825.json en las copias» es CIERTA pero INSUFICIENTE: al inyectar sólo ese archivo, P24.6 seguía ROJO por PATTERN_VARIANTE_PENDIENTE sobre el changeset #938 (faltan ['verif_paso']), fuera de la ventana 1..933. Además P31 fallaba por registro/VERIFICACIONES.jsonl, no por la excepción. Se corrige la clase completa: copias efímeras sin insumos de workspace.
+
+[NO FABRICADO] Ningún ID, recibo ni veredicto inventado; todas las salidas son de ejecución real en SB83.

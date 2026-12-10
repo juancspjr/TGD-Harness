@@ -1,0 +1,9 @@
+TGD PROOF #658 · cierre de los rojos del #657 (H4/H07/GATE-PLAN/ADV)
+[CONFORME] H4 · check_54 con el parche: 0 bloqueante(s) (90 avisos H7/H8/H10) — el regex con backslash se sustituyó por nombre.startswith/endswith
+[CONFORME] guard · CIERRE_655+656 sigue disparando VERIF_REG_CIERRE_NID (el guard del #657 no se relajó)
+[CONFORME] sandbox² #658 · A==B GSH  · changeset 658 · 4 ops · vivo intacto=True
+[CONFORME] H07 · ADR-161 tiene arista ADR-161 -implementa-> CIERRE-INMUTABLE (entidad declarada); 0 huérfanos
+[CONFORME] GATE-PLAN · tareas CIERRE-657 y CIERRE-658 completadas en F22-Q-V9 con changeset_id 657/658
+[CONFORME] ANTI-HARDCODEO · 0 bloqueante(s) en la copia con el parche
+[REGISTRADO] en la copia sin re-firma quedan H01/NEW-02/SPEC-ANCLA/ADV/PANEL: son los rojos de publicación, se cierran en el vivo con vistas+manifest+mapa+test findings
+VEREDICTO: CONFORME · sandbox² A==B y los 3 checks estructurales verdes; rojos de publicación declarados

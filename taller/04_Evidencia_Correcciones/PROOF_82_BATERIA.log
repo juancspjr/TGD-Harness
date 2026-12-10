@@ -1,0 +1,30 @@
+TGD #82 · causa raíz de la batería 38/97 medida en copia (SB82), sin tocar el vivo.
+
+[CONFORME] 7/7 pruebas representativas recuperadas en copia; causa R14 reproducida con comando y salida literal.
+
+[REFUTACIÓN AL AUDITOR] Hipótesis «R14 cae: PREFLIGHT_RENDIMIENTO 0 veces en PACKAGE_FINAL.out» → CAE.
+  Comando: cd taller; python -B -c "import sys; sys.path.insert(0,'01_Motor_SSoT'); import tgd_battery_f10 as F; print(F._p24_8_manifesto_vs_drift())"
+  Salida literal: (False, 'el sync de preparación abortó: exit 1 · BLIGATORIO: la pared rechaza esta spec (PREFLIGHT_RENDIMIENTO_SIN_DECLARACION) — el amend no aplica nada sin preflight (D13P-07, ADR-026 §2)')
+  Razón de la cifra 0: tgd_battery_f10.py:474 trunca la salida a los últimos 140 caracteres; el código quedó fuera del log. La fuente manda.
+
+[CAUSA RAÍZ] tgd_spec_gob.construir() emitía specs sin `rentabilidad`; R14 (tgd_preflight.py:871-877) rechaza toda spec con `contract_sync=True` y sin esa declaración. 109 specs post-#825, 103 sin rentabilidad.
+  Candidato ModuleNotFoundError (20× en PACKAGE_FINAL.out): SECONDARIO — al pasar la pared desaparece en las pruebas re-ejecutadas; los módulos tgd_graph.py y tgd_json_out.py existen.
+
+[PRUEBA EN COPIA] sandbox/SB82 (copia WAL-safe de taller, anclada por suma).
+  Parche A: tgd_spec_gob.construir declara `rentabilidad` para specs de fixture (sin debilitar R14).
+  Parche B: tgd_battery_f9._completar_spec usa log único por batería (evita PREFLIGHT_BATTERY_LOG_REUTILIZADO).
+  Resultados (ejecución real en la copia):
+    P23.8  OK  re-siembra YA_SEMBRADA, exit 0, 42 patrones intactos
+    P23.10 OK  bóveda campos nuevos, 0 tokens prohibidos
+    P23.12 OK  diferencial bayesiana, CAP-007 primero (peso 0.9286)
+    P24.2  OK  segundo log del mismo par aborta USAGE_DOUBLE_LOG
+    P24.4  OK  denominador 855/855 sin huecos
+    P24.8  OK  manifiesto REHÚSA CONTRACT_DRIFT_PUBLICACION y re-firma tras restaurar
+    P24.10 OK  spec sin expect_hash → SPEC_SIN_EXPECT_HASH; estelado → STATE_OUTDATED
+  7/7 representativos recuperados con el parche; 0/7 antes del parche (P24.8 reproducido arriba).
+
+[NEGATIVA] Sin el parche A, P24.8 → PREFLIGHT_RENDIMIENTO_SIN_DECLARACION (fallo reproducido). Con el parche A, P24.8 → CONFORME. No es irreparable: es parche no aplicado.
+
+[COTAS] Superior: ADR-046/048 GATE-PLAN; R14 admite defecto medido no reservado. Inferior: tgd_spec_gob.construir → todos los fixtures de batería; 7 call-sites medidos. Horizontal: mismos escritores de specs de fixture en f8/f9/f10/f11b/f11d — todos pasan por G.construir.
+
+[NO FABRICADO] Ningún ID, recibo, sha de prueba ni veredicto inventado: toda salida es de ejecución real en copia.

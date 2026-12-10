@@ -1,0 +1,8 @@
+PROOF_GARANTIAS_1165
+[CONFORME] sin entrega no exige recibo
+[CONFORME] autocertificación ROJA
+[CONFORME] JSON sintético no es recibo nativo
+[CONFORME] verificador nativo registrado puede confirmar
+[CONFORME] verificador negativo no produce VERDE
+[CONFORME] microtest no afirma red denegada
+VEREDICTO=CONFORME

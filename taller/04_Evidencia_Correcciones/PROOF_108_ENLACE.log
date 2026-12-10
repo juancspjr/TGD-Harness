@@ -1,0 +1,12 @@
+[CONFORME] TGD #108 · 20 enlaces ejecutados a C04.
+
+[MEDICIÓN] interconexion_criterios 192/285 = 0,6737 -> 212/285 = 0,7439.
+[20 códigos] CRIT-021-1, CRIT-022-1, CRIT-023-1, CRIT-024-1, CRIT-025-1,
+CRIT-026-1, CRIT-027-1, CRIT-028-1, CRIT-029-1, CRIT-030-1, CRIT-031-1,
+CRIT-032-1, CRIT-034-1, CRIT-034-10, CRIT-034-11, CRIT-034-12, CRIT-034-13,
+CRIT-034-14, CRIT-034-15, CRIT-034-16.
+[ESTADO] los 20 son EJECUTADO; C04 COMPLETA exige N/N y lo cumple; gsh_prueba/
+ventana/evidencia se preservan; funcional no cambia.
+[NEGATIVA] Un enlace a PLANTILLA en C04 COMPLETA aborta por
+CAPACITY_COMPLETA_SIN_N_N (REG.upsert). No se toca motor ni batería.
+[NO FABRICADO] Códigos/estados del SSoT; seed CAPACIDADES_108_C04.json.

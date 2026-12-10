@@ -1,0 +1,4 @@
+[CONFORME] microtest hijo fresco ok_global=True regresion=[] fundacion={'commit': True} legitimo={'commit': True} ataques=9/9
+[CONFORME] microtest taller copia fundacion={'commit': True} legitimo={'commit': True} ataques=9/9 (veredicto regresion SPEC-ANCLA pre-amend = drift interim de contratos del propio fix)
+[CONFORME] derivar_grafo FK-seguro: fundacion+legitimo COMMIT en hijo fresco (antes IntegrityError FK ref_decision ADR-030/033)
+BATERÍA sandbox slice F: 3/3 conformes

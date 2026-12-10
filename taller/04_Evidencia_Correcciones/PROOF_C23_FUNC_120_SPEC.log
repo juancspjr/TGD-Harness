@@ -1,0 +1,20 @@
+[CONFORME] TGD #1048 · C23-FUNC especificado; el veredicto del juez queda pendiente.
+
+[MEDICIÓN] C23: 7/7 criterios EJECUTADO de separación de roles; 0 implementación de
+"jueces de contexto acumulativo" (tgd_orchestrator.py y tgd_roles.py no contienen
+"contexto" ni "acumul"). Un VERDE ahora sería una certificación parcial.
+
+[DECISIÓN] No se emite veredicto. Se especifica C23-FUNC-120:
+- juez de contexto determinista sobre audit_sessions + audit_reasoning + audit_findings
+  + el acta de roles;
+- regla CONTEXTO_COMPLETO / CONTEXTO_INCOMPLETO con 1 benigno y 5 hostiles;
+- integración como aviso y luego bloqueo, con contrato AST y batería;
+- cierre: C23-FUNC + 7/7 + veredicto del juez independiente -> funcion 22/23 = 0,9565.
+
+[ESTADO] funcion 21/23 = 0,9130; leyes 259/285 = 0,9088; compuesto 0,9088.
+Este ciclo no mueve el faro: prepara el siguiente (implementación o veredicto).
+
+[NEGATIVA] Declarar C23 VERDE con el proof de roles de 743 B, simular al juez o
+excluir C09 de la fórmula de funcion serían falsos positivos; no se hace.
+[NO FABRICADO] Conteos de criterios y ausencia de implementación medidos en el SSoT
+y en los módulos; el veredicto no se inventa.

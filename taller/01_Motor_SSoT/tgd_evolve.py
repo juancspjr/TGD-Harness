@@ -114,50 +114,86 @@ def _compilar_boveda(staging):
     return vault_path, n
 
 
+def _migrados_vivos():
+    try:
+        _c = C.connect(readonly=True)
+        _f = _c.execute("SELECT value FROM ssot_meta WHERE key='ADAPTER_MIGRADOS'").fetchone()
+        C.cerrar_lector(_c)
+        return _f[0] if _f else "[]"
+    except Exception:
+        return "[]"
+
+
+_MIGRADOS_VAL = _migrados_vivos()
+
+
+def _schema_vivo():
+    try:
+        _c = C.connect(readonly=True)
+        _f = _c.execute("SELECT value FROM ssot_meta WHERE key='SCHEMA_VERSION'").fetchone()
+        C.cerrar_lector(_c)
+        return str(_f[0]) if _f else None
+    except Exception:
+        return None
+
+
+_SCHEMA_VIVO = _schema_vivo()
+
+
+def schema_coincide(actual, esperado):
+    """El n?cleo s?lo nace con el esquema vivo del padre; ausencia no coincide."""
+    return actual is not None and str(actual) == str(esperado)
+
+
 def _construir_db(staging, dump_esquema):
-    """Crea la base del núcleo con el PROPIO motor del núcleo (clave nueva):
-    esquema vivo (con SCHEMA_V3), ssot_meta de fundación + SCHEMA_VERSION=3,
-    sello, guard total (60 disparadores), contratos AST y changeset de
-    fundación — en UNA sesión atómica."""
+    """Crea el núcleo con schema v15 y génesis en UNA transacción real.
+
+    El dump se ejecuta dentro de BEGIN IMMEDIATE; no hay commit intermedio. Si
+    contratos, changeset, raíz de artefactos o génesis fallan, toda la fundación
+    revierte y el staging se descarta.
+    """
+    schema_nucleo = max(int(_SCHEMA_VIVO or 0), C.SCHEMA_VERSION_SOPORTADA)
     codigo = (
         "import sys\n"
         "sys.path.insert(0, '01_Motor_SSoT')\n"
         "import tgd_common as C\n"
         "import tgd_contract_scan as S\n"
         "conn = C.connect()\n"
-        "C._DDL_PERMITIDO += 1  # fase 12 (A11-H05): ventana DDL de la fundación\n"
-        "conn.executescript(open(" + repr(dump_esquema) + ", encoding='utf-8').read())\n"
-        "C._DDL_PERMITIDO -= 1\n"
+        "C._DDL_PERMITIDO += 1\n"
+        "try:\n"
+        "    conn.executescript('BEGIN IMMEDIATE;\\n' + open(" + repr(dump_esquema) + ", encoding='utf-8').read())\n"
+        "finally:\n"
+        "    C._DDL_PERMITIDO -= 1\n"
+        "conn.execute(\"INSERT INTO ssot_meta VALUES ('TX_OWNER', ?)\", (C.nuevo_token_tx(),))\n"
         "conn.execute(\"INSERT INTO ssot_meta VALUES ('GLOBAL_STATE_HASH', '')\")\n"
         "conn.execute(\"INSERT INTO ssot_meta VALUES ('SSOT_VERSION', '3.0')\")\n"
-        # F22-I (ADR-037): el núcleo nace con el esquema VIVO del padre
-        # (v9, enum 'usa') y su motor lo soporta — la afirmación '4' era de
-        # la era ADR-019/v4 y dejaba el hijo en MONO ROJO (downgrade).
-        # F22-C (CS-B, ADR-035): v10 — el enum de rol de impact_analyses
-        # con 'dependiente_transitivo' vive en el esquema del núcleo.
-        "conn.execute(\"INSERT INTO ssot_meta VALUES ('SCHEMA_VERSION', '10')\")\n"
+        "conn.execute(\"INSERT INTO ssot_meta VALUES ('SCHEMA_VERSION', " + repr(schema_nucleo) + ")\")\n"
         "conn.execute(\"INSERT INTO ssot_meta VALUES ('FUNDACION', "
         + repr(datetime.date.today().isoformat()) + ")\")\n"
-        "conn.execute(\"INSERT INTO ssot_meta VALUES ('TX_OWNER', '')\")\n"
-        # F16 (ADR-027 §11 N6b): PROYECTO_ID del HIJO (valor nuevo, hash anónimo
-        # del basename del núcleo) — la columna proyecto_id (ALTER nº 10)
-        # referencia una clave que existe en el hijo.
+        "conn.execute(\"INSERT INTO ssot_meta VALUES ('ADAPTER_MIGRADOS', ?)\", "
+        + repr((_MIGRADOS_VAL,)) + ")\n"
         "import tgd_telemetry as _T\n"
         "conn.execute(\"INSERT INTO ssot_meta VALUES ('PROYECTO_ID', ?)\", "
         "(_T.proyecto_id_anon('TGD_Core_Evolution'),))\n"
         "C.sellar_app_id(conn)\n"
-        "conn.commit()\n"
-        "C.crear_guard_triggers(conn)\n"
-        "conn.commit()\n"
+        "import tgd_amend_ops as _O15\n"
         "h0 = C.state_hash(conn)\n"
-        "C.abrir_sesion_escritura(conn)\n"
+        "conn.execute(\"UPDATE ssot_meta SET value=? WHERE key='GLOBAL_STATE_HASH'\", (h0,))\n"
+        "_O15.preparar_schema_v15(conn, fundacion=True)\n"
+        "C.crear_guard_triggers(conn)\n"
         "n = S.sincronizar(conn, '01_Motor_SSoT')\n"
         "h1 = C.state_hash(conn)\n"
-        "conn.execute(\"INSERT INTO changesets (ts, motivo, state_hash_before, state_hash_after, "
+        "import json, hashlib\n"
+        "cid = conn.execute(\"INSERT INTO changesets (ts, motivo, state_hash_before, state_hash_after, "
         "cambios, estado) VALUES (datetime('now'), ?, ?, ?, ?, 'aplicado')\",\n"
-        "             ('Fundacion del nucleo evolutivo (tgd_evolve): esquema vivo completo v4 "
-        "(domain_bindings + system_patterns + telemetria gobernada ADR-019), contratos AST, clave "
-        "raiz nueva, sin datos del proyecto, con boveda de patrones', h0, h1, n))\n"
+        "             ('Fundacion del nucleo evolutivo (tgd_evolve): esquema v15, contratos AST, "
+        "clave raiz nueva, sin datos del proyecto, con boveda y genesis exacto', h0, h1, n)).lastrowid\n"
+        "spec_fund = {'spec_version':'1.0','expect_hash':h0,'motivo':'Fundacion del nucleo evolutivo',"
+        "'operations':[],'contract_sync':True,'fundacion':{'schema':" + repr(schema_nucleo) + ",'contratos':n}}\n"
+        "spec_json = json.dumps(spec_fund, ensure_ascii=False, sort_keys=True, separators=(',',':'))\n"
+        "spec_sha = hashlib.sha256(spec_json.encode('utf-8')).hexdigest()\n"
+        "conn.execute(\"INSERT INTO changeset_spec (changeset_id,spec_sha256,spec_json,ts) "
+        "VALUES (?,?,?,datetime('now'))\", (cid,spec_sha,spec_json))\n"
         "conn.execute(\"UPDATE ssot_meta SET value=? WHERE key='GLOBAL_STATE_HASH'\", (h1,))\n"
         "C.cerrar_sesion_escritura(conn)\n"
         "C.checkpoint_cerrado(conn)\n"
@@ -183,8 +219,8 @@ def _verificar(staging, clave_origen: bytes):
                         raise RuntimeError(f"la clave raíz del proyecto ORIGEN aparece en "
                                            f"{nombre} — el núcleo NO puede salir con ella")
         # (2) tablas gobernadas vacías (excepto contracts) y diarios limpios
-        import sqlite3
-        conn = sqlite3.connect(os.path.join(copia, "02_Base_Datos", "tgd_core.db"))
+        import tgd_persistence_adapter as _PERS
+        conn = _PERS.connect(readonly=False, raiz=copia)
         for tabla, _orden in C.TABLES:
             if tabla == "contracts":
                 continue
@@ -219,18 +255,36 @@ def _verificar(staging, clave_origen: bytes):
                     raise RuntimeError(f"{tabla_audit} tiene {n} fila(s): el diagnóstico del "
                                        "proyecto origen NO viaja en el núcleo (mismo régimen que "
                                        "changeset_outcome, ADR-019 §2e / ADR-024)")
+        if conn.execute("SELECT COUNT(*) FROM checkpoint_blocks").fetchone()[0] != 1:
+            raise RuntimeError("el núcleo debe nacer con exactamente un bloque génesis")
+        genesis = conn.execute(
+            "SELECT block_id,seq,kind,mode,prev_hash,origen_tipo,origen_id,cuerpo_json "
+            "FROM checkpoint_blocks").fetchone()
+        try:
+            cuerpo_genesis = json.loads(genesis[7]) if genesis else None
+        except (TypeError, ValueError):
+            cuerpo_genesis = None
+        if (not genesis or genesis[:7] != ("CP-GENESIS-15", 1, "journal", "hash",
+                                           "0" * 64, "migracion", "v15")
+                or not isinstance(cuerpo_genesis, dict)
+                or cuerpo_genesis.get("cobertura") != []):
+            raise RuntimeError("CHECKPOINT_GENESIS_INVALID: el núcleo no nace con el génesis exacto")
+        if conn.execute("SELECT COUNT(*) FROM checkpoint_coverage").fetchone()[0] != 0:
+            raise RuntimeError("el núcleo no puede heredar cobertura de diarios del proyecto")
+        if conn.execute("SELECT COUNT(*) FROM checkpoint_artifacts").fetchone()[0] != 0:
+            raise RuntimeError("el núcleo no puede heredar artefactos de evidencia del proyecto")
         v_esquema = conn.execute(
             "SELECT value FROM ssot_meta WHERE key='SCHEMA_VERSION'").fetchone()
-        # F22-I (ADR-037) / F22-C (ADR-035): la versión de nacimiento es
-        # la del esquema VIVO que el núcleo monta (v10 desde CS-B; era
-        # 4/ADR-019, 9/F22-I).
-        if v_esquema is None or str(v_esquema[0]) != "10":
-            raise RuntimeError(f"el núcleo debe nacer con SCHEMA_VERSION=10 "
-                               f"(esquema vivo del padre, ADR-037/035): {v_esquema}")
+        # La versi?n de nacimiento debe coincidir con el esquema VIVO del
+        # padre, derivado antes del vaciado (sin literal hist?rico).
+        schema_esperado = max(int(_SCHEMA_VIVO or 0), C.SCHEMA_VERSION_SOPORTADA)
+        if not schema_coincide(v_esquema[0] if v_esquema else None, schema_esperado):
+            raise RuntimeError(f"el núcleo debe nacer con SCHEMA_VERSION={schema_esperado} "
+                               f"(schema soportado/derivado del padre, ADR-037/035): {v_esquema}")
         conn.close()
         # (3) raíz de confianza VERDE; checks de datos ROJO por diseño (H20)
         cv, ov = _correr([sys.executable, "01_Motor_SSoT/tgd_validate.py"], cwd=copia)
-        for nuevo in ("NEW-01", "NEW-02", "NEW-03", "NEW-06"):
+        for nuevo in ("NEW-01", "NEW-02", "NEW-03", "NEW-06", "CHECKPOINTS"):
             if f"[VERDE] {nuevo}" not in ov:
                 raise RuntimeError(f"la raíz de confianza del núcleo no nace VERDE: {nuevo}\n"
                                    f"{ov[-600:]}")
@@ -311,6 +365,8 @@ def _verificar(staging, clave_origen: bytes):
                                               "tgd_connections_check.py",
                                               "tgd_connections_index.py",
                                               "tgd_tasks_check.py",
+                                               "tgd_checkpoints.py",
+                                               "tgd_debt_governance.py",
                                               "tgd_diagnostic_check.py",
                                               # F22-Q-T12 F4 (ADR-053): el
                                               # orquestador del cierre canónico
@@ -413,12 +469,13 @@ def main():
     os.makedirs(os.path.join(staging, "01_Motor_SSoT"))
     os.makedirs(os.path.join(staging, "02_Base_Datos"))
     os.makedirs(os.path.join(staging, "03_Documentacion_Vistas"))
+    os.makedirs(os.path.join(staging, "04_Evidencia_Correcciones"))
     try:
         # 0) volcar el ESQUEMA VIVO (DDL completo con SCHEMA_V4 — incluye las
         #    tablas de telemetría VACÍAS de filas: se crean aquí, la fundación
         #    del núcleo no lleva eventos del proyecto origen)
-        import sqlite3
-        con_r = sqlite3.connect(f"file:{C.DB_PATH}?mode=ro", uri=True)
+        import tgd_persistence_adapter as _PERS
+        con_r = _PERS.connect(readonly=True)
         ddl = [f[0] + ";" for f in con_r.execute(
             "SELECT sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' "
             "AND sql IS NOT NULL ORDER BY name")]

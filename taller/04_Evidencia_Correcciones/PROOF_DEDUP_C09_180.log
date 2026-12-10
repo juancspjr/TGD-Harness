@@ -1,0 +1,6 @@
+[CONFORME] TGD #1117 ? dedup real C09?C20.
+
+[EVIDENCIA] C09 y C20 comparten 15/15 criterios; C09 ten?a 4 ?nicos (CAFE_ESCRITOR_UNICO, CAFE_NADA_SQL_LIBRE, CANON_REQ_UNMAPPED, SOURCE_CITATION_MISSING), absorbidos por C20; C20 queda 19/19.
+[RETIRO] C09 pasa a RETIRADA; no se borra la fila ni la historia.
+[DENOMINADORES] tgd_faro y CAP-01 excluyen RETIRADA; funcion 22/22 = 1,0.
+[NEGATIVA] Si C09 sigue contando, funcion queda 22/23; el check lo detecta.

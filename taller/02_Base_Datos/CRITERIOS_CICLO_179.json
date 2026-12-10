@@ -1,0 +1,10 @@
+{
+ "version": "ciclo-179",
+ "capacidades": [],
+ "criterios_estado": {
+  "F13-TECHO-52K-NOTA": [
+   "EJECUTADO",
+   "PROOF_F13TECHO_179.log"
+  ]
+ }
+}

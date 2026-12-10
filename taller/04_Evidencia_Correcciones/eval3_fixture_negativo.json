@@ -1,0 +1,51 @@
+{
+ "dominio": "fixture_negativo",
+ "titulo": "Fixture EVAL3 · negativa que no produce ROJA",
+ "descripcion": "Descriptor de prueba: R-NEG-01 declara una mutación que NO viola la regla. EVAL3 debe REFUTAR la regla y el runner debe abortar el plan; sin ROJA observada no hay EJECUTADO.",
+ "fecha": "2026-12-02",
+ "proponente": "prueba@eval3",
+ "evaluador": {
+  "id": "prueba-evaluador@eval3",
+  "nivel_probatorio": "medicion_reproducible",
+  "instrumentos": ["mutación declarada sin efecto"]
+ },
+ "fuentes": [
+  {
+   "nombre": "pares",
+   "clase": "inline",
+   "contenido": "clave,valor\nK1,1\nK2,2"
+  }
+ ],
+ "ingesta": {
+  "primera_fila_es_datos": false,
+  "tablas": [
+   {
+    "tabla": "pares",
+    "columnas": ["clave", "valor"],
+    "tipos": ["TEXT", "INTEGER"],
+    "fuente": "pares"
+   }
+  ]
+ },
+ "reglas": [
+  {
+   "codigo": "R-NEG-01",
+   "regla": "todo valor positivo",
+   "tipo": "sql",
+   "cotejo_sql": "SELECT COUNT(*) FROM pares WHERE valor <= 0",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM pares",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": ["UPDATE pares SET valor = 2 WHERE clave = 'K1'"],
+    "esperado_min": 1
+   }
+  }
+ ],
+ "patrones_contrato": {
+  "inline": {
+   "simbolos": {"pares": "pares"},
+   "reglas_min": 1
+  }
+ }
+}

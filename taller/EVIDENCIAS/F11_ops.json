@@ -1,0 +1,195 @@
+{
+ "generado": "2026-11-27T03:36:33.662341+00:00",
+ "gsh": "70e161f3d5e13b68e48ac2c2b4b491d9c30e9b6527f8bc96cb1b74e04507d824",
+ "manuales": [
+  "CARGA_IDEAS.md",
+  "CUSTODIA.md",
+  "EVASION.md",
+  "VISION_HOLISTICA.md",
+  "WINDOWS_11.md"
+ ],
+ "bloques": [
+  {
+   "manual": "CARGA_IDEAS.md",
+   "bloque": 1,
+   "comando": [
+    "python",
+    "-B",
+    "-c",
+    "import sys;sys.path.insert(0,'01_Motor_SSoT');import tgd_amend as A;print(sorted(A.OPERACIONES))"
+   ],
+   "exit": 0,
+   "archivo_salida": "EVIDENCIAS/F11_outputs/CARGA_IDEAS_1.log",
+   "salida_sha256": "e24456fb3a832882cf88c98880b3dfeff5a83b0b4e4d33a9a73e84544b49b636",
+   "bytes": 625,
+   "salida_tail": "['absorcion_abrir', 'absorcion_cerrar', 'bindings_upsert', 'capability_declare', 'capability_retire', 'capability_upsert', 'capability_ventana', 'contract_sync', 'criteria_insert', 'debt_insert', 'debt_update', 'decision_retire', 'decision_upsert', 'delivery_insert', 'delivery_update', 'dependency_a"
+  },
+  {
+   "manual": "CARGA_IDEAS.md",
+   "bloque": 2,
+   "comando": [
+    "python",
+    "-B",
+    "01_Motor_SSoT/tgd_preflight.py",
+    "--help"
+   ],
+   "exit": 0,
+   "archivo_salida": "EVIDENCIAS/F11_outputs/CARGA_IDEAS_2.log",
+   "salida_sha256": "5423be85d225391f18beaedbe4f9e9f888cba7aabef43ec03ca504ed3ab1beb7",
+   "bytes": 808,
+   "salida_tail": "                        sale"
+  },
+  {
+   "manual": "VISION_HOLISTICA.md",
+   "bloque": 1,
+   "comando": [
+    "python",
+    "-B",
+    "01_Motor_SSoT/tgd_generate_views.py"
+   ],
+   "exit": 0,
+   "archivo_salida": "EVIDENCIAS/F11_outputs/VISION_HOLISTICA_1.log",
+   "salida_sha256": "8c227fa5449b0cf143ba3412d8f7c653dca405affa254f818401244e32f963f6",
+   "bytes": 1536,
+   "salida_tail": "[VIEWS] publicación registrada ANTES del render y anclada (16 rutas con sha256; una sola corrida — NEW-H cerrado, H09: contadores vivos)."
+  },
+  {
+   "manual": "VISION_HOLISTICA.md",
+   "bloque": 2,
+   "comando": [
+    "python",
+    "-B",
+    "01_Motor_SSoT/tgd_contract_scan.py",
+    "--verificar"
+   ],
+   "exit": 0,
+   "archivo_salida": "EVIDENCIAS/F11_outputs/VISION_HOLISTICA_2.log",
+   "salida_sha256": "ab5b54c8ed4c6978784e0a621590cd3d2a7e43853cbe03df9100ff7f9690938e",
+   "bytes": 187,
+   "salida_tail": "VEREDICTO: VERDE — contratos AST: 0 drift(s) de código del motor contra el ancla firmada"
+  },
+  {
+   "manual": "VISION_HOLISTICA.md",
+   "bloque": 3,
+   "comando": [
+    "python",
+    "-B",
+    "01_Motor_SSoT/tgd_manifest.py",
+    "--publicar"
+   ],
+   "exit": 0,
+   "archivo_salida": "EVIDENCIAS/F11_outputs/VISION_HOLISTICA_3.log",
+   "salida_sha256": "c1103bf3005e28d91e02e8285438f36b855432c6f30f6137041ff0158bc4dc38",
+   "bytes": 1411,
+   "salida_tail": "   firma HMAC-SHA256                   : 515bc5ae146416cd…"
+  },
+  {
+   "manual": "EVASION.md",
+   "bloque": 1,
+   "comando": [
+    "python",
+    "-B",
+    "../herramientas_externas/proof_garantias_1165.py"
+   ],
+   "exit": 0,
+   "archivo_salida": "EVIDENCIAS/F11_outputs/EVASION_1.log",
+   "salida_sha256": "abb4f3383360bc02ea2675df9c3b3652d51923c583207c067b480d079773a2f4",
+   "bytes": 99,
+   "salida_tail": "{\"ok\": true, \"proof\": \"taller\\\\04_Evidencia_Correcciones\\\\PROOF_GARANTIAS_1165.log\", \"bytes\": 319}"
+  },
+  {
+   "manual": "EVASION.md",
+   "bloque": 2,
+   "comando": [
+    "python",
+    "-B",
+    "../herramientas_externas/proof_faro_hardgate_1160.py"
+   ],
+   "exit": 0,
+   "archivo_salida": "EVIDENCIAS/F11_outputs/EVASION_2.log",
+   "salida_sha256": "ad1b8d9b576a3ce3c7207e93c2e0c040d8d6c4f69a5bf0af6efc984291dcee70",
+   "bytes": 103,
+   "salida_tail": "{\"ok\": true, \"proof\": \"taller\\\\04_Evidencia_Correcciones\\\\PROOF_FARO_HARDGATE_1160.log\", \"bytes\": 212}"
+  },
+  {
+   "manual": "CUSTODIA.md",
+   "bloque": 1,
+   "comando": [
+    "python",
+    "-B",
+    "../herramientas_externas/tgd_restore_verde.py",
+    "--help"
+   ],
+   "exit": 0,
+   "archivo_salida": "EVIDENCIAS/F11_outputs/CUSTODIA_1.log",
+   "salida_sha256": "d9da6acdb39055a38c018c0848b6142d413d4bdef36433e79cdddb7b3d3f59bc",
+   "bytes": 246,
+   "salida_tail": "  --dry-run"
+  },
+  {
+   "manual": "CUSTODIA.md",
+   "bloque": 2,
+   "comando": [
+    "python",
+    "-B",
+    "../herramientas_externas/tgd_sandbox_cleanup.py",
+    "--ultimos",
+    "3"
+   ],
+   "exit": 0,
+   "archivo_salida": "EVIDENCIAS/F11_outputs/CUSTODIA_2.log",
+   "salida_sha256": "eb0c18603d64a828b1e919eb1f47d43d22ef21e91e9a8e26eab13f2af6f5b67a",
+   "bytes": 989,
+   "salida_tail": "  candidato SB1181X (555177740 B, 16757 archivos)"
+  },
+  {
+   "manual": "WINDOWS_11.md",
+   "bloque": 1,
+   "comando": [
+    "python",
+    "-B",
+    "01_Motor_SSoT/tgd_validate.py",
+    "--json",
+    "--sin-diario"
+   ],
+   "exit": 0,
+   "archivo_salida": "EVIDENCIAS/F11_outputs/WINDOWS_11_1.log",
+   "salida_sha256": "057e3ba5b778fc30dfc819a35e2b5034be323999d255fdbbf084c44af07d8a3f",
+   "bytes": 21283,
+   "salida_tail": "[MEDICION] --sin-diario: diario no escrito (defect_log intacto)"
+  },
+  {
+   "manual": "WINDOWS_11.md",
+   "bloque": 2,
+   "comando": [
+    "python",
+    "-B",
+    "01_Motor_SSoT/tgd_manifest.py",
+    "--verificar"
+   ],
+   "exit": 0,
+   "archivo_salida": "EVIDENCIAS/F11_outputs/WINDOWS_11_2.log",
+   "salida_sha256": "3d8e5b70046beef511a3cb7a25e576c68ed7dae0d658da8465d2385a4a3a8963",
+   "bytes": 582,
+   "salida_tail": "[MANIFEST] VERDE: firma HMAC-SHA256 verificada ANTES de leer; anclas conformes: estado 70e161f3d5e1…, sello, 69 contratos del motor, 16 vistas, 18 tablas gobernadas, diario de changesets completo, diarios del juez anclados (prefijo de defect_log, ssot_meta sin TX_OWNER, tabla views), 614 archivos de"
+  },
+  {
+   "manual": "WINDOWS_11.md",
+   "bloque": 3,
+   "comando": [
+    "python",
+    "-B",
+    "01_Motor_SSoT/tgd_package.py",
+    "--solo-pruebas"
+   ],
+   "exit": 0,
+   "archivo_salida": "EVIDENCIAS/F11_outputs/WINDOWS_11_3.log",
+   "salida_sha256": "96a06667455c710b79fcc43efacf6ee1f348e318a5b223c75132043694cc7acb",
+   "bytes": 26529,
+   "salida_tail": "BATERÍA: 97/97 conformes"
+  }
+ ],
+ "total_bloques": 12,
+ "conformes": 12,
+ "regla": "todos los bloques ejecutados y exit 0; SHA de salida persistido"
+}

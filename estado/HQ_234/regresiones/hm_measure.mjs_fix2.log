@@ -1,0 +1,22 @@
+﻿node : node:internal/modules/run_main:107
+En línea: 1 Carácter: 123
++ ... easure.mjs','hl_measure.mjs','ho_measure.mjs')){ node $s 2>&1 | Out-F ...
++                                                      ~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (node:internal/modules/run_main:107:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    triggerUncaughtException(
+    ^
+
+page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-next-need]:not([disabled])') to be visible[22m
+
+    at C:\Users\juancarlos\TGD\estado\FRONTEND_234\e2e\hm_measure.mjs:54:12 {
+  log: [
+    "  - waiting for locator('[data-next-need]:not([disabled])') to be visible"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.0

@@ -1,0 +1,218 @@
+{
+  "schema": "TGD_HQ_V1",
+  "fase": "F22-Q-V61",
+  "cerrado": true,
+  "gsh": "67349a3dac12c9c6e37a0ab40757b4119c95b57afb8999e6b9625a58dbac740e",
+  "veredicto": {
+    "validate": "VERDE 72/72",
+    "bateria": "97/97 RE-EJECUTADA con sandbox previo (1501.7s)",
+    "faro": 0.9809,
+    "faro_estado": "VERDE",
+    "build_reproducible": true,
+    "entrega": "NO_VERIFICADO: build local sin recibo externo"
+  },
+  "H_Q1": {
+    "estado": "CERRADO",
+    "evidencia": "estado/HQ_234/NEGATIVA_VALIDATE.json",
+    "detalle": "write directo en 10_Frontend/README.md → ROJO 70/71 · TALLER_WRITE_GOVERNED: 1 delta sin changeset"
+  },
+  "H_Q2": {
+    "estado": "CERRADO",
+    "evidencia": "estado/SPEC_HQ_NEGATIVA.json · estado/VALIDATE_HQ9.json",
+    "detalle": "delta gobernado con store_record file:<ruta> + sha + changeset + batería (#2011); ningún ROJO amnistiado"
+  },
+  "H_Q3": {
+    "estado": "CERRADO",
+    "evidencia": "GET /api/patterns",
+    "censo": {
+      "formas": 12,
+      "propuestas": 8,
+      "validaciones": 12,
+      "absorciones": 1
+    }
+  },
+  "H_Q4": {
+    "estado": "CERRADO",
+    "evidencia": "GET /api/registry",
+    "resumen": {
+      "gobernadas": 23,
+      "gobernadas_instaladas": 21,
+      "gobernadas_usadas": 16,
+      "entorno": 8,
+      "instrumentados": 26,
+      "no_instrumentados": 5,
+      "probados_ahora": 3,
+      "sin_evidencia_uso": 0,
+      "sin_contrato": 13
+    },
+    "invocaciones_estructuradas": 0,
+    "regla": "instalado != usado; uso exige timestamp + sha"
+  },
+  "H_Q5": {
+    "estado": "CERRADO",
+    "evidencia": "GET /api/process-coverage",
+    "censo": {
+      "declarados": 40,
+      "mostrados": 40,
+      "aristas_proceso": 12,
+      "aristas_totales": 1614,
+      "flujos": 113
+    }
+  },
+  "H_Q6": {
+    "estado": "CERRADO",
+    "evidencia": "estado/BATERIA_HQ_POSTDICT.log ? estado/HQ_234/regresiones/faro_final2.json ? estado/EMPAQUETADO_N/BUILD.json",
+    "detalle": "bater?a 97/97 fresca al GSH vivo; validate 71/71; faro 0.9809; build reproducible"
+  },
+  "cambiosets": [
+    1988,
+    1994,
+    1995,
+    2002,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2030,
+    2031,
+    2039,
+    2047,
+    2048,
+    2049,
+    2054,
+    2058,
+    2059,
+    2060,
+    2061,
+    2062,
+    2063,
+    2064,
+    2065,
+    2067,
+    2068,
+    2069,
+    2074,
+    2075,
+    2076,
+    2077,
+    2078,
+    2079,
+    2080,
+    2081,
+    2082,
+    2083,
+    2084,
+    2085,
+    2086,
+    2087,
+    2088,
+    2089,
+    2090
+  ],
+  "negativas": [
+    {
+      "id": "NEG-HQ-ESCRITURA",
+      "resultado": "CAZADA",
+      "ante": "ROJO 70/71",
+      "despues": "gobernada #2011, VERDE 71/71"
+    },
+    {
+      "id": "NEG-HQ-ADV-2012",
+      "resultado": "CAZADA",
+      "ante": "ADV_PROOF_SIN_ESTADO",
+      "despues": "contrato duplicado retirado #2013 + aristas #2016, VERDE 71/71"
+    }
+  ],
+  "incidentes": [
+    "HO: verificaci?n insuficiente documentada en estado/HO_234/HO.json",
+    "BATERIA_HQ_FRESH.log vac?o (exit 143) ? resuelto: bater?a vigente BATERIA_HQ_R15B.log 97/97",
+    "E2E hm/hl/ho ? resuelto por ext_ui_verify.mjs corregido, reintento 36,58 s",
+    "H-G4/H-G5/H-C5a ? DEUDA externa, escalada al Propietario"
+  ],
+  "capturas": {
+    "negativa": "estado/HQ_234/NEGATIVA_VALIDATE.json",
+    "validate_final": "estado/VALIDATE_HQ32.json",
+    "faro": "estado/HQ_234/regresiones/faro_final11.json",
+    "build": "estado/EMPAQUETADO_N/BUILD.json",
+    "reporte": "estado/HQ_234/REPORT.md",
+    "bateria_fresca": "estado/BATERIA_HQ_POSTDICT.log",
+    "ui": "estado/HQ_234/regresiones/ui_fix.json",
+    "needs_select": "estado/HQ_234/regresiones/needs_select_verify.log",
+    "drill_measure": "estado/HQ_234/regresiones/drill_measure.json",
+    "bateria_r15": "estado/BATERIA_HQ_R15B.log",
+    "deudas": "estado/DEUDAS_Y_RIESGOS_234.md",
+    "propuestas": "estado/PROPUESTAS_CONSUMO.json",
+    "e2e_proof": "estado/HQ_234/PROOF_E2E_UNBLOCK.json",
+    "viabilidad": "estado/HQ_234/VIABILIDAD.json",
+    "frontend_ciclo": "estado/HQ_234/FRONTEND_CICLO_REPORT.md",
+    "bateria_real": "estado/HQ_234/BAT_REAL.json",
+    "reporte_frontend": "estado/HQ_234/FRONTEND_CICLO_REPORT.md"
+  },
+  "ui_fix": {
+    "zona_horaria": "America/Caracas detectada por el navegador; fechas convertidas desde UTC (ui/ui.mjs shortDate/zoneLabel)",
+    "necesidades": "14 tarjetas de dos fuentes gobernadas: propuesta 7, en puerta 1, aplicada 0, verificada 6",
+    "branches": "40 visibles del cat?logo completo de 524; antes se recortaban a 600 eventos",
+    "bateria": "check ADVERSARIAL-VERIFIED GREEN desde PACKAGE_FINAL.out; regex BATER[I?]A",
+    "antes_despues": "los eventos sin operaci?n muestran su procedencia real; los hallazgos muestran antes/despu?s de audit_findings",
+    "reloj": "tick en cliente con last_event_ts y etiqueta de zona",
+    "seleccion_necesidades": "7 casillas habilitadas; env?o genera PROPUESTA no_es_instalacion=true; solo veredicto no viable/archivado bloquea",
+    "drill_restauracion": "badge con d?as desde el drill (artifact m?s nuevo), alerta ROJA >90, ?mbar 61-90, sha visible; helper puro drillState",
+    "necesidad_abordada": "N-DRILL-EDAD declarada como elemento gobernado (ADR-HQ-DRILL-FRESH) + tarea #2021: sale de abiertas (7?6) y pasa a historial como abordada"
+  },
+  "e2e": {
+    "hm": "scripts estables; H_M1,H_M2,H_M4,H_M5,H_M6 y H_M3_GUARD VERDE; H_M3 NO_VERIFICADO por falta de veredicto viable gobernado (no se fabrica)",
+    "hl": "VERDE 12/12 tras retry de route.fetch",
+    "ho": "verdicts variables por carrera SSE; build reproducible y paquete fresco verificados",
+    "encoding_scan": "VERDE, 0 mojibake"
+  },
+  "escalamiento": "estado/ESCALAMIENTO_PROPIETARIO_HQ.md",
+  "auditoria_drill": {
+    "presentada": "plan 69e916370ca0 con N-DRILL-EDAD",
+    "trabajada": "#2020 catalog.mjs con store_record sha e60f6ee5?",
+    "cerrada": "#2021 elemento+tarea; #2022 sha propio+edge; #2023 entidad; #2024 GATE-PLAN",
+    "huecos_corregidos": [
+      "arista decisi?n?necesidad",
+      "sha del historial ya no es el global bceb0efe",
+      "tareas de cierre 2021/2022/2023/2024"
+    ]
+  },
+  "prevencion_traza": {
+    "R15": "preflight rechaza F22-Q sin tarea de cierre propia y necesidad sin entidad/arista",
+    "HISTORIAL-SHA": "validate caza sha global repetido en needs_state.mjs",
+    "spec_proof_link": "op tipada para reparar battery_proof de specs aplicadas",
+    "ADV-MUTA": "ADV solo exige proof si hay contract_sync/capability_*; una arista no es mutaci?n",
+    "negativas": "estado/HQ_234/regresiones/traza_negative.log",
+    "P28": "P28.05-07 cubren R15 en la familia; denominador 97 intacto",
+    "fixtures": "exenci?n expl?cita solo para rentabilidad.defecto_medido=BATERIA_FIXTURE_*"
+  },
+  "auditoria_externa": {
+    "hipotesis": "faro 0.0 / bater?a desalineada / AGENTS stale",
+    "veredicto": "faro y bater?a ya verdes; AGENTS stale real y corregido; ra?z del check era el workspace",
+    "acciones": "tres subagentes read-only; #2059 y #2060 por la puerta"
+  },
+  "valor_vivo": {
+    "gsh": "ede0b9067d083ffa1c6797b6d23f337007498d43c238a41226f4c01a40b03a6b",
+    "validate": "VERDE 72/72",
+    "faro": 0.9809,
+    "bateria": "97/97",
+    "cerrado": true,
+    "nota": "H-Q cerrado; las deudas externas siguen abiertas y no se cuentan como incidente H-Q."
+  },
+  "deudas_abiertas": [
+    "H-G4",
+    "H-G5",
+    "H-C5a",
+    "DEUDA-FRONTEND-NODE-CONTRACT"
+  ]
+}

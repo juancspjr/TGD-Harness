@@ -1,0 +1,7 @@
+TGD PROOF #616 · arbol=vivo · techo declarado A13-N06 (6 artefactos / 7 hallazgos)
+[CONFORME] helper valido -> True (esperado True)
+[CONFORME] helper sin precedente -> False (esperado False)
+[CONFORME] helper sha distinto -> False (esperado False)
+[CONFORME] helper finding distinto -> False (esperado False)
+[CONFORME] live pre-techo: ROJO=True · 7 no cotejables · 0 techos (esperado: el techo aun no existe)
+VEREDICTO: CONFORME · reconocer exige finding+sha+razon+ventana+precedente

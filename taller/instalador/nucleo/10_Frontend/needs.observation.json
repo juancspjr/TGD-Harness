@@ -1,0 +1,67 @@
+{
+  "schema": "TGD_FRONTEND_NEEDS_OBSERVACION_V1",
+  "owner": "Propietario",
+  "nota": "Necesidades de observación descubiertas en H-E, no implementadas. Cada una declara fuente gobernada, coste y verificación. El Propietario prioriza; ninguna entra sin puerta.",
+  "items": [
+    {
+      "id": "N-OBS-RELOJ",
+      "title": "Reloj de inactividad real",
+      "problem": "Mostrar el último ciclo como si fuera actual engaña: sin un reloj de artefactos, la vista no distingue sesión activa de histórico.",
+      "source": "audit_sessions · changesets · preflight_rejects · SSE activity",
+      "cost": "S (1–2 h)",
+      "verify": "30 s sin delta de artefactos → «sesión inactiva»; con un artefacto nuevo → activa.",
+      "priority_default": 1,
+      "status": "propuesta"
+    },
+    {
+      "id": "N-OBS-CHECKS",
+      "title": "Catálogo de checks con último resultado y edad",
+      "problem": "Un check verde viejo parece verde actual; falta edad, artefacto y sha por check.",
+      "source": "estado/FRONTEND_234/*.json · capability_checks · validate",
+      "cost": "S (1–2 h)",
+      "verify": "Cada check muestra sha, timestamp y edad; edad > umbral → stale.",
+      "priority_default": 2,
+      "status": "propuesta"
+    },
+    {
+      "id": "N-OBS-BRANCHES",
+      "title": "Reconstrucción de branches con dedupe",
+      "problem": "Las decisiones están en audit_reasoning, repetidas por sesión; sin dedupe el timeline miente sobre cuántas decisiones hubo.",
+      "source": "audit_reasoning",
+      "cost": "S (1–2 h)",
+      "verify": "3 branches distintas con razón/artefacto; duplicados colapsados.",
+      "priority_default": 3,
+      "status": "propuesta"
+    },
+    {
+      "id": "N-OBS-DIFF",
+      "title": "Antes/después con cobertura declarada",
+      "problem": "El comparador puede fingir un diff de archivos que no existe; hay que declarar qué se compara y qué falta.",
+      "source": "changesets · audit_findings · changeset_spec",
+      "cost": "M (3–5 h)",
+      "verify": "Hash/ops/métricas visibles; sin archivo → «sin evidencia de archivos completos».",
+      "priority_default": 4,
+      "status": "propuesta"
+    },
+    {
+      "id": "N-OBS-EXPORT",
+      "title": "Export verificable e importable",
+      "problem": "Una sesión sin paquete verificable no se puede auditar fuera de la máquina.",
+      "source": "eventos · checks · negativas · decisiones · diffs + manifiesto",
+      "cost": "M (3–5 h)",
+      "verify": "ZIP ≤50 MB con sha; re-import mismo orden; falta un evento → «sesión incompleta».",
+      "priority_default": 5,
+      "status": "propuesta"
+    },
+    {
+      "id": "N-OBS-ALERTAS",
+      "title": "Alertas con presupuesto y handoff",
+      "problem": "El usuario que no mira la pestaña no se entera de una negativa o de un handoff ausente.",
+      "source": "harness.config.json · HANDOFF_*.json · harness alerts · eventos",
+      "cost": "S (1–2 h)",
+      "verify": "Alerta dispara <2 s; banner in-page y notificación opcional; sin fuente → no se configura.",
+      "priority_default": 6,
+      "status": "propuesta"
+    }
+  ]
+}

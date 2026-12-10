@@ -1,0 +1,22 @@
+[CONFORME] TGD #1047 · PARED-SQL-PROSA: R8/R9 sobre operaciones, no sobre prosa.
+
+[MEDICIÓN] GSH 64a314e87707729ae306c878ce86374e39910d7f3ee14c52b91669800f499de4
+[ALCANCE] R8 (SQL_EN_SPEC / DELETE_SIN_WHERE) y R9 (RUTA_PROTEGIDA) recorren
+`spec["operations"]`; el motivo, la rentabilidad y los títulos son documentales
+y pueden citar SQL/rutas sin ejecutarlos. El bloque `impacto` sigue siendo el
+único que nombra módulos y se coteja contra el grafo.
+
+[PRUEBAS DIRIGIDAS · tgd_battery_f11._p25_9/10/11]
+- P25.9: DROP TABLE en operación -> PREFLIGHT_SQL_EN_SPEC; el mismo texto en
+  motivo -> APROBADO.  ok=True
+- P25.10: DELETE FROM decisions; en operación -> PREFLIGHT_DELETE_SIN_WHERE;
+  el mismo texto en motivo -> APROBADO.  ok=True
+- P25.11: ruta 01_Motor_SSoT/tgd_common.py en operación -> PREFLIGHT_RUTA_PROTEGIDA;
+  la misma cita en motivo -> APROBADO.  ok=True
+
+[NEGATIVA] Un cambio que solo relaje la prosa pero deje pasar SQL/ruta en una
+operación fallaría P25.9/10/11; las tres siguen disparando.
+[POSITIVA] La prosa documental que antes era rechazada ahora pasa, que es la
+condición de cierre de PARED-SQL-PROSA.
+[NO FABRICADO] Salidas literales de las tres pruebas; la batería completa 97/97
+se corre después del amend y se registra en BATTERY_1047.log.

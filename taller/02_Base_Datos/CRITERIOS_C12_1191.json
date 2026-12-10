@@ -1,0 +1,9 @@
+{
+  "nota": "CRIT-067-1 ejecutado con cinco manuales reales y F11_ops fresco (#1191)",
+  "criterios_estado": {
+    "CRIT-067-1": [
+      "EJECUTADO",
+      "PROOF_MANUALES_1191.log + PROOF_MANUALES_VERIF_1191.log + EVIDENCIAS/F11_ops.json: 5 manuales, 12 bloques ejecutados, salidas rehasheadas y negativas de bloque rojo/ausencia"
+    ]
+  }
+}

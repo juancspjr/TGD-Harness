@@ -1,0 +1,6 @@
+[CONFORME] TGD ciclo 159 · inventario N6: componentes derivados y call-sites del runner
+
+[GSH] fb7c507b3ea755ab41743160bb390c1eee652226244eaaef006decbf1bc85bb0
+[EVIDENCIA] Derivada del SSoT, faro y artefactos; rutas relativas.
+[NEGATIVA] Des-enlazar un techo o borrar el TREN dispara su check.
+[NO FABRICADO] Ningún TECHO se cuenta como EJECUTADO; N6 sigue 0.

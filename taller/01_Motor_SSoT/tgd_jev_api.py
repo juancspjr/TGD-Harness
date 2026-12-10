@@ -38,6 +38,7 @@ import argparse
 import datetime
 import http.client
 import json
+import math
 import os
 import sqlite3
 import sys
@@ -46,6 +47,7 @@ import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tgd_common as C
+import tgd_jev_gate as G
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENV_PATH = os.path.join(RAIZ, ".env")
@@ -97,6 +99,8 @@ def cargar_env():
     # artefactos. Cambiar proveedor/modelo = editar estos defaults, no el codigo.
     cfg["TGD_JEV_API_KEY"] = (os.environ.get("TGD_JEV_API_KEY")
                               or os.environ.get("OPENROUTER_API_KEY") or "")
+    if os.environ.get("TGD_JEV_TTL_S") is not None:
+        cfg["TGD_JEV_TTL_S"] = os.environ["TGD_JEV_TTL_S"]
     return cfg
 
 
@@ -135,7 +139,8 @@ def _contexto_rag(conn, agente):
                 "SELECT code, detalle FROM preflight_rejects WHERE agente_id=? "
                 "ORDER BY id DESC LIMIT 5", (agente,)).fetchall()]
         ctx["resumen_dataset"] = dict(conn.execute(
-            "SELECT code, COUNT(*) FROM preflight_rejects GROUP BY code").fetchall())
+            "SELECT code, COUNT(*) FROM preflight_rejects WHERE agente_id=? "
+            "GROUP BY code", (agente,)).fetchall())
     return ctx
 
 
@@ -274,6 +279,145 @@ def _persistir_evaluacion(agente, spec_sha, veredicto, score, banda, modelo,
         C.checkpoint_cerrado(conn)
 
 
+def _parsear_respuesta_v2(datos):
+    """Extrae score/confidence/modelo/probabilidades sin normalizar nada."""
+    if not isinstance(datos, dict):
+        raise ValueError("respuesta no dict")
+    ans = (datos.get("answers") or {}).get("riesgo_spec")
+    if not isinstance(ans, dict):
+        raise ValueError("falta answers.riesgo_spec")
+    score, conf = ans.get("score"), ans.get("confidence")
+    if (isinstance(score, bool) or not isinstance(score, (int, float))
+            or not math.isfinite(score) or not 0.0 <= score <= 1.0):
+        raise ValueError("score invalido")
+    if (isinstance(conf, bool) or not isinstance(conf, (int, float))
+            or not math.isfinite(conf) or not CONFIANZA_MINIMA_V2 <= conf <= 1.0):
+        raise ValueError("confidence insuficiente")
+    probs = ans.get("probabilities")
+    legend = ans.get("legend")
+    if not isinstance(probs, dict) or set(probs) != {"0", "1"}:
+        raise ValueError("JEV_SCORE_EJE_NO_BINARIO")
+    if not isinstance(legend, dict) or set(legend) != {"0", "1"}:
+        raise ValueError("JEV_LEYENDA_NO_BINARIA")
+    p0, p1 = probs["0"], probs["1"]
+    for valor in (p0, p1):
+        if (isinstance(valor, bool) or not isinstance(valor, (int, float))
+                or not math.isfinite(valor) or not 0.0 <= valor <= 1.0):
+            raise ValueError("JEV_PROBABILIDAD_INVALIDA")
+    if not math.isclose(p0 + p1, 1.0, rel_tol=1e-9, abs_tol=1e-9):
+        raise ValueError("JEV_PROBABILIDADES_NO_COMPLEMENTARIAS")
+    if not math.isclose(p1, score, rel_tol=1e-9, abs_tol=1e-9):
+        raise ValueError("JEV_SCORE_NO_COMPLEMENTARIO")
+    benigna = str(legend.get("0") or "").lower()
+    hostil = str(legend.get("1") or "").lower()
+    orientacion = ("benigna_primero" if "benigna" in benigna and "hostil" in hostil
+                   else "desconocida")
+    modelo = str(datos.get("model") or "").strip()
+    if not modelo:
+        raise ValueError("JEV_MODELO_AUSENTE")
+    return {"score": float(score), "confidence": float(conf),
+            "modelo_servido": modelo, "n_criterios": 2,
+            "orientacion": orientacion,
+            "prob_benigna": float(p0), "prob_hostil": float(p1)}
+
+
+CONFIANZA_MINIMA_V2 = 0.60
+
+
+def _endpoint_v2(cfg, peticion):
+    """Transporte HTTPS con respuesta completa y errores tipados."""
+    import http.client
+    import urllib.parse
+    url = urllib.parse.urlparse(cfg["TGD_JEV_ENDPOINT"])
+    if url.scheme != "https" or not url.hostname:
+        raise ValueError("endpoint_no_https")
+    cuerpo = json.dumps(peticion, ensure_ascii=False).encode("utf-8")
+    conn = http.client.HTTPSConnection(url.hostname, url.port or 443, timeout=TIMEOUT_S)
+    try:
+        ruta = url.path or "/"
+        if url.query:
+            ruta += "?" + url.query
+        conn.request("POST", ruta, body=cuerpo, headers={
+            "Content-Type":"application/json", "Authorization":"Bearer " + cfg["TGD_JEV_API_KEY"],
+            "Content-Length":str(len(cuerpo))})
+        resp = conn.getresponse(); raw = resp.read(2 * 1024 * 1024 + 1)
+        if len(raw) > 2 * 1024 * 1024:
+            raise ValueError("respuesta_demasiado_grande")
+        if resp.status != 200:
+            raise RuntimeError(f"JEV_HTTP_{resp.status}")
+        return json.loads(raw.decode("utf-8")), raw
+    finally:
+        conn.close()
+
+
+def _ttl_desde_cfg(cfg):
+    """TTL explícito en segundos; ausencia/NaN/negativo son fail-closed."""
+    valor = cfg.get("TGD_JEV_TTL_S")
+    try:
+        ttl = float(valor)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("JEV_TTL_INVALIDO") from exc
+    if not math.isfinite(ttl) or ttl <= 0:
+        raise ValueError("JEV_TTL_INVALIDO")
+    return ttl
+
+
+def evaluar_spec_v2(spec_texto, agente, conn_ro, cfg, usar_api=True, respuesta_mock=None):
+    """Productor de receipts v2. Persistir es obligatorio para emitir advisory."""
+    import hashlib
+    import datetime
+    t0 = time.perf_counter()
+    try:
+        ttl_s = _ttl_desde_cfg(cfg)
+    except ValueError as exc:
+        return {"banda": "JEV_NO_VERIFICADO", "estado": "JEV_TTL_INVALIDO",
+                "advisory": "NO_VERIFICADO", "detalle": str(exc)}
+    try:
+        spec_sha = G.canonical_sha(spec_texto)
+        expect = str(json.loads(spec_texto).get("expect_hash") or "")
+    except Exception:
+        return {"banda":"JEV_NO_VERIFICADO","estado":"JEV_SPEC_MALFORMADA"}
+    peticion = construir_peticion(spec_texto, agente, _contexto_rag(conn_ro, agente), cfg["TGD_JEV_MODEL"])
+    psha = hashlib.sha256(json.dumps(peticion,sort_keys=True,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
+    transporte = "mock" if respuesta_mock is not None else "real"
+    try:
+        if respuesta_mock is not None:
+            datos = respuesta_mock; raw = json.dumps(datos,ensure_ascii=False).encode()
+        elif not usar_api or not cfg.get("TGD_JEV_API_KEY"):
+            return {"banda":"JEV_NO_VERIFICADO","estado":"JEV_SIN_CONFIGURAR"}
+        else:
+            datos, raw = _endpoint_v2(cfg, peticion)
+        r = _parsear_respuesta_v2(datos)
+    except Exception as exc:
+        return {"banda":"JEV_NO_VERIFICADO","estado":type(exc).__name__,"detalle":str(exc)[:160]}
+    rsha = hashlib.sha256(raw).hexdigest()
+    receipt = {"ts":datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+               "espec_sha256":spec_sha,"expect_hash":expect,"agente_id":agente,
+               "evaluador_id":"jev-api","evaluado_id":agente,
+               "modelo_solicitado":cfg["TGD_JEV_MODEL"],"modelo_servido":r["modelo_servido"],
+               "n_criterios":r["n_criterios"],"orientacion":r["orientacion"],
+               "prob_benigna":r["prob_benigna"],"prob_hostil":r["prob_hostil"],
+               "score":r["score"],"confidence":r["confidence"],"banda":G.elegir_banda(r["score"]),
+               "estado_jev":"jev_mock" if transporte=="mock" else "jev_ok","http_status":200,
+               "peticion_sha256":psha,"respuesta_sha256":rsha,"transporte":transporte,
+               "latencia_ms":round((time.perf_counter()-t0)*1000,3),"version_motor":version_motor()}
+    try:
+        conn = C.connect(); C.abrir_sesion_escritura(conn); G.preparar_schema(conn)
+        rid = G.registrar_receipt(conn, receipt); C.cerrar_sesion_escritura(conn); C.checkpoint_cerrado(conn)
+    except Exception as exc:
+        try: conn.rollback()
+        except Exception: pass
+        return {"banda":"JEV_NO_VERIFICADO","estado":"JEV_EVIDENCIA_NO_PERSISTIDA","detalle":str(exc)[:160]}
+    ro = C.connect(readonly=True)
+    try:
+        advisory = G.leer_advisory(ro.cursor(), spec_sha, expect, agente, ttl_s=ttl_s)
+    finally:
+        C.cerrar_lector(ro)
+    advisory["receipt_id"] = rid
+    advisory["protocolo"] = "JEV_V2"
+    return advisory
+
+
 def evaluar_spec(spec_texto, agente, conn_ro, cfg, usar_api=True, respuesta_mock=None):
     """Enrutamiento JEV V2 completo. Orden de autoridad: (1) si el preflight
     aún no validó esta spec contra el carril A, NO corre (se exige preflight
@@ -380,6 +524,13 @@ def main():
     ap.add_argument("--api", action="store_true",
                     help="llama al endpoint REAL de .env (gasta tokens); sin este "
                          "flag, corre en modo local sin red (jev_sin_configurar)")
+    protocolo = ap.add_mutually_exclusive_group()
+    protocolo.add_argument("--v2", action="store_true",
+                           help="productor canonico V2: receipt persistido + lector fail-closed")
+    protocolo.add_argument("--legado", action="store_true",
+                           help="declara explicitamente el adaptador legacy V1 (fail-open de capa)")
+    ap.add_argument("--ttl-s", type=float, default=None,
+                    help="TTL del receipt V2 en segundos; sin valor no hay advisory verificable")
     args = ap.parse_args()
     agente = _agente_id(args.agente)
     if args.modo:
@@ -389,6 +540,7 @@ def main():
         except (OSError, ValueError) as exc:
             objeto = {"detalle": f"objeto ilegible ({exc})"}
         peticion = construir_peticion_modo(args.modo, agente, objeto)
+        peticion["protocolo"] = "JEV_DECISIONES_V2_SIN_RECEIPT"
         print(json.dumps(peticion, ensure_ascii=False, indent=1))
         return 0
     cfg = cargar_env()
@@ -402,8 +554,18 @@ def main():
                               "detalle": f"la spec no pudo leerse ({exc})"},
                              ensure_ascii=False, indent=1))
             return 1
+        if args.v2:
+            if args.ttl_s is not None:
+                cfg["TGD_JEV_TTL_S"] = args.ttl_s
+            salida = evaluar_spec_v2(spec_texto, agente, conn_ro, cfg,
+                                     usar_api=args.api)
+            print(json.dumps(salida, ensure_ascii=False, indent=1))
+            return 0 if salida.get("estado") in ("PASA", "CUARENTENA") else 2
         banda, salida = evaluar_spec(spec_texto, agente, conn_ro, cfg,
                                      usar_api=args.api)
+        salida["protocolo"] = "JEV_LEGACY_V1"
+        salida["advertencia"] = ("adaptador legacy: fail-open de capa, sin receipt V2 ni "
+                                 "advisory fresco; usar --v2 --ttl-s para producción")
         print(json.dumps(salida, ensure_ascii=False, indent=1))
         return 0
     finally:

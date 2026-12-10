@@ -1,0 +1,7 @@
+[CONFORME] TGD #179 · F13-TECHO-52K-NOTA con fixture.
+
+[POSITIVO] archivo 50KB con nota -> 0; sin nota -> ['mod.py']
+[NEGATIVO] con nota -> []
+[VIVO] en rango sin nota -> []
+[OK] True
+[NO FABRICADO] Fixture temporal; no se toca el motor.

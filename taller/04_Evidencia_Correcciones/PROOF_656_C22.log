@@ -1,0 +1,8 @@
+TGD PROOF #656 · C22 13/13: 5 F13 con v13 histórico + actual
+[CONFORME] F13-GUARD-87 · v13 87 disparadores sobre 29 tablas (17 gobernadas + 12 diarios) · el actual es dinámico 105/35
+[CONFORME] F13-CANAL-JSON · v13 selftest 25/fallidos 0 · actual JSON válido (60/62; el rojo NEW-02 pre-gate es el proof nuevo, el gate #656 lo re-firma)
+[CONFORME] F13-NACIMIENTO-EAGER · v13 log real:3; actual 3 tablas audit_*
+[CONFORME] F13-QUERY-EJECUTADA · v13 RAG 4/4 (log) · actual 278 test findings (RAG-1..4) · el v13 no los registró; el taller los tiene ahora
+[CONFORME] F13-NUCLEO-UNIVERSAL · evolución v13 (3, 0) y actual (3, 0) (3 tablas audit_* y 0 filas)
+[CONFORME] C22 actual · 8/13 ejecutados antes de los 5 F13
+VEREDICTO: CONFORME · C22 13/13 (8 adversariales + 5 F13) · N/N 9/23 -> 10/23

@@ -1,0 +1,77 @@
+{
+ "nota": "C22 13/13 (#656): 8 adversariales + 5 F13; capacidad COMPLETA",
+ "criterios_estado": {
+  "F13-CANAL-JSON": [
+   "EJECUTADO",
+   "PROOF_656_C22.log (v13 selftest 25/fallidos 0; actual JSON válido; gate re-firma)"
+  ],
+  "F13-GUARD-87": [
+   "EJECUTADO",
+   "PROOF_656_C22.log (v13 87/29; actual dinámico 105/35)"
+  ],
+  "F13-NACIMIENTO-EAGER": [
+   "EJECUTADO",
+   "PROOF_656_C22.log (v13 real 3; actual 3 audit_*)"
+  ],
+  "F13-NUCLEO-UNIVERSAL": [
+   "EJECUTADO",
+   "PROOF_656_C22.log (evolución v13 3/0; actual 3/0)"
+  ],
+  "F13-QUERY-EJECUTADA": [
+   "EJECUTADO",
+   "PROOF_656_C22.log + RAG 4/4 y 4 test RAG-1..4"
+  ]
+ },
+ "capacidades": [
+  {
+   "id": "C22",
+   "nombre": "sistema adversarial determinista",
+   "capa": 1,
+   "adrs": [
+    "ADR-051",
+    "PDR-002",
+    "ADR-006",
+    "ADR-024"
+   ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "266e29a3f0d678596d2b687af28610ae4d7a06750c8bb5b6898a4242e6e6b164",
+   "gsh_prueba": "849c2f2a68bc93e4371184e7eef11c4643fb53c906f8fed77c6017ec4c1ae4f8",
+   "ventana": "13/13: 8 adversariales + 5 F13 (v13 histórico + actual: CANAL, GUARD 87/29, EAGER 3, NUCLEO 3/0, RAG 4/4+4 test)",
+   "motivo_estado": "C22 13/13 (#656): el v13 histórico cierra los 5 F13 con la evidencia del zip; el actual re-ejecuta y el gate re-firma; no se amnistía",
+   "elements_ref": null,
+   "criteria": [
+    "ADVISOR_VOTED",
+    "AUTHOR_EQUALS_JUDGE",
+    "CODE_AHEAD_OF_DOCS",
+    "DISSENT_MISSING",
+    "F13-CANAL-JSON",
+    "F13-GUARD-87",
+    "F13-NACIMIENTO-EAGER",
+    "F13-NUCLEO-UNIVERSAL",
+    "F13-QUERY-EJECUTADA",
+    "GATE_BLIND_TO_OBJECTIONS",
+    "GATE_NONDETERMINISTIC",
+    "ROLE_SIMULATED",
+    "SKILL_UNAUTHORIZED"
+   ],
+   "modules": [
+    "01_Motor_SSoT/tgd_battery.py",
+    "01_Motor_SSoT/tgd_battery_f10.py",
+    "01_Motor_SSoT/tgd_battery_f11.py",
+    "01_Motor_SSoT/tgd_battery_f11b.py",
+    "01_Motor_SSoT/tgd_battery_f11c.py",
+    "01_Motor_SSoT/tgd_battery_f11d.py",
+    "01_Motor_SSoT/tgd_battery_f15.py",
+    "01_Motor_SSoT/tgd_battery_f16.py",
+    "01_Motor_SSoT/tgd_battery_f8.py",
+    "01_Motor_SSoT/tgd_battery_f9.py"
+   ],
+   "checks": [
+    "ADVERSARIAL-VERIFIED"
+   ],
+   "ops": [],
+   "edges": []
+  }
+ ]
+}

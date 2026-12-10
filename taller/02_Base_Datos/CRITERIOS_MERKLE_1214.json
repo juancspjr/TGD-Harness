@@ -1,0 +1,9 @@
+{
+  "nota": "ROOT_MISMATCH ejecutado con D5 real y pruebas RFC 6962",
+  "criterios_estado": {
+    "ROOT_MISMATCH": [
+      "EJECUTADO",
+      "PROOF_MERKLE_1214.log: 1049 hojas reales, pruebas de inclusión válidas, raíz anclada y negativas de mutación/ausencia"
+    ]
+  }
+}

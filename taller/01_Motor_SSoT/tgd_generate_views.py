@@ -57,8 +57,10 @@ def cargar(conn):
                                   "replaced_by FROM decisions ORDER BY id").fetchall()
     # C2-D2 (ADR-074): columnas EXPLICITAS — v12 agrego contraejemplo_estado/
     # contraejemplo_fuente y el unpacking de vista_registros espera 5.
-    d["criteria"] = conn.execute("SELECT code, decision_id, criterion, severity, "
-                                 "cotejo FROM criteria ORDER BY decision_id, code").fetchall()
+    d["criteria"] = conn.execute("SELECT code, decision_id, "
+                                 "criterion || CASE WHEN superseded_by IS NOT NULL "
+                                 "THEN ' [SUPERSEDED BY ' || superseded_by || ']' ELSE '' END, "
+                                 "severity, cotejo FROM criteria ORDER BY decision_id, code").fetchall()
     d["processes"] = conn.execute("SELECT * FROM processes ORDER BY id").fetchall()
     d["stores"] = conn.execute("SELECT * FROM stores ORDER BY id").fetchall()
     d["elements"] = conn.execute("SELECT * FROM elements WHERE estado='active' ORDER BY id").fetchall()
@@ -91,7 +93,7 @@ def cargar(conn):
     except sqlite3.OperationalError:
         d["store_writers"] = []
     try:
-        d["debts"] = conn.execute("SELECT * FROM debts ORDER BY id").fetchall()
+        d["debts"] = conn.execute("SELECT id,hallazgo,categoria,motivo,fecha,plazo,estado FROM debts ORDER BY id").fetchall()
     except sqlite3.OperationalError:
         d["debts"] = []
     return d

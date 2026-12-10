@@ -1,0 +1,2 @@
+TGD #739 · process_drop E2 (ausente en #738 por error de orden de ops).
+[CONFORME] E2 vuelve a ser solo entidad; DFD-2 sin huerfanos.

@@ -1,0 +1,7 @@
+TGD PROOF #716 · F4 al runner (7/7)
+[CONFORME] F4 · marker y faro: FASES ('F0', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6') F4 True AUTO (7, 7)
+[CONFORME] F4 · A/B por la puerta {'A': {'preflight': 0, 'amend': 0}, 'B': {'preflight': 0, 'amend': 0}} · A==B=True · rollback=True · vivo=True
+[CONFORME] ANTI-TRAMPA marker sin def -> AUTO (6, 7) (no cuenta)
+[CONFORME] ANTI-TRAMPA def sin guard -> AUTO (6, 7) (no cuenta)
+[CONFORME] runner A/B · F4 ejecutado en ambos (exit 1/1; F5 del harness fuera de su raíz) · ['[F4] copias=3 A==B=True rollback=True vivo=True']
+VEREDICTO: CONFORME · F4 7/7 con negativas; el vivo no se toca

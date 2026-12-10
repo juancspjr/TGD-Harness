@@ -1,0 +1,5 @@
+[CONFORME] positivo: centinela y excepci├│n vigente :: []
+[CONFORME] rollback: validaci├│n no escribe en la copia :: d22f2afa376d4a9818cb2fd0464c71fd422d5bd557046e59dd8dee91b7e4850d
+[CONFORME] negativa: centinela ausente aborta :: ['EXC-TECHO-ENFORCEMENT: CENTINELA_AUSENTE (fail-closed)']
+[CONFORME] ausencia: techo sin excepci├│n :: ['TECHO-X: EXCEPCION_AUSENTE']
+VEREDICTO=CONFORME

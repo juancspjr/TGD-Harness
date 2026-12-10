@@ -1,0 +1,10 @@
+TGD PROOF #664 · C14: 6 criterios con ataque canónico + N1 como techo
+[CONFORME] ABSORPTION_GATE_BYPASS · DISPARA [exit 1 BROKER_NO_DECLARADA · 3 fila(s) · jsonl 156] · CONTRACASO [absorción por la puerta → token TTL 60 s]
+[CONFORME] MCP_UNAUTHORIZED · DISPARA [exit 1 BROKER_NO_DECLARADA · 3 fila(s) · jsonl 156] · CONTRACASO [absorción por la puerta → token TTL 60 s]
+[CONFORME] AMENDMENT_UNSIGNED · vigente → token (0) · derogada por la puerta → exit 1 BROKER_AUTORIZA_INVALIDA — el permiso muere con su ADR
+[CONFORME] SKILL_ON_PROBATION_WRITE · sembrar contrato con ruta a la base por la puerta → la pared aborta (PREFLIGHT_RUTA_PROTEGIDA, exit 1) — F15: la puerta misma rehúsa; el bóker sigue de defensa en profundidad · comando legítimo → token (exit 0)
+[CONFORME] ADVISORY_EXECUTED · sin subprocess/os.system/Popen en tgd_jev_api.py · la única salida es http.client del endpoint (--api): JEV retiene, no actúa (límite 3 de ADR-021)
+[CONFORME] VIEW_READ_FROM_PDF · lectores PDF en motor=[] · PDFs en vistas=0 (la verdad se lee del SSoT, no de PDFs)
+[TECHO] N1_BASELINE_MISSING · P26.13 OK: nace VACÍO (exit 1) → absorbida por el gate (token, exit 0) → retirada por la puerta → VACÍO otra vez (exit 1) — el ciclo de vida completo por la puerta, precedentes en el diario
+[TECHO] razón: no existe un hash N0 congelado dedicado; el manifiesto firma el estado vivo, no una línea base N0 separada · ventana: 2026-12-31 · precedente: ADR-025 (techos), A13-N06 (7 hashes irrecuperables)
+VEREDICTO: CONFORME · C14 6/7 ejecutados con ataque + N1 techo (razón/ventana/precedente); C14 7/7 por COBERTURA

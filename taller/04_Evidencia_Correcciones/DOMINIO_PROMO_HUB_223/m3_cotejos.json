@@ -1,0 +1,886 @@
+{
+ "dominio": "promo_hub",
+ "eval3_ejecutados": 24,
+ "eval3_refutados": [],
+ "mecanismo": "M3_runtime_cotejo_eval3",
+ "refutadas": 0,
+ "refutadas_bloqueantes": [],
+ "reglas": [
+  {
+   "codigo": "HUB-18",
+   "cotejo_sql": "SELECT COUNT(*) FROM sitio WHERE mayor_edad <> 1",
+   "eval3": {
+    "ausencia": {
+     "acreditable": false,
+     "ok": true,
+     "universo": 0,
+     "violaciones": 0
+    },
+    "motivos": [],
+    "negativa": {
+     "esperado_min": 1,
+     "mutaciones": [
+      "UPDATE sitio SET mayor_edad = 0"
+     ],
+     "ok": true,
+     "roja_observada": true,
+     "universo": 1,
+     "violaciones": 1
+    },
+    "positiva": {
+     "esperado": 0,
+     "ok": true,
+     "universo": 1,
+     "universo_minimo": 1,
+     "violaciones": 0
+    },
+    "veredicto": "EJECUTADO"
+   },
+   "evidencia": [],
+   "regla": "el sitio exige mayoria de edad para el contenido adulto",
+   "severidad": "advertencia",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  },
+  {
+   "codigo": "HUB-ADULTO-PUBLICO",
+   "cotejo_sql": "SELECT COUNT(*) FROM enlaces WHERE adulto = 1 AND publico = 1",
+   "eval3": {
+    "ausencia": {
+     "acreditable": false,
+     "ok": true,
+     "universo": 0,
+     "violaciones": 0
+    },
+    "motivos": [],
+    "negativa": {
+     "esperado_min": 1,
+     "mutaciones": [
+      "UPDATE enlaces SET publico = 1 WHERE adulto = 1"
+     ],
+     "ok": true,
+     "roja_observada": true,
+     "universo": 5,
+     "violaciones": 1
+    },
+    "positiva": {
+     "esperado": 0,
+     "ok": true,
+     "universo": 5,
+     "universo_minimo": 1,
+     "violaciones": 0
+    },
+    "veredicto": "EJECUTADO"
+   },
+   "evidencia": [],
+   "regla": "ningun enlace adulto aparece en la vista publica/compartible",
+   "severidad": "advertencia",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  },
+  {
+   "codigo": "HUB-TIKTOK-SEP",
+   "cotejo_sql": "SELECT COUNT(*) FROM enlaces e JOIN secciones s ON s.id=e.seccion_id WHERE e.plataforma='tiktok' AND s.tipo<>'tiktok'",
+   "eval3": {
+    "ausencia": {
+     "acreditable": false,
+     "ok": true,
+     "universo": 0,
+     "violaciones": 0
+    },
+    "motivos": [],
+    "negativa": {
+     "esperado_min": 1,
+     "mutaciones": [
+      "UPDATE enlaces SET seccion_id='S1' WHERE plataforma='tiktok'"
+     ],
+     "ok": true,
+     "roja_observada": true,
+     "universo": 5,
+     "violaciones": 1
+    },
+    "positiva": {
+     "esperado": 0,
+     "ok": true,
+     "universo": 5,
+     "universo_minimo": 1,
+     "violaciones": 0
+    },
+    "veredicto": "EJECUTADO"
+   },
+   "evidencia": [],
+   "regla": "los enlaces de TikTok viven en su seccion TikTok",
+   "severidad": "advertencia",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  },
+  {
+   "codigo": "HUB-INSTA-SEP",
+   "cotejo_sql": "SELECT COUNT(*) FROM enlaces e JOIN secciones s ON s.id=e.seccion_id WHERE e.plataforma='instagram' AND s.tipo<>'instagram'",
+   "eval3": {
+    "ausencia": {
+     "acreditable": false,
+     "ok": true,
+     "universo": 0,
+     "violaciones": 0
+    },
+    "motivos": [],
+    "negativa": {
+     "esperado_min": 1,
+     "mutaciones": [
+      "UPDATE enlaces SET seccion_id='S1' WHERE plataforma='instagram'"
+     ],
+     "ok": true,
+     "roja_observada": true,
+     "universo": 5,
+     "violaciones": 1
+    },
+    "positiva": {
+     "esperado": 0,
+     "ok": true,
+     "universo": 5,
+     "universo_minimo": 1,
+     "violaciones": 0
+    },
+    "veredicto": "EJECUTADO"
+   },
+   "evidencia": [],
+   "regla": "los enlaces de Instagram viven en su seccion Instagram",
+   "severidad": "advertencia",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  },
+  {
+   "codigo": "HUB-ENLACE-HTTPS",
+   "cotejo_sql": "SELECT COUNT(*) FROM enlaces WHERE https <> 1",
+   "eval3": {
+    "ausencia": {
+     "acreditable": false,
+     "ok": true,
+     "universo": 0,
+     "violaciones": 0
+    },
+    "motivos": [],
+    "negativa": {
+     "esperado_min": 1,
+     "mutaciones": [
+      "UPDATE enlaces SET https = 0 WHERE id='E1'"
+     ],
+     "ok": true,
+     "roja_observada": true,
+     "universo": 5,
+     "violaciones": 1
+    },
+    "positiva": {
+     "esperado": 0,
+     "ok": true,
+     "universo": 5,
+     "universo_minimo": 1,
+     "violaciones": 0
+    },
+    "veredicto": "EJECUTADO"
+   },
+   "evidencia": [],
+   "regla": "todo enlace externo usa https",
+   "severidad": "advertencia",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  },
+  {
+   "codigo": "HUB-ENLACE-SIN-TOKEN",
+   "cotejo_sql": "SELECT COUNT(*) FROM enlaces WHERE lower(url) LIKE '%token=%' OR lower(url) LIKE '%access_token%'",
+   "eval3": {
+    "ausencia": {
+     "acreditable": false,
+     "ok": true,
+     "universo": 0,
+     "violaciones": 0
+    },
+    "motivos": [],
+    "negativa": {
+     "esperado_min": 1,
+     "mutaciones": [
+      "UPDATE enlaces SET url='https://x.test/?token=abc' WHERE id='E1'"
+     ],
+     "ok": true,
+     "roja_observada": true,
+     "universo": 5,
+     "violaciones": 1
+    },
+    "positiva": {
+     "esperado": 0,
+     "ok": true,
+     "universo": 5,
+     "universo_minimo": 1,
+     "violaciones": 0
+    },
+    "veredicto": "EJECUTADO"
+   },
+   "evidencia": [],
+   "regla": "ningun enlace lleva token/credencial en la URL",
+   "severidad": "advertencia",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  },
+  {
+   "codigo": "HUB-SECCION-TITULO",
+   "cotejo_sql": "SELECT COUNT(*) FROM secciones WHERE publicada=1 AND (trim(titulo)='' OR orden<=0)",
+   "eval3": {
+    "ausencia": {
+     "acreditable": false,
+     "ok": true,
+     "universo": 0,
+     "violaciones": 0
+    },
+    "motivos": [],
+    "negativa": {
+     "esperado_min": 1,
+     "mutaciones": [
+      "UPDATE secciones SET titulo='' WHERE id='S1'"
+     ],
+     "ok": true,
+     "roja_observada": true,
+     "universo": 5,
+     "violaciones": 1
+    },
+    "positiva": {
+     "esperado": 0,
+     "ok": true,
+     "universo": 5,
+     "universo_minimo": 1,
+     "violaciones": 0
+    },
+    "veredicto": "EJECUTADO"
+   },
+   "evidencia": [],
+   "regla": "toda seccion publicada tiene titulo y orden positivo",
+   "severidad": "advertencia",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  },
+  {
+   "codigo": "HUB-SECCION-ORDEN",
+   "cotejo_sql": "SELECT COUNT(*) FROM (SELECT orden FROM secciones WHERE publicada=1 GROUP BY orden HAVING COUNT(*) > 1)",
+   "eval3": {
+    "ausencia": {
+     "acreditable": false,
+     "ok": true,
+     "universo": 0,
+     "violaciones": 0
+    },
+    "motivos": [],
+    "negativa": {
+     "esperado_min": 1,
+     "mutaciones": [
+      "UPDATE secciones SET orden=1 WHERE id='S2'"
+     ],
+     "ok": true,
+     "roja_observada": true,
+     "universo": 5,
+     "violaciones": 1
+    },
+    "positiva": {
+     "esperado": 0,
+     "ok": true,
+     "universo": 5,
+     "universo_minimo": 1,
+     "violaciones": 0
+    },
+    "veredicto": "EJECUTADO"
+   },
+   "evidencia": [],
+   "regla": "no hay dos secciones publicadas con el mismo orden",
+   "severidad": "advertencia",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  },
+  {
+   "codigo": "HUB-SECCION-CONTIGUA",
+   "cotejo_sql": "SELECT COUNT(*) FROM secciones WHERE publicada=1 AND (orden < 1 OR orden > (SELECT COUNT(*) FROM secciones WHERE publicada=1))",
+   "eval3": {
+    "ausencia": {
+     "acreditable": false,
+     "ok": true,
+     "universo": 0,
+     "violaciones": 0
+    },
+    "motivos": [],
+    "negativa": {
+     "esperado_min": 1,
+     "mutaciones": [
+      "UPDATE secciones SET orden=99 WHERE id='S5'"
+     ],
+     "ok": true,
+     "roja_observada": true,
+     "universo": 5,
+     "violaciones": 1
+    },
+    "positiva": {
+     "esperado": 0,
+     "ok": true,
+     "universo": 5,
+     "universo_minimo": 1,
+     "violaciones": 0
+    },
+    "veredicto": "EJECUTADO"
+   },
+   "evidencia": [],
+   "regla": "el orden de las secciones publicadas es contiguo 1..N",
+   "severidad": "advertencia",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  },
+  {
+   "codigo": "HUB-SECCION-VACIA",
+   "cotejo_sql": "SELECT COUNT(*) FROM secciones s WHERE s.publicada=1 AND NOT EXISTS (SELECT 1 FROM enlaces e WHERE e.seccion_id=s.id) AND NOT EXISTS (SELECT 1 FROM media m WHERE m.seccion_id=s.id)",
+   "eval3": {
+    "ausencia": {
+     "acreditable": false,
+     "ok": true,
+     "universo": 0,
+     "violaciones": 0
+    },
+    "motivos": [],
+    "negativa": {
+     "esperado_min": 1,
+     "mutaciones": [
+      "DELETE FROM enlaces WHERE seccion_id='S5'"
+     ],
+     "ok": true,
+     "roja_observada": true,
+     "universo": 5,
+     "violaciones": 1
+    },
+    "positiva": {
+     "esperado": 0,
+     "ok": true,
+     "universo": 5,
+     "universo_minimo": 1,
+     "violaciones": 0
+    },
+    "veredicto": "EJECUTADO"
+   },
+   "evidencia": [],
+   "regla": "toda seccion publicada tiene al menos un enlace o una media",
+   "severidad": "advertencia",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  },
+  {
+   "codigo": "HUB-MEDIA-TITULARIDAD",
+   "cotejo_sql": "SELECT COUNT(*) FROM media WHERE publicada=1 AND titularidad<>1",
+   "eval3": {
+    "ausencia": {
+     "acreditable": false,
+     "ok": true,
+     "universo": 0,
+     "violaciones": 0
+    },
+    "motivos": [],
+    "negativa": {
+     "esperado_min": 1,
+     "mutaciones": [
+      "UPDATE media SET titularidad=0 WHERE id='M1'"
+     ],
+     "ok": true,
+     "roja_observada": true,
+     "universo": 3,
+     "violaciones": 1
+    },
+    "positiva": {
+     "esperado": 0,
+     "ok": true,
+     "universo": 3,
+     "universo_minimo": 1,
+     "violaciones": 0
+    },
+    "veredicto": "EJECUTADO"
+   },
+   "evidencia": [],
+   "regla": "toda media publicada declara titularidad",
+   "severidad": "advertencia",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  },
+  {
+   "codigo": "HUB-MEDIA-CONSENTIMIENTO",
+   "cotejo_sql": "SELECT COUNT(*) FROM media WHERE publicada=1 AND consentimiento<>1",
+   "eval3": {
+    "ausencia": {
+     "acreditable": false,
+     "ok": true,
+     "universo": 0,
+     "violaciones": 0
+    },
+    "motivos": [],
+    "negativa": {
+     "esperado_min": 1,
+     "mutaciones": [
+      "UPDATE media SET consentimiento=0 WHERE id='M1'"
+     ],
+     "ok": true,
+     "roja_observada": true,
+     "universo": 3,
+     "violaciones": 1
+    },
+    "positiva": {
+     "esperado": 0,
+     "ok": true,
+     "universo": 3,
+     "universo_minimo": 1,
+     "violaciones": 0
+    },
+    "veredicto": "EJECUTADO"
+   },
+   "evidencia": [],
+   "regla": "toda media publicada tiene consentimiento",
+   "severidad": "advertencia",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  },
+  {
+   "codigo": "HUB-MEDIA-ALT",
+   "cotejo_sql": "SELECT COUNT(*) FROM media WHERE publicada=1 AND trim(alt)=''",
+   "eval3": {
+    "ausencia": {
+     "acreditable": false,
+     "ok": true,
+     "universo": 0,
+     "violaciones": 0
+    },
+    "motivos": [],
+    "negativa": {
+     "esperado_min": 1,
+     "mutaciones": [
+      "UPDATE media SET alt='' WHERE id='M1'"
+     ],
+     "ok": true,
+     "roja_observada": true,
+     "universo": 3,
+     "violaciones": 1
+    },
+    "positiva": {
+     "esperado": 0,
+     "ok": true,
+     "universo": 3,
+     "universo_minimo": 1,
+     "violaciones": 0
+    },
+    "veredicto": "EJECUTADO"
+   },
+   "evidencia": [],
+   "regla": "toda media publicada tiene texto alternativo",
+   "severidad": "advertencia",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  },
+  {
+   "codigo": "HUB-MEDIA-LICENCIA",
+   "cotejo_sql": "SELECT COUNT(*) FROM media WHERE publicada=1 AND trim(licencia)=''",
+   "eval3": {
+    "ausencia": {
+     "acreditable": false,
+     "ok": true,
+     "universo": 0,
+     "violaciones": 0
+    },
+    "motivos": [],
+    "negativa": {
+     "esperado_min": 1,
+     "mutaciones": [
+      "UPDATE media SET licencia='' WHERE id='M1'"
+     ],
+     "ok": true,
+     "roja_observada": true,
+     "universo": 3,
+     "violaciones": 1
+    },
+    "positiva": {
+     "esperado": 0,
+     "ok": true,
+     "universo": 3,
+     "universo_minimo": 1,
+     "violaciones": 0
+    },
+    "veredicto": "EJECUTADO"
+   },
+   "evidencia": [],
+   "regla": "toda media publicada declara licencia",
+   "severidad": "advertencia",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  },
+  {
+   "codigo": "HUB-COMENTARIO-MODERADOR",
+   "cotejo_sql": "SELECT COUNT(*) FROM comentarios WHERE estado='aprobado' AND (moderador IS NULL OR trim(moderador)='')",
+   "eval3": {
+    "ausencia": {
+     "acreditable": false,
+     "ok": true,
+     "universo": 0,
+     "violaciones": 0
+    },
+    "motivos": [],
+    "negativa": {
+     "esperado_min": 1,
+     "mutaciones": [
+      "UPDATE comentarios SET moderador=NULL WHERE id='C1'"
+     ],
+     "ok": true,
+     "roja_observada": true,
+     "universo": 3,
+     "violaciones": 1
+    },
+    "positiva": {
+     "esperado": 0,
+     "ok": true,
+     "universo": 3,
+     "universo_minimo": 1,
+     "violaciones": 0
+    },
+    "veredicto": "EJECUTADO"
+   },
+   "evidencia": [],
+   "regla": "ningun comentario aprobado queda sin moderador",
+   "severidad": "advertencia",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  },
+  {
+   "codigo": "HUB-COMENTARIO-TEXTO",
+   "cotejo_sql": "SELECT COUNT(*) FROM comentarios WHERE trim(texto)=''",
+   "eval3": {
+    "ausencia": {
+     "acreditable": false,
+     "ok": true,
+     "universo": 0,
+     "violaciones": 0
+    },
+    "motivos": [],
+    "negativa": {
+     "esperado_min": 1,
+     "mutaciones": [
+      "UPDATE comentarios SET texto='' WHERE id='C1'"
+     ],
+     "ok": true,
+     "roja_observada": true,
+     "universo": 3,
+     "violaciones": 1
+    },
+    "positiva": {
+     "esperado": 0,
+     "ok": true,
+     "universo": 3,
+     "universo_minimo": 1,
+     "violaciones": 0
+    },
+    "veredicto": "EJECUTADO"
+   },
+   "evidencia": [],
+   "regla": "todo comentario tiene texto",
+   "severidad": "advertencia",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  },
+  {
+   "codigo": "HUB-COMENTARIO-SECCION",
+   "cotejo_sql": "SELECT COUNT(*) FROM comentarios c JOIN secciones s ON s.id=c.seccion_id WHERE s.publicada<>1",
+   "eval3": {
+    "ausencia": {
+     "acreditable": false,
+     "ok": true,
+     "universo": 0,
+     "violaciones": 0
+    },
+    "motivos": [],
+    "negativa": {
+     "esperado_min": 1,
+     "mutaciones": [
+      "UPDATE secciones SET publicada=0 WHERE id='S1'"
+     ],
+     "ok": true,
+     "roja_observada": true,
+     "universo": 3,
+     "violaciones": 1
+    },
+    "positiva": {
+     "esperado": 0,
+     "ok": true,
+     "universo": 3,
+     "universo_minimo": 1,
+     "violaciones": 0
+    },
+    "veredicto": "EJECUTADO"
+   },
+   "evidencia": [],
+   "regla": "no hay comentarios en secciones no publicadas",
+   "severidad": "advertencia",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  },
+  {
+   "codigo": "HUB-ADMIN-EDAD",
+   "cotejo_sql": "SELECT COUNT(*) FROM perfiles WHERE rol='admin' AND edad_confirmada<>1",
+   "eval3": {
+    "ausencia": {
+     "acreditable": false,
+     "ok": true,
+     "universo": 0,
+     "violaciones": 0
+    },
+    "motivos": [],
+    "negativa": {
+     "esperado_min": 1,
+     "mutaciones": [
+      "UPDATE perfiles SET edad_confirmada=0 WHERE rol='admin'"
+     ],
+     "ok": true,
+     "roja_observada": true,
+     "universo": 3,
+     "violaciones": 1
+    },
+    "positiva": {
+     "esperado": 0,
+     "ok": true,
+     "universo": 3,
+     "universo_minimo": 1,
+     "violaciones": 0
+    },
+    "veredicto": "EJECUTADO"
+   },
+   "evidencia": [],
+   "regla": "todo admin tiene edad confirmada",
+   "severidad": "advertencia",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  },
+  {
+   "codigo": "HUB-EFECTO-FALLBACK",
+   "cotejo_sql": "SELECT COUNT(*) FROM efectos WHERE activo=1 AND trim(fallback)=''",
+   "eval3": {
+    "ausencia": {
+     "acreditable": false,
+     "ok": true,
+     "universo": 0,
+     "violaciones": 0
+    },
+    "motivos": [],
+    "negativa": {
+     "esperado_min": 1,
+     "mutaciones": [
+      "UPDATE efectos SET fallback='' WHERE id='X1'"
+     ],
+     "ok": true,
+     "roja_observada": true,
+     "universo": 3,
+     "violaciones": 1
+    },
+    "positiva": {
+     "esperado": 0,
+     "ok": true,
+     "universo": 3,
+     "universo_minimo": 1,
+     "violaciones": 0
+    },
+    "veredicto": "EJECUTADO"
+   },
+   "evidencia": [],
+   "regla": "todo efecto activo declara fallback",
+   "severidad": "advertencia",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  },
+  {
+   "codigo": "HUB-LCP",
+   "cotejo_sql": "SELECT COUNT(*) FROM metricas WHERE lcp > 2.5",
+   "eval3": {
+    "ausencia": {
+     "acreditable": false,
+     "ok": true,
+     "universo": 0,
+     "violaciones": 0
+    },
+    "motivos": [],
+    "negativa": {
+     "esperado_min": 1,
+     "mutaciones": [
+      "UPDATE metricas SET lcp=3.0 WHERE id='L1'"
+     ],
+     "ok": true,
+     "roja_observada": true,
+     "universo": 2,
+     "violaciones": 1
+    },
+    "positiva": {
+     "esperado": 0,
+     "ok": true,
+     "universo": 2,
+     "universo_minimo": 1,
+     "violaciones": 0
+    },
+    "veredicto": "EJECUTADO"
+   },
+   "evidencia": [],
+   "regla": "LCP <= 2.5 s",
+   "severidad": "advertencia",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  },
+  {
+   "codigo": "HUB-INP",
+   "cotejo_sql": "SELECT COUNT(*) FROM metricas WHERE inp > 200",
+   "eval3": {
+    "ausencia": {
+     "acreditable": false,
+     "ok": true,
+     "universo": 0,
+     "violaciones": 0
+    },
+    "motivos": [],
+    "negativa": {
+     "esperado_min": 1,
+     "mutaciones": [
+      "UPDATE metricas SET inp=300 WHERE id='L1'"
+     ],
+     "ok": true,
+     "roja_observada": true,
+     "universo": 2,
+     "violaciones": 1
+    },
+    "positiva": {
+     "esperado": 0,
+     "ok": true,
+     "universo": 2,
+     "universo_minimo": 1,
+     "violaciones": 0
+    },
+    "veredicto": "EJECUTADO"
+   },
+   "evidencia": [],
+   "regla": "INP <= 200 ms",
+   "severidad": "advertencia",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  },
+  {
+   "codigo": "HUB-CLS",
+   "cotejo_sql": "SELECT COUNT(*) FROM metricas WHERE cls > 0.1",
+   "eval3": {
+    "ausencia": {
+     "acreditable": false,
+     "ok": true,
+     "universo": 0,
+     "violaciones": 0
+    },
+    "motivos": [],
+    "negativa": {
+     "esperado_min": 1,
+     "mutaciones": [
+      "UPDATE metricas SET cls=0.2 WHERE id='L1'"
+     ],
+     "ok": true,
+     "roja_observada": true,
+     "universo": 2,
+     "violaciones": 1
+    },
+    "positiva": {
+     "esperado": 0,
+     "ok": true,
+     "universo": 2,
+     "universo_minimo": 1,
+     "violaciones": 0
+    },
+    "veredicto": "EJECUTADO"
+   },
+   "evidencia": [],
+   "regla": "CLS <= 0.1",
+   "severidad": "advertencia",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  },
+  {
+   "codigo": "HUB-SUSTITUCION",
+   "cotejo_sql": "SELECT COUNT(*) FROM sustituciones s WHERE s.admin_id IS NULL OR s.consentimiento<>1 OR NOT EXISTS (SELECT 1 FROM media m WHERE m.id=s.media_id)",
+   "eval3": {
+    "ausencia": {
+     "acreditable": false,
+     "ok": true,
+     "universo": 0,
+     "violaciones": 0
+    },
+    "motivos": [],
+    "negativa": {
+     "esperado_min": 1,
+     "mutaciones": [
+      "UPDATE sustituciones SET consentimiento=0 WHERE id='R1'"
+     ],
+     "ok": true,
+     "roja_observada": true,
+     "universo": 1,
+     "violaciones": 1
+    },
+    "positiva": {
+     "esperado": 0,
+     "ok": true,
+     "universo": 1,
+     "universo_minimo": 1,
+     "violaciones": 0
+    },
+    "veredicto": "EJECUTADO"
+   },
+   "evidencia": [],
+   "regla": "toda sustitucion de media tiene admin, consentimiento y media existente",
+   "severidad": "advertencia",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  },
+  {
+   "codigo": "HUB-PRIVACIDAD",
+   "cotejo_sql": "SELECT COUNT(*) FROM sitio WHERE trim(politica_privacidad)='' OR trim(politica_cookies)=''",
+   "eval3": {
+    "ausencia": {
+     "acreditable": false,
+     "ok": true,
+     "universo": 0,
+     "violaciones": 0
+    },
+    "motivos": [],
+    "negativa": {
+     "esperado_min": 1,
+     "mutaciones": [
+      "UPDATE sitio SET politica_privacidad=''"
+     ],
+     "ok": true,
+     "roja_observada": true,
+     "universo": 1,
+     "violaciones": 1
+    },
+    "positiva": {
+     "esperado": 0,
+     "ok": true,
+     "universo": 1,
+     "universo_minimo": 1,
+     "violaciones": 0
+    },
+    "veredicto": "EJECUTADO"
+   },
+   "evidencia": [],
+   "regla": "el sitio declara politica de privacidad y de cookies",
+   "severidad": "advertencia",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  }
+ ],
+ "reproducidas": 24,
+ "tablas_cargadas": {
+  "comentarios": 3,
+  "efectos": 3,
+  "enlaces": 5,
+  "media": 3,
+  "metricas": 2,
+  "perfiles": 3,
+  "secciones": 5,
+  "sitio": 1,
+  "sustituciones": 1
+ }
+}

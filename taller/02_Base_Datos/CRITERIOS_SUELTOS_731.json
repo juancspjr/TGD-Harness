@@ -1,0 +1,21 @@
+{
+ "criterios_estado": {
+  "WAL_MODE_OFF": [
+   "EJECUTADO",
+   "PROOF_731_CUELLO.log: positiva y negativa propias"
+  ],
+  "INDEX_ROOT_MISMATCH": [
+   "EJECUTADO",
+   "PROOF_731_CUELLO.log: positiva y negativa propias"
+  ],
+  "CANON_REQ_UNMAPPED": [
+   "EJECUTADO",
+   "PROOF_731_CUELLO.log: positiva y negativa propias"
+  ],
+  "SOURCE_CITATION_MISSING": [
+   "EJECUTADO",
+   "PROOF_731_CUELLO.log: positiva y negativa propias"
+  ]
+ },
+ "capacidades": []
+}

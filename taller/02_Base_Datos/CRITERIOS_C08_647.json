@@ -1,0 +1,9 @@
+{
+ "nota": "C08 14/29 (#647): criteria-only; capacidades []",
+ "criterios_estado": {
+  "TX_TOKEN_FORGERY": ["EJECUTADO", "PROOF_647_C08.log (UPDATE directo -> IMPACT_FLOW_BYPASSED; sesion legal OK)"],
+  "GOVERNED_TABLE_MISSING": ["EJECUTADO", "PROOF_647_C08.log (DROP store_records -> NEW-01 GOVERNED_TABLE_MISSING)"],
+  "PROTOCOLO_PUBLICACION": ["EJECUTADO", "PROOF_647_C08.log (vista mutada -> STALE_PUBLICATION sin re-firma; 26==26)"]
+ },
+ "capacidades": []
+}

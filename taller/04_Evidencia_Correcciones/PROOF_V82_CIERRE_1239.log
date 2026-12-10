@@ -1,0 +1,5 @@
+NEGATIVAS={"resultados": {"valor_dominio": ["H10"], "clave_binding": [], "id_normativo": []}, "ok": true}
+CENSO_VIVO={"examinados": 97, "exentos": 2, "historia": 7, "avisos": 202, "muestra": [["H10", "tgd_amend.py", 315, "veredicto"], ["H10", "tgd_apply_change.py", 105, "P6.2"], ["H10", "tgd_apply_change.py", 105, "P1"], ["H10", "tgd_apply_change.py", 227, "acta"], ["H10", "tgd_apply_change.py", 227, "P8"]], "ok": false}
+H8_RAMA_EXPLICITA={"ramas": 1, "else": true, "ok": true}
+BASE_HISTORICA={"avisos": 84, "ok": true}
+VEREDICTO=ROJO

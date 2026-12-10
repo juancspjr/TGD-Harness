@@ -1,0 +1,24 @@
+{
+ "contratos": [
+  {
+   "clase": "inline",
+   "conexiones": "",
+   "generador": "domain_extractor:inline",
+   "hash_codigo": "1ff13cb1d9d214a346f1d942b85ba5afc3e4693bd33357f33a9e56a9014df37e",
+   "limite_exports": 34,
+   "limite_fanout": 8,
+   "limite_tamano": 57344,
+   "lineas_co-presencia": [],
+   "n_conexiones": 0,
+   "n_simbolos": 0,
+   "refs_nivel1": "",
+   "ruta_archivo": "items",
+   "simbolos": "",
+   "tamano": 39,
+   "version": 1
+  }
+ ],
+ "dominio": "generico",
+ "formato": "contracts (fila universal del motor, INV-2 T13)",
+ "mecanismo": "M2_extraccion"
+}

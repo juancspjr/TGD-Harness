@@ -9,6 +9,7 @@
 # Códigos que emite: DICT_FLOW_MISSING, DICT_DRIFT, DICT_ATOM_UNDEFINED,
 #   STORE_WRITER_UNDECLARED, FIGURE_LABEL_DUPLICATE, FIGURE_ROUTE_MISSING,
 #   PROCESS_FANOUT_EXCEEDED.
+import json
 import os
 import re
 import sqlite3
@@ -200,9 +201,18 @@ def _auditar():
     print("── Chequeo 5 · campos estructurales de registros §9 sin definición (H11, amnistía acotada)")
     amnistia = {}
     for sid, reg, comp in recs:
+        # H-Q: los registros con composición JSON estructurada (baseline y
+        # correcciones file:<ruta>) son DATO con esquema, no prosa del
+        # diccionario: sus campos no son átomos §9. La amnistía ADR-012 sigue
+        # exigible para cualquier composición en lenguaje natural.
+        try:
+            if isinstance(json.loads(comp), (dict, list)):
+                continue
+        except (ValueError, TypeError):
+            pass
         comps, lits = parse_composicion(comp)
         for tok in comps:
-            if tok and tok not in atomos and tok not in registros:
+            if tok and tok not in atomos and tok not in registros and tok not in literales_validos:
                 amnistia.setdefault(tok, []).append(f"{sid}.{reg}")
     if amnistia:
         print(f"   ADVERTENCIA: {len(amnistia)} tokens usados en composiciones de REGISTROS sin fila en elements:")
@@ -218,7 +228,7 @@ def _auditar():
 
     # ── Veredicto ──
     defectos = (len(sin_entrada) + len(sin_etiqueta) + len(duplicadas) + len(usos)
-                + len(sin_writer) + len(faltantes) + len(excedidos))
+                + len(sin_writer) + len(faltantes) + len(excedidos) + len(amnistia))
     print("=" * 78)
     if defectos:
         print(f"VEREDICTO: ROJO — {defectos} defecto(s) de diccionario "
@@ -230,7 +240,7 @@ def _auditar():
         sys.exit(1)
     print("VEREDICTO: VERDE — diccionario matemáticamente limpio: rutas figura = rutas "
           "diccionario, todo token de flujos definido, escritores declarados y completos, "
-          f"fan-out de procesos ≤ {LIMITE_FANOUT_PROCESO} (amnistía §9: {len(amnistia)} tokens, deuda declarada).")
+          f"fan-out de procesos ≤ {LIMITE_FANOUT_PROCESO} (amnistía §9: {len(amnistia)} tokens).")
     conn.close()
     sys.exit(0)
 

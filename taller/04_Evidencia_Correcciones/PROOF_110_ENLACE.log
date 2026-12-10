@@ -1,0 +1,21 @@
+[CONFORME] TGD #110 · 21 enlaces ejecutados (último tramo a 253/285).
+
+[MEDICIÓN] interconexion_criterios 232/285 = 0,8140 -> 253/285 = 0,8877.
+[C17 · 7] CRIT-069-5 (detector 54), CRIT-075-1 (ADV por changeset),
+CRIT-076-1 (frescura), CRIT-077-1 (payload --json), CRIT-080-1 (B1),
+CRIT-088-1 y CRIT-088-3 (checkpoint/--verificar).
+[C07 · 3] CRIT-084-1, CRIT-086-1, CRIT-087-1 (fixtures: backup, raíz, ancla).
+[C04 · 2] CRIT-078-1 (fase heredada + task ancla), CRIT-079-1 (árbitro O-E).
+[C10 · 2] DEP_ENDPOINT_UNDECLARED, PROCESS_FANOUT_EXCEEDED (grafo/fanout).
+[C21 · 2] DOMINIO_SIN_ANCLAR, SCHEMA_FUTURE_REJECTED (dominio/esquema).
+[C02 · 1] CRIT-085-1 (CAP-05 anti-amnistía).
+[C03 · 1] CRIT-089-1 (14 preguntas P26 / negativa de integridad).
+[C05 · 1] CRIT-082-1 (JEV: clave, endpoint, par invertido).
+[C11 · 1] CRIT-081-1 (cita de la ley en prosa).
+[C19 · 1] USO_RETROACTIVO_CONVERGENTE (log retroactivo vs changeset).
+[ESTADO] los 21 son EJECUTADO; las 10 capacidades siguen COMPLETA y su guard
+N/N se reevalúa tras insertar las junctions; gsh_prueba/ventana/evidencia se
+preservan; funcional no cambia.
+[NEGATIVA] Un criterio no-EJECUTADO en cualquiera de estas COMPLETA aborta por
+CAPACITY_COMPLETA_SIN_N_N (REG.upsert). Data-only: no toca motor ni batería.
+[NO FABRICADO] Códigos, ADR y estados leídos del SSoT; seed CAPACIDADES_110.json.

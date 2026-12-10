@@ -1,0 +1,4 @@
+[CONFORME] P24.7 (46.0s) :: commit telemetrizado → [VERDE] H02 INMEDIATO sin republish previo: sí; SSOT_META_STALE ausente: sí; tras republish → VERDE total rojos=[] (A9-D04 cerrado, ADR-020 §1.2)
+[CONFORME] P25.18 (10.7s) :: 3 rechazos → jsonl 287→290 / tabla 282→285 · borrar 1 línea → ROJO PREFLIGHT_EVIDENCE_INCOMPLETA (sí) · restaurada → check VERDE (criterio 5: la cuenta no puede mentir en ninguna dirección)
+BATERÍA sandbox slice C: 2/2 conformes
+SANDBOX_C_OK

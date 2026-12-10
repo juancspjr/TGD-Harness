@@ -1,0 +1,218 @@
+﻿{
+ "gsh": "b2374765efc7965bbbcabe0a9dd6e325775a9079383031ce3695e8e93ca22808",
+ "indices": {
+  "leyes": {
+   "formula": "criteria EJECUTADO / total",
+   "fuente": "criteria",
+   "base": 0.2981,
+   "actual": 0.9968,
+   "meta": 1.0,
+   "anti_trampa": "marcar EJECUTADO sin proof"
+  },
+  "capacidades": {
+   "formula": "capabilities con N/N criterios EJECUTADO / total",
+   "fuente": "capabilities+capability_criteria+criteria",
+   "base": "NUEVO N/N (#648; serie previa por estado COMPLETA, incomparable)",
+   "actual": 1.0,
+   "meta": 1.0,
+   "anti_trampa": "declarar COMPLETA con criterios sin ejecutar"
+  },
+  "cobertura": {
+   "formula": "enlaces con criterio EJECUTADO / enlaces",
+   "fuente": "capability_criteria",
+   "base": "NUEVO (links desde #622)",
+   "actual": 0.9975,
+   "meta": 1.0,
+   "anti_trampa": "podar enlaces para subir el ratio"
+  },
+  "funcion": {
+   "formula": "capabilities funcional=VERDE / total",
+   "fuente": "capabilities.funcional",
+   "base": "NUEVO (#665; el campo funcional ya exist├¡a, el ├¡ndice no)",
+   "actual": 1.0,
+   "meta": 1.0,
+   "anti_trampa": "marcar VERDE sin prueba funcional o contar PARCIAL/CANARY como completo"
+  },
+  "juez": {
+   "formula": "gate cumplimiento / checks",
+   "fuente": "GATE_CHECKS",
+   "base": 0.7049,
+   "actual": 1.0,
+   "meta": 1.0,
+   "estado": "ACTUAL",
+   "gsh_archivo": "b2374765efc7965bbbcabe0a9dd6e325775a9079383031ce3695e8e93ca22808",
+   "anti_trampa": "bajar la clasificaci?n a declaraci?n o reutilizar un GATE_CHECKS de otro GSH"
+  },
+  "aserciones": {
+   "formula": "battery conformes / total",
+   "fuente": "PACKAGE_FINAL.out",
+   "base": 1.0,
+   "actual": 1.0,
+   "meta": 1.0,
+   "anti_trampa": "declarar m├®trica lo que no puede fallar"
+  },
+  "evidencia_estricta": {
+   "formula": "findings con antes.log / total",
+   "fuente": "audit_findings",
+   "base": 0.1791,
+   "actual": 0.423,
+   "meta": 1.0,
+   "techo": {
+    "id": "EXC-TECHO-EVIDENCIA-365-2027-12",
+    "tipo": "techo_historico",
+    "metrica": "evidencia_estricta",
+    "alcance": "evidencia_estricta",
+    "motivo": "razon: techo declarado sin evidencia externa recuperable ┬À ventana: 2027-12-31 ┬À precedente: A13-N06",
+    "riesgo": "m├®trica afectada sin evidencia externa recuperable",
+    "controles": "no reescritura; revalidar al vencer; no cuenta como EJECUTADO",
+    "dueno": "Propietario",
+    "revisor": "auditor@f22qv45-renovacion",
+    "evidencia": "TECHO-EVIDENCIA-365",
+    "creada": "2026-12-01",
+    "expira": "2027-12-31",
+    "estado": "activa",
+    "supersedes": "EXC-TECHO-EVIDENCIA-365",
+    "firma": "d65f4f0d9b3ce463bfbdaf1d07eea53e77a40152f5ccc64436e9786ebc65b15b",
+    "firma_valida": true,
+    "vigente": true
+   },
+   "anti_trampa": "contar prosa como log"
+  },
+  "trazabilidad": {
+   "formula": "suplemento B3 con archivo+sha / candidatos",
+   "fuente": "tgd_logref",
+   "base": "NUEVO (#637)",
+   "actual": 0.929,
+   "meta": 1.0,
+   "techo": {
+    "id": "EXC-TECHO-TRAZABILIDAD-1102-2027-12",
+    "tipo": "techo_historico",
+    "metrica": "trazabilidad",
+    "alcance": "trazabilidad",
+    "motivo": "razon: techo declarado sin evidencia externa recuperable ┬À ventana: 2027-12-31 ┬À precedente: A13-N06",
+    "riesgo": "m├®trica afectada sin evidencia externa recuperable",
+    "controles": "no reescritura; revalidar al vencer; no cuenta como EJECUTADO",
+    "dueno": "Propietario",
+    "revisor": "auditor@f22qv45-renovacion",
+    "evidencia": "TECHO-TRAZABILIDAD-1102",
+    "creada": "2026-12-01",
+    "expira": "2027-12-31",
+    "estado": "activa",
+    "supersedes": "EXC-TECHO-TRAZABILIDAD-1102",
+    "firma": "2e6294f673aed028d82637af9208b478522848f440377fd99bcc52d93ea19734",
+    "firma_valida": true,
+    "vigente": true
+   },
+   "anti_trampa": "declarar sin archivo o sha; contar prosa"
+  },
+  "enforcement": {
+   "formula": "check 62 PANEL-SSOT verde",
+   "fuente": "tgd_panel_check",
+   "base": "NUEVO (#628)",
+   "actual": 1.0,
+   "meta": 1.0,
+   "anti_trampa": "desactivar el check o el mapa"
+  },
+  "autonomia": {
+   "formula": "FASES_RUNNER con call-site ejecutado en tgd_ciclo.bucle / 7",
+   "fuente": "tgd_ciclo.py (AST: llamadas dentro de bucle)",
+   "base": "NUEVO (#665); f├│rmula de fases derivada #667 (serie previa booleana, incomparable)",
+   "actual": 1.0,
+   "meta": 1.0,
+   "anti_trampa": "contar def sin call-site o F1-F5 del chat como runner"
+  },
+  "interconexion": {
+   "formula": "capabilities con >=1 criterio / total",
+   "fuente": "capability_criteria",
+   "base": 0.9565,
+   "actual": 1.0,
+   "meta": 1.0,
+   "anti_trampa": "capacidad sin criterio contada como enlazada"
+  },
+  "interconexion_criterios": {
+   "formula": "criteria con fila en capability_criteria / total",
+   "fuente": "capability_criteria+criteria",
+   "base": "NUEVO (#106)",
+   "actual": 0.9809,
+   "meta": 1.0,
+   "anti_trampa": "enlace vacio sin check"
+  }
+ },
+ "compuesto": 0.9809,
+ "compuesto_publico": 0.9809,
+ "publicable": true,
+ "estado_publico": "VERDE",
+ "hard_gate": {
+  "motivos": [],
+  "validate_gsh": "b2374765efc7965bbbcabe0a9dd6e325775a9079383031ce3695e8e93ca22808",
+  "bateria_gsh": "b2374765efc7965bbbcabe0a9dd6e325775a9079383031ce3695e8e93ca22808",
+  "juez_gsh": "b2374765efc7965bbbcabe0a9dd6e325775a9079383031ce3695e8e93ca22808",
+  "excepciones_vencidas": [],
+  "excepciones_invalidas": []
+ },
+ "cuello": "interconexion_criterios",
+ "techo": {
+  "id": "EXC-TECHO-EVIDENCIA-365-2027-12",
+  "tipo": "techo_historico",
+  "metrica": "evidencia_estricta",
+  "alcance": "evidencia_estricta",
+  "motivo": "razon: techo declarado sin evidencia externa recuperable ┬À ventana: 2027-12-31 ┬À precedente: A13-N06",
+  "riesgo": "m├®trica afectada sin evidencia externa recuperable",
+  "controles": "no reescritura; revalidar al vencer; no cuenta como EJECUTADO",
+  "dueno": "Propietario",
+  "revisor": "auditor@f22qv45-renovacion",
+  "evidencia": "TECHO-EVIDENCIA-365",
+  "creada": "2026-12-01",
+  "expira": "2027-12-31",
+  "estado": "activa",
+  "supersedes": "EXC-TECHO-EVIDENCIA-365",
+  "firma": "d65f4f0d9b3ce463bfbdaf1d07eea53e77a40152f5ccc64436e9786ebc65b15b",
+  "firma_valida": true,
+  "vigente": true
+ },
+ "termino": {
+  "n6": 2,
+  "suficiencia": "AGENTE DE DOMINIO",
+  "nota": "N6=2: todos los dominios con descriptor, criterios ejecutados, procedencia runner T14 y recibo externo",
+  "dominios": [
+   {
+    "clave": "generico",
+    "dominio": "generico",
+    "adr": "ADR-T14-GENERICO-001",
+    "descriptor": "descriptor_minimo.json",
+    "criterios": "3/3",
+    "runner_t14": true,
+    "recibos_externos": 1,
+    "faltan": [],
+    "n6": true
+   },
+   {
+    "clave": "multimedia_usb",
+    "dominio": "Norma rectora del sistema de Multimedia USB Sede del Litoral",
+    "adr": "ADR-T14-MULTIMEDIA_USB-001",
+    "descriptor": null,
+    "criterios": "0/0",
+    "runner_t14": true,
+    "recibos_externos": 0,
+    "faltan": [
+     "descriptor",
+     "criterios 0/0",
+     "recibo externo"
+    ],
+    "n6": false
+   },
+   {
+    "clave": "promo_hub",
+    "dominio": "promo_hub",
+    "adr": "ADR-T14-PROMO_HUB-001",
+    "descriptor": "descriptor_promo_hub.json",
+    "criterios": "28/28",
+    "runner_t14": true,
+    "recibos_externos": 1,
+    "faltan": [],
+    "n6": true
+   }
+  ]
+ },
+ "nota": "compuesto = MIN(indices live; techos declarados excluidos); autonomia por fases = 7/7 (call-sites ejecutados en tgd_ciclo.bucle; #734)"
+}

@@ -22,6 +22,7 @@ import re
 import sqlite3
 
 import tgd_common as C
+from tgd_taller_write_gate import check as check_taller_write_governed
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UMBRAL_CHANGESET = 289          # nace con F22-Q-T03 (sandbox²): exigencia hacia ADELANTE
@@ -269,7 +270,7 @@ def check_pared_puerta_conformes(conn):
 def _derivar_formas() -> dict:
     import ast as _ast
     out = {}
-    for fuente in ("tgd_amend.py", "tgd_telemetry.py"):
+    for fuente in ("tgd_amend.py", "tgd_amend_ops.py", "tgd_telemetry.py"):
         with open(os.path.join(C.BASE_DIR, fuente), encoding="utf-8") as f:
             arbol = _ast.parse(f.read())
         for nodo in arbol.body:
@@ -316,7 +317,7 @@ def _derivar_rutas() -> dict:
         return ks
 
     out = {}
-    for fuente in ("tgd_amend.py", "tgd_telemetry.py"):
+    for fuente in ("tgd_amend.py", "tgd_amend_ops.py", "tgd_telemetry.py"):
         with open(os.path.join(C.BASE_DIR, fuente), encoding="utf-8") as f:
             arbol = _ast.parse(f.read())
         for nodo in arbol.body:
@@ -345,7 +346,10 @@ def _derivar_rutas() -> dict:
 # F22-Q-V8.3 (N-5): el punto de la saga es parte de la fase — V8, V8.1
 # y V8.2 son fases distintas contables por separado (la fusión del
 # regex anterior daba 88 para las tres juntas).
-PATRON_FASE = re.compile(r"(F\d2[A-Z0-9]*(?:-[A-Z0-9]+)*(?:\.\d+)?)", re.ASCII)
+PATRON_FASE = re.compile(r"(F\d{2}-Q-[A-Z0-9]+(?:-[A-Z0-9]+)*(?:\.\d+)?)", re.ASCII)
+# #644 · instrumento: `\d2` solo derivaba F22 y dejaba F23-Q-T1 en SIN-FASE
+# (GATE-PLAN y DIAG la ignoraban). El patrón se acota a fases Q (diagnóstico/
+# simulación, el dominio del check 45) para no re-clasificar F16 (no-Q).
 
 
 def _fase_de_motivo(motivo: str) -> str:
@@ -367,23 +371,31 @@ def check_gate_plan(conn):
     fase (extiende el 45 a cualquier fase que aplique). El umbral protege la
     historia: nada se exige retroactivamente (precedente 45/46/47 → 289)."""
     problemas = []
-    # fases con eslabones post-umbral (derivadas del propio changeset)
+    # anclas de cierre existentes (changeset -> fases de las tareas que lo cierran)
+    anclas = {}
+    for cs, tf, est in conn.execute(
+            "SELECT changeset_id, fase, estado FROM tasks WHERE changeset_id IS NOT NULL"):
+        anclas.setdefault(cs, []).append((tf, est))
+    # fases con eslabones post-umbral. El motivo es prosa; si no declara fase,
+    # manda el campo estructurado de la tarea que cierra el changeset (una
+    # sola, cerrada). Sin tarea o con varias fases, sigue SIN-FASE (fail-closed).
     fases = {}
     for cid, motivo in conn.execute(
             "SELECT id, motivo FROM changesets WHERE estado='aplicado' AND id >= ? "
             "ORDER BY id", (UMBRAL_GATE_PLAN,)):
-        fases.setdefault(_fase_de_motivo(motivo), []).append(cid)
+        fase = _fase_de_motivo(motivo)
+        if fase == "SIN-FASE":
+            tareas = {tf for tf, est in anclas.get(cid, [])
+                      if est in ("completada", "saltada_con_declaracion")}
+            if len(tareas) == 1:
+                fase = next(iter(tareas))
+        fases.setdefault(fase, []).append(cid)
     if not fases:
         return True, ("GATE-PLAN: sin fases post-umbral aún — la LEY exigirá "
                       "Parte 0 + cierre por changeset desde #%d (ADR-046/ADR-048)"
                       % UMBRAL_GATE_PLAN)
     # el umbral es exigible DESDE el primer changeset de una fase nueva: el
     # propio #311 (el changeset de cierre de F22-Q-T06) nace bajo la LEY.
-    # anclas de cierre existentes (changeset -> fases de las tareas que lo cierran)
-    anclas = {}
-    for cs, tf, est in conn.execute(
-            "SELECT changeset_id, fase, estado FROM tasks WHERE changeset_id IS NOT NULL"):
-        anclas.setdefault(cs, []).append((tf, est))
     detalle = []
     for fase in sorted(fases):
         cids = fases[fase]
@@ -445,6 +457,42 @@ def _solo_pattern_upsert(spec):
         isinstance(o, dict) and o.get("op") == "pattern_upsert" for o in ops)
 
 
+def _leer_proof(p_log, bp):
+    """Cobertura de encoding (excepción única, ADR-098): la lectura de [CONFORME]
+    respeta battery_proof.encoding si el spec lo declara; si no, detecta UTF-16
+    por BOM (FF FE / FE FF) y usa UTF-8 por defecto. El sha se sigue calculando
+    sobre bytes crudos: el criterio no cambia."""
+    enc = str((bp or {}).get("encoding") or "").strip().lower()
+    if enc not in ("utf-8", "utf-8-sig", "utf-16", "utf-16-le", "utf-16-be"):
+        with open(p_log, "rb") as fh:
+            head = fh.read(2)
+        enc = "utf-16" if head in (b"\xff\xfe", b"\xfe\xff") else "utf-8"
+    with open(p_log, encoding=enc, errors="ignore") as fh:
+        return fh.read()
+
+
+_ADV_HAYSTACKS = None
+
+
+def _n_hallazgos_test(conn, cid):
+    """Hallazgos tipo test que citan #cid, cargados una sola vez por proceso.
+
+    Sustituye al SELECT COUNT con 4 LIKE '%#cid%' por changeset (medido:
+    barrido completo 1914 cids en 1,64 s SQL vs 0,68 s en memoria, conteos
+    IDENTICOS en los 1914). La aguja '#<digitos>' no tiene comodines ni
+    letras: substring en Python ≡ LIKE '%#cid%' aqui, con los mismos
+    falsos positivos por prefijo numerico (#123 casa dentro de #1234)."""
+    global _ADV_HAYSTACKS
+    if _ADV_HAYSTACKS is None:
+        _ADV_HAYSTACKS = [
+            ' '.join('' if v is None else str(v) for v in fila)
+            for fila in conn.execute(
+                "SELECT objetivo, hipotesis, resultado, comando "
+                "FROM audit_findings WHERE tipo='test'")]
+    aguja = f'#{cid}'
+    return sum(1 for h in _ADV_HAYSTACKS if aguja in h)
+
+
 def check_adversarial_verified(conn):
     """51 · ADVERSARIAL-VERIFIED (F22-Q-T11-ADV, ADR-051 Nivel 3): la
     adversarialidad del motor es LEY, no práctica. (i) NINGUNA mutación de
@@ -487,7 +535,14 @@ def check_adversarial_verified(conn):
         imp = s.get("impacto") or {}
         mods = {x for x in list(imp.get("nodos", [])) + list(imp.get("no_visibles", []))
                 if x in contratados}
-        if mods:
+        # Solo una spec que RE-ANCLA o declara contratos muta el motor. Una
+        # arista dependency_add puede nombrar módulos sin tocar su código:
+        # contarla como mutación era un falso positivo (prioridad 2026-12-06).
+        muta = bool(s.get("contract_sync") or any(
+            isinstance(o, dict) and o.get("op") in ("contract_sync", "capability_declare",
+                                                    "capability_retire")
+            for o in s.get("operations", [])))
+        if mods and muta:
             declarados_por_cs[cid] = mods
         bp = s.get("battery_proof")
         if isinstance(bp, dict):
@@ -515,10 +570,7 @@ def check_adversarial_verified(conn):
             continue
         if arbitro_por_cs.get(cid):
             continue  # exención ADR-051-N01 (drift-response del árbitro)
-        n = conn.execute(
-            "SELECT COUNT(*) FROM audit_findings WHERE tipo='test' AND "
-            "(objetivo LIKE ? OR hipotesis LIKE ? OR resultado LIKE ? OR comando LIKE ?)",
-            (f"%#{cid}%", f"%#{cid}%", f"%#{cid}%", f"%#{cid}%")).fetchone()[0]
+        n = _n_hallazgos_test(conn, cid)
         if n < 1:
             problemas.append(
                 f"ADVERSARIAL_SIN_BATERIA: changeset #{cid} aterriza mutación "
@@ -539,7 +591,7 @@ def check_adversarial_verified(conn):
                 f"'{log}' que NO existe bajo 04_Evidencia_Correcciones "
                 "(ADR-051 iii — ancla NEW-02)")
             continue
-        contenido = open(p_log, encoding="utf-8", errors="ignore").read()
+        contenido = _leer_proof(p_log, bp)
         if "[CONFORME]" not in contenido:
             problemas.append(
                 f"ADVERSARIAL_LOG_SIN_VEREDICTO: #{cid} cita log '{log}' sin "
@@ -558,6 +610,26 @@ def check_adversarial_verified(conn):
 UMBRAL_INTEGRIDAD = 316  # el changeset de la ley: exigibilidad hacia adelante
 
 
+def _conflictos_ley(conn):
+    """Precedencia activa: t?tulos duplicados y supersedes inexistentes."""
+    problemas = []
+    for domain, title, filas in conn.execute(
+            "SELECT domain,title,GROUP_CONCAT(id || ':' || COALESCE(supersedes,'')) "
+            "FROM decisions WHERE estado='accepted' GROUP BY domain,title "
+            "HAVING COUNT(*)>1 ORDER BY domain,title"):
+        pares = [f.split(":", 1) for f in filas.split(",")]
+        ids = {p[0] for p in pares}
+        objetivos = {p[1] for p in pares if p[1] and p[1] in ids}
+        raices = ids - objetivos
+        if len(raices) > 1:
+            problemas.append(f"LAW_CONFLICT: {domain}/{title} activo en {sorted(raices)}")
+    for did, sup in conn.execute(
+            "SELECT id,supersedes FROM decisions WHERE supersedes IS NOT NULL AND NOT EXISTS "
+            "(SELECT 1 FROM decisions p WHERE p.id=decisions.supersedes)"):
+        problemas.append(f"LAW_CONFLICT: {did} supersede {sup} ausente")
+    return problemas
+
+
 def check_integridad_decision(conn):
     """50 · INTEGRIDAD-DECISION (F22-Q-T10, ADR-050 Nivel 3): la LEY del
     patrón P-INTEGRIDAD-DECISION-001 es exigible por el gate. Post-umbral:
@@ -568,7 +640,7 @@ def check_integridad_decision(conn):
     de una task post-umbral no cita como única fuente su propio changeset
     (I3: anti-autorreferencia). La historia pre-ley (NULL) queda protegida
     por el umbral — precedente 45/46/47/49."""
-    problemas = []
+    problemas = _conflictos_ley(conn)
     umbral = UMBRAL_INTEGRIDAD
     # (i) + (ii) · decisions post-umbral con firma
     for did, prop, eva, cs in conn.execute(
@@ -614,7 +686,7 @@ def check_integridad_decision(conn):
     n_res = conn.execute("SELECT COUNT(*) FROM tasks WHERE reservada_a IS NOT NULL").fetchone()[0]
     return True, (f"INTEGRIDAD-DECISION: {n_dec} decision(es) con firma · {n_res} "
                   "task(s) con jurisdicción · 0 auto-ratificaciones/usurpaciones/"
-                  f"autorreferencias post-umbral #{UMBRAL_CHANGESET} (F22-Q-T10, ADR-050)")
+                  f"autorreferencias post-umbral #{UMBRAL_INTEGRIDAD} (F22-Q-T10, ADR-050)")
 
 
 def check_ciclo_7_puertas(conn):
@@ -640,8 +712,29 @@ def check_ciclo_7_puertas(conn):
             problemas.append(
                 f"fase {fase}: {filas} fila(s) en audit_reasoning (<4) — "
                 "el ciclo de 7 puertas no dejó registro exigible (ADR-060/063)")
+    # V7 prospectivo: cada tarea completada desde el umbral declarado debe
+    # tener >=4 razonamientos vinculados por JSON task_id. El umbral vive en
+    # ssot_meta; no se hardcodea en el detector.
+    fila_umbral = conn.execute(
+        "SELECT value FROM ssot_meta WHERE key='AUDIT_REASONING_UMBRAL'").fetchone()
+    if fila_umbral and str(fila_umbral[0]).isdigit():
+        umbral = int(fila_umbral[0])
+        tareas = conn.execute(
+            "SELECT id,changeset_id FROM tasks WHERE estado='completada' "
+            "AND changeset_id>=? AND id LIKE 'TAREA-CICLO-%' "
+            "ORDER BY changeset_id,id", (umbral,)).fetchall()
+        for tid, cs in tareas:
+            filas_task = conn.execute(
+                "SELECT COUNT(*) FROM audit_reasoning WHERE json_valid(referencia) "
+                "AND json_extract(referencia,'$.task_id')=?", (tid,)).fetchone()[0]
+            if filas_task < 4:
+                problemas.append(f"tarea {tid} (#{cs}): {filas_task} fila(s) "
+                                 "en audit_reasoning (<4) - registro prospectivo V7")
+        if not tareas:
+            return True, (f"ciclo de 7 puertas: NO_APLICA prospectivo "
+                          f"(umbral #{umbral}, 0 tareas)")
     return (not problemas), ("; ".join(problemas) if problemas else
-            "ciclo de 7 puertas registrado (ventana: fases F22-Q-V8 con tarea anclada)")
+            "ciclo de 7 puertas registrado (fases V8 + tareas prospectivas >=4 filas)")
 
 
 def check_certeza_sin_null(conn):
@@ -683,7 +776,18 @@ def check_54(conn):
 # validador los extiende desde aqui para no sumar fanout en tgd_validate).
 from tgd_json_out import emitir  # contrato maquina (ADR-077)
 import tgd_capability_check  # noqa: E402  (import al final: sin ciclo)
+import tgd_checkpoints as _checkpoints  # noqa: E402
 CHECKS_CAP = tgd_capability_check.CHECKS_CAP
+
+
+def sellar_checkpoint(conn, gsh, toctou=False):
+    """Sella sólo los apéndices de defect_log escritos por esta corrida."""
+    if not C.tabla_existe(conn, "checkpoint_blocks"):
+        return None
+    return _checkpoints.append_block(conn, kind="journal", origin_tipo="validate",
+                                     origin_id=gsh, policy_ref="ADR-CHECKPOINT-BLOCKS-1244",
+                                     scopes=("defect_log",))
+
 
 # ── ADV (ADR-075) · check 60: la prueba de bateria se enlaza al ESTADO del changeset ──
 ADV_UMBRAL_KEY = "ADV_UMBRAL"
@@ -776,7 +880,14 @@ def check_adv_por_changeset(cur):
         imp = s.get("impacto") or {}
         mods = {x for x in list(imp.get("nodos", [])) + list(imp.get("no_visibles", []))
                 if x in contratados}
-        if mods:
+        # Misma regla que ADVERSARIAL-VERIFIED: sin contract_sync/declaración
+        # de contratos no hay mutación de motor, aunque el impacto nombre
+        # módulos por una arista de grafo.
+        muta = bool(s.get("contract_sync") or any(
+            isinstance(o, dict) and o.get("op") in ("contract_sync", "capability_declare",
+                                                    "capability_retire")
+            for o in s.get("operations", [])))
+        if mods and muta:
             decl[cid] = mods
         bp = s.get("battery_proof")
         if isinstance(bp, dict):
@@ -810,6 +921,13 @@ def check_adv_por_changeset(cur):
     for cid, mods in sorted(decl.items()):
         if cid not in aplicados or cid < umbral:
             continue
+        # #1147: un contract_sync solo RE-ANCLA el AST; la mutaci?n ya fue
+        # declarada y bateada por el changeset que introdujo el c?digo. El
+        # cotejo (i) sigue activo y exige ese declarante previo. Exigir aqu?
+        # una segunda bater?a enlazada al estado del re-anclo es imposible
+        # (el log se produce ANTES del commit) y genera ROJO falso.
+        if cid in sincronizo:
+            continue
         bp = proof.get(cid)
         if not isinstance(bp, dict):
             problemas.append(f"ADV_PROOF_AUSENTE: #{cid} declara {len(mods)} modulo(s) sin battery_proof")
@@ -823,7 +941,7 @@ def check_adv_por_changeset(cur):
         if not log or not _os.path.isfile(p_log):
             problemas.append(f"ADV_PROOF_LOG_AUSENTE: #{cid} cita '{log}' que no existe")
             continue
-        if "[CONFORME]" not in open(p_log, encoding="utf-8", errors="ignore").read():
+        if "[CONFORME]" not in _leer_proof(p_log, bp):
             problemas.append(f"ADV_PROOF_SIN_CONFORMIDAD: #{cid} log '{log}' sin [CONFORME]")
             continue
         fresc = _adv_meta(cur, "ADV_FRESCURA_DESDE")
@@ -842,9 +960,7 @@ def check_adv_por_changeset(cur):
             if not t_ok:
                 problemas.append(f"ADV_PROOF_RANCIO: #{cid} {t_det}")
                 continue
-        n = cur.execute("SELECT COUNT(*) FROM audit_findings WHERE tipo='test' AND "
-                        "(objetivo LIKE ? OR hipotesis LIKE ? OR resultado LIKE ? OR comando LIKE ?)",
-                        (f"%#{cid}%",) * 4).fetchone()[0]
+        n = _n_hallazgos_test(cur, cid)
         if n < 1:
             problemas.append(f"ADV_SIN_HALLAZGO: #{cid} con prueba enlazada pero sin hallazgo 'test'")
     if problemas:
@@ -861,16 +977,20 @@ def check_utc_explicito(cur):
     interpreta un ts UTC como hora local y desplaza la ventana 4 h (la positiva dio ROJO)."""
     import ast as _a
     import os as _os
+    from tgd_contract_scan import arbol_cacheado as _arbol_cacheado
     motor = _os.path.dirname(_os.path.abspath(__file__))
     malos = []
     for nombre in sorted(_os.listdir(motor)):
         if not nombre.endswith(".py"):
             continue
         try:
-            arbol = _a.parse(open(_os.path.join(motor, nombre), encoding="utf-8",
-                                  errors="ignore").read())
-        except SyntaxError:
-            continue
+            arbol = _arbol_cacheado(_os.path.join(motor, nombre))
+        except Exception:
+            try:
+                arbol = _a.parse(open(_os.path.join(motor, nombre), encoding="utf-8",
+                                      errors="ignore").read())
+            except SyntaxError:
+                continue
         for nodo in _a.walk(arbol):
             if not (isinstance(nodo, _a.Call) and isinstance(nodo.func, _a.Attribute)
                     and nodo.func.attr == "timestamp"):
@@ -885,12 +1005,38 @@ def check_utc_explicito(cur):
                   "(fromisoformat/strptime sin tzinfo en el motor)")
 
 
+def check_historial_sha(cur):
+    """HISTORIAL-SHA · prioridad 2026-12-06: el historial de necesidades no
+    puede repetir el sha global del plan en cada fila; cada necesidad cita su
+    evidencia o el hash de su changeset. Caza la regresión que mostraba
+    bceb0efe… en todas las filas."""
+    p = os.path.join(RAIZ, '10_Frontend', 'gateway', 'needs_state.mjs')
+    if not os.path.isfile(p):
+        return True, 'HISTORIAL-SHA: NO_APLICA (gateway no instalado)'
+    try:
+        txt = open(p, encoding='utf-8').read()
+    except OSError as exc:
+        return False, f'HISTORIAL-SHA: no se pudo leer needs_state.mjs ({exc})'
+    if re.search(r'sha256:\s*planSha\b', txt):
+        return False, ('HISTORIAL_SHA_GLOBAL: needs_state.mjs asigna el sha global del plan '
+                       'a cada necesidad; usar la evidencia propia o el hash del changeset')
+    return True, 'HISTORIAL-SHA: cada necesidad usa su evidencia o el hash de su changeset'
+
+
 CHECKS_ADV = [
+    ("HISTORIAL-SHA",
+     "[CUMPLIMIENTO] HISTORIAL-SHA: el historial de necesidades no repite el sha global del plan; cada fila cita su evidencia (prioridad trazabilidad 2026-12-06)",
+     check_historial_sha),
     ("ADV-POR-CHANGESET",
-     "60 · ADV-POR-CHANGESET: la bateria se enlaza al ESTADO del changeset (gsh==state_hash_before) "
-     "y todo drift vivo exige declaracion post-ventana sin re-anclar; cierra DEUDA-ADVERSARIAL-COBERTURA (ADR-075)",
+     "[CUMPLIMIENTO] 60 · ADV-POR-CHANGESET: la bateria se enlaza al ESTADO del changeset (gsh==state_hash_before) y todo drift vivo exige declaracion post-ventana sin re-anclar; cierra DEUDA-ADVERSARIAL-COBERTURA (ADR-075)",
      check_adv_por_changeset),
     ("UTC-EXPLICITO",
-     "61 · UTC-EXPLICITO: ninguna conversion naive a epoch en el motor (fromisoformat/strptime sin tzinfo antes de .timestamp()) — toda comparacion temporal se normaliza a UTC (ADR-076)",
+     "[CUMPLIMIENTO] 61 · UTC-EXPLICITO: ninguna conversion naive a epoch en el motor (fromisoformat/strptime sin tzinfo antes de .timestamp()) — toda comparacion temporal se normaliza a UTC (ADR-076)",
      check_utc_explicito),
 ]
+
+
+# H-Q · el check canónico vive en tgd_taller_write_check.py (contrato AST y
+# arista autoriza en la spec gobernada); aquí se re-exporta para que
+# tgd_validate.py no exceda su fanout contratado.
+check_taller_write_governed = check_taller_write_governed

@@ -1,0 +1,6 @@
+TGD PROOF #620 · arbol=vivo · clase 13 (decision sin arista)
+[CONFORME] sin arista · auto PDR-041 · texto nombra al padre
+[CONFORME] con arista explicita · 1 sola · sin auto
+[CONFORME] sin decision · 0 dependency_add
+[CONFORME] padre declarado · ADR-TEST-622 -> ADR-125
+VEREDICTO: CONFORME · H07 deja de corregirse a mano

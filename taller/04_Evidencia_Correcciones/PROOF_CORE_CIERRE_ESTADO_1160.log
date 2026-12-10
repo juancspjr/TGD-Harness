@@ -1,0 +1,8 @@
+PROOF_CORE_CIERRE_ESTADO_1160
+[CONFORME] cierre O_EXCL + SHA
+[CONFORME] cierre inmutable
+[CONFORME] identidad changeset/nid
+[CONFORME] checkpoint A/B + verificación
+[CONFORME] generador core registrado
+[CONFORME] F5 sin dependencia externa
+VEREDICTO=CONFORME

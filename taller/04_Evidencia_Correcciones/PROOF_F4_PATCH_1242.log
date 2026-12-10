@@ -1,0 +1,5 @@
+GSH=b7390fbd2c8590d280d2710f8db6af0c30df8398025be14bb95e652f0bc35f86
+[CONFORME] F4-PATCH-1242
+POSITIVA={"f4": {"copias": 3, "pasos": {"A": {"preflight": 0, "amend": 0}, "B": {"preflight": 0, "amend": 0}}, "A_igual_B": true, "rollback": true, "vivo_intacto": true, "spec_sha256": "dbb2cadf18546a1904f55163aa51b874a19c5a212cf63923ad07c165ce80049e", "spec_path": "spec_f4_probe.json"}, "probe_a": true, "ok": true}
+AUSENCIA_SIN_PARCHE={"probe_ausente": true, "ok": true}
+VEREDICTO=CONFORME

@@ -1,0 +1,3 @@
+[CONFORME] ABORTO 1865: la app rechaza publicar una imagen sin consentimiento
+[CONFORME] HTTP 400 · {"error":"media publicada exige titularidad, consentimiento, alt y licencia"}
+[CONFORME] motivo: las imágenes de modelo son referencia sin consentimiento/titularidad; no se versionan ni publican; la app usa placeholders

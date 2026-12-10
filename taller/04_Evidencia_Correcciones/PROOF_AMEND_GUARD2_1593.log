@@ -1,0 +1,11 @@
+﻿python.exe :   File "<string>", line 3
+En línea: 1 Carácter: 36
++ cd C:\Users\juancarlos\TGD\taller; & C:\Python315\python.exe -B -c "
++                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (  File "<string>", line 3:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    assert 'if spec.get(" expect_hash\)
+           ^
+SyntaxError: unterminated string literal (detected at line 3)
+[CONFORME] guardia expect_hash None restaurada

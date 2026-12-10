@@ -1,0 +1,5 @@
+TGD #80 ? recibo externo REAL aportado y verificado
+[CONFORME] subida tmpfiles.org; descarga verificada: 7087497 bytes, sha df876f0ff773208d066d84ca3f028ca7406b6541e3e902ac1bc88866840c41ff
+[CONFORME] URL real: https://tmpfiles.org/dl/1795370104.3e43ac03fd357f6a/wfAjjTgIH6VS/tgd_audit_package_excepcion_77.zip
+[CONFORME] verificar_recibo_79.py --recibo -> {"estado": "CONFORME", "razones": []}
+[CONFORME] recibo guardado FUERA del arbol gobernado; fila 7 y #825-828 intactas

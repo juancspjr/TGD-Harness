@@ -1,0 +1,14 @@
+[CONFORME] TGD #104 · el planificador ve el trabajo sin enlace y el runner exige verde para cerrar.
+
+[MEDICIÓN ANTES] planificar_f2() → {'n': 0, 'candidatos': []}. Los 32 criterios no ejecutados sin fila en capability_criteria no entraban en ningún candidato; por eso cada ciclo necesitaba un script a medida.
+
+[POSITIVA EN COPIA SB104] Con el parche:
+- planificar_f2() → n=1, candidato SIN_ENLACE con faltan=32 (delta_leyes 0.1123).
+- Devuelve además rojos, deudas_vencidas=1, reservadas=2, patrones_pendientes=55.
+- El runner imprime esos datos en F2 y deja de proponer solo capacidades N/N.
+
+[NEGATIVA EN COPIA] El bucle con un paso que no cambia el estado y una base con rojos termina en pago «c»: «FALLA validate=ROJO …» y retorna 1; no paga «a». Antes el pago «a» estaba hardcodeado y un paso no-op producía ciclos «a» con Δ0.
+
+[CONTRATO] El bucle ahora: fija gsh_antes, ejecuta el paso con TGD_CICLO_N, sella F5, corre validate canónico, compara rojos antes/después, y paga «a» solo con GSH cambiado y validate VERDE; «b» sin delta (2 seguidos → para); «c» con rojo/nuevo rojo. No toca juez.
+
+[NO FABRICADO] Salidas de ejecución real en copia; el caso verde+delta queda a la primera unidad real del tren.

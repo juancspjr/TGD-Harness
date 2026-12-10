@@ -33,7 +33,7 @@ import json
 import os
 import secrets
 import shutil
-import sqlite3
+import tgd_persistence_adapter as _PERS
 import subprocess
 import sys
 import tempfile
@@ -313,7 +313,7 @@ def _validar_token(token, comando, agente):
     conn = None
     try:
         conn = C.connect(readonly=True)
-    except sqlite3.Error as exc:
+    except _PERS.Error as exc:
         return None, (f"BROKER_ERROR_INTERNO: la base no es legible ({exc}) — el "
                       "token no puede validarse: nada se ejecuta (fail-closed)")
     try:
@@ -450,7 +450,7 @@ def cmd_solicitar(args):
     agente = _agente_id(args.agente)
     try:
         conn = C.connect(readonly=True)
-    except sqlite3.Error as exc:
+    except _PERS.Error as exc:
         det = (f"BROKER_ERROR_INTERNO: la base no es legible ({exc}) — el bóker no "
                "puede decidir: nada se ejecuta, todo se registra (fail-closed)")
         _registrar_evento(agente, args.herramienta, args.comando, "BLOQUEADO",
@@ -535,7 +535,7 @@ def cmd_solicitar(args):
                           "latencia_ms": round((time.perf_counter() - t0) * 1000, 3)},
                          ensure_ascii=False, indent=1))
         return 0
-    except sqlite3.DatabaseError as exc:
+    except _PERS.DatabaseError as exc:
         det = (f"BROKER_ERROR_INTERNO: la base no es legible ({type(exc).__name__}: "
                f"{exc}) — el bóker no puede decidir: nada se ejecuta, todo se "
                "registra (fail-closed contra sí mismo)")
@@ -572,7 +572,7 @@ def cmd_ejecutar(args):
     herramienta = info["herramienta"]
     try:
         conn = C.connect(readonly=True)
-    except sqlite3.Error as exc:
+    except _PERS.Error as exc:
         det = f"BROKER_ERROR_INTERNO: la base no es legible ({exc}) — nada se ejecuta"
         _registrar_evento(agente, herramienta, args.comando, "BLOQUEADO",
                           "BROKER_ERROR_INTERNO", det,

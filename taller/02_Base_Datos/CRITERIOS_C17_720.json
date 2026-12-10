@@ -1,0 +1,35 @@
+{
+ "criterios_estado": {
+  "MODE_UNDECLARED": [
+   "EJECUTADO",
+   "PROOF_720_DOC_C17.log: PROOF_720_DOC_C17.log: el runner escribe modo='build' en el contexto; sin modo es detectable"
+  ],
+  "BUILD_ORDER_VIOLATION": [
+   "EJECUTADO",
+   "PROOF_720_DOC_C17.log: PROOF_720_DOC_C17.log: el contexto declara el orden F0..F6; invertido es detectable"
+  ],
+  "README_DRIFT": [
+   "EJECUTADO",
+   "PROOF_720_DOC_C17.log: PROOF_720_DOC_C17.log: 16 vistas y 11 .mmd con sha firmado == regeneración; editar nivel0.mmd -> H01 VIEW_EDITED_BY_HAND"
+  ],
+  "DOMINIO_SIN_ANCLAR": [
+   "EJECUTADO",
+   "PROOF_720_DOC_C17.log: PROOF_720_DOC_C17.log: NEW-04 verde en vivo; retirar un binding requerido -> NEW-04 ROJO"
+  ]
+ },
+ "capacidades": [
+  {
+   "id": "C17",
+   "nombre": "automejora del TGD",
+   "capa": 4,
+   "adr_autoriza": "PDR-005,ADR-018,ADR-027,ADR-019",
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "PROOF_720_DOC_C17.log",
+   "gsh_prueba": "3a03c596d89f49d674b63587fd00044c4356902d25b54c51cc235803fa620a2c",
+   "ventana": "evolve ROTA; PATTERN_SIN_FORMAS",
+   "motivo_estado": "C17 28/28 y funcional VERDE: modo y orden del runner declarados en el contexto, README y 11 .mmd regenerados con sha cotejado, dominio anclado con negativa NEW-04",
+   "elements_ref": null
+  }
+ ]
+}

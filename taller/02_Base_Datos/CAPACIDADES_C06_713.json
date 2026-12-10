@@ -1,0 +1,18 @@
+{
+ "criterios_estado": {},
+ "capacidades": [
+  {
+   "id": "C06",
+   "nombre": "análisis de hipótesis",
+   "capa": 1,
+   "adr_autoriza": "ADR-024,ADR-030,ADR-050",
+   "estado": "SIN_JUEZ",
+   "funcional": "VERDE",
+   "evidencia": "PROOF_713_FUNCION_JUEZ.log",
+   "gsh_prueba": "0948ae9c304de83ef2b276bd27db648a54986da463848f8b1eb7bcd6d2555e35",
+   "ventana": "2026-11-20",
+   "motivo_estado": "funcional VERDE por fuente: tgd_audit --verificar VERDE con 397 hallazgos sin log declarados legítimos por el propio instrumento y 7 techos A13-N06; hash falso inyectado -> ROJO detectado; el PARCIAL previo citaba un ROJO inexistente y se corrige sin reescribir historia",
+   "elements_ref": null
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "version": "ciclo-134",
+ "capacidades": [],
+ "criterios_estado": {
+  "WAIVER_UNSIGNED": [
+   "EJECUTADO",
+   "PROOF_CICLO_134.log"
+  ],
+  "UNDECLARED_HUMAN_POINT": [
+   "EJECUTADO",
+   "PROOF_CICLO_134.log"
+  ],
+  "UNDECLARED_FLOW": [
+   "EJECUTADO",
+   "PROOF_CICLO_134.log"
+  ]
+ }
+}

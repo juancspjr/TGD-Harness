@@ -1,0 +1,7 @@
+TGD SANDBOX2 · SB1838 · spec spec_1838_recibo.json
+[ALCANCE] COPIA_DETERMINISTA; aislamiento_de_seguridad=NO_VERIFICADO
+[CONFORME] A/B base GSH 9c85e0dcd407 · changeset esperado #1838
+[CONFORME] A==B · GSH c5c6b1552de7 · fila [1838, '9c85e0dcd407d8794c4935044ff92ca91fa61a93f298a5c869b0ce08a1d33e29', 'c5c6b1552de71346d143f49b030f6a9986964c488d6137d6141e64be2a9ca2b4', 2, 'aplicado', 'F22-Q-V46 · modelo de recibo externo v17 en deliverables y limpieza de sandboxes cableada en F6; contratos re-anclados por la puerta'] · 82 contratos
+[CONFORME] rollback probado en C (FK rota abortada, GSH intacto)
+[CONFORME] el vivo quedó byte-idéntico (DB, registro y cierres)
+VEREDICTO: CONFORME · sandbox² SB1838

@@ -1,0 +1,18 @@
+{
+ "nota": "C08 batch 640: criteria-only; capacidades []",
+ "criterios_estado": {
+  "VIEW_UNPUBLISHED_FILE": [
+   "EJECUTADO",
+   "PROOF_640_C08.log (archivo ajeno, 0 en views)"
+  ],
+  "F12-SCHEMA-MONOTONA": [
+   "EJECUTADO",
+   "PROOF_640_C08.log (baja a 1 -> ROJO)"
+  ],
+  "F13-SCHEMA-MONOTONA-CHECK36": [
+   "EJECUTADO",
+   "PROOF_640_C08.log (SCHEMA_VERSION_MONOTONA)"
+  ]
+ },
+ "capacidades": []
+}

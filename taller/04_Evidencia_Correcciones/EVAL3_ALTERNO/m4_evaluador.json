@@ -1,0 +1,18 @@
+{
+ "binding": {
+  "clave": "dominio_evaluador::fixture_alterno",
+  "descripcion": "evaluador de dominio fixture_alterno · nivel medicion_reproducible · instrumentos: cotejo SQL alterno, mutación ROJA alterna",
+  "tipo_valor": "entidad",
+  "valor": "prueba-evaluador@eval3"
+ },
+ "dominio": "fixture_alterno",
+ "evaluador": "prueba-evaluador@eval3",
+ "instrumentos": [
+  "cotejo SQL alterno",
+  "mutación ROJA alterna"
+ ],
+ "mecanismo": "M4_evaluador",
+ "nivel_probatorio": "medicion_reproducible",
+ "proponente": "prueba@eval3",
+ "techo_adr050": "identidad externa sin verificación criptográfica; el motor registra separación + jerarquía; colusión de firmantes fuera por diseño"
+}

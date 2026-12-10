@@ -1,0 +1,26 @@
+[CONFORME] TGD 111-116 · 7 leyes verdes con positiva + negativa.
+
+[GSH] d273fd190a7dedfab8929fee4788172633dd9b976472fecdd8c5dc34fdf72226
+[MÉTODO] cada check: denominador > 0, 0 violaciones en vivo, y una violación sintética que el mismo detector caza.
+
+[F12-VERDAD-ANTES-CODIGO] den=2 vivo=0 negativa=1 ok=True · #155 enmienda < #156 motor · contract_sync=True
+[F13-HSM-TRIGGERS] den=6 vivo=0 negativa=1 ok=True · ADR-022 triggers/defensa
+[BUDGET_EXCEEDED] den=5 vivo=0 negativa=1 ok=True · ciclos 106-110 <= 4 changesets · total 5
+[BACKDATE_ATTEMPT] den=940 vivo=0 negativa=1 ok=True · cadena de changesets monotona
+[AGENT_FOR_HUMAN] den=21 vivo=0 negativa=1 ok=True · firmas humanas de decisiones
+[D8_RECONSTRUCTIBLE] den=449 vivo=0 negativa=1 ok=True · indice de evidencia vs archivos fisicos
+[SCOPE_CREEP] den=23 vivo=0 negativa=1 ok=True · capacidad sin ADR ni criterio que la autorice
+
+[BLOQUEADAS · no se marcan EJECUTADO]
+- BINARY_ARTIFACT_UNHASHED: 2 de 3 deliverables sin archivo fisico
+- IMPACT_FLOW_BYPASSED: 86 de 310 specs con impacto declarado sin filas
+- CONTEXT_TABLE_MISSING: 1023 changesets sin agente; 921 sin sesion
+- REPOSITORY_BYPASS: SQL directo vivo en tgd_capability_check y tgd_ciclo
+- DEBT_EXPIRED_BLOCKING: PARED-SQL-PROSA vencida 2026-11-20 sin remediar
+- DEBT_UNSIGNED: el schema debts no tiene dueno ni firma
+- HUMAN_GATE_SKIPPED: 205 ADRs sin evaluador humano registrado
+- PRINCIPLE_BROKEN: 2 enmiendas sin nota de principios
+- F13-COBERTURA-COMPLETA: 9 changesets sin spec; 11 contract_sync sin battery
+
+[NEGATIVA GLOBAL] Las 7 pasan su violación sintética; las bloqueadas tienen un rojo medido y no se amnistían.
+[NO FABRICADO] Datos del SSoT y del manifiesto; la negativa es sintética y no toca la base viva.

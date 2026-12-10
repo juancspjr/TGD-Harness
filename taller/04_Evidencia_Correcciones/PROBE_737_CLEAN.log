@@ -1,0 +1,6 @@
+[CONFORME] DW antes [('D2', 2), ('D6', 3), ('D9', 2)]
+[CONFORME] DW despues []
+[CONFORME] DW negativa [('D6', 2)]
+[CONFORME] DW ausencia []
+[FALLA] validate ROJO 59/62 ['H01', 'H02', 'NEW-02']
+[CONFORME] dict_check ['VEREDICTO: VERDE — diccionario matemáticamente limpio: rutas figura = rutas diccionario, todo token de flujos definido, escritores declarados y completos, fan-out de procesos ≤ 8 (amnistía §9: 47 tokens, deuda declarada).']

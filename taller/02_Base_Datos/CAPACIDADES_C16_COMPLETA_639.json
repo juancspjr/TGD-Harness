@@ -1,0 +1,58 @@
+{
+ "nota": "C16 COMPLETA 5/5 (#639); sanitize v17 + SKILL",
+ "criterios_estado": {
+  "CORE_LIMPIO": [
+   "EJECUTADO",
+   "PROOF_639_C16.log (zip f2c5c128, 0 datos, clave .key)"
+  ],
+  "ONBOARDING_AUTORIZADO": [
+   "EJECUTADO",
+   "PROOF_639_C16.log (SKILL 10 pasos, comandos)"
+  ],
+  "CRIT-034-23": [
+   "EJECUTADO",
+   "PROOF_639_C16.log (v17: sin clave en zip)"
+  ],
+  "CRIT-034-24": [
+   "EJECUTADO",
+   "PROOF_639_C16.log (SKILL 4 pasos/comandos)"
+  ]
+ },
+ "capacidades": [
+  {
+   "id": "C16",
+   "nombre": "autoregeneración ante rompimiento",
+   "capa": 4,
+   "adrs": [
+    "ADR-016",
+    "ADR-025",
+    "ADR-026",
+    "ADR-073"
+   ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "evolve EXIT 0 + nucleo 390864 B sha 0223544c",
+   "gsh_prueba": "a01251b175d545144965c2f51eae52780b006a887173a1a1ccca8e81c530798a",
+   "ventana": "5/5 criterios EJECUTADO: núcleo limpio v17 (clave por entorno, .key separado, sin datos) + SKILL onboarding 4 pasos",
+   "motivo_estado": "C16 COMPLETA 5/5: CORE_LIMPIO (sanitize v17) y ONBOARDING_AUTORIZADO (SKILL con los 4 pasos y comandos) ejecutados; 3 F15 ya ejecutados",
+   "elements_ref": null,
+   "criteria": [
+    "CORE_LIMPIO",
+    "F15-GATE",
+    "F15-GUARD",
+    "F15-HONESTY",
+    "ONBOARDING_AUTORIZADO"
+   ],
+   "modules": [
+    "01_Motor_SSoT/tgd_evolve.py",
+    "01_Motor_SSoT/tgd_restore.py",
+    "01_Motor_SSoT/tgd_sanitize.py"
+   ],
+   "checks": [
+    "F05"
+   ],
+   "ops": [],
+   "edges": []
+  }
+ ]
+}

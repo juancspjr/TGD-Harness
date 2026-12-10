@@ -52,6 +52,24 @@ erDiagram
     int pasada
     int id_padre
   }
+  cache_access {
+    int id PK
+    string particion
+    string clave
+    string contexto_hash
+    string estado
+    string ts
+  }
+  cache_entries {
+    string particion PK
+    string clave PK
+    string contexto_hash
+    string salida_sha256
+    string salida_json
+    int obsoleto
+    string creada
+    string actualizada
+  }
   capabilities {
     string id PK
     string nombre
@@ -120,6 +138,40 @@ erDiagram
     string estado
     string agente_id
   }
+  checkpoint_artifacts {
+    int id PK
+    string block_id
+    string kind
+    string source_path
+    string snapshot_path
+    string sha256
+    int bytes
+    string finding_id
+  }
+  checkpoint_blocks {
+    string block_id PK
+    int seq
+    string kind
+    string mode
+    string prev_hash
+    string cuerpo_json
+    string block_hash
+    string firma_hmac
+    string gsh
+    string origen_tipo
+    string origen_id
+    string policy_ref
+    string created_at
+  }
+  checkpoint_coverage {
+    int id PK
+    string block_id
+    string scope
+    int key_from
+    int key_to
+    string sha256
+    int n_items
+  }
   contracts {
     string ruta_archivo PK
     int limite_tamano
@@ -141,6 +193,7 @@ erDiagram
     string cotejo
     string contraejemplo_estado
     string contraejemplo_fuente
+    string superseded_by
   }
   debts {
     string id PK
@@ -150,6 +203,9 @@ erDiagram
     string fecha
     string plazo
     string estado
+    string dueno
+    string firma
+    string firmada_en
   }
   decisions {
     string id PK
@@ -179,6 +235,9 @@ erDiagram
     string gsh
     int changeset_id
     string ts
+    string dominio
+    string recibo
+    string estado
   }
   dependencies {
     string origen PK
@@ -213,6 +272,23 @@ erDiagram
     string descripcion
     string hash_identidad
     string ref_decision
+  }
+  exception_registry {
+    string id PK
+    string tipo
+    string metrica
+    string alcance
+    string motivo
+    string riesgo
+    string controles
+    string dueno
+    string revisor
+    string evidencia
+    string creada
+    string expira
+    string estado
+    string supersedes
+    string firma
   }
   figure_labels {
     int id PK
@@ -264,6 +340,31 @@ erDiagram
     string latencia_ms
     string version_motor
     string evaluado_id
+  }
+  jev_receipts_v2 {
+    int id PK
+    string ts
+    string espec_sha256
+    string expect_hash
+    string agente_id
+    string evaluador_id
+    string evaluado_id
+    string modelo_solicitado
+    string modelo_servido
+    int n_criterios
+    string orientacion
+    string score
+    string confidence
+    string banda
+    string estado_jev
+    int http_status
+    string peticion_sha256
+    string respuesta_sha256
+    string transporte
+    string latencia_ms
+    string version_motor
+    string prob_benigna
+    string prob_hostil
   }
   pattern_absorptions {
     int id PK
@@ -369,6 +470,15 @@ erDiagram
     string proyecto_id
     int requiere_revalidacion
   }
+  task_link_corrections {
+    int id PK
+    string task_id
+    int original_changeset_id
+    int corrected_changeset_id
+    string ref_decision
+    string motivo
+    string fecha
+  }
   tasks {
     string id PK
     string fase
@@ -392,6 +502,8 @@ erDiagram
   audit_findings ||--o{ audit_reasoning : "finding_id -> finding_id"
   broker_events ||--o{ broker_events : "id_padre -> id"
   changesets ||--o{ changeset_spec : "changeset_id -> id"
+  checkpoint_blocks ||--o{ checkpoint_artifacts : "block_id -> block_id"
+  checkpoint_blocks ||--o{ checkpoint_coverage : "block_id -> block_id"
   decisions ||--o{ criteria : "decision_id -> id"
   decisions ||--o{ domain_bindings : "ref_decision -> id"
   decisions ||--o{ elements : "ref_decision -> id"
@@ -400,3 +512,5 @@ erDiagram
   stores ||--o{ store_records : "store_id -> id"
   stores ||--o{ store_writers : "store_id -> id"
   processes ||--o{ stores : "writer -> id"
+  decisions ||--o{ task_link_corrections : "ref_decision -> id"
+  tasks ||--o{ task_link_corrections : "task_id -> id"

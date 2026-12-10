@@ -1,0 +1,6 @@
+TGD PROOF #618 · arbol=vivo · A2-A6 (5 criterios) · A1 medido ROJO
+[CONFORME] A2 PATRON_FASE · 73/9/6 · fusionado (suma de las 3) 88 (esperado 73/9/6, 88)
+[CONFORME] A6 GRAPH_CYCLE · todo extremo de las 714 aristas activas es un nodo declarado y el grafo es acíclico en autoridad (las aristas deprecadas decaen con motivo, no se borran) · 15 ciclo(s) de
+[CONFORME] A3-A5 F15 · 4/4 CONFORME · P28.01; P28.02; P28.03; P28.04
+[ROJO] A1 CRIT-083-3 · #316=False · salida: ['post-umbral #289', 'post-umbral #319'] — NO se marca
+VEREDICTO: CONFORME · 5 ejecutados + 1 defecto medido

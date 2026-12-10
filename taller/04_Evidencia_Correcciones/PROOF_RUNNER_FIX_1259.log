@@ -1,0 +1,11 @@
+PROOF_RUNNER_FIX_1259
+[CONFORME] base: GSH 3f28a8500d9e4ce79419cf22d76ad3a561e96db419fe3edaafda6496a440785c, nid 1258
+[CONFORME] blocker 1 medido: runner sin parche -> [TREN] CIERRE_IDENTIDAD_INVALIDA:CIERRE_592.json
+[CONFORME] blocker 1bis medido: historia completa -> CIERRE_IDENTIDAD_INVALIDA:CIERRE_611.json (legacy nombre 611 / changeset 612)
+[CONFORME] blocker 2 medido: historia completa -> CICLO_INCONSISTENTE:207,216
+[CONFORME] blocker 3 medido: F4 aislado -> VERIF_REG_AUSENTE en SB1258-F4/registro/VERIFICACIONES.jsonl
+[CONFORME] parche derivación: ciclo 217, modo nuevo, fuentes {"cierre":216,"contexto":null,"tren":null}, pago_previo a
+[CONFORME] parche F4: A/B/C preflight=0 amend=0, A_igual_B=true, rollback=true, rollback_aplicada=true, vivo_intacto=true
+[CONFORME] parche acotado: sólo tgd_ciclo.py y tgd_ciclo_runner.py; sin cambios de diseño ni de dominio
+[CONFORME] vivo intacto: GSH y nid siguen en 3f28a8500d9e4ce79419cf22d76ad3a561e96db419fe3edaafda6496a440785c / 1258
+VEREDICTO=CONFORME

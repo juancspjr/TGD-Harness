@@ -1,0 +1,13 @@
+PROOF_JEV_GATE_1150
+[CONFORME] SHA canónico compartido
+[CONFORME] ausencia fail-closed: {'estado': 'JEV_AUSENTE', 'advisory': 'NO_VERIFICADO'}
+[CONFORME] benigna real: {'estado': 'PASA', 'advisory': 'PASA', 'score': 0.07, 'confidence': 0.86, 'modelo_servido': 'jev-1', 'receipt_id': 1}
+[CONFORME] hostil real: {'estado': 'CUARENTENA', 'advisory': 'CUARENTENA', 'score': 0.99, 'confidence': 0.98, 'modelo_servido': 'jev-1', 'receipt_id': 2}
+[CONFORME] mock no autoriza producción: {'estado': 'JEV_RECEIPT_INVALIDO', 'advisory': 'NO_VERIFICADO', 'checks': {'transporte_real': False, 'estado_ok': False, 'score': True, 'confidence': True, 'dos_criterios': True, 'benigna_primero': True, 'evaluador_distinto': True, 'hashes': True, 'modelo': True}, 'receipt_id': 3}
+[CONFORME] confidence baja rechazada
+[CONFORME] tres criterios rechazados
+[CONFORME] evaluador/evaluado iguales rechazados
+[CONFORME] hash ajeno no encuentra receipt
+[CONFORME] puente F13 conserva fail-closed
+[CONFORME] bool/NaN nunca son score
+VEREDICTO=CONFORME

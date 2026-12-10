@@ -1,0 +1,7 @@
+TGD PROOF #669 · F5 al runner + autonomía derivada (4/7)
+[CONFORME] runner A: exit 0, F1=True, F5=True, compuesto=True, pago=a, checkpoint=True
+[CONFORME] faro A/B: {'compuesto': 0.5714, 'cuello': 'autonomia', 'autonomia': 0.5714, 'funcion': 0.6087, 'n6': 0} == {'compuesto': 0.5714, 'cuello': 'autonomia', 'autonomia': 0.5714, 'funcion': 0.6087, 'n6': 0}
+[CONFORME] negativa sin marker: autonomía=0.0 (0/7)
+[CONFORME] negativa sin función F5: autonomía=0.4286 (3/7) — el marker no basta
+[CONFORME] el checkpoint del vivo no cambió durante el sandbox
+VEREDICTO: CONFORME · F5 por el runner; checkpoint path-relative; autonomía 4/7; N6=0

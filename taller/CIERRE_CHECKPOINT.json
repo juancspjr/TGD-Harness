@@ -1,37 +1,17 @@
 {
- "fase": "F22-Q-V8.5",
- "etapa": "C4",
- "estado": "ok",
- "ts": "2026-11-13T01:03:38",
+ "fase": "F22-Q-V61",
+ "etapa": "C2",
+ "estado": "fallo",
+ "ts": "2026-12-06T19:39:59",
  "log": [
   {
-   "etapa": "C0",
-   "ok": true,
-   "resumen": "{'gsh': 'c5e8ed8dfe1b3f5328cc1af6e8e6e40c5d477a2e8f53b811267e462d7789d112', 'eslabones': 521, 'contratos_bd': 44, 'archi"
-  },
-  {
-   "etapa": "C1",
-   "ok": true,
-   "resumen": "{'fases_derivadas': {'SIN-FASE': 212, 'F02': 3, 'F22-B': 1, 'F22-F': 1, 'F22-G': 5, 'F22-I': 3, 'F22-C': 3, 'F22-L': 2, "
-  },
-  {
    "etapa": "C2",
-   "ok": true,
-   "resumen": "{'pasos': [{'cmd': '01_Motor_SSoT/tgd_generate_views.py', 'code': 0}, {'cmd': '01_Motor_SSoT/tgd_connections_index.py', "
-  },
-  {
-   "etapa": "C3",
-   "ok": true,
-   "resumen": "{'code': 0, 'salida': '{\\n \"exit\": 0,\\n \"n_archivos\": 16,\\n \"sha256\": \"c5dfe406c47b26cff2f1e07f7e8d5a135c3250af3921366c2"
-  },
-  {
-   "etapa": "C4",
-   "ok": true,
-   "resumen": "{'veredictos': [{'corrida': 1, 'code': 0, 'veredicto': 'VEREDICTO: VERDE — 54/54 verificaciones conformes, 0 defecto(s) "
+   "ok": false,
+   "resumen": "{'aborta': [{'cmd': '01_Motor_SSoT/tgd_generate_views.py', 'code': 0}, {'cmd': '01_Motor_SSoT/tgd_connections_index.py',"
   }
  ],
  "pasos": {
-  "ecosistema": 1,
-  "totales": 10
+  "ecosistema": 0,
+  "totales": 7
  }
 }

@@ -2,7 +2,7 @@
 
 > README dinámico: lo regenera P9 (Generador de README) desde el SSoT tras cada cambio estructural (PDR-005). No se escribe a mano ni envejece.
 >
-> GLOBAL_STATE_HASH: `a53f14a9d59e9e0d633f6ee5d5df7349eb016234f1686c114ec975d9659d3c19`
+> GLOBAL_STATE_HASH: `46191dcfe9e7eddb8d20ace5a9ffc0cca0b4926fb077cea9327d733b26460622`
 
 El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`, ADR-010). La tríada documental, el README y los diagramas son vistas regeneradas por script; la coherencia no se declara, se calcula.
 
@@ -12,7 +12,7 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 - Criterios verificables con código estable: **4**
 - Procesos en el DFD: **10** · Almacenes D1–D9: **8**
 - Flujos activos (rutas): **12** · Átomos del diccionario: **5**
-- Contratos de código vigentes: **47** (generados por AST)
+- Contratos de código vigentes: **48** (generados por AST)
 
 ## El motor (scripts con contrato, F09)
 
@@ -20,7 +20,7 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 |---|---|---|---|
 | `tgd_activar_hijo.py` | 1 | 6 | ADR-055 |
 | `tgd_agente.py` | 14 | 3 | — |
-| `tgd_amend.py` | 31 | 6 | ADR-010 ADR-012 ADR-015 PDR-011 |
+| `tgd_amend.py` | 32 | 6 | ADR-010 ADR-012 ADR-015 PDR-011 |
 | `tgd_apply_change.py` | 25 | 2 | ADR-001 ADR-006 ADR-010 |
 | `tgd_audit.py` | 10 | 2 | ADR-014 ADR-021 ADR-024 |
 | `tgd_battery.py` | 30 | 8 | — |
@@ -33,6 +33,7 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_battery_f16.py` | 13 | 0 | ADR-027 |
 | `tgd_battery_f8.py` | 17 | 2 | ADR-012 ADR-019 PDR-009 |
 | `tgd_battery_f9.py` | 5 | 2 | ADR-010 ADR-020 |
+| `tgd_battery_parallel.py` | 5 | 1 | — |
 | `tgd_broker.py` | 19 | 1 | ADR-010 ADR-011 ADR-012 ADR-015 |
 | `tgd_checks_v2.py` | 22 | 4 | ADR-004 ADR-010 ADR-012 ADR-013 ADR-015 |
 | `tgd_common.py` | 30 | 0 | ADR-001 ADR-003 ADR-010 ADR-012 ADR-015 |
@@ -49,15 +50,15 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_graph.py` | 9 | 1 | ADR-033 ADR-037 |
 | `tgd_init.py` | 1 | 2 | ADR-001 ADR-009 ADR-010 |
 | `tgd_jev_api.py` | 12 | 1 | ADR-010 ADR-012 ADR-021 |
-| `tgd_manifest.py` | 3 | 4 | ADR-002 ADR-010 ADR-015 |
+| `tgd_manifest.py` | 5 | 4 | ADR-002 ADR-010 ADR-015 |
 | `tgd_memory.py` | 11 | 2 | ADR-017 ADR-018 |
 | `tgd_memory_compiler.py` | 5 | 2 | ADR-017 ADR-018 |
 | `tgd_microtest_f11.py` | 5 | 0 | — |
 | `tgd_obs.py` | 3 | 2 | ADR-010 ADR-015 ADR-033 ADR-037 ADR-038 |
 | `tgd_orchestrator.py` | 9 | 0 | ADR-015 ADR-046 ADR-048 ADR-051 |
-| `tgd_package.py` | 4 | 2 | — |
+| `tgd_package.py` | 5 | 3 | — |
 | `tgd_pattern_arbiter.py` | 24 | 4 | ADR-027 |
-| `tgd_preflight.py` | 23 | 4 | ADR-010 |
+| `tgd_preflight.py` | 23 | 5 | ADR-010 |
 | `tgd_refuerzos.py` | 17 | 1 | ADR-110 |
 | `tgd_restore.py` | 5 | 1 | ADR-010 ADR-015 ADR-038 |
 | `tgd_sanitize.py` | 4 | 1 | ADR-010 ADR-012 ADR-013 ADR-015 ADR-016 |

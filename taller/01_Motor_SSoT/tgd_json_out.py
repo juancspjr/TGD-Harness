@@ -11,9 +11,10 @@ El primero que falla es el fired_code. Ningun VERDE con n_total == 0 (prohibicio
 Aditivo: sin --json el comportamiento del validador no cambia (no toca la BD).
 """
 import json
+import os
 import sys
 
-ACTIVO = "--json" in sys.argv
+ACTIVO = "--json" in sys.argv and os.path.basename(sys.argv[0]) == "tgd_validate.py"
 REAL = sys.stdout
 YA_EMITIDO = [False]
 
@@ -58,6 +59,24 @@ def emitir(resultados, gsh, toctou):
     YA_EMITIDO[0] = True
     REAL.write(json.dumps(construir_payload(resultados, gsh, toctou), ensure_ascii=False) + "\n")
     REAL.flush()
+
+
+def resumir_preflight(salida):
+    """Proyección token-aware del preflight: conserva veredicto y subconjunto
+    útil de impacto; omite sólo el inventario completo de nodos."""
+    if not isinstance(salida, dict):
+        raise ValueError("PREFLIGHT_RESUMEN_NO_DICT")
+    campos = ("estado", "code", "detalle", "avisos", "spec_sha256", "latencia_ms",
+              "agente_id", "docs", "reject_id", "alerta_evidencia")
+    out = {k: salida[k] for k in campos if k in salida}
+    imp = salida.get("impacto")
+    if isinstance(imp, dict):
+        utiles = ("tocados", "dependientes", "requeridos", "nodos_transitivos",
+                  "nodos_transitivos_total", "no_visibles_requeridos",
+                  "no_visibles_por_tipo", "contract_sync")
+        out["impacto"] = {k: imp[k] for k in utiles if k in imp}
+        out["impacto"]["nodos_del_grafo_total"] = len(imp.get("nodos_del_grafo", []))
+    return out
 
 
 def _fallo(tipo, valor, tb):

@@ -11,6 +11,7 @@
 # Cabecera de conexiones: sqlite3 -> tgd_core.db (SOLO LECTURA, query_only);
 # filesystem -> STATE_MANIFEST.json (salida firmada). Autoriza: ADR-010 (SSoT),
 # ADR-002 (sha256 se recalcula, no se declara), ADR-015 (firma y anclas).
+import argparse
 import datetime
 import json
 import os
@@ -58,7 +59,7 @@ def _contadores_publicables(conn, disco: str) -> bool:
             and int(m.group(4)) == vivos["changeset_outcome"])
 
 
-def main():
+def _publicar():
     conn = C.connect(readonly=True)
     # Guardas de publicación: el manifiesto solo firma un estado autoconsistente.
     if not C.verificar_sello(conn):
@@ -312,7 +313,7 @@ def main():
             "python3 01_Motor_SSoT/tgd_dict_check.py          → VERDE (exit 0)",
             "python3 01_Motor_SSoT/tgd_contract_scan.py --verificar → VERDE, 0 drifts",
             "python3 01_Motor_SSoT/tgd_generate_views.py      → regenera las vistas byte a byte",
-            "python3 01_Motor_SSoT/tgd_manifest.py            → re-publica y RE-FIRMA (solo tras enmienda legítima; rehusa si las vistas no son la regeneración actual: STALE_PUBLICATION)",
+            "python3 01_Motor_SSoT/tgd_manifest.py --publicar  → re-publica y RE-FIRMA; --verificar comprueba sin escribir (solo tras enmienda legítima; rehusa si las vistas no son la regeneración actual: STALE_PUBLICATION)",
         ],
     }
     cuerpo = json.dumps(manifiesto, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
@@ -353,5 +354,38 @@ def main():
     print(f"   firma HMAC-SHA256                   : {manifiesto['firma']['digest'][:16]}…")
 
 
+def _verificar():
+    """Verifica la firma HMAC y TODAS las anclas SIN escribir un byte (O1).
+    Delega en el juez (check_new02): misma verdad, sin duplicar la lógica."""
+    conn = C.connect(readonly=True)
+    try:
+        import tgd_checks_v2 as V
+        ok, detalle = V.check_new02(conn.cursor())
+    finally:
+        C.cerrar_lector(conn)
+    print(f"[MANIFEST] {'VERDE' if ok else 'ROJO'}: {detalle}")
+    return 0 if ok else 1
+
+
+def main():
+    """--verificar (solo lectura) | --publicar (escritura explícita).
+    Sin argumentos NO publica: imprime el uso y sale 0. Un flag desconocido
+    aborta en argparse (exit 2) sin tocar el manifiesto (O1)."""
+    ap = argparse.ArgumentParser(
+        description="STATE_MANIFEST.json: verificar (solo lectura) o publicar y firmar.")
+    g = ap.add_mutually_exclusive_group()
+    g.add_argument("--verificar", action="store_true",
+                   help="verifica la firma HMAC y las anclas SIN escribir")
+    g.add_argument("--publicar", action="store_true",
+                   help="publica y FIRMA el manifiesto (escritura explícita)")
+    args = ap.parse_args()
+    if args.verificar:
+        return _verificar()
+    if args.publicar:
+        return _publicar()
+    ap.print_help()
+    return 0
+
+
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

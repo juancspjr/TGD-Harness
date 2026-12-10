@@ -1,0 +1,16 @@
+PROOF_JEV_MIGRACION_1257
+[CONFORME] ausencia: base vivo sin columnas de complementariedad :: ["id", "ts", "espec_sha256", "expect_hash", "agente_id", "evaluador_id", "evaluado_id", "modelo_solicitado", "modelo_servido", "n_criterios", "orientacion", "score", "confidence", "banda", "estado_jev", "http_status", "peticion_sha256", "respuesta_sha256", "transporte", "latencia_ms", "version_motor"]
+[CONFORME] rollback: ALTER aditivo desaparece al abortar la transacción
+[CONFORME] impacto: requeridos/transitivos derivados :: {"nodos": 26, "transitivos": 19}
+[CONFORME] preflight: migración y contratos admitidos :: {"code": null, "detalle": null, "estado": "APROBADO"}
+[CONFORME] amend: migración aplicada en la copia :: o(s) por (patrón, changeset) · 1 propuesta(s) de variante
+[GRAFO] auto-derivación ADR-033: 0 nodo(s), 0 arista(s) (mod:tgd_amend.py, mod:tgd_amend_ops.py, mod:tgd_apply_change.py, mod:tgd_audit.py, mod:tgd_battery.py, mod:tgd_battery_f10.py…) — registro en graph_derivations
+[TX] COMMIT · changeset #1257 · 1 operaciones · hash final: 105d97189b53b1a64264bc033dcc0446e5f95db898bb0713783de29a28cd1e3f
+
+[CONFORME] positivo: columnas aditivas presentes :: ["id", "ts", "espec_sha256", "expect_hash", "agente_id", "evaluador_id", "evaluado_id", "modelo_solicitado", "modelo_servido", "n_criterios", "orientacion", "score", "confidence", "banda", "estado_jev", "http_status", "peticion_sha256", "respuesta_sha256", "transporte", "latencia_ms", "version_motor", "prob_benigna", "prob_hostil"]
+[CONFORME] historia: receipts antiguos conservados sin inventar probabilidades :: {"antes": 2, "despues": 2}
+[CONFORME] negativo: receipts antiguos siguen fail-closed :: ado": "JEV_RECEIPT_INVALIDO", "advisory": "NO_VERIFICADO", "checks": {"transporte_real": true, "estado_ok": true, "score": true, "confidence": true, "dos_criterios": true, "benigna_primero": true, "evaluador_distinto": true, "hashes": true, "modelo": true, "http_status": true, "ttl": true, "complementariedad": false, "latencia": true, "frescura": false}, "receipt_id": 2, "edad_s": 295465.033888}]
+
+[CONFORME] idempotencia: segunda migración no altera columnas ni filas
+[CONFORME] rollback/vivo intacto por sha256 :: {"tgd_amend.py": "d84d589ebdad066aaee1ae52cde9dcd582449a8fe5bf888b7afc533a3eb308d1", "tgd_instrument_write.py": "62f9873674ba9b129c3f03c5b8d0d33b319d6968be2a7e5b73182512237fde9d", "tgd_jev_api.py": "8cd8b5f6c3a8e046007bae6fcb7f13c0733564d9a6faea063a5d318b7fbc3ad6", "tgd_jev_gate.py": "8b4381a982bb0e8cf3433c9704447f48c76ff8a6370d0fa558011d0081fb15f1"}
+VEREDICTO=CONFORME

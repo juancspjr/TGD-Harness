@@ -1,0 +1,6 @@
+{
+  "schema": "TGD_FRONTEND_HARNESS_CONFIG_V1",
+  "context_budget_tokens": 200000,
+  "owner": "Propietario",
+  "note": "Presupuesto declarado para la superficie de auditoría. El Propietario puede bajarlo o subirlo; si el contexto estimado lo supera, Harness alerta. No es una config del IDE: es el límite de esta herramienta."
+}

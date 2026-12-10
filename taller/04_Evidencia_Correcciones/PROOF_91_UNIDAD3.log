@@ -1,0 +1,15 @@
+[CONFORME] TGD #91 · unidad 3/6 del frente de adaptadores: selección acotada, defecto del adaptador descubierto y corregido, migración probada de extremo a extremo.
+
+[RECOUNT ACOTADO] AST sobre 5 candidatos: tgd_battery_f16 connect=7, tgd_broker=4, tgd_evolve=2, tgd_restore=2, tgd_sanitize=2. Grep literal en todo el workspace reveló que tgd_broker SÍ tiene 13 importadores (probar_712.py y copias en _descartes): el AST del auditor (sólo imports) no los ve. Se DESCARTA tgd_broker con evidencia.
+
+[SELECCIÓN] tgd_sanitize: 238 líneas, 2 connect, 0 importadores (AST + literal). Menor radio entre los que pasan el horizontal.
+
+[DEFECTO DESCUBIERTO AL PROBAR] El proveedor filesystem del adaptador anteponía "file:" incluso con uri=False → sqlite3.OperationalError: unable to open database file al migrar el connect de ESCRITURA. No era irreparable: parche en copia con rama explícita (readonly → URI; escritura → ruta plana). Tras el parche, tgd_sanitize.py terminó VERDE: NUCLEO_DB_OK contratos=57, clave raíz ausente del núcleo, 0 filas en tablas gobernadas.
+
+[SUSTITUCIÓN REAL] Mismo consumidor, GSH y conteo de contratos (58) con proveedor filesystem y memory; imports AST del consumidor sin sqlite3: datetime, os, re, shutil, subprocess, sys, tempfile, tgd_common, tgd_persistence_adapter, zipfile.
+
+[NEGATIVA] Sin el parche del adaptador, la migración abortaba en el primer connect de escritura; sin proof en copia el changeset habría sido un drift invisible.
+
+[ALCANCE] Un consumidor más: 25 → 24. Compuesto sigue 0.8696 con cuello funcion (muro de juez): calidad estructural, no avance de índice.
+
+[NO FABRICADO] Salidas de ejecución real en copia SB91; ningún veredicto ni sha inventado.

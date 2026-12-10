@@ -1,0 +1,5 @@
+TGD PROOF #644 · GATE: instrumento corregido y fase F23-Q-T1 conforme
+[CONFORME] DIAG-VERIFIED: DIAGNOSTIC_VERIFIED: F22-Q: 58 hallazgo(s) T.11/T.12 · F22-Q-T04: 2 hallazgo(s) T.11/T.12 · F22-Q-T05: 3 hallazgo(s) T.11/T.12 · F22-Q-T06: 6 hallazgo(s) T.11/T.12 · F22-Q-T07: 2 hallazgo(s) T.11/T.12 · F22-Q-T08: 2 hallazgo(s) T.11/T.12 · 
+[CONFORME] GATE-PLAN: GATE-PLAN: F22-Q-T06: 1 eslabón(es) · P0=sí · T.11/T.12=5 · F22-Q-T07: 1 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-T08: 3 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-T10: 2 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-T11: 1 eslabón(es) · P0=sí · T.11/T.12=4 · F22-Q-T11-ADV: 11 eslabón(es) · P0=sí · T.11/T.12=2 · F22-Q-T12: 5 eslabón(es) · P0=
+[FALLA] validate pre-amend: ['H01', 'NEW-02', 'PATTERN', 'ADV-POR-CHANGESET'] — el regex es drift de motor hasta que #644 re-ancla (contract_sync)
+VEREDICTO: FALLA · checks 45/49 verdes; el drift NEW-02 lo cierra #644 en esta ventana

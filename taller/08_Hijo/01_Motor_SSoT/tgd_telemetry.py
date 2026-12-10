@@ -811,16 +811,22 @@ def op_pattern_upsert(cur, op):
             if f"[CONFORME] {bp['prueba']}" not in contenido:
                 raise RuntimeError(f"pattern_upsert: {bp['log']!r} no registra "
                                    f"[CONFORME] {bp['prueba']!r} (fail-closed)")
+        _prev = cur.execute(
+            "SELECT success_count, first_seen_cs, last_success_cs FROM system_patterns "
+            "WHERE patron_id=?", (p["id"],)).fetchone()
+        _sc, _fs, _ls = _prev if _prev else (0, None, None)
         cur.execute(
             "INSERT OR REPLACE INTO system_patterns (patron_id, categoria, tipo, "
             "disparador, antipatron, solucion, origen, confianza, frecuencia, estado, "
             "severidad, fuente_verificada, pattern_type, operation_type, canonical_shape, "
-            "semantic_rules, hash_codigo, scope, requiere_revalidacion) "
-            "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            "semantic_rules, hash_codigo, scope, requiere_revalidacion, "
+            "success_count, first_seen_cs, last_success_cs) "
+            "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (p["id"], cat, p["tipo"], p["disparador"], p["antipatron"],
              p["solucion"], p["origen"], confianza, p.get("frecuencia", 1), estado,
              severidad, fuente, pattern_type, operation_type, canonical_shape,
-             semantic_rules, hash_codigo, scope, int(bool(requiere))))
+             semantic_rules, hash_codigo, scope, int(bool(requiere)),
+             _sc, _fs, _ls))
 
 
 def op_absorcion_abrir(cur, op):

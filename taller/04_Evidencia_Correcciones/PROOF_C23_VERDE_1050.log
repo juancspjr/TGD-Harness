@@ -1,0 +1,18 @@
+[CONFORME] TGD #1050 · C23 funcional VERDE por veredicto del Propietario.
+
+[MEDICIÓN] C23: 7/7 criterios EJECUTADO de separación de roles + C23-FUNC
+(benigno CONTEXTO_COMPLETO y 8 aserciones hostiles) con proof
+PROOF_C23_FUNC_121.log y batería 97/97 en d794d0bd.
+
+[VEREDICTO] El Propietario emite VERDE para C23 (instrucción 2026-11-24),
+con la evidencia presentada. Autor y juez son identidades distintas:
+proponente agente@f22qv16-121, evaluador Propietario. No se simula al juez.
+
+[EFECTO] C23 pasa de SIN_JUEZ/AUSENTE a COMPLETA/VERDE. funcion 21/23 = 0,9130
+-> 22/23 = 0,9565. leyes sigue 259/285 = 0,9088 y el compuesto sigue 0,9088:
+la ganancia es de calidad y de cuello futuro, no del MIN actual.
+
+[NEGATIVA] Sin C23-FUNC, con autor==juez o con un veredicto simulado, el cierre
+no se emite. La evidencia es la del ciclo 121, no una declaración.
+[NO FABRICADO] Criterios, proof y batería leídos del SSoT; el veredicto es una
+decisión humana registrada, no una inferencia del agente.

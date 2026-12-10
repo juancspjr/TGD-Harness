@@ -1,0 +1,8 @@
+TGD PROOF #647 · C08 14/29: token, inventario y publicación (dos lados + ausencia)
+[CONFORME] vivo · validate 62/62 · NEW-01/NEW-03 verdes (gate 62/62)
+[CONFORME] TX_TOKEN_FORGERY · UPDATE directo aborta: ABORTO IMPACT_FLOW_BYPASSED: UPDATE en ssot_meta fuera de sesión del motor — TX_OWNER solo admite el par nonce:HMAC firmado por el motor (ADR-015, NEW · valor no persistido
+[CONFORME] TX_TOKEN_FORGERY · lado válido: sesión del motor escribe (LEGAL_OK)
+[CONFORME] GOVERNED_TABLE_MISSING · DROP store_records en copia · exit 1 · GOVERNED_TABLE_MISSING nombra la tabla · ausente en sqlite_master
+[CONFORME] PROTOCOLO_PUBLICACION · vivo: manifest --verificar exit 0 · n_publicadas=26 == n_rutas_distintas=26 (NEW-03 verde)
+[CONFORME] PROTOCOLO_PUBLICACION · copia con vista mutada: exit 1 · STALE_PUBLICATION · manifiesto no re-firmado (sha 74a082bbb9==74a082bbb9)
+VEREDICTO: CONFORME · C08 14/29 · 3 criterios con dos lados y ausencia

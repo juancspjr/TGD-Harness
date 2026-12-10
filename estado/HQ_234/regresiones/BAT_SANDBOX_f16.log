@@ -1,0 +1,26 @@
+﻿C:\Python315\python.exe : [CONFORME] P29 ┬À F16-PROC-ARBITER: PAT-PROC-SANDBOX-001 re-ejecutado ├óÔé¼ÔÇØ dos copias, 
+la misma spec, A==B o aborta (┬º9)
+En línea: 1 Carácter: 405
++ ... TEXITCODE"; C:\Python315\python.exe -B 01_Motor_SSoT\tgd_battery_f16. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([CONFORME] P29 ... o aborta (┬º9):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+          PAT-PROC-SANDBOX-001 re-ejecutado: A==B (d111fe8cf917785e├óÔé¼┬ª == d111fe8cf917785e├óÔé¼┬ª)
+[CONFORME] P30 ┬À F16-PROC-ARBITER: PAT-PROC-HONESTY-001 re-ejecutado ├óÔé¼ÔÇØ NO_VERIFICADO abierta bloquea el VERDE 
+(orden bater├¡a├óÔÇáÔÇÖFIX_REPORT├óÔÇáÔÇÖpublicaci├│n)
+          PAT-PROC-HONESTY-001 re-ejecutado: hallazgo NO_VERIFICADO ├óÔÇáÔÇÖ validate ROJO por HONESTY ├óÔé¼ÔÇØ el 
+orden bater├¡a├óÔÇáÔÇÖFIX_REPORT├óÔÇáÔÇÖpublicaci├│n es estructural (la publicaci├│n queda bloqueada)
+[CONFORME] P31 ┬À C3: drift de op_* ├óÔÇáÔÇÖ PATTERN_DRIFT_STALE ├óÔÇáÔÇÖ arbiter marca, re-extrae y limpia
+          drift: ROJO PATTERN_DRIFT_STALE ├óÔÇáÔÇÖ marca (1) ├óÔÇáÔÇÖ re-extrae (1) ├óÔÇáÔÇÖ validate vuelve a su base 
+(2 ROJO = 5 previos)
+[CONFORME] P32 ┬À C8/F16-NO-FARM: 3 ops conformes en un changeset ├óÔÇáÔÇÖ success_count +1, no +3
+          3 ops triviales conformes en UN changeset ├óÔÇáÔÇÖ success_count 4├óÔÇáÔÇÖ5 (+1, esperado +1): el farming de 
+├®xitos est├í cerrado (C8, F16-NO-FARM)
+[CONFORME] P33 ┬À F16-HELP-PATTERN: --help-pattern con/sin patrones y secci├│n patrones_pre (advisory pura)
+          meta_set: patrones_pre=1 ┬À op_zzz: 0 ┬À advisory pura ┬À forma_codigo=si
+[CONFORME] P34 ┬À F16-ARBITER: propuesta con campo no leido -> RECHAZADA con motivo textual; segunda corrida sin 
+pendientes
+          propuesta #568 RECHAZADA con motivo textual (zzz_no_leido) ┬À segunda corrida: 0 pendientes ┬À exit 1/0
+P29-P34: 6/6 conformes
+{"conformes": 6, "total": 6, "resumen": "6/6 conformes", "pruebas": [{"id": "P29", "ataque": "F16-PROC-ARBITER: PAT-PROC-SANDBOX-001 re-ejecutado ├óÔé¼ÔÇØ dos copias, la misma spec, A==B o aborta (┬º9)", "observado": "PAT-PROC-SANDBOX-001 re-ejecutado: A==B (d111fe8cf917785e├óÔé¼┬ª == d111fe8cf917785e├óÔé¼┬ª)", "conforme": true}, {"id": "P30", "ataque": "F16-PROC-ARBITER: PAT-PROC-HONESTY-001 re-ejecutado ├óÔé¼ÔÇØ NO_VERIFICADO abierta bloquea el VERDE (orden bater├¡a├óÔÇáÔÇÖFIX_REPORT├óÔÇáÔÇÖpublicaci├│n)", "observado": "PAT-PROC-HONESTY-001 re-ejecutado: hallazgo NO_VERIFICADO ├óÔÇáÔÇÖ validate ROJO por HONESTY ├óÔé¼ÔÇØ el orden bater├¡a├óÔÇáÔÇÖFIX_REPORT├óÔÇáÔÇÖpublicaci├│n es estructural (la publicaci├│n queda bloqueada)", "conforme": true}, {"id": "P31", "ataque": "C3: drift de op_* ├óÔÇáÔÇÖ PATTERN_DRIFT_STALE ├óÔÇáÔÇÖ arbiter marca, re-extrae y limpia", "observado": "drift: ROJO PATTERN_DRIFT_STALE ├óÔÇáÔÇÖ marca (1) ├óÔÇáÔÇÖ re-extrae (1) ├óÔÇáÔÇÖ validate vuelve a su base (2 ROJO = 5 previos)", "conforme": true}, {"id": "P32", "ataque": "C8/F16-NO-FARM: 3 ops conformes en un changeset ├óÔÇáÔÇÖ success_count +1, no +3", "observado": "3 ops triviales conformes en UN changeset ├óÔÇáÔÇÖ success_count 4├óÔÇáÔÇÖ5 (+1, esperado +1): el farming de ├®xitos est├í cerrado (C8, F16-NO-FARM)", "conforme": true}, {"id": "P33", "ataque": "F16-HELP-PATTERN: --help-pattern con/sin patrones y secci├│n patrones_pre (advisory pura)", "observado": "meta_set: patrones_pre=1 ┬À op_zzz: 0 ┬À advisory pura ┬À forma_codigo=si", "conforme": true}, {"id": "P34", "ataque": "F16-ARBITER: propuesta con campo no leido -> RECHAZADA con motivo textual; segunda corrida sin pendientes", "observado": "propuesta #568 RECHAZADA con motivo textual (zzz_no_leido) ┬À segunda corrida: 0 pendientes ┬À exit 1/0", "conforme": true}]}

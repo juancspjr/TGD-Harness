@@ -1,0 +1,5 @@
+[CONFORME] TGD #1122 ? alta v10 + guard ESTADO_NO_VERDE.
+
+[ZIP] TGD_Audit_Package_v10.zip sha256 a3e84a84039ecc633df0d5907f0e9d006a42b9db804ceb5e8cb59858481acec5 GSH a12cd47216bfb3b1da2d36a6bee73ab29341470f639562fe6e78bf0f400504c5
+[GUARD] rechaza checkpoint distinto o validate != VERDE.
+[NEGATIVA] estado rojo o id repetido abortan.

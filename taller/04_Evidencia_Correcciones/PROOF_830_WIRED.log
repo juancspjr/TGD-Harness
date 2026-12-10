@@ -1,0 +1,4 @@
+TGD #830 · gate cableado en tgd_preflight.py (R14)
+[CONFORME] negativa sin rentabilidad + contract_sync -> PREFLIGHT_RENDIMIENTO_SIN_DECLARACION
+[CONFORME] positiva con defecto medido -> APROBADO
+[CONFORME] ausencia no contract_sync -> APROBADO con aviso

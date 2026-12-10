@@ -1,0 +1,6 @@
+TGD PROOF #720 · C17 3/3 + dominio + documentación .mmd
+[CONFORME] MODE_UNDECLARED · contexto del runner declara modo='build'; sin modo -> detectable
+[CONFORME] BUILD_ORDER_VIOLATION · orden=['F0', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6']; invertido -> detectable
+[CONFORME] DOC/MMD · 16 vistas y 11 .mmd con sha firmado == disco; editar nivel0.mmd -> H01 False True
+[CONFORME] DOMINIO_SIN_ANCLAR · base=True mut=0 neg=True salida='===================\nVEREDICTO: ROJO — 56/62 verificaciones conformes, 6 defecto(s) bloqueante(s)\n[MEDICION] --sin-diario: diario no escrito (defect_log intacto)'
+VEREDICTO: CONFORME · C17 3/3, dominio y 11 mmd asegurados; el vivo no se toca

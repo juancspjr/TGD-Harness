@@ -1,0 +1,13 @@
+PROOF_DIVISION_AMEND_1137
+tgd_amend.py_bytes=40044 sha256=55a70502cf1cbaaf1f7f189eb868552221a96d8dcfc6f7a2162bed3925913040
+tgd_amend_ops.py_bytes=21203 sha256=82cf5c8aee57b989edb94aeb84243bc4218dbf546ada236cb53e414905fd1130
+[CONFORME] ambos módulos por debajo del límite F13
+[A] preflight=0 amend=0 validate=1 gsh=c617595037cb
+[A] [TX] COMMIT · changeset #1137 · 4 operaciones · hash final: c617595037cb916811d445ded1a03fc8da29f13719c891b7ed7004324a6aae7c
+[B] preflight=0 amend=0 validate=1 gsh=c617595037cb
+[B] [TX] COMMIT · changeset #1137 · 4 operaciones · hash final: c617595037cb916811d445ded1a03fc8da29f13719c891b7ed7004324a6aae7c
+[CONFORME] A==B · 32 operaciones y claves reservadas idénticas
+[CONFORME] preflight y amend conformes en A y B sobre la misma spec
+[CONFORME] A==B · mismo GSH y mismo veredicto/rojos; cierre pendiente se aplica después (A=ROJO rojos=['PATTERN', 'PARED-PUERTA', 'GATE-PLAN', 'ADVERSARIAL-VERIFIED', 'ADV-POR-CHANGESET'])
+[CONFORME] negativa: sin tgd_amend_ops.py la importación falla cerrado
+VEREDICTO=CONFORME

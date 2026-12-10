@@ -1,0 +1,122 @@
+{
+ "dominio": "generico",
+ "eval3_ejecutados": 3,
+ "eval3_refutados": [],
+ "mecanismo": "M3_runtime_cotejo_eval3",
+ "refutadas": 0,
+ "refutadas_bloqueantes": [],
+ "reglas": [
+  {
+   "codigo": "R-MIN-01",
+   "cotejo_sql": "SELECT COUNT(*) FROM items WHERE valor > umbral",
+   "eval3": {
+    "ausencia": {
+     "acreditable": false,
+     "ok": true,
+     "universo": 0,
+     "violaciones": 0
+    },
+    "motivos": [],
+    "negativa": {
+     "esperado_min": 1,
+     "mutaciones": [
+      "UPDATE items SET valor = 11 WHERE item = 'A'"
+     ],
+     "ok": true,
+     "roja_observada": true,
+     "universo": 3,
+     "violaciones": 1
+    },
+    "positiva": {
+     "esperado": 0,
+     "ok": true,
+     "universo": 3,
+     "universo_minimo": 1,
+     "violaciones": 0
+    },
+    "veredicto": "EJECUTADO"
+   },
+   "evidencia": [],
+   "regla": "todo valor ≤ umbral",
+   "severidad": "advertencia",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  },
+  {
+   "codigo": "R-MIN-02",
+   "cotejo_sql": "SELECT COUNT(*) FROM items WHERE umbral <= 0",
+   "eval3": {
+    "ausencia": {
+     "acreditable": false,
+     "ok": true,
+     "universo": 0,
+     "violaciones": 0
+    },
+    "motivos": [],
+    "negativa": {
+     "esperado_min": 1,
+     "mutaciones": [
+      "UPDATE items SET umbral = 0 WHERE item = 'B'"
+     ],
+     "ok": true,
+     "roja_observada": true,
+     "universo": 3,
+     "violaciones": 1
+    },
+    "positiva": {
+     "esperado": 0,
+     "ok": true,
+     "universo": 3,
+     "universo_minimo": 1,
+     "violaciones": 0
+    },
+    "veredicto": "EJECUTADO"
+   },
+   "evidencia": [],
+   "regla": "umbral estrictamente positivo",
+   "severidad": "advertencia",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  },
+  {
+   "codigo": "R-MIN-03",
+   "cotejo_sql": "SELECT COUNT(*) FROM items WHERE item IS NULL OR valor IS NULL",
+   "eval3": {
+    "ausencia": {
+     "acreditable": false,
+     "ok": true,
+     "universo": 0,
+     "violaciones": 0
+    },
+    "motivos": [],
+    "negativa": {
+     "esperado_min": 1,
+     "mutaciones": [
+      "UPDATE items SET item = NULL WHERE item = 'C'"
+     ],
+     "ok": true,
+     "roja_observada": true,
+     "universo": 3,
+     "violaciones": 1
+    },
+    "positiva": {
+     "esperado": 0,
+     "ok": true,
+     "universo": 3,
+     "universo_minimo": 1,
+     "violaciones": 0
+    },
+    "veredicto": "EJECUTADO"
+   },
+   "evidencia": [],
+   "regla": "sin celdas vacías",
+   "severidad": "advertencia",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  }
+ ],
+ "reproducidas": 3,
+ "tablas_cargadas": {
+  "items": 3
+ }
+}

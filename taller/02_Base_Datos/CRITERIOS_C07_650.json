@@ -1,0 +1,65 @@
+{
+ "nota": "C07 COMPLETA 10/10 (#650): motor tgd_testsel.py; criteria-only + capacidad",
+ "criterios_estado": {
+  "GRAPH_FAIL_CLOSED": [
+   "EJECUTADO",
+   "PROOF_650_C07.log (grafo inválido -> suite completa)"
+  ],
+  "IMPACT_CACHE_STALE": [
+   "EJECUTADO",
+   "PROOF_650_C07.log (cache stale -> impacto vigente)"
+  ],
+  "SILENT_RETIRE": [
+   "EJECUTADO",
+   "PROOF_650_C07.log (retiro sin registro -> aborta)"
+  ],
+  "TEST_STATE_INVALID": [
+   "EJECUTADO",
+   "PROOF_650_C07.log (zombie -> aborta)"
+  ],
+  "TIMEOUT_AS_PASS": [
+   "EJECUTADO",
+   "PROOF_650_C07.log (timeout no cuenta como pass)"
+  ]
+ },
+ "capacidades": [
+  {
+   "id": "C07",
+   "nombre": "sandbox",
+   "capa": 1,
+   "adrs": [
+    "ADR-026",
+    "PDR-003",
+    "ADR-016"
+   ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "d05b1118a53e6c727cb814953e7416e4bbb960e21a75ad57c679fac0b21fd24c",
+   "gsh_prueba": "a25b931ae8822024bfb1823c3933b12d321a6d5c3ee4cc5601a862f20a03b3f5",
+   "ventana": "10/10 criterios EJECUTADO; 5 procedimientos de tgd_testsel.py con dos lados y ausencia",
+   "motivo_estado": "C07 COMPLETA 10/10 (#650): grafo fail-closed, cache vigente, retiro registrado, estados válidos y timeout no-pass; el seed siembra criterios antes de la capacidad",
+   "elements_ref": null,
+   "criteria": [
+    "CORE_LIMPIO",
+    "F15-GATE",
+    "F15-GUARD",
+    "F15-HONESTY",
+    "ONBOARDING_AUTORIZADO",
+    "GRAPH_FAIL_CLOSED",
+    "IMPACT_CACHE_STALE",
+    "SILENT_RETIRE",
+    "TEST_STATE_INVALID",
+    "TIMEOUT_AS_PASS"
+   ],
+   "modules": [
+    "01_Motor_SSoT/tgd_apply_change.py",
+    "01_Motor_SSoT/tgd_battery.py",
+    "01_Motor_SSoT/tgd_sanitize.py",
+    "01_Motor_SSoT/tgd_testsel.py"
+   ],
+   "checks": [],
+   "ops": [],
+   "edges": []
+  }
+ ]
+}

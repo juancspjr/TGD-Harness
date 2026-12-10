@@ -1,0 +1,6 @@
+TGD PROOF #634 · C08: firma del manifiesto y sello
+[CONFORME] firma viva · HMAC cuerpo canonico == digest
+[CONFORME] firma alterada · exit 1 · MANIFEST_SIGNATURE_INVALID
+[CONFORME] sello vivo · PRAGMA application_id = 1413956659
+[CONFORME] app_id=0 · validate -> APP_ID_UNSEALED
+VEREDICTO: CONFORME · firma y sello, dos lados

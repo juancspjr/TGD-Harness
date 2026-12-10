@@ -93,12 +93,14 @@ def _sonda_mcp():
                          os.path.join(os.getcwd(), ".cursor", "mcp.json"))
              if os.path.isfile(p)]
     env = [k for k in os.environ if re.search(r"(?i)mcp|model\.context", k)]
-    try:
-        ps = subprocess.run(["ps", "aux"], capture_output=True, text=True, timeout=30)
-        procs = [l for l in (ps.stdout or "").splitlines()
-                 if re.search(r"(?i)\bmcp\b", l) and "grep" not in l]
-    except (OSError, subprocess.SubprocessError):
-        procs = []
+    procs = []
+    if sys.platform != "win32":
+        try:
+            ps = subprocess.run(["ps", "aux"], capture_output=True, text=True, timeout=30)
+            procs = [l for l in (ps.stdout or "").splitlines()
+                     if re.search(r"(?i)\bmcp\b", l) and "grep" not in l]
+        except (OSError, subprocess.SubprocessError):
+            procs = []
     return configs + extra, env, procs
 
 

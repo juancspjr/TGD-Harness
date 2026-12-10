@@ -49,8 +49,7 @@ def main():
     staging_padre = tempfile.mkdtemp(prefix="tgd_mt_onboard_")
     staging = os.path.join(staging_padre, "TGD_Audit_Package")
     shutil.copytree(RAIZ, staging, ignore=shutil.ignore_patterns(
-        "__pycache__", "*.pyc", "*.db-wal", "*.db-shm", "*.zip",
-        "microtest_scoreboard.json"))
+        "__pycache__", "*.pyc", "*.db-wal", "*.db-shm"))
     lineas = []
     try:
         r = subprocess.run([sys.executable, os.path.join("01_Motor_SSoT",

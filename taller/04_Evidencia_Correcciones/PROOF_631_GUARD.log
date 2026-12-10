@@ -1,0 +1,6 @@
+TGD PROOF #631 · guard de no-downgrade + seed C05
+[CONFORME] COMPLETA -> PARCIAL aborta CAPACITY_DOWNGRADE_SIN_ADR
+[CONFORME] capacidad nueva PARCIAL no aborta
+[CONFORME] COMPLETA -> COMPLETA no aborta
+[CONFORME] seed C05 COMPLETA 9/9 + CRIT-034-13
+sha 03b0fe98316a2ae9f4baad9763a1b7bb9d564c6fd6080ee47b6fb419730acb49

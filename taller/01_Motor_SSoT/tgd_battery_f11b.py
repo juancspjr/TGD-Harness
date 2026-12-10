@@ -22,7 +22,7 @@ import sqlite3
 import sys
 
 from tgd_battery_f11 import PREFLIGHT, _copia, _cuentas, _espera_aprobado, \
-    _espera_rechazo, _espera_salida, _nueva, _pre, _spec, correr
+    _espera_rechazo, _espera_salida, _nueva, _pre, _py, _spec, correr
 
 
 # Cada código exige SU contracaso con la misma superficie (D-07): arriba el
@@ -115,7 +115,7 @@ def _p25_18():
             lineas = f.read().splitlines()
         with open(jsonl, "w", encoding="utf-8") as f:
             f.write("\n".join(lineas[:-1]) + "\n")
-        vb, vsb = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_validate.py"), "--json"],
+        vb, vsb = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_validate.py"), "--json", "--solo", "PREFLIGHT"],
                          cwd=copia)
         rojo = vb != 0 and "PREFLIGHT_EVIDENCE_INCOMPLETA" in vsb
         # restauración: re-escribir la línea borrada vuelve a reconciliar
@@ -123,7 +123,7 @@ def _p25_18():
         # restaura la línea EXACTA que existía, demostrando la direccionalidad)
         with open(jsonl, "a", encoding="utf-8") as f:
             f.write(lineas[-1] + "\n")
-        vr, vsr = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_validate.py"), "--json"],
+        vr, vsr = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_validate.py"), "--json", "--solo", "PREFLIGHT"],
                          cwd=copia)
         verde_parcial = "[VERDE] PREFLIGHT" in vsr
         ok = (crecio and rojo and verde_parcial)
@@ -232,6 +232,47 @@ def _rojos(salida):
     return []
 
 
+_OA_LOG = "_oa_proof.log"
+
+
+def _completar_spec_oA(copia, nombre, bateria):
+    """P1: spec COMPLETADA (task+proof fresco+fase) ANTES del amend."""
+    global _OA_LOG
+    _OA_LOG = f"_oa_proof_{bateria}.log"
+    return _py(copia, (
+        "import json, os, sys\n"
+        "sys.path.insert(0,'01_Motor_SSoT')\n"
+        "import tgd_spec_gob as G\n"
+        "old=json.load(open(" + repr(nombre) + "))\n"
+        "os.makedirs('04_Evidencia_Correcciones', exist_ok=True)\n"
+        "open('04_Evidencia_Correcciones/" + _OA_LOG + "','w').write("
+        "'[CONFORME] O-A fixture proof\\n')\n"
+        "s=G.construir('.', old.get('motivo',''), old.get('operations',[]), "
+        "fase='F22-Q-V8.5', ancla=True, id_tarea=" + repr("OA-" + bateria) + ", "
+        "contract_sync=False, prueba={'log':'" + _OA_LOG + "','bateria':" + repr(bateria) + "})\n"
+        "json.dump(s, open(" + repr(nombre) + ", 'w'), ensure_ascii=False)\n"
+        "print('SPEC_OK')\n"))
+
+
+def _registrar_finding_oA(copia):
+    """P1: hallazgo 'test' que cita el #cid del fixture (ADV)."""
+    return _py(copia, (
+        "import hashlib, sqlite3, sys\n"
+        "sys.path.insert(0,'01_Motor_SSoT')\n"
+        "import tgd_audit as A\n"
+        "c=sqlite3.connect('file:02_Base_Datos/tgd_core.db?mode=ro',uri=True)\n"
+        "cid=c.execute('SELECT MAX(id) FROM changesets').fetchone()[0]\n"
+        "c.close()\n"
+        "sha=hashlib.sha256(open("
+        "'04_Evidencia_Correcciones/" + _OA_LOG + "','rb').read()).hexdigest()\n"
+        "sid=A.abrir_sesion(22,'auditor','fixture-oA','O-A')\n"
+        "A.registrar_hallazgo(sid, 'TEST-OA-'+str(cid), 'test', "
+        "'Fixture O-A cubre #'+str(cid), 'si el ciclo no cierra, el ROJO se nombra', "
+        "'fixture', sha, 'REPRODUCIDO', antes={'log':'04_Evidencia_Correcciones/" + _OA_LOG + "'})\n"
+        "A.cerrar_sesion(sid,'VERDE')\n"
+        "print('FINDING_OK',cid)\n"))
+
+
 def _verde_total(salida):
     m = _VERDE_TOTAL_RE.search(salida)
     return bool(m) and m.group(1) == m.group(2)
@@ -257,9 +298,11 @@ def _p25_23():
             motivo="P25.23: cambio legítimo por el carril A completo",
             expect_hash=padre,
             operations=[{"op": "meta_set", "key": "P25_23", "value": "carril_a"}]))
+        _completar_spec_oA(copia, os.path.join(copia, "_ok.json"), "P25.23")
         cpre, spre = _pre(copia, "_ok.json")
         ram, _ = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_amend.py"),
                          "_ok.json"], cwd=copia)
+        _registrar_finding_oA(copia)
         # re-publicar la copia (protocolo atómico: views + manifest) y validar
         correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_generate_views.py")],
                cwd=copia)
@@ -370,14 +413,22 @@ def _p25_28():
     completo del carril A corre en milisegundos (E6c: 0.014 ms/spec de media)."""
     tmp, copia = _copia()
     try:
-        latencias = []
+        latencias, trabajos = [], []
         for i in range(10):
             _spec(copia, "_s.json", obj=_nueva(operations=[{"op": "bash_exec", "cmd": str(i)}]))
             _, salida = _pre(copia, "_s.json")
             latencias.append(salida.get("latencia_ms"))
-        ok = all(isinstance(v, (int, float)) and v < 50 for v in latencias)
-        return ok, (f"10 rechazos con latencia_ms en salida · max "
-                    f"{max(latencias):.3f} ms · media {sum(latencias) / len(latencias):.3f} ms")
+            trabajos.append(salida.get("trabajo") or {})
+        ok = all(t.get("ops") == 1 and t.get("nodos", 0) >= 3 and t.get("queries", 0) >= 1
+                 for t in trabajos)
+        mx = max(latencias)
+        aviso = any(isinstance(v, (int, float)) and v >= 50 for v in latencias)
+        return ok, (f"10 rechazos · trabajo ops={sum(t.get('ops', 0) for t in trabajos)} "
+                    f"nodos={sum(t.get('nodos', 0) for t in trabajos)} "
+                    f"queries={sum(t.get('queries', 0) for t in trabajos)} · "
+                    f"latencia max {mx:.3f} ms (aviso, no aserción)"
+                    + (" — AVISO NO BLOQUEANTE: metrica de maquina (decision del Propietario "
+                       "2026-11-18; P25.28 mide trabajo, el tiempo es aviso)" if aviso else ""))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -395,5 +446,5 @@ PRUEBAS_P25_B = [
     ("P25.25", "agente_id resuelto de --agente (nunca de la spec) y persistido en el dataset", _p25_25),
     ("P25.26", "Defensa en profundidad: bypass del preflight → la puerta aborta igual (op fantasma)", _p25_26),
     ("P25.27", "GSH intacto tras 5 rechazos: preflight_rejects es diario, no invalida a nadie", _p25_27),
-    ("P25.28", "latencia_ms en cada rechazo; 10 cotejos < 50 ms cada uno", _p25_28),
+    ("P25.28", "latencia_ms en cada rechazo (aviso no bloqueante; metrica de maquina)", _p25_28),
 ]

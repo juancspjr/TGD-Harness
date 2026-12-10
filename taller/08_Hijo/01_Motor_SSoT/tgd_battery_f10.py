@@ -133,7 +133,7 @@ def _p24_7_juez_dentro_del_hash():
         # 5) tras republish: VERDE total (H01/NEW-02 vuelven a la biyección)
         rv = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_generate_views.py")],
                     cwd=copia)
-        rm = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py")],
+        rm = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py"), "--publicar"],
                     cwd=copia)
         r_val2 = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_validate.py")],
                         cwd=copia)
@@ -220,6 +220,12 @@ def _p23_12_bayes_diferencial():
             return False, "P23.12: no se pudo computar el impacto (dependientes del grafo)"
         imp_nodos = _json21.loads(_m21.group(1))
         imp_trans = _json21.loads(_m21.group(2))
+        import shutil as _sh
+        _src_log = os.path.join(copia, "04_Evidencia_Correcciones", "tgd_logs_v7_5",
+                                "11_pruebas_activas_v7_5.log")
+        if os.path.isfile(_src_log):
+            _sh.copy2(_src_log, os.path.join(copia, "04_Evidencia_Correcciones",
+                                             "P23_12_PRE.log"))
         # fase 10 (A10-H01): expect_hash del padre publicado de la copia
         _py(copia, (
             "import json, sqlite3\n"
@@ -230,7 +236,8 @@ def _p23_12_bayes_diferencial():
             "spec = {'spec_version': '9.0', 'expect_hash': padre, 'motivo': "
             "'P23.12: spec de ciclo telemetrizado', 'operations': " + json.dumps(spec_ops) + ", "
             "'impacto': {'nodos': " + json.dumps(imp_nodos) + ", 'no_visibles': [], "
-            "'nodos_transitivos': " + json.dumps(imp_trans) + "}}\n"
+            "'nodos_transitivos': " + json.dumps(imp_trans) + "}, "
+            "'battery_proof': {'bateria': 'P23.12 fixture', 'log': 'P23_12_PRE.log'}}\n"
             "json.dump(spec, open(" + repr(os.path.join(copia, "_p2312_spec.json")) + ", 'w'))\n"))
         # 1) consulta confirmada: filas PENDING para el changeset previsto
         r_pre = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_memory.py"),
@@ -394,17 +401,17 @@ def _p24_8_manifesto_vs_drift():
                            f"{r_sync[1].strip()[-140:]}")
         rv0 = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_generate_views.py")],
                      cwd=copia)
-        rm0 = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py")],
+        rm0 = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py"), "--publicar"],
                      cwd=copia)
         if rv0[0] != 0 or rm0[0] != 0:
             return False, "la copia base no publicó tras el sync de preparación"
         firma_antes = json.load(open(manifiesto, encoding="utf-8"))["firma"]["digest"]
         # (2) mutación clandestina del motor SIN contract_sync
         with open(ruta_mem, "a", encoding="utf-8") as f:
-            f.write("\n# mutacion clandestina P24.8 (sin contract_sync)\n")
+            f.write("\nP248_DRIFT = 1\n")
         rv = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_generate_views.py")],
                     cwd=copia)
-        rm = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py")],
+        rm = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py"), "--publicar"],
                     cwd=copia)
         firma_durante = json.load(open(manifiesto, encoding="utf-8"))["firma"]["digest"]
         rechaza = (rm[0] != 0 and "CONTRACT_DRIFT_PUBLICACION" in rm[1]
@@ -415,7 +422,7 @@ def _p24_8_manifesto_vs_drift():
             f.write(original)
         rv2 = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_generate_views.py")],
                      cwd=copia)
-        rm2 = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py")],
+        rm2 = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_manifest.py"), "--publicar"],
                      cwd=copia)
         publica = rv2[0] == 0 and rm2[0] == 0
         ok = rechaza and publica

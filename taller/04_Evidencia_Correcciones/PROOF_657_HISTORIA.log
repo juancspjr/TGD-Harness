@@ -1,0 +1,7 @@
+TGD PROOF #657 · HISTORIA-CIERRE-655
+[CONFORME] paso 61 · salida original sha 2da478b98d80 · el archivo en la ruta del 655 tenía changeset 656 (escrito por cierre_656)
+[CONFORME] CIERRE_656 = el #656 real (changeset 656, N/N 10, C22 13, faro 0.4348) sha f9c9e2bc1c13
+[RECONSTRUIDO] CIERRE_655 = 655/N/N 9/C19 17/C23 6/C21 0/44 deudas/faro 0.3913/zip 2e622e07 sha 1c255dbadcd0 (no byte-exacto; fuente ['estado/CIERRE_655.out', 'estado/INFORME_CICLO_32.json', 'estado/PANORAMA_CALIDAD_655.json', 'registro paso 61'])
+[DEUDA] HISTORIA-CIERRE-655 · comando `python herramientas_externas/cierre_656_c22.py` · salida `CIERRE_655.json` con changeset 656 · alternativas (a) el CIERRE_655.out de 1200 B, (b) el seal_655/INFORME_CICLO_32 · por qué: la ruta estaba hardcodeada y el original no es reproducible · condición: reconstrucción + cierre_N escribe CIERRE_{nid} + guard · ventana 2026-12-15 · precedente: regla de historia intacta
+[FIX] todo cierre_N.py debe escribir CIERRE_{nid}.json derivado; el seal comprueba changeset == nid antes de append
+VEREDICTO: CONFORME · la pérdida se declara; el #656 se preserva en CIERRE_656; el paso 61 conserva su sha original; el #655 reconstruido es la mejor fuente disponible

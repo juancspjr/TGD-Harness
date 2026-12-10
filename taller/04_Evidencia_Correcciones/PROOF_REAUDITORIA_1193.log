@@ -1,0 +1,9 @@
+PROOF_REAUDITORIA_1193
+gsh=70e161f3d5e13b68e48ac2c2b4b491d9c30e9b6527f8bc96cb1b74e04507d824
+logref={"n": 183, "valid": 170, "invalid": 0, "missing": 0, "prose": 13}
+capacidades=1.0 publicable=True
+telemetria usos=26 outcomes=1110
+amend bytes=40510 exports=9
+manuales_sha256=ab7090f8660de456a3a6d8b1efc91e598ad26d518b743d50c3621027b85fdb89
+CONDICIONES={"AUDIT-LOGREF-183": true, "CAPACIDADES_COMPLETA_SIN_N_N": true, "DEUDA-F20-H5": true, "DEUDA-F22L-TECHO-56K": true, "CRIT-067-1": true}
+VEREDICTO=CONFORME

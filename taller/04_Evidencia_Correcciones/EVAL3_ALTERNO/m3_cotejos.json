@@ -1,0 +1,86 @@
+{
+ "dominio": "fixture_alterno",
+ "eval3_ejecutados": 2,
+ "eval3_refutados": [],
+ "mecanismo": "M3_runtime_cotejo_eval3",
+ "refutadas": 0,
+ "refutadas_bloqueantes": [],
+ "reglas": [
+  {
+   "codigo": "R-ALT-01",
+   "cotejo_sql": "SELECT COUNT(*) FROM stock WHERE cantidad < minimo",
+   "eval3": {
+    "ausencia": {
+     "acreditable": false,
+     "ok": true,
+     "universo": 0,
+     "violaciones": 0
+    },
+    "motivos": [],
+    "negativa": {
+     "esperado_min": 1,
+     "mutaciones": [
+      "UPDATE stock SET cantidad = 1 WHERE pieza = 'P2'"
+     ],
+     "ok": true,
+     "roja_observada": true,
+     "universo": 2,
+     "violaciones": 1
+    },
+    "positiva": {
+     "esperado": 0,
+     "ok": true,
+     "universo": 2,
+     "universo_minimo": 2,
+     "violaciones": 0
+    },
+    "veredicto": "EJECUTADO"
+   },
+   "evidencia": [],
+   "regla": "toda pieza cubre su mínimo",
+   "severidad": "advertencia",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  },
+  {
+   "codigo": "R-ALT-02",
+   "cotejo_sql": "SELECT COUNT(*) FROM stock WHERE minimo = 0",
+   "eval3": {
+    "ausencia": {
+     "acreditable": false,
+     "ok": true,
+     "universo": 0,
+     "violaciones": 0
+    },
+    "motivos": [],
+    "negativa": {
+     "esperado_min": 1,
+     "mutaciones": [
+      "UPDATE stock SET minimo = 0 WHERE pieza = 'P1'"
+     ],
+     "ok": true,
+     "roja_observada": true,
+     "universo": 2,
+     "violaciones": 1
+    },
+    "positiva": {
+     "esperado": 0,
+     "ok": true,
+     "universo": 2,
+     "universo_minimo": 2,
+     "violaciones": 0
+    },
+    "veredicto": "EJECUTADO"
+   },
+   "evidencia": [],
+   "regla": "ningún mínimo es cero",
+   "severidad": "advertencia",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  }
+ ],
+ "reproducidas": 2,
+ "tablas_cargadas": {
+  "stock": 2
+ }
+}

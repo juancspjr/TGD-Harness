@@ -627,6 +627,8 @@ def op_pattern_upsert(cur, op):
     import json as _json
     import tgd_common as _C
     for p in op["patrones"]:
+        pid = p.get("id", p.get("patron_id"))
+        if not pid: raise RuntimeError("pattern_upsert: id")
         cat = p["categoria"]
         tipos_cat = _C.TAXONOMIA_CERRADA.get(cat)
         if tipos_cat is None:
@@ -817,16 +819,65 @@ def op_pattern_upsert(cur, op):
             "severidad, fuente_verificada, pattern_type, operation_type, canonical_shape, "
             "semantic_rules, hash_codigo, scope, requiere_revalidacion) "
             "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-            (p["id"], cat, p["tipo"], p["disparador"], p["antipatron"],
+            (pid, cat, p["tipo"], p["disparador"], p["antipatron"],
              p["solucion"], p["origen"], confianza, p.get("frecuencia", 1), estado,
              severidad, fuente, pattern_type, operation_type, canonical_shape,
              semantic_rules, hash_codigo, scope, int(bool(requiere))))
+
+
+def _verificar_baseline_n0(cur):
+    """N1 (PDR-008): el gate de absorción solo opera sobre una línea base N0
+    congelada y firmada. La base vive en ssot_meta como JSON + sha256; toda
+    adición o retiro posterior se declara en 'enmiendas' dentro de la MISMA
+    línea base, de modo que el gate sea transaccional y fail-closed. No hay
+    ventana de amnistía: sin base, la absorción no arranca."""
+    import hashlib as _h
+    raw = cur.execute("SELECT value FROM ssot_meta WHERE key='N0_BASELINE_JSON'"
+                      ).fetchone()
+    sha = cur.execute("SELECT value FROM ssot_meta WHERE key='N0_BASELINE_SHA256'"
+                      ).fetchone()
+    if not raw or not sha:
+        raise RuntimeError("N1_BASELINE_MISSING: no hay línea base N0 congelada "
+                           "(N0_BASELINE_JSON/SHA256); gobernar sobre terreno "
+                           "desconocido está prohibido (PDR-008)")
+    if _h.sha256(raw[0].encode("utf-8")).hexdigest() != sha[0]:
+        raise RuntimeError("N1_BASELINE_MISSING: el sha256 de la línea base no "
+                           "coincide con N0_BASELINE_SHA256 — la base fue mutada "
+                           "sin enmienda (PDR-008)")
+    base = json.loads(raw[0])
+    actual = {
+        "skills": [r[0] for r in cur.execute(
+            "SELECT id FROM capabilities ORDER BY id")],
+        "decisiones": [r[0] for r in cur.execute(
+            "SELECT id FROM decisions WHERE estado='accepted' ORDER BY id")],
+    }
+    herr = [os.path.basename(r[0]) for r in cur.execute(
+        "SELECT ruta_archivo FROM contracts WHERE generador='capability_declare' "
+        "ORDER BY ruta_archivo")]
+    if base.get("herramientas_sha256") != _h.sha256(
+            "\n".join(herr).encode("utf-8")).hexdigest():
+        raise RuntimeError("N1_BASELINE_MISSING: el conjunto de herramientas "
+                           "declaradas cambió sin enmienda (PDR-008)")
+    enm = {}
+    for e in base.get("enmiendas", []):
+        enm.setdefault(e.get("clase"), set()).add(e.get("id"))
+    for clase, ids in actual.items():
+        congelado = set(base.get(clase, []))
+        extra = sorted(set(ids) - congelado - enm.get(clase, set()))
+        faltan = sorted(congelado - set(ids))
+        if extra or faltan:
+            raise RuntimeError(
+                f"N1_BASELINE_MISSING: {clase} fuera de la línea base "
+                f"(nuevos={extra[:4]}, retirados={faltan[:4]}); declarar la "
+                f"enmienda en N0_BASELINE_JSON dentro del MISMO changeset "
+                f"(PDR-008)")
 
 
 def op_absorcion_abrir(cur, op):
     """F16 (ADR-027 §7): ABRE la absorción de un legacy — cada patrón heredado
     entra como pattern_proposal PENDIENTE (la confianza se re-deriva, no se
     copia); changeset_absorcion = el changeset de ESTA transacción (C4)."""
+    _verificar_baseline_n0(cur)
     absorcion_id = op["absorcion_id"]
     proyecto_origen = op["proyecto_origen_id"]
     patrones = op["patrones"]

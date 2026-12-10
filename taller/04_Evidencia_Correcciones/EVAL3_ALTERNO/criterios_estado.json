@@ -1,0 +1,24 @@
+{
+ "criterios_estado": [
+  {
+   "code": "C-FIXTURE_ALTERNO-R-ALT-01",
+   "codigo": "R-ALT-01",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 2 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  },
+  {
+   "code": "C-FIXTURE_ALTERNO-R-ALT-02",
+   "codigo": "R-ALT-02",
+   "estado": "EJECUTADO",
+   "fuente": "positiva universo 2 · negativa ROJA 1 · ausencia universo 0",
+   "lado": "completa"
+  }
+ ],
+ "dominio": "fixture_alterno",
+ "eval3_ok": true,
+ "m3_archivo": "m3_cotejos.json",
+ "m3_sha256": "429fad2c9f95a2c6ada87f2d833e53b4acd90aa4489dd941acb79863723dd469",
+ "motor": "tgd_criteria_runner",
+ "schema": "EVAL3_SEED_V1"
+}

@@ -1,0 +1,19 @@
+{
+ "binding": {
+  "clave": "dominio_evaluador::promo_hub",
+  "descripcion": "evaluador de dominio promo_hub · nivel medicion_reproducible · instrumentos: cotejos SQL sobre el export del hub, mutacion declarada con violacion observada, cobertura por regla",
+  "tipo_valor": "entidad",
+  "valor": "promo-evaluador@dominio"
+ },
+ "dominio": "promo_hub",
+ "evaluador": "promo-evaluador@dominio",
+ "instrumentos": [
+  "cotejos SQL sobre el export del hub",
+  "mutacion declarada con violacion observada",
+  "cobertura por regla"
+ ],
+ "mecanismo": "M4_evaluador",
+ "nivel_probatorio": "medicion_reproducible",
+ "proponente": "promo-admin@dominio",
+ "techo_adr050": "identidad externa sin verificación criptográfica; el motor registra separación + jerarquía; colusión de firmantes fuera por diseño"
+}

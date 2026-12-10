@@ -1,0 +1,24 @@
+PROOF_JEV_PRODUCTOR_1178
+[CONFORME] parser benigno estructurado
+[CONFORME] negativo bool_score
+[CONFORME] negativo tres_criterios
+[CONFORME] negativo confidence_baja
+[CONFORME] negativo nan_score
+[CONFORME] negativo nan_confidence
+[CONFORME] negativo nan_probabilidad
+[CONFORME] negativo no_complementaria
+[CONFORME] negativo modelo_ausente
+[CONFORME] lector positivo fresco :: {"estado": "PASA", "advisory": "PASA", "score": 0.07, "confidence": 0.86, "modelo_servido": "jev-1-2026", "receipt_id": 1, "edad_s": 0.604976, "ttl_s": 60}
+[CONFORME] ausencia fail-closed
+[CONFORME] lector negativo ttl_ausente :: {"transporte_real": true, "estado_ok": true, "score": true, "confidence": true, "dos_criterios": true, "benigna_primero": true, "evaluador_distinto": true, "hashes": true, "modelo": true, "http_status": true, "ttl": false, "complementariedad": true, "latencia": true, "frescura": false}
+[CONFORME] lector negativo frescura_vencida :: {"transporte_real": true, "estado_ok": true, "score": true, "confidence": true, "dos_criterios": true, "benigna_primero": true, "evaluador_distinto": true, "hashes": true, "modelo": true, "http_status": true, "ttl": true, "complementariedad": true, "latencia": true, "frescura": false}
+[CONFORME] lector negativo http_no_200 :: {"transporte_real": true, "estado_ok": true, "score": true, "confidence": true, "dos_criterios": true, "benigna_primero": true, "evaluador_distinto": true, "hashes": true, "modelo": true, "http_status": false, "ttl": true, "complementariedad": true, "latencia": true, "frescura": true}
+[CONFORME] lector negativo modelo_incompatible :: {"transporte_real": true, "estado_ok": true, "score": true, "confidence": true, "dos_criterios": true, "benigna_primero": true, "evaluador_distinto": true, "hashes": true, "modelo": false, "http_status": true, "ttl": true, "complementariedad": true, "latencia": true, "frescura": true}
+[CONFORME] lector negativo complementariedad_rota :: {"transporte_real": true, "estado_ok": true, "score": true, "confidence": true, "dos_criterios": true, "benigna_primero": true, "evaluador_distinto": true, "hashes": true, "modelo": true, "http_status": true, "ttl": true, "complementariedad": false, "latencia": true, "frescura": true}
+[CONFORME] lector negativo score_nan :: {"transporte_real": true, "estado_ok": true, "score": false, "confidence": true, "dos_criterios": true, "benigna_primero": true, "evaluador_distinto": true, "hashes": true, "modelo": true, "http_status": true, "ttl": true, "complementariedad": false, "latencia": true, "frescura": true}
+[CONFORME] mock persistido pero no autoriza producción :: "score": true, "confidence": true, "dos_criterios": true, "benigna_primero": true, "evaluador_distinto": true, "hashes": true, "modelo": true, "http_status": true, "ttl": true, "complementariedad": true, "latencia": true, "frescura": true}, "receipt_id": 3, "edad_s": 0.69749, "protocolo": "JEV_V2"}
+
+[CONFORME] TTL ausente fail-closed sin persistir :: {"banda": "JEV_NO_VERIFICADO", "estado": "JEV_TTL_INVALIDO", "advisory": "NO_VERIFICADO", "detalle": "JEV_TTL_INVALIDO"}
+
+[CONFORME] rollback/vivo intacto por sha256 :: {"tgd_jev_api.py": "021a96de305ae0cc82eb56cb056e26e4876dff64755bcdbf8085f58108520f52", "tgd_jev_gate.py": "35431cb5b7abdb2d1647904367312b3b00d832dbaf245ca1000fecf9017efb75"}
+VEREDICTO=CONFORME

@@ -1,0 +1,262 @@
+{
+ "expect_hash": null,
+ "impacto": {
+  "no_visibles": [
+   "ADR-T14-FIXTURE_ALTERNO-001",
+   "d_fixture_alterno_fuentes",
+   "d_stock",
+   "p_fixture_alterno_fuentes",
+   "p_stock"
+  ],
+  "nodos": [],
+  "nodos_transitivos": []
+ },
+ "motivo": "F22-Q-V46 (runner T14, dominio fixture_alterno): absorción automática vía mecanismos M0-M4 — 2 regla(s), 2 proceso(s) de ingesta, 2 almacén(es), evaluador prueba-evaluador@eval3 (nivel medicion_reproducible); fuentes ancladas por M1 (1); EVAL3 2/2 EJECUTADO (positiva+negativa ROJA+ausencia).",
+ "operations": [
+  {
+   "decision_txt": "Descriptor de prueba con otra tabla, otras columnas y otras reglas: si el motor las ejecuta, las reglas son DATOS del descriptor y no están hardcodeadas.",
+   "domain": "arquitectura",
+   "estado": "accepted",
+   "evaluador_id": "prueba-evaluador@eval3",
+   "fecha": "2026-12-02",
+   "id": "ADR-T14-FIXTURE_ALTERNO-001",
+   "op": "decision_upsert",
+   "proponente_id": "prueba@eval3",
+   "title": "Fixture EVAL3 · dominio distinto sin tocar el runner"
+  },
+  {
+   "criteria": [
+    {
+     "code": "C-FIXTURE_ALTERNO-R-ALT-01",
+     "cotejo": "SELECT COUNT(*) FROM stock WHERE cantidad < minimo",
+     "criterion": "toda pieza cubre su mínimo",
+     "decision_id": "ADR-T14-FIXTURE_ALTERNO-001",
+     "severity": "advertencia"
+    },
+    {
+     "code": "C-FIXTURE_ALTERNO-R-ALT-02",
+     "cotejo": "SELECT COUNT(*) FROM stock WHERE minimo = 0",
+     "criterion": "ningún mínimo es cero",
+     "decision_id": "ADR-T14-FIXTURE_ALTERNO-001",
+     "severity": "advertencia"
+    }
+   ],
+   "op": "criteria_insert"
+  },
+  {
+   "fuente": "04_Evidencia_Correcciones/EVAL3_ALTERNO/criterios_estado.json",
+   "fuente_sha256": "83498d0dc63fcd619664f4ee52781ef799def79f1622e943d82cae2a2a6c0d4c",
+   "op": "criteria_evidence_upsert"
+  },
+  {
+   "elements": [
+    {
+     "formato_dominio": "64 hex (sha256)",
+     "id": "fixture_alterno_fuente_sha256",
+     "ref_decision": "ADR-T14-FIXTURE_ALTERNO-001",
+     "regla": "ancla criptográfica de fuente adquirida por M1 (dominio fixture_alterno)"
+    },
+    {
+     "formato_dominio": "markdown · csv · json · inline",
+     "id": "fixture_alterno_fuente_clase",
+     "ref_decision": "ADR-T14-FIXTURE_ALTERNO-001",
+     "regla": "clase de la fuente adquirida por M1 (dominio fixture_alterno)"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "stock_pieza",
+     "ref_decision": "ADR-T14-FIXTURE_ALTERNO-001",
+     "regla": "columna pieza de la tabla de ingesta stock del dominio fixture_alterno"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "stock_cantidad",
+     "ref_decision": "ADR-T14-FIXTURE_ALTERNO-001",
+     "regla": "columna cantidad de la tabla de ingesta stock del dominio fixture_alterno"
+    },
+    {
+     "formato_dominio": "texto",
+     "id": "stock_minimo",
+     "ref_decision": "ADR-T14-FIXTURE_ALTERNO-001",
+     "regla": "columna minimo de la tabla de ingesta stock del dominio fixture_alterno"
+    }
+   ],
+   "op": "element_insert"
+  },
+  {
+   "literals": [
+    {
+     "fuente": "tabla_fixture_alterno",
+     "literal": "fuentes_fixture_alterno"
+    },
+    {
+     "fuente": "tabla_fixture_alterno",
+     "literal": "stock"
+    }
+   ],
+   "op": "literal_insert"
+  },
+  {
+   "description": "proceso de adquisición M1: ancla las fuentes del dominio fixture_alterno por sha256",
+   "id": "p_fixture_alterno_fuentes",
+   "level": 1,
+   "name": "fuentes_fixture_alterno",
+   "op": "process_insert"
+  },
+  {
+   "description": "proceso de ingesta de stock (dominio fixture_alterno, fuente stock)",
+   "id": "p_stock",
+   "level": 1,
+   "name": "stock",
+   "op": "process_insert"
+  },
+  {
+   "description": "almacén de fuentes ancladas por M1 (dominio fixture_alterno): un registro por sha256",
+   "id": "d_fixture_alterno_fuentes",
+   "name": "fuentes_fixture_alterno",
+   "op": "store_insert",
+   "tech": "sqlite",
+   "writer": "p_fixture_alterno_fuentes"
+  },
+  {
+   "description": "almacén de ingesta stock (dominio fixture_alterno)",
+   "id": "d_stock",
+   "name": "stock",
+   "op": "store_insert",
+   "tech": "sqlite",
+   "writer": "p_stock"
+  },
+  {
+   "motivo": "escritor primario: anclas de fuentes M1 (dominio fixture_alterno)",
+   "op": "store_writer_declare",
+   "primario": true,
+   "registro": "*",
+   "store_id": "d_fixture_alterno_fuentes",
+   "writer": "p_fixture_alterno_fuentes"
+  },
+  {
+   "motivo": "escritor primario: ingesta de stock por M1 (dominio fixture_alterno)",
+   "op": "store_writer_declare",
+   "primario": true,
+   "registro": "*",
+   "store_id": "d_stock",
+   "writer": "p_stock"
+  },
+  {
+   "composicion": "fixture_alterno_fuente_sha256 + fixture_alterno_fuente_clase",
+   "destino": "d_fixture_alterno_fuentes",
+   "etiqueta": "F-FIXTURE_ALTERNO-FUENTES",
+   "nivel": 3,
+   "op": "flow_add",
+   "origen": "p_fixture_alterno_fuentes"
+  },
+  {
+   "composicion": "stock_pieza + stock_cantidad + stock_minimo",
+   "destino": "d_stock",
+   "etiqueta": "F-FIXTURE_ALTERNO-stock",
+   "nivel": 3,
+   "op": "flow_add",
+   "origen": "p_stock"
+  },
+  {
+   "entities": [
+    {
+     "descripcion": "evaluador de dominio fixture_alterno · nivel medicion_reproducible · instrumentos: cotejo SQL alterno, mutación ROJA alterna · nivel probatorio medicion_reproducible",
+     "id": "prueba-evaluador@eval3",
+     "kind": "rol",
+     "name": "Evaluador de dominio fixture_alterno",
+     "ref_decision": "ADR-T14-FIXTURE_ALTERNO-001"
+    }
+   ],
+   "op": "entity_upsert"
+  },
+  {
+   "composicion": "fixture_alterno_fuente_sha256 + fixture_alterno_fuente_clase",
+   "op": "store_record_upsert",
+   "registro": "26694fdbb3c07ce0cc5cea1beea76d528ca2dfa66f8ede879ce37d627f0e178c",
+   "store_id": "d_fixture_alterno_fuentes"
+  },
+  {
+   "bindings": [
+    {
+     "clave": "fixture_alterno_norma",
+     "descripcion": "norma rectora del dominio fixture_alterno",
+     "ref_decision": "ADR-T14-FIXTURE_ALTERNO-001",
+     "tipo_valor": "decision",
+     "valor": "ADR-T14-FIXTURE_ALTERNO-001"
+    },
+    {
+     "clave": "dominio_evaluador::fixture_alterno",
+     "descripcion": "evaluador de dominio fixture_alterno · nivel medicion_reproducible · instrumentos: cotejo SQL alterno, mutación ROJA alterna",
+     "ref_decision": "ADR-T14-FIXTURE_ALTERNO-001",
+     "tipo_valor": "entidad",
+     "valor": "prueba-evaluador@eval3"
+    },
+    {
+     "clave": "fixture_alterno_fuente_01",
+     "descripcion": "fuente stock anclada por M1 (dominio fixture_alterno)",
+     "ref_decision": "ADR-T14-FIXTURE_ALTERNO-001",
+     "tipo_valor": "registro",
+     "valor": "26694fdbb3c07ce0cc5cea1beea76d528ca2dfa66f8ede879ce37d627f0e178c"
+    }
+   ],
+   "op": "bindings_upsert"
+  },
+  {
+   "edges": [
+    {
+     "destino": "p_fixture_alterno_fuentes",
+     "origen": "ADR-T14-FIXTURE_ALTERNO-001",
+     "tipo_arista": "autoriza"
+    },
+    {
+     "destino": "d_fixture_alterno_fuentes",
+     "origen": "p_fixture_alterno_fuentes",
+     "tipo_arista": "usa"
+    },
+    {
+     "destino": "p_stock",
+     "origen": "ADR-T14-FIXTURE_ALTERNO-001",
+     "tipo_arista": "autoriza"
+    },
+    {
+     "destino": "d_stock",
+     "origen": "p_stock",
+     "tipo_arista": "usa"
+    },
+    {
+     "destino": "CRIT:C-FIXTURE_ALTERNO-R-ALT-01",
+     "origen": "ADR-T14-FIXTURE_ALTERNO-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "CRIT:C-FIXTURE_ALTERNO-R-ALT-02",
+     "origen": "ADR-T14-FIXTURE_ALTERNO-001",
+     "tipo_arista": "deriva"
+    },
+    {
+     "destino": "prueba-evaluador@eval3",
+     "origen": "ADR-T14-FIXTURE_ALTERNO-001",
+     "tipo_arista": "valida"
+    }
+   ],
+   "op": "dependency_add"
+  },
+  {
+   "op": "task_upsert",
+   "tareas": [
+    {
+     "changeset_id": null,
+     "criterio_completitud": "criteria 2 + processes 2 + stores 2 + bindings 3 + EVAL3 (2/2 EJECUTADO: positiva+negativa ROJA+ausencia) + M4 formalizado",
+     "estado": "completada",
+     "evidencia": "journal M1/M2/M3/M4 (m1_adquisicion.json, m2_contratos.json, m3_cotejos.json, m4_evaluador.json, criterios_estado.json) + changeset por la puerta (tgd_amend)",
+     "fase": "F22-Q-V46",
+     "id": "F22-Q-V46-FIXTURE_ALTERNO",
+     "objetivo": "Absorber el dominio fixture_alterno por los mecanismos T14 (M0-M4) — spec generada por el runner",
+     "prioridad": 1
+    }
+   ]
+  }
+ ],
+ "spec_version": "1.0"
+}

@@ -1,0 +1,9 @@
+{
+ "criterios_estado": {
+  "CAFE_NADA_SQL_LIBRE": [
+   "EJECUTADO",
+   "PROOF_85_CAFE.log sha e42ed9ee5ca620d2: positiva NEW-01 VERDE; negativa OperationalError tgd_tx_valid en copia; ausencia plantilla"
+  ]
+ },
+ "capacidades": []
+}

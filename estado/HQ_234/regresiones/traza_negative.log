@@ -1,0 +1,5 @@
+R15 ? negativas verificadas antes del commit de #2025
+- spec F22-Q sin tarea de cierre propia ? PREFLIGHT_CIERRE_PROPIO_AUSENTE
+- necesidad sin entity_upsert ? PREFLIGHT_NECESIDAD_SIN_ENTIDAD
+- necesidad con entidad pero sin arista ? PREFLIGHT_NECESIDAD_SIN_ARISTA
+HISTORIAL-SHA: verde solo si needs_state.mjs no asigna el sha global del plan a cada fila.

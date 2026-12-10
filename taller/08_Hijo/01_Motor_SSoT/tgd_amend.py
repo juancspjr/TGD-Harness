@@ -205,10 +205,43 @@ def op_dependency_deprecate(cur, op):
                                f"{d['tipo_arista']}-> {d['destino']} no está activa (fail-closed)")
 
 
+def op_delivery_insert(cur, op):
+    """H10: registra un ZIP del hijo con su sha256 y GSH del manifiesto."""
+    import hashlib as _h
+    import json as _j
+    import zipfile as _z
+    raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    ruta = op.get("ruta") or op["nombre"]
+    if not os.path.isabs(ruta):
+        ruta = os.path.join(raiz, ruta)
+    if not os.path.isfile(ruta):
+        raise RuntimeError(f"DELIVERY_ZIP_AUSENTE: {ruta}")
+    sha = _h.sha256(open(ruta, "rb").read()).hexdigest()
+    if sha != str(op["sha256"]).lower():
+        raise RuntimeError("DELIVERY_SHA_NO_COINCIDE")
+    with _z.ZipFile(ruta) as z:
+        nombres = [n for n in z.namelist()
+                   if n.endswith("02_Base_Datos/STATE_MANIFEST.json")]
+        if len(nombres) != 1:
+            raise RuntimeError("DELIVERY_MANIFIESTO_NO_UNICO")
+        man = _j.loads(z.read(nombres[0]))
+    gsh = (man.get("anclajes") or {}).get("global_state_hash")
+    if not gsh or str(op.get("gsh")) != str(gsh):
+        raise RuntimeError("DELIVERY_GSH_NO_COINCIDE")
+    if cur.execute("SELECT 1 FROM deliverables WHERE nombre=? AND sha256=?",
+                   (op["nombre"], sha)).fetchone():
+        return
+    cur.execute("INSERT INTO deliverables (nombre,sha256,gsh,changeset_id) "
+                "VALUES (?,?,?,?)",
+                (op["nombre"], sha, gsh, op.get("changeset_id")))
+
+
 def op_contract_sync(cur, op):
     """Re-ancla los contratos AST dentro de la transacción (P3)."""
     directorio = os.path.dirname(os.path.abspath(__file__))
     tgd_contract_scan.sincronizar(cur.connection, directorio)
+    import tgd_graph as _g
+    _g.reparar_derivacion_usa(cur)
 
 
 def op_store_writer_declare(cur, op):
@@ -380,6 +413,7 @@ OPERACIONES["capability_retire"] = tgd_telemetry.op_capability_retire
 # (este archivo sigue a 30/30 exports F13 — la extensión V8 de pattern_upsert
 # y las ops de absorción no cabían aquí; mismos precedentes #84/#97).
 OPERACIONES["pattern_upsert"] = tgd_telemetry.op_pattern_upsert
+OPERACIONES["delivery_insert"] = op_delivery_insert
 OPERACIONES["absorcion_abrir"] = tgd_telemetry.op_absorcion_abrir
 OPERACIONES["absorcion_cerrar"] = tgd_telemetry.op_absorcion_cerrar
 
@@ -742,6 +776,8 @@ def aplicar_spec(spec: dict, log=print):
         # deben refrescar DENTRO de la misma transacción que cambia el código)
         if spec.get("contract_sync"):
             tgd_contract_scan.sincronizar(conn, os.path.dirname(os.path.abspath(__file__)))
+            import tgd_graph as _g
+            _g.reparar_derivacion_usa(cur)
             log(f"[TX]   op {n + 1:02d} · contract_sync (AST re-anclado)")
             n += 1
         # F22-Q-T10 (ADR-050): la firma del diario — el changeset aplicado

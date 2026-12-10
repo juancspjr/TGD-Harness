@@ -1,0 +1,64 @@
+{
+ "dominio": "fixture_alterno",
+ "titulo": "Fixture EVAL3 · dominio distinto sin tocar el runner",
+ "descripcion": "Descriptor de prueba con otra tabla, otras columnas y otras reglas: si el motor las ejecuta, las reglas son DATOS del descriptor y no están hardcodeadas.",
+ "fecha": "2026-12-02",
+ "proponente": "prueba@eval3",
+ "evaluador": {
+  "id": "prueba-evaluador@eval3",
+  "nivel_probatorio": "medicion_reproducible",
+  "instrumentos": ["cotejo SQL alterno", "mutación ROJA alterna"]
+ },
+ "fuentes": [
+  {
+   "nombre": "stock",
+   "clase": "inline",
+   "contenido": "pieza,cantidad,minimo\nP1,4,2\nP2,7,3"
+  }
+ ],
+ "ingesta": {
+  "primera_fila_es_datos": false,
+  "tablas": [
+   {
+    "tabla": "stock",
+    "columnas": ["pieza", "cantidad", "minimo"],
+    "tipos": ["TEXT", "INTEGER", "INTEGER"],
+    "fuente": "stock"
+   }
+  ]
+ },
+ "reglas": [
+  {
+   "codigo": "R-ALT-01",
+   "regla": "toda pieza cubre su mínimo",
+   "tipo": "sql",
+   "cotejo_sql": "SELECT COUNT(*) FROM stock WHERE cantidad < minimo",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM stock",
+   "universo_minimo": 2,
+   "negativa": {
+    "mutaciones": ["UPDATE stock SET cantidad = 1 WHERE pieza = 'P2'"],
+    "esperado_min": 1
+   }
+  },
+  {
+   "codigo": "R-ALT-02",
+   "regla": "ningún mínimo es cero",
+   "tipo": "sql",
+   "cotejo_sql": "SELECT COUNT(*) FROM stock WHERE minimo = 0",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM stock",
+   "universo_minimo": 2,
+   "negativa": {
+    "mutaciones": ["UPDATE stock SET minimo = 0 WHERE pieza = 'P1'"],
+    "esperado_min": 1
+   }
+  }
+ ],
+ "patrones_contrato": {
+  "inline": {
+   "simbolos": {"stock": "stock"},
+   "reglas_min": 2
+  }
+ }
+}

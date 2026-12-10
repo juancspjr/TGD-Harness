@@ -1,0 +1,4 @@
+TGD #738 · correccion misma ventana: E2 vuelve a ser solo entidad; D9 escritor P2.3;
+flujo 75 reactivado y 77 deprecado. Prueba:DELETE process E2 en copia -> DFD-2 desaparece
+[CONFORME] DFD-2 cerrado; DOUBLE_WRITE sigue en 0 almacenes con >1 escritor.
+(validate 59/62 con solo H01/H02/NEW-02 pre-gate). Sin reescritura de historia anterior.

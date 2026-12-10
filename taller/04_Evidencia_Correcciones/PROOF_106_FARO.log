@@ -1,0 +1,21 @@
+[CONFORME] TGD #106 · faro honesto: interconexión inversa, techo con plazo y denominadores derivados.
+
+[MEDICIÓN EN SB106 · COPIA DEL VIVO 787a4c5f] Con el parche de tgd_faro.py/tgd_ciclo.py:
+- compuesto 0,5684; cuello interconexion_criterios; no 0,8737.
+- interconexion_criterios = 162/285 = 0,5684 (lado criterio→capacidad; el lado capacidad→criterio sigue 23/23 = 1,0).
+- TECHO-EVIDENCIA-365: plazo 2026-12-31, vigente=True; evidencia_estricta 0,165 sigue excluida del MIN
+  (no por exención permanente: _techo ahora lee plazo y vigencia).
+- tgd_ciclo.planificar_f2: n=1, SIN_ENLACE faltan=32, delta_leyes=0,1123; 285/23 derivados de
+  COUNT(criteria)/COUNT(capabilities), no literales.
+
+[PROYECCIÓN · VALIDACIÓN DE LA AFIRMACIÓN]
+- 172/285 (piloto 10) = 0,6035; compuesto 0,6035.
+- 253/285 (91 enlaces) = 0,8877 de ÍNDICE; compuesto 0,8737 porque leyes sigue siendo el MIN.
+- El 0,8877 NO es el compuesto; el 0,9158 exige 111-116 (12 checks de leyes + sus enlaces).
+
+[NEGATIVA] El índice nuevo no puede inflarse con enlaces vacíos: los 91 son EJECUTADO y el
+capability_upsert COMPLETA exige N/N (REG.upsert); un enlace a PLANTILLA en una capacidad
+COMPLETA aborta. El piloto usa C10/C09/C02 con criterios EJECUTADO.
+
+[NO FABRICADO] Salidas literales de SB106; el vivo #1034 se somete a sandbox², contract_sync
+y batería 106. El proof de la batería es PACKAGE_FINAL.out del 106.

@@ -1,0 +1,11 @@
+[CONFORME] TGD #101 · CAP-03 deja de ser un guard de forma: la prosa ya no desactiva la frescura.
+
+[MEDICIÓN] CAP-03 (tgd_capability_check.py:43-51) sólo fallaba si gsh_prueba≠vivo Y ventana vacía. C13 (6ba266ce, vivo a132e5dd) pasaba con prosa «44 contratos Python; 0 TS/Rust; activación autorizada…». 21/23 ventanas eran prosa; 2 ISO; 14/23 gsh_prueba resuelven a un changeset de la cadena.
+
+[NEGATIVA EN COPIA SB101] Con el guard v2 y las ventanas actuales, validate ROJO: CAP-03 VENTANA_NO_ESTRUCTURADA: [C01, C02, C03, C04, C05, C07, C08, C09, C10, C11, C12, C13, C15, C16, C17, C18, C19, C20, C21, C22, C23]. La prosa ya no exime.
+
+[POSITIVA EN COPIA SB101] Tras fijar 14 ventanas a nid:<nid del changeset del gsh_prueba> y 9 a rango ISO 2026-11-01..2026-12-31: CAP-03 deja de aparecer entre los rojos; validate queda con sólo los artefactos esperados de una copia con contratos re-sincronizados.
+
+[ALCANCE] El cotejo temporal es exacto para 14/23 (nid). Los 9 con gsh_prueba no resoluble a changeset quedan declarados en DEUDA-GSH-NO-RESOLUBLE-101; no se inventa una ventana que no se pueda cotejar.
+
+[NO FABRICADO] Salidas de ejecución real en copia; los nid salen de state_hash_after en la cadena, no de una suposición.

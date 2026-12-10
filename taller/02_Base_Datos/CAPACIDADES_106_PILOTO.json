@@ -1,0 +1,74 @@
+{
+ "version": "106-piloto",
+ "capacidades": [
+  {
+   "id": "C02",
+   "nombre": "validación multi-elemento por tarea atómica",
+   "capa": 1,
+   "adrs": [
+    "ADR-048",
+    "ADR-060",
+    "ADR-006"
+   ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "741e78df0d0ea102bf26d40484c03691fddf9dabdd53dd7067feb1d935447005",
+   "gsh_prueba": "e0ed0eacac09a968334153e88c0d156271d83c98a7cddb79d63095e3c2547675",
+   "ventana": "nid:642",
+   "motivo_estado": "C02 COMPLETA 5/5 (#643): cada criterio probado con su negativo; el drift NEW-02 pre-sync lo re-ancla contract_sync en el mismo changeset",
+   "elements_ref": null,
+   "criteria": [
+    "CAP-01"
+   ]
+  },
+  {
+   "id": "C09",
+   "nombre": "absorción de documentación de dominios",
+   "capa": 3,
+   "adrs": [
+    "ADR-018",
+    "ADR-028",
+    "ADR-049",
+    "ADR-071"
+   ],
+   "estado": "DUPLICADA",
+   "funcional": "PARCIAL",
+   "evidencia": "6b201c745c12c071004ebdeb0e52fc58412aaa17b6f1102e44c66d318224ed1f",
+   "gsh_prueba": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+   "ventana": "nid:523",
+   "motivo_estado": "deduplicar; extractores no-Python",
+   "elements_ref": null,
+   "criteria": [
+    "CAFE_ESCRITOR_UNICO",
+    "CAFE_NADA_SQL_LIBRE",
+    "CANON_REQ_UNMAPPED",
+    "SOURCE_CITATION_MISSING"
+   ]
+  },
+  {
+   "id": "C10",
+   "nombre": "grafos adaptativos por stack",
+   "capa": 1,
+   "adrs": [
+    "ADR-004",
+    "ADR-032",
+    "ADR-033",
+    "ADR-035"
+   ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "44fd993e390371fbf1a442c1e9745796bcfc13cff95cf7b003ca1dfeb9e8c734",
+   "gsh_prueba": "3c713618fccc7eaf44d1633b4228b36e33aa32bf9b7fd111f3b12179b4a35890",
+   "ventana": "nid:651",
+   "motivo_estado": "C10 4/4 (#652): H07 y OBS-2 vivos con copia ROJA; los 282 impactos no tipados se declaran deuda con condición, ventana y precedente",
+   "elements_ref": null,
+   "criteria": [
+    "INDEX_ROOT_MISMATCH",
+    "INDEX_AS_TRUTH",
+    "WAL_MODE_OFF",
+    "DOUBLE_WRITE",
+    "STORE_WRITER_UNDECLARED"
+   ]
+  }
+ ]
+}

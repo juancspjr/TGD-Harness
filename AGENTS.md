@@ -13,3 +13,16 @@ ANTES de hacer NADA:
 
 Zonas del workspace: ver ESTRUCTURA.md.
 Fuente de verdad: taller\02_Base_Datos\tgd_core.db y el MANIFEST ancla.
+
+Mapa rápido (no confundir espejos con el vivo):
+- Vivo: `taller\01_Motor_SSoT\` + `taller\10_Frontend\` + la BD. Todo lo demás en
+  `taller\instalador\`, `taller\08_Hijo\` y `herramientas_externas\` son FOTOS.
+- Histórico fuera del proyecto: `C:\Users\juancarlos\TGD_HISTORICO\sandbox-20261209\`
+  (93.133 archivos) y `custodia-sandbox-20261209\` (8.944). La historia es historia:
+  se consulta ahí, no se trabaja desde la raíz.
+- `estado\` es evidencia/inventario, NO es SSoT. Las propuestas no consumidas
+  viven en `estado\PROPUESTAS_FRONTEND\` (ver `estado\PROPUESTAS_CONSUMO.json`).
+
+Herramientas de análisis instaladas (fuera de taller): Archify
+(`~/.agents/skills/archify`, diagramas + Code Analysis) y Rust Anything 5.2.0
+(`~/.cargo/bin/rust-anything.exe`, migración a Rust con record/diff/gate).

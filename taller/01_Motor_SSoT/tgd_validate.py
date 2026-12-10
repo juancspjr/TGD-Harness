@@ -1,22 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# tgd_validate.py — Motor de validación forense del TGD 3.0 (P6.1 Cotejo).
-# Fase 7.5: 33 verificaciones — hallazgos + filtros DFD + H01–H08 + NEW-01/02/03
-# + NEW-04 DOMINIO_ANCLADO (ADR-017) + NEW-05 MEMORIA_ANCLADA (ADR-018). Los
-# checks de dominio son BINDING-DRIVEN: EL INVARIANTE VIVE EN EL CÓDIGO; EL
-# NOMBRE VIVE EN LA BASE (domain_bindings) — el verbo es la regla, el nombre es
-# el dato; un proyecto con SUS nombres alcanza el veredicto completo (P19).
-# Fase 11 (changeset #120): verificación 35 — PREFLIGHT_EVIDENCE_COMPLETA
-# (reconciliación del Dataset de Intentos Peligrosos jsonl ↔ tabla espejo,
-# criterio declarado en #119 — ADR-010 enmendado). ADDITIVA: los 34 previos
-# intactos; la implementación vive en tgd_preflight.py por el límite F13.
-# Cabecera de conexiones: sqlite3 -> tgd_core.db (lectura con PRAGMA query_only
-# para cotejar; escritura SOLO del diario defect_log, su proceso designado, en
-# sesión de motor con token TX_OWNER — guard total, ADR-015).
-# Autoriza: ADR-006 (gate determinista), ADR-010 (SSoT), PDR-002 (juez ≠
-# constructor), ADR-015 (raíz de confianza: firma antes de anclas), ADR-017
-# (bindings), ADR-018 (memoria). Emite VERDE/ROJO como función pura del estado
-# lógico; cada observación queda en defect_log (event sourcing, fuera del hash).
+# tgd_validate.py - motor de validacion forense.
+# Cabecera de conexiones: sqlite3 -> tgd_core.db (ro; TX_OWNER).
+# Autoriza: ADR-006/010/015/017/018.
 
 import os
 import sys
@@ -26,13 +12,12 @@ import tgd_common as C
 from tgd_dict_check import parse_composicion
 from tgd_checks_v2 import (check_pattern_conformance, check_h01, check_h02, check_f01_v2, check_h06, check_h07,
                            check_h08, check_new01, check_new02, check_new03,
-                           check_phase_completion_honesty)
-# Fase 11 (changeset #120, ADR-010 enmendado en #119): el check de reconciliación
-# del Dataset de Intentos Peligrosos vive en tgd_preflight.py (límite F13 de
-# ESTE archivo: 43 KB ya); aquí solo se registra — el veredicto es del validador.
+                           check_phase_completion_honesty, check_agents_nucleo, check_impact_evidence)
+# Reconciliacion del dataset: en tgd_preflight.py (F13).
 from tgd_preflight import check_evidencia_completa
 import tgd_obs  # F22-I (ADR-038): checks OBS-1/2/3 (límite F13, precedente PREFLIGHT)
 import tgd_connections_check  # F22-M-02 (C09): check 44 CONNECTIONS_DECLARED (límite F13)
+import tgd_panel_check  # 62 PANEL-SSOT
 import tgd_diagnostic_check  # F22-Q-T04 (Q-T04-09): checks 45/46/47 práctica→gate C07 (límite F13)
 
 
@@ -41,7 +26,7 @@ def q1(cur, sql, args=()):
     return fila[0] if fila else None
 
 
-# ── Fase 7.5 (ADR-017): el nombre vive en la base ────────────────────────────
+# ── Fase 7.5 (ADR-017): el nombre vive en la base ──
 
 def _bind(cur, clave):
     """Valor activo de un binding de dominio; None si no está sembrado."""
@@ -182,8 +167,10 @@ def check_f08(cur):
 
 def check_f09(cur):
     """F09 · Caja negra de contratos: herramienta exacta (AST) que genera los contratos."""
+    import tgd_contract_scan as _SCAN
+    _derivas = _SCAN.verificar(cur.connection, C.BASE_DIR, log=lambda *_a, **_k: None)
     n = q1(cur, "SELECT COUNT(*) FROM contracts WHERE generador='ast'")
-    ok = n >= 1
+    ok = n >= 1 and not _derivas
     return ok, (f"{n} contrato(s) generado(s) por tgd_contract_scan.py (AST de Python: ast.parse + walk), con hash de código y refs al Nivel 1"
                 if ok else "ADR-003 promete 'contrato generado automáticamente' sin nombrar la herramienta: promesa sin ejecutor es caja negra (0 contratos AST)")
 
@@ -325,7 +312,7 @@ def check_a04(cur):
                 "no exige las objeciones: el gate puede ponerse VERDE sin mirar la oposición")
 
 
-# ── Fase 7.5: NEW-04 y NEW-05 ────────────────────────────────────────────────
+# ── Fase 7.5: NEW-04 y NEW-05 ──
 
 def check_new04(cur):
     """NEW-04 · DOMINIO_ANCLADO (ADR-017, Oleada C — NEW-F): todo check de dominio
@@ -724,95 +711,114 @@ def check_schema_monotona(cur):
 
 
 CHECKS = [
-    ("F01", "Matemática del diccionario a nivel RUTA (H04/H05)", check_f01_v2),
-    ("F02", "Átomo huérfano: regla general (todo átomo usado está definido)", check_f02),
-    ("F03", "Bypass de seguridad MCP vs Skill (binding decision_absorcion)", check_f03),
-    ("F04", "Ceguera de GraphFlow (fail-closed, bindings)", check_f04),
-    ("F05", "Almacén derivado reconstruible desde su fuente (bindings)", check_f05),
-    ("F06", "Despliegue N1: quién llena el registro inicial (binding)", check_f06),
-    ("F07", "Juez independiente en el DFD (bindings gate/juez/acta)", check_f07),
-    ("F08", "Escritura ilegal al registro canónico (bindings)", check_f08),
-    ("F09", "Caja negra de contratos (generador AST)", check_f09),
-    ("F10", "Huérfano README (proceso generador, bindings)", check_f10),
-    ("F11", "Acta sin hash de la evidencia (bindings)", check_f11),
-    ("F12", "Cola humana sin almacén (binding)", check_f12),
-    ("F13", "Límite de fan-out declarado con criterio (bindings)", check_f13),
-    ("F14", "Pausa invisible (notificación al propietario, bindings)", check_f14),
-    ("A01", "Bucle infinito del test (efímero vs producto, binding)", check_a01),
-    ("A02", "Carrera del grafo (bloqueo del lector, bindings)", check_a02),
-    ("A03", "Cuello de botella humano (SLA/fallback, bindings)", check_a03),
-    ("A04", "Gate ciego a objeciones (bindings)", check_a04),
-    ("H01", "Vistas editadas a mano (tabla views + regeneración)", check_h01),
-    ("H02", "SSOT_META_STALE + cadena changesets + guard TX_OWNER", check_h02),
-    ("H06", "Dependencias con extremos declarados, sin ciclos (DEP_ENDPOINT_UNDECLARED)", check_h06),
-    ("H07", "Grafo sin huérfanos (GRAPH_ORPHAN, ADR-004)", check_h07),
-    ("H08", "Escritores declarados vs reales (store_writers)", check_h08),
-    ("NEW-01", "Guard total + token TX_OWNER + sello application_id (ADR-015)", check_new01),
-    ("NEW-02", "Manifiesto firmado: HMAC antes de leer, anclas contra la DB (ADR-015)", check_new02),
-    ("NEW-03", "Coherencia de publicaciones: n_publicadas/n_rutas_distintas vs registro vivo (NEW-C, fase 6)", check_new03),
-    ("NEW-04", "DOMINIO_ANCLADO: bindings requeridos sembrados, activos y resolviendo (ADR-017, fase 7.5)", check_new04),
-    ("NEW-05", "MEMORIA_ANCLADA: si MEMORIA_GENERACION ≥ 1, system_patterns estructuralmente válida (ADR-018, fase 7.5)", check_new05),
-    ("NEW-06", "USO_GOBERNADO: telemetría V4 válida y coherente con el diario (ADR-019, fase 8)", check_new06),
-    ("PREFLIGHT", "PREFLIGHT_EVIDENCE_COMPLETA: dataset de intentos peligrosos jsonl ↔ tabla espejo (ADR-010 fase 11, #119/#120)", check_evidencia_completa),
-    ("DFD-1", "Filtro ENTRADA: átomo por flecha", filtro_entrada),
-    ("DFD-2", "Filtro SALIDA: cero huérfanos", filtro_salida),
-    ("DFD-3", "Filtro ESTADO: fail-closed (bindings)", filtro_estado),
-    ("DFD-4", "Filtro SECUENCIA: flechas entre nodos declarados", filtro_secuencia),
-    ("DFD-5", "Filtro RESPONSABILIDAD: sin duplicados, última palabra definida (bindings)", filtro_responsabilidad),
-    ("MONO", "SCHEMA_VERSION_MONOTONA: la versión del esquema solo sube, jamás baja (A12-N01, enmienda ADR-017 fase 12)", check_schema_monotona),
+    ("F01", "[CUMPLIMIENTO] Matemática del diccionario a nivel RUTA (H04/H05)", check_f01_v2),
+    ("F02", "[CUMPLIMIENTO] Átomo huérfano: regla general (todo átomo usado está definido)", check_f02),
+    ("F03", "[DECLARACION] Bypass de seguridad MCP vs Skill (binding decision_absorcion)", check_f03),
+    ("F04", "[DECLARACION] Ceguera de GraphFlow (fail-closed, bindings)", check_f04),
+    ("F05", "[DECLARACION] Almacén derivado reconstruible desde su fuente (bindings)", check_f05),
+    ("F06", "[DECLARACION] Despliegue N1: quién llena el registro inicial (binding)", check_f06),
+    ("F07", "[DECLARACION] Juez independiente en el DFD (bindings gate/juez/acta)", check_f07),
+    ("F08", "[DECLARACION] Escritura ilegal al registro canónico (bindings)", check_f08),
+    ("F09", "[CUMPLIMIENTO] Caja negra de contratos (generador AST)", check_f09),
+    ("F10", "[DECLARACION] Huérfano README (proceso generador, bindings)", check_f10),
+    ("F11", "[DECLARACION] Acta sin hash de la evidencia (bindings)", check_f11),
+    ("F12", "[DECLARACION] Cola humana sin almacén (binding)", check_f12),
+    ("F13", "[DECLARACION] Límite de fan-out declarado con criterio (bindings)", check_f13),
+    ("F14", "[DECLARACION] Pausa invisible (notificación al propietario, bindings)", check_f14),
+    ("A01", "[DECLARACION] Bucle infinito del test (efímero vs producto, binding)", check_a01),
+    ("A02", "[DECLARACION] Carrera del grafo (bloqueo del lector, bindings)", check_a02),
+    ("A03", "[DECLARACION] Cuello de botella humano (SLA/fallback, bindings)", check_a03),
+    ("A04", "[DECLARACION] Gate ciego a objeciones (bindings)", check_a04),
+    ("H01", "[CUMPLIMIENTO] Vistas editadas a mano (tabla views + regeneración)", check_h01),
+    ("H02", "[CUMPLIMIENTO] SSOT_META_STALE + cadena changesets + guard TX_OWNER", check_h02),
+    ("H06", "[CUMPLIMIENTO] Dependencias con extremos declarados, sin ciclos (DEP_ENDPOINT_UNDECLARED)", check_h06),
+    ("H07", "[CUMPLIMIENTO] Grafo sin huérfanos (GRAPH_ORPHAN, ADR-004)", check_h07),
+    ("H08", "[CUMPLIMIENTO] Escritores declarados vs reales (store_writers)", check_h08),
+    ("NEW-01", "[CUMPLIMIENTO] Guard total + token TX_OWNER + sello application_id (ADR-015)", check_new01),
+    ("NEW-02", "[CUMPLIMIENTO] Manifiesto firmado: HMAC antes de leer, anclas contra la DB (ADR-015)", check_new02),
+    ("NEW-03", "[CUMPLIMIENTO] Coherencia de publicaciones: n_publicadas/n_rutas_distintas vs registro vivo (NEW-C, fase 6)", check_new03),
+    ("NEW-04", "[DECLARACION] DOMINIO_ANCLADO: bindings requeridos sembrados, activos y resolviendo (ADR-017, fase 7.5)", check_new04),
+    ("NEW-05", "[CUMPLIMIENTO] MEMORIA_ANCLADA: si MEMORIA_GENERACION ≥ 1, system_patterns estructuralmente válida (ADR-018, fase 7.5)", check_new05),
+    ("NEW-06", "[CUMPLIMIENTO] USO_GOBERNADO: telemetría V4 válida y coherente con el diario (ADR-019, fase 8)", check_new06),
+    ("PREFLIGHT", "[CUMPLIMIENTO] PREFLIGHT_EVIDENCE_COMPLETA: dataset de intentos peligrosos jsonl ↔ tabla espejo (ADR-010 fase 11, #119/#120)", check_evidencia_completa),
+    ("DFD-1", "[CUMPLIMIENTO] Filtro ENTRADA: átomo por flecha", filtro_entrada),
+    ("DFD-2", "[CUMPLIMIENTO] Filtro SALIDA: cero huérfanos", filtro_salida),
+    ("DFD-3", "[DECLARACION] Filtro ESTADO: fail-closed (bindings)", filtro_estado),
+    ("DFD-4", "[CUMPLIMIENTO] Filtro SECUENCIA: flechas entre nodos declarados", filtro_secuencia),
+    ("DFD-5", "[DECLARACION] Filtro RESPONSABILIDAD: sin duplicados, última palabra definida (bindings)", filtro_responsabilidad),
+    ("MONO", "[CUMPLIMIENTO] SCHEMA_VERSION_MONOTONA: la versión del esquema solo sube, jamás baja (A12-N01, enmienda ADR-017 fase 12)", check_schema_monotona),
     # F22-I (ADR-038): observabilidad — el taller se verifica contra sus
     # entregas, el grafo contra su fuente y el diario contra el conteo real.
     # Implementación en tgd_obs.py (límite F13 de ESTE archivo — precedente
     # PREFLIGHT/tgd_preflight.py de fase 11); el veredicto es del validador.
-    ("OBS-1", "DELIVERED == RUNNING: el taller coincide con el último ZIP entregado registrado (ADR-038 §OBS-1)", tgd_obs.check_obs1_delivered_running),
-    ("OBS-2", "DERIVATION == REALITY: graph_derivations recomputado contra contracts y el grafo real (ADR-038 §OBS-2)", tgd_obs.check_obs2_derivation_reality),
-    ("OBS-3", "INTENT == SUCCESS: conteo POST-commit del diario vs grafo, no rowcount (ADR-038 §OBS-3)", tgd_obs.check_obs3_intent_success),
-    ("HONESTY", "PHASE_COMPLETION_HONESTY: sin desviaciones graves abiertas ni tareas fantasma al cerrar fase (F14 T4, ADR-026 §4)", check_phase_completion_honesty),
-    ("PATTERN", "PATTERN_CONFORMANCE: conformidad de forma post-umbral — 3 códigos ROJO + grandfathering (F16, ADR-027 §3)", check_pattern_conformance),
+    ("OBS-1", "[CUMPLIMIENTO] DELIVERED == RUNNING: el taller coincide con el último ZIP entregado registrado (ADR-038 §OBS-1)", tgd_obs.check_obs1_delivered_running),
+    ("OBS-2", "[CUMPLIMIENTO] DERIVATION == REALITY: graph_derivations recomputado contra contracts y el grafo real (ADR-038 §OBS-2)", tgd_obs.check_obs2_derivation_reality),
+    ("OBS-3", "[CUMPLIMIENTO] INTENT == SUCCESS: conteo POST-commit del diario vs grafo, no rowcount (ADR-038 §OBS-3)", tgd_obs.check_obs3_intent_success),
+    ("HONESTY", "[CUMPLIMIENTO] Sin desviaciones graves ni tareas fantasma al cerrar fase (F14 T4)", check_phase_completion_honesty),
+    ("PATTERN", "[CUMPLIMIENTO] PATTERN_CONFORMANCE: conformidad de forma post-umbral — 3 códigos ROJO + grandfathering (F16, ADR-027 §3)", check_pattern_conformance),
     # F22-L (ADR-039): el gap R.5 de F22-K se cierra en NEW-02 (ancla
     # changeset_spec); este check lo hace VISIBLE en el veredicto y el
     # detalle del manifiesto lo explica — la firma HMAC ya lo cubría por
     # anclajes.diarios.changeset_spec desde la re-publicación de F22-L.
-    ("SPEC-ANCLA", "SPEC_DIARIO_ANCLADO: el diario de specs (changeset_spec) está firmado en el manifiesto — A10-redo sobre spec_json es ROJO (F22-L, ADR-039 §3; gap medido en F22-K R.5.3)", _spec_ancla_visible),
+    ("SPEC-ANCLA", "[CUMPLIMIENTO] SPEC_DIARIO_ANCLADO: el diario de specs (changeset_spec) está firmado en el manifiesto — A10-redo sobre spec_json es ROJO (F22-L, ADR-039 §3; gap medido en F22-K R.5.3)", _spec_ancla_visible),
     # F22-L (ADR-039 §2): gobernanza de tareas exigible en el validador.
     # Implementación en tgd_tasks_check.py (precedente tgd_obs.py).
-    ("TASKS", "TASKS_GOBERNANZA: tareas sin huérfanas, completadas con evidencia, saltos con motivo, horizonte p1 declarado (F22-L, ADR-039 §2)", _tasks_check),
+    ("TALLER_WRITE_GOVERNED", "[CUMPLIMIENTO] Delta sin changeset en taller/ = ROJO (H-Q)", tgd_diagnostic_check.check_taller_write_governed),
+    ("TASKS", "[CUMPLIMIENTO] TASKS_GOBERNANZA: tareas sin huérfanas, completadas con evidencia, saltos con motivo, horizonte p1 declarado (F22-L, ADR-039 §2)", _tasks_check),
     # F22-M-02 (C09, ADR-039 §3-bis): el gate EXIGE conexiones declaradas —
     # toda implementación nueva (post-umbral #257) declara productor→
     # consumidores→gate; la brecha capacidad↔gate se vuelve visible (índice)
     # y exigible (este check). Implementación en tgd_connections_check.py
     # (límite F13 de ESTE archivo — precedente tgd_obs.py/tgd_tasks_check.py).
-    ("CONN-DECLARED", "CONNECTIONS_DECLARED: toda implementación nueva declara conexiones productor→consumidores→gate; índice CONNECTIONS_INDEX coherente con los lectores SQL reales (F22-M-02 · C09, ADR-039 §3-bis)", tgd_connections_check.check_connections),
+    ("CONN-DECLARED", "[CUMPLIMIENTO] CONNECTIONS_DECLARED: toda implementación nueva declara conexiones productor→consumidores→gate; índice CONNECTIONS_INDEX coherente con los lectores SQL reales (F22-M-02 · C09, ADR-039 §3-bis)", tgd_connections_check.check_connections),
     # F22-Q-T04 (Q-T04-09): familia práctica→gate de C07 (patrón ADR-039).
     # Renumeración: 44=CONN-DECLARED, 45/46/47 desde aquí.
-        ("CICLO-7-PUERTAS", "CICLO-7-PUERTAS: toda fase F22-Q-V8 con changesets aplicados declara >=4 filas en audit_reasoning (G0..G6); el ciclo sin registro es ROJO (V8 T-014 · ADR-063)", tgd_diagnostic_check.check_ciclo_7_puertas),
-    ("CERTEZA-SIN-NULL", "CERTEZA-SIN-NULL: ningun hallazgo con resultado/veredicto null o vacio; null = NO_VERIFICADO = ROJO (V8 T-015 · ADR-063)", tgd_diagnostic_check.check_certeza_sin_null),
-    ("DIAG-VERIFIED", "DIAGNOSTIC_VERIFIED: toda fase de diagnóstico/simulación post-umbral declara ≥1 hallazgo T.11/T.12 (qué no medí / qué cambiaría la conclusión) en audit_findings (F22-Q-T04 · C50-C53)", tgd_diagnostic_check.check_diagnostic_verified),
-    ("FIX-REPORTED", "FIX_REPORTED: todo FIX_REPORT visible está declarado y verificable; publicar sin reporte es ROJO (F22-Q-T04 · C49)", tgd_diagnostic_check.check_fix_reported),
-    ("HIJO-VERIFIED", "HIJO-VERIFICADO: el núcleo hijo evolutivo existe, micro-test 9/9 registrado, estado coherente y fail-closed con clave propia (F22-Q-T04 · C42-C44)", tgd_diagnostic_check.check_hijo_verificado),
-    ("PARED-PUERTA", "PARED-PUERTA-CONFORMES: formas y rutas declaradas por la pared == fuente única de la puerta; drift nombrado por op (F22-N-T01 · H2, ADR-047)", tgd_diagnostic_check.check_pared_puerta_conformes),
+        ("CICLO-7-PUERTAS", "[CUMPLIMIENTO] CICLO-7-PUERTAS: toda fase F22-Q-V8 con changesets aplicados declara >=4 filas en audit_reasoning (G0..G6); el ciclo sin registro es ROJO (V8 T-014 · ADR-063)", tgd_diagnostic_check.check_ciclo_7_puertas),
+    ("CERTEZA-SIN-NULL", "[CUMPLIMIENTO] CERTEZA-SIN-NULL: ningun hallazgo con resultado/veredicto null o vacio; null = NO_VERIFICADO = ROJO (V8 T-015 · ADR-063)", tgd_diagnostic_check.check_certeza_sin_null),
+    ("DIAG-VERIFIED", "[CUMPLIMIENTO] DIAGNOSTIC_VERIFIED: toda fase de diagnóstico/simulación post-umbral declara ≥1 hallazgo T.11/T.12 (qué no medí / qué cambiaría la conclusión) en audit_findings (F22-Q-T04 · C50-C53)", tgd_diagnostic_check.check_diagnostic_verified),
+    ("FIX-REPORTED", "[CUMPLIMIENTO] FIX_REPORTED: todo FIX_REPORT visible está declarado y verificable; publicar sin reporte es ROJO (F22-Q-T04 · C49)", tgd_diagnostic_check.check_fix_reported),
+    ("HIJO-VERIFIED", "[CUMPLIMIENTO] HIJO-VERIFICADO: el núcleo hijo evolutivo existe, micro-test 9/9 registrado, estado coherente y fail-closed con clave propia (F22-Q-T04 · C42-C44)", tgd_diagnostic_check.check_hijo_verificado),
+    ("PARED-PUERTA", "[CUMPLIMIENTO] PARED-PUERTA-CONFORMES: formas y rutas declaradas por la pared == fuente única de la puerta; drift nombrado por op (F22-N-T01 · H2, ADR-047)", tgd_diagnostic_check.check_pared_puerta_conformes),
     # F22-Q-T06: Nivel 3 del patrón P-CONSTRUCCION-PLANES-001 (LEY, ADR-046)
     # — la práctica del plan (Parte 0, cierre por changeset, no-medibles)
     # es exigible por el gate desde el umbral 311 (ADR-048, esta fase).
     # F22-Q-T10: Nivel 3 del patrón P-INTEGRIDAD-DECISION-001 (LEY, ADR-050)
     # — la práctica de la separación de funciones (ADR-044 en JEV) es exigible
     # por el gate desde el umbral 316 para decisions/tasks/cadena.
-    ("INTEGRIDAD-DECISION", "INTEGRIDAD-DECISION: toda decisión crítica post-umbral con proponente≠evaluador, tareas reservadas no cerradas por el agente y evidencia no autorreferencial (F22-Q-T10 · ADR-050)", tgd_diagnostic_check.check_integridad_decision),
-    ("GATE-PLAN", "GATE-PLAN: toda fase post-umbral con changesets aplicados declara Parte 0 como hallazgo y cada eslabón queda anclado a una tarea completada de su fase; specs de plan sin Parte 0 o sin prueba de cierre son ROJO (F22-Q-T06 · ADR-046/ADR-048)", tgd_diagnostic_check.check_gate_plan),
+    ("INTEGRIDAD-DECISION", "[CUMPLIMIENTO] INTEGRIDAD-DECISION: toda decisión crítica post-umbral con proponente≠evaluador, tareas reservadas no cerradas por el agente y evidencia no autorreferencial (F22-Q-T10 · ADR-050)", tgd_diagnostic_check.check_integridad_decision),
+    ("GATE-PLAN", "[CUMPLIMIENTO] GATE-PLAN: toda fase post-umbral con changesets aplicados declara Parte 0 como hallazgo y cada eslabón queda anclado a una tarea completada de su fase; specs de plan sin Parte 0 o sin prueba de cierre son ROJO (F22-Q-T06 · ADR-046/ADR-048)", tgd_diagnostic_check.check_gate_plan),
     # F22-Q-T11-ADV: LEY de la adversarialidad (ADR-051) — la práctica de
     # correr baterías del motor antes de publicar es exigible por el gate
     # desde el umbral 319: mutación de motor sin batería registrada = ROJO.
-    ("ADVERSARIAL-VERIFIED", "ADVERSARIAL-VERIFIED: toda mutación de motor post-umbral (drift de contrato declarado) tiene corrida de batería registrada en audit_findings con battery_proof {bateria, log} anclado y CONFORME; drift real sin changeset que lo declare = ROJO (F22-Q-T11-ADV · ADR-051)", tgd_diagnostic_check.check_adversarial_verified),
+    ("ADVERSARIAL-VERIFIED", "[CUMPLIMIENTO] ADVERSARIAL-VERIFIED: toda mutación de motor post-umbral (drift de contrato declarado) tiene corrida de batería registrada en audit_findings con battery_proof {bateria, log} anclado y CONFORME; drift real sin changeset que lo declare = ROJO (F22-Q-T11-ADV · ADR-051)", tgd_diagnostic_check.check_adversarial_verified),
     # F22-Q-V8.2 (ADR-069): una puerta atrapa la clase entera de hardcoding
     # que los modelos de IA generan — 12 clases AST con ventana declarada.
-    ("ANTI-HARDCODEO", "54 · ANTI-HARDCODEO: ninguna constante de ruta absoluta de máquina, sep nativo hacia clave de BD, backslash en literal-ruta, open() sin ancla ni encoding, comando POSIX-only sin guarda, dominio en el core o credencial hex64 en el código vivo; la historia es inventario y la whitelist vive en el SSoT con motivo (F22-Q-V8.2 · ADR-069 · CRIT-069-1..4)", tgd_diagnostic_check.check_54),
+    ("ANTI-HARDCODEO", "[CUMPLIMIENTO] 54 · ANTI-HARDCODEO: ninguna constante de ruta absoluta de máquina, sep nativo hacia clave de BD, backslash en literal-ruta, open() sin ancla ni encoding, comando POSIX-only sin guarda, dominio en el core o credencial hex64 en el código vivo; la historia es inventario y la whitelist vive en el SSoT con motivo (F22-Q-V8.2 · ADR-069 · CRIT-069-1..4)", tgd_diagnostic_check.check_54),
 ]
 
+CHECKS.append(("AGENTS-NUCLEO", "[CUMPLIMIENTO] AGENTS-NUCLEO: sha256 del bloque invariante == ancla (ADR-072)", check_agents_nucleo))
+CHECKS.append(("IMPACT-EVIDENCE", "[CUMPLIMIENTO] IMPACT-EVIDENCE: contexto, impacto y cobertura sin gaps", check_impact_evidence))
 CHECKS.extend(tgd_diagnostic_check.CHECKS_CAP)
 CHECKS.extend(tgd_diagnostic_check.CHECKS_ADV)
+CHECKS.append(("PANEL-SSOT", "62 · PANEL-SSOT: mapa vigente == SSoT (GSH y cifras); copia = NO_APLICA", tgd_panel_check.check_62))
 
 
 def main():
+    # F22-Q-V62 · ADR-HQ-VALIDATE-SOLO: --solo ID[,ID...] corre un subconjunto
+    # declarado de CHECKS (la batería adversarial lo usa por caso: busca UN
+    # defecto, no los 72). Sin --solo el comportamiento es idéntico al histórico;
+    # el denominador del veredicto refleja siempre lo corrido (sin flag: 72).
+    _solo = None
+    _argv = sys.argv[1:]
+    if "--solo" in _argv:
+        _solo = set(_argv[_argv.index("--solo") + 1].split(","))
+    elif any(a.startswith("--solo=") for a in _argv):
+        _solo = set(next(a for a in _argv if a.startswith("--solo=")).split("=", 1)[1].split(","))
+    if _solo is not None:
+        _desconocidos = _solo - {c[0] for c in CHECKS}
+        if _desconocidos:
+            print(f"ERROR: --solo con checks desconocidos: {sorted(_desconocidos)}")
+            sys.exit(2)
     # Cotejo: conexión de SOLO LECTURA (PRAGMA query_only, H02/ADR-015).
     conn = C.connect(readonly=True)
     cur = conn.cursor()
@@ -837,7 +843,8 @@ def main():
     # escribe con los resultados YA CALCULADOS de este pase de solo lectura; la
     # sesión de escritura de abajo solo envuelve los INSERT.
     resultados = []
-    for cid, nombre, fn in CHECKS:
+    _seleccion = [c for c in CHECKS if _solo is None or c[0] in _solo]
+    for cid, nombre, fn in _seleccion:
         try:
             ok, detalle = fn(cur)
         except Exception as exc:  # el propio cotejo falla ⇒ fail-closed
@@ -860,8 +867,13 @@ def main():
         print(f"         hash al inicio {h[:16]}… ≠ hash final {h_fin[:16]}…: el hash impreso puede no "
               "corresponder a lo leído — el veredicto se emite en ROJO; re-ejecutar")
     veredicto = "VERDE" if (rojos == 0 and not toctou) else "ROJO"
-    print(f"VEREDICTO: {veredicto} — {len(CHECKS) - rojos}/{len(CHECKS)} verificaciones conformes, "
+    print(f"VEREDICTO: {veredicto} — {len(_seleccion) - rojos}/{len(_seleccion)} verificaciones conformes, "
           f"{rojos} defecto(s) bloqueante(s)" + (", 1 mutación concurrente (TOCTOU)" if toctou else ""))
+    if "--json" in sys.argv:
+        import json as _j
+        print(_j.dumps({"veredicto": veredicto, "n_conformes": len(_seleccion) - rojos,
+                        "n_total": len(_seleccion), "rojos": [c for c, ok, _ in resultados if not ok],
+                        "gsh": h, "toctou": toctou}, ensure_ascii=False))
     tgd_diagnostic_check.emitir(resultados, h, toctou)
     C.cerrar_lector(conn)
     if "--sin-diario" in sys.argv:
@@ -880,7 +892,11 @@ def main():
             C.registrar_defecto(conn_w, "TOCTOU", "STATE_CHANGED_MID_VALIDATION",
                                 f"el estado mutó durante la validación ({h[:16]}… → {h_fin[:16]}…): "
                                 "el hash impreso puede no corresponder a lo leído — re-ejecutar", "ROJO")
+        tgd_diagnostic_check.sellar_checkpoint(conn_w, h, toctou)
         C.cerrar_sesion_escritura(conn_w)
+    except Exception:
+        conn_w.rollback()
+        raise
     finally:
         C.checkpoint_cerrado(conn_w)
     sys.exit(0 if veredicto == "VERDE" else 1)

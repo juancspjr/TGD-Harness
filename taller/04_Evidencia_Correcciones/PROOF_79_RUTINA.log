@@ -1,0 +1,8 @@
+TGD #79 · rutina de verificación de recibo (negativas en memoria, sin archivos)
+[CONFORME] positiva -> True []
+[CONFORME] sha_erroneo -> False ['sha256 del ZIP no coincide']
+[CONFORME] gsh_erroneo -> False ['GSH no coincide con el vivo']
+[CONFORME] sin_identificador -> False ['campo ausente o placeholder: identificador_plataforma']
+[CONFORME] placeholder -> False ['campo ausente o placeholder: identificador_plataforma']
+[CONFORME] sin_recibo_fabricado: ['ESTADO_RECIBO_75.json'] (pre-existentes ['ESTADO_RECIBO_75.json'])
+VEREDICTO: CONFORME

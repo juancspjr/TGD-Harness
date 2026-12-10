@@ -1,0 +1,4 @@
+[CONFORME] GATE-PLAN BEFORE: changeset #1739 declara "F21-G1 + IMPACTOS + H4" sin token de fase; la derivacion solo por prosa lo deja en SIN-FASE y validate queda 69/70 con GATE-PLAN ROJO
+[CONFORME] GATE-PLAN AFTER (sandbox SB1740, GSH a9b6fa3d): #1739 se resuelve a F22-Q-V45 por TAREA-CICLO-1739 (completada, changeset_id=1739); check_gate_plan VERDE; F22-Q-V45: 75 eslabones, P0=si, T.11/T.12=10
+[CONFORME] GATE-PLAN NEGATIVO (misma copia, tarea puesta pendiente): #1739 vuelve a SIN-FASE y el check responde ROJO "sin prueba de cierre" — sin tarea cerrada no hay fase
+[CONFORME] GATE-PLAN 1740: la tarea estructurada manda cuando el motivo no declara fase; no se reescribe el changeset #1739 ni se le inventa una fase en la prosa

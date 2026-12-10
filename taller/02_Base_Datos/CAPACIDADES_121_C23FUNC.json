@@ -1,0 +1,36 @@
+{
+ "version": "121-c23-func",
+ "capacidades": [
+  {
+   "id": "C23",
+   "nombre": "orquestación y separación de roles con jueces de contexto acumulativo",
+   "capa": 4,
+   "adrs": [
+    "ADR-043",
+    "ADR-044",
+    "ADR-050",
+    "PDR-002"
+   ],
+   "estado": "SIN_JUEZ",
+   "funcional": "AUSENTE",
+   "evidencia": "50524f2985fd5bf1c8b4d6524ff2c70ac0d43482d706912545fa9115efa2a98b",
+   "gsh_prueba": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+   "ventana": "nid:523",
+   "motivo_estado": "C23-FUNC implementado (#1049): juez de contexto benigno + 5 hostiles; el veredicto del juez independiente sigue pendiente; funcional AUSENTE",
+   "elements_ref": null,
+   "criteria": [
+    "ADVISOR_VOTED",
+    "AUTHOR_EQUALS_JUDGE",
+    "CRIT-083-3",
+    "CRIT-083-5",
+    "DISSENT_MISSING",
+    "GATE_BLIND_TO_OBJECTIONS",
+    "ROLE_SIMULATED"
+   ],
+   "modules": [
+    "01_Motor_SSoT/tgd_context_judge.py",
+    "01_Motor_SSoT/tgd_orchestrator.py"
+   ]
+  }
+ ]
+}

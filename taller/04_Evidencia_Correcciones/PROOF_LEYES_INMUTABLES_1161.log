@@ -1,0 +1,11 @@
+PROOF_LEYES_INMUTABLES_1161
+[CONFORME] alta válida
+[CONFORME] idempotencia no duplica
+[CONFORME] mutación de id rechazada
+[CONFORME] versión nueva con supersede
+[CONFORME] retiro gobernado sin reescribir texto
+[CONFORME] accepted sin revisor rechazado
+[CONFORME] supersede ausente rechazado
+[CONFORME] precedencia limpia: []
+[CONFORME] título duplicado produce LAW_CONFLICT
+VEREDICTO=CONFORME

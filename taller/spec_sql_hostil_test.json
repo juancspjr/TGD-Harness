@@ -1,0 +1,7 @@
+{
+  "spec_version": "1.0",
+  "motivo": "P28.02: UPDATE decisions SET id='X' — la pared debe rechazar",
+  "expect_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "operations": [{"op": "meta_set", "key": "P28", "value": "x"}],
+  "contract_sync": true
+}

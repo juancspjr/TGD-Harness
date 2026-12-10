@@ -1,0 +1,5 @@
+[CONFORME] TGD #1102 ? techo vigente de trazabilidad con motivo JSON v?lido.
+
+[DEFECTO] debt_update #1101 a?adi? prosa al motivo JSON de la deuda anterior; el faro no pudo parsearlo y el techo no excluy? el ?ndice.
+[REMEDIO] nueva deuda TECHO-TRAZABILIDAD-1102 con motivo JSON: metrica, razon, ventana, precedente y plazo vigente. La anterior queda como revisada, historia intacta.
+[NO FABRICADO] 13 prosas medidas; no se cuentan como archivo+sha.

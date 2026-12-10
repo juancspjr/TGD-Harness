@@ -8,6 +8,7 @@
 # motor (precedente #338/#339, ancla ADR-053).
 # RI-8: esta tarjeta CONSULTA, no ejecuta.
 import argparse
+import ast
 import hashlib
 import json
 import os
@@ -98,11 +99,37 @@ def bloque_derivado_texto(raiz):
         ab = con.execute(
             "SELECT COUNT(*) FROM changesets WHERE estado='abortado'"
         ).fetchone()[0]
-        crit = con.execute("SELECT COUNT(*) FROM criteria").fetchone()[0]
+        crit = con.execute("SELECT COUNT(*) FROM criteria WHERE superseded_by IS NULL").fetchone()[0]
+        crit_sup = con.execute("SELECT COUNT(*) FROM criteria WHERE superseded_by IS NOT NULL").fetchone()[0]
         con_tr = con.execute("SELECT COUNT(*) FROM contracts").fetchone()[0]
-        # checks: archivos tgd_check_54.py + checks_v2 declaran 54; el
-        # contador vive en el motor — se deriva del validate (54) y del
-        # check propio 54; para la tarjeta se cuenta el gate declarado
+        # checks del gate: conteo VIVO del registro (base CHECKS + appends
+        # en tgd_validate.py + listas CHECKS_CAP/CHECKS_ADV), parseado por
+        # AST sin ejecutar el motor. Nada hardcodeado: la tarjeta anterior
+        # decia 54 mientras el gate real ya sumaba 72.
+        def _n_lista(ruta, nombre):
+            try:
+                arbol = ast.parse(open(ruta, encoding="utf-8").read())
+            except Exception:
+                return 0
+            for nodo in arbol.body:
+                if isinstance(nodo, ast.Assign) and isinstance(nodo.value, ast.List):
+                    if any(isinstance(t, ast.Name) and t.id == nombre for t in nodo.targets):
+                        return len(nodo.value.elts)
+            return 0
+        _motor = os.path.join(raiz, "01_Motor_SSoT")
+        _n_checks = _n_lista(os.path.join(_motor, "tgd_validate.py"), "CHECKS")
+        try:
+            _arbol_v = ast.parse(open(os.path.join(_motor, "tgd_validate.py"), encoding="utf-8").read())
+            _n_checks += sum(1 for nodo in _arbol_v.body
+                             if isinstance(nodo, ast.Expr) and isinstance(nodo.value, ast.Call)
+                             and isinstance(nodo.value.func, ast.Attribute)
+                             and nodo.value.func.attr == "append"
+                             and isinstance(nodo.value.func.value, ast.Name)
+                             and nodo.value.func.value.id == "CHECKS")
+        except Exception:
+            pass
+        _n_checks += _n_lista(os.path.join(_motor, "tgd_capability_check.py"), "CHECKS_CAP")
+        _n_checks += _n_lista(os.path.join(_motor, "tgd_diagnostic_check.py"), "CHECKS_ADV")
         trig = con.execute(
             "SELECT COUNT(*) FROM sqlite_master WHERE type='trigger'"
         ).fetchone()[0]
@@ -114,11 +141,18 @@ def bloque_derivado_texto(raiz):
         ).fetchone()[0]
         # ops tipadas: derivadas de las specs aplicadas (json_each sobre
         # operations) — vocabulario cerrado del registro
-        ops = sorted({r[0] for r in con.execute(
-            "SELECT json_each.value FROM changeset_spec, "
-            "json_each(json_extract(spec_json,'$.operations')) "
-            "WHERE json_extract(json_each.value,'$.op') IS NOT NULL"
-        ) if r[0]})
+        _ops = set()
+        for _r in con.execute(
+                "SELECT json_each.value FROM changeset_spec, "
+                "json_each(json_extract(spec_json,'$.operations')) "
+                "WHERE json_extract(json_each.value,'$.op') IS NOT NULL"):
+            try:
+                _op = json.loads(_r[0]).get("op") if _r[0] else None
+            except Exception:
+                continue
+            if _op:
+                _ops.add(_op)
+        ops = sorted(_ops)
     finally:
         con.close()
     ts = "generado en el cierre (C2) — no editar a mano"
@@ -128,20 +162,13 @@ def bloque_derivado_texto(raiz):
         f"- **GSH**: `{gsh}`\n"
         f"- **Eslabones**: {n_cs} ({ap} aplicados · {ab} abortados leídos\n"
         "  como spec)\n"
-        f"- **Criterios**: {crit} · **Contratos AST**: {con_tr} · "
-        f"**Checks del gate**: 54 · **Disparadores**: {trig}\n"
+        f"- **Criterios**: {crit} ({crit_sup} superseded) · **Contratos AST**: {con_tr} · "
+        f"**Checks del gate**: {_n_checks} · **Disparadores**: {trig}\n"
         f"- **Deudas abiertas**: {debts_abiertas} · **Tareas pendientes**: "
         f"{no_existe}\n"
         "- **Cobertura por check**: VERDE_PARCIAL por diseño — el check 54\n"
         "  examina 66 de ~601 archivos (ventana contratable, ADR-069)\n"
-        "- **Ops por AST** (28 tipadas): absorcion_abrir absorcion_cerrar\n"
-        "  bindings_upsert capability_declare capability_retire\n"
-        "  contract_sync criteria_insert debt_insert debt_update\n"
-        "  decision_upsert dependency_add dependency_deprecate\n"
-        "  element_insert entity_upsert flow_add flow_route_add flow_set\n"
-        "  label_deprecate literal_insert meta_set pattern_upsert\n"
-        "  pattern_usage_log process_insert store_amend store_insert\n"
-        "  store_record_upsert store_writer_declare task_upsert\n"
+        f"- **Ops observadas en specs aplicadas** ({len(ops)}): {' '.join(ops)}\n"
         "- **Lo que NO existe (medido, no afirmado)**: instalador Windows\n"
         "  standalone fuera del durable (viaja en `instalador/` + zip\n"
         "  aparte), endpoint JEV real (región 401/403 — ver\n"
@@ -239,7 +266,7 @@ def check_stale(raiz):
             "SELECT state_hash_after FROM changesets ORDER BY id DESC "
             "LIMIT 1").fetchone()[0]
         n_cs = con.execute("SELECT COUNT(*) FROM changesets").fetchone()[0]
-        crit = con.execute("SELECT COUNT(*) FROM criteria").fetchone()[0]
+        crit = con.execute("SELECT COUNT(*) FROM criteria WHERE superseded_by IS NULL").fetchone()[0]
         con_tr = con.execute("SELECT COUNT(*) FROM contracts").fetchone()[0]
     finally:
         con.close()
@@ -326,51 +353,131 @@ def check_dominio(raiz):
     return (not fallos), fallos
 
 
-def check_entrega(raiz_cierre_json):
-    """ENTREGA_NO_SUBIDA (r3, ADR-050 §3): la prueba de subida es un
-    RECIBO EXTERNO verificable — identificador de archivo devuelto por
-    la plataforma o lista de archivos visibles con rutas de descarga —
-    jamás un campo que el agente llena en su propio JSON. Sin recibo →
-    NO_VERIFICADO (nunca VERDE). Campo 'subida' escrito por el agente
-    sin recibo externo → ROJO ENTREGA_AUTOCERTIFICADA (evidencia
-    autorreferencial). Devuelve (verdict, fallos) con verdict None =
-    NO_VERIFICADO."""
+RECEIPT_VERIFIERS = {}
+
+
+def registrar_verificador_recibo(fuente, verificador):
+    """Registro de c?digo para herramientas nativas de plataforma.
+
+    El JSON del agente nunca se registra a s? mismo. Un verificador debe
+    consultar la plataforma/herramienta y devolver True solo con evidencia
+    nativa verificable.
+    """
+    if fuente not in ("plataforma", "herramienta_de_subida") or not callable(verificador):
+        raise ValueError("verificador de recibo inv?lido")
+    RECEIPT_VERIFIERS[fuente] = verificador
+
+
+def _aplicabilidad_entrega(d):
+    """La ausencia de campo no equivale a no-aplicaci?n ni a VERDE."""
+    if "entrega_aplicable" in d:
+        valor = d["entrega_aplicable"]
+        if not isinstance(valor, bool):
+            return None, "ENTREGA_APLICABILIDAD_INVALIDA: entrega_aplicable debe ser booleano"
+    elif "entrega" not in d:
+        return None, ("ENTREGA_APLICABILIDAD_NO_DECLARADA: declare entrega=true/false "
+                      "o entrega_aplicable=true/false; la ausencia no es VERDE")
+    else:
+        valor = d["entrega"]
+        if valor is None:
+            return None, "ENTREGA_APLICABILIDAD_INVALIDA: null no es VERDE ni no-aplicaci?n"
+    if valor is False:
+        motivo = str(d.get("motivo_no_aplicacion") or "").strip()
+        if not motivo:
+            return None, ("ENTREGA_NO_APLICABLE_SIN_MOTIVO: la no-aplicaci?n debe ser "
+                          "expl?cita y tener motivo_no_aplicacion")
+        return False, motivo
+    return True, ""
+
+
+def medir_entrega(raiz_cierre_json):
+    """Mide aplicabilidad y recibos externos sin tratar la ausencia como VERDE.
+
+    Devuelve estado, numerador/denominador y mensajes. El denominador es la
+    lista real `entregas`; sin lista, una entrega declarada cuenta como 1.
+    """
     try:
         d = json.loads(open(raiz_cierre_json, encoding="utf-8").read())
-    except (OSError, ValueError) as e:
-        return None, [f"ENTREGA_NO_SUBIDA: cierre ilegible: {e}"]
-    recibo = d.get("recibo_subida")
-    # recibo externo verificable: fuente de la plataforma,
-    # identificador/ruta de descarga devuelta POR ELLA y sha256 del
-    # archivo subido. Todo campo del propio agente ('subida') NO es
-    # recibo.
-    externo_ok = (
-        isinstance(recibo, dict)
-        and recibo.get("fuente") in ("plataforma", "herramienta_de_subida")
-        and bool(recibo.get("archivo_id") or recibo.get("ruta_descarga"))
-        and bool(recibo.get("sha256_archivo"))
-    )
-    if not d.get("entrega"):
-        # no declara entrega: nada que verificar — VERDE de este check
+    except (OSError, ValueError) as exc:
+        return {"estado": "NO_VERIFICADO", "numerador": 0, "denominador": None,
+                "aplicacion": "NO_DERIVABLE",
+                "mensajes": [f"ENTREGA_NO_SUBIDA: cierre ilegible: {exc}"]}
+    if not isinstance(d, dict):
+        return {"estado": "NO_VERIFICADO", "numerador": 0, "denominador": None,
+                "aplicacion": "NO_DERIVABLE",
+                "mensajes": ["ENTREGA_APLICABILIDAD_INVALIDA: el cierre debe ser objeto"]}
+    aplicable, detalle = _aplicabilidad_entrega(d)
+    if aplicable is False:
+        return {"estado": "NO_APLICABLE", "numerador": 0, "denominador": 0,
+                "aplicacion": "0/0", "mensajes": [
+                    "ENTREGA_NO_APLICABLE: " + detalle + "; DENOMINADOR=0"]}
+    if aplicable is None:
+        return {"estado": "NO_VERIFICADO", "numerador": 0, "denominador": None,
+                "aplicacion": "NO_DERIVABLE", "mensajes": [detalle]}
+
+    if "entregas" in d:
+        items = d["entregas"]
+        if not isinstance(items, list) or not items or not all(isinstance(x, dict) for x in items):
+            return {"estado": "NO_VERIFICADO", "numerador": 0, "denominador": 0,
+                    "aplicacion": "0/0", "mensajes": [
+                        "ENTREGA_DENOMINADOR_INVALIDO: entregas debe ser lista no vac?a de objetos"]}
+    else:
+        items = [d]
+    verificadas = 0
+    rojos = []
+    no_verificados = []
+    for indice, item in enumerate(items, 1):
+        recibo = item.get("recibo_subida")
+        externo_ok = (
+            isinstance(recibo, dict)
+            and recibo.get("fuente") in ("plataforma", "herramienta_de_subida")
+            and bool(recibo.get("archivo_id") or recibo.get("ruta_descarga"))
+            and bool(recibo.get("sha256_archivo"))
+        )
+        prefijo = f"entrega {indice}/{len(items)}"
+        if item.get("subida") is not None and not externo_ok:
+            rojos.append("ENTREGA_AUTOCERTIFICADA: " + prefijo +
+                         " declara subida sin recibo externo verificable (ADR-050 ?3)")
+            continue
+        if not externo_ok:
+            no_verificados.append("ENTREGA_NO_SUBIDA: " + prefijo +
+                                  " sin recibo externo verificable; NO_VERIFICADO, no VERDE")
+            continue
+        verificador = RECEIPT_VERIFIERS.get(recibo.get("fuente"))
+        if verificador is None:
+            if item.get("subida") is not None:
+                rojos.append("ENTREGA_AUTOCERTIFICADA: " + prefijo +
+                             " sin verificador nativo registrado")
+            else:
+                no_verificados.append("ENTREGA_RECIBO_NO_NATIVO: " + prefijo)
+            continue
+        try:
+            nativo_ok = verificador(recibo, item) is True
+        except Exception as exc:
+            no_verificados.append(f"ENTREGA_VERIFICADOR_FALLO: {prefijo}: {type(exc).__name__}")
+            continue
+        if nativo_ok is True:
+            verificadas += 1
+        else:
+            no_verificados.append("ENTREGA_RECIBO_NO_VERIFICADO: " + prefijo)
+    estado = "ROJO" if rojos else ("VERDE" if verificadas == len(items) else "NO_VERIFICADO")
+    mensajes = rojos or no_verificados
+    return {"estado": estado, "numerador": verificadas, "denominador": len(items),
+            "aplicacion": f"{verificadas}/{len(items)}", "mensajes": mensajes}
+
+
+def check_entrega(raiz_cierre_json):
+    """Compatibilidad: True s?lo con todas las entregas verificadas.
+
+    NO_APLICABLE y NO_VERIFICADO nunca se convierten en True. El detalle de
+    aplicaci?n/denominador se publica con medir_entrega y por el CLI.
+    """
+    resultado = medir_entrega(raiz_cierre_json)
+    if resultado["estado"] == "VERDE":
         return True, []
-    if d.get("subida") is not None and not externo_ok:
-        # el agente llenó un campo de 'subida' que solo él escribe:
-        # evidencia autorreferencial → ROJO AUTOCERTIFICADA
-        return False, [
-            "ENTREGA_AUTOCERTIFICADA: el cierre declara subida con un "
-            "campo escrito por el agente sin recibo externo verificable "
-            "(fuente: plataforma + archivo_id/ruta_descarga + sha256) — "
-            "auto-certificarse la entrega es ROJO (ADR-050 §3)"]
-    if not externo_ok:
-        # declara entrega, no hay recibo externo: NO_VERIFICADO, jamás
-        # VERDE — la honestidad exige declarar lo no probado
-        return None, [
-            "ENTREGA_NO_SUBIDA: entrega declarada SIN recibo externo "
-            "verificable (identificador de archivo devuelto por la "
-            "plataforma o rutas de descarga visibles) → NO_VERIFICADO, "
-            "no VERDE (9ª prohibición; una copia en el filesystem del "
-            "sandbox no es entrega)"]
-    return True, []
+    if resultado["estado"] == "ROJO":
+        return False, resultado["mensajes"]
+    return None, resultado["mensajes"]
 
 
 def _ancla_de_bd(raiz):
@@ -417,6 +524,7 @@ def main():
               f"{ancla[:16]}…")
         return
     if args.check:
+        resultado_entrega = None
         if args.check == "stale":
             ok, fallos = check_stale(raiz)
         elif args.check == "nucleo":
@@ -428,17 +536,24 @@ def main():
             if not args.cierre:
                 raise SystemExit(
                     "ENTREGA_NO_SUBIDA: falta --cierre <json de cierre>")
+            resultado_entrega = medir_entrega(args.cierre)
             ok, fallos = check_entrega(args.cierre)
+        etiqueta = (resultado_entrega["estado"] if resultado_entrega
+                    else ("NO_VERIFICADO" if ok is None else "ROJO"))
         for f in fallos:
-            print(f"[{'NO_VERIFICADO' if ok is None else 'ROJO'}] {f}")
-        if ok is True:
+            print(f"[{etiqueta}] {f}")
+        if resultado_entrega:
+            print(f"{resultado_entrega['estado']} ENTREGA: "
+                  f"APLICACION={resultado_entrega['aplicacion']}; "
+                  f"DENOMINADOR={resultado_entrega['denominador']}")
+        elif ok is True:
             print(f"VERDE {args.check.upper()}: tarjeta conforme "
                   "(ADR-072)")
         elif ok is None:
             print(f"NO_VERIFICADO {args.check.upper()}: sin recibo "
                   "externo — jamás VERDE (r3)")
         if args.salir:
-            # None (NO_VERIFICADO) no aborta el gate ni lo abre: exit 2
+            # None (NO_VERIFICADO/NO_APLICABLE) no aborta el gate ni lo abre: exit 2
             sys.exit({True: 0, False: 1, None: 2}[ok])
         return
     ap.print_help()

@@ -1,0 +1,22 @@
+TGD PROOF #732 · 5 criterios + medidas de no-conversion
+[CONFORME] DEP_ENDPOINT_UNDECLARED+ · H06 VERDE · todo extremo de las 882 aristas activas es un nodo declarado y el grafo es acícl
+[CONFORME] DEP_ENDPOINT_UNDECLARED- · arista fantasma activa -> aristas con extremos no declarados: ADR-005 -usa-> NO-EXISTE-732
+[CONFORME] DEP_ENDPOINT_UNDECLARED ausencia · arista inactiva a fantasma NO dispara
+[CONFORME] STORE_WRITER_UNDECLARED+ · H08 VERDE · todo escritor real por flujos tiene su fila en store_writers y stores.writer es 
+[CONFORME] STORE_WRITER_UNDECLARED- · escritor real sin fila -> todo escritor real por flujos tiene su fila en store_writers y stores.
+[CONFORME] STORE_WRITER_UNDECLARED ausencia · escritor declarado sin flujo NO dispara (store_writers es histórico)
+[CONFORME] PROCESS_FANOUT_EXCEEDED+ · dict_check VERDE (límite 8)
+[CONFORME] PROCESS_FANOUT_EXCEEDED- · P2 a 9 vecinos -> ROJO
+[CONFORME] PROCESS_FANOUT_EXCEEDED ausencia · predicado canonico: P2 a 7 vecinos <= 8 NO dispara
+[CONFORME] SCHEMA_FUTURE_REJECTED+ · esquema vivo v12 aceptado
+[CONFORME] SCHEMA_FUTURE_REJECTED- · v13 rechazada por el motor
+[CONFORME] SCHEMA_FUTURE_REJECTED ausencia · v11 (motor nuevo sobre base vieja) NO se rechaza
+[CONFORME] CAFE_ESCRITOR_UNICO+ · [('D-STOCK', 'P-BODEGA', 'P-BODEGA', 1), ('D-VENTAS', 'P-CAJA', 'P-CAJA', 1)]
+[CONFORME] CAFE_ESCRITOR_UNICO- · segundo escritor activo en D-VENTAS -> [('D-STOCK', 'P-BODEGA', 'P-BODEGA', 1), ('D-VENTAS', 'P-CAJA', 'P-CAJA,P-OTRO', 2)]
+[CONFORME] CAFE_ESCRITOR_UNICO ausencia · flujo inactivo NO dispara
+[CONFORME] DOC/MMD · 16 vistas y 11 mmd cotejados por sha
+[MEDIDO] DOUBLE_WRITE no ejecutado: almacenes con >1 escritor activo [('D2', 2), ('D6', 3), ('D9', 2)] — repararlo exige partir el almacén o declarar exclusividad por atributo
+[MEDIDO] DEBT_UNSIGNED no ejecutado: columnas ['id', 'hallazgo', 'categoria', 'motivo', 'fecha', 'plazo', 'estado'] (sin dueño/firma); 4 deudas sin plazo, 4 cerradas, 0 abiertas
+[MEDIDO] CRIT-070-2 no ejecutado: snapshot F22-Q-V8.5 con GSH c585cabe9d6a != vivo 83d3cc4250d7 — se regenera en F5, se automatiza antes de convertir
+[CONFORME] VIVO INTACTO · GSH 83d3cc4250d7 antes == después (mutaciones solo en copias)
+VEREDICTO: CONFORME · 5/5 con negativa y ausencia; 3 medidas declaradas

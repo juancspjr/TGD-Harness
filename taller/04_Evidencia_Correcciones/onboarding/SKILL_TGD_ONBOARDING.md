@@ -31,16 +31,17 @@ corrige el defecto, no se consulta la memoria para justificarlo.
 ## Paso 0 · Requisitos
 
 - Python 3.10+ (solo stdlib: sqlite3, hashlib, hmac, json). Sin dependencias.
-- Localiza la clave raíz: `01_Motor_SSoT/tgd_common.py`, línea `CLAVE_RAIZ =
-  bytes.fromhex("…")`. Es la raíz de firma de TODO. Si la pierdes no podrás
-  re-firmar nada. Quien posea el motor completo puede extraerla: límite
-  declarado (ADR-014 ⑤b), no un secreto operacional.
+- La clave raíz NUEVA se entrega en `TGD_Core_Clean.zip.key` (canal separado;
+  NO viaja en el zip). Expórtala: `export TGD_CLAVE_RAIZ="$(cat
+  TGD_Core_Clean.zip.key)"`. Es la raíz de firma de TODO. Si la pierdes no
+  podrás re-firmar nada. El código NO contiene la clave (v17, ADR-022): sin
+  `TGD_CLAVE_RAIZ` el motor no arranca (fail-closed).
 
 ## Paso 1 · Instalar y constatar el estado de origen
 
 ```bash
-unzip TGD_Core_Evolution.zip -d <tu_proyecto>/
-cd <tu_proyecto>/TGD_Core_Evolution
+unzip TGD_Core_Clean.zip -d <tu_proyecto>/
+cd <tu_proyecto>/TGD_Core_Clean
 python3 01_Motor_SSoT/tgd_validate.py
 ```
 

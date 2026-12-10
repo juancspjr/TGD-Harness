@@ -2,7 +2,7 @@
 
 > Este documento describe `tgd_core.db`, la fuente única de verdad del Taller 3.0. Se genera desde la propia base (ADR-010): el esquema se lee con PRAGMA, no se recuerda de memoria.
 >
-> GLOBAL_STATE_HASH: `a53f14a9d59e9e0d633f6ee5d5df7349eb016234f1686c114ec975d9659d3c19`
+> GLOBAL_STATE_HASH: `46191dcfe9e7eddb8d20ace5a9ffc0cca0b4926fb077cea9327d733b26460622`
 
 ## El paradigma
 
@@ -21,7 +21,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 
 ## Esquema — tablas y columnas
 
-### `audit_findings` — 0 fila(s)
+### `audit_findings` — 4 fila(s)
 
 
 
@@ -53,7 +53,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | contenido | TEXT | — |
 | referencia | TEXT | — |
 
-### `audit_sessions` — 0 fila(s)
+### `audit_sessions` — 1 fila(s)
 
 
 
@@ -93,11 +93,11 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | pasada | INTEGER | — |
 | id_padre | INTEGER | — |
 
-### `changeset_outcome` — 2 fila(s) al render de esta vista
+### `changeset_outcome` — 25 fila(s) al render de esta vista
 
 denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin consulta de memoria (ADR-019; diario del juez). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
-### `changeset_spec` — 2 fila(s)
+### `changeset_spec` — 25 fila(s)
 
 
 
@@ -108,11 +108,11 @@ denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin con
 | spec_json | TEXT | — |
 | ts | TEXT | — |
 
-### `changesets` — 17 fila(s) al render de esta vista
+### `changesets` — 40 fila(s) al render de esta vista
 
 transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
-### `contracts` — 47 fila(s)
+### `contracts` — 48 fila(s)
 
 contratos por archivo generados por AST (ADR-003, F09)
 
@@ -174,11 +174,11 @@ Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 | proponente_id | TEXT | — |
 | evaluador_id | TEXT | — |
 
-### `defect_log` — 0 fila(s) al render de esta vista
+### `defect_log` — 1643 fila(s) al render de esta vista
 
 observaciones del juez (diario; crece con cada validación). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
-### `deliverables` — 1 fila(s)
+### `deliverables` — 2 fila(s)
 
 
 
@@ -191,7 +191,7 @@ observaciones del juez (diario; crece con cada validación). Contador vivo recal
 | changeset_id | INTEGER | — |
 | ts | TEXT | — |
 
-### `dependencies` — 266 fila(s)
+### `dependencies` — 498 fila(s)
 
 grafo de impacto: aristas tipadas autoriza/implementa/valida/afecta/deriva; decaen con estado/motivo (event sourcing, ADR-015), jamás DELETE físico
 
@@ -237,7 +237,7 @@ alfabetos cerrados de literales de dominio
 | ref_decision | TEXT | — |
 | estado | TEXT | — |
 
-### `entities` — 53 fila(s)
+### `entities` — 102 fila(s)
 
 
 
@@ -279,7 +279,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | estado | TEXT | — |
 | motivo | TEXT | — |
 
-### `graph_derivations` — 1 fila(s)
+### `graph_derivations` — 3 fila(s)
 
 
 
@@ -293,7 +293,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | detalle | TEXT | — |
 | ts | TEXT | — |
 
-### `impact_analyses` — 30 fila(s)
+### `impact_analyses` — 5700 fila(s)
 
 
 
@@ -343,7 +343,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | ops_dominio_verificadas | INTEGER | — |
 | changeset_cierre | INTEGER | — |
 
-### `pattern_proposals` — 1 fila(s)
+### `pattern_proposals` — 6 fila(s)
 
 
 
@@ -357,7 +357,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | scope | TEXT | — |
 | proyecto_id | TEXT | — |
 
-### `preflight_rejects` — 1 fila(s)
+### `preflight_rejects` — 2 fila(s)
 
 
 
@@ -388,7 +388,7 @@ procesos del DFD por nivel (P1–P9, P2.x, P6.x, P4.x)
 | description | TEXT | — |
 | rol | TEXT | — |
 
-### `ssot_meta` — 11 fila(s)
+### `ssot_meta` — 13 fila(s)
 
 metadatos del SSoT (versión, hash global publicado, fundación)
 
@@ -449,7 +449,7 @@ almacenes D1–D9 y particiones de D4, con escritor único
 | created_at | TEXT | — |
 | updated_at | TEXT | — |
 
-### `system_patterns` — 12 fila(s)
+### `system_patterns` — 15 fila(s)
 
 
 
@@ -497,7 +497,7 @@ almacenes D1–D9 y particiones de D4, con escritor único
 | motivo_salto | TEXT | — |
 | reservada_a | TEXT | — |
 
-### `views` — 16 fila(s) al render de esta vista
+### `views` — 32 fila(s) al render de esta vista
 
 publicaciones de vistas por ruta canónica. Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -870,21 +870,174 @@ erDiagram
 
 | Origen | Destino | Arista | Estado |
 |---|---|---|---|
+| ..\01_Motor_SSoT\tgd_activar_hijo.py | tgd_amend.py | usa | active |
+| ..\01_Motor_SSoT\tgd_activar_hijo.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_activar_hijo.py | tgd_contract_scan.py | usa | active |
+| ..\01_Motor_SSoT\tgd_activar_hijo.py | tgd_graph.py | usa | active |
+| ..\01_Motor_SSoT\tgd_activar_hijo.py | tgd_refuerzos.py | usa | active |
+| ..\01_Motor_SSoT\tgd_activar_hijo.py | tgd_telemetry.py | usa | active |
+| ..\01_Motor_SSoT\tgd_agente.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_agente.py | tgd_diagnostico.py | usa | active |
+| ..\01_Motor_SSoT\tgd_agente.py | tgd_refuerzos.py | usa | active |
+| ..\01_Motor_SSoT\tgd_amend.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_amend.py | tgd_contract_scan.py | usa | active |
+| ..\01_Motor_SSoT\tgd_amend.py | tgd_graph.py | usa | active |
+| ..\01_Motor_SSoT\tgd_amend.py | tgd_pattern_arbiter.py | usa | active |
+| ..\01_Motor_SSoT\tgd_amend.py | tgd_preflight.py | usa | active |
+| ..\01_Motor_SSoT\tgd_amend.py | tgd_telemetry.py | usa | active |
+| ..\01_Motor_SSoT\tgd_apply_change.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_apply_change.py | tgd_contract_scan.py | usa | active |
+| ..\01_Motor_SSoT\tgd_audit.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_audit.py | tgd_telemetry.py | usa | active |
+| ..\01_Motor_SSoT\tgd_battery.py | tgd_battery_f10.py | usa | active |
+| ..\01_Motor_SSoT\tgd_battery.py | tgd_battery_f11.py | usa | active |
+| ..\01_Motor_SSoT\tgd_battery.py | tgd_battery_f11b.py | usa | active |
+| ..\01_Motor_SSoT\tgd_battery.py | tgd_battery_f11c.py | usa | active |
+| ..\01_Motor_SSoT\tgd_battery.py | tgd_battery_f8.py | usa | active |
+| ..\01_Motor_SSoT\tgd_battery.py | tgd_battery_f9.py | usa | active |
+| ..\01_Motor_SSoT\tgd_battery.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_battery.py | tgd_validate.py | usa | active |
+| ..\01_Motor_SSoT\tgd_battery_f10.py | tgd_battery.py | usa | active |
+| ..\01_Motor_SSoT\tgd_battery_f10.py | tgd_battery_f8.py | usa | active |
+| ..\01_Motor_SSoT\tgd_battery_f10.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_battery_f11.py | tgd_battery.py | usa | active |
+| ..\01_Motor_SSoT\tgd_battery_f11.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_battery_f11b.py | tgd_battery_f11.py | usa | active |
+| ..\01_Motor_SSoT\tgd_battery_f11b.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_battery_f11c.py | tgd_battery.py | usa | active |
+| ..\01_Motor_SSoT\tgd_battery_f11c.py | tgd_battery_f11.py | usa | active |
+| ..\01_Motor_SSoT\tgd_battery_f11c.py | tgd_battery_f11d.py | usa | active |
+| ..\01_Motor_SSoT\tgd_battery_f11c.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_battery_f11c.py | tgd_graph.py | usa | active |
+| ..\01_Motor_SSoT\tgd_battery_f11d.py | tgd_battery_f11.py | usa | active |
+| ..\01_Motor_SSoT\tgd_battery_f11d.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_battery_f15.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_battery_f15.py | tgd_preflight.py | usa | active |
+| ..\01_Motor_SSoT\tgd_battery_f8.py | tgd_battery.py | usa | active |
+| ..\01_Motor_SSoT\tgd_battery_f8.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_battery_f9.py | tgd_battery.py | usa | active |
+| ..\01_Motor_SSoT\tgd_battery_f9.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_battery_parallel.py | tgd_battery.py | usa | active |
+| ..\01_Motor_SSoT\tgd_broker.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_checks_v2.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_checks_v2.py | tgd_dict_check.py | usa | active |
+| ..\01_Motor_SSoT\tgd_checks_v2.py | tgd_generate_views.py | usa | active |
+| ..\01_Motor_SSoT\tgd_checks_v2.py | tgd_pattern_arbiter.py | usa | active |
+| ..\01_Motor_SSoT\tgd_connections_check.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_connections_index.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_contract_scan.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_contract_scan.py | tgd_telemetry.py | usa | active |
+| ..\01_Motor_SSoT\tgd_diagnostic_check.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_diagnostic_check.py | tgd_contract_scan.py | usa | active |
+| ..\01_Motor_SSoT\tgd_diagnostic_check.py | tgd_preflight.py | usa | active |
+| ..\01_Motor_SSoT\tgd_diagnostico.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_dict_check.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_evolve.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_generate_estado.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_generate_project_docs.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_generate_views.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_graph.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_init.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_init.py | tgd_seed_data.py | usa | active |
+| ..\01_Motor_SSoT\tgd_jev_api.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_manifest.py | tgd_checks_v2.py | usa | active |
+| ..\01_Motor_SSoT\tgd_manifest.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_manifest.py | tgd_contract_scan.py | usa | active |
+| ..\01_Motor_SSoT\tgd_manifest.py | tgd_generate_views.py | usa | active |
+| ..\01_Motor_SSoT\tgd_memory.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_memory.py | tgd_telemetry.py | usa | active |
+| ..\01_Motor_SSoT\tgd_memory_compiler.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_memory_compiler.py | tgd_telemetry.py | usa | active |
+| ..\01_Motor_SSoT\tgd_obs.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_obs.py | tgd_graph.py | usa | active |
+| ..\01_Motor_SSoT\tgd_package.py | tgd_battery.py | usa | active |
+| ..\01_Motor_SSoT\tgd_package.py | tgd_battery_parallel.py | usa | active |
+| ..\01_Motor_SSoT\tgd_package.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_pattern_arbiter.py | tgd_amend.py | usa | active |
+| ..\01_Motor_SSoT\tgd_pattern_arbiter.py | tgd_audit.py | usa | active |
+| ..\01_Motor_SSoT\tgd_pattern_arbiter.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_pattern_arbiter.py | tgd_preflight.py | usa | active |
+| ..\01_Motor_SSoT\tgd_preflight.py | tgd_amend.py | usa | active |
+| ..\01_Motor_SSoT\tgd_preflight.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_preflight.py | tgd_contract_scan.py | usa | active |
+| ..\01_Motor_SSoT\tgd_preflight.py | tgd_graph.py | usa | active |
+| ..\01_Motor_SSoT\tgd_preflight.py | tgd_pattern_arbiter.py | usa | active |
+| ..\01_Motor_SSoT\tgd_refuerzos.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_restore.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_sanitize.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_tasks_check.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_telemetry.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_telemetry.py | tgd_contract_scan.py | usa | active |
+| ..\01_Motor_SSoT\tgd_telemetry.py | tgd_pattern_arbiter.py | usa | active |
+| ..\01_Motor_SSoT\tgd_validate.py | tgd_checks_v2.py | usa | active |
+| ..\01_Motor_SSoT\tgd_validate.py | tgd_common.py | usa | active |
+| ..\01_Motor_SSoT\tgd_validate.py | tgd_connections_check.py | usa | active |
+| ..\01_Motor_SSoT\tgd_validate.py | tgd_diagnostic_check.py | usa | active |
+| ..\01_Motor_SSoT\tgd_validate.py | tgd_dict_check.py | usa | active |
+| ..\01_Motor_SSoT\tgd_validate.py | tgd_obs.py | usa | active |
+| ..\01_Motor_SSoT\tgd_validate.py | tgd_preflight.py | usa | active |
+| ..\01_Motor_SSoT\tgd_validate.py | tgd_tasks_check.py | usa | active |
 | ACTA1 | ADR-100 | deriva | active |
+| ADR-000 | ..\01_Motor_SSoT\tgd_seed_data.py | autoriza | active |
 | ADR-000 | tgd_seed_data.py | autoriza | active |
+| ADR-001 | ..\01_Motor_SSoT\tgd_apply_change.py | autoriza | active |
+| ADR-001 | ..\01_Motor_SSoT\tgd_common.py | autoriza | active |
+| ADR-001 | ..\01_Motor_SSoT\tgd_generate_views.py | autoriza | active |
+| ADR-001 | ..\01_Motor_SSoT\tgd_init.py | autoriza | active |
+| ADR-001 | ..\01_Motor_SSoT\tgd_seed_data.py | autoriza | active |
 | ADR-001 | tgd_apply_change.py | autoriza | active |
 | ADR-001 | tgd_common.py | autoriza | active |
 | ADR-001 | tgd_generate_views.py | autoriza | active |
 | ADR-001 | tgd_init.py | autoriza | active |
 | ADR-001 | tgd_seed_data.py | autoriza | active |
+| ADR-002 | ..\01_Motor_SSoT\tgd_generate_project_docs.py | autoriza | active |
+| ADR-002 | ..\01_Motor_SSoT\tgd_manifest.py | autoriza | active |
 | ADR-002 | tgd_generate_project_docs.py | autoriza | active |
 | ADR-002 | tgd_manifest.py | autoriza | active |
+| ADR-003 | ..\01_Motor_SSoT\tgd_common.py | autoriza | active |
+| ADR-003 | ..\01_Motor_SSoT\tgd_contract_scan.py | autoriza | active |
+| ADR-003 | ..\01_Motor_SSoT\tgd_generate_project_docs.py | autoriza | active |
 | ADR-003 | tgd_common.py | autoriza | active |
 | ADR-003 | tgd_contract_scan.py | autoriza | active |
 | ADR-003 | tgd_generate_project_docs.py | autoriza | active |
+| ADR-004 | ..\01_Motor_SSoT\tgd_checks_v2.py | autoriza | active |
 | ADR-004 | tgd_checks_v2.py | autoriza | active |
+| ADR-006 | ..\01_Motor_SSoT\tgd_apply_change.py | autoriza | active |
 | ADR-006 | tgd_apply_change.py | autoriza | active |
+| ADR-009 | ..\01_Motor_SSoT\tgd_init.py | autoriza | active |
 | ADR-009 | tgd_init.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_agente.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_amend.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_apply_change.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_battery.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_battery_f10.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_battery_f11.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_battery_f11b.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_battery_f11c.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_battery_f11d.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_battery_f9.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_battery_parallel.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_broker.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_checks_v2.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_common.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_connections_check.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_connections_index.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_contract_scan.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_dict_check.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_generate_project_docs.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_generate_views.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_init.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_jev_api.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_manifest.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_microtest_f11.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_obs.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_package.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_preflight.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_restore.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_sanitize.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_seed_data.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_tasks_check.py | autoriza | active |
+| ADR-010 | ..\01_Motor_SSoT\tgd_validate.py | autoriza | active |
 | ADR-010 | tgd_agente.py | autoriza | active |
 | ADR-010 | tgd_amend.py | autoriza | active |
 | ADR-010 | tgd_apply_change.py | autoriza | active |
@@ -916,8 +1069,21 @@ erDiagram
 | ADR-010 | tgd_seed_data.py | autoriza | active |
 | ADR-010 | tgd_tasks_check.py | autoriza | active |
 | ADR-010 | tgd_validate.py | autoriza | active |
+| ADR-011 | ..\01_Motor_SSoT\tgd_battery_f11c.py | autoriza | active |
+| ADR-011 | ..\01_Motor_SSoT\tgd_broker.py | autoriza | active |
 | ADR-011 | tgd_battery_f11c.py | autoriza | active |
 | ADR-011 | tgd_broker.py | autoriza | active |
+| ADR-012 | ..\01_Motor_SSoT\tgd_amend.py | autoriza | active |
+| ADR-012 | ..\01_Motor_SSoT\tgd_battery_f11b.py | autoriza | active |
+| ADR-012 | ..\01_Motor_SSoT\tgd_battery_f11c.py | autoriza | active |
+| ADR-012 | ..\01_Motor_SSoT\tgd_battery_f8.py | autoriza | active |
+| ADR-012 | ..\01_Motor_SSoT\tgd_broker.py | autoriza | active |
+| ADR-012 | ..\01_Motor_SSoT\tgd_checks_v2.py | autoriza | active |
+| ADR-012 | ..\01_Motor_SSoT\tgd_common.py | autoriza | active |
+| ADR-012 | ..\01_Motor_SSoT\tgd_dict_check.py | autoriza | active |
+| ADR-012 | ..\01_Motor_SSoT\tgd_generate_views.py | autoriza | active |
+| ADR-012 | ..\01_Motor_SSoT\tgd_jev_api.py | autoriza | active |
+| ADR-012 | ..\01_Motor_SSoT\tgd_sanitize.py | autoriza | active |
 | ADR-012 | tgd_amend.py | autoriza | active |
 | ADR-012 | tgd_battery_f11b.py | autoriza | active |
 | ADR-012 | tgd_battery_f11c.py | autoriza | active |
@@ -929,10 +1095,29 @@ erDiagram
 | ADR-012 | tgd_generate_views.py | autoriza | active |
 | ADR-012 | tgd_jev_api.py | autoriza | active |
 | ADR-012 | tgd_sanitize.py | autoriza | active |
+| ADR-013 | ..\01_Motor_SSoT\tgd_checks_v2.py | autoriza | active |
+| ADR-013 | ..\01_Motor_SSoT\tgd_sanitize.py | autoriza | active |
 | ADR-013 | tgd_checks_v2.py | autoriza | active |
 | ADR-013 | tgd_sanitize.py | autoriza | active |
+| ADR-014 | ..\01_Motor_SSoT\tgd_audit.py | autoriza | active |
+| ADR-014 | ..\01_Motor_SSoT\tgd_generate_views.py | autoriza | active |
 | ADR-014 | tgd_audit.py | autoriza | active |
 | ADR-014 | tgd_generate_views.py | autoriza | active |
+| ADR-015 | ..\01_Motor_SSoT\tgd_amend.py | autoriza | active |
+| ADR-015 | ..\01_Motor_SSoT\tgd_broker.py | autoriza | active |
+| ADR-015 | ..\01_Motor_SSoT\tgd_checks_v2.py | autoriza | active |
+| ADR-015 | ..\01_Motor_SSoT\tgd_common.py | autoriza | active |
+| ADR-015 | ..\01_Motor_SSoT\tgd_connections_check.py | autoriza | active |
+| ADR-015 | ..\01_Motor_SSoT\tgd_connections_index.py | autoriza | active |
+| ADR-015 | ..\01_Motor_SSoT\tgd_generate_views.py | autoriza | active |
+| ADR-015 | ..\01_Motor_SSoT\tgd_manifest.py | autoriza | active |
+| ADR-015 | ..\01_Motor_SSoT\tgd_obs.py | autoriza | active |
+| ADR-015 | ..\01_Motor_SSoT\tgd_orchestrator.py | autoriza | active |
+| ADR-015 | ..\01_Motor_SSoT\tgd_restore.py | autoriza | active |
+| ADR-015 | ..\01_Motor_SSoT\tgd_sanitize.py | autoriza | active |
+| ADR-015 | ..\01_Motor_SSoT\tgd_tasks_check.py | autoriza | active |
+| ADR-015 | ..\01_Motor_SSoT\tgd_telemetry.py | autoriza | active |
+| ADR-015 | ..\01_Motor_SSoT\tgd_validate.py | autoriza | active |
 | ADR-015 | tgd_amend.py | autoriza | active |
 | ADR-015 | tgd_broker.py | autoriza | active |
 | ADR-015 | tgd_checks_v2.py | autoriza | active |
@@ -948,46 +1133,87 @@ erDiagram
 | ADR-015 | tgd_tasks_check.py | autoriza | active |
 | ADR-015 | tgd_telemetry.py | autoriza | active |
 | ADR-015 | tgd_validate.py | autoriza | active |
+| ADR-016 | ..\01_Motor_SSoT\tgd_evolve.py | autoriza | active |
+| ADR-016 | ..\01_Motor_SSoT\tgd_sanitize.py | autoriza | active |
 | ADR-016 | tgd_evolve.py | autoriza | active |
 | ADR-016 | tgd_sanitize.py | autoriza | active |
+| ADR-017 | ..\01_Motor_SSoT\tgd_evolve.py | autoriza | active |
+| ADR-017 | ..\01_Motor_SSoT\tgd_memory.py | autoriza | active |
+| ADR-017 | ..\01_Motor_SSoT\tgd_memory_compiler.py | autoriza | active |
+| ADR-017 | ..\01_Motor_SSoT\tgd_validate.py | autoriza | active |
 | ADR-017 | tgd_evolve.py | autoriza | active |
 | ADR-017 | tgd_memory.py | autoriza | active |
 | ADR-017 | tgd_memory_compiler.py | autoriza | active |
 | ADR-017 | tgd_validate.py | autoriza | active |
+| ADR-018 | ..\01_Motor_SSoT\tgd_diagnostic_check.py | autoriza | active |
+| ADR-018 | ..\01_Motor_SSoT\tgd_evolve.py | autoriza | active |
+| ADR-018 | ..\01_Motor_SSoT\tgd_memory.py | autoriza | active |
+| ADR-018 | ..\01_Motor_SSoT\tgd_memory_compiler.py | autoriza | active |
+| ADR-018 | ..\01_Motor_SSoT\tgd_telemetry.py | autoriza | active |
+| ADR-018 | ..\01_Motor_SSoT\tgd_validate.py | autoriza | active |
 | ADR-018 | tgd_diagnostic_check.py | autoriza | active |
 | ADR-018 | tgd_evolve.py | autoriza | active |
 | ADR-018 | tgd_memory.py | autoriza | active |
 | ADR-018 | tgd_memory_compiler.py | autoriza | active |
 | ADR-018 | tgd_telemetry.py | autoriza | active |
 | ADR-018 | tgd_validate.py | autoriza | active |
+| ADR-019 | ..\01_Motor_SSoT\tgd_battery_f8.py | autoriza | active |
+| ADR-019 | ..\01_Motor_SSoT\tgd_telemetry.py | autoriza | active |
 | ADR-019 | tgd_battery_f8.py | autoriza | active |
 | ADR-019 | tgd_telemetry.py | autoriza | active |
+| ADR-020 | ..\01_Motor_SSoT\tgd_battery_f9.py | autoriza | active |
 | ADR-020 | tgd_battery_f9.py | autoriza | active |
+| ADR-021 | ..\01_Motor_SSoT\tgd_audit.py | autoriza | active |
+| ADR-021 | ..\01_Motor_SSoT\tgd_jev_api.py | autoriza | active |
 | ADR-021 | tgd_audit.py | autoriza | active |
 | ADR-021 | tgd_jev_api.py | autoriza | active |
+| ADR-024 | ..\01_Motor_SSoT\tgd_audit.py | autoriza | active |
 | ADR-024 | tgd_audit.py | autoriza | active |
+| ADR-026 | ..\01_Motor_SSoT\tgd_battery_f15.py | autoriza | active |
+| ADR-026 | ..\01_Motor_SSoT\tgd_diagnostic_check.py | autoriza | active |
 | ADR-026 | tgd_battery_f15.py | autoriza | active |
 | ADR-026 | tgd_diagnostic_check.py | autoriza | active |
+| ADR-027 | ..\01_Motor_SSoT\tgd_battery_f16.py | autoriza | active |
+| ADR-027 | ..\01_Motor_SSoT\tgd_pattern_arbiter.py | autoriza | active |
+| ADR-027 | ..\01_Motor_SSoT\tgd_telemetry.py | autoriza | active |
 | ADR-027 | tgd_battery_f16.py | autoriza | active |
 | ADR-027 | tgd_pattern_arbiter.py | autoriza | active |
 | ADR-027 | tgd_telemetry.py | autoriza | active |
+| ADR-028 | ..\01_Motor_SSoT\tgd_generate_estado.py | autoriza | active |
 | ADR-028 | tgd_generate_estado.py | autoriza | active |
+| ADR-033 | ..\01_Motor_SSoT\tgd_graph.py | autoriza | active |
+| ADR-033 | ..\01_Motor_SSoT\tgd_obs.py | autoriza | active |
 | ADR-033 | tgd_graph.py | autoriza | active |
 | ADR-033 | tgd_obs.py | autoriza | active |
+| ADR-037 | ..\01_Motor_SSoT\tgd_graph.py | autoriza | active |
+| ADR-037 | ..\01_Motor_SSoT\tgd_obs.py | autoriza | active |
 | ADR-037 | tgd_graph.py | autoriza | active |
 | ADR-037 | tgd_obs.py | autoriza | active |
+| ADR-038 | ..\01_Motor_SSoT\tgd_obs.py | autoriza | active |
+| ADR-038 | ..\01_Motor_SSoT\tgd_restore.py | autoriza | active |
 | ADR-038 | tgd_obs.py | autoriza | active |
 | ADR-038 | tgd_restore.py | autoriza | active |
+| ADR-039 | ..\01_Motor_SSoT\tgd_connections_check.py | autoriza | active |
+| ADR-039 | ..\01_Motor_SSoT\tgd_connections_index.py | autoriza | active |
+| ADR-039 | ..\01_Motor_SSoT\tgd_diagnostic_check.py | autoriza | active |
+| ADR-039 | ..\01_Motor_SSoT\tgd_tasks_check.py | autoriza | active |
 | ADR-039 | tgd_connections_check.py | autoriza | active |
 | ADR-039 | tgd_connections_index.py | autoriza | active |
 | ADR-039 | tgd_diagnostic_check.py | autoriza | active |
 | ADR-039 | tgd_tasks_check.py | autoriza | active |
+| ADR-043 | ..\01_Motor_SSoT\tgd_diagnostic_check.py | autoriza | active |
 | ADR-043 | tgd_diagnostic_check.py | autoriza | active |
+| ADR-046 | ..\01_Motor_SSoT\tgd_diagnostic_check.py | autoriza | active |
+| ADR-046 | ..\01_Motor_SSoT\tgd_orchestrator.py | autoriza | active |
 | ADR-046 | tgd_diagnostic_check.py | autoriza | active |
 | ADR-046 | tgd_orchestrator.py | autoriza | active |
+| ADR-047 | ..\01_Motor_SSoT\tgd_diagnostic_check.py | autoriza | active |
 | ADR-047 | tgd_diagnostic_check.py | autoriza | active |
+| ADR-048 | ..\01_Motor_SSoT\tgd_orchestrator.py | autoriza | active |
 | ADR-048 | tgd_orchestrator.py | autoriza | active |
+| ADR-051 | ..\01_Motor_SSoT\tgd_orchestrator.py | autoriza | active |
 | ADR-051 | tgd_orchestrator.py | autoriza | active |
+| ADR-055 | ..\01_Motor_SSoT\tgd_activar_hijo.py | autoriza | active |
 | ADR-055 | tgd_activar_hijo.py | autoriza | active |
 | ADR-060 | tgd_diagnostic_check.py | autoriza | active |
 | ADR-063 | tgd_diagnostic_check.py | valida | active |
@@ -999,6 +1225,8 @@ erDiagram
 | ADR-105 | ADR-107 | deriva | active |
 | ADR-106 | ADR-107 | deriva | active |
 | ADR-108 | ADR-100 | deriva | active |
+| ADR-110 | ..\01_Motor_SSoT\tgd_diagnostico.py | autoriza | active |
+| ADR-110 | ..\01_Motor_SSoT\tgd_refuerzos.py | autoriza | active |
 | ADR-110 | tgd_diagnostico.py | autoriza | active |
 | ADR-110 | tgd_refuerzos.py | autoriza | active |
 | ADR-1100 | ADR-110 | deriva | active |
@@ -1020,9 +1248,13 @@ erDiagram
 | NOT1 | ADR-101 | deriva | active |
 | OPS1 | ADR-101 | deriva | active |
 | PAUSA | ADR-101 | deriva | active |
+| PDR-005 | ..\01_Motor_SSoT\tgd_generate_views.py | autoriza | active |
 | PDR-005 | tgd_generate_views.py | autoriza | active |
+| PDR-009 | ..\01_Motor_SSoT\tgd_battery_f11c.py | autoriza | active |
+| PDR-009 | ..\01_Motor_SSoT\tgd_battery_f8.py | autoriza | active |
 | PDR-009 | tgd_battery_f11c.py | autoriza | active |
 | PDR-009 | tgd_battery_f8.py | autoriza | active |
+| PDR-011 | ..\01_Motor_SSoT\tgd_amend.py | autoriza | active |
 | PDR-011 | tgd_amend.py | autoriza | active |
 | PUB1 | ADR-107 | deriva | active |
 | REG1 | ADR-100 | deriva | active |
@@ -1141,6 +1373,54 @@ erDiagram
 
 | Id | Tipo | Nombre | Descripción | Ref |
 |---|---|---|---|---|
+| ..\01_Motor_SSoT\tgd_activar_hijo.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-055 | ADR-055 |
+| ..\01_Motor_SSoT\tgd_agente.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| ..\01_Motor_SSoT\tgd_amend.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-012 ADR-015 PDR-011 | ADR-010 |
+| ..\01_Motor_SSoT\tgd_apply_change.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-001 ADR-006 ADR-010 | ADR-001 |
+| ..\01_Motor_SSoT\tgd_audit.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-014 ADR-021 ADR-024 | ADR-014 |
+| ..\01_Motor_SSoT\tgd_battery.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| ..\01_Motor_SSoT\tgd_battery_f10.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 | ADR-010 |
+| ..\01_Motor_SSoT\tgd_battery_f11.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| ..\01_Motor_SSoT\tgd_battery_f11b.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-012 | ADR-010 |
+| ..\01_Motor_SSoT\tgd_battery_f11c.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-011 ADR-012 PDR-009 | ADR-010 |
+| ..\01_Motor_SSoT\tgd_battery_f11d.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| ..\01_Motor_SSoT\tgd_battery_f15.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-026 | ADR-026 |
+| ..\01_Motor_SSoT\tgd_battery_f16.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-027 | ADR-027 |
+| ..\01_Motor_SSoT\tgd_battery_f8.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-012 ADR-019 PDR-009 | ADR-012 |
+| ..\01_Motor_SSoT\tgd_battery_f9.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-020 | ADR-010 |
+| ..\01_Motor_SSoT\tgd_battery_parallel.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| ..\01_Motor_SSoT\tgd_broker.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-011 ADR-012 ADR-015 | ADR-010 |
+| ..\01_Motor_SSoT\tgd_checks_v2.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-004 ADR-010 ADR-012 ADR-013 ADR-015 | ADR-004 |
+| ..\01_Motor_SSoT\tgd_common.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-001 ADR-003 ADR-010 ADR-012 ADR-015 | ADR-001 |
+| ..\01_Motor_SSoT\tgd_connections_check.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-015 ADR-039 | ADR-010 |
+| ..\01_Motor_SSoT\tgd_connections_index.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-015 ADR-039 | ADR-010 |
+| ..\01_Motor_SSoT\tgd_contract_scan.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-003 ADR-010 | ADR-003 |
+| ..\01_Motor_SSoT\tgd_diagnostic_check.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-018 ADR-026 ADR-039 ADR-043 ADR-046 ADR-047 | ADR-018 |
+| ..\01_Motor_SSoT\tgd_diagnostico.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-110 | ADR-110 |
+| ..\01_Motor_SSoT\tgd_dict_check.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-012 | ADR-010 |
+| ..\01_Motor_SSoT\tgd_evolve.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-016 ADR-017 ADR-018 | ADR-016 |
+| ..\01_Motor_SSoT\tgd_generate_estado.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-028 | ADR-028 |
+| ..\01_Motor_SSoT\tgd_generate_project_docs.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-002 ADR-003 ADR-010 | ADR-002 |
+| ..\01_Motor_SSoT\tgd_generate_views.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-001 ADR-010 ADR-012 ADR-014 ADR-015 PDR-005 | ADR-001 |
+| ..\01_Motor_SSoT\tgd_graph.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-033 ADR-037 | ADR-033 |
+| ..\01_Motor_SSoT\tgd_init.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-001 ADR-009 ADR-010 | ADR-001 |
+| ..\01_Motor_SSoT\tgd_jev_api.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-012 ADR-021 | ADR-010 |
+| ..\01_Motor_SSoT\tgd_manifest.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-002 ADR-010 ADR-015 | ADR-002 |
+| ..\01_Motor_SSoT\tgd_memory.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-017 ADR-018 | ADR-017 |
+| ..\01_Motor_SSoT\tgd_memory_compiler.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-017 ADR-018 | ADR-017 |
+| ..\01_Motor_SSoT\tgd_microtest_f11.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| ..\01_Motor_SSoT\tgd_obs.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-015 ADR-033 ADR-037 ADR-038 | ADR-010 |
+| ..\01_Motor_SSoT\tgd_orchestrator.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-015 ADR-046 ADR-048 ADR-051 | ADR-015 |
+| ..\01_Motor_SSoT\tgd_package.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| ..\01_Motor_SSoT\tgd_pattern_arbiter.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-027 | ADR-027 |
+| ..\01_Motor_SSoT\tgd_preflight.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 | ADR-010 |
+| ..\01_Motor_SSoT\tgd_refuerzos.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-110 | ADR-110 |
+| ..\01_Motor_SSoT\tgd_restore.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-015 ADR-038 | ADR-010 |
+| ..\01_Motor_SSoT\tgd_sanitize.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-012 ADR-013 ADR-015 ADR-016 | ADR-010 |
+| ..\01_Motor_SSoT\tgd_seed_data.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-000 ADR-001 ADR-010 | ADR-000 |
+| ..\01_Motor_SSoT\tgd_tasks_check.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-015 ADR-039 | ADR-010 |
+| ..\01_Motor_SSoT\tgd_telemetry.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-015 ADR-018 ADR-019 ADR-027 | ADR-015 |
+| ..\01_Motor_SSoT\tgd_validate.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-015 ADR-017 ADR-018 | ADR-010 |
 | ELEM-VEREDICTO-PAUSA | almacen_logico | Elemento veredicto con PAUSA | Nodo derivado: veredicto del juez con estado PAUSA (DFD-3) | ADR-100 |
 | ENT-PROPIETARIO | humano | Propietario | Decididor humano final (voz y voto) | ADR-100 |
 | PAUSA | almacen_logico | Átomo PAUSA | Nodo derivado: estado de pausa del juez (DFD-3) | ADR-101 |
@@ -1162,6 +1442,7 @@ erDiagram
 | tgd_battery_f16.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-027 | ADR-027 |
 | tgd_battery_f8.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-012 ADR-019 PDR-009 | ADR-012 |
 | tgd_battery_f9.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-020 | ADR-010 |
+| tgd_battery_parallel.py | almacen_logico | tgd_battery_parallel.py | runner paralelo H10 del hijo (bateria en procesos separados, snapshot compartido) |  |
 | tgd_broker.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-011 ADR-012 ADR-015 | ADR-010 |
 | tgd_checks_v2.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-004 ADR-010 ADR-012 ADR-013 ADR-015 | ADR-004 |
 | tgd_common.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-001 ADR-003 ADR-010 ADR-012 ADR-015 | ADR-001 |
@@ -1224,6 +1505,29 @@ erDiagram
 | 15 | V6 · MEDICIONES HONESTAS del observador retirado (F22-Q-V6), registradas como deudas por la puerta (PDR-007): el panorama se retira del core; su visión queda como deudas declaradas, no como código firmado. El observador no forma parte del core que observa. | 1 | aplicado | `17519e731c… → d94e9a223e…` |
 | 16 | prueba V3: spec legal de alta sobre cerrado (R8 se cumple leyendo MANUAL_AGENTE.md) | 1 | aplicado | `d94e9a223e… → 565e27a9e8…` |
 | 17 | V3 cierre H07: nodos de la ley y átomos cuelgan de sus decisiones (no-huérfanos; blast radius visible) | 1 | aplicado | `565e27a9e8… → a53f14a9d5…` |
+| 18 | F22-Q-V8.5 · regenerar el manifiesto del hijo en su propia puerta | 2 | aplicado | `a53f14a9d5… → e04f33ba5e…` |
+| 19 | F22-Q-V8.5 · HIJO-VERIFIED con ruta relativa en la puerta del hijo | 2 | aplicado | `e04f33ba5e… → bcd55d8a83…` |
+| 20 | F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado requiere_revalidacion=1 (hash citado 811edf1a3824… ≠ vivo 967eb914492c…) | 2 | aplicado | `bcd55d8a83… → 39ce66fcc8…` |
+| 21 | F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado 811edf1a3824… ≠ vivo 967eb914492c…) | 2 | aplicado | `39ce66fcc8… → 9ac59675b8…` |
+| 22 | F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado 811edf1a3824… ≠ vivo 967eb914492c…) | 2 | aplicado | `9ac59675b8… → b80eefbcde…` |
+| 23 | F16 arbiter: drift de módulo en PAT-FORM-ABORT-002 — marcado requiere_revalidacion=1 (hash citado 811edf1a3824… ≠ vivo 967eb914492c…) | 2 | aplicado | `b80eefbcde… → a6ec8b8fdd…` |
+| 24 | F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `a6ec8b8fdd… → fe6ec6b8b9…` |
+| 25 | F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `fe6ec6b8b9… → caf2a5c42e…` |
+| 26 | F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `caf2a5c42e… → b2c0ffedca…` |
+| 27 | F16 arbiter: revalidación de PAT-FORM-ABORT-002 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `b2c0ffedca… → 04f019191e…` |
+| 28 | F22-Q-V50 · H10: declarar tgd_battery_parallel.py como entidad del grafo (H06) en el hijo vivo | 1 | aplicado | `04f019191e… → f4195931dd…` |
+| 29 | F22-Q-V50 · H10: registrar V4_INSTALACION del hijo vivo (zip firmado; GSH f4195931) | 1 | aplicado | `f4195931dd… → f4195931dd…` |
+| 30 | F22-Q-V51 · H10-B: sembrar los 3 patrones genericos que la bateria del hijo espera y re-anclar el check 47 (ruta de copia) | 2 | aplicado | `f4195931dd… → 7572b40024…` |
+| 31 | F22-Q-V51 · P26: el writer del test del hijo es GOB1 (proceso del hijo), no P1 (padre); contract_sync del arnes | 2 | aplicado | `7572b40024… → 93c1da246c…` |
+| 32 | F22-Q-V51 · P24/P12/F16: el arnes del hijo llama tgd_manifest.py sin --publicar (10 llamadas); se agrega el flag y se re-ancla el contrato | 2 | aplicado | `93c1da246c… → fd5382835c…` |
+| 33 | F22-Q-V51 · P23.12: el fixture del test declara battery_proof (log real del hijo) para la spec de ciclo telemetrizado; re-ancla f10 | 2 | aplicado | `fd5382835c… → 6485190fc6…` |
+| 34 | F22-Q-V51 · P24.9: la consulta del generador usa LIKE por el separador nativo; re-ancla f9 | 2 | aplicado | `6485190fc6… → 657da10ec8…` |
+| 35 | F22-Q-V51 · P24.9/P27.11/P31: fixtures y aserciones del arnes del hijo (LIKE nativo, key mock JEV, deteccion de drift) | 2 | aplicado | `657da10ec8… → f33f317d33…` |
+| 36 | F22-Q-V51 · P24.8/P26.2/P26.9/P26.10: mutacion AST, check de derogacion, sha256 portatil y claves del snapshot | 2 | aplicado | `f33f317d33… → 742ca1bf7f…` |
+| 37 | F22-Q-V51 · P26.2/P26.10: fixture battery_proof para la derogacion y sha real del archivo en el snapshot | 2 | aplicado | `742ca1bf7f… → 4bc5d02fd0…` |
+| 38 | F22-Q-V51 · 229.4: re-fundar el origen de los 3 patrones genericos en evidencia del hijo; pattern_upsert preserva success_count | 2 | aplicado | `4bc5d02fd0… → 931d5e5cb1…` |
+| 39 | F22-Q-V51 · H11: cache de familia f15/f16 una vez por snapshot en el runner del hijo + default workers 4 | 2 | aplicado | `931d5e5cb1… → a516ceb3c4…` |
+| 40 | F22-Q-V51 · H11-B: _FAMILIA_CACHE en tgd_battery del hijo para que el runner comparta la familia f16 una vez por snapshot | 2 | aplicado | `a516ceb3c4… → 46191dcfe9…` |
 
-Contadores al render: changesets **17** · defect_log **0** · views **16** · changeset_outcome **2** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
+Contadores al render: changesets **40** · defect_log **1643** · views **32** · changeset_outcome **25** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
 

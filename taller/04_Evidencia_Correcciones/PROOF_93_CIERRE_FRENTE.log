@@ -1,0 +1,13 @@
+[CONFORME] TGD #93 · unidad 5 y 6 del frente de adaptadores en un solo eslabón: clase 'excepciones de persistencia sin confinar'.
+
+[MEDICIÓN] grep: tgd_restore.py usa sqlite3.OperationalError (1) en la rama de GSH declarado; tgd_broker.py usa sqlite3.Error (3) y sqlite3.DatabaseError (1). Sus 4 connect van por tgd_common, no por sqlite3 directo: migrarlos exige confinar los TIPOS de excepción en el adaptador, no las conexiones.
+
+[MECANISMO] El adaptador re-exporta Error/OperationalError/DatabaseError desde su módulo confinado. Los consumidores importan el contrato, nunca sqlite3. AST: restore y broker sin import sqlite3; el adaptador conserva su único import permitido y su comentario de confinamiento.
+
+[POSITIVA EN COPIA SB93] tgd_broker.py declarar --herramienta prueba → exit 0 con filesystem y con memory, misma spec. tgd_restore.py con el ZIP entregable → aborta fail-closed con el MISMO sha df876f0f… y el mismo motivo bajo ambos proveedores (no hay ZIP de entrega con estructura 05_PROYECTO/taller_v13; se declara, no se fabrica).
+
+[NEGATIVA] Sin re-exportar los tipos de excepción, la migración de restore/broker habría roto el fail-closed de la batería; se descartó migrar sólo por número de connect.
+
+[ALCANCE] Consumidores con sqlite3: 23 → 21; adaptador permitido (1). Frente 6/6 cerrado con prueba. Compuesto sigue 0.8696 con cuello funcion (muro de juez): calidad estructural, no avance de índice.
+
+[NO FABRICADO] Salidas de ejecución real en copia; el ZIP de entrega no existe y se declara, no se inventa.

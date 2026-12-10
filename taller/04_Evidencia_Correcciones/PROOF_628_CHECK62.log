@@ -1,0 +1,8 @@
+TGD PROOF #628 Â· check 62 PANEL-SSOT Â· 5 casos sobre copia + live pre
+[CONFORME] a ok=True Â· 62 · PANEL-SSOT: NO_APLICA (sin estado/; copia desechable)
+[CONFORME] b ok=True Â· 62 · PANEL-SSOT: MAPA_AB_900.json coincide con el SSoT (91/269, 6/23, 40 deudas, 51 contratos)
+[CONFORME] c ok=False Â· 62 · PANEL-SSOT: PANEL_DESVIADO criterios='999/999 EJECUTADO' != 91/269
+[CONFORME] d ok=False Â· 62 · PANEL-SSOT: PANEL_STALE MAPA_AB_900.json: 000000000000 != dad555caea86
+[CONFORME] e ok=False Â· 62 · PANEL-SSOT: PANEL_MALFORMADO MAPA_AB_900.json sin panel
+[CONFORME] live pre Â· 62 · PANEL-SSOT: PANEL_STALE MAPA_AB_619.json: c150824ed320 != dad555caea86
+VEREDICTO: CONFORME Â· NO_APLICA/verde/desviado/stale/malformado

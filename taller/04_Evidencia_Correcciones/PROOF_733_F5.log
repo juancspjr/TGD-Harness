@@ -1,0 +1,9 @@
+ARCHIVO tgd_ciclo.py sha b6976bb3f9bb8299 -> a3e80becfcaa4984
+[CONFORME] F5+ · snapshot envenenado regenerado: 000000000000 -> 3e42ab84b9be
+[CONFORME] F5+ · retorno declara GSH 3e42ab84b9be
+[CONFORME] F5- · vista ausente -> F5_SNAPSHOT_FALLO: tgd_view_progreso exit 2 — C:\Python315\p
+[CONFORME] F5 ausencia · segunda corrida idempotente; GSH vivo intacto 3e42ab84b9be
+[CONFORME] validate GIF ROJO 61/62 rojos=['NEW-02'] (NEW-02/CONTRACT_DRIFT resuelto por contract_sync en vivo)
+[CONFORME] contract_scan GIF exit 1 (drift detectado en copia; vivo aplica contract_sync)
+[CONFORME] VIVO INTACTO · GSH 3e42ab84b9be
+VEREDICTO: CONFORME · F5 automatizado

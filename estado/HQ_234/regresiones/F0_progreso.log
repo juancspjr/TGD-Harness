@@ -1,0 +1,82 @@
+﻿VISTA_PROGRESO ┬À F22-Q-V8.1 ┬À observaci├│n de progreso (re-derivada del diario)
+==============================================================================
+GSH: 1c37ecb9d7456a48f27d3fab8e4cb2dab08c54cf379c46cccaa4339b3fc37dc8
+eslabones totales: 2061 ┬À contratos: 90 ┬À criteria: 319 (319 con ADR)
+cobertura criteriaÔåÆADR: 319/319 = 100.00% ┬À ventana: criteria con decision_id / total criteria (SELECT ro)
+tasks: 1858/1881 completadas ┬À deudas abiertas: 9/107
+tasa de ROJO del diario: 2.0390% ┬À ventana: defect_log ROJO/(ROJO+VERDE) ┬À 76801 filas ┬À hist├│rico completo
+ruido de cadena (real): 106 motivos duplicados ┬À 13 auto-anclajes ┬À ventana: changesets.motivo ┬À 2061 eslabones ┬À duplicados = mismo texto exacto
+preflight_rejects: 272 ┬À hallazgos manuales acumulados: 2424
+
+trayectoria (eslabones por fase ÔÇö changesets JOIN tasks):
+  F22-Q-V16               353
+  F22-Q-V44               252
+  F22-Q-V8                229
+  SIN-FASE                222
+  F22-Q-V45               149
+  F22-Q-V43               128
+  F22-Q-V12                87
+  F22-Q-V9                 79
+  F22-Q-V52                74
+  F22-Q-V61                65
+  F22-Q-V15                44
+  F22-Q-V46                44
+  F22-M-02                 27
+  F22-Q-V48                17
+  F22-Q-V5                 14
+  F22-Q-T04                13
+  F22-Q-V47                13
+  F22-Q-T11-ADV            11
+  F22-Q-V49                 8
+  F22-G                     5
+  F22-Q-T12                 5
+  F22-N-T01                 4
+  F22-Q-V13                 4
+  F22-Q-V53                 4
+  F02                       3
+  F22-I                     3
+  F22-C                     3
+  F22-Q-T05                 3
+  F22-Q-T08                 3
+  F22-Q-V7                  3
+  F22-Q-V56                 3
+  F22-L                     2
+  F22-Q-T10                 2
+  F22-Q-T14                 2
+  F22-Q-V11                 2
+  F22-Q-V29                 2
+  F22-Q-V30                 2
+  F22-Q-V36                 2
+  F22-B                     1
+  F22-F                     1
+  F22-Q-T06                 1
+  F22-Q-T07                 1
+  F22-Q-T11                 1
+  F22-Q-V10                 1
+  F22-Q-V14                 1
+  F22-Q-V17                 1
+  F22-Q-V18                 1
+  F22-Q-V19                 1
+  F22-Q-V20                 1
+  F22-Q-V21                 1
+  F22-Q-V22                 1
+  F22-Q-V23                 1
+  F22-Q-V24                 1
+  F22-Q-V25                 1
+  F22-Q-V26                 1
+  F22-Q-V27                 1
+  F22-Q-V28                 1
+  F22-Q-V31                 1
+  F22-Q-V32                 1
+  F22-Q-V33                 1
+  F22-Q-V34                 1
+  F22-Q-V35                 1
+  F22-Q-V38                 1
+  F22-Q-V40                 1
+  F22-Q-V41                 1
+  F22-Q-V42                 1
+  F22-Q-V54                 1
+  F22-Q-V58                 1
+  F22-Q-V60                 1
+
+sagas V (madurez comparada): F22-Q-V10=1, F22-Q-V11=2, F22-Q-V12=87, F22-Q-V13=4, F22-Q-V14=1, F22-Q-V15=44, F22-Q-V16=353, F22-Q-V17=1, F22-Q-V18=1, F22-Q-V19=1, F22-Q-V20=1, F22-Q-V21=1, F22-Q-V22=1, F22-Q-V23=1, F22-Q-V24=1, F22-Q-V25=1, F22-Q-V26=1, F22-Q-V27=1, F22-Q-V28=1, F22-Q-V29=2, F22-Q-V30=2, F22-Q-V31=1, F22-Q-V32=1, F22-Q-V33=1, F22-Q-V34=1, F22-Q-V35=1, F22-Q-V36=2, F22-Q-V38=1, F22-Q-V40=1, F22-Q-V41=1, F22-Q-V42=1, F22-Q-V43=128, F22-Q-V44=252, F22-Q-V45=149, F22-Q-V46=44, F22-Q-V47=13, F22-Q-V48=17, F22-Q-V49=8, F22-Q-V5.2=14, F22-Q-V52=74, F22-Q-V53=4, F22-Q-V54=1, F22-Q-V56=3, F22-Q-V58=1, F22-Q-V60=1, F22-Q-V61=65, F22-Q-V7=3, F22-Q-V8=73, F22-Q-V8.1=9, F22-Q-V8.2=6, F22-Q-V8.3=7, F22-Q-V8.4=16, F22-Q-V8.5=118, F22-Q-V9=79

@@ -1,0 +1,6 @@
+[CONFORME] TGD #1100 ? corrige el techo de trazabilidad alterado en #1089.
+
+[DEFECTO] El ciclo 155 marc? TECHO-TRAZABILIDAD-147 como 'revisada'; el faro exige estado='cerrada' para que el techo vigente excluya el ?ndice del MIN.
+[EFECTO] trazabilidad volvi? al MIN con 0,929 y el compuesto cay? de 0,9474 a 0,929.
+[REMEDIO] debt_update a 'cerrada' con la raz?n corregida (13 prosas, no 12) y plazo vigente.
+[NO FABRICADO] La correcci?n es un cambio de estado documentado, no reescritura.

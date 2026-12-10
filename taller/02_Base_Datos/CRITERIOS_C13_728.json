@@ -1,0 +1,25 @@
+{
+ "criterios_estado": {
+  "FILE_TOO_LARGE": [
+   "EJECUTADO",
+   "PROOF_728_C13.log: PROOF_728_C13.log: negativa unitaria/consulta canónica produce el código exacto"
+  ],
+  "HEADER_LINE_MISSING": [
+   "EJECUTADO",
+   "PROOF_728_C13.log: PROOF_728_C13.log: negativa unitaria/consulta canónica produce el código exacto"
+  ],
+  "CONTRACT_FANOUT_EXCEEDED": [
+   "EJECUTADO",
+   "PROOF_728_C13.log: PROOF_728_C13.log: negativa unitaria/consulta canónica produce el código exacto"
+  ],
+  "CONTRACT_MISSING": [
+   "EJECUTADO",
+   "PROOF_728_C13.log: PROOF_728_C13.log: negativa unitaria/consulta canónica produce el código exacto"
+  ],
+  "CRIT-083-1": [
+   "EJECUTADO",
+   "PROOF_728_C13.log: PROOF_728_C13.log: negativa unitaria/consulta canónica produce el código exacto"
+  ]
+ },
+ "capacidades": []
+}

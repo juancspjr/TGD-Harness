@@ -1,0 +1,6 @@
+TGD PROOF #656 · 4 RAG queries de AUDIT_SCHEMA_PROPOSAL §3.1 contra el taller
+[OK] RAG-1 qué atacó el Auditor N a la deuda X y con qué salida antes/después · filas 3
+[OK] RAG-2 qué razonamiento descartó el cierre de Y en la fase N-1 · filas 5
+[OK] RAG-3 qué deudas son hijas de Z (referencia padre/hijo) · filas 5
+[OK] RAG-4 qué fase decidió qué sobre JSON.parse y con qué evidencia · filas 5
+resultado: 4/4 ejecutables sin error

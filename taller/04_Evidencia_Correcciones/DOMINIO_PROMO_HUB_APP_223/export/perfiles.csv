@@ -1,0 +1,4 @@
+id,rol,edad_confirmada
+P1,admin,1
+P2,editor,1
+P3,visitante,0

@@ -17,7 +17,7 @@
 import argparse
 import os
 import re
-import sqlite3
+import tgd_persistence_adapter as _PERS
 import subprocess
 import sys
 
@@ -60,8 +60,7 @@ def _sanear(fase):
 
 
 def _gsh():
-    con = sqlite3.connect("file:" + os.path.join(RAIZ, "02_Base_Datos",
-                                                 "tgd_core.db") + "?mode=ro", uri=True)
+    con = _PERS.connect(readonly=True, raiz=RAIZ)
     g = con.execute("SELECT value FROM ssot_meta WHERE key='GLOBAL_STATE_HASH'").fetchone()[0]
     con.close()
     return g

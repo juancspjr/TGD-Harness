@@ -1,0 +1,696 @@
+{
+ "dominio": "promo_hub_app",
+ "titulo": "PROMO-HUB · app real (export CSV) · 28 reglas",
+ "descripcion": "Re-evaluación de las 28 reglas PROMO-HUB sobre el export CSV real de la app Node/SQLite (09_PROMO_HUB/export). No se absorbe de nuevo: es la prueba de que el export de la app cumple el dominio ya gobernado.",
+ "fecha": "2026-12-03",
+ "proponente": "promo-admin@dominio",
+ "evaluador": {
+  "id": "promo-evaluador@dominio",
+  "nivel_probatorio": "medicion_reproducible",
+  "instrumentos": [
+   "cotejos SQL sobre el export del hub",
+   "mutacion declarada con violacion observada",
+   "cobertura por regla"
+  ]
+ },
+ "fuentes": [
+  {
+   "nombre": "sitio",
+   "clase": "csv",
+   "ruta": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_APP_223/export/sitio.csv"
+  },
+  {
+   "nombre": "secciones",
+   "clase": "csv",
+   "ruta": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_APP_223/export/secciones.csv"
+  },
+  {
+   "nombre": "enlaces",
+   "clase": "csv",
+   "ruta": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_APP_223/export/enlaces.csv"
+  },
+  {
+   "nombre": "media",
+   "clase": "csv",
+   "ruta": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_APP_223/export/media.csv"
+  },
+  {
+   "nombre": "comentarios",
+   "clase": "csv",
+   "ruta": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_APP_223/export/comentarios.csv"
+  },
+  {
+   "nombre": "perfiles",
+   "clase": "csv",
+   "ruta": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_APP_223/export/perfiles.csv"
+  },
+  {
+   "nombre": "efectos",
+   "clase": "csv",
+   "ruta": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_APP_223/export/efectos.csv"
+  },
+  {
+   "nombre": "metricas",
+   "clase": "csv",
+   "ruta": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_APP_223/export/metricas.csv"
+  },
+  {
+   "nombre": "sustituciones",
+   "clase": "csv",
+   "ruta": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_APP_223/export/sustituciones.csv"
+  },
+  {
+   "nombre": "entregas",
+   "clase": "csv",
+   "ruta": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_APP_223/export/entregas.csv"
+  }
+ ],
+ "ingesta": {
+  "primera_fila_es_datos": false,
+  "tablas": [
+   {
+    "tabla": "sitio",
+    "columnas": [
+     "id",
+     "nombre",
+     "mayor_edad",
+     "vista_compartible",
+     "politica_privacidad",
+     "politica_cookies",
+     "estado"
+    ],
+    "tipos": [
+     "TEXT",
+     "TEXT",
+     "INTEGER",
+     "INTEGER",
+     "INTEGER",
+     "INTEGER",
+     "TEXT"
+    ],
+    "fuente": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_APP_223/export/sitio.csv"
+   },
+   {
+    "tabla": "secciones",
+    "columnas": [
+     "id",
+     "titulo",
+     "publicada",
+     "orden",
+     "tipo"
+    ],
+    "tipos": [
+     "TEXT",
+     "TEXT",
+     "INTEGER",
+     "INTEGER",
+     "TEXT"
+    ],
+    "fuente": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_APP_223/export/secciones.csv"
+   },
+   {
+    "tabla": "enlaces",
+    "columnas": [
+     "id",
+     "seccion_id",
+     "url",
+     "plataforma",
+     "adulto",
+     "publico",
+     "https"
+    ],
+    "tipos": [
+     "TEXT",
+     "TEXT",
+     "TEXT",
+     "TEXT",
+     "INTEGER",
+     "INTEGER",
+     "INTEGER"
+    ],
+    "fuente": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_APP_223/export/enlaces.csv"
+   },
+   {
+    "tabla": "media",
+    "columnas": [
+     "id",
+     "seccion_id",
+     "archivo",
+     "titularidad",
+     "consentimiento",
+     "publicada",
+     "alt",
+     "licencia"
+    ],
+    "tipos": [
+     "TEXT",
+     "TEXT",
+     "TEXT",
+     "INTEGER",
+     "INTEGER",
+     "INTEGER",
+     "TEXT",
+     "TEXT"
+    ],
+    "fuente": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_APP_223/export/media.csv"
+   },
+   {
+    "tabla": "comentarios",
+    "columnas": [
+     "id",
+     "seccion_id",
+     "texto",
+     "estado",
+     "moderador",
+     "origen"
+    ],
+    "tipos": [
+     "TEXT",
+     "TEXT",
+     "TEXT",
+     "TEXT",
+     "TEXT",
+     "TEXT"
+    ],
+    "fuente": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_APP_223/export/comentarios.csv"
+   },
+   {
+    "tabla": "perfiles",
+    "columnas": [
+     "id",
+     "rol",
+     "edad_confirmada"
+    ],
+    "tipos": [
+     "TEXT",
+     "TEXT",
+     "INTEGER"
+    ],
+    "fuente": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_APP_223/export/perfiles.csv"
+   },
+   {
+    "tabla": "efectos",
+    "columnas": [
+     "id",
+     "nombre",
+     "activo",
+     "fallback"
+    ],
+    "tipos": [
+     "TEXT",
+     "TEXT",
+     "INTEGER",
+     "TEXT"
+    ],
+    "fuente": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_APP_223/export/efectos.csv"
+   },
+   {
+    "tabla": "metricas",
+    "columnas": [
+     "id",
+     "pagina",
+     "lcp",
+     "inp",
+     "cls"
+    ],
+    "tipos": [
+     "TEXT",
+     "TEXT",
+     "REAL",
+     "INTEGER",
+     "REAL"
+    ],
+    "fuente": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_APP_223/export/metricas.csv"
+   },
+   {
+    "tabla": "sustituciones",
+    "columnas": [
+     "id",
+     "media_id",
+     "admin_id",
+     "fecha",
+     "consentimiento"
+    ],
+    "tipos": [
+     "TEXT",
+     "TEXT",
+     "TEXT",
+     "TEXT",
+     "INTEGER"
+    ],
+    "fuente": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_APP_223/export/sustituciones.csv"
+   },
+   {
+    "tabla": "entregas",
+    "columnas": [
+     "id",
+     "release",
+     "recibo_asset_id",
+     "recibo_digest",
+     "recibo_creado_en",
+     "ancla_archivo",
+     "ancla_sha256",
+     "ancla_verificada",
+     "release_publicado",
+     "n6"
+    ],
+    "tipos": [
+     "TEXT",
+     "TEXT",
+     "TEXT",
+     "TEXT",
+     "TEXT",
+     "TEXT",
+     "TEXT",
+     "INTEGER",
+     "INTEGER",
+     "INTEGER"
+    ],
+    "fuente": "04_Evidencia_Correcciones/DOMINIO_PROMO_HUB_APP_223/export/entregas.csv"
+   }
+  ]
+ },
+ "reglas": [
+  {
+   "codigo": "HUB-18",
+   "regla": "el sitio exige mayoria de edad para el contenido adulto",
+   "tipo": "sql",
+   "cotejo_sql": "SELECT COUNT(*) FROM sitio WHERE mayor_edad <> 1",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM sitio",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": [
+     "UPDATE sitio SET mayor_edad = 0"
+    ],
+    "esperado_min": 1
+   }
+  },
+  {
+   "codigo": "HUB-ADULTO-PUBLICO",
+   "regla": "ningun enlace adulto aparece en la vista publica/compartible",
+   "tipo": "sql",
+   "cotejo_sql": "SELECT COUNT(*) FROM enlaces WHERE adulto = 1 AND publico = 1",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM enlaces",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": [
+     "UPDATE enlaces SET publico = 1 WHERE adulto = 1"
+    ],
+    "esperado_min": 1
+   }
+  },
+  {
+   "codigo": "HUB-TIKTOK-SEP",
+   "regla": "los enlaces de TikTok viven en su seccion TikTok",
+   "tipo": "sql",
+   "cotejo_sql": "SELECT COUNT(*) FROM enlaces e JOIN secciones s ON s.id=e.seccion_id WHERE e.plataforma='tiktok' AND s.tipo<>'tiktok'",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM enlaces",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": [
+     "UPDATE enlaces SET seccion_id='S1' WHERE plataforma='tiktok'"
+    ],
+    "esperado_min": 1
+   }
+  },
+  {
+   "codigo": "HUB-INSTA-SEP",
+   "regla": "los enlaces de Instagram viven en su seccion Instagram",
+   "tipo": "sql",
+   "cotejo_sql": "SELECT COUNT(*) FROM enlaces e JOIN secciones s ON s.id=e.seccion_id WHERE e.plataforma='instagram' AND s.tipo<>'instagram'",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM enlaces",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": [
+     "UPDATE enlaces SET seccion_id='S1' WHERE plataforma='instagram'"
+    ],
+    "esperado_min": 1
+   }
+  },
+  {
+   "codigo": "HUB-ENLACE-HTTPS",
+   "regla": "todo enlace externo usa https",
+   "tipo": "sql",
+   "cotejo_sql": "SELECT COUNT(*) FROM enlaces WHERE https <> 1",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM enlaces",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": [
+     "UPDATE enlaces SET https = 0 WHERE id='E1'"
+    ],
+    "esperado_min": 1
+   }
+  },
+  {
+   "codigo": "HUB-ENLACE-SIN-TOKEN",
+   "regla": "ningun enlace lleva token/credencial en la URL",
+   "tipo": "sql",
+   "cotejo_sql": "SELECT COUNT(*) FROM enlaces WHERE lower(url) LIKE '%token=%' OR lower(url) LIKE '%access_token%'",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM enlaces",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": [
+     "UPDATE enlaces SET url='https://x.test/?token=abc' WHERE id='E1'"
+    ],
+    "esperado_min": 1
+   }
+  },
+  {
+   "codigo": "HUB-SECCION-TITULO",
+   "regla": "toda seccion publicada tiene titulo y orden positivo",
+   "tipo": "sql",
+   "cotejo_sql": "SELECT COUNT(*) FROM secciones WHERE publicada=1 AND (trim(titulo)='' OR orden<=0)",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM secciones",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": [
+     "UPDATE secciones SET titulo='' WHERE id='S1'"
+    ],
+    "esperado_min": 1
+   }
+  },
+  {
+   "codigo": "HUB-SECCION-ORDEN",
+   "regla": "no hay dos secciones publicadas con el mismo orden",
+   "tipo": "sql",
+   "cotejo_sql": "SELECT COUNT(*) FROM (SELECT orden FROM secciones WHERE publicada=1 GROUP BY orden HAVING COUNT(*) > 1)",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM secciones",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": [
+     "UPDATE secciones SET orden=1 WHERE id='S2'"
+    ],
+    "esperado_min": 1
+   }
+  },
+  {
+   "codigo": "HUB-SECCION-CONTIGUA",
+   "regla": "el orden de las secciones publicadas es contiguo 1..N",
+   "tipo": "sql",
+   "cotejo_sql": "SELECT COUNT(*) FROM secciones WHERE publicada=1 AND (orden < 1 OR orden > (SELECT COUNT(*) FROM secciones WHERE publicada=1))",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM secciones",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": [
+     "UPDATE secciones SET orden=99 WHERE id='S5'"
+    ],
+    "esperado_min": 1
+   }
+  },
+  {
+   "codigo": "HUB-SECCION-VACIA",
+   "regla": "toda seccion publicada tiene al menos un enlace o una media",
+   "tipo": "sql",
+   "cotejo_sql": "SELECT COUNT(*) FROM secciones s WHERE s.publicada=1 AND NOT EXISTS (SELECT 1 FROM enlaces e WHERE e.seccion_id=s.id) AND NOT EXISTS (SELECT 1 FROM media m WHERE m.seccion_id=s.id)",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM secciones",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": [
+     "DELETE FROM enlaces WHERE seccion_id='S5'"
+    ],
+    "esperado_min": 1
+   }
+  },
+  {
+   "codigo": "HUB-MEDIA-TITULARIDAD",
+   "regla": "toda media publicada declara titularidad",
+   "tipo": "sql",
+   "cotejo_sql": "SELECT COUNT(*) FROM media WHERE publicada=1 AND titularidad<>1",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM media",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": [
+     "UPDATE media SET titularidad=0 WHERE id='M1'"
+    ],
+    "esperado_min": 1
+   }
+  },
+  {
+   "codigo": "HUB-MEDIA-CONSENTIMIENTO",
+   "regla": "toda media publicada tiene consentimiento",
+   "tipo": "sql",
+   "cotejo_sql": "SELECT COUNT(*) FROM media WHERE publicada=1 AND consentimiento<>1",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM media",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": [
+     "UPDATE media SET consentimiento=0 WHERE id='M1'"
+    ],
+    "esperado_min": 1
+   }
+  },
+  {
+   "codigo": "HUB-MEDIA-ALT",
+   "regla": "toda media publicada tiene texto alternativo",
+   "tipo": "sql",
+   "cotejo_sql": "SELECT COUNT(*) FROM media WHERE publicada=1 AND trim(alt)=''",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM media",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": [
+     "UPDATE media SET alt='' WHERE id='M1'"
+    ],
+    "esperado_min": 1
+   }
+  },
+  {
+   "codigo": "HUB-MEDIA-LICENCIA",
+   "regla": "toda media publicada declara licencia",
+   "tipo": "sql",
+   "cotejo_sql": "SELECT COUNT(*) FROM media WHERE publicada=1 AND trim(licencia)=''",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM media",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": [
+     "UPDATE media SET licencia='' WHERE id='M1'"
+    ],
+    "esperado_min": 1
+   }
+  },
+  {
+   "codigo": "HUB-COMENTARIO-MODERADOR",
+   "regla": "ningun comentario aprobado queda sin moderador",
+   "tipo": "sql",
+   "cotejo_sql": "SELECT COUNT(*) FROM comentarios WHERE estado='aprobado' AND (moderador IS NULL OR trim(moderador)='')",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM comentarios",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": [
+     "UPDATE comentarios SET moderador=NULL WHERE id='C1'"
+    ],
+    "esperado_min": 1
+   }
+  },
+  {
+   "codigo": "HUB-COMENTARIO-TEXTO",
+   "regla": "todo comentario tiene texto",
+   "tipo": "sql",
+   "cotejo_sql": "SELECT COUNT(*) FROM comentarios WHERE trim(texto)=''",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM comentarios",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": [
+     "UPDATE comentarios SET texto='' WHERE id='C1'"
+    ],
+    "esperado_min": 1
+   }
+  },
+  {
+   "codigo": "HUB-COMENTARIO-SECCION",
+   "regla": "no hay comentarios en secciones no publicadas",
+   "tipo": "sql",
+   "cotejo_sql": "SELECT COUNT(*) FROM comentarios c JOIN secciones s ON s.id=c.seccion_id WHERE s.publicada<>1",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM comentarios",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": [
+     "UPDATE secciones SET publicada=0 WHERE id='S1'"
+    ],
+    "esperado_min": 1
+   }
+  },
+  {
+   "codigo": "HUB-ADMIN-EDAD",
+   "regla": "todo admin tiene edad confirmada",
+   "tipo": "sql",
+   "cotejo_sql": "SELECT COUNT(*) FROM perfiles WHERE rol='admin' AND edad_confirmada<>1",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM perfiles",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": [
+     "UPDATE perfiles SET edad_confirmada=0 WHERE rol='admin'"
+    ],
+    "esperado_min": 1
+   }
+  },
+  {
+   "codigo": "HUB-EFECTO-FALLBACK",
+   "regla": "todo efecto activo declara fallback",
+   "tipo": "sql",
+   "cotejo_sql": "SELECT COUNT(*) FROM efectos WHERE activo=1 AND trim(fallback)=''",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM efectos",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": [
+     "UPDATE efectos SET fallback='' WHERE id='X1'"
+    ],
+    "esperado_min": 1
+   }
+  },
+  {
+   "codigo": "HUB-LCP",
+   "regla": "LCP <= 2.5 s",
+   "tipo": "sql",
+   "cotejo_sql": "SELECT COUNT(*) FROM metricas WHERE lcp > 2.5",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM metricas",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": [
+     "UPDATE metricas SET lcp=3.0 WHERE id='L1'"
+    ],
+    "esperado_min": 1
+   }
+  },
+  {
+   "codigo": "HUB-INP",
+   "regla": "INP <= 200 ms",
+   "tipo": "sql",
+   "cotejo_sql": "SELECT COUNT(*) FROM metricas WHERE inp > 200",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM metricas",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": [
+     "UPDATE metricas SET inp=300 WHERE id='L1'"
+    ],
+    "esperado_min": 1
+   }
+  },
+  {
+   "codigo": "HUB-CLS",
+   "regla": "CLS <= 0.1",
+   "tipo": "sql",
+   "cotejo_sql": "SELECT COUNT(*) FROM metricas WHERE cls > 0.1",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM metricas",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": [
+     "UPDATE metricas SET cls=0.2 WHERE id='L1'"
+    ],
+    "esperado_min": 1
+   }
+  },
+  {
+   "codigo": "HUB-SUSTITUCION",
+   "regla": "toda sustitucion de media tiene admin, consentimiento y media existente",
+   "tipo": "sql",
+   "cotejo_sql": "SELECT COUNT(*) FROM sustituciones s WHERE s.admin_id IS NULL OR s.consentimiento<>1 OR NOT EXISTS (SELECT 1 FROM media m WHERE m.id=s.media_id)",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM sustituciones",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": [
+     "UPDATE sustituciones SET consentimiento=0 WHERE id='R1'"
+    ],
+    "esperado_min": 1
+   }
+  },
+  {
+   "codigo": "HUB-PRIVACIDAD",
+   "regla": "el sitio declara politica de privacidad y de cookies",
+   "tipo": "sql",
+   "cotejo_sql": "SELECT COUNT(*) FROM sitio WHERE trim(politica_privacidad)='' OR trim(politica_cookies)=''",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM sitio",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": [
+     "UPDATE sitio SET politica_privacidad=''"
+    ],
+    "esperado_min": 1
+   }
+  },
+  {
+   "codigo": "HUB-SECC-CENSO",
+   "regla": "el hub declara exactamente 5 secciones publicadas (censo de la V1, sin fantasmas)",
+   "tipo": "sql",
+   "cotejo_sql": "SELECT COUNT(*) FROM secciones WHERE publicada=1 AND (SELECT COUNT(*) FROM secciones WHERE publicada=1) <> 5",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM secciones",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": [
+     "UPDATE secciones SET publicada=0 WHERE id='S5'"
+    ],
+    "esperado_min": 1
+   }
+  },
+  {
+   "codigo": "HUB-SECC-ACTIVA",
+   "regla": "todas las secciones declaradas estan publicadas/activas",
+   "tipo": "sql",
+   "cotejo_sql": "SELECT COUNT(*) FROM secciones WHERE publicada<>1",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM secciones",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": [
+     "UPDATE secciones SET publicada=0 WHERE id='S5'"
+    ],
+    "esperado_min": 1
+   }
+  },
+  {
+   "codigo": "HUB-ANCLA-EXT",
+   "regla": "el ancla externa esta publicada, verificada y con sha256",
+   "tipo": "sql",
+   "cotejo_sql": "SELECT COUNT(*) FROM entregas WHERE ancla_verificada<>1 OR release_publicado<>1 OR length(ancla_sha256)<>64",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM entregas",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": [
+     "UPDATE entregas SET ancla_verificada=0 WHERE id='D1'"
+    ],
+    "esperado_min": 1
+   }
+  },
+  {
+   "codigo": "HUB-RECIBO-EXT",
+   "regla": "el recibo externo declara asset_id, digest sha256 y fecha",
+   "tipo": "sql",
+   "cotejo_sql": "SELECT COUNT(*) FROM entregas WHERE recibo_asset_id IS NULL OR length(recibo_digest)<>64 OR recibo_creado_en=''",
+   "esperado": 0,
+   "cobertura_sql": "SELECT COUNT(*) FROM entregas",
+   "universo_minimo": 1,
+   "negativa": {
+    "mutaciones": [
+     "UPDATE entregas SET recibo_digest='' WHERE id='D1'"
+    ],
+    "esperado_min": 1
+   }
+  }
+ ],
+ "nota_negativa": "28 reglas sobre el export real de la app; cada regla mantiene su mutación ROJA y su cobertura. El fixture de la app es el mismo esquema."
+}

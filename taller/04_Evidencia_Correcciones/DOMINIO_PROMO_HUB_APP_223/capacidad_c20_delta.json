@@ -1,0 +1,45 @@
+{
+ "criterios_estado": {
+  "C-PROMO_HUB-HUB-SECC-CENSO": [
+   "EJECUTADO",
+   "EVAL3 28/28 · export real · #1863"
+  ],
+  "C-PROMO_HUB-HUB-SECC-ACTIVA": [
+   "EJECUTADO",
+   "EVAL3 28/28 · export real · #1863"
+  ],
+  "C-PROMO_HUB-HUB-ANCLA-EXT": [
+   "EJECUTADO",
+   "EVAL3 28/28 · export real · #1863"
+  ],
+  "C-PROMO_HUB-HUB-RECIBO-EXT": [
+   "EJECUTADO",
+   "EVAL3 28/28 · export real · #1863"
+  ]
+ },
+ "capacidades": [
+  {
+   "id": "C20",
+   "nombre": "generador de harness/skills adaptativo por dominio",
+   "capa": 5,
+   "adrs": [
+    "ADR-018",
+    "ADR-028",
+    "ADR-071"
+   ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "DOMINIO_PROMO_HUB_APP_223/m3_cotejos.json",
+   "gsh_prueba": "e2aaf480d2bc1a46f59799ce715bbafa3cadd5d79f7f0a208ba64da3c619c5b9",
+   "ventana": "nid:1863",
+   "motivo_estado": "C20 superviviente de la dedup C09/C20; absorbe 4 criterios únicos de C09 (#1115) | PROMO-HUB 24/24 EVAL3 (#1860): criterios enlazados a C20 | delta 28/28 (#1863): censo/activa/ancla/recibo enlazados",
+   "elements_ref": null,
+   "criteria": [
+    "C-PROMO_HUB-HUB-SECC-CENSO",
+    "C-PROMO_HUB-HUB-SECC-ACTIVA",
+    "C-PROMO_HUB-HUB-ANCLA-EXT",
+    "C-PROMO_HUB-HUB-RECIBO-EXT"
+   ]
+  }
+ ]
+}

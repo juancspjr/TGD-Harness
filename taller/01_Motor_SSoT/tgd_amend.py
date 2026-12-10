@@ -32,343 +32,22 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tgd_common as C
-import tgd_contract_scan
-import tgd_telemetry
+import tgd_instrument_write as _iw125
+tgd_telemetry = _iw125.telemetry
 
 # Fase 8 (ADR-019): la op de telemetría vive en tgd_telemetry.py (límite de
 # exports del contrato F13: este archivo estaba a 29 símbolos y la op no cabía
 # — plan maestro §3.2.6, precedente #41). Se registra con el nombre tipado que
 # consume la changespec: pattern_usage_log.
-OPERACIONES = None  # se llena tras la definición de las ops locales
+# DEUDA-DIVISION-AMEND: las operaciones tipadas viven en tgd_amend_ops.py.
+# Se re-exportan con * para conservar la API y el registro OPERACIONES.
+from tgd_amend_ops import *  # noqa: F401,F403
 
-# Fase 12 (A11-H02, cierre de fondo en el MOTOR — changeset #124 condicionado):
-# claves del sistema que jamás se escriben por spec. Fuente única: el preflight
-# importa ESTA constante para su regla R10 (PREFLIGHT_META_RESERVADA) — la
-# pared y la puerta comparten el mismo registro, sin espejos copiados a mano.
-CLAVES_META_RESERVADAS = frozenset({"GLOBAL_STATE_HASH", "SCHEMA_VERSION",
-                                    "TX_OWNER", "PROYECTO_ID", "MEMORIA_GENERACION"})
-
-
-# ══════════════════════════════ operaciones tipadas ══════════════════════════════
-# Cada operación recibe (cur, op) y solo emite SQL parametrizado. Un operation
-# desconocida aborta la transacción completa (fail-closed).
-
-
-def op_decision_upsert(cur, op):
-    """Inserta o reemplaza una decisión (ADR/PDR) completa."""
-    # F22-Q-T10 (ADR-050): firma de separación de funciones — NULL = pre-ley.
-    if "proponente_id" in {r[1] for r in cur.execute("PRAGMA table_info(decisions)")}:
-        cur.execute("INSERT OR REPLACE INTO decisions (id, domain, title, estado, "
-                    "fecha, decision_txt, nota_enmienda, supersedes, replaced_by, "
-                    "proponente_id, evaluador_id) VALUES (?,?,?,?,?,?,?,?,?,?,?)", (
-            op["id"], op["domain"], op["title"], op.get("estado", "accepted"),
-            op.get("fecha", "2026-11-02"), op["decision_txt"],
-            op.get("nota_enmienda"), op.get("supersedes"), op.get("replaced_by"),
-            op.get("proponente_id"), op.get("evaluador_id")))
-    else:
-        cur.execute("INSERT OR REPLACE INTO decisions VALUES (?,?,?,?,?,?,?,?,?)", (
-            op["id"], op["domain"], op["title"], op.get("estado", "accepted"),
-            op.get("fecha", "2026-11-02"), op["decision_txt"],
-            op.get("nota_enmienda"), op.get("supersedes"), op.get("replaced_by")))
-
-
-def op_criteria_insert(cur, op):
-    """Registra criterios verificables (código estable único, ADR-006). Con
-    'suffix' (+code) amplía el texto de un criterio existente (versión nueva,
-    no borrado — la antigua op_criteria_amend, fusionada aquí)."""
-    if op.get("suffix"):
-        cur.execute("UPDATE criteria SET criterion = criterion || ? WHERE code = ?",
-                    (op["suffix"], op["code"]))
-        return
-    for c in op["criteria"]:
-        cur.execute("INSERT INTO criteria (code, decision_id, criterion, severity, cotejo) "
-                    "VALUES (?,?,?,?,?)",
-                    (c["code"], c["decision_id"], c["criterion"], c["severity"], c["cotejo"]))
-
-
-def op_process_insert(cur, op):
-    """Alta de proceso; con 'suffix' (+id) amplía la descripción de uno
-    existente (enmienda, event sourcing — la antigua op_process_amend)."""
-    if op.get("suffix"):
-        cur.execute("UPDATE processes SET description = description || ? WHERE id = ?",
-                    (op["suffix"], op["id"]))
-        return
-    cur.execute("INSERT INTO processes VALUES (?,?,?,?,?,?)", (
-        op["id"], op.get("parent_id"), op["level"], op["name"],
-        op["description"], op.get("rol")))
-
-
-def op_store_insert(cur, op):
-    cur.execute("INSERT INTO stores VALUES (?,?,?,?,?)", (
-        op["id"], op["name"], op["writer"], op.get("tech"), op["description"]))
-
-
-def op_store_amend(cur, op):
-    cur.execute("UPDATE stores SET description = description || ? WHERE id = ?",
-                (op["suffix"], op["id"]))
-
-
-def op_element_insert(cur, op):
-    for e in op["elements"]:
-        cur.execute("INSERT INTO elements VALUES (?,?,?,?,?)",
-                    (e["id"], e["formato_dominio"], e["regla"], e.get("ref_decision"),
-                     e.get("estado", "active")))
-
-
-def op_store_record_upsert(cur, op):
-    cur.execute("INSERT OR REPLACE INTO store_records VALUES (?,?,?)",
-                (op["store_id"], op["registro"], op["composicion"]))
-
-
-def op_literal_insert(cur, op):
-    for l in op["literals"]:
-        cur.execute("INSERT INTO domain_literals VALUES (?,?)", (l["literal"], l["fuente"]))
-
-
-def op_flow_add(cur, op):
-    """Alta de flujo nuevo: entra en diccionario Y figura, misma ruta (TGD_03 §10)."""
-    cur.execute("INSERT INTO flows (nivel, etiqueta, composicion, origen, destino) VALUES (?,?,?,?,?)",
-                (op["nivel"], op["etiqueta"], op["composicion"], op["origen"], op["destino"]))
-    cur.execute("INSERT INTO figure_labels (nivel, etiqueta, origen, destino) VALUES (?,?,?,?)",
-                (op["nivel"], op["etiqueta"], op["origen"], op["destino"]))
-
-
-def op_flow_set(cur, op):
-    """Versiona un flujo: depreca las versiones activas previas (flujos Y etiquetas
-    de figura con esa clave nivel/etiqueta) e inserta la nueva en ambas tablas."""
-    for tabla in ("flows", "figure_labels"):
-        cur.execute(
-            f"UPDATE {tabla} SET estado='deprecated', motivo=? WHERE nivel=? AND etiqueta=? AND estado='active'",
-            (op["motivo"], op["nivel"], op["etiqueta"]))
-    cur.execute("INSERT INTO flows (nivel, etiqueta, composicion, origen, destino) VALUES (?,?,?,?,?)",
-                (op["nivel"], op["etiqueta"], op["composicion"], op["origen"], op["destino"]))
-    cur.execute("INSERT INTO figure_labels (nivel, etiqueta, origen, destino) VALUES (?,?,?,?)",
-                (op["nivel"], op["etiqueta"], op["origen"], op["destino"]))
-
-
-def op_flow_route_add(cur, op):
-    """Añade una RUTA extra a un flujo existente (remediación H05: el nivel de
-    cotejo es la ruta, no el par nivel/etiqueta). Verifica que la entrada de
-    diccionario exista y depreca rutas de figura obsoletas si la spec lo pide."""
-    fila = cur.execute(
-        "SELECT composicion FROM flows WHERE estado='active' AND nivel=? AND etiqueta=?",
-        (op["nivel"], op["etiqueta"])).fetchone()
-    if fila is None:
-        raise RuntimeError(f"flow_route_add: no existe entrada activa nivel {op['nivel']} "
-                           f"etiqueta '{op['etiqueta']}' — usar flow_add para flujos nuevos")
-    cur.execute("INSERT INTO flows (nivel, etiqueta, composicion, origen, destino) VALUES (?,?,?,?,?)",
-                (op["nivel"], op["etiqueta"], fila[0], op["origen"], op["destino"]))
-    cur.execute("INSERT INTO figure_labels (nivel, etiqueta, origen, destino) VALUES (?,?,?,?)",
-                (op["nivel"], op["etiqueta"], op["origen"], op["destino"]))
-
-
-def op_label_deprecate(cur, op):
-    """Depreca filas de figure_labels (o flows) que cumplen la condición exacta
-    de la spec (nivel, etiqueta, origen, destino [, estado]). Event sourcing:
-    nunca DELETE físico (DELETE_PHYSICAL, ADR-010). Si la spec trae 'only_id',
-    depreca únicamente esa fila (corrección quirúrgica, v2.1)."""
-    tabla = {"flows": "flows", "labels": "figure_labels"}[op["tabla"]]
-    if op.get("only_id") is not None:
-        cur.execute(f"UPDATE {tabla} SET estado='deprecated', motivo=? WHERE id=?",
-                    (op["motivo"], op["only_id"]))
-    elif op.get("reactivar_id") is not None:
-        # v2.1 (corrección quirúrgica): reactivar una fila deprecada por id; el
-        # motivo de la reactivación queda en la fila.
-        cur.execute(f"UPDATE {tabla} SET estado='active', motivo=? WHERE id=?",
-                    (op["motivo"], op["reactivar_id"]))
-    else:
-        cur.execute(
-            f"UPDATE {tabla} SET estado='deprecated', motivo=? "
-            f"WHERE nivel=? AND etiqueta=? AND origen=? AND destino=? AND estado=?",
-            (op["motivo"], op["nivel"], op["etiqueta"], op["origen"], op["destino"],
-             op.get("estado", "active")))
-
-
-def op_dependency_add(cur, op):
-    for d in op["edges"]:
-        cur.execute("INSERT OR IGNORE INTO dependencies (origen, destino, tipo_arista) "
-                    "VALUES (?,?,?)", (d["origen"], d["destino"], d["tipo_arista"]))
-
-
-def op_dependency_deprecate(cur, op):
-    """El grafo no borra aristas: decaen con motivo (event sourcing, ADR-010).
-    Reparada en la fase 4 (ADR-015): la versión v2 apilaba el sufijo ' (retirada:
-    …)' sobre tipo_arista y el CHECK de la columna lo abortaba — la operación
-    existía pero era inejecutable (changeset #14 lo demostró). Ahora usa las
-    columnas estado/motivo, el mismo mecanismo que flows y figure_labels."""
-    for d in op["edges"]:
-        cur.execute(
-            "UPDATE dependencies SET estado='deprecated', motivo=? "
-            "WHERE origen=? AND destino=? AND tipo_arista=? AND COALESCE(estado,'active')='active'",
-            (d["motivo"], d["origen"], d["destino"], d["tipo_arista"]))
-        if cur.rowcount == 0:
-            raise RuntimeError(f"dependency_deprecate: la arista {d['origen']} -"
-                               f"{d['tipo_arista']}-> {d['destino']} no está activa (fail-closed)")
-
-
-def op_contract_sync(cur, op):
-    """Re-ancla los contratos AST dentro de la transacción (P3)."""
-    directorio = os.path.dirname(os.path.abspath(__file__))
-    tgd_contract_scan.sincronizar(cur.connection, directorio)
-
-
-def op_store_writer_declare(cur, op):
-    """Declara los escritores completos de un almacén (remediación H08/ADR-013):
-    stores.writer conserva el escritor primario (compatibilidad de la vista);
-    la tabla store_writers lleva el multiconjunto exacto writer→registro."""
-    cur.execute("INSERT OR REPLACE INTO store_writers VALUES (?,?,?,?)",
-                (op["store_id"], op["writer"], op["registro"], op["motivo"]))
-    # si es el escritor primario, la fila de stores lo refleja
-    if op.get("primario"):
-        cur.execute("UPDATE stores SET writer=? WHERE id=?", (op["writer"], op["store_id"]))
-
-
-def op_entity_upsert(cur, op):
-    for e in op["entities"]:
-        cur.execute("INSERT OR REPLACE INTO entities VALUES (?,?,?,?,?,?)",
-                    (e["id"], e["kind"], e["name"], e.get("descripcion"),
-                     e.get("hash_identidad"), e.get("ref_decision")))
-
-
-def op_debt_insert(cur, op):
-    """Registra una deuda declarada (PDR-007): id, hallazgo, motivo, estado."""
-    for d in op["debts"]:
-        cur.execute("INSERT INTO debts VALUES (?,?,?,?,?,?,?)",
-                    (d["id"], d["hallazgo"], d["categoria"], d["motivo"],
-                     d["fecha"], d.get("plazo"), d.get("estado", "declarada")))
-
-
-def op_debt_update(cur, op):
-    cur.execute("UPDATE debts SET estado=?, motivo=motivo || ? WHERE id=?",
-                (op["estado"], op.get("nota", ""), op["id"]))
-
-
-def op_task_upsert(cur, op):
-    """F22-L (ADR-039): registra o transiciona tareas de gobernanza. La lista
-    `tareas` mezcla registros nuevos (con fase+objetivo) y transiciones (solo
-    id + campos a cambiar) — una sola op, INSERT para lo nuevo y UPDATE
-    declarado para lo demás; el check TASKS del validate exige coherencia."""
-    for t in op["tareas"]:
-        if not t.get("id") or not t.get("fase") or not t.get("objetivo"):
-            raise RuntimeError("TASK_CAMPOS_REQUERIDOS: id, fase y objetivo son "
-                               "obligatorios (la tarea se gobierna por contenido)")
-        if "estado" in t and t["estado"] not in ("pendiente", "en_progreso",
-                                                 "completada", "abortada",
-                                                 "saltada_con_declaracion"):
-            raise RuntimeError(f"TASK_ESTADO_INVALIDO: {t['estado']!r}")
-        if "prioridad" in t and int(t["prioridad"]) not in (1, 2, 3):
-            raise RuntimeError(f"TASK_PRIORIDAD_INVALIDA: {t['prioridad']!r}")
-        previa = cur.execute("SELECT id FROM tasks WHERE id=?", (t["id"],)).fetchone()
-        if previa is None:
-            cur.execute("INSERT INTO tasks (id, fase, objetivo, estado, prioridad, "
-                        "changeset_id, criterio_completitud, evidencia, motivo_salto) "
-                        "VALUES (?,?,?,?,?,?,?,?,?)",
-                        (t["id"], t["fase"], t["objetivo"], t.get("estado", "pendiente"),
-                         int(t.get("prioridad", 3)), t.get("changeset_id"),
-                         t.get("criterio_completitud", ""), t.get("evidencia", ""),
-                         t.get("motivo_salto")))
-        else:
-            # F22-Q-T10 (ADR-050): jurisdicción explícita (I5); NULL = pre-ley.
-            if "reservada_a" in t and "reservada_a" in {
-                    r[1] for r in cur.execute("PRAGMA table_info(tasks)")}:
-                t = dict(t)
-                cur.execute("UPDATE tasks SET reservada_a=? WHERE id=?",
-                            (t.pop("reservada_a"), t["id"]))
-            campos = [c for c in ("estado", "prioridad", "changeset_id", "fase",
-                                  "criterio_completitud", "evidencia",
-                                  "motivo_salto", "objetivo") if c in t]
-            if not campos:
-                raise RuntimeError("TASK_UPDATE_VACIO: la transición debe declarar "
-                                   "al menos un campo (estado/evidencia/…)")
-            cur.execute(f"UPDATE tasks SET {','.join(c + '=?' for c in campos)} WHERE id=?",
-                        [t[c] for c in campos] + [t["id"]])
-
-
-def op_meta_set(cur, op):
-    """Fase 12 (A11-H02): la puerta interna verifica lo mismo que la pared —
-    las claves reservadas del ancla son del sistema, la spec no las toca
-    (bypass del preflight incluido; el contracaso de clave libre pasa)."""
-    if op["key"] in CLAVES_META_RESERVADAS:
-        raise RuntimeError(f"META_RESERVADA: la clave {op['key']!r} es del sistema "
-                           "(GLOBAL_STATE_HASH · SCHEMA_VERSION · TX_OWNER · PROYECTO_ID · "
-                           "MEMORIA_GENERACION) — no se escribe por spec (A11-H02, fase 12)")
-    cur.execute("INSERT OR REPLACE INTO ssot_meta VALUES (?,?)", (op["key"], op["value"]))
-
-
-def op_capability_declare(cur, op):
-    """Fase 7.5 (NEW-J, Oleada D — ADR-011/ADR-013 aplicados): declara una
-    herramienta externa (MCP, plugin, skill del entorno) ANTES de absorberla.
-    El contrato se registra con generador='capability_declare' y refs_nivel1
-    citando la decisión accepted que AUTORIZA su naturalización tras
-    probación en sandbox. Sin esta declaración, el cotejo de contratos
-    reporta la absorción (ABSORPTION_GATE_BYPASS): el gate deja de ser ⑤b
-    puro y gana su capa procesal en el núcleo.
-    Reparación P22 (changeset #71): (1) sin 'autoriza' el abort es ESTRUCTURADO
-    con el código del criterio (ABSORPTION_GATE_BYPASS), no un KeyError mudo;
-    (2) el INSERT respeta las columnas reales de contracts (extraer_contrato
-    trae claves de más: n_simbolos, tamano… que no son columnas); (3) la
-    autorización queda en el GRAFO: la herramienta se declara como entidad
-    lógica y la decisión gana la arista 'autoriza' — el precedente del taller
-    (ADR-012 -autoriza-> tgd_validate.py) garantiza extremos declarados (H06)
-    y cero huérfanos (H07)."""
-    import tgd_contract_scan as S
-    import datetime
-    columnas = ("ruta_archivo", "limite_tamano", "limite_exports", "limite_fanout",
-                "simbolos", "conexiones", "refs_nivel1", "version", "hash_codigo",
-                "generador", "ts_sincronizado")
-    for cap in op["capabilities"]:
-        if not cap.get("autoriza"):
-            raise RuntimeError("ABSORPTION_GATE_BYPASS: capability_declare sin 'autoriza' — "
-                               "toda absorción de herramienta externa exige la decisión "
-                               "accepted de Nivel 1 que la autoriza (ADR-011/ADR-013, NEW-J)")
-        ruta = os.path.join(os.path.dirname(os.path.abspath(__file__)), cap["archivo"])
-        if not os.path.isfile(ruta):
-            raise RuntimeError(f"capability_declare: {cap['archivo']!r} no existe en el motor "
-                               "— declarar herramientas REALES (fail-closed)")
-        fila = cur.execute("SELECT estado FROM decisions WHERE id=?", (cap["autoriza"],)).fetchone()
-        if fila is None or fila[0] != "accepted":
-            raise RuntimeError(f"capability_declare: autoriza {cap['autoriza']!r} no es una "
-                               "decisión accepted — toda absorción exige autorización de "
-                               "Nivel 1 (ADR-011, NEW-J)")
-        contrato = S.extraer_contrato(ruta)
-        contrato["generador"] = "capability_declare"
-        contrato["refs_nivel1"] = " ".join(sorted(set(
-            (contrato.get("refs_nivel1") or "").split() + [cap["autoriza"]])))
-        contrato["ts_sincronizado"] = datetime.date.today().isoformat()
-        cur.execute(f"INSERT OR REPLACE INTO contracts ({','.join(columnas)}) "
-                    f"VALUES ({','.join('?' * len(columnas))})",
-                    tuple(contrato[c] for c in columnas))
-        # La herramienta entra al grafo de impacto como entidad lógica para que
-        # la arista de autorización tenga extremos declarados (H06) y no deje
-        # huérfanos (H07) — mismo patrón que el taller usó con tgd_validate.py.
-        cur.execute("INSERT OR REPLACE INTO entities VALUES (?,?,?,?,?,?)",
-                    (cap["archivo"], "almacen_logico",
-                     cap.get("name") or cap["archivo"],
-                     "Herramienta externa declarada ante el gate de absorción "
-                     "(capability_declare): " + cap.get("descripcion", ""),
-                     None, cap["autoriza"]))
-        cur.execute("INSERT OR IGNORE INTO dependencies (origen, destino, tipo_arista) "
-                    "VALUES (?,?, 'autoriza')",
-                    (cap["autoriza"], cap["archivo"]))
-
-
-def op_bindings_upsert(cur, op):
-    """Fase 7.5 (ADR-017, Oleada C): siembra o re-ancla un binding de dominio.
-    Los bindings no crean hechos nuevos: extraen nombres que ya viven en los
-    datos del proyecto y los referencian a la decisión que los autoriza."""
-    for b in op["bindings"]:
-        cur.execute(
-            "INSERT OR REPLACE INTO domain_bindings (clave, valor, tipo_valor, descripcion, "
-            "ref_decision, estado) VALUES (?,?,?,?,?,COALESCE("
-            "(SELECT estado FROM domain_bindings WHERE clave=?), 'active'))",
-            (b["clave"], b["valor"], b["tipo_valor"], b["descripcion"],
-             b["ref_decision"], b["clave"]))
-        if cur.rowcount == 0:
-            raise RuntimeError(f"bindings_upsert: clave {b['clave']!r} rechazada (fail-closed)")
-
-
-
-OPERACIONES = {nombre[3:]: fn for nombre, fn in list(globals().items()) if nombre.startswith("op_")}
+OPERACIONES["delivery_insert"] = __import__("tgd_delivery").op_delivery_insert
+OPERACIONES["criteria_supersede"] = __import__("tgd_capability_registry").op_criteria_supersede
+OPERACIONES["criteria_evidence_upsert"] = __import__(
+    "tgd_capability_registry").op_criteria_evidence_upsert
+OPERACIONES["task_link_correct"] = op_task_link_correct
 # Fase 8 (ADR-019, changeset #84): puerta única de escritura de telemetría —
 # registrada bajo el nombre tipado de la changespec (pattern_usage_log).
 OPERACIONES["pattern_usage_log"] = tgd_telemetry.op_pattern_usage_log
@@ -385,6 +64,10 @@ OPERACIONES["absorcion_abrir"] = tgd_telemetry.op_absorcion_abrir
 OPERACIONES["absorcion_cerrar"] = tgd_telemetry.op_absorcion_cerrar
 # C2 (ADR-074): registro de capacidades (op en telemetria por techo de exports)
 OPERACIONES["capability_upsert"] = tgd_telemetry.op_capability_upsert
+# H-Q · retiro event-sourced de entidades (ADR-010: sin DELETE físico).
+OPERACIONES["entity_retire"] = __import__("tgd_graph").op_entity_retire
+# Reparación de trazabilidad del proof de specs ya aplicadas (prioridad 2026-12-06).
+OPERACIONES["spec_proof_link"] = __import__("tgd_graph").op_spec_proof_link
 
 
 # ══════════════════════════════ motor transaccional ══════════════════════════════
@@ -418,7 +101,10 @@ CREATE TABLE IF NOT EXISTS debts (
   motivo    TEXT NOT NULL,
   fecha     TEXT NOT NULL,
   plazo     TEXT,
-  estado    TEXT NOT NULL DEFAULT 'declarada' CHECK (estado IN ('declarada','revisada','cerrada'))
+  estado    TEXT NOT NULL DEFAULT 'declarada' CHECK (estado IN ('declarada','revisada','cerrada')),
+  dueno     TEXT NOT NULL DEFAULT 'Propietario',
+  firma     TEXT,
+  firmada_en TEXT
 );
 """
 
@@ -592,7 +278,59 @@ def hash_previo_publicado(conn) -> str:
     return fila[0]
 
 
-def aplicar_spec(spec: dict, log=print):
+def _decisiones_nuevas_sin_arista(conn, spec):
+    """Prevención de la clase H07 (ADR nuevo sin arista): en una spec de motor
+    (contract_sync) toda decision_upsert NUEVA debe traer su dependency_add en
+    la MISMA spec. Sin esto, cada ciclo pagaba un changeset extra (#658, #660,
+    #666, #668, #670). El amend rechaza ANTES del COMMIT; el aborto consume id
+    pero no paso."""
+    nuevas, edges = [], set()
+    for op in spec.get("operations", []):
+        if not isinstance(op, dict):
+            continue
+        if op.get("op") == "decision_upsert" and op.get("id"):
+            if conn.execute("SELECT 1 FROM decisions WHERE id=?",
+                           (op["id"],)).fetchone() is None:
+                nuevas.append(op["id"])
+        if op.get("op") == "dependency_add":
+            for e in op.get("edges", []) or []:
+                if isinstance(e, dict) and e.get("origen"):
+                    edges.add(e["origen"])
+    return [x for x in nuevas if x not in edges]
+
+
+def _resolver_propuesta_pendiente(cur, patron_id, operation_type,
+                                  campos, changeset, ttl_cs=200):
+    """H8 (OPT-H8-B): decide si el par EXACTO (patrón, op, campos divergentes)
+    ya está representado en pattern_proposals. Aceptada → no se re-emite;
+    pendiente reciente → no se re-emite; pendiente con más de ttl_cs
+    changesets → se cierra con razón (TTL del MISMO par) y se permite una
+    nueva. No borra: marca rechazada con motivo. Una variante con otros
+    campos siempre devuelve False (negativo de propuesta nueva)."""
+    import json as _json
+    for _id, _prop, _estado, _cs in cur.execute(
+            "SELECT id, proposal, estado, changeset_origen FROM pattern_proposals "
+            "WHERE estado IN ('aceptada','pendiente') "
+            "AND json_extract(proposal,'$.patron_id')=?", (patron_id,)):
+        try:
+            _p = _json.loads(_prop)
+        except ValueError:
+            continue
+        if (_p.get("operation_type") != operation_type
+                or list(_p.get("campos_divergentes") or []) != list(campos)):
+            continue
+        if (_estado == "pendiente" and _cs is not None
+                and int(_cs) < int(changeset) - int(ttl_cs)):
+            cur.execute(
+                "UPDATE pattern_proposals SET estado='rechazada', "
+                "motivo_rechazo=? WHERE id=? AND estado='pendiente'",
+                ("TTL_PAR: >%d changesets pendiente (H8)" % int(ttl_cs), _id))
+            continue
+        return True
+    return False
+
+
+def aplicar_spec(spec: dict, log=print, checkpoint_control=None):
     """Aplica una changespec completa en una transacción atómica. Devuelve
     (h0, h1, changeset_id, n_operaciones).
     Fase 7.5 (NEW-K, STATE_OUTDATED-TOCTOU — Oleada A): h0 se lee DENTRO del
@@ -603,6 +341,43 @@ def aplicar_spec(spec: dict, log=print):
     IMMEDIATE ya tomado, la lectura de h0 es serializada por el bloqueo de
     escritura de SQLite: el segundo escritor ve el estado POST-commit del
     primero y su guardia STATE_OUTDATED dispara (exit 3, re-redactar)."""
+    if "sandbox" not in str(os.environ.get("TGD_RAIZ","")).lower():
+        import json as _j
+        import pathlib as _p
+        _cp = _p.Path(__file__).resolve().parents[2] / "estado" / "CHECKPOINT_VERAZ.json"
+        try:
+            _c = _j.loads(_cp.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            _c = {}
+        # La fuente de verdad del GSH es ssot_meta: el CHECKPOINT_VERAZ es un
+        # snapshot que puede quedar stale entre el spec y el amend (race del
+        # arbitro). Se coteja el GSH vivo, no el snapshot.
+        _gsh_vivo = None
+        try:
+            import sqlite3 as _sqmeta
+            _cmeta = _sqmeta.connect(C.DB_PATH)
+            _fila_meta = _cmeta.execute(
+                "SELECT value FROM ssot_meta WHERE key='GLOBAL_STATE_HASH'").fetchone()
+            _cmeta.close()
+            _gsh_vivo = _fila_meta[0] if _fila_meta else None
+        except Exception:
+            _gsh_vivo = None
+        if spec.get("expect_hash") is None:
+            # La pared re-ejecutada registra el rechazo en preflight_rejects
+            # (P24.10 exige aborto visible); la guardia no lo enmascara.
+            pass
+        elif _gsh_vivo is not None:
+            if _gsh_vivo != spec.get("expect_hash"):
+                raise RuntimeError("STATE_OUTDATED: el expect_hash no coincide con el "
+                                   "GSH vivo — re-redactar contra el padre publicado")
+        elif _c and _c.get("gsh") != spec.get("expect_hash"):
+            raise RuntimeError("STATE_OUTDATED: el expect_hash no coincide con el "
+                               "checkpoint — re-redactar contra el padre publicado")
+        _r = spec.get("contract_sync") or any(
+            isinstance(o, dict) and o.get("op") == "pattern_upsert"
+            for o in spec.get("operations", []))
+        if _c and (_c.get("validate") or {}).get("veredicto") != "VERDE" and not _r:
+            raise RuntimeError("ESTADO_NO_VERDE")
     conn = C.connect()
     # F15 (D13P-07, ADR-026 §2): PREFLIGHT_GATE_OBLIGATORIO — la pared corre
     # ANTES de abrir la transacción: sin el lock de escritura en la mano, el
@@ -625,6 +400,19 @@ def aplicar_spec(spec: dict, log=print):
                             "aplica nada sin preflight (D13P-07, ADR-026 §2)")
     log("[GATE] preflight re-ejecutado sobre la MISMA spec: APROBADO — la puerta "
         "no abre sin pared (D13P-07, ADR-026 §2)")
+    _jev_sha = hashlib.sha256(_txt.encode("utf-8")).hexdigest()
+    _jev_agente = os.environ.get("TGD_AGENTE_ID") or spec.get("agente_id") or "amend@motor"
+    _jev = _iw125.auto_advisory(conn, _txt, _jev_sha, spec.get("expect_hash"), _jev_agente)
+    log(f"[JEV] advisory={_jev.get('advisory')} estado={_jev.get('estado')} "
+        f"receipt={_jev.get('receipt_id', '-')} — no resucita preflight rechazado")
+    if spec.get("contract_sync"):
+        _sin_arista = _decisiones_nuevas_sin_arista(conn, spec)
+        if _sin_arista:
+            raise RuntimeError(
+                f"DECISION_SIN_ARISTA: decisión(es) nueva(s) {_sin_arista[:4]} sin "
+                "arista en la MISMA spec — el nodo quedaría huérfano (H07) y exigiría "
+                "un changeset extra; agregar dependency_add {origen: <id>, destino: "
+                "<nodo>, tipo_arista: ...} (clase #658/#660/#666/#668/#670)")
     log("[TX] BEGIN IMMEDIATE · guardia NEW-K: el hash se lee DENTRO del bloqueo de escritura")
     abrir_tx(conn)
     # F21 (ADR-031 §registro): el diario del análisis de impacto nace con este
@@ -661,6 +449,11 @@ def aplicar_spec(spec: dict, log=print):
     _preparar_schema_v11(conn)
     import tgd_capability_registry as _reg_c2
     _reg_c2.preparar_schema_v12(conn)
+    # DEUDA-732-DU (ADR-DEBT-SIGNED-1236): migración v13 — dueño y sello de
+    # estado por deuda, con backfill administrativo honesto (sin firma humana).
+    preparar_schema_v13(conn)
+    # Correcciones append-only de enlaces de tareas (schema v14).
+    preparar_schema_v14(conn)
     # F22-Q-T10 (ADR-050): migración v12 — separación de funciones (I1/I5 +
     # firma del diario). Idempotente, en la sesión del motor, patrón v6/v7/v8.
     _t10c = lambda t: {r[1] for r in conn.execute(f"PRAGMA table_info({t})")}
@@ -687,7 +480,17 @@ def aplicar_spec(spec: dict, log=print):
     h0 = hash_previo_publicado(conn)
     log(f"[TX] hash del padre bajo bloqueo: {h0}")
     cur = conn.cursor()
+    _iw125.preparar_excepciones(conn, cur)
+    _iw125.preparar_compatibilidad(conn)
+    _iw125.preparar_cache(conn, cur, h0)
+    # V17 (EVAL3/N6): el modelo de recibo externo nace por migración dentro
+    # de la tx; las columnas viven en el diario deliverables (fuera del GSH).
+    __import__("tgd_delivery").preparar_schema_v17(conn)
+    snapshots_rollback = []
     try:
+        # v15 entra DENTRO del try que hace conn.rollback(): ni DDL, metadatos,
+        # génesis ni triggers sobreviven a un fallo de migración.
+        preparar_schema_v15(conn, control_sesiones=checkpoint_control)
         # guard STATE_OUTDATED (PDR-011): la spec declara el hash que el redactor
         # vio; la comparación ocurre con el bloqueo de escritura en la mano.
         # Fase 10 (A10-H01, enmienda ADR-010 changeset #110 — endurecimiento
@@ -737,7 +540,9 @@ def aplicar_spec(spec: dict, log=print):
             if tipo not in OPERACIONES:
                 raise RuntimeError(f"operación desconocida: {tipo!r} (fail-closed; "
                                    f"válidas: {', '.join(sorted(OPERACIONES))})")
-            OPERACIONES[tipo](cur, op)
+            resultado_op = OPERACIONES[tipo](cur, op)
+            if isinstance(resultado_op, dict) and resultado_op.get(CHECKPOINT_SNAPSHOT_ROLLBACK):
+                snapshots_rollback.append(resultado_op[CHECKPOINT_SNAPSHOT_ROLLBACK])
             n += 1
             resumen = op.get("id") or op.get("code") or op.get("store_id") or op.get("etiqueta") \
                 or op.get("edges", [{}])[:1] and (op.get("edges", [{}])[0].get("origen", "")
@@ -746,7 +551,7 @@ def aplicar_spec(spec: dict, log=print):
         # re-anclar contratos si la spec lo pide (contratos son tablas gobernadas:
         # deben refrescar DENTRO de la misma transacción que cambia el código)
         if spec.get("contract_sync"):
-            tgd_contract_scan.sincronizar(conn, os.path.dirname(os.path.abspath(__file__)))
+            _iw125.sincronizar_contratos(conn, os.path.dirname(os.path.abspath(__file__)))
             log(f"[TX]   op {n + 1:02d} · contract_sync (AST re-anclado)")
             n += 1
         # F22-Q-T10 (ADR-050): la firma del diario — el changeset aplicado
@@ -813,6 +618,12 @@ def aplicar_spec(spec: dict, log=print):
                     "WHERE patron_id=? AND (last_success_cs IS NULL OR last_success_cs < ?)",
                     (_cs16, _cs16, _pid16, _cs16))
             for _ot16, _pid16, _dv16 in _props16:
+                # H8 (OPT-H8-B): dedup EXACTO del par (patrón, op, campos) sobre
+                # aceptadas y pendientes, con TTL solo del mismo par. Sustituye
+                # el LIKE '%patron_id%' que re-insertaba en cada changeset:
+                # 537 filas extra en la ventana 1600-1875.
+                if _resolver_propuesta_pendiente(cur, _pid16, _ot16, _dv16, _cs16):
+                    continue
                 cur.execute(
                     "INSERT INTO pattern_proposals (proposal, changeset_origen, scope, "
                     "proyecto_id) VALUES (?,?,?,?)",
@@ -823,37 +634,12 @@ def aplicar_spec(spec: dict, log=print):
             if _exitos16 or _props16:
                 log(f"[F16] formas: {len(_exitos16)} éxito(s) deduplicado(s) por "
                     f"(patrón, changeset) · {len(_props16)} propuesta(s) de variante")
-        # F21 (ADR-031 §registro): el análisis verificado por la pared queda
-        # registrado como evento gobernado — el MOTOR escribe la respuesta del
-        # grafo (tocados, dependientes, no visibles), no la afirmación de la
-        # spec: consultable por SELECT sobre el diario, changeset a changeset.
-        # Inline sin función nueva (29/30 exports — techo F13 respetado).
-        _imp21 = (_sal or {}).get("impacto") or {}
-        for _n21, _v21 in sorted(_imp21.get("tocados", {}).items()):
-            cur.execute("INSERT INTO impact_analyses (changeset_id, rol, nodo, via) "
-                        "VALUES (?,?,?,?)", (int(cs_previsto), "tocado", _n21, _v21))
-        for _n21, _deps21 in sorted(_imp21.get("dependientes", {}).items()):
-            for _d21 in _deps21:
-                cur.execute("INSERT INTO impact_analyses (changeset_id, rol, nodo, via) "
-                            "VALUES (?,?,?,?)", (int(cs_previsto), "dependiente", _d21,
-                                                 f"grafo:{_n21}"))
-        for _m21 in _imp21.get("no_visibles_requeridos", []):
-            cur.execute("INSERT INTO impact_analyses (changeset_id, rol, nodo, via) "
-                        "VALUES (?,?,?,?)", (int(cs_previsto), "no_visible", _m21,
-                                             "contract_sync:drift"))
-        for _t21, _v21 in _imp21.get("no_visibles_por_tipo", []):
-            cur.execute("INSERT INTO impact_analyses (changeset_id, rol, nodo, via) "
-                        "VALUES (?,?,?,?)", (int(cs_previsto), "no_visible_por_tipo",
-                                             _t21, _v21))
-        # F22-C (CS-B, ADR-035): la respuesta TRANSITIVA del grafo también
-        # es evento gobernado — el motor registra la clausura filtrada que
-        # la pared exigió (rol dependiente_transitivo, via con total/tope).
-        _tot21 = int(_imp21.get("nodos_transitivos_total", 0) or 0)
-        for _n21 in _imp21.get("nodos_transitivos", []):
-            cur.execute("INSERT INTO impact_analyses (changeset_id, rol, nodo, via) "
-                        "VALUES (?,?,?,?)", (int(cs_previsto),
-                                             "dependiente_transitivo", _n21,
-                                             f"clausura_filtrada:{_tot21}/tope34"))
+        # F21 (ADR-031) + 125: impacto calculado y, si no hay filas, impacto
+        # declarado. Escrituras extraídas a tgd_instrument_write por el límite
+        # F13 (DEUDA-DIVISION-AMEND); el comportamiento es idéntico.
+        _iw125.registrar_impacto(cur, int(cs_previsto),
+                                 (_sal or {}).get("impacto") or {},
+                                 spec.get("impacto") or {})
         # F22-G (ADR-033, ADR-034): el motor deriva del SSoT los nodos y
         # aristas que esta spec hace visibles (criteria_insert, contract_sync)
         # — ANTES de fijar h1: lo derivado entra al GLOBAL_STATE_HASH y es
@@ -875,26 +661,31 @@ def aplicar_spec(spec: dict, log=print):
             if _rep_g:
                 log(f"[GRAFO] reparación F22-I (ADR-037): {_rep_g} arista(s) "
                     "'usa' re-derivadas de contracts.conexiones")
-        # F22-I (ADR-038 §OBS-1): si el taller (o una copia de batería que
-        # declara su entrega) tiene registrada una entrega cuyo GSH == h0
-        # (el padre de ESTE commit), la entrega avanza con el commit — el
-        # taller sigue "entregándose a sí mismo" entre empaquetados reales;
-        # OBS-1 no se rompe por el flujo legítimo de trabajo. El registro
-        # manual (empaquetado/restore) queda como fuente primaria.
+        # #105: la entrega NO avanza con el commit (OBS-1 sin tautolog?a).
+        # 125: sesión de contexto por changeset (extraída a módulo por F13).
+        _iw125.registrar_contexto(cur, int(cs_previsto), spec)
         h1 = C.state_hash(conn)
-        if C.tabla_existe(conn, "deliverables"):
-            cur.execute("UPDATE deliverables SET gsh=?, changeset_id=? "
-                        "WHERE gsh=?", (h1, int(cs_previsto), h0))
         cur.execute("UPDATE changesets SET state_hash_after=? WHERE id=?",
                     (h1, int(cs_previsto)))
         cur.execute("UPDATE ssot_meta SET value = ? WHERE key = 'GLOBAL_STATE_HASH'", (h1,))
+        # La sesión AMEND nace EN_CURSO; se cierra con el GSH final y, en v15,
+        # CORE la sella en la misma transacción. Una PAUSA con GSH NULL es inválida.
+        _iw125.cerrar_sesion_contexto(conn, int(cs_previsto), "PAUSA", h1)
         cerrar_tx(conn)
+        snapshots_rollback.clear()  # los snapshots ya están comprometidos con la TX
         cs = conn.execute("SELECT MAX(id) FROM changesets").fetchone()[0]
         log(f"[TX] COMMIT · changeset #{cs} · {n} operaciones · hash final: {h1}")
         C.checkpoint_cerrado(conn)
         return h0, h1, cs, n
     except Exception as exc:
         conn.rollback()
+        if snapshots_rollback:
+            try:
+                limpiar_snapshots_checkpoint(conn, snapshots_rollback)
+                log(f"[TX] snapshots checkpoint compensados: {len(snapshots_rollback)}")
+            except Exception as cleanup:
+                log(f"[TX] {cleanup} — el abort prevalece; la raíz firmada delata el residuo")
+        snapshots_rollback.clear()
         log(f"[TX] ROLLBACK TOTAL ({type(exc).__name__}: {exc})")
         # Fase 12 (A11-H01, exception-safe): la v11 llamaba al juez con la
         # spec que provocó el aborto; si esa spec era malformada (sin
@@ -967,14 +758,20 @@ def main():
     ap.add_argument("spec", help="ruta del changespec JSON")
     ap.add_argument("--expect-hash", default=None,
                     help="hash de estado que el redactor vio; si difiere, STATE_OUTDATED (exit 3)")
+    ap.add_argument("--checkpoint-control", default=None,
+                    help="CONTROL_SESIONES autorizado para el backfill legado de v15")
     args = ap.parse_args()
     with open(args.spec, encoding="utf-8") as f:
         spec = json.load(f)
     if args.expect_hash:
         spec["expect_hash"] = args.expect_hash
     try:
-        aplicar_spec(spec)
+        aplicar_spec(spec, checkpoint_control=args.checkpoint_control)
     except RuntimeError as exc:
+        # Un aborto nunca es invisible: el codigo estable va a stderr para
+        # que la bateria y el operador distingan "no aborto" de "aborto por
+        # otra causa".
+        print("ABORT: " + str(exc), file=sys.stderr)
         if "STATE_OUTDATED" in str(exc) or "SPEC_SIN_EXPECT_HASH" in str(exc):
             sys.exit(3)
         sys.exit(1)

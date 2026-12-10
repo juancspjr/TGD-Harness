@@ -1,0 +1,81 @@
+{
+ "nota": "C05 reparada: COMPLETA 9/9; el seed re-siembra estados vigentes (#629)",
+ "criterios_estado": {
+  "CRIT-065-1": [
+   "EJECUTADO",
+   "PROOF_626_C05_9.log / PROOF_629"
+  ],
+  "CRIT-065-1-V2": [
+   "EJECUTADO",
+   "PROOF_626_C05_9.log / PROOF_629"
+  ],
+  "F12-JEV-GUARD-TOTAL": [
+   "EJECUTADO",
+   "PROOF_626_C05_9.log / PROOF_629"
+  ],
+  "JEV_BANDA_UMBRAL": [
+   "EJECUTADO",
+   "PROOF_626_C05_9.log / PROOF_629"
+  ],
+  "JEV_CUARENTENA_LIBERABLE": [
+   "EJECUTADO",
+   "PROOF_626_C05_9.log / PROOF_629"
+  ],
+  "JEV_EJE_CRITERIOS": [
+   "EJECUTADO",
+   "PROOF_626_C05_9.log / PROOF_629"
+  ],
+  "JEV_EVIDENCIA_COMPLETA": [
+   "EJECUTADO",
+   "PROOF_626_C05_9.log / PROOF_629"
+  ],
+  "JEV_FAIL_OPEN_CAPA": [
+   "EJECUTADO",
+   "PROOF_626_C05_9.log / PROOF_629"
+  ],
+  "JEV_PISO_DETERMINISTA": [
+   "EJECUTADO",
+   "PROOF_626_C05_9.log / PROOF_629"
+  ],
+  "CRIT-034-11": [
+   "EJECUTADO",
+   "PROOF_629_C05_SEED.log"
+  ]
+ },
+ "capacidades": [
+  {
+   "id": "C05",
+   "nombre": "JEV como selector de rutas",
+   "capa": 3,
+   "adrs": [
+    "ADR-021",
+    "ADR-044",
+    "ADR-065"
+   ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "jev_ok score 0.59 (PASA) + sonda benigna 0.07 / hostil 0.99",
+   "gsh_prueba": "d5ac77abd3c995466d799d04656fb293f58b218dc8b4a0d4dde22aa31d11595e",
+   "ventana": "9/9 criterios EJECUTADO; jev 13>=7, broker 8=8 (C1_7_FORMAS); 0 lectores PDR-041; endpoint externo con techo del Propietario 2026-11-19",
+   "motivo_estado": "C05 COMPLETA 9/9: los criterios internos estan ejecutados; el endpoint real 401/403 queda como techo externo declarado (razon+ventana+precedente A13-N06), no bloquea la gobernanza interna",
+   "elements_ref": null,
+   "criteria": [
+    "CRIT-065-1",
+    "CRIT-065-1-V2",
+    "F12-JEV-GUARD-TOTAL",
+    "JEV_BANDA_UMBRAL",
+    "JEV_CUARENTENA_LIBERABLE",
+    "JEV_EJE_CRITERIOS",
+    "JEV_EVIDENCIA_COMPLETA",
+    "JEV_FAIL_OPEN_CAPA",
+    "JEV_PISO_DETERMINISTA"
+   ],
+   "modules": [
+    "01_Motor_SSoT/tgd_jev_api.py"
+   ],
+   "checks": [],
+   "ops": [],
+   "edges": []
+  }
+ ]
+}

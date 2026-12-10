@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Autoriza: ADR-014, ADR-015, ADR-016
 # -*- coding: utf-8 -*-
 # tgd_package.py — P7: empaquetado de auditoría con prueba de aceptación y
 # batería adversarial (la batería vive en tgd_battery.py desde #42). Flujo v6
@@ -171,11 +172,21 @@ def _valores_externos(salida_zip):
     print("=" * 78)
 
 
+def _correr_bateria(workers=1):
+    """Serial por defecto; paralelo solo si el invocador lo pide (H1)."""
+    if workers and int(workers) > 1:
+        import tgd_battery_parallel as _P
+        return _P.pruebas_paralelas(int(workers))
+    return pruebas_activas()
+
+
 def main():
     ap = argparse.ArgumentParser(description="Empaquetado de auditoría TGD con prueba de aceptación")
     ap.add_argument("--salida", default=os.path.join(os.path.dirname(RAIZ), "TGD_Audit_Package_v6.zip"))
     ap.add_argument("--solo-pruebas", action="store_true",
                     help="solo corre la batería adversarial sobre copias (no re-empaqueta)")
+    ap.add_argument("--workers", type=int, default=8,
+                    help="pruebas de batería en procesos paralelos (default 8; 1 = serial)")
     ap.add_argument("--solo-zip", action="store_true",
                     help="re-empaqueta sin re-correr aceptación/batería/ataques: para incluir "
                          "evidencia viva acumulada DESPUÉS de una corrida completa (tgd_logs_v6_fix "
@@ -184,7 +195,7 @@ def main():
     os.makedirs(EVID, exist_ok=True)
 
     if args.solo_pruebas:
-        conformes, total, _ = pruebas_activas()
+        conformes, total, _ = _correr_bateria(args.workers)
         sys.exit(0 if conformes == total else 1)
 
     if args.solo_zip:
@@ -229,7 +240,7 @@ def main():
             sys.exit(1)
 
     # 3) batería adversarial sobre copias (evidencia acumulativa)
-    conformes, total, _ = pruebas_activas()
+    conformes, total, _ = _correr_bateria(args.workers)
     if conformes != total:
         print(f"[PKG] ABORT: la batería adversarial no es {total}/{total}; nada se empaqueta (fail-closed).")
         sys.exit(1)

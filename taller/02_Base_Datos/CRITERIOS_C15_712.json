@@ -1,0 +1,60 @@
+{
+ "criterios_estado": {
+  "DOCS_MISSING": [
+   "EJECUTADO",
+   "PROOF_712_C15.log: 56/56 contratos con refs_nivel1 que resuelven a decisiones accepted; mutar una cita -> 55/56 y bad=1; contract_scan cubre hash de código, no esta resolución"
+  ],
+  "HIERARCHY_VIOLATION": [
+   "EJECUTADO",
+   "PROOF_712_C15.log: broker: herramienta declarada -> ADR-043; skill que invoca el núcleo sin declarar -> BROKER_NO_DECLARADA"
+  ],
+  "LEVEL1_DIRECT_WRITE": [
+   "EJECUTADO",
+   "PROOF_712_C15.log: check_f08 verde; flujo ajeno al registro canónico D1 -> DOUBLE_WRITE / LEVEL1_DIRECT_WRITE"
+  ],
+  "NUMBERING_GAP": [
+   "TECHO_DECLARADO",
+   "TECHO: razon: 11 huecos históricos de ADR (29,36,40,41,54,55,62,63,83,115,119) retirados antes de la disciplina append-only; no se rellenan con registros fabricados · ventana: 2026-12-31 · precedente: ADR-025/A13-N06 — la consulta sí puede fallar: insertar ADR-999 eleva los huecos de 11 a 838"
+  ],
+  "RECORD_SCHEMA_INVALID": [
+   "EJECUTADO",
+   "PROOF_712_C15.log: tgd_audit --verificar VERDE; spec sin expect_hash -> PREFLIGHT_SIN_EXPECT_HASH"
+  ],
+  "STATE_UNKNOWN": [
+   "EJECUTADO",
+   "PROOF_712_C15.log: alfabeto vivo=['accepted'] en la base; insertar estado NO_EXISTE -> CHECK/constraint aborta"
+  ],
+  "SUPERSEDE_MISSING": [
+   "EJECUTADO",
+   "PROOF_712_C15.log: sin huérfanos; reemplazo roto ADR-997 detectado; par bidireccional ADR-996<->997 -> 0 huérfanos"
+  ]
+ },
+ "capacidades": [
+  {
+   "id": "C15",
+   "nombre": "gestión de decisiones",
+   "capa": 1,
+   "adr_autoriza": "ADR-000,ADR-001,ADR-006,ADR-050",
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "PROOF_712_C15.log",
+   "gsh_prueba": "960c18849824a0875cbd6b42f9cb0a053127c6ff277802a16879fabbecff6c8b",
+   "ventana": "83 decisiones; 54 con criterios",
+   "motivo_estado": "C15 12/12 cubiertos: 11 EJECUTADO + 1 TECHO medido (NUMBERING_GAP, 11 huecos históricos con razón/ventana/precedente); funcional VERDE sin cambio (ya era VERDE en #711)",
+   "elements_ref": null
+  },
+  {
+   "id": "C11",
+   "nombre": "documentación gestionada por modificación de archivos",
+   "capa": 5,
+   "adr_autoriza": "",
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "PROOF_711_BASELINE_C11.log",
+   "gsh_prueba": "4d5ce27a0f96aefecce6024991b168c5d010a6c7c65d485ee4a856721b5cb16a",
+   "ventana": "16/16 vistas; biyeccion; gate 61/61 #599; zip 85d38a75",
+   "motivo_estado": "C11 22/22 cubiertos (21 EJECUTADO + 1 TECHO CRIT-067-1); los 6 criterios restantes se ejecutaron en #711 con negativa propia",
+   "elements_ref": null
+  }
+ ]
+}

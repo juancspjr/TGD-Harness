@@ -1,0 +1,302 @@
+﻿C:\Python315\python.exe : ==============================================================================
+En línea: 1 Carácter: 71
++ ... tion).Path; C:\Python315\python.exe -B 01_Motor_SSoT\tgd_validate.py  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (===============...===============:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+TGD ┬À tgd_validate.py ÔÇö auditor├¡a forense del SSoT (fase 8: hallazgos + filtros DFD + H01ÔÇôH08 + NEW-01/02/03 + 
+NEW-04 DOMINIO_ANCLADO + NEW-05 MEMORIA_ANCLADA + NEW-06 USO_GOBERNADO ÔÇö binding-driven, ADR-017/018/019)
+GLOBAL_STATE_HASH: 56b5c1a9542525018033cc50614f4da857280b4d749ad388c2f68a3b8e7c0f01
+==============================================================================
+[VERDE] F01    [CUMPLIMIENTO] Matem├ítica del diccionario a nivel RUTA (H04/H05)
+         100 rutas en figura = 100 rutas en diccionario ┬À multiconjunto de rutas id├®ntico: ni duplicadas, ni sin 
+dibujar, ni sin entrada
+[VERDE] F02    [CUMPLIMIENTO] ├ütomo hu├®rfano: regla general (todo ├ítomo usado est├í definido)
+         todo token usado en flujos activos est├í definido (├ítomo ┬º7, registro de almac├®n o literal del dominio); 0 
+hu├®rfanos
+[VERDE] F03    [DECLARACION] Bypass de seguridad MCP vs Skill (binding decision_absorcion)
+         cerrado: ADR-011 declara que todo MCP con capacidad pasa por el Gate de Absorci├│n
+[VERDE] F04    [DECLARACION] Ceguera de GraphFlow (fail-closed, bindings)
+         fail-closed declarado en PDR-003 con criterio GRAPH_FAIL_CLOSED: si el grafo no valida, corren TODOS los tests
+[VERDE] F05    [DECLARACION] Almac├®n derivado reconstruible desde su fuente (bindings)
+         homologados: D5 declara ser fuente ├║nica de reconstrucci├│n, D8 declara reconstruible y el grafo lleva la 
+arista D5 -deriva-> D8
+[VERDE] F06    [DECLARACION] Despliegue N1: qui├®n llena el registro inicial (binding)
+         definido en PDR-008: el registro inicial de skills y decisiones se llena en N0/N1 antes de encender el gate
+[VERDE] F07    [DECLARACION] Juez independiente en el DFD (bindings gate/juez/acta)
+         el juez P8 existe con sus flujos: P6.3 ÔåÆ P8 (acta sin firmar) y P8 ÔåÆ D6 (acta firmada). El Gate calcula, 
+el Juez firma
+[VERDE] F08    [DECLARACION] Escritura ilegal al registro can├│nico (bindings)
+         todas las escrituras a D1 salen de P1 (escritor ├║nico respetado)
+[VERDE] F09    [CUMPLIMIENTO] Caja negra de contratos (generador AST)
+         83 contrato(s) generado(s) por tgd_contract_scan.py (AST de Python: ast.parse + walk), con hash de c├│digo y 
+refs al Nivel 1
+[VERDE] F10    [DECLARACION] Hu├®rfano README (proceso generador, bindings)
+         el generador P9 existe con su flujo P9 ÔåÆ P7 (README regenerado ingresa al acta/publicaci├│n)
+[VERDE] F11    [DECLARACION] Acta sin hash de la evidencia (bindings)
+         el acta (D6/acta) incluye evidencia ( raiz_firmada + { entrada_evidencia } ): cada veredicto cita la ra├¡z 
+Merkle y las entradas que lo respaldan
+[VERDE] F12    [DECLARACION] Cola humana sin almac├®n (binding)
+         el almac├®n D9 (cola de revisi├│n humana) existe con flujos que lo alimentan
+[VERDE] F13    [DECLARACION] L├¡mite de fan-out declarado con criterio (bindings)
+         ADR-003 declara l├¡mite m├íximo de fan-out con criterio CONTRACT_FANOUT_EXCEEDED
+[VERDE] F14    [DECLARACION] Pausa invisible (notificaci├│n al propietario, bindings)
+         la pausa por desv├¡o emite 'notificaci├│n de pausa' (P6.2 ÔåÆ E2): el propietario se entera en el acto
+[VERDE] A01    [DECLARACION] Bucle infinito del test (ef├¡mero vs producto, binding)
+         resuelto en PDR-009: los tests del propio gate son ef├¡meros (se regeneran por ciclo, no son c├│digo de 
+producto) y el gate se prueba con un doble en memoria
+[VERDE] A02    [DECLARACION] Carrera del grafo (bloqueo del lector, bindings)
+         el turno de lectura exige el flujo 'grafo sincronizado' (D7 ÔåÆ P4): el lector se bloquea hasta la 
+sincronizaci├│n
+[VERDE] A03    [DECLARACION] Cuello de botella humano (SLA/fallback, bindings)
+         resuelto en PDR-010: SLA para conflictos, con escalado y decaimiento del flujo (no del sistema) y criterio 
+HUMAN_SLA_EXPIRED
+[VERDE] A04    [DECLARACION] Gate ciego a objeciones (bindings)
+         las objeciones entran a P6.1 como insumo obligatorio, con criterio GATE_BLIND_TO_OBJECTIONS: sin disenso 
+evaluado no hay veredicto
+[VERDE] H01    [CUMPLIMIENTO] Vistas editadas a mano (tabla views + regeneraci├│n)
+         biyecci├│n: 16 publicadas = 16 regenerables = 16 archivos en disco (conjuntos id├®nticos, cualquier 
+extensi├│n) ┬À tabla views: los archivos entregados coinciden con su sha256 registrado y todos est├ín publicados ┬À 
+regeneraci├│n: las vistas del paquete son byte a byte la funci├│n pura del estado
+[VERDE] H02    [CUMPLIMIENTO] SSOT_META_STALE + cadena changesets + guard TX_OWNER
+         ssot_meta.GLOBAL_STATE_HASH coincide con el recalculado ┬À changeset #2060 hash_after coincide con el estado 
+actual ┬À cadena de transacciones continua (2060 eslabones, sin cortes, ids consecutivos sin huecos) ┬À guard total: 
+147 disparadores sobre 49 tablas (26 gobernadas + 23 diarios; instalado)
+[VERDE] H06    [CUMPLIMIENTO] Dependencias con extremos declarados, sin ciclos (DEP_ENDPOINT_UNDECLARED)
+         todo extremo de las 1625 aristas activas es un nodo declarado y el grafo es ac├¡clico en autoridad (las 
+aristas deprecadas decaen con motivo, no se borran) ┬À 22 ciclo(s) de acoplamiento real 'usa' entre m├│dulos 
+declarados (imports rec├¡procos del motor, ADR-037 ┬ºciclos ÔÇö medidos y declarados, no ocultos)
+[VERDE] H07    [CUMPLIMIENTO] Grafo sin hu├®rfanos (GRAPH_ORPHAN, ADR-004)
+         los 1160 nodos declarados (procesos, almacenes, decisiones y entidades) participan del grafo de impacto: cero 
+hu├®rfanos (GRAPH_ORPHAN limpio)
+[VERDE] H08    [CUMPLIMIENTO] Escritores declarados vs reales (store_writers)
+         todo escritor real por flujos tiene su fila en store_writers y stores.writer es escritor primario con flujo 
+activo
+[VERDE] NEW-01 [CUMPLIMIENTO] Guard total + token TX_OWNER + sello application_id (ADR-015)
+         guard total: 163 disparadores = 163 esperados por el motor (26 tablas gobernadas + 23 diarios ├ù 3, 
+verificados nombre a nombre y SQL a SQL contra tgd_common) ┬À sello de procedencia 0x54474433 presente ┬À sin sesiones 
+colgantes: el bypass directo de NEW-01 (poner/commitear/borrar TX_OWNER, SQL suelto, changeset falso) aborta en la 
+base misma
+[VERDE] NEW-02 [CUMPLIMIENTO] Manifiesto firmado: HMAC antes de leer, anclas contra la DB (ADR-015)
+         firma HMAC-SHA256 verificada ANTES de leer; anclas conformes: estado 56b5c1a95425ÔÇª, sello, 90 contratos del 
+motor, 16 vistas, 26 tablas gobernadas, diario de changesets completo, diarios del juez anclados (prefijo de 
+defect_log, ssot_meta sin TX_OWNER, tabla views), 992 archivos de evidencia estable, pliego del auditor anclado (10 
+archivos: NEW-D) y herramientas de auditor├¡a ancladas (26 archivos: F4/ADR-053). El informativo (sha del archivo 
+binario, contadores vivos H09, evidencia viva DEUDA-H18) no es ancla por dise├▒o: crece con cada corrida del juez.
+[VERDE] NEW-03 [CUMPLIMIENTO] Coherencia de publicaciones: n_publicadas/n_rutas_distintas vs registro vivo (NEW-C, 
+fase 6)
+         registro de publicaciones coherente: 26 filas en views, 16 rutas can├│nicas distintas (Ôëñ 16 regenerables) 
+ÔÇö ancla NEW-03 verificada contra el registro vivo
+[VERDE] NEW-04 [DECLARACION] DOMINIO_ANCLADO: bindings requeridos sembrados, activos y resolviendo (ADR-017, fase 7.5)
+         dominio anclado: 50 bindings activos cubren los 28 requeridos por los 16 checks de dominio; cada valor 
+resuelve a un nodo existente del tipo declarado y cada ref_decision est├í accepted
+[VERDE] NEW-05 [CUMPLIMIENTO] MEMORIA_ANCLADA: si MEMORIA_GENERACION ÔëÑ 1, system_patterns estructuralmente v├ílida 
+(ADR-018, fase 7.5)
+         memoria anclada (generaci├│n 1): 89 patrones activos con taxonom├¡a cerrada, esquema JSON v├ílido, confianza 
+Ôêê [0,1] y origen hash presente ÔÇö la memoria consulta, nunca ejecuta (RI-8)
+[VERDE] NEW-06 [CUMPLIMIENTO] USO_GOBERNADO: telemetr├¡a V4 v├ílida y coherente con el diario (ADR-019, fase 8)
+         uso gobernado (V4): 26 fila(s) de telemetr├¡a sin dobles logs, sin patrones fantasma, sin PENDING 
+coherentes-con-diario, proyecto_id 8-hex an├│nimo; denominador 1978 outcome(s) sin huecos con n_usos recalculado ÔÇö 
+la telemetr├¡a consulta, el juez firma (RI-8, ADR-019)
+[VERDE] PREFLIGHT [CUMPLIMIENTO] PREFLIGHT_EVIDENCE_COMPLETA: dataset de intentos peligrosos jsonl Ôåö tabla espejo 
+(ADR-010 fase 11, #119/#120)
+         dataset de intentos peligrosos reconciliado: 272 l├¡nea(s) en el jsonl = MAX(id) de preflight_rejects ┬À 
+├║ltima l├¡nea con su reject_id y sha256 ÔÇö el archivo y la base se delatan mutuamente (invariante de fase 11, cero 
+p├®rdida de comportamiento)
+[VERDE] DFD-1  [CUMPLIMIENTO] Filtro ENTRADA: ├ítomo por flecha
+         todas las composiciones de flujos activos usan ├ítomos, registros o literales definidos
+[VERDE] DFD-2  [CUMPLIMIENTO] Filtro SALIDA: cero hu├®rfanos
+         todo proceso y todo almac├®n participa en al menos un flujo activo (cero hu├®rfanos)
+[VERDE] DFD-3  [DECLARACION] Filtro ESTADO: fail-closed (bindings)
+         fail-closed garantizado: grafo dudoso ÔçÆ corren todos los tests; desv├¡o ÔçÆ PAUSA con commit bloqueado y 
+notificaci├│n al propietario
+[VERDE] DFD-4  [CUMPLIMIENTO] Filtro SECUENCIA: flechas entre nodos declarados
+         toda flecha activa une nodos declarados (procesos, almacenes o entidades del SSoT): el orden es verificable
+[VERDE] DFD-5  [DECLARACION] Filtro RESPONSABILIDAD: sin duplicados, ├║ltima palabra definida (bindings)
+         sin procesos duplicados; escritor ├║nico de D1: P1; ├║ltima palabra del veredicto: juez distinto del gate que 
+calcula
+[VERDE] MONO   [CUMPLIMIENTO] SCHEMA_VERSION_MONOTONA: la versi├│n del esquema solo sube, jam├ís baja (A12-N01, 
+enmienda ADR-017 fase 12)
+         versi├│n de esquema mon├│tona: declarada v17, motor soporta hasta v17; las migraciones anclan la versi├│n 
+solo si es mayor (criterio F12-SCHEMA-MONOTONA, enmienda ADR-017 fase 12; check 36 de fase 13, A12-N01)
+[VERDE] OBS-1  [CUMPLIMIENTO] DELIVERED == RUNNING: el taller coincide con el ├║ltimo ZIP entregado registrado 
+(ADR-038 ┬ºOBS-1)
+         delivered ZIP TGD_Audit_Package_v34.zip (sha256 cc5048782ea9ÔÇª, GSH 00c977b2e2d7ÔÇª); DERIVA_ENTREGA=1 
+(changesets desde la entrega: 166); running 56b5c1a95425ÔÇª; APLICACION=1/1; DENOMINADOR=1 (├║ltima entrega 
+registrada, ZIP+sha+GSH verificados ahora)
+[VERDE] OBS-2  [CUMPLIMIENTO] DERIVATION == REALITY: graph_derivations recomputado contra contracts y el grafo real 
+(ADR-038 ┬ºOBS-2)
+         derivation == reality: 203 conexiones de contracts = 203 aristas usa activas; 204 filas del diario con nodos 
+existentes ÔÇö el grafo derivado coincide con su fuente (recomputado ahora, no confiado)
+[VERDE] OBS-3  [CUMPLIMIENTO] INTENT == SUCCESS: conteo POST-commit del diario vs grafo, no rowcount (ADR-038 ┬ºOBS-3)
+         intent == success: 204 fila(s) del diario verificadas POST-commit (SELECT COUNT del grafo, no rowcount) ÔÇö 
+el conteo declarado coincide con la realidad del grafo
+[VERDE] HONESTY [CUMPLIMIENTO] Sin desviaciones graves ni tareas fantasma al cerrar fase (F14 T4)
+         0 hallazgos abiertos ┬À 0 sesiones colgantes ┬À toda cita FASE_* apunta a un eslab├│n real ÔÇö la 
+completaci├│n de fase es honesta estructuralmente, no declarativa (F14 T4, ADR-026 ┬º4)
+[VERDE] PATTERN [CUMPLIMIENTO] PATTERN_CONFORMANCE: conformidad de forma post-umbral ÔÇö 3 c├│digos ROJO + 
+grandfathering (F16, ADR-027 ┬º3)
+         4588/4588 unidad(es) post-umbral (>739) examinadas contra 50 patr├│n(es) de forma: 0 divergencias ┬À 0 drift 
+┬À 7 regla(s) sem├íntica(s) ejecutables conformes ÔÇö el diario previo al umbral queda exento por ley (grandfathering, 
+ADR-027 ┬º3)
+[VERDE] SPEC-ANCLA [CUMPLIMIENTO] SPEC_DIARIO_ANCLADO: el diario de specs (changeset_spec) est├í firmado en el 
+manifiesto ÔÇö A10-redo sobre spec_json es ROJO (F22-L, ADR-039 ┬º3; gap medido en F22-K R.5.3)
+         SPEC-ANCLA: diario de specs firmado ┬À sha256 04aee0fb519af071ÔÇª (1896 specs)
+[VERDE] TALLER_WRITE_GOVERNED [CUMPLIMIENTO] Delta sin changeset en taller/ = ROJO (H-Q)
+         TALLER_WRITE_GOVERNED: 66 rutas gobernadas ┬À baseline cs #1988 ┬À 0 deltas
+[VERDE] TASKS  [CUMPLIMIENTO] TASKS_GOBERNANZA: tareas sin hu├®rfanas, completadas con evidencia, saltos con motivo, 
+horizonte p1 declarado (F22-L, ADR-039 ┬º2)
+         gobernanza de tareas: 1880 fila(s) (completada=1857 ┬À pendiente=17 ┬À saltada_con_declaracion=6); 3 
+correcci├│n(es) append-only; reglas i-v sin violaciones
+[VERDE] CONN-DECLARED [CUMPLIMIENTO] CONNECTIONS_DECLARED: toda implementaci├│n nueva declara conexiones 
+productorÔåÆconsumidoresÔåÆgate; ├¡ndice CONNECTIONS_INDEX coherente con los lectores SQL reales (F22-M-02 ┬À C09, 
+ADR-039 ┬º3-bis)
+         CONNECTIONS_DECLARED: 50 tablas cubiertas ┬À 16 nuevas post-umbral declaradas ┬À 0 exentas por grandfathering 
+(pre-257, motivo registrado en el ├¡ndice) ┬À alimenta_gate=39/150 ÔÇö la brecha capacidadÔåögate es visible y exigible
+[VERDE] CICLO-7-PUERTAS [CUMPLIMIENTO] CICLO-7-PUERTAS: toda fase F22-Q-V8 con changesets aplicados declara >=4 filas 
+en audit_reasoning (G0..G6); el ciclo sin registro es ROJO (V8 T-014 ┬À ADR-063)
+         ciclo de 7 puertas registrado (fases V8 + tareas prospectivas >=4 filas)
+[VERDE] CERTEZA-SIN-NULL [CUMPLIMIENTO] CERTEZA-SIN-NULL: ningun hallazgo con resultado/veredicto null o vacio; null = 
+NO_VERIFICADO = ROJO (V8 T-015 ┬À ADR-063)
+         0 hallazgos null en la ventana F22-Q-V8 (110 heredados = DEUDA-V8-HISTORIA-NULL)
+[VERDE] DIAG-VERIFIED [CUMPLIMIENTO] DIAGNOSTIC_VERIFIED: toda fase de diagn├│stico/simulaci├│n post-umbral declara 
+ÔëÑ1 hallazgo T.11/T.12 (qu├® no med├¡ / qu├® cambiar├¡a la conclusi├│n) en audit_findings (F22-Q-T04 ┬À C50-C53)
+         DIAGNOSTIC_VERIFIED: F22-Q: 168 hallazgo(s) T.11/T.12 ┬À F22-Q-T04: 2 hallazgo(s) T.11/T.12 ┬À F22-Q-T05: 3 
+hallazgo(s) T.11/T.12 ┬À F22-Q-T06: 6 hallazgo(s) T.11/T.12 ┬À F22-Q-T07: 2 hallazgo(s) T.11/T.12 ┬À F22-Q-T08: 2 
+hallazgo(s) T.11/T.12 ┬À F22-Q-T10: 2 hallazgo(s) T.11/T.12 ┬À F22-Q-T11: 4 hallazgo(s) T.11/T.12 ┬À F22-Q-T11-ADV: 2 
+hallazgo(s) T.11/T.12 ┬À F22-Q-T12: 6 hallazgo(s) T.11/T.12 ┬À F22-Q-T14: 6 hallazgo(s) T.11/T.12 ┬À F22-Q-V10: 2 
+hallazgo(s) T.11/T.12 ┬À F22-Q-V11: 1 hallazgo(s) T.11/T.12 ┬À F22-Q-V12: 2 hallazgo(s) T.11/T.12 ┬À F22-Q-V13: 3 
+hallazgo(s) T.11/T.12 ┬À F22-Q-V14: 1 hallazgo(s) T.11/T.12 ┬À F22-Q-V15: 1 hallazgo(s) T.11/T.12 ┬À F22-Q-V16: 31 
+hallazgo(s) T.11/T.12 ┬À F22-Q-V17: 1 hallazgo(s) T.11/T.12 ┬À F22-Q-V18: 1 hallazgo(s) T.11/T.12 ┬À F22-Q-V19: 1 
+hallazgo(s) T.11/T.12 ┬À F22-Q-V20: 1 hallazgo(s) T.11/T.12 ┬À F22-Q-V21: 1 hallazgo(s) T.11/T.12 ┬À F22-Q-V22: 1 
+hallazgo(s) T.11/T.12 ┬À F22-Q-V23: 1 hallazgo(s) T.11/T.12 ┬À F22-Q-V24: 1 hallazgo(s) T.11/T.12 ┬À F22-Q-V25: 1 
+hallazgo(s) T.11/T.12 ┬À F22-Q-V26: 1 hallazgo(s) T.11/T.12 ┬À F22-Q-V27: 1 hallazgo(s) T.11/T.12 ┬À F22-Q-V28: 1 
+hallazgo(s) T.11/T.12 ┬À F22-Q-V29: 3 hallazgo(s) T.11/T.12 ┬À F22-Q-V30: 3 hallazgo(s) T.11/T.12 ┬À F22-Q-V31: 1 
+hallazgo(s) T.11/T.12 ┬À F22-Q-V32: 1 hallazgo(s) T.11/T.12 ┬À F22-Q-V33: 1 hallazgo(s) T.11/T.12 ┬À F22-Q-V34: 1 
+hallazgo(s) T.11/T.12 ┬À F22-Q-V35: 1 hallazgo(s) T.11/T.12 ┬À F22-Q-V36: 2 hallazgo(s) T.11/T.12 ┬À F22-Q-V38: 1 
+hallazgo(s) T.11/T.12 ┬À F22-Q-V40: 1 hallazgo(s) T.11/T.12 ┬À F22-Q-V41: 1 hallazgo(s) T.11/T.12 ┬À F22-Q-V42: 1 
+hallazgo(s) T.11/T.12 ┬À F22-Q-V43: 1 hallazgo(s) T.11/T.12 ┬À F22-Q-V44: 1 hallazgo(s) T.11/T.12 ┬À F22-Q-V45: 22 
+hallazgo(s) T.11/T.12 ┬À F22-Q-V46: 1 hallazgo(s) T.11/T.12 ┬À F22-Q-V47: 1 hallazgo(s) T.11/T.12 ┬À F22-Q-V48: 1 
+hallazgo(s) T.11/T.12 ┬À F22-Q-V49: 1 hallazgo(s) T.11/T.12 ┬À F22-Q-V5.2: 2 hallazgo(s) T.11/T.12 ┬À F22-Q-V52: 6 
+hallazgo(s) T.11/T.12 ┬À F22-Q-V53: 1 hallazgo(s) T.11/T.12 ┬À F22-Q-V54: 1 hallazgo(s) T.11/T.12 ┬À F22-Q-V56: 1 
+hallazgo(s) T.11/T.12 ┬À F22-Q-V58: 1 hallazgo(s) T.11/T.12 ┬À F22-Q-V60: 1 hallazgo(s) T.11/T.12 ┬À F22-Q-V61: 1 
+hallazgo(s) T.11/T.12 ┬À F22-Q-V7: 3 hallazgo(s) T.11/T.12 ┬À F22-Q-V8: 18 hallazgo(s) T.11/T.12 ┬À F22-Q-V8.1: 2 
+hallazgo(s) T.11/T.12 ┬À F22-Q-V8.2: 2 hallazgo(s) T.11/T.12 ┬À F22-Q-V8.3: 2 hallazgo(s) T.11/T.12 ┬À F22-Q-V8.4: 2 
+hallazgo(s) T.11/T.12 ┬À F22-Q-V8.5: 4 hallazgo(s) T.11/T.12 ┬À F22-Q-V9: 2 hallazgo(s) T.11/T.12 ┬À F23-Q-T1: 2 
+hallazgo(s) T.11/T.12 ÔÇö qu├®-no-med├¡ y qu├®-cambiar├¡a son exigibles, no prosa
+[VERDE] FIX-REPORTED [CUMPLIMIENTO] FIX_REPORTED: todo FIX_REPORT visible est├í declarado y verificable; publicar sin 
+reporte es ROJO (F22-Q-T04 ┬À C49)
+         FIX_REPORTED: 28 reportes en disco verificables (glob FIX_REPORT_*.json ÔÇö hotfix F22-Q-T05/ADR-046) ┬À 1669 
+changesets post-288 con FIX_REPORT de fase en la ra├¡z ÔÇö publicar sin reporte es ROJO (C49)
+[VERDE] HIJO-VERIFIED [CUMPLIMIENTO] HIJO-VERIFICADO: el n├║cleo hijo evolutivo existe, micro-test 9/9 registrado, 
+estado coherente y fail-closed con clave propia (F22-Q-T04 ┬À C42-C44)
+         HIJO-VERIFICADO: micro-test 9/9 ok ┬À paquete completo ┬À padre MEMORIA_GENERACION=1 ┬À origen 
+6915fbd8942f7105ÔÇª ÔÇö herencia por patrones agn├│sticos verificada (C42-C44)
+[VERDE] PARED-PUERTA [CUMPLIMIENTO] PARED-PUERTA-CONFORMES: formas y rutas declaradas por la pared == fuente ├║nica de 
+la puerta; drift nombrado por op (F22-N-T01 ┬À H2, ADR-047)
+         PARED-PUERTA: 15 ops con forma declarada y 2 con rutas (AST pared == AST puerta, drift 0 ÔÇö F22-N-T01/H2)
+[VERDE] INTEGRIDAD-DECISION [CUMPLIMIENTO] INTEGRIDAD-DECISION: toda decisi├│n cr├¡tica post-umbral con 
+proponenteÔëáevaluador, tareas reservadas no cerradas por el agente y evidencia no autorreferencial (F22-Q-T10 ┬À 
+ADR-050)
+         INTEGRIDAD-DECISION: 211 decision(es) con firma ┬À 2 task(s) con jurisdicci├│n ┬À 0 
+auto-ratificaciones/usurpaciones/autorreferencias post-umbral #316 (F22-Q-T10, ADR-050)
+[VERDE] GATE-PLAN [CUMPLIMIENTO] GATE-PLAN: toda fase post-umbral con changesets aplicados declara Parte 0 como 
+hallazgo y cada eslab├│n queda anclado a una tarea completada de su fase; specs de plan sin Parte 0 o sin prueba de 
+cierre son ROJO (F22-Q-T06 ┬À ADR-046/ADR-048)
+         GATE-PLAN: F22-Q-T06: 1 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=5 ┬À F22-Q-T07: 1 eslab├│n(es) ┬À P0=s├¡ ┬À 
+T.11/T.12=2 ┬À F22-Q-T08: 3 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=2 ┬À F22-Q-T10: 2 eslab├│n(es) ┬À P0=s├¡ ┬À 
+T.11/T.12=2 ┬À F22-Q-T11: 1 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=4 ┬À F22-Q-T11-ADV: 11 eslab├│n(es) ┬À P0=s├¡ ┬À 
+T.11/T.12=2 ┬À F22-Q-T12: 5 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=5 ┬À F22-Q-T14: 2 eslab├│n(es) ┬À P0=s├¡ ┬À 
+T.11/T.12=6 ┬À F22-Q-V10: 1 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=1 ┬À F22-Q-V11: 2 eslab├│n(es) ┬À P0=s├¡ ┬À 
+T.11/T.12=1 ┬À F22-Q-V12: 87 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=2 ┬À F22-Q-V13: 4 eslab├│n(es) ┬À P0=s├¡ ┬À 
+T.11/T.12=3 ┬À F22-Q-V14: 1 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=1 ┬À F22-Q-V15: 44 eslab├│n(es) ┬À P0=s├¡ ┬À 
+T.11/T.12=1 ┬À F22-Q-V16: 353 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=31 ┬À F22-Q-V17: 1 eslab├│n(es) ┬À P0=s├¡ ┬À 
+T.11/T.12=1 ┬À F22-Q-V18: 1 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=1 ┬À F22-Q-V19: 1 eslab├│n(es) ┬À P0=s├¡ ┬À 
+T.11/T.12=1 ┬À F22-Q-V20: 1 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=1 ┬À F22-Q-V21: 1 eslab├│n(es) ┬À P0=s├¡ ┬À 
+T.11/T.12=1 ┬À F22-Q-V22: 1 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=1 ┬À F22-Q-V23: 1 eslab├│n(es) ┬À P0=s├¡ ┬À 
+T.11/T.12=1 ┬À F22-Q-V24: 1 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=1 ┬À F22-Q-V25: 1 eslab├│n(es) ┬À P0=s├¡ ┬À 
+T.11/T.12=1 ┬À F22-Q-V26: 1 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=1 ┬À F22-Q-V27: 1 eslab├│n(es) ┬À P0=s├¡ ┬À 
+T.11/T.12=1 ┬À F22-Q-V28: 1 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=1 ┬À F22-Q-V29: 2 eslab├│n(es) ┬À P0=s├¡ ┬À 
+T.11/T.12=3 ┬À F22-Q-V30: 2 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=3 ┬À F22-Q-V31: 1 eslab├│n(es) ┬À P0=s├¡ ┬À 
+T.11/T.12=1 ┬À F22-Q-V32: 1 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=1 ┬À F22-Q-V33: 1 eslab├│n(es) ┬À P0=s├¡ ┬À 
+T.11/T.12=1 ┬À F22-Q-V34: 1 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=1 ┬À F22-Q-V35: 1 eslab├│n(es) ┬À P0=s├¡ ┬À 
+T.11/T.12=1 ┬À F22-Q-V36: 2 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=2 ┬À F22-Q-V38: 1 eslab├│n(es) ┬À P0=s├¡ ┬À 
+T.11/T.12=1 ┬À F22-Q-V40: 1 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=1 ┬À F22-Q-V41: 1 eslab├│n(es) ┬À P0=s├¡ ┬À 
+T.11/T.12=1 ┬À F22-Q-V42: 1 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=1 ┬À F22-Q-V43: 128 eslab├│n(es) ┬À P0=s├¡ ┬À 
+T.11/T.12=1 ┬À F22-Q-V44: 252 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=1 ┬À F22-Q-V45: 150 eslab├│n(es) ┬À P0=s├¡ ┬À 
+T.11/T.12=22 ┬À F22-Q-V46: 44 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=1 ┬À F22-Q-V47: 13 eslab├│n(es) ┬À P0=s├¡ ┬À 
+T.11/T.12=1 ┬À F22-Q-V48: 17 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=1 ┬À F22-Q-V49: 8 eslab├│n(es) ┬À P0=s├¡ ┬À 
+T.11/T.12=1 ┬À F22-Q-V5.2: 14 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=2 ┬À F22-Q-V52: 74 eslab├│n(es) ┬À P0=s├¡ ┬À 
+T.11/T.12=6 ┬À F22-Q-V53: 4 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=1 ┬À F22-Q-V54: 1 eslab├│n(es) ┬À P0=s├¡ ┬À 
+T.11/T.12=1 ┬À F22-Q-V56: 3 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=1 ┬À F22-Q-V58: 1 eslab├│n(es) ┬À P0=s├¡ ┬À 
+T.11/T.12=1 ┬À F22-Q-V60: 1 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=1 ┬À F22-Q-V61: 64 eslab├│n(es) ┬À P0=s├¡ ┬À 
+T.11/T.12=1 ┬À F22-Q-V7: 3 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=3 ┬À F22-Q-V8: 73 eslab├│n(es) ┬À P0=s├¡ ┬À 
+T.11/T.12=18 ┬À F22-Q-V8.1: 9 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=2 ┬À F22-Q-V8.2: 6 eslab├│n(es) ┬À P0=s├¡ ┬À 
+T.11/T.12=2 ┬À F22-Q-V8.3: 7 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=2 ┬À F22-Q-V8.4: 16 eslab├│n(es) ┬À P0=s├¡ ┬À 
+T.11/T.12=2 ┬À F22-Q-V8.5: 118 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=4 ┬À F22-Q-V9: 79 eslab├│n(es) ┬À P0=s├¡ ┬À 
+T.11/T.12=2 ┬À F23-Q-T1: 1 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=1 ┬À SIN-FASE: 18 eslab├│n(es) ┬À P0=s├¡ ┬À T.11/T.12=7 
+ÔÇö la LEY es gate: Parte 0 + cierre por changeset + no-medibles, exigibles desde #311 (F22-Q-T06, ADR-046/048)
+[VERDE] ADVERSARIAL-VERIFIED [CUMPLIMIENTO] ADVERSARIAL-VERIFIED: toda mutaci├│n de motor post-umbral (drift de 
+contrato declarado) tiene corrida de bater├¡a registrada en audit_findings con battery_proof {bateria, log} anclado y 
+CONFORME; drift real sin changeset que lo declare = ROJO (F22-Q-T11-ADV ┬À ADR-051)
+         ADVERSARIAL-VERIFIED: adversarialidad del motor como LEY ÔÇö 250 mutacion(es) post-umbral #319 con bater├¡a 
+registrada y proof anclado; 0 drift clandestino (F22-Q-T11-ADV, ADR-051)
+[VERDE] ANTI-HARDCODEO [CUMPLIMIENTO] 54 ┬À ANTI-HARDCODEO: ninguna constante de ruta absoluta de m├íquina, sep nativo 
+hacia clave de BD, backslash en literal-ruta, open() sin ancla ni encoding, comando POSIX-only sin guarda, dominio en 
+el core o credencial hex64 en el c├│digo vivo; la historia es inventario y la whitelist vive en el SSoT con motivo 
+(F22-Q-V8.2 ┬À ADR-069 ┬À CRIT-069-1..4)
+         54 ┬À ANTI-HARDCODEO: 0 bloqueante(s) ┬À 0 aviso(s) H7/H8/H10 ÔÇö 100 archivo(s) examinado(s) ┬À 2 exento(s) 
+con motivo (SSoT) ┬À 13 fuente(s) normativa(s)/prueba ┬À 13 de historia exentos por ley (inventario, no defecto)
+[VERDE] AGENTS-NUCLEO [CUMPLIMIENTO] AGENTS-NUCLEO: sha256 del bloque invariante == ancla (ADR-072)
+         AGENTS-NUCLEO: bloque invariante fijado (a8db680bddc7)
+[VERDE] IMPACT-EVIDENCE [CUMPLIMIENTO] IMPACT-EVIDENCE: contexto, impacto y cobertura sin gaps
+         IMPACT-EVIDENCE: contexto, impacto y cobertura sin gaps
+[VERDE] CAP-01 [CUMPLIMIENTO] CAP-01 BIYECCION: conjunto del registro == conjunto del mapa C1, en ambos sentidos 
+(ADR-074)
+         CAP-01: 22/22 capacidades ┬À biyeccion registro==mapa C1
+[VERDE] CAP-02 [CUMPLIMIENTO] CAP-02 COMPLETA-EXIGE-EJECUTADO: anti-join COMPLETA - con >=1 criterio EJECUTADO = 0 
+(ADR-074)
+         CAP-02: 22 COMPLETA(s), todas con >=1 criterio con contraejemplo EJECUTADO
+[VERDE] CAP-03 [CUMPLIMIENTO] CAP-03 EVIDENCIA-FRESCA: gsh_prueba dentro de la ventana declarada vs GSH vivo (ADR-074)
+         CAP-03: ventana estructurada en 23 capacidad(es)
+[VERDE] CAP-04 [CUMPLIMIENTO] CAP-04 SIN-HUERFANA: 0 modulos, 0 elements_ref y estado != DECLARADA = 0 (ADR-074)
+         CAP-04: 0 huerfanas
+[VERDE] CAP-05 [CUMPLIMIENTO] CAP-05 CRITERIO-SIN-NEGATIVA: todo criteria_insert post-ventana exige contraejemplo 
+EJECUTADO (ADR-074)
+         CAP-05: 0 criterios NUEVOS post-525 sin negativa ejecutada (1531 specs examinadas post-525, 1916 aplicados en 
+la base; pre-existentes exentos)
+[VERDE] DEBT-UNSIGNED [CUMPLIMIENTO] DEBT_UNSIGNED: toda deuda tiene due├▒o, plazo abierto y sello de estado 
+verificable (ADR-DEBT-SIGNED-1236)
+         DEBT_UNSIGNED: 107/107 deudas con due├▒o, sello de estado y plazo v├ílidos; abiertas sin plazo=0
+[VERDE] CHECKPOINTS [CUMPLIMIENTO] CHECKPOINTS: cadena, firmas, cobertura y colas de diarios/evidencia 
+(ADR-CHECKPOINT-BLOCKS-1244)
+         CHECKPOINTS: 5074 bloques, 5078 cobertura, 0 artefactos, 16 triggers; legado=17/17, cierres=2528; cadena y 
+firmas OK
+[VERDE] CAP-CHECKS [CUMPLIMIENTO] CAP-CHECKS: todo par capacidad-check declara un check_code (ADR-074)
+         CAP-CHECKS: 31 pares capacidad-check con codigo declarado
+[VERDE] CAP-DAG [CUMPLIMIENTO] CAP-DAG: extremos de capability_edges declarados (ADR-074)
+         CAP-DAG: 45 aristas con extremos declarados
+[VERDE] CAP-OPS [CUMPLIMIENTO] CAP-OPS: ops de capability_ops en el registro tipado (ADR-074)
+         CAP-OPS: 23/23 ops del registro tipado
+[VERDE] CAP-MODULES [CUMPLIMIENTO] CAP-MODULES: rutas de capability_modules existen (ADR-074)
+         CAP-MODULES: 55 rutas existentes
+[VERDE] HISTORIAL-SHA [CUMPLIMIENTO] HISTORIAL-SHA: el historial de necesidades no repite el sha global del plan; cada 
+fila cita su evidencia (prioridad trazabilidad 2026-12-06)
+         HISTORIAL-SHA: cada necesidad usa su evidencia o el hash de su changeset
+[VERDE] ADV-POR-CHANGESET [CUMPLIMIENTO] 60 ┬À ADV-POR-CHANGESET: la bateria se enlaza al ESTADO del changeset 
+(gsh==state_hash_before) y todo drift vivo exige declaracion post-ventana sin re-anclar; cierra 
+DEUDA-ADVERSARIAL-COBERTURA (ADR-075)
+         ADV-POR-CHANGESET: ventana #528 ÔÇö 226 changeset(s) con prueba enlazada al estado, 0 drift sin declarar (90 
+contratos)
+[VERDE] UTC-EXPLICITO [CUMPLIMIENTO] 61 ┬À UTC-EXPLICITO: ninguna conversion naive a epoch en el motor 
+(fromisoformat/strptime sin tzinfo antes de .timestamp()) ÔÇö toda comparacion temporal se normaliza a UTC (ADR-076)
+         UTC-EXPLICITO: 0 conversiones naive a epoch (fromisoformat/strptime sin tzinfo en el motor)
+[VERDE] PANEL-SSOT 62 ┬À PANEL-SSOT: mapa vigente == SSoT (GSH y cifras); copia = NO_APLICA
+         62 ┬À PANEL-SSOT: MAPA_AB_2060.json coincide con el SSoT (313/314, 20/23 N/N, 9 deudas, 90 contratos)
+==============================================================================
+VEREDICTO: VERDE ÔÇö 72/72 verificaciones conformes, 0 defecto(s) bloqueante(s)
+{"veredicto": "VERDE", "n_conformes": 72, "n_total": 72, "rojos": [], "gsh": 
+"56b5c1a9542525018033cc50614f4da857280b4d749ad388c2f68a3b8e7c0f01", "toctou": false}
+{"veredicto": "VERDE", "n_conformes": 72, "n_total": 72, "rojos": [], "gsh": "56b5c1a9542525018033cc50614f4da857280b4d749ad388c2f68a3b8e7c0f01", "toctou": false}
+[MEDICION] --sin-diario: diario no escrito (defect_log intacto)

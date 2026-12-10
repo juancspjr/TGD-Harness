@@ -1,0 +1,18 @@
+[CONFORME] TGD #106 · la copia de batería lleva el ZIP que la fila declara.
+
+[MEDICIÓN · 106A 94/97] P24.6, P24.7 y P25.23 con OBS-1. La fila 7 apunta al ZIP v7
+(GSH 35b50b10, sha d0dcc29e) y las copias sólo llevaban el v6 (4c5ce42). P27.13 pasó
+porque crea su propio ZIP con el GSH nuevo.
+
+[CAUSA] tgd_battery._copia() copiaba un nombre fijo "TGD_Audit_Package_v6.zip". La
+entrega avanzó a v7 en #1033 y el fixture no siguió a la fila.
+
+[FIX] _copia() copia TODOS los TGD_Audit_Package_*.zip (v6, v7 y el v8 cuando exista)
+a la raíz de la copia. OBS-1 sigue fail-closed: si la fila apunta a un ZIP que no está,
+el rojo se mantiene; la copia no inventa el artefacto.
+
+[CLASE REPETIDA] #1032 corrigió la ausencia total (v6); #1036 corrige el nombre fijo.
+Deuda BATERIA-COPY-ZIP declarada con plazo 2026-12-31 y prevención "copiar todos".
+
+[NO FABRICADO] Salida literal de la batería 106A (94/97) y del PACKAGE_FINAL. La 106B
+decide; no se declara 97/97.

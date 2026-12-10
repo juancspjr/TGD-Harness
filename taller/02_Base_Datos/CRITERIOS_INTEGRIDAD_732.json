@@ -1,0 +1,25 @@
+{
+ "criterios_estado": {
+  "DEP_ENDPOINT_UNDECLARED": [
+   "EJECUTADO",
+   "PROOF_732_CRITERIOS.log sha 7c2d53a71023a798: positiva+negativa+ausencia"
+  ],
+  "STORE_WRITER_UNDECLARED": [
+   "EJECUTADO",
+   "PROOF_732_CRITERIOS.log sha 7c2d53a71023a798: positiva+negativa+ausencia"
+  ],
+  "PROCESS_FANOUT_EXCEEDED": [
+   "EJECUTADO",
+   "PROOF_732_CRITERIOS.log sha 7c2d53a71023a798: positiva+negativa+ausencia"
+  ],
+  "SCHEMA_FUTURE_REJECTED": [
+   "EJECUTADO",
+   "PROOF_732_CRITERIOS.log sha 7c2d53a71023a798: positiva+negativa+ausencia"
+  ],
+  "CAFE_ESCRITOR_UNICO": [
+   "EJECUTADO",
+   "PROOF_732_CRITERIOS.log sha 7c2d53a71023a798: positiva+negativa+ausencia"
+  ]
+ },
+ "capacidades": []
+}

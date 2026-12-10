@@ -1,0 +1,54 @@
+{
+ "dominio": "fixture_negativo",
+ "eval3_ejecutados": 0,
+ "eval3_refutados": [
+  "R-NEG-01"
+ ],
+ "mecanismo": "M3_runtime_cotejo_eval3",
+ "refutadas": 0,
+ "refutadas_bloqueantes": [],
+ "reglas": [
+  {
+   "codigo": "R-NEG-01",
+   "cotejo_sql": "SELECT COUNT(*) FROM pares WHERE valor <= 0",
+   "eval3": {
+    "ausencia": {
+     "acreditable": false,
+     "ok": true,
+     "universo": 0,
+     "violaciones": 0
+    },
+    "motivos": [
+     "negativa: 0 < 1 sin ROJA observada"
+    ],
+    "negativa": {
+     "esperado_min": 1,
+     "mutaciones": [
+      "UPDATE pares SET valor = 2 WHERE clave = 'K1'"
+     ],
+     "ok": false,
+     "roja_observada": false,
+     "universo": 2,
+     "violaciones": 0
+    },
+    "positiva": {
+     "esperado": 0,
+     "ok": true,
+     "universo": 2,
+     "universo_minimo": 1,
+     "violaciones": 0
+    },
+    "veredicto": "REFUTADO"
+   },
+   "evidencia": [],
+   "regla": "todo valor positivo",
+   "severidad": "advertencia",
+   "veredicto": "REPRODUCIDO",
+   "violaciones": 0
+  }
+ ],
+ "reproducidas": 1,
+ "tablas_cargadas": {
+  "pares": 2
+ }
+}

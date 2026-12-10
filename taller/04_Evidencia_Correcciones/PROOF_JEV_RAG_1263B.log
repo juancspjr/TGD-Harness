@@ -1,0 +1,12 @@
+﻿{
+ "estado": "PASA",
+ "advisory": "PASA",
+ "score": 0.11,
+ "confidence": 0.78,
+ "modelo_servido": "typesafe/jev-1.14-20261014",
+ "receipt_id": 12,
+ "edad_s": 0.288629,
+ "ttl_s": 3600.0,
+ "protocolo": "JEV_V2"
+}
+[CONFORME] JEV V2 RAG acotado: advisory PASA, receipt real, complementariedad binaria

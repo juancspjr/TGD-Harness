@@ -1,0 +1,8 @@
+PROOF_EPISTEMICO_1176
+[CONFORME] separación base: {'C1': 'VERDE_VERIFICADO', 'D1': 'NO_VERIFICADO', 'PANEL-SSOT': 'VERDE_VERIFICADO', 'X': 'NO_VERIFICADO'}
+[CONFORME] techo firmado no es ejecutado
+[CONFORME] rojo permanece rojo
+[CONFORME] denominador y no conversión a EJECUTADO
+[CONFORME] F5 genera epistémico antes del checkpoint
+[CONFORME] checkpoint consume estado epistémico
+VEREDICTO=CONFORME

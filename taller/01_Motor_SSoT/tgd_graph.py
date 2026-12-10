@@ -78,6 +78,145 @@ def preparar_schema_v9(conn):
     return True
 
 
+def nodos_registro(conn_ro):
+    """F21-G1 (#1739): universo de impacto de deudas y ssot_meta. Se lee de
+    las tablas (la verdad), no de una lista fabricada; la entidad del grafo
+    se deriva en la misma tx de la enmienda (_derivar_registro)."""
+    nodos = {}
+    for (did,) in conn_ro.execute("SELECT id FROM debts"):
+        nodos[did] = "debts"
+    for (clave,) in conn_ro.execute("SELECT key FROM ssot_meta"):
+        nodos["ssot_meta:" + clave] = "ssot_meta"
+    return nodos
+
+
+def marcar_registro(op, nodos, tocados):
+    """F21-G1 (#1739): tipa debt_insert/debt_update/meta_set contra su nodo
+    declarado. Devuelve True si la op era del registro (y por tanto no cae en
+    no_visible_por_tipo). Un nodo nuevo se pre-declara en el universo: la
+    misma enmienda lo crea como entidad."""
+    nombre = op.get("op")
+    ids = []
+    if nombre == "debt_update" and op.get("id"):
+        ids.append(op["id"])
+    elif nombre == "debt_insert":
+        for d in op.get("debts", []) or []:
+            if isinstance(d, dict) and d.get("id"):
+                ids.append(d["id"])
+    elif nombre == "meta_set" and op.get("key"):
+        ids.append("ssot_meta:" + op["key"])
+    for nid in ids:
+        nodos.setdefault(nid, "debts" if nombre != "meta_set" else "ssot_meta")
+        tocados.setdefault(nid, "op:" + nombre)
+    return bool(ids)
+
+
+def marcar_supersede(op, tocados):
+    """F22-Q-V45: tipa criteria_supersede contra los CRIT: viejo y nuevo."""
+    for s in op.get("supersede", []) or []:
+        if isinstance(s, dict):
+            for c in (s.get("code"), s.get("by")):
+                if c:
+                    tocados.setdefault(f"CRIT:{c}", "op:criteria_supersede")
+
+
+_REGLAS_REGISTRO = (
+    ("REGISTRO:DEUDAS", "Registro de deudas gobernadas", "ADR-030",
+     "Nodo de registro (ADR-033-REG): agrupa las deudas gobernadas para que "
+     "cada una tenga procedencia en el grafo de impacto; no aporta autoridad "
+     "semantica."),
+    ("REGISTRO:SSOT_META", "Registro de metadatos de estado", "ADR-033",
+     "Nodo de registro (ADR-033-REG): agrupa las claves de ssot_meta para que "
+     "cada una tenga procedencia en el grafo de impacto; no aporta autoridad "
+     "semantica."),
+)
+
+
+def _ref_decision(cur, did):
+    """FK-segura: la ref solo si la decisión existe en ESTA base. Una base
+    recién fundada (hijo) no hereda el historial ADR del taller de origen:
+    sin esto, derivar_grafo aborta por FK al primer amend en base fresca."""
+    if did and cur.execute("SELECT 1 FROM decisions WHERE id=?", (did,)).fetchone():
+        return did
+    return None
+
+
+def _derivar_registro(cur):
+    """F21-G1 (#1739): las deudas y las claves de ssot_meta son nodos
+    declarados del grafo. Cada una recibe una arista 'deriva' de su registro
+    (ADR-033-REG) y las aristas de autoridad de los ADR que gobiernan el
+    registro; sin ellas H07 las veria huerfanas. Idempotente: INSERT OR
+    IGNORE, y solo escribe fila en graph_derivations si algo nace. Devuelve
+    (nodos, aristas, hechos); los hechos usan el prefijo reg: para que OBS-3
+    coteje intentadas == reales sin truncar el detalle."""
+    n_nodos = n_aristas = 0
+    hechos = []
+    # (1) deudas: id desnudo (convencion que ya usaban las 5 deudas-nodo)
+    n0, a0 = n_nodos, n_aristas
+    cur.execute("INSERT OR IGNORE INTO entities VALUES (?,?,?,?,?,?)",
+                ("REGISTRO:DEUDAS", "almacen_logico",
+                 "Registro de deudas gobernadas",
+                 _REGLAS_REGISTRO[0][3], None, _ref_decision(cur, "ADR-030")))
+    if cur.rowcount:
+        n_nodos += 1
+    if _ref_decision(cur, "ADR-030"):
+        cur.execute("INSERT OR IGNORE INTO dependencies (origen,destino,tipo_arista) "
+                    "VALUES (?,?,?)", ("ADR-030", "REGISTRO:DEUDAS", "autoriza"))
+        if cur.rowcount:
+            n_aristas += 1
+    for did, categoria in cur.execute(
+            "SELECT id, categoria FROM debts ORDER BY id").fetchall():
+        cur.execute("INSERT OR IGNORE INTO entities VALUES (?,?,?,?,?,?)",
+                    (did, "almacen_logico", f"Deuda gobernada {did}",
+                     f"Nodo declarado (ADR-033-REG): deuda categoria {categoria}; "
+                     "arista deriva del registro de deudas; sin autoridad semantica.",
+                     None, _ref_decision(cur, "ADR-030")))
+        if cur.rowcount:
+            n_nodos += 1
+        cur.execute("INSERT OR IGNORE INTO dependencies (origen,destino,tipo_arista) "
+                    "VALUES (?,?,?)", ("REGISTRO:DEUDAS", did, "deriva"))
+        if cur.rowcount:
+            n_aristas += 1
+    if (n_nodos, n_aristas) != (n0, a0):
+        hechos.append("reg:REGISTRO:DEUDAS")
+    # (2) metadatos: prefijo ssot_meta: para no colisionar con ids de entidad
+    n1, a1 = n_nodos, n_aristas
+    cur.execute("INSERT OR IGNORE INTO entities VALUES (?,?,?,?,?,?)",
+                ("REGISTRO:SSOT_META", "almacen_logico",
+                 "Registro de metadatos de estado",
+                 _REGLAS_REGISTRO[1][3], None, _ref_decision(cur, "ADR-033")))
+    if cur.rowcount:
+        n_nodos += 1
+    if _ref_decision(cur, "ADR-033"):
+        cur.execute("INSERT OR IGNORE INTO dependencies (origen,destino,tipo_arista) "
+                    "VALUES (?,?,?)", ("ADR-033", "REGISTRO:SSOT_META", "autoriza"))
+        if cur.rowcount:
+            n_aristas += 1
+    for (clave,) in cur.execute("SELECT key FROM ssot_meta ORDER BY key").fetchall():
+        nid = "ssot_meta:" + clave
+        cur.execute("INSERT OR IGNORE INTO entities VALUES (?,?,?,?,?,?)",
+                    (nid, "almacen_logico", f"Metadato de estado {clave}",
+                     "Nodo declarado (ADR-033-REG): clave de ssot_meta; arista "
+                     "deriva del registro de metadatos; sin autoridad semantica.",
+                     None, _ref_decision(cur, "ADR-033")))
+        if cur.rowcount:
+            n_nodos += 1
+        cur.execute("INSERT OR IGNORE INTO dependencies (origen,destino,tipo_arista) "
+                    "VALUES (?,?,?)", ("REGISTRO:SSOT_META", nid, "deriva"))
+        if cur.rowcount:
+            n_aristas += 1
+    if (n_nodos, n_aristas) != (n1, a1):
+        hechos.append("reg:REGISTRO:SSOT_META")
+    if hechos:
+        cs_id = cur.execute("SELECT MAX(id) FROM changesets").fetchone()[0] or 0
+        cur.execute("INSERT INTO graph_derivations "
+                    "(changeset_id, regla, nodos, aristas, detalle) "
+                    "VALUES (?,?,?,?,?)",
+                    (int(cs_id), "ADR-033-REG", n_nodos, n_aristas,
+                     " ".join(hechos)[:2000]))
+    return n_nodos, n_aristas, hechos
+
+
 def derivar_grafo(cur, spec):
     """Deriva nodos/aristas de criteria_insert y contract_sync en la tx
     abierta del amend. Devuelve (n_nodos, n_aristas, resumen). Idempotente:
@@ -102,7 +241,7 @@ def derivar_grafo(cur, spec):
                             (nid, "almacen_logico", f"Criterio {cr['code']}",
                              "Nodo derivado (ADR-033): criterio insertado por "
                              f"la spec — arista deriva de {cr.get('decision_id')}.",
-                             None, cr.get("decision_id")))
+                             None, _ref_decision(cur, cr.get("decision_id"))))
                 if cur.rowcount:
                     n_nodos += 1
                 cur.execute("INSERT OR IGNORE INTO dependencies "
@@ -121,22 +260,24 @@ def derivar_grafo(cur, spec):
                 "SELECT ruta_archivo, refs_nivel1, conexiones FROM contracts"
                 " ORDER BY ruta_archivo").fetchall():
             base = ruta.split("/")[-1]
-            if cur.execute("SELECT 1 FROM entities WHERE id=?", (base,)).fetchone():
-                continue  # ya es nodo (CS-A o derivación previa)
+            existe = cur.execute("SELECT 1 FROM entities WHERE id=?", (base,)).fetchone()
             autores = [a for a in (refs or "").split() if a.startswith(("ADR-", "PDR-"))]
-            cur.execute("INSERT OR IGNORE INTO entities VALUES (?,?,?,?,?,?)",
-                        (base, "almacen_logico",
-                         f"Módulo del motor (contrato v1)",
-                         "Nodo derivado (ADR-033): artefacto de código contratado "
-                         "(AST anclado por el scan, drift vigilado por P24.8); "
-                         f"refs_nivel1: {' '.join(autores) or 'ninguna'}",
-                         None, (autores[0] if autores else "ADR-010")))
-            if cur.rowcount:
-                n_nodos += 1
+            if not existe:
+                cur.execute("INSERT OR IGNORE INTO entities VALUES (?,?,?,?,?,?)",
+                             (base, "almacen_logico",
+                              f"M?dulo del motor (contrato v1)",
+                              "Nodo derivado (ADR-033): artefacto de c?digo contratado "
+                              "(AST anclado por el scan, drift vigilado por P24.8); "
+                              f"refs_nivel1: {' '.join(autores) or 'ninguna'}",
+                              None, _ref_decision(cur, autores[0] if autores else "ADR-010")))
+                if cur.rowcount:
+                    n_nodos += 1
             # aristas autoriza (refs) y usa (imports) — no-huérfano por
             # construcción: sin refs NI conexiones, el enlace es ADR-010
             fuentes = autores or ["ADR-010"]
             for a in fuentes:
+                if not _ref_decision(cur, a):
+                    continue
                 cur.execute("INSERT OR IGNORE INTO dependencies "
                             "(origen, destino, tipo_arista) VALUES (?,?,?)",
                             (a, base, "autoriza"))
@@ -162,25 +303,41 @@ def derivar_grafo(cur, spec):
                     "VALUES (?,?,?,?,?)",
                     (int(cs_id), "ADR-033", n_nodos, n_aristas,
                      " ".join(sorted(hechos))[:2000]))
+    # F21-G1 (#1739): registro de deudas y metadatos. Va en fila propia
+    # (ADR-033-REG) para que el detalle no se trunque y OBS-3 coteje exacto.
+    _n_reg, _a_reg, _h_reg = _derivar_registro(cur)
+    n_nodos += _n_reg
+    n_aristas += _a_reg
+    hechos.extend(_h_reg)
     return n_nodos, n_aristas, hechos
 
 
 def reparar_derivacion_usa(cur):
-    """F22-I (ADR-037) · la reparación del defecto latente: re-deriva TODAS
-    las aristas (módulo -usa-> conexión) de contracts.conexiones que falten
-    en dependencies. Con el enum v9 los INSERT ya entran; esta función
-    cierra la deuda histórica (78 aristas ausentes) y es idempotente (0 en
-    corridas siguientes). Corre ANTES de h1: la reparación entra al GSH."""
-    n = 0
+    """Reconcilia el grafo usa con contracts.conexiones en ambos sentidos.
+
+    A?ade faltantes y depreca, con motivo, aristas activas que no corresponden
+    a un import AST. La historia no se borra y la reconciliaci?n entra al GSH.
+    """
+    esperadas = set()
     for ruta, conex in cur.execute(
-            "SELECT ruta_archivo, conexiones FROM contracts "
-            "ORDER BY ruta_archivo").fetchall():
+            "SELECT ruta_archivo, conexiones FROM contracts ORDER BY ruta_archivo").fetchall():
         base = ruta.split("/")[-1]
         for imp in (conex or "").split():
-            cur.execute("INSERT OR IGNORE INTO dependencies "
-                        "(origen, destino, tipo_arista) VALUES (?,?,?)",
-                        (base, imp, "usa"))
-            n += cur.rowcount or 0
+            esperadas.add((base, imp))
+    activas = {(o, d) for o, d in cur.execute(
+        "SELECT origen,destino FROM dependencies WHERE tipo_arista='usa' "
+        "AND COALESCE(estado,'active')='active'")}
+    n = 0
+    for o, d in sorted(activas - esperadas):
+        cur.execute("UPDATE dependencies SET estado='deprecated', motivo=? "
+                    "WHERE origen=? AND destino=? AND tipo_arista='usa' "
+                    "AND COALESCE(estado,'active')='active'",
+                    ("usa sin conexi?n AST: reconciliaci?n contract_sync", o, d))
+        n += cur.rowcount or 0
+    for o, d in sorted(esperadas - activas):
+        cur.execute("INSERT OR IGNORE INTO dependencies (origen,destino,tipo_arista) "
+                    "VALUES (?,?,'usa')", (o, d))
+        n += cur.rowcount or 0
     return n
 
 
@@ -192,6 +349,18 @@ def verificar_postcommit(conn, cs_id):
     las filas cuyo conteo real de derivaciones de esa regla no pueda
     verificarse; el repair de discrepancias va por otra spec (jamás
     silencioso). Se invoca DESPUÉS del COMMIT (lectura)."""
+    # Conteo por extremo en UNA pasada (antes: un SELECT COUNT por token,
+    # 8292 rondas medidas). Semantica identica: arista activa cuenta 1 por
+    # extremo; auto-arista cuenta 1 (no 2), como el OR original.
+    conteo = {}
+    for _o, _d in conn.execute(
+            "SELECT origen, destino FROM dependencies WHERE "
+            "COALESCE(estado,'active')='active'"):
+        if _o == _d:
+            conteo[_o] = conteo.get(_o, 0) + 1
+        else:
+            conteo[_o] = conteo.get(_o, 0) + 1
+            conteo[_d] = conteo.get(_d, 0) + 1
     filas = []
     for fid, cs, regla, nodos, aristas, detalle in conn.execute(
             "SELECT id, changeset_id, regla, nodos, aristas, detalle "
@@ -201,17 +370,11 @@ def verificar_postcommit(conn, cs_id):
         reales = 0
         for tok in (detalle or "").split():
             if tok.startswith("mod:"):
-                base = tok[4:]
-                reales += conn.execute(
-                    "SELECT COUNT(*) FROM dependencies WHERE "
-                    "COALESCE(estado,'active')='active' AND "
-                    "(origen=? OR destino=?)", (base, base)).fetchone()[0]
+                reales += conteo.get(tok[4:], 0)
             elif tok.startswith("crit:"):
-                nid = tok[5:]
-                reales += conn.execute(
-                    "SELECT COUNT(*) FROM dependencies WHERE "
-                    "COALESCE(estado,'active')='active' AND "
-                    "(origen=? OR destino=?)", (nid, nid)).fetchone()[0]
+                reales += conteo.get(tok[5:], 0)
+            elif tok.startswith("reg:"):
+                reales += conteo.get(tok[4:], 0)
         if reales < aristas:
             filas.append((fid, cs, aristas, reales))
     return filas
@@ -347,6 +510,104 @@ def asegurar_deliverables(conn):
                      "sha256 TEXT NOT NULL, "
                      "gsh TEXT NOT NULL, "
                      "changeset_id INTEGER, "
+                     "dominio TEXT, "
+                     "recibo TEXT, "
+                     "estado TEXT NOT NULL DEFAULT 'NO_VERIFICADO', "
                      "ts TEXT NOT NULL DEFAULT (datetime('now')))")
     finally:
         C._DDL_PERMITIDO -= 1
+
+
+def op_spec_proof_link(cur, op):
+    """Reparación de trazabilidad: enlaza battery_proof al estado de un
+    changeset YA aplicado (gsh == state_hash_before) sin reescribir sus
+    operaciones. Uso previsto: una spec que olvidó el gsh no puede quedar
+    ROJA para siempre; se repara con decisión y changeset nuevos."""
+    import hashlib as _h
+    import json as _j
+    cid = int(op["changeset_id"])
+    fila = cur.execute("SELECT spec_json FROM changeset_spec WHERE changeset_id=?",
+                       (cid,)).fetchone()
+    if fila is None:
+        raise RuntimeError(f"SPEC_PROOF_LINK_AUSENTE: no hay spec para #{cid}")
+    spec = _j.loads(fila[0])
+    bp = spec.get("battery_proof") or {}
+    bp["gsh"] = op["gsh"]
+    bp["changeset_id"] = cid
+    if op.get("log"):
+        bp["log"] = op["log"]
+    if op.get("log_sha256"):
+        bp["log_sha256"] = op["log_sha256"]
+    spec["battery_proof"] = bp
+    nueva = _j.dumps(spec, ensure_ascii=False, sort_keys=True)
+    cur.execute("UPDATE changeset_spec SET spec_json=?, spec_sha256=? WHERE changeset_id=?",
+                (nueva, _h.sha256(nueva.encode("utf-8")).hexdigest(), cid))
+
+
+def validar_traza(root, spec, conn=None):
+    """R15 · prioridad 2026-12-06: reglas de trazabilidad que no dependen del
+    ingenio del modelo. (a) todo spec con fase Q trae su tarea de cierre
+    anclada al changeset que nace (GATE-PLAN); (b) toda necesidad insertada
+    declara entidad y arista ref_decision → necesidad (H06/H07)."""
+    import tgd_common as _C
+    import tgd_spec_gob as _sg
+    propio = conn is None
+    if propio:
+        conn = _C.connect(readonly=True)
+    try:
+        nid = (conn.execute("SELECT COALESCE(MAX(id),0) FROM changesets").fetchone()[0]) + 1
+        fase = _sg.fase_de_motivo(spec.get("motivo", ""))
+        ops = spec.get("operations") or []
+        tareas = [t for o in ops if isinstance(o, dict) and o.get("op") == "task_upsert"
+                  for t in (o.get("tareas") or [])]
+        # Los fixtures de batería se declaran con defecto_medido
+        # BATERIA_FIXTURE_*: viven en copias desechables y su prueba es la
+        # propia batería, no un changeset real. R15 protege la gobernanza viva.
+        _r = spec.get("rentabilidad") or {}
+        fixture = str(_r.get("defecto_medido", "")).startswith("BATERIA_FIXTURE_")
+        if fase != "SIN-FASE" and not fixture:
+            cierra = [t for t in tareas if int(t.get("changeset_id") or 0) == nid
+                      and t.get("estado") in ("completada", "saltada_con_declaracion")]
+            if not cierra:
+                return False, "PREFLIGHT_CIERRE_PROPIO_AUSENTE", (
+                    f"la spec declara la fase {fase} y no trae una tarea completada con "
+                    f"changeset_id={nid}: todo eslabón se cierra a sí mismo (GATE-PLAN)")
+        els = [e for o in ops if isinstance(o, dict) and o.get("op") == "element_insert"
+               for e in (o.get("elements") or []) if e.get("formato_dominio") == "necesidad"]
+        edges = [e for o in ops if isinstance(o, dict) and o.get("op") == "dependency_add"
+                 for e in (o.get("edges") or [])]
+        ents_spec = {e.get("id") for o in ops if isinstance(o, dict) and o.get("op") == "entity_upsert"
+                     for e in (o.get("entities") or [])}
+        ents_db = {r[0] for r in conn.execute("SELECT id FROM entities")}
+        for e in els:
+            eid, dec = e.get("id"), e.get("ref_decision")
+            if eid not in ents_spec and eid not in ents_db:
+                return False, "PREFLIGHT_NECESIDAD_SIN_ENTIDAD", (
+                    f"la necesidad {eid} no declara entity_upsert y no existe en entities: "
+                    "su arista quedaría con extremo no declarado (H06)")
+            if not any(x.get("origen") == dec and x.get("destino") == eid
+                       and x.get("tipo_arista") in ("autoriza", "verifica") for x in edges):
+                return False, "PREFLIGHT_NECESIDAD_SIN_ARISTA", (
+                    f"la necesidad {eid} no trae dependency_add {dec} -autoriza-> {eid}: "
+                    "una necesidad sin arista de su decisión es un elemento suelto (H07)")
+        return True, "TRAZA_OK", "cierre propio y aristas de necesidades presentes"
+    finally:
+        if propio:
+            conn.close()
+
+
+def op_entity_retire(cur, op):
+    """H-Q · retiro event-sourced de una declaración de entidad redundante.
+    ADR-010 prohíbe DELETE físico: la fila se renombra a
+    '<id>:retirado:<changeset>' y conserva su descripción con el motivo, de
+    modo que deja de ser nodo vivo del grafo sin perder su historia."""
+    cid = op.get("changeset_id")
+    if not cid:
+        raise RuntimeError("ENTITY_RETIRE_SIN_CHANGESET: todo retiro cita el changeset que lo autoriza")
+    for eid in op.get("ids") or []:
+        fila = cur.execute("SELECT name, descripcion FROM entities WHERE id=?", (eid,)).fetchone()
+        if fila is None:
+            raise RuntimeError(f"ENTITY_RETIRE_AUSENTE: {eid} no está declarada")
+        cur.execute("UPDATE entities SET id=?, name=?, descripcion=? WHERE id=?", (
+            f"{eid}:retirado:{cid}", f"{fila[0]} (retirada)",
+            (fila[1] or "") + " · RETIRO: " + (op.get("motivo") or ""), eid))

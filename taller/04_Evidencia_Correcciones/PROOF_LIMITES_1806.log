@@ -1,0 +1,4 @@
+[CONFORME] LIMITES BEFORE: H20 y H24 revisadas con plazo 2027 (prometian un fix que no existe); A13/V52/V8 con plazos que prometian un cierre imposible; 14 deudas abiertas
+[CONFORME] LIMITES SANDBOX2 (SB1806/SB1806B, GSH identico 9b860c9e): H20/H24 cerradas con ADR-LIMITES-DISENO-1806; A13-N06, V52-CUSTODIA-01 y V8-HISTORIA-NULL declaradas/permanentes; 12 deudas abiertas; H06/H07 VERDE; validar_techos=[]
+[CONFORME] LIMITES ALCANCE: las 4 deudas con fecha 2027 que quedan (H21, H22, H23, SIN-CUOTAS) son llave HSM o politica externa del Propietario; este changeset no las toca ni las amnistia
+[CONFORME] LIMITES 1806: H20/H24 no se simulan ni se cierran por decreto: se aceptan como limites de diseno con ADR; A13/V52/V8 dejan de tener fecha ficticia y pasan a permanentes

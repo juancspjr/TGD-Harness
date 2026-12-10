@@ -1,0 +1,6 @@
+[CONFORME] PATTERN-HASH-1237
+GSH=123a5195d2d7df24245b440686acc7f6c015b01395a5556add005bd1367ec221
+BASE={"ok": false, "detalle": "[2130 unidad(es) post-umbral (>709) · 4 forma(s)] PATTERN_DRIFT_STALE: 449 cita hash 791a07e60729… y el módulo vivo da 3f4ad8f9cc01… — marcar y re-extraer con el arbiter (ADR-027 §3 iii); PATTERN_DRIFT_STALE: PAT-FORM-CHAIN-001 cita hash 791a07e60729… y el módulo vivo da 3f4ad8f9cc01… — marcar y re-extraer con el arbiter (ADR-027 §3 iii); PATTERN_DRIFT_STALE: PAT-FORM-DECRET-004 cita hash 791a07e60729… y el módulo vivo da 3f4ad8f9cc01… — marcar y re-extraer con el arbiter (ADR-027 §3 iii) …"}
+POSITIVA={"ok": true, "detalle": "519 unidad(es) post-umbral (>709) examinadas contra 4 patrón(es) de forma: 0 divergencias · 0 drift · 4 regla(s) semántica(s) ejecutables conformes — el diario previo al umbral queda exento por ley (grandfathering, ADR-027 §3)"}
+NEGATIVA_HASH={"ok": false, "detalle": "[2130 unidad(es) post-umbral (>709) · 4 forma(s)] PATTERN_DRIFT_STALE: 449 cita hash 000000000000… y el módulo vivo da 3f4ad8f9cc01… — marcar y re-extraer con el arbiter (ADR-027 §3 iii)"}
+VEREDICTO=CONFORME

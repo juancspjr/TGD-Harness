@@ -1,0 +1,21 @@
+{
+  "changeset_corregido": 2064,
+  "proof_original": {
+    "log": "BATERIA_220_FINAL4.log",
+    "conteo_real": "88/97",
+    "declarado": "97/97",
+    "clase": "re-ancladura con conteo erroneo"
+  },
+  "bateria_fresca": {
+    "log": "BATERIA_HQ_CLEAN.log",
+    "sha256": "86163d43f2b1e144bf1e793108f707cd6fc20ad96917f41b823ed6ab0035a8dc",
+    "conteo": "97/97",
+    "gsh": "b460852d0eecca3e6bcb446073819a3e2afc7cc997e77dddac89871d2718f026",
+    "sandbox": {
+      "py_compile": 0,
+      "P28": "7/7",
+      "P29-P34": "6/6"
+    }
+  },
+  "regla": "La bateria se RE-EJECUTO; no se re-anco una corrida vieja."
+}

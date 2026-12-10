@@ -1,0 +1,6 @@
+[CONFORME] TGD ciclo 164 · TREN_155 consumido y cerrado
+
+[GSH] d9d9add5ca69cb1b35f7a9c262ba817bee56a306b436d579d7220a115e997fcb
+[EVIDENCIA] Derivada del SSoT, faro y artefactos; rutas relativas.
+[NEGATIVA] Des-enlazar un techo o borrar el TREN dispara su check.
+[NO FABRICADO] Ningún TECHO se cuenta como EJECUTADO; N6 sigue 0.

@@ -1,0 +1,10 @@
+[CONFORME] TGD #106 · piloto de 10 enlaces ejecutados a su capacidad.
+[MEDICIÓN] interconexion_criterios 162/285 = 0,5684 -> 172/285 = 0,6035.
+[MAPA] C10 5: INDEX_ROOT_MISMATCH, INDEX_AS_TRUTH, WAL_MODE_OFF, DOUBLE_WRITE,
+  STORE_WRITER_UNDECLARED. C09 4: CAFE_ESCRITOR_UNICO, CAFE_NADA_SQL_LIBRE,
+  CANON_REQ_UNMAPPED, SOURCE_CITATION_MISSING. C02 1: CAP-01.
+[ESTADO] los 10 son EJECUTADO; C10/C02 COMPLETA exigen N/N y lo cumplen;
+  C09 DUPLICADA/PARCIAL no se degrada ni cambia su funcional.
+[NEGATIVA] un enlace a PLANTILLA en una capacidad COMPLETA aborta por
+  CAPACITY_COMPLETA_SIN_N_N (REG.upsert); el piloto no toca motor ni batería.
+[NO FABRICADO] Seed CAPACIDADES_106_PILOTO.json y criterios leídos del SSoT.

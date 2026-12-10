@@ -1,0 +1,6 @@
+[CONFORME] TGD ciclo 155 · TREN_155 y corrección por supersede de la cifra 12→13 del techo de trazabilidad
+
+[GSH] fa1075e2570a18b92da17ae16d399ca16d20b89185c088a396032fbb810a66fa
+[EVIDENCIA] Derivada del SSoT, faro y artefactos; rutas relativas.
+[NEGATIVA] Des-enlazar un techo o borrar el TREN dispara su check.
+[NO FABRICADO] Ningún TECHO se cuenta como EJECUTADO; N6 sigue 0.

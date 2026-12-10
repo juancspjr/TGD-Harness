@@ -1,0 +1,49 @@
+{
+ "nota": "C12 5/5 (#653): 3 ejecutados + 2 techos declarados (F11_ops histÃ³rico; recibo externo)",
+ "criterios_estado": {
+  "CRIT-067-1": [
+   "TECHO_DECLARADO",
+   "TECHO_DECLARADO razon: F11_ops.json historico no esta en el artefacto (0 archivos); los 5 manuales si existen; el conteo no es recuperable; ventana: 2026-12-31; precedente: A13-N06; FIX_REPORT_PHASE_8"
+  ],
+  "ENTREGA-AUTOCERT-C5": [
+   "TECHO_DECLARADO",
+   "TECHO_DECLARADO razon: no hay canal externo de subida; el recibo externo es RESERVADO; el campo subida del agente es ROJO ENTREGA_AUTOCERTIFICADA; ventana: 2026-12-31; precedente: ADR-050 3; PLAN_VIGENTE NO_VERIFICADO; C05 endpoint 401/403"
+  ]
+ },
+ "capacidades": [
+  {
+   "id": "C12",
+   "nombre": "generador de paquetes Linux/Windows para dominios nuevos",
+   "capa": 1,
+   "adrs": [
+    "ADR-016",
+    "ADR-038",
+    "ADR-057",
+    "ADR-067"
+   ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "f9360586713fe26191b8fd5baf0f0a8803016f49c0373b09697eef7561ee5076",
+   "gsh_prueba": "ac5551dd1b6653c7d40e0d1ebb10bd85abd6816d56f355f43ac2c9ba523d8b61",
+   "ventana": "5/5: 3 ejecutados (CORE_LIMPIO, CRIT-067-1-V2, ONBOARDING) + 2 techos declarados (F11_ops histÃ³rico; recibo externo)",
+   "motivo_estado": "C12 5/5 (#653): 3 ejecutados + 2 techos con razÃ³n/ventana/precedente; el guard y el panel los acreditan; la capacidad cuenta N/N con los techos, no se amnistÃ­a",
+   "elements_ref": null,
+   "criteria": [
+    "CORE_LIMPIO",
+    "CRIT-067-1",
+    "CRIT-067-1-V2",
+    "ENTREGA-AUTOCERT-C5",
+    "ONBOARDING_AUTORIZADO"
+   ],
+   "modules": [
+    "01_Motor_SSoT/tgd_package.py"
+   ],
+   "checks": [
+    "HIJO-VERIFIED",
+    "OBS-1"
+   ],
+   "ops": [],
+   "edges": []
+  }
+ ]
+}

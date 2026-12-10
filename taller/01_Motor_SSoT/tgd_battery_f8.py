@@ -483,9 +483,12 @@ def _p24_6_retroactivo_convergente():
                            "aplicado con outcome y sin uso del patrón) — la prueba exige un "
                            "paquete con historia (fail-closed)")
         _py(copia, _spec_telemetria(copia, patron, cs))
+        _completar_spec_oA(copia, os.path.join(copia, "_spec_p24.json"), "P24.6")
         r1 = correr([sys.executable, os.path.join("01_Motor_SSoT", "tgd_amend.py"),
                      os.path.join(copia, "_spec_p24.json")], cwd=copia)
         paso1 = r1[0] == 0
+        if paso1:
+            _registrar_finding_oA(copia)
         # la convergencia se coteja EN LA MISMA TRANSACCIÓN: la fila de uso y
         # el UPDATE del denominador comitean juntos o no comitean nada (si el
         # UPDATE hubiera quedado fuera, la lectura de abajo lo delataría).
@@ -552,6 +555,47 @@ def _rojos(salida):
                 continue
             return [str(r.get("code")) for r in d.get("rojos", []) if isinstance(r, dict)]
     return []
+
+
+_OA_LOG = "_oa_proof.log"
+
+
+def _completar_spec_oA(copia, nombre, bateria):
+    """P1: spec COMPLETADA (task+proof fresco+fase) ANTES del amend."""
+    global _OA_LOG
+    _OA_LOG = f"_oa_proof_{bateria}.log"
+    return _py(copia, (
+        "import json, os, sys\n"
+        "sys.path.insert(0,'01_Motor_SSoT')\n"
+        "import tgd_spec_gob as G\n"
+        "old=json.load(open(" + repr(nombre) + "))\n"
+        "os.makedirs('04_Evidencia_Correcciones', exist_ok=True)\n"
+        "open('04_Evidencia_Correcciones/" + _OA_LOG + "','w').write("
+        "'[CONFORME] O-A fixture proof\\n')\n"
+        "s=G.construir('.', old.get('motivo',''), old.get('operations',[]), "
+        "fase='F22-Q-V8.5', ancla=True, id_tarea=" + repr("OA-" + bateria) + ", "
+        "contract_sync=False, prueba={'log':'" + _OA_LOG + "','bateria':" + repr(bateria) + "})\n"
+        "json.dump(s, open(" + repr(nombre) + ", 'w'), ensure_ascii=False)\n"
+        "print('SPEC_OK')\n"))
+
+
+def _registrar_finding_oA(copia):
+    """P1: hallazgo 'test' que cita el #cid del fixture (ADV)."""
+    return _py(copia, (
+        "import hashlib, sqlite3, sys\n"
+        "sys.path.insert(0,'01_Motor_SSoT')\n"
+        "import tgd_audit as A\n"
+        "c=sqlite3.connect('file:02_Base_Datos/tgd_core.db?mode=ro',uri=True)\n"
+        "cid=c.execute('SELECT MAX(id) FROM changesets').fetchone()[0]\n"
+        "c.close()\n"
+        "sha=hashlib.sha256(open("
+        "'04_Evidencia_Correcciones/" + _OA_LOG + "','rb').read()).hexdigest()\n"
+        "sid=A.abrir_sesion(22,'auditor','fixture-oA','O-A')\n"
+        "A.registrar_hallazgo(sid, 'TEST-OA-'+str(cid), 'test', "
+        "'Fixture O-A cubre #'+str(cid), 'si el ciclo no cierra, el ROJO se nombra', "
+        "'fixture', sha, 'REPRODUCIDO', antes={'log':'04_Evidencia_Correcciones/" + _OA_LOG + "'})\n"
+        "A.cerrar_sesion(sid,'VERDE')\n"
+        "print('FINDING_OK',cid)\n"))
 
 
 def _linea(salida):

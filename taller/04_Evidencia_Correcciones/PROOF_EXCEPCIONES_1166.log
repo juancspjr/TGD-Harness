@@ -1,0 +1,8 @@
+PROOF_EXCEPCIONES_1166
+[CONFORME] excepción firmada y vigente
+[CONFORME] excepción inmutable
+[CONFORME] tamper detectado por firma
+[CONFORME] vencimiento detectado
+[CONFORME] migración desde deudas firma y conserva todas
+[CONFORME] registro entra en diario gobernado
+VEREDICTO=CONFORME

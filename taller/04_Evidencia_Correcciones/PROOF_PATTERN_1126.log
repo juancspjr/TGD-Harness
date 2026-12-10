@@ -1,0 +1,4 @@
+[CONFORME] TGD #1126 ? re-ancla patrones con hash 09752c69 al vivo 1395089d.
+
+[PATRONES] PAT-FORM-DECRET-004, PAT-FORM-EXPECTHASH-003
+[REGLA] pattern_upsert con id=patron_id string y forma de la fila; no se inventa forma.

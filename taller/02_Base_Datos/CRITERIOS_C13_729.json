@@ -1,0 +1,33 @@
+{
+ "criterios_estado": {
+  "CONTRACT_DRIFT": [
+   "EJECUTADO",
+   "PROOF_729_C13.log: cotejo y negativa propios"
+  ],
+  "CRIT-069-1": [
+   "EJECUTADO",
+   "PROOF_729_C13.log: cotejo y negativa propios"
+  ],
+  "CRIT-069-2": [
+   "EJECUTADO",
+   "PROOF_729_C13.log: cotejo y negativa propios"
+  ],
+  "CRIT-069-3": [
+   "EJECUTADO",
+   "PROOF_729_C13.log: cotejo y negativa propios"
+  ],
+  "CRIT-069-4": [
+   "EJECUTADO",
+   "PROOF_729_C13.log: cotejo y negativa propios"
+  ],
+  "CRIT-083-2": [
+   "EJECUTADO",
+   "PROOF_729_C13.log: cotejo y negativa propios"
+  ],
+  "CRIT-083-4": [
+   "EJECUTADO",
+   "PROOF_729_C13.log: cotejo y negativa propios"
+  ]
+ },
+ "capacidades": []
+}

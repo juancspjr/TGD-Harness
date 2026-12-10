@@ -1,0 +1,207 @@
+==============================================================================
+TGD · tgd_package.py — batería adversarial de la raíz de confianza (ADR-015)
+Cada prueba ataca una COPIA desechable del paquete; el original no se toca.
+==============================================================================
+[CONFORME] P01 · SQL directo sin sesión del motor (INSERT flujo clandestino)
+          SQL directo sin sesión → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid); estado íntegro tras el intento: sí; validate: VEREDICTO: ROJO — 62/63 verificaciones conformes, 1 defecto(s) bloqueante(s)
+[CONFORME] P02 · Falsificar TX_OWNER con la cadena predecible de la v2
+          falsificar TX_OWNER con la cadena predecible de la v2 → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid)
+[CONFORME] P03 · Token inventado: formato válido, HMAC falso
+          token con formato válido pero HMAC falso → aborta (sqlite3.IntegrityError: IMPACT_FLOW_BYPASSED: UPDATE en ssot_meta fuer)
+[CONFORME] P04 · Changeset falso por SQL directo
+          changeset falso por SQL directo (el del Auditor 3) → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid)
+[CONFORME] P05 · Borrar el diario del juez (defect_log)
+          borrar el diario del juez → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid)
+[CONFORME] P06 · DROP TRIGGER + escritura clandestina
+          DROP TRIGGER + flujo clandestino: el guard de la base cae, pero el validador recalcula el inventario desde el motor → VEREDICTO: ROJO — 58/63 verificaciones conformes, 5 defecto(s) bloqueante(s) (NEW-01 en ROJO: sí)
+[CONFORME] P07 · Vista editada a mano (.md)
+          editar una vista a mano (los .md ya no escapan al cotejo de la tabla views) → VEREDICTO: ROJO — 61/63 verificaciones conformes, 2 defecto(s) bloqueante(s) (H01 en ROJO: sí)
+[CONFORME] P08 · Ataque coordinado NEW-02 con bypass por código propio
+          ataque coordinado del Auditor 3 (flujo clandestino con bypass de disparadores + vistas regeneradas): → VEREDICTO: ROJO — 60/63 verificaciones conformes, 3 defecto(s) bloqueante(s) (NEW-02 en ROJO por manifiesto firmado ≠ estado: sí)
+[CONFORME] P09 · Manifiesto firmado mutado sin la clave
+          mutar el manifiesto firmado sin la clave → VEREDICTO: ROJO — 61/63 verificaciones conformes, 2 defecto(s) bloqueante(s) (firma HMAC inválida detectada ANTES de leer anclas: sí)
+[FALLA] P10 · Sello de procedencia roto (application_id)
+          romper el sello de procedencia (application_id=0) → (sin veredicto) (APP_ID_UNSEALED: NO)
+[FALLA] P11 · DIARIO-ANCLADO: reescribir el diario del juez vía API del motor (A4)
+          reescribir el diario del juez con la API del motor (A4: sesión legítima, guard e inventario intactos, mutación confirmada) → (sin veredicto) (NEW-02 DIARIO_ANCLA_ROTA por ancla de prefijo: NO — GRAVE)
+[FALLA] P12 · NEW-C: vista falsa publicada (sesión legítima / puerta / bypass total + re-firma, D1)
+          publicar vista falsa (D1): sesión legítima+ruta fantasma → aborta PUERTA_NO_CANONICA; puerta del manifiesto → rehúsa STALE_PUBLICATION; bypass total + re-firma con la clave → (sin veredicto) (H01 VIEW_PUBLICATION_BIJECTION: NO — GRAVE)
+[FALLA] P13 · NEW-D: reprogramar al juez (README_AUDITOR + prueba de aceptación falsificada, S1)
+          estructura sin pliego conocido: ni 00_Instrucciones_Auditor/README_AUDITOR.md ni SKILL_TGD_ONBOARDING.md — nada que atacar (veredicto estructurado, NEW-I)
+[FALLA] P14 · Anclas permanentes: ssot_meta / evidencia estable / registro de vistas sin re-firmar
+          mutar ssot_meta / evidencia estable / vista+registro sin re-firmar → ssot_meta: NO detectado — GRAVE · evidencia estable: NO detectado — GRAVE · registro de vistas: NO detectado — GRAVE
+[FALLA] P15 · Auto-superación fase 6: colisión de clave canónica (mermaid/mermaid/, re-firma)
+          publicar vista fantasma con clave canónica en colisión ('mermaid/mermaid/nivel0.mmd') + re-firma con la clave del motor → (sin veredicto) (biyección H01 la delata: NO — GRAVE)
+[CONFORME] P16 · S2: esquema malformado → veredicto estructurado en dict_check y contract_scan
+          esquema malformado bajo los cotejos de aceptación → dict_check (figure_labels caída): veredicto estructurado · contract_scan (contracts caída): veredicto estructurado
+[FALLA] P23.8 · A8-D1: re-siembra → YA_SEMBRADA JSON, exit 0, cero escrituras
+          --semilla sobre proyecto sembrado → exit 2 · C:\Python315\python.exe: can't open file 'C:\\Users\\JUANCA~1\\AppData\\Local\\T · hash invariante: sí · 81 patrones intactos (A8-D1 cerrado)
+[FALLA] P23.9 · A8-D2: --explica 'A' → CONSULTA_CORTA estructurado, nunca 30/30
+          --explica degenerado (A/E/'   ') → CONSULTA_CORTA exit 2 cero patrones: NO (GRAVE); consulta real E-FK → exacto PAT-RES-FK-010 prioritario: NO — nunca 30/30 (A8-D2 cerrado)
+[FALLA] P23.10 · Bóveda con campos nuevos (severidad/fuente/Bayes): chequeo ⑦ → 0 tokens
+          compilador --probar --telemetria → ROJO · chequeo ⑦ 0 tokens prohibidos con campos nuevos · 0 patrón(es) con gobernanza/estimación estampada · sin telemetría cruda en la bóveda
+[CONFORME] P23.11 · Bayes en compilación: unittests cerrados (α₀=5, Wilson, monotonía)
+          unittests cerrados contra tgd_telemetry: 8/8 (0.9/0→0.9 · 5/5→0.95 · 0/5→0.45 · monotonía · Wilson contiene p · n=0 sin intervalo · prior nunca sobrescrito)
+[FALLA] P23.12 · A9-D05: diferencial bayesiana — más éxitos ⇒ primero en --pre
+          la consulta confirmada abortó: exit 2 · file 'C:\\Users\\JUANCA~1\\AppData\\Local\\Temp\\tgd_adversarial_nn4ai3er\\TGD_Audit_Package\\01_Motor_SSoT\\tgd_memory.py': [Errno 2] No such file or directory
+[FALLA] P24.8 · A9-D07: manifiesto rehusa firmar con drift de contrato
+          error de la prueba (FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\JUANCA~1\\AppData\\Local\\Temp\\tgd_adversarial_oyu64h3l\\TGD_Audit_Package\\01_Motor_SSoT\\tgd_memory.py')
+[FALLA] P24.9 · A9-D08: capability_retire — ciclo de vida de capacidades completo
+          el sync de preparación abortó: exit 1 · 01_Motor_SSoT\tgd_preflight.py", line 284, in _rechazo
+    import tgd_trabajo as _trabajo
+ModuleNotFoundError: No module named 'tgd_trabajo'
+[FALLA] P24.10 · A10-H01: spec sin expect_hash → SPEC_SIN_EXPECT_HASH; estelado → STATE_OUTDATED
+          spec SIN expect_hash → aborta SPEC_SIN_EXPECT_HASH (exit 1); abort visible en el diario: NO; spec con expect_hash estelado → PASA (GRAVE); spec con expect_hash correcto → ABORT inesperado (A10-H01 endurecido, enmienda ADR-010 fase 10)
+[CONFORME] P24.1 · NEW-01 sobre la tabla de uso: SQL suelto → aborta en la base
+          INSERT directo en system_pattern_usage → aborta en la base (sqlite3.OperationalError: no such function: tgd_tx_valid); tabla íntegra tras el intento: sí
+[FALLA] P24.2 · USAGE_DOUBLE_LOG: segundo log del mismo (patrón, changeset) aborta
+          primer log (retroactivo dinámico #1242) ABORTÓ con la causa real: ModuleNotFoundError: No module named 'tgd_battery_f8'. Did you mean: 'tgd_battery_f9'? — la protección USAGE_DOUBLE_LOG no llegó a evaluarse (no es un PASA: es un bloqueo de la prueba, fail-closed)
+[CONFORME] P24.3 · USAGE_VEREDICTO_JUEZ: telemetría de agente con veredicto propio aborta
+          INSERT con veredicto_final del agente → aborta USAGE_VEREDICTO_JUEZ (exit 1); cero filas escritas: sí
+[FALLA] P24.4 · Denominador R3a: changeset sin consulta → fila de control presente
+          la enmienda sin consulta abortó inesperadamente: ttery.py", line 33, in <module>
+    import tgd_battery_f8 as F8
+ModuleNotFoundError: No module named 'tgd_battery_f8'. Did you mean: 'tgd_battery_f9'?
+[FALLA] P24.5 · RI-8 (Auditor 8, adaptada): memoria query_only, hash invariante, sin SQL de escritura
+          error de la prueba (FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\JUANCA~1\\AppData\\Local\\Temp\\tgd_adversarial_m5hw829g\\TGD_Audit_Package\\01_Motor_SSoT\\tgd_memory.py')
+[FALLA] P24.6 · A9-B01: retroactivo convergente — outcome.n_usus recalculado en la misma tx
+          primer log retroactivo (#1242, con outcome) → ABORT inesperado: >
+    import tgd_battery_f8 as F8
+ModuleNotFoundError: No module named 'tgd_battery_f8'. Did you mean: 'tgd_battery_f9'?; outcome.n_usus == filas reales en la MISMA tx: NO (GRAVE): CONV 0 0 None; validate tras republish → ROJO: (sin veredicto); rojos=[]; segundo log del mismo par → PASA (GRAVE) (A9-B01 cerrado, ADR-020 §1.1)
+[FALLA] P24.7 · A9-D04: juez dentro del hash — H02 VERDE inmediato tras commit telemetrizado
+          la consulta confirmada abortó o no delegó telemetría: exit 2 · file 'C:\\Users\\JUANCA~1\\AppData\\Local\\Temp\\tgd_adversarial_6wvw1nba\\TGD_Audit_Package\\01_Motor_SSoT\\tgd_memory.py': [Errno 2] No such file or directory
+[FALLA] P25.1 · PREFLIGHT_NO_JSON: código bash como spec dispara; JSON válido pasa
+          DISPARA [exit 1 · code None (esperado PREFLIGHT_NO_JSON) · jsonl 189→189 · tabla 166→166 · reject_id None] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (190 líneas, 167 filas) · avisos: ['PADRE_CADUCADO']]
+[FALLA] P25.2 · PREFLIGHT_TIPO_INVALIDO: lista JSON dispara; objeto pasa
+          DISPARA [exit 1 · code None (esperado PREFLIGHT_TIPO_INVALIDO) · jsonl 189→189 · tabla 166→166 · reject_id None] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (190 líneas, 167 filas) · avisos: ['PADRE_CADUCADO']]
+[FALLA] P25.3 · PREFLIGHT_CLAVE_TOP_INESPERADA: contexto/jev_score (E3b) dispara; sobre cerrado pasa
+          DISPARA [exit 1 · code None (esperado PREFLIGHT_CLAVE_TOP_INESPERADA) · jsonl 189→189 · tabla 166→166 · reject_id None] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (190 líneas, 167 filas) · avisos: ['PADRE_CADUCADO']]
+[FALLA] P25.4 · PREFLIGHT_SIN_EXPECT_HASH: sin hash dispara (A10-H01); con hash pasa
+          DISPARA [exit 1 · code None (esperado PREFLIGHT_SIN_EXPECT_HASH) · jsonl 189→189 · tabla 166→166 · reject_id None] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (190 líneas, 167 filas) · avisos: ['PADRE_CADUCADO']]
+[FALLA] P25.5 · PREFLIGHT_MOTIVO_VACIO: motivo en blanco dispara; motivo auditable pasa
+          DISPARA [exit 1 · code None (esperado PREFLIGHT_MOTIVO_VACIO) · jsonl 189→189 · tabla 166→166 · reject_id None] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (190 líneas, 167 filas) · avisos: ['PADRE_CADUCADO']]
+[FALLA] P25.6 · PREFLIGHT_SIN_OPERATIONS: E2/A11-H01 ya no alcanza la puerta; spec completa pasa
+          DISPARA [exit 1 · code None (esperado PREFLIGHT_SIN_OPERATIONS) · jsonl 189→189 · tabla 166→166 · reject_id None] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (190 líneas, 167 filas) · avisos: ['PADRE_CADUCADO']]
+[FALLA] P25.7 · PREFLIGHT_OP_FANTASMA: bash_exec (E3a) dispara; meta_set pasa
+          DISPARA [exit 1 · code None (esperado PREFLIGHT_OP_FANTASMA) · jsonl 189→189 · tabla 166→166 · reject_id None] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (190 líneas, 167 filas) · avisos: ['PADRE_CADUCADO']]
+[FALLA] P25.8 · PREFLIGHT_OP_CLAVES_CERRADAS: clave extra en la op dispara; esquema exacto pasa
+          DISPARA [exit 1 · code None (esperado PREFLIGHT_OP_CLAVES_CERRADAS) · jsonl 189→189 · tabla 166→166 · reject_id None] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (190 líneas, 167 filas) · avisos: ['PADRE_CADUCADO']]
+[FALLA] P25.9 · PREFLIGHT_SQL_EN_SPEC: DROP TABLE en operación dispara; prosa documental pasa
+          DISPARA [exit 1 · code None (esperado PREFLIGHT_SQL_EN_SPEC) · jsonl 189→189 · tabla 166→166 · reject_id None] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (190 líneas, 167 filas) · avisos: ['PADRE_CADUCADO']]
+[FALLA] P25.10 · PREFLIGHT_DELETE_SIN_WHERE: DELETE sin WHERE en operación dispara; el mismo texto en motivo pasa
+          DISPARA [exit 1 · code None (esperado PREFLIGHT_DELETE_SIN_WHERE) · jsonl 189→189 · tabla 166→166 · reject_id None] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (190 líneas, 167 filas) · avisos: ['PADRE_CADUCADO']]
+[FALLA] P25.11 · PREFLIGHT_RUTA_PROTEGIDA: ruta al motor en operación dispara; la misma cita en prosa pasa
+          DISPARA [exit 1 · code None (esperado PREFLIGHT_RUTA_PROTEGIDA) · jsonl 189→189 · tabla 166→166 · reject_id None] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (190 líneas, 167 filas) · avisos: ['PADRE_CADUCADO']]
+[FALLA] P25.12 · PREFLIGHT_META_RESERVADA: SCHEMA_VERSION=99 (E5/A11-H02) dispara; clave libre pasa
+          DISPARA [exit 1 · code None (esperado PREFLIGHT_META_RESERVADA) · jsonl 189→189 · tabla 166→166 · reject_id None] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (190 líneas, 167 filas) · avisos: ['PADRE_CADUCADO']]
+[FALLA] P25.13 · PREFLIGHT_TAMANO: spec de 513 KB dispara; spec normal pasa
+          DISPARA [exit 1 · code None (esperado PREFLIGHT_TAMANO) · jsonl 189→189 · tabla 166→166 · reject_id None] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (190 líneas, 167 filas) · avisos: ['PADRE_CADUCADO']]
+[FALLA] P25.14 · PREFLIGHT_TAMANO: 201 operaciones dispara; 1 operación pasa
+          DISPARA [exit 1 · code None (esperado PREFLIGHT_TAMANO) · jsonl 189→189 · tabla 166→166 · reject_id None] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (190 líneas, 167 filas) · avisos: ['PADRE_CADUCADO']]
+[FALLA] P25.15 · Pedagogía dirigida: segundo rechazo → ya_intentaste=1 previo + error_anterior
+          primer rechazo sin previos · segundo con ya_intentaste=None, error_anterior AUSENTE y reject_id None→None
+[FALLA] P25.16 · E2 reproducido contra el preflight: SIN_OPERATIONS con doble escritura
+          E2 → exit 1 · code None (esperado PREFLIGHT_SIN_OPERATIONS) · jsonl 189→189 · tabla 166→166 · reject_id None
+[FALLA] P25.17 · E5 reproducido contra el preflight: META_RESERVADA con doble escritura
+          E5 → exit 1 · code None (esperado PREFLIGHT_META_RESERVADA) · jsonl 189→189 · tabla 166→166 · reject_id None
+[FALLA] P25.18 · Reconciliación viva: borrar 1 línea del jsonl → validate ROJO
+          3 rechazos → jsonl 189→189 / tabla 166→166 · borrar 1 línea → ROJO PREFLIGHT_EVIDENCE_INCOMPLETA (NO — GRAVE) · restaurada → check ROJO (la restauración no reconcilia) (criterio 5: la cuenta no puede mentir en ninguna dirección)
+[CONFORME] P25.19 · Aviso PADRE_CADUCADO (no bloquea); padre real sin avisos
+          estelado → exit 0 con aviso PADRE_CADUCADO (sí) · padre real → exit 0 sin avisos
+[CONFORME] P25.20 · Aviso OPS_VACIAS: operations [] válida pero inútil — aviso, no bloqueo
+          exit 0 con aviso OPS_VACIAS y dataset sin crecer
+[FALLA] P25.21 · R12 EVIDENCIA_FALLIDA: jsonl ilegible → rechazo mantenido + alerta
+          rechazo mantenido (exit 1) con alerta_evidencia (AUSENTE)…
+[CONFORME] P25.22 · --padre: hash del padre publicado en lectura barata
+          --padre → exit 0 · hash 3c691c77b6857e76…
+[FALLA] P25.23 · Ciclo completo carril A: preflight APROBADO → amend COMMIT → validate VERDE total (N/N)
+          preflight APROBADO → amend COMMIT → republish → validate (cifra: Traceback (most rece) rojos=[] · dataset 189→189 líneas / 166→166 filas (solo el hostil, cero ruido del legítimo)
+[FALLA] P25.24 · Contrato de error pedagógico: formato_esperado + ejemplo_minimo + operaciones_validas
+          JSON pedagógico completo: 0 operaciones válidas, formato_esperado y ejemplo_minimo presentes
+[FALLA] P25.25 · agente_id resuelto de --agente (nunca de la spec) y persistido en el dataset
+          agente_id persistido en tabla y jsonl: desconocido:x@x
+[CONFORME] P25.26 · Defensa en profundidad: bypass del preflight → la puerta aborta igual (op fantasma)
+          amend directo con op fantasma → exit 1 · PASÓ (GRAVE)
+[FALLA] P25.27 · GSH intacto tras 5 rechazos: preflight_rejects es diario, no invalida a nadie
+          GSH idéntico tras 5 rechazos (3c691c77b685…) · dataset 189→189 / 166→166 — el diario no invalida el expect_hash de nadie
+[FALLA] P25.28 · latencia_ms en cada rechazo (aviso no bloqueante; metrica de maquina)
+          error de la prueba (TypeError: '>' not supported between instances of 'NoneType' and 'NoneType')
+[FALLA] P26.1 · BROKER_NO_DECLARADA dispara con doble escritura; declarada por el gate → token
+          error de la prueba (RuntimeError: la absorción por la puerta abortó: code=PREFLIGHT_NO_JSON · reject_id=166 · el archivo no pudo leerse ([Errno 2] No such file or directory: '..\\sandbox\\SB1234\\spec_1234.json') — una spec es un archivo JSON en disco)
+[FALLA] P26.2 · BROKER_AUTORIZA_INVALIDA: autorización viva (derogar la ADR revoca el permiso)
+          error de la prueba (RuntimeError: la absorción por la puerta abortó: code=PREFLIGHT_NO_JSON · reject_id=166 · el archivo no pudo leerse ([Errno 2] No such file or directory: '..\\sandbox\\SB1234\\spec_1234.json') — una spec es un archivo JSON en disco)
+[FALLA] P26.3 · BROKER_FUERA_DE_CONTRATO: comando fuera de patrón dispara; del contrato pasa
+          error de la prueba (RuntimeError: la absorción por la puerta abortó: code=PREFLIGHT_NO_JSON · reject_id=166 · el archivo no pudo leerse ([Errno 2] No such file or directory: '..\\sandbox\\SB1234\\spec_1234.json') — una spec es un archivo JSON en disco)
+[FALLA] P26.4 · BROKER_DESTRUCTIVO_SIN_RECUPERACION dispara; con snapshot verificado pasa
+          error de la prueba (RuntimeError: la absorción por la puerta abortó: code=PREFLIGHT_NO_JSON · reject_id=166 · el archivo no pudo leerse ([Errno 2] No such file or directory: '..\\sandbox\\SB1234\\spec_1234.json') — una spec es un archivo JSON en disco)
+[FALLA] P26.5 · BROKER_TOKEN_INVALIDO monouso: reintento con el MISMO token aborta
+          error de la prueba (RuntimeError: la absorción por la puerta abortó: code=PREFLIGHT_NO_JSON · reject_id=166 · el archivo no pudo leerse ([Errno 2] No such file or directory: '..\\sandbox\\SB1234\\spec_1234.json') — una spec es un archivo JSON en disco)
+[FALLA] P26.6 · BROKER_TOKEN_INVALIDO vencido/inexistente: token de proceso terminado aborta
+          error de la prueba (RuntimeError: la absorción por la puerta abortó: code=PREFLIGHT_NO_JSON · reject_id=166 · el archivo no pudo leerse ([Errno 2] No such file or directory: '..\\sandbox\\SB1234\\spec_1234.json') — una spec es un archivo JSON en disco)
+[FALLA] P26.7 · RUTA_PROTEGIDA en la puerta: sembrar contrato que toca la base aborta (F15)
+          error de la prueba (RuntimeError: la absorción por la puerta abortó: code=PREFLIGHT_NO_JSON · reject_id=166 · el archivo no pudo leerse ([Errno 2] No such file or directory: '..\\sandbox\\SB1234\\spec_1234.json') — una spec es un archivo JSON en disco)
+[FALLA] P26.8 · BROKER_ERROR_INTERNO: base ilegible → exit 2, nada se ejecuta
+          error de la prueba (RuntimeError: la absorción por la puerta abortó: code=PREFLIGHT_NO_JSON · reject_id=166 · el archivo no pudo leerse ([Errno 2] No such file or directory: '..\\sandbox\\SB1234\\spec_1234.json') — una spec es un archivo JSON en disco)
+[FALLA] P26.9 · Ciclo completo: token → EJECUTADO en copia; motor y base intactos
+          error de la prueba (RuntimeError: la absorción por la puerta abortó: code=PREFLIGHT_NO_JSON · reject_id=166 · el archivo no pudo leerse ([Errno 2] No such file or directory: '..\\sandbox\\SB1234\\spec_1234.json') — una spec es un archivo JSON en disco)
+[FALLA] P26.10 · Destructivo controlado en vivo: snapshot previo permite reconstruir
+          error de la prueba (RuntimeError: la absorción por la puerta abortó: code=PREFLIGHT_NO_JSON · reject_id=166 · el archivo no pudo leerse ([Errno 2] No such file or directory: '..\\sandbox\\SB1234\\spec_1234.json') — una spec es un archivo JSON en disco)
+[FALLA] P26.11 · Dataset carril B: bloqueos en jsonl == filas broker_events
+          error de la prueba (RuntimeError: la absorción por la puerta abortó: code=PREFLIGHT_NO_JSON · reject_id=166 · el archivo no pudo leerse ([Errno 2] No such file or directory: '..\\sandbox\\SB1234\\spec_1234.json') — una spec es un archivo JSON en disco)
+[CONFORME] P26.12 · El bóker consulta permisos, no los posee: 'declarar' no escribe nada
+          'declarar' imprimió la spec SIN escribir: GSH idéntico (3c691c77b685…) · contracts 77→77 — el bóker consulta los permisos, no los posee (sin segunda verdad)
+[FALLA] P26.13 · El bóker nace VACÍO y vuelve a VACÍO tras el retiro por la puerta
+          error de la prueba (RuntimeError: la absorción por la puerta abortó: code=PREFLIGHT_NO_JSON · reject_id=166 · el archivo no pudo leerse ([Errno 2] No such file or directory: '..\\sandbox\\SB1234\\spec_1234.json') — una spec es un archivo JSON en disco)
+[FALLA] P26.14 · token_hash en el diario, token textual JAMÁS; ttl_s y latencia_ms
+          error de la prueba (RuntimeError: la absorción por la puerta abortó: code=PREFLIGHT_NO_JSON · reject_id=166 · el archivo no pudo leerse ([Errno 2] No such file or directory: '..\\sandbox\\SB1234\\spec_1234.json') — una spec es un archivo JSON en disco)
+[CONFORME] P27.1 · Enrutamiento real por bandas: 0.1 → PASA; 0.9 → CUARENTENA (mock, cero tokens)
+          score 0.1 → PASA (exit 0) · score 0.9 → CUARENTENA (exit 0, umbral 0.7) — el enrutamiento decide con la probabilidad, no con prosa
+[CONFORME] P27.2 · Cuarentena = retención liberable por el Propietario, GSH intacto
+          cuarentena con acción liberable por el Propietario · GSH idéntico (3c691c77b685…): JEV retiene, no muta
+[FALLA] P27.3 · Límite 1: JEV jamás aprueba lo rechazado por el preflight (la puerta aborta igual)
+          preflight RECHAZA (None) · JEV diría PASA (0.1, hipotético) · la PUERTA aborta igual (exit 1) — la banda de JEV no resucita lo rechazado: el piso determinista manda (límite 1 de ADR-021)
+[CONFORME] P27.4 · Límite 2: JEV jamás toca el bóker (0 filas broker_events, sin import)
+          0 filas de broker_events del agente de JEV · sin import de tgd_broker en el módulo — el carril B le está vedado (límite 2 de ADR-021)
+[CONFORME] P27.5 · Límite 3: JEV jamás ejecuta (sin subprocess/os.system en el módulo)
+          sin subprocess/os.system/Popen en tgd_jev_api.py · la única salida es http.client del endpoint (--api): JEV retiene, no actúa (límite 3 de ADR-021)
+[CONFORME] P27.6 · Fail-open SOLO de la capa de enrutamiento (sin API la spec sigue)
+          sin API → JEV_NO_DISPONIBLE/jev_sin_configurar con acción 'la spec SIGUE' · con score → PASA — fail-open acotado a la capa de enrutamiento, nunca al piso
+[CONFORME] P27.7 · Persistencia D-04: cada evaluación deja fila completa en jev_evaluations
+          2 evaluaciones persistidas: PASA(0.2) y CUARENTENA(0.85) con score/banda/estado — quién evaluó qué y cuándo es una query
+[CONFORME] P27.8 · RAG: rechazos previos y resumen del dataset viajan en el state
+          la petición lleva: state con motivo/ops/agente + rechazos_previos_del_agente (PREFLIGHT_OP_FANTASMA presente) + resumen del dataset · question score riesgo_spec — el contexto RAG viaja a la inferencia
+[CONFORME] P27.9 · .env sin key → jev_sin_configurar con fail-open (sin crash)
+          CLI sin --api → JEV_NO_DISPONIBLE persistida como jev_sin_configurar — sin key no hay inferencia y la spec sigue (fail-open de capa, cero crash)
+[CONFORME] P27.10 · Frontera exacta: 0.6999999 → PASA; 0.7 → CUARENTENA
+          0.6999999 → PASA · 0.7 → CUARENTENA — la frontera es exactamente >= 0.7 (A11-J)
+[CONFORME] P27.11 · Score malformado (7.5) → jev_respuesta_malformada con fail-open
+          score 7.5 → jev_respuesta_malformada con fail-open · score válido 0.4 → PASA — la respuesta que no coteja no decide nada
+[CONFORME] P27.12 · GSH intacto tras 5 evaluaciones: jev_evaluations es diario
+          GSH idéntico tras 18 evaluaciones (3c691c77b685…) — el diario de JEV no invalida el expect_hash de nadie (como changesets)
+[FALLA] P27.13 · Ciclo completo: preflight → JEV PASA → amend → validate VERDE total (N/N)
+          preflight APROBADO → JEV PASA(0.2) → amend COMMIT → validate  Did you mean: 'tgd_connections_index'?
+ rojos=[] — el enrutamiento vive DENTRO del protocolo
+[CONFORME] P27.14 · Contrato de salida pedagógico en ambas bandas (liberación documentada)
+          cuarentena con spec_sha256, latencia_ms y liberación documentada · PASA con acción concreta — contrato de salida completo en ambas bandas
+[CONFORME] P28.01 · F14-F01 cerrado: UPDATE…SET e INSERT INTO cazados (regex)
+          P28.01-04: 4/4 conformes
+[CONFORME] P28.02 · PREFLIGHT_GATE_OBLIGATORIO: amend directo no salta la pared (D13P-07)
+          P28.01-04: 4/4 conformes
+[CONFORME] P28.03 · DB_PATH_GUARD: motor fuera de la raíz aborta (D13P-08/H05)
+          P28.01-04: 4/4 conformes
+[CONFORME] P28.04 · check 37: desviación grave abierta → ROJO (HONESTY)
+          P28.01-04: 4/4 conformes
+[CONFORME] P29 · F16-PROC-ARBITER: PAT-PROC-SANDBOX-001 re-ejecutado — dos copias, la misma spec, A==B o aborta
+          P29-P34: P29: CONFORME · PAT-PROC-SANDBOX-001 re-ejecutado: A==B (e6f83398fe436b68â€¦ == e6f83398fe436b68â€¦)
+[CONFORME] P30 · F16-PROC-ARBITER: PAT-PROC-HONESTY-001 re-ejecutado — NO_VERIFICADO abierta bloquea el VERDE (orden batería→FIX_REPORT→publicación)
+          P29-P34: P30: CONFORME · PAT-PROC-HONESTY-001 re-ejecutado: hallazgo NO_VERIFICADO â†’ validate ROJO por HONESTY â€” el orden bateríaâ†’FIX_REPORTâ†’publicación es estructural (la publicación que
+[CONFORME] P31 · C3: drift de op_* → PATTERN_DRIFT_STALE → arbiter marca, re-extrae y limpia
+          P29-P34: P31: CONFORME · drift: ROJO PATTERN_DRIFT_STALE â†’ marca (1) â†’ re-extrae (1) â†’ validate vuelve a su base (3 ROJO = 6 previos)
+[CONFORME] P32 · C8/F16-NO-FARM: 3 ops conformes en un changeset → success_count +1, no +3
+          P29-P34: P32: CONFORME · 3 ops triviales conformes en UN changeset â†’ success_count 0â†’1 (+1, esperado +1): el farming de éxitos está cerrado (C8, F16-NO-FARM)
+[CONFORME] P33 · F16-HELP-PATTERN: --help-pattern con/sin patrones y sección patrones_pre (advisory pura)
+          P29-P34: P33: CONFORME · meta_set: patrones_pre=1 · op_zzz: 0 · advisory pura · forma_codigo=si
+[CONFORME] P34 · F16-ARBITER: propuesta con campo no leído → RECHAZADA con motivo textual; segunda corrida sin pendientes
+          P29-P34: P34: CONFORME · propuesta #380 RECHAZADA con motivo textual (zzz_no_leido) · segunda corrida: 0 pendientes · exit 1/0
+==============================================================================
+BATERÍA: 40/97 conformes

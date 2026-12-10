@@ -1,0 +1,8 @@
+[CONFORME] positivo: ADR aceptado con supersede :: ('accepted', 'ADR-022')
+[FALLA] positivo: H15 corrige clave histórica/vigente
+[CONFORME] positivo: umbrales HSM y retención separados :: ('nota original clave embebida y 10^4/10^5 | ADR-HSM-ENTORNO-UMBRAL-1260: 10^5 es el umbral operativo de retención/rotación; el trigger HSM T1 sigue siendo 10^4 y ya cruzado. No hay reinicio ni prórroga de HSM.', '2027-01-31')
+[CONFORME] rollback: transacción devuelve deudas/decisiones al estado original
+[CONFORME] negativa: decisión sin revisión distinta :: DECISION_SIN_REVISION: proponente/evaluador deben existir y ser distintos
+[CONFORME] ausencia: deuda inexistente :: DEBT_INEXISTENTE: DEUDA-H15
+[CONFORME] rollback: spec fuente intacta :: 98e624cdce198e7d52e81bb5e9cc58da1a3501772d73734e1c02590a8e41d389
+VEREDICTO=ROJO

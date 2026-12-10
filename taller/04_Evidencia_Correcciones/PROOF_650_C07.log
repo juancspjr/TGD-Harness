@@ -1,0 +1,8 @@
+TGD PROOF #650 · C07 10/10: tgd_testsel.py (grafo, cache, retiro, estado, timeout)
+[CONFORME] TEST_STATE_INVALID · 5 estados válidos pasan · 'zombie' aborta
+[CONFORME] GRAPH_FAIL_CLOSED · grafo ok -> [T1,T2] · grafo inválido -> suite [T1,T2,T3,T4] · retirado T5 fuera
+[CONFORME] IMPACT_CACHE_STALE · cache h0 vs impacto h1 -> vigente [T1] (no [T2]) · cache h1 -> [T2]
+[CONFORME] SILENT_RETIRE · T5 ausente con retiro -> aceptado · T4 ausente sin retiro -> aborta
+[CONFORME] TIMEOUT_AS_PASS · timeout no cuenta · resumen {'pass': 1, 'timeout': 1, 'cobertura': 0.5, 'timeout_no_cuenta': True} · timeout+passed aborta
+[CONFORME] contrato · refs ADR-016 ADR-026 PDR-003 · 135 símbolos (el preflight lo absorbe)
+VEREDICTO: CONFORME · C07 10/10 · N/N de capacidades 5/23 -> 6/23

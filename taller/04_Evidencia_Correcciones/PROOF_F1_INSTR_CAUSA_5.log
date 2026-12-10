@@ -1,0 +1,18 @@
+[CONFORME] positivo: cinco correcciones derivan 97/97 del log final
+[CONFORME] positivo: proof runner preliminar supersedido por MURO
+[CONFORME] append-only 1224
+[CONFORME] idempotencia 1224
+[CONFORME] append-only 1225
+[CONFORME] idempotencia 1225
+[CONFORME] append-only 1226
+[CONFORME] idempotencia 1226
+[CONFORME] append-only 1227
+[CONFORME] idempotencia 1227
+[CONFORME] append-only 1228
+[CONFORME] idempotencia 1228
+[CONFORME] rollback: cierres originales intactos byte a byte
+[CONFORME] negativa: log final incompleto :: BATERIA_FINAL_INCOMPLETA:1224
+[CONFORME] ausencia: proof faltante
+[CONFORME] rollback: borrado de supersedes no toca historia
+[CONFORME] rollback: fuentes vivas intactas
+VEREDICTO=CONFORME

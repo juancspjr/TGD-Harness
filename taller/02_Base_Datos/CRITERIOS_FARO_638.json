@@ -1,0 +1,10 @@
+{
+ "nota": "parser base juez (#638): criteria-only",
+ "criterios_estado": {
+  "CRIT-034-22": [
+   "EJECUTADO",
+   "PROOF_638_FARO.log (43/61)"
+  ]
+ },
+ "capacidades": []
+}

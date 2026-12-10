@@ -1,0 +1,17 @@
+{
+  "schema": "PROOF_FALLA_V1",
+  "changeset": 1248,
+  "ciclo": 209,
+  "gsh": "31d0c7a35d35418a6cb93106baa9a15f3c588492fb30a9cc2864804f8839963d",
+  "bateria": "89/97",
+  "fallos": ["P24.6", "P24.7", "P25.23", "P27.13", "P28.01", "P28.02", "P28.03", "P28.04"],
+  "causas": [
+    "motivo sin fase reconocible: GATE-PLAN SIN-FASE",
+    "spec sin verif_paso: variante de patrón; árbitro la resolvió en #1249",
+    "tgd_json_out activaba --json al importarse desde preflight y contaminaba P28"
+  ],
+  "log": "BATTERY_FINAL_STEP_1248.log",
+  "log_sha256": "2790a59b48a3fb6c125c1c21f16a0f3f0a63d7541524ebfa780f1ac655357785",
+  "veredicto": "FALLA",
+  "no_reescribir": true
+}

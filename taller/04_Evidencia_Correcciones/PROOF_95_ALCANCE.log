@@ -1,0 +1,13 @@
+[CONFORME] TGD #95 · cierre del alcance del guard ADAPTER_REGRESSION (4 huecos medidos por el analista).
+
+[HUECOS MEDIDOS] (a) validate no ejecutaba verificar(): check_f09 sólo contaba contratos; (b) el guard veía ast.Import pero no ImportFrom; (c) si el archivo faltaba hacía continue (renombrado evadía); (d) la lista de 5 estaba hardcodeada, no derivada del cierre.
+
+[CORRECCIONES EN COPIA SB95] (a) check_f09 llama a tgd_contract_scan.verificar() y suma sus drifts al veredicto F09, sin crear un check nuevo (62 siguen siendo 62); el límite de fanout de validate se declaró 9→10 en LIMITES_POR_ARCHIVO con nota en el changeset; (b) cobertura Import e ImportFrom; (c) archivo ausente → ADAPTER_REGRESSION fail-closed; (d) lista derivada de ssot_meta.ADAPTER_MIGRADOS sembrada por la puerta.
+
+[NEGATIVAS REALES EN COPIA] inyectar `import sqlite3` → ADAPTER_REGRESSION; inyectar `from sqlite3 import connect` → ADAPTER_REGRESSION; renombrar tgd_orchestrator.py → ADAPTER_REGRESSION «no existe (renombrado/ausente)». Con regresión inyectada, validate muestra F09 entre los rojos (enganche activo).
+
+[POSITIVA] con la semilla y contratos sincronizados, contract_scan --verificar → 0 drifts.
+
+[ALCANCE] No se reabren los 21 consumidores fuera del frente. Compuesto sigue 0.8696 con cuello funcion (muro de juez).
+
+[NO FABRICADO] Salidas de ejecución real en copia; ningún veredicto inventado.

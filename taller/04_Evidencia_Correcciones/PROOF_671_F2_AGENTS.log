@@ -1,0 +1,8 @@
+TGD PROOF #671 · F2 al runner + AGENTS card (4) + guard H07
+[CONFORME] AGENTS-STALE-C1/C2 · antes ROJO=True, generar exit=0, después VERDE=True
+[CONFORME] AGENTS-NUCLEO-C3 · invariante mutado -> AGENTS_NUCLEO_DRIFT
+[CONFORME] AGENTS-DOMINIO-C4 · criterio sin runner -> AGENTS_DOMINIO_SCHEMA
+[CONFORME] F2 runner · exit 0, [F2]=True, compuesto 0.5965=True · ['[F2] candidatos=9 top=C13 faltan=15']
+[CONFORME] faro A/B · autonomía 5/7: 0.7143 == 0.7143 · compuesto 0.5965
+[CONFORME] guard H07 · función amend: ADR sin arista -> {"sin": ["ADR-TEST-671"], "con": []}
+VEREDICTO: CONFORME · F2 5/7 + 4 AGENTS + guard H07; el vivo no se toca

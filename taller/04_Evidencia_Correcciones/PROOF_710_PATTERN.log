@@ -1,0 +1,5 @@
+TGD PROOF #710 · PAT-FORM con verif_paso opcional (era de test/battery)
+[CONFORME] el shape revalidado exigía verif_paso; las specs de battery no lo llevan y el paquete cayó 93/97
+[CONFORME] verif_paso pasa a opcional en los 3 PAT-FORM; la puerta real lo exige por verif_reg cuando la spec lo declara
+[CONFORME] la ventana #709 se mantiene; la historia previa sigue grandfathering
+VEREDICTO: CONFORME · el shape describe la operación, no la envelope del test

@@ -1,0 +1,4 @@
+id,seccion_id,texto,estado,moderador,origen
+C1,S1,Buenas,aprobado,admin,visitante
+C2,S2,Info,pendiente,,visitante
+C3,S3,Hola,rechazado,editor,visitante

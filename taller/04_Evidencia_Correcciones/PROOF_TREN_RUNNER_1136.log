@@ -1,0 +1,15 @@
+PROOF_TREN_RUNNER_1136
+candidato_sha256=efd5995731d12f74b15fd001f7c3650a64fd10f4ebd9709ff3b36f150077c296
+[CONFORME] A/B A: pago a→b, presupuesto 2/2, no_progreso 1
+[CONFORME] A/B B: pago a→b, presupuesto 2/2, no_progreso 1
+[CONFORME] A/B semánticamente idénticos: TREN y contextos
+[CONFORME] persistencia: reanuda sin --desde y conserva no_progreso 1→3
+[CONFORME] max_ciclos: el ciclo 2 no se ejecuta
+[CONFORME] max_cambios: coste 2 con límite 1 aborta antes del paso
+[CONFORME] rojo nuevo con paso exit 0: pago c y último GSH verde conservado
+[CONFORME] plan ausente: fail-closed, cero pasos
+[CONFORME] proof sin archivo/SHA: no ejecuta el paso
+[CONFORME] F3 negativo: pago c y paso externo no ejecutado
+[CONFORME] F4 negativo: pago c y paso externo no ejecutado
+[CONFORME] RESERVADO: parkeado sin consumir ciclo
+VEREDICTO=CONFORME

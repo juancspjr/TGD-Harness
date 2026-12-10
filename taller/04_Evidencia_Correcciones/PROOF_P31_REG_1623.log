@@ -1,0 +1,2 @@
+﻿P31: copia incluye registro y excluye db-shm
+[CONFORME] la copia efimera lleva registro/VERIFICACIONES.jsonl y excluye tgd_core.db*

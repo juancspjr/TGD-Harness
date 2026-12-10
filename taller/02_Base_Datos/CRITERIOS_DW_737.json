@@ -1,0 +1,9 @@
+{
+ "criterios_estado": {
+  "DOUBLE_WRITE": [
+   "EJECUTADO",
+   "PROBE_737_CLEAN.log sha 4ef4d85fe6aa5bc0: 0 almacenes con >1 escritor, negativa y ausencia; dict_check VERDE"
+  ]
+ },
+ "capacidades": []
+}

@@ -63,19 +63,46 @@ def construir(root, motivo, operaciones, fase=None, prueba=None, ancla=True, id_
     try:
         gsh = C.state_hash(conn)
         nid = (conn.execute("SELECT COALESCE(MAX(id),0) FROM changesets").fetchone()[0]) + 1
+        prev_adr = conn.execute("SELECT id FROM decisions ORDER BY id DESC LIMIT 1").fetchone()
+        con_arista = {r[0] for r in conn.execute(
+            "SELECT DISTINCT origen FROM dependencies WHERE COALESCE(estado,'active')='active'")}
     finally:
         conn.close()
     motivo_full = f"{fase} · {motivo}"
     ops = list(operaciones)
+    # Clase 13 (auto-auditoria): todo decision_upsert NUEVO sin arista deriva del
+    # ADR anterior y lo declara en su texto. H07 deja de corregirse a mano; el
+    # padre se nombra en el ADR, no se inventa una relacion silenciosa.
+    _dec = {o.get("id") for o in ops if isinstance(o, dict) and o.get("op") == "decision_upsert"}
+    _edg = {e.get("origen") for o in ops if isinstance(o, dict) and o.get("op") == "dependency_add"
+            for e in (o.get("edges") or [])}
+    padre = (prueba or {}).get("padre") or (prev_adr[0] if prev_adr else None)
+    for did in sorted(_dec - _edg - con_arista):
+        if not padre or padre == did:
+            raise ValueError(f"SPEC_DECISION_SIN_PADRE: {did}")
+        ops.append({"op": "dependency_add", "edges": [{
+            "origen": did, "destino": padre, "tipo_arista": "deriva"}]})
+        for o in ops:
+            if o.get("op") == "decision_upsert" and o.get("id") == did:
+                o["decision_txt"] = (o.get("decision_txt") or "") + \
+                    f" | deriva de {padre} (arista auto)"
     if ancla:
         ops.append({"op": "task_upsert", "tareas": [{
             "id": id_tarea or f"SPEC-{nid}", "fase": fase,
             "objetivo": motivo[:200], "estado": "completada", "prioridad": 3,
             "changeset_id": nid, "evidencia": "tgd_spec_gob"}]})
-    spec = {"spec_version": "1.0", "expect_hash": gsh, "motivo": motivo_full, "operations": ops}
+    # #82: R14 (GATE_RENDIMIENTO) exige base declarada en specs con contract_sync.
+    # Los fixtures de bateria son unidades utiles de prueba: se declara aqui,
+    # sin debilitar el guard (PREFLIGHT_RENDIMIENTO_SIN_DECLARACION queda vivo).
+    _pr = prueba or {}
+    spec = {"spec_version": "1.0", "expect_hash": gsh, "motivo": motivo_full, "operations": ops,
+            "rentabilidad": _pr.get("rentabilidad") or {
+                "unidad_util": False,
+                "defecto_medido": "BATERIA_FIXTURE_" + str(_pr.get("bateria", "SPEC_GOB")),
+                "negativa": _pr.get("log") or "bateria adversarial"}}
     if contract_sync:
         spec["contract_sync"] = True
-    if prueba:
+    if prueba and prueba.get("log"):
         log = prueba.get("log")
         ruta = os.path.join(str(root), "04_Evidencia_Correcciones", os.path.basename(str(log)))
         spec["battery_proof"] = {"bateria": prueba.get("bateria", "SPEC_GOB"), "log": log,

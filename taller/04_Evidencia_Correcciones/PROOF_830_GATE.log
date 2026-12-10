@@ -1,0 +1,9 @@
+[CONFORME] SERIE_DERIVADA leyes último cierre=243 → vivo=244, unidades=1
+[CONFORME] CHURN_MEDIDO 93 eslabones / 1 unidad = 93.0 (umbral 10)
+[CONFORME] CICLOS_DELTA_CERO consecutivos medidos = 2
+[CONFORME] GATE_POSITIVA_UNIDAD unidad nueva → permite
+[CONFORME] GATE_POSITIVA_DEFECTO defecto medido → permite
+[CONFORME] GATE_NEGATIVA_ARMADA sin unidad y sin defecto ejecutable → RECHAZA (ciclo 71)
+[CONFORME] GATE_AUSENCIA defecto reservado/NO_MEDIDO no habilita
+[CONFORME] AGNOSTICO_DECISIONES tokens=[]
+VEREDICTO: CONFORME

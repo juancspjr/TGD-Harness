@@ -1,0 +1,14 @@
+[CONFORME] TGD #1042 · cierre de anclajes GATE-PLAN 1041 + 1042.
+
+[HALLAZGO] #1041 corrigió el anclaje de 1039 pero no declaró su propia tarea;
+GATE-PLAN pasó a exigir el cierre de 1041. Es la misma ley aplicada al eslabón
+de corrección.
+
+[MEDICIÓN] validate 1041: 60/62 · GATE-PLAN: changeset 1041 sin prueba de
+cierre; PANEL-SSOT: PANEL_STALE (mapa A/B generado antes de #1041).
+[CORRECCIÓN] task_upsert de TAREA-1041 (changeset_id 1041) y TAREA-1042
+(changeset_id 1042), ambas F22-Q-V16 completadas; mapa_min regenerado.
+[NEGATIVA] Sin TAREA-1041 el ROJO persiste; sin TAREA-1042 este mismo changeset
+quedaría sin ancla. Con ambas, la cadena 1039→1040→1041→1042 tiene una tarea
+completada distinta por eslabón.
+[NO FABRICADO] Datos leídos de changesets/tasks; data-only, sin batería nueva.

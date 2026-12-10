@@ -1,0 +1,52 @@
+{
+ "capacidades": [
+  {
+   "id": "C11",
+   "nombre": "documentación gestionada por modificación de archivos",
+   "capa": 5,
+   "adrs": [
+    "ADR-010",
+    "ADR-064",
+    "ADR-067",
+    "ADR-028"
+   ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "85d38a753148c80651e9dde25e745c89761a759e6995e1cd39d9749c59f5c880",
+   "gsh_prueba": "26d89d43e6346c9bba9e7b7ce617b83c467c163b64effe7dfcc5b9b97f13d8c7",
+   "ventana": "16/16 vistas; biyeccion; gate 61/61 #599; zip 85d38a75",
+   "motivo_estado": "C11 COMPLETA: 16/16 vistas y biyeccion H01 verde; 4 criterios EJECUTADO (CRIT-064-1-V2, CRIT-064-2-V2, CRIT-067-1-V2, SSOT_META_STALE)",
+   "elements_ref": null,
+   "criteria": [
+    "CRIT-064-1",
+    "CRIT-064-1-V2",
+    "CRIT-064-2",
+    "CRIT-064-2-V2",
+    "CRIT-067-1",
+    "CRIT-067-1-V2",
+    "DELETE_PHYSICAL",
+    "DICT_ATOM_UNDEFINED",
+    "DICT_DRIFT",
+    "DICT_FLOW_MISSING",
+    "F18-REGIMEN",
+    "FIGURE_LABEL_DUPLICATE",
+    "FIGURE_ROUTE_MISSING",
+    "PREFLIGHT_EVIDENCE_COMPLETA",
+    "SSOT_META_STALE",
+    "STATE_OUTDATED",
+    "VIEW_EDITED_BY_HAND"
+   ],
+   "modules": [
+    "01_Motor_SSoT/tgd_generate_views.py",
+    "01_Motor_SSoT/tgd_generate_estado.py",
+    "01_Motor_SSoT/tgd_generate_project_docs.py",
+    "06_Herramientas_Auditor/tgd_unificar_vistas.py"
+   ],
+   "ops": [],
+   "checks": [
+    "H01"
+   ],
+   "edges": []
+  }
+ ]
+}

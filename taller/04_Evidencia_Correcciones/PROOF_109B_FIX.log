@@ -1,0 +1,16 @@
+[CONFORME] TGD #1041 · corrección de anclaje GATE-PLAN del changeset 1039.
+
+[HALLAZGO] #1039 (108 ENLACE-20) se aplicó con la tarea "TAREA-1040"; el 109
+reutilizó el mismo id "TAREA-1040" y el upsert movió changeset_id de 1039 a
+1040. Resultado: GATE-PLAN ROJO en 109 (1 changeset sin tarea de cierre).
+
+[MEDICIÓN] validate 109: 61/62 · GATE-PLAN: changeset 1039 sin prueba de cierre.
+[CAUSA] id de tarea duplicado entre ciclos; no es un fallo del contenido ni del
+motor, es un anclaje perdido por reutilizar la clave.
+[CORRECCIÓN] task_upsert TAREA-1039 · fase F22-Q-V16 · completada ·
+changeset_id 1039 · evidencia PROOF_108_ENLACE.log. No se borra ni se reescribe
+la historia: 1039 y 1040 conservan su tarea propia.
+[NEGATIVA] Sin esta tarea, GATE-PLAN vuelve a ROJO; con ella, cada eslabón de la
+fase queda anclado a una tarea completada distinta.
+[NO FABRICADO] Datos leídos de tasks/cambiosets del SSoT; este changeset es
+data-only y no exige batería nueva.

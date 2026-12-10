@@ -1,0 +1,29 @@
+PROOF_F1_INSTR_CAUSA_7_FULL_1260
+[CONFORME] base: expect_hash coincide con la BD :: {"gsh": "0ecb029a009b032f111042d5638f297145af6477d3fc6514c2381c6fefb6f78c", "nid": 1259}
+[CONFORME] preflight: spec completa aprobada :: {"code": null, "detalle": null}
+[CONFORME] amend: operaciones append-only aplicadas :: add         ADR-HSM-ENTORNO-UMBRAL-1260
+[TX]   op 03 · task_upsert            
+[TX]   op 04 · debt_update            DEUDA-H15
+[TX]   op 05 · debt_update            DEUDA-SIN-CUOTAS
+[F16] formas: 4 éxito(s) deduplicado(s) por (patrón, changeset) · 0 propuesta(s) de variante
+[TX] COMMIT · changeset #1260 · 5 operaciones · hash final: 8687967036bd143de10766afe77299c5a69e69cec47bd5db64f4ca1807dff0a5
+
+[CONFORME] decisión: ADR nuevo aceptado y ADR-022 intacto :: {"nid": 1260, "nueva": ["accepted", "ADR-022"]}
+[CONFORME] H15: clave de entorno y deuda no cerrada
+[CONFORME] umbrales: HSM 10^4 y retención 10^5 separados :: ["revisada", "defect_log crece 30 filas por corrida del validador sin compactación, cuotas ni timeouts; compactar destruiría evidencia (event sourcing del veredicto). Umbral de revisión declarado: ~10⁴ filas. · F15 (Evaluador 14): umbral ~10⁴ cruzado (12505 filas en el zip v13); techo formalizado por ADR-026 §6 (compactar destruiria evidencia); HSM/KMS pasa a evaluacion por errata ADR-022 (T1 activo) | REVISION (O1, 2026-11-18): defect_log 51421 filas (max id 51421); el umbral ~10^4 se cruzo 5x. El diario es append-only y el manifiesto ancla el prefijo (hasta_id + sha256); compactar romperia el ancla (H16). Se re-declara el umbral 10^5 con plazo 2027-01-31; la retencion/rotacion exige ADR propio. | ADR-CHECKPOINT-BLOCKS-1244: medici?n y bloques proceden; retenci?n/archivo quedan reservados. | ADR-HSM-ENTORNO-UMBRAL-1260: 10^5 es el umbral operativo de retención/rotación; el trigger HSM T1 sigue siendo 10^4 y ya cruzado. No hay reinicio ni prórroga de HSM.", "2027-01-31"]
+[CONFORME] auditoría: cuatro razonamientos prospectivos :: [{"finding_id": "CICLO-1260-TAREA-CICLO-1260", "filas": 4, "idempotente": false}]
+
+[CONFORME] publicación: tgd_generate_views.py :: VIEWS] DETERMINISMO: las 16 vistas son funciones puras de la DB (regeneradas dos veces, byte a byte idénticas).
+[VIEWS] publicación registrada ANTES del render y anclada (16 rutas con sha256; una sola corrida — NEW-H cerrado, H09: contadores vivos).
+
+[CONFORME] publicación: mapa_min.py :: mapa 1260 278/285 22/23 19 78
+
+[CONFORME] publicación: tgd_manifest.py :: ST.json del paquete, FIX_REPORT de la fase — reescribirlos sin re-firmar es ROJO, INSTRUCCIONES_ANCLA)
+   informativo NO ancla (H09)          : sha archivo b724229c277e5c89… · 25792512 bytes
+   firma HMAC-SHA256                   : dc5d84446abf35a8…
+
+[FALLA] validate 1: VERDE total :: {"veredicto": "ROJO", "n_conformes": 60, "n_total": 63, "rojos": [{"code": "PATTERN", "detalle": "[2268/2268 unidad(es) post-umbral (>709) · 43 forma(s)] PATTERN_STRUCTURAL_DIVERGENCE: changeset #1260 op 'dependency_add' usa ['edges.motivo', 'edges.motivo', 'edges.motivo', 'edges.motivo'] que el código no lee — corregir la spec o extender el código por su puerta (ADR-027 §3 i)"}, {"code": "DIAG-VERIFIED", "detalle": "DIAGNOSTIC_VERIFIED: fase F22-Q-V39: sin hallazgo T.11/T.12 en audit_findings —
+[FALLA] validate 2: VERDE total :: {"veredicto": "ROJO", "n_conformes": 60, "n_total": 63, "rojos": [{"code": "PATTERN", "detalle": "[2268/2268 unidad(es) post-umbral (>709) · 43 forma(s)] PATTERN_STRUCTURAL_DIVERGENCE: changeset #1260 op 'dependency_add' usa ['edges.motivo', 'edges.motivo', 'edges.motivo', 'edges.motivo'] que el código no lee — corregir la spec o extender el código por su puerta (ADR-027 §3 i)"}, {"code": "DIAG-VERIFIED", "detalle": "DIAGNOSTIC_VERIFIED: fase F22-Q-V39: sin hallazgo T.11/T.12 en audit_findings —
+[CONFORME] validate×2: mismo GSH :: 8687967036bd143de10766afe77299c5a69e69cec47bd5db64f4ca1807dff0a5
+[CONFORME] rollback/vivo intacto :: {"gsh": "0ecb029a009b032f111042d5638f297145af6477d3fc6514c2381c6fefb6f78c", "nid": 1259}
+VEREDICTO=ROJO

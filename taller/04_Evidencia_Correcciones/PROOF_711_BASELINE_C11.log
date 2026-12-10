@@ -1,0 +1,14 @@
+TGD PROOF #711 · N1 baseline N0 + C11 6/6
+[CONFORME] N1 · gate presente en telemetría: gate True
+[CONFORME] N1 · absorción con base congelada: ABS_OK
+[CONFORME] N1 · hash de la base mutado -> N1_BASELINE_MISSING
+[CONFORME] N1 · capacidad nueva sin enmienda -> a base (nuevos=['C-SB711'], retirados=[]); declarar la enmienda en N0_BASELINE_JSON dentro del MISMO changeset (PDR-008)
+[CONFORME] N1 · capacidad nueva con enmienda -> ABS_OK
+[CONFORME] CRIT-064-1 · biyección 16/16 antes de atacar: 16=16=16
+[CONFORME] CRIT-064-1/VIEW_EDITED_BY_HAND · editar README -> ROJO; regenerar -> VERDE: sí
+[CONFORME] CRIT-064-1 · borrar una vista -> ausente=sí; regenerar -> VERDE
+[CONFORME] CRIT-064-2 · 6 MMD existen=6/6; mapa_deudas 99837fe2≠ffcd1090 y contiene la categoría nueva=sí
+[CONFORME] CRIT-083-6 · nid_mermaid normaliza y el detector ve el fantasma inyectado: NID D_STOCK FANT0 0 FANT2 1 ['D-STOCK']
+[CONFORME] DELETE_PHYSICAL · deprecar conserva fila (1/deprecated)=True; DELETE fuera de sesión aborta=True; filas 803==803; err=no such function: tgd_tx_valid
+[CONFORME] DICT_DRIFT · base VERDE=True; deprecar una ruta -> DICT_DRIFT (1 defecto)
+VEREDICTO: CONFORME · N1 con base congelada y C11 6/6 con negativas; el vivo no se toca

@@ -1,0 +1,14 @@
+{
+ "nota": "C08 batch 635: criteria-only, capacidades vacias",
+ "criterios_estado": {
+  "VIEW_PUBLICATION_BIJECTION": [
+   "EJECUTADO",
+   "PROOF_635_VIEW.log (H01 verde/rojo)"
+  ],
+  "CRIT-034-17": [
+   "EJECUTADO",
+   "PROOF_635_VIEW.log (archivo ajeno)"
+  ]
+ },
+ "capacidades": []
+}

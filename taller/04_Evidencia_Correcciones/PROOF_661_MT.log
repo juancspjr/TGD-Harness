@@ -1,0 +1,9 @@
+TGD PROOF #661 · MT-CONTEXTO-HONESTO
+[CONFORME] causa 1: el staging ignoraba `microtest_scoreboard.json` del hijo 08_Hijo → HIJO-VERIFIED ROJO; la copia ahora lo preserva
+[CONFORME] causa 2: el staging ignoraba `*.zip` (núcleos de onboarding) → NEW-02 ROJO; la copia ahora preserva los zips de 04_Evidencia_Correcciones/onboarding
+[CONFORME] causa 3: el microtest fundaba con `criteria_insert` sin negativa (CAP-05) y con motivo SIN-FASE sin tarea de cierre (GATE-PLAN); ahora funda/legitima en F22-Q-V9 y cada changeset crea su task con changeset_id real, sin criteria_insert
+[CONFORME] sandbox² SB661 · A==B GSH e953aed5 (6 ops) · rollback en C · vivo byte-idéntico
+[CONFORME] test onboardeado en A: ok:true · contexto onboardeado · baseline 62/62 · final 62/62 · regresión [] · GSH del vivo intacto
+[CONFORME] test onboardeado en B: ok:true · contexto onboardeado · baseline 62/62 · final 62/62 · regresión [] · GSH del vivo intacto
+[CONFORME] pago: MT-CONTEXTO-HONESTO EJECUTADO; C19 18/18; deuda MICROTEST-ONBOARDED-PARCIAL cerrada
+VEREDICTO: CONFORME · el plan se validó en sandbox antes de aplicar; la clase era una copia parcial, no el motor

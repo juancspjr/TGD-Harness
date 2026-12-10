@@ -1,0 +1,226 @@
+{
+ "nota": "C04 COMPLETA 1/1 (CRIT-034-5); 14 propuestos con destino (#622)",
+ "criterios_estado": {},
+ "capacidades": [
+  {
+   "id": "C04",
+   "nombre": "plan adaptativo por ciclo",
+   "capa": 4,
+   "adrs": [
+    "ADR-060",
+    "ADR-046",
+    "ADR-048",
+    "ADR-043"
+   ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "6f4f6349f892a6c0a0eb35dabad903707fbc950cf715618709102325335e461a",
+   "gsh_prueba": "48476b0d5c19910aa430015a1c491d2a0ca250914c489a649abb0edc42aaae82",
+   "ventana": "1/1 criterio EJECUTADO (CRIT-034-5: runner F0-F6)",
+   "motivo_estado": "C04 COMPLETA: 1/1 criterio EJECUTADO; el plan adaptativo se ejerce en cada ciclo F0-F6 con contexto persistido",
+   "elements_ref": null,
+   "criteria": [
+    "CRIT-034-5"
+   ],
+   "modules": [
+    "01_Motor_SSoT/tgd_diagnostic_check.py",
+    "01_Motor_SSoT/tgd_orchestrator.py"
+   ],
+   "checks": [
+    "CICLO-7-PUERTAS",
+    "GATE-PLAN"
+   ],
+   "ops": [],
+   "edges": []
+  },
+  {
+   "id": "C11",
+   "nombre": "documentación gestionada por modificación de archivos",
+   "capa": 5,
+   "adrs": [
+    "ADR-010",
+    "ADR-064",
+    "ADR-067",
+    "ADR-028"
+   ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "85d38a753148c80651e9dde25e745c89761a759e6995e1cd39d9749c59f5c880",
+   "gsh_prueba": "26d89d43e6346c9bba9e7b7ce617b83c467c163b64effe7dfcc5b9b97f13d8c7",
+   "ventana": "16/16 vistas; biyeccion; gate 61/61 #599; zip 85d38a75",
+   "motivo_estado": "C11 COMPLETA: 16/16 vistas y biyeccion H01 verde; 4 criterios EJECUTADO (CRIT-064-1-V2, CRIT-064-2-V2, CRIT-067-1-V2, SSOT_META_STALE)",
+   "elements_ref": null,
+   "criteria": [
+    "AGENTS-DOMINIO-C4",
+    "AGENTS-NUCLEO-C3",
+    "AGENTS-STALE-C1",
+    "AGENTS-STALE-C2",
+    "CRIT-064-1",
+    "CRIT-064-1-V2",
+    "CRIT-064-2",
+    "CRIT-064-2-V2",
+    "CRIT-067-1",
+    "CRIT-067-1-V2",
+    "CRIT-083-6",
+    "DELETE_PHYSICAL",
+    "DICT_ATOM_UNDEFINED",
+    "DICT_DRIFT",
+    "DICT_FLOW_MISSING",
+    "F18-REGIMEN",
+    "FIGURE_LABEL_DUPLICATE",
+    "FIGURE_ROUTE_MISSING",
+    "PREFLIGHT_EVIDENCE_COMPLETA",
+    "SSOT_META_STALE",
+    "STATE_OUTDATED",
+    "VIEW_EDITED_BY_HAND"
+   ],
+   "modules": [
+    "01_Motor_SSoT/tgd_generate_estado.py",
+    "01_Motor_SSoT/tgd_generate_project_docs.py",
+    "01_Motor_SSoT/tgd_generate_views.py",
+    "06_Herramientas_Auditor/tgd_unificar_vistas.py"
+   ],
+   "checks": [
+    "H01"
+   ],
+   "ops": [],
+   "edges": []
+  },
+  {
+   "id": "C08",
+   "nombre": "implementación determinista con huella",
+   "capa": 1,
+   "adrs": [
+    "ADR-015",
+    "ADR-068",
+    "ADR-031",
+    "ADR-039"
+   ],
+   "estado": "SIN_JUEZ",
+   "funcional": "VERDE",
+   "evidencia": "ea001a0bf25cb384451be4e2f7782e572ab27efa6e9c3031ac69fdacdd3c6a73",
+   "gsh_prueba": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+   "ventana": "9 archivos byte-a-byte; #522/#523",
+   "motivo_estado": "re-derivar criterios fallables (hoy 0/23); ninguno medido",
+   "elements_ref": null,
+   "criteria": [
+    "AMNISTIA_ARITMETICA",
+    "APP_ID_UNSEALED",
+    "CHAIN_ID_GAP",
+    "CRIT-066-1",
+    "CRIT-068-1",
+    "CRIT-068-2",
+    "CRIT-068-3",
+    "DIARIO_ANCLA_ROTA",
+    "DIARY_FROM_READONLY_PASS",
+    "EMPTY_STORE",
+    "EVIDENCIA_ANCLA_ROTA",
+    "F12-AUTHORIZER-DEFENSA-PROFUNDIDAD",
+    "F12-EVID-VIVAS-POR-NOMBRE",
+    "F12-SCHEMA-MONOTONA",
+    "F13-SCHEMA-MONOTONA-CHECK36",
+    "F21-IMPACTO",
+    "GOVERNED_TABLE_MISSING",
+    "INSTRUCCIONES_ANCLA",
+    "MANIFEST_SIGNATURE_INVALID",
+    "META_ANCLA_ROTA",
+    "PROTOCOLO_PUBLICACION",
+    "PUERTA_NO_CANONICA",
+    "STATE_CHANGED_MID_VALIDATION",
+    "TRIGGER_INVENTORY_MISMATCH",
+    "TX_TOKEN_FORGERY",
+    "VEREDICTO_ESTRUCTURADO_HERRAMIENTAS",
+    "VIEWS_ANCLA_ROTA",
+    "VIEW_PUBLICATION_BIJECTION",
+    "VIEW_UNPUBLISHED_FILE"
+   ],
+   "modules": [
+    "01_Motor_SSoT/tgd_amend.py",
+    "01_Motor_SSoT/tgd_apply_change.py",
+    "01_Motor_SSoT/tgd_contract_scan.py",
+    "01_Motor_SSoT/tgd_preflight.py"
+   ],
+   "checks": [
+    "H01",
+    "PREFLIGHT",
+    "SPEC-ANCLA"
+   ],
+   "ops": [],
+   "edges": []
+  },
+  {
+   "id": "C02",
+   "nombre": "validación multi-elemento por tarea atómica",
+   "capa": 1,
+   "adrs": [
+    "ADR-048",
+    "ADR-060",
+    "ADR-006"
+   ],
+   "estado": "SIN_JUEZ",
+   "funcional": "VERDE (1 ROJO PATTERN declarado)",
+   "evidencia": "85ad8c6d5e88634a66b0703743363c98e397bebbd1462690655baabba98b5a69",
+   "gsh_prueba": "833f1bd323fd48489b634349e506481d5c5a015377cb527dc6e2902d0ee54b08",
+   "ventana": "54 checks; 20 con denominador",
+   "motivo_estado": "re-derivar criterios fallables (hoy 0/3); 34 checks sin denominador",
+   "elements_ref": null,
+   "criteria": [
+    "CODE_AHEAD_OF_DOCS",
+    "EVIDENCE_CURATION_BIAS",
+    "GATE_NONDETERMINISTIC",
+    "SCOPE_LIMITS_DECLARED",
+    "SKILL_UNAUTHORIZED"
+   ],
+   "modules": [
+    "01_Motor_SSoT/tgd_check_54.py",
+    "01_Motor_SSoT/tgd_checks_v2.py",
+    "01_Motor_SSoT/tgd_diagnostic_check.py",
+    "01_Motor_SSoT/tgd_dict_check.py",
+    "01_Motor_SSoT/tgd_tasks_check.py",
+    "01_Motor_SSoT/tgd_validate.py"
+   ],
+   "checks": [
+    "ANTI-HARDCODEO",
+    "CICLO-7-PUERTAS",
+    "GATE-PLAN",
+    "TASKS"
+   ],
+   "ops": [],
+   "edges": []
+  },
+  {
+   "id": "C12",
+   "nombre": "generador de paquetes Linux/Windows para dominios nuevos",
+   "capa": 5,
+   "adrs": [
+    "ADR-016",
+    "ADR-038",
+    "ADR-057",
+    "ADR-067"
+   ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "e8e25414d4cea9cee112b0640497ee110a3b71547629145083e7da3b56b90a2c",
+   "gsh_prueba": "489a2932f06d9ed2c7ddc128f46df3ea9203ca0d537f021a345210bb773d7565",
+   "ventana": "zip e8e25414; GSH zip==vivo; instalador Windows instalador/INSTALAR.ps1 + VERIFICACION_WINDOWS.ps1",
+   "motivo_estado": "C12 COMPLETA: package exit 0, 95/95, zip e8e25414, instalador Windows presente; CRIT-067-1-V2 EJECUTADO",
+   "elements_ref": null,
+   "criteria": [
+    "CORE_LIMPIO",
+    "CRIT-067-1",
+    "CRIT-067-1-V2",
+    "ENTREGA-AUTOCERT-C5",
+    "ONBOARDING_AUTORIZADO"
+   ],
+   "modules": [
+    "01_Motor_SSoT/tgd_package.py"
+   ],
+   "checks": [
+    "HIJO-VERIFIED",
+    "OBS-1"
+   ],
+   "ops": [],
+   "edges": []
+  }
+ ]
+}

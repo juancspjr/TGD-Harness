@@ -1,0 +1,5 @@
+GSH=e8bc4cb1ddf3309601efb963def1a11b45529d026b444ee4f09356b773eddf17
+[CONFORME] IMPACTO-APLICADOS-1240
+FIXTURE={"nuevo": [2], "viejo": [2, 3], "ok": true}
+VIVO={"faltantes": [], "ok": true}
+VEREDICTO=VERDE

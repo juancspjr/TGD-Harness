@@ -1,0 +1,57 @@
+{
+  "schema": "TGD_PROOF_E2E_UNBLOCK_V1",
+  "at": "2026-12-07T00:08:49Z",
+  "paso": 2,
+  "identity": {
+    "pid_node": 3688,
+    "padre": 1952,
+    "creationdate": "2026-12-06 19:48:03",
+    "hijo_chrome": 16016,
+    "descendientes": 7,
+    "descendientes_ids": [10768, 11504, 11660, 13952, 15248, 16320, 18304],
+    "aceptado_por_usuario": "7 descendientes; el número de renderers no es criterio de identidad"
+  },
+  "medidas_al_actuar": {
+    "get_date": "2026-12-07 00:08:10",
+    "edad_s": 15607,
+    "node_cpu_s": 62.140625,
+    "powershell_cpu_s": 0.703125,
+    "servidores_no_tocados": [9188, 14100]
+  },
+  "H1": {
+    "cota_a": "CONFIRMADA: edad 15607 s (>4 h) y CPU 62,14 s (≈58,9 s, cambiante) => esperando, no calculando",
+    "cota_b": "CONFIRMADA: 16016 y sus 7 descendientes chrome nacieron 2026-12-06 19:48:04",
+    "cota_c": "CONFIRMADA: estado/FRONTEND_234/e2e/ext_ui_verify.mjs (19:52:18) usa state:'attached', timeout 15000 y .catch(()=> 'sin filas')",
+    "cierre_browser": "CONFIRMADO: el CommandLine del one-liner tiene b.close() SOLO dentro del .then; el .catch solo hace console.error('ERR',e.message)",
+    "resultado": "H1 CONFIRMADA"
+  },
+  "comando": "taskkill /PID 3688 /T /F",
+  "salida_literal": [
+    "CORRECTO: el proceso con PID 10768 (proceso secundario de PID 16016) ha sido terminado.",
+    "CORRECTO: el proceso con PID 13952 (proceso secundario de PID 16016) ha sido terminado.",
+    "CORRECTO: el proceso con PID 15248 (proceso secundario de PID 16016) ha sido terminado.",
+    "CORRECTO: el proceso con PID 11660 (proceso secundario de PID 16016) ha sido terminado.",
+    "CORRECTO: el proceso con PID 16320 (proceso secundario de PID 16016) ha sido terminado.",
+    "CORRECTO: el proceso con PID 18304 (proceso secundario de PID 16016) ha sido terminado.",
+    "CORRECTO: el proceso con PID 11504 (proceso secundario de PID 16016) ha sido terminado.",
+    "CORRECTO: el proceso con PID 16016 (proceso secundario de PID 3688) ha sido terminado.",
+    "CORRECTO: el proceso con PID 3688 (proceso secundario de PID 1952) ha sido terminado."
+  ],
+  "verificacion_despues": {
+    "pids_3688_16016_1952": "AUSENTES (Get-Process/Get-CimInstance sin salida)",
+    "hijos_restantes": 0,
+    "1952_terminado": "sí, al cerrar la tubería; no hizo falta termino manual",
+    "servidores_9188_14100": "vivos, sin cambios"
+  },
+  "gsh": {
+    "antes": "56b5c1a9542525018033cc50614f4da857280b4d749ad388c2f68a3b8e7c0f01",
+    "despues": "56b5c1a9542525018033cc50614f4da857280b4d749ad388c2f68a3b8e7c0f01",
+    "igual": true
+  },
+  "db_sha256": {
+    "antes": "3949d7be92d059ee74e26b0c2a72d75fd30258f8a18bf4acc0d669927e075a8d",
+    "despues": "3949d7be92d059ee74e26b0c2a72d75fd30258f8a18bf4acc0d669927e075a8d",
+    "igual": true
+  },
+  "background_result_confirmatorio": "ERR page.waitForSelector: Timeout 20000ms exceeded ... locator resolved to 40 elements, 'to be visible' => el catch imprimió ERR y no ejecutó b.close()"
+}

@@ -17,6 +17,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tgd_common as C
@@ -31,6 +32,102 @@ def rehusar(motivo: str):
     print("[MANIFEST] no se firma una base que no pasa sus propias verificaciones "
           "(fail-closed, ADR-015).")
     sys.exit(1)
+
+
+def _fsync_directorio(ruta):
+    """fsync del directorio cuando la plataforma lo permite; Windows no expone O_DIRECTORY."""
+    if os.name == "nt":
+        return
+    try:
+        fd = os.open(ruta, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0))
+    except OSError:
+        return
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def _escribir_temp_firmado(ruta, contenido):
+    """Crea temp en el mismo directorio, escribe, flush+fsync; nunca toca el destino."""
+    directorio = os.path.dirname(os.path.abspath(ruta))
+    fd, temporal = tempfile.mkstemp(prefix=".STATE_MANIFEST.", suffix=".tmp", dir=directorio)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
+            f.write(contenido)
+            f.flush()
+            os.fsync(f.fileno())
+        return temporal
+    except Exception:
+        try:
+            os.close(fd)
+        except OSError:
+            pass
+        try:
+            os.unlink(temporal)
+        except OSError:
+            pass
+        raise
+
+
+def _verificar_archivo_manifiesto(conn, ruta, esperado):
+    """Verifica lectura, igualdad, firma y NEW-02 contra el MISMO snapshot DB."""
+    with open(ruta, encoding="utf-8") as f:
+        leido = json.load(f)
+    if leido != esperado:
+        raise RuntimeError("MANIFEST_READBACK_MISMATCH")
+    cuerpo = {k: v for k, v in leido.items() if k != "firma"}
+    canonico = json.dumps(cuerpo, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    if not C.verificar_firma_manifiesto(canonico, leido.get("firma", {}).get("digest", "")):
+        raise RuntimeError("MANIFEST_SIGNATURE_INVALID")
+    import tgd_checks_v2 as _V
+    ok, detalle = _V.check_new02(conn.cursor(), ruta_manifiesto=ruta)
+    if not ok:
+        raise RuntimeError("MANIFEST_AUTO_VERIFICACION:" + detalle)
+
+
+def _publicar_archivo_verificado(conn, salida, manifiesto):
+    """temp+fsync+replace, auto-verifica antes y después; restaura el anterior si falla."""
+    contenido = json.dumps(manifiesto, ensure_ascii=False, indent=2)
+    anterior = None
+    if os.path.exists(salida):
+        with open(salida, "rb") as f:
+            anterior = f.read()
+    temporal = _escribir_temp_firmado(salida, contenido)
+    try:
+        _verificar_archivo_manifiesto(conn, temporal, manifiesto)
+        os.replace(temporal, salida)
+        temporal = None
+        _fsync_directorio(os.path.dirname(os.path.abspath(salida)))
+        try:
+            _verificar_archivo_manifiesto(conn, salida, manifiesto)
+        except Exception as exc_post:
+            try:
+                if anterior is None:
+                    os.unlink(salida)
+                    _fsync_directorio(os.path.dirname(os.path.abspath(salida)))
+                else:
+                    restauracion = _escribir_temp_firmado(salida, anterior.decode("utf-8"))
+                    try:
+                        os.replace(restauracion, salida)
+                        restauracion = None
+                        _fsync_directorio(os.path.dirname(os.path.abspath(salida)))
+                    finally:
+                        if restauracion:
+                            try:
+                                os.unlink(restauracion)
+                            except OSError:
+                                pass
+            except Exception as exc_restore:
+                raise RuntimeError(f"MANIFEST_POST_VERIFY_Y_RESTAURACION_FALLIDA:{exc_post};"
+                                   f"{exc_restore}") from exc_post
+            raise
+    finally:
+        if temporal:
+            try:
+                os.unlink(temporal)
+            except OSError:
+                pass
 
 
 def _contadores_publicables(conn, disco: str) -> bool:
@@ -60,14 +157,27 @@ def _contadores_publicables(conn, disco: str) -> bool:
 
 
 def _publicar():
+    """Publica sobre UNA transacción de lectura; cualquier fallo revierte el snapshot."""
     conn = C.connect(readonly=True)
+    try:
+        conn.execute("BEGIN")
+        return _publicar_snapshot(conn)
+    finally:
+        try:
+            if conn.in_transaction:
+                conn.rollback()
+        finally:
+            C.cerrar_lector(conn)
+
+
+def _publicar_snapshot(conn):
     # Guardas de publicación: el manifiesto solo firma un estado autoconsistente.
     if not C.verificar_sello(conn):
         rehusar(f"PRAGMA application_id = {conn.execute('PRAGMA application_id').fetchone()[0]} "
                 f"≠ {C.APP_ID} (base sin sello del motor — APP_ID_UNSEALED)")
-    esperado = {f"trg_guard_{t}_{op}": sql for (t, op), sql in C.guard_esperado().items()
-                if C.tabla_existe(conn, t)}
-    presentes = C.inventario_guard(conn)
+    import tgd_checkpoint_anchors as _A
+    esperado = _A.esperado_inventario(conn)
+    presentes = _A.inventario_completo(conn)
     if presentes != esperado:
         rehusar(f"inventario de disparadores ≠ esperado por el motor "
                 f"({len(presentes)} presentes, {len(esperado)} esperados — TRIGGER_INVENTORY_MISMATCH)")
@@ -170,6 +280,16 @@ def _publicar():
     # Fase 5: prefijo del diario del juez al publicar (ancla de diarios, ADR-015).
     hasta_id_defect = conn.execute("SELECT COALESCE(MAX(id), 0) FROM defect_log").fetchone()[0]
 
+    # D5 se genera ANTES de inventariar la evidencia estable.
+    import tgd_merkle as _merkle
+    import tgd_checkpoints as _checkpoints
+    _checkpoint_heads = (_checkpoints.heads(conn)
+                         if C.tabla_existe(conn, "checkpoint_blocks") else None)
+    _checkpoint_artifacts = (_checkpoints.artifact_root_anchor(conn)
+                             if C.tabla_existe(conn, "checkpoint_blocks") else None)
+    _evidencia = os.path.join(os.path.dirname(C.DB_PATH), "..", "04_Evidencia_Correcciones", "D5_EVIDENCIA.jsonl")
+    _raiz = os.path.join(os.path.dirname(C.DB_PATH), "..", "04_Evidencia_Correcciones", "D5_ROOT.json")
+    _receipt = _merkle.sincronizar(conn, _evidencia, _raiz)
     manifiesto = {
         "generated_at": datetime.datetime.now().isoformat(timespec="seconds"),
         "ssot": {
@@ -185,7 +305,7 @@ def _publicar():
             "global_state_hash_def": "sha256 del dump canónico de las tablas gobernadas "
                                      "(tgd_common.TABLES) — no del archivo binario",
             "application_id": conn.execute("PRAGMA application_id").fetchone()[0],
-            "trigger_inventory_sha256": C.hash_inventario_guard(conn),
+            "trigger_inventory_sha256": _A.hash_inventario(conn),
             "contratos": contratos,
             "vistas": hash_vistas_archivos(),
             "tablas_gobernadas": {t: n for t, n in tablas_todas.items()
@@ -257,7 +377,18 @@ def _publicar():
                            "(denominador de telemetría, ADR-019); None en bases "
                            "pre-V4 legítimas",
                 },
+                "exception_registry": {
+                    "sha256": (C.hash_tabla(conn, "exception_registry", "id")
+                               if C.tabla_existe(conn, "exception_registry") else None),
+                    "def": "hash completo del registro tipado de techos/excepciones; "
+                           "su reescritura sin re-firmar es ROJO (NEW-02)",
+                },
             },
+            # ADR-CHECKPOINT-BLOCKS-1244: cabeza de la cadena append-only de
+            # diarios/evidencia; NEW-02 firma este valor con el manifiesto.
+            "checkpoint_heads": _checkpoint_heads,
+            # Raíz de snapshots firmada: path + inventario exacto + hash canónico.
+            "checkpoint_artifacts": _checkpoint_artifacts,
             # Fase 5, auto-superación (EVIDENCIA-SIN-ANCLA, vector NEW-A): la
             # evidencia ESTABLE del paquete (FIX_REPORTs, changespecs, logs de
             # fases cerradas, STATE_MANIFEST histórico, TGD_06) queda bajo firma;
@@ -316,6 +447,14 @@ def _publicar():
             "python3 01_Motor_SSoT/tgd_manifest.py --publicar  → re-publica y RE-FIRMA; --verificar comprueba sin escribir (solo tras enmienda legítima; rehusa si las vistas no son la regeneración actual: STALE_PUBLICATION)",
         ],
     }
+    manifiesto["d5_merkle"] = {
+        "algoritmo": _receipt["algoritmo"], "canonizacion": _receipt["canonizacion"],
+        "n_hojas": _receipt["n_hojas"], "raiz": _receipt["raiz"],
+        "evidencia": "04_Evidencia_Correcciones/D5_EVIDENCIA.jsonl",
+        "evidencia_sha256": C.file_sha256(_evidencia),
+        "receipt": "04_Evidencia_Correcciones/D5_ROOT.json",
+        "receipt_sha256": C.file_sha256(_raiz),
+    }
     cuerpo = json.dumps(manifiesto, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     manifiesto["firma"] = {
         "algoritmo": "hmac-sha256",
@@ -324,9 +463,7 @@ def _publicar():
                 "(clave raíz del motor, ADR-015; DEUDA-H15: criptografía declarativa).",
     }
     salida = os.path.join(os.path.dirname(C.DB_PATH), "STATE_MANIFEST.json")
-    with open(salida, "w", encoding="utf-8") as f:
-        json.dump(manifiesto, f, ensure_ascii=False, indent=2)
-    C.cerrar_lector(conn)
+    _publicar_archivo_verificado(conn, salida, manifiesto)
     print("[MANIFEST] STATE_MANIFEST.json publicado y FIRMADO (ADR-015, NEW-02):")
     print(f"   GLOBAL_STATE_HASH (ancla firmada)   : {h_estado}")
     print(f"   application_id (sello)              : {manifiesto['anclajes']['application_id']} (0x{C.APP_ID:08X})")

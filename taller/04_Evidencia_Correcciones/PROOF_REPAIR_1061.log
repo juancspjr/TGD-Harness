@@ -1,0 +1,5 @@
+[CONFORME] TGD #1061 ? repara anclaje de tareas del ciclo 127 (#1060).
+
+[CAUSA] El conductor asign? changeset_id 1059 a TAREA-1060; el amend cre? #1060.
+[REPARO] task_upsert TAREA-1060 y TAREA-1061, ambas completadas y ancladas a su id.
+[NO FABRICADO] El proof de BINARY de #1060 no se toca; este log es nuevo.

@@ -1,0 +1,10 @@
+{
+ "version": "ciclo-129",
+ "capacidades": [],
+ "criterios_estado": {
+  "HUMAN_GATE_SKIPPED": [
+   "EJECUTADO",
+   "PROOF_CICLO_129.log"
+  ]
+ }
+}

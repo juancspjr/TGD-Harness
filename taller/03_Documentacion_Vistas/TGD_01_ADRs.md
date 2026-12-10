@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `a88f319fdbf2ebc1002ed9938989e8fd3ffddd4d57afefd253af158fff4f5e09` · 52 registros · 160 criterios verificables
+> GLOBAL_STATE_HASH: `67349a3dac12c9c6e37a0ab40757b4119c95b57afb8999e6b9625a58dbac740e` · 182 registros · 199 criterios verificables
 
 ## Índice
 
@@ -58,8 +58,138 @@
 | ADR-068 | Frontera identidad/acceso: canon() POSIX para la BD, disco() nativo para el filesystem | accepted | 3 |
 | ADR-069 | Check 54 · ANTI-HARDCODEO por AST: 12 clases medidas, no grep ciego (ADR-042) | accepted | 8 |
 | ADR-070 | VISTA_PROGRESO: observación de progreso del taller en cada cierre (función pura de la BD) | accepted | 4 |
+| ADR-121 | T10/T12: C03 y C19 COMPLETA con denominador; C09 bloqueada por duplicacion | accepted | 1 |
+| ADR-122 | T3: H9 por propiedad AST; lista negra retirada | accepted | 1 |
+| ADR-129 | D3/D4: C04 1/1 COMPLETA y 14 destinos del pool | accepted | 0 |
+| ADR-131 | C05: guard JEV + eje de criterios ejecutados; CRIT-065-1 medido | accepted | 0 |
+| ADR-132 | C05 COMPLETA 9/9: conteos re-cotejados y techo externo declarado | accepted | 0 |
+| ADR-134 | Fanout 9 acotado al validador orquestador | accepted | 1 |
+| ADR-135 | Seed de capacidades no revierte estados ejecutados (C05 reparada) | accepted | 1 |
+| ADR-137 | Guard de no-downgrade de capacidad y C05 restaurada | accepted | 1 |
+| ADR-216 | Contrato de persistencia sustituible | accepted | 0 |
+| ADR-217 | Primer consumidor desacoplado de la persistencia | accepted | 0 |
+| ADR-218 | Unidad 3 del frente con corrección de proveedor | accepted | 0 |
+| ADR-219 | Unidad 4 con horizontales clasificados | accepted | 0 |
+| ADR-220 | Frente de adaptadores cerrado 6/6 | accepted | 0 |
+| ADR-223 | Guard portable a núcleos limpios | accepted | 0 |
+| ADR-AGENTS-NUCLEO-1727 | AGENTS-NUCLEO cableado al validador | accepted | 0 |
+| ADR-AMEND-GUARD-1580 | Amend: guardia ssot_meta con fallback | accepted | 0 |
+| ADR-AMEND-GUARD2-1593 | Amend: SPEC_SIN_EXPECT_HASH restaurado | accepted | 0 |
+| ADR-ARBITER-FIX-1394 | Arbitro de patrones: guarda de no-regeneracion | accepted | 0 |
+| ADR-ARBITER-ORDER-1411 | Arbiter: marca antes del amend | accepted | 0 |
+| ADR-ATAQUES-REG-1658 | Ataques D1/S1/C5b con registro | accepted | 0 |
+| ADR-C09-RETIRO-180 | Retiro C09 por dedup C09?C20 | accepted | 0 |
+| ADR-CACHE-1205 | Cach? determinista y consumidor real | accepted | 0 |
+| ADR-CAP-CHECKS-1726 | Checks del registro de capacidades | accepted | 0 |
+| ADR-CAP-GUARD-1725 | Registro de capacidades gobernado | accepted | 0 |
+| ADR-CHECKPOINT-BLOCKS-1244 | Bloques append-only para diarios y evidencia viva | accepted | 0 |
+| ADR-CHECKPOINT-CORE-V15 | Integración CORE real de checkpoints v15 | accepted | 0 |
+| ADR-CHECKPOINTS-NUCLEO-1651 | Checkpoints: NO_APLICA en nucleo limpio | accepted | 0 |
+| ADR-CICLO-177 | ADR-CICLO-177 | accepted | 0 |
+| ADR-CICLO-178 | ADR-CICLO-178 | accepted | 0 |
+| ADR-CICLO-179 | ADR-CICLO-179 | accepted | 0 |
+| ADR-D5-ORDEN-1215 | Orden D5 antes del ancla de evidencia | accepted | 0 |
+| ADR-ENLACES-140 | ADR-ENLACES-140 | accepted | 0 |
+| ADR-ENLACES-155 | ADR-ENLACES-155 | accepted | 0 |
+| ADR-EVAL3-001 | EVAL3: acreditacion de criterios por positiva + negativa ROJA + ausencia | accepted | 3 |
+| ADR-EXCEPTIONS-LIFECYCLE-1659 | Excepciones: ciclo de vida con supersede | accepted | 0 |
+| ADR-F13-PREFLIGHT-183 | Excepci?n m?nima F13 preflight | accepted | 0 |
+| ADR-FINAL-143 | ADR-FINAL-143 | accepted | 0 |
+| ADR-FINAL-165 | ADR-FINAL-165 | accepted | 0 |
+| ADR-FRONTEND-233 | Frontend local gobernado: proyecciÃ³n read-only, intake y registro aditivo (H-P0..H-P8) | accepted | 0 |
+| ADR-GATE-DOUBLE-1216 | Doble de coherencia independiente del gate | accepted | 0 |
+| ADR-GRAFO-158 | ADR-GRAFO-158 | accepted | 0 |
+| ADR-H25-REFUTADO-1235 | H25 refutado: el Buscador no usa exploraci?n aleatoria | accepted | 0 |
+| ADR-HA-1 | Adaptadores de reloj de proceso independientes del harness (H-A1..H-A6) | accepted | 0 |
+| ADR-HA-2 | Absorción supply-chain del skill Diagram Design para autoría editorial de diagramas | accepted | 0 |
+| ADR-HI-1 | Estabilizador de arranque: handoff y presupuesto de contexto como capability gobernada | accepted | 0 |
+| ADR-HQ-ADV-LOADONCE | Conteo de hallazgos test en memoria con equivalencia total | accepted | 0 |
+| ADR-HQ-ADV-MUTA | ADV mide mutación de motor por contratos, no por menciones del grafo | accepted | 0 |
+| ADR-HQ-AST-CACHE | Cache AST por proceso con clave (ruta, mtime_ns, tamano) | accepted | 0 |
+| ADR-HQ-AUDIT-FIX | Correcciones de la auditor?a externa: ramas N2, documentaci?n y script hu?rfano | accepted | 0 |
+| ADR-HQ-BAT-REAL | Correccion gobernada del proof de bateria del ciclo frontend | accepted | 0 |
+| ADR-HQ-BAT-REAL-2 | Aclaracion del proof de bateria (supersedes ADR-HQ-BAT-REAL) | accepted | 0 |
+| ADR-HQ-BAT-SOLO-B | Batería: validate --solo por caso en P01/P06-P15 | accepted | 0 |
+| ADR-HQ-BAT-SOLO-C | Batería: validate --solo en f10 (H02) y f11b (PREFLIGHT) | accepted | 0 |
+| ADR-HQ-BAT-SOLO-D | Batería: validate --solo HONESTY/PATTERN en familias f15/f16 | accepted | 0 |
+| ADR-HQ-CARD-DERIVED | La tarjeta deriva sus conteos de las fuentes vivas | accepted | 0 |
+| ADR-HQ-CHECK | Check de escritura gobernada en taller | accepted | 0 |
+| ADR-HQ-CHECK54-1P | Check 54 en una pasada con huella identica | accepted | 0 |
+| ADR-HQ-CKPT-BISECT | Cobertura por bisect con excepcion de techo declarada | accepted | 0 |
+| ADR-HQ-DELTA-GOB | Gobernanza del delta de la negativa controlada de escritura | accepted | 0 |
+| ADR-HQ-DICT-JSON | Registros JSON estructurados fuera de la amnistía de tokens del diccionario | accepted | 0 |
+| ADR-HQ-DRILL-FRESH | Frescura visible del drill de restauración con alerta a 90 días | accepted | 0 |
+| ADR-HQ-FRESCO-DB | Base fresca: derivación FK-segura y micro-test autocontenido (DIAG/H06) | accepted | 0 |
+| ADR-HQ-FRONTEND-CICLO | Frontend y flujo en vivo: campos declarados, aristas explicadas y movimiento real | accepted | 0 |
+| ADR-HQ-HANDOFF-HEAD | Correcci?n gobernada de cabeceras de HANDOFF y HQ | accepted | 0 |
+| ADR-HQ-MICROTEST-FIX | Micro-test vivo: revisores en su fundación y E3c caza SQL en operación | accepted | 0 |
+| ADR-HQ-MODULO-RENAME | Nombre propio del check de escritura gobernada y reparación de arista | accepted | 0 |
+| ADR-HQ-MOLDE-VIVO | Molde del instalador refrescado al motor vivo con deuda declarada (hijo 61/72 al nacer) | accepted | 0 |
+| ADR-HQ-NEC-COBERTURA-2063 | Viabilidad gobernada de N-COBERTURA | accepted | 0 |
+| ADR-HQ-NEC-CONTRATOS-DOMINIO-2063 | Viabilidad gobernada de N-CONTRATOS-DOMINIO | accepted | 0 |
+| ADR-HQ-NEC-EVIDENCIA-FRESCA-2063 | Viabilidad gobernada de N-EVIDENCIA-FRESCA | accepted | 0 |
+| ADR-HQ-NEC-IMPACTO-2063 | Viabilidad gobernada de N-IMPACTO | accepted | 0 |
+| ADR-HQ-NEC-NEGATIVAS-2063 | Viabilidad gobernada de N-NEGATIVAS | accepted | 0 |
+| ADR-HQ-NEC-PUERTOS-2063 | Viabilidad gobernada de N-PUERTOS | accepted | 0 |
+| ADR-HQ-NEEDS-SELECT | Selección de necesidades sin veredicto como propuesta a estudiar | accepted | 0 |
+| ADR-HQ-OBS3-BATCH | Conteo OBS-3 en una pasada con semantica identica | accepted | 0 |
+| ADR-HQ-PROOF-LINK | Reparación gobernada del enlace battery_proof↔estado | accepted | 0 |
+| ADR-HQ-RETIRE | Retiro event-sourced de declaraciones redundantes y escritor del check de escritura | accepted | 0 |
+| ADR-HQ-SPEC-HQ-ARB-CACHE | Cache de modulos en el arbitro de patrones | accepted | 0 |
+| ADR-HQ-TRAZA-GATE | Trazabilidad exigible en la pared, no dependiente del ingenio del modelo | accepted | 0 |
+| ADR-HQ-TREE-CACHE | Arboles AST y locales cacheados por proceso con clave de frescura | accepted | 0 |
+| ADR-HQ-UI-ZONE | Zona horaria del navegador, fuente única de necesidades y procedencia legible | accepted | 0 |
+| ADR-HQ-VALIDATE-SOLO | validate --solo: subconjunto declarado de checks para la batería, default intacto | accepted | 0 |
+| ADR-HQ-VIABILIDAD-2061 | Veredicto de viabilidad gobernado de las necesidades abiertas | accepted | 0 |
+| ADR-HSM-ENTORNO-UMBRAL-1261 | H15: clave de entorno y separación de umbrales HSM/retención | accepted | 0 |
+| ADR-IMPACT-EVIDENCE-1731 | IMPACT-EVIDENCE en el validador | accepted | 0 |
+| ADR-INTER-157 | ADR-INTER-157 | accepted | 0 |
+| ADR-JEV-RAG-1263 | JEV V2: resumen RAG acotado al agente emisor | accepted | 0 |
+| ADR-LIMITES-DISENO-1806 | Limites de diseno aceptados: H20 (nucleo limpio ROJO-esperado) y H24 (denominador en nucleo recien nacido) | accepted | 0 |
+| ADR-MERKLE-1214 | D5 Merkle RFC 6962 | accepted | 0 |
 | ADR-MICROTEST-CTX | El micro-test declara su contexto: veredicto consciente de la línea base | accepted | 1 |
+| ADR-MURO-162 | ADR-MURO-162 | accepted | 0 |
+| ADR-MURO-185 | Ratificaci?n MURO de 13 techos | accepted | 0 |
+| ADR-MURO-CRYPTO-139 | ADR-MURO-CRYPTO-139 | accepted | 0 |
+| ADR-N6-INVENTARIO-159 | ADR-N6-INVENTARIO-159 | accepted | 0 |
+| ADR-N6-RECURSO-160 | ADR-N6-RECURSO-160 | accepted | 0 |
+| ADR-NECESIDAD-HANDOFF-1979 | Necesidad N-HANDOFF aceptada para la próxima sesión | accepted | 0 |
+| ADR-NECESIDAD-HANDOFF-1984 | Propuesta marcada en Auditoría re-anclada para la próxima sesión | accepted | 0 |
+| ADR-NUMBERING-GAP-1741 | Frontera append-only de NUMBERING_GAP: 12 huecos historicos declarados y ley ejecutable | accepted | 0 |
+| ADR-OBSERVACION-234 | Observación en vivo de la sesión como proyección de artefactos gobernados | accepted | 0 |
+| ADR-P24-FIX-1636 | P24.10: STATE_OUTDATED y abort visible | accepted | 0 |
+| ADR-P28-FIX-1622 | P28.02: GSH real y operacion hostil | accepted | 0 |
+| ADR-P31-REG-1623 | P31: copia efimera con registro y sin db-shm | accepted | 0 |
+| ADR-P5-LEGACY-1735 | Deprecacion declarada de tabla muerta y claves legacy | accepted | 0 |
+| ADR-PATTERN-COMPLETE-1239 | Registro PATTERN completo y veredictos individuales | accepted | 0 |
+| ADR-PATTERN-COVER-1413 | PATTERN: propuesta aceptada cubre faltante en la forma | accepted | 0 |
+| ADR-PATTERN-FORMS-1238 | Formas AST completas para todas las operaciones usadas | accepted | 0 |
+| ADR-PATTERN-HASH-1237 | Re-anclar hashes de formas spec tras schema v13 | accepted | 0 |
+| ADR-PATTERN-NOPROP-1579 | PATTERN: sin propuesta, faltante cubierto por la forma | accepted | 0 |
+| ADR-PATTERN-PROP-1578 | PATTERN: propuesta aceptada por changeset | accepted | 0 |
+| ADR-PORTABILIDAD-1196 | Portabilidad real Windows/WSL | accepted | 0 |
+| ADR-PREFLIGHT-R8-1615 | Preflight: R8 escanea spec completa | accepted | 0 |
+| ADR-PREFLIGHT-R8-REVERT-1616 | Preflight: R8 restaurado a operations-only | accepted | 0 |
+| ADR-RACE-FIX-1398 | Amend: GSH vivo de ssot_meta, no snapshot | accepted | 0 |
+| ADR-REAUDITORIA-163 | ADR-REAUDITORIA-163 | accepted | 0 |
+| ADR-RETIRO-F22I-F22C | ADR-RETIRO-F22I-F22C | accepted | 0 |
+| ADR-SEGMENTACION-DIARIO-1808 | Segmentacion append-only del diario y ancla externa encadenada (H16/H22/SIN-CUOTAS) | accepted | 0 |
+| ADR-SIN-DANO-161 | ADR-SIN-DANO-161 | accepted | 0 |
+| ADR-SPEC-SIN-HASH-1617 | Amend: SPEC_SIN_EXPECT_HASH en guardia ssot_meta | accepted | 0 |
+| ADR-SUPERSEDE-TECHO-155 | ADR-SUPERSEDE-TECHO-155 | accepted | 0 |
+| ADR-T14-GENERICO-001 | Dominio mínimo neutro (instalación desnuda) | accepted | 3 |
 | ADR-T14-MULTIMEDIA_USB-001 | Norma rectora del sistema de Multimedia USB Sede del Litoral | accepted | 3 |
+| ADR-T14-PROMO_HUB-001 | PROMO-HUB · hub promocional con 18+, media con consentimiento y comentarios moderados | accepted | 28 |
+| ADR-TECHO-DOMINIO-136 | ADR-TECHO-DOMINIO-136 | accepted | 0 |
+| ADR-TECHO-SSOT-1730 | Techo de enmienda leido del SSoT | accepted | 0 |
+| ADR-TREN-CIERRE-164 | ADR-TREN-CIERRE-164 | accepted | 0 |
+| ADR-V82-CONTEXT-1243 | H10 contextual y H8 con default seguro | accepted | 0 |
+| ADR-V82-H8-SAFE-1245 | H8 analiza variables usadas despu?s de la rama | accepted | 0 |
+| ADR-VALIDATE-JSON-1736 | Validate con salida JSON | accepted | 0 |
+| ADR-VERIF-PASO-1412 | Arbitro: verif_paso derivado del registro | accepted | 0 |
+| JUEZ-C06-C08-137 | JUEZ-C06-C08-137 | accepted | 0 |
+| JUEZ-C23-001 | Veredicto del Propietario: C23 funcional VERDE | accepted | 0 |
+| N6-DISENO-138 | N6-DISENO-138 | accepted | 0 |
 
 ## ADR-000 — La tríada documental y la jerarquía de verdad
 
@@ -85,7 +215,7 @@
 
 | Código | Criterio | Severidad | Cotejo por script |
 |---|---|---|---|
-| `NUMBERING_GAP` | la numeración de registros no tiene huecos ni repeticiones | advertencia | enumerar el directorio y verificar la secuencia |
+| `NUMBERING_GAP` | la numeración de registros no tiene huecos ni repeticiones [ENMIENDA ADR-NUMBERING-GAP-1741: la ley se ejecuta desde la frontera del changeset #1741; los 12 huecos historicos (29,36,40,41,54,55,62,63,83,115,119,198) quedan declarados irrecuperables y no se rellenan; un hueco nuevo despues de la frontera (p. ej. 235) es ROJO] | advertencia | enumerar el directorio y verificar la secuencia |
 | `RECORD_SCHEMA_INVALID` | todo registro valida contra la plantilla canónica | bloqueante | validación de campos obligatorios y tipos al guardar |
 | `STATE_UNKNOWN` | todo estado pertenece al alfabeto cerrado de cuatro valores | bloqueante | validación contra la lista de estados |
 | `SUPERSEDE_MISSING` | todo registro superseded cita a su reemplazo, y viceversa | advertencia | grafo de reemplazos bidireccional completo |
@@ -100,10 +230,10 @@
 
 | Código | Criterio | Severidad | Cotejo por script |
 |---|---|---|---|
-| `ANCHOR_STALE` | todo ancla externo está dentro de su ventana de frescura | bloqueante | contrastar la antigüedad del ancla contra max_age |
+| `ANCHOR_STALE` | todo ancla externo está dentro de su ventana de frescura [SUPERSEDED BY C-PROMO_HUB-HUB-ANCLA-EXT] | bloqueante | contrastar la antigüedad del ancla contra max_age |
 | `BACKDATE_ATTEMPT` | ninguna entrada tiene marca de tiempo anterior a la del ancla que la cubre | bloqueante | cruzar la línea de tiempo de entradas y anclas |
 | `EMPTY_STORE` | el almacén vacío nunca se reporta como estado de éxito | bloqueante | el gate rechaza veredictos sin entradas que los respalden |
-| `ROOT_MISMATCH` | la raíz recalculada desde las hojas coincide con la raíz publicada | bloqueante | recalcular el árbol con el algoritmo publicado y comparar |
+| `ROOT_MISMATCH` | la raíz recalculada desde las hojas coincide con la raíz publicada | V2: ra?z RFC 6962 calculada sobre hojas JCS restringidas, n_hojas>0, pruebas de inclusi?n y anclaje en manifiesto firmado. | bloqueante | recalcular el árbol con el algoritmo publicado y comparar |
 | `SIGNATURE_INVALID` | toda entrada y toda raíz de claims tienen firma Ed25519 verificable | bloqueante | verificar firma y resolver key_id a rol y ventana |
 
 ## ADR-003 — Contratos por archivo y Ley del Código
@@ -175,8 +305,8 @@
 
 | Código | Criterio | Severidad | Cotejo por script |
 |---|---|---|---|
-| `CACHE_KEY_AMBIGUOUS` | toda entrada de caché es re-obtenible desde su clave | bloqueante | resolver la clave y comparar contra la entrada almacenada |
-| `CACHE_STALE` | ninguna entrada obsoleta se consume como vigente | bloqueante | contrastar la marca de obsolescencia contra los accesos registrados |
+| `CACHE_KEY_AMBIGUOUS` | toda entrada de caché es re-obtenible desde su clave | V2: clave determinista sin contexto ef?mero; cada clave resuelve exactamente una entrada y el hash de salida se rehashhea. | bloqueante | resolver la clave y comparar contra la entrada almacenada |
+| `CACHE_STALE` | ninguna entrada obsoleta se consume como vigente | V2: el contexto de vigencia no forma parte de la clave; al cambiar, la entrada queda obsoleta y no se consume. | bloqueante | contrastar la marca de obsolescencia contra los accesos registrados |
 | `CONTEXT_TABLE_MISSING` | todo agente que interviene en un ciclo deja registro en la tabla de contexto | bloqueante | verificar la firma del ciclo contra las entradas de la tabla |
 | `DOUBLE_WRITE` | ningún almacén de contexto admite dos escritores | bloqueante | auditar la declaración de escritor único por almacén |
 | `STORE_WRITER_UNDECLARED` | todo almacén declara escritor primario no nulo Y todo escritor real por flujos activos tiene fila en store_writers | bloqueante | chequeo 3 de tgd_dict_check.py y check H08 de tgd_validate.py: writers declarados vs writers por flujos |
@@ -690,6 +820,8 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** Formaliza con supersedes/replaced_by lo que la historia ya hizo: el techo de 53248 (ADR-023) fue superado por 57344 en F22-L (ADR-039 §4). Hoy 57344 es el techo vigente y BYTE-idéntico al congelado. Sale del 67/67 accepted: la primera superación real del linaje (T-031).
 
+**Nota de enmienda.** Anotación retrospectiva 2026-11-24 (cierre PARED/PRINCIPLE, #1047): principios PDR-000 tocados — cero cajas negras, evidencia sobre opinión, oposición permanente al constructor. Respeto: la enmienda se somete al gate y a la negativa; esta nota es documental, no una firma.
+
 ## ADR-059 — Tronco sucesor: padre_v7 continúa el linaje de trabajo V5.2
 
 **Estado:** accepted · **Fecha:** 2026-11-11 · **Dominio:** arquitectura
@@ -755,7 +887,7 @@ CREATE TABLE pattern_absorptions (
 | Código | Criterio | Severidad | Cotejo por script |
 |---|---|---|---|
 | `CRIT-068-1` | ninguna clave de tabla gobernada (contracts.ruta_archivo, dependencies.origen/destino, entities.id, views.ruta, deliverables.nombre, ssot_meta con ruta) contiene el separador nativo del SO: toda clave pasa por canon() → POSIX | bloqueante | SELECT de claves con LIKE '%\%' en las tablas gobernadas + revisión de los upserts: la clave nace de canon(), no de os.path.join |
-| `CRIT-068-2` | el mismo taller extraído en Linux y Windows produce el mismo GSH, contracts = 43 (no 86) y dependencies sin namespace partido: la identidad no depende del SO donde se ejecuta | bloqueante | prueba cruzada: extraer en ambos SO → tgd_validate VERDE con GSH idéntico → SELECT COUNT(*) contracts = 43 en ambos |
+| `CRIT-068-2` | el mismo taller extraído en Linux y Windows produce el mismo GSH, contracts = 43 (no 86) y dependencies sin namespace partido: la identidad no depende del SO donde se ejecuta | V2: contracts y dependencies se comparan por digest derivado; mismo paquete, mismo GSH y validate VERDE en Windows y WSL. | bloqueante | prueba cruzada: extraer en ambos SO → tgd_validate VERDE con GSH idéntico → SELECT COUNT(*) contracts = 43 en ambos |
 | `CRIT-068-3` | toda resolución de ruta en runtime sigue el orden env explícita → __file__ → raíz del taller → NO_VERIFICADO con la ruta buscada; ninguna verificación falla ROJO por una ruta de otro SO ni fabrica el archivo que busca | bloqueante | revisión de las funciones de resolución + corrida con TGD_RAIZ inexistente: salida NO_VERIFICADO con la ruta, exit ≠ 0 sin ROJO falso |
 
 ## ADR-069 — Check 54 · ANTI-HARDCODEO por AST: 12 clases medidas, no grep ciego (ADR-042)
@@ -792,6 +924,580 @@ CREATE TABLE pattern_absorptions (
 | `CRIT-070-3` | la vista es portable por ley: rutas POSIX (canon), sin H1/H2 en su propio código, y resuelve la BD por env → __file__ → NO_VERIFICADO (jamás ROJO por ruta de otro SO) | bloqueante | barrido AST de la vista misma (H1/H2 = 0) + corrida con TGD_RAIZ inexistente → NO_VERIFICADO |
 | `CRIT-083-6` | nid_mermaid() en declaración+arista+class: 0 nodos fantasma en los flowcharts | advertencia | nivel0.mmd: ids declarados == ids en aristas (4=4) y 'D-STOCK' crudo ausente; negativa: declaración con id crudo → declarado≠aristas → ROJO |
 
+## ADR-121 — T10/T12: C03 y C19 COMPLETA con denominador; C09 bloqueada por duplicacion
+
+**Estado:** accepted · **Fecha:** 2026-11-18 · **Dominio:** arquitectura
+
+**Decisión.** T10/T12: C03 (ataques con medicion de suficiencia) y C19 (memoria de proyecto) se declaran COMPLETA con denominador: C03 5/12 criterios EJECUTADO y C19 11/18. CAP-02 exige >=1 criterio EJECUTADO; los no ejecutados NO se amnistian: quedan declarados en ventana/motivo como cobertura adversarial adicional y, en C03, la suficiencia JEV real sigue externa (C05). Precedente: C12 COMPLETA con 1/4 (ADR-114). T11 C09 NO se declara COMPLETA: su estado es DUPLICADA y el grafo tiene ciclo C09<->C20 (depende_de en ambos sentidos); requiere decision de deduplicacion, no una ejecucion de criterios. Regla nueva CRIT-034-2: toda capacidad COMPLETA declara criterios_EJECUTADO/total y sus no ejecutados.
+
+**Criterios verificables**
+
+| Código | Criterio | Severidad | Cotejo por script |
+|---|---|---|---|
+| `CRIT-034-2` | toda capacidad COMPLETA declara criterios_EJECUTADO/total y nombra sus no ejecutados; CAP-02 exige >=1 EJECUTADO y ninguna capacidada COMPLETA oculta cobertura parcial | bloqueante | CAPACIDADES_C03_C19_COMPLETA.json + PROOF_611_CAPS.log + tgd_capability_check CAP-02 |
+
+## ADR-122 — T3: H9 por propiedad AST; lista negra retirada
+
+**Estado:** accepted · **Fecha:** 2026-11-18 · **Dominio:** arquitectura
+
+**Decisión.** T3: H9 deja de ser una lista de 6 nombres POSIX (grep/sed/chmod/tee/find/sha256sum) y pasa a PROPIEDAD AST: todo subprocess/os.system con programa LITERAL externo (no Python) exige una guarda de plataforma (sys.platform/os.name/platform.system); los comandos dinamicos se declaran NO CONCLUYENTES. La propiedad encontro una violacion real que la lista no veia: 06_Herramientas_Auditor/tgd_scanner_contexto.py ejecutaba ['ps','aux'] sin guarda; se corrige con if sys.platform != 'win32'. Negativa armada: literal sin guarda -> H9; con guarda, sys.executable y comando dinamico -> 0. Cierra H9-LISTA-NEGRA.
+
+**Criterios verificables**
+
+| Código | Criterio | Severidad | Cotejo por script |
+|---|---|---|---|
+| `CRIT-034-3` | H9 es propiedad: cualquier programa literal externo en subprocess/os.system sin guarda de plataforma es bloqueante; la lista de nombres no se usa; los comandos dinamicos se declaran no concluyentes | bloqueante | PROOF_612_H9.log (4 casos + motor) + tgd_check_54 |
+
+## ADR-129 — D3/D4: C04 1/1 COMPLETA y 14 destinos del pool
+
+**Estado:** accepted · **Fecha:** 2026-11-19 · **Dominio:** arquitectura
+
+**Decisión.** D3/D4: C04 (plan adaptativo) se cierra con 1/1 criterio EJECUTADO (CRIT-034-5, runner F0-F6) y deja de ser PARCIAL con 0 criterios. Los 14 criterios propuestos sin capacidad se asignan por la puerta: C11 5 (AGENTS + CRIT-083-6), C08 6 (F12/F13/EMPTY_STORE/CRIT-066-1), C02 2 (EVIDENCE_CURATION_BIAS/SCOPE_LIMITS), C12 1 (ENTREGA-AUTOCERT-C5). El pool propuesto queda 46/46 ligado; ninguna capacidad se declara COMPLETA por el minimo. | deriva de ADR-128 (arista auto)
+
+## ADR-131 — C05: guard JEV + eje de criterios ejecutados; CRIT-065-1 medido
+
+**Estado:** accepted · **Fecha:** 2026-11-19 · **Dominio:** arquitectura
+
+**Decisión.** C05: F12-JEV-GUARD-TOTAL ejecutado (INSERT crudo en jev_evaluations aborta con tgd_tx_valid; 13 filas escritas por el motor) y JEV_EJE_CRITERIOS ejecutado (la pregunta tipo score fija criteria[0]=benigna y [1]=peligrosa; la instruccion declara que el eje es el ORDEN). CRIT-065-1 NO se marca: jev=13 coincide con el resumen, pero broker_events=8 no tiene conteo publicado; falta el informe. C05 queda 8/9, no COMPLETA. | deriva de ADR-130 (arista auto)
+
+## ADR-132 — C05 COMPLETA 9/9: conteos re-cotejados y techo externo declarado
+
+**Estado:** accepted · **Fecha:** 2026-11-19 · **Dominio:** arquitectura
+
+**Decisión.** C05 COMPLETA 9/9: CRIT-065-1 se ejecuta re-cotejando el informe historico C1_7_FORMAS (7 y 8 filas heredadas) contra el vivo (jev 13>=7, broker 8=8) y PDR-041 (0 lectores). Los 9 criterios internos quedan EJECUTADO; el endpoint real 401/403 queda como techo externo declarado con razon+ventana+precedente A13-N06 (decision del Propietario 2026-11-19). C05 pasa a COMPLETA 9/9; el techo externo no se cuenta como criterio interno. | deriva de ADR-131 (arista auto)
+
+## ADR-134 — Fanout 9 acotado al validador orquestador
+
+**Estado:** accepted · **Fecha:** 2026-11-19 · **Dominio:** arquitectura
+
+**Decisión.** El check 62 anade una conexion a tgd_validate (9) y el contrato global limita 8. Se declara una excepcion ACOTADA por archivo: tgd_validate.py limite_fanout=9; el global sigue 8 y tgd_preflight queda 7/8. Precedente: tgd_amend size 61440 (ADR-058). PROOF_628_FANOUT.log: 9/9, preflight 7/8, amend 61440.
+
+**Criterios verificables**
+
+| Código | Criterio | Severidad | Cotejo por script |
+|---|---|---|---|
+| `CRIT-034-10` | el fanout 9 es una excepcion por archivo del validador; el limite global sigue 8 y el resto de modulos no sube | bloqueante | PROOF_628_FANOUT.log |
+
+## ADR-135 — Seed de capacidades no revierte estados ejecutados (C05 reparada)
+
+**Estado:** accepted · **Fecha:** 2026-11-19 · **Dominio:** arquitectura
+
+**Decisión.** #628 re-sembro C05 desde CRITERIOS_ADV y lo devolvio a PARCIAL: el seed no reflejaba los estados vigentes (CRIT-065-1 ejecutado en #626). Se repara con un seed propio que re-siembra C05 COMPLETA 9/9 y los 9 estados EJECUTADO + CRIT-034-11. Regla: todo capability_upsert re-siembra el estado vigente de los criterios que toca; un seed no revierte lo ejecutado. | deriva de ADR-134 (arista auto)
+
+**Criterios verificables**
+
+| Código | Criterio | Severidad | Cotejo por script |
+|---|---|---|---|
+| `CRIT-034-11` | todo capability_upsert re-siembra el estado vigente de sus criterios; el seed no revierte un EJECUTADO ni un COMPLETA ya declarado | bloqueante | PROOF_629_C05_SEED.log + C05 9/9 post-amend |
+
+## ADR-137 — Guard de no-downgrade de capacidad y C05 restaurada
+
+**Estado:** accepted · **Fecha:** 2026-11-19 · **Dominio:** arquitectura
+
+**Decisión.** #630 revirtio C05 a PARCIAL porque CRITERIOS_ADV tenia la fila vieja. Se corrigen las dos cosas: (a) el registro aborta CAPACITY_DOWNGRADE_SIN_ADR si un seed intenta pasar una capacidad COMPLETA a otro estado; (b) CRITERIOS_ADV se actualiza a C05 COMPLETA 9/9 y se re-aplica por la puerta. C05 vuelve a COMPLETA 9/9; el guard impide la clase. CRIT-034-13. | deriva de ADR-136 (arista auto)
+
+**Criterios verificables**
+
+| Código | Criterio | Severidad | Cotejo por script |
+|---|---|---|---|
+| `CRIT-034-13` | una capacidad COMPLETA no puede degradarse por capability_upsert; el intento aborta CAPACITY_DOWNGRADE_SIN_ADR y exige ADR | bloqueante | PROOF_631_GUARD.log (3 casos) + C05 9/9 |
+
+## ADR-216 — Contrato de persistencia sustituible
+
+**Estado:** accepted · **Fecha:** 2026-11-22 · **Dominio:** arquitectura
+
+**Decisión.** El frente de desacoplamiento se abre por decisión. Primera unidad: un contrato de persistencia con dos proveedoras reales (filesystem y memoria). Un consumidor sin tecnología importada funcionó igual con ambas en copia. No se afirma迁移 completa: los módulos actuales siguen importando sqlite3.
+
+## ADR-217 — Primer consumidor desacoplado de la persistencia
+
+**Estado:** accepted · **Fecha:** 2026-11-22 · **Dominio:** arquitectura
+
+**Decisión.** Se migró el consumidor de menor radio medido (0 importadores internos y 0 externos) al contrato. Mismo GSH con dos proveedoras. El criterio del frente se precisó: 0 imports en consumidores, 1 permitido en el adaptador.
+
+## ADR-218 — Unidad 3 del frente con corrección de proveedor
+
+**Estado:** accepted · **Fecha:** 2026-11-22 · **Dominio:** arquitectura
+
+**Decisión.** La migración reveló que el proveedor filesystem anteponía URI también en escritura; se separó la rama readonly de la de escritura. El consumidor elegido por radio medido pasó a usar el contrato y terminó su corrida VERDE en copia. Radio: 25 → 24 consumidores con tecnología directa.
+
+## ADR-219 — Unidad 4 con horizontales clasificados
+
+**Estado:** accepted · **Fecha:** 2026-11-22 · **Dominio:** arquitectura
+
+**Decisión.** Las 13 coincidencias de broker eran guards y plantillas, no importes reales. Con medición doble corregida se eligió el consumidor con CLI completa y su corrida terminó VERDE en copia. Radio: 24 → 23.
+
+## ADR-220 — Frente de adaptadores cerrado 6/6
+
+**Estado:** accepted · **Fecha:** 2026-11-22 · **Dominio:** arquitectura
+
+**Decisión.** Los dos consumidores restantes no ten?an connect directo pero si tipos de excepcion de la tecnologia. El contrato los re-exporta confinados. Radio final: 21 consumidores, 1 adaptador, sustitucion real probada.
+
+## ADR-223 — Guard portable a núcleos limpios
+
+**Estado:** accepted · **Fecha:** 2026-11-23 · **Dominio:** arquitectura
+
+**Decisión.** El paquete abortó porque el núcleo limpio no tenía ADAPTER_MIGRADOS. Los generadores de núcleos siembran ahora la misma semilla leída del vivo. La ausencia de un módulo sólo es regresión si ese módulo tiene contrato: los núcleos que no lo entregan no enrojan. Las 3 negativas siguen vivas.
+
+## ADR-AGENTS-NUCLEO-1727 — AGENTS-NUCLEO cableado al validador
+
+**Estado:** accepted · **Fecha:** 2026-12-01 · **Dominio:** arquitectura
+
+**Decisión.** El check AGENTS-NUCLEO (sha256 del bloque invariante == ancla en ssot_meta) se registra en tgd_validate.CHECKS. Antes solo lo ejecutaba tgd_agents_card.py --check nucleo.
+
+## ADR-AMEND-GUARD-1580 — Amend: guardia ssot_meta con fallback
+
+**Estado:** accepted · **Fecha:** 2026-12-01 · **Dominio:** arquitectura
+
+**Decisión.** La guardia del amend coteja ssot_meta cuando existe; si no existe (sandbox sin ssot_meta), cae al CHECKPOINT_VERAZ. Restaura la prueba P24.10 sin perder el race fix.
+
+## ADR-AMEND-GUARD2-1593 — Amend: SPEC_SIN_EXPECT_HASH restaurado
+
+**Estado:** accepted · **Fecha:** 2026-12-01 · **Dominio:** arquitectura
+
+**Decisión.** La guardia del amend rechaza la spec sin expect_hash incluso si ssot_meta y CHECKPOINT_VERAZ no estan disponibles (sandbox sin estado).
+
+## ADR-ARBITER-FIX-1394 — Arbitro de patrones: guarda de no-regeneracion
+
+**Estado:** accepted · **Fecha:** 2026-11-30 · **Dominio:** arquitectura
+
+**Decisión.** El amend no inserta una pattern_proposal de variante si ya existe una aceptada con el mismo patron_id. Esto rompe el bucle infinito de changesets (120 en el ciclo 220) y permite que el arbitro drene las 110 pendientes.
+
+## ADR-ARBITER-ORDER-1411 — Arbiter: marca antes del amend
+
+**Estado:** accepted · **Fecha:** 2026-11-30 · **Dominio:** arquitectura
+
+**Decisión.** El arbitro marca la propuesta como aceptada antes de aplicar el pattern_upsert; la guarda del amend consulta las aceptadas y no regenera la misma variante.
+
+## ADR-ATAQUES-REG-1658 — Ataques D1/S1/C5b con registro
+
+**Estado:** accepted · **Fecha:** 2026-12-01 · **Dominio:** arquitectura
+
+**Decisión.** La copia de los ataques D1/S1/C5b incluye registro/VERIFICACIONES.jsonl para que el validate emita veredicto y el paquete cierre.
+
+## ADR-C09-RETIRO-180 — Retiro C09 por dedup C09?C20
+
+**Estado:** accepted · **Fecha:** 2026-11-24 · **Dominio:** arquitectura
+
+**Decisión.** C20 es el superviviente; C09 se retira por duplicidad 15/15 y absorci?n de sus 4 criterios ?nicos. Decisi?n del Propietario.
+
+## ADR-CACHE-1205 — Cach? determinista y consumidor real
+
+**Estado:** accepted · **Fecha:** 2026-11-27 · **Dominio:** arquitectura
+
+**Decisión.** La clave se deriva de partici?n, herramienta, consulta, par?metros y versiones; el contexto de vigencia es metadata invalidable. cache_entries/cache_access son diario gobernado y tgd_testsel consume la selecci?n real de bater?a.
+
+## ADR-CAP-CHECKS-1726 — Checks del registro de capacidades
+
+**Estado:** accepted · **Fecha:** 2026-12-01 · **Dominio:** arquitectura
+
+**Decisión.** El registro de capacidades gana 4 checks de integridad: CAP-CHECKS (check_code declarado), CAP-DAG (extremos de aristas), CAP-OPS (ops en el registro tipado), CAP-MODULES (rutas existentes).
+
+## ADR-CAP-GUARD-1725 — Registro de capacidades gobernado
+
+**Estado:** accepted · **Fecha:** 2026-12-01 · **Dominio:** arquitectura
+
+**Decisión.** Las 7 tablas del registro de capacidades (capabilities, capability_criteria, capability_modules, capability_ops, capability_checks, capability_edges, capability_coverage) entran a TABLES: guard de escritura, dump canonico y GSH. Antes tenian 0 triggers y eran mutables por SQL directo sin TX_OWNER.
+
+## ADR-CHECKPOINT-BLOCKS-1244 — Bloques append-only para diarios y evidencia viva
+
+**Estado:** accepted · **Fecha:** 2026-11-28 · **Dominio:** arquitectura
+
+**Decisión.** Se autoriza schema v15 con checkpoint_blocks, checkpoint_coverage y checkpoint_artifacts. Toda escritura nueva debe quedar cubierta por un bloque can?nico firmado HMAC; los diarios siguen fuera del GSH. La evidencia se congela antes de publicar y se resuelve por hash/finding. No se compacta ni borra historia. La custodia externa, retenci?n, legal hold y no-repudio siguen siendo decisiones externas pendientes.
+
+## ADR-CHECKPOINT-CORE-V15 — Integración CORE real de checkpoints v15
+
+**Estado:** accepted · **Fecha:** 2026-11-30 · **Dominio:** arquitectura
+
+**Decisión.** Integra el CORE real de bloques HMAC, cobertura y artefactos; backfill sólo 69 sesiones derivables del CONTROL y 17 legacy explícitas. Declara excepción F13 de exports para el módulo canónico único. Custodia externa sigue reservada.
+
+## ADR-CHECKPOINTS-NUCLEO-1651 — Checkpoints: NO_APLICA en nucleo limpio
+
+**Estado:** accepted · **Fecha:** 2026-12-01 · **Dominio:** arquitectura
+
+**Decisión.** El check CHECKPOINTS retorna NO_APLICA si no existe checkpoint_blocks: el nucleo limpio no tiene checkpoints y el paquete no debe abortar por ello.
+
+## ADR-CICLO-177 — ADR-CICLO-177
+
+**Estado:** accepted · **Fecha:** 2026-11-24 · **Dominio:** arquitectura
+
+**Decisión.** TREN_177 y evidencia base
+
+## ADR-CICLO-178 — ADR-CICLO-178
+
+**Estado:** accepted · **Fecha:** 2026-11-24 · **Dominio:** arquitectura
+
+**Decisión.** dedup C09/C20: diseño y absorción de 4 criterios únicos
+
+## ADR-CICLO-179 — ADR-CICLO-179
+
+**Estado:** accepted · **Fecha:** 2026-11-24 · **Dominio:** arquitectura
+
+**Decisión.** F13-TECHO-52K-NOTA ejecutado con fixture
+
+## ADR-D5-ORDEN-1215 — Orden D5 antes del ancla de evidencia
+
+**Estado:** accepted · **Fecha:** 2026-11-27 · **Dominio:** arquitectura
+
+**Decisión.** D5_EVIDENCIA y D5_ROOT se generan antes de inventariar la evidencia estable; as? el manifiesto firma la ra?z y los archivos que la respaldan.
+
+## ADR-ENLACES-140 — ADR-ENLACES-140
+
+**Estado:** accepted · **Fecha:** 2026-11-24 · **Dominio:** arquitectura
+
+**Decisión.** Enlazar los 11 criterios ejecutados a capacidades para bajar el cuello de interconexión.
+
+## ADR-ENLACES-155 — ADR-ENLACES-155
+
+**Estado:** accepted · **Fecha:** 2026-11-24 · **Dominio:** arquitectura
+
+**Decisión.** Los 11 techos quedan visibles en el sentido criterio→capacidad; no se cuentan como EJECUTADO.
+
+## ADR-EVAL3-001 — EVAL3: acreditacion de criterios por positiva + negativa ROJA + ausencia
+
+**Estado:** accepted · **Fecha:** 2026-12-02 · **Dominio:** arquitectura
+
+**Decisión.** Ningun criterio de dominio se acredita con el solo cotejo positivo. EVAL3 ejecuta tres lados declarados en el descriptor: positiva (cotejo==esperado y cobertura>0), negativa (mutacion declarada que produce ROJA observada dentro de SAVEPOINT) y ausencia (con universo 0 el criterio no se acredita). La op criteria_evidence_upsert consume el seed de M3, rehashea m3_cotejos.json y exige el lado observado antes de marcar EJECUTADO.
+
+**Criterios verificables**
+
+| Código | Criterio | Severidad | Cotejo por script |
+|---|---|---|---|
+| `EVAL3-AUSENCIA` | EVAL3 vacia las tablas de ingesta y exige universo 0 con 0 violaciones: sin universo el criterio NO se acredita (anti-vacuidad) | bloqueante | tgd_criteria_runner.py EVAL3 ausencia · m3_cotejos.json: universo 0, acreditable false |
+| `EVAL3-NEGATIVA` | EVAL3 aplica la mutacion declarada dentro de SAVEPOINT y exige ROJA observada (violaciones >= esperado_min) antes de acreditar | bloqueante | tgd_criteria_runner.py EVAL3 negativa · m3_cotejos.json: R-MIN-01 mutacion -> 1 violacion ROJA; fixture sin ROJA -> REFUTADO |
+| `EVAL3-POSITIVA` | EVAL3 ejecuta el lado positivo de cada regla del descriptor sobre la ingesta y solo acredita con cobertura >= universo_minimo | bloqueante | tgd_criteria_runner.py EVAL3 positiva · m3_cotejos.json: 3/3 reglas, universo 3/3, 0 violaciones |
+
+## ADR-EXCEPTIONS-LIFECYCLE-1659 — Excepciones: ciclo de vida con supersede
+
+**Estado:** accepted · **Fecha:** 2026-12-01 · **Dominio:** arquitectura
+
+**Decisión.** Una excepcion no se reescribe: se sustituye por id nuevo con supersedes, y la anterior pasa a superseded en la misma transaccion solo si la sustituta esta activa, vigente, con revisor distinto y supersedes reciproco. El centinela se resuelve por alcance __TECHO_ENFORCEMENT__, no por id literal.
+
+## ADR-F13-PREFLIGHT-183 — Excepci?n m?nima F13 preflight
+
+**Estado:** accepted · **Fecha:** 2026-11-25 · **Dominio:** arquitectura
+
+**Decisión.** tgd_preflight 58091B > 57344B por escanear tgd_delivery. Excepci?n m?nima 59392B (+747B), precedente tgd_amend 61440; sin cambio de l?gica; revisar al pr?ximo motor.
+
+## ADR-FINAL-143 — ADR-FINAL-143
+
+**Estado:** accepted · **Fecha:** 2026-11-24 · **Dominio:** arquitectura
+
+**Decisión.** Auditoría final: 270/285 leyes, 274/285 interconexión, MURO de 15.
+
+## ADR-FINAL-165 — ADR-FINAL-165
+
+**Estado:** accepted · **Fecha:** 2026-11-24 · **Dominio:** arquitectura
+
+**Decisión.** Interconexión completa; N6 sigue 0 hasta dominio real absorbido.
+
+## ADR-FRONTEND-233 — Frontend local gobernado: proyecciÃ³n read-only, intake y registro aditivo (H-P0..H-P8)
+
+**Estado:** accepted · **Fecha:** 2026-12-04 · **Dominio:** arquitectura
+
+**Decisión.** El frontend TGD es una superficie local de auditorÃ­a, no una vista decorativa. Se declara: (1) puertos propios 7431/7433 (padre) y 7432/7434 (hijo), en 127.0.0.1, verificados libres antes de abrir y nunca 3000/5173/8080/8000; (2) la BD gobernada se abre readOnly + query_only; la UI y el gateway no escriben; cualquier POST de mutaciÃ³n responde 405 READONLY_MUTACION_RECHAZADA; (3) intake y registro aditivo producen PROPUESTAS en estado/PROPUESTAS_FRONTEND, fuera del SSoT, que solo entran por preflight -> amend --expect-hash; (4) toda herramienta/skill/MCP/plugin/CLI exige contrato (pin o sha256), negativa y ADR accepted; sin eso la propuesta se rechaza con SUPPLY_CHAIN_*; (5) el frontend es agnÃ³stico al dominio: lee entidades, procesos, flujos y decisiones de la BD y se instala con el hijo; (6) cada nÃºmero se muestra con su check y su artefacto; sin check no se muestra; (7) presupuesto de calidad medido: LCP < 2500 ms, INP < 200 ms, CLS < 0.1, contraste >= 4.5, placeholders = 0, fps mediano >= 30; si falla, la implementaciÃ³n se rechaza; (8) sin dependencias npm: Node 24 nativo, Canvas y SVG. LÃ­mite declarado: el contract_scan del motor es AST de Python; el gateway/checker Node se compensa con tools/check.mjs y la absorciÃ³n como capability_declare queda diferida con deuda explÃ­cita.
+
+## ADR-GATE-DOUBLE-1216 — Doble de coherencia independiente del gate
+
+**Estado:** accepted · **Fecha:** 2026-11-27 · **Dominio:** arquitectura
+
+**Decisión.** El gate se contrasta con un doble de coherencia independiente: inventario AST de los checks declarados, parsing propio de los resultados, recuento y veredicto propios. El runner no cierra el ciclo si el doble no coincide con validate o si su GSH diverge. No es un segundo reducer sobre los booleanos del gate: lee la salida y el inventario por separado.
+
+## ADR-GRAFO-158 — ADR-GRAFO-158
+
+**Estado:** accepted · **Fecha:** 2026-11-24 · **Dominio:** arquitectura
+
+**Decisión.** Los techos enlazados quedan gobernados por PDR-000; los extremos del grafo son decisiones declaradas.
+
+## ADR-H25-REFUTADO-1235 — H25 refutado: el Buscador no usa exploraci?n aleatoria
+
+**Estado:** accepted · **Fecha:** 2026-11-28 · **Dominio:** arquitectura
+
+**Decisión.** La deuda H25 describ?a un piso epsilon con random.Random(semilla=prior+id). El AST vivo del motor no importa random ni llama Random/random; modo_pre ordena por peso bayesiano, frecuencia e id, sin rama de exploraci?n. La deuda se cierra por refutaci?n/supersede. Esto no cierra H15/H21/H23 ni sustituye HSM/KMS.
+
+## ADR-HA-1 — Adaptadores de reloj de proceso independientes del harness (H-A1..H-A6)
+
+**Estado:** accepted · **Fecha:** 2026-12-04 · **Dominio:** arquitectura
+
+**Decisión.** El reloj de proceso lee firmas de trabajo y rutas de log desde 10_Frontend/adapters.json; el harness detectado elige su adaptador y uno desconocido cae a genérico con confianza baja. Un proceso cuenta como trabajo solo si tiene token de tarea y es intérprete/runner, excluyendo al propio gateway y su cadena de ancestros. Zombie sin delta de CPU no cuenta. Ninguna firma puede vivir fuera del registro.
+
+## ADR-HA-2 — Absorción supply-chain del skill Diagram Design para autoría editorial de diagramas
+
+**Estado:** accepted · **Fecha:** 2026-12-04 · **Dominio:** arquitectura
+
+**Decisión.** Se absorbe un subconjunto verificado de cathrynlavery/diagram-design en commit 8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6, licencia MIT, con sha256 por archivo y negativa de red/sombras. Es capacidad de autoría de HTML+SVG estático; el flujo en vivo se dibuja con ui/diagram.mjs. Sin descargas en caliente ni fuentes remotas.
+
+## ADR-HI-1 — Estabilizador de arranque: handoff y presupuesto de contexto como capability gobernada
+
+**Estado:** accepted · **Fecha:** 2026-12-05 · **Dominio:** arquitectura
+
+**Decisión.** El estabilizador lee AGENTS.md, el handoff vigente y harness.config.json; alerta HANDOFF_AUSENTE / PRESUPUESTO_EXCEDIDO y desaparece al corregir. Es read-only, no instala nada y no escribe en la BD. Su negativa exige que la alerta desaparezca al crear el handoff o subir el presupuesto.
+
+## ADR-HQ-ADV-LOADONCE — Conteo de hallazgos test en memoria con equivalencia total
+
+**Estado:** accepted · **Fecha:** 2026-12-09 · **Dominio:** arquitectura
+
+**Decisión.** _n_hallazgos_test carga una vez los hallazgos tipo test y cuenta por substring #cid. Medido sobre la BD viva: barrido 1914 changesets 1,64 s (SQL LIKE x4) -> 0,68 s (memoria), 0 diferencias de conteo. La aguja es solo digitos: sin comodines ni letras, substring == LIKE %%.
+
+## ADR-HQ-ADV-MUTA — ADV mide mutación de motor por contratos, no por menciones del grafo
+
+**Estado:** accepted · **Fecha:** 2026-12-06 · **Dominio:** arquitectura
+
+**Decisión.** Un changeset que solo añade aristas o metadatos no muta el código del motor: ADV y ADVERSARIAL solo exigen battery_proof cuando la spec trae contract_sync, capability_declare o capability_retire. Las menciones de módulos en impacto por aristas de grafo no cuentan como mutación.
+
+## ADR-HQ-AST-CACHE — Cache AST por proceso con clave (ruta, mtime_ns, tamano)
+
+**Estado:** accepted · **Fecha:** 2026-12-09 · **Dominio:** arquitectura
+
+**Decisión.** ast_sha256 cachea por (ruta absoluta, mtime_ns, tamano) dentro del proceso: si el archivo cambia, la clave cambia. extraer_contrato reutiliza su arbol para hash_codigo en vez de re-parsear. Misma salida byte a byte verificada contra baseline de 90 hashes; segunda pasada 1,01 s -> 0,0 s en sandbox.
+
+## ADR-HQ-AUDIT-FIX — Correcciones de la auditor?a externa: ramas N2, documentaci?n y script hu?rfano
+
+**Estado:** accepted · **Fecha:** 2026-12-06 · **Dominio:** arquitectura
+
+**Decisión.** Se corrigen las desviaciones medidas por los tres subagentes sin inventar datos: censo honesto de ramas por proceso, ADR visible en N2, 28 reglas PROMO_HUB y eliminaci?n del script fixtures.mjs inexistente. Las deudas con condici?n externa se escalan, no se cierran.
+
+## ADR-HQ-BAT-REAL — Correccion gobernada del proof de bateria del ciclo frontend
+
+**Estado:** accepted · **Fecha:** 2026-12-07 · **Dominio:** arquitectura
+
+**Decisión.** El changeset #2064 declaro 97/99 con un log de 88/97: fue una re-ancladura con conteo erroneo, no una re-ejecucion. Se corrige con decision y meta gobernada, y se ancla la corrida fresca 97/97 precedida de sandbox P28 7/7 y P29-P34 6/6. No se reescribe la historia: se documenta la correccion en un changeset nuevo.
+
+## ADR-HQ-BAT-REAL-2 — Aclaracion del proof de bateria (supersedes ADR-HQ-BAT-REAL)
+
+**Estado:** accepted · **Fecha:** 2026-12-07 · **Dominio:** arquitectura
+
+**Decisión.** El changeset #2064 declaro 97/97 con un log de 88/97 (BATERIA_220_FINAL4.log): re-ancladura con conteo erroneo, no re-ejecucion. Correccion gobernada en #2065: corrida fresca 97/97 BATERIA_HQ_CLEAN.log sha 86163d43..., sandbox previo P28 7/7 y P29-P34 6/6. Supersedes ADR-HQ-BAT-REAL (texto con error de tecleo 97/99).
+
+## ADR-HQ-BAT-SOLO-B — Batería: validate --solo por caso en P01/P06-P15
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** tgd_battery._validar(copia, solo) corre tgd_validate.py --solo <checks> cuando el caso los declara; sin solo corre los 72 (histórico). Migración medida en sandbox (SANDBOX_SLICE_B.log, 11/11 OK en aislado): P01 testigo H02 (su ok no depende del validate, solo el detalle), P06/P10 NEW-01, P07/P12/P15 H01, P08/P09/P13/P14 NEW-02, P11 CHECKPOINTS. Los sitios que asertan VERDE total o conteos quedan FULL por diseño (principio: el subconjunto solo donde la aserción es de un defecto concreto). reproducir_* (D1/S1/C5b) queda FULL: su log es evidencia de aceptación del paquete, no de batería.
+
+## ADR-HQ-BAT-SOLO-C — Batería: validate --solo en f10 (H02) y f11b (PREFLIGHT)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** tgd_battery_f10 P24.7: la primera corrida de validate solo aserta [VERDE] H02 y la ausencia de la línea de defecto SSOT_META_STALE (solo H02 la emite) -> --solo H02; la segunda corrida aserta VERDE TOTAL (_verde_total sobre el payload) y queda FULL por diseño. tgd_battery_f11b P25.18: dos corridas asertan el token PREFLIGHT_EVIDENCE_INCOMPLETA y [VERDE] PREFLIGHT -> --solo PREFLIGHT en ambas. P25.23 aserta VERDE total y queda FULL. Sandbox pre-amend: P25.18 CONFORME; P24.7 con H02-solo VERDE y sin SSOT_META_STALE (sí/sí) pero FALLA en su 2ª corrida FULL por el drift interim de contratos de los archivos recién editados (se resuelve con el contract_sync de este changeset; se re-corre tras el amend).
+
+## ADR-HQ-BAT-SOLO-D — Batería: validate --solo HONESTY/PATTERN en familias f15/f16
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** tgd_battery_f15 P28.04 y tgd_battery_f16 P30 asertan [ROJO] HONESTY -> --solo HONESTY. tgd_battery_f16 P31: la corrida de drift aserta el token PATTERN_DRIFT_STALE -> --solo PATTERN; la corrida base y la final cuentan [ROJO] totales (relativo a la base) y quedan FULL por diseño. Las familias corren una vez por batería (caché _FAMILIA_CACHE), así que el ahorro es por corrida de familia.
+
+## ADR-HQ-CARD-DERIVED — La tarjeta deriva sus conteos de las fuentes vivas
+
+**Estado:** accepted · **Fecha:** 2026-12-09 · **Dominio:** arquitectura
+
+**Decisión.** tgd_agents_card cuenta checks del gate parseando las listas CHECKS/CHECKS_CAP/CHECKS_ADV y appends de tgd_validate.py, y lista ops observadas en specs aplicadas (json op), sin constantes 54/28. La primera version de este cambio uso mal la variable ops (JSON completo): se corrigio antes de gobernar y la tarjeta volvio a 5,5 KB con AGENTS-CONFORME VERDE.
+
+## ADR-HQ-CHECK — Check de escritura gobernada en taller
+
+**Estado:** accepted · **Fecha:** 2026-12-06 · **Dominio:** arquitectura
+
+**Decisión.** Toda escritura en el frente 10_Frontend se compara contra una baseline gobernada en store_records; el delta sin changeset bloquea el cierre. El check es read-only y se declara con contrato AST y arista autoriza.
+
+## ADR-HQ-CHECK54-1P — Check 54 en una pasada con huella identica
+
+**Estado:** accepted · **Fecha:** 2026-12-09 · **Dominio:** arquitectura
+
+**Decisión.** _examinar_archivo construye padres, docstrings, guardas H9 y dumps de If en una sola BFS y reutiliza ese material en H8/H9; H3 hace una sola caminata por funcion (canon estructural mas caso literal, vars de join/relpath y executes) en vez de dump(fun) entero y dos walks. Huella de hallazgos sobre 100 archivos identica (sha 80457347e3cb...) y tiempo 3,36 -> 1,65 s.
+
+## ADR-HQ-CKPT-BISECT — Cobertura por bisect con excepcion de techo declarada
+
+**Estado:** accepted · **Fecha:** 2026-12-09 · **Dominio:** arquitectura
+
+**Decisión.** _no_cubiertos precuenta inicios ordenados y maximo prefijo de fines (bisect) en vez de any lineal por fila: defect_log 0,17 -> 0,02 s, equivalencia exhaustiva 300 trials sinteticos y problemas [] identicos (sha 4f53cda1...). El Propietario autorizo el 2026-12-09 aumentar el techo en vez de reescribir el modulo: tgd_checkpoints.py pasa a limite_tamano 60000 y limite_exports 72 en LIMITES_POR_ARCHIVO, con esta decision como nota F13.
+
+## ADR-HQ-DELTA-GOB — Gobernanza del delta de la negativa controlada de escritura
+
+**Estado:** accepted · **Fecha:** 2026-12-06 · **Dominio:** arquitectura
+
+**Decisión.** La escritura directa en 10_Frontend/README.md fue cazada como ROJO por TALLER_WRITE_GOVERNED. El delta se gobierna con store_record file:<ruta> que ancla sha256 y changeset, con battery_proof; no se amnistía ni se oculta.
+
+## ADR-HQ-DICT-JSON — Registros JSON estructurados fuera de la amnistía de tokens del diccionario
+
+**Estado:** accepted · **Fecha:** 2026-12-06 · **Dominio:** arquitectura
+
+**Decisión.** La baseline y las correcciones file:<ruta> de TALLER_WRITE_GOVERNED son JSON con esquema: sus campos son dato estructurado, no átomos del lenguaje del diccionario. La amnistía ADR-012 §9 sigue exigible para composiciones en prosa; la exención se limita a JSON parseable y se declara con contrato y batería.
+
+## ADR-HQ-DRILL-FRESH — Frescura visible del drill de restauración con alerta a 90 días
+
+**Estado:** accepted · **Fecha:** 2026-12-06 · **Dominio:** arquitectura
+
+**Decisión.** El drill de restauración se muestra con días transcurridos desde el artefacto HG_DRILL_*.json más nuevo (mtime declarado), alerta ROJA si supera 90 días y ámbar entre 61 y 90, siempre con el sha256 del artefacto. La función drillState es pura para que el umbral se verifique con fecha simulada sin tocar la evidencia real.
+
+## ADR-HQ-FRESCO-DB — Base fresca: derivación FK-segura y micro-test autocontenido (DIAG/H06)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** En una base recién fundada (hijo sin sembrar) el motor vivo abortaba: derivar_grafo insertaba entities con ref_decision ADR-030/ADR-033 y aristas autoriza desde esos ADR sin comprobar existencia en ESTA base (IntegrityError FK y DEP_ENDPOINT_UNDECLARED en el micro-test de instalación, medido en sandbox de hijo fresco). Fix en tgd_graph: _ref_decision() devuelve la ref solo si la decisión existe aquí; las aristas autoriza de registro y de contract_sync solo se emiten con origen declarado. En el taller (ADR-030/033 presentes) el comportamiento es idéntico. Fix en tgd_microtest_f11: tras su fundación en el sandbox registra Parte 0 y T.11/T.12 de F22-Q-V9 (ids MT-P0/MT-T11, en la copia desechable) para que DIAG-VERIFIED/GATE-PLAN no regresen en bases frescas sin hallazgos de la fase. Sandbox: hijo fresco ok_global=true sin regresión; copia del taller fundación/legítimo commit y 9/9 ataques (SPEC-ANCLA pre-amend = drift interim del propio fix).
+
+## ADR-HQ-FRONTEND-CICLO — Frontend y flujo en vivo: campos declarados, aristas explicadas y movimiento real
+
+**Estado:** accepted · **Fecha:** 2026-12-07 · **Dominio:** arquitectura
+
+**Decisión.** La tabla de propuestas usa solo campos declarados; la ausencia se dice sin dato declarado. El detalle de arista muestra composicion declarada y sha/fecha/enlace como ausencia declarada. La estela se actualiza por SSE con eventos reales; si no los hay, conserva el historico fechado. Ninguna columna se rellena por inferencia.
+
+## ADR-HQ-HANDOFF-HEAD — Correcci?n gobernada de cabeceras de HANDOFF y HQ
+
+**Estado:** accepted · **Fecha:** 2026-12-07 · **Dominio:** arquitectura
+
+**Decisión.** La GSH ya estaba al d?a; se corrigen fecha validate y censo de abiertas. El bloque siguiente original se conserva y se a?ade rengl?n de correcci?n con changeset. HQ declara el valor vivo: VERDE 72/72, cerrado por H-Q con deudas externas no cerradas.
+
+## ADR-HQ-MICROTEST-FIX — Micro-test vivo: revisores en su fundación y E3c caza SQL en operación
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** El micro-test del motor vivo estaba roto en dos puntos (medido sobre copia del taller): su spec de fundación (ADR-MT-F11) no declaraba proponente/evaluador y el guard DECISION_SIN_REVISION la rechazaba (commit=False también en el taller, no solo en el hijo); y el ataque E3c esperaba PREFLIGHT_DELETE_SIN_WHERE por el motivo en prosa, cuando el preflight vigente caza el SQL solo en las operaciones (cierre PARED-SQL-PROSA documentado en tgd_preflight R8). Fix: revisores distintos declarados en la fundación y E3c mudado a una operación meta_set con DELETE sin WHERE (misma intención, código esperado idéntico). Sandbox sobre copia del taller: fundación commit=true, ataques 9/9, legítimo commit=true; el veredicto aún regresa SPEC-ANCLA por el drift interim de contratos del propio fix (lo resuelve el contract_sync de este changeset; se re-corre tras el amend).
+
+## ADR-HQ-MODULO-RENAME — Nombre propio del check de escritura gobernada y reparación de arista
+
+**Estado:** accepted · **Fecha:** 2026-12-06 · **Dominio:** arquitectura
+
+**Decisión.** El check TALLER_WRITE_GOVERNED es un módulo interno del motor (tgd_taller_write_gate.py), no una herramienta externa absorbida. Se retira la declaración de capability duplicada, se declara el módulo real y se decae la arista sin extremo declarado introducida en #2012.
+
+## ADR-HQ-MOLDE-VIVO — Molde del instalador refrescado al motor vivo con deuda declarada (hijo 61/72 al nacer)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** El molde del instalador (taller/instalador/nucleo) se refresca al motor vivo gobernado (01_Motor_SSoT: 90 módulos vivos + 4 de génesis propios del núcleo; 10_Frontend vivo). La génesis (tgd_activar_hijo.py, solo existe en el núcleo) se adapta al motor vivo con cuatro neutralizaciones medidas en instalación fresca de staging: revisores proponente/evaluador de instalación en la ley V3 y en ops de la semilla; omisión declarada de las redefiniciones ADR-101/ADR-103 de remate_final (inmutabilidad viva); FK en OFF durante la tx de semilla (la derivación referencia ADR del taller de origen no sembrados: 14 de 94 módulos); migraciones v15->v14->v13 tras el changeset de fundación con control de génesis explícito y changeset de transición (cadena H02 continua). Instalación fresca medida (estado/MOLDE_REF): INSTALAR rc=0, pared negativa cazada y positiva aplicada, refuerzos R1-R8 VERDE, micro-test 9/9, validate del hijo 61/72. Deuda declarada DEUDA-MOLDE-VIVO-72: el hijo nace con 11 rojos — 3 preexistentes con el molde viejo (NEW-02, NEW-03, PREFLIGHT) y 8 propios de checks del motor vivo que asumen dominio/artefactos de taller (F09, A01, A03, OBS-1, HIJO-VERIFIED, AGENTS-NUCLEO, CAP-01, CAP-05), remediables por la gobernanza propia del hijo. Los hijos ya instalados NO cambian (cada uno conserva su motor).
+
+## ADR-HQ-NEC-COBERTURA-2063 — Viabilidad gobernada de N-COBERTURA
+
+**Estado:** accepted · **Fecha:** 2026-12-07 · **Dominio:** arquitectura
+
+**Decisión.** Veredicto viable para N-COBERTURA. Evidencia: GET /api/process-coverage 40/40 procesos ? 12 aristas de 1625 ? 113 flujos ? 524 ramas. Condici?n de cierre: censo con denominador; sin atribuci?n de ramas por texto. No se instala nada desde la UI; la puerta decide. Negativa: si la evidencia o la condici?n no se mantienen, la necesidad vuelve a abierta.
+
+## ADR-HQ-NEC-CONTRATOS-DOMINIO-2063 — Viabilidad gobernada de N-CONTRATOS-DOMINIO
+
+**Estado:** accepted · **Fecha:** 2026-12-07 · **Dominio:** arquitectura
+
+**Decisión.** Veredicto viable_con_condicion para N-CONTRATOS-DOMINIO. Evidencia: 90 contratos AST .py; 0 .mjs; DEUDA-FRONTEND-NODE-CONTRACT declarada. Condici?n de cierre: no cerrar hasta contrato AST para Node o adaptador Python. No se instala nada desde la UI; la puerta decide. Negativa: si la evidencia o la condici?n no se mantienen, la necesidad vuelve a abierta.
+
+## ADR-HQ-NEC-EVIDENCIA-FRESCA-2063 — Viabilidad gobernada de N-EVIDENCIA-FRESCA
+
+**Estado:** accepted · **Fecha:** 2026-12-07 · **Dominio:** arquitectura
+
+**Decisión.** Veredicto viable para N-EVIDENCIA-FRESCA. Evidencia: m?trica restore: d?as desde HG_DRILL m?s nuevo + sha256 del artefacto; alerta >90 verificada con fecha simulada. Condici?n de cierre: drill vencido debe mostrarse ROJO, nunca verde. No se instala nada desde la UI; la puerta decide. Negativa: si la evidencia o la condici?n no se mantienen, la necesidad vuelve a abierta.
+
+## ADR-HQ-NEC-IMPACTO-2063 — Viabilidad gobernada de N-IMPACTO
+
+**Estado:** accepted · **Fecha:** 2026-12-07 · **Dominio:** arquitectura
+
+**Decisión.** Veredicto viable para N-IMPACTO. Evidencia: preflight APROBADO con bloque impacto {nodos,no_visibles,nodos_transitivos}; aristas declaradas. Condici?n de cierre: spec sin impacto no pasa. No se instala nada desde la UI; la puerta decide. Negativa: si la evidencia o la condici?n no se mantienen, la necesidad vuelve a abierta.
+
+## ADR-HQ-NEC-NEGATIVAS-2063 — Viabilidad gobernada de N-NEGATIVAS
+
+**Estado:** accepted · **Fecha:** 2026-12-07 · **Dominio:** arquitectura
+
+**Decisión.** Veredicto viable para N-NEGATIVAS. Evidencia: GET /api/session by_kind.negative=272; preflight_rejects=30; negative visible en UI. Condici?n de cierre: badge con censo y enlace al evento real. No se instala nada desde la UI; la puerta decide. Negativa: si la evidencia o la condici?n no se mantienen, la necesidad vuelve a abierta.
+
+## ADR-HQ-NEC-PUERTOS-2063 — Viabilidad gobernada de N-PUERTOS
+
+**Estado:** accepted · **Fecha:** 2026-12-07 · **Dominio:** arquitectura
+
+**Decisión.** Veredicto viable para N-PUERTOS. Evidencia: /api/healthy ok en 7433; check:ports con 7431/7433 padre y 7436/7438 hijo. Condici?n de cierre: puerto ocupado/prohibido aborta. No se instala nada desde la UI; la puerta decide. Negativa: si la evidencia o la condici?n no se mantienen, la necesidad vuelve a abierta.
+
+## ADR-HQ-NEEDS-SELECT — Selección de necesidades sin veredicto como propuesta a estudiar
+
+**Estado:** accepted · **Fecha:** 2026-12-06 · **Dominio:** arquitectura
+
+**Decisión.** Enviar a la próxima sesión crea una PROPUESTA con no_es_instalacion=true; por eso la falta de veredicto de viabilidad no deshabilita la selección. Solo un veredicto no viable, rechazado o archivado bloquea. La puerta sigue decidiendo y nada se instala desde la UI.
+
+## ADR-HQ-OBS3-BATCH — Conteo OBS-3 en una pasada con semantica identica
+
+**Estado:** accepted · **Fecha:** 2026-12-09 · **Dominio:** arquitectura
+
+**Decisión.** verificar_postcommit precuenta aristas activas por extremo en una sola lectura (auto-arista cuenta 1, como el OR original) y suma por token desde el diccionario. Medido: 2,31 s -> 0,01 s, mismo resultado [] y equivalencia 0 discrepancias contra la logica antigua por token.
+
+## ADR-HQ-PROOF-LINK — Reparación gobernada del enlace battery_proof↔estado
+
+**Estado:** accepted · **Fecha:** 2026-12-06 · **Dominio:** arquitectura
+
+**Decisión.** Una spec aplicada que omitió el gsh de su battery_proof se repara con spec_proof_link, cambioset nuevo, decisión y batería; no se reescribe la historia ni se relaja ADV. La op añade gsh, changeset_id y log_sha256 a la spec persistida.
+
+## ADR-HQ-RETIRE — Retiro event-sourced de declaraciones redundantes y escritor del check de escritura
+
+**Estado:** accepted · **Fecha:** 2026-12-06 · **Dominio:** arquitectura
+
+**Decisión.** La entidad tgd_taller_write era redundante: el almacén ya estaba declarado por store_insert en #1988. Se retira renombrando la fila (ADR-010, sin DELETE físico) y se declara el proceso P-HQ-WRITE-CHECK como escritor primario del almacén, con aristas que cierran el grafo.
+
+## ADR-HQ-SPEC-HQ-ARB-CACHE — Cache de modulos en el arbitro de patrones
+
+**Estado:** accepted · **Fecha:** 2026-12-09 · **Dominio:** arquitectura
+
+**Decisión.** extraer_forma y modulo_de_op reutilizan texto/arbol cacheados por (ruta, mtime_ns, tamano) en vez de re-leer y re-parsear los 6 modulos por operacion. Formas identicas a la baseline (18 nombres, 0,61 -> 0,20 s en frio); los arboles son de solo lectura durante la extraccion.
+
+## ADR-HQ-TRAZA-GATE — Trazabilidad exigible en la pared, no dependiente del ingenio del modelo
+
+**Estado:** accepted · **Fecha:** 2026-12-06 · **Dominio:** arquitectura
+
+**Decisión.** La pared rechaza toda spec F22-Q sin tarea de cierre anclada al changeset que nace, y toda necesidad insertada sin entidad y sin arista de su decisión. El validador caza el sha global repetido en el historial de necesidades. Con esto, los defectos de trazabilidad dejan de depender de que el agente los recuerde.
+
+## ADR-HQ-TREE-CACHE — Arboles AST y locales cacheados por proceso con clave de frescura
+
+**Estado:** accepted · **Fecha:** 2026-12-09 · **Dominio:** arquitectura
+
+**Decisión.** tgd_contract_scan guarda el arbol parseado junto al hash (misma clave ruta+mtime_ns+tamano) y expone arbol_cacheado; extraer_contrato cachea el listado de locales por directorio. check_utc_explicito usa arbol_cacheado con fallback a parseo errors=ignore si el cache falla. Medido: utc aislado 0,56 -> 0,16 s en caliente; extraer x90 similar (locales 90 listdir eran 0,058 s: ganancia pequena declarada).
+
+## ADR-HQ-UI-ZONE — Zona horaria del navegador, fuente única de necesidades y procedencia legible
+
+**Estado:** accepted · **Fecha:** 2026-12-06 · **Dominio:** arquitectura
+
+**Decisión.** Las fechas se convierten a la zona detectada por el navegador (America/Caracas para este usuario) desde UTC; el tablero de necesidades usa las dos fuentes gobernadas; el timeline usa el catálogo completo de branches; una negativa no cuenta como avance; el panel de batería acepta BATERIA y BATERÍA. Todo se ancla por sha en store_records.
+
+## ADR-HQ-VALIDATE-SOLO — validate --solo: subconjunto declarado de checks para la batería, default intacto
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** tgd_validate.py acepta --solo ID[,ID...] (o --solo=ID): corre exactamente los checks pedidos, con el mismo código y el mismo detalle por check; el denominador del veredicto es lo corrido (sin flag: 72, comportamiento histórico). Id desconocido = exit 2 explícito, sin veredicto. Medido en copia desechable (estado/PROTO_BATERIA/EQUIV_SOLO_REAL.log): detalle idéntico full-vs-solo en NEW-02, H02, NEW-01, H01, F09 y ANTI-HARDCODEO; full 20,35 s vs solo NEW-02 6,97 s y ANTI-HARDCODEO 2,66 s en la misma copia. Excepción de techo: tgd_validate.py medía 57307/57344 B — el flag no cabe en el techo vigente; se declara limite_tamano 60000 en LIMITES_POR_ARCHIVO en este mismo changeset (precedente ADR-CHECKPOINTS-BISECT). La batería adversarial consume el flag por caso en los slices siguientes; el uso humano sin flag no cambia.
+
+## ADR-HQ-VIABILIDAD-2061 — Veredicto de viabilidad gobernado de las necesidades abiertas
+
+**Estado:** accepted · **Fecha:** 2026-12-07 · **Dominio:** arquitectura
+
+**Decisión.** Se declara viabilidad de las 6 necesidades abiertas con evidencia medida y condici?n de cierre. Ninguna se cierra por decreto: el cambio sigue exigiendo preflight?amend y la deuda Node permanece hasta contrato AST real.
+
+## ADR-HSM-ENTORNO-UMBRAL-1261 — H15: clave de entorno y separación de umbrales HSM/retención
+
+**Estado:** accepted · **Fecha:** 2026-11-29 · **Dominio:** arquitectura
+
+**Decisión.** ENMIENDA DE CLARIDAD (supersede ADR-022, sin cambiar la decisión de inversión). (1) La clave raíz vigente se lee de la variable de entorno de la clave raíz —nombre exacto en el motivo de esta spec—, no del código ni del paquete. La frase histórica de DEUDA-H15 sobre clave simétrica embebida describe el estado anterior y no el vigente. (2) H15/H21/H23 siguen abiertos: quien controla el proceso o el equipo puede leer la clave y no hay HSM/KMS, firma asimétrica operativa ni no-repudio de operador. (3) El umbral 10^4 de ADR-022 T1 es el umbral de activación/evaluación HSM y ya fue cruzado; el umbral 10^5 de DEUDA-SIN-CUOTAS es el umbral operativo de revisión de retención/rotación. No lo reinicia, no prorroga T1 y no convierte HSM en deuda no vencida. (4) La defensa operativa sigue siendo el canal externo; la inversión HSM/KMS sigue reservada al Propietario.
+
+**Nota de enmienda.** Corrige dos notas rancias sin editar documentos: distingue la clave embebida histórica de la variable de entorno vigente y separa el trigger HSM 10^4 del umbral de retención 10^5.
+
+## ADR-IMPACT-EVIDENCE-1731 — IMPACT-EVIDENCE en el validador
+
+**Estado:** accepted · **Fecha:** 2026-12-01 · **Dominio:** arquitectura
+
+**Decisión.** El check IMPACT-EVIDENCE (contexto, impacto y cobertura sin gaps) se registra en tgd_validate.CHECKS. Antes vivia en tgd_instrument_check sin cablear.
+
+## ADR-INTER-157 — ADR-INTER-157
+
+**Estado:** accepted · **Fecha:** 2026-11-24 · **Dominio:** arquitectura
+
+**Decisión.** capacidad→criterio 23/23 y criterio→capacidad 285/285; des-enlazar uno dispara.
+
+## ADR-JEV-RAG-1263 — JEV V2: resumen RAG acotado al agente emisor
+
+**Estado:** accepted · **Fecha:** 2026-11-30 · **Dominio:** arquitectura
+
+**Decisión.** El contexto RAG de JEV V2 incluye los rechazos previos del agente y el resumen de códigos acotado a ese mismo agente. El resumen global del dataset se retira: medido, bajaba la confidence de 0.88 a 0.10 y convertía specs benignas en JEV_NO_VERIFICADO. La evidencia es PROOF_JEV_RAG_1263.log con receipt real typesafe/jev-1.14-20261014.
+
+## ADR-LIMITES-DISENO-1806 — Limites de diseno aceptados: H20 (nucleo limpio ROJO-esperado) y H24 (denominador en nucleo recien nacido)
+
+**Estado:** accepted · **Fecha:** 2026-12-02 · **Dominio:** arquitectura
+
+**Decisión.** H20 y H24 no son defectos reparables: son propiedades del nucleo recien nacido. H20: los checks de datos exigen la gobernanza del proyecto (P8, D1-D9, ADR-003, clave_cache); el onboarding la crea por changesets y el ROJO se apaga. H24: NEW-06 es estructuralmente VERDE en un nucleo vacio schema >=4; con 0 usos/0 outcomes no hay denominador sustantivo, y el denominador nace con el primer changeset. Se aceptan como limites de diseno; no se cierran por decreto ni se simula un denominador. Las deudas H20/H24 se cierran citando este ADR.
+
+## ADR-MERKLE-1214 — D5 Merkle RFC 6962
+
+**Estado:** accepted · **Fecha:** 2026-11-27 · **Dominio:** arquitectura
+
+**Decisión.** D5 se puebla con changespecs reales, canonizaci?n JSON restringida, ?rbol RFC 6962, pruebas de inclusi?n y ra?z anclada en el manifiesto firmado.
+
 ## ADR-MICROTEST-CTX — El micro-test declara su contexto: veredicto consciente de la línea base
 
 **Estado:** accepted · **Fecha:** 2026-11-02 · **Dominio:** arquitectura
@@ -804,6 +1510,196 @@ CREATE TABLE pattern_absorptions (
 |---|---|---|---|
 | `MT-CONTEXTO-HONESTO` | todo micro-test reporta su contexto y jamás reporta ok:false por diseño de semilla: en semilla, ok certifica no-regresión de seguridad/estructura y verde:false se declara fuera de alcance; en onboardeado, ok exige VERDE 35/35 | bloqueante | microtest scoreboard (contexto, regresion, fuera_de_alcance) + README_MICROTEST.md + test_microtest_onboardeado.py |
 
+## ADR-MURO-162 — ADR-MURO-162
+
+**Estado:** accepted · **Fecha:** 2026-11-24 · **Dominio:** arquitectura
+
+**Decisión.** 15 techos: 4 históricos, 6 crypto, 5 dominio/vacuidad; MURO hasta nueva evidencia.
+
+## ADR-MURO-185 — Ratificaci?n MURO de 13 techos
+
+**Estado:** accepted · **Fecha:** 2026-11-25 · **Dominio:** arquitectura
+
+**Decisión.** Se ratifican como MURO los 13 techos: ANCHOR_STALE, C-MULTIMEDIA_USB-MOD-10, C-MULTIMEDIA_USB-MOD-ACT, C-MULTIMEDIA_USB-MOD-CICLO, CACHE_KEY_AMBIGUOUS, CACHE_STALE, CRIT-067-1, CRIT-068-2, ENTREGA-AUTOCERT-C5, GATE_DOUBLE_MISMATCH, NUMBERING_GAP, ROOT_MISMATCH, SIGNATURE_INVALID. Raz?n: historia irrecuperable, criptograf?a/or?culo ausente o dominio no implementado. Ventana 2026-12-31; re-verificar al vencer.
+
+## ADR-MURO-CRYPTO-139 — ADR-MURO-CRYPTO-139
+
+**Estado:** accepted · **Fecha:** 2026-11-24 · **Dominio:** arquitectura
+
+**Decisión.** MURO: Ed25519/anclas/caché requieren HSM; ADR-022 no disparado; no se simula oráculo.
+
+## ADR-N6-INVENTARIO-159 — ADR-N6-INVENTARIO-159
+
+**Estado:** accepted · **Fecha:** 2026-11-24 · **Dominio:** arquitectura
+
+**Decisión.** N6=0; el recurso se arma con componentes verificados, no con dominio inventado.
+
+## ADR-N6-RECURSO-160 — ADR-N6-RECURSO-160
+
+**Estado:** accepted · **Fecha:** 2026-11-24 · **Dominio:** arquitectura
+
+**Decisión.** Recurso de orquestación derivado: faro, runner, gate, repositorio, capacidades y TREN.
+
+## ADR-NECESIDAD-HANDOFF-1979 — Necesidad N-HANDOFF aceptada para la próxima sesión
+
+**Estado:** accepted · **Fecha:** 2026-12-06 · **Dominio:** arquitectura
+
+**Decisión.** La propuesta estado/PROPUESTAS_FRONTEND/next-session-1796516639601.json (sha256 b356d75118f0265f1029db60974113fab945480e99f71b36e09ac19b011ec9bf) selecciona la necesidad N-HANDOFF 'Estabilizador de arranque con handoff y presupuesto' con prioridad 1 para la próxima sesión. Su capacidad ya fue absorbida en #1978 como CAP:ESTABILIZADOR_ARRANQUE con contrato y negativa (ADR-HI-1). La decisión registra la necesidad en el plan/handoff de la próxima sesión; no instala ni escribe la BD desde la UI. Criterio: la alerta HANDOFF_AUSENTE/PRESUPUESTO_EXCEDIDO aparece y desaparece al corregir.
+
+## ADR-NECESIDAD-HANDOFF-1984 — Propuesta marcada en Auditoría re-anclada para la próxima sesión
+
+**Estado:** accepted · **Fecha:** 2026-12-06 · **Dominio:** arquitectura
+
+**Decisión.** El usuario marcó con check la necesidad N-HANDOFF en Auditoría; la propuesta estado/PROPUESTAS_FRONTEND/next-session-1796526547000.json tiene sha256 bceb0efee6ba09f094fa38209e28bef63efd104dd641792cdf24b974a7d12c62 y reemplaza el plan antes anclado b356d751. La capacidad CAP:ESTABILIZADOR_ARRANQUE ya existe desde #1978/ADR-HI-1; esta decisión solo re-ancla el plan elegido, sin instalar ni duplicar la capacidad.
+
+## ADR-NUMBERING-GAP-1741 — Frontera append-only de NUMBERING_GAP: 12 huecos historicos declarados y ley ejecutable
+
+**Estado:** accepted · **Fecha:** 2026-12-02 · **Dominio:** arquitectura
+
+**Decisión.** La ley NUMBERING_GAP se ejecuta desde la frontera del changeset #1741. El censo completo es 12 huecos historicos (29,36,40,41,54,55,62,63,83,115,119,198), retirados antes de la disciplina append-only: quedan declarados irrecuperables y no se rellenan con registros fabricados. Un hueco nuevo despues de la frontera (p. ej. 235 sin 234->236) es ROJO. La excepcion EXC-TECHO-NUMBERING_GAP-2027-03 se marca retired, no se borra.
+
+**Nota de enmienda.** Enmienda a ADR-001/ADR-025: el criterio se acota a la frontera append-only. El censo completo es 12: la ventana anterior omitia 198.
+
+## ADR-OBSERVACION-234 — Observación en vivo de la sesión como proyección de artefactos gobernados
+
+**Estado:** accepted · **Fecha:** 2026-12-04 · **Dominio:** arquitectura
+
+**Decisión.** La vista Sesión proyecta artefactos existentes (changesets, negativas, hallazgos, decisiones, propuestas y evidencia de checks) mediante /api/session y SSE; no instrumenta el harness. Se distinguen dos relojes: el reloj del agente, basado en artefactos nuevos, y el reloj del monitor, basado en peticiones del gateway; el polling del monitor no se presenta como trabajo del agente. El comparador usa hashes, operaciones y checks con la nota explicitia 'sin evidencia de archivos completos'. No se muestran tokens consumidos ni coste porque no hay fuente gobernada. Las alertas usan banner in-page y notificación opcional del navegador. El export es ZIP con manifest y sha, limite 50 MB, verificable en otra instancia. Las 6 necesidades de observacion se registran como elementos y tareas gobernadas, y su avance se muestra en un tablero con estados derivados de fuentes reales.
+
+## ADR-P24-FIX-1636 — P24.10: STATE_OUTDATED y abort visible
+
+**Estado:** accepted · **Fecha:** 2026-12-01 · **Dominio:** arquitectura
+
+**Decisión.** La guardia del amend lanza STATE_OUTDATED (no ESTADO_NO_VERDE) cuando el hash no coincide; si falta expect_hash, deja que el preflight re-ejecutado lo rechace y lo registre en preflight_rejects.
+
+## ADR-P28-FIX-1622 — P28.02: GSH real y operacion hostil
+
+**Estado:** accepted · **Fecha:** 2026-12-01 · **Dominio:** arquitectura
+
+**Decisión.** P28.02 ataca la operacion (superficie ejecutable), no el motivo (prosa inerte). La guardia temprana no enmascara el gate; el amend imprime el abort. Cierra el falso verde por STATE_OUTDATED.
+
+## ADR-P31-REG-1623 — P31: copia efimera con registro y sin db-shm
+
+**Estado:** accepted · **Fecha:** 2026-12-01 · **Dominio:** arquitectura
+
+**Decisión.** La copia efimera de P31 incluye registro/VERIFICACIONES.jsonl para que --escanar marque el drift; excluye los archivos de la base para evitar WinError 33 en copytree.
+
+## ADR-P5-LEGACY-1735 — Deprecacion declarada de tabla muerta y claves legacy
+
+**Estado:** accepted · **Fecha:** 2026-12-01 · **Dominio:** arquitectura
+
+**Decisión.** Se declaran DEPRECADAS sin borrar: capability_coverage (0 filas), SSOT_VERSION (legacy 3.0; la version real es SCHEMA_VERSION), jev_evaluations (sustituida por jev_receipts_v2) y las claves de fase/cierre historicas. El borrado no existe como op: la historia es append-only.
+
+## ADR-PATTERN-COMPLETE-1239 — Registro PATTERN completo y veredictos individuales
+
+**Estado:** accepted · **Fecha:** 2026-11-28 · **Dominio:** arquitectura
+
+**Decisión.** Completa las 35 operaciones registradas con formas AST y repara el puente de bater?a para que cada veredicto individual no dependa del exit agregado. P32 mide la forma universal real y P33 admite ayuda advisory no vac?a.
+
+## ADR-PATTERN-COVER-1413 — PATTERN: propuesta aceptada cubre faltante en la forma
+
+**Estado:** accepted · **Fecha:** 2026-12-01 · **Dominio:** arquitectura
+
+**Decisión.** Una op historica sin verif_paso queda cubierta si la propuesta fue aceptada y la forma canonica del patron ya exige el campo. Solo es ROJO si el faltante no esta en la forma.
+
+## ADR-PATTERN-FORMS-1238 — Formas AST completas para todas las operaciones usadas
+
+**Estado:** accepted · **Fecha:** 2026-11-28 · **Dominio:** arquitectura
+
+**Decisión.** Se registran 21 tipos operation ausentes y dos variantes suffix, derivados del AST vivo. semantic_rules=[] donde no existe invariante transversal; la forma estructural sigue siendo ejecutable. El check publica examinadas/total y falla ante cualquier unidad sin forma.
+
+## ADR-PATTERN-HASH-1237 — Re-anclar hashes de formas spec tras schema v13
+
+**Estado:** accepted · **Fecha:** 2026-11-28 · **Dominio:** arquitectura
+
+**Decisión.** La migraci?n v13 cambi? el módulo de la puerta y dej? obsoletos los hash_codigo de las cuatro formas spec. Se re-extraen del m?dulo vivo y se actualizan por pattern_upsert, conservando forma y reglas. Esto repara drift; no cierra las 1597 unidades sin forma.
+
+## ADR-PATTERN-NOPROP-1579 — PATTERN: sin propuesta, faltante cubierto por la forma
+
+**Estado:** accepted · **Fecha:** 2026-12-01 · **Dominio:** arquitectura
+
+**Decisión.** Si no hay propuesta para el changeset y el unico faltante ya esta en la forma canonica del patron, la op historica queda cubierta. Solo es ROJO si el faltante no esta en la forma.
+
+## ADR-PATTERN-PROP-1578 — PATTERN: propuesta aceptada por changeset
+
+**Estado:** accepted · **Fecha:** 2026-12-01 · **Dominio:** arquitectura
+
+**Decisión.** El check PATTERN considera cubierta una variante si existe cualquier propuesta aceptada para el changeset, aunque el resolver haya elegido otro patron de forma.
+
+## ADR-PORTABILIDAD-1196 — Portabilidad real Windows/WSL
+
+**Estado:** accepted · **Fecha:** 2026-11-27 · **Dominio:** arquitectura
+
+**Decisión.** El esquema se migra a triggers RAISE literales compatibles con SQLite 3.46/3.53 y el hash AST se normaliza para Python 3.14/3.15. CRIT-068-2 compara GSH y digests derivados, no un literal de contratos.
+
+## ADR-PREFLIGHT-R8-1615 — Preflight: R8 escanea spec completa
+
+**Estado:** accepted · **Fecha:** 2026-12-01 · **Dominio:** arquitectura
+
+**Decisión.** El preflight escanea la spec completa (no solo operations) para SQL hostil, alineandose con el motor hijo. Cierra PARED-SQL-PROSA.
+
+## ADR-PREFLIGHT-R8-REVERT-1616 — Preflight: R8 restaurado a operations-only
+
+**Estado:** accepted · **Fecha:** 2026-12-01 · **Dominio:** arquitectura
+
+**Decisión.** El preflight escanea solo las operaciones para SQL hostil, no la prosa. La prosa puede citar SQL sin ejecutarlo (PARED-SQL-PROSA).
+
+## ADR-RACE-FIX-1398 — Amend: GSH vivo de ssot_meta, no snapshot
+
+**Estado:** accepted · **Fecha:** 2026-11-30 · **Dominio:** arquitectura
+
+**Decisión.** La guardia de estado del amend coteja el GLOBAL_STATE_HASH de ssot_meta (fuente de verdad) en lugar del CHECKPOINT_VERAZ (snapshot). Esto elimina el falso ESTADO_NO_VERDE cuando el arbiter aplica un amend y el snapshot queda stale.
+
+## ADR-REAUDITORIA-163 — ADR-REAUDITORIA-163
+
+**Estado:** accepted · **Fecha:** 2026-11-24 · **Dominio:** arquitectura
+
+**Decisión.** GSH_antes == GSH_despues; 0 escrituras en el árbol gobernado.
+
+## ADR-RETIRO-F22I-F22C — ADR-RETIRO-F22I-F22C
+
+**Estado:** accepted · **Fecha:** 2026-11-24 · **Dominio:** arquitectura
+
+**Decisión.** Retiro de entregables F22I y F22C, sustituidos por v8. Decisión del Propietario.
+
+## ADR-SEGMENTACION-DIARIO-1808 — Segmentacion append-only del diario y ancla externa encadenada (H16/H22/SIN-CUOTAS)
+
+**Estado:** accepted · **Fecha:** 2026-12-02 · **Dominio:** arquitectura
+
+**Decisión.** El diario defect_log es append-only y no se compacta ni se borra. Se segmenta por checkpoint_blocks: cada validate sella su apendice con cobertura exacta y prev_hash (H4). El head de la cadena se liga con la llave padre en mano mediante tgd_anchor.py y se publica por un canal SEPARADO del paquete: sin esa publicacion el ancla no prueba fuera del perimetro. La cuota es el tamano de segmento (revision a 10^5), no una retencion destructiva. H22 y SIN-CUOTAS se cierran con esta politica; H16 queda solo en la publicacion del ancla externa.
+
+## ADR-SIN-DANO-161 — ADR-SIN-DANO-161
+
+**Estado:** accepted · **Fecha:** 2026-11-24 · **Dominio:** arquitectura
+
+**Decisión.** 62/62 ×2, 0 falsas y compuesto 0,9474 sostenido.
+
+## ADR-SPEC-SIN-HASH-1617 — Amend: SPEC_SIN_EXPECT_HASH en guardia ssot_meta
+
+**Estado:** accepted · **Fecha:** 2026-12-01 · **Dominio:** arquitectura
+
+**Decisión.** La guardia ssot_meta lanza SPEC_SIN_EXPECT_HASH (no ESTADO_NO_VERDE) cuando la spec carece de expect_hash. Restaura la prueba P24.10 sin perder el race fix.
+
+## ADR-SUPERSEDE-TECHO-155 — ADR-SUPERSEDE-TECHO-155
+
+**Estado:** accepted · **Fecha:** 2026-11-24 · **Dominio:** arquitectura
+
+**Decisión.** El suplemento B3 mide 13 prosas, no 12; la deuda previa queda revisada, no reescrita.
+
+## ADR-T14-GENERICO-001 — Dominio mínimo neutro (instalación desnuda)
+
+**Estado:** accepted · **Fecha:** 2026-12-02 · **Dominio:** arquitectura
+
+**Decisión.** Demostración de absorción sin dominio real: 3 reglas triviales verificables por cotejo SQL directo. Cada regla declara positiva, mutación negativa y cobertura para EVAL3: el hijo nace sabiendo absorber y sabiendo fallar.
+
+**Criterios verificables**
+
+| Código | Criterio | Severidad | Cotejo por script |
+|---|---|---|---|
+| `C-GENERICO-R-MIN-01` | todo valor ≤ umbral | advertencia | SELECT COUNT(*) FROM items WHERE valor > umbral |
+| `C-GENERICO-R-MIN-02` | umbral estrictamente positivo | advertencia | SELECT COUNT(*) FROM items WHERE umbral <= 0 |
+| `C-GENERICO-R-MIN-03` | sin celdas vacías | advertencia | SELECT COUNT(*) FROM items WHERE item IS NULL OR valor IS NULL |
+
 ## ADR-T14-MULTIMEDIA_USB-001 — Norma rectora del sistema de Multimedia USB Sede del Litoral
 
 **Estado:** accepted · **Fecha:** 2026-11-09 · **Dominio:** arquitectura
@@ -814,7 +1710,106 @@ CREATE TABLE pattern_absorptions (
 
 | Código | Criterio | Severidad | Cotejo por script |
 |---|---|---|---|
-| `C-MULTIMEDIA_USB-MOD-10` | el sistema declara EXACTAMENTE 10 módulos MM-01..MM-10 (visión global §1); ni módulos de más ni de menos | bloqueante | SELECT COUNT(*) AS total FROM modulos WHERE modulo LIKE 'MM-%' HAVING COUNT(*) <> 10 |
-| `C-MULTIMEDIA_USB-MOD-ACT` | todos los módulos del ciclo (MM-01..MM-10) están activos en la V1 (fases F0-F3 acotadas pero ciclo completo) | bloqueante | SELECT modulo, estado FROM modulos WHERE estado != 'activo' |
-| `C-MULTIMEDIA_USB-MOD-CICLO` | la numeración de módulos es contigua sin huecos (MM-01..MM-10, numeración monotónica) | advertencia | SELECT modulo FROM modulos WHERE modulo LIKE 'MM-%' AND CAST(substr(modulo,4,2) AS INTEGER) NOT BETWEEN 1 AND 10 |
+| `C-MULTIMEDIA_USB-MOD-10` | el sistema declara EXACTAMENTE 10 módulos MM-01..MM-10 (visión global §1); ni módulos de más ni de menos [SUPERSEDED BY C-PROMO_HUB-HUB-SECC-CENSO] | bloqueante | SELECT COUNT(*) AS total FROM modulos WHERE modulo LIKE 'MM-%' HAVING COUNT(*) <> 10 |
+| `C-MULTIMEDIA_USB-MOD-ACT` | todos los módulos del ciclo (MM-01..MM-10) están activos en la V1 (fases F0-F3 acotadas pero ciclo completo) [SUPERSEDED BY C-PROMO_HUB-HUB-SECC-ACTIVA] | bloqueante | SELECT modulo, estado FROM modulos WHERE estado != 'activo' |
+| `C-MULTIMEDIA_USB-MOD-CICLO` | la numeración de módulos es contigua sin huecos (MM-01..MM-10, numeración monotónica) [SUPERSEDED BY C-PROMO_HUB-HUB-SECCION-CONTIGUA] | advertencia | SELECT modulo FROM modulos WHERE modulo LIKE 'MM-%' AND CAST(substr(modulo,4,2) AS INTEGER) NOT BETWEEN 1 AND 10 |
+
+## ADR-T14-PROMO_HUB-001 — PROMO-HUB · hub promocional con 18+, media con consentimiento y comentarios moderados
+
+**Estado:** accepted · **Fecha:** 2026-12-03 · **Dominio:** arquitectura
+
+**Decisión.** Absorcion del dominio PROMO-HUB: 18+ gate, secciones contiguas, enlaces TikTok/Instagram separados y enlaces adulto fuera de la vista publica, media con titularidad/consentimiento/alt/licencia, comentarios moderados, rendimiento LCP/INP/CLS y sustitucion de media por el admin. Las imagenes reales las sustituye la administradora con consentimiento; el fixture es de dominio.
+
+**Criterios verificables**
+
+| Código | Criterio | Severidad | Cotejo por script |
+|---|---|---|---|
+| `C-PROMO_HUB-HUB-18` | el sitio exige mayoria de edad para el contenido adulto | advertencia | SELECT COUNT(*) FROM sitio WHERE mayor_edad <> 1 |
+| `C-PROMO_HUB-HUB-ADMIN-EDAD` | todo admin tiene edad confirmada | advertencia | SELECT COUNT(*) FROM perfiles WHERE rol='admin' AND edad_confirmada<>1 |
+| `C-PROMO_HUB-HUB-ADULTO-PUBLICO` | ningun enlace adulto aparece en la vista publica/compartible | advertencia | SELECT COUNT(*) FROM enlaces WHERE adulto = 1 AND publico = 1 |
+| `C-PROMO_HUB-HUB-ANCLA-EXT` | el ancla externa esta publicada, verificada y con sha256 | bloqueante | SELECT COUNT(*) FROM entregas WHERE ancla_verificada<>1 OR release_publicado<>1 OR length(ancla_sha256)<>64 |
+| `C-PROMO_HUB-HUB-CLS` | CLS <= 0.1 | advertencia | SELECT COUNT(*) FROM metricas WHERE cls > 0.1 |
+| `C-PROMO_HUB-HUB-COMENTARIO-MODERADOR` | ningun comentario aprobado queda sin moderador | advertencia | SELECT COUNT(*) FROM comentarios WHERE estado='aprobado' AND (moderador IS NULL OR trim(moderador)='') |
+| `C-PROMO_HUB-HUB-COMENTARIO-SECCION` | no hay comentarios en secciones no publicadas | advertencia | SELECT COUNT(*) FROM comentarios c JOIN secciones s ON s.id=c.seccion_id WHERE s.publicada<>1 |
+| `C-PROMO_HUB-HUB-COMENTARIO-TEXTO` | todo comentario tiene texto | advertencia | SELECT COUNT(*) FROM comentarios WHERE trim(texto)='' |
+| `C-PROMO_HUB-HUB-EFECTO-FALLBACK` | todo efecto activo declara fallback | advertencia | SELECT COUNT(*) FROM efectos WHERE activo=1 AND trim(fallback)='' |
+| `C-PROMO_HUB-HUB-ENLACE-HTTPS` | todo enlace externo usa https | advertencia | SELECT COUNT(*) FROM enlaces WHERE https <> 1 |
+| `C-PROMO_HUB-HUB-ENLACE-SIN-TOKEN` | ningun enlace lleva token/credencial en la URL | advertencia | SELECT COUNT(*) FROM enlaces WHERE lower(url) LIKE '%token=%' OR lower(url) LIKE '%access_token%' |
+| `C-PROMO_HUB-HUB-INP` | INP <= 200 ms | advertencia | SELECT COUNT(*) FROM metricas WHERE inp > 200 |
+| `C-PROMO_HUB-HUB-INSTA-SEP` | los enlaces de Instagram viven en su seccion Instagram | advertencia | SELECT COUNT(*) FROM enlaces e JOIN secciones s ON s.id=e.seccion_id WHERE e.plataforma='instagram' AND s.tipo<>'instagram' |
+| `C-PROMO_HUB-HUB-LCP` | LCP <= 2.5 s | advertencia | SELECT COUNT(*) FROM metricas WHERE lcp > 2.5 |
+| `C-PROMO_HUB-HUB-MEDIA-ALT` | toda media publicada tiene texto alternativo | advertencia | SELECT COUNT(*) FROM media WHERE publicada=1 AND trim(alt)='' |
+| `C-PROMO_HUB-HUB-MEDIA-CONSENTIMIENTO` | toda media publicada tiene consentimiento | advertencia | SELECT COUNT(*) FROM media WHERE publicada=1 AND consentimiento<>1 |
+| `C-PROMO_HUB-HUB-MEDIA-LICENCIA` | toda media publicada declara licencia | advertencia | SELECT COUNT(*) FROM media WHERE publicada=1 AND trim(licencia)='' |
+| `C-PROMO_HUB-HUB-MEDIA-TITULARIDAD` | toda media publicada declara titularidad | advertencia | SELECT COUNT(*) FROM media WHERE publicada=1 AND titularidad<>1 |
+| `C-PROMO_HUB-HUB-PRIVACIDAD` | el sitio declara politica de privacidad y de cookies | advertencia | SELECT COUNT(*) FROM sitio WHERE trim(politica_privacidad)='' OR trim(politica_cookies)='' |
+| `C-PROMO_HUB-HUB-RECIBO-EXT` | el recibo externo declara asset_id, digest sha256 y fecha | bloqueante | SELECT COUNT(*) FROM entregas WHERE recibo_asset_id IS NULL OR length(recibo_digest)<>64 OR recibo_creado_en='' |
+| `C-PROMO_HUB-HUB-SECC-ACTIVA` | todas las secciones declaradas estan publicadas/activas | bloqueante | SELECT COUNT(*) FROM secciones WHERE publicada<>1 |
+| `C-PROMO_HUB-HUB-SECC-CENSO` | el hub declara exactamente 5 secciones publicadas (censo de la V1, sin fantasmas) | bloqueante | SELECT COUNT(*) FROM secciones WHERE publicada=1 AND (SELECT COUNT(*) FROM secciones WHERE publicada=1) <> 5 |
+| `C-PROMO_HUB-HUB-SECCION-CONTIGUA` | el orden de las secciones publicadas es contiguo 1..N | advertencia | SELECT COUNT(*) FROM secciones WHERE publicada=1 AND (orden < 1 OR orden > (SELECT COUNT(*) FROM secciones WHERE publicada=1)) |
+| `C-PROMO_HUB-HUB-SECCION-ORDEN` | no hay dos secciones publicadas con el mismo orden | advertencia | SELECT COUNT(*) FROM (SELECT orden FROM secciones WHERE publicada=1 GROUP BY orden HAVING COUNT(*) > 1) |
+| `C-PROMO_HUB-HUB-SECCION-TITULO` | toda seccion publicada tiene titulo y orden positivo | advertencia | SELECT COUNT(*) FROM secciones WHERE publicada=1 AND (trim(titulo)='' OR orden<=0) |
+| `C-PROMO_HUB-HUB-SECCION-VACIA` | toda seccion publicada tiene al menos un enlace o una media | advertencia | SELECT COUNT(*) FROM secciones s WHERE s.publicada=1 AND NOT EXISTS (SELECT 1 FROM enlaces e WHERE e.seccion_id=s.id) AND NOT EXISTS (SELECT 1 FROM media m WHERE m.seccion_id=s.id) |
+| `C-PROMO_HUB-HUB-SUSTITUCION` | toda sustitucion de media tiene admin, consentimiento y media existente | advertencia | SELECT COUNT(*) FROM sustituciones s WHERE s.admin_id IS NULL OR s.consentimiento<>1 OR NOT EXISTS (SELECT 1 FROM media m WHERE m.id=s.media_id) |
+| `C-PROMO_HUB-HUB-TIKTOK-SEP` | los enlaces de TikTok viven en su seccion TikTok | advertencia | SELECT COUNT(*) FROM enlaces e JOIN secciones s ON s.id=e.seccion_id WHERE e.plataforma='tiktok' AND s.tipo<>'tiktok' |
+
+## ADR-TECHO-DOMINIO-136 — ADR-TECHO-DOMINIO-136
+
+**Estado:** accepted · **Fecha:** 2026-11-24 · **Dominio:** arquitectura
+
+**Decisión.** Dominio multimedia sin tablas; 0 archivos en rango 48-53 KB; edición de motor solo con enmienda.
+
+## ADR-TECHO-SSOT-1730 — Techo de enmienda leido del SSoT
+
+**Estado:** accepted · **Fecha:** 2026-12-01 · **Dominio:** arquitectura
+
+**Decisión.** tgd_contract_scan lee TECHO_AMEND de ssot_meta para el limite de el amend; el literal de LIMITES_POR_ARCHIVO queda como fallback. Elimina la duplicacion de la constante.
+
+## ADR-TREN-CIERRE-164 — ADR-TREN-CIERRE-164
+
+**Estado:** accepted · **Fecha:** 2026-11-24 · **Dominio:** arquitectura
+
+**Decisión.** 11/11 ciclos consumidos; continuidad persistida en artefacto.
+
+## ADR-V82-CONTEXT-1243 — H10 contextual y H8 con default seguro
+
+**Estado:** accepted · **Fecha:** 2026-11-28 · **Dominio:** arquitectura
+
+**Decisión.** H10 s?lo marca valores de dominio en contexto ejecutable; claves de binding, ADR/PDR, semilla, remediaciones, pruebas, diccionarios y mensajes no son hardcoding. H8 acepta un default seguro previo a la rama de plataforma y exige else cuando no existe. La negativa de un valor real sigue en rojo.
+
+## ADR-V82-H8-SAFE-1245 — H8 analiza variables usadas despu?s de la rama
+
+**Estado:** accepted · **Fecha:** 2026-11-29 · **Dominio:** arquitectura
+
+**Decisión.** Una rama de plataforma sin else es segura si toda variable que usa despu?s tiene default previo; variables locales de la rama no obligan else.
+
+## ADR-VALIDATE-JSON-1736 — Validate con salida JSON
+
+**Estado:** accepted · **Fecha:** 2026-12-01 · **Dominio:** arquitectura
+
+**Decisión.** tgd_validate acepta --json y emite un objeto con veredicto, n_conformes, n_total, rojos, gsh y toctou. El faro lo consume con --sin-diario y ya no queda VALIDATE_NO_VERDE por falta de formato.
+
+## ADR-VERIF-PASO-1412 — Arbitro: verif_paso derivado del registro
+
+**Estado:** accepted · **Fecha:** 2026-11-30 · **Dominio:** arquitectura
+
+**Decisión.** El arbitro anade verif_paso a sus specs leyendo el siguiente paso del registro append-only; el patron 449 lo exige y sin el la op diverge.
+
+## JUEZ-C06-C08-137 — JUEZ-C06-C08-137
+
+**Estado:** accepted · **Fecha:** 2026-11-24 · **Dominio:** arquitectura
+
+**Decisión.** Veredicto del Propietario: C06 y C08 funcional VERDE con 7/7 y 28/28 criterios.
+
+## JUEZ-C23-001 — Veredicto del Propietario: C23 funcional VERDE
+
+**Estado:** accepted · **Fecha:** 2026-11-24 · **Dominio:** arquitectura
+
+**Decisión.** El Propietario emite VERDE para C23 con la evidencia 7/7 criterios EJECUTADO + C23-FUNC benigno/8 hostiles y el proof PROOF_C23_FUNC_121.log. Autor y juez son identidades distintas: proponente agente@f22qv16-121, evaluador Propietario. No se simula al juez; la decisión es humana y verificable.
+
+## N6-DISENO-138 — N6-DISENO-138
+
+**Estado:** accepted · **Fecha:** 2026-11-24 · **Dominio:** arquitectura
+
+**Decisión.** N6: dominio nuevo con 6 prerrequisitos; diseño aceptado, ejecución diferida.
 

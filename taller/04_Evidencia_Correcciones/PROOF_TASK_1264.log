@@ -1,0 +1,12 @@
+﻿{
+ "estado": "PASA",
+ "advisory": "PASA",
+ "score": 0.1,
+ "confidence": 0.8,
+ "modelo_servido": "typesafe/jev-1.14-20261014",
+ "receipt_id": 14,
+ "edad_s": 0.119247,
+ "ttl_s": 3600.0,
+ "protocolo": "JEV_V2"
+}
+[CONFORME] TAREA-CICLO-1264 anclada: advisory PASA, receipt real, TTL vigente

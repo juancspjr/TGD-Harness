@@ -1,0 +1,6 @@
+[CONFORME] positivo: total final real, no ├║ltimo 4/4 parcial :: {'numerador': 97, 'denominador': 97, 'texto': '97/97 conformes'}
+[CONFORME] negativa: bater├¡a incompleta :: BATERIA_INCOMPLETA:96/97
+[CONFORME] ausencia: sin resumen final :: BATERIA_RESUMEN_FINAL_AUSENTE
+[CONFORME] rollback: copia fuente intacta :: 61dae278afc789f9671aede84f327fc11b2ebd5de2a851e979f883553a0ebbc9
+[CONFORME] rollback: fuente viva intacta :: 61dae278afc789f9671aede84f327fc11b2ebd5de2a851e979f883553a0ebbc9
+VEREDICTO=CONFORME

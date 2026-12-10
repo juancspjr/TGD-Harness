@@ -9,14 +9,50 @@ flowchart TB
     P5["Evidencia y anclaje"]
     P6["Gate determinista"]
     P6_1["Cotejo"]
+    d_comentarios[("comentarios")]
+    d_efectos[("efectos")]
+    d_enlaces[("enlaces")]
+    d_generico_fuentes[("fuentes_generico")]
+    d_items[("items")]
+    d_media[("media")]
+    d_metricas[("metricas")]
     d_modulos[("modulos")]
     d_multimedia_usb_fuentes[("fuentes_multimedia_usb")]
+    d_perfiles[("perfiles")]
+    d_promo_hub_fuentes[("fuentes_promo_hub")]
+    d_secciones[("secciones")]
+    d_sitio[("sitio")]
+    d_sustituciones[("sustituciones")]
     entrada_del_ciclo(["entrada del ciclo"])
+    p_comentarios["comentarios"]
+    p_efectos["efectos"]
+    p_enlaces["enlaces"]
+    p_generico_fuentes["fuentes_generico"]
+    p_items["items"]
+    p_media["media"]
+    p_metricas["metricas"]
     p_modulos["modulos"]
     p_multimedia_usb_fuentes["fuentes_multimedia_usb"]
+    p_perfiles["perfiles"]
+    p_promo_hub_fuentes["fuentes_promo_hub"]
+    p_secciones["secciones"]
+    p_sitio["sitio"]
+    p_sustituciones["sustituciones"]
 
+    p_generico_fuentes -->|"F-GENERICO-FUENTES"| d_generico_fuentes
+    p_items -->|"F-GENERICO-items"| d_items
     p_multimedia_usb_fuentes -->|"F-MULTIMEDIA_USB-FUENTES"| d_multimedia_usb_fuentes
     p_modulos -->|"F-MULTIMEDIA_USB-modulos"| d_modulos
+    p_promo_hub_fuentes -->|"F-PROMO_HUB-FUENTES"| d_promo_hub_fuentes
+    p_comentarios -->|"F-PROMO_HUB-comentarios"| d_comentarios
+    p_efectos -->|"F-PROMO_HUB-efectos"| d_efectos
+    p_enlaces -->|"F-PROMO_HUB-enlaces"| d_enlaces
+    p_media -->|"F-PROMO_HUB-media"| d_media
+    p_metricas -->|"F-PROMO_HUB-metricas"| d_metricas
+    p_perfiles -->|"F-PROMO_HUB-perfiles"| d_perfiles
+    p_secciones -->|"F-PROMO_HUB-secciones"| d_secciones
+    p_sitio -->|"F-PROMO_HUB-sitio"| d_sitio
+    p_sustituciones -->|"F-PROMO_HUB-sustituciones"| d_sustituciones
     P4_1 -->|"búsquedas + consulta exacta"| C1
     P4_2 -->|"cambios de código"| P6
     P4_3 -->|"claims + artefactos"| P5
@@ -33,6 +69,6 @@ flowchart TB
     classDef proc fill:#EFF6FF,stroke:#3B82F6,stroke-width:1.5px
     classDef store fill:#F0FDF4,stroke:#10B981,stroke-width:1.5px
     classDef ent fill:#FFF7ED,stroke:#F59E0B,stroke-width:1.5px
-    class P4_1,P4_2,P4_3,P5,P6,P6_1,p_modulos,p_multimedia_usb_fuentes proc;
-    class C1,C2,C3,d_modulos,d_multimedia_usb_fuentes store;
+    class P4_1,P4_2,P4_3,P5,P6,P6_1,p_comentarios,p_efectos,p_enlaces,p_generico_fuentes,p_items,p_media,p_metricas,p_modulos,p_multimedia_usb_fuentes,p_perfiles,p_promo_hub_fuentes,p_secciones,p_sitio,p_sustituciones proc;
+    class C1,C2,C3,d_comentarios,d_efectos,d_enlaces,d_generico_fuentes,d_items,d_media,d_metricas,d_modulos,d_multimedia_usb_fuentes,d_perfiles,d_promo_hub_fuentes,d_secciones,d_sitio,d_sustituciones store;
     class entrada_del_ciclo ent;

@@ -1,0 +1,41 @@
+{
+ "capacidades": [
+  {
+   "id": "C12",
+   "nombre": "generador de paquetes Linux/Windows para dominios nuevos",
+   "capa": 5,
+   "adrs": [
+    "ADR-016",
+    "ADR-038",
+    "ADR-057",
+    "ADR-067"
+   ],
+   "estado": "COMPLETA",
+   "funcional": "VERDE",
+   "evidencia": "e8e25414d4cea9cee112b0640497ee110a3b71547629145083e7da3b56b90a2c",
+   "gsh_prueba": "489a2932f06d9ed2c7ddc128f46df3ea9203ca0d537f021a345210bb773d7565",
+   "ventana": "zip e8e25414; GSH zip==vivo; instalador Windows instalador/INSTALAR.ps1 + VERIFICACION_WINDOWS.ps1",
+   "motivo_estado": "C12 COMPLETA: package exit 0, 95/95, zip e8e25414, instalador Windows presente; CRIT-067-1-V2 EJECUTADO",
+   "elements_ref": null,
+   "criteria": [
+    "CORE_LIMPIO",
+    "CRIT-067-1",
+    "CRIT-067-1-V2",
+    "ONBOARDING_AUTORIZADO"
+   ],
+   "modules": [
+    "01_Motor_SSoT/tgd_package.py"
+   ],
+   "ops": [],
+   "checks": [
+    "OBS-1",
+    "HIJO-VERIFIED"
+   ],
+   "edges": [
+    "C03",
+    "C07",
+    "C22"
+   ]
+  }
+ ]
+}

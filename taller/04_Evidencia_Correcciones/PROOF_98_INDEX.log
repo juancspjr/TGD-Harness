@@ -1,0 +1,19 @@
+[CONFORME] TGD #98 · INDEX_AS_TRUTH convertido con positiva, negativa y ausencia reales.
+
+[EVALUACIÓN DEL PLAN A 5 CICLOS]
+SIGNATURE_INVALID: REFUTADO. El criterio exige firma Ed25519 verificable y resolver key_id a rol/ventana; el motor solo implementa HMAC-SHA256 (tgd_checks_v2.py:660-664 y :854-857) y no existe ninguna implementación Ed25519 (grep: 0 ocurrencias de ED25519; Ed25519 solo aparece en ADR-002 y en la semilla). Su estado real es INVERIFICABLE_HOY; convertirlo sería fabricar evidencia. Se descarta con razón.
+IMPACT_FLOW_BYPASSED: DIFERIDO. El guard TX_OWNER bloquea escrituras directas (NEW-01) y H02 detecta cortes de cadena, pero el cotejo del criterio («cambios aplicados vs enmiendas que los autorizan») es más amplio que el guard medido; no se convierte sin una negativa que cubra exactamente ese cotejo.
+HUMAN_REVIEW_PENDING: CANDIDATO VÁLIDO (F12). Se deja para el ciclo 99.
+CACHE_STALE / CACHE_KEY_AMBIGUOUS: INVERIFICABLE_HOY; no hay check que enrojezca. Se descartan hasta que exista instrumento.
+
+[CRITERIO ELEGIDO] INDEX_AS_TRUTH (ADR-009): «ningún veredicto se emite apoyado solo en el índice D8».
+
+[POSITIVA] F11 VERDE en el taller vivo: el acta D6/acta incluye raiz_firmada + { entrada_evidencia } en su composición.
+
+[NEGATIVA EN COPIA SB98] Actualizar store_records D6/acta a «id_acta + veredicto» (sin raíz) → validate ROJO con F11: «un veredicto sin respaldo citado es INDEX_AS_TRUTH». La negativa reproduce exactamente el criterio.
+
+[AUSENCIA] Antes de #98, INDEX_AS_TRUTH tenía contraejemplo_estado=PLANTILLA_NO_EJECUTADA y fuente='plantilla'; no había proof propio con su código.
+
+[RESULTADO ESPERADO] leyes 248/285 → 249/285 = 0.8737; compuesto 0.8737; cuello sigue leyes. +1/285, no suficiencia.
+
+[NO FABRICADO] Salidas de ejecución real; Ed25519 declarado ausente con grep, no simulado.

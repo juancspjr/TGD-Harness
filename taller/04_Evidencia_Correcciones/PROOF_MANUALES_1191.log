@@ -1,0 +1,14 @@
+PROOF_MANUALES_1191
+CARGA_IDEAS.md #1 exit=0 sha=e24456fb3a832882cf88c98880b3dfeff5a83b0b4e4d33a9a73e84544b49b636 ['absorcion_abrir', 'absorcion_cerrar', 'bindings_upsert', 'capability_declare', 'capability_retire', 'capability_upsert', 'capability_ventana', 'contract_sync', 'criteria_insert', 'debt_insert', 'debt_update', 'decision_retire', 'decision_upsert', 'delivery_insert', 'delivery_update', 'dependency_a
+CARGA_IDEAS.md #2 exit=0 sha=5423be85d225391f18beaedbe4f9e9f888cba7aabef43ec03ca504ed3ab1beb7                         sale
+VISION_HOLISTICA.md #1 exit=0 sha=8c227fa5449b0cf143ba3412d8f7c653dca405affa254f818401244e32f963f6 [VIEWS] publicación registrada ANTES del render y anclada (16 rutas con sha256; una sola corrida — NEW-H cerrado, H09: contadores vivos).
+VISION_HOLISTICA.md #2 exit=0 sha=ab5b54c8ed4c6978784e0a621590cd3d2a7e43853cbe03df9100ff7f9690938e VEREDICTO: VERDE — contratos AST: 0 drift(s) de código del motor contra el ancla firmada
+VISION_HOLISTICA.md #3 exit=0 sha=c1103bf3005e28d91e02e8285438f36b855432c6f30f6137041ff0158bc4dc38    firma HMAC-SHA256                   : 515bc5ae146416cd…
+EVASION.md #1 exit=0 sha=abb4f3383360bc02ea2675df9c3b3652d51923c583207c067b480d079773a2f4 {"ok": true, "proof": "taller\\04_Evidencia_Correcciones\\PROOF_GARANTIAS_1165.log", "bytes": 319}
+EVASION.md #2 exit=0 sha=ad1b8d9b576a3ce3c7207e93c2e0c040d8d6c4f69a5bf0af6efc984291dcee70 {"ok": true, "proof": "taller\\04_Evidencia_Correcciones\\PROOF_FARO_HARDGATE_1160.log", "bytes": 212}
+CUSTODIA.md #1 exit=0 sha=d9da6acdb39055a38c018c0848b6142d413d4bdef36433e79cdddb7b3d3f59bc   --dry-run
+CUSTODIA.md #2 exit=0 sha=eb0c18603d64a828b1e919eb1f47d43d22ef21e91e9a8e26eab13f2af6f5b67a   candidato SB1181X (555177740 B, 16757 archivos)
+WINDOWS_11.md #1 exit=0 sha=057e3ba5b778fc30dfc819a35e2b5034be323999d255fdbbf084c44af07d8a3f [MEDICION] --sin-diario: diario no escrito (defect_log intacto)
+WINDOWS_11.md #2 exit=0 sha=3d8e5b70046beef511a3cb7a25e576c68ed7dae0d658da8465d2385a4a3a8963 [MANIFEST] VERDE: firma HMAC-SHA256 verificada ANTES de leer; anclas conformes: estado 70e161f3d5e1…, sello, 69 contratos del motor, 16 vistas, 18 tablas gobernadas, diario de changesets completo, diarios del juez anclados (prefijo de defect_log, ssot_meta sin TX_OWNER, tabla views), 614 archivos de
+WINDOWS_11.md #3 exit=0 sha=96a06667455c710b79fcc43efacf6ee1f348e318a5b223c75132043694cc7acb BATERÍA: 97/97 conformes
+VEREDICTO=CONFORME · 5 manuales · 12 bloques

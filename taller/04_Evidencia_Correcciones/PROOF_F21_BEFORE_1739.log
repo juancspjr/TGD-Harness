@@ -1,0 +1,16 @@
+﻿{
+ "nodos_del_grafo": 844,
+ "debts_tocados": [],
+ "meta_tocados": [],
+ "debts_no_visible": [],
+ "meta_no_visible": [
+  [
+   "ssot_meta:F21_FIXTURE_PROBE",
+   "tipo:meta_set"
+  ]
+ ],
+ "DEUDA-H20_en_nodos": false,
+ "F21_FIXTURE_PROBE_en_nodos": false,
+ "dependientes": {},
+ "requeridos": []
+}

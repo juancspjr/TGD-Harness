@@ -1,0 +1,5 @@
+TGD PROOF #625 · arbol=copia/vivo · C05: guard JEV + eje de criterios
+[CONFORME] guard total · INSERT crudo aborta · no such function: tgd_tx_valid
+[CONFORME] eje · criteria[0]=benigna, [1]=peligrosa · instruccion declara ORDEN
+medido: jev_evaluations=13 · broker_events=8 · CRIT-065-1 sigue sin conteo publicado de broker (no se marca)
+VEREDICTO: CONFORME · 2 criterios C05 ejecutados

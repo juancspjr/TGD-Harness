@@ -1,0 +1,11 @@
+[CONFORME] TGD #89 · primera unidad del frente de adaptadores: persistencia sustituible, probada en copia SB89.
+
+[POSITIVA] Un consumidor que importa SOLO el contrato (imports AST: os, sys, tgd_persistence_adapter; NO sqlite3) leyó GSH 29ded902542a9db9f52d6d8486a840a8d26dbc22739030ada6942654f69e8644 con proveedor=filesystem y el MISMO GSH con proveedor=memory (backup WAL-safe a :memory:). Mismo código, sin cambiar una línea.
+
+[NEGATIVA] proveedor=bogus → RuntimeError PERSISTENCIA_PROVEEDOR_DESCONOCIDO (fail-closed). Ausencia: antes de #89 el consumidor no podía cambiar de proveedor sin editar código.
+
+[ALCANCE] Primer módulo del frente (6 ciclos estimados). NO se afirma desacoplamiento completo: los 26 módulos del motor siguen importando sqlite3 directamente; este changeset añade el contrato y su prueba de sustitución real, no los migra. La anti-trampa (envoltorio que delega en la misma tecnología) se respeta: hay DOS proveedoras distintas y la tecnología queda confinada al adaptador.
+
+[COSTE] 0 cambios de índice: el compuesto sigue 0.8696 con cuello funcion (muro de juez). Es prerrequisito medido de N6, no avance del MIN.
+
+[NO FABRICADO] Salidas de ejecución real en copia; ningún recibo, sha ni veredicto inventado.
