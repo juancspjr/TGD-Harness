@@ -76,3 +76,32 @@ Slices gobernados (preflight → amend → regen → hallazgo test → validate 
 Batería completa tras #2080–#2083 (re-ejecutada, workers=8): **97/97 en 1021 s** (suma por test 7826→6349 s, mediana 66→48 s, >120 s: 23→12) vs corrida anterior ~22 min derivada por timestamps. Re-corrida final post-#2084/#2085/#2090 al cierre de esta fase.
 
 Molde: la copia ingenua del motor vivo rompía la génesis en 6 puntos medidos uno a uno (DECISION_SIN_REVISION en ley/semilla, redefiniciones ADR-101/103, FK de derivación con refs ADR no sembradas, esquema v11 vs migraciones v13–v15, metadata de legado de checkpoints, micro-test roto en el propio motor vivo). Todo quedó adaptado y probado en staging (`estado/MOLDE_REF/`); el hijo refrescado nace 61/72: 3 rojos preexistentes (NEW-02/NEW-03/PREFLIGHT) + 8 de checks vivos que asumen dominio de taller (F09/A01/A03/OBS-1/HIJO-VERIFIED/AGENTS-NUCLEO/CAP-01/CAP-05), declarados en DEUDA-MOLDE-VIVO-72. Hijos ya instalados: sin cambios (no heredan solos, por diseño).
+
+## 6 · Mejoras siguientes SIN tocar calidad/gobernanza/amplitud (evaluadas, no aplicadas)
+
+Regla: el validate completo sigue siendo la aceptación; `--solo` solo donde la aserción es de un check concreto (ya hecho). Candidatas ordenadas por valor/riesgo, todas con medición A/B antes de gobernar:
+
+1. **Familias f15/f16 en paralelo con el pool** (`tgd_battery_parallel`): hoy corren en serie ANTES de los 97 tests (medido: f15 28 s + f16 184 s ≈ 3,5 min de pared). Lanzarlas como futuros concurrentes y esperarlas solo al tocar P28–P34. Mismos resultados y misma caché por corrida; solo cambia el orden. Ahorro esperado: hasta ~3 min de pared (~20 %).
+2. **`extraer_contrato` reuse el árbol cacheado**: hoy hace `ast.parse` propio por archivo (90 llamadas, ~3,4 s acumulados en perfil) pese a existir `arbol_cacheado`. El árbol se usa en solo lectura. Equivalencia: contratos byte a byte idénticos (sandbox antes). Ahorro: ~1–2 s por validate × ~250 invokes de batería.
+3. **Snapshot de batería con pycache precompilado una vez**: cada subproceso en copia fría compila ~314 módulos (~1,1 s perfilado). Generarlo una vez en el snapshot (invalidación por mtime+size: toda mutación de test cambia mtime y recompila). Medir prototipo antes; riesgo: mutación que preserve mtime y tamaño a la vez (no se conoce caso; declararlo en la decisión).
+4. **workers = núcleos (4) en vez de 8**: A/B en subconjunto pesado antes de tocar el default; sin cambio semántico, solo contención/memoria.
+
+Descartadas (ya evaluadas): caché AST en disco entre procesos (superficie de confianza del juez), hardlinks snapshot→copia (las mutaciones corrompen la instantánea), validate in-process (rompe el aislamiento adversarial), Rust para la batería (bench perdedor: el coste es repetición, no la operación).
+
+## 7 · DEUDA-MOLDE-VIVO-72: decisiones y recomendación
+
+No todos los rojos del hijo son «dominio nuevo». Se separan en tres clases:
+
+| clase | rojos | recomendación |
+|---|---|---|
+| Estructurales de génesis (arreglar una vez en el molde, no en cada hijo) | NEW-02/NEW-03 (manifest no publicado en `02_Base_Datos`), PREFLIGHT (dataset jsonl≠tabla tras la pared), F09 (el texto sembrado de ADR-003 no nombra la herramienta), OBS-1 (entrega registrada sin ZIP) | Génesis: publicar el manifiesto al cierre, reconciliar/limpiar el dataset de la propia instalación, superseder ADR-003 con el texto vivo que nombra `tgd_contract_scan`, y producir el ZIP de instalación al registrar la entrega. Barato y elimina la clase entera. |
+| Dominio propio de cada proyecto (cada hijo lo declara) | A01 (quién testea al tester), A03 (SLA/fallback humano), CAP-01 (mapa C01–C05), CAP-05 (excepción de techo con centinela) | **No** sembrarlos en el molde: son la ley de cada proyecto. Dejarlos como tareas de gobernanza del hijo (el MANUAL ya describe los tres planos); el molde solo debería traer plantillas vacías/ejemplo. |
+| Decisión de diseño de perfil (Propietario) | AGENTS-NUCLEO (exige `AGENTS.md`; el hijo agnóstico usa `MANUAL_AGENTE.md` por diseño V8), HIJO-VERIFIED (exige el paquete hijo evolutivo dentro del proyecto) | Recomendado: `NO_APLICA` por perfil agnóstico en esos dos checks (el hijo no es un taller con onboarding). Alternativa (generar AGENTS.md y paquete evolutivo en cada hijo) arrastra forma de taller al hijo y contradice el diseño agnóstico. |
+
+## 8 · Hijo en vivo: qué hace falta (no ejecutado)
+
+1. **Elegir el hijo**: `TGD_NUEVO_PROYECTO` (13aed216, puertos 7436/7438, molde viejo) o el restore FRONTEND_233 (46191dcf, 7432/7434). Recomendado para probar el molde nuevo: instalación fresca en carpeta nueva desde el molde gobernado (no toca ningún hijo existente).
+2. **Autorización expresa de arranque** (la regla vigente era no arrancar sin ella) y verificación de puertos libres.
+3. Arrancar `node 10_Frontend/start.mjs --profile child` con la llave del destino desde su `LLAVE_HIJO.txt` (canal separado; no imprimirla), bajo watchdog con cierre garantizado (lección del cuelgue E2E: verificar PID padre+hijos antes de terminar, nunca kill a ciegas).
+4. Verificar endpoints (`/api/needs`, `/api/reasoning`, SSE, negativas 405) con el verificador E2E existente adaptado a esos puertos; dejar constancia medida (salidas + sha) y detener los servidores.
+5. Sin tocar: GSH del hijo, su llave maestra más allá de pasarla por entorno, ni nada del padre. Arrancar el monitor es lectura; no se sincroniza ningún estado.
