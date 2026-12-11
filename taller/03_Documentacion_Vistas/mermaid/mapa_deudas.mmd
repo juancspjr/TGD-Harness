@@ -1,7 +1,7 @@
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#EFF6FF","primaryBorderColor":"#3B82F6","primaryTextColor":"#1E293B","lineColor":"#94A3B8","fontSize":"14px","fontFamily":"sans-serif"}}}%%
 flowchart TB
 %% Mapa de deudas (V8 ADR-064)
-    D("deudas — 108 totales")
+    D("deudas — 118 totales")
     amnistia_de_tokens_cerrada["amnistia_de_tokens · cerrada: 1"]
     D --> amnistia_de_tokens_cerrada
     bateria_hijo_cerrada["bateria_hijo · cerrada: 1"]
@@ -10,8 +10,12 @@ flowchart TB
     D --> cadena_estado_cerrada
     calidad_cerrada["calidad · cerrada: 4"]
     D --> calidad_cerrada
+    calidad_declarada["calidad · declarada: 4"]
+    D --> calidad_declarada
     cobertura_cerrada["cobertura · cerrada: 2"]
     D --> cobertura_cerrada
+    cobertura_declarada["cobertura · declarada: 1"]
+    D --> cobertura_declarada
     cobertura_gate_cerrada["cobertura_gate · cerrada: 2"]
     D --> cobertura_gate_cerrada
     cobertura_gate_revisada["cobertura_gate · revisada: 1"]
@@ -82,10 +86,12 @@ flowchart TB
     D --> nucleo_limpio_cerrada
     observabilidad_cerrada["observabilidad · cerrada: 3"]
     D --> observabilidad_cerrada
-    observabilidad_declarada["observabilidad · declarada: 1"]
+    observabilidad_declarada["observabilidad · declarada: 3"]
     D --> observabilidad_declarada
     operaciones_muertas_cerrada["operaciones_muertas · cerrada: 1"]
     D --> operaciones_muertas_cerrada
+    operaciones_muertas_declarada["operaciones_muertas · declarada: 1"]
+    D --> operaciones_muertas_declarada
     portabilidad_cerrada["portabilidad · cerrada: 1"]
     D --> portabilidad_cerrada
     reproducibilidad_prevuelo_cerrada["reproducibilidad_prevuelo · cerrada: 3"]
@@ -94,12 +100,16 @@ flowchart TB
     D --> reservado_cerrada
     seguridad_perimetro_cerrada["seguridad_perimetro · cerrada: 1"]
     D --> seguridad_perimetro_cerrada
+    seguridad_perimetro_declarada["seguridad_perimetro · declarada: 1"]
+    D --> seguridad_perimetro_declarada
     supply_chain_declarada["supply_chain · declarada: 1"]
     D --> supply_chain_declarada
     techo_contrato_cerrada["techo_contrato · cerrada: 1"]
     D --> techo_contrato_cerrada
     techo_declarado_cerrada["techo_declarado · cerrada: 10"]
     D --> techo_declarado_cerrada
+    techo_declarado_declarada["techo_declarado · declarada: 1"]
+    D --> techo_declarado_declarada
     techo_f13_cerrada["techo_f13 · cerrada: 1"]
     D --> techo_f13_cerrada
     telemetria_patrones_cerrada["telemetria_patrones · cerrada: 1"]

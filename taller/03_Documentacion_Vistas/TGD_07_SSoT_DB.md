@@ -2,7 +2,7 @@
 
 > Este documento describe `tgd_core.db`, la fuente única de verdad del Taller 3.0. Se genera desde la propia base (ADR-010): el esquema se lee con PRAGMA, no se recuerda de memoria.
 >
-> GLOBAL_STATE_HASH: `fd842d956941ac665bb98e3f0024839203690e5cde08cb3e4a03e36c3369aa48`
+> GLOBAL_STATE_HASH: `aa352ba6513c087e4a2d5c81f0cb1b957053b6a1472f4e5b0c4531d78b0862d3`
 
 ## El paradigma
 
@@ -21,7 +21,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 
 ## Esquema — tablas y columnas
 
-### `audit_findings` — 2549 fila(s)
+### `audit_findings` — 2550 fila(s)
 
 
 
@@ -53,7 +53,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | contenido | TEXT | — |
 | referencia | TEXT | — |
 
-### `audit_sessions` — 2806 fila(s)
+### `audit_sessions` — 2808 fila(s)
 
 
 
@@ -197,11 +197,11 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | capability_id | TEXT | PK |
 | op | TEXT | PK |
 
-### `changeset_outcome` — 2144 fila(s) al render de esta vista
+### `changeset_outcome` — 2145 fila(s) al render de esta vista
 
 denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin consulta de memoria (ADR-019; diario del juez). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
-### `changeset_spec` — 2062 fila(s)
+### `changeset_spec` — 2063 fila(s)
 
 
 
@@ -212,7 +212,7 @@ denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin con
 | spec_json | TEXT | — |
 | ts | TEXT | — |
 
-### `changesets` — 2226 fila(s) al render de esta vista
+### `changesets` — 2227 fila(s) al render de esta vista
 
 transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -231,7 +231,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | bytes | INTEGER | — |
 | finding_id | TEXT | — |
 
-### `checkpoint_blocks` — 5460 fila(s)
+### `checkpoint_blocks` — 5463 fila(s)
 
 
 
@@ -251,7 +251,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | policy_ref | TEXT | — |
 | created_at | TEXT | — |
 
-### `checkpoint_coverage` — 5464 fila(s)
+### `checkpoint_coverage` — 5467 fila(s)
 
 
 
@@ -298,7 +298,7 @@ criterios verificables con código estable, por decisión
 | contraejemplo_fuente | TEXT | — |
 | superseded_by | TEXT | — |
 
-### `debts` — 108 fila(s)
+### `debts` — 118 fila(s)
 
 
 
@@ -315,7 +315,7 @@ criterios verificables con código estable, por decisión
 | firma | TEXT | — |
 | firmada_en | TEXT | — |
 
-### `decisions` — 535 fila(s)
+### `decisions` — 536 fila(s)
 
 Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 
@@ -353,7 +353,7 @@ observaciones del juez (diario; crece con cada validación). Contador vivo recal
 | recibo | TEXT | — |
 | estado | TEXT | — |
 
-### `dependencies` — 1806 fila(s)
+### `dependencies` — 1817 fila(s)
 
 grafo de impacto: aristas tipadas autoriza/implementa/valida/afecta/deriva; decaen con estado/motivo (event sourcing, ADR-015), jamás DELETE físico
 
@@ -399,7 +399,7 @@ alfabetos cerrados de literales de dominio
 | ref_decision | TEXT | — |
 | estado | TEXT | — |
 
-### `entities` — 691 fila(s)
+### `entities` — 701 fila(s)
 
 
 
@@ -463,7 +463,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | estado | TEXT | — |
 | motivo | TEXT | — |
 
-### `graph_derivations` — 228 fila(s)
+### `graph_derivations` — 229 fila(s)
 
 
 
@@ -477,7 +477,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | detalle | TEXT | — |
 | ts | TEXT | — |
 
-### `impact_analyses` — 49565 fila(s)
+### `impact_analyses` — 49689 fila(s)
 
 
 
@@ -708,7 +708,7 @@ almacenes D1–D9 y particiones de D4, con escritor único
 | motivo | TEXT | — |
 | fecha | TEXT | — |
 
-### `tasks` — 2043 fila(s)
+### `tasks` — 2044 fila(s)
 
 
 
@@ -2163,6 +2163,7 @@ erDiagram
 | ADR-HQ-ATOMICIDAD | tgd_taller_write | autoriza | active |
 | ADR-HQ-AUDIT-ACCIONABLE | tgd_taller_write | autoriza | active |
 | ADR-HQ-AUDIT-FIX | tgd_taller_write | autoriza | active |
+| ADR-HQ-AUDITORIA-CALIDAD | tgd_taller_write | autoriza | active |
 | ADR-HQ-BAT-REAL | tgd_taller_write | autoriza | active |
 | ADR-HQ-BAT-REAL-2 | ADR-HQ-BAT-REAL | deriva | active |
 | ADR-HQ-BAT-REAL-2 | tgd_taller_write | autoriza | active |
@@ -2618,6 +2619,16 @@ erDiagram
 | REGISTRO:DEUDAS | DEUDA-ADVERSARIAL-COBERTURA | deriva | active |
 | REGISTRO:DEUDAS | DEUDA-ARBITER-LOOP-101 | deriva | active |
 | REGISTRO:DEUDAS | DEUDA-ARBITER-REPOSICION-102 | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-AUD-CACHE-ACCESS | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-AUD-HUERFANOS | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-AUD-JEV-CLASIFICAR | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-AUD-MAPA-COBERTURA | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-AUD-MOTOR-VISIBLE | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-AUD-PATRONES-DOS | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-AUD-REGISTRO-DATASET | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-AUD-RUTAS-ESCRITURA | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-AUD-TABLAS-CERO | deriva | active |
+| REGISTRO:DEUDAS | DEUDA-AUD-TECHOS | deriva | active |
 | REGISTRO:DEUDAS | DEUDA-AUDIT-LOGPATH | deriva | active |
 | REGISTRO:DEUDAS | DEUDA-BATERIA-PREFLIGHT | deriva | active |
 | REGISTRO:DEUDAS | DEUDA-D11-06 | deriva | active |
@@ -3423,6 +3434,16 @@ erDiagram
 | DEUDA-ADVERSARIAL-COBERTURA | almacen_logico | Deuda gobernada DEUDA-ADVERSARIAL-COBERTURA | Nodo declarado (ADR-033-REG): deuda categoria ley_motor; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
 | DEUDA-ARBITER-LOOP-101 | almacen_logico | Deuda gobernada DEUDA-ARBITER-LOOP-101 | Nodo declarado (ADR-033-REG): deuda categoria instrumento; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
 | DEUDA-ARBITER-REPOSICION-102 | almacen_logico | Deuda gobernada DEUDA-ARBITER-REPOSICION-102 | Nodo declarado (ADR-033-REG): deuda categoria instrumento; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-AUD-CACHE-ACCESS | almacen_logico | Deuda gobernada DEUDA-AUD-CACHE-ACCESS | Nodo declarado (ADR-033-REG): deuda categoria observabilidad; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-AUD-HUERFANOS | almacen_logico | Deuda gobernada DEUDA-AUD-HUERFANOS | Nodo declarado (ADR-033-REG): deuda categoria operaciones_muertas; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-AUD-JEV-CLASIFICAR | almacen_logico | Deuda gobernada DEUDA-AUD-JEV-CLASIFICAR | Nodo declarado (ADR-033-REG): deuda categoria calidad; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-AUD-MAPA-COBERTURA | almacen_logico | Deuda gobernada DEUDA-AUD-MAPA-COBERTURA | Nodo declarado (ADR-033-REG): deuda categoria cobertura; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-AUD-MOTOR-VISIBLE | almacen_logico | Deuda gobernada DEUDA-AUD-MOTOR-VISIBLE | Nodo declarado (ADR-033-REG): deuda categoria observabilidad; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-AUD-PATRONES-DOS | almacen_logico | Deuda gobernada DEUDA-AUD-PATRONES-DOS | Nodo declarado (ADR-033-REG): deuda categoria calidad; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-AUD-REGISTRO-DATASET | almacen_logico | Deuda gobernada DEUDA-AUD-REGISTRO-DATASET | Nodo declarado (ADR-033-REG): deuda categoria calidad; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-AUD-RUTAS-ESCRITURA | almacen_logico | Deuda gobernada DEUDA-AUD-RUTAS-ESCRITURA | Nodo declarado (ADR-033-REG): deuda categoria seguridad_perimetro; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-AUD-TABLAS-CERO | almacen_logico | Deuda gobernada DEUDA-AUD-TABLAS-CERO | Nodo declarado (ADR-033-REG): deuda categoria calidad; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| DEUDA-AUD-TECHOS | almacen_logico | Deuda gobernada DEUDA-AUD-TECHOS | Nodo declarado (ADR-033-REG): deuda categoria techo_declarado; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
 | DEUDA-AUDIT-LOGPATH | almacen_logico | Deuda gobernada DEUDA-AUDIT-LOGPATH | Nodo declarado (ADR-033-REG): deuda categoria ley_motor; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
 | DEUDA-BATERIA-PREFLIGHT | almacen_logico | Deuda gobernada DEUDA-BATERIA-PREFLIGHT | Nodo declarado (ADR-033-REG): deuda categoria ley_motor; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
 | DEUDA-D11-06 | almacen_logico | Deuda gobernada DEUDA-D11-06 | Nodo declarado (ADR-033-REG): deuda categoria evidencia_viva; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
@@ -3793,6 +3814,16 @@ erDiagram
 | DEUDA-ADVERSARIAL-COBERTURA | ADVERSARIAL-VERIFIED (i) mide cobertura de drift como 'algun changeset post-319 declaro ese modulo alguna vez', no 'el changeset que trae la mutacion lo declara'. Medido en A9: mutar tgd_generate_views.py y borrar las specs #525/#526 SIGUE VERDE; solo dispara al borrar las 206 specs >=319. Combinado con el sobre-declarar del preflight (todos los modulos en cada contract_sync), (i) es inercial para cualquier caso real | ley_motor | Cierre: cotejar el AST del modulo al padre del changeset contra el actual y exigir que EL changeset lo declare (o que su spec lo liste); criterio de cierre: A9 dispara borrando solo las specs que declaran el modulo, sin tocar la historia. — CERRADA 2026-11-15 por ADR-075/check 60: la prueba se enlaza al estado (gsh==state_hash_before) y el drift solo lo cubre una declaracion post-ventana sin re-anclar. N1-N4 ejecutadas: N1 ROJO nombrando #528, N2/N4 VERDE, N3 ROJO | 2026-11-15 | proximo changeset que toque el motor | cerrada |
 | DEUDA-ARBITER-LOOP-101 | ARBITER-LOOP | instrumento | El resolver aplicó 62 propuestas en una invocación (#956-#1017) y las specs del árbitro no declaran rentabilidad. Condición de cierre: límite de UNA propuesta por invocación + rentabilidad en _spec_patron + proof en copia + validate ×2. Ventana: 2026-11-30. Precedente: ADR-027 §3, DEUDA-ENFORCEMENT-100. #1021: tope de 1 propuesta por invocación, corte por no-progreso y rentabilidad de primer nivel; proof en copia | 2026-11-23 | 2026-11-30 | cerrada |
 | DEUDA-ARBITER-REPOSICION-102 | ARBITER-REPOSICION | instrumento | Cada propuesta aceptada por el resolver genera una nueva pendiente: el contador se mantiene en 56 entre invocaciones. Condición de cierre: identificar el emisor de la reposición y cortar el ciclo en la fuente; proof en copia de dos invocaciones sin crecimiento. Ventana: 2026-12-10. Precedente: DEUDA-ARBITER-LOOP-101. #1020: corte en el emisor; proof en copia 56→55→54 con una propuesta por invocación | 2026-11-23 | 2026-12-10 | cerrada |
+| DEUDA-AUD-CACHE-ACCESS | cache_access con 0 filas en vivo (cache_entries=12): la telemetria de accesos a cache de seleccion no se escribe fuera de las copias | observabilidad | Poblar el registro en el camino vivo o retirar la tabla; una tabla de telemetria muerta es peor que ninguna. | 2026-12-11 | 2027-01-31 | declarada |
+| DEUDA-AUD-HUERFANOS | tgd_cycle_audit.py y tgd_delivery.py sin main ni importadores (peso muerto contratado) | operaciones_muertas | Verificar uso dinamico (string/importlib) y retirar por puerta o adoptar con consumidor declarado; mientras tanto ocupan contrato y nucleo. | 2026-12-11 | 2027-01-31 | declarada |
+| DEUDA-AUD-JEV-CLASIFICAR | jev_receipts_v2 (81 recibos, unica etiqueta externa) ausente de las listas canonicas TABLAS_* de tgd_common (0 menciones) | calidad | Clasificar la tabla (gobernada o diario) en las listas de tgd_common por puerta: lo mas valioso del dataset es lo menos clasificado. | 2026-12-11 | 2027-01-31 | declarada |
+| DEUDA-AUD-MAPA-COBERTURA | 61 modulos sin caso de bateria nominal y cobertura check<->caso--solo sin inventariar (medicion NO_MEDIDA en la auditoria: el parser no hallo la clave) | cobertura | Generar el mapa modulo/check<->caso desde el motor (como tgd_proceso) antes de afirmar cobertura fina; hoy se afirma por total de bateria. | 2026-12-11 | 2027-01-31 | declarada |
+| DEUDA-AUD-MOTOR-VISIBLE | No existe vista ni accion 'Motor' en la UI: lo del motor esta disperso (exportar dataset, para-el-agente, propuesta JEV) y el usuario no lo encontro | observabilidad | El motor esta activo (gateway /api/status) pero invisible como identidad. Slice propuesto: seccion Motor que nombre y agrupe estado vivo y acciones del motor. | 2026-12-11 | 2027-01-31 | declarada |
+| DEUDA-AUD-PATRONES-DOS | 'Patrones' son dos universos: vault JSON curado (30, lo que publica la UI) vs system_patterns activos en BD (89 formas operacionales) | calidad | Ambas cifras son reales y la palabra colisiona: renombrar en superficie (patrones del vault / formas operacionales) con fuente citada en cada numero. | 2026-12-11 | 2027-01-31 | declarada |
+| DEUDA-AUD-REGISTRO-DATASET | DATASET_v1..v7 viven como carpetas en estado/ sin registro en BD; la federacion por hijo del diseno DATASET_PORT no esta implementada | calidad | Registrar versiones (gsh, formato, sha) en ssot_meta o tabla propia antes de componer fuentes entre proyectos. | 2026-12-11 | 2027-01-31 | declarada |
+| DEUDA-AUD-RUTAS-ESCRITURA | /api/files/write, /api/files/delete, /api/files/uploads y /api/activity sin consumidor en la UI | seguridad_perimetro | Superficie HTTP de escritura siempre activa sin uso declarado. Retirar del gateway o justificar con consumidor y perfil. | 2026-12-11 | 2027-01-31 | declarada |
+| DEUDA-AUD-TABLAS-CERO | capability_coverage y checkpoint_artifacts en 0 filas sin declaracion de proposito | calidad | Decidir por puerta: poblarlas desde sus checks o retirarlas; capability_coverage promete una cobertura que hoy calculan otros checks. | 2026-12-11 | 2027-01-31 | declarada |
+| DEUDA-AUD-TECHOS | 8 modulos a >94% de su techo; tgd_telemetry a 9 bytes del limite (57335/57344) | techo_declarado | La calidad del motor depende de no tocar 8 archivos: el patron vigente sube el techo declarado (S3/F4b/F6) en vez de descomponer. Slice propuesto: partir telemetry/battery/preflight con equivalencia byte a byte en sandbox. | 2026-12-11 | 2027-01-31 | declarada |
 | DEUDA-AUDIT-LOGPATH | 8 hallazgos historicos (#457..#522) referencian su evidencia por basename y tgd_audit --verificar la resuelve contra la raiz del taller: 'log de evidencia ausente' aunque el log viva en 04_Evidencia_Correcciones (medido 2026-11-15) | ley_motor | Saneamiento del diario: re-apuntar antes.log al subdirectorio real en una pasada unica, o ensenar al verificador a resolver por basename en 04_Evidencia_Correcciones (preferible: lo segundo, sin reescribir historia). Cierre: tgd_audit --verificar VERDE con 0 'log de evidencia ausente'. | AVANCE MEDIDO (O1-1): el verificador resuelve por basename (viva/_descartes) y prefiere sha == salida_hash: 7/8 resueltos y cotejados; 0 'log de evidencia ausente' para ellos. El 8.º (CS499 F84S2) declara 248643cd… y todas las copias dan 574fd8d2…: es hash historico, no ruta → AUDIT-HASH-F84S2. | O1 (7/7): el resolver gano estado/; las 2 rutas (PAT_NEG_LADOS, MAPA_B) resueltas; 0 'log de evidencia ausente'. Los 5 hashes son 4 clases: AUDIT-HASH-F84S2, AUDIT-HASH-ENC (P1B/P1D), AUDIT-HASH-HISTORICO (A1A10/ADVERSARIAL), AUDIT-HASH-MAPA-B. El --verificar sigue ROJO solo por ellos. | cerrada por ADR-CIERRE-DEUDAS-1135: tgd_audit --verificar sin log de evidencia ausente. | 2026-11-15 | 2026-11-25 | cerrada |
 | DEUDA-BATERIA-PREFLIGHT | la bateria pre-publicacion (95 casos) da 73/95 en el estado #526: 22 casos construyen specs sin bloque impacto y el preflight los rechaza (PREFLIGHT_IMPACTO_EXIGIDO, ADR-026/031); tgd_package.py exige 95/95 y aborta fail-closed, asi que no se puede emitir paquete certificado. Medido: baseline 26 fallas, #525 26, #526 22 — 0 regresiones, 4 corregidas (P25.28, P30, P31, P32). Causa raiz historica: el 2026-11-13 16:05 se uso como prueba un log de 95/95 previo al endurecimiento | ley_motor | Cierre: anadir a cada spec de la bateria el bloque impacto que el preflight exige (o un helper que lo calcule con _analisis_de_impacto) y volver a 95/95 sobre estado publicado; entonces tgd_package.py vuelve a poder emitir paquete. Mientras: 0 regresiones y resguardo sin certificar (DEUDA-PROOF-FRESCURA impide ademas detectar proofs rancios). | CIERRE MEDIDO (O3): la bateria da 95/95 sobre el estado publicado #586 (BATTERY_P1D_POST.log sha256 062adb2bd4411af4…); el empaquetador corrio exit 0 (aceptacion 3/3, ataques D1/S1/C5b cerrados, zip sha ec47b914…). Los 22 casos que el preflight rechazaba ya no fallan; condicion de cierre cumplida. | 2026-11-15 | antes del proximo paquete certificado | cerrada |
 | DEUDA-D11-06 | A11-H06: la spec ACEPTADA no se persiste en el diario (changesets.cambios guarda solo el conteo de operaciones) | evidencia_viva | El dataset de fase 11 persiste la spec completa de todo RECHAZADO (carril A) y de todo retenido por JEV; para las aceptadas el hueco forense sigue abierto (confirmación del Auditor 10 t2_2 y A11-H08). Reparación propuesta: tabla diario changeset_spec con spec_sha256 + spec canónica comprimida, en el changeset que la acepta, con enmienda previa. Heredada íntegra por el Diseñador 12. · Cierre fase 12 (Diseñador 12, T-04/T-13): el diario changeset_spec (SCHEMA_V6) persiste la spec aceptada y la del aborto — qué entró por la puerta es una query (verificado: la spec del changeset #156 es recuperable por SELECT desde el diario; la del aborto de una spec sin operations también). | 2026-11-04 | fase 12+ | cerrada |
@@ -6101,6 +6132,7 @@ erDiagram
 | 2224 | BATOPT G: benchmarks patron/razonamiento/solape-proxy sin entrenar + caso P47 | 5 | aplicado | `5d64bf5c05… → 5bde851193…` |
 | 2225 | BATOPT molde12: nucleo con tanda dataset-completa (#2188-#2224); hijo fresco 72/72 medido en staging | 3 | aplicado | `5bde851193… → c5afd7a7c2…` |
 | 2226 | FIX12: re-anclar tareas molde11 (#2187) y molde12 (#2225) tras el reuso de task_id en el script derivado | 5 | aplicado | `c5afd7a7c2… → fd842d9569…` |
+| 2227 | AUD: evaluacion exhaustiva de calidad registrada (decision + 10 deudas), sin implementar arreglos | 4 | aplicado | `fd842d9569… → aa352ba651…` |
 
-Contadores al render: changesets **2226** · defect_log **76801** · views **16** · changeset_outcome **2144** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
+Contadores al render: changesets **2227** · defect_log **76801** · views **16** · changeset_outcome **2145** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
 

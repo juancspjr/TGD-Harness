@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `fd842d956941ac665bb98e3f0024839203690e5cde08cb3e4a03e36c3369aa48` · 261 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `aa352ba6513c087e4a2d5c81f0cb1b957053b6a1472f4e5b0c4531d78b0862d3` · 262 registros · 199 criterios verificables
 
 ## Índice
 
@@ -113,6 +113,7 @@
 | ADR-HQ-ATOMICIDAD | Atomicidad obligatoria: cada pedido se descompone en cambiosets atomicos con su sandbox y su prueba | accepted | 0 |
 | ADR-HQ-AUDIT-ACCIONABLE | Auditoria accionable: razonamiento con tasa y filtro sin-pasos, leyes citadas reales, glosario sin blanco y contador de propuestas | accepted | 0 |
 | ADR-HQ-AUDIT-FIX | Correcciones de la auditor?a externa: ramas N2, documentaci?n y script hu?rfano | accepted | 0 |
+| ADR-HQ-AUDITORIA-CALIDAD | Auditoria de calidad gobernada: evaluacion registrada, arreglos por slices posteriores | accepted | 0 |
 | ADR-HQ-BAT-REAL | Correccion gobernada del proof de bateria del ciclo frontend | accepted | 0 |
 | ADR-HQ-BAT-REAL-2 | Aclaracion del proof de bateria (supersedes ADR-HQ-BAT-REAL) | accepted | 0 |
 | ADR-HQ-BAT-SOLO-B | Batería: validate --solo por caso en P01/P06-P15 | accepted | 0 |
@@ -1370,6 +1371,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-06 · **Dominio:** arquitectura
 
 **Decisión.** Se corrigen las desviaciones medidas por los tres subagentes sin inventar datos: censo honesto de ramas por proceso, ADR visible en N2, 28 reglas PROMO_HUB y eliminaci?n del script fixtures.mjs inexistente. Las deudas con condici?n externa se escalan, no se cierran.
+
+## ADR-HQ-AUDITORIA-CALIDAD — Auditoria de calidad gobernada: evaluacion registrada, arreglos por slices posteriores
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** Evaluacion exhaustiva de calidad de gobernanza SIN implementar arreglos (documento estado/HQ_234/AUDITORIA_CALIDAD.md, mediciones read-only sobre BD viva y filesystem). Veredicto: la gobernanza es mas fuerte en lo que registra que en lo que se ve — cadena, contratos, bateria y nucleo cuadran a sha (96/96 modulos con contrato, nucleo==vivo motor y frontend, AGENTS==BD), y lo que falta es superficie honesta y aire en los techos. Hallazgos registrados como deudas firmadas (no amnistiadas, no corregidas en este changeset): 8 modulos a >94% de su techo (telemetry a 9 bytes), 2 huerfanos reales sin main ni importadores, sin vista/accion Motor en la UI (el motor esta activo pero disperso e invisible como identidad), 4 rutas HTTP de escritura sin consumidor, cache_access muerta en vivo, 2 tablas en cero sin proposito declarado, 'patrones' con dos universos (vault 30 vs BD 89), 61 modulos sin caso nominal y cobertura fina NO_MEDIDA, versiones de dataset sin registro en BD, y jev_receipts_v2 fuera de las listas canonicas. Cada deuda trae su slice propuesto en el documento; implementarlos requiere orden expresa posterior.
 
 ## ADR-HQ-BAT-REAL — Correccion gobernada del proof de bateria del ciclo frontend
 

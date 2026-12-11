@@ -1,0 +1,4 @@
+[CONFORME] auditoria medida: validate 72/72 VERDE, 96/96 modulos con contrato, nucleo==vivo (motor 96/96 y frontend 0 diffs), AGENTS==BD
+[CONFORME] hallazgos medidos: 8 modulos >94% de techo (telemetry 57335/57344), 2 huerfanos reales sin main/importadores, 4 rutas HTTP sin consumidor UI, cache_access=0 en vivo, vault=30 vs patterns activos=89, jev_receipts_v2 fuera de listas canonicas (0 menciones en tgd_common)
+[CONFORME] sandbox en copia: amend del registro (decision+10 deudas) con DEBT-UNSIGNED y GATE-PLAN VERDE en la copia
+BATERIA sandbox AUD: changeset vivo #2227 pendiente de amend
