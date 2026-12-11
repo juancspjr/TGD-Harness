@@ -1,0 +1,4 @@
+[CONFORME] node --check gateway/session.mjs y ui/views/session.mjs rc=0
+[CONFORME] UI 7431 sirve session.mjs nuevo desde disco (chip JEV sin secretos presente); los textos de etapa del flujo viven en el gateway y se veran tras reiniciarlo
+[CONFORME] etapas nivel 1 actualizadas a la arquitectura vigente: preflight menciona tgd_deps, decision menciona JEV, changeset copia verificada, check bateria con telemetria
+BATERIA sandbox flujo-actualizado: 2/2 conformes

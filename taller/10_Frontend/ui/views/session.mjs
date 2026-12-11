@@ -273,7 +273,7 @@ export function render(ctx) {
 
       <aside class="session-side">
         <section class="card">
-          <div class="row" style="justify-content:space-between"><h2 class="h-serif h-l">Métricas</h2><span class="badge">sin tokens/coste</span></div>
+          <div class="row" style="justify-content:space-between"><h2 class="h-serif h-l">Métricas</h2><span><span class="badge mono-s" id="session-jev">JEV …</span> <span class="badge">sin tokens/coste</span></span></div>
           <div class="sess-metrics" id="session-metrics" data-testid="session-metrics"><div class="skeleton">cargando métricas…</div></div>
           <p class="tiny dim" style="margin-top:8px">D-3: no se muestran tokens consumidos ni coste porque no hay fuente gobernada. Las métricas snapshot no fingen ser live.</p>
         </section>
@@ -1171,6 +1171,15 @@ export function mount(host, ctx) {
     if (initial) {
       seen = new Set(s.events.map((e) => e.id));
       updateLive(s);
+      // Estado JEV sin secretos (gateway /api/status): proveedor/modelo y si
+      // hay llave en el entorno del proceso; el valor jamas viaja a la UI.
+      api.get('/api/status', { scope: ctx.scope }).then((st) => {
+        const el = host.querySelector('#session-jev');
+        if (el && st.jev) el.textContent = `JEV ${st.jev.proveedor}/${st.jev.modelo} · ${st.jev.configurado ? 'configurado' : 'sin configurar'}`;
+      }).catch(() => {
+        const el = host.querySelector('#session-jev');
+        if (el) el.textContent = 'JEV sin dato';
+      });
       const modules = [...new Set(s.events.map((e) => e.module).filter(Boolean))].sort();
       moduleSel.innerHTML = `<option value="all">todos los módulos</option>${modules.map((m) => `<option value="${esc(m)}">${esc(m)}</option>`).join('')}`;
       await maybeSelectLatest();

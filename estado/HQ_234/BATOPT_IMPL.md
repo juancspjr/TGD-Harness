@@ -290,3 +290,29 @@ Veredicto por hipotesis del Propietario, medido en vivo (no de memoria):
   faro 0.9809 publicable (artifact FARO_V62_FINAL.json raiz de estado).
 - Cierre: validate 72/72 VERDE (GSH ec89675f?), faro 0.9809 publicable,
   build ce1bd086832f16db reproducible NO entrega.
+
+
+## Fase 7 (2026-12-11): verificacion Auditora/Sesion/Flujo + README humano
+
+- **Analisis por componente** en `AUDIT_SESSION_FLOW_ANALISIS.md` (verificado
+  contra APIs reales): casi todo Claro con fuente declarada; mejorables
+  menores anotados (espera del censo de glosario, enlace cruzado de
+  Necesidades, subtitulos del panel de mando).
+- **#2168 Flujo actualizado**: textos de etapa alineados a la arquitectura
+  vigente (tgd_deps antes de la spec, JEV en decision, copia verificada,
+  bateria telemetrica) + chip JEV sin secretos en Metricas de Sesion.
+  Gateway reiniciado por el lanzador completo y verificado en vivo:
+  /api/session sirve las etapas nuevas, CAP-02 gap con MAPA_AB_2168,
+  validate/faro verdes al GSH vivo. Sesion fresca: el ultimo evento es la
+  ultima fila real de la BD; entre acciones gobernadas no hay eventos que
+  inventar (SSE 10s + poll 5s medidos, sin atraso del mecanismo).
+- **README humano** en la raiz (`README.md`): presentacion para personas
+  basada en las vistas autogeneradas (03_Documentacion_Vistas) y la tarjeta
+  viva, con numeros de foto fechados y remision a verificar en UI/BD.
+- **FINAL14**: 102/102 pared 1066.4s (varianza de maquina compartida;
+  rango FINAL11-14: 861.7-1082.7s), suma pool 1775.7 worker-s, mediana 15.5s,
+  max 72.2s, 0 casos >120s, log sha 92604e0a? Orden de cierre repetido:
+  bateria -> artefactos desde VERDE -> regen (re-ancla) -> validate FINAL
+  VERDE sin mover GSH (NEW-02 post-bateria es el transitorio conocido).
+- Cierre: validate 72/72 VERDE (GSH a9b5b0a5?), faro 0.9809 publicable en
+  CLI y gateway, build abc3442f69db027f reproducible NO entrega.

@@ -2,7 +2,7 @@
 
 > Este documento describe `tgd_core.db`, la fuente única de verdad del Taller 3.0. Se genera desde la propia base (ADR-010): el esquema se lee con PRAGMA, no se recuerda de memoria.
 >
-> GLOBAL_STATE_HASH: `ec89675fc874e92dd542368466d7788b2b97ced50fb47bcac54d886b1f415c2b`
+> GLOBAL_STATE_HASH: `a9b5b0a5ddb5963031873ee4e2320ec613fa47b7a32b652a22a98fe9b2ce1eb8`
 
 ## El paradigma
 
@@ -21,7 +21,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 
 ## Esquema — tablas y columnas
 
-### `audit_findings` — 2506 fila(s)
+### `audit_findings` — 2507 fila(s)
 
 
 
@@ -53,7 +53,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | contenido | TEXT | — |
 | referencia | TEXT | — |
 
-### `audit_sessions` — 2718 fila(s)
+### `audit_sessions` — 2720 fila(s)
 
 
 
@@ -197,11 +197,11 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | capability_id | TEXT | PK |
 | op | TEXT | PK |
 
-### `changeset_outcome` — 2085 fila(s) al render de esta vista
+### `changeset_outcome` — 2086 fila(s) al render de esta vista
 
 denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin consulta de memoria (ADR-019; diario del juez). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
-### `changeset_spec` — 2003 fila(s)
+### `changeset_spec` — 2004 fila(s)
 
 
 
@@ -212,7 +212,7 @@ denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin con
 | spec_json | TEXT | — |
 | ts | TEXT | — |
 
-### `changesets` — 2167 fila(s) al render de esta vista
+### `changesets` — 2168 fila(s) al render de esta vista
 
 transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -231,7 +231,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | bytes | INTEGER | — |
 | finding_id | TEXT | — |
 
-### `checkpoint_blocks` — 5329 fila(s)
+### `checkpoint_blocks` — 5332 fila(s)
 
 
 
@@ -251,7 +251,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | policy_ref | TEXT | — |
 | created_at | TEXT | — |
 
-### `checkpoint_coverage` — 5333 fila(s)
+### `checkpoint_coverage` — 5336 fila(s)
 
 
 
@@ -315,7 +315,7 @@ criterios verificables con código estable, por decisión
 | firma | TEXT | — |
 | firmada_en | TEXT | — |
 
-### `decisions` — 505 fila(s)
+### `decisions` — 506 fila(s)
 
 Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 
@@ -353,7 +353,7 @@ observaciones del juez (diario; crece con cada validación). Contador vivo recal
 | recibo | TEXT | — |
 | estado | TEXT | — |
 
-### `dependencies` — 1766 fila(s)
+### `dependencies` — 1767 fila(s)
 
 grafo de impacto: aristas tipadas autoriza/implementa/valida/afecta/deriva; decaen con estado/motivo (event sourcing, ADR-015), jamás DELETE físico
 
@@ -477,7 +477,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | detalle | TEXT | — |
 | ts | TEXT | — |
 
-### `impact_analyses` — 45823 fila(s)
+### `impact_analyses` — 45909 fila(s)
 
 
 
@@ -571,7 +571,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | scope | TEXT | — |
 | proyecto_id | TEXT | — |
 
-### `preflight_rejects` — 333 fila(s)
+### `preflight_rejects` — 334 fila(s)
 
 
 
@@ -708,7 +708,7 @@ almacenes D1–D9 y particiones de D4, con escritor único
 | motivo | TEXT | — |
 | fecha | TEXT | — |
 
-### `tasks` — 1986 fila(s)
+### `tasks` — 1987 fila(s)
 
 
 
@@ -2198,6 +2198,7 @@ erDiagram
 | ADR-HQ-FLOW-BATTERY97 | tgd_taller_write | autoriza | active |
 | ADR-HQ-FLOW-CLARO | tgd_taller_write | autoriza | active |
 | ADR-HQ-FLOW-UX | tgd_taller_write | autoriza | active |
+| ADR-HQ-FLUJO-ACTUALIZADO | tgd_taller_write | autoriza | active |
 | ADR-HQ-FRESCO-DB | tgd_taller_write | autoriza | active |
 | ADR-HQ-FRONTEND-CICLO | tgd_taller_write | autoriza | active |
 | ADR-HQ-GO-DERIVA | tgd_taller_write | autoriza | active |
@@ -5999,6 +6000,7 @@ erDiagram
 | 2165 | BATOPT honestidad: sin checks fabricados (CAP-02 derivado, Sesion sin check inventado) + paginacion de propuestas 154 | 6 | aplicado | `a6e7765929… → 53c1f000cb…` |
 | 2166 | JEV-CFG: proveedor/modelo/endpoint gobernados por ssot_meta (precedencia entorno>meta>defaults); llave solo por entorno | 8 | aplicado | `53c1f000cb… → 1e118dc684…` |
 | 2167 | BATOPT molde: nucleo sincronizado con motor vivo (#2138-#2146) + frontend vivo; hijo fresco 72/72 medido en staging | 3 | aplicado | `1e118dc684… → ec89675fc8…` |
+| 2168 | BATOPT flujo: etapas nivel1/2 alineadas a la arquitectura vigente (tgd_deps/JEV/bateria telemetrica) + chip JEV en Sesion | 5 | aplicado | `ec89675fc8… → a9b5b0a5dd…` |
 
-Contadores al render: changesets **2167** · defect_log **76801** · views **16** · changeset_outcome **2085** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
+Contadores al render: changesets **2168** · defect_log **76801** · views **16** · changeset_outcome **2086** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
 

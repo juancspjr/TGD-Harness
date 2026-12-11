@@ -1,5 +1,5 @@
-GSH_CERTIFICADO: ec89675fc874e92dd542368466d7788b2b97ced50fb47bcac54d886b1f415c2b
-BATERIA: 102/102 conformes conformes RE-EJECUTADA tras BATOPT+Rust/Go/ancla/MWG (#2138-#2167; abortos #2140/#2143/#2149 registrados) (tgd_package.py --solo-pruebas default workers; log BATERIA_V62_FINAL13.log sha256 922f572eb37efe5673ed5c121b4e551562e595937c6017efb2f0c24924dac5ce; GSH ec89675fc874e92dd542368466d7788b2b97ced50fb47bcac54d886b1f415c2b)
+GSH_CERTIFICADO: a9b5b0a5ddb5963031873ee4e2320ec613fa47b7a32b652a22a98fe9b2ce1eb8
+BATERIA: 102/102 conformes conformes RE-EJECUTADA tras BATOPT+Rust/Go/ancla/MWG (#2138-#2168; abortos #2140/#2143/#2149 registrados) (tgd_package.py --solo-pruebas default workers; log BATERIA_V62_FINAL14.log sha256 92604e0a43adbad1502057ded7a7f7fcb8f4fd833fc6b6c061801dc1a4b85ddf; GSH a9b5b0a5ddb5963031873ee4e2320ec613fa47b7a32b652a22a98fe9b2ce1eb8)
 sha256 del zip: ver RECIBO_GITHUB_V40_233.json
 FRONTEND: taller/10_Frontend · 7431/7433 padre · 7432/7434 hijo · read-only
 ANCLA_0025: d60a1648951ced6c84fe670ff49e028e6016c510d94823487a2875a883677cb3

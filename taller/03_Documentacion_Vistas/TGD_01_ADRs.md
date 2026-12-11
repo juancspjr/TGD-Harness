@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `ec89675fc874e92dd542368466d7788b2b97ced50fb47bcac54d886b1f415c2b` · 231 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `a9b5b0a5ddb5963031873ee4e2320ec613fa47b7a32b652a22a98fe9b2ce1eb8` · 232 registros · 199 criterios verificables
 
 ## Índice
 
@@ -144,6 +144,7 @@
 | ADR-HQ-FLOW-BATTERY97 | Las 97 visibles en Flujo: cada prueba con su check, desde el artefacto de la corrida | accepted | 0 |
 | ADR-HQ-FLOW-CLARO | Flujo legible y veraz: etapas por defecto, strip con artefacto vencido declarado, rechazos traducidos | accepted | 0 |
 | ADR-HQ-FLOW-UX | Flujo entendible: intro guiada, evidencia a un clic y etiquetas llanas (solo presentación) | accepted | 0 |
+| ADR-HQ-FLUJO-ACTUALIZADO | Etapas del flujo alineadas con la arquitectura vigente (tgd_deps, JEV, bateria telemetrica) + chip JEV en Sesion | accepted | 0 |
 | ADR-HQ-FRESCO-DB | Base fresca: derivación FK-segura y micro-test autocontenido (DIAG/H06) | accepted | 0 |
 | ADR-HQ-FRONTEND-CICLO | Frontend y flujo en vivo: campos declarados, aristas explicadas y movimiento real | accepted | 0 |
 | ADR-HQ-GO-DERIVA | Grafo: derivar la arista usa tgd_go_extract -> tgd_common (OBS-2 tras #2160) | accepted | 0 |
@@ -1526,6 +1527,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** La vista Flujo gana la capa de lectura para quien no sabe nada (propuestas U1-U6 en estado/HQ_234/FLOW_UX_V62.md), sin tocar backend ni datos: intro guiada en 3 preguntas en el panel de etapas; tarjetas del strip clicables a su evidencia (validate/criteria a #/audit) con nombre de artefacto visible y sha en el titulo (el que ya servia metrics.check); niveles DFD con nombre llano conservando el id (N1 Procesos, N2 Procesos y modulos, N3 Modulos y archivos); tabla de Procesos agrupada TGD vs otros dominios sembrados con el criterio impreso; etiquetas de evento en llano en la estela y en el recorrido; badge de cambios sellados con el total vivo del snapshot. Verificado en navegador sobre 7431 (sandbox slice U): todo numero visible deriva de snapshot/metricas/artefactos ya servidos; nada nuevo se teclea.
+
+## ADR-HQ-FLUJO-ACTUALIZADO — Etapas del flujo alineadas con la arquitectura vigente (tgd_deps, JEV, bateria telemetrica) + chip JEV en Sesion
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** Las etapas del Flujo (nivel 1) y su proyeccion en Sesion describian el ciclo anterior a BATOPT: sin el paso de dependencias previo a la spec, sin JEV en la decision y con un check generico sin telemetria. Ahora los textos simples de etapa nombran el mecanismo real: preflight llega tras tgd_deps (la consulta obligatoria de la tarjeta), la decision se toma con JEV si esta configurado, el changeset se aplica sobre copia verificada y el check es la bateria con copias/subprocesos medidos. Ademas, la tarjeta de Metricas de Sesion muestra el estado JEV sin secretos (proveedor/modelo/configurado desde /api/status): el agente y la persona ven la misma configuracion gobernada (#2166) sin que ninguna llave viaje a la UI. Verificado: node --check en ambos archivos, la UI sirve el session.mjs nuevo desde disco y las etapas nuevas se sirven tras reiniciar el gateway (declarado).
 
 ## ADR-HQ-FRESCO-DB — Base fresca: derivación FK-segura y micro-test autocontenido (DIAG/H06)
 

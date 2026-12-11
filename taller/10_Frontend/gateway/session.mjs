@@ -383,10 +383,10 @@ import { cleanDeep } from './text.mjs';
 
 const FLOW_STAGES = [
   { id: 'propuesta', label: 'Propuesta', role: 'Propietario', simple: 'Alguien propone una mejora' },
-  { id: 'preflight', label: 'Preflight', role: 'Puerta', simple: 'La puerta revisa antes de aceptar' },
-  { id: 'decision', label: 'Decisión', role: 'Agente', simple: 'Se decide si se hace' },
-  { id: 'changeset', label: 'Changeset', role: 'Puerta', simple: 'La puerta aplica el cambio' },
-  { id: 'check', label: 'Check', role: 'Evidencia', simple: 'Una prueba comprueba el cambio' },
+  { id: 'preflight', label: 'Preflight', role: 'Puerta', simple: 'Antes: tgd_deps mira las dependencias; la puerta revisa antes de aceptar' },
+  { id: 'decision', label: 'Decisión', role: 'Agente', simple: 'Se decide si se hace (con JEV si está configurado)' },
+  { id: 'changeset', label: 'Changeset', role: 'Puerta', simple: 'La puerta aplica el cambio en una copia verificada' },
+  { id: 'check', label: 'Check', role: 'Evidencia', simple: 'La batería comprueba el cambio (copias y subprocesos medidos)' },
   { id: 'incident', label: 'Hallazgo', role: 'Auditoría', simple: 'Se encontró un problema' },
   { id: 'monitor', label: 'Monitor', role: 'Sesión', simple: 'Movimiento de la propia vista' },
 ];
