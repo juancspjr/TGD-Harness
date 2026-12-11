@@ -3,7 +3,8 @@
 # tgd_contract_scan.py — Contract-First: genera el contrato inicial de cada archivo
 # del motor escaneando el código con el AST de Python (ast.parse + ast.walk).
 # Cabecera de conexiones: sqlite3 -> tgd_core.db (escritura de contracts cuando se
-# invoca con --sincronizar; lectura con --verificar); ast -> archivos .py del motor.
+# invoca con --sincronizar; lectura con --verificar); ast -> archivos .py del motor;
+# tgd_rust_extract/tgd_go_extract -> crates/modulos de dominio declarados (ancla por perfil).
 # Autoriza: ADR-003 (contratos por archivo y Ley del Código), ADR-010 (SSoT).
 # Implementa: P3 (Contratos y sincronización) con generación automática de estructura.
 import argparse
@@ -19,6 +20,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tgd_common as C
+import tgd_go_extract
+import tgd_rust_extract
 import tgd_telemetry
 
 # Fase 13 (ADR-023, decisión del Propietario): techo de tamaño 48000→53248 B
@@ -298,6 +301,127 @@ def archivos_motor(directorio: str):
             yield os.path.join(directorio, f)
 
 
+# BATOPT A1 · ancla de dominio por perfil (Rust/Go): un proyecto hijo declara
+# sus raices de dominio en ssot_meta DOMINIO_EXTRAER_RAICES (JSON: lista de
+# {"raiz": "<relativa a la raiz del proyecto>", "lenguaje": "rust"|"go"}),
+# gobernado por meta_set en su propia puerta. Sin esa meta (el taller y todo
+# proyecto que no declara dominio) el ancla no genera nada: cero efecto.
+# PUERTA ABIERTA para otros lenguajes: nuevo extractor tgd_<lang>_extract con
+# extraer(raiz) -> {items, aristas, hash_superficie, archivos_sha256} +
+# entrada en este mapa + capacidad declarada. El resto (contratos, derivacion
+# al grafo, drift en F09, Atlas/deps) ya es generico sobre la tabla contracts.
+_EXTRACTORES_DOMINIO = {"rust": (tgd_rust_extract, "extractor-rust", ".rs"),
+                        "go": (tgd_go_extract, "extractor-go", ".go")}
+_SALTA_DIRS = {"target", "vendor", "node_modules", ".git", "__pycache__"}
+
+
+def _raices_dominio(conn):
+    fila = conn.execute("SELECT value FROM ssot_meta WHERE key='DOMINIO_EXTRAER_RAICES'").fetchone()
+    if not fila or not fila[0]:
+        return []
+    datos = json.loads(fila[0])
+    if not isinstance(datos, list):
+        raise RuntimeError("DOMINIO_EXTRAER_RAICES malformado: se espera una lista de {raiz, lenguaje}")
+    for e in datos:
+        if not isinstance(e, dict) or e.get("lenguaje") not in _EXTRACTORES_DOMINIO or not e.get("raiz"):
+            raise RuntimeError(f"DOMINIO_EXTRAER_RAICES entrada invalida: {e!r}")
+    return datos
+
+
+def _archivos_dominio(raiz_abs, ext):
+    out = []
+    for root, dirs, files in os.walk(raiz_abs):
+        dirs[:] = [d for d in dirs if d not in _SALTA_DIRS]
+        for f in sorted(files):
+            if f.endswith(ext):
+                out.append(os.path.join(root, f))
+    return sorted(out)
+
+
+def _contratos_dominio(conn, raiz_base):
+    """Contratos de archivos .rs/.go de las raices declaradas (misma tabla)."""
+    import datetime as _dt
+    out = []
+    for entrada in _raices_dominio(conn):
+        mod, generador, ext = _EXTRACTORES_DOMINIO[entrada["lenguaje"]]
+        raiz_abs = os.path.normpath(os.path.join(raiz_base, entrada["raiz"]))
+        if not os.path.isdir(raiz_abs):
+            continue
+        res = mod.extraer(raiz_abs)
+        por_archivo = {}
+        for d in res["items"]:
+            _clave_d = d["archivo"].replace(os.sep, "/")
+            if _clave_d.startswith("src/"):
+                _clave_d = _clave_d[4:]
+            por_archivo.setdefault(_clave_d, []).append(d)
+        # mapa modulo -> basename (Rust) y dir -> basenames (Go) para resolver
+        # solo aristas INTERNAS (las externas/std no son nodos del grafo).
+        modmap, dirmap = {}, {}
+        for ruta in _archivos_dominio(raiz_abs, ext):
+            rel = os.path.relpath(ruta, raiz_abs).replace(os.sep, "/")
+            if ext == ".rs":
+                _padre = os.path.dirname(rel.replace(os.sep, "/"))
+                partes = [p for p in _padre.split("/") if p not in ("", ".", "src")]
+                stem = os.path.splitext(os.path.basename(rel))[0]
+                ruta_mod = "::".join(partes + ([] if stem in ("lib", "main", "mod") else [stem])) or "crate"
+                modmap[ruta_mod if ruta_mod.startswith("crate") else f"crate::{ruta_mod}"] = os.path.basename(ruta)
+                modmap.setdefault("crate", os.path.basename(ruta)) if stem in ("lib", "main") else None
+            else:
+                dirmap.setdefault(os.path.dirname(rel).replace(os.sep, "/"), []).append(os.path.basename(ruta))
+        modulo_go = res.get("modulo") or ""
+        for ruta in _archivos_dominio(raiz_abs, ext):
+            rel = os.path.relpath(ruta, raiz_abs).replace(os.sep, "/")
+            # Clave del extractor: Rust relata desde src/ (parser.rs), Go desde
+            # la raiz del modulo (strkit/strkit.go). Normalizar quita src/.
+            clave = rel[4:] if (ext == ".rs" and rel.startswith("src/")) else rel
+            items = por_archivo.get(clave, por_archivo.get(rel, []))
+            campo = "modulo" if items and "modulo" in items[0] else "paquete"
+            sup = "\n".join(sorted(f"{d['kind']}:{d['nombre']}@{d[campo]}" for d in items))
+            conex = {mod.__name__.split(".")[-1] + ".py"}
+            for a in res["aristas"]:
+                if a.get("archivo", "").replace(os.sep, "/") not in (rel, clave):
+                    continue
+                if ext == ".rs" and a.get("tipo") == "use":
+                    hacia = a["hacia"].lstrip(":")
+                    desde = a.get("desde", "")
+                    if hacia.startswith("crate::"):
+                        destino = hacia
+                    elif hacia.startswith("self::"):
+                        destino = desde + "::" + hacia[6:] if desde else hacia[6:]
+                    elif hacia.startswith("super::"):
+                        n_sup = 0
+                        while hacia.startswith("super::"):
+                            n_sup += 1; hacia = hacia[7:]
+                        base = desde.split("::")[:-n_sup] if n_sup else desde.split("::")
+                        destino = "::".join(base + [hacia] if hacia else base)
+                    else:
+                        continue
+                    if destino in modmap:
+                        conex.add(modmap[destino])
+                elif ext == ".go" and a.get("clase") == "interno":
+                    sub = a["hacia"][len(modulo_go) + 1:] if modulo_go and a["hacia"].startswith(modulo_go) else a["hacia"]
+                    conex.update(dirmap.get(sub.replace(os.sep, "/"), []))
+            tam = os.path.getsize(ruta)
+            out.append({
+                "ruta_archivo": C.canon(os.path.relpath(ruta, os.path.dirname(C.DB_PATH))),
+                "limite_tamano": max(57344, tam),
+                "limite_exports": max(34, len(items)),
+                "limite_fanout": max(8, len(conex)),
+                "simbolos": "\n".join(sorted(f"{d['kind']} {d['nombre']}" for d in items)),
+                "conexiones": "\n".join(sorted(conex)),
+                "refs_nivel1": "",
+                "version": 1,
+                "hash_codigo": hashlib.sha256(sup.encode()).hexdigest(),
+                "generador": generador,
+                "ts_sincronizado": _dt.date.today().isoformat(),
+                "n_simbolos": len(items),
+                "n_conexiones": len(conex),
+                "tiene_cabecera": True,
+                "tamano": tam,
+            })
+    return out
+
+
 def validar_limites(contrato: dict):
     """Cotejo de los límites del contrato (FILE_TOO_LARGE / CONTRACT_FANOUT_EXCEEDED /
     HEADER_LINE_MISSING). Deviene lista de defectos; vacía = conforme."""
@@ -347,6 +471,20 @@ def sincronizar(conn, directorio: str, log=print):
         vivos.add(c["ruta_archivo"])
         log(f"   [CONTRATO] {c['ruta_archivo']}: {c['n_simbolos']} símbolos, "
             f"{c['n_conexiones']} conexiones, refs N1: {c['refs_nivel1'] or '(ninguna)'}")
+    # Ancla de dominio por perfil (BATOPT A1): contratos .rs/.go de las raices
+    # declaradas en DOMINIO_EXTRAER_RAICES; sin meta declarada no genera nada.
+    for c in _contratos_dominio(conn, os.path.dirname(os.path.dirname(C.DB_PATH))):
+        conn.execute(
+            "INSERT OR REPLACE INTO contracts (ruta_archivo, limite_tamano, limite_exports, limite_fanout, "
+            "simbolos, conexiones, refs_nivel1, version, hash_codigo, generador, ts_sincronizado) "
+            "VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            (c["ruta_archivo"], c["limite_tamano"], c["limite_exports"], c["limite_fanout"],
+             c["simbolos"], c["conexiones"], c["refs_nivel1"], c["version"], c["hash_codigo"],
+             c["generador"], c["ts_sincronizado"]))
+        filas += 1
+        vivos.add(c["ruta_archivo"])
+        log(f"   [CONTRATO-DOMINIO] {c['ruta_archivo']}: {c['n_simbolos']} símbolos, "
+            f"{c['n_conexiones']} conexiones, generador {c['generador']}")
     # Retiro por event sourcing (herencia agnóstica v11.1): sin ejecutor,
     # retirar un script del motor dejaría un CONTRACT_ORPHAN eterno y el
     # manifiesto rehusaría re-firmar (A9-D07) — el drift prometía "retirar por
@@ -372,8 +510,21 @@ def verificar(conn, directorio: str, log=print):
                           f"(hash almacenado {almacenados[c['ruta_archivo']][:12]}… ≠ actual {c['hash_codigo'][:12]}…)")
         else:
             ok += 1
+    # Ancla de dominio (BATOPT A1): mismo cotejo para .rs/.go declarados; sus
+    # filas no cuentan como huerfanas Python (las caza el retiro de dominio).
+    _dom = _contratos_dominio(conn, os.path.dirname(os.path.dirname(C.DB_PATH)))
+    _dom_rutas = set()
+    for c in _dom:
+        _dom_rutas.add(c["ruta_archivo"])
+        if c["ruta_archivo"] not in almacenados:
+            drifts.append(f"CONTRACT_MISSING: {c['ruta_archivo']} sin contrato almacenado (dominio)")
+        elif almacenados[c["ruta_archivo"]] != c["hash_codigo"]:
+            drifts.append(f"CONTRACT_DRIFT: {c['ruta_archivo']} cambió sin sincronizar contrato (dominio; "
+                          f"hash almacenado {almacenados[c['ruta_archivo']][:12]}… ≠ actual {c['hash_codigo'][:12]}…)")
+        else:
+            ok += 1
     huerfanos = set(almacenados) - {os.path.relpath(r, os.path.dirname(C.DB_PATH)).replace(os.sep, "/")
-                                    for r in archivos_motor(directorio)}
+                                    for r in archivos_motor(directorio)} - _dom_rutas
     for r in sorted(huerfanos):
         drifts.append(f"CONTRACT_ORPHAN: contrato de {r} sin archivo vivo (retirar por event sourcing)")
     # #95 ? guard de NO-REGRESI?N del frente de adaptadores (meta m?vil).

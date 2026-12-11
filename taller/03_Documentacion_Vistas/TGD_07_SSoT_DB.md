@@ -2,7 +2,7 @@
 
 > Este documento describe `tgd_core.db`, la fuente única de verdad del Taller 3.0. Se genera desde la propia base (ADR-010): el esquema se lee con PRAGMA, no se recuerda de memoria.
 >
-> GLOBAL_STATE_HASH: `a0a1efd2257743f925d3a677c4800d4aeccbd49e61f6a645f5a3d45fe3888f42`
+> GLOBAL_STATE_HASH: `a6e7765929fd25ebf4574bf7c0a8d349a26911ebe238f9957839cfa38799ab86`
 
 ## El paradigma
 
@@ -21,7 +21,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 
 ## Esquema — tablas y columnas
 
-### `audit_findings` — 2498 fila(s)
+### `audit_findings` — 2503 fila(s)
 
 
 
@@ -53,7 +53,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | contenido | TEXT | — |
 | referencia | TEXT | — |
 
-### `audit_sessions` — 2702 fila(s)
+### `audit_sessions` — 2712 fila(s)
 
 
 
@@ -106,7 +106,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | estado | TEXT | — |
 | ts | TEXT | — |
 
-### `cache_entries` — 4 fila(s)
+### `cache_entries` — 5 fila(s)
 
 
 
@@ -197,11 +197,11 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | capability_id | TEXT | PK |
 | op | TEXT | PK |
 
-### `changeset_outcome` — 2077 fila(s) al render de esta vista
+### `changeset_outcome` — 2082 fila(s) al render de esta vista
 
 denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin consulta de memoria (ADR-019; diario del juez). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
-### `changeset_spec` — 1995 fila(s)
+### `changeset_spec` — 2000 fila(s)
 
 
 
@@ -212,7 +212,7 @@ denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin con
 | spec_json | TEXT | — |
 | ts | TEXT | — |
 
-### `changesets` — 2159 fila(s) al render de esta vista
+### `changesets` — 2164 fila(s) al render de esta vista
 
 transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -231,7 +231,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | bytes | INTEGER | — |
 | finding_id | TEXT | — |
 
-### `checkpoint_blocks` — 5305 fila(s)
+### `checkpoint_blocks` — 5320 fila(s)
 
 
 
@@ -251,7 +251,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | policy_ref | TEXT | — |
 | created_at | TEXT | — |
 
-### `checkpoint_coverage` — 5309 fila(s)
+### `checkpoint_coverage` — 5324 fila(s)
 
 
 
@@ -265,7 +265,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | sha256 | TEXT | — |
 | n_items | INTEGER | — |
 
-### `contracts` — 92 fila(s)
+### `contracts` — 93 fila(s)
 
 contratos por archivo generados por AST (ADR-003, F09)
 
@@ -315,7 +315,7 @@ criterios verificables con código estable, por decisión
 | firma | TEXT | — |
 | firmada_en | TEXT | — |
 
-### `decisions` — 497 fila(s)
+### `decisions` — 502 fila(s)
 
 Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 
@@ -353,7 +353,7 @@ observaciones del juez (diario; crece con cada validación). Contador vivo recal
 | recibo | TEXT | — |
 | estado | TEXT | — |
 
-### `dependencies` — 1750 fila(s)
+### `dependencies` — 1760 fila(s)
 
 grafo de impacto: aristas tipadas autoriza/implementa/valida/afecta/deriva; decaen con estado/motivo (event sourcing, ADR-015), jamás DELETE físico
 
@@ -399,7 +399,7 @@ alfabetos cerrados de literales de dominio
 | ref_decision | TEXT | — |
 | estado | TEXT | — |
 
-### `entities` — 684 fila(s)
+### `entities` — 685 fila(s)
 
 
 
@@ -463,7 +463,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | estado | TEXT | — |
 | motivo | TEXT | — |
 
-### `graph_derivations` — 212 fila(s)
+### `graph_derivations` — 214 fila(s)
 
 
 
@@ -477,7 +477,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | detalle | TEXT | — |
 | ts | TEXT | — |
 
-### `impact_analyses` — 45015 fila(s)
+### `impact_analyses` — 45527 fila(s)
 
 
 
@@ -571,7 +571,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | scope | TEXT | — |
 | proyecto_id | TEXT | — |
 
-### `preflight_rejects` — 327 fila(s)
+### `preflight_rejects` — 329 fila(s)
 
 
 
@@ -611,7 +611,7 @@ metadatos del SSoT (versión, hash global publicado, fundación)
 | key | TEXT | PK |
 | value | TEXT | — |
 
-### `store_records` — 69 fila(s)
+### `store_records` — 70 fila(s)
 
 registros de almacén §9 con su composición gramatical
 
@@ -708,7 +708,7 @@ almacenes D1–D9 y particiones de D4, con escritor único
 | motivo | TEXT | — |
 | fecha | TEXT | — |
 
-### `tasks` — 1978 fila(s)
+### `tasks` — 1983 fila(s)
 
 
 
@@ -1761,6 +1761,7 @@ erDiagram
 | ADR-071 | CRIT:LEY9-L7 | deriva | active |
 | ADR-071 | CRIT:LEY9-L8 | deriva | active |
 | ADR-071 | CRIT:LEY9-L9 | deriva | active |
+| ADR-071 | tgd_go_extract.py | autoriza | active |
 | ADR-071 | tgd_rust_extract.py | autoriza | active |
 | ADR-072 | CRIT:AGENTS-DOMINIO-C4 | deriva | active |
 | ADR-072 | CRIT:AGENTS-NUCLEO-C3 | deriva | active |
@@ -2151,6 +2152,7 @@ erDiagram
 | ADR-HQ-ADV-LOADONCE | tgd_taller_write | autoriza | active |
 | ADR-HQ-ADV-MUTA | tgd_taller_write | autoriza | active |
 | ADR-HQ-AMEND-PRELOAD | tgd_taller_write | autoriza | active |
+| ADR-HQ-ANCLA-DOMINIO | tgd_taller_write | autoriza | active |
 | ADR-HQ-ARBOL-COMPARTIDO | tgd_taller_write | autoriza | active |
 | ADR-HQ-AST-CACHE | tgd_contract_scan.py | implementa | active |
 | ADR-HQ-AST-CACHE | tgd_taller_write | autoriza | active |
@@ -2198,6 +2200,9 @@ erDiagram
 | ADR-HQ-FLOW-UX | tgd_taller_write | autoriza | active |
 | ADR-HQ-FRESCO-DB | tgd_taller_write | autoriza | active |
 | ADR-HQ-FRONTEND-CICLO | tgd_taller_write | autoriza | active |
+| ADR-HQ-GO-DERIVA | tgd_taller_write | autoriza | active |
+| ADR-HQ-GO-EXTRACTOR | tgd_go_extract.py | autoriza | active |
+| ADR-HQ-GO-EXTRACTOR | tgd_taller_write | autoriza | active |
 | ADR-HQ-HANDOFF-HEAD | tgd_taller_write | autoriza | active |
 | ADR-HQ-HASH-STREAM | tgd_taller_write | autoriza | active |
 | ADR-HQ-IMPACT-1PASS | tgd_taller_write | autoriza | active |
@@ -2208,8 +2213,10 @@ erDiagram
 | ADR-HQ-MOLDE-SYNC-BATOPT | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT2 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT3 | tgd_taller_write | autoriza | active |
+| ADR-HQ-MOLDE-SYNC-BATOPT4 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-V62 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-VIVO | tgd_taller_write | autoriza | active |
+| ADR-HQ-MWG-TABLES | tgd_taller_write | autoriza | active |
 | ADR-HQ-NEC-COBERTURA-2063 | N-COBERTURA | autoriza | active |
 | ADR-HQ-NEC-CONTRATOS-DOMINIO-2063 | N-CONTRATOS-DOMINIO | autoriza | active |
 | ADR-HQ-NEC-EVIDENCIA-FRESCA-2063 | N-EVIDENCIA-FRESCA | autoriza | active |
@@ -2883,6 +2890,8 @@ erDiagram
 | tgd_connections_index.py | tgd_common.py | usa | active |
 | tgd_context_judge.py | tgd_roles.py | usa | active |
 | tgd_contract_scan.py | tgd_common.py | usa | active |
+| tgd_contract_scan.py | tgd_go_extract.py | usa | active |
+| tgd_contract_scan.py | tgd_rust_extract.py | usa | active |
 | tgd_contract_scan.py | tgd_telemetry.py | usa | active |
 | tgd_cycle_audit.py | tgd_audit.py | usa | active |
 | tgd_cycle_audit.py | tgd_common.py | usa | active |
@@ -2922,6 +2931,7 @@ erDiagram
 | tgd_generate_estado.py | tgd_common.py | usa | active |
 | tgd_generate_project_docs.py | tgd_common.py | usa | active |
 | tgd_generate_views.py | tgd_common.py | usa | active |
+| tgd_go_extract.py | tgd_common.py | usa | active |
 | tgd_graph.py | tgd_common.py | usa | active |
 | tgd_graph.py | tgd_spec_gob.py | usa | active |
 | tgd_init.py | tgd_common.py | usa | active |
@@ -3650,6 +3660,7 @@ erDiagram
 | tgd_generate_estado.py | almacen_logico | generate-estado | Generador determinista de la documentación de estado epistémico por capacidad (5 clases cerradas, anclas GSH/firma/changeset máximo, digest por sección, --verificar FRESCO/STALE). Lectura renderizada de la base y del manifiesto vigente; no escribe en la base (no es publicación). | ADR-028 |
 | tgd_generate_project_docs.py | almacen_logico | generate-project-docs | Herramienta del motor declarada como entidad (precedente ADR-012 -autoriza-> tgd_validate.py, H06): el generador de expedientes de proyecto — documentación de dominio (PROYECTO_*.md + VERIFICACION_*.md) como función pura del SSoT para CUALQUIER decisión (--decision <ID>): dominio descubierto por tablas, determinismo render doble, cotejo SQL exacto. Herencia agnóstica v11.1 absorbida del demostrador comercial. | ADR-010 |
 | tgd_generate_views.py | almacen_logico | Módulo del motor (contrato v1 · 13 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-001 de contracts.refs_nivel1. | ADR-001 |
+| tgd_go_extract.py | almacen_logico | CAP:EXTRACTOR_GO_STDLIB | Herramienta externa declarada ante el gate de absorción (capability_declare): Extractor estructural Go stdlib canary: items/imports + hash de superficie por archivo (sintetico 9/9, fixtures reales 16/17 vs grep); sin activacion de ancla de dominio aun. | ADR-HQ-GO-EXTRACTOR |
 | tgd_graph.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-033 | ADR-033 |
 | tgd_init.py | almacen_logico | Módulo del motor (contrato v1 · 1 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-001 de contracts.refs_nivel1. | ADR-001 |
 | tgd_instrument_check.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-007 ADR-023 PDR-011 | ADR-007 |
@@ -5971,6 +5982,11 @@ erDiagram
 | 2157 | BATOPT Rust R1: extractor tgd_rust_extract (canary CAP:EXTRACTOR_RUST_STDLIB) + caso P39; denominador 100->101 | 5 | aplicado | `6addda8424… → 062533a03f…` |
 | 2158 | BATOPT Rust R1b: extractor usa tgd_common.file_sha256 (hijo fresco H07 71/72 -> 72/72 medido) | 5 | aplicado | `062533a03f… → c3515403c9…` |
 | 2159 | BATOPT molde: nucleo sincronizado con motor vivo (#2138-#2146) + frontend vivo; hijo fresco 72/72 medido en staging | 3 | aplicado | `c3515403c9… → a0a1efd225…` |
+| 2160 | BATOPT Go G1: extractor tgd_go_extract (canary CAP:EXTRACTOR_GO_STDLIB) + caso P40; denominador 101->102 | 5 | aplicado | `a0a1efd225… → 866c52ba94…` |
+| 2161 | BATOPT Go G1b grafo: contract_sync raiz deriva usa go_extract->common (OBS-2 tras #2160) | 5 | aplicado | `866c52ba94… → 527ba1c210…` |
+| 2162 | BATOPT A1: ancla de contratos de dominio Rust/Go por perfil (meta DOMINIO_EXTRAER_RAICES, sin efecto sin declarar) | 5 | aplicado | `527ba1c210… → 5b44860bef…` |
+| 2163 | BATOPT MWG: tablas Flujo/Atlas segun guia responsive-table (caption, region tabindex, scope, sticky, container) | 6 | aplicado | `5b44860bef… → f9ea9e6a08…` |
+| 2164 | BATOPT molde: nucleo sincronizado con motor vivo (#2138-#2146) + frontend vivo; hijo fresco 72/72 medido en staging | 3 | aplicado | `f9ea9e6a08… → a6e7765929…` |
 
-Contadores al render: changesets **2159** · defect_log **76801** · views **16** · changeset_outcome **2077** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
+Contadores al render: changesets **2164** · defect_log **76801** · views **16** · changeset_outcome **2082** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
 

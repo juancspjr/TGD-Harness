@@ -677,7 +677,7 @@
     "tgd_ciclo.py": 3,
     "tgd_common.py": 5,
     "tgd_connections_index.py": 1,
-    "tgd_contract_scan.py": 2,
+    "tgd_contract_scan.py": 3,
     "tgd_debt_governance.py": 1,
     "tgd_delivery.py": 1,
     "tgd_diagnostic_check.py": 6,

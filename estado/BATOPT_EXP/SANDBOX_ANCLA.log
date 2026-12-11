@@ -1,0 +1,12 @@
+baseline sin meta (copia): rc=1 ['[ROJO] F09    [CUMPLIMIENTO] Caja negra de contratos (generador AST)', 'VEREDICTO: ROJO — 0/1 verificaciones conformes, 1 defecto(s) bloqueante(s)']
+baseline interim: rc=1 (0 si ya gobernado; drift de los propios edits si aun no)
+meta declarada en copia: rc=0 True
+preflight-en-copia: rc=0 ['   "CONSTRUCTOR-NID-ABORTO",']
+amend-en-copia: rc=0 ['[TX] COMMIT · changeset #2162 · 5 operaciones · hash final: 0472006d77dd9e6c5963ca70d1f8b52d2bfd5059d053081a7837a0b551eb169e']
+con dominio anclado (copia): rc=0 ['VEREDICTO: VERDE — 4/4 verificaciones conformes, 0 defecto(s) bloqueante(s)']
+grafo copia: ['contratos_dominio: 6', 'edges_dominio: 8']
+drift plantado en .rs (copia): rc=1 ['[ROJO] F09    [CUMPLIMIENTO] Caja negra de contratos (generador AST)', 'VEREDICTO: ROJO — 0/1 verificaciones conformes, 1 defecto(s) bloqueante(s)']
+[CONFORME] drift de superficie .rs cazado por F09 y por el scan con ruta de dominio: ['   [DRIFT] CONTRACT_DRIFT: ../dominio_rs/src/parser.rs cambió sin sincronizar contrato (dominio; hash almacenado 600e4ee5baaa… ≠ actual 084cd2aeef2f…)']
+restaurado (copia): rc=0 ['VEREDICTO: VERDE — 1/1 verificaciones conformes, 0 defecto(s) bloqueante(s)']
+[CONFORME] ancla: sin meta no-op, con meta contratos+grafo, drift caza y restaura
+BATERIA sandbox ancla dominio: 2/2 conformes

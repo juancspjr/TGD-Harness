@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010). Las figuras .mermaid acompañan a este documento en `mermaid/` (junto a esta vista) y su render exitoso valida que cada fuente parsea y cierra.
 >
-> GLOBAL_STATE_HASH: `a0a1efd2257743f925d3a677c4800d4aeccbd49e61f6a645f5a3d45fe3888f42` · 100 rutas activas en figuras · 100 rutas activas en diccionario · 169 átomos · 69 registros de almacén
+> GLOBAL_STATE_HASH: `a6e7765929fd25ebf4574bf7c0a8d349a26911ebe238f9957839cfa38799ab86` · 100 rutas activas en figuras · 100 rutas activas en diccionario · 169 átomos · 70 registros de almacén
 
 ## Nivel 0 — el taller y su contexto
 
@@ -723,10 +723,11 @@ flowchart TB
 | tgd_taller_write | `file:10_Frontend/ui/graph.mjs` | `{"sha256": "122569aecdd337407a3e61c0a3f04a8c8af808e4bf1bb3967e8e41cd1ada4291", "changeset_id": 2064, "motivo": "hit-test de aristas en Atlas", "ref_decision": "ADR-HQ-FRONTEND-CICLO"}` |
 | tgd_taller_write | `file:10_Frontend/ui/help.mjs` | `{"sha256": "5233b65f6625d40ce4a39fe93d25126409ca3986927501f7f5d859aba48f7246", "changeset_id": 2146, "motivo": "ejemplos Bueno/Malo de bateria con denominador vigente 100 (100/100 y 99/100)", "ref_decision": "ADR-HQ-BATOPT-FRONTEND"}` |
 | tgd_taller_write | `file:10_Frontend/ui/hierarchy.mjs` | `{"sha256": "3ed55aaf17c420fcc284b572575343e615d78f5b0943bd45dfd1223a94595866", "changeset_id": 2064, "motivo": "N1 lleva composicion/sha/fecha/enlace declarados", "ref_decision": "ADR-HQ-FRONTEND-CICLO"}` |
+| tgd_taller_write | `file:10_Frontend/ui/styles.css` | `{"sha256": "656e01ef9b0785debbb6133be85fc64bd18fb11f3bff954ad29b733b211c0af6", "changeset_id": 2163, "motivo": "table-wrap container-type + thead sticky + caption (guia responsive-table MWG)", "ref_decision": "ADR-HQ-MWG-TABLES"}` |
 | tgd_taller_write | `file:10_Frontend/ui/ui.mjs` | `{"sha256": "672a670e0464ab98d9fe7f02f4e3f7b011a79a3d65b001b088e55f3d097104df", "changeset_id": 2018, "motivo": "shortDate usa Intl con la zona del navegador; zoneLabel expone la zona detectada", "ref_decision": "ADR-HQ-UI-ZONE"}` |
-| tgd_taller_write | `file:10_Frontend/ui/views/atlas.mjs` | `{"sha256": "eb23359bfd8b119e7efa531806ca2f4b25c8c2e3d57b463f521c8debec9f8a3c", "changeset_id": 2155, "motivo": "inspector por direccion (depsOf) + transitivos/horizontales + copiar comando tgd_deps + Enter abre nodo + deep-link ?nodo=", "ref_decision": "ADR-HQ-ATLAS-DEPS"}` |
+| tgd_taller_write | `file:10_Frontend/ui/views/atlas.mjs` | `{"sha256": "e201ab799dfcbd7b91b5674dfb4fc96f52446b0f710bb9040abcc77257eefb7f", "changeset_id": 2163, "motivo": "lista accesible: caption + region tabindex + scope=col en tabla envuelta", "ref_decision": "ADR-HQ-MWG-TABLES"}` |
 | tgd_taller_write | `file:10_Frontend/ui/views/audit.mjs` | `{"sha256": "b0f771bad43c8a3649b5ed1aebc13099e2ad1c17024e862f51cf70d5aa6bed9a", "changeset_id": 2064, "motivo": "tabla de propuestas con 9 columnas declaradas y sha", "ref_decision": "ADR-HQ-FRONTEND-CICLO"}` |
-| tgd_taller_write | `file:10_Frontend/ui/views/flow.mjs` | `{"sha256": "992652b5e848a902726678381a33e03c697807949bb3980446db1a5f5adf916b", "changeset_id": 2146, "motivo": "panel bateria: titulo/summary sin denominador fijo, columnas copias/subprocesos del artefacto, BAT_CHECK P36-P38, grupo BATOPT", "ref_decision": "ADR-HQ-BATOPT-FRONTEND"}` |
+| tgd_taller_write | `file:10_Frontend/ui/views/flow.mjs` | `{"sha256": "023caa38fb3d960ebc04c238ef0f20967fb2288c9891d1ed4691f207021fec5f", "changeset_id": 2163, "motivo": "tabla bateria: caption + region tabindex + scope=col (guia responsive-table MWG)", "ref_decision": "ADR-HQ-MWG-TABLES"}` |
 | tgd_taller_write | `file:10_Frontend/ui/views/session.mjs` | `{"sha256": "71c6678a2f6413f858db8838e58d1e2197e0284a5f5a4a939c3f741053bc2772", "changeset_id": 2059, "motivo": "cobertura de procesos con censo honesto de ramas; t?tulo niveles 1-3", "ref_decision": "ADR-HQ-AUDIT-FIX"}` |
 | tgd_taller_write | `file:instalador/nucleo/10_Frontend/package.json` | `{"sha256": "c042add1371dd288374b685d60e4808e2df122540a3fa59392c35aaecf35fa2f", "changeset_id": 2059, "motivo": "quitar script fixtures.mjs inexistente", "ref_decision": "ADR-HQ-AUDIT-FIX"}` |
 | tgd_taller_write | `file:taller/10_Frontend/ui/glossary.mjs` | `{"sha256": "8f5eafb4aba655c0f08d4be278dbb5f6e0c19b662a90aadead4559bf99304fac", "changeset_id": 2103, "motivo": "glosario sin denominador congelado (70 checks rancio fuera)", "ref_decision": "ADR-HQ-FLOW-CLARO"}` |

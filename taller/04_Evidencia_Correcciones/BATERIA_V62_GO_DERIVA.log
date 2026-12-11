@@ -1,0 +1,7 @@
+[CONFORME] antes (vivo tras #2160): validate OBS-2 ROJO - CONEXIONES SIN ARISTA: 1 (tgd_go_extract -> modulo comun); la conexion ya esta en el contrato sincronizado y falta derivar la arista usa (patron #2142/#2150)
+BATERIA sandbox deriva Go: 2/2 conformes
+GO-DERIVA sandbox en copia: spec #2161 gsh=866c52ba9401
+preflight-en-copia: rc=0 ['   "CONSTRUCTOR-NID-ABORTO",', '   "CRIT:USAGE_VEREDICTO_JUEZ",']
+amend-en-copia: rc=0 ['[TX] COMMIT · changeset #2161 · 5 operaciones · hash final: 527ba1c21054aa8d1f076eaa7fbcbb390422972ea2de111876d3b23b344100ee']
+validate-OBS2-en-copia: rc=0 ['VEREDICTO: VERDE — 1/1 verificaciones conformes, 0 defecto(s) bloqueante(s)']
+[CONFORME] amend de deriva aplicado en copia y OBS-2 re-ejecutado alli (ver lineas previas)

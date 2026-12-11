@@ -57,7 +57,7 @@ export function render(ctx) {
       <p class="tiny dim" style="margin-bottom:8px">Cada prueba ataca una <strong>copia desechable</strong> y exige que la mentira dispare. «Check que ejercita» es el gate que esa prueba pone a prueba: donde dice <em>solo</em>, el validate corrió únicamente ese check (la aserción es de un defecto concreto); donde dice <em>completo</em>, corrió los 72 (la aserción es de verde total o de conteos). El resultado sale del artefacto de la última corrida, no de un número tecleado. «Copias» y «subprocs.» cuentan el mecanismo de cada prueba en esa corrida: es la telemetría que gobierna el coste de la batería.</p>
       <details id="battery-details">
         <summary class="mono-s">verlas una por una</summary>
-        <div class="table-wrap" style="margin-top:8px"><table><thead><tr><th>resultado</th><th>prueba</th><th>qué ataca</th><th>check que ejercita</th><th>copias</th><th>subprocs.</th><th>segundos</th></tr></thead><tbody id="battery-rows"><tr><td colspan="7" class="skeleton">cargando…</td></tr></tbody></table></div>
+        <div class="table-wrap" role="region" aria-label="Pruebas de la batería" tabindex="0" style="margin-top:8px"><table><caption>Pruebas de la batería — resultado, mecanismo y coste de la última corrida</caption><thead><tr><th scope="col">resultado</th><th scope="col">prueba</th><th scope="col">qué ataca</th><th scope="col">check que ejercita</th><th scope="col">copias</th><th scope="col">subprocs.</th><th scope="col">segundos</th></tr></thead><tbody id="battery-rows"><tr><td colspan="7" class="skeleton">cargando…</td></tr></tbody></table></div>
       </details>
     </section>
 

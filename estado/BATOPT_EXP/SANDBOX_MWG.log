@@ -1,0 +1,8 @@
+[CONFORME] ui\views\flow.mjs: servido==disco True marcaMWG=True
+[CONFORME] ui\views\atlas.mjs: servido==disco True marcaMWG=True
+[CONFORME] ui\styles.css: servido==disco True marcaMWG=True
+contraste ui\views\flow.mjs: caption=True scope_col=True region=True tabindex0=True
+contraste ui\views\atlas.mjs: caption=True scope_col=True region=True tabindex0=True
+contraste styles.css: sticky=True container=True
+[CONFORME] tablas segun guia responsive-table de Modern Web Guidance (caption+region+scope+sticky+container)
+BATERIA sandbox MWG tablas: 2/2 conformes

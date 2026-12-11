@@ -1,0 +1,6 @@
+---
+import Panel from '../components/Panel.svelte';
+import { getCollection } from 'astro:content';
+const posts = await getCollection('blog');
+---
+<html><body><Panel title="Hola" /><h1>Blog</h1></body></html>

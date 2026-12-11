@@ -717,6 +717,59 @@ def _p39_rust_extractor():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def _p40_go_extractor():
+    """BATOPT P40 · canary CAP:EXTRACTOR_GO_STDLIB: el extractor del motor
+    sobre un modulo Go temporal encuentra exactamente los items esperados
+    (verdad por construccion), clasifica imports std/interno, su hash de
+    superficie no se mueve con comentarios y si al renombrar un metodo."""
+    import importlib.util
+    tmp, copia = _copia()
+    try:
+        root = os.path.join(tmp, "mod_p40")
+        os.makedirs(os.path.join(root, "strkit"))
+        os.makedirs(os.path.join(root, "cmd", "strkit"))
+        with open(os.path.join(root, "go.mod"), "w", encoding="utf-8") as f:
+            f.write("module example.com/strkit\n\ngo 1.21\n")
+        lib = os.path.join(root, "strkit", "strkit.go")
+        with open(lib, "w", encoding="utf-8") as f:
+            f.write("package strkit\n\nimport \"strings\"\n\n"
+                    "const DefaultSep = \"-\"\n"
+                    "type StringKit struct{ Sep string }\n"
+                    "func New(sep string) *StringKit { return &StringKit{Sep: sep} }\n"
+                    "func (s *StringKit) Upper(v string) string { return strings.ToUpper(v) }\n")
+        with open(os.path.join(root, "cmd", "strkit", "main.go"), "w", encoding="utf-8") as f:
+            f.write("package main\n\nimport \"example.com/strkit/strkit\"\n\n"
+                    "func main() { _ = strkit.New(\"-\") }\n")
+        spec = importlib.util.spec_from_file_location(
+            "tgd_go_extract_p40", os.path.join(copia, "01_Motor_SSoT", "tgd_go_extract.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        r = mod.extraer(root)
+        items = {(d["archivo"].replace("\\", "/"), d["kind"], d["nombre"]) for d in r["items"]}
+        esperado = {("strkit/strkit.go", "const", "DefaultSep"),
+                    ("strkit/strkit.go", "type", "StringKit"),
+                    ("strkit/strkit.go", "func", "New"),
+                    ("strkit/strkit.go", "method", "(StringKit).Upper"),
+                    ("cmd/strkit/main.go", "func", "main")}
+        ok_items = items == esperado
+        imps = {(a["hacia"], a["clase"]) for a in r["aristas"]}
+        ok_imps = {("strings", "std"), ("example.com/strkit/strkit", "interno")} <= imps
+        h1 = r["hash_superficie"]
+        with open(lib, "a", encoding="utf-8") as f:
+            f.write("// comentario que no debe mover el hash\n")
+        h2 = mod.extraer(root)["hash_superficie"]
+        with open(lib, encoding="utf-8") as f:
+            txt = f.read().replace(") Upper(", ") Shout(")
+        with open(lib, "w", encoding="utf-8") as f:
+            f.write(txt)
+        h3 = mod.extraer(root)["hash_superficie"]
+        ok = bool(ok_items and ok_imps and h1 == h2 and h3 != h1)
+        return ok, (f"extractor Go: items exactos {len(items)} ({ok_items}), imports std/interno ({ok_imps}), "
+                    f"hash estable ante comentarios ({h1 == h2}) y cambia al renombrar metodo ({h3 != h1})")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 PRUEBAS_P27 = [
     ("P27.1", "Enrutamiento real por bandas: 0.1 → PASA; 0.9 → CUARENTENA (mock, cero tokens)", _p27_1),
     ("P27.2", "Cuarentena = retención liberable por el Propietario, GSH intacto", _p27_2),

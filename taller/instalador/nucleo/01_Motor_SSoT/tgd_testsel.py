@@ -23,6 +23,8 @@ este parrafo es el cambio deliberado que re-clavea la cache (hash de este
 archivo) para la nueva poblacion, conforme a la regla anterior.
 BATOPT R1 (2026-12-11): la poblacion crece a 101 (P39 extractor Rust);
 este parrafo re-clavea la cache para la nueva poblacion.
+BATOPT G1 (2026-12-11): la poblacion crece a 102 (P40 extractor Go);
+este parrafo re-clavea la cache para la nueva poblacion.
 """
 
 ESTADOS = ("active", "probation", "retired")

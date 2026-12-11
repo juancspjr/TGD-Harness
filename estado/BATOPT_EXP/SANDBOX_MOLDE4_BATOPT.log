@@ -1,0 +1,3 @@
+[CONFORME] instalacion fresca desde el nucleo REAL5 (mold4: Go+ancla+MWG ya en nucleo): rc=0, micro-test 9/9, refuerzos VERDE, validate hijo 72/72 VERDE (gsh hijo 3e9e0e644d37b2e568887912d9e872b5d6ec493ffc47849127987ac4a733a55d)
+[CONFORME] nucleo: 97 modulos (93 vivos con tgd_go_extract y ancla + 4 genesis); hijo real sin encender (orden expresa)
+BATERIA sandbox molde4 BATOPT: hijo-72/72

@@ -164,3 +164,39 @@ del Atlas para que los agentes conozcan dependencias obligatoriamente.
   correcto tras una bater?a es regen antes de declarar el cierre.
 - Cierre: validate 72/72 VERDE (GSH a0a1efd2?), faro 0.9809, build
   1fb3a9d5bb230325 reproducible NO entrega.
+
+
+## Fase 4 (2026-12-11): Go gobernado, ancla Rust+Go, MWG y evaluaci?n frontend
+
+- **#2160 Go R1**: `tgd_go_extract.py` (con tgd_common desde el inicio) +
+  `CAP:EXTRACTOR_GO_STDLIB` en probaci?n + caso P40 (denominador 101->102).
+  Sandbox: P40 conforme en vivo (items exactos, imports clasificados).
+- **#2161 deriva Go**: contract_sync raiz deriva usa go_extract->comun
+  (patron #2142; sandbox en copia con la spec real, OBS-2 VERDE en copia y vivo).
+- **#2162 ancla de dominio (A1)**: meta DOMINIO_EXTRAER_RAICES por perfil +
+  contratos .rs/.go en la misma tabla (hash de superficie por archivo,
+  conexiones internas resueltas + el extractor como gobernado-por), derivacion
+  generica existente, drift en F09. Puerta abierta documentada en
+  _EXTRACTORES_DOMINIO (nuevo lenguaje = extractor + entrada + capacidad).
+  Sandbox en copia: sin meta no-op, con meta+amend contratos_dominio=6 y
+  edges=8, checks F09/OBS-2/H07/H06 VERDE, drift .rs cazado con ruta y
+  restauracion VERDE. Dos defectos propios cazados por el sandbox antes de
+  gobernar (Path no importado; clave de archivo con separador Windows).
+- **#2163 MWG tablas**: guia responsive-table de Modern Web Guidance aplicada
+  a Flujo/Atlas (caption, region+tabindex, scope, sticky, container-type),
+  CLI oficial probada en esta maquina; contraste antes/despues medido.
+- **#2164 molde4**: nucleo re-sincronizado (Go+ancla+MWG incluidos, 97 py);
+  instalacion fresca temporal 72/72 (REAL5). Hijo real sin encender.
+- **Evaluacion frontend** (`FRONTEND_STACK_EVAL.md`): React/Astro/Svelte/
+  Solid/Vue comparados con docs vivas (Context7); MWG adoptado como criterio;
+  A2UI v1.0 como contrato renderer para hijos; Liquid Glass/Xcodeagentico
+  acotados a dominio Apple/Swift. Prototipo por framework medido (5/5 en
+  muestras por construccion; sin AST real, limite declarado). Sin migrar la
+  UI vanilla del taller: los frameworks entran por perfil de hijo.
+- **FINAL11**: 102/102 conformes, pared 904.2s (mejor pared con mas casos),
+  suma pool 1419.0 worker-s, mediana 13.2->9.7s, max 69.2s, 0 casos >120s;
+  P39 5.0s y P40 3.1s conformes. Log sha d5c4b1fb?
+  Tras la corrida, la re-publicacion (regen) devolvio NEW-02 a VERDE sin
+  mover el GSH (orden correcto: regen antes de declarar cierre).
+- Cierre: validate 72/72 VERDE (GSH a6e77659?), faro 0.9809, build
+  30f36a0a4a9198b8 reproducible NO entrega.

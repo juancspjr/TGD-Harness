@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `a0a1efd2257743f925d3a677c4800d4aeccbd49e61f6a645f5a3d45fe3888f42` · 223 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `a6e7765929fd25ebf4574bf7c0a8d349a26911ebe238f9957839cfa38799ab86` · 228 registros · 199 criterios verificables
 
 ## Índice
 
@@ -106,6 +106,7 @@
 | ADR-HQ-ADV-LOADONCE | Conteo de hallazgos test en memoria con equivalencia total | accepted | 0 |
 | ADR-HQ-ADV-MUTA | ADV mide mutación de motor por contratos, no por menciones del grafo | accepted | 0 |
 | ADR-HQ-AMEND-PRELOAD | Amend sin triple trabajo: F16 combinado, sincronizar y derivacion con preloads | accepted | 0 |
+| ADR-HQ-ANCLA-DOMINIO | Ancla de dominio por perfil: contratos .rs/.go derivados al grafo (puerta abierta a otros lenguajes) | accepted | 0 |
 | ADR-HQ-ARBOL-COMPARTIDO | Árbol AST compartido: preflight/diagnostic/arbiter consumen arbol_cacheado | accepted | 0 |
 | ADR-HQ-AST-CACHE | Cache AST por proceso con clave (ruta, mtime_ns, tamano) | accepted | 0 |
 | ADR-HQ-ATLAS-DEPS | Atlas: el inspector separa inferiores/superiores/horizontales y entrega el comando del agente | accepted | 0 |
@@ -145,6 +146,8 @@
 | ADR-HQ-FLOW-UX | Flujo entendible: intro guiada, evidencia a un clic y etiquetas llanas (solo presentación) | accepted | 0 |
 | ADR-HQ-FRESCO-DB | Base fresca: derivación FK-segura y micro-test autocontenido (DIAG/H06) | accepted | 0 |
 | ADR-HQ-FRONTEND-CICLO | Frontend y flujo en vivo: campos declarados, aristas explicadas y movimiento real | accepted | 0 |
+| ADR-HQ-GO-DERIVA | Grafo: derivar la arista usa tgd_go_extract -> tgd_common (OBS-2 tras #2160) | accepted | 0 |
+| ADR-HQ-GO-EXTRACTOR | Extractor Go stdlib en canary: items/imports/hash de superficie para dominios no-Python | accepted | 0 |
 | ADR-HQ-HANDOFF-HEAD | Correcci?n gobernada de cabeceras de HANDOFF y HQ | accepted | 0 |
 | ADR-HQ-HASH-STREAM | Hashing canónico en streaming (mismos bytes, sin materializar el dump) | accepted | 0 |
 | ADR-HQ-IMPACT-1PASS | IMPACT-EVIDENCE en una pasada (sets precargados, spec parseada una vez) | accepted | 0 |
@@ -155,8 +158,10 @@
 | ADR-HQ-MOLDE-SYNC-BATOPT | Molde sincronizado con el motor BATOPT (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT2 | Molde re-sincronizado tras deps/atlas (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT3 | Molde re-sincronizado tras Rust (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT4 | Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-V62 | Molde sincronizado con el motor mejorado V62 (hijo fresco 72/72, deuda cerrada) | accepted | 0 |
 | ADR-HQ-MOLDE-VIVO | Molde del instalador refrescado al motor vivo con deuda declarada (hijo 61/72 al nacer) | accepted | 0 |
+| ADR-HQ-MWG-TABLES | Tablas del frontend segun Modern Web Guidance (responsive-table): caption, region, scope y sticky | accepted | 0 |
 | ADR-HQ-NEC-COBERTURA-2063 | Viabilidad gobernada de N-COBERTURA | accepted | 0 |
 | ADR-HQ-NEC-CONTRATOS-DOMINIO-2063 | Viabilidad gobernada de N-CONTRATOS-DOMINIO | accepted | 0 |
 | ADR-HQ-NEC-EVIDENCIA-FRESCA-2063 | Viabilidad gobernada de N-EVIDENCIA-FRESCA | accepted | 0 |
@@ -1291,6 +1296,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** Tres cortes de precarga en la ruta caliente del amend (cada amend de bateria paga esto): (1) sincronizar precarga el dict de generadores con una sola query en vez de un SELECT por archivo (sin saltar INSERTs: ts_sincronizado es semantica, no gasto). (2) El hook F16 llamaba clasificar_op + divergentes_de (2 queries de la misma fila + 2 _comparar por op variante) y patron_de por op; ahora clasificar_y_divergentes devuelve veredicto+divergentes con una fila/_comparar y el hook cachea patron_de por nombre en la tx. (3) derivar_grafo precarga decisions y entities como sets (antes un SELECT por ref/autor/modulo) y pasa las aristas esperadas ya calculadas a reparar_derivacion_usa (antes re-escaneaba contracts). Sandbox: contracts tras sincronizar identicos salvo los 4 archivos editados (su propio hash), grafo derivado byte a byte identico, y clasificacion F16 nueva==vieja en muestras conforme/divergente/variante.
 
+## ADR-HQ-ANCLA-DOMINIO — Ancla de dominio por perfil: contratos .rs/.go derivados al grafo (puerta abierta a otros lenguajes)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Un proyecto hijo declara sus raices de dominio en la meta DOMINIO_EXTRAER_RAICES (lista {raiz, lenguaje}) por meta_set en su puerta; a partir de ahi, cada .rs/.go de esas raices tiene contrato en la misma tabla (hash de superficie del extractor, generador extractor-rust/go, conexiones = archivos internos resueltos + el modulo extractor) y la derivacion existente lo vuelve nodo del grafo con aristas usa: F09 vigila su drift, OBS-2/H07 su conectividad, y Atlas/tgd_deps lo ven como cualquier nodo. Sin la meta (el taller hoy) el ancla no genera nada. PUERTA ABIERTA documentada en _EXTRACTORES_DOMINIO: un lenguaje nuevo = su modulo extractor tgd_<lang>_extract con extraer(raiz) + una entrada en el mapa + su capacidad declarada; el resto del proceso (contrato, deriva, drift, grafo) ya es generico. Verificado antes de gobernar en copia desechable con la spec real dentro: baseline sin meta VERDE, con meta+amend F09/OBS-2/H07/H06 VERDE y drift plantado en un .rs cazado por F09 con su ruta, restaurado a VERDE.
+
 ## ADR-HQ-ARBOL-COMPARTIDO — Árbol AST compartido: preflight/diagnostic/arbiter consumen arbol_cacheado
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -1525,6 +1536,18 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** La tabla de propuestas usa solo campos declarados; la ausencia se dice sin dato declarado. El detalle de arista muestra composicion declarada y sha/fecha/enlace como ausencia declarada. La estela se actualiza por SSE con eventos reales; si no los hay, conserva el historico fechado. Ninguna columna se rellena por inferencia.
 
+## ADR-HQ-GO-DERIVA — Grafo: derivar la arista usa tgd_go_extract -> tgd_common (OBS-2 tras #2160)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Tras el extractor Go (#2160), OBS-2 quedo ROJO en el validate posterior: CONEXIONES SIN ARISTA tgd_go_extract -> modulo comun. La conexion ya esta declarada en el contrato sincronizado; falta derivar la arista usa con contract_sync raiz (mismo patron que #2142 y #2150). Sin edicion de motor: el grafo vuelve a coincidir con los contratos. Demostrado en sandbox dentro de una copia desechable con la spec real (preflight + amend en la copia + OBS-2 re-ejecutado alli en VERDE).
+
+## ADR-HQ-GO-EXTRACTOR — Extractor Go stdlib en canary: items/imports/hash de superficie para dominios no-Python
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** Nuevo modulo tgd_go_extract.py (stdlib puro, sin dependencias del motor): extrae items fn/struct/enum/trait/type/union/const/static/impl/macro_rules/mod con su modulo, aristas use/mod de la crate y un hash de superficie por archivo (kind:nombre@modulo) estable ante formato y comentarios, analogo al hash AST de Python. Medido antes de gobernar: crate sintetica 13/13 items y 4/4 use exactos con cargo check rc=0; archivo real itoa-1.0.19/src/lib.rs 15/15 nombres coincidentes con regex independiente; el hash no se mueve con comentarios y si al renombrar superficie. Limitaciones declaradas: macros opacos, ambas ramas cfg (sobre-aproxima, lado seguro), sin expansion de proc-macros, v1 sin hash de cuerpo. La capacidad C13 ya declaraba el hueco (0 TS/Rust; extractores en probacion): esta es la pieza de codigo que faltaba, en canary y sin activacion de ancla .rs todavia (el anclaje por perfil de dominio es el slice siguiente). Caso de bateria P39 permanente (denominador 100->101, re-claveo de la cache de seleccion en tgd_testsel conforme a la regla S3).
+
 ## ADR-HQ-HANDOFF-HEAD — Correcci?n gobernada de cabeceras de HANDOFF y HQ
 
 **Estado:** accepted · **Fecha:** 2026-12-07 · **Dominio:** arquitectura
@@ -1585,6 +1608,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras deps/atlas/arbiter (#2148 tgd_deps, #2150 OBS-2 truncado, #2151-2154 revalidacion PATTERN, #2155 Atlas) (incluye lo de BATOPT #2138-#2146 y #2141 hardcopy+guardian, #2142 deriva, #2144 casos P37/P38, #2145 P38 sin-diario, #2146 frontend): los 91 modulos vivos + los 4 de genesis con sus parches de la genesis v2 intactos + frontend vivo (77 archivos). Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT4_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test 9/9, refuerzos R1-R8 VERDE y validate del hijo fresco 72/72 VERDE (dominio NO_APLICA declarado por perfil, exigible con PERFIL_EXIGIR_DOMINIO=1). Asi todo proyecto hijo nuevo nace con el motor actual y puede trabajar su propio dominio (p. ej. Rust) sin sembrar el del taller. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
 
+## ADR-HQ-MOLDE-SYNC-BATOPT4 — Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras deps/atlas/arbiter (#2148 tgd_deps, #2150 OBS-2 truncado, #2151-2154 revalidacion PATTERN, #2155 Atlas) (incluye lo de BATOPT #2138-#2146 y #2141 hardcopy+guardian, #2142 deriva, #2144 casos P37/P38, #2145 P38 sin-diario, #2146 frontend): los 93 modulos vivos + los 4 de genesis con sus parches de la genesis v2 intactos + frontend vivo (77 archivos). Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT5_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test 9/9, refuerzos R1-R8 VERDE y validate del hijo fresco 72/72 VERDE (dominio NO_APLICA declarado por perfil, exigible con PERFIL_EXIGIR_DOMINIO=1). Asi todo proyecto hijo nuevo nace con el motor actual y puede trabajar su propio dominio (p. ej. Rust) sin sembrar el del taller. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
+
 ## ADR-HQ-MOLDE-SYNC-V62 — Molde sincronizado con el motor mejorado V62 (hijo fresco 72/72, deuda cerrada)
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -1596,6 +1625,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** El molde del instalador (taller/instalador/nucleo) se refresca al motor vivo gobernado (01_Motor_SSoT: 90 módulos vivos + 4 de génesis propios del núcleo; 10_Frontend vivo). La génesis (tgd_activar_hijo.py, solo existe en el núcleo) se adapta al motor vivo con cuatro neutralizaciones medidas en instalación fresca de staging: revisores proponente/evaluador de instalación en la ley V3 y en ops de la semilla; omisión declarada de las redefiniciones ADR-101/ADR-103 de remate_final (inmutabilidad viva); FK en OFF durante la tx de semilla (la derivación referencia ADR del taller de origen no sembrados: 14 de 94 módulos); migraciones v15->v14->v13 tras el changeset de fundación con control de génesis explícito y changeset de transición (cadena H02 continua). Instalación fresca medida (estado/MOLDE_REF): INSTALAR rc=0, pared negativa cazada y positiva aplicada, refuerzos R1-R8 VERDE, micro-test 9/9, validate del hijo 61/72. Deuda declarada DEUDA-MOLDE-VIVO-72: el hijo nace con 11 rojos — 3 preexistentes con el molde viejo (NEW-02, NEW-03, PREFLIGHT) y 8 propios de checks del motor vivo que asumen dominio/artefactos de taller (F09, A01, A03, OBS-1, HIJO-VERIFIED, AGENTS-NUCLEO, CAP-01, CAP-05), remediables por la gobernanza propia del hijo. Los hijos ya instalados NO cambian (cada uno conserva su motor).
+
+## ADR-HQ-MWG-TABLES — Tablas del frontend segun Modern Web Guidance (responsive-table): caption, region, scope y sticky
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** La guia responsive-table de Modern Web Guidance (skill oficial de Chrome para agentes web, v1.0) exige fundacion semantica (table/thead/th con scope), contenedor region con tabindex y nombre accesible, caption, headers sticky y adaptacion por contenedor. Medido antes del cambio: la tabla de bateria de Flujo tenia thead pero sin caption, sin region tabindex y sin sticky; la lista accesible del Atlas tampoco tenia scope. Este slice aplica la guia a esas dos tablas y al CSS compartido (.table-wrap con container-type inline-size, thead sticky, caption con estilo), verificado con node --check, servidor sirviendo los archivos nuevos byte a byte y contraste antes/despues de las marcas de la guia. La guia se adopta como criterio de los slices frontend futuros (buscarla primero, como manda su skill), sin migrar el frontend vanilla actual a ningun framework: React/Astro/Svelte/Solid/Vue quedan evaluados para perfiles de hijo (ver FRONTEND_STACK_EVAL.md), no impuestos al taller.
 
 ## ADR-HQ-NEC-COBERTURA-2063 — Viabilidad gobernada de N-COBERTURA
 

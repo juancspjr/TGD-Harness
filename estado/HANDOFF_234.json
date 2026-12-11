@@ -3,7 +3,7 @@
   "fase": "F22-Q-V60 ? ciclo propio, chat?puerta y paquete fresco",
   "desde": "estado/CIERRE_234.md",
   "fecha": "2026-12-07",
-  "gsh": "a0a1efd2257743f925d3a677c4800d4aeccbd49e61f6a645f5a3d45fe3888f42",
+  "gsh": "a6e7765929fd25ebf4574bf7c0a8d349a26911ebe238f9957839cfa38799ab86",
   "validate": "VERDE 72/72",
   "hijo_restore": "53/53",
   "estado_previo": {
@@ -82,7 +82,7 @@
     "Conservar HO.json y BUILD.json como evidencia de reproducible."
   ],
   "dueno": "Propietario",
-  "nota": "Handoff V62 final · bateria por subconjunto (#2080-2083) + micro-test vivo reparado (#2084) + derivar FK-seguro (#2085, arbiter #2086-2089) + molde vivo (#2090) + mejoras sin perder amplitud (#2091 extraer-tree, #2092/#2097 familias en paralelo (solape con pool descartado por timeout medido), #2093 workers=nucleos, #2098 hash-pyc, #2099 check54-tree (+#2100 deriva OBS-2)) + checks de perfil (#2095/#2101: dominio NO_APLICA agnostico con opt-in PERFIL_EXIGIR_DOMINIO; #2094 abortado por techo, registrado) + genesis v2 (#2096) + molde sincronizado (#2102: hijo fresco 72/72 VERDE, DEUDA-MOLDE-VIVO-72 cerrada) + vista Flujo en llano (#2103/#2104/#2105 flow llano y baseline canonica). Bateria 97/97 re-ejecutada; validate 72/72; faro/build al cierre. Mejoras H1/H2/B aplicadas (#2107-#2137 con arbitro intermedio): validate ~11s->8.4s medido; H2 cache firmada (frio 4.81->caliente 2.5s en F09-copia); H3 paralelismo de checks DESCARTADO por medido (8.56 vs 8.45s, revertido sin restos); 1.6b fusion BFS diferida por paridad de orden (~0.2s). BATOPT aplicado por la puerta (#2138 workers cpu//2, #2139 telemetria por prueba, #2141 hardcopy whitelist + guardian P36, #2142 deriva OBS-2, #2144 P37 UTC + P38 cache AST (100 casos), #2145 P38 sin-diario; abortos #2140/#2143 por techo registrados; S6 solape y S7 snippet persistente evaluados en copia y NO aplicados con evidencia). Fase 2 (2026-12-11): H-G4 riesgo aceptado registrado; copia de custodia de la llave del hijo fuera del repo (sha verificada, hijo SIN encender); molde sincronizado #2147/#2156 con hijo fresco temporal 72/72; tgd_deps #2148 obligatorio en tarjeta; OBS-2 truncado #2150 + arbitro #2151-2154; Atlas por direccion #2155; Rust evaluado sin aplicar. Fase 3: Rust extractor gobernado (#2157/#2158, P39, 101 casos) y Go evaluado con prototipo medido sin aplicar; FINAL10 101/101; molde re-sincronizado #2159; hijo real sin encender.",
+  "nota": "Handoff V62 final · bateria por subconjunto (#2080-2083) + micro-test vivo reparado (#2084) + derivar FK-seguro (#2085, arbiter #2086-2089) + molde vivo (#2090) + mejoras sin perder amplitud (#2091 extraer-tree, #2092/#2097 familias en paralelo (solape con pool descartado por timeout medido), #2093 workers=nucleos, #2098 hash-pyc, #2099 check54-tree (+#2100 deriva OBS-2)) + checks de perfil (#2095/#2101: dominio NO_APLICA agnostico con opt-in PERFIL_EXIGIR_DOMINIO; #2094 abortado por techo, registrado) + genesis v2 (#2096) + molde sincronizado (#2102: hijo fresco 72/72 VERDE, DEUDA-MOLDE-VIVO-72 cerrada) + vista Flujo en llano (#2103/#2104/#2105 flow llano y baseline canonica). Bateria 97/97 re-ejecutada; validate 72/72; faro/build al cierre. Mejoras H1/H2/B aplicadas (#2107-#2137 con arbitro intermedio): validate ~11s->8.4s medido; H2 cache firmada (frio 4.81->caliente 2.5s en F09-copia); H3 paralelismo de checks DESCARTADO por medido (8.56 vs 8.45s, revertido sin restos); 1.6b fusion BFS diferida por paridad de orden (~0.2s). BATOPT aplicado por la puerta (#2138 workers cpu//2, #2139 telemetria por prueba, #2141 hardcopy whitelist + guardian P36, #2142 deriva OBS-2, #2144 P37 UTC + P38 cache AST (100 casos), #2145 P38 sin-diario; abortos #2140/#2143 por techo registrados; S6 solape y S7 snippet persistente evaluados en copia y NO aplicados con evidencia). Fase 2 (2026-12-11): H-G4 riesgo aceptado registrado; copia de custodia de la llave del hijo fuera del repo (sha verificada, hijo SIN encender); molde sincronizado #2147/#2156 con hijo fresco temporal 72/72; tgd_deps #2148 obligatorio en tarjeta; OBS-2 truncado #2150 + arbitro #2151-2154; Atlas por direccion #2155; Rust evaluado sin aplicar. Fase 3: Rust extractor gobernado (#2157/#2158, P39, 101 casos) y Go evaluado con prototipo medido sin aplicar; FINAL10 101/101; molde re-sincronizado #2159; hijo real sin encender. Fase 4: Go gobernado (#2160/#2161), ancla Rust+Go por perfil (#2162, puerta abierta por lenguaje), MWG tablas (#2163), molde4 (#2164), FINAL11 101->102 casos; frontend React/Astro/Svelte/Solid/Vue + MWG/A2UI/Liquid Glass evaluados para hijos sin migrar la UI del taller.",
   "faro": {
     "compuesto": 0.9809,
     "publicable": true
@@ -228,7 +228,12 @@
     2156,
     2157,
     2158,
-    2159
+    2159,
+    2160,
+    2161,
+    2162,
+    2163,
+    2164
   ],
   "correccion": {
     "changeset_id": 2062,
@@ -269,7 +274,7 @@
     "molde": "Instalacion fresca medida desde staging: rc=0, pared negativa cazada + positiva aplicada, refuerzos R1-R8 VERDE, microtest 9/9. Hijos existentes sin cambios.",
     "nota": "Bloque siguiente original conservado; se anade esta correccion, no se reescribe el historial."
   },
-  "bateria_v62_final": "101/101 conformes RE-EJECUTADA post-BATOPT (BATERIA_V62_FINAL10.log sha256 372b21eaaf9cd001501da1bdd371f18c2599669aa0dd9c572dcc5bb7947c8187)",
+  "bateria_v62_final": "102/102 conformes RE-EJECUTADA post-BATOPT (BATERIA_V62_FINAL11.log sha256 d5c4b1fbf6342555fe4e1bef702fec8b48cf186e2e41c695f6db062d221ef738)",
   "correccion_v62_mejoras": {
     "changesets": [
       2091,
@@ -353,8 +358,8 @@
     "nota": "Bloque siguiente original conservado intacto; esta compactacion resume el estado vivo verificado al 2026-12-10. Repo local: ~7600 entradas fuera de commits (instalaciones de prueba en estado/, proofs sueltos, custodia/, zips raiz) ? triage pendiente si se quiere repo limpio."
   },
   "compactacion_batopt": {
-    "gsh_vivo": "a0a1efd2257743f925d3a677c4800d4aeccbd49e61f6a645f5a3d45fe3888f42",
-    "bateria": "101/101 FINAL10 sha 372b21eaaf9cd001501da1bdd371f18c2599669aa0dd9c572dcc5bb7947c8187 pared 1082.7s (varianza declarada)",
+    "gsh_vivo": "a6e7765929fd25ebf4574bf7c0a8d349a26911ebe238f9957839cfa38799ab86",
+    "bateria": "102/102 FINAL11 sha d5c4b1fbf6342555fe4e1bef702fec8b48cf186e2e41c695f6db062d221ef738 pared 904.2s suma 1419.0 mediana 9.7s",
     "aplicado": "BATOPT #2138-#2146 + molde #2147/#2156/#2159 + deps #2148 + OBS-2 #2150 + arbitro #2151-2154 + atlas #2155 + Rust #2157/#2158",
     "evaluado_sin_aplicar": [
       "S4 solo-audit: 0 sitios convertibles sin perder amplitud/evidencia (reproducir_* y conteos totales quedan FULL)",
@@ -368,12 +373,13 @@
       "hijo en vivo NO arrancado",
       "molde instalador: sincronizar cuando se autorice (los hijos no heredan solos)"
     ],
-    "molde": "sincronizado #2147/#2156/#2159 (nucleo == vivo en modulos; hijo fresco temporal 72/72 en las 3 rondas; hijo real sin encender)",
-    "custodia": "H-G4 riesgo aceptado registrado; H-G5 copia en TGD_CUSTODIA verificada (sha da48866d?), drill pendiente",
-    "atlas_deps": "tgd_deps #2148 (tarjeta obligatoria) + Atlas por direccion #2155 + OBS-2 truncado #2150 + arbitro #2151-2154",
-    "rust_go": "Rust gobernado canary #2157/#2158 (P39, denominador 101); Go evaluado sin aplicar (GO_DOMAIN_EVAL.md, prototipo 9/9 sintetico)",
-    "validate_final": "72/72 VERDE GSH a0a1efd2257743f925d3a677c4800d4aeccbd49e61f6a645f5a3d45fe3888f42",
+    "molde": "sincronizado #2147/#2156/#2159/#2164 (nucleo==vivo; hijo fresco temporal 72/72 en cada ronda; hijo real sin encender)",
+    "custodia": "H-G4 riesgo aceptado registrado; H-G5 copia en TGD_CUSTODIA verificada sha da48866d?, drill pendiente",
+    "atlas_deps": "tgd_deps #2148 + Atlas #2155 + MWG tablas #2163 (guia responsive-table aplicada)",
+    "rust_go_ancla": "Rust #2157/#2158 + Go #2160/#2161 gobernados canary (P39/P40, 102 casos); ancla por perfil #2162 (DOMINIO_EXTRAER_RAICES, puerta abierta por lenguaje)",
+    "frontend_eval": "FRONTEND_STACK_EVAL.md: React/Astro/Svelte/Solid/Vue evaluados para hijos (sin migrar vanilla del taller), MWG criterio, A2UI contrato renderer futuro, Liquid Glass/Xcode solo dominio Apple",
+    "validate_final": "72/72 VERDE GSH a6e7765929fd25ebf4574bf7c0a8d349a26911ebe238f9957839cfa38799ab86",
     "faro": "0.9809 VERDE motivos []",
-    "build": "1fb3a9d5bb230325 (reproducible, NO entrega)"
+    "build": "30f36a0a4a9198b8 (reproducible, NO entrega)"
   }
 }

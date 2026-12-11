@@ -1,5 +1,5 @@
-GSH_CERTIFICADO: a0a1efd2257743f925d3a677c4800d4aeccbd49e61f6a645f5a3d45fe3888f42
-BATERIA: 101/101 conformes conformes RE-EJECUTADA tras BATOPT completo (#2138-#2146 bateria/frontend, #2147/#2156/#2159 molde, #2148 deps, #2150 OBS-2, #2151-2154 arbitro, #2155 atlas, #2157-2158 Rust; abortos #2140/#2143/#2149 registrados) (tgd_package.py --solo-pruebas default workers; log BATERIA_V62_FINAL10.log sha256 372b21eaaf9cd001501da1bdd371f18c2599669aa0dd9c572dcc5bb7947c8187; GSH a0a1efd2257743f925d3a677c4800d4aeccbd49e61f6a645f5a3d45fe3888f42)
+GSH_CERTIFICADO: a6e7765929fd25ebf4574bf7c0a8d349a26911ebe238f9957839cfa38799ab86
+BATERIA: 102/102 conformes conformes RE-EJECUTADA tras BATOPT+Rust/Go/ancla/MWG (#2138-#2164; abortos #2140/#2143/#2149 registrados) (tgd_package.py --solo-pruebas default workers; log BATERIA_V62_FINAL11.log sha256 d5c4b1fbf6342555fe4e1bef702fec8b48cf186e2e41c695f6db062d221ef738; GSH a6e7765929fd25ebf4574bf7c0a8d349a26911ebe238f9957839cfa38799ab86)
 sha256 del zip: ver RECIBO_GITHUB_V40_233.json
 FRONTEND: taller/10_Frontend · 7431/7433 padre · 7432/7434 hijo · read-only
 ANCLA_0025: d60a1648951ced6c84fe670ff49e028e6016c510d94823487a2875a883677cb3

@@ -87,7 +87,7 @@ export function render(ctx) {
       <div class="graph-list">
         <details>
           <summary>Lista accesible (top 60 por grado)</summary>
-          <table><thead><tr><th>nodo</th><th>capa</th><th class="r">grado</th></tr></thead><tbody id="atlas-table"></tbody></table>
+          <div class="table-wrap" role="region" aria-label="Lista accesible de nodos por grado" tabindex="0"><table><caption>Nodos del grafo ordenados por grado (top 60)</caption><thead><tr><th scope="col">nodo</th><th scope="col">capa</th><th scope="col" class="r">grado</th></tr></thead><tbody id="atlas-table"></tbody></table></div>
         </details>
       </div>
     </aside>

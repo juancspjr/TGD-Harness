@@ -1,0 +1,3 @@
+[CONFORME] P40 en vivo via _worker: conforme=True segundos=4.711 detalle=extractor Go: items exactos 5 (True), imports std/interno (True), hash estable ante comentarios (True) y cambia al renombrar metodo (True)
+[CONFORME] modulo vivo == prototipo medido: 9/9 items en el sintetico de sandbox_go y archivos_sha256 poblados
+BATERIA sandbox Go G1 (extractor+caso P40): 2/2 conformes

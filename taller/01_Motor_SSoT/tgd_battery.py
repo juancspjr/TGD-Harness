@@ -970,6 +970,8 @@ PRUEBAS = [
      "mismo VERDE por recomputo (H2)", F11C.F11D._p38_cache_ast_tamper),
     ("P39", "BATOPT-RUST-EXTRACTOR: items/use/hash de superficie de una crate .rs "
      "sintetica via el extractor del motor (canary)", F11C.F11D._p39_rust_extractor),
+    ("P40", "BATOPT-GO-EXTRACTOR: items/imports/hash de superficie de un modulo Go "
+     "sintetico via el extractor del motor (canary)", F11C.F11D._p40_go_extractor),
 ]
 
 

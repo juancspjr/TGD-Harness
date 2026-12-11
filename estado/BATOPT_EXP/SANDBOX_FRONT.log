@@ -1,0 +1,7 @@
+[CONFORME] App.tsx: componentes~2 hooks~2 runes~0 tags~0 (esperado comp>=2 hooks/runes>=2)
+[CONFORME] Panel.svelte: componentes~1 hooks~0 runes~2 tags~0 (esperado comp>=1 hooks/runes>=2)
+[CONFORME] Panel.vue: componentes~1 hooks~2 runes~0 tags~0 (esperado comp>=1 hooks/runes>=2)
+[CONFORME] index.astro: componentes~1 hooks~2 runes~0 tags~1 (esperado comp>=1 hooks/runes>=1)
+[CONFORME] Panel.jsx: componentes~1 hooks~2 runes~0 tags~0 (esperado comp>=1 hooks/runes>=2)
+[CONFORME] patron extractor por framework viable con regex stdlib en muestras por construccion (limitacion: sin AST real, JSX/langs complejos degradan)
+BATERIA sandbox frontproto: 2/2 conformes
