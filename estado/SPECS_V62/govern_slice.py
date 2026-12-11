@@ -363,7 +363,7 @@ def build_spec(key, cid, gsh, cfg):
     impacto = {"no_visibles": BASE_IMPACTO["no_visibles"],
                "nodos": sorted(set(BASE_IMPACTO["nodos"]) | set(cfg['extras_nodos'])),
                "nodos_transitivos": sorted(set(BASE_IMPACTO["nodos_transitivos"]) | set(cfg['extras_trans']))}
-    return {
+    spec = {
         "battery_proof": {"bateria": cfg['proof_bateria'], "gsh": gsh, "log": cfg['proof_log'], "log_sha256": proof(cfg['proof_log'])},
         "expect_hash": gsh, "impacto": impacto, "motivo": cfg['motivo'],
         "operations": [
@@ -379,6 +379,12 @@ def build_spec(key, cid, gsh, cfg):
         ],
         "rentabilidad": {"negativa": cfg['negativa'], "unidad_util": True},
         "spec_version": "1.0"}
+    # BATOPT (2026-12-10): la reparacion de aristas usa en el amend exige la
+    # llave RAIZ contract_sync (tgd_amend.py: if spec.get("contract_sync")),
+    # no solo la operacion. cfg["contract_sync_root"]=true la declara (patron #2100).
+    if cfg.get("contract_sync_root"):
+        spec["contract_sync"] = True
+    return spec
 
 
 def registrar_hallazgo(cid, cfg):

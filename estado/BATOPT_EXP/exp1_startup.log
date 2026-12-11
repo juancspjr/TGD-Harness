@@ -1,0 +1,8 @@
+python -c pass (cwd=copia): mediana=0.051s ts=[0.052, 0.047, 0.044, 0.051, 0.052, 0.051, 0.05]
+import tgd_validate (copia): mediana=0.369s ts=[0.602, 0.369, 0.365, 0.374, 0.367, 0.373, 0.364]
+validate --solo F09 subproceso: mediana=2.182s ts=[2.677, 2.182, 2.093] ['VEREDICTO: VERDE — 1/1 verificaciones conformes, 0 defecto(s) bloqueante(s)']
+linea F09: ['[VERDE] F09    [CUMPLIMIENTO] Caja negra de contratos (generador AST)']
+in-process F09 x7: primera=1.377s resto_mediana=0.307s ts=[1.377, 0.379, 0.301, 0.311, 0.3, 0.304, 0.323] ok=True
+in-process detalle[0]: 83 contrato(s) generado(s) por tgd_contract_scan.py (AST de Python: ast.parse + walk), con hash de código y refs al Nive
+AHORRO/iteracion: subproceso_mediana - inprocess_mediana = 1.875s (tras importar 1 vez)
+coste_import_por_subproceso_mediana=0.369s

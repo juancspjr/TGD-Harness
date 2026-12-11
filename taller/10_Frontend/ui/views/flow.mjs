@@ -53,11 +53,11 @@ export function render(ctx) {
     </div>
 
     <section class="section" id="battery-panel">
-      <div class="section-head"><h2>Las 97 pruebas de la batería</h2><span class="line"></span><span class="mono-s dim" id="battery-meta">cargando última corrida…</span></div>
-      <p class="tiny dim" style="margin-bottom:8px">Cada prueba ataca una <strong>copia desechable</strong> y exige que la mentira dispare. «Check que ejercita» es el gate que esa prueba pone a prueba: donde dice <em>solo</em>, el validate corrió únicamente ese check (la aserción es de un defecto concreto); donde dice <em>completo</em>, corrió los 72 (la aserción es de verde total o de conteos). El resultado sale del artefacto de la última corrida, no de un número tecleado.</p>
+      <div class="section-head"><h2>Las pruebas de la batería</h2><span class="line"></span><span class="mono-s dim" id="battery-meta">cargando última corrida…</span></div>
+      <p class="tiny dim" style="margin-bottom:8px">Cada prueba ataca una <strong>copia desechable</strong> y exige que la mentira dispare. «Check que ejercita» es el gate que esa prueba pone a prueba: donde dice <em>solo</em>, el validate corrió únicamente ese check (la aserción es de un defecto concreto); donde dice <em>completo</em>, corrió los 72 (la aserción es de verde total o de conteos). El resultado sale del artefacto de la última corrida, no de un número tecleado. «Copias» y «subprocs.» cuentan el mecanismo de cada prueba en esa corrida: es la telemetría que gobierna el coste de la batería.</p>
       <details id="battery-details">
-        <summary class="mono-s">ver las 97, una por una</summary>
-        <div class="table-wrap" style="margin-top:8px"><table><thead><tr><th>resultado</th><th>prueba</th><th>qué ataca</th><th>check que ejercita</th><th>segundos</th></tr></thead><tbody id="battery-rows"><tr><td colspan="5" class="skeleton">cargando…</td></tr></tbody></table></div>
+        <summary class="mono-s">verlas una por una</summary>
+        <div class="table-wrap" style="margin-top:8px"><table><thead><tr><th>resultado</th><th>prueba</th><th>qué ataca</th><th>check que ejercita</th><th>copias</th><th>subprocs.</th><th>segundos</th></tr></thead><tbody id="battery-rows"><tr><td colspan="7" class="skeleton">cargando…</td></tr></tbody></table></div>
       </details>
     </section>
 
@@ -622,6 +622,8 @@ export function mount(host, ctx) {
     P15: 'H01 (solo)', 'P24.7': 'H02 (solo) + completo (verde total)',
     'P25.18': 'PREFLIGHT (solo, ×2)', 'P28.04': 'HONESTY (solo, f15)',
     P30: 'HONESTY (solo, f16)', P31: 'PATTERN (solo en el drift; completo en base/fin)',
+    P36: 'guardián hardlink (sin validate)', P37: 'UTC-EXPLICITO (solo)',
+    P38: 'F09 (solo, ×3 corridas de caché)',
   };
   api.get('/api/files/read', { path: 'taller/04_Evidencia_Correcciones/tgd_logs_v7_5/11_pruebas_activas_v7_5.json' }).then((f) => {
     const d = JSON.parse(f.text);
@@ -631,7 +633,8 @@ export function mount(host, ctx) {
     meta.textContent = `última corrida ${d.fecha || '?'} · ${d.conformes}/${d.total} conformes · workers ${d.workers ?? '—'}`;
     const grupo = (id) => id.startsWith('P28.') ? 'P28 · familia f15'
       : (['P29', 'P30', 'P31', 'P32', 'P33', 'P34'].includes(id) ? 'P29–P34 · familia f16'
-        : (/^P(0[1-9]|1[0-6]|23|24)$/.test(id) ? 'P01–P24 · casos base y aceptación' : id.split('.')[0]));
+        : (['P36', 'P37', 'P38'].includes(id) ? 'P36–P38 · guardianes BATOPT'
+        : (/^P(0[1-9]|1[0-6]|23|24)$/.test(id) ? 'P01–P24 · casos base y aceptación' : id.split('.')[0])));
     const checkDe = (id) => BAT_CHECK[id]
       || (id.startsWith('P28.') ? 'familia f15 (validate completo en su corrida)'
         : (['P29', 'P30', 'P31', 'P32', 'P33', 'P34'].includes(id)
@@ -640,15 +643,15 @@ export function mount(host, ctx) {
     let html = ''; let gActual = null;
     for (const p of d.pruebas) {
       const g = grupo(p.id);
-      if (g !== gActual) { gActual = g; html += `<tr><td colspan="5"><strong>${esc(g)}</strong></td></tr>`; }
-      html += `<tr><td>${p.conforme ? '✓ conforme' : '✗ FALLA'}</td><td class="mono">${esc(p.id)}</td><td>${esc(p.ataque || '')}</td><td class="mono-s">${esc(checkDe(p.id))}</td><td class="mono-s">${esc(p.segundos)}s</td></tr>`;
+      if (g !== gActual) { gActual = g; html += `<tr><td colspan="7"><strong>${esc(g)}</strong></td></tr>`; }
+      html += `<tr><td>${p.conforme ? '✓ conforme' : '✗ FALLA'}</td><td class="mono">${esc(p.id)}</td><td>${esc(p.ataque || '')}</td><td class="mono-s">${esc(checkDe(p.id))}</td><td class="mono-s">${esc(p.copias ?? '—')}</td><td class="mono-s">${esc(p.subprocesos ?? '—')}</td><td class="mono-s">${esc(p.segundos)}s</td></tr>`;
     }
-    rowsEl.innerHTML = html || '<tr><td colspan="5" class="dim">sin pruebas en el artefacto</td></tr>';
+    rowsEl.innerHTML = html || '<tr><td colspan="7" class="dim">sin pruebas en el artefacto</td></tr>';
   }).catch(() => {
     const meta = host.querySelector('#battery-meta');
     const rowsEl = host.querySelector('#battery-rows');
     if (meta) meta.textContent = 'sin dato de corrida';
-    if (rowsEl) rowsEl.innerHTML = '<tr><td colspan="5" class="dim">sin dato: la última corrida no está en evidencia legible</td></tr>';
+    if (rowsEl) rowsEl.innerHTML = '<tr><td colspan="7" class="dim">sin dato: la última corrida no está en evidencia legible</td></tr>';
   });
 
   host.querySelector('#stele-filter').addEventListener('change', () => {

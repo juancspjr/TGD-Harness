@@ -1,0 +1,7 @@
+S6 fase=before: pared=197.8s proceso=200.7s conformes=6/6 rc=0
+  P01: conforme=True segundos=9.128
+  P06: conforme=True segundos=19.274
+  P09: conforme=True segundos=8.857
+  P28.04: conforme=True segundos=0.03
+  P29: conforme=True segundos=0.032
+  P36: conforme=True segundos=17.767

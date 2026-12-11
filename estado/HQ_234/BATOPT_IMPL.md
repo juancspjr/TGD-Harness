@@ -1,0 +1,102 @@
+# BATOPT · Registro de implementación (por la puerta, con sandbox equivalente)
+
+Diagnóstico previo: `BATOPT_DIAG.md` (mismo directorio). Experimentos: `estado/BATOPT_EXP/`.
+Cada slice: sandbox en copias (veredictos + tiempos antes/después + negativa que sigue
+disparando) → spec → preflight → amend `--expect-hash` → regen → hallazgo → validate.
+Nada se aplicó sin su sandbox. Los abortos quedan registrados como tales.
+
+## Slices gobernados
+
+| Slice | Changeset | Qué cambió | Sandbox (antes → después) | Resultado |
+|---|---|---|---|---|
+| S1 workers | **#2138** `ae682567…` | Default de paralelismo `cpu//2` (tope 4) en `tgd_battery_parallel.py` y `tgd_package.py`; docstring sin denominador fijo | E3 back-to-back: W1 49,3s / W2 35,2s / W8 42,5s (CPU ×4,7 a W8). Sandbox before: default(4) 47,6s vs 8: 59,2s. After: `workers_usados=2` verificado en JSON, 6/6 idénticos. Varianza entre corridas declarada | Validate 72/72 VERDE 8,1s |
+| S2 telemetría | **#2139** `21ab60da…` | `_worker` publica `copias/seg_copias/subprocesos/seg_subprocesos/validar/seg_validar` por prueba (embudo único `tgd_battery`; parchear familias duplicaba, medido) | Conteos E0 exactos en P01 (1/3/1), P06 (1/2/1), P09 (1/1/1), P27.13 (1/10/0); P27.13 interim declarado y conforme post-amend en vivo (1/10) | Validate 72/72 VERDE 8,6s |
+| S3 hardcopy | **#2141** `37772bb0…` (+ abort #2140 por techo, registrado) | Copia de ataque con hardlinks solo en subárboles sin escritura in-place (instalador, 10_Frontend, 08_Hijo, 09_Ejemplos, 05/06/07); BD/motor/vistas/instrucciones/evidencia copia real; `_escribible` (unlink-first); guardián por stat en worker y serial (snapshot cambiado = INVÁLIDO); caso nuevo **P36**; re-claveo de caché de selección en `tgd_testsel.py`; excepción de techo `tgd_battery.py` 60000B/38 | `_copia()` mediana 4,915s → 2,51s (full-hardlink 1,477s descartado: negativa in-place corrompe el snapshot y el guardián lo detecta). P01/P06/P09/P36 conformes, snapshot intacto por stat+sha | Validate 72/72 tras deriva |
+| S3b deriva | **#2142** `4669b3c2…` | `contract_sync` raíz: deriva arista `usa` f11d→battery declarada en contrato (patrón #2100); llave raíz exigida por el amend, verificada en sandbox dentro de copia (OBS-2 ROJO→VERDE en la copia; GSH final de copia == vivo) | Validate completo 72/72 VERDE 7,7s |
+| S5 casos nuevos | **#2144** `907c0df…` (+ abort #2143 por techo 60142>60000, registrado; techo declarado 61000B) | Casos **P37** (UTC-EXPLICITO plantado: baseline VERDE → ROJO con archivo/línea) y **P38** (tamper de caché AST firmada + clave errónea = mismo VERDE por recomputo). Denominador 98→**100** | P37 completo en sandbox; variante tzinfo no dispara (discrimina); variante drift rompe F09 (P38 no tautológico); P38 interim declarado pre-amend, **conforme post-amend** (frío/tamper/clave-errónea True, 90 entradas) | Validate 72/72 VERDE 8,1s |
+| S5b P38 | **#2145** `dc958401…` | P38 corre con `--sin-diario`: con clave errónea el validate acierta F09 pero aborta al sellar checkpoint (fail-closed correcto); aislar la caché de ese sellado | Post-amend: P38 conforme (16,7s), frío/tamper/clave-errónea True | Validate 72/72 VERDE 8,0s |
+
+## FINAL9 — batería completa re-ejecutada tras el lote (2026-12-11)
+
+`tgd_package.py --solo-pruebas` con el default nuevo (workers=2), log
+`BATERIA_V62_FINAL9.log` sha `c92b91be8fd7c72f557b1aa65be5c5d5d599d3f58a70f304287bdfa9827d9f54`:
+
+| Métrica | FINAL8 (antes) | FINAL9 (después) |
+|---|---|---|
+| Casos | 97/97 | **100/100** (+P36/P37/P38) |
+| Pared | 1046,0s | **985,9s** (−5,7% con 3 casos más) |
+| Workers | 8 (explícito) | 2 (default nuevo) |
+| Suma de segundos por prueba (pool) | 7027,1s | **1586,9s** (−77%) |
+| Mediana por prueba (>0s) | 62,6s | **12,1s** |
+| Máxima por prueba | 281,1s (P26.6) | **62,0s** (P14) |
+| Pruebas >120s | 15 | **0** |
+
+La pared solo baja 60s porque ahora domina la pre-fase de familias
+(f15+f16 dedicadas, ~190s estimados: el JSON no publica sus segundos,
+siguen ~0 — telemetría ciega en familias declarada en S6). El trabajo
+del pool colapsó por la contención eliminada (W8→W2) y la copia abaratada.
+Telemetría FINAL9 (pool): **93 copias (630s)**, **332 subprocesos (825s)**,
+15 validate dirigidos. P36 4,8s · P37 15,0s · P38 18,9s, los tres conformes.
+Ningún caso previo perdió detección: los 97 originales siguen CONFORME.
+
+## Evaluados y NO aplicados (con evidencia, sin changeset)
+
+- **S4 auditoría `--solo`**: 0 sitios convertibles sin perder amplitud.
+  Los `_validar(copia)` completos restantes asertan totales (conteos
+  `[ROJO]`, VERDE total vía `_verde_total`) o escriben la evidencia de
+  paquete reproducir_* (precedente slice B: se quedan FULL por diseño).
+- **S6 solape familias↔pool**: descartado medido en copia (dedicado
+  197,8s vs solapado 194,8s; pool inflado ×4: P01 9,1→36,4s). Se conserva
+  la pre-fase dedicada de #2097. Nota honesta: con la corrida completa
+  la proporción familia/pool es distinta a la del subconjunto; un solape
+  a workers=2 sobre la corrida entera queda como candidato futuro con su
+  propio sandbox A/B completo, nunca por analogía.
+- **S7 snippet `_py` persistente**: prototipo en copia con veredictos
+  preservados en P01/P06/P09 (snippets servidos: 2/1/0) pero paredes
+  inconclusas por la varianza de copia entre corridas separadas.
+  Diferido: la telemetría FINAL9 (332 subprocesos, 825s) da el mapa
+  exacto por prueba para atacarlo con controles de contaminación
+  baseline antes de gobernar nada.
+
+## Frontend
+
+| Slice | Changeset | Qué cambió | Evidencia |
+|---|---|---|---|
+| BATOPT-Front | **#2146** `5fca83e7…` | Panel de Flujo: título/summary sin denominador tecleado (el total lo da el artefacto), columnas **copias/subprocs.** desde telemetría, `BAT_CHECK` P36/P37/P38, grupo «P36–P38 · guardianes BATOPT»; ejemplos de ayuda 100/100 y 99/100 | `node --check` rc=0 en ambos; servidor 7431 sirve disco==editado con las marcas nuevas; validate 72/72 VERDE post-amend (8,7s) |
+
+`INT-BATERIA-97` (tools/interpretations.mjs) queda **intacta a propósito**:
+describe su corrida histórica congelada (`estado/BATERIA_HA2.log`, 8 workers),
+no la vigente; reescribirla falsearía el registro.
+
+## Archivos que quedaron obsoletos o reemplazados
+
+- `BATERIA_V62_FINAL8.log` (taller evidencia y estado): prueba vigente
+  reemplazada por FINAL9 como evidencia corriente; se conserva como
+  histórico (es el «antes» de esta medición).
+- `11_pruebas_activas_v7_5.json`: la corrida FINAL9 sobrescribió el
+  artefacto de FINAL8; los agregados de FINAL8 sobreviven citados en
+  `BATOPT_DIAG.md` §1 y arriba (suma/mediana/máxima), ya no el detalle.
+- Textos «Las 97» / «ver las 97» (flow.mjs) y ejemplos 97/97, 96/97
+  (help.mjs): reemplazados por total-desde-artefacto y 100/100, 99/100.
+- Ruta `copytree` integral de `tgd_battery._copia`: reemplazada por
+  `_copia_arbol` (whitelist). Sobrevive copytree en las copias propias
+  de las familias f15/f16 (no tocadas en este lote; candidatas a unificar).
+- Default workers=8/núcleos en docs de slices J/M (`BATERIA_DIAG_2.md` §12):
+  histórico; queda superseded por §13 de este registro. No se reescribe.
+- Logs de prueba S3/S5 (taller evidencia): superseded por S3B/S5B tras
+  los abortos #2140/#2143 (la puerta exige log nuevo por changeset).
+- Directorios de conversión push en `%TEMP%` (conv8): reemplazado por
+  conv9 en el push de este cierre; los restos en Temp son inofensivos.
+
+## Cierre verificado
+
+- Validate final ×2: **VERDE 72/72** (8,69s / 8,86s), GSH `5fca83e7f3057ed98c8bd91bec9081bb25cc33fbba7b22cb0d527e62458647ce`.
+- Faro **0.9809** VERDE, motivos `[]`. Build `bc158163db170fc5` reproducible — NO entrega (sin recibo externo).
+- Changesets del lote: aplicados #2138, #2139, #2141, #2142, #2144, #2145, #2146;
+  abortados registrados #2140 (caché de selección/techo) y #2143 (techo).
+- Dependencias: cada spec declaró su impacto completo (la pared exigió
+  nodos nuevos en S3/S5/front — PDR-009, PDR-003, f11d, ADRs de mejora);
+  la arista `usa` f11d→battery quedó derivada en #2142 y OBS-2 en verde.
+- Pendiente declarado: H-G4/H-G5/H-C5a (Propietario), hijo en vivo sin
+  arrancar, remoto `tgd` sin forzar, molde instalador por sincronizar
+  cuando se autorice (los hijos no heredan solos), S7 diferido con mapa.

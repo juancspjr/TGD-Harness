@@ -1,0 +1,75 @@
+{
+ "wall": 197.8,
+ "workers_pedidos": "2",
+ "workers_usados": 2,
+ "conformes": 6,
+ "total": 6,
+ "pruebas": [
+  {
+   "id": "P01",
+   "conforme": true,
+   "segundos": 9.128,
+   "copias": 1,
+   "seg_copias": 6.465,
+   "subprocesos": 3,
+   "seg_subprocesos": 1.903,
+   "validar": 1,
+   "seg_validar": 1.662
+  },
+  {
+   "id": "P06",
+   "conforme": true,
+   "segundos": 19.274,
+   "copias": 1,
+   "seg_copias": 2.861,
+   "subprocesos": 2,
+   "seg_subprocesos": 15.641,
+   "validar": 1,
+   "seg_validar": 15.452
+  },
+  {
+   "id": "P09",
+   "conforme": true,
+   "segundos": 8.857,
+   "copias": 1,
+   "seg_copias": 6.467,
+   "subprocesos": 1,
+   "seg_subprocesos": 1.639,
+   "validar": 1,
+   "seg_validar": 1.639
+  },
+  {
+   "id": "P28.04",
+   "conforme": true,
+   "segundos": 0.03,
+   "copias": 0,
+   "seg_copias": 0.0,
+   "subprocesos": 0,
+   "seg_subprocesos": 0.0,
+   "validar": 0,
+   "seg_validar": 0.0
+  },
+  {
+   "id": "P29",
+   "conforme": true,
+   "segundos": 0.032,
+   "copias": 0,
+   "seg_copias": 0.0,
+   "subprocesos": 0,
+   "seg_subprocesos": 0.0,
+   "validar": 0,
+   "seg_validar": 0.0
+  },
+  {
+   "id": "P36",
+   "conforme": true,
+   "segundos": 17.767,
+   "copias": 1,
+   "seg_copias": 16.686,
+   "subprocesos": 0,
+   "seg_subprocesos": 0.0,
+   "validar": 0,
+   "seg_validar": 0.0
+  }
+ ]
+}

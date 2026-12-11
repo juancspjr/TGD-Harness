@@ -1,0 +1,4 @@
+[CONFORME] diagnostico P38 post-#2144: frio y tamper VERDE con clave real; la corrida con clave erronea imprimia F09 VERDE y abortaba despues en el sellado de checkpoint (CHECKPOINT_CHAIN_BROKEN bajo clave falsa, fail-closed correcto del motor)
+[CONFORME] correccion del caso: las tres corridas de P38 usan --sin-diario para aislar la cache AST del sellado (mismo aislamiento que el sandbox E4-A5 que dio VERDE con clave erronea)
+[CONFORME] sandbox de la correccion es post-amend por construccion: F09 exige contratos gobernados (drift interim = ROJO esperado antes del slice, patron P27.13)
+BATERIA sandbox P38-sindiario: 2/2 conformes

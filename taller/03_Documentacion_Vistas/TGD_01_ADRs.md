@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `7de57412eb31050c7db910ba1a5acc483c70c3b1c8df638ad865d282dab75533` · 208 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `5fca83e7f3057ed98c8bd91bec9081bb25cc33fbba7b22cb0d527e62458647ce` · 215 registros · 199 criterios verificables
 
 ## Índice
 
@@ -115,6 +115,13 @@
 | ADR-HQ-BAT-SOLO-C | Batería: validate --solo en f10 (H02) y f11b (PREFLIGHT) | accepted | 0 |
 | ADR-HQ-BAT-SOLO-D | Batería: validate --solo HONESTY/PATTERN en familias f15/f16 | accepted | 0 |
 | ADR-HQ-BATERIA-PALANCAS | Batería: familias en procesos paralelos, hash-pyc en sus copias y scheduling LPT | accepted | 0 |
+| ADR-HQ-BATOPT-CASOS-NUEVOS | Bateria: casos nuevos P37 UTC-EXPLICITO y P38 tamper de cache AST (denominador 98->100) | accepted | 0 |
+| ADR-HQ-BATOPT-DERIVA | Grafo: derivar la arista usa tgd_battery_f11d -> tgd_battery (OBS-2 tras #2141) | accepted | 0 |
+| ADR-HQ-BATOPT-FRONTEND | Flujo: la bateria se lee del artefacto (100 casos, copias y subprocesos por prueba) | accepted | 0 |
+| ADR-HQ-BATOPT-HARDCOPY | Bateria: copia de ataque con hardlinks solo en subarboles de solo lectura + guardian P36 | accepted | 0 |
+| ADR-HQ-BATOPT-P38-SIN-DIARIO | Bateria: P38 aisla la cache AST del sellado de checkpoints (--sin-diario) | accepted | 0 |
+| ADR-HQ-BATOPT-TELEMETRIA | Bateria: telemetria por prueba (copias/subprocesos/validar y segundos) en el JSON | accepted | 0 |
+| ADR-HQ-BATOPT-WORKERS | Bateria: workers por defecto cpu//2 (tope 4) en vez de 8/nucleos | accepted | 0 |
 | ADR-HQ-CACHE-FIRMADA | Caché AST persistente firmada entre procesos (opt-in por entorno) | accepted | 0 |
 | ADR-HQ-CARD-DERIVED | La tarjeta deriva sus conteos de las fuentes vivas | accepted | 0 |
 | ADR-HQ-CHECK | Check de escritura gobernada en taller | accepted | 0 |
@@ -1329,6 +1336,48 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** Tres palancas de la evaluacion de presupuesto, sin tocar amplitud: (B1) los mains de f15/f16 corren sus tests en ProcessPoolExecutor(3) — por proceso, nunca hilos, porque algunos tests manipulan sys.modules/sys.path en proceso — con resultados recolectados por indice (orden y log identicos); medido f15 29s->23s y f16 154s->128s, mismas conformidades. (B2) _copia de ambas familias compila el motor con CHECKED_HASH tras copiar (mismo mecanismo seguro #2098; P31 muta tgd_amend_ops en su copia y el hash recompila al importar). (B3) El padre paralelo envia primero los tests mas largos segun el artefacto previo (heuristica de orden, no asercion; los resultados se ordenan por idx como siempre). Sandbox: familias CLI 13/13 y subconjunto en copia 5/5 en 177s.
+
+## ADR-HQ-BATOPT-CASOS-NUEVOS — Bateria: casos nuevos P37 UTC-EXPLICITO y P38 tamper de cache AST (denominador 98->100)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Dos huecos medidos de deteccion se vuelven casos de bateria. P37: el check 61 UTC-EXPLICITO no tenia ninguna negativa en la bateria (0 menciones en los modulos de bateria); ahora planta una conversion naive fromisoformat().timestamp() en el motor de la copia y exige ROJO con archivo y linea, tras baseline VERDE. P38: la cache AST firmada de H2 no tenia caso; ahora puebla entradas en frio, manipula una (ast a ceros) y exige el mismo VERDE por deteccion HMAC y recomputo, y repite con clave erronea (miss). Sandbox en copia: P37 conforme en verde completo (baseline y cazo tras plantar); variante con tzinfo explicito da VERDE (el check discrimina, el caso no es tautologico); variante con drift real de motor da F09 ROJO (si el motor deriva, P38 cae). P38 en el sandbox pre-amend puebla las 90 entradas pero su F09 es ROJO por el drift interim de los propios edits sin gobernar (patron P27.13): la prueba plena es post-amend. La poblacion crece 98->100 y el slice incluye el cambio deliberado en tgd_testsel.py que re-clavea la cache de seleccion (su hash es la version, regla declarada en S3). El primer amend aborto por techo (tgd_battery.py 60142B > 60000B por los registros P37/P38): la excepcion declarada en S3 sube a 61000B en este mismo slice, sin reescribir el modulo.
+
+## ADR-HQ-BATOPT-DERIVA — Grafo: derivar la arista usa tgd_battery_f11d -> tgd_battery (OBS-2 tras #2141)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Tras el changeset de hardcopy (#2141), OBS-2 quedo ROJO en el validate posterior: CONEXIONES SIN ARISTA tgd_battery_f11d.py -> tgd_battery.py. La conexion nace del import en tiempo de ejecucion del guardian P36 y ya esta declarada en el contrato sincronizado; falta derivar la arista usa desde contracts.conexiones (mismo patron que la deriva tras #2099 en #2100). Este changeset corre contract_sync raiz sin edicion de motor: deriva las aristas usa que los contratos ya declaran y el grafo vuelve a coincidir con el codigo. Demostrado en sandbox dentro de una copia desechable con la spec real (preflight + amend en la copia + OBS-2 re-ejecutado alli). La primera corrida de sandbox en copia aplico el amend sin la llave raiz contract_sync y OBS-2 siguio ROJO en la copia (la reparacion de usa la exige: tgd_amend if spec.contract_sync) - evidencia de que la condicion es necesaria.
+
+## ADR-HQ-BATOPT-FRONTEND — Flujo: la bateria se lee del artefacto (100 casos, copias y subprocesos por prueba)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** El panel de la bateria en Flujo ya no lleva el denominador tecleado en el titulo (Las 97) sino el total del artefacto de la ultima corrida, y cada fila muestra copias y subprocesos lanzados por esa prueba (telemetria gobernada en S2), con el check que ejerce incluido P36 (guardian hardlink), P37 (UTC-EXPLICITO solo) y P38 (F09 solo en tres corridas de cache). Sin artefacto legible el panel declara sin-dato, jamas un numero inventado. La ayuda usa los ejemplos Bueno/Malo con el denominador vigente (100). La interpretacion INT-BATERIA-97 queda intacta: describe su corrida historica congelada, no la vigente.
+
+## ADR-HQ-BATOPT-HARDCOPY — Bateria: copia de ataque con hardlinks solo en subarboles de solo lectura + guardian P36
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** La copia desechable de cada prueba enlaza por hardlink SOLO los subarboles que ningun caso escribe in-place (instalador, 10_Frontend, 08_Hijo, 09_Ejemplos y la documentacion 05/06/07: cero menciones como destino de escritura en los modulos de bateria, auditado). Motor, vistas, instrucciones, evidencia y la BD siguen siendo copia real byte a byte; la BD jamas se enlaza. El hardlink total se descarto por medido: Escribir in-place sobre un enlace corrompe el snapshot compartido (negativa en sandbox: sha del snapshot temporal cambio y el guardian por stat lo detecto) y los snippets escriben in-place en motor, vistas e instrucciones. Quien necesite mutar un enlazado usa _escribible (unlink + copia real). El worker paralelo y el recorrido serial verifican por stat que el snapshot no cambio durante la prueba: si cambio, el resultado es INVALIDO fail-closed, nunca CONFORME. Caso nuevo P36 (denominador 97->98): demuestra el peligro sobre un par sacrificial, que el guardian lo detecta y que _escribible deja el snapshot intacto por sha mutando solo la copia. Numeros en copia: _copia mediana 4.915s (copytree pristine) -> 2.51s (whitelist; el full-hardlink prototipo era 1.477s y no se adopto por riesgo), seg_copias por caso menores que E0 en P01/P06/P09, snapshot intacto tras 5 pruebas. P27.13 cae solo por el drift interim del propio edit sin gobernar (VERDE total) y se re-corre tras el amend. La puerta aborto el primer intento con CACHE_KEY_AMBIGUOUS (la cache de seleccion de bateria guarda los 97 ids bajo el hash de tgd_testsel.py; al crecer PRUEBAS a 98 la clave colisiono, fail-closed, sin changeset). Este slice incluye el cambio deliberado en tgd_testsel.py que documenta el deber de re-clavear al cambiar la poblacion: su hash es la version de la cache, asi la poblacion nueva (98 ids) se almacena bajo clave nueva y la vieja queda para su descarte por contexto en el resolver. El amend aborto ademas por techo de archivo (tgd_battery.py 59717B/37 exports > 57344/34): este slice declara la excepcion en LIMITES_POR_ARCHIVO (tamano 60000, exports 38) con el precedente de slices anteriores, sin reescribir el modulo.
+
+## ADR-HQ-BATOPT-P38-SIN-DIARIO — Bateria: P38 aisla la cache AST del sellado de checkpoints (--sin-diario)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Correccion del caso P38 recien gobernado (#2144): su tercera corrida (clave erronea sobre la cache ajena) imprimia F09 VERDE pero el proceso abortaba despues al sellar el checkpoint con la clave falsa (CHECKPOINT_CHAIN_BROKEN, fail-closed correcto del motor), asi el caso caia en rojo por el sellado y no por la cache. El caso ahora corre sus tres validates con --sin-diario (aislamiento que el sandbox E4 ya habia medido con VERDE en clave erronea), midiendo solo la recomputacion de la cache firmada: frio puebla, tamper detectado por HMAC y recomputado, clave erronea = miss y recomputo, mismo VERDE en las tres. Sin cambio de motor fuera de la bateria; la poblacion no cambia (100).
+
+## ADR-HQ-BATOPT-TELEMETRIA — Bateria: telemetria por prueba (copias/subprocesos/validar y segundos) en el JSON
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Cada prueba de la bateria paralela ahora publica en su fila del JSON cuantas copias del arbol lanzo, cuantos subprocesos ejecuto (y cuantos fueron validate) y en que se fue el tiempo de copias y subprocesos. Medido antes de gobernar: la pared de la bateria la dominan copias y subprocesos (41-89% en las muestras de conteo E0), pero el artefacto solo publicaba segundos totales. El conteo envuelve correr/_copia/_validar en el embudo unico tgd_battery (las familias delegan ahi en tiempo de ejecucion; parchearlas tambien contaba doble, medido en sandbox P27.13: 18 subprocesos y seg_subprocesos mayor que la pared del caso). Sandbox en copia serial: conteos exactos contra E0 en P01 (1/3/1), P06 (1/2/1), P09 (1/1/1) y P27.13 (1/10/0); veredictos conformes en los tres primeros y P27.13 cae solo por el drift interim de contratos del propio edit sin gobernar (su asercion es VERDE total; lo resuelve el contract_sync de este changeset y se re-corre tras el amend). Sin cambio de comportamiento: los wrappers cuentan y restauran en finally; mismas pruebas, mismo formato de log.
+
+## ADR-HQ-BATOPT-WORKERS — Bateria: workers por defecto cpu//2 (tope 4) en vez de 8/nucleos
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Default de paralelismo de la bateria alineado con la contencion medida en copias: en esta maquina de 4 nucleos el trabajo esta dominado por copia del arbol y subprocesos, y 8 workers inflan el CPU total x4.7 sin bajar la pared (experimento back-to-back en subconjunto fijo de 6: W1 49.3s, W2 35.2s, W4 44.7s, W8 42.5s; veredictos identicos). Sandbox before/after en copia (SANDBOX_S1_FINAL.log): antes default=4 (47.6s) vs 8 (59.2s); despues default=2 verificado en el JSON de corrida (workers_usados=2), 6/6 conformes en ambas configs, con varianza entre corridas declarada por spikes de copia. Cambia tgd_battery_parallel (formula del default y del CLI, docstring sin denominador fijo) y tgd_package (default del flag --workers, misma formula). Sin cambio de amplitud: mismas pruebas, mismo ataque a copia propia, un --workers explicito siempre manda.
 
 ## ADR-HQ-CACHE-FIRMADA — Caché AST persistente firmada entre procesos (opt-in por entorno)
 

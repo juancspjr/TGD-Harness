@@ -269,8 +269,8 @@ export const METRIC_EXAMPLES = {
     { tone: 'gray', label: 'Sin datos', value: 'sin filas', detail: 'la tabla está vacía; no se interpreta como verde.' },
   ],
   battery: [
-    { tone: 'green', label: 'Bueno', value: '97/97', detail: 'la batería adversarial pasó completa.' },
-    { tone: 'red', label: 'Malo', value: '96/97', detail: 'una negativa dejó de disparar; revisa el caso.' },
+    { tone: 'green', label: 'Bueno', value: '100/100', detail: 'la batería adversarial pasó completa.' },
+    { tone: 'red', label: 'Malo', value: '99/100', detail: 'una negativa dejó de disparar; revisa el caso.' },
     { tone: 'gray', label: 'Sin datos', value: 'sin corrida', detail: 'no hay resultado reciente; no es verde.' },
   ],
   checks_red: [

@@ -63,7 +63,12 @@ LIMITES_POR_ARCHIVO = {"tgd_amend.py": 61440,
                        # F22-Q-V62: NO_APLICA de perfil en AGENTS-NUCLEO; el
                        # archivo medía 57213/57344 B y el flag no cabe sin
                        # excepción declarada en ADR-HQ-PERFIL-AGNOSTICO.
-                       "tgd_checks_v2.py": {"limite_tamano": 60000}}
+                       "tgd_checks_v2.py": {"limite_tamano": 60000},
+                       # BATOPT S3 (ADR-HQ-BATOPT-HARDCOPY): hardcopy con
+                       # hardlinks de solo lectura + _escribible + guardian
+                       # por stat en tgd_battery.py (59717B/37 exports medidos;
+                       # sin excepcion declarada el slice aborta por techo).
+                       "tgd_battery.py": {"limite_exports": 38, "limite_tamano": 61000}}
 REF_RE = re.compile(r"(?:ADR|PDR)-\d{3}")
 
 

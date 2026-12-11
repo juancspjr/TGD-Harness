@@ -1,5 +1,5 @@
 {
- "gsh": "7de57412eb31050c7db910ba1a5acc483c70c3b1c8df638ad865d282dab75533",
+ "gsh": "5fca83e7f3057ed98c8bd91bec9081bb25cc33fbba7b22cb0d527e62458647ce",
  "indices": {
   "leyes": {
    "formula": "criteria EJECUTADO / total",
@@ -40,7 +40,7 @@
    "actual": 1.0,
    "meta": 1.0,
    "estado": "ACTUAL",
-   "gsh_archivo": "7de57412eb31050c7db910ba1a5acc483c70c3b1c8df638ad865d282dab75533",
+   "gsh_archivo": "5fca83e7f3057ed98c8bd91bec9081bb25cc33fbba7b22cb0d527e62458647ce",
    "anti_trampa": "bajar la clasificaci?n a declaraci?n o reutilizar un GATE_CHECKS de otro GSH"
   },
   "aserciones": {
@@ -55,7 +55,7 @@
    "formula": "findings con antes.log / total",
    "fuente": "audit_findings",
    "base": 0.1791,
-   "actual": 0.4099,
+   "actual": 0.4088,
    "meta": 1.0,
    "techo": {
     "id": "EXC-TECHO-EVIDENCIA-365-2027-12",
@@ -144,9 +144,9 @@
  "estado_publico": "VERDE",
  "hard_gate": {
   "motivos": [],
-  "validate_gsh": "7de57412eb31050c7db910ba1a5acc483c70c3b1c8df638ad865d282dab75533",
-  "bateria_gsh": "7de57412eb31050c7db910ba1a5acc483c70c3b1c8df638ad865d282dab75533",
-  "juez_gsh": "7de57412eb31050c7db910ba1a5acc483c70c3b1c8df638ad865d282dab75533",
+  "validate_gsh": "5fca83e7f3057ed98c8bd91bec9081bb25cc33fbba7b22cb0d527e62458647ce",
+  "bateria_gsh": "5fca83e7f3057ed98c8bd91bec9081bb25cc33fbba7b22cb0d527e62458647ce",
+  "juez_gsh": "5fca83e7f3057ed98c8bd91bec9081bb25cc33fbba7b22cb0d527e62458647ce",
   "excepciones_vencidas": [],
   "excepciones_invalidas": []
  },

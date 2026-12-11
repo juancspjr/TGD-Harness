@@ -1,0 +1,1 @@
+{"veredicto": "ROJO", "n_conformes": 71, "n_total": 72, "rojos": [{"code": "OBS-2", "detalle": "DERIVATION != REALITY: CONEXIONES SIN ARISTA: 1 (p. ej. [('tgd_battery_f11d.py', 'tgd_battery.py')])"}], "gsh": "37772bb0e59842d50056343ec5f9f4ca0b85f3294fcd8fcde3d00bcb78437a98", "toctou": false}

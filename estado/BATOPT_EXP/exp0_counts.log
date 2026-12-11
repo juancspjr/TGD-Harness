@@ -1,0 +1,3 @@
+P01: ok=True pared=18.4s | _copia x1 (7.6s) | subprocesos x3 (9.6s, 1 validate) | resto=1.3s | 
+P06: ok=True pared=6.7s | _copia x1 (4.2s) | subprocesos x2 (1.6s, 1 validate) | resto=0.8s | 
+P09: ok=True pared=5.4s | _copia x1 (3.1s) | subprocesos x1 (1.5s, 1 validate) | resto=0.8s | 

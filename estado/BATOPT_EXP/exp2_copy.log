@@ -1,0 +1,8 @@
+snapshot: C:\Users\JUANCA~1\AppData\Local\Temp\tgd_snap_8sytldc5\taller
+_copia() copytree: mediana=4.915s ts=[6.332, 2.878, 7.279, 3.498]
+backup BD sqlite (42MB): mediana=0.24s ts=[0.304, 0.24, 0.221]
+hardcopy (links+BD backup+pycache real): mediana=1.477s ts=[1.51, 1.391, 1.495, 1.459]
+validate --solo F09 en hardcopy: 2.24s rc=0 ['VEREDICTO: VERDE — 1/1 verificaciones conformes, 0 defecto(s) bloqueante(s)']
+FUGA in-place: origen tras escribir en el link = 'MUTADO' (el snapshot quedaria CORROMPIDO)
+unlink-first: origen='ORIGINAL' copia='MUTADO' (aislada)
+unlink-first en .md real (00_Instrucciones_Auditor\README_AUDITOR.md): snapshot 7147487c914f52f9 -> 7147487c914f52f9 (intacto: True), copia 7147487c914f52f9 -> e95431a098d0115b

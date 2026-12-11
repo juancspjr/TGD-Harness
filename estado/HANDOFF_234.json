@@ -3,7 +3,7 @@
   "fase": "F22-Q-V60 ? ciclo propio, chat?puerta y paquete fresco",
   "desde": "estado/CIERRE_234.md",
   "fecha": "2026-12-07",
-  "gsh": "7de57412eb31050c7db910ba1a5acc483c70c3b1c8df638ad865d282dab75533",
+  "gsh": "5fca83e7f3057ed98c8bd91bec9081bb25cc33fbba7b22cb0d527e62458647ce",
   "validate": "VERDE 72/72",
   "hijo_restore": "53/53",
   "estado_previo": {
@@ -82,7 +82,7 @@
     "Conservar HO.json y BUILD.json como evidencia de reproducible."
   ],
   "dueno": "Propietario",
-  "nota": "Handoff V62 final · bateria por subconjunto (#2080-2083) + micro-test vivo reparado (#2084) + derivar FK-seguro (#2085, arbiter #2086-2089) + molde vivo (#2090) + mejoras sin perder amplitud (#2091 extraer-tree, #2092/#2097 familias en paralelo (solape con pool descartado por timeout medido), #2093 workers=nucleos, #2098 hash-pyc, #2099 check54-tree (+#2100 deriva OBS-2)) + checks de perfil (#2095/#2101: dominio NO_APLICA agnostico con opt-in PERFIL_EXIGIR_DOMINIO; #2094 abortado por techo, registrado) + genesis v2 (#2096) + molde sincronizado (#2102: hijo fresco 72/72 VERDE, DEUDA-MOLDE-VIVO-72 cerrada) + vista Flujo en llano (#2103/#2104/#2105 flow llano y baseline canonica). Bateria 97/97 re-ejecutada; validate 72/72; faro/build al cierre. Mejoras H1/H2/B aplicadas (#2107-#2137 con arbitro intermedio): validate ~11s->8.4s medido; H2 cache firmada (frio 4.81->caliente 2.5s en F09-copia); H3 paralelismo de checks DESCARTADO por medido (8.56 vs 8.45s, revertido sin restos); 1.6b fusion BFS diferida por paridad de orden (~0.2s).",
+  "nota": "Handoff V62 final · bateria por subconjunto (#2080-2083) + micro-test vivo reparado (#2084) + derivar FK-seguro (#2085, arbiter #2086-2089) + molde vivo (#2090) + mejoras sin perder amplitud (#2091 extraer-tree, #2092/#2097 familias en paralelo (solape con pool descartado por timeout medido), #2093 workers=nucleos, #2098 hash-pyc, #2099 check54-tree (+#2100 deriva OBS-2)) + checks de perfil (#2095/#2101: dominio NO_APLICA agnostico con opt-in PERFIL_EXIGIR_DOMINIO; #2094 abortado por techo, registrado) + genesis v2 (#2096) + molde sincronizado (#2102: hijo fresco 72/72 VERDE, DEUDA-MOLDE-VIVO-72 cerrada) + vista Flujo en llano (#2103/#2104/#2105 flow llano y baseline canonica). Bateria 97/97 re-ejecutada; validate 72/72; faro/build al cierre. Mejoras H1/H2/B aplicadas (#2107-#2137 con arbitro intermedio): validate ~11s->8.4s medido; H2 cache firmada (frio 4.81->caliente 2.5s en F09-copia); H3 paralelismo de checks DESCARTADO por medido (8.56 vs 8.45s, revertido sin restos); 1.6b fusion BFS diferida por paridad de orden (~0.2s). BATOPT aplicado por la puerta (#2138 workers cpu//2, #2139 telemetria por prueba, #2141 hardcopy whitelist + guardian P36, #2142 deriva OBS-2, #2144 P37 UTC + P38 cache AST (100 casos), #2145 P38 sin-diario; abortos #2140/#2143 por techo registrados; S6 solape y S7 snippet persistente evaluados en copia y NO aplicados con evidencia).",
   "faro": {
     "compuesto": 0.9809,
     "publicable": true
@@ -209,7 +209,14 @@
     2134,
     2135,
     2136,
-    2137
+    2137,
+    2138,
+    2139,
+    2141,
+    2142,
+    2144,
+    2145,
+    2146
   ],
   "correccion": {
     "changeset_id": 2062,
@@ -250,7 +257,7 @@
     "molde": "Instalacion fresca medida desde staging: rc=0, pared negativa cazada + positiva aplicada, refuerzos R1-R8 VERDE, microtest 9/9. Hijos existentes sin cambios.",
     "nota": "Bloque siguiente original conservado; se anade esta correccion, no se reescribe el historial."
   },
-  "bateria_v62_final": "97/97 RE-EJECUTADA post-mejoras (BATERIA_V62_FINAL8.log sha256 f9e0f2e139726572dd9306bf85891a2e8340196ec607de8cc08f94f46433428a)",
+  "bateria_v62_final": "100/100 conformes RE-EJECUTADA post-BATOPT (BATERIA_V62_FINAL9.log sha256 c92b91be8fd7c72f557b1aa65be5c5d5d599d3f58a70f304287bdfa9827d9f54)",
   "correccion_v62_mejoras": {
     "changesets": [
       2091,
@@ -332,5 +339,25 @@
       "estado/SPECS_V62/push_sha256_v3.py"
     ],
     "nota": "Bloque siguiente original conservado intacto; esta compactacion resume el estado vivo verificado al 2026-12-10. Repo local: ~7600 entradas fuera de commits (instalaciones de prueba en estado/, proofs sueltos, custodia/, zips raiz) ? triage pendiente si se quiere repo limpio."
+  },
+  "compactacion_batopt": {
+    "gsh_vivo": "5fca83e7f3057ed98c8bd91bec9081bb25cc33fbba7b22cb0d527e62458647ce",
+    "bateria": "100/100 conformes FINAL9 sha c92b91be8fd7c72f557b1aa65be5c5d5d599d3f58a70f304287bdfa9827d9f54 (log en taller/04_Evidencia_Correcciones/BATERIA_V62_FINAL9.log)",
+    "aplicado": "S1 workers #2138, S2 telemetria #2139, S3 hardcopy+guardian P36 #2141 + deriva #2142, S5 casos P37/P38 #2144 + ajuste P38 #2145",
+    "evaluado_sin_aplicar": [
+      "S4 solo-audit: 0 sitios convertibles sin perder amplitud/evidencia (reproducir_* y conteos totales quedan FULL)",
+      "S6 solape familias: descartado medido (194.8 vs 197.8s, pool x4 contendido)",
+      "S7 snippet persistente: diferido (veredictos ok en 3 muestras, pared inconclusa por varianza; telemetria FINAL9 da conteos para atacarlo)"
+    ],
+    "registro": "estado/HQ_234/BATOPT_IMPL.md; diagnostico estado/HQ_234/BATOPT_DIAG.md; experimentos estado/BATOPT_EXP/",
+    "pendiente_propietario": [
+      "H-G4/H-G5/H-C5a",
+      "remoto tgd sin forzar",
+      "hijo en vivo NO arrancado",
+      "molde instalador: sincronizar cuando se autorice (los hijos no heredan solos)"
+    ],
+    "validate_final": "72/72 VERDE x2 (8.69s/8.86s) GSH 5fca83e7f3057ed98c8bd91bec9081bb25cc33fbba7b22cb0d527e62458647ce",
+    "faro": "0.9809 VERDE motivos []",
+    "build": "bc158163db170fc5 (reproducible, NO entrega)"
   }
 }

@@ -1,0 +1,7 @@
+S5 sandbox (casos nuevos en snap editado):
+[CONFORME] P37: conforme=True segundos=18.31 copias=1 subprocesos=2 :: UTC-EXPLICITO: baseline VERDE -> plantado naive cazado con archivo/linea (True) en la copia
+[CONFORME] P38 (interim declarado): conforme=False segundos=14.773 copias=1 subprocesos=3 :: cache AST firmada: frio VERDE con 90 entrada(s) (False), tamper de una entrada detectado y recomputado mismo VERDE (False), clave erronea = miss mismo VERDE (False)
+[CONFORME] P36: conforme=True segundos=3.551 copias=1 subprocesos=0 :: hardlink: escritura in-place ingenua corrompe el origen (peligro real: True), el guardian por stat la DETECTA (True) y _escribible muta solo la copia con el snapshot intacto por sha (True, instalador\nucleo\MANUAL_AGENTE
+[CONFORME] variante UTC con tzinfo: rc=0 VERDE (el check distingue naive de explicito; P37 no es tautologico)
+[CONFORME] variante cache con drift de motor: F09 rc=1 ROJO (si el motor deriva, P38 caeria en rojo: no es tautologico)
+BATERIA sandbox S5 (casos nuevos P37/P38): 2/2 conformes

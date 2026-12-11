@@ -1,0 +1,19 @@
+==============================================================================
+TGD · tgd_package.py — batería adversarial de la raíz de confianza (ADR-015)
+Cada prueba ataca una COPIA desechable del paquete; el original no se toca.
+[PARALELO] workers=2 · snapshot compartido solo-lectura
+==============================================================================
+[CONFORME] P01 · SQL directo sin sesión del motor (INSERT flujo clandestino)
+          SQL directo sin sesión → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid); estado íntegro tras el intento: sí; validate: VEREDICTO: VERDE — 1/1 verificaciones conformes, 0 defecto(s) bloqueante(s)
+[CONFORME] P06 · DROP TRIGGER + escritura clandestina
+          DROP TRIGGER + flujo clandestino: el guard de la base cae, pero el validador recalcula el inventario desde el motor → VEREDICTO: ROJO — 0/1 verificaciones conformes, 1 defecto(s) bloqueante(s) (NEW-01 en ROJO: sí)
+[CONFORME] P09 · Manifiesto firmado mutado sin la clave
+          mutar el manifiesto firmado sin la clave → VEREDICTO: ROJO — 0/1 verificaciones conformes, 1 defecto(s) bloqueante(s) (firma HMAC inválida detectada ANTES de leer anclas: sí)
+[CONFORME] P28.04 · check 37: desviación grave abierta → ROJO (HONESTY)
+          P28.01-07: P28.04: CONFORME · hallazgo grave abierto → validate ROJO por HONESTY
+[CONFORME] P29 · F16-PROC-ARBITER: PAT-PROC-SANDBOX-001 re-ejecutado — dos copias, la misma spec, A==B o aborta
+          P29-P34: P29: CONFORME · PAT-PROC-SANDBOX-001 re-ejecutado: A==B (be4c4e4c9f4ebf1câ€¦ == be4c4e4c9f4ebf1câ€¦)
+[CONFORME] P36 · BATOPT-GUARDIAN-HARDLINK: mutar la copia enlazada no toca el snapshot y la escritura in-place ingenua queda DETECTADA por el guardian
+          hardlink: escritura in-place ingenua corrompe el origen (peligro real: True), el guardian por stat la DETECTA (True) y _escribible muta solo la copia con el snapshot intacto por sha (True, instalador\nucleo\MANUAL_AGENTE.md)
+==============================================================================
+BATERÍA: 6/6 conformes

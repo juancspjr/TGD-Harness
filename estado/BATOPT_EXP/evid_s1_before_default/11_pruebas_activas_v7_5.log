@@ -1,0 +1,19 @@
+==============================================================================
+TGD · tgd_package.py — batería adversarial de la raíz de confianza (ADR-015)
+Cada prueba ataca una COPIA desechable del paquete; el original no se toca.
+[PARALELO] workers=4 · snapshot compartido solo-lectura
+==============================================================================
+[CONFORME] P01 · SQL directo sin sesión del motor (INSERT flujo clandestino)
+          SQL directo sin sesión → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid); estado íntegro tras el intento: sí; validate: VEREDICTO: VERDE — 1/1 verificaciones conformes, 0 defecto(s) bloqueante(s)
+[CONFORME] P05 · Borrar el diario del juez (defect_log)
+          borrar el diario del juez → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid)
+[CONFORME] P06 · DROP TRIGGER + escritura clandestina
+          DROP TRIGGER + flujo clandestino: el guard de la base cae, pero el validador recalcula el inventario desde el motor → VEREDICTO: ROJO — 0/1 verificaciones conformes, 1 defecto(s) bloqueante(s) (NEW-01 en ROJO: sí)
+[CONFORME] P23.8 · A8-D1: re-siembra → YA_SEMBRADA JSON, exit 0, cero escrituras
+          --semilla sobre proyecto sembrado → exit 0 · YA_SEMBRADA JSON · hash invariante: sí · 89 patrones intactos (A8-D1 cerrado)
+[CONFORME] P25.28 · latencia_ms en cada rechazo (aviso no bloqueante; metrica de maquina)
+          10 rechazos · trabajo ops=10 nodos=110 queries=60 · latencia max 44.809 ms (aviso, no aserción)
+[CONFORME] P27.4 · Límite 2: JEV jamás toca el bóker (0 filas broker_events, sin import)
+          0 filas de broker_events del agente de JEV · sin import de tgd_broker en el módulo — el carril B le está vedado (límite 2 de ADR-021)
+==============================================================================
+BATERÍA: 6/6 conformes

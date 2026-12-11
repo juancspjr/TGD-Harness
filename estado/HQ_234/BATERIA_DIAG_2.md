@@ -180,3 +180,18 @@ Descartado ya con medida: pyc por timestamp (rancio demostrado), solape de famil
 Mejoras gobernadas esta tanda: #2091 extraer-tree · #2092/#2097 familias (solape con pool **descartado por medido**: timeout de f16 bajo contención en la batería final; forma segura = familias en paralelo entre sí) · #2093 workers=núcleos · #2098 hash-pyc · #2099 check54-tree (+#2100 derivación OBS-2 con contract_sync raíz).
 
 Deudas del hijo abordadas: estructurales resueltas en génesis v2 (#2096: manifiesto `--publicar` real, ZIP de entrega en el padre, dataset reconciliado con reset de secuencia, vistas/manifiesto finales, ADAPTER_MIGRADOS); perfil decidido en #2095/#2101 (AGENTS-NUCLEO/HIJO-VERIFIED/A01/A03/CAP-01/CAP-05 NO_APLICA declarado en agnóstico sin opt-in `PERFIL_EXIGIR_DOMINIO`; el taller no pierde ni un check). Molde sincronizado al motor mejorado en #2102: **hijo fresco 72/72 VERDE** medido (instalación completa fail-closed). DEUDA-MOLDE-VIVO-72 **cerrada**. Hijo en vivo: sigue sin arrancar, por orden expresa.
+
+
+## 13 ? BATOPT (2026-12-11): workers/telemetria/hardcopy/casos nuevos
+
+Diagnostico: BATOPT_DIAG.md. Registro: BATOPT_IMPL.md. Aplicado por la puerta:
+#2138 workers cpu//2, #2139 telemetria por prueba, #2141 hardcopy whitelist +
+guardian P36, #2142 deriva OBS-2, #2144 casos P37 (UTC) y P38 (cache AST),
+#2145 ajuste P38 sin-diario, #2146 frontend (panel desde artefacto + columnas
+copias/subprocs). Abortos registrados: #2140 (cache seleccion/techo), #2143 (techo).
+FINAL9 re-ejecutada: 100/100, pared 985.9s (FINAL8: 97/97 en 1046.0s);
+suma pool 7027->1587 worker-s, mediana 62.6->12.1s, max 281->62s, >120s 15->0;
+93 copias (630s) y 332 subprocesos (825s) en el pool segun telemetria.
+Evaluados sin aplicar: S4 solo-audit (0 sitios), S6 solape familias (medido sin
+ganancia en subconjunto; re-evaluar con A/B completo si se retoma),
+S7 snippet persistente (diferido; mapa de conteos en FINAL9).

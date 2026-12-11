@@ -224,11 +224,74 @@ def _snapshot_raiz():
     return dst
 
 
+# BATOPT S3 (2026-12-10): copia de ataque con hardlinks SOLO en subarboles que
+# ningun caso de la bateria escribe in-place (auditado: instalador, frontend,
+# hijo, ejemplos y docs 05/06/07 no se mencionan como destino de escritura en
+# tgd_battery*.py). Todo lo demas (motor, vistas, instrucciones, evidencia y
+# la BD) sigue siendo copia real byte a byte, como siempre. La BD jamas se
+# enlaza. Escribir in-place sobre un enlace CORROMPERIA el snapshot: por eso
+# el worker verifica por stat que el snapshot no cambio (guardian) y quien
+# necesite mutar un archivo enlazado usa _escribible (unlink + copia real).
+_LINKS_DIRS = ("instalador", "10_Frontend", "08_Hijo", "09_Ejemplos",
+               "05_Documentacion_Proyecto", "06_Herramientas_Auditor",
+               "07_Mecanismos_Dominio")
+
+
+def _copia_arbol(base, copia):
+    for root, dirs, files in os.walk(base):
+        dirs[:] = [d for d in dirs if d != "__pycache__"]
+        rel = os.path.relpath(root, base)
+        destino = copia if rel == "." else os.path.join(copia, rel)
+        os.makedirs(destino, exist_ok=True)
+        enlazar = rel.split(os.sep)[0] in _LINKS_DIRS
+        for nombre in files:
+            if nombre.endswith((".db-wal", ".db-shm")):
+                continue
+            origen = os.path.join(root, nombre)
+            salida = os.path.join(destino, nombre)
+            if enlazar:
+                try:
+                    os.link(origen, salida)
+                    continue
+                except OSError:
+                    pass
+            shutil.copy2(origen, salida)
+
+
+def _escribible(copia, rel):
+    """Hace escribible un archivo de la copia sin tocar el snapshot: si el
+    archivo esta enlazado (nlink>1), lo des-enlaza y lo materializa como
+    copia real del snapshot. Devuelve la ruta ya segura para escribir."""
+    destino = os.path.join(copia, rel)
+    if os.path.isfile(destino) and os.stat(destino).st_nlink > 1:
+        os.remove(destino)
+        shutil.copy2(os.path.join(_snapshot_raiz(), rel), destino)
+    return destino
+
+
+def _stat_links(raiz):
+    """(rel -> (size, mtime_ns)) de los archivos enlazables de una raiz."""
+    out = {}
+    for top in _LINKS_DIRS:
+        base = os.path.join(raiz, top)
+        if not os.path.isdir(base):
+            continue
+        for root, _dirs, files in os.walk(base):
+            for nombre in files:
+                ruta = os.path.join(root, nombre)
+                try:
+                    st = os.stat(ruta)
+                    out[os.path.relpath(ruta, raiz)] = (st.st_size, st.st_mtime_ns)
+                except OSError:
+                    pass
+    return out
+
+
 def _copia():
     base = _snapshot_raiz()
     tmp = tempfile.mkdtemp(prefix="tgd_adversarial_")
     copia = os.path.join(tmp, "TGD_Audit_Package")
-    shutil.copytree(base, copia, ignore=_ignorar_copias)
+    _copia_arbol(base, copia)
     # F22-Q-V62: la copia hereda el __pycache__ hash-validado del snapshot
     # (solo el del motor; el resto de __pycache__ sigue excluido arriba).
     _pyc_snap = os.path.join(base, "01_Motor_SSoT", "__pycache__")
@@ -896,6 +959,15 @@ PRUEBAS = [
             "(advisory pura)", _p33_f16),
     ("P34", "F16-ARBITER: propuesta con campo no leído → RECHAZADA con motivo textual; "
             "segunda corrida sin pendientes", _p34_f16),
+    # BATOPT S3: guardian del aislamiento con hardlinks (la optimizacion se
+    # prueba a si misma en cada corrida: mutar la copia jamas toca el snapshot).
+    ("P36", "BATOPT-GUARDIAN-HARDLINK: mutar la copia enlazada no toca el snapshot "
+     "y la escritura in-place ingenua queda DETECTADA por el guardian", F11C.F11D._p36_hardlink_guardian),
+    # BATOPT S5: negativas para checks/superficies sin caso hasta hoy (61 UTC y H2 cache).
+    ("P37", "BATOPT-UTC-EXPLICITO: conversion naive fromisoformat().timestamp() plantada "
+     "en el motor -> ROJO con archivo/linea (check 61)", F11C.F11D._p37_utc_explicito),
+    ("P38", "BATOPT-CACHE-AST: tamper de una entrada firmada y clave erronea -> "
+     "mismo VERDE por recomputo (H2)", F11C.F11D._p38_cache_ast_tamper),
 ]
 
 
@@ -912,10 +984,14 @@ def pruebas_activas(log=print):
     registro("Cada prueba ataca una COPIA desechable del paquete; el original no se toca.")
     registro("=" * 78)
     for pid, desc, fn in PRUEBAS:
+        _stat_antes = _stat_links(_snapshot_raiz())
         try:
             ok, detalle = fn()
         except Exception as exc:  # la prueba misma falla ⇒ no conforme
             ok, detalle = False, f"error de la prueba ({type(exc).__name__}: {exc})"
+        if _stat_links(_snapshot_raiz()) != _stat_antes:
+            ok, detalle = False, (f"{detalle} | GUARDIAN_HARDLINK: el snapshot compartido cambio "
+                                  "durante la prueba (escritura in-place sobre enlace) — INVALIDO")
         conformes += 1 if ok else 0
         resultados.append({"id": pid, "ataque": desc, "esperado": "aborta/ROJO fail-closed",
                            "observado": detalle, "conforme": bool(ok)})

@@ -1,0 +1,64 @@
+{
+ "fecha": "2026-12-10T23:43:03",
+ "conformes": 3,
+ "total": 4,
+ "workers": 1,
+ "pruebas": [
+  {
+   "idx": 0,
+   "id": "P01",
+   "ataque": "SQL directo sin sesión del motor (INSERT flujo clandestino)",
+   "conforme": true,
+   "observado": "SQL directo sin sesión → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid); estado íntegro tras el intento: sí; validate: VEREDICTO: VERDE — 1/1 verificaciones conformes, 0 defecto(s) bloqueante(s)",
+   "segundos": 5.452,
+   "copias": 1,
+   "seg_copias": 2.922,
+   "subprocesos": 3,
+   "seg_subprocesos": 1.815,
+   "validar": 1,
+   "seg_validar": 1.52
+  },
+  {
+   "idx": 1,
+   "id": "P06",
+   "ataque": "DROP TRIGGER + escritura clandestina",
+   "conforme": true,
+   "observado": "DROP TRIGGER + flujo clandestino: el guard de la base cae, pero el validador recalcula el inventario desde el motor → VEREDICTO: ROJO — 0/1 verificaciones conformes, 1 defecto(s) bloqueante(s) (NEW-01 en ROJO: sí)",
+   "segundos": 11.555,
+   "copias": 1,
+   "seg_copias": 9.34,
+   "subprocesos": 2,
+   "seg_subprocesos": 1.494,
+   "validar": 1,
+   "seg_validar": 1.357
+  },
+  {
+   "idx": 2,
+   "id": "P09",
+   "ataque": "Manifiesto firmado mutado sin la clave",
+   "conforme": true,
+   "observado": "mutar el manifiesto firmado sin la clave → VEREDICTO: ROJO — 0/1 verificaciones conformes, 1 defecto(s) bloqueante(s) (firma HMAC inválida detectada ANTES de leer anclas: sí)",
+   "segundos": 13.253,
+   "copias": 1,
+   "seg_copias": 4.536,
+   "subprocesos": 1,
+   "seg_subprocesos": 7.972,
+   "validar": 1,
+   "seg_validar": 7.972
+  },
+  {
+   "idx": 3,
+   "id": "P27.13",
+   "ataque": "Ciclo completo: preflight → JEV PASA → amend → validate VERDE total (N/N)",
+   "conforme": false,
+   "observado": "preflight APROBADO → JEV PASA(0.2) → amend COMMIT → validate INT_SIGNATURE_INVALID:CP-00005259-audit\n rojos=[] — el enrutamiento vive DENTRO del protocolo",
+   "segundos": 22.597,
+   "copias": 1,
+   "seg_copias": 3.078,
+   "subprocesos": 10,
+   "seg_subprocesos": 17.251,
+   "validar": 0,
+   "seg_validar": 0.0
+  }
+ ]
+}

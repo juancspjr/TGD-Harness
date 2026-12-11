@@ -1,0 +1,92 @@
+{
+ "fecha": "2026-12-11T00:04:14",
+ "conformes": 6,
+ "total": 6,
+ "workers": 2,
+ "pruebas": [
+  {
+   "idx": 0,
+   "id": "P01",
+   "ataque": "SQL directo sin sesión del motor (INSERT flujo clandestino)",
+   "conforme": true,
+   "observado": "SQL directo sin sesión → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid); estado íntegro tras el intento: sí; validate: VEREDICTO: VERDE — 1/1 verificaciones conformes, 0 defecto(s) bloqueante(s)",
+   "segundos": 9.128,
+   "copias": 1,
+   "seg_copias": 6.465,
+   "subprocesos": 3,
+   "seg_subprocesos": 1.903,
+   "validar": 1,
+   "seg_validar": 1.662
+  },
+  {
+   "idx": 1,
+   "id": "P06",
+   "ataque": "DROP TRIGGER + escritura clandestina",
+   "conforme": true,
+   "observado": "DROP TRIGGER + flujo clandestino: el guard de la base cae, pero el validador recalcula el inventario desde el motor → VEREDICTO: ROJO — 0/1 verificaciones conformes, 1 defecto(s) bloqueante(s) (NEW-01 en ROJO: sí)",
+   "segundos": 19.274,
+   "copias": 1,
+   "seg_copias": 2.861,
+   "subprocesos": 2,
+   "seg_subprocesos": 15.641,
+   "validar": 1,
+   "seg_validar": 15.452
+  },
+  {
+   "idx": 2,
+   "id": "P09",
+   "ataque": "Manifiesto firmado mutado sin la clave",
+   "conforme": true,
+   "observado": "mutar el manifiesto firmado sin la clave → VEREDICTO: ROJO — 0/1 verificaciones conformes, 1 defecto(s) bloqueante(s) (firma HMAC inválida detectada ANTES de leer anclas: sí)",
+   "segundos": 8.857,
+   "copias": 1,
+   "seg_copias": 6.467,
+   "subprocesos": 1,
+   "seg_subprocesos": 1.639,
+   "validar": 1,
+   "seg_validar": 1.639
+  },
+  {
+   "idx": 3,
+   "id": "P28.04",
+   "ataque": "check 37: desviación grave abierta → ROJO (HONESTY)",
+   "conforme": true,
+   "observado": "P28.01-07: P28.04: CONFORME · hallazgo grave abierto → validate ROJO por HONESTY",
+   "segundos": 0.03,
+   "copias": 0,
+   "seg_copias": 0.0,
+   "subprocesos": 0,
+   "seg_subprocesos": 0.0,
+   "validar": 0,
+   "seg_validar": 0.0
+  },
+  {
+   "idx": 4,
+   "id": "P29",
+   "ataque": "F16-PROC-ARBITER: PAT-PROC-SANDBOX-001 re-ejecutado — dos copias, la misma spec, A==B o aborta",
+   "conforme": true,
+   "observado": "P29-P34: P29: CONFORME · PAT-PROC-SANDBOX-001 re-ejecutado: A==B (be4c4e4c9f4ebf1câ€¦ == be4c4e4c9f4ebf1câ€¦)",
+   "segundos": 0.032,
+   "copias": 0,
+   "seg_copias": 0.0,
+   "subprocesos": 0,
+   "seg_subprocesos": 0.0,
+   "validar": 0,
+   "seg_validar": 0.0
+  },
+  {
+   "idx": 5,
+   "id": "P36",
+   "ataque": "BATOPT-GUARDIAN-HARDLINK: mutar la copia enlazada no toca el snapshot y la escritura in-place ingenua queda DETECTADA por el guardian",
+   "conforme": true,
+   "observado": "hardlink: escritura in-place ingenua corrompe el origen (peligro real: True), el guardian por stat la DETECTA (True) y _escribible muta solo la copia con el snapshot intacto por sha (True, instalador\\nucleo\\MANUAL_AGENTE.md)",
+   "segundos": 17.767,
+   "copias": 1,
+   "seg_copias": 16.686,
+   "subprocesos": 0,
+   "seg_subprocesos": 0.0,
+   "validar": 0,
+   "seg_validar": 0.0
+  }
+ ]
+}

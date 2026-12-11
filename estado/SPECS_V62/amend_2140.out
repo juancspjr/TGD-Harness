@@ -1,0 +1,14 @@
+[GATE] preflight re-ejecutado sobre la MISMA spec: APROBADO — la puerta no abre sin pared (D13P-07, ADR-026 §2)
+[JEV] advisory=NO_VERIFICADO estado=JEV_TTL_INVALIDO receipt=- — no resucita preflight rechazado
+[TX] BEGIN IMMEDIATE · guardia NEW-K: el hash se lee DENTRO del bloqueo de escritura
+[TX] hash del padre bajo bloqueo: 21ab60dae1a3c3e77d2115ae1991e03717ce52abe0d75a59bd8ca79eeb762b64
+[TX]   op 01 · decision_upsert        ADR-HQ-BATOPT-HARDCOPY
+[TX]   op 02 · dependency_add         ADR-HQ-BATOPT-HARDCOPY
+   [CONTRATO] ../01_Motor_SSoT/tgd_adapters_gate.py: 4 símbolos, 0 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_amend.py: 10 símbolos, 8 conexiones, refs N1: ADR-010 ADR-012 ADR-015 PDR-011
+   [CONTRATO] ../01_Motor_SSoT/tgd_amend_ops.py: 34 símbolos, 8 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_anchor.py: 8 símbolos, 1 conexiones, refs N1: ADR-014
+   [CONTRATO] ../01_Motor_SSoT/tgd_apply_change.py: 25 símbolos, 2 conexiones, refs N1: ADR-001 ADR-006 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_audit.py: 12 símbolos, 3 conexiones, refs N1: ADR-014 ADR-021 ADR-024
+[TX] ROLLBACK TOTAL (RuntimeError: contrato de ../01_Motor_SSoT/tgd_battery.py excede límites: FILE_TOO_LARGE: 59717B > 57344B; FILE_TOO_LARGE(exports): 37 > 34)
+ABORT: contrato de ../01_Motor_SSoT/tgd_battery.py excede límites: FILE_TOO_LARGE: 59717B > 57344B; FILE_TOO_LARGE(exports): 37 > 34

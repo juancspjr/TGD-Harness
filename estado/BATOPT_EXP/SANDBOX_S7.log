@@ -1,0 +1,8 @@
+S7 prototipo snippet persistente (por prueba, en copia):
+[CONFORME] P01 persistente: ok=True pared=8.8s snippets_servidos=2 respawns=0 err=
+  detalle: SQL directo sin sesión → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid); estado íntegro tras el intento: sí; validate: VEREDICTO: VERDE — 1/1 verificaciones conformes, 0 defecto(s) bloqueante(s)
+[CONFORME] P06 persistente: ok=True pared=12.4s snippets_servidos=1 respawns=0 err=
+  detalle: DROP TRIGGER + flujo clandestino: el guard de la base cae, pero el validador recalcula el inventario desde el motor → VEREDICTO: ROJO — 0/1 verificaciones conformes, 1 defecto(s) bloqueante(s) (NEW-01 en ROJO: sí)
+[CONFORME] P09 persistente: ok=True pared=15.6s snippets_servidos=0 respawns=0 err=
+  detalle: mutar el manifiesto firmado sin la clave → VEREDICTO: ROJO — 0/1 verificaciones conformes, 1 defecto(s) bloqueante(s) (firma HMAC inválida detectada ANTES de leer anclas: sí)
+[CONFORME] veredictos persistentes == E0 (P01/P06/P09 ok=True) solo si las 3 lineas de arriba son ok=True

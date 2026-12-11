@@ -1,0 +1,16 @@
+==============================================================================
+TGD · tgd_package.py — batería adversarial de la raíz de confianza (ADR-015)
+Cada prueba ataca una COPIA desechable del paquete; el original no se toca.
+[PARALELO] workers=1 · snapshot compartido solo-lectura
+==============================================================================
+[CONFORME] P01 · SQL directo sin sesión del motor (INSERT flujo clandestino)
+          SQL directo sin sesión → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid); estado íntegro tras el intento: sí; validate: VEREDICTO: VERDE — 1/1 verificaciones conformes, 0 defecto(s) bloqueante(s)
+[CONFORME] P06 · DROP TRIGGER + escritura clandestina
+          DROP TRIGGER + flujo clandestino: el guard de la base cae, pero el validador recalcula el inventario desde el motor → VEREDICTO: ROJO — 0/1 verificaciones conformes, 1 defecto(s) bloqueante(s) (NEW-01 en ROJO: sí)
+[CONFORME] P09 · Manifiesto firmado mutado sin la clave
+          mutar el manifiesto firmado sin la clave → VEREDICTO: ROJO — 0/1 verificaciones conformes, 1 defecto(s) bloqueante(s) (firma HMAC inválida detectada ANTES de leer anclas: sí)
+[FALLA] P27.13 · Ciclo completo: preflight → JEV PASA → amend → validate VERDE total (N/N)
+          preflight APROBADO → JEV PASA(0.2) → amend COMMIT → validate INT_SIGNATURE_INVALID:CP-00005259-audit
+ rojos=[] — el enrutamiento vive DENTRO del protocolo
+==============================================================================
+BATERÍA: 3/4 conformes

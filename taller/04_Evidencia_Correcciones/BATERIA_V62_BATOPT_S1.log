@@ -1,0 +1,23 @@
+[CONFORME] S1 before en copia: workers=8 (usados=6 por subconjunto) pared 59.2s 6/6 conformes
+[CONFORME] S1 before en copia: default actual min(8,cpu) (usados=4) pared 47.6s 6/6 conformes
+[CONFORME] S1 after en copia: default NUEVO cpu//2 (usados=2) pared 61.1s 6/6 conformes (formula verificada en JSON)
+[CONFORME] S1 after en copia: workers=8 (usados=6) pared 43.4s 6/6 conformes
+[CONFORME] veredictos identicos por prueba en las 4 corridas (P01,P06,P23.8,P27.4,P25.28,P05)
+Varianza entre corridas separadas declarada (spikes de copia 2.9-10.9s en maquina compartida): la comparacion limpia back-to-back es E3 exp3_workers.log (W1 49.3 W2 35.2 W4 44.7 W8 42.5, CPU suma x4.7 a W8, veredictos identicos).
+Negativas vivas en el subconjunto: P01 SQL clandestino y P06 DROP TRIGGER siguen CONFORME = siguen detectando el ataque tras el cambio.
+BATERIA sandbox S1 (workers default): 2/2 conformes
+
+--- detalle before ---
+S1 sandbox fase=before ids=P01,P06,P23.8,P27.4,P25.28,P05
+cfg=w8 pedido=8 workers_usados=6 pared=59.2s conformes=6/6 proceso=62.9s :: ['          SQL directo sin sesión → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid); estado íntegro tras el intento: sí; validate: VEREDICTO: VERDE — 1/1 verificaciones conformes, 0 defecto(s) bloqueante(s)', '          borrar el diario del juez → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid)']
+cfg=default pedido=default workers_usados=4 pared=47.6s conformes=6/6 proceso=48.5s :: ['          SQL directo sin sesión → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid); estado íntegro tras el intento: sí; validate: VEREDICTO: VERDE — 1/1 verificaciones conformes, 0 defecto(s) bloqueante(s)', '          borrar el diario del juez → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid)']
+veredictos w8==default: True -> {'P01': True, 'P05': True, 'P06': True, 'P23.8': True, 'P25.28': True, 'P27.4': True}
+negativas vivas en el subconjunto: P01 (SQL clandestino) y P06 (DROP TRIGGER) deben seguir CONFORME = detectan el ataque
+
+--- detalle after ---
+S1 sandbox fase=after ids=P01,P06,P23.8,P27.4,P25.28,P05
+cfg=default pedido=default workers_usados=2 pared=61.1s conformes=6/6 proceso=61.5s :: ['          SQL directo sin sesión → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid); estado íntegro tras el intento: sí; validate: VEREDICTO: VERDE — 1/1 verificaciones conformes, 0 defecto(s) bloqueante(s)', '          borrar el diario del juez → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid)']
+cfg=w8 pedido=8 workers_usados=6 pared=43.4s conformes=6/6 proceso=43.9s :: ['          SQL directo sin sesión → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid); estado íntegro tras el intento: sí; validate: VEREDICTO: VERDE — 1/1 verificaciones conformes, 0 defecto(s) bloqueante(s)', '          borrar el diario del juez → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid)']
+veredictos w8==default: True -> {'P01': True, 'P05': True, 'P06': True, 'P23.8': True, 'P25.28': True, 'P27.4': True}
+negativas vivas en el subconjunto: P01 (SQL clandestino) y P06 (DROP TRIGGER) deben seguir CONFORME = detectan el ataque
+

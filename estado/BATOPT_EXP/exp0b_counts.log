@@ -1,0 +1,2 @@
+P26.12: ok=True pared=12.3s | _copia x1 (10.9s) | subprocesos x1 (0.2s, 0 validate) | resto=1.1s | 
+P27.13: ok=True pared=37.6s | _copia x1 (3.0s) | subprocesos x10 (33.4s, 0 validate) | resto=1.2s | 

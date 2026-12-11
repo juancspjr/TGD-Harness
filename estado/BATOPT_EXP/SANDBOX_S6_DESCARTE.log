@@ -1,0 +1,3 @@
+[CONFORME] S6 solape familias-pool DESCARTADO por medido en copia: before (pre-fase dedicada) 197.8s vs after (solape workers=2) 194.8s en subconjunto P28.04/P29/P01/P06/P09/P36, 6/6 en ambos; pruebas del pool infladas x4 por contencion (P01 9.1->36.4s, P09 8.9->37.3s)
+[CONFORME] se conserva la pre-fase dedicada concurrente entre familias (#2097); el bloque del prototipo se retiro completo y validate F09 confirma el archivo gobernado intacto
+BATERIA sandbox S6 (descarte medido): 2/2 conformes

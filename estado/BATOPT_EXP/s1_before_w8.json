@@ -1,0 +1,39 @@
+{
+ "wall": 59.2,
+ "workers_pedidos": "8",
+ "workers_usados": 6,
+ "conformes": 6,
+ "total": 6,
+ "pruebas": [
+  {
+   "id": "P01",
+   "conforme": true,
+   "segundos": 51.814
+  },
+  {
+   "id": "P05",
+   "conforme": true,
+   "segundos": 47.317
+  },
+  {
+   "id": "P06",
+   "conforme": true,
+   "segundos": 51.693
+  },
+  {
+   "id": "P23.8",
+   "conforme": true,
+   "segundos": 49.706
+  },
+  {
+   "id": "P25.28",
+   "conforme": true,
+   "segundos": 52.637
+  },
+  {
+   "id": "P27.4",
+   "conforme": true,
+   "segundos": 47.281
+  }
+ ]
+}

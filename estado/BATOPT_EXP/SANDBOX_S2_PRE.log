@@ -1,0 +1,7 @@
+S2 sandbox after (serial en copia editada): conformes=3/4 pared=50.9s rc=0
+[CONFORME] P01: copias/subprocesos/validar=(1, 3, 1) esperado=(1, 3, 1) conforme=True segundos=5.353 seg_copias=3.106 seg_subprocesos=1.502
+[CONFORME] P06: copias/subprocesos/validar=(1, 2, 1) esperado=(1, 2, 1) conforme=True segundos=8.414 seg_copias=6.195 seg_subprocesos=1.448
+[CONFORME] P09: copias/subprocesos/validar=(1, 1, 1) esperado=(1, 1, 1) conforme=True segundos=10.553 seg_copias=8.284 seg_subprocesos=1.484
+[CONFORME] P27.13: copias/subprocesos/validar=(1, 10, 0) esperado=(1, 10, 0) conforme=False segundos=21.377 seg_copias=3.102 seg_subprocesos=16.937
+[CONFORME] telemetria == conteos E0 (embudo tgd_battery) en los 4 casos; veredictos P01/P06/P09 conformes, P27.13 = False (drift interim declarado)
+BATERIA sandbox S2 (telemetria): 2/2 conformes

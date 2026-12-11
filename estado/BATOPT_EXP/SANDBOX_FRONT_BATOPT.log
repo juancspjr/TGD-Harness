@@ -1,0 +1,5 @@
+[CONFORME] node --check ui/views/flow.mjs rc=0 y ui/help.mjs rc=0 (sintaxis ESM valida)
+[CONFORME] servidor 7431 sirve disco == archivos editados: /views/flow.mjs (45394 B, titulo Las pruebas de la bateria + columnas copias/subprocs) y /help.mjs (28115 B, ejemplos 100/100 y 99/100)
+[CONFORME] el artefacto FINAL9 (11_pruebas_activas_v7_5.json) ya trae copias/subprocesos por prueba (93 copias y 332 subprocesos en total, 100/100 conformes): el panel los pinta desde el artefacto, sin numeros tecleados
+[CONFORME] sin artefacto legible el panel declara sin-dato (catch existente conservado); INT-BATERIA-97 queda intacta como registro historico de su corrida congelada
+BATERIA sandbox frontend BATOPT: 2/2 conformes

@@ -1,0 +1,56 @@
+{
+ "fecha": "2026-12-10T23:30:20",
+ "conformes": 6,
+ "total": 6,
+ "workers": 4,
+ "pruebas": [
+  {
+   "idx": 0,
+   "id": "P01",
+   "ataque": "SQL directo sin sesión del motor (INSERT flujo clandestino)",
+   "conforme": true,
+   "observado": "SQL directo sin sesión → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid); estado íntegro tras el intento: sí; validate: VEREDICTO: VERDE — 1/1 verificaciones conformes, 0 defecto(s) bloqueante(s)",
+   "segundos": 28.059
+  },
+  {
+   "idx": 1,
+   "id": "P05",
+   "ataque": "Borrar el diario del juez (defect_log)",
+   "conforme": true,
+   "observado": "borrar el diario del juez → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid)",
+   "segundos": 24.646
+  },
+  {
+   "idx": 2,
+   "id": "P06",
+   "ataque": "DROP TRIGGER + escritura clandestina",
+   "conforme": true,
+   "observado": "DROP TRIGGER + flujo clandestino: el guard de la base cae, pero el validador recalcula el inventario desde el motor → VEREDICTO: ROJO — 0/1 verificaciones conformes, 1 defecto(s) bloqueante(s) (NEW-01 en ROJO: sí)",
+   "segundos": 8.472
+  },
+  {
+   "idx": 3,
+   "id": "P23.8",
+   "ataque": "A8-D1: re-siembra → YA_SEMBRADA JSON, exit 0, cero escrituras",
+   "conforme": true,
+   "observado": "--semilla sobre proyecto sembrado → exit 0 · YA_SEMBRADA JSON · hash invariante: sí · 89 patrones intactos (A8-D1 cerrado)",
+   "segundos": 7.267
+  },
+  {
+   "idx": 4,
+   "id": "P25.28",
+   "ataque": "latencia_ms en cada rechazo (aviso no bloqueante; metrica de maquina)",
+   "conforme": true,
+   "observado": "10 rechazos · trabajo ops=10 nodos=110 queries=60 · latencia max 44.809 ms (aviso, no aserción)",
+   "segundos": 30.86
+  },
+  {
+   "idx": 5,
+   "id": "P27.4",
+   "ataque": "Límite 2: JEV jamás toca el bóker (0 filas broker_events, sin import)",
+   "conforme": true,
+   "observado": "0 filas de broker_events del agente de JEV · sin import de tgd_broker en el módulo — el carril B le está vedado (límite 2 de ADR-021)",
+   "segundos": 24.74
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "TGD_BUILD_FRESCO_V1",
+  "at": "2026-12-11T04:28:34Z",
+  "gsh": "5fca83e7f3057ed98c8bd91bec9081bb25cc33fbba7b22cb0d527e62458647ce",
+  "paquete": "estado/EMPAQUETADO_N/tgd_fresco_5fca83e7f305.zip",
+  "bytes": 4330403,
+  "sha256": "bc158163db170fc5e593c01c731fd702de4d0e234d8335674848b3c0e7c3fddd",
+  "manifiesto_sha256": "6f856dab3f2ce0d3fb2eadd337017c5c50b838886f7e963657f28f846b6cbcb5",
+  "rebuild_reproducible": true,
+  "frontend": {
+    "sha256": "bb3da3d36c0bd9254475171353d4e7fccb1784fa9e013f0a6c6bb06fd1e82c01",
+    "archivos": 77
+  },
+  "hijo": {
+    "carpeta": "C:\\Users\\juancarlos\\TGD_NUEVO_PROYECTO",
+    "frontend_sha256": "5dccc842cfe2beaebb932d76714a1828f26acc6824b50dc4158a56ebf24cf0e0",
+    "archivos": 76
+  },
+  "deliverables_count": 9,
+  "delivery": "NO_VERIFICADO sin recibo externo: build local reproducible, no se declara entrega",
+  "obs1": "sin deriva falsa: solo se certifica el GSH vivo y el build local; no se inventa recibo"
+}

@@ -1,0 +1,11 @@
+S3 sandbox (serial vivo, snapshot editado aun sin gobernar):
+[CONFORME] P01: conforme=True segundos=8.934 copias=1 seg_copias=5.853 (E0 pristine=7.6) subprocesos=3 seg_subprocesos=2.248
+[CONFORME] P06: conforme=True segundos=5.69 copias=1 seg_copias=3.094 (E0 pristine=4.2) subprocesos=2 seg_subprocesos=1.832
+[CONFORME] P09: conforme=True segundos=5.716 copias=1 seg_copias=2.891 (E0 pristine=3.1) subprocesos=1 seg_subprocesos=1.783
+[CONFORME] P27.13: conforme=False segundos=39.446 copias=1 seg_copias=12.931 (E0 pristine=3.0) subprocesos=10 seg_subprocesos=25.097
+[CONFORME] P36: conforme=True segundos=4.919 copias=1 seg_copias=4.041 (E0 pristine=-) subprocesos=0 seg_subprocesos=0.0
+  P36 detalle: hardlink: escritura in-place ingenua corrompe el origen (peligro real: True), el guardian por stat la DETECTA (True) y _escribible muta solo la copia con el snapshot intacto por sha (True, instalador\nucleo\MANUAL_AGENTE.md)
+[CONFORME] snapshot compartido intacto tras las 5 pruebas (stat de enlazados igual)
+Nota: P27.13=False pre-amend es el drift interim declarado (VERDE total sobre edits sin gobernar); se re-corre tras el amend.
+BATERIA sandbox S3 (hardcopy + guardian): 2/2 conformes
+[CONFORME] _copia() whitelist x3 tras el cambio: ts=[7.3, 2.47, 2.51] mediana=2.51s vs copytree pristine mediana=4.915s (exp2_copy.log); el full-hardlink prototipo E2 (1.477s) NO se adopta: los snippets escriben in-place en motor/vistas/instrucciones y corromperian el snapshot (negativa s3_negativo.py lo demuestra y el guardian lo detecta)

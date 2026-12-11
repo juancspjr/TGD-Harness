@@ -1,0 +1,6 @@
+workers=1: pared=49.3s suma_workers=49.0s conformes=6/6
+workers=2: pared=35.2s suma_workers=65.7s conformes=6/6
+workers=4: pared=44.7s suma_workers=137.5s conformes=6/6
+workers=8: pared=42.5s suma_workers=232.6s conformes=6/6
+veredictos identicos entre configs: True -> {'P01': True, 'P06': True, 'P23.8': True, 'P27.4': True, 'P25.28': True, 'P05': True}
+ataques: P01=SQL directo sin sesión del motor (INSERT | P06=DROP TRIGGER + escritura clandestina | P23.8=A8-D1: re-siembra → YA_SEMBRADA JSON, ex | P27.4=Límite 2: JEV jamás toca el bóker (0 fil | P25.28=latencia_ms en cada rechazo (aviso no bl | P05=Borrar el diario del juez (defect_log)

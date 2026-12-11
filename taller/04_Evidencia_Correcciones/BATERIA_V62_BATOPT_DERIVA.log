@@ -1,0 +1,8 @@
+[CONFORME] antes (vivo tras #2141): validate --solo OBS-2 ROJO 0/1 - DERIVATION != REALITY: CONEXIONES SIN ARISTA: 1 (tgd_battery_f11d.py -> tgd_battery.py), por el import en tiempo de ejecucion del guardian P36
+[CONFORME] la conexion ya esta declarada en el contrato de tgd_battery_f11d.py sincronizado en #2141; falta derivar la arista usa (mismo patron que #2100 tras #2099)
+BATERIA sandbox deriva OBS-2: 2/2 conformes
+DERIVA sandbox en copia: spec #2142 gsh=37772bb0e598
+preflight-en-copia: rc=0 ['   "CONSTRUCTOR-NID-ABORTO",', '   "CRIT:USAGE_VEREDICTO_JUEZ",']
+amend-en-copia: rc=0 ['[TX] COMMIT · changeset #2142 · 5 operaciones · hash final: 4669b3c2407284a1033d457c85cec10f8de096e2516129a8991c9e24be5d3c57']
+validate-OBS2-en-copia: rc=0 ['VEREDICTO: VERDE — 1/1 verificaciones conformes, 0 defecto(s) bloqueante(s)']
+[CONFORME] amend de deriva aplicado en copia y OBS-2 re-ejecutado alli (ver lineas previas)

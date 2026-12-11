@@ -1,0 +1,9 @@
+A1 clave sin dir (cache apagada, modo validate humano): 2.85s rc=0 ['VEREDICTO: VERDE — 1/1 verificaciones conformes, 0 defecto(s) bloqueante(s)']
+A2 con clave frio: 2.4s rc=0 entradas=90 ['VEREDICTO: VERDE — 1/1 verificaciones conformes, 0 defecto(s) bloqueante(s)']
+A3 con clave caliente: 2.02s rc=0 ['VEREDICTO: VERDE — 1/1 verificaciones conformes, 0 defecto(s) bloqueante(s)']
+A4 tamper una entrada (ast=0*64): 1.22s rc=0 ['VEREDICTO: VERDE — 1/1 verificaciones conformes, 0 defecto(s) bloqueante(s)'] (debe coincidir con A3)
+A5 clave erronea sobre cache ajena: 2.47s rc=0 ['VEREDICTO: VERDE — 1/1 verificaciones conformes, 0 defecto(s) bloqueante(s)'] (miss -> recomputo)
+B1 UTC subproceso baseline: 1.9s rc=0 ['VEREDICTO: VERDE — 1/1 verificaciones conformes, 0 defecto(s) bloqueante(s)']
+B2 UTC in-process baseline: dt_fn=[1.276, 0.175, 0.2] ok=[True, True, True] det=UTC-EXPLICITO: 0 conversiones naive a epoch (fromisoformat/strptime sin tzinfo e
+B3 UTC subproceso PLANTADO: 2.0s rc=1 ['VEREDICTO: ROJO — 0/1 verificaciones conformes, 1 defecto(s) bloqueante(s)'] (esperado ROJO)
+B4 UTC in-process PLANTADO: dt_fn=1.3s ok=False det=UTC-EXPLICITO: tgd_cache.py:144: _dt.datetime.fromisoformat('2026-01-01T00:00:00').timestamp(
