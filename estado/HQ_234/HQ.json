@@ -2,7 +2,7 @@
   "schema": "TGD_HQ_V1",
   "fase": "F22-Q-V61",
   "cerrado": true,
-  "gsh": "226c2d2e45684430675bc1de9f10dc92425cd7fbabcf9b0236f0892f3f482500",
+  "gsh": "90fae7e1de282618ea2dff419bbab5c121a58b88ffde8ac0f2fa1e234bbfa8c8",
   "veredicto": {
     "validate": "VERDE 72/72",
     "bateria": "97/97 RE-EJECUTADA con sandbox previo (1501.7s)",
@@ -131,7 +131,8 @@
     2101,
     2102,
     2103,
-    2104
+    2104,
+    2105
   ],
   "negativas": [
     {

@@ -91,3 +91,17 @@ Conclusión Rust: el cuello ya se atacó en Python (cachés + batching: validate
   Hijo fresco **68/72**: solo quedan A01/A03/CAP-01/CAP-05 (dominio propio, sin plantillas).
 - Batería final RE-EJECUTADA post-mejoras: 97/97 (log `BATERIA_V62_FINAL5.log`, sha `0af1a800d88560d6e348159d7562ab8a9d40ddc56dfe8e46b1a2fc3e23cc306f`).
   GSH `226c2d2e45684430675bc1de9f10dc92425cd7fbabcf9b0236f0892f3f482500`.
+
+
+## Cierre mejoras + deudas (2026-12-10, tras el lote V62)
+
+- #2091 extraer-tree (1,36→0,92 s, huellas 89/90), #2092 familias solapadas (sandbox 5/5, 208 s),
+  #2093 workers=núcleos (A/B 238→225 s sin regresión). Pycache de snapshot: descartado por medido (0,37 s/validate).
+- #2095 checks de perfil agnóstico (AGENTS-NUCLEO NO_APLICA declarado con SEMILLA+MANUAL; HIJO-VERIFIED
+  verifica la raíz real del hijo) — en el taller sin cambio de exigencia; excepción de techo para
+  tgd_checks_v2.py declarada. #2094 abortó por ese techo y quedó registrado como abortado.
+- #2096 molde génesis v2: manifiesto publicado de verdad, entrega ZIP en el padre (OBS-1), dataset
+  reconciliado con reset de secuencia, vistas/manifiesto finales, ADAPTER_MIGRADOS en fundación.
+  Hijo fresco **68/72**: solo quedan A01/A03/CAP-01/CAP-05 (dominio propio, sin plantillas).
+- Batería final RE-EJECUTADA post-mejoras: 97/97 (log `BATERIA_V62_FINAL6.log`, sha `8e1dfb65176a40d0fb036662b2192d6b9957f53101e38fa4a23cf6acef7ea45a`).
+  GSH `90fae7e1de282618ea2dff419bbab5c121a58b88ffde8ac0f2fa1e234bbfa8c8`.

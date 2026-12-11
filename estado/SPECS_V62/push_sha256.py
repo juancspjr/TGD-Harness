@@ -2,7 +2,7 @@ import subprocess, sys, os, shutil
 from pathlib import Path
 
 SRC = r'C:\Users\juancarlos\TGD'
-DST = Path(r'C:\Users\juancarlos\AppData\Local\Temp\opencode\tgd_push_conv')
+DST = Path(r'C:\Users\juancarlos\AppData\Local\Temp\opencode\tgd_push_conv2')
 REMOTE = 'https://github.com/juancspjr/TGD-Harness.git'
 
 if DST.exists():
@@ -24,5 +24,5 @@ env = dict(os.environ); env['GIT_TERMINAL_PROMPT'] = '0'
 p = subprocess.run(['git', '-C', str(DST), 'push', 'harness', 'master'], capture_output=True, text=True, timeout=1800, env=env)
 print('push rc', p.returncode)
 print((p.stdout + p.stderr)[-500:])
-shutil.rmtree(DST, ignore_errors=True)
+shutil.rmtree(DST, ignore_errors=True)  # limpieza tolerante: si un pack queda bloqueado, el dir temporal se ignora
 print('conv borrada')

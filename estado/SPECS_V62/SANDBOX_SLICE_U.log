@@ -1,0 +1,5 @@
+[CONFORME] intro guiada 3 preguntas visible en panel de etapas (defecto)
+[CONFORME] strip: validate/criteria clicables a #/audit con artefacto+sha en titulo; validate verde solo con gsh vivo
+[CONFORME] niveles DFD llanos (N1 Procesos, N2 Procesos y modulos, N3 Modulos y archivos) con id conservado
+[CONFORME] procesos agrupados TGD primero con criterio impreso; eventos con etiqueta llana; badge 2104 cambios sellados + 146 abortos totales
+BATERIA sandbox slice U (UX flow): 4/4 conformes E2E navegador 7431

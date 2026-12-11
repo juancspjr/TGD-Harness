@@ -3,7 +3,7 @@
   "fase": "F22-Q-V60 ? ciclo propio, chat?puerta y paquete fresco",
   "desde": "estado/CIERRE_234.md",
   "fecha": "2026-12-07",
-  "gsh": "226c2d2e45684430675bc1de9f10dc92425cd7fbabcf9b0236f0892f3f482500",
+  "gsh": "90fae7e1de282618ea2dff419bbab5c121a58b88ffde8ac0f2fa1e234bbfa8c8",
   "validate": "VERDE 72/72",
   "hijo_restore": "53/53",
   "estado_previo": {
@@ -82,7 +82,7 @@
     "Conservar HO.json y BUILD.json como evidencia de reproducible."
   ],
   "dueno": "Propietario",
-  "nota": "Handoff V62 final · bateria por subconjunto (#2080-2083) + micro-test vivo reparado (#2084) + derivar FK-seguro (#2085, arbiter #2086-2089) + molde vivo (#2090) + mejoras sin perder amplitud (#2091 extraer-tree, #2092/#2097 familias en paralelo (solape con pool descartado por timeout medido), #2093 workers=nucleos, #2098 hash-pyc, #2099 check54-tree (+#2100 deriva OBS-2)) + checks de perfil (#2095/#2101: dominio NO_APLICA agnostico con opt-in PERFIL_EXIGIR_DOMINIO; #2094 abortado por techo, registrado) + genesis v2 (#2096) + molde sincronizado (#2102: hijo fresco 72/72 VERDE, DEUDA-MOLDE-VIVO-72 cerrada) + vista Flujo en llano (#2103/#2104 baseline canonica). Bateria 97/97 re-ejecutada; validate 72/72; faro/build al cierre.",
+  "nota": "Handoff V62 final · bateria por subconjunto (#2080-2083) + micro-test vivo reparado (#2084) + derivar FK-seguro (#2085, arbiter #2086-2089) + molde vivo (#2090) + mejoras sin perder amplitud (#2091 extraer-tree, #2092/#2097 familias en paralelo (solape con pool descartado por timeout medido), #2093 workers=nucleos, #2098 hash-pyc, #2099 check54-tree (+#2100 deriva OBS-2)) + checks de perfil (#2095/#2101: dominio NO_APLICA agnostico con opt-in PERFIL_EXIGIR_DOMINIO; #2094 abortado por techo, registrado) + genesis v2 (#2096) + molde sincronizado (#2102: hijo fresco 72/72 VERDE, DEUDA-MOLDE-VIVO-72 cerrada) + vista Flujo en llano (#2103/#2104/#2105 flow llano y baseline canonica). Bateria 97/97 re-ejecutada; validate 72/72; faro/build al cierre.",
   "faro": {
     "compuesto": 0.9809,
     "publicable": true
@@ -178,7 +178,8 @@
     2101,
     2102,
     2103,
-    2104
+    2104,
+    2105
   ],
   "correccion": {
     "changeset_id": 2062,
@@ -219,7 +220,7 @@
     "molde": "Instalacion fresca medida desde staging: rc=0, pared negativa cazada + positiva aplicada, refuerzos R1-R8 VERDE, microtest 9/9. Hijos existentes sin cambios.",
     "nota": "Bloque siguiente original conservado; se anade esta correccion, no se reescribe el historial."
   },
-  "bateria_v62_final": "97/97 RE-EJECUTADA post-mejoras (BATERIA_V62_FINAL5.log sha256 0af1a800d88560d6e348159d7562ab8a9d40ddc56dfe8e46b1a2fc3e23cc306f)",
+  "bateria_v62_final": "97/97 RE-EJECUTADA post-mejoras (BATERIA_V62_FINAL6.log sha256 8e1dfb65176a40d0fb036662b2192d6b9957f53101e38fa4a23cf6acef7ea45a)",
   "correccion_v62_mejoras": {
     "changesets": [
       2091,
@@ -235,6 +236,7 @@
       2102,
       2103,
       2104,
+      2105,
       2094
     ],
     "resumen": "Mejoras probadas sin degradar amplitud: extraer_contrato reusa arbol (89/90 huellas identicas), familias f15/f16 en paralelo entre si antes del pool (solape con pool descartado por timeout medido en corrida final), workers por defecto = nucleos. Pycache en snapshot: timestamp descartado por rancio medido; hash-pyc (PEP552) implementado #2098. Deudas hijo: estructurales resueltas en genesis v2 (#2096); AGENTS-NUCLEO/HIJO-VERIFIED adaptados por perfil (#2095); dominio A01/A03/CAP-01/CAP-05 queda en cada hijo (sin plantillas). Hijo fresco 72/72 VERDE medido tras sync (#2102) y deuda cerrada; hijo en vivo NO arrancado (pendiente de autorizacion y eleccion). Vista Flujo reorientada al usuario no tecnico (#2103/#2104: etapas por defecto, strip con artefacto vencido declarado, rechazos traducidos)."

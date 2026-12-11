@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `226c2d2e45684430675bc1de9f10dc92425cd7fbabcf9b0236f0892f3f482500` · 195 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `90fae7e1de282618ea2dff419bbab5c121a58b88ffde8ac0f2fa1e234bbfa8c8` · 196 registros · 199 criterios verificables
 
 ## Índice
 
@@ -125,6 +125,7 @@
 | ADR-HQ-FAM-PARALELAS | Batería: familias f15/f16 en paralelo entre sí (solape con pool descartado por medido) | accepted | 0 |
 | ADR-HQ-FLOW-BASELINE | Baseline TALLER_WRITE con nombre canónico 10_Frontend/ (corrección de #2103) | accepted | 0 |
 | ADR-HQ-FLOW-CLARO | Flujo legible y veraz: etapas por defecto, strip con artefacto vencido declarado, rechazos traducidos | accepted | 0 |
+| ADR-HQ-FLOW-UX | Flujo entendible: intro guiada, evidencia a un clic y etiquetas llanas (solo presentación) | accepted | 0 |
 | ADR-HQ-FRESCO-DB | Base fresca: derivación FK-segura y micro-test autocontenido (DIAG/H06) | accepted | 0 |
 | ADR-HQ-FRONTEND-CICLO | Frontend y flujo en vivo: campos declarados, aristas explicadas y movimiento real | accepted | 0 |
 | ADR-HQ-HANDOFF-HEAD | Correcci?n gobernada de cabeceras de HANDOFF y HQ | accepted | 0 |
@@ -1376,6 +1377,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** La vista Flujo se reorienta al usuario no-tecnico (evaluacion exhaustiva en estado/HQ_234/FLOW_EVAL_V62.md): por defecto muestra El camino de un cambio (etapas numeradas con el texto simple que el backend ya servia), con el DFD como vista tecnica secundaria. El strip deja de mentir por omision: validate solo se muestra verde si el gsh de su artefacto es el vivo del snapshot (si no, VENCIDO con ambos gsh); restore sin hardcode 70/70 (fecha y conteo reales del drill); criterios no-verde se marca; abortos con denominador total del snapshot. Los rechazos frecuentes se traducen en llano (8 codigos reales de la BD) y la ruta de spec se recorta (sin rutas absolutas). Glosario/ayuda sin denominadores congelados. Sin cambio de backend ni de datos: solo presentacion veraz de lo que ya existe. Diagrama del camino en estado/ARCHIFY_234/tgd-camino-v62.html (archify finalize pass).
+
+## ADR-HQ-FLOW-UX — Flujo entendible: intro guiada, evidencia a un clic y etiquetas llanas (solo presentación)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** La vista Flujo gana la capa de lectura para quien no sabe nada (propuestas U1-U6 en estado/HQ_234/FLOW_UX_V62.md), sin tocar backend ni datos: intro guiada en 3 preguntas en el panel de etapas; tarjetas del strip clicables a su evidencia (validate/criteria a #/audit) con nombre de artefacto visible y sha en el titulo (el que ya servia metrics.check); niveles DFD con nombre llano conservando el id (N1 Procesos, N2 Procesos y modulos, N3 Modulos y archivos); tabla de Procesos agrupada TGD vs otros dominios sembrados con el criterio impreso; etiquetas de evento en llano en la estela y en el recorrido; badge de cambios sellados con el total vivo del snapshot. Verificado en navegador sobre 7431 (sandbox slice U): todo numero visible deriva de snapshot/metricas/artefactos ya servidos; nada nuevo se teclea.
 
 ## ADR-HQ-FRESCO-DB — Base fresca: derivación FK-segura y micro-test autocontenido (DIAG/H06)
 

@@ -1,4 +1,4 @@
-> Firmada: c422512ef7af0ea67051c046
+> Firmada: 1f1a931b8103166b8f1d43bc
 # AGENTS.md · Taller TGD · tarjeta de arranque (60 segundos)
 
 > Firmada por bloques: invariante (ley) · derivado (vista BD,
@@ -45,11 +45,11 @@ determinista: Chao1 `f1=0` AND mutation score 100%.
 La tarjeta CONSULTA, no ejecuta.
 <!-- BLOQUE_INVARIANTE_END -->
 
-<!-- BLOQUE_DERIVADO_BEGIN · generado:<C2> · gsh:226c2d2e45684430… -->
+<!-- BLOQUE_DERIVADO_BEGIN · generado:<C2> · gsh:90fae7e1de282618… -->
 # Estado vivo del taller — VISTA, no snapshot
 
-- **GSH**: `226c2d2e45684430675bc1de9f10dc92425cd7fbabcf9b0236f0892f3f482500`
-- **Eslabones**: 2104 (1958 aplicados · 146 abortados leídos
+- **GSH**: `90fae7e1de282618ea2dff419bbab5c121a58b88ffde8ac0f2fa1e234bbfa8c8`
+- **Eslabones**: 2105 (1959 aplicados · 146 abortados leídos
   como spec)
 - **Criterios**: 314 (5 superseded) · **Contratos AST**: 90 · **Checks del gate**: 72 · **Disparadores**: 167
 - **Deudas abiertas**: 9 · **Tareas pendientes**: 17

@@ -34,6 +34,7 @@ export function render(ctx) {
       <div class="row wrap">
         ${badge(`${fmtInt(s.counts.flows)} flujos`, 'cyan')}
         ${badge(`${fmtInt(s.counts.processes)} procesos`, '')}
+        ${badge(`${fmtInt(s.counts.changesets)} cambios sellados`, 'cyan')}
         ${badge(`${aborted} abortos`, 'red')}
       </div>
     </div>
@@ -43,7 +44,11 @@ export function render(ctx) {
         const vencido = m.id === 'validate' && valVencido;
         const sub = vencido ? `artefacto ${artGsh}… ≠ vivo ${snapGsh}…` : (m.check?.code || 'sin check');
         const bad = m.check?.status === 'red' || vencido || (m.check?.status && m.check.status !== 'green');
-        return `<div class="battery"><div class="n">${esc(shortBat(m))}</div><div class="l">${esc(m.label)}</div><div class="s ${bad ? 'bad' : ''}">${esc(sub)}</div></div>`;
+        const art = m.check?.artifact ? String(m.check.artifact).split(/[\\/]/).pop() : '';
+        const title = m.check?.artifact ? `${m.check.artifact} · sha ${String(m.check.sha256 || '').slice(0, 12)}…` : '';
+        const inner = `<div class="n">${esc(shortBat(m))}</div><div class="l">${esc(m.label)}</div><div class="s ${bad ? 'bad' : ''}">${esc(sub)}</div>${art ? `<div class="s dim">${esc(art)}</div>` : ''}`;
+        const href = (m.id === 'validate' || m.id === 'criteria') ? '#/audit' : null;
+        return href ? `<a class="battery" href="${href}" title="${esc(title)}">${inner}</a>` : `<div class="battery" title="${esc(title)}">${inner}</div>`;
       }).join('')}
     </div>
 
@@ -115,6 +120,7 @@ export function render(ctx) {
       </div>
       <div id="flow-panel-stages" data-testid="flow-stages-view">
         <p class="small muted">Cada cambio recorre este camino. Si la pared detecta una mentira (sin evidencia, hash viejo, impacto sin declarar), el cambio no entra: queda registrado como rechazo con su motivo, visible en la estela. Si no hay evento &lt;30 s se muestra <b>sesión inactiva · histórico fechado</b>: nunca se simula movimiento.</p>
+        <div class="tour-explain" style="margin-bottom:10px"><strong>¿Qué es esto?</strong> El viaje de un cambio, de la idea al hecho sellado. <strong>¿Cómo sé que es verdad?</strong> Cada número de arriba trae su artefacto y su hash: se recalcula, no se cree. <strong>¿Y si miente?</strong> La pared lo rechaza con el motivo escrito — y ese rechazo también queda en la historia.</div>
         <div id="stages-list" class="board-grid"></div>
         <p class="tiny dim" style="margin-top:8px">Conteos sobre la ventana de eventos cargada (no son totales del SSoT). «Check» aquí son controles de la propia sesión — el validate de verdad es la tarjeta de arriba.</p>
       </div>
@@ -133,6 +139,12 @@ export function render(ctx) {
 const KIND_FILL = {
   process: '#7fd4d6', module: '#e6b45a', decision: '#b496dc', file: '#78c896', symbol: '#d7dce5', reference: '#6f7785',
   cluster: '#6f7785', referencia: '#6f7785',
+};
+
+const KIND_LLAMADO = {
+  changeset: 'cambio aplicado', abort: 'no entró', reject: 'la pared dijo no',
+  incident: 'hallazgo', proposal: 'pedido', decision: 'decisión',
+  check: 'control de sesión', session: 'sesión',
 };
 
 const EVENT_EXPLAIN = {
@@ -215,7 +227,7 @@ export function mount(host, ctx) {
       const seq = tourSeq();
       stepEl.textContent = `paso ${tour.i + 1}/${seq.length}`;
       const kind = ev?.kind || seq[tour.i]?.kind || '—';
-      kindEl.textContent = kind;
+      kindEl.textContent = KIND_LLAMADO[kind] || kind;
       kindEl.className = `badge ${kind === 'reject' || kind === 'abort' ? 'red' : (kind === 'changeset' ? 'cyan' : (kind === 'incident' ? 'violet' : ''))}`;
       explainEl.textContent = EVENT_EXPLAIN[kind] || '';
     }
@@ -332,7 +344,7 @@ export function mount(host, ctx) {
     list.innerHTML = shown.map((e) => `<li data-ev="${e.kind}:${e.id}" data-testid="event-item" class="${selected && selected.kind === e.kind && String(selected.id) === String(e.id) ? 'is-on' : ''}">
       <span class="id">${e.kind === 'changeset' || e.kind === 'abort' ? `#${e.id}` : esc(String(e.id).slice(0, 18))}</span>
       <span class="what">${esc(e.title || '')}</span>
-      <span class="tag ${e.kind === 'abort' || e.kind === 'reject' ? 'dim' : ''}">${esc(e.kind)}</span>
+      <span class="tag ${e.kind === 'abort' || e.kind === 'reject' ? 'dim' : ''}">${esc(KIND_LLAMADO[e.kind] || e.kind)}</span>
     </li>`).join('') || `<li class="dim">sin eventos</li>`;
     list.querySelectorAll('[data-ev]').forEach((li) => li.addEventListener('click', () => {
       const [kind, id] = li.dataset.ev.split(':');
@@ -561,7 +573,8 @@ export function mount(host, ctx) {
     window.__TGD_HIERARCHY__ = h;
     hierChip.textContent = h.ok ? `jerarquía ${h.check.code}` : `ROJO ${h.check.code}`;
     hierChip.className = `check-chip ${h.ok ? 'green' : 'red'}`;
-    levelsEl.innerHTML = (h.levels || []).map((l) => `<button type="button" data-lvl="${esc(l.id)}">${esc(l.id)}</button>`).join('');
+    const NIVEL_LLAMADO = { N0: 'Mapa general', N1: 'Procesos', N2: 'Procesos y módulos', N3: 'Módulos y archivos' };
+    levelsEl.innerHTML = (h.levels || []).map((l) => `<button type="button" data-lvl="${esc(l.id)}" title="${esc(l.id)} · ${esc(NIVEL_LLAMADO[l.id] || '')}">${esc(l.id)} · ${esc(NIVEL_LLAMADO[l.id] || l.id)}</button>`).join('');
     levelsEl.querySelectorAll('[data-lvl]').forEach((b) => b.addEventListener('click', () => renderLevel(b.dataset.lvl)));
     if (!h.ok) {
       caption.textContent = 'JERARQUIA_DECRECIENTE';
@@ -570,7 +583,14 @@ export function mount(host, ctx) {
       return;
     }
     renderLevel(level);
-    const rows = (f.processes || []).map((p) => `<tr><td class="mono">${esc(p.id)}</td><td class="mono">${esc(p.level)}</td><td>${esc(p.name)}</td><td class="small dim">${esc(p.rol || '')}</td></tr>`).join('');
+    // F22-Q-V62 · agrupados por dominio con el criterio impreso: TGD =
+    // P<número> y FRONT/P-FRONTEND; el resto son dominios sembrados de
+    // ejemplo (bodega, caja, p_*). Derivado del id, nada inventado.
+    const _esTgd = (p) => /^P\d+$/.test(p.id) || p.id === 'P-FRONTEND' || p.id === 'FRONT';
+    const _filaProc = (p) => `<tr><td class="mono">${esc(p.id)}</td><td class="mono">${esc(p.level)}</td><td>${esc(p.name)}</td><td class="small dim">${esc(p.rol || '')}</td></tr>`;
+    const _lps = f.processes || [];
+    const rows = (_lps.some(_esTgd) ? `<tr><td colspan="4"><strong>TGD</strong> <span class="dim">(procesos P1…, FRONT)</span></td></tr>` + _lps.filter(_esTgd).map(_filaProc).join('') : '')
+      + (_lps.some((p) => !_esTgd(p)) ? `<tr><td colspan="4"><strong>Otros dominios sembrados</strong> <span class="dim">(ejemplo: bodega, caja…)</span></td></tr>` + _lps.filter((p) => !_esTgd(p)).map(_filaProc).join('') : '');
     host.querySelector('#proc-table').innerHTML = rows || `<tr><td colspan="4" class="dim">sin procesos</td></tr>`;
   }).catch((e) => {
     hierChip.textContent = 'jerarquía no disponible';
