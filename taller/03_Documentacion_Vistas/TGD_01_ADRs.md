@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `6ed65640c2a88325b9e6279d5c85dd0caf2a4e3085263b9386a59824dd973c9c` · 245 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `f70f13d9610148a9fce44bad8eb9cdbb6b4e85f4eb36914d6fc09c91b8837aa2` · 251 registros · 199 criterios verificables
 
 ## Índice
 
@@ -134,8 +134,11 @@
 | ADR-HQ-CHECK54-TREE | check_54 reusa el árbol AST cacheado (sin re-parsear el motor) | accepted | 0 |
 | ADR-HQ-CHECKPOINTS-PRELOAD | CHECKPOINTS: precarga única por verificar() (cobertura/artefactos/cuerpos/findings/rowids) | accepted | 0 |
 | ADR-HQ-CKPT-BISECT | Cobertura por bisect con excepcion de techo declarada | accepted | 0 |
+| ADR-HQ-DATASET-BENCH-VISIBLE | Benchmark y salud-puerta visibles en Auditoria (falsos verdes a la vista) | accepted | 0 |
 | ADR-HQ-DATASET-DEDUP | Exportacion de dataset deduplicada por spec_sha con estadisticas de contaminacion en el manifiesto | accepted | 0 |
+| ADR-HQ-DATASET-EJEMPLOS | Ejemplos de adjudicacion versionados: entrada/contexto/salida/provenance/split + descontaminacion asertada | accepted | 0 |
 | ADR-HQ-DATASET-HEALTH | Salud del dataset de entrenamiento: auditoria de ruido y exportacion depurada versionada | accepted | 0 |
+| ADR-HQ-DATASET-VISIBLE | Dataset visible en Auditoria: salud por fuente, conexiones para entrenar y exportacion versionada desde la UI | accepted | 0 |
 | ADR-HQ-DELTA-GOB | Gobernanza del delta de la negativa controlada de escritura | accepted | 0 |
 | ADR-HQ-DEPS-CLI | tgd_deps: dependencias superiores/inferiores/horizontales para el agente antes de la spec | accepted | 0 |
 | ADR-HQ-DICT-JSON | Registros JSON estructurados fuera de la amnistía de tokens del diccionario | accepted | 0 |
@@ -164,6 +167,9 @@
 | ADR-HQ-MODULO-RENAME | Nombre propio del check de escritura gobernada y reparación de arista | accepted | 0 |
 | ADR-HQ-MOLDE-CIERRE-GENESIS | Génesis v2 del molde: manifiesto, entrega ZIP, dataset reconciliado y publicación final | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT | Molde sincronizado con el motor BATOPT (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT10 | Molde re-sincronizado tras registro/dataset visible (hijo fresco 72/72, sin encender hijos) | superseded | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT10B | Molde10 alineado con dataset visible (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT11 | Molde11 con benchmark visible en Auditoria (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT2 | Molde re-sincronizado tras deps/atlas (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT3 | Molde re-sincronizado tras Rust (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
@@ -1481,17 +1487,35 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** _no_cubiertos precuenta inicios ordenados y maximo prefijo de fines (bisect) en vez de any lineal por fila: defect_log 0,17 -> 0,02 s, equivalencia exhaustiva 300 trials sinteticos y problemas [] identicos (sha 4f53cda1...). El Propietario autorizo el 2026-12-09 aumentar el techo en vez de reescribir el modulo: tgd_checkpoints.py pasa a limite_tamano 60000 y limite_exports 72 en LIMITES_POR_ARCHIVO, con esta decision como nota F13.
 
+## ADR-HQ-DATASET-BENCH-VISIBLE — Benchmark y salud-puerta visibles en Auditoria (falsos verdes a la vista)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** La seccion Dataset de Auditoria (UI3 #2182) mostraba salud y export vigente, pero la linea base de adjudicacion —el benchmark sin entrenar con su tasa de falsos verdes— solo existia en la terminal del motor. Ahora: (1) el gateway suma al GET /api/dataset el campo benchmark llamando al motor con --benchmark --json (funcionalidad ya gobernada en D3 #2181; este slice no toca el motor), con benchmark=null declarado si la llamada falla; (2) la vista pinta el bloque Benchmark base (mayoria y heuristica: exactitud, falsos verdes con %, n_test) encabezado por la regla de que la metrica que manda es falsos verdes, y una fila salud-puerta con agente_id vacio (total y ultimos 100) y battery_proof con sha sobre el total de specs. Verificado en sandbox: node --check en ambos archivos, --benchmark --json del motor con claves medidas (split train 1593/test 399; mayoria FV=23 5.76%; heuristica FV=9 2.26%) y amend completo en copia desechable. El endpoint en vivo se confirma tras reiniciar el gateway con este codigo.
+
 ## ADR-HQ-DATASET-DEDUP — Exportacion de dataset deduplicada por spec_sha con estadisticas de contaminacion en el manifiesto
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** La exportacion v1 incluia las 2013 specs con sus 29 duplicadas por sha (mismo contenido re-aplicado en distintos changesets), inflando su peso en cualquier entrenamiento. Ahora specs.jsonl deduplica por spec_sha256 (conserva la primera aparicion) y el manifiesto declara specs_duplicadas_excluidas, el rango temporal de las specs y cuantas contienen rutas de maquina (C:\Users: 2 medidas, tambien escapadas en el JSON crudo) ? estadisticas de descontaminacion sin borrar evidencia: las duplicadas siguen en la BD gobernada, solo salen de la foto de entrenamiento. El resumen declara unicas_sha256 junto al total y el caso P43 aserta la exportacion contra las unicas. Medido antes de gobernar: exportacion de prueba con 1984 unicas / 29 duplicadas / 2 con ruta, y P43 conforme en vivo con la asercion actualizada.
 
+## ADR-HQ-DATASET-EJEMPLOS — Ejemplos de adjudicacion versionados: entrada/contexto/salida/provenance/split + descontaminacion asertada
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** La exportacion v2 convierte las fuentes en EJEMPLOS de tarea: una fila ejemplos_adjudicacion.jsonl por spec unica con entrada (sha, expect_hash, operaciones, muestra de impacto, con_battery_proof), contexto minimo de base (criterios en la spec y contratos tocados desde su impacto), salida (estado del changeset), provenance declarada (puerta) y split temporal train/test por orden de changeset (corte al 80%) ? el par spec->resultado deja de reconstruirse a mano cruzando tablas. Descontaminacion: toda fila exportada pasa por redactado de rutas de maquina (C:\Users\<usuario> -> <HOME>) con conteo en manifiesto (rutas_redactadas=7 medidas) y asercion posterior rutas_post_redaccion=0 que ABORTA la exportacion si queda alguna (el detector v2/v3 discrepo en su momento ?0 frente a 2 con specs.jsonl identico? por el backslash escapado del JSON y las formas con barra: corregido por codepoints y verificado contra el conteo SQL independiente). Benchmark base SIN entrenar ningun modelo (--benchmark): split temporal 80/20 (test n=398) mayoria siempre-aplicado accuracy 0.9447 pero 22 falsos verdes (5.53%); heuristica sin battery_proof accuracy 0.3015 con 8 falsos verdes (2.01%) ? la linea base honesta contra la que medir cualquier mejora futura es la tasa de falsos verdes, no la exactitud. Salud como puerta: el resumen suma agente_id vacio (historico y recientes100), battery_proof estructurado (clave y con sha, 26.2% medido), defect_log (parado 2026-12-02, 3638 detalles truncados a 400) y contenidos repetidos entre hallazgos como informacion declarada, no como ruido oculto. Verificado en copia: P43 actualizada conforme (ejemplos==unicas, rutas_post=0, split presente) y ANTI-HARDCODEO verde sobre el regex por codepoints.
+
 ## ADR-HQ-DATASET-HEALTH — Salud del dataset de entrenamiento: auditoria de ruido y exportacion depurada versionada
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** Nuevo modulo tgd_dataset_health.py: audita en solo lectura la data que el taller ya construyo sin llamarla asi (2011 specs completas con su resultado, 2145 pasos de razonamiento sobre 525 hallazgos, 81 recibos del juez externo con score/confidence, 338 rechazos codificados, 569 propuestas de patron con motivo, 2514 hallazgos) y nombra el ruido con conteos: medido hoy, UNA sola clase real (110 hallazgos sin veredicto, 4.4%) y cero en todas las demas fuentes. Con --exportar escribe el dataset depurado (JSONL por fuente + manifiesto con sha256 por archivo y GSH) excluyendo el ruido con filtros declarados ? la salud se integra al checklist del proceso (tgd_proceso, seccion dataset_health). Caso de bateria P43 permanente (denominador 104->105, re-claveo de seleccion en tgd_testsel): ruido plantado en copia (recibo sin modelo servido via sesion del motor de la copia; paso vacio sobre mini-BD sin guardas) cazado por el auditor y excluido de la exportacion con manifiesto. Evaluacion completa (inventario, por que la estructura sirve para entrenar y mejoras propuestas: dedup por spec_sha, particion temporal, descontaminacion, balanceo, cierre del ruido en origen, versionado) en estado/HQ_234/DATASET_EVAL.md. La exportacion es de uso interno (contiene textos del proyecto): no es dato publico.
+
+## ADR-HQ-DATASET-VISIBLE — Dataset visible en Auditoria: salud por fuente, conexiones para entrenar y exportacion versionada desde la UI
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** La salud del dataset era un informe de terminal: nadie la veia en la superficie gobernada. Ahora Auditoria monta la seccion Dataset para entrenamiento con tres piezas verificables: (1) salud por fuente medida en vivo via /api/dataset (el motor tgd_dataset_health en solo lectura: specs unicas por sha, pasos con/sin, recibos, rechazos, patrones y el ruido total con su clase), (2) como se conecta cada fuente para post-entrenamiento (spec->resultado, razonamiento->hallazgo, recibos y rechazos enlazados a su spec por sha) con los conteos reales, y (3) boton de exportacion que crea la siguiente version depurada en estado/DATASET_vN via /api/dataset/export (el gateway invoca al motor; escribe solo en estado/, como las propuestas, y nunca en la BD gobernada). El endpoint de salud reutiliza datasetVigente() del manifiesto vigente (version, gsh, duplicadas, split temporal y rutas post-redaccion). Verificado: node --check en ambos archivos, la UI sirviendo audit.mjs nuevo desde disco con la seccion presente, y la logica de exportacion ya probada via motor en D3 (DATASET_v2 con dedup y rutas_post=0). El endpoint en vivo se confirma tras reiniciar el gateway con este codigo, declarado en la tarea.
 
 ## ADR-HQ-DELTA-GOB — Gobernanza del delta de la negativa controlada de escritura
 
@@ -1660,6 +1684,26 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
 
 **Decisión.** El nucleo de taller/instalador se sincroniza con el motor vivo tras BATOPT (#2138 workers, #2139 telemetria, #2141 hardcopy+guardian, #2142 deriva, #2144 casos P37/P38, #2145 P38 sin-diario, #2146 frontend): los 90 modulos vivos + los 4 de genesis con sus parches de la genesis v2 intactos + frontend vivo (77 archivos). Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT_REF, nunca el hijo real): instalacion fresca rc=0, micro-test 9/9, refuerzos R1-R8 VERDE y validate del hijo fresco 72/72 VERDE (dominio NO_APLICA declarado por perfil, exigible con PERFIL_EXIGIR_DOMINIO=1). Asi todo proyecto hijo nuevo nace con el motor actual y puede trabajar su propio dominio (p. ej. Rust) sin sembrar el del taller. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
+
+## ADR-HQ-MOLDE-SYNC-BATOPT10 — Molde re-sincronizado tras registro/dataset visible (hijo fresco 72/72, sin encender hijos)
+
+**Estado:** superseded · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras deps/atlas/arbiter (#2148 tgd_deps, #2150 OBS-2 truncado, #2151-2154 revalidacion PATTERN, #2155 Atlas) (incluye lo de BATOPT #2138-#2146 y #2141 hardcopy+guardian, #2142 deriva, #2144 casos P37/P38, #2145 P38 sin-diario, #2146 frontend): los 93 modulos vivos + los 4 de genesis con sus parches de la genesis v2 intactos + frontend vivo (77 archivos). Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT11_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test 9/9, refuerzos R1-R8 VERDE y validate del hijo fresco 72/72 VERDE (dominio NO_APLICA declarado por perfil, exigible con PERFIL_EXIGIR_DOMINIO=1). Asi todo proyecto hijo nuevo nace con el motor actual y puede trabajar su propio dominio (p. ej. Rust) sin sembrar el del taller. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
+
+## ADR-HQ-MOLDE-SYNC-BATOPT10B — Molde10 alineado con dataset visible (hijo fresco 72/72, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** Correccion de identidad de ADR-HQ-MOLDE-SYNC-BATOPT10 (#2183): su titulo quedo identico al de ADR-HQ-MOLDE-SYNC-BATOPT9 (la transformacion del script de gobierno no coincidio y el reemplazo fallo en silencio), y INTEGRIDAD-DECISION lo caza como LAW_CONFLICT (dos decisiones accepted con igual dominio+titulo). Las decisiones son inmutables: no se renombra, se sustituye. Esta decision supersede a la anterior con titulo unico que nombra su alcance real; el contenido tecnico es el mismo (nucleo sincronizado con el motor vivo y genesis REAL11 en temporal con hijo fresco 72/72, ya probado en #2183 y sin cambios). Sin cambios de archivos en este changeset.
+
+**Nota de enmienda.** Correccion de identidad: titulo duplicado con ADR-HQ-MOLDE-SYNC-BATOPT9 en #2183; se sustituye sin tocar el contenido tecnico.
+
+## ADR-HQ-MOLDE-SYNC-BATOPT11 — Molde11 con benchmark visible en Auditoria (hijo fresco 72/72, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo de taller/instalador se re-sincroniza con el frontend vivo tras UI4 (#2186: benchmark base y fila salud-puerta visibles en Auditoria via /api/dataset) y la correccion de identidad de molde10 (#2185, BATOPT10B con titulo unico). Overlay de esta tanda: 2 archivos (10_Frontend/gateway/server.mjs y 10_Frontend/ui/views/audit.mjs) con sha vivo==nucleo verificado antes de gobernar; el motor no cambio desde el overlay de molde10. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT12_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test ok, refuerzos R1-R8 VERDE y validate del hijo fresco 72/72 VERDE (gsh hijo 90afd29d92e1..., dominio NO_APLICA por perfil). Asi todo proyecto hijo nuevo nace con el benchmark visible y el modulo de dataset. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
 
 ## ADR-HQ-MOLDE-SYNC-BATOPT2 — Molde re-sincronizado tras deps/atlas (hijo fresco 72/72, sin encender hijos)
 

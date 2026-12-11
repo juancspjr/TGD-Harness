@@ -28,7 +28,7 @@
     "tgd_audit.py": 1,
     "tgd_context_judge.py": 1,
     "tgd_cycle_audit.py": 1,
-    "tgd_dataset_health.py": 4,
+    "tgd_dataset_health.py": 5,
     "tgd_diagnostic_check.py": 2,
     "tgd_generate_estado.py": 2,
     "tgd_generate_views.py": 1
@@ -183,7 +183,7 @@
    "lectores": {
     "tgd_capability_check.py": 2,
     "tgd_common.py": 1,
-    "tgd_dataset_health.py": 4,
+    "tgd_dataset_health.py": 6,
     "tgd_diagnostic_check.py": 2,
     "tgd_generate_estado.py": 1,
     "tgd_graph.py": 1,
@@ -219,7 +219,7 @@
     "tgd_checks_v2.py": 4,
     "tgd_ciclo.py": 4,
     "tgd_connections_check.py": 1,
-    "tgd_dataset_health.py": 2,
+    "tgd_dataset_health.py": 6,
     "tgd_diagnostic_check.py": 8,
     "tgd_doc_status.py": 1,
     "tgd_estado.py": 2,
@@ -403,6 +403,7 @@
    "lectores": {
     "tgd_battery.py": 4,
     "tgd_checks_v2.py": 1,
+    "tgd_dataset_health.py": 3,
     "tgd_evolve.py": 1,
     "tgd_generate_estado.py": 1,
     "tgd_generate_views.py": 1,

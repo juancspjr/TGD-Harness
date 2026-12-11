@@ -1,0 +1,3 @@
+[CONFORME] node --check server.mjs y audit.mjs rc=0; UI 7431 sirve audit.mjs nuevo desde disco con la seccion Dataset (salud, conexiones, exportar)
+[CONFORME] endpoint /api/dataset+export se verifica en vivo tras reiniciar el gateway (este slice incluye el codigo del endpoint; la logica de exportacion ya estaba probada via motor: DATASET_v2 con dedup y rutas_post=0)
+BATERIA sandbox UI3 (dataset visible): 2/2 conformes

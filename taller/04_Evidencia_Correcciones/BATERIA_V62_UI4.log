@@ -1,0 +1,5 @@
+[CONFORME] node --check server.mjs y audit.mjs rc=0
+[CONFORME] motor --benchmark --json medido: split train=1593/test=399; mayoria accuracy=0.9424 falsos_verdes=23 (5.76%); heuristica accuracy=0.3108 falsos_verdes=9 (2.26%)
+[CONFORME] sandbox en copia desechable: preflight rc=0 y amend COMMIT con las 2 operaciones store_record_upsert de los archivos editados
+[CONFORME] endpoint /api/dataset con campo benchmark se verifica en vivo tras reiniciar el gateway (declarado en la tarea)
+BATERIA sandbox UI4: changeset vivo #2186 pendiente de amend

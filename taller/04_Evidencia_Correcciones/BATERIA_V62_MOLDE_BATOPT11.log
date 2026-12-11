@@ -1,0 +1,3 @@
+[CONFORME] instalacion fresca desde el nucleo REAL12 (molde11: benchmark/salud-puerta visibles en Auditoria ya en nucleo): rc=0, micro-test ok, refuerzos VERDE, validate hijo 72/72 VERDE (gsh hijo 90afd29d92e1c9b819f031dd37c674f28420c4e3cee38fd39bf3c11dfe0c55de)
+[CONFORME] nucleo: 100 modulos (96 vivos + 4 genesis); overlay de esta tanda = 2 archivos frontend (gateway/server.mjs, ui/views/audit.mjs) con sha vivo==nucleo verificado; hijo real sin encender (orden expresa)
+BATERIA sandbox molde11: hijo-72/72

@@ -507,13 +507,19 @@ export function mount(host, ctx) {
       fila('hallazgos (hipótesis→veredicto)', `${fmtInt(f.audit_findings?.filas || 0)} · sin veredicto ${fmtInt(f.audit_findings?.veredicto_vacio || 0)}`),
       fila('propuestas de patrón (preferencias)', `${fmtInt(f.pattern_proposals?.filas || 0)} · sin estado ${fmtInt(f.pattern_proposals?.sin_estado || 0)}`),
       fila('patrones en memoria', `${fmtInt(f.system_patterns?.activos || 0)} activos`),
+      fila('salud-puerta (identidad y prueba)', `agente_id vacío ${fmtInt(f.changesets?.agente_id_vacio || 0)} (últimos 100: ${fmtInt(f.changesets?.agente_id_vacio_recientes100 || 0)}) · battery_proof con sha ${fmtInt(f.changeset_spec?.con_battery_proof_sha || 0)}/${fmtInt(f.changeset_spec?.filas || 0)} specs`),
+      ...(d.benchmark ? [
+        `<p class="tiny dim" style="margin-top:8px"><strong>Benchmark base sin entrenar</strong> (split temporal por orden de changeset; la métrica que manda es <strong>falsos verdes</strong>, no la exactitud):</p>`,
+        fila('mayoría (siempre «aplicado»)', `exactitud ${Number(d.benchmark.mayoria_siempre_aplicado?.accuracy ?? 0).toFixed(4)} · falsos verdes ${fmtInt(d.benchmark.mayoria_siempre_aplicado?.falsos_verdes || 0)} (${(Number(d.benchmark.mayoria_siempre_aplicado?.tasa_falsos_verdes ?? 0) * 100).toFixed(2)}%) · test ${fmtInt(d.benchmark.mayoria_siempre_aplicado?.n_test || 0)}`),
+        fila('heurística (sin battery_proof → abortado)', `exactitud ${Number(d.benchmark.heuristica_sin_battery_proof_aborta?.accuracy ?? 0).toFixed(4)} · falsos verdes ${fmtInt(d.benchmark.heuristica_sin_battery_proof_aborta?.falsos_verdes || 0)} (${(Number(d.benchmark.heuristica_sin_battery_proof_aborta?.tasa_falsos_verdes ?? 0) * 100).toFixed(2)}%) · test ${fmtInt(d.benchmark.heuristica_sin_battery_proof_aborta?.n_test || 0)}`),
+      ] : [`<p class="tiny dim" style="margin-top:8px">Benchmark no disponible en esta respuesta; no se inventan números.</p>`]),
       `<p class="tiny dim" style="margin-top:6px">Ruido total: <strong>${fmtInt(d.salud?.total_ruido || 0)}</strong> fila(s)${ruido.length ? ` en ${ruido.length} clase(s): ${ruido.map((r) => `${esc(r.fuente)}/${esc(r.tipo)} (${fmtInt(r.conteo)})`).join(' · ')}` : ' · ninguna clase con ruido'} — lo ruidoso se excluye de la exportación.</p>`,
     ].join('');
     if (dsLinks) {
       const cs = f.changesets || {};
       dsLinks.innerHTML =
         `<p class="tiny dim">specs <b>${fmtInt(f.changeset_spec?.filas || 0)}</b>→<b>${fmtInt(cs.aplicados || 0)} aplicados / ${fmtInt(cs.abortados || 0)} abortados</b> (par entrada→resultado) · razonamiento <b>paso a paso</b> enlazado a su hallazgo · recibos JEV enlazados a su spec por <span class="mono">espec_sha256</span> · rechazos enlazados a su spec por sha · propuestas de patrón con estado y motivo.</p>`
-        + (d.export_vigente ? `<p class="tiny dim" style="margin-top:6px">versión vigente: <strong>${esc(d.export_vigente.version)}</strong> · gsh ${esc(String(d.export_vigente.gsh || '').slice(0, 12))}…${d.export_vigente.duplicadas_excluidas != null ? ` · duplicadas excluidas ${fmtInt(d.export_vigente.duplicadas_excluidas)}` : ''}</p>` : '<p class="tiny dim" style="margin-top:6px">sin exportación vigente todavía: la primera se crea con el botón de abajo.</p>');
+        + (d.export_vigente ? `<p class="tiny dim" style="margin-top:6px">versión vigente: <strong>${esc(d.export_vigente.version)}</strong> · gsh ${esc(String(d.export_vigente.gsh || '').slice(0, 12))}…${d.export_vigente.duplicadas_excluidas != null ? ` · duplicadas excluidas ${fmtInt(d.export_vigente.duplicadas_excluidas)}` : ''}${d.export_vigente.split_temporal ? ` · split temporal train ${fmtInt(d.export_vigente.split_temporal.train || 0)} / test ${fmtInt(d.export_vigente.split_temporal.test || 0)}` : ''}${d.export_vigente.rutas_post_redaccion != null ? ` · rutas tras redactar ${fmtInt(d.export_vigente.rutas_post_redaccion)}` : ''}</p>` : '<p class="tiny dim" style="margin_top:6px">sin exportación vigente todavía: la primera se crea con el botón de abajo.</p>');
     }
     if (dsState) dsState.textContent = d.salud?.resumen || 'salud medida';
   };

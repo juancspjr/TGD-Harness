@@ -1,0 +1,4 @@
+[CONFORME] sandbox en copia desechable (snapshot bateria): preflight rc=0, amend COMMIT, vieja superseded replaced_by=ADR-HQ-MOLDE-SYNC-BATOPT10B, nueva accepted supersedes=ADR-HQ-MOLDE-SYNC-BATOPT10
+[CONFORME] sandbox: accepted con el titulo duplicado = 1 (solo BATOPT9); validate --solo INTEGRIDAD-DECISION en copia VERDE 1/1
+[CONFORME] log nuevo MOLDE10C: el nombre 10B quedo anclado por el abort #2184 (PREFLIGHT_BATTERY_LOG_REUTILIZADO) y no se reutiliza
+BATERIA sandbox sustitucion10C: changeset vivo #2185 pendiente de amend (este log se ancla en battery_proof)

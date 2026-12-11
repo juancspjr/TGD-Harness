@@ -1,0 +1,4 @@
+[CONFORME] exportacion v2 de prueba: specs unicas=1987 (29 duplicadas fuera), ejemplos_adjudicacion=1987 con split temporal train=1589/test=398 (corte changeset 1783), rutas_redactadas=7 y rutas_post_redaccion=0 asertado en manifiesto
+[CONFORME] benchmark base sin entrenar (split temporal 80/20, n_test=398): mayoria accuracy=0.9447 falsos_verdes=22 (5.53%); heuristica sin battery_proof accuracy=0.3015 falsos_verdes=8 (2.01%)
+[CONFORME] P43 en vivo actualizada: conforme con ejemplos==specs unicas y rutas_post=0 (5.2s); ANTI-HARDCODEO verde sobre el regex por codepoints
+BATERIA sandbox D3 (ejemplos+benchmark): 2/2 conformes

@@ -59,7 +59,7 @@ function datasetVigente() {
   const dir = dirs[dirs.length - 1];
   try {
     const m = JSON.parse(readFileSync(path.join(base, dir, 'manifiesto.json'), 'utf8'));
-    return { version: dir, gsh: m.gsh, archivos: m.archivos, duplicadas_excluidas: m.specs_duplicadas_excluidas ?? null, rango_ts_specs: m.rango_ts_specs || null };
+    return { version: dir, gsh: m.gsh, archivos: m.archivos, duplicadas_excluidas: m.specs_duplicadas_excluidas ?? null, rango_ts_specs: m.rango_ts_specs || null, split_temporal: m.split_temporal || null, rutas_post_redaccion: m.rutas_post_redaccion ?? null, rutas_redactadas: m.rutas_redactadas ?? null };
   } catch { return { version: dir }; }
 }
 function siguienteVersionDataset() {
@@ -401,7 +401,8 @@ export function createServer() {
       if (p === '/api/dataset') {
         const r = await runPythonDataset(['--json']);
         if (!r.ok) return json(res, 503, { ok: false, code: 'DATASET_NO_DISPONIBLE', detalle: r.error }, origin);
-        return json(res, 200, { ok: true, scope: scopeOf(url), salud: r.data, export_vigente: datasetVigente() }, origin);
+        const b = await runPythonDataset(['--benchmark', '--json']);
+        return json(res, 200, { ok: true, scope: scopeOf(url), salud: r.data, benchmark: b.ok ? b.data : null, export_vigente: datasetVigente() }, origin);
       }
       if (p === '/api/process-coverage') {
         const scope = scopeOf(url);

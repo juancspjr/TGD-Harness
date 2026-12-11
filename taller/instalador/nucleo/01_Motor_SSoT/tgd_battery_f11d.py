@@ -896,10 +896,14 @@ def _p43_dataset_health():
         filas_rec = man["archivos"].get("recibos_jev.jsonl", {}).get("filas", -1)
         filas_spec = man["archivos"].get("specs.jsonl", {}).get("filas", -1)
         unicas = r0["fuentes"]["changeset_spec"].get("unicas_sha256", base_specs)
+        filas_ej = man["archivos"].get("ejemplos_adjudicacion.jsonl", {}).get("filas", -1)
         ok = bool(base_specs > 0 and caza_recibo and caza_paso
-                  and filas_spec == unicas and filas_rec >= 0)
+                  and filas_spec == unicas and filas_rec >= 0
+                  and filas_ej == filas_spec and man.get("rutas_post_redaccion") == 0
+                  and man.get("split_temporal", {}).get("test", 0) > 0)
         return ok, (f"dataset: base specs={base_specs}, ruido plantado cazado (recibo sin modelo: {caza_recibo}, "
-                    f"paso vacio: {caza_paso}), exportacion specs={filas_spec} recibos={filas_rec} con manifiesto")
+                    f"paso vacio: {caza_paso}), exportacion specs={filas_spec} recibos={filas_rec} ejemplos={filas_ej} "
+                    f"rutas_post={man.get('rutas_post_redaccion')} split={man.get('split_temporal')} con manifiesto")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
