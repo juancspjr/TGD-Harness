@@ -3,7 +3,7 @@
   "fase": "F22-Q-V60 ? ciclo propio, chat?puerta y paquete fresco",
   "desde": "estado/CIERRE_234.md",
   "fecha": "2026-12-07",
-  "gsh": "90fae7e1de282618ea2dff419bbab5c121a58b88ffde8ac0f2fa1e234bbfa8c8",
+  "gsh": "d00fb3fd16f4397d575e02742fc299c4a2dbbc3fa38278fb8405b1f27970ea5b",
   "validate": "VERDE 72/72",
   "hijo_restore": "53/53",
   "estado_previo": {
@@ -179,7 +179,8 @@
     2102,
     2103,
     2104,
-    2105
+    2105,
+    2106
   ],
   "correccion": {
     "changeset_id": 2062,
@@ -220,7 +221,7 @@
     "molde": "Instalacion fresca medida desde staging: rc=0, pared negativa cazada + positiva aplicada, refuerzos R1-R8 VERDE, microtest 9/9. Hijos existentes sin cambios.",
     "nota": "Bloque siguiente original conservado; se anade esta correccion, no se reescribe el historial."
   },
-  "bateria_v62_final": "97/97 RE-EJECUTADA post-mejoras (BATERIA_V62_FINAL6.log sha256 8e1dfb65176a40d0fb036662b2192d6b9957f53101e38fa4a23cf6acef7ea45a)",
+  "bateria_v62_final": "97/97 RE-EJECUTADA post-mejoras (BATERIA_V62_FINAL7.log sha256 afddc0ef0c901637f1753945b489255f9a042a16c145d8187901361e5a3058fb)",
   "correccion_v62_mejoras": {
     "changesets": [
       2091,
@@ -237,6 +238,7 @@
       2103,
       2104,
       2105,
+      2106,
       2094
     ],
     "resumen": "Mejoras probadas sin degradar amplitud: extraer_contrato reusa arbol (89/90 huellas identicas), familias f15/f16 en paralelo entre si antes del pool (solape con pool descartado por timeout medido en corrida final), workers por defecto = nucleos. Pycache en snapshot: timestamp descartado por rancio medido; hash-pyc (PEP552) implementado #2098. Deudas hijo: estructurales resueltas en genesis v2 (#2096); AGENTS-NUCLEO/HIJO-VERIFIED adaptados por perfil (#2095); dominio A01/A03/CAP-01/CAP-05 queda en cada hijo (sin plantillas). Hijo fresco 72/72 VERDE medido tras sync (#2102) y deuda cerrada; hijo en vivo NO arrancado (pendiente de autorizacion y eleccion). Vista Flujo reorientada al usuario no tecnico (#2103/#2104: etapas por defecto, strip con artefacto vencido declarado, rechazos traducidos)."

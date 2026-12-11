@@ -1,5 +1,5 @@
-GSH_CERTIFICADO: 90fae7e1de282618ea2dff419bbab5c121a58b88ffde8ac0f2fa1e234bbfa8c8
-BATERIA: 97/97 conformes RE-EJECUTADA tras mejoras V62 (#2091 extraer-tree, #2092/#2097 familias en paralelo, #2093 workers=nucleos, #2095/#2101 perfil agnostico, #2096 genesis v2, #2098 hash-pyc, #2099 check54-tree, #2102 molde sync, #2103/#2104 flow) (tgd_package.py --solo-pruebas --workers 8; log BATERIA_V62_FINAL6.log sha256 8e1dfb65176a40d0fb036662b2192d6b9957f53101e38fa4a23cf6acef7ea45a; GSH 90fae7e1de282618ea2dff419bbab5c121a58b88ffde8ac0f2fa1e234bbfa8c8)
+GSH_CERTIFICADO: d00fb3fd16f4397d575e02742fc299c4a2dbbc3fa38278fb8405b1f27970ea5b
+BATERIA: 97/97 conformes RE-EJECUTADA tras mejoras V62 (#2091 extraer-tree, #2092/#2097 familias en paralelo, #2093 workers=nucleos, #2095/#2101 perfil agnostico, #2096 genesis v2, #2098 hash-pyc, #2099 check54-tree, #2102 molde sync, #2103/#2104 flow) (tgd_package.py --solo-pruebas --workers 8; log BATERIA_V62_FINAL7.log sha256 afddc0ef0c901637f1753945b489255f9a042a16c145d8187901361e5a3058fb; GSH d00fb3fd16f4397d575e02742fc299c4a2dbbc3fa38278fb8405b1f27970ea5b)
 sha256 del zip: ver RECIBO_GITHUB_V40_233.json
 FRONTEND: taller/10_Frontend · 7431/7433 padre · 7432/7434 hijo · read-only
 ANCLA_0025: d60a1648951ced6c84fe670ff49e028e6016c510d94823487a2875a883677cb3

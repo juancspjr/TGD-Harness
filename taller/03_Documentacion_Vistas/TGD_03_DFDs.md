@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010). Las figuras .mermaid acompañan a este documento en `mermaid/` (junto a esta vista) y su render exitoso valida que cada fuente parsea y cierra.
 >
-> GLOBAL_STATE_HASH: `90fae7e1de282618ea2dff419bbab5c121a58b88ffde8ac0f2fa1e234bbfa8c8` · 100 rutas activas en figuras · 100 rutas activas en diccionario · 169 átomos · 69 registros de almacén
+> GLOBAL_STATE_HASH: `d00fb3fd16f4397d575e02742fc299c4a2dbbc3fa38278fb8405b1f27970ea5b` · 100 rutas activas en figuras · 100 rutas activas en diccionario · 169 átomos · 69 registros de almacén
 
 ## Nivel 0 — el taller y su contexto
 
@@ -726,7 +726,7 @@ flowchart TB
 | tgd_taller_write | `file:10_Frontend/ui/ui.mjs` | `{"sha256": "672a670e0464ab98d9fe7f02f4e3f7b011a79a3d65b001b088e55f3d097104df", "changeset_id": 2018, "motivo": "shortDate usa Intl con la zona del navegador; zoneLabel expone la zona detectada", "ref_decision": "ADR-HQ-UI-ZONE"}` |
 | tgd_taller_write | `file:10_Frontend/ui/views/atlas.mjs` | `{"sha256": "bfcf289b28aaaaf6c1ee0b66d94475175115f2fc14e36514546aec97cf56b748", "changeset_id": 2064, "motivo": "detalle de arista seleccionada en Atlas", "ref_decision": "ADR-HQ-FRONTEND-CICLO"}` |
 | tgd_taller_write | `file:10_Frontend/ui/views/audit.mjs` | `{"sha256": "b0f771bad43c8a3649b5ed1aebc13099e2ad1c17024e862f51cf70d5aa6bed9a", "changeset_id": 2064, "motivo": "tabla de propuestas con 9 columnas declaradas y sha", "ref_decision": "ADR-HQ-FRONTEND-CICLO"}` |
-| tgd_taller_write | `file:10_Frontend/ui/views/flow.mjs` | `{"sha256": "1e624a9d7bc9b96c9a798a7bdd40b94456ad858b764700f4dc7a5b5d4f0ffb78", "changeset_id": 2105, "motivo": "UX llana: intro 3 preguntas, strip clicable a evidencia, niveles/etiquetas/procesos llanos y agrupados", "ref_decision": "ADR-HQ-FLOW-UX"}` |
+| tgd_taller_write | `file:10_Frontend/ui/views/flow.mjs` | `{"sha256": "fed6c9d03de6323b14c30cb093b5380fdf5e9798209dbe2ec0d6eb79881cc7a1", "changeset_id": 2106, "motivo": "panel Las 97 desde artefacto de corrida (/api/files/read) con check por prueba; sin-dato declarado si no hay artefacto", "ref_decision": "ADR-HQ-FLOW-BATTERY97"}` |
 | tgd_taller_write | `file:10_Frontend/ui/views/session.mjs` | `{"sha256": "71c6678a2f6413f858db8838e58d1e2197e0284a5f5a4a939c3f741053bc2772", "changeset_id": 2059, "motivo": "cobertura de procesos con censo honesto de ramas; t?tulo niveles 1-3", "ref_decision": "ADR-HQ-AUDIT-FIX"}` |
 | tgd_taller_write | `file:instalador/nucleo/10_Frontend/package.json` | `{"sha256": "c042add1371dd288374b685d60e4808e2df122540a3fa59392c35aaecf35fa2f", "changeset_id": 2059, "motivo": "quitar script fixtures.mjs inexistente", "ref_decision": "ADR-HQ-AUDIT-FIX"}` |
 | tgd_taller_write | `file:taller/10_Frontend/ui/glossary.mjs` | `{"sha256": "8f5eafb4aba655c0f08d4be278dbb5f6e0c19b662a90aadead4559bf99304fac", "changeset_id": 2103, "motivo": "glosario sin denominador congelado (70 checks rancio fuera)", "ref_decision": "ADR-HQ-FLOW-CLARO"}` |

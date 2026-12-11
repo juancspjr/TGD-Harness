@@ -125,6 +125,31 @@ Deudas del hijo abordadas (DEUDA-MOLDE-VIVO-72, actualizada en #2096):
 
 Hijo en vivo: **no arrancado** (orden expresa). Queda el checklist de §8 para cuando se autorice.
 
+## 11 · Revisión de algoritmo y diseño (2026-12-10, tras las mejoras)
+
+**Veredicto: el diseño está bien planteado.** Puerta única con `expect_hash` (concurrencia optimista real), checks puros sobre un snapshot lector único (TOCTOU cerrado), vistas derivadas regenerables, fail-closed en cada frontera. Las mejoras de esta fase atacaron la multiplicidad (re-derivar lo mismo N veces); lo que queda no es multiplicidad grosera sino el coste intrínseco de re-verificar todo en cada corrida — que es la virtud del sistema (amplitud), no un defecto.
+
+Medición por check (validate en proceso, suma 11,12 s; los 5 primeros = 73 %):
+
+| check | s | qué hace | lectura |
+|---|---|---|---|
+| F09 | 2,36 | re-verifica 90 contratos (walk + hash por archivo) | Recorre cada árbol entero; check_54 recorre los mismos árboles otra vez (BFS) |
+| CHECKPOINTS | 1,84 | cadena + cobertura de diarios por hash | Coste de integridad: hashear la historia es el precio de no fiarse |
+| IMPACT-EVIDENCE | 1,51 | consultas por decisión/artefacto | Candidato a batching (mismo patrón que ADV #2079), a medir antes |
+| ANTI-HARDCODEO | 1,29 | BFS AST de 100 archivos (árbol ya cacheado) | El walk en sí; compartir recorrido con F09 sería refactor entre checks |
+| NEW-02 | 1,07 | manifiesto: HMAC + anclas vs DB | Coste de la raíz de confianza; no negociable |
+| resto (67) | <0,6 c/u | — | Cola larga sana |
+
+Candidatos siguientes (ordenados, todos exigen sandbox de equivalencia byte a byte antes de gobernar):
+
+1. **Compartir el recorrido F09 ↔ check_54** (un solo walk por archivo por validate): ganancia ~1 s/validate. Riesgo medio (acopla dos checks); hacerlo como pase compartido explícito, no como caché global.
+2. **IMPACT-EVIDENCE en batch** (mismo patrón #2079): medir primero cuántas queries son por-fila repetidas; si el barrido aislado no supera ~0,5 s, no tocar.
+3. **CHECKPOINTS**: hash incremental persistente = caché en disco = superficie de confianza del juez (descartado con el mismo criterio que la caché AST). Sin tocar.
+
+Descartado ya con medida: pyc por timestamp (rancio demostrado), solape de familias con el pool (timeout medido), caché AST persistente entre procesos (confianza).
+
+**Las 97 en el Flujo**: panel nuevo en `#/flow` alimentado del artefacto JSON de la última corrida (`/api/files/read`, read-only; sin artefacto legible declara «sin dato», jamás inventa). Cada prueba muestra resultado, qué ataca (descripción de la propia batería), check que ejercita (mapa de diseño de los slices B/C/D: `solo` donde la aserción es puntual; `completo` donde es verde-total o conteos; familias y puerta por familia) y segundos de la corrida.
+
 ## 10 · Segunda tanda ejecutada: bytecode rancio, ecosistema y deudas (2026-12-10)
 
 **Qué es el bytecode rancio**: un `.pyc` cuyo fuente cambió sin que Python lo note (misma mtime + mismo tamaño ⇒ el intérprete sirve el código viejo en silencio). Medido: con pyc por timestamp, una mutación así sirvió `viejo`; con **CHECKED_HASH** (hash del fuente, PEP 552, stdlib) la misma mutación se detecta y recompila (`nuevo`). Ahorro por subproceso ~0,8 s (validate 2 checks: 2,85→2,07 s). Implementado así en #2098 (snapshot hash-pyc heredado por copias; si compilar falla, degrada velocidad, jamás corrección). En el taller vivo el `__pycache__` normal es por timestamp — Python valida mtime+tamaño en cada import y las ediciones por la puerta cambian ambos, así que el riesgo ahí es teórico; el mecanismo seguro queda en la batería, donde las copias preservan mtimes.

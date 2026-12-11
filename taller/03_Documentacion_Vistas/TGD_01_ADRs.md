@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `90fae7e1de282618ea2dff419bbab5c121a58b88ffde8ac0f2fa1e234bbfa8c8` · 196 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `d00fb3fd16f4397d575e02742fc299c4a2dbbc3fa38278fb8405b1f27970ea5b` · 197 registros · 199 criterios verificables
 
 ## Índice
 
@@ -124,6 +124,7 @@
 | ADR-HQ-FAM-OVERLAP | Batería: familias f15/f16 solapadas con el pool (worker por PID) | accepted | 0 |
 | ADR-HQ-FAM-PARALELAS | Batería: familias f15/f16 en paralelo entre sí (solape con pool descartado por medido) | accepted | 0 |
 | ADR-HQ-FLOW-BASELINE | Baseline TALLER_WRITE con nombre canónico 10_Frontend/ (corrección de #2103) | accepted | 0 |
+| ADR-HQ-FLOW-BATTERY97 | Las 97 visibles en Flujo: cada prueba con su check, desde el artefacto de la corrida | accepted | 0 |
 | ADR-HQ-FLOW-CLARO | Flujo legible y veraz: etapas por defecto, strip con artefacto vencido declarado, rechazos traducidos | accepted | 0 |
 | ADR-HQ-FLOW-UX | Flujo entendible: intro guiada, evidencia a un clic y etiquetas llanas (solo presentación) | accepted | 0 |
 | ADR-HQ-FRESCO-DB | Base fresca: derivación FK-segura y micro-test autocontenido (DIAG/H06) | accepted | 0 |
@@ -1371,6 +1372,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** Correccion de registro de #2103: las filas store_record_upsert se escribieron con registro 'file:taller/10_Frontend/...' y la linea base gobernada usa 'file:10_Frontend/...' (relativo a taller/), por lo que TALLER_WRITE_GOVERNED siguio viendo delta en los 3 archivos. Este changeset escribe las filas con el nombre canonico y el sha256 vigente de cada archivo. Las filas con prefijo taller/ quedan huerfanas declaradas (no hay op de borrado; el gate lee solo el nombre canonico). Sin cambios de contenido en los archivos.
+
+## ADR-HQ-FLOW-BATTERY97 — Las 97 visibles en Flujo: cada prueba con su check, desde el artefacto de la corrida
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** La vista Flujo gana el panel Las 97 pruebas de la bateria: lista las 97 pruebas de la ultima corrida registrada (resultado, que ataca, check que ejercita y segundos), leida del artefacto JSON 11_pruebas_activas_v7_5.json via /api/files/read (read-only, sin tocar el gateway). El mapa prueba->check es la declaracion de diseno de los slices B/C/D (solo donde la asercion es puntual; completo donde es verde-total/conteos; la puerta para las familias de preflight/amend/broker) y va comentado como tal en el codigo. Sin artefacto legible el panel declara sin-dato: ningun numero se teclea en la vista. Verificado en navegador sobre 7431 (97 filas + grupos, muestras P06/P31/P25.18 con su check).
 
 ## ADR-HQ-FLOW-CLARO — Flujo legible y veraz: etapas por defecto, strip con artefacto vencido declarado, rechazos traducidos
 

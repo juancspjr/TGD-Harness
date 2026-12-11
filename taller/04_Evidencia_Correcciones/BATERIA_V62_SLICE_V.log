@@ -1,0 +1,4 @@
+[CONFORME] panel Las 97 visible en #/flow: meta ultima corrida 2026-12-10T20:05:49 97/97 workers 8 (artefacto JSON via /api/files/read)
+[CONFORME] 97 pruebas listadas con resultado, que ataca, check que ejercita y segundos (ej. P06 NEW-01 solo 62.9s, P25.18 PREFLIGHT solo x2, P31 PATTERN solo en drift)
+[CONFORME] sin artefacto legible el panel declara sin-dato (nunca un numero tecleado); node --check ok
+BATERIA sandbox slice V (panel 97): 3/3 conformes E2E navegador
