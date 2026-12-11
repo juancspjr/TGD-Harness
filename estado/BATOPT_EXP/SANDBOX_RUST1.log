@@ -1,0 +1,3 @@
+[CONFORME] P39 en vivo via _worker: conforme=True segundos=3.747 detalle=extractor Rust: items exactos [('enum', 'Tok'), ('fn', 'run'), ('fn', 'tok'), ('impl', 'impl Engine'), ('struct', 'Engine')] (True), hash estable ante comentarios (True) y cambia al renombrar (True)
+[CONFORME] negativa interna del caso: el hash debe cambiar al renombrar la superficie (afirmado dentro de P39)
+BATERIA sandbox Rust R1 (extractor+caso P39): 2/2 conformes

@@ -1,0 +1,3 @@
+[CONFORME] instalacion fresca desde el nucleo REAL3 (molde_BATOPT4 staging sin overlay tras extractor corregido): rc=0, micro-test 9/9, refuerzos VERDE, validate hijo 72/72 VERDE (H07 resuelto)
+[CONFORME] nucleo: 92 modulos motor (91 vivos + tgd_rust_extract con usa a tgd_common) + 4 genesis; hijo real sin encender (orden expresa)
+BATERIA sandbox molde3 BATOPT: hijo-72/72

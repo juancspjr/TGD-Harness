@@ -674,6 +674,49 @@ def _p38_cache_ast_tamper():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def _p39_rust_extractor():
+    """BATOPT P39 · canary CAP:EXTRACTOR_RUST_STDLIB: el extractor del motor
+    sobre una crate .rs temporal encuentra exactamente los items y aristas
+    esperados (verdad por construccion), su hash de superficie no se mueve
+    con comentarios y si al renombrar una fn publica. Si el extractor
+    dejara de ver la superficie, este caso cae en rojo."""
+    import importlib.util
+    tmp, copia = _copia()
+    try:
+        crate = os.path.join(tmp, "crate_p39")
+        srcd = os.path.join(crate, "src")
+        os.makedirs(srcd)
+        with open(os.path.join(srcd, "lib.rs"), "w", encoding="utf-8") as f:
+            f.write("pub mod parser;\npub struct Engine;\n"
+                    "impl Engine { pub fn run(&self) -> i32 { 1 } }\n")
+        with open(os.path.join(srcd, "parser.rs"), "w", encoding="utf-8") as f:
+            f.write("use crate::Engine;\npub enum Tok { A }\npub fn tok(e: &Engine) -> i32 { 2 }\n")
+        spec = importlib.util.spec_from_file_location(
+            "tgd_rust_extract_p39", os.path.join(copia, "01_Motor_SSoT", "tgd_rust_extract.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        r = mod.extraer(crate)
+        items = {(d["kind"], d["nombre"]) for d in r["items"]}
+        esperado = {("struct", "Engine"), ("impl", "impl Engine"), ("fn", "run"),
+                    ("enum", "Tok"), ("fn", "tok")}
+        ok_items = items == esperado
+        h1 = r["hash_superficie"]
+        lib = os.path.join(srcd, "lib.rs")
+        with open(lib, "a", encoding="utf-8") as f:
+            f.write("// comentario que no debe mover el hash\n")
+        h2 = mod.extraer(crate)["hash_superficie"]
+        with open(lib, encoding="utf-8") as f:
+            txt = f.read().replace("pub fn run", "pub fn sprint")
+        with open(lib, "w", encoding="utf-8") as f:
+            f.write(txt)
+        h3 = mod.extraer(crate)["hash_superficie"]
+        ok = bool(ok_items and h1 == h2 and h3 != h1)
+        return ok, (f"extractor Rust: items exactos {sorted(items)} ({ok_items}), "
+                    f"hash estable ante comentarios ({h1 == h2}) y cambia al renombrar ({h3 != h1})")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 PRUEBAS_P27 = [
     ("P27.1", "Enrutamiento real por bandas: 0.1 → PASA; 0.9 → CUARENTENA (mock, cero tokens)", _p27_1),
     ("P27.2", "Cuarentena = retención liberable por el Propietario, GSH intacto", _p27_2),

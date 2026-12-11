@@ -2,17 +2,17 @@
 
 > README dinámico: lo regenera P9 (Generador de README) desde el SSoT tras cada cambio estructural (PDR-005). No se escribe a mano ni envejece.
 >
-> GLOBAL_STATE_HASH: `6addda842445810aa6ee7760bc94198a6453b2613ef4047b4147d0d099fc6174`
+> GLOBAL_STATE_HASH: `a0a1efd2257743f925d3a677c4800d4aeccbd49e61f6a645f5a3d45fe3888f42`
 
 El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`, ADR-010). La tríada documental, el README y los diagramas son vistas regeneradas por script; la coherencia no se declara, se calcula.
 
 ## Estado del sistema
 
-- Decisiones Nivel 1: **494** (220 ADRs · 273 PDRs)
+- Decisiones Nivel 1: **497** (223 ADRs · 273 PDRs)
 - Criterios verificables con código estable: **319**
 - Procesos en el DFD: **40** · Almacenes D1–D9: **29**
 - Flujos activos (rutas): **100** · Átomos del diccionario: **169**
-- Contratos de código vigentes: **91** (generados por AST)
+- Contratos de código vigentes: **92** (generados por AST)
 
 ## El motor (scripts con contrato, F09)
 
@@ -29,7 +29,7 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_battery_f11.py` | 24 | 2 | ADR-010 ADR-012 PDR-009 |
 | `tgd_battery_f11b.py` | 18 | 2 | ADR-010 ADR-012 |
 | `tgd_battery_f11c.py` | 24 | 5 | ADR-010 ADR-011 ADR-012 PDR-009 |
-| `tgd_battery_f11d.py` | 25 | 3 | ADR-012 ADR-027 PDR-009 |
+| `tgd_battery_f11d.py` | 26 | 3 | ADR-012 ADR-027 PDR-009 |
 | `tgd_battery_f15.py` | 12 | 2 | ADR-026 |
 | `tgd_battery_f16.py` | 16 | 0 | ADR-027 |
 | `tgd_battery_f8.py` | 20 | 2 | ADR-012 ADR-019 PDR-009 |
@@ -96,6 +96,7 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_preflight.py` | 23 | 8 | ADR-010 |
 | `tgd_restore.py` | 5 | 2 | ADR-010 ADR-015 ADR-038 |
 | `tgd_roles.py` | 7 | 0 | ADR-021 ADR-051 PDR-002 |
+| `tgd_rust_extract.py` | 4 | 1 | ADR-071 |
 | `tgd_sanitize.py` | 5 | 2 | ADR-010 ADR-012 ADR-013 ADR-015 ADR-016 |
 | `tgd_schema_compat.py` | 1 | 1 | ADR-045 |
 | `tgd_seed_data.py` | 0 | 0 | ADR-000 ADR-001 ADR-010 |

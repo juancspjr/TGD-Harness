@@ -134,3 +134,33 @@ del Atlas para que los agentes conozcan dependencias obligatoriamente.
 - **Rust**: evaluaci?n con prototipo medido en `RUST_DOMAIN_EVAL.md`
   (sint?tico 13/13 + cargo check; real itoa 15/15 nombres). Componente
   propuesto: `CAP:EXTRACTOR_RUST_STDLIB` por perfil de dominio. Sin aplicar.
+
+
+## Fase 3 (2026-12-11): Rust gobernado, Go evaluado, FINAL10
+
+- **Custodia (H-G5)**: copia verificada fuera del repo (sha da48866d?); drill
+  pendiente (hijo sin encender). **H-G4**: riesgo aceptado registrado.
+- **Molde #2147/#2156/#2159**: sincronizado tres veces; verificado con
+  instalaciones frescas temporales 72/72 en cada ronda (el hijo real, intacto
+  y sin arrancar). El hueco H07 del extractor nuevo en base fresca se caz? en
+  la ronda 3 (71/72) y se corrigi? en #2158 antes de re-sincronizar.
+- **#2148 tgd_deps + tarjeta obligatoria**; **#2150 OBS-2** (truncado a media
+  palabra al pasar a 91 m?dulos; abort #2149 por defecto propio, corregido);
+  **#2151-#2154 ?rbitro** re-extrae 2 formas; **#2155 Atlas** por direcci?n.
+- **#2157 Rust R1**: `tgd_rust_extract.py` + `CAP:EXTRACTOR_RUST_STDLIB` en
+  probaci?n + caso P39 (denominador 100->101). **#2158 Rust R1b**: usa
+  `tgd_common.file_sha256` (arista real; genesis fresca 71/72 H07 -> 72/72).
+- **Go evaluado sin aplicar** (`GO_DOMAIN_EVAL.md`): prototipo 9/9 sint?tico
+  exacto, fixtures reales 16/17 con diferencias explicadas; sin toolchain Go
+  en la m?quina (compilaci?n NO_MEDIDA). Componente propuesto:
+  `CAP:EXTRACTOR_GO_STDLIB` + ancla por perfil com?n Rust+Go.
+- **FINAL10**: 101/101 conformes, pared 1082.7s, suma pool 1784.4 worker-s,
+  mediana 13.2s, m?x 102.3s (P26.6), 0 casos >120s; 94 copias, 332 subprocesos.
+  Log sha 372b21ea? La pared sube vs FINAL9 (985.9s) por varianza de m?quina
+  y trabajo concurrente durante la corrida (gobiernos/documentos en paralelo);
+  el trabajo por caso sigue en el mismo orden (mediana 12.1->13.2s).
+  Tras la corrida, NEW-02 qued? ROJO por evidencia nueva sin re-firmar:
+  la re-publicaci?n (regen) lo devolvi? a VERDE sin mover el GSH ? el orden
+  correcto tras una bater?a es regen antes de declarar el cierre.
+- Cierre: validate 72/72 VERDE (GSH a0a1efd2?), faro 0.9809, build
+  1fb3a9d5bb230325 reproducible NO entrega.

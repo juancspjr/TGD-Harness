@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `6addda842445810aa6ee7760bc94198a6453b2613ef4047b4147d0d099fc6174` · 220 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `a0a1efd2257743f925d3a677c4800d4aeccbd49e61f6a645f5a3d45fe3888f42` · 223 registros · 199 criterios verificables
 
 ## Índice
 
@@ -154,6 +154,7 @@
 | ADR-HQ-MOLDE-CIERRE-GENESIS | Génesis v2 del molde: manifiesto, entrega ZIP, dataset reconciliado y publicación final | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT | Molde sincronizado con el motor BATOPT (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT2 | Molde re-sincronizado tras deps/atlas (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT3 | Molde re-sincronizado tras Rust (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-V62 | Molde sincronizado con el motor mejorado V62 (hijo fresco 72/72, deuda cerrada) | accepted | 0 |
 | ADR-HQ-MOLDE-VIVO | Molde del instalador refrescado al motor vivo con deuda declarada (hijo 61/72 al nacer) | accepted | 0 |
 | ADR-HQ-NEC-COBERTURA-2063 | Viabilidad gobernada de N-COBERTURA | accepted | 0 |
@@ -172,6 +173,8 @@
 | ADR-HQ-PROOF-LINK | Reparación gobernada del enlace battery_proof↔estado | accepted | 0 |
 | ADR-HQ-PYCACHE-HASH | Batería: snapshot con bytecode hash-validado (PEP 552), nunca por timestamp | accepted | 0 |
 | ADR-HQ-RETIRE | Retiro event-sourced de declaraciones redundantes y escritor del check de escritura | accepted | 0 |
+| ADR-HQ-RUST-EXTRACTOR | Extractor Rust stdlib en canary: items/use/hash de superficie para dominios no-Python | accepted | 0 |
+| ADR-HQ-RUST-TCOMMON | Extractor Rust: hash crudo por archivo via tgd_common (sin huerfanos en bases frescas) | accepted | 0 |
 | ADR-HQ-SPEC-HQ-ARB-CACHE | Cache de modulos en el arbitro de patrones | accepted | 0 |
 | ADR-HQ-TRAZA-GATE | Trazabilidad exigible en la pared, no dependiente del ingenio del modelo | accepted | 0 |
 | ADR-HQ-TREE-CACHE | Arboles AST y locales cacheados por proceso con clave de frescura | accepted | 0 |
@@ -1576,6 +1579,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras deps/atlas/arbiter (#2148 tgd_deps, #2150 OBS-2 truncado, #2151-2154 revalidacion PATTERN, #2155 Atlas) (incluye lo de BATOPT #2138-#2146 y #2141 hardcopy+guardian, #2142 deriva, #2144 casos P37/P38, #2145 P38 sin-diario, #2146 frontend): los 91 modulos vivos + los 4 de genesis con sus parches de la genesis v2 intactos + frontend vivo (77 archivos). Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT2_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test 9/9, refuerzos R1-R8 VERDE y validate del hijo fresco 72/72 VERDE (dominio NO_APLICA declarado por perfil, exigible con PERFIL_EXIGIR_DOMINIO=1). Asi todo proyecto hijo nuevo nace con el motor actual y puede trabajar su propio dominio (p. ej. Rust) sin sembrar el del taller. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
 
+## ADR-HQ-MOLDE-SYNC-BATOPT3 — Molde re-sincronizado tras Rust (hijo fresco 72/72, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras deps/atlas/arbiter (#2148 tgd_deps, #2150 OBS-2 truncado, #2151-2154 revalidacion PATTERN, #2155 Atlas) (incluye lo de BATOPT #2138-#2146 y #2141 hardcopy+guardian, #2142 deriva, #2144 casos P37/P38, #2145 P38 sin-diario, #2146 frontend): los 91 modulos vivos + los 4 de genesis con sus parches de la genesis v2 intactos + frontend vivo (77 archivos). Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT4_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test 9/9, refuerzos R1-R8 VERDE y validate del hijo fresco 72/72 VERDE (dominio NO_APLICA declarado por perfil, exigible con PERFIL_EXIGIR_DOMINIO=1). Asi todo proyecto hijo nuevo nace con el motor actual y puede trabajar su propio dominio (p. ej. Rust) sin sembrar el del taller. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
+
 ## ADR-HQ-MOLDE-SYNC-V62 — Molde sincronizado con el motor mejorado V62 (hijo fresco 72/72, deuda cerrada)
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -1683,6 +1692,18 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-06 · **Dominio:** arquitectura
 
 **Decisión.** La entidad tgd_taller_write era redundante: el almacén ya estaba declarado por store_insert en #1988. Se retira renombrando la fila (ADR-010, sin DELETE físico) y se declara el proceso P-HQ-WRITE-CHECK como escritor primario del almacén, con aristas que cierran el grafo.
+
+## ADR-HQ-RUST-EXTRACTOR — Extractor Rust stdlib en canary: items/use/hash de superficie para dominios no-Python
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** Nuevo modulo tgd_rust_extract.py (stdlib puro, sin dependencias del motor): extrae items fn/struct/enum/trait/type/union/const/static/impl/macro_rules/mod con su modulo, aristas use/mod de la crate y un hash de superficie por archivo (kind:nombre@modulo) estable ante formato y comentarios, analogo al hash AST de Python. Medido antes de gobernar: crate sintetica 13/13 items y 4/4 use exactos con cargo check rc=0; archivo real itoa-1.0.19/src/lib.rs 15/15 nombres coincidentes con regex independiente; el hash no se mueve con comentarios y si al renombrar superficie. Limitaciones declaradas: macros opacos, ambas ramas cfg (sobre-aproxima, lado seguro), sin expansion de proc-macros, v1 sin hash de cuerpo. La capacidad C13 ya declaraba el hueco (0 TS/Rust; extractores en probacion): esta es la pieza de codigo que faltaba, en canary y sin activacion de ancla .rs todavia (el anclaje por perfil de dominio es el slice siguiente). Caso de bateria P39 permanente (denominador 100->101, re-claveo de la cache de seleccion en tgd_testsel conforme a la regla S3).
+
+## ADR-HQ-RUST-TCOMMON — Extractor Rust: hash crudo por archivo via tgd_common (sin huerfanos en bases frescas)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** El extractor gobernado en #2157 no importaba nada del motor (solo stdlib): en el taller no se notaba (las aristas de decision le daban grado), pero una instalacion fresca medida dio validate del hijo 71/72 con H07 ROJO (tgd_rust_extract.py sin ninguna arista: contrato sin conexiones). Correccion genuina: el extractor usa tgd_common.file_sha256 para el hash crudo por archivo .rs (archivos_sha256 en su salida, mismo util que todo el motor), lo que crea su arista usa real y lo integra al grafo en cualquier base. Verificado antes de gobernar: modulo en vivo extrae 13 items con archivos_sha256 poblados y la misma hash de superficie; instalacion fresca desde el nucleo corregido (staging REAL4) da hijo 72/72 VERDE (antes 71/72 H07). contract_sync raiz para derivar la arista nueva.
 
 ## ADR-HQ-SPEC-HQ-ARB-CACHE — Cache de modulos en el arbitro de patrones
 

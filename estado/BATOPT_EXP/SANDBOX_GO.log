@@ -1,0 +1,7 @@
+[CONFORME] sintetico items: 9/9 faltan=[] sobran=[]
+imports/clase: [('example.com/strkit/strkit', 'interno'), ('example.com/strkit/strkit/internal/x', 'interno'), ('fmt', 'std'), ('strings', 'std')]
+[CONFORME] imports clasificados (std/interno)
+fixtures reales go: proto=17 grep=20 interseccion=16 solo_proto=['(Point).Norm'] solo_grep=['Norm', 'b', 'd', 'out'] items=17 imports=8
+[CONFORME] acuerdo >=80% proto vs grep en fixtures reales
+[CONFORME] extractor Go prototipo: sintetico exacto + fixtures reales
+BATERIA sandbox go-extractor: 2/2 conformes

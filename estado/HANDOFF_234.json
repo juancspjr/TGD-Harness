@@ -3,7 +3,7 @@
   "fase": "F22-Q-V60 ? ciclo propio, chat?puerta y paquete fresco",
   "desde": "estado/CIERRE_234.md",
   "fecha": "2026-12-07",
-  "gsh": "6addda842445810aa6ee7760bc94198a6453b2613ef4047b4147d0d099fc6174",
+  "gsh": "a0a1efd2257743f925d3a677c4800d4aeccbd49e61f6a645f5a3d45fe3888f42",
   "validate": "VERDE 72/72",
   "hijo_restore": "53/53",
   "estado_previo": {
@@ -82,7 +82,7 @@
     "Conservar HO.json y BUILD.json como evidencia de reproducible."
   ],
   "dueno": "Propietario",
-  "nota": "Handoff V62 final · bateria por subconjunto (#2080-2083) + micro-test vivo reparado (#2084) + derivar FK-seguro (#2085, arbiter #2086-2089) + molde vivo (#2090) + mejoras sin perder amplitud (#2091 extraer-tree, #2092/#2097 familias en paralelo (solape con pool descartado por timeout medido), #2093 workers=nucleos, #2098 hash-pyc, #2099 check54-tree (+#2100 deriva OBS-2)) + checks de perfil (#2095/#2101: dominio NO_APLICA agnostico con opt-in PERFIL_EXIGIR_DOMINIO; #2094 abortado por techo, registrado) + genesis v2 (#2096) + molde sincronizado (#2102: hijo fresco 72/72 VERDE, DEUDA-MOLDE-VIVO-72 cerrada) + vista Flujo en llano (#2103/#2104/#2105 flow llano y baseline canonica). Bateria 97/97 re-ejecutada; validate 72/72; faro/build al cierre. Mejoras H1/H2/B aplicadas (#2107-#2137 con arbitro intermedio): validate ~11s->8.4s medido; H2 cache firmada (frio 4.81->caliente 2.5s en F09-copia); H3 paralelismo de checks DESCARTADO por medido (8.56 vs 8.45s, revertido sin restos); 1.6b fusion BFS diferida por paridad de orden (~0.2s). BATOPT aplicado por la puerta (#2138 workers cpu//2, #2139 telemetria por prueba, #2141 hardcopy whitelist + guardian P36, #2142 deriva OBS-2, #2144 P37 UTC + P38 cache AST (100 casos), #2145 P38 sin-diario; abortos #2140/#2143 por techo registrados; S6 solape y S7 snippet persistente evaluados en copia y NO aplicados con evidencia). Fase 2 (2026-12-11): H-G4 riesgo aceptado registrado; copia de custodia de la llave del hijo fuera del repo (sha verificada, hijo SIN encender); molde sincronizado #2147/#2156 con hijo fresco temporal 72/72; tgd_deps #2148 obligatorio en tarjeta; OBS-2 truncado #2150 + arbitro #2151-2154; Atlas por direccion #2155; Rust evaluado sin aplicar.",
+  "nota": "Handoff V62 final · bateria por subconjunto (#2080-2083) + micro-test vivo reparado (#2084) + derivar FK-seguro (#2085, arbiter #2086-2089) + molde vivo (#2090) + mejoras sin perder amplitud (#2091 extraer-tree, #2092/#2097 familias en paralelo (solape con pool descartado por timeout medido), #2093 workers=nucleos, #2098 hash-pyc, #2099 check54-tree (+#2100 deriva OBS-2)) + checks de perfil (#2095/#2101: dominio NO_APLICA agnostico con opt-in PERFIL_EXIGIR_DOMINIO; #2094 abortado por techo, registrado) + genesis v2 (#2096) + molde sincronizado (#2102: hijo fresco 72/72 VERDE, DEUDA-MOLDE-VIVO-72 cerrada) + vista Flujo en llano (#2103/#2104/#2105 flow llano y baseline canonica). Bateria 97/97 re-ejecutada; validate 72/72; faro/build al cierre. Mejoras H1/H2/B aplicadas (#2107-#2137 con arbitro intermedio): validate ~11s->8.4s medido; H2 cache firmada (frio 4.81->caliente 2.5s en F09-copia); H3 paralelismo de checks DESCARTADO por medido (8.56 vs 8.45s, revertido sin restos); 1.6b fusion BFS diferida por paridad de orden (~0.2s). BATOPT aplicado por la puerta (#2138 workers cpu//2, #2139 telemetria por prueba, #2141 hardcopy whitelist + guardian P36, #2142 deriva OBS-2, #2144 P37 UTC + P38 cache AST (100 casos), #2145 P38 sin-diario; abortos #2140/#2143 por techo registrados; S6 solape y S7 snippet persistente evaluados en copia y NO aplicados con evidencia). Fase 2 (2026-12-11): H-G4 riesgo aceptado registrado; copia de custodia de la llave del hijo fuera del repo (sha verificada, hijo SIN encender); molde sincronizado #2147/#2156 con hijo fresco temporal 72/72; tgd_deps #2148 obligatorio en tarjeta; OBS-2 truncado #2150 + arbitro #2151-2154; Atlas por direccion #2155; Rust evaluado sin aplicar. Fase 3: Rust extractor gobernado (#2157/#2158, P39, 101 casos) y Go evaluado con prototipo medido sin aplicar; FINAL10 101/101; molde re-sincronizado #2159; hijo real sin encender.",
   "faro": {
     "compuesto": 0.9809,
     "publicable": true
@@ -225,7 +225,10 @@
     2153,
     2154,
     2155,
-    2156
+    2156,
+    2157,
+    2158,
+    2159
   ],
   "correccion": {
     "changeset_id": 2062,
@@ -266,7 +269,7 @@
     "molde": "Instalacion fresca medida desde staging: rc=0, pared negativa cazada + positiva aplicada, refuerzos R1-R8 VERDE, microtest 9/9. Hijos existentes sin cambios.",
     "nota": "Bloque siguiente original conservado; se anade esta correccion, no se reescribe el historial."
   },
-  "bateria_v62_final": "100/100 conformes RE-EJECUTADA post-BATOPT (BATERIA_V62_FINAL9.log sha256 c92b91be8fd7c72f557b1aa65be5c5d5d599d3f58a70f304287bdfa9827d9f54)",
+  "bateria_v62_final": "101/101 conformes RE-EJECUTADA post-BATOPT (BATERIA_V62_FINAL10.log sha256 372b21eaaf9cd001501da1bdd371f18c2599669aa0dd9c572dcc5bb7947c8187)",
   "correccion_v62_mejoras": {
     "changesets": [
       2091,
@@ -350,9 +353,9 @@
     "nota": "Bloque siguiente original conservado intacto; esta compactacion resume el estado vivo verificado al 2026-12-10. Repo local: ~7600 entradas fuera de commits (instalaciones de prueba en estado/, proofs sueltos, custodia/, zips raiz) ? triage pendiente si se quiere repo limpio."
   },
   "compactacion_batopt": {
-    "gsh_vivo": "6addda842445810aa6ee7760bc94198a6453b2613ef4047b4147d0d099fc6174",
-    "bateria": "100/100 conformes FINAL9 sha c92b91be8fd7c72f557b1aa65be5c5d5d599d3f58a70f304287bdfa9827d9f54 (log en taller/04_Evidencia_Correcciones/BATERIA_V62_FINAL9.log)",
-    "aplicado": "S1 workers #2138, S2 telemetria #2139, S3 hardcopy+guardian P36 #2141 + deriva #2142, S5 casos P37/P38 #2144 + ajuste P38 #2145",
+    "gsh_vivo": "a0a1efd2257743f925d3a677c4800d4aeccbd49e61f6a645f5a3d45fe3888f42",
+    "bateria": "101/101 FINAL10 sha 372b21eaaf9cd001501da1bdd371f18c2599669aa0dd9c572dcc5bb7947c8187 pared 1082.7s (varianza declarada)",
+    "aplicado": "BATOPT #2138-#2146 + molde #2147/#2156/#2159 + deps #2148 + OBS-2 #2150 + arbitro #2151-2154 + atlas #2155 + Rust #2157/#2158",
     "evaluado_sin_aplicar": [
       "S4 solo-audit: 0 sitios convertibles sin perder amplitud/evidencia (reproducir_* y conteos totales quedan FULL)",
       "S6 solape familias: descartado medido (194.8 vs 197.8s, pool x4 contendido)",
@@ -365,7 +368,12 @@
       "hijo en vivo NO arrancado",
       "molde instalador: sincronizar cuando se autorice (los hijos no heredan solos)"
     ],
-    "validate_final": "72/72 VERDE (post #2156, 10.6s; re-validado al cierre)",
-    "build": "1a933a7378d72443 (reproducible, NO entrega)"
+    "molde": "sincronizado #2147/#2156/#2159 (nucleo == vivo en modulos; hijo fresco temporal 72/72 en las 3 rondas; hijo real sin encender)",
+    "custodia": "H-G4 riesgo aceptado registrado; H-G5 copia en TGD_CUSTODIA verificada (sha da48866d?), drill pendiente",
+    "atlas_deps": "tgd_deps #2148 (tarjeta obligatoria) + Atlas por direccion #2155 + OBS-2 truncado #2150 + arbitro #2151-2154",
+    "rust_go": "Rust gobernado canary #2157/#2158 (P39, denominador 101); Go evaluado sin aplicar (GO_DOMAIN_EVAL.md, prototipo 9/9 sintetico)",
+    "validate_final": "72/72 VERDE GSH a0a1efd2257743f925d3a677c4800d4aeccbd49e61f6a645f5a3d45fe3888f42",
+    "faro": "0.9809 VERDE motivos []",
+    "build": "1fb3a9d5bb230325 (reproducible, NO entrega)"
   }
 }

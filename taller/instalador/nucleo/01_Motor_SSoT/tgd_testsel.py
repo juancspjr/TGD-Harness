@@ -21,6 +21,8 @@ venir con un cambio en este modulo que la re-clavee deliberadamente.
 BATOPT S5 (2026-12-10): la poblacion crece a 100 (P37 UTC y P38 cache AST);
 este parrafo es el cambio deliberado que re-clavea la cache (hash de este
 archivo) para la nueva poblacion, conforme a la regla anterior.
+BATOPT R1 (2026-12-11): la poblacion crece a 101 (P39 extractor Rust);
+este parrafo re-clavea la cache para la nueva poblacion.
 """
 
 ESTADOS = ("active", "probation", "retired")

@@ -1,0 +1,3 @@
+[CONFORME] genesis REAL4 desde nucleo con extractor corregido (usa tgd_common.file_sha256): instalacion fresca rc=0, micro-test 9/9, refuerzos VERDE, validate hijo 72/72 VERDE (antes H07 huerfano 71/72 medido en REAL3)
+[CONFORME] extractor en vivo: items=13 en crate sintetica y archivos_sha256 poblados (3 archivos) con la misma hash de superficie 16a4534ce716
+BATERIA sandbox rust-usa: 2/2 conformes
