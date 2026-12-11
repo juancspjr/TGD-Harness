@@ -1,0 +1,4 @@
+[CONFORME] node --check catalog.mjs y harness.mjs rc=0
+[CONFORME] metrica Patrones por importacion directa: formas del vault + estado derivado del artefacto validate + sha del vault (ver linea PATRONES de la corrida)
+[CONFORME] UI 7431 sirve harness.mjs nuevo desde disco con la seccion Modelo de decision (JEV): selectores de variable/proveedor/modelo y guardado como propuesta (sin campo de llave)
+BATERIA sandbox slice SC (patrones+jev visible): 2/2 conformes

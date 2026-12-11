@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `e8681dae65405cd91b582e16dad574168cf4817160eaa190336f79fe6fa485ee` · 236 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `137791f32b6a20d821fd81716dd10062e529900cd3b805e42631b3cbc7613b57` · 238 registros · 199 criterios verificables
 
 ## Índice
 
@@ -166,6 +166,7 @@
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT5 | Molde re-sincronizado tras JEV-CFG/honestidad (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT6 | Molde re-sincronizado tras flujo/auditoria accionable (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT7 | Molde re-sincronizado tras patrones/JEV visible (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-V62 | Molde sincronizado con el motor mejorado V62 (hijo fresco 72/72, deuda cerrada) | accepted | 0 |
 | ADR-HQ-MOLDE-VIVO | Molde del instalador refrescado al motor vivo con deuda declarada (hijo 61/72 al nacer) | accepted | 0 |
 | ADR-HQ-MWG-TABLES | Tablas del frontend segun Modern Web Guidance (responsive-table): caption, region, scope y sticky | accepted | 0 |
@@ -179,6 +180,7 @@
 | ADR-HQ-OBS2-DERIVE | Derivar las aristas usa de contracts.conexiones (OBS-2 tras #2099) | accepted | 0 |
 | ADR-HQ-OBS2-TRUNCADO | OBS-2: detalle de derivacion sin truncar a media palabra + perdon acotado de la cola legada | accepted | 0 |
 | ADR-HQ-OBS3-BATCH | Conteo OBS-3 en una pasada con semantica identica | accepted | 0 |
+| ADR-HQ-PATRONES-JEV | Patrones visibles en Auditoria y configuracion JEV visible/accionable en Harness (sin secretos) | accepted | 0 |
 | ADR-HQ-PERFIL-AGNOSTICO | Checks de perfil: AGENTS-NUCLEO/HIJO-VERIFIED se adaptan al hijo agnóstico | accepted | 0 |
 | ADR-HQ-PERFIL-DOMINIO | Perfil agnóstico: A01/A03/CAP-01/CAP-05 NO_APLICA declarado (opt-in por meta) | accepted | 0 |
 | ADR-HQ-PRELOAD-MENOR | OBS-2 por sets precargados + file_sha256 con caché en proceso | accepted | 0 |
@@ -1664,6 +1666,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras deps/atlas/arbiter (#2148 tgd_deps, #2150 OBS-2 truncado, #2151-2154 revalidacion PATTERN, #2155 Atlas) (incluye lo de BATOPT #2138-#2146 y #2141 hardcopy+guardian, #2142 deriva, #2144 casos P37/P38, #2145 P38 sin-diario, #2146 frontend): los 93 modulos vivos + los 4 de genesis con sus parches de la genesis v2 intactos + frontend vivo (77 archivos). Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT7_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test 9/9, refuerzos R1-R8 VERDE y validate del hijo fresco 72/72 VERDE (dominio NO_APLICA declarado por perfil, exigible con PERFIL_EXIGIR_DOMINIO=1). Asi todo proyecto hijo nuevo nace con el motor actual y puede trabajar su propio dominio (p. ej. Rust) sin sembrar el del taller. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
 
+## ADR-HQ-MOLDE-SYNC-BATOPT7 — Molde re-sincronizado tras patrones/JEV visible (hijo fresco 72/72, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras deps/atlas/arbiter (#2148 tgd_deps, #2150 OBS-2 truncado, #2151-2154 revalidacion PATTERN, #2155 Atlas) (incluye lo de BATOPT #2138-#2146 y #2141 hardcopy+guardian, #2142 deriva, #2144 casos P37/P38, #2145 P38 sin-diario, #2146 frontend): los 93 modulos vivos + los 4 de genesis con sus parches de la genesis v2 intactos + frontend vivo (77 archivos). Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT8_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test 9/9, refuerzos R1-R8 VERDE y validate del hijo fresco 72/72 VERDE (dominio NO_APLICA declarado por perfil, exigible con PERFIL_EXIGIR_DOMINIO=1). Asi todo proyecto hijo nuevo nace con el motor actual y puede trabajar su propio dominio (p. ej. Rust) sin sembrar el del taller. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
+
 ## ADR-HQ-MOLDE-SYNC-V62 — Molde sincronizado con el motor mejorado V62 (hijo fresco 72/72, deuda cerrada)
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -1741,6 +1749,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-09 · **Dominio:** arquitectura
 
 **Decisión.** verificar_postcommit precuenta aristas activas por extremo en una sola lectura (auto-arista cuenta 1, como el OR original) y suma por token desde el diccionario. Medido: 2,31 s -> 0,01 s, mismo resultado [] y equivalencia 0 discrepancias contra la logica antigua por token.
+
+## ADR-HQ-PATRONES-JEV — Patrones visibles en Auditoria y configuracion JEV visible/accionable en Harness (sin secretos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** Dos huecos de visibilidad cerrados con el mismo principio (lo que se afirma se ve, con artefacto): (1) Patrones: las formas F16 se vigilaban en cada validate pero no tenian elemento propio en pantalla; el catalogo ahora publica la metrica Patrones con el conteo de formas del vault (30), estado derivado del artefacto validate vigente (rojo solo si PATTERN rojea) y el sha real de TGD_Pattern_Vault.json. (2) Configuracion JEV en la vista Harness: seccion Modelo de decision que muestra lo gobernado (proveedor/modelo/endpoint/configurado desde /api/status, sin secretos) y permite preparar el cambio con selectores de variable de entorno (solo el NOMBRE, jamas el valor), proveedor y modelo (seleccion o texto libre, con sugerencias de los registros reales), guardando una PROPUESTA con sha en el outbox ? aplicar sigue exigiendo meta_set por la puerta (#2166). Verificado: node --check en ambos archivos, metrica Patrones por importacion directa del catalogo (30 formas, green, sha del vault) y la UI sirviendo el harness nuevo desde disco; el catalogo en vivo se actualiza al reiniciar el gateway (declarado en la tarea).
 
 ## ADR-HQ-PERFIL-AGNOSTICO — Checks de perfil: AGENTS-NUCLEO/HIJO-VERIFIED se adaptan al hijo agnóstico
 

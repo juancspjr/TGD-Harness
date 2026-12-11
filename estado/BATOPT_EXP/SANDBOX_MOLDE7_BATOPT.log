@@ -1,0 +1,3 @@
+[CONFORME] instalacion fresca desde el nucleo REAL8 (molde7: catalogo patrones + harness JEV ya en nucleo): rc=0, micro-test 9/9, refuerzos VERDE, validate hijo 72/72 VERDE (gsh hijo 6582251f2cf9729a129ea32c8476735de94c67e3e34e01cab71389322340d35b)
+[CONFORME] nucleo: 97 modulos (93 vivos + 4 genesis); hijo real sin encender (orden expresa)
+BATERIA sandbox molde7 BATOPT: hijo-72/72

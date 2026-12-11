@@ -429,6 +429,23 @@ export function metrics(scope = 'parent') {
       source: { kind: 'file', ref: path.basename(faro.p) },
     });
   }
+  // Patrones (F16) visibles con artefacto: el vault es la fuente de formas y
+  // el estado sale del artefacto validate vigente (rojo solo si PATTERN rojea).
+  const vaultInfo = evidenceInfo('taller/TGD_Pattern_Vault.json');
+  let formasPat = null;
+  if (vaultInfo.exists) {
+    try {
+      const v = JSON.parse(readFileSync(resolveEvidence('taller/TGD_Pattern_Vault.json'), 'utf8'));
+      formasPat = Array.isArray(v.patrones) ? v.patrones.length : null;
+    } catch { formasPat = null; }
+  }
+  const patRojos = val ? (parseLastJsonLine(val.p)?.rojos || []) : [];
+  add({
+    id: 'patrones', label: 'Patrones', value: formasPat,
+    display: formasPat !== null ? `${formasPat} formas en vault` : 'sin vault',
+    check: { code: 'PATTERN', status: !val ? 'gap' : (Array.isArray(patRojos) && patRojos.some((x) => (x.code || x) === 'PATTERN') ? 'red' : 'green'), detail: 'conformidad de forma F16: el drift se marca y se re-extrae con el arbiter; las formas viven en el vault', artifact: vaultInfo.exists ? vaultInfo.path : null, sha256: vaultInfo.exists ? vaultInfo.sha256 : null },
+    source: { kind: 'file', ref: 'taller/TGD_Pattern_Vault.json' },
+  });
   const pkg = evidenceInfo('estado/PACKAGE_FINAL.out');
   if (pkg.exists) {
     const txt = readFileSync(resolveEvidence('estado/PACKAGE_FINAL.out'), 'utf8');

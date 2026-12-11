@@ -344,3 +344,27 @@ Veredicto por hipotesis del Propietario, medido en vivo (no de memoria):
 - **#2171 molde6**: nucleo re-sincronizado (sesion/flujo/auditoria nuevos);
   hijo fresco temporal REAL7 72/72. Hijo real sin encender.
 - FINAL15: pendiente de corrida (102 casos al GSH e8681dae?).
+
+
+## Fase 9 (2026-12-11): Patrones visible + JEV en Harness
+
+- **#2172 S-C**: metrica Patrones en Auditoria (30 formas del vault, estado
+  derivado del artefacto validate, sha real del vault ? verificada por
+  importacion directa: green con artifact taller/TGD_Pattern_Vault.json) y
+  seccion Modelo de decision (JEV) en la vista Harness: estado visible
+  (proveedor/modelo/configurado sin secretos) + selectores de variable de
+  entorno (nombre, nunca el valor), proveedor y modelo (seleccion o texto,
+  sugerencias de los registros reales) que guardan PROPUESTA con sha via
+  intake; la llave sigue solo por entorno y aplicar exige meta_set por la
+  puerta (#2166). Gateway reiniciado por el lanzador completo y verificado:
+  /api/metrics muestra patrones green y CAP-02 gap con MAPA_AB vigente;
+  /api/status muestra jev sin secretos; la UI sirve harness.mjs nuevo.
+- **#2173 molde7**: nucleo re-sincronizado (catalogo patrones + harness JEV);
+  instalacion fresca temporal REAL8 72/72. Hijo real sin encender.
+- **FINAL16**: 102/102 pared 950.4s, suma pool 1563.5 worker-s, mediana 10.4s,
+  max 64.6s, 0 casos >120s; log sha 6f6cc77c? Orden de cierre repetido:
+  bateria -> artefactos desde VERDE -> regen (re-ancla) -> validate FINAL
+  VERDE sin mover GSH. Gateway verificado: patrones 30 formas green con sha
+  del vault, validate/faro verdes al GSH vivo 137791f3?, CAP-02 gap honesto.
+- Cierre: validate 72/72 VERDE (GSH 137791f3?), faro 0.9809 publicable,
+  build 99fc3090fa05f480 reproducible NO entrega.

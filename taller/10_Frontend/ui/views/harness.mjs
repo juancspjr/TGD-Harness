@@ -129,6 +129,22 @@ function body(h) {
 
     <section class="section"><div class="section-head"><h2>Señales de entorno (redactadas)</h2><span class="line"></span></div>
       <div class="table-wrap"><table><thead><tr><th>variable</th><th>valor</th></tr></thead><tbody>${Object.entries(h.env || {}).map(([k, v]) => `<tr><td class="mono">${esc(k)}</td><td class="mono-s dim wrap">${esc(v)}</td></tr>`).join('') || '<tr><td colspan="2" class="dim">sin señales</td></tr>'}</tbody></table></div>
+    </section>
+
+    <section class="section"><div class="section-head"><h2>Modelo de decisión (JEV)</h2><span class="line"></span><span class="mono-s dim" id="jev-config-state">consultando configuración gobernada…</span></div>
+      <div class="card flat">
+        <p class="small muted">Proveedor y modelo vigentes (ssot_meta, por la puerta) y si hay llave presente en el entorno del proceso. <strong>La llave nunca se escribe aquí</strong>: solo se elige su variable de entorno.</p>
+        <div class="kv" id="jev-current"><dt>estado</dt><dd>consultando /api/status…</dd></div>
+        <div class="row wrap" style="margin-top:10px">
+          <label>variable de la llave <select id="jev-envvar" class="select"><option>TGD_JEV_API_KEY</option><option>OPENROUTER_API_KEY</option></select></label>
+          <label>o escribe otra <input id="jev-envvar-custom" class="mono-s" placeholder="NOMBRE_DE_VARIABLE" size="18"></label>
+          <label>proveedor <select id="jev-provider" class="select"><option>openrouter</option><option>typesafe</option></select></label>
+          <label>modelo de decisión <input id="jev-modelo" class="mono-s" list="jev-modelos" size="28" placeholder="typesafe/jev-1.14"></label>
+          <datalist id="jev-modelos"><option value="typesafe/jev-1.14"></option><option value="z-ai-chat"></option></datalist>
+        </div>
+        <div class="row" style="margin-top:10px"><button type="button" class="chip-btn" id="jev-config-save">guardar como propuesta de configuración</button><span class="mono-s dim" id="jev-config-result"></span></div>
+        <p class="tiny dim" style="margin-top:6px">Guardar crea una propuesta con sha en el outbox (no aplica el cambio). Aplicar la configuración exige la puerta (meta_set en un changeset, #2166); la llave viaja solo por entorno.</p>
+      </div>
     </section>`;
 }
 
@@ -139,12 +155,46 @@ export function mount(host) {
     try {
       const h = await api.harness(force);
       el.innerHTML = body(h);
+      // Configuracion JEV visible sin secretos (gateway /api/status).
+      api.get('/api/status', { scope: 'padre' }).then((st) => {
+        const cur = el.querySelector('#jev-current');
+        const state = el.querySelector('#jev-config-state');
+        const modeloIn = el.querySelector('#jev-modelo');
+        const provIn = el.querySelector('#jev-provider');
+        if (st.jev) {
+          if (cur) cur.innerHTML = `<dt>proveedor</dt><dd>${esc(st.jev.proveedor)}</dd><dt>modelo</dt><dd class="mono">${esc(st.jev.modelo)}</dd><dt>endpoint</dt><dd class="mono">${esc(st.jev.endpoint)}</dd><dt>llave</dt><dd>${st.jev.configurado ? 'configurada (solo en entorno, nunca servida)' : 'SIN configurar: falta la variable en el entorno del proceso'}</dd>`;
+          if (state) state.textContent = st.jev.configurado ? 'JEV configurado' : 'JEV sin configurar';
+          if (modeloIn && !modeloIn.value) modeloIn.value = String(st.jev.modelo).replace(/ \(default.*$/, '');
+          if (provIn && [...provIn.options].some((o) => o.value === st.jev.proveedor)) provIn.value = st.jev.proveedor;
+        }
+      }).catch(() => {
+        const state = el.querySelector('#jev-config-state');
+        if (state) state.textContent = 'JEV sin dato (status no disponible)';
+      });
     } catch (e) {
       el.innerHTML = `<div class="errbox">Detección no disponible: <code>${esc(e.code || '')}</code> ${esc(e.message)}</div>`;
     }
   };
   host.querySelector('#harness-refresh').addEventListener('click', () => { load(true); toast('Re-detectando…'); });
   el.addEventListener('click', async (ev) => {
+    const jb = ev.target.closest('#jev-config-save');
+    if (jb) {
+      const envvar = (el.querySelector('#jev-envvar-custom')?.value || '').trim() || el.querySelector('#jev-envvar')?.value || '';
+      const prov = el.querySelector('#jev-provider')?.value || '';
+      const modelo = (el.querySelector('#jev-modelo')?.value || '').trim();
+      const out = el.querySelector('#jev-config-result');
+      if (!envvar || !modelo) { if (out) out.textContent = 'falta variable de entorno o modelo'; return; }
+      if (out) out.textContent = 'guardando propuesta…';
+      try {
+        const r = await api.post('/api/intake/chat', {
+          texto: `Configuración JEV propuesta: proveedor=${prov} modelo=${modelo} variable_de_llave=${envvar} (el valor de la llave solo viaja por entorno, nunca en esta propuesta)`,
+          fuente: 'harness/jev-config',
+        });
+        if (out) out.textContent = `propuesta guardada · sha ${String(r.sha256 || '').slice(0, 12)}… · ${r.archivo || 'outbox'}`;
+        toast('Propuesta de configuración JEV creada; nada se aplicó');
+      } catch (e) { if (out) out.textContent = e.code || e.message; }
+      return;
+    }
     const b = ev.target.closest('#harness-prepare');
     if (!b) return;
     const st = el.querySelector('#harness-prepare-state');

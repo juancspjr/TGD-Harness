@@ -1,0 +1,12 @@
+{
+ "n": 72,
+ "declaracion": 0,
+ "pura": 0,
+ "estructural": 0,
+ "cumplimiento": 72,
+ "gsh": "137791f32b6a20d821fd81716dd10062e529900cd3b805e42631b3cbc7613b57",
+ "fuente": "validate final tras BATOPT (2138-2173; abortos #2140/#2143 registrados)",
+ "detalle": "estado/SPECS_V62/V62_FINAL_validate_0.json",
+ "conversiones": [],
+ "pendientes": []
+}

@@ -3,7 +3,7 @@
   "fase": "F22-Q-V60 ? ciclo propio, chat?puerta y paquete fresco",
   "desde": "estado/CIERRE_234.md",
   "fecha": "2026-12-11",
-  "gsh": "e8681dae65405cd91b582e16dad574168cf4817160eaa190336f79fe6fa485ee",
+  "gsh": "137791f32b6a20d821fd81716dd10062e529900cd3b805e42631b3cbc7613b57",
   "validate": "VERDE 72/72",
   "hijo_restore": "53/53",
   "estado_previo": {
@@ -82,7 +82,7 @@
     "Conservar HO.json y BUILD.json como evidencia de reproducible."
   ],
   "dueno": "Propietario",
-  "nota": "Handoff V62 final · bateria por subconjunto (#2080-2083) + micro-test vivo reparado (#2084) + derivar FK-seguro (#2085, arbiter #2086-2089) + molde vivo (#2090) + mejoras sin perder amplitud (#2091 extraer-tree, #2092/#2097 familias en paralelo (solape con pool descartado por timeout medido), #2093 workers=nucleos, #2098 hash-pyc, #2099 check54-tree (+#2100 deriva OBS-2)) + checks de perfil (#2095/#2101: dominio NO_APLICA agnostico con opt-in PERFIL_EXIGIR_DOMINIO; #2094 abortado por techo, registrado) + genesis v2 (#2096) + molde sincronizado (#2102: hijo fresco 72/72 VERDE, DEUDA-MOLDE-VIVO-72 cerrada) + vista Flujo en llano (#2103/#2104/#2105 flow llano y baseline canonica). Bateria 97/97 re-ejecutada; validate 72/72; faro/build al cierre. Mejoras H1/H2/B aplicadas (#2107-#2137 con arbitro intermedio): validate ~11s->8.4s medido; H2 cache firmada (frio 4.81->caliente 2.5s en F09-copia); H3 paralelismo de checks DESCARTADO por medido (8.56 vs 8.45s, revertido sin restos); 1.6b fusion BFS diferida por paridad de orden (~0.2s). BATOPT aplicado por la puerta (#2138 workers cpu//2, #2139 telemetria por prueba, #2141 hardcopy whitelist + guardian P36, #2142 deriva OBS-2, #2144 P37 UTC + P38 cache AST (100 casos), #2145 P38 sin-diario; abortos #2140/#2143 por techo registrados; S6 solape y S7 snippet persistente evaluados en copia y NO aplicados con evidencia). Fase 2 (2026-12-11): H-G4 riesgo aceptado registrado; copia de custodia de la llave del hijo fuera del repo (sha verificada, hijo SIN encender); molde sincronizado #2147/#2156 con hijo fresco temporal 72/72; tgd_deps #2148 obligatorio en tarjeta; OBS-2 truncado #2150 + arbitro #2151-2154; Atlas por direccion #2155; Rust evaluado sin aplicar. Fase 3: Rust extractor gobernado (#2157/#2158, P39, 101 casos) y Go evaluado con prototipo medido sin aplicar; FINAL10 101/101; molde re-sincronizado #2159; hijo real sin encender. Fase 4: Go gobernado (#2160/#2161), ancla Rust+Go por perfil (#2162, puerta abierta por lenguaje), MWG tablas (#2163), molde4 (#2164), FINAL11 101->102 casos; frontend React/Astro/Svelte/Solid/Vue + MWG/A2UI/Liquid Glass evaluados para hijos sin migrar la UI del taller. Fase 6: JEV-CFG gobernado por meta (#2166, llave solo por entorno con respaldo OPENROUTER presente), gateway reiniciado y verificado en vivo (CAP-02 gap, status JEV sin secretos), molde5 (#2167), FINAL13 102/102 recertificada al GSH vivo con faro 0.9809 publicable; Sesion fresca (sin eventos nuevos en BD entre acciones gobernadas). Fase 7: verificacion Auditoria/Sesion por componente y Flujo alineado a la arquitectura vigente (#2168 etapas+chip JEV, gateway reiniciado verificado en vivo), README humano en raiz desde vistas autogeneradas, FINAL14 102/102 recertificada al GSH vivo con faro 0.9809 publicable. Fase 8: Sesion/Flujo accionable y Auditoria accionable (#2169/#2170) con atomicidad declarada (#2169), molde6 (#2171), FINAL15 recertificada al GSH vivo e8681dae con faro 0.9809 publicable en CLI y gateway; gateway reiniciado y verificado (etapas con totales BD y colores, metricas con fuente 13/13, CAP-02 gap en vivo).",
+  "nota": "Handoff V62 final · bateria por subconjunto (#2080-2083) + micro-test vivo reparado (#2084) + derivar FK-seguro (#2085, arbiter #2086-2089) + molde vivo (#2090) + mejoras sin perder amplitud (#2091 extraer-tree, #2092/#2097 familias en paralelo (solape con pool descartado por timeout medido), #2093 workers=nucleos, #2098 hash-pyc, #2099 check54-tree (+#2100 deriva OBS-2)) + checks de perfil (#2095/#2101: dominio NO_APLICA agnostico con opt-in PERFIL_EXIGIR_DOMINIO; #2094 abortado por techo, registrado) + genesis v2 (#2096) + molde sincronizado (#2102: hijo fresco 72/72 VERDE, DEUDA-MOLDE-VIVO-72 cerrada) + vista Flujo en llano (#2103/#2104/#2105 flow llano y baseline canonica). Bateria 97/97 re-ejecutada; validate 72/72; faro/build al cierre. Mejoras H1/H2/B aplicadas (#2107-#2137 con arbitro intermedio): validate ~11s->8.4s medido; H2 cache firmada (frio 4.81->caliente 2.5s en F09-copia); H3 paralelismo de checks DESCARTADO por medido (8.56 vs 8.45s, revertido sin restos); 1.6b fusion BFS diferida por paridad de orden (~0.2s). BATOPT aplicado por la puerta (#2138 workers cpu//2, #2139 telemetria por prueba, #2141 hardcopy whitelist + guardian P36, #2142 deriva OBS-2, #2144 P37 UTC + P38 cache AST (100 casos), #2145 P38 sin-diario; abortos #2140/#2143 por techo registrados; S6 solape y S7 snippet persistente evaluados en copia y NO aplicados con evidencia). Fase 2 (2026-12-11): H-G4 riesgo aceptado registrado; copia de custodia de la llave del hijo fuera del repo (sha verificada, hijo SIN encender); molde sincronizado #2147/#2156 con hijo fresco temporal 72/72; tgd_deps #2148 obligatorio en tarjeta; OBS-2 truncado #2150 + arbitro #2151-2154; Atlas por direccion #2155; Rust evaluado sin aplicar. Fase 3: Rust extractor gobernado (#2157/#2158, P39, 101 casos) y Go evaluado con prototipo medido sin aplicar; FINAL10 101/101; molde re-sincronizado #2159; hijo real sin encender. Fase 4: Go gobernado (#2160/#2161), ancla Rust+Go por perfil (#2162, puerta abierta por lenguaje), MWG tablas (#2163), molde4 (#2164), FINAL11 101->102 casos; frontend React/Astro/Svelte/Solid/Vue + MWG/A2UI/Liquid Glass evaluados para hijos sin migrar la UI del taller. Fase 6: JEV-CFG gobernado por meta (#2166, llave solo por entorno con respaldo OPENROUTER presente), gateway reiniciado y verificado en vivo (CAP-02 gap, status JEV sin secretos), molde5 (#2167), FINAL13 102/102 recertificada al GSH vivo con faro 0.9809 publicable; Sesion fresca (sin eventos nuevos en BD entre acciones gobernadas). Fase 7: verificacion Auditoria/Sesion por componente y Flujo alineado a la arquitectura vigente (#2168 etapas+chip JEV, gateway reiniciado verificado en vivo), README humano en raiz desde vistas autogeneradas, FINAL14 102/102 recertificada al GSH vivo con faro 0.9809 publicable. Fase 8: Sesion/Flujo accionable y Auditoria accionable (#2169/#2170) con atomicidad declarada (#2169), molde6 (#2171), FINAL15 recertificada al GSH vivo e8681dae con faro 0.9809 publicable en CLI y gateway; gateway reiniciado y verificado (etapas con totales BD y colores, metricas con fuente 13/13, CAP-02 gap en vivo). Fase 9: metrica Patrones visible en Auditoria y seccion JEV en Harness (#2172, variable/proveedor/modelo sin secretos guardando propuesta), molde7 (#2173), FINAL16 recertificada al GSH vivo 137791f3 con faro 0.9809 publicable en CLI y gateway.",
   "faro": {
     "compuesto": 0.9809,
     "publicable": true
@@ -240,7 +240,9 @@
     2168,
     2169,
     2170,
-    2171
+    2171,
+    2172,
+    2173
   ],
   "correccion": {
     "changeset_id": 2062,
@@ -281,7 +283,7 @@
     "molde": "Instalacion fresca medida desde staging: rc=0, pared negativa cazada + positiva aplicada, refuerzos R1-R8 VERDE, microtest 9/9. Hijos existentes sin cambios.",
     "nota": "Bloque siguiente original conservado; se anade esta correccion, no se reescribe el historial."
   },
-  "bateria_v62_final": "102/102 conformes RE-EJECUTADA post-BATOPT (BATERIA_V62_FINAL15.log sha256 2ae67ff223f2d03fb899515307e901944ea234d5c6940aca8372200dbf4ae138)",
+  "bateria_v62_final": "102/102 conformes RE-EJECUTADA post-BATOPT (BATERIA_V62_FINAL16.log sha256 6f6cc77cd8e2f6a88b0f09fb7d43c0a0012d0544faa709776ffb4db698da7397)",
   "correccion_v62_mejoras": {
     "changesets": [
       2091,
@@ -365,8 +367,8 @@
     "nota": "Bloque siguiente original conservado intacto; esta compactacion resume el estado vivo verificado al 2026-12-10. Repo local: ~7600 entradas fuera de commits (instalaciones de prueba en estado/, proofs sueltos, custodia/, zips raiz) ? triage pendiente si se quiere repo limpio."
   },
   "compactacion_batopt": {
-    "gsh_vivo": "e8681dae65405cd91b582e16dad574168cf4817160eaa190336f79fe6fa485ee",
-    "bateria": "102/102 FINAL15 sha 2ae67ff223f2d03fb899515307e901944ea234d5c6940aca8372200dbf4ae138 pared 1087.0s suma 1834.3",
+    "gsh_vivo": "137791f32b6a20d821fd81716dd10062e529900cd3b805e42631b3cbc7613b57",
+    "bateria": "102/102 FINAL16 sha 6f6cc77cd8e2f6a88b0f09fb7d43c0a0012d0544faa709776ffb4db698da7397 pared 950.4s suma 1563.5 mediana 10.4s",
     "aplicado": "BATOPT #2138-#2146 + molde #2147/#2156/#2159 + deps #2148 + OBS-2 #2150 + arbitro #2151-2154 + atlas #2155 + Rust #2157/#2158",
     "evaluado_sin_aplicar": [
       "S4 solo-audit: 0 sitios convertibles sin perder amplitud/evidencia (reproducir_* y conteos totales quedan FULL)",
@@ -380,16 +382,15 @@
       "hijo en vivo NO arrancado",
       "molde instalador: sincronizar cuando se autorice (los hijos no heredan solos)"
     ],
-    "molde": "sincronizado #2147/#2156/#2159/#2164/#2167/#2171 (hijo fresco temporal 72/72 en cada ronda; hijo real sin encender)",
+    "molde": "sincronizado #2147/#2156/#2159/#2164/#2167/#2171/#2173 (hijo fresco temporal 72/72 en cada ronda; hijo real sin encender)",
     "custodia": "H-G4 riesgo aceptado registrado; H-G5 copia verificada sha da48866d? en TGD_CUSTODIA, drill pendiente",
-    "atlas_deps_flujo": "tgd_deps #2148 + Atlas #2155 + honestidad #2165 + flujo #2168 + sesion/flujo #2169 (totales BD, colores, detalle al clic, JEV visible) + auditoria accionable #2170",
+    "atlas_deps_flujo": "tgd_deps #2148 + Atlas #2155 + MWG #2163; honestidad #2165; flujo #2168; sesion/flujo #2169; auditoria #2170; patrones+JEV visible #2172",
     "rust_go_ancla": "Rust #2157/#2158 + Go #2160/#2161 + ancla por perfil #2162 (DOMINIO_EXTRAER_RAICES)",
-    "jev_cfg": "#2166 meta JEV_PROVEEDOR/MODELO/ENDPOINT gob.; llave solo entorno (OPENROUTER presente); status sin secretos",
+    "jev_cfg": "#2166 meta JEV_PROVEEDOR/MODELO/ENDPOINT gob.; llave solo entorno (OPENROUTER presente); status sin secretos. Seccion JEV en Harness #2172 (variable/proveedor/modelo -> propuesta, nunca la llave)",
     "frontend_eval": "FRONTEND_STACK_EVAL.md sin migrar vanilla; MWG criterio vigente (#2163 tablas)",
-    "atomicidad": "ADR-HQ-ATOMICIDAD #2169: todo pedido en cambiosets atomicos con sandbox+prueba (ley de trabajo declarada)",
-    "readme_humano": "README.md raiz + AUDIT_SESSION_FLOW_ANALISIS.md por componente (verificado en vivo)",
-    "validate_final": "72/72 VERDE GSH e8681dae65405cd91b582e16dad574168cf4817160eaa190336f79fe6fa485ee (post FINAL15+regen)",
-    "faro": "0.9809 VERDE publicable motivos [] (gateway: faro/validate verdes al GSH vivo)",
-    "build": "1257b58aa4377305 (reproducible, NO entrega)"
+    "atomicidad": "ADR-HQ-ATOMICIDAD #2169: todo pedido en cambiosets atomicos con sandbox+prueba",
+    "validate_final": "72/72 VERDE GSH 137791f32b6a20d821fd81716dd10062e529900cd3b805e42631b3cbc7613b57 (post FINAL16+regen)",
+    "faro": "0.9809 VERDE publicable motivos [] (gateway: patrones/validate/faro verdes al GSH vivo; CAP-02 gap honesto)",
+    "build": "99fc3090fa05f480 (reproducible, NO entrega)"
   }
 }
