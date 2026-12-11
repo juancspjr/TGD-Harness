@@ -1,0 +1,3 @@
+[CONFORME] instalacion fresca desde el nucleo REAL7 (molde6: sesion/flujo/auditoria accionable ya en nucleo): rc=0, micro-test 9/9, refuerzos VERDE, validate hijo 72/72 VERDE (gsh hijo 3414a42724fa294081ce1dad12b6d9bc5f64713deee81daf4880f9a1aa421cbb)
+[CONFORME] nucleo: 97 modulos (93 vivos + 4 genesis); hijo real sin encender (orden expresa)
+BATERIA sandbox molde6 BATOPT: hijo-72/72

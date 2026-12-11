@@ -7414,7 +7414,7 @@
   }
  ],
  "agents_md": {
-  "sha256": "d1a434a9479bdaf7cb7401fcfc2b5e827a6cd6910e8e50c6dea1e7d61bab5f19",
+  "sha256": "bcc4b86f67fd16d87af2b4fa824192be1e3b89bed2ab43d2f7ac619521ec9865",
   "bytes": 5796,
   "regla": "reescribir AGENTS.md sin re-firmar = ROJO (ADR-015 ?7)",
   "fecha": "2026-12-11"

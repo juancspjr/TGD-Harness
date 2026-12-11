@@ -395,6 +395,10 @@ tbody tr:hover td:first-child { box-shadow: inset 2px 0 0 var(--amber); }
 /* ---------- tables ---------- */
 .table-wrap { border: 1px solid var(--line); border-radius: var(--r); overflow: auto; max-height: 560px; container-type: inline-size; }
 .table-wrap thead th, .graph-list thead th { position: sticky; top: 0; z-index: 1; background: var(--bg, #fff); }
+.flow-edge { stroke-dasharray: 5 4; }
+.flow-edge.is-live { animation: flowdash 1.2s linear infinite; }
+@keyframes flowdash { to { stroke-dashoffset: -18; } }
+@media (prefers-reduced-motion: reduce) { .flow-edge.is-live { animation: none; } }
 .table-wrap caption, .graph-list caption { caption-side: top; text-align: left; padding: 6px 8px; font-weight: 600; }
 table { width: 100%; border-collapse: collapse; font-size: 12px; }
 thead th {

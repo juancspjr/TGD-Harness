@@ -1,0 +1,4 @@
+[CONFORME] node --check audit.mjs rc=0; UI 7431 sirve audit.mjs nuevo desde disco (filtro sin-pasos + leyes citadas presentes)
+[CONFORME] reasoning accionable medido: findings=8 con_pasos=8 sin_pasos=0 (la tira muestra con/sin y el % sin razonamiento; sin pasos ya no se filtran en silencio)
+[CONFORME] censo verificado: 154 archivos, 4 consumidas con sha coincidente (registro actualizado a 154/4/150) y contador visible en Necesidades
+BATERIA sandbox slice SB (auditoria accionable): 2/2 conformes

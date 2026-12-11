@@ -76,8 +76,9 @@ export function metricDrawer(m) {
       <div class="item"><div class="k">valor</div><div class="v">${esc(m.display ?? m.value)}</div></div>
       <div class="item"><div class="k">check</div><div class="v">${esc(c.code || 'SIN CHECK')} · ${esc(c.status || '—')}</div><p>${esc(c.detail || '')}</p></div>
       <div class="item"><div class="k">fuente</div><div class="v">${esc(src.kind || '—')} · ${esc(src.ref || '')}</div></div>
+      ${m.detail ? `<div class="item"><div class="k">detalle</div><p>${esc(m.detail)}</p></div>` : ''}
       ${c.artifact ? `<div class="item"><div class="k">artefacto</div><div class="v">${esc(c.artifact)}</div><div class="v">sha256 ${esc(c.sha256 || 'no calculado')}</div></div>` : ''}
-      <div class="item"><div class="k">lectura</div><p>Este número se proyecta desde la BD en modo <code>readOnly</code> + <code>query_only</code>. No es una opinión de la UI: si el check no existe, el número no se muestra.</p></div>
+      <div class="item"><div class="k">lectura</div><p>Este número se proyecta desde la BD en modo <code>readOnly</code> + <code>query_only</code>. No es una opinión de la UI: si no hay check asociado se dice SIN CHECK en vez de inventarlo.</p></div>
       <div class="item"><div class="k">qué hago si está mal</div><p>Abre el artefacto y el check. Si el check no coincide, no publiques: corrige la fuente por la puerta o declara la deuda. No normalices el valor para que pase.</p></div>
     </div>${renderMetricExamples(m)}`;
   openDrawer({ kicker: 'procedencia del número', title: m.label || m.id, html });

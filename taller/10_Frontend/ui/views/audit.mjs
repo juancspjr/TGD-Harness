@@ -68,7 +68,7 @@ export function render(ctx) {
     <section class="section" id="glossary-section">
       <div class="section-head"><h2>Glosario vivo</h2><span class="line"></span><span class="check-chip" id="glossary-census">censo —</span><span class="check-chip" id="code-census" data-testid="code-census">códigos —</span><span class="check-chip" id="help-census" data-testid="help-census">ayuda —</span></div>
       <div class="grid grid-2">
-        <div class="card flat"><h3>Cobertura</h3><p class="small muted" style="margin-top:6px" id="glossary-summary" data-no-code data-no-glossary>Pasa el cursor o enfoca un término subrayado para ver su definición y el check que lo respalda.</p><p class="mono-s dim" id="glossary-missing" style="margin-top:8px" data-no-code data-no-glossary></p><p class="mono-s dim" id="code-missing" style="margin-top:8px" data-no-code data-no-glossary></p></div>
+        <div class="card flat"><h3>Cobertura</h3><p class="small muted" style="margin-top:6px" id="glossary-summary" data-no-code data-no-glossary>Censo en curso: contando los términos técnicos renderizados y sus entradas; el número llega en un momento (esta tarjeta nunca queda en blanco sin decirlo).</p><p class="mono-s dim" id="glossary-missing" style="margin-top:8px" data-no-code data-no-glossary></p><p class="mono-s dim" id="code-missing" style="margin-top:8px" data-no-code data-no-glossary></p></div>
         <div class="card flat"><h3>Regla</h3><p class="small muted" style="margin-top:6px">Todo término técnico renderizado debe tener entrada. Si aparece uno nuevo sin glosario, se marca aquí; no se oculta. La negativa se prueba inyectando un término desconocido.</p><p class="mono-s dim" style="margin-top:8px">check: H-D4 · H-UX1 códigos traducidos · H-UX5 ayuda con qué/por qué/qué hago</p></div>
       </div>
     </section>
@@ -111,8 +111,9 @@ export function render(ctx) {
     </details>
 
     <section class="section">
-      <div class="section-head"><h2>La ley que se cita</h2><span class="line"></span><span class="mono-s dim" id="const-sha">—</span></div>
+      <div class="section-head"><h2>La ley vigente y las que se citan</h2><span class="line"></span><span class="mono-s dim" id="const-sha">—</span></div>
       <div class="constitution"><pre id="const-text">cargando bloque invariante…</pre></div>
+      <div id="const-cited" class="tiny dim" style="margin-top:6px">leyes citadas en decisiones/negativas recientes: consultando…</div>
     </section>
   </div>`;
 }
@@ -271,6 +272,21 @@ export function mount(host, ctx) {
     if (sh) sh.textContent = `sha256 ${shortHash(c.sha256, 16)}`;
     if (tx) tx.textContent = c.text;
   }).catch(() => { const tx = host.querySelector('#const-text'); if (tx) tx.textContent = 'bloque invariante no disponible'; });
+  // Leyes citadas de verdad en la ventana reciente (no solo la invariante):
+  // ADR/PDR que aparecen en decisiones y negativas de los ultimos eventos.
+  api.get('/api/session', { scope: ctx.scope, limit: 600 }).then((s) => {
+    const el = host.querySelector('#const-cited');
+    if (!el) return;
+    const counts = new Map();
+    for (const e of s.events || []) {
+      if (e.kind !== 'decision' && e.kind !== 'negative') continue;
+      for (const r of `${e.title || ''} ${e.detail || ''}`.match(/\b(ADR|PDR)-\d{3,4}\b/g) || []) counts.set(r, (counts.get(r) || 0) + 1);
+    }
+    const top = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
+    el.innerHTML = top.length
+      ? `leyes citadas en decisiones/negativas recientes (ultimos 600 eventos): ` + top.map(([r, n]) => `<a href="#/atlas?nodo=${esc(r)}">${esc(r)}</a> (${n})`).join(' · ')
+      : 'leyes citadas en eventos recientes: ninguna citada en la ventana cargada; el bloque invariante de arriba sigue siendo la ley vigente completa';
+  }).catch(() => { const el = host.querySelector('#const-cited'); if (el) el.textContent = 'leyes citadas: sin dato de eventos recientes'; });
 
   const paintGlossary = () => {
     const c = census(host);
@@ -364,22 +380,42 @@ export function mount(host, ctx) {
     <div class="card flat"><p class="eyebrow">baterías sin datos</p><p class="small muted">Una batería sin datos no es un verde: significa que no hay medición enlazada con sha. Su tratamiento es no publicar el número y dejar la etiqueta “sin datos”. <a href="#/session">ver cómo se declara en la sesión</a>.</p></div>`;
   const proofList = host.querySelector('#proof-reasoning-list');
   if (proofList) {
+    // Accionable (BATOPT): la unidad no es observar, es actuar sobre lo que
+    // falta: tasa sin razonamiento visible y filtro por defecto a los SIN
+    // pasos (antes se filtraban en silencio fuera de la vista).
     api.get('/api/reasoning', { scope: ctx.scope }).then((snap) => {
-    if (reasoningCount) reasoningCount.textContent = `${fmtInt(snap.total || 0)} proofs con pasos`;
-    const proofs = (snap.findings || []).filter((e) => e.pasos?.length).slice(0, 6);
-    proofList.innerHTML = proofs.map((p) => {
-      const steps = p.pasos || [];
-      return `<article class="proof-row" data-proof="${esc(p.id)}">
+      const allF = snap.findings || [];
+      const conP = allF.filter((e) => e.pasos?.length);
+      const sinP = allF.filter((e) => !e.pasos?.length);
+      if (reasoningCount) reasoningCount.textContent =
+        `${fmtInt(conP.length)} con pasos ? ${fmtInt(sinP.length)} sin pasos de ${fmtInt(allF.length)}`
+        + (allF.length ? ` (${Math.round(sinP.length / allF.length * 100)}% sin razonamiento registrado)` : '');
+      let modoR = 'sin';
+      const pintarProofs = () => {
+        const lista = modoR === 'sin' ? sinP : modoR === 'con' ? conP : allF;
+        const arts = lista.slice(0, 12).map((p) => {
+          const steps = p.pasos || [];
+          return `<article class="proof-row" data-proof="${esc(p.id)}">
         <div class="row" style="justify-content:space-between"><strong>${esc(String(p.title || p.id).slice(0, 90))}</strong><span class="mono-s dim">${esc(shortHash(p.sha || '', 12))}</span></div>
         ${steps.length
           ? `<ol class="flow-steps">${steps.map((s) => {
             let ref = null;
             try { const r = JSON.parse(s.referencia || '{}'); ref = r.changeset ? `#${r.changeset}` : (r.task_id || null); } catch { ref = null; }
-            return `<li><span class="mono-s">paso ${esc(s.paso)} · ${esc(s.tipo_paso || s.tipo)}</span> · ${esc(String(s.contenido || '').slice(0, 120))} ${ref ? `<a href="#/session">${esc(ref)}</a>` : ''} <span class="mono-s dim">${esc(shortHash(s.sha256, 10))}</span></li>`;
+            return `<li><span class="mono-s">paso ${esc(s.paso)} ? ${esc(s.tipo_paso || s.tipo)}</span> ? ${esc(String(s.contenido || '').slice(0, 120))} ${ref ? `<a href="#/session">${esc(ref)}</a>` : ''} <span class="mono-s dim">${esc(shortHash(s.sha256, 10))}</span></li>`;
           }).join('')}</ol>`
-          : `<p class="tiny dim">Sin pasos registrados en audit_reasoning para este proof. No se inventa: el hallazgo conserva su comando y salida con sha; <a href="#/session">ver el evento real</a>.</p>`}
+          : `<p class="tiny dim"><strong>Acci?n:</strong> este hallazgo no tiene pasos de razonamiento registrados; su comando y su salida con sha est?n en el evento real de Sesi?n. <a href="#/session">ver el evento y actuar ah?</a>.</p>`}
       </article>`;
-    }).join('') || '<p class="tiny dim">sin proofs con pasos en la ventana; el histórico sigue en la BD.</p>';
+        }).join('');
+        proofList.innerHTML =
+          `<div class="row" style="margin-bottom:8px">`
+          + `<button type="button" class="chip-btn ${modoR === 'todas' ? 'is-on' : ''}" data-modo="todas">todas (${fmtInt(allF.length)})</button>`
+          + `<button type="button" class="chip-btn ${modoR === 'sin' ? 'is-on' : ''}" data-modo="sin">sin pasos (${fmtInt(sinP.length)})</button>`
+          + `<button type="button" class="chip-btn ${modoR === 'con' ? 'is-on' : ''}" data-modo="con">con pasos (${fmtInt(conP.length)})</button>`
+          + `<span class="mono-s dim">${fmtInt(lista.length)} en este filtro${lista.length > 12 ? ' ? se muestran las 12 primeras; el resto sigue en la BD' : ''}</span></div>`
+          + (arts || '<p class="tiny dim">sin elementos en este filtro</p>');
+        proofList.querySelectorAll('[data-modo]').forEach((b) => b.addEventListener('click', () => { modoR = b.dataset.modo; pintarProofs(); }));
+      };
+      pintarProofs();
     }).catch(() => { proofList.innerHTML = '<p class="tiny dim">razonamiento no disponible; no se inventa.</p>'; });
   }
 
@@ -439,6 +475,8 @@ export function mount(host, ctx) {
         }
       };
       pintar();
+      const scNow = host.querySelector('#needs-state-censo');
+      if (scNow && !scNow.textContent.includes('propuestas')) scNow.textContent += ` · ${fmtInt(all.length)} propuestas en el outbox`;
     }).catch(() => { propRows.innerHTML = '<tr><td colspan="9">propuestas no disponibles; no se inventan columnas</td></tr>'; });
   }
 }

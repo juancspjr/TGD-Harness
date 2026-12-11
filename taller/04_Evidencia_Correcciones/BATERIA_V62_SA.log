@@ -1,0 +1,5 @@
+[CONFORME] node --check gateway/session.mjs, ui/views/session.mjs y ui/ui.mjs rc=0
+[CONFORME] collectSession directo (importacion del gateway editado): etapas con totales de BD propuesta=154 preflight=334 decision=506 changeset=2168 incident=2507 monitor=2720 (+check=10 declarados de carga) y colores por etapa; metricas con fuente 13/13
+[CONFORME] razonamiento API: total=12 findings=8 con_pasos=8 sin_pasos=0 en la ventana (la vista accionable lo muestra con su tasa y filtro; sin pasos quedan visibles cuando existen)
+[CONFORME] detalle al clic, kanban con conteos, panel con subtitulos y chip/linea JEV servidos desde disco (gateway reinicia al final de la tanda)
+BATERIA sandbox slice SA (sesion/flujo): 2/2 conformes

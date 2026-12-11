@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `a9b5b0a5ddb5963031873ee4e2320ec613fa47b7a32b652a22a98fe9b2ce1eb8` · 232 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `e8681dae65405cd91b582e16dad574168cf4817160eaa190336f79fe6fa485ee` · 236 registros · 199 criterios verificables
 
 ## Índice
 
@@ -110,6 +110,8 @@
 | ADR-HQ-ARBOL-COMPARTIDO | Árbol AST compartido: preflight/diagnostic/arbiter consumen arbol_cacheado | accepted | 0 |
 | ADR-HQ-AST-CACHE | Cache AST por proceso con clave (ruta, mtime_ns, tamano) | accepted | 0 |
 | ADR-HQ-ATLAS-DEPS | Atlas: el inspector separa inferiores/superiores/horizontales y entrega el comando del agente | accepted | 0 |
+| ADR-HQ-ATOMICIDAD | Atomicidad obligatoria: cada pedido se descompone en cambiosets atomicos con su sandbox y su prueba | accepted | 0 |
+| ADR-HQ-AUDIT-ACCIONABLE | Auditoria accionable: razonamiento con tasa y filtro sin-pasos, leyes citadas reales, glosario sin blanco y contador de propuestas | accepted | 0 |
 | ADR-HQ-AUDIT-FIX | Correcciones de la auditor?a externa: ramas N2, documentaci?n y script hu?rfano | accepted | 0 |
 | ADR-HQ-BAT-REAL | Correccion gobernada del proof de bateria del ciclo frontend | accepted | 0 |
 | ADR-HQ-BAT-REAL-2 | Aclaracion del proof de bateria (supersedes ADR-HQ-BAT-REAL) | accepted | 0 |
@@ -163,6 +165,7 @@
 | ADR-HQ-MOLDE-SYNC-BATOPT3 | Molde re-sincronizado tras Rust (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT5 | Molde re-sincronizado tras JEV-CFG/honestidad (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT6 | Molde re-sincronizado tras flujo/auditoria accionable (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-V62 | Molde sincronizado con el motor mejorado V62 (hijo fresco 72/72, deuda cerrada) | accepted | 0 |
 | ADR-HQ-MOLDE-VIVO | Molde del instalador refrescado al motor vivo con deuda declarada (hijo 61/72 al nacer) | accepted | 0 |
 | ADR-HQ-MWG-TABLES | Tablas del frontend segun Modern Web Guidance (responsive-table): caption, region, scope y sticky | accepted | 0 |
@@ -184,6 +187,7 @@
 | ADR-HQ-RETIRE | Retiro event-sourced de declaraciones redundantes y escritor del check de escritura | accepted | 0 |
 | ADR-HQ-RUST-EXTRACTOR | Extractor Rust stdlib en canary: items/use/hash de superficie para dominios no-Python | accepted | 0 |
 | ADR-HQ-RUST-TCOMMON | Extractor Rust: hash crudo por archivo via tgd_common (sin huerfanos en bases frescas) | accepted | 0 |
+| ADR-HQ-SESION-FLUJO | Sesion/Flujo accionable: detalle al clic, colores por etapa, totales reales y JEV visible | accepted | 0 |
 | ADR-HQ-SPEC-HQ-ARB-CACHE | Cache de modulos en el arbitro de patrones | accepted | 0 |
 | ADR-HQ-TRAZA-GATE | Trazabilidad exigible en la pared, no dependiente del ingenio del modelo | accepted | 0 |
 | ADR-HQ-TREE-CACHE | Arboles AST y locales cacheados por proceso con clave de frescura | accepted | 0 |
@@ -1324,6 +1328,18 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** El inspector del Atlas agrupaba las aristas en una lista plana truncada a 12 sin direccion: un agente (o una persona) no podia ver de un vistazo de que depende un nodo, quien depende de el (directo y en cadena) ni sus pares. Ahora depsOf() clasifica salientes (inferiores), entrantes (superiores) con cierre transitivo, y horizontales (co-dependientes), con la misma semantica que tgd_deps.py: verificado en sandbox contra el grafo real del gateway (tgd_battery.py: 8 salientes, 13 entrantes, 182 transitivos, identicos en ambas surface) y con grafo sintetico dirigido. El boton «para el agente» copia el comando tgd_deps del nodo; Enter en la busqueda abre el nodo en el inspector; el enlace #/atlas?nodo=<id> abre directo en el nodo. La procedencia ya no cita un validate rancio (decía 70/70).
 
+## ADR-HQ-ATOMICIDAD — Atomicidad obligatoria: cada pedido se descompone en cambiosets atomicos con su sandbox y su prueba
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** Declaracion de disciplina (orden del Propietario 2026-12-11): todo trabajo entra por la puerta descompuesto en partes atomicas — un changeset, una preocupacion, con su sandbox de equivalencia en copia, su negativa que sigue disparando y su medicion antes/despues. Nada de megapacks que mezclen corregir, medir y presentar. Si una parte falla su propio sandbox, se detiene ahi y se registra el aborto; no se arrastra al siguiente slice. Esta decision no edita el bloque invariante (eso exige enmienda ADR-072 aparte si el Propietario la ordena): gobierna el metodo de trabajo desde esta fecha, y los slices de esta jornada ya nacieron atomicos por esta regla.
+
+## ADR-HQ-AUDIT-ACCIONABLE — Auditoria accionable: razonamiento con tasa y filtro sin-pasos, leyes citadas reales, glosario sin blanco y contador de propuestas
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** La vista de Auditoria era observadora en tres puntos y ahora actua: (1) Razonamiento de cada prueba filtraba en silencio los hallazgos sin pasos (la vista solo mostraba los que tenian); ahora la tira declara con/sin pasos y su porcentaje sin razonamiento, con filtro por defecto en los SIN pasos y accion explicita hacia el evento real de Sesion ? medido hoy: 8 con pasos, 0 sin pasos en la ventana del endpoint (total 12), asi que la tasa se ve en vez de esconderse. (2) El censo de propuestas declara su total en la cabecera de Necesidades (154 en el outbox, verificado contra el registro 154/4/150 actualizado) en vez de obligar a contar filas paginadas. (3) ?La ley que se cita? ya no es solo el bloque invariante: debajo lista las leyes (ADR/PDR) citadas de verdad en decisiones y negativas recientes, contadas de los eventos y enlazadas al Atlas ? no hay una sola ley citada, hay las que la fase usa. (4) La tarjeta de cobertura del glosario arranca diciendo ?censo en curso? en vez de quedarse en blanco hasta que llega el barrido. Verificado: node --check, la UI sirviendo el archivo nuevo desde disco y los conteos de la API de razonamiento.
+
 ## ADR-HQ-AUDIT-FIX — Correcciones de la auditor?a externa: ramas N2, documentaci?n y script hu?rfano
 
 **Estado:** accepted · **Fecha:** 2026-12-06 · **Dominio:** arquitectura
@@ -1642,6 +1658,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras deps/atlas/arbiter (#2148 tgd_deps, #2150 OBS-2 truncado, #2151-2154 revalidacion PATTERN, #2155 Atlas) (incluye lo de BATOPT #2138-#2146 y #2141 hardcopy+guardian, #2142 deriva, #2144 casos P37/P38, #2145 P38 sin-diario, #2146 frontend): los 93 modulos vivos + los 4 de genesis con sus parches de la genesis v2 intactos + frontend vivo (77 archivos). Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT6_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test 9/9, refuerzos R1-R8 VERDE y validate del hijo fresco 72/72 VERDE (dominio NO_APLICA declarado por perfil, exigible con PERFIL_EXIGIR_DOMINIO=1). Asi todo proyecto hijo nuevo nace con el motor actual y puede trabajar su propio dominio (p. ej. Rust) sin sembrar el del taller. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
 
+## ADR-HQ-MOLDE-SYNC-BATOPT6 — Molde re-sincronizado tras flujo/auditoria accionable (hijo fresco 72/72, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras deps/atlas/arbiter (#2148 tgd_deps, #2150 OBS-2 truncado, #2151-2154 revalidacion PATTERN, #2155 Atlas) (incluye lo de BATOPT #2138-#2146 y #2141 hardcopy+guardian, #2142 deriva, #2144 casos P37/P38, #2145 P38 sin-diario, #2146 frontend): los 93 modulos vivos + los 4 de genesis con sus parches de la genesis v2 intactos + frontend vivo (77 archivos). Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT7_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test 9/9, refuerzos R1-R8 VERDE y validate del hijo fresco 72/72 VERDE (dominio NO_APLICA declarado por perfil, exigible con PERFIL_EXIGIR_DOMINIO=1). Asi todo proyecto hijo nuevo nace con el motor actual y puede trabajar su propio dominio (p. ej. Rust) sin sembrar el del taller. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
+
 ## ADR-HQ-MOLDE-SYNC-V62 — Molde sincronizado con el motor mejorado V62 (hijo fresco 72/72, deuda cerrada)
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -1767,6 +1789,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** El extractor gobernado en #2157 no importaba nada del motor (solo stdlib): en el taller no se notaba (las aristas de decision le daban grado), pero una instalacion fresca medida dio validate del hijo 71/72 con H07 ROJO (tgd_rust_extract.py sin ninguna arista: contrato sin conexiones). Correccion genuina: el extractor usa tgd_common.file_sha256 para el hash crudo por archivo .rs (archivos_sha256 en su salida, mismo util que todo el motor), lo que crea su arista usa real y lo integra al grafo en cualquier base. Verificado antes de gobernar: modulo en vivo extrae 13 items con archivos_sha256 poblados y la misma hash de superficie; instalacion fresca desde el nucleo corregido (staging REAL4) da hijo 72/72 VERDE (antes 71/72 H07). contract_sync raiz para derivar la arista nueva.
+
+## ADR-HQ-SESION-FLUJO — Sesion/Flujo accionable: detalle al clic, colores por etapa, totales reales y JEV visible
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** La vista de Sesion se vuelve accionable en vez de observadora: (1) el conteo principal de cada etapa paso de estar saturado por la carga visible (600) a los totales historicos de la BD (2168 changesets, 334 rechazos, 506 decisiones, 2507 hallazgos, 2720 sesiones, 154 propuestas — medidos por importacion directa del gateway); (2) cada etapa lleva su color en nivel 1 y en el mapa nivel 2, con subdivisiones visibles (abortados, rojos, avisos) calculadas de los eventos cargados y declaradas como tal; las flechas van del color de su etapa destino y las vivas se animan (con guarda prefers-reduced-motion); el mapa ya no solapa las capas al crecer (alto dinamico); (3) clic en un evento abre el detalle completo (cuando, etapa/rol, gravedad, artefacto y sha, fuente, leyes citadas con enlace al Atlas); (4) decisiones/rechazos enlazan a su procedencia y al nodo citado, con el historial declarado; (5) el panel de mando lleva subtitulos por bloque y el kanban muestra conteos por columna con vacios explicados (sin propuestas ni aplicadas es el estado real, no un hueco); (6) Metricas declara la fuente y el detalle de cada numero (13/13 con fuente tras este cambio) y la configuracion JEV se ve como linea propia, nunca como badge tenue. Las etapas siguen siendo 7: lo que cambia es que cada una se lee con su color, su actor y su movimiento.
 
 ## ADR-HQ-SPEC-HQ-ARB-CACHE — Cache de modulos en el arbitro de patrones
 

@@ -1,7 +1,7 @@
 // TGD · views/session.mjs — observación de la sesión como proyección read-only.
 import { api } from '../api.mjs';
 import { esc, fmtInt, shortDate, shortHash, badge, toast, ago, zoneLabel } from '../ui.mjs';
-import { metricDrawer } from '../ui.mjs';
+import { metricDrawer, openDrawer } from '../ui.mjs';
 import { layoutLayered } from '../diagram.mjs';
 
 const KIND = {
@@ -232,8 +232,11 @@ export function render(ctx) {
         <section class="card" id="session-command" data-testid="session-command">
           <div class="row" style="justify-content:space-between"><h2 class="h-serif h-l">Panel de mando · decisiones abiertas</h2><span class="mono-s dim" id="command-summary">—</span></div>
           <p class="tiny dim">Demostración en vivo: contadores con decaimiento por edad. Administrador: necesidades y propuestas abiertas con acción recomendada e impacto. La guía dice en simple qué sigue y por qué. Nada se instala: solo se generan propuestas.</p>
+          <p class="eyebrow" style="margin-top:8px">tablero por etapa · cómo va cada etapa ahora</p>
           <div id="session-board" class="board-grid" data-testid="session-board"></div>
+          <p class="eyebrow" style="margin-top:10px">ciclo de vida · de la propuesta a la verificación</p>
           <div id="session-lifecycle" class="lifecycle-grid"></div>
+          <p class="eyebrow" style="margin-top:10px">acciones recomendadas · qué sigue y por qué (nada se instala sin puerta)</p>
           <div id="session-admin-list" data-testid="session-admin-list"></div>
           <p class="guide-line" id="session-guide" data-testid="session-guide"></p>
           <div class="row"><button type="button" class="chip-btn" id="session-admin-propose">generar propuesta de la siguiente decisión</button><span class="mono-s dim" id="session-admin-state"></span></div>
@@ -274,6 +277,7 @@ export function render(ctx) {
       <aside class="session-side">
         <section class="card">
           <div class="row" style="justify-content:space-between"><h2 class="h-serif h-l">Métricas</h2><span><span class="badge mono-s" id="session-jev">JEV …</span> <span class="badge">sin tokens/coste</span></span></div>
+          <p class="tiny mono-s" id="session-jev-line" style="margin-top:4px">JEV: consultando configuración…</p>
           <div class="sess-metrics" id="session-metrics" data-testid="session-metrics"><div class="skeleton">cargando métricas…</div></div>
           <p class="tiny dim" style="margin-top:8px">D-3: no se muestran tokens consumidos ni coste porque no hay fuente gobernada. Las métricas snapshot no fingen ser live.</p>
         </section>
@@ -544,11 +548,14 @@ export function mount(host, ctx) {
         <div class="row" style="justify-content:space-between"><span class="badge red">${esc(e.kind === 'decision' ? 'decisión sin justificación' : 'rechazo')}</span><span class="mono-s dim">${esc(shortDate(e.ts))} · ${inSession ? 'última sesión' : 'histórico'}</span></div>
         <strong>${esc(e.title || e.id)}</strong>
         <p class="tiny dim">${esc((e.detail || e.artifact?.ref || 'sin detalle').slice(0, 180))}</p>
+        ${(() => { const refs = [...new Set(`${e.title || ''} ${e.detail || ''}`.match(/\b(ADR|PDR)-\d{3,4}\b/g) || [])]; return (refs.length || e.artifact?.ref) ? `<p class="tiny dim">${e.artifact?.ref ? '<a href="#/audit">procedencia</a>' : ''}${refs.map((r) => ` · <a href="#/atlas?nodo=${esc(r)}">${esc(r)} en el Atlas</a>`).join('')}</p>` : ''; })()}
         <div class="recovery-chain"><p class="eyebrow">cadena de recuperación del agente · sin camino de escape</p>
           <ol class="flow-steps">${chain.map((x) => `<li><span class="mono-s">${esc(shortDate(x.ts))}</span> · ${esc(KIND[x.kind] || x.kind)} · ${esc(x.title || x.id)} <span class="mono-s dim">${esc(x.sha ? shortHash(x.sha, 10) : 'sin sha')}</span></li>`).join('') || '<li class="dim">sin pasos registrados en los 10 min siguientes</li>'}</ol>
         </div>
       </article>`;
     }).join('') || '<p class="tiny dim">sin rechazos recientes; el histórico sigue fechado.</p>';
+    rejectionsEl.querySelectorAll('[data-reject]').forEach((el) => el.addEventListener('click', () => selectEvent(el.dataset.reject)));
+    if (rejectionsEl) rejectionsEl.innerHTML += '<p class="tiny dim" style="margin-top:6px"><a href="#/audit">historial completo de negativas en Auditoría</a> (la lista se refresca sola con cada evento nuevo; nada se borra)</p>';
   }
 
   function updateLive(s) {
@@ -710,9 +717,18 @@ export function mount(host, ctx) {
       const status = s.status || 'sin-datos';
       const last = s.last_ts ? shortDate(s.last_ts) : 'nunca';
       const statusLabel = status === 'reciente' ? 'reciente · últimas 24 h' : status;
-      return `<div class="sess-stage is-${esc(status)}" data-stage="${esc(s.id)}" data-testid="flow-stage" title="${esc(s.simple || s.role)}">
+      const evs = (snap.events || []).filter((x) => stageOf(x) === s.id);
+      const rojo = evs.filter((x) => x.severity === 'red').length;
+      const aviso = evs.filter((x) => x.severity === 'warn' || x.severity === 'amber').length;
+      const abor = evs.filter((x) => x.kind === 'abort').length;
+      const subs = [
+        abor ? `abortados ${fmtInt(abor)}` : '',
+        rojo ? `rojos ${fmtInt(rojo)}` : '',
+        aviso ? `avisos ${fmtInt(aviso)}` : '',
+      ].filter(Boolean).join(' · ');
+      return `<div class="sess-stage is-${esc(status)}" style="border-top:3px solid ${esc(s.color || '#9aa3b2')}" data-stage="${esc(s.id)}" data-testid="flow-stage" title="${esc(s.simple || s.role)}">
         <span class="stage-n">${i + 1}</span><strong>${esc(s.label)}</strong><span class="badge">${esc(s.role)}</span>
-        <span class="stage-count mono">${fmtInt(s.count)} <span class="dim">· 24 h ${fmtInt(s.recent24 || 0)} · sesión ${fmtInt(s.session_count || 0)}</span></span>
+        <span class="stage-count mono">${fmtInt(s.count)} <span class="dim">· 24 h ${fmtInt(s.recent24 || 0)} · sesión ${fmtInt(s.session_count || 0)}${subs ? ` · ${esc(subs)} (en la carga visible)` : ''}</span></span>
         <span class="stage-state mono-s">${esc(statusLabel)} · último ${esc(last)}</span>
         ${status === 'activo' ? '<span class="stage-now" aria-label="trabajo ahora">▲ ahora</span>' : (status === 'reciente' ? '<span class="stage-now">● reciente</span>' : '')}
       </div>`;
@@ -741,7 +757,8 @@ export function mount(host, ctx) {
     const stages = snap.flow.stages || [];
     const needs = snap.flow.needs || [];
     if (!stages.length && !needs.length) { flowMapEl.innerHTML = '<div class="empty">Sin nodos para dibujar.</div>'; return; }
-    const W = 1200; const H = 660;
+    const W = 1200;
+    const H = Math.max(660, 190 + Math.ceil(needs.length / 2) * 78 + 110);
     const sy = 44; const sw = 150; const sh = 66; const sgap = 12; const sx = 20;
     const stagePos = new Map(stages.map((s, i) => {
       const x = sx + i * (sw + sgap);
@@ -749,17 +766,20 @@ export function mount(host, ctx) {
     }));
     const needW = 560; const needH = 64; const nx = [20, 620]; const ny = 190; const ngap = 78;
     const needPos = new Map(needs.map((n, i) => [n.id, { x: nx[i % 2], y: ny + Math.floor(i / 2) * ngap, w: needW, h: needH }]));
+    const colorDe = new Map(stages.map((s) => [s.id, s.color || '#9aa3b2']));
     const links = needs.map((n) => {
       const p = needPos.get(n.id); const st = stagePos.get(n.stage);
       if (!p || !st) return '';
       const x1 = p.x + p.w; const y1 = p.y + p.h / 2; const x2 = st.cx; const y2 = st.bottom;
-      return `<path d="M${x1} ${y1} C${x1 + 70} ${y1}, ${x2 - 70} ${y2 + 36}, ${x2} ${y2}" class="flow-edge is-need"/>`;
+      const stg = stages.find((s) => s.id === n.stage);
+      const viva = stg && (stg.status === 'activo' || stg.status === 'reciente');
+      return `<path d="M${x1} ${y1} C${x1 + 70} ${y1}, ${x2 - 70} ${y2 + 36}, ${x2} ${y2}" class="flow-edge is-need${viva ? ' is-live' : ''}" stroke="${esc(colorDe.get(n.stage) || '#9aa3b2')}" stroke-width="1.6" fill="none"/>`;
     }).join('');
     const stageNodes = stages.map((s) => {
       const p = stagePos.get(s.id);
       const active = s.status === 'activo' || s.status === 'reciente';
       return `<g class="flow-node is-stage ${s.status === 'activo' ? 'is-live' : ''}" data-node="${esc(s.id)}">
-        <rect x="${p.x}" y="${p.y}" width="${sw}" height="${sh}" rx="4"/>
+        <rect x="${p.x}" y="${p.y}" width="${sw}" height="${sh}" rx="4" stroke="${esc(s.color || '#9aa3b2')}" stroke-width="2" fill="${esc(s.color || '#9aa3b2')}" fill-opacity="0.15"/>
         <text x="${p.cx}" y="${p.y + 24}" text-anchor="middle">${esc(s.label)}</text>
         <text class="flow-sub" x="${p.cx}" y="${p.y + 40}" text-anchor="middle">${esc(s.role)} · ${fmtInt(s.count)}</text>
         <text class="flow-sub" x="${p.cx}" y="${p.y + 54}" text-anchor="middle">${esc(s.status)} · 24 h ${fmtInt(s.recent24 || 0)}</text>
@@ -778,21 +798,21 @@ export function mount(host, ctx) {
       </g>`;
     }).join('');
     const roles = [
-      ['Propietario', stages.find((s) => s.id === 'propuesta')?.count || 0],
-      ['Agente', stages.find((s) => s.id === 'decision')?.count || 0],
-      ['Puerta', (stages.find((s) => s.id === 'preflight')?.count || 0) + (stages.find((s) => s.id === 'changeset')?.count || 0)],
-      ['Evidencia', stages.find((s) => s.id === 'check')?.count || 0],
-      ['Auditoría', stages.find((s) => s.id === 'incident')?.count || 0],
+      ['Propietario', stages.find((s) => s.id === 'propuesta')?.count || 0, stages.find((s) => s.id === 'propuesta')?.color],
+      ['Agente', stages.find((s) => s.id === 'decision')?.count || 0, stages.find((s) => s.id === 'decision')?.color],
+      ['Puerta', (stages.find((s) => s.id === 'preflight')?.count || 0) + (stages.find((s) => s.id === 'changeset')?.count || 0), stages.find((s) => s.id === 'preflight')?.color],
+      ['Evidencia', stages.find((s) => s.id === 'check')?.count || 0, stages.find((s) => s.id === 'check')?.color],
+      ['Auditoría', stages.find((s) => s.id === 'incident')?.count || 0, stages.find((s) => s.id === 'incident')?.color],
     ];
-    const roleNodes = roles.map(([label, count], i) => {
-      const x = 20 + i * 232; const y = 570;
-      return `<g class="flow-node is-stage"><rect x="${x}" y="${y}" width="212" height="40" rx="4"/><text x="${x + 106}" y="${y + 18}" text-anchor="middle">${esc(label)}</text><text class="flow-sub" x="${x + 106}" y="${y + 31}" text-anchor="middle">${fmtInt(count)} eventos · capa de decisión</text></g>`;
+    const roleNodes = roles.map(([label, count, color], i) => {
+      const x = 20 + i * 232; const y = H - 88;
+      return `<g class="flow-node is-stage"><rect x="${x}" y="${y}" width="212" height="40" rx="4" stroke="${esc(color || '#9aa3b2')}" stroke-width="2" fill="${esc(color || '#9aa3b2')}" fill-opacity="0.15"/><text x="${x + 106}" y="${y + 18}" text-anchor="middle">${esc(label)}</text><text class="flow-sub" x="${x + 106}" y="${y + 31}" text-anchor="middle">${fmtInt(count)} eventos · capa de decisión</text></g>`;
     }).join('');
     flowMapEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="flow-map-title flow-map-desc" preserveAspectRatio="xMinYMin meet">
-      <title id="flow-map-title">Mapa del flujo de gobierno y sus capas de decisión</title><desc id="flow-map-desc">Siete etapas arriba, seis necesidades en dos columnas y las capas Propietario, Agente, Puerta, Evidencia y Auditoría abajo.</desc>
-      <text x="20" y="24" class="flow-sub">NIVEL 2 · 7 ETAPAS · 6 NECESIDADES · CAPAS DE DECISIÓN</text>
+      <title id="flow-map-title">Mapa del flujo de gobierno y sus capas de decisión</title><desc id="flow-map-desc">${stages.length} etapas coloreadas arriba, ${needs.length} necesidades en dos columnas y las capas Propietario, Agente, Puerta, Evidencia y Auditoría abajo. El color de cada flecha es el de su etapa destino.</desc>
+      <text x="20" y="24" class="flow-sub">NIVEL 2 · ${stages.length} ETAPAS · ${needs.length} NECESIDADES · CAPAS DE DECISIÓN</text>
       ${links}${stageNodes}${needNodes}
-      <text x="20" y="556" class="flow-sub">CAPAS DE DECISIÓN · QUIÉN PROPONE, QUIÉN DECIDE, QUIÉN VERIFICA</text>
+      <text x="20" y="${H - 104}" class="flow-sub">CAPAS DE DECISIÓN · QUIÉN PROPONE, QUIÉN DECIDE, QUIÉN VERIFICA</text>
       ${roleNodes}
     </svg>`;
     if (flowGeoEl) flowGeoEl.textContent = `${stages.length} etapas · ${needs.length} necesidades · 2 columnas · 0 solapes`;
@@ -1027,7 +1047,13 @@ export function mount(host, ctx) {
       { id: 'aplicada', label: 'Aplicada' }, { id: 'verificada', label: 'Verificada' },
     ];
     const progress = new Map((snap?.flow?.needs || []).map((n) => [n.id, n]));
-    needsEl.innerHTML = columns.map((c) => `<div class="need-col"><p class="eyebrow">${c.label}</p>
+    const VACIO = {
+      propuesta: 'sin necesidades en propuesta: aparecen al priorizarlas en Auditoría',
+      en_puerta: 'sin necesidades en puerta ahora',
+      aplicada: 'ninguna aplicada pendiente: al aplicar su changeset pasa a verificada',
+      verificada: 'sin verificadas aún',
+    };
+    needsEl.innerHTML = columns.map((c) => `<div class="need-col"><p class="eyebrow">${c.label} · ${board.filter((n) => n.stage === c.id).length}</p>
       ${board.filter((n) => n.stage === c.id).map((n) => {
         const p = progress.get(n.id);
         return `<article class="sess-need is-${esc(c.id)}" data-need="${esc(n.id)}">
@@ -1038,7 +1064,7 @@ export function mount(host, ctx) {
         <span class="mono-s dim">${esc(n.evidence || n.source || '').slice(0, 80)}</span>
         <label class="need-priority">prioridad <select data-obs-prio="${esc(n.id)}">${[1,2,3].map((p2) => `<option value="${p2}" ${p2 === (n.priority || 1) ? 'selected' : ''}>${p2}</option>`).join('')}</select></label>
       </article>`;
-      }).join('') || '<span class="tiny dim">—</span>'}
+      }).join('') || `<span class="tiny dim">${esc(VACIO[c.id] || '—')}</span>`}
     </div>`).join('');
   }
 
@@ -1159,6 +1185,25 @@ export function mount(host, ctx) {
     renderEvents();
     const e = snap?.events.find((x) => x.id === id);
     diffEl.innerHTML = `<h2 class="h-serif h-l">Antes / después</h2>${e ? diffHTML(e, snap) : '<div class="empty">Evento no visible con el filtro actual.</div>'}`;
+    if (e) {
+      const stage = (snap.flow?.stages || []).find((s) => s.id === stageOf(e));
+      const refs = [...new Set(`${e.title || ''} ${e.detail || ''}`.match(/\b(ADR|PDR)-\d{3,4}\b/g) || [])];
+      openDrawer({
+        kicker: `evento · ${KIND[e.kind] || e.kind}`,
+        title: e.title || e.id,
+        html: `<div class="prov">
+          <div class="item"><div class="k">cuándo</div><div class="v">${esc(e.ts || 'sin fecha')} · ${esc(shortDate(e.ts))} en tu zona</div></div>
+          <div class="item"><div class="k">etapa y rol</div><div class="v">${esc(stage?.label || stageOf(e))} · ${esc(stage?.role || '—')}</div></div>
+          <div class="item"><div class="k">gravedad / módulo</div><div class="v">${esc(e.severity || '-')} · ${esc(e.module || 'sin módulo declarado')}</div></div>
+          <div class="item"><div class="k">detalle</div><p>${esc(e.detail || 'sin detalle en la fuente')}</p></div>
+          <div class="item"><div class="k">artefacto</div><div class="v">${esc(e.artifact?.ref || 'sin referencia')}</div><div class="v">sha256 ${esc(e.sha || 'sin sha')}</div></div>
+          <div class="item"><div class="k">fuente</div><div class="v">${esc(e.source || 'monitor')}</div></div>
+          ${e.before || e.after ? `<div class="item"><div class="k">antes / después registrado</div><p class="mono-s">${esc(String(e.before || 'sin registro').slice(0, 400))} → ${esc(String(e.after || 'sin registro').slice(0, 400))}</p></div>` : ''}
+          ${refs.length ? `<div class="item"><div class="k">leyes citadas</div><div class="v">${refs.map((r) => `<a href="#/atlas?nodo=${esc(r)}">${esc(r)}</a>`).join(' · ')}</div></div>` : ''}
+          <div class="item"><div class="k">seguir</div><p><a href="#/audit">ver checks y procedencia en Auditoría</a> · <a href="#/atlas">ver en el Atlas</a></p></div>
+        </div>`,
+      });
+    }
   }
 
   async function load({ initial = false } = {}) {
@@ -1175,10 +1220,14 @@ export function mount(host, ctx) {
       // hay llave en el entorno del proceso; el valor jamas viaja a la UI.
       api.get('/api/status', { scope: ctx.scope }).then((st) => {
         const el = host.querySelector('#session-jev');
+        const linea = host.querySelector('#session-jev-line');
         if (el && st.jev) el.textContent = `JEV ${st.jev.proveedor}/${st.jev.modelo} · ${st.jev.configurado ? 'configurado' : 'sin configurar'}`;
+        if (linea && st.jev) linea.textContent = `JEV · proveedor ${st.jev.proveedor} · modelo ${st.jev.modelo} · ${st.jev.configurado ? 'configurado (llave solo en entorno, nunca en la UI)' : 'sin configurar: falta la variable de entorno de la llave'} · endpoint ${st.jev.endpoint}`;
       }).catch(() => {
         const el = host.querySelector('#session-jev');
         if (el) el.textContent = 'JEV sin dato';
+        const linea = host.querySelector('#session-jev-line');
+        if (linea) linea.textContent = 'JEV sin dato (gateway sin respuesta sobre configuración)';
       });
       const modules = [...new Set(s.events.map((e) => e.module).filter(Boolean))].sort();
       moduleSel.innerHTML = `<option value="all">todos los módulos</option>${modules.map((m) => `<option value="${esc(m)}">${esc(m)}</option>`).join('')}`;

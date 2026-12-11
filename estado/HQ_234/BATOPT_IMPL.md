@@ -316,3 +316,31 @@ Veredicto por hipotesis del Propietario, medido en vivo (no de memoria):
   VERDE sin mover GSH (NEW-02 post-bateria es el transitorio conocido).
 - Cierre: validate 72/72 VERDE (GSH a9b5b0a5?), faro 0.9809 publicable en
   CLI y gateway, build abc3442f69db027f reproducible NO entrega.
+
+
+## Fase 8 (2026-12-11): Sesion/Flujo accionable, Auditoria accionable, atomicidad
+
+- **#2169 S-A (Sesion/Flujo)** + declaracion **ADR-HQ-ATOMICIDAD**: todo pedido
+  se descompone en cambiosets atomicos (un slice, un sandbox, una prueba);
+  la declaracion de atomicidad como ley de trabajo quedo registrada como
+  decision aceptada (el texto invariante solo cambia por enmienda ADR-072).
+  Totales por etapa desde la BD (2168 changesets, 334 negativas, 506
+  decisiones, 2507 hallazgos, 2720 sesiones, 154 propuestas), colores por
+  etapa en N1/N2, subdivisiones (abortados/rojos/avisos), flechas vivas con
+  guarda de movimiento reducido, mapa sin solapes al crecer (alto dinamico),
+  detalle rico al clic en eventos (drawer con procedencia y enlaces),
+  decisiones/rechazos con enlaces a procedencia/Atlas e historial declarado,
+  panel de mando con subtitulos, kanban con conteos y vacios explicados,
+  metricas con fuente y detalle por numero (13/13) y linea JEV dedicada.
+- **#2170 S-B (Auditoria accionable)**: razonamiento con tasa visible
+  (con/sin pasos y % sin razonamiento) y filtro por defecto en los SIN pasos
+  con accion hacia el evento real (antes se filtraban en silencio);
+  leyes citadas reales de la ventana reciente enlazadas al Atlas ademas del
+  bloque invariante; glosario sin blanco inicial (?censo en curso?);
+  contador de propuestas del outbox en la cabecera de Necesidades.
+- **Gateway reiniciado** (lanzador completo): verificado en vivo ? etapas
+  con totales y colores, metricas 13/13 con fuente, CAP-02 gap con artefacto.
+  Sesion fresca: ultimo evento == ultima fila real de la BD.
+- **#2171 molde6**: nucleo re-sincronizado (sesion/flujo/auditoria nuevos);
+  hijo fresco temporal REAL7 72/72. Hijo real sin encender.
+- FINAL15: pendiente de corrida (102 casos al GSH e8681dae?).

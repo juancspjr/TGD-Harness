@@ -320,20 +320,23 @@ function buildMetrics(scope, events, activity = [], activityTotal = activity.len
   const recent = activity.filter((a) => Date.now() - new Date(a.at).getTime() <= 60_000);
   const recent5 = activity.filter((a) => Date.now() - new Date(a.at).getTime() <= 5_000);
   const lastMs = lastActivity?.ms ?? null;
+  // Procedencia por metrica (BATOPT): cada numero declara su fuente SQL o de
+  // proceso y por que puede venir vacio/sin datos. Sin fuente no hay tarjeta.
+  const SRC_LIVE_GW = { kind: 'live', ref: 'memoria del proceso gateway (sin BD)' };
   const metrics = [
-    { id: 'latency_last_ms', label: 'latencia última operación', value: lastMs, display: lastMs === null ? 'sin datos' : `${lastMs} ms`, kind: 'live', updated_at: nowIso(), status: lastMs === null ? 'nodata' : (lastMs > 250 ? 'warn' : 'ok') },
-    { id: 'requests_total', label: 'operaciones del gateway', value: activityTotal, display: String(activityTotal), kind: 'live', updated_at: nowIso(), status: 'ok' },
-    { id: 'requests_per_min', label: 'operaciones por minuto', value: recent.length, display: String(recent.length), kind: 'live', updated_at: nowIso(), status: 'ok' },
-    { id: 'requests_last_5s', label: 'operaciones en 5 s', value: recent5.length, display: String(recent5.length), kind: 'live', updated_at: nowIso(), status: 'ok' },
-    { id: 'uptime_s', label: 'uptime del gateway', value: Math.round(process.uptime()), display: `${Math.round(process.uptime())}s`, kind: 'live', updated_at: nowIso(), status: 'ok' },
-    { id: 'clock_epoch_s', label: 'reloj del gateway', value: Math.floor(Date.now() / 1000), display: new Date().toTimeString().slice(0, 8), kind: 'live', updated_at: nowIso(), status: 'ok' },
-    { id: 'last_event_age_s', label: 'edad del último artefacto', value: lastAge, display: lastAge === null ? 'sin datos' : `${lastAge}s`, kind: 'live', updated_at: nowIso(), status: lastAge === null ? 'nodata' : (lastAge > 30 ? 'warn' : 'ok') },
-    { id: 'changesets_total', label: 'changesets', value: count('changesets'), display: String(count('changesets')), kind: 'snapshot', updated_at: nowIso(), status: 'ok' },
-    { id: 'changesets_applied', label: 'cambios aplicados', value: count('changesets', "WHERE estado='aplicado'"), display: String(count('changesets', "WHERE estado='aplicado'")), kind: 'snapshot', updated_at: nowIso(), status: 'ok' },
-    { id: 'negatives_total', label: 'negativas firing', value: count('preflight_rejects'), display: String(count('preflight_rejects')), kind: 'snapshot', updated_at: nowIso(), status: count('preflight_rejects') > 0 ? 'warn' : 'ok' },
-    { id: 'incidents_total', label: 'hallazgos', value: count('audit_findings'), display: String(count('audit_findings')), kind: 'snapshot', updated_at: nowIso(), status: 'ok' },
-    { id: 'sessions_total', label: 'sesiones', value: count('audit_sessions'), display: String(count('audit_sessions')), kind: 'snapshot', updated_at: nowIso(), status: 'ok' },
-    { id: 'checks_red', label: 'checks en rojo', value: events.filter((e) => e.kind === 'check' && e.severity === 'red').length, display: String(events.filter((e) => e.kind === 'check' && e.severity === 'red').length), kind: 'snapshot', updated_at: nowIso(), status: events.some((e) => e.kind === 'check' && e.severity === 'red') ? 'red' : 'ok' },
+    { id: 'latency_last_ms', label: 'latencia última operación', value: lastMs, display: lastMs === null ? 'sin datos' : `${lastMs} ms`, kind: 'live', updated_at: nowIso(), status: lastMs === null ? 'nodata' : (lastMs > 250 ? 'warn' : 'ok'), source: SRC_LIVE_GW, detail: lastMs === null ? 'sin datos: aun no hay operacion medida en esta vida del proceso gateway (la primera peticion lo puebla).' : 'latencia de la ultima operacion medida por el proxy del gateway.' },
+    { id: 'requests_total', label: 'operaciones del gateway', value: activityTotal, display: String(activityTotal), kind: 'live', updated_at: nowIso(), status: 'ok', source: SRC_LIVE_GW, detail: 'contador en memoria desde el arranque del gateway (se reinicia al reiniciar).' },
+    { id: 'requests_per_min', label: 'operaciones por minuto', value: recent.length, display: String(recent.length), kind: 'live', updated_at: nowIso(), status: 'ok', source: SRC_LIVE_GW, detail: 'operaciones registradas en la ventana de 60 s.' },
+    { id: 'requests_last_5s', label: 'operaciones en 5 s', value: recent5.length, display: String(recent5.length), kind: 'live', updated_at: nowIso(), status: 'ok', source: SRC_LIVE_GW, detail: 'operaciones registradas en la ventana de 5 s.' },
+    { id: 'uptime_s', label: 'uptime del gateway', value: Math.round(process.uptime()), display: `${Math.round(process.uptime())}s`, kind: 'live', updated_at: nowIso(), status: 'ok', source: SRC_LIVE_GW, detail: 'segundos desde el arranque del proceso gateway (process.uptime).' },
+    { id: 'clock_epoch_s', label: 'reloj del gateway', value: Math.floor(Date.now() / 1000), display: new Date().toTimeString().slice(0, 8), kind: 'live', updated_at: nowIso(), status: 'ok', source: SRC_LIVE_GW, detail: 'reloj del proceso gateway; la UI lo convierte a tu zona horaria.' },
+    { id: 'last_event_age_s', label: 'edad del último artefacto', value: lastAge, display: lastAge === null ? 'sin datos' : `${lastAge}s`, kind: 'live', updated_at: nowIso(), status: lastAge === null ? 'nodata' : (lastAge > 30 ? 'warn' : 'ok'), source: { kind: 'derived', ref: 'max(ts) de los eventos gobernados cargados' }, detail: 'segundos desde el ultimo evento de la BD; crece entre acciones gobernadas porque no hay eventos nuevos que inventar.' },
+    { id: 'changesets_total', label: 'changesets', value: count('changesets'), display: String(count('changesets')), kind: 'snapshot', updated_at: nowIso(), status: 'ok', source: { kind: 'sql', ref: 'SELECT COUNT(*) FROM changesets' } },
+    { id: 'changesets_applied', label: 'cambios aplicados', value: count('changesets', "WHERE estado='aplicado'"), display: String(count('changesets', "WHERE estado='aplicado'")), kind: 'snapshot', updated_at: nowIso(), status: 'ok', source: { kind: 'sql', ref: "SELECT COUNT(*) FROM changesets WHERE estado='aplicado'" } },
+    { id: 'negatives_total', label: 'negativas firing', value: count('preflight_rejects'), display: String(count('preflight_rejects')), kind: 'snapshot', updated_at: nowIso(), status: count('preflight_rejects') > 0 ? 'warn' : 'ok', source: { kind: 'sql', ref: 'SELECT COUNT(*) FROM preflight_rejects' }, detail: 'las negativas quedan registradas; no se borran (ver Auditora).' },
+    { id: 'incidents_total', label: 'hallazgos', value: count('audit_findings'), display: String(count('audit_findings')), kind: 'snapshot', updated_at: nowIso(), status: 'ok', source: { kind: 'sql', ref: 'SELECT COUNT(*) FROM audit_findings' } },
+    { id: 'sessions_total', label: 'sesiones', value: count('audit_sessions'), display: String(count('audit_sessions')), kind: 'snapshot', updated_at: nowIso(), status: 'ok', source: { kind: 'sql', ref: 'SELECT COUNT(*) FROM audit_sessions' } },
+    { id: 'checks_red', label: 'checks en rojo', value: events.filter((e) => e.kind === 'check' && e.severity === 'red').length, display: String(events.filter((e) => e.kind === 'check' && e.severity === 'red').length), kind: 'snapshot', updated_at: nowIso(), status: events.some((e) => e.kind === 'check' && e.severity === 'red') ? 'red' : 'ok', source: { kind: 'derived', ref: 'eventos kind=check && severity=red en la carga visible' }, detail: 'cuenta sobre los eventos cargados en esta snapshot (ventana visible), no sobre el historico completo.' },
   ];
   return metrics;
 }
@@ -382,14 +385,18 @@ import { detectHarness } from './harness.mjs';
 import { cleanDeep } from './text.mjs';
 
 const FLOW_STAGES = [
-  { id: 'propuesta', label: 'Propuesta', role: 'Propietario', simple: 'Alguien propone una mejora' },
-  { id: 'preflight', label: 'Preflight', role: 'Puerta', simple: 'Antes: tgd_deps mira las dependencias; la puerta revisa antes de aceptar' },
-  { id: 'decision', label: 'Decisión', role: 'Agente', simple: 'Se decide si se hace (con JEV si está configurado)' },
-  { id: 'changeset', label: 'Changeset', role: 'Puerta', simple: 'La puerta aplica el cambio en una copia verificada' },
-  { id: 'check', label: 'Check', role: 'Evidencia', simple: 'La batería comprueba el cambio (copias y subprocesos medidos)' },
-  { id: 'incident', label: 'Hallazgo', role: 'Auditoría', simple: 'Se encontró un problema' },
-  { id: 'monitor', label: 'Monitor', role: 'Sesión', simple: 'Movimiento de la propia vista' },
+  { id: 'propuesta', label: 'Propuesta', role: 'Propietario', color: '#e6b45a', simple: 'Alguien propone una mejora' },
+  { id: 'preflight', label: 'Preflight', role: 'Puerta', color: '#7fd4d6', simple: 'Antes: tgd_deps mira las dependencias; la puerta revisa antes de aceptar' },
+  { id: 'decision', label: 'Decisión', role: 'Agente', color: '#b496dc', simple: 'Se decide si se hace (con JEV si está configurado)' },
+  { id: 'changeset', label: 'Changeset', role: 'Puerta', color: '#78c896', simple: 'La puerta aplica el cambio en una copia verificada' },
+  { id: 'check', label: 'Check', role: 'Evidencia', color: '#4fb3a9', simple: 'La batería comprueba el cambio (copias y subprocesos medidos)' },
+  { id: 'incident', label: 'Hallazgo', role: 'Auditoría', color: '#dc6e64', simple: 'Se encontró un problema' },
+  { id: 'monitor', label: 'Monitor', role: 'Sesión', color: '#9aa3b2', simple: 'Movimiento de la propia vista' },
 ];
+const STAGE_KINDS = {
+  propuesta: ['proposal'], preflight: ['negative'], decision: ['decision'],
+  changeset: ['changeset', 'abort'], check: ['check'], incident: ['incident'], monitor: ['session'],
+};
 
 export function stageOfEvent(e) {
   if (e?.kind === 'proposal') return 'propuesta';
@@ -420,11 +427,14 @@ function lastSessionStart(events = []) {
   return start;
 }
 
-export function flowProjection(events = [], board = []) {
+export function flowProjection(events = [], board = [], totales = null) {
   const at = nowIso();
   const sessionStart = lastSessionStart(events);
   const stages = FLOW_STAGES.map((s, i) => {
     const own = events.filter((e) => stageOfEvent(e) === s.id);
+    // Conteo principal = total historico por tipo (totales de la BD), no la
+    // carga visible: sin esto, las etapas se saturaban en el limite (600).
+    const totalEtapa = totales ? (STAGE_KINDS[s.id] || []).reduce((a, k) => a + (totales[k] || 0), 0) : own.length;
     const last = own.reduce((m, e) => (e.ts && e.ts > m ? e.ts : m), '');
     const age = ageSeconds(last);
     const lastEvent = own.find((e) => e.ts === last) || null;
@@ -432,7 +442,7 @@ export function flowProjection(events = [], board = []) {
     const recent24 = own.filter((e) => e.ts && (Date.now() - new Date(e.ts).getTime()) / 1000 <= day).length;
     const sessionCount = sessionStart ? own.filter((e) => e.ts && e.ts >= sessionStart).length : 0;
     return {
-      ...s, order: i + 1, count: own.length, recent24, session_count: sessionCount, last_ts: last || null, age_s: age,
+      ...s, order: i + 1, count: totalEtapa, recent24, session_count: sessionCount, last_ts: last || null, age_s: age,
       status: !own.length ? 'sin-datos'
         : (age !== null && age <= 30 ? 'activo'
           : (recent24 > 0 ? 'reciente' : 'en-espera')),
@@ -596,7 +606,22 @@ export function collectSession(scope = 'parent', { limit = DEFAULT_LIMIT, activi
   const adapter = selectAdapter(harnessId);
   const process = processLiveness(adapter.id);
   const board = needsBoard(scope, observationNeeds());
-  const flow = flowProjection(events, board);
+  // Totales historicos por tipo desde la BD (no desde la carga visible):
+  // sin esto, las etapas se saturaban en el limite de eventos cargados.
+  const cuentaDb = (tabla, where = '') => {
+    try { return tableExists(scope, tabla) ? (one(scope, `SELECT COUNT(*) n FROM ${tabla} ${where}`)?.n || 0) : 0; } catch { return 0; }
+  };
+  const totalesKind = {
+    proposal: proposals.length,
+    negative: cuentaDb('preflight_rejects'),
+    decision: cuentaDb('decisions'),
+    changeset: cuentaDb('changesets', "WHERE estado='aplicado'"),
+    abort: cuentaDb('changesets', "WHERE estado='abortado'"),
+    incident: cuentaDb('audit_findings'),
+    session: cuentaDb('audit_sessions'),
+    check: events.filter((e) => e.kind === 'check').length,
+  };
+  const flow = flowProjection(events, board, totalesKind);
   const artifactActive = !inactive;
   const state = process.working ? 'working' : (artifactActive ? 'artifacts' : 'idle');
   const byKind = {};
