@@ -82,7 +82,7 @@
     "Conservar HO.json y BUILD.json como evidencia de reproducible."
   ],
   "dueno": "Propietario",
-  "nota": "Handoff V62 final · bateria por subconjunto (#2080-2083) + micro-test vivo reparado (#2084) + derivar FK-seguro (#2085, arbiter #2086-2089) + molde vivo (#2090) + mejoras sin perder amplitud (#2091 extraer-tree, #2092/#2097 familias en paralelo (solape con pool descartado por timeout medido), #2093 workers=nucleos, #2098 hash-pyc, #2099 check54-tree (+#2100 deriva OBS-2)) + checks de perfil (#2095/#2101: dominio NO_APLICA agnostico con opt-in PERFIL_EXIGIR_DOMINIO; #2094 abortado por techo, registrado) + genesis v2 (#2096) + molde sincronizado (#2102: hijo fresco 72/72 VERDE, DEUDA-MOLDE-VIVO-72 cerrada) + vista Flujo en llano (#2103/#2104/#2105 flow llano y baseline canonica). Bateria 97/97 re-ejecutada; validate 72/72; faro/build al cierre. Mejoras H1/H2/B aplicadas (#2107-#2137 con arbor intermedio): validate ~11s->8.4s medido; H2 cache firmada (frio 4.81->caliente 2.5s en F09-copia); H3 paralelismo de checks DESCARTADO por medido (8.56 vs 8.45s, revertido sin restos); 1.6b fusion BFS diferida por paridad de orden (~0.2s).",
+  "nota": "Handoff V62 final · bateria por subconjunto (#2080-2083) + micro-test vivo reparado (#2084) + derivar FK-seguro (#2085, arbiter #2086-2089) + molde vivo (#2090) + mejoras sin perder amplitud (#2091 extraer-tree, #2092/#2097 familias en paralelo (solape con pool descartado por timeout medido), #2093 workers=nucleos, #2098 hash-pyc, #2099 check54-tree (+#2100 deriva OBS-2)) + checks de perfil (#2095/#2101: dominio NO_APLICA agnostico con opt-in PERFIL_EXIGIR_DOMINIO; #2094 abortado por techo, registrado) + genesis v2 (#2096) + molde sincronizado (#2102: hijo fresco 72/72 VERDE, DEUDA-MOLDE-VIVO-72 cerrada) + vista Flujo en llano (#2103/#2104/#2105 flow llano y baseline canonica). Bateria 97/97 re-ejecutada; validate 72/72; faro/build al cierre. Mejoras H1/H2/B aplicadas (#2107-#2137 con arbitro intermedio): validate ~11s->8.4s medido; H2 cache firmada (frio 4.81->caliente 2.5s en F09-copia); H3 paralelismo de checks DESCARTADO por medido (8.56 vs 8.45s, revertido sin restos); 1.6b fusion BFS diferida por paridad de orden (~0.2s).",
   "faro": {
     "compuesto": 0.9809,
     "publicable": true
@@ -300,5 +300,37 @@
       2094
     ],
     "resumen": "Mejoras probadas sin degradar amplitud: extraer_contrato reusa arbol (89/90 huellas identicas), familias f15/f16 en paralelo entre si antes del pool (solape con pool descartado por timeout medido en corrida final), workers por defecto = nucleos. Pycache en snapshot: timestamp descartado por rancio medido; hash-pyc (PEP552) implementado #2098. Deudas hijo: estructurales resueltas en genesis v2 (#2096); AGENTS-NUCLEO/HIJO-VERIFIED adaptados por perfil (#2095); dominio A01/A03/CAP-01/CAP-05 queda en cada hijo (sin plantillas). Hijo fresco 72/72 VERDE medido tras sync (#2102) y deuda cerrada; hijo en vivo NO arrancado (pendiente de autorizacion y eleccion). Vista Flujo reorientada al usuario no tecnico (#2103/#2104: etapas por defecto, strip con artefacto vencido declarado, rechazos traducidos)."
+  },
+  "compactacion_20261210": {
+    "gsh_vivo": "7de57412eb31050c7db910ba1a5acc483c70c3b1c8df638ad865d282dab75533",
+    "validate": "72/72 VERDE x2 al cierre (~8.4s, sin-diario)",
+    "bateria": "97/97 FINAL8 sha f9e0f2e139726572dd9306bf85891a2e8340196ec607de8cc08f94f46433428a pared 1046.0s workers=8 (log en taller/04_Evidencia_Correcciones/BATERIA_V62_FINAL8.log)",
+    "faro": "0.9809 VERDE motivos []",
+    "build": "fd467c4bc99e9743 (reproducible, NO entrega, sin recibo externo)",
+    "push": "TGD-Harness HEAD fecc5667830a7ebc8bc004dae88efa7336a0c3993c09443b0ab61ac755003800 verificado por ls-remote (conversion sha1->sha256 por fast-export/import, script estado/SPECS_V62/push_sha256_v3.py); repo local sha1 intacto; remoto tgd (sha256, historia no relacionada 79bc815) intacto sin forzar",
+    "aplicado": "H1 completo salvo 1.6b diferido (fusion BFS check54: ~0.2s vs riesgo de orden de hallazgos); H2 cache firmada; B1-B3 bateria; H3 paralelismo DESCARTADO medido (revertido sin restos); molde sincronizado hijo 72/72 (DEUDA-MOLDE-VIVO-72 cerrada); vista Flujo en llano + panel Las 97",
+    "diferido_declarado": [
+      "1.6b fusion BFS check54 (~0.2s, paridad de orden)",
+      "B4 _py puros in-process",
+      "B5 --padre en lectura RO",
+      "free-threaded CPython (sin interprete instalado; sin refactor no gana)"
+    ],
+    "pendiente_propietario": [
+      "H-G4/H-G5/H-C5a (escalamiento en estado/ESCALAMIENTO_PROPIETARIO_HQ.md)",
+      "remoto tgd: reemplazar historia con force o convertir repo madre a sha256 (decision expresa)",
+      "hijo en vivo: NO arrancado; checklist en BATERIA_DIAG_2.md ?8 (autorizacion + eleccion de hijo/puertos)"
+    ],
+    "archivos_clave": [
+      "estado/HQ_234/PLAN_MEJORAS_V62.md",
+      "estado/HQ_234/ALGO_HIBRIDO_V62.md",
+      "estado/HQ_234/ALGORITMO_EVAL_RUST.md",
+      "estado/HQ_234/BATERIA_DIAG_2.md (??9-12)",
+      "estado/HQ_234/FLOW_EVAL_V62.md",
+      "estado/HQ_234/FLOW_UX_V62.md",
+      "estado/ARCHIFY_234/tgd-camino-v62.html",
+      "estado/SPECS_V62/cierre_v62_2.py",
+      "estado/SPECS_V62/push_sha256_v3.py"
+    ],
+    "nota": "Bloque siguiente original conservado intacto; esta compactacion resume el estado vivo verificado al 2026-12-10. Repo local: ~7600 entradas fuera de commits (instalaciones de prueba en estado/, proofs sueltos, custodia/, zips raiz) ? triage pendiente si se quiere repo limpio."
   }
 }
