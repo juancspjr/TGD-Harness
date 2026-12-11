@@ -440,4 +440,11 @@ sandbox en copia, su negativa y su medicion):
   la propuesta es el registro; aplicar sigue exigiendo puerta).
 - **#2180 molde9**: nucleo re-sincronizado (dataset dedup + UI registro/
   auditoria); instalacion fresca temporal REAL10 72/72. Hijo real sin encender.
-- FINAL18: pendiente de corrida (105 casos al GSH 6ed65640?).
+- **FINAL18**: 105/105 pared 906.7s, suma pool 1480.8 worker-s, mediana 10.9s,
+  max 49.7s, 0 casos >120s; log sha 038ef3d6? Orden de cierre repetido:
+  bateria -> artefactos desde VERDE -> regen (re-ancla) -> validate FINAL
+  VERDE sin mover GSH. Gateway verificado: patrones 30 formas green con sha
+  del vault, validate/faro verdes al GSH vivo 6ed65640?, CAP-02 gap honesto
+  con MAPA_AB_2173, /api/dataset responde salud y vigente DATASET_v2.
+- Cierre: validate 72/72 VERDE (GSH 6ed65640?), faro 0.9809 publicable,
+  build bda19c1e23113340 reproducible NO entrega.

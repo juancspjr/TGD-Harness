@@ -2,7 +2,7 @@ import subprocess, os, shutil
 from pathlib import Path
 
 SRC = r'C:\Users\juancarlos\TGD'
-DST = Path(r'C:\Users\juancarlos\AppData\Local\Temp\opencode\tgd_push_conv19')
+DST = Path(r'C:\Users\juancarlos\AppData\Local\Temp\opencode\tgd_push_conv20')
 REMOTE = 'https://github.com/juancspjr/TGD-Harness.git'
 
 if DST.exists():
