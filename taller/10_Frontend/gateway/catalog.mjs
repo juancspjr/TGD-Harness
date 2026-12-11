@@ -348,6 +348,11 @@ export function metrics(scope = 'parent') {
   const add = (m) => items.push({ schema: 'METRIC_V1', ...m });
 
   const mf = s.manifest;
+  // Artefacto del panel vigente (MAPA_AB mas reciente): los checks de conteo
+  // citan este archivo con su sha real; sin artefacto, nunca un verde inventado.
+  const mapaAb = latestArtifact('MAPA_AB_', '.json');
+  const mapaPath = mapaAb ? path.relative(WORKSPACE_ROOT, mapaAb.p).replaceAll('\\', '/') : null;
+  const mapaSha = mapaAb ? sha256File(mapaAb.p) : null;
   add({
     id: 'gsh', label: 'Global State Hash', value: s.gsh, display: `${s.gsh.slice(0, 12)}…`,
     check: {
@@ -368,7 +373,7 @@ export function metrics(scope = 'parent') {
     add({
       id: 'criteria', label: 'Criterios ejecutados', value: s.counts.criteria_executed,
       display: `${s.counts.criteria_executed ?? '—'}/${s.counts.criteria}`,
-      check: { code: 'PANEL-SSOT', status: s.counts.criteria_executed === s.counts.criteria ? 'green' : 'gap', detail: 'cada criterio con contraejemplo EJECUTADO; denominador vivo', artifact: scope === 'parent' ? evidenceInfo('estado/MAPA_AB_1897.json').path : null, sha256: scope === 'parent' ? evidenceInfo('estado/MAPA_AB_1897.json').sha256 : null },
+      check: { code: 'PANEL-SSOT', status: s.counts.criteria_executed === s.counts.criteria ? 'green' : 'gap', detail: 'cada criterio con contraejemplo EJECUTADO; denominador vivo', artifact: scope === 'parent' ? mapaPath : null, sha256: scope === 'parent' ? mapaSha : null },
       source: { kind: 'sql', ref: 'criteria (superseded_by si existe)' },
     });
   }
@@ -376,7 +381,7 @@ export function metrics(scope = 'parent') {
     add({
       id: 'capabilities', label: 'Capacidades COMPLETA', value: s.counts.capabilities_complete,
       display: `${s.counts.capabilities_complete}/${s.counts.capabilities}`,
-      check: { code: 'CAP-02', status: 'green', detail: 'COMPLETA exige >=1 criterio EJECUTADO y N/N en su cobertura', artifact: null, sha256: null },
+      check: { code: 'CAP-02', status: (s.counts.capabilities > 0 && s.counts.capabilities_complete === s.counts.capabilities) ? 'green' : 'gap', detail: 'COMPLETA exige >=1 criterio EJECUTADO y N/N en su cobertura', artifact: mapaPath, sha256: mapaSha },
       source: { kind: 'sql', ref: 'capabilities GROUP BY estado' },
     });
   }
@@ -390,7 +395,7 @@ export function metrics(scope = 'parent') {
     add({
       id: 'debts', label: 'Deudas abiertas', value: s.counts.debts_open,
       display: `${s.counts.debts_open} abiertas`,
-      check: { code: 'PANEL-SSOT', status: 'gap', detail: 'deuda declarada, no amnistiada; las del Propietario quedan diferidas', artifact: scope === 'parent' ? evidenceInfo('estado/MAPA_AB_1897.json').path : null, sha256: scope === 'parent' ? evidenceInfo('estado/MAPA_AB_1897.json').sha256 : null },
+      check: { code: 'PANEL-SSOT', status: 'gap', detail: 'deuda declarada, no amnistiada; las del Propietario quedan diferidas', artifact: scope === 'parent' ? mapaPath : null, sha256: scope === 'parent' ? mapaSha : null },
       source: { kind: 'sql', ref: "debts WHERE estado!='cerrada'" },
     });
   }

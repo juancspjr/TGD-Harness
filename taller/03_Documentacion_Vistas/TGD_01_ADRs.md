@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `a6e7765929fd25ebf4574bf7c0a8d349a26911ebe238f9957839cfa38799ab86` · 228 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `53c1f000cbdcbe2d22d87cac59751d0502e1576e35bae8ab64d8c7d88773b058` · 229 registros · 199 criterios verificables
 
 ## Índice
 
@@ -150,6 +150,7 @@
 | ADR-HQ-GO-EXTRACTOR | Extractor Go stdlib en canary: items/imports/hash de superficie para dominios no-Python | accepted | 0 |
 | ADR-HQ-HANDOFF-HEAD | Correcci?n gobernada de cabeceras de HANDOFF y HQ | accepted | 0 |
 | ADR-HQ-HASH-STREAM | Hashing canónico en streaming (mismos bytes, sin materializar el dump) | accepted | 0 |
+| ADR-HQ-HONESTIDAD-CHECKS | Sin checks fabricados: CAP-02 derivado con artefacto real, Sesion sin check inventado y propuestas paginadas | accepted | 0 |
 | ADR-HQ-IMPACT-1PASS | IMPACT-EVIDENCE en una pasada (sets precargados, spec parseada una vez) | accepted | 0 |
 | ADR-HQ-MEMO-RO | Memoización solo-lectura de hashes canónicos (snapshot + data_version) | accepted | 0 |
 | ADR-HQ-MICROTEST-FIX | Micro-test vivo: revisores en su fundación y E3c caza SQL en operación | accepted | 0 |
@@ -1559,6 +1560,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** hash_tabla_where y state_hash materializaban la carga completa (join gigante + query LIMIT 0 extra para las columnas) en cada llamada. Ahora hashean por filas con los mismos separadores y prefijos, alimentados desde un generador _dump_partes compartido con dump_canonico (que conserva su salida de texto para compatibilidad). Sandbox: GSH y hash_tabla de 4 tablas byte a byte identicos antes/despues; defect_log (el diario grande) 0,46s -> 0,38s y state_hash 0,06s -> 0,05s. Sin cambio de identidad: el GSH publicado no se mueve ni un bit.
+
+## ADR-HQ-HONESTIDAD-CHECKS — Sin checks fabricados: CAP-02 derivado con artefacto real, Sesion sin check inventado y propuestas paginadas
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** Tres fabricaciones de apariencia de check retiradas, medidas en el codigo vivo: (1) Sesion: al abrir una metrica el cliente fabricaba un objeto check con el id de la metrica como codigo y sha256 null; ahora abre el drawer sin check inventado (el propio drawer muestra SIN CHECK cuando no hay artefacto). (2) Catalogo CAP-02: el estado era green fijo con artifact null aunque el conteo era 22/23; ahora el estado se deriva del conteo (gap si no es N/N) y el artefacto es el MAPA_AB vigente con su sha real (mismo arreglo en criteria y debts, que citaban un MAPA_AB_1897 hardcoded). (3) La tabla de propuestas cortaba en 80 filas sin aviso dejando 74 invisibles de 154; ahora pagina de 80 en 80 con controles y total visible. Verificado por importacion directa del catalogo (capabilities 22/23 en gap con artifact MAPA_AB_2164 y sha real) y node --check en los tres archivos; el gateway en vivo tomara la logica nueva al reiniciarse (declarado, no se reinicia sin orden).
 
 ## ADR-HQ-IMPACT-1PASS — IMPACT-EVIDENCE en una pasada (sets precargados, spec parseada una vez)
 

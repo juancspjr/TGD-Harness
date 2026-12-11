@@ -1,0 +1,6 @@
+[CONFORME] node --check catalog/session/audit rc=0 los tres
+[CONFORME] catalog por importacion directa (sin reiniciar gateway): capabilities 22/23 status gap (antes green fabricado), criteria 313/314 gap, debts gap; los tres con artifact estado/MAPA_AB_2164.json y sha256 real 050544a0?
+[CONFORME] session.mjs ya no fabrica check: la metrica abre el drawer sin check (SIN CHECK honesto del propio drawer)
+[CONFORME] artefactos recertificados: VALIDATE_FINAL_V62.json y FARO_V62_FINAL.json (raiz estado) regenerados al GSH vivo a6e77659?; gateway /api/metrics los lee al momento
+[CONFORME] censo propuestas re-verificado: 154 archivos, 4 consumidas con sha coincidente, registro actualizado a 154/4/150 con fecha 2026-12-11
+BATERIA sandbox honestidad-checks: 2/2 conformes

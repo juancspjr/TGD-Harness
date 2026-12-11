@@ -107,6 +107,7 @@ export function render(ctx) {
         <thead><tr><th>sección</th><th>beneficio</th><th>elementos afectados</th><th>complejidad</th><th>premisas</th><th>condición</th><th>sha</th><th>fecha</th><th>etapa</th></tr></thead>
         <tbody id="proposals-rows"><tr><td colspan="9">leyendo propuestas…</td></tr></tbody>
       </table>
+      <div id="proposals-pager" class="row" style="margin-top:6px"></div>
     </details>
 
     <section class="section">
@@ -413,15 +414,31 @@ export function mount(host, ctx) {
 
   const propRows = host.querySelector('#proposals-rows');
   if (propRows) {
+    const pager = host.querySelector('#proposals-pager');
     api.proposals().then((r) => {
-      const rows = (r.items || []).slice(0, 80).map((i) => `<tr>
+      const all = r.items || [];
+      const PER = 80; let pag = 0;
+      const pintar = () => {
+        const rows = all.slice(pag * PER, (pag + 1) * PER).map((i) => `<tr>
         <td>${esc(i.seccion)}</td><td>${esc(i.beneficio)}</td>
         <td>${esc(i.elementos_afectados)}</td><td>${esc(i.complejidad)}</td>
         <td>${esc(i.premisas)}</td><td>${esc(i.condicion)}</td>
         <td><a href="/api/proposals" title="${esc(i.archivo)} · ${esc(i.cita_gobernada)}">${esc(String(i.sha256 || '').slice(0, 12))}</a></td>
         <td>${esc(i.fecha_declarada)} · ${esc(String(i.mtime || '').slice(0, 10))}</td>
         <td>${esc(i.etapa)}</td></tr>`).join('');
-      propRows.innerHTML = rows || '<tr><td colspan="9">sin propuestas declaradas</td></tr>';
+        propRows.innerHTML = rows || '<tr><td colspan="9">sin propuestas declaradas</td></tr>';
+        if (pager) {
+          const npag = Math.max(1, Math.ceil(all.length / PER));
+          pager.innerHTML = all.length
+            ? `<button type="button" class="btn ghost" id="prop-prev" ${pag === 0 ? 'disabled' : ''}>anterior</button>`
+              + `<span class="mono-s dim">página ${pag + 1} de ${npag} · ${all.length} propuestas</span>`
+              + `<button type="button" class="btn ghost" id="prop-next" ${pag >= npag - 1 ? 'disabled' : ''}>siguiente</button>`
+            : '';
+          pager.querySelector('#prop-prev')?.addEventListener('click', () => { pag = Math.max(0, pag - 1); pintar(); });
+          pager.querySelector('#prop-next')?.addEventListener('click', () => { pag = Math.min(npag - 1, pag + 1); pintar(); });
+        }
+      };
+      pintar();
     }).catch(() => { propRows.innerHTML = '<tr><td colspan="9">propuestas no disponibles; no se inventan columnas</td></tr>'; });
   }
 }

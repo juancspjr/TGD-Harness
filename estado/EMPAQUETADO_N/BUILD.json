@@ -1,14 +1,14 @@
 {
   "schema": "TGD_BUILD_FRESCO_V1",
-  "at": "2026-12-11T06:44:09Z",
-  "gsh": "a6e7765929fd25ebf4574bf7c0a8d349a26911ebe238f9957839cfa38799ab86",
-  "paquete": "estado/EMPAQUETADO_N/tgd_fresco_a6e7765929fd.zip",
-  "bytes": 4332157,
-  "sha256": "30f36a0a4a9198b8ea546378a487c5b3280c960732fb25c22b3841571142ec36",
-  "manifiesto_sha256": "6ffd4dbd87c1a0977eb1f785f35ad7efdc6071cf6625150efdfebd39a349e9cc",
+  "at": "2026-12-11T07:14:54Z",
+  "gsh": "53c1f000cbdcbe2d22d87cac59751d0502e1576e35bae8ab64d8c7d88773b058",
+  "paquete": "estado/EMPAQUETADO_N/tgd_fresco_53c1f000cbdc.zip",
+  "bytes": 4332609,
+  "sha256": "1e3ee1fd48e95f571a70aafe8a68540e82dc3eeba462980d24847ce59cb462f4",
+  "manifiesto_sha256": "dbdd18912c5ae4bd4c2f39b3ba9a37404593b1b305d275b81d5a6b1fa29a967c",
   "rebuild_reproducible": true,
   "frontend": {
-    "sha256": "e1d5dd77da557c11a57df039d096a616c18df7ec353a4aa544243a9f38b83aa4",
+    "sha256": "316ebccd40e69b4dc61d201170efdbacf3ddc73560c093ba58f2f41afcc207ce",
     "archivos": 77
   },
   "hijo": {

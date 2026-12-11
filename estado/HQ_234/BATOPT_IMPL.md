@@ -200,3 +200,65 @@ del Atlas para que los agentes conozcan dependencias obligatoriamente.
   mover el GSH (orden correcto: regen antes de declarar cierre).
 - Cierre: validate 72/72 VERDE (GSH a6e77659?), faro 0.9809, build
   30f36a0a4a9198b8 reproducible NO entrega.
+
+
+## Fase 5 (2026-12-11): confirmacion de riesgos residuales + recertificacion
+
+Veredicto por hipotesis del Propietario, medido en vivo (no de memoria):
+
+1. **Certificado atrasado / faro 0.0 ? CONFIRMADO en mecanismo, ya recertificando.**
+   El faro publicable exige bateria y juez en el GSH EXACTO vivo: tras FINAL11
+   (GSH a6e77659) el slice de honestidad (#2165) movio el GSH a 53c1f000 y el
+   faro CLI volvio a 0.0 con motivos BATERIA_OTRO_GSH + JUEZ_HISTORICO (medido
+   en este ciclo, no supuesto). Es una deuda estructural de sincronizacion:
+   cada changeset posterior a la bateria la invalida hasta re-correrla.
+   Recertificacion en curso: FINAL12 (102 casos) al GSH vivo; al terminar,
+   selle + regen dejan el faro en 0.9809 medido. El validate no se afecta.
+2. **Censo de propuestas ? CONFIRMADO y cerrado.** Habia 154 archivos (no 158:
+   confirmado por conteo), registro fechado 2026-12-06 con 148/4/144, y la
+   vista cortaba con slice(0,80) ocultando 74. Verificadas las 4 consumidas
+   (existen, sha256 coincide): registro actualizado a **154/4/150** con fecha
+   2026-12-11 y paginacion real en Auditora (80/pagina con controles y total).
+3. **Checks sinteticos con sha nulo ? CONFIRMADO y retirado (#2165).**
+   session.mjs fabricaba un check {code: id-metrica, sha256: null} al abrir el
+   drawer; catalog.mjs daba CAP-02 en green fijo con artifact/sha null pese a
+   contar 22/23. Ahora: Sesion abre sin check inventado (el drawer muestra
+   SIN CHECK) y CAP-02 deriva su estado del conteo (22/23 -> gap) con el
+   artefacto MAPA_AB vigente y su sha real (probado por importacion directa:
+   criteria 313/314 gap, capabilities 22/23 gap, debts gap, todos con
+   artifact estado/MAPA_AB_2164.json y sha 050544a0?). El gateway en vivo
+   tomara la logica nueva al reiniciarse (no se reinicio sin orden).
+4. **Handoff con retraso ? PARCIAL.** El campo fecha seguia en 2026-12-07
+   (corregido a 2026-12-11); el campo gsh ya estaba en el vivo a6e77659 tras
+   FINAL11 y ahora se actualiza a 53c1f000 en este cierre. Los bloques de
+   compactacion historicos conservan sus GSH de su fecha por diseno.
+5. **Git sucio ? CONFIRMADO en magnitud.** HEAD commiteado y pusheado
+   (verificado por ls-remote), pero el arbol sigue con miles de entradas sin
+   rastrear (medido ~7701 lineas de status: borrados de raiz historicos y
+   evidencia/validaciones de sesiones). La BD es el registro limpio; el git
+   es la copia de transporte. Triage sigue pendiente si se quiere repo limpio.
+6. **JEV: el mecanismo trabaja; hoy el proveedor real no esta configurado.**
+   jev_evaluations: 13 (6 analogas z-ai-chat OK, 4 sin_configurar, 3 http_error
+   contra typesafe/jev-1.14). jev_receipts_v2: **81 recibos reales** servidos
+   por typesafe/jev-1.14-20261014 entre 2026-11-26 y 2026-12-02 (todos con
+   2 criterios): el endpoint real SI trabajo en esa ventana. Hoy
+   TGD_JEV_API_KEY y TGD_JEV_TTL_S estan AUSENTES del entorno (verificado por
+   nombre, sin mostrar valores) y OPENROUTER_API_KEY si esta presente: el
+   camino vigente es analogico/fail-open declarado (banda JEV_NO_DISPONIBLE,
+   veredicto APROBADO con salvedad), nunca un verde inventado. Para volver al
+   proveedor real basta reponer TGD_JEV_API_KEY en el entorno del lanzador.
+7. **Variables protegidas en el frontend para modelos (propuesta evaluada).**
+   Una apikey JAMAS debe vivir en el frontend: todo lo que el navegador puede
+   leer es extraible (devtools/red), sin excepcion por ?protegido? en la UI.
+   Diseno correcto: secretos solo en el host (variables de entorno del
+   gateway/motor, nunca en archivos del repo), y la seccion de configuracion
+   en pantalla muestra SOLO estado no secreto (proveedor, modelo solicitado/
+   servido, configurado si/no, TTL) leyendo el entorno en el gateway sin
+   exponer valores; escribir configuracion desde la UI seria una via de
+   escritura nueva que rompe el monitor read-only (405): se edita el archivo/
+   entorno y se reinicia, como hoy TGD_CLAVE_RAIZ. Los modelos de agentes y
+   subagentes los elige el IDE/harness (fuera de TGD); el modelo de JEV es
+   configuracion del motor (TGD_JEV_API_KEY + TTL), declarada en el entorno.
+   Recomendacion: no implementar escritura de secretos desde el frontend;
+   si se quiere, un slice de solo-lectura de estado (proveedor/modelo/configurado)
+   en Sesion/Configuracion, sin campos de clave.

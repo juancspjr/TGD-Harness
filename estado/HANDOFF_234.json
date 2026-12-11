@@ -2,8 +2,8 @@
   "schema": "TGD_HANDOFF_V1",
   "fase": "F22-Q-V60 ? ciclo propio, chat?puerta y paquete fresco",
   "desde": "estado/CIERRE_234.md",
-  "fecha": "2026-12-07",
-  "gsh": "a6e7765929fd25ebf4574bf7c0a8d349a26911ebe238f9957839cfa38799ab86",
+  "fecha": "2026-12-11",
+  "gsh": "53c1f000cbdcbe2d22d87cac59751d0502e1576e35bae8ab64d8c7d88773b058",
   "validate": "VERDE 72/72",
   "hijo_restore": "53/53",
   "estado_previo": {
@@ -233,7 +233,8 @@
     2161,
     2162,
     2163,
-    2164
+    2164,
+    2165
   ],
   "correccion": {
     "changeset_id": 2062,
@@ -274,7 +275,7 @@
     "molde": "Instalacion fresca medida desde staging: rc=0, pared negativa cazada + positiva aplicada, refuerzos R1-R8 VERDE, microtest 9/9. Hijos existentes sin cambios.",
     "nota": "Bloque siguiente original conservado; se anade esta correccion, no se reescribe el historial."
   },
-  "bateria_v62_final": "102/102 conformes RE-EJECUTADA post-BATOPT (BATERIA_V62_FINAL11.log sha256 d5c4b1fbf6342555fe4e1bef702fec8b48cf186e2e41c695f6db062d221ef738)",
+  "bateria_v62_final": "102/102 conformes RE-EJECUTADA post-BATOPT (BATERIA_V62_FINAL12.log sha256 55e16a474b015ffbf7ed8f55555d1b4953fddffd3c4eefc4a4e9f889d45f3fa7)",
   "correccion_v62_mejoras": {
     "changesets": [
       2091,
@@ -358,8 +359,8 @@
     "nota": "Bloque siguiente original conservado intacto; esta compactacion resume el estado vivo verificado al 2026-12-10. Repo local: ~7600 entradas fuera de commits (instalaciones de prueba en estado/, proofs sueltos, custodia/, zips raiz) ? triage pendiente si se quiere repo limpio."
   },
   "compactacion_batopt": {
-    "gsh_vivo": "a6e7765929fd25ebf4574bf7c0a8d349a26911ebe238f9957839cfa38799ab86",
-    "bateria": "102/102 FINAL11 sha d5c4b1fbf6342555fe4e1bef702fec8b48cf186e2e41c695f6db062d221ef738 pared 904.2s suma 1419.0 mediana 9.7s",
+    "gsh_vivo": "53c1f000cbdcbe2d22d87cac59751d0502e1576e35bae8ab64d8c7d88773b058",
+    "bateria": "102/102 FINAL12 sha 55e16a474b015ffbf7ed8f55555d1b4953fddffd3c4eefc4a4e9f889d45f3fa7 pared 861.7s suma 1400.2 mediana 10.4s",
     "aplicado": "BATOPT #2138-#2146 + molde #2147/#2156/#2159 + deps #2148 + OBS-2 #2150 + arbitro #2151-2154 + atlas #2155 + Rust #2157/#2158",
     "evaluado_sin_aplicar": [
       "S4 solo-audit: 0 sitios convertibles sin perder amplitud/evidencia (reproducir_* y conteos totales quedan FULL)",
@@ -373,13 +374,14 @@
       "hijo en vivo NO arrancado",
       "molde instalador: sincronizar cuando se autorice (los hijos no heredan solos)"
     ],
-    "molde": "sincronizado #2147/#2156/#2159/#2164 (nucleo==vivo; hijo fresco temporal 72/72 en cada ronda; hijo real sin encender)",
-    "custodia": "H-G4 riesgo aceptado registrado; H-G5 copia en TGD_CUSTODIA verificada sha da48866d?, drill pendiente",
-    "atlas_deps": "tgd_deps #2148 + Atlas #2155 + MWG tablas #2163 (guia responsive-table aplicada)",
-    "rust_go_ancla": "Rust #2157/#2158 + Go #2160/#2161 gobernados canary (P39/P40, 102 casos); ancla por perfil #2162 (DOMINIO_EXTRAER_RAICES, puerta abierta por lenguaje)",
-    "frontend_eval": "FRONTEND_STACK_EVAL.md: React/Astro/Svelte/Solid/Vue evaluados para hijos (sin migrar vanilla del taller), MWG criterio, A2UI contrato renderer futuro, Liquid Glass/Xcode solo dominio Apple",
-    "validate_final": "72/72 VERDE GSH a6e7765929fd25ebf4574bf7c0a8d349a26911ebe238f9957839cfa38799ab86",
-    "faro": "0.9809 VERDE motivos []",
-    "build": "30f36a0a4a9198b8 (reproducible, NO entrega)"
+    "molde": "sincronizado #2147/#2156/#2159/#2164 (hijo fresco temporal 72/72 en cada ronda; hijo real sin encender)",
+    "custodia": "H-G4 riesgo aceptado registrado; H-G5 copia verificada sha da48866d? en TGD_CUSTODIA, drill pendiente",
+    "atlas_deps": "tgd_deps #2148 + Atlas #2155 + MWG #2163; honestidad checks #2165 (CAP-02 derivado, sin check fabricado en Sesion, paginacion propuestas)",
+    "rust_go_ancla": "Rust #2157/#2158 + Go #2160/#2161 gobernados; ancla por perfil #2162 (DOMINIO_EXTRAER_RAICES)",
+    "frontend_eval": "FRONTEND_STACK_EVAL.md sin migrar vanilla; MWG criterio vigente",
+    "validate_final": "72/72 VERDE GSH 53c1f000cbdcbe2d22d87cac59751d0502e1576e35bae8ab64d8c7d88773b058 (post FINAL12+regen)",
+    "faro": "0.9809 VERDE publicable motivos [] (artefacto estado/FARO_V62_FINAL.json; gateway lo muestra publicable)",
+    "build": "1e3ee1fd48e95f57 (reproducible, NO entrega)",
+    "pendiente_gateway": "reiniciar gateway 7433 para ver CAP-02 corregido en vivo (logica ya gobernada #2165 y probada por importacion directa)"
   }
 }
