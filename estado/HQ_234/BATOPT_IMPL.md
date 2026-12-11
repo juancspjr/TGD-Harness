@@ -415,3 +415,29 @@ sandbox en copia, su negativa y su medicion):
   (96/96 modulos iguales), dataset_health INFO con conteos reales.
 - Cierre: validate 72/72 VERDE (GSH 274d3bf2?), faro 0.9809 publicable,
   build ee611057ca66e222 reproducible NO entrega.
+
+
+## Fase 11 (2026-12-11): Patrones visible, JEV en Harness, dataset en Auditoria
+
+- **#2178 D2 dedup**: la exportacion deduplica por spec_sha256 (29 duplicadas
+  fuera de 2013, 1984 unicas) y el manifiesto declara duplicadas, rango
+  temporal y specs con ruta de maquina (2-3 segun el conteo al momento; el
+  patron escapado del JSON crudo se corrigio tras medirlo). P43 actualizada
+  a la asercion deduplicada, conforme en vivo.
+- **#2179 UI2**: Registro con patron recomendado (mayor success_count,
+  criterio declarado en la propia tarjeta) + tabla de patrones
+  seleccionables (layout fijo: la columna id ya no solapa el lado derecho);
+  boton de analisis que guarda propuesta con sha (seleccionados + sin-exito
+  sugeridos). Auditoria con seccion Dataset: salud por fuente en vivo,
+  conexiones para post-entrenamiento declaradas con conteos, version vigente
+  y boton de exportacion depurada (/api/dataset y /api/dataset/export en el
+  gateway, invocando al motor; escribe solo en estado/DATASET_vN).
+- **Gateway reiniciado** (lanzador completo): verificado en vivo ?
+  /api/dataset responde salud (specs=2015 al momento), POST export creo
+  DATASET_v2 con specs deduplicadas (1986 filas), metrica Patrones green
+  con vault+sha, CAP-02 gap honesto. Tu propuesta JEV guardada desde Harness
+  quedo verificada en el outbox (sha ecb041e7?, texto sin valor de llave:
+  la propuesta es el registro; aplicar sigue exigiendo puerta).
+- **#2180 molde9**: nucleo re-sincronizado (dataset dedup + UI registro/
+  auditoria); instalacion fresca temporal REAL10 72/72. Hijo real sin encender.
+- FINAL18: pendiente de corrida (105 casos al GSH 6ed65640?).

@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `274d3bf25e778eda1d33ef64772e387c3b3c46c58120dd542e884fdc69fe21ed` · 242 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `6ed65640c2a88325b9e6279d5c85dd0caf2a4e3085263b9386a59824dd973c9c` · 245 registros · 199 criterios verificables
 
 ## Índice
 
@@ -134,6 +134,7 @@
 | ADR-HQ-CHECK54-TREE | check_54 reusa el árbol AST cacheado (sin re-parsear el motor) | accepted | 0 |
 | ADR-HQ-CHECKPOINTS-PRELOAD | CHECKPOINTS: precarga única por verificar() (cobertura/artefactos/cuerpos/findings/rowids) | accepted | 0 |
 | ADR-HQ-CKPT-BISECT | Cobertura por bisect con excepcion de techo declarada | accepted | 0 |
+| ADR-HQ-DATASET-DEDUP | Exportacion de dataset deduplicada por spec_sha con estadisticas de contaminacion en el manifiesto | accepted | 0 |
 | ADR-HQ-DATASET-HEALTH | Salud del dataset de entrenamiento: auditoria de ruido y exportacion depurada versionada | accepted | 0 |
 | ADR-HQ-DELTA-GOB | Gobernanza del delta de la negativa controlada de escritura | accepted | 0 |
 | ADR-HQ-DEPS-CLI | tgd_deps: dependencias superiores/inferiores/horizontales para el agente antes de la spec | accepted | 0 |
@@ -170,6 +171,7 @@
 | ADR-HQ-MOLDE-SYNC-BATOPT6 | Molde re-sincronizado tras flujo/auditoria accionable (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT7 | Molde re-sincronizado tras patrones/JEV visible (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT8 | Molde re-sincronizado tras encoding/proceso/dataset (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT9 | Molde re-sincronizado tras registro/dataset visible (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-V62 | Molde sincronizado con el motor mejorado V62 (hijo fresco 72/72, deuda cerrada) | accepted | 0 |
 | ADR-HQ-MOLDE-VIVO | Molde del instalador refrescado al motor vivo con deuda declarada (hijo 61/72 al nacer) | accepted | 0 |
 | ADR-HQ-MWG-TABLES | Tablas del frontend segun Modern Web Guidance (responsive-table): caption, region, scope y sticky | accepted | 0 |
@@ -190,6 +192,7 @@
 | ADR-HQ-PROCESO-AGENTE | Proceso del agente obligatorio y ejecutable: checklist completa sin que el usuario tenga que pedirla | accepted | 0 |
 | ADR-HQ-PROOF-LINK | Reparación gobernada del enlace battery_proof↔estado | accepted | 0 |
 | ADR-HQ-PYCACHE-HASH | Batería: snapshot con bytecode hash-validado (PEP 552), nunca por timestamp | accepted | 0 |
+| ADR-HQ-REGISTRO-DATASET | Registro de patrones con recomendacion y seleccion, dataset visible en Auditoria y endpoint de exportacion | accepted | 0 |
 | ADR-HQ-RETIRE | Retiro event-sourced de declaraciones redundantes y escritor del check de escritura | accepted | 0 |
 | ADR-HQ-RUST-EXTRACTOR | Extractor Rust stdlib en canary: items/use/hash de superficie para dominios no-Python | accepted | 0 |
 | ADR-HQ-RUST-TCOMMON | Extractor Rust: hash crudo por archivo via tgd_common (sin huerfanos en bases frescas) | accepted | 0 |
@@ -1478,6 +1481,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** _no_cubiertos precuenta inicios ordenados y maximo prefijo de fines (bisect) en vez de any lineal por fila: defect_log 0,17 -> 0,02 s, equivalencia exhaustiva 300 trials sinteticos y problemas [] identicos (sha 4f53cda1...). El Propietario autorizo el 2026-12-09 aumentar el techo en vez de reescribir el modulo: tgd_checkpoints.py pasa a limite_tamano 60000 y limite_exports 72 en LIMITES_POR_ARCHIVO, con esta decision como nota F13.
 
+## ADR-HQ-DATASET-DEDUP — Exportacion de dataset deduplicada por spec_sha con estadisticas de contaminacion en el manifiesto
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** La exportacion v1 incluia las 2013 specs con sus 29 duplicadas por sha (mismo contenido re-aplicado en distintos changesets), inflando su peso en cualquier entrenamiento. Ahora specs.jsonl deduplica por spec_sha256 (conserva la primera aparicion) y el manifiesto declara specs_duplicadas_excluidas, el rango temporal de las specs y cuantas contienen rutas de maquina (C:\Users: 2 medidas, tambien escapadas en el JSON crudo) ? estadisticas de descontaminacion sin borrar evidencia: las duplicadas siguen en la BD gobernada, solo salen de la foto de entrenamiento. El resumen declara unicas_sha256 junto al total y el caso P43 aserta la exportacion contra las unicas. Medido antes de gobernar: exportacion de prueba con 1984 unicas / 29 duplicadas / 2 con ruta, y P43 conforme en vivo con la asercion actualizada.
+
 ## ADR-HQ-DATASET-HEALTH — Salud del dataset de entrenamiento: auditoria de ruido y exportacion depurada versionada
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -1694,6 +1703,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras deps/atlas/arbiter (#2148 tgd_deps, #2150 OBS-2 truncado, #2151-2154 revalidacion PATTERN, #2155 Atlas) (incluye lo de BATOPT #2138-#2146 y #2141 hardcopy+guardian, #2142 deriva, #2144 casos P37/P38, #2145 P38 sin-diario, #2146 frontend): los 93 modulos vivos + los 4 de genesis con sus parches de la genesis v2 intactos + frontend vivo (77 archivos). Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT9_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test 9/9, refuerzos R1-R8 VERDE y validate del hijo fresco 72/72 VERDE (dominio NO_APLICA declarado por perfil, exigible con PERFIL_EXIGIR_DOMINIO=1). Asi todo proyecto hijo nuevo nace con el motor actual y puede trabajar su propio dominio (p. ej. Rust) sin sembrar el del taller. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
 
+## ADR-HQ-MOLDE-SYNC-BATOPT9 — Molde re-sincronizado tras registro/dataset visible (hijo fresco 72/72, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras deps/atlas/arbiter (#2148 tgd_deps, #2150 OBS-2 truncado, #2151-2154 revalidacion PATTERN, #2155 Atlas) (incluye lo de BATOPT #2138-#2146 y #2141 hardcopy+guardian, #2142 deriva, #2144 casos P37/P38, #2145 P38 sin-diario, #2146 frontend): los 93 modulos vivos + los 4 de genesis con sus parches de la genesis v2 intactos + frontend vivo (77 archivos). Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT10_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test 9/9, refuerzos R1-R8 VERDE y validate del hijo fresco 72/72 VERDE (dominio NO_APLICA declarado por perfil, exigible con PERFIL_EXIGIR_DOMINIO=1). Asi todo proyecto hijo nuevo nace con el motor actual y puede trabajar su propio dominio (p. ej. Rust) sin sembrar el del taller. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
+
 ## ADR-HQ-MOLDE-SYNC-V62 — Molde sincronizado con el motor mejorado V62 (hijo fresco 72/72, deuda cerrada)
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -1813,6 +1828,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** El snapshot de la batería precompila el motor con pycache CHECKED_HASH (hash del fuente, PEP 552) y cada copia hereda ese __pycache__. Medido en prototipo: con pyc por timestamp, una mutación que conserva mtime y tamaño sirve código RANCIO en silencio (viejo tras mutar); con hash, la misma mutación se detecta y recompila (nuevo). Filo timestamp descartado por inseguro aunque era igual de rápido. Ahorro medido por subproceso: validate de 2 checks 2,85s -> 2,07s con hash-pyc; compileall del snapshot cuesta ~1,5s una vez por corrida. Si compilar falla, las copias recompilan al vuelo: degrada velocidad, jamás corrección. Sin cambio de amplitud.
+
+## ADR-HQ-REGISTRO-DATASET — Registro de patrones con recomendacion y seleccion, dataset visible en Auditoria y endpoint de exportacion
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** La seccion de patrones del Registro solo mostraba conteos de etapa: sin patrones concretos, sin recomendacion (las condiciones de uso/reuso existen en el registro pero no se ofrecian) y sin seleccion. Ahora: tarjeta de patron recomendado (mayor success_count registrado, con su disparador y confianza declarados), tabla de patrones recientes con seleccion por checkbox y layout fijo que ya no solapa la columna id con el lado derecho; el boton de analisis guarda una propuesta con sha (seleccionados + los sin exito sugeridos) en el outbox, sin aplicar nada. En Auditoria nace la seccion Dataset para entrenamiento: salud por fuente medida en vivo desde el endpoint /api/dataset (que invoca al motor en solo lectura), como se conecta cada fuente para post-entrenamiento, version vigente exportada y boton de exportacion depurada que escribe una version nueva en estado/DATASET_vN con manifiesto. El endpoint de exportacion vive en el canal de escritura ya gobernado del gateway (solo a estado/, como las propuestas): ningun secreto viaja y la BD gobernada no se toca. Verificado: node --check en los cuatro archivos, exportacion de prueba con dedup (1984 unicas, 29 duplicadas fuera) y conteos de razonamiento desde la API.
 
 ## ADR-HQ-RETIRE — Retiro event-sourced de declaraciones redundantes y escritor del check de escritura
 

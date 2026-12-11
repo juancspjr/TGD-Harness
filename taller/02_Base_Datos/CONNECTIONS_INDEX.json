@@ -183,7 +183,7 @@
    "lectores": {
     "tgd_capability_check.py": 2,
     "tgd_common.py": 1,
-    "tgd_dataset_health.py": 3,
+    "tgd_dataset_health.py": 4,
     "tgd_diagnostic_check.py": 2,
     "tgd_generate_estado.py": 1,
     "tgd_graph.py": 1,

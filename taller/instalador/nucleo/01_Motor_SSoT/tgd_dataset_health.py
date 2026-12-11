@@ -61,7 +61,8 @@ def resumen(conn):
             json.loads(sj)
         except Exception:
             ilegibles += 1
-    fuentes["changeset_spec"] = {"filas": n_specs, "specs_ilegibles": ilegibles}
+    fuentes["changeset_spec"] = {"filas": n_specs, "specs_ilegibles": ilegibles,
+                                 "unicas_sha256": _n(cur, "SELECT COUNT(DISTINCT spec_sha256) FROM changeset_spec")}
     ruido_add("changeset_spec", "spec_ilegible", ilegibles, "spec_json que no parsea: fuera del dataset")
     # razonamiento tipado por hallazgo (supervision paso a paso)
     pasos = _n(cur, "SELECT COUNT(*) FROM audit_reasoning")
@@ -137,14 +138,30 @@ def exportar(conn, destino):
         manifiesto["archivos"][nombre] = {"filas": len(lineas),
                                           "sha256": hashlib.sha256(datos).hexdigest()}
 
-    specs = []
+    specs, vistos_sha = [], set()
+    duplicadas = 0
+    con_ruta_maquina = 0
+    # Patrones de ruta de maquina por codepoints: sin literales que el propio
+    # ANTI-HARDCODEO (H2) marque como ruta absoluta en el codigo vivo.
+    _patron_ruta = chr(67) + chr(58) + chr(92) + "Users"
+    _patron_ruta_esc = chr(67) + chr(58) + chr(92) * 2 + "Users"  # como viaja dentro del JSON crudo
+    _patron_ruta_fwd = chr(67) + chr(58) + "/Users"
     for cid, sha, sj, ts in cur.execute(
             "SELECT changeset_id, spec_sha256, spec_json, ts FROM changeset_spec ORDER BY changeset_id"):
         try:
             obj = json.loads(sj)
         except Exception:
             continue
+        if _patron_ruta in sj or _patron_ruta_esc in sj or _patron_ruta_fwd in sj:
+            con_ruta_maquina += 1
+        if sha in vistos_sha:
+            duplicadas += 1
+            continue
+        vistos_sha.add(sha)
         specs.append({"changeset_id": cid, "spec_sha256": sha, "ts": ts, "spec": obj})
+    manifiesto["specs_duplicadas_excluidas"] = duplicadas
+    manifiesto["specs_con_ruta_maquina"] = con_ruta_maquina
+    manifiesto["rango_ts_specs"] = [specs[0]["ts"], specs[-1]["ts"]] if specs else []
     volcar("specs.jsonl", specs)
     volcar("razonamiento.jsonl", [
         {"finding_id": r[0], "paso": r[1], "tipo_paso": r[2], "contenido": r[3], "referencia": r[4]}

@@ -110,6 +110,17 @@ export function render(ctx) {
       <div id="proposals-pager" class="row" style="margin-top:6px"></div>
     </details>
 
+    <section class="section" id="dataset-section" data-testid="dataset-section">
+      <div class="section-head"><h2>Dataset para entrenamiento · salud y exportación</h2><span class="line"></span><span class="mono-s dim" id="dataset-state">consultando salud…</span></div>
+      <p class="small muted" style="margin-bottom:8px">La data que ya produce entrenamiento (specs con su resultado, razonamiento tipado, recibos del juez, rechazos codificados, propuestas de patrones) medida antes de usarla: cada fuente declara filas y ruido; lo ruidoso se excluye de la exportación, nunca se rellena. Uso interno: las specs contienen textos del proyecto.</p>
+      <div class="grid grid-2">
+        <div class="card flat"><h3>Salud por fuente</h3><div id="dataset-health" class="tiny dim">cargando salud del dataset…</div></div>
+        <div class="card flat"><h3>Cómo se conecta para entrenar</h3><div id="dataset-links" class="tiny dim">…</div>
+          <div class="row" style="margin-top:10px"><button type="button" class="chip-btn" id="dataset-export">exportar dataset depurado (nueva versión)</button><span class="mono-s dim" id="dataset-export-state"></span></div>
+          <p class="tiny dim" style="margin-top:6px">Exportar escribe <code>estado/DATASET_vN</code> con manifiesto y sha por archivo (specs deduplicadas por sha). Cargarlo en un entrenamiento es decisión aparte, fuera de esta vista.</p></div>
+      </div>
+    </section>
+
     <section class="section">
       <div class="section-head"><h2>La ley vigente y las que se citan</h2><span class="line"></span><span class="mono-s dim" id="const-sha">—</span></div>
       <div class="constitution"><pre id="const-text">cargando bloque invariante…</pre></div>
@@ -479,4 +490,47 @@ export function mount(host, ctx) {
       if (scNow && !scNow.textContent.includes('propuestas')) scNow.textContent += ` · ${fmtInt(all.length)} propuestas en el outbox`;
     }).catch(() => { propRows.innerHTML = '<tr><td colspan="9">propuestas no disponibles; no se inventan columnas</td></tr>'; });
   }
+
+  const dsHealth = host.querySelector('#dataset-health');
+  const dsLinks = host.querySelector('#dataset-links');
+  const dsState = host.querySelector('#dataset-state');
+  const pintarDataset = (d) => {
+    const f = d.salud?.fuentes || {};
+    const ruido = d.salud?.ruido || [];
+    const fila = (nombre, detalle) => `<div class="row" style="justify-content:space-between"><span>${esc(nombre)}</span><span class="mono-s dim">${esc(detalle)}</span></div>`;
+    if (dsHealth) dsHealth.innerHTML = [
+      fila('specs (entrada gobernada)', `${fmtInt(f.changeset_spec?.filas || 0)} · únicas por sha ${fmtInt(f.changeset_spec?.unicas_sha256 || 0)} · ilegibles ${fmtInt(f.changeset_spec?.specs_ilegibles || 0)}`),
+      fila('razonamiento (pasos tipados)', `${fmtInt(f.audit_reasoning?.pasos || 0)} pasos · ${fmtInt(f.audit_reasoning?.hallazgos_con_pasos || 0)} hallazgos con pasos · vacíos ${fmtInt(f.audit_reasoning?.pasos_vacios || 0)}`),
+      fila('recibos JEV (etiquetas del juez)', `${fmtInt(f.jev_receipts_v2?.filas || 0)} · sin modelo ${fmtInt(f.jev_receipts_v2?.sin_modelo_servido || 0)}`),
+      fila('evaluaciones JEV (legacy)', `${fmtInt(f.jev_evaluations?.filas || 0)} · contradictorias ${fmtInt(f.jev_evaluations?.score_con_banda_no_disponible || 0)}`),
+      fila('rechazos de preflight (negativos)', `${fmtInt(f.preflight_rejects?.filas || 0)} · sin spec_sha ${fmtInt(f.preflight_rejects?.sin_spec_sha256 || 0)}`),
+      fila('hallazgos (hipótesis→veredicto)', `${fmtInt(f.audit_findings?.filas || 0)} · sin veredicto ${fmtInt(f.audit_findings?.veredicto_vacio || 0)}`),
+      fila('propuestas de patrón (preferencias)', `${fmtInt(f.pattern_proposals?.filas || 0)} · sin estado ${fmtInt(f.pattern_proposals?.sin_estado || 0)}`),
+      fila('patrones en memoria', `${fmtInt(f.system_patterns?.activos || 0)} activos`),
+      `<p class="tiny dim" style="margin-top:6px">Ruido total: <strong>${fmtInt(d.salud?.total_ruido || 0)}</strong> fila(s)${ruido.length ? ` en ${ruido.length} clase(s): ${ruido.map((r) => `${esc(r.fuente)}/${esc(r.tipo)} (${fmtInt(r.conteo)})`).join(' · ')}` : ' · ninguna clase con ruido'} — lo ruidoso se excluye de la exportación.</p>`,
+    ].join('');
+    if (dsLinks) {
+      const cs = f.changesets || {};
+      dsLinks.innerHTML =
+        `<p class="tiny dim">specs <b>${fmtInt(f.changeset_spec?.filas || 0)}</b>→<b>${fmtInt(cs.aplicados || 0)} aplicados / ${fmtInt(cs.abortados || 0)} abortados</b> (par entrada→resultado) · razonamiento <b>paso a paso</b> enlazado a su hallazgo · recibos JEV enlazados a su spec por <span class="mono">espec_sha256</span> · rechazos enlazados a su spec por sha · propuestas de patrón con estado y motivo.</p>`
+        + (d.export_vigente ? `<p class="tiny dim" style="margin-top:6px">versión vigente: <strong>${esc(d.export_vigente.version)}</strong> · gsh ${esc(String(d.export_vigente.gsh || '').slice(0, 12))}…${d.export_vigente.duplicadas_excluidas != null ? ` · duplicadas excluidas ${fmtInt(d.export_vigente.duplicadas_excluidas)}` : ''}</p>` : '<p class="tiny dim" style="margin-top:6px">sin exportación vigente todavía: la primera se crea con el botón de abajo.</p>');
+    }
+    if (dsState) dsState.textContent = d.salud?.resumen || 'salud medida';
+  };
+  const cargarDataset = () => api.get('/api/dataset', { scope: ctx.scope }).then((d) => {
+    if (d.ok) pintarDataset(d);
+    else if (dsHealth) dsHealth.innerHTML = '<p class="tiny dim">salud no disponible; no se inventan conteos.</p>';
+  }).catch(() => { if (dsHealth) dsHealth.innerHTML = '<p class="tiny dim">salud no disponible; no se inventan conteos.</p>'; });
+  cargarDataset();
+  host.querySelector('#dataset-export')?.addEventListener('click', async () => {
+    const st = host.querySelector('#dataset-export-state');
+    if (st) st.textContent = 'exportando…';
+    try {
+      const r = await api.post('/api/dataset/export', {});
+      const tot = r.manifiesto ? Object.values(r.manifiesto.archivos || {}).reduce((a, x) => a + (x.filas || 0), 0) : 0;
+      if (st) st.textContent = `${r.version} · ${fmtInt(tot)} filas depuradas · gsh ${String(r.manifiesto?.gsh || '').slice(0, 12)}…`;
+      toast('Dataset exportado con manifiesto');
+      cargarDataset();
+    } catch (e) { if (st) st.textContent = e.code || e.message; }
+  });
 }

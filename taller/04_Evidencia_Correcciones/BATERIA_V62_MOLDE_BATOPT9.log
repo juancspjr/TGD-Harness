@@ -1,0 +1,3 @@
+[CONFORME] instalacion fresca desde el nucleo REAL10 (molde9: dataset dedup + UI registro/auditoria ya en nucleo): rc=0, micro-test 9/9, refuerzos VERDE, validate hijo 72/72 VERDE (gsh hijo 2ad9dbab88a36ecab0664588898a5d248ff7ec7f5746eaefd3cf46a1a551b9ea)
+[CONFORME] nucleo: 100 modulos (96 vivos + 4 genesis); hijo real sin encender (orden expresa)
+BATERIA sandbox molde9 BATOPT: hijo-72/72

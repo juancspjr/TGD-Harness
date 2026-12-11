@@ -895,8 +895,9 @@ def _p43_dataset_health():
         db2.close()
         filas_rec = man["archivos"].get("recibos_jev.jsonl", {}).get("filas", -1)
         filas_spec = man["archivos"].get("specs.jsonl", {}).get("filas", -1)
+        unicas = r0["fuentes"]["changeset_spec"].get("unicas_sha256", base_specs)
         ok = bool(base_specs > 0 and caza_recibo and caza_paso
-                  and filas_spec == base_specs and filas_rec >= 0)
+                  and filas_spec == unicas and filas_rec >= 0)
         return ok, (f"dataset: base specs={base_specs}, ruido plantado cazado (recibo sin modelo: {caza_recibo}, "
                     f"paso vacio: {caza_paso}), exportacion specs={filas_spec} recibos={filas_rec} con manifiesto")
     finally:

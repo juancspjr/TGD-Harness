@@ -3,7 +3,7 @@
   "fase": "F22-Q-V60 ? ciclo propio, chat?puerta y paquete fresco",
   "desde": "estado/CIERRE_234.md",
   "fecha": "2026-12-11",
-  "gsh": "274d3bf25e778eda1d33ef64772e387c3b3c46c58120dd542e884fdc69fe21ed",
+  "gsh": "6ed65640c2a88325b9e6279d5c85dd0caf2a4e3085263b9386a59824dd973c9c",
   "validate": "VERDE 72/72",
   "hijo_restore": "53/53",
   "estado_previo": {
@@ -246,7 +246,10 @@
     2174,
     2175,
     2176,
-    2177
+    2177,
+    2178,
+    2179,
+    2180
   ],
   "correccion": {
     "changeset_id": 2062,
@@ -287,7 +290,7 @@
     "molde": "Instalacion fresca medida desde staging: rc=0, pared negativa cazada + positiva aplicada, refuerzos R1-R8 VERDE, microtest 9/9. Hijos existentes sin cambios.",
     "nota": "Bloque siguiente original conservado; se anade esta correccion, no se reescribe el historial."
   },
-  "bateria_v62_final": "105/105 conformes RE-EJECUTADA post-BATOPT (BATERIA_V62_FINAL17.log sha256 19aa04850eaaf4ab49abf97678f2228f6c450ff6c36ab53d1a94f0169702bd88)",
+  "bateria_v62_final": "105/105 conformes RE-EJECUTADA post-BATOPT (BATERIA_V62_FINAL18.log sha256 038ef3d6aeabad817e3b8e9ac332ed484e0fa2611a355a01b9d54f4b49b08e0b)",
   "correccion_v62_mejoras": {
     "changesets": [
       2091,
@@ -371,8 +374,8 @@
     "nota": "Bloque siguiente original conservado intacto; esta compactacion resume el estado vivo verificado al 2026-12-10. Repo local: ~7600 entradas fuera de commits (instalaciones de prueba en estado/, proofs sueltos, custodia/, zips raiz) ? triage pendiente si se quiere repo limpio."
   },
   "compactacion_batopt": {
-    "gsh_vivo": "274d3bf25e778eda1d33ef64772e387c3b3c46c58120dd542e884fdc69fe21ed",
-    "bateria": "105/105 FINAL17 sha 19aa04850eaaf4ab49abf97678f2228f6c450ff6c36ab53d1a94f0169702bd88 pared 984.6s suma 1630.4 mediana 13.8s",
+    "gsh_vivo": "6ed65640c2a88325b9e6279d5c85dd0caf2a4e3085263b9386a59824dd973c9c",
+    "bateria": "105/105 conformes FINAL9 sha 038ef3d6aeabad817e3b8e9ac332ed484e0fa2611a355a01b9d54f4b49b08e0b (log en taller/04_Evidencia_Correcciones/BATERIA_V62_FINAL18.log)",
     "aplicado": "BATOPT #2138-#2146 + molde #2147/#2156/#2159 + deps #2148 + OBS-2 #2150 + arbitro #2151-2154 + atlas #2155 + Rust #2157/#2158",
     "evaluado_sin_aplicar": [
       "S4 solo-audit: 0 sitios convertibles sin perder amplitud/evidencia (reproducir_* y conteos totales quedan FULL)",
@@ -385,20 +388,6 @@
       "remoto tgd sin forzar",
       "hijo en vivo NO arrancado",
       "molde instalador: sincronizar cuando se autorice (los hijos no heredan solos)"
-    ],
-    "molde": "sincronizado #2147/#2156/#2159/#2164/#2167/#2171/#2177 (hijo fresco temporal 72/72 en cada ronda; hijo real sin encender)",
-    "custodia": "H-G4 riesgo aceptado registrado; H-G5 copia verificada sha da48866d? en TGD_CUSTODIA, drill pendiente (para despues por orden)",
-    "atlas_deps_flujo": "tgd_deps #2148 + Atlas #2155 + MWG #2163; honestidad #2165; flujo #2168; sesion/flujo #2169; auditoria #2170; patrones/JEV #2172",
-    "rust_go_ancla": "Rust #2157/#2158 + Go #2160/#2161 + ancla por perfil #2162 (DOMINIO_EXTRAER_RAICES)",
-    "jev_cfg": "#2166 meta JEV_PROVEEDOR/MODELO/ENDPOINT gob.; llave solo entorno (OPENROUTER presente); seccion JEV en Harness #2172 sin secretos",
-    "frontend_eval": "FRONTEND_STACK_EVAL.md sin migrar vanilla; MWG criterio vigente (#2163 tablas)",
-    "atomicidad": "ADR-HQ-ATOMICIDAD #2169: todo pedido en cambiosets atomicos con sandbox+prueba (ley declarada)",
-    "proceso_agente": "tgd_proceso.py #2175 checklist 16 procesos nombrados (prompt/atomico/deps/JEV/sandbox/negativas/suficiencia/tests/limpieza/patrones/capacidades/rechazos/memoria/encoding/dataset/herencia) obligatoria en tarjeta",
-    "encoding": "tgd_encoding_check.py #2174 + P41; baseline viva 13 hallazgos declarados (limpieza por slice = trabajo futuro nombrado)",
-    "dataset": "tgd_dataset_health.py #2176 + P43; salud viva: specs 2013, razonamiento 2145/525, recibos 81, rechazos 339; unico ruido 110 sin veredicto; exportacion v1 en estado/DATASET_v1 con manifiesto; evaluacion DATASET_EVAL.md",
-    "readme_humano": "README.md raiz + AUDIT_SESSION_FLOW_ANALISIS.md por componente",
-    "validate_final": "72/72 VERDE GSH 274d3bf25e778eda1d33ef64772e387c3b3c46c58120dd542e884fdc69fe21ed (post FINAL17+regen)",
-    "faro": "0.9809 VERDE publicable motivos [] (gateway: patrones/validate/faro verdes al GSH vivo; CAP-02 gap honesto)",
-    "build": "ee611057ca66e222 (reproducible, NO entrega)"
+    ]
   }
 }

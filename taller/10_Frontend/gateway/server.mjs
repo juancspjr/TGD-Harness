@@ -2,7 +2,8 @@
 // No escribe la BD gobernada. Solo GET/HEAD; POST únicamente a intake/propuestas,
 // que escriben JSON en estado/PROPUESTAS_FRONTEND (fuera del SSoT).
 import http from 'node:http';
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { execFile } from 'node:child_process';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -32,6 +33,41 @@ const rejectedMutations = [];
 import { cleanDeep } from './text.mjs';
 
 function sha(t) { return createHash('sha256').update(t).digest('hex'); }
+
+// Dataset (BATOPT): la salud/exportacion viven en el motor (tgd_dataset_health.py,
+// solo lectura de BD salvo la escritura del dataset en estado/). El gateway
+// solo lo invoca y publica el manifiesto; ningun secreto pasa por aqui.
+const PYEXE = process.env.TGD_PYTHON || (existsSync('C:\\Python315\\python.exe') ? 'C:\\Python315\\python.exe' : 'python');
+function runPythonDataset(args) {
+  return new Promise((resolve) => {
+    execFile(PYEXE, ['-B', path.join(TALLER_ROOT, '01_Motor_SSoT', 'tgd_dataset_health.py'), ...args],
+      { cwd: TALLER_ROOT, timeout: 180000, env: process.env, maxBuffer: 16 * 1024 * 1024 }, (err, stdout, stderr) => {
+        if (err) resolve({ ok: false, error: String(stderr || err.message || '').slice(0, 300) });
+        else {
+          let data = null;
+          try { data = JSON.parse(stdout); } catch { /* modo exportar: texto */ }
+          resolve({ ok: true, data, stdout: String(stdout || '').slice(0, 500) });
+        }
+      });
+  });
+}
+function datasetVigente() {
+  const base = path.join(WORKSPACE_ROOT, 'estado');
+  let dirs = [];
+  try { dirs = readdirSync(base).filter((f) => /^DATASET_v\d+$/.test(f)).sort(); } catch { return null; }
+  if (!dirs.length) return null;
+  const dir = dirs[dirs.length - 1];
+  try {
+    const m = JSON.parse(readFileSync(path.join(base, dir, 'manifiesto.json'), 'utf8'));
+    return { version: dir, gsh: m.gsh, archivos: m.archivos, duplicadas_excluidas: m.specs_duplicadas_excluidas ?? null, rango_ts_specs: m.rango_ts_specs || null };
+  } catch { return { version: dir }; }
+}
+function siguienteVersionDataset() {
+  const base = path.join(WORKSPACE_ROOT, 'estado');
+  let n = 0;
+  try { for (const f of readdirSync(base)) { const m = /^DATASET_v(\d+)$/.exec(f); if (m) n = Math.max(n, Number(m[1])); } } catch { /* sin dir */ }
+  return `DATASET_v${n + 1}`;
+}
 function json(res, code, obj, origin) {
   const body = JSON.stringify(cleanDeep(obj));
   const headers = {
@@ -183,6 +219,15 @@ export function createServer() {
     const p = url.pathname;
     try {
       if (req.method === 'POST') {
+        if (p === '/api/dataset/export') {
+          const version = siguienteVersionDataset();
+          const dest = path.join(WORKSPACE_ROOT, 'estado', version);
+          const r = await runPythonDataset(['--exportar', dest]);
+          if (!r.ok) return json(res, 503, { ok: false, code: 'DATASET_EXPORT_FALLA', detalle: r.error }, origin);
+          let man = null;
+          try { man = JSON.parse(readFileSync(path.join(dest, 'manifiesto.json'), 'utf8')); } catch { man = null; }
+          return json(res, 201, { ok: true, version, manifiesto: man, detalle: r.stdout }, origin);
+        }
         if (p === '/api/intake/analyze' || p === '/api/intake/proposal') {
           const body = await readBody(req);
           const analysis = analyzeIntake(body);
@@ -352,6 +397,11 @@ export function createServer() {
           procedencia: 'SQLite: system_patterns + pattern_proposals + pattern_absorptions; sin dominio copiado',
           patrones: pats, propuestas: props, absorciones: abs,
         }, origin);
+      }
+      if (p === '/api/dataset') {
+        const r = await runPythonDataset(['--json']);
+        if (!r.ok) return json(res, 503, { ok: false, code: 'DATASET_NO_DISPONIBLE', detalle: r.error }, origin);
+        return json(res, 200, { ok: true, scope: scopeOf(url), salud: r.data, export_vigente: datasetVigente() }, origin);
       }
       if (p === '/api/process-coverage') {
         const scope = scopeOf(url);

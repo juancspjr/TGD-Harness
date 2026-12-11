@@ -1,0 +1,4 @@
+[CONFORME] node --check server.mjs/registry.mjs/audit.mjs rc=0; UI 7431 sirve registry y audit nuevos desde disco (seccion JEV ya verificada antes)
+[CONFORME] exportacion de prueba del motor: specs unicas=1984 (29 duplicadas excluidas), con_ruta_maquina=3 contadas tras corregir el patron escapado; ANTI-HARDCODEO verde sobre el modulo corregido
+[CONFORME] /api/dataset y la seccion de Auditoria se verifican en vivo tras reiniciar el gateway (este slice incluye el endpoint nuevo)
+BATERIA sandbox UI2 (registro+dataset visible): 2/2 conformes

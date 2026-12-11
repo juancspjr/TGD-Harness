@@ -30,6 +30,12 @@ export function render(ctx) {
       <div class="section-head"><h2>Análisis de patrones y decisiones agnósticas</h2><span class="line"></span><span class="mono-s dim" id="pattern-censo">—</span></div>
       <p class="tiny dim">Etapa visible del sistema: propuesta → extracción de forma → validación/revalidación → pesos. Procedencia: tablas gobernadas; sin dominio del padre.</p>
       <div class="grid grid-4" id="pattern-steps"><div class="skeleton">leyendo etapa…</div></div>
+      <div class="card flat" style="margin-top:10px"><p class="eyebrow">patrón recomendado</p><div id="pattern-rec"><p class="tiny dim">calculando recomendación desde los éxitos registrados…</p></div></div>
+      <div class="card flat" style="margin-top:10px"><p class="eyebrow">patrones para analizar · selecciona los que apliquen a tu caso</p>
+        <div class="table-wrap" role="region" aria-label="Patrones del registro" tabindex="0" style="margin-top:8px"><table class="pat-table"><caption>Patrones recientes del registro (selecciona para analizar)</caption><thead><tr><th scope="col">sel.</th><th scope="col">patrón</th><th scope="col">categoría</th><th scope="col">disparador</th><th scope="col">confianza</th><th scope="col">éxitos</th></tr></thead><tbody id="pattern-rows"><tr><td colspan="6" class="dim">leyendo patrones…</td></tr></tbody></table></div>
+        <div class="row" style="margin-top:8px"><button type="button" class="chip-btn" id="pattern-analyze">analizar seleccionados y adicionales</button><span class="mono-s dim" id="pattern-analyze-state"></span></div>
+        <p class="tiny dim" style="margin-top:6px">Recomendado = mayor success_count registrado (los éxitos mandan, no la opinión). Analizar guarda una propuesta con sha en el outbox: no aplica nada; los patrones que apliquen irán por la puerta como siempre.</p>
+      </div>
     </section>
 
     <div class="reg-grid" style="margin-top:18px">
@@ -167,10 +173,43 @@ export function mount(host, ctx) {
     paint();
   }).catch((e) => { summary.innerHTML = `<div class="errbox">Registro no disponible: ${esc(e.code || e.message)}</div>`; });
 
+  let patData = null;
   api.get('/api/patterns', { scope: ctx.scope }).then((p) => {
+    patData = p;
     if (patternCenso) patternCenso.textContent = `${p.censo?.patrones || 0} patrones · ${p.censo?.propuestas || 0} propuestas · ${p.censo?.exitos || 0} éxitos`;
     if (patternSteps) patternSteps.innerHTML = (p.pasos || []).map((s) => `<div class="card flat" title="${esc(s.fuente || '')}"><p class="eyebrow">${esc(s.label)}</p><strong>${fmtInt(s.count)}</strong><p class="tiny dim">fuente: ${esc(s.fuente || '')}</p></div>`).join('') || '<p class="tiny dim">sin etapa de patrones</p>';
+    const pats = p.patrones || [];
+    const codeDe = (d) => { try { return JSON.parse(d || '{}').code || String(d || '').slice(0, 60); } catch { return String(d || '').slice(0, 60); } };
+    const recEl = host.querySelector('#pattern-rec-body') || host.querySelector('#pattern-rec');
+    if (recEl) {
+      const rec = pats.slice().sort((a, b) => ((b.success_count || 0) - (a.success_count || 0)) || ((b.confianza || 0) - (a.confianza || 0)))[0];
+      recEl.innerHTML = rec
+        ? `<strong>${esc(rec.patron_id)}</strong> · ${esc(rec.categoria)} · disparador <code>${esc(codeDe(rec.disparador))}</code><br><span class="tiny dim">recomendado por ${fmtInt(rec.success_count || 0)} éxitos registrados y confianza ${esc(rec.confianza ?? '—')}; selecciónalo abajo para analizarlo en tu caso.</span>`
+        : '<p class="tiny dim">sin patrones activos para recomendar todavía</p>';
+    }
+    const rowsEl = host.querySelector('#pattern-rows');
+    if (rowsEl) rowsEl.innerHTML = pats.map((x) => `<tr>
+      <td><input type="checkbox" data-pat="${esc(x.patron_id)}" aria-label="seleccionar ${esc(x.patron_id)}"></td>
+      <td class="mono">${esc(x.patron_id)}</td><td>${esc(x.categoria || '—')}</td>
+      <td class="mono-s">${esc(codeDe(x.disparador))}</td><td class="mono">${esc(x.confianza ?? '—')}</td>
+      <td class="mono">${fmtInt(x.success_count || 0)}</td></tr>`).join('') || '<tr><td colspan="6" class="dim">sin patrones en este alcance</td></tr>';
   }).catch(() => { if (patternSteps) patternSteps.innerHTML = '<div class="errbox">etapa de patrones no disponible</div>'; });
+
+  host.querySelector('#pattern-analyze')?.addEventListener('click', async () => {
+    const st = host.querySelector('#pattern-analyze-state');
+    const sel = [...host.querySelectorAll('#pattern-rows input[data-pat]:checked')].map((b) => b.dataset.pat);
+    const sinExito = (patData?.patrones || []).filter((x) => !(x.success_count > 0)).map((x) => x.patron_id);
+    if (st) st.textContent = 'guardando propuesta…';
+    try {
+      const r = await api.post('/api/intake/chat', {
+        texto: `Análisis de patrones solicitado: seleccionados=[${sel.join(', ') || 'ninguno'}]; recomendados a analizar además (sin éxitos registrados): [${sinExito.join(', ') || 'ninguno'}]; censo: ${patData?.censo?.patrones || 0} patrones · ${patData?.censo?.propuestas || 0} propuestas. Fuente: Registro/patrones.`,
+        fuente: 'registry/patrones-analisis',
+      });
+      if (st) st.textContent = `propuesta guardada · sha ${String(r.sha256 || '').slice(0, 12)}… · ${r.archivo || 'outbox'}`;
+      toast('Propuesta de análisis creada; nada se aplicó');
+      loadProposals(host);
+    } catch (e) { if (st) st.textContent = e.code || e.message; }
+  });
 
   filter.addEventListener('change', paint);
   search.addEventListener('input', paint);

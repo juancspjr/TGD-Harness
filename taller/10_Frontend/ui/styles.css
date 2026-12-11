@@ -567,6 +567,13 @@ td.mono, th.mono { font-family: var(--mono); font-size: 10.5px; font-variant-num
 /* ---------- registry ---------- */
 .reg-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(340px, .65fr); gap: 20px; align-items: start; }
 .reg-table td { vertical-align: middle; }
+.reg-table { table-layout: fixed; width: 100%; }
+.reg-table td, .pat-table td { overflow-wrap: anywhere; vertical-align: top; }
+.pat-table { table-layout: fixed; width: 100%; }
+.pat-table th:nth-child(1) { width: 44px; }
+.pat-table th:nth-child(2) { width: 24%; }
+.pat-table th:nth-child(5) { width: 12%; }
+.pat-table th:nth-child(6) { width: 12%; }
 .signal { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; }
 .signal.on { background: var(--green); }
 .signal.off { background: var(--muted-2); }

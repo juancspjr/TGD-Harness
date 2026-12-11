@@ -1,0 +1,3 @@
+[CONFORME] exportacion v2 de prueba: specs.jsonl=1984 unicas (29 duplicadas por sha excluidas y contadas), con_ruta_maquina=2, rango_ts registrado en manifiesto
+[CONFORME] P43 en vivo actualizada: exportacion specs=1984 == unicas_sha256 del resumen, recibos=81, ruido plantado cazado (recibo sin modelo + paso vacio)
+BATERIA sandbox D2 (dataset dedup): 2/2 conformes

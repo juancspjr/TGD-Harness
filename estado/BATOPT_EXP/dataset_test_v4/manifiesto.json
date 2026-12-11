@@ -1,0 +1,48 @@
+{
+ "archivos": {
+  "evaluaciones_jev.jsonl": {
+   "filas": 13,
+   "sha256": "2f3a6a51b779555148ea871be940eae571c4557f99b40964cc188f7270dd9bc2"
+  },
+  "hallazgos.jsonl": {
+   "filas": 2407,
+   "sha256": "a37af8d5776d4b9ec985de960a01117fcaf9fa44c44e51cc4dd6c3ecbb3afbb4"
+  },
+  "propuestas_patron.jsonl": {
+   "filas": 569,
+   "sha256": "3fe1b4c916ce58fc3ae0404cefa29e18c0a6b60676a7f27cc8c185b1fc19b5bb"
+  },
+  "razonamiento.jsonl": {
+   "filas": 2145,
+   "sha256": "314414b9ec85118bee672f2d4fa0d7695c11fde51f38e4d24233df89310d38d8"
+  },
+  "rechazos_preflight.jsonl": {
+   "filas": 340,
+   "sha256": "9b418b81aaf4d2aa79a6e707644e85767c5516a2ab3a775fc5d9965e12f3a951"
+  },
+  "recibos_jev.jsonl": {
+   "filas": 81,
+   "sha256": "2e9d3b784a79b7a5ea7aefc28e49350ca293d6d5b749463f2ea8fc7d965c85ab"
+  },
+  "specs.jsonl": {
+   "filas": 1985,
+   "sha256": "15412978c5773d56789eb4390c34f751f38745a4e8a4a80b0b44b7adce3c7f59"
+  }
+ },
+ "filtros_ruido": [
+  {
+   "conteo": 110,
+   "detalle": "hallazgo sin veredicto: no es etiqueta usable",
+   "fuente": "audit_findings",
+   "tipo": "veredicto_vacio"
+  }
+ ],
+ "generado": "2026-12-11T20:39:23.651627+00:00",
+ "gsh": "2f8d1048f3d45549d48ee509373bbdbb5929ba6d129203ae52c45eb11e2b4e46",
+ "rango_ts_specs": [
+  "2026-11-05 19:57:48",
+  "2026-12-11 20:37:27"
+ ],
+ "specs_con_ruta_maquina": 3,
+ "specs_duplicadas_excluidas": 29
+}
