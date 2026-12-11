@@ -59,7 +59,8 @@ def _arbol_modulo(ruta):
     clave = _clave_archivo(ruta)
     if clave is not None and clave in _ARB_CACHE:
         return _ARB_CACHE[clave]
-    arbol = ast.parse(_leer_modulo(ruta))
+    import tgd_contract_scan as _SCAN
+    arbol = _SCAN.arbol_cacheado(ruta)
     if clave is not None:
         _ARB_CACHE[clave] = arbol
     return arbol
@@ -272,6 +273,30 @@ def divergentes_de(op, patron_id, cur=None):
     except ValueError:
         shape = {}
     return _comparar(op, otype, shape)[1]
+
+
+def clasificar_y_divergentes(op, patron_id, cur=None):
+    """(veredicto, divergentes) con UNA fila y UN _comparar (F22-Q-V62 1.10):
+    el hook del amend llamaba clasificar_op + divergentes_de (2 queries +
+    2 comparaciones por op variante). Misma logica: la fila es la de
+    clasificar (activa/de forma), que patron_de ya garantizo activa."""
+    filas = _fila_de_cur(
+        "SELECT operation_type, canonical_shape FROM system_patterns "
+        "WHERE patron_id=? AND estado='active' AND pattern_type='operation' "
+        "AND operation_type IS NOT NULL", (patron_id,), cur)
+    if filas is None:
+        return None, []
+    otype, shape_s = filas
+    try:
+        shape = json.loads(shape_s) if shape_s else {}
+    except ValueError:
+        shape = {}
+    no_leidos, divergentes, faltan = _comparar(op, otype, shape)
+    if no_leidos:
+        return "divergente", divergentes
+    if divergentes or faltan:
+        return "variante", divergentes
+    return "conforme", divergentes
 
 
 def patron_de(nombre, scope=None, cur=None):

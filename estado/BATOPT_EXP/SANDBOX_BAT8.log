@@ -1,0 +1,8 @@
+[CONFORME] _detalle_corto: len=1997 ultimo=+TRUNCADO tokens_mod_completos=116
+OBS-2 en copia (fila #211 legada truncada): rc=0 ['[VERDE] OBS-2  [CUMPLIMIENTO] DERIVATION == REALITY: graph_derivations recomputado contra contracts y el grafo real (ADR-038 §OBS-2)', 'VEREDICTO: VERDE — 1/1 verificaciones conformes, 0 defecto(s) bloqueante(s)']
+plantar fantasma en copia: rc=0 ['INSERT_OK']
+OBS-2 en copia con fantasma plantado: rc=1 ['[ROJO] OBS-2  [CUMPLIMIENTO] DERIVATION == REALITY: graph_derivations recomputado contra contracts y el grafo real (ADR-038 §OBS-2)', 'VEREDICTO: ROJO — 0/1 verificaciones conformes, 1 defecto(s) bloqueante(s)']
+[CONFORME] fantasma en medio del detalle sigue disparando ROJO nombrado
+[CONFORME] derivar_grafo real en copia tras la reparacion: rc=0 ["DERIVAR_OK <class 'tuple'> 3"]
+[CONFORME] truncado legado perdonado solo en la cola; invencion en medio detectada
+BATERIA sandbox BAT8 (detalle truncado): 2/2 conformes

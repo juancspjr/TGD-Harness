@@ -373,16 +373,25 @@ def _validar_cuerpo(cuerpo):
     return problemas
 
 
-def _validar_fila(conn, fila):
+def _validar_fila(conn, fila, _cob=None, _art=None, _cuerpo=None):
+    # F22-Q-V62 (1.3): _cob/_art/_cuerpo precargados por verificar() (mismos
+    # datos que _cobertura_db/_artefactos_db/_cargar_cuerpo; canon una vez).
     problemas = []
     bid = str(fila.get("block_id", "?"))
     if set(fila) != set(COLUMNAS_BLOQUE):
         return ["CHECKPOINT_SCHEMA_DRIFT:checkpoint_blocks"]
-    try:
-        cuerpo = _cargar_cuerpo(fila["cuerpo_json"])
-    except (TypeError, ValueError, json.JSONDecodeError) as exc:
-        return [f"CHECKPOINT_BODY_JSON_INVALIDO:{bid}:{exc}"]
-    if fila["cuerpo_json"] != _canon(cuerpo):
+    if _cuerpo is None:
+        try:
+            cuerpo = _cargar_cuerpo(fila["cuerpo_json"])
+        except (TypeError, ValueError, json.JSONDecodeError) as exc:
+            return [f"CHECKPOINT_BODY_JSON_INVALIDO:{bid}:{exc}"]
+        canon = _canon(cuerpo)
+    else:
+        cuerpo, _exc = _cuerpo
+        if _exc is not None:
+            return [f"CHECKPOINT_BODY_JSON_INVALIDO:{bid}:{_exc}"]
+        canon = _canon(cuerpo)
+    if fila["cuerpo_json"] != canon:
         problemas.append("CHECKPOINT_BODY_NONCANONICAL:" + bid)
     problemas.extend(f"{p}:{bid}" for p in _validar_cuerpo(cuerpo))
     cuerpo_a_columna = {"origin_tipo": "origen_tipo", "origin_id": "origen_id"}
@@ -391,7 +400,7 @@ def _validar_fila(conn, fila):
         if fila.get(columna) != cuerpo.get(clave):
             problemas.append("CHECKPOINT_BODY_COLUMN_MISMATCH:" + bid + ":" + clave)
     if isinstance(cuerpo, dict):
-        esperado = hashlib.sha256(_canon(cuerpo).encode("utf-8")).hexdigest()
+        esperado = hashlib.sha256(canon.encode("utf-8")).hexdigest()
         if not _hex64(fila.get("block_hash")) or fila["block_hash"] != esperado:
             problemas.append("CHECKPOINT_BLOCK_HASH_INVALID:" + bid)
         try:
@@ -401,19 +410,74 @@ def _validar_fila(conn, fila):
         if (not _hex64(fila.get("firma_hmac")) or not isinstance(fila["firma_hmac"], str)
                 or not hmac.compare_digest(fila["firma_hmac"], firma)):
             problemas.append("CHECKPOINT_SIGNATURE_INVALID:" + bid)
-        cobertura = sorted((_sin_id(x) for x in _cobertura_db(conn, bid)), key=_canon)
+        cobertura = sorted((_sin_id(x) for x in (_cob if _cob is not None else _cobertura_db(conn, bid))), key=_canon)
         if cobertura != sorted(cuerpo.get("cobertura", []), key=_canon):
             problemas.append("CHECKPOINT_BODY_COVERAGE_MISMATCH:" + bid)
-        artefactos = sorted((_sin_id(x) for x in _artefactos_db(conn, bid)), key=_canon)
+        artefactos = sorted((_sin_id(x) for x in (_art if _art is not None else _artefactos_db(conn, bid))), key=_canon)
         if artefactos != sorted(cuerpo.get("artefactos", []), key=_canon):
             problemas.append("CHECKPOINT_BODY_ARTIFACT_MISMATCH:" + bid)
     return problemas
 
 
-def verificar_cadena(conn):
+def _precargar_cp(conn):
+    """Precarga unica para verificar() (F22-Q-V62 1.3): cobertura y artefactos
+    agrupados por bloque, cuerpos parseados una vez (con su error), findings
+    y rowids por scope. Mismos datos que las queries por-fila originales."""
+    cob = {}
+    for fila in conn.execute(
+            "SELECT id,block_id,scope,key_from,key_to,sha256,n_items "
+            "FROM checkpoint_coverage ORDER BY id"):
+        d = dict(zip(("id", "block_id", "scope", "key_from", "key_to",
+                      "sha256", "n_items"), fila))
+        cob.setdefault(d["block_id"], []).append(d)
+    art = {}
+    for fila in conn.execute(
+            "SELECT id,block_id,kind,source_path,snapshot_path,sha256,bytes,finding_id "
+            "FROM checkpoint_artifacts ORDER BY id"):
+        d = dict(zip(("id", "block_id", "kind", "source_path", "snapshot_path",
+                      "sha256", "bytes", "finding_id"), fila))
+        art.setdefault(d["block_id"], []).append(d)
+    cuerpos = {}
+    cuerpos_art = {}
+    for bid, texto in conn.execute("SELECT block_id,cuerpo_json FROM checkpoint_blocks"):
+        try:
+            cuerpo = _cargar_cuerpo(texto)
+        except (TypeError, ValueError, json.JSONDecodeError) as exc:
+            cuerpos[bid] = (None, str(exc))
+        else:
+            cuerpos[bid] = (cuerpo, None)
+            cuerpos_art[bid] = cuerpo
+    hay_findings = _existe(conn, "audit_findings")
+    findings = ({r[0] for r in conn.execute("SELECT finding_id FROM audit_findings")}
+                if hay_findings else set())
+    rowids = {}
+    for scope in SCOPES:
+        if _existe(conn, scope):
+            rowids[scope] = [int(r[0]) for r in conn.execute(
+                f"SELECT rowid FROM {scope} ORDER BY rowid")]
+    abiertas = ([int(r[0]) for r in conn.execute(
+        "SELECT rowid FROM audit_sessions WHERE veredicto='EN_CURSO' ORDER BY rowid")]
+        if _existe(conn, "audit_sessions") else [])
+    sesiones_ids = ([int(r[0]) for r in conn.execute(
+        "SELECT rowid FROM audit_sessions WHERE veredicto!='EN_CURSO' ORDER BY rowid")]
+        if _existe(conn, "audit_sessions") else [])
+    bloques_ids = ({r[0] for r in conn.execute("SELECT block_id FROM checkpoint_blocks")}
+                   if _existe(conn, "checkpoint_blocks") else set())
+    sesiones_todas = ([int(r[0]) for r in conn.execute(
+        "SELECT rowid FROM audit_sessions ORDER BY rowid")]
+        if _existe(conn, "audit_sessions") else [])
+    return {"cob": cob, "art": art, "cuerpos": cuerpos, "cuerpos_art": cuerpos_art,
+            "hay_findings": hay_findings, "findings": findings, "rowids": rowids,
+            "abiertas": abiertas, "sesiones_ids": sesiones_ids,
+            "sesiones_todas": sesiones_todas, "bloques_ids": bloques_ids}
+
+
+def verificar_cadena(conn, _previo=None):
     """Problemas de seq/prev_hash/cuerpo/columnas/hash/firma, en orden de seq."""
     if not _existe(conn, "checkpoint_blocks"):
         return ["CHECKPOINT_SCHEMA_AUSENTE:checkpoint_blocks"]
+    if _previo is None:
+        _previo = _precargar_cp(conn)
     problemas = []
     cur = conn.execute("SELECT " + ",".join(COLUMNAS_BLOQUE) +
                        " FROM checkpoint_blocks ORDER BY seq,rowid")
@@ -432,7 +496,9 @@ def verificar_cadena(conn):
             problemas.append(f"CHECKPOINT_CHAIN_BROKEN:{bid}:seq_{fila.get('seq')}_{esperado_seq}")
         if fila.get("prev_hash") != prev:
             problemas.append(f"CHECKPOINT_CHAIN_BROKEN:{bid}:prev_hash")
-        problemas.extend(_validar_fila(conn, fila))
+        problemas.extend(_validar_fila(
+            conn, fila, _previo["cob"].get(bid, []), _previo["art"].get(bid, []),
+            _previo["cuerpos"].get(bid, (None, "sin cuerpo precargado"))))
         prev = fila.get("block_hash")
     return problemas
 
@@ -918,24 +984,21 @@ def estado_sesiones(conn, legacy_metadata=None):
     return reporte
 
 
-def verificar_sesiones(conn, legacy_metadata=None):
-    return estado_sesiones(conn, legacy_metadata)["problems"]
-
-
-def verificar_cobertura(conn):
+def verificar_cobertura(conn, _previo=None):
+    # F22-Q-V62 (1.3): preloads por scope (rowids una carga + bisect, maximo
+    # izado, abiertas por bisect, block_ids en set). Los appends duplicados
+    # de GAP se conservan: verificar() deduplica al final como siempre.
     if not _esquema_completo(conn):
         return ["CHECKPOINT_SCHEMA_AUSENTE"]
+    if _previo is None:
+        _previo = _precargar_cp(conn)
     problemas = []
-    filas = []
-    cur = conn.execute("SELECT " + ",".join(COLUMNAS_COBERTURA) +
-                       " FROM checkpoint_coverage ORDER BY id")
-    for valores in cur.fetchall():
-        fila = dict(zip(COLUMNAS_COBERTURA, valores))
-        filas.append(fila)
+    filas = sorted((fila for lst in _previo["cob"].values() for fila in lst),
+                   key=lambda x: x["id"])
+    for fila in filas:
         if not _cobertura_valida(_sin_id(fila)):
             problemas.append("CHECKPOINT_COVERAGE_BODY_INVALIDO:id_" + str(fila["id"]))
-        if not conn.execute("SELECT 1 FROM checkpoint_blocks WHERE block_id=?",
-                            (fila["block_id"],)).fetchone():
+        if fila["block_id"] not in _previo["bloques_ids"]:
             problemas.append("CHECKPOINT_COVERAGE_ORPHAN:" + str(fila["block_id"]))
     for scope in SCOPES:
         entradas = sorted((x for x in filas if x["scope"] == scope),
@@ -946,15 +1009,20 @@ def verificar_cobertura(conn):
                 problemas.append(f"CHECKPOINT_COVERAGE_OVERLAP:{scope}:"
                                  f"{x['key_from']}_{x['key_to']}")
             prev_to = max(prev_to, x["key_to"])
-        if not _existe(conn, scope):
+        if scope not in _previo["rowids"]:
             problemas.append("CHECKPOINT_SCOPE_AUSENTE:" + scope)
             continue
+        ids_todos = _previo["rowids"][scope]
+        max_rowid = ids_todos[-1] if ids_todos else 0
+        abiertas_lista = _previo["abiertas"] if scope == "audit_sessions" else []
         for x in entradas:
-            ids = _ids_rango(conn, scope, x["key_from"], x["key_to"])
+            lo = bisect.bisect_left(ids_todos, x["key_from"])
+            hi = bisect.bisect_right(ids_todos, x["key_to"])
+            ids = ids_todos[lo:hi]
             if len(ids) != x["n_items"]:
                 problemas.append(f"CHECKPOINT_COVERAGE_GAP:{scope}:"
                                  f"{x['key_from']}_{x['key_to']}")
-            if _max_rowid(conn, scope) < x["key_to"]:
+            if max_rowid < x["key_to"]:
                 problemas.append(f"CHECKPOINT_COVERAGE_TRUNCATED:{scope}:"
                                  f"{x['key_from']}_{x['key_to']}")
             if ids != list(range(x["key_from"], x["key_to"] + 1)):
@@ -964,41 +1032,47 @@ def verificar_cobertura(conn):
                 problemas.append(f"CHECKPOINT_COVERAGE_HASH_MISMATCH:{scope}:"
                                  f"{x['key_from']}_{x['key_to']}")
             if scope == "audit_sessions":
-                abiertas = conn.execute(
-                    "SELECT COUNT(*) FROM audit_sessions WHERE rowid BETWEEN ? AND ? "
-                    "AND veredicto='EN_CURSO'", (x["key_from"], x["key_to"])).fetchone()[0]
+                abiertas = (bisect.bisect_right(abiertas_lista, x["key_to"])
+                            - bisect.bisect_left(abiertas_lista, x["key_from"]))
                 if abiertas:
                     problemas.append(f"CHECKPOINT_SESSION_SEALED_OPEN:{scope}:"
                                      f"{x['key_from']}_{x['key_to']}")
         if scope in SCOPES_APPEND:
             intervalos = [(x["key_from"], x["key_to"]) for x in entradas]
             cubierto = max((x["key_to"] for x in entradas), default=0)
-            _ids_scope = [int(r[0]) for r in conn.execute(
-                f"SELECT rowid FROM {scope} ORDER BY rowid")]
-            for rowid in _no_cubiertos(_ids_scope, intervalos):
+            for rowid in _no_cubiertos(ids_todos, intervalos):
                 codigo = ("CHECKPOINT_TAIL_UNSEALED" if rowid > cubierto
                           else "CHECKPOINT_COVERAGE_GAP")
                 problemas.append(f"{codigo}:{scope}:rowid_{rowid}")
         else:
             intervalos = [(x["key_from"], x["key_to"]) for x in entradas]
-            _ids_ses = [int(r[0]) for r in conn.execute(
-                "SELECT rowid FROM audit_sessions WHERE veredicto!='EN_CURSO' ORDER BY rowid")]
-            for rowid in _no_cubiertos(_ids_ses, intervalos):
+            for rowid in _no_cubiertos(_previo["sesiones_ids"], intervalos):
                 problemas.append(f"CHECKPOINT_COVERAGE_GAP:audit_sessions:rowid_{rowid}")
     return problemas
 
 
-def verificar_artefactos(conn, artifact_root=None):
+def verificar_artefactos(conn, artifact_root=None, _previo=None):
+    # F22-Q-V62 (1.3): cuerpos/findings precargados si vienen de verificar();
+    # en solitario se precargan aqui una vez (antes: _existe + SELECT por
+    # artefacto, y cuerpos re-parseados tambien en la cadena).
     if not _esquema_completo(conn):
         return ["CHECKPOINT_SCHEMA_AUSENTE"]
     problemas = []
     root = Path(artifact_root) if artifact_root is not None else _raiz_artefactos()
-    cuerpos = {}
-    for (bid, texto) in conn.execute("SELECT block_id,cuerpo_json FROM checkpoint_blocks"):
-        try:
-            cuerpos[bid] = _cargar_cuerpo(texto)
-        except (TypeError, ValueError, json.JSONDecodeError):
-            continue
+    if _previo is not None:
+        cuerpos = _previo["cuerpos_art"]
+        hay_findings = _previo["hay_findings"]
+        findings_ids = _previo["findings"]
+    else:
+        cuerpos = {}
+        for (bid, texto) in conn.execute("SELECT block_id,cuerpo_json FROM checkpoint_blocks"):
+            try:
+                cuerpos[bid] = _cargar_cuerpo(texto)
+            except (TypeError, ValueError, json.JSONDecodeError):
+                continue
+        hay_findings = _existe(conn, "audit_findings")
+        findings_ids = ({r[0] for r in conn.execute("SELECT finding_id FROM audit_findings")}
+                        if hay_findings else set())
     actuales_por_bloque = {}
     cur = conn.execute("SELECT " + ",".join(COLUMNAS_ARTEFACTOS) +
                        " FROM checkpoint_artifacts ORDER BY id")
@@ -1012,9 +1086,8 @@ def verificar_artefactos(conn, artifact_root=None):
             problemas.append("CHECKPOINT_ARTIFACT_BODY_INVALIDO:" + str(bid))
         problemas.extend(_problemas_archivo(_sin_id(fila), root))
         finding = fila.get("finding_id")
-        if finding is not None and _existe(conn, "audit_findings"):
-            if not conn.execute("SELECT 1 FROM audit_findings WHERE finding_id=?",
-                                (finding,)).fetchone():
+        if finding is not None and hay_findings:
+            if finding not in findings_ids:
                 problemas.append("EVIDENCE_FINDING_MISSING:" + str(finding))
     for bid, cuerpo in cuerpos.items():
         declarados = sorted(cuerpo.get("artefactos", []), key=_canon)
@@ -1028,21 +1101,34 @@ def verificar_artefactos(conn, artifact_root=None):
     return problemas
 
 
-def verificar(conn, artifact_root=None, legacy_metadata=None):
-    """Lista completa de problemas; sin truncamiento que oculte veredictos."""
+def verificar_sesiones(conn, legacy_metadata=None, _reporte=None):
+    return (_reporte if _reporte is not None
+            else estado_sesiones(conn, legacy_metadata))["problems"]
+
+
+def _verificar_full(conn, artifact_root=None, legacy_metadata=None):
+    """Problemas + reporte de sesiones calculado una sola vez (F22-Q-V62 1.3):
+    verificar() y check() comparten precarga y estado_sesiones."""
     legacy_metadata = _legado_para_check(conn, legacy_metadata)
     if not _esquema_completo(conn):
         if _version(conn) < 15:
-            return []
-        return _problemas_esquema(conn)
+            return [], estado_sesiones(conn, legacy_metadata)
+        return _problemas_esquema(conn), None
+    previo = _precargar_cp(conn)
     problemas = []
     problemas.extend(_problemas_esquema(conn))
     problemas.extend(verificar_inventario_inmutable(conn))
-    problemas.extend(verificar_cadena(conn))
-    problemas.extend(verificar_sesiones(conn, legacy_metadata))
-    problemas.extend(verificar_cobertura(conn))
-    problemas.extend(verificar_artefactos(conn, artifact_root))
-    return list(dict.fromkeys(problemas))
+    problemas.extend(verificar_cadena(conn, previo))
+    reporte = estado_sesiones(conn, legacy_metadata)
+    problemas.extend(verificar_sesiones(conn, legacy_metadata, _reporte=reporte))
+    problemas.extend(verificar_cobertura(conn, previo))
+    problemas.extend(verificar_artefactos(conn, artifact_root, previo))
+    return list(dict.fromkeys(problemas)), reporte
+
+
+def verificar(conn, artifact_root=None, legacy_metadata=None):
+    """Lista completa de problemas; sin truncamiento que oculte veredictos."""
+    return _verificar_full(conn, artifact_root, legacy_metadata)[0]
 
 
 def check(cur, legacy_metadata=None):
@@ -1058,10 +1144,9 @@ def check(cur, legacy_metadata=None):
         return True, "CHECKPOINTS: NO_APLICA"
     if not _esquema_completo(conn) and _version(conn) < 15:
         return True, "CHECKPOINTS: NO_APLICA"
-    problemas = verificar(conn, legacy_metadata=legacy_metadata)
+    problemas, reporte = _verificar_full(conn, legacy_metadata=legacy_metadata)
     if problemas:
         return False, " · ".join(problemas)
-    reporte = estado_sesiones(conn, legacy_metadata)
     n_bloques = conn.execute("SELECT COUNT(*) FROM checkpoint_blocks").fetchone()[0]
     n_cobertura = conn.execute("SELECT COUNT(*) FROM checkpoint_coverage").fetchone()[0]
     n_artefactos = conn.execute("SELECT COUNT(*) FROM checkpoint_artifacts").fetchone()[0]

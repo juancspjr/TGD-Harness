@@ -1,0 +1,7 @@
+[CONFORME] tgd_battery.py: rc=0 0.2s inferiores=8 super_directos=13 transitivos=182 horizontales=140 match_sql=True
+[CONFORME] tgd_contract_scan.py: rc=0 0.18s inferiores=2 super_directos=15 transitivos=182 horizontales=119 match_sql=True
+[CONFORME] ADR-033: rc=0 0.15s inferiores=4 super_directos=0 transitivos=0 horizontales=10 match_sql=True
+[CONFORME] negativa nodo inexistente: rc=2 (esperado 2) salida=['tgd_deps: nodo no encontrado: nodo_que_no_existe_xyz']
+[CONFORME] velocidad hub tgd_contract_scan.py: mediana=0.18s ts=[0.18, 0.17, 0.18]
+[CONFORME] tgd_deps == SQL directo en 3 nodos + negativa de nodo inexistente
+BATERIA sandbox deps: 2/2 conformes

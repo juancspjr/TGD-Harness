@@ -13,6 +13,14 @@ Cinco procedimientos ejecutables, cada uno con su error nombrado:
   · TEST_STATE_INVALID: todo test esta en active|probation|retired.
   · TIMEOUT_AS_PASS: un timeout no cuenta como pasada ni como cobertura.
 No escribe: recibe el manifiesto y devuelve la decision; el llamante persiste.
+BATOPT S3 (2026-12-10): la version de la cache de seleccion es el sha de
+ESTE archivo (ver seleccionar_con_cache). Cambiar la poblacion de pruebas
+(p. ej. PRUEBAS 97->98 con P36) sin tocar este archivo colisiona la clave
+(CACHE_KEY_AMBIGUOUS, fail-closed en el amend): toda nueva poblacion debe
+venir con un cambio en este modulo que la re-clavee deliberadamente.
+BATOPT S5 (2026-12-10): la poblacion crece a 100 (P37 UTC y P38 cache AST);
+este parrafo es el cambio deliberado que re-clavea la cache (hash de este
+archivo) para la nueva poblacion, conforme a la regla anterior.
 """
 
 ESTADOS = ("active", "probation", "retired")

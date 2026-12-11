@@ -1,0 +1,14 @@
+[CONFORME] sintetico items: 13/13 faltan=[] sobran=[]
+[CONFORME] sintetico uses: ['crate::eval::Node', 'parser::tokenize', 'std::collections::HashMap', 'super::parser::TokKind']
+hash_superficie=16a4534ce716a03c items=13 aristas=6
+[CONFORME] hash estable ante comentarios/espacios: 16a4534ce716a03c
+[CONFORME] hash cambia al renombrar superficie (fn run->sprint)
+[CONFORME] cargo check sintetico rc=0 warning: unused macro definition: `mk_node`
+ --> src\eval.rs:9:14
+  |
+9 | macro_rules! mk_node { () => { Node { kind: TokKind::Num } } }
+  |              ^^^^^^
+real C:\Users\juancarlos\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\itoa-1.0.19\src\lib.rs: proto_items(lib.rs)=51 nombres=15 grep_independiente=15 interseccion=15 solo_proto=[] solo_grep=[] uses=14
+[CONFORME] acuerdo >=80% entre dos metodos independientes en archivo real
+[CONFORME] extractor Rust prototipo: sintetico exacto + crate compila
+BATERIA sandbox rust-extractor: 2/2 conformes

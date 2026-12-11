@@ -599,16 +599,20 @@ def aplicar_spec(spec: dict, log=print, checkpoint_control=None):
             import json as _json16
             _cs16 = int(cs_previsto)
             _exitos16, _props16 = set(), []
+            _pid_cache16 = {}
             for _u16 in [(spec, "spec")] + [(o, o.get("op")) for o in spec["operations"]
                                             if isinstance(o, dict)]:
-                _pid16 = _arb.patron_de(_u16[1], cur=cur)
+                if _u16[1] in _pid_cache16:
+                    _pid16 = _pid_cache16[_u16[1]]
+                else:
+                    _pid16 = _arb.patron_de(_u16[1], cur=cur)
+                    _pid_cache16[_u16[1]] = _pid16
                 if _pid16 is None:
                     continue
-                _v16 = _arb.clasificar_op(_u16[0], _pid16, cur=cur)
+                _v16, _dv16 = _arb.clasificar_y_divergentes(_u16[0], _pid16, cur=cur)
                 if _v16 == "conforme":
                     _exitos16.add(_pid16)
                 elif _v16 == "variante":
-                    _dv16 = _arb.divergentes_de(_u16[0], _pid16, cur=cur)
                     _props16.append(((_u16[0].get("op") if _u16[1] != "spec" else "spec"),
                                      _pid16, _dv16))
             for _pid16 in sorted(_exitos16):
@@ -646,7 +650,9 @@ def aplicar_spec(spec: dict, log=print, checkpoint_control=None):
         # idéntico en cualquier máquina. La declaración de impacto de la spec
         # (ADR-031) queda COMPLEMENTADA, no sustituida: el agente declara lo
         # que el sistema no puede derivar (deudas, meta, decisiones sin ref).
-        _nodos_g, _aristas_g, _hechos_g = tgd_graph.derivar_grafo(cur, spec)
+        _esp_usa16 = set()
+        _nodos_g, _aristas_g, _hechos_g = tgd_graph.derivar_grafo(
+            cur, spec, _out_esperadas=_esp_usa16)
         if _hechos_g:
             log(f"[GRAFO] auto-derivación ADR-033: {_nodos_g} nodo(s), "
                 f"{_aristas_g} arista(s) ({', '.join(_hechos_g[:6])}"
@@ -657,7 +663,7 @@ def aplicar_spec(spec: dict, log=print, checkpoint_control=None):
         # latente del F22-G original: INSERT OR IGNORE tragó el CHECK del
         # enum cerrado — 0/78 aristas usa). ANTES de h1: entra al GSH.
         if spec.get("contract_sync"):
-            _rep_g = tgd_graph.reparar_derivacion_usa(cur)
+            _rep_g = tgd_graph.reparar_derivacion_usa(cur, _esp_usa16)
             if _rep_g:
                 log(f"[GRAFO] reparación F22-I (ADR-037): {_rep_g} arista(s) "
                     "'usa' re-derivadas de contracts.conexiones")

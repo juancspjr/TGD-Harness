@@ -132,16 +132,19 @@ _REGLAS_REGISTRO = (
 )
 
 
-def _ref_decision(cur, did):
+def _ref_decision(cur, did, _set=None):
     """FK-segura: la ref solo si la decisión existe en ESTA base. Una base
     recién fundada (hijo) no hereda el historial ADR del taller de origen:
-    sin esto, derivar_grafo aborta por FK al primer amend en base fresca."""
+    sin esto, derivar_grafo aborta por FK al primer amend en base fresca.
+    Con _set (precargado por derivar_grafo) es pertenencia en memoria."""
+    if _set is not None:
+        return did if did in _set else None
     if did and cur.execute("SELECT 1 FROM decisions WHERE id=?", (did,)).fetchone():
         return did
     return None
 
 
-def _derivar_registro(cur):
+def _derivar_registro(cur, _decids=None):
     """F21-G1 (#1739): las deudas y las claves de ssot_meta son nodos
     declarados del grafo. Cada una recibe una arista 'deriva' de su registro
     (ADR-033-REG) y las aristas de autoridad de los ADR que gobiernan el
@@ -156,10 +159,10 @@ def _derivar_registro(cur):
     cur.execute("INSERT OR IGNORE INTO entities VALUES (?,?,?,?,?,?)",
                 ("REGISTRO:DEUDAS", "almacen_logico",
                  "Registro de deudas gobernadas",
-                 _REGLAS_REGISTRO[0][3], None, _ref_decision(cur, "ADR-030")))
+                 _REGLAS_REGISTRO[0][3], None, _ref_decision(cur, "ADR-030", _decids)))
     if cur.rowcount:
         n_nodos += 1
-    if _ref_decision(cur, "ADR-030"):
+    if _ref_decision(cur, "ADR-030", _decids):
         cur.execute("INSERT OR IGNORE INTO dependencies (origen,destino,tipo_arista) "
                     "VALUES (?,?,?)", ("ADR-030", "REGISTRO:DEUDAS", "autoriza"))
         if cur.rowcount:
@@ -170,7 +173,7 @@ def _derivar_registro(cur):
                     (did, "almacen_logico", f"Deuda gobernada {did}",
                      f"Nodo declarado (ADR-033-REG): deuda categoria {categoria}; "
                      "arista deriva del registro de deudas; sin autoridad semantica.",
-                     None, _ref_decision(cur, "ADR-030")))
+                     None, _ref_decision(cur, "ADR-030", _decids)))
         if cur.rowcount:
             n_nodos += 1
         cur.execute("INSERT OR IGNORE INTO dependencies (origen,destino,tipo_arista) "
@@ -184,10 +187,10 @@ def _derivar_registro(cur):
     cur.execute("INSERT OR IGNORE INTO entities VALUES (?,?,?,?,?,?)",
                 ("REGISTRO:SSOT_META", "almacen_logico",
                  "Registro de metadatos de estado",
-                 _REGLAS_REGISTRO[1][3], None, _ref_decision(cur, "ADR-033")))
+                 _REGLAS_REGISTRO[1][3], None, _ref_decision(cur, "ADR-033", _decids)))
     if cur.rowcount:
         n_nodos += 1
-    if _ref_decision(cur, "ADR-033"):
+    if _ref_decision(cur, "ADR-033", _decids):
         cur.execute("INSERT OR IGNORE INTO dependencies (origen,destino,tipo_arista) "
                     "VALUES (?,?,?)", ("ADR-033", "REGISTRO:SSOT_META", "autoriza"))
         if cur.rowcount:
@@ -198,7 +201,7 @@ def _derivar_registro(cur):
                     (nid, "almacen_logico", f"Metadato de estado {clave}",
                      "Nodo declarado (ADR-033-REG): clave de ssot_meta; arista "
                      "deriva del registro de metadatos; sin autoridad semantica.",
-                     None, _ref_decision(cur, "ADR-033")))
+                     None, _ref_decision(cur, "ADR-033", _decids)))
         if cur.rowcount:
             n_nodos += 1
         cur.execute("INSERT OR IGNORE INTO dependencies (origen,destino,tipo_arista) "
@@ -213,11 +216,22 @@ def _derivar_registro(cur):
                     "(changeset_id, regla, nodos, aristas, detalle) "
                     "VALUES (?,?,?,?,?)",
                     (int(cs_id), "ADR-033-REG", n_nodos, n_aristas,
-                     " ".join(hechos)[:2000]))
+                     _detalle_corto(hechos)))
     return n_nodos, n_aristas, hechos
 
 
-def derivar_grafo(cur, spec):
+def _detalle_corto(hechos):
+    """Detalle del diario sin truncar a media palabra (BATOPT, OBS-2 #2148):
+    cortar en limite de token y marcarlo; el marcador no es un nodo."""
+    texto = " ".join(hechos)
+    if len(texto) <= 2000:
+        return texto
+    corte = texto[:2000]
+    corte = corte.rsplit(" ", 1)[0] if " " in corte else corte
+    return corte + " +TRUNCADO"
+
+
+def derivar_grafo(cur, spec, _out_esperadas=None):
     """Deriva nodos/aristas de criteria_insert y contract_sync en la tx
     abierta del amend. Devuelve (n_nodos, n_aristas, resumen). Idempotente:
     INSERT OR IGNORE en entities/dependencies y fila nueva por changeset en
@@ -229,6 +243,8 @@ def derivar_grafo(cur, spec):
     n_nodos = n_aristas = 0
     hechos = []
     cs_id = cur.execute("SELECT MAX(id) FROM changesets").fetchone()[0] or 0
+    # F22-Q-V62 (1.10): decisiones precargadas una vez para _ref_decision.
+    _decids = {r[0] for r in cur.execute("SELECT id FROM decisions")}
     # (1) criteria_insert → CRIT:<code> + arista decision -deriva-> criterio
     for op in spec.get("operations", []):
         if isinstance(op, dict) and op.get("op") == "criteria_insert":
@@ -241,7 +257,7 @@ def derivar_grafo(cur, spec):
                             (nid, "almacen_logico", f"Criterio {cr['code']}",
                              "Nodo derivado (ADR-033): criterio insertado por "
                              f"la spec — arista deriva de {cr.get('decision_id')}.",
-                             None, _ref_decision(cur, cr.get("decision_id"))))
+                             None, _ref_decision(cur, cr.get("decision_id"), _decids)))
                 if cur.rowcount:
                     n_nodos += 1
                 cur.execute("INSERT OR IGNORE INTO dependencies "
@@ -256,11 +272,12 @@ def derivar_grafo(cur, spec):
         # fetchall: la iteración NO puede compartir cursor con los execute
         # interiores (el chequeo de entidad resetearía la iteración exterior
         # y solo se derivaría la primera fila — hallado en sandbox F22-G)
+        _ents = {r[0] for r in cur.execute("SELECT id FROM entities")}
         for ruta, refs, conex in cur.execute(
                 "SELECT ruta_archivo, refs_nivel1, conexiones FROM contracts"
                 " ORDER BY ruta_archivo").fetchall():
             base = ruta.split("/")[-1]
-            existe = cur.execute("SELECT 1 FROM entities WHERE id=?", (base,)).fetchone()
+            existe = base in _ents
             autores = [a for a in (refs or "").split() if a.startswith(("ADR-", "PDR-"))]
             if not existe:
                 cur.execute("INSERT OR IGNORE INTO entities VALUES (?,?,?,?,?,?)",
@@ -269,14 +286,15 @@ def derivar_grafo(cur, spec):
                               "Nodo derivado (ADR-033): artefacto de c?digo contratado "
                               "(AST anclado por el scan, drift vigilado por P24.8); "
                               f"refs_nivel1: {' '.join(autores) or 'ninguna'}",
-                              None, _ref_decision(cur, autores[0] if autores else "ADR-010")))
+                              None, _ref_decision(cur, autores[0] if autores else "ADR-010", _decids)))
                 if cur.rowcount:
                     n_nodos += 1
+                _ents.add(base)
             # aristas autoriza (refs) y usa (imports) — no-huérfano por
             # construcción: sin refs NI conexiones, el enlace es ADR-010
             fuentes = autores or ["ADR-010"]
             for a in fuentes:
-                if not _ref_decision(cur, a):
+                if not _ref_decision(cur, a, _decids):
                     continue
                 cur.execute("INSERT OR IGNORE INTO dependencies "
                             "(origen, destino, tipo_arista) VALUES (?,?,?)",
@@ -291,6 +309,8 @@ def derivar_grafo(cur, spec):
                 # registra fielmente y H06 (enmendado en este changeset) los
                 # clasifica como ACOPLAMIENTO declarado, no como ciclo de
                 # autoridad — honestidad estructural sobre silencio.
+                if _out_esperadas is not None:
+                    _out_esperadas.add((base, imp))
                 cur.execute("INSERT OR IGNORE INTO dependencies "
                             "(origen, destino, tipo_arista) VALUES (?,?,?)",
                             (base, imp, "usa"))
@@ -302,28 +322,33 @@ def derivar_grafo(cur, spec):
                     "(changeset_id, regla, nodos, aristas, detalle) "
                     "VALUES (?,?,?,?,?)",
                     (int(cs_id), "ADR-033", n_nodos, n_aristas,
-                     " ".join(sorted(hechos))[:2000]))
+                     _detalle_corto(sorted(hechos))))
     # F21-G1 (#1739): registro de deudas y metadatos. Va en fila propia
     # (ADR-033-REG) para que el detalle no se trunque y OBS-3 coteje exacto.
-    _n_reg, _a_reg, _h_reg = _derivar_registro(cur)
+    _n_reg, _a_reg, _h_reg = _derivar_registro(cur, _decids)
     n_nodos += _n_reg
     n_aristas += _a_reg
     hechos.extend(_h_reg)
     return n_nodos, n_aristas, hechos
 
 
-def reparar_derivacion_usa(cur):
+def reparar_derivacion_usa(cur, _esperadas=None):
     """Reconcilia el grafo usa con contracts.conexiones en ambos sentidos.
 
     A?ade faltantes y depreca, con motivo, aristas activas que no corresponden
     a un import AST. La historia no se borra y la reconciliaci?n entra al GSH.
     """
-    esperadas = set()
-    for ruta, conex in cur.execute(
-            "SELECT ruta_archivo, conexiones FROM contracts ORDER BY ruta_archivo").fetchall():
-        base = ruta.split("/")[-1]
-        for imp in (conex or "").split():
-            esperadas.add((base, imp))
+    # F22-Q-V62 (1.10): si derivar_grafo ya calculo las esperadas en esta tx
+    # se comparten (mismo conjunto); en solitario se recalcula como siempre.
+    if _esperadas is None:
+        esperadas = set()
+        for ruta, conex in cur.execute(
+                "SELECT ruta_archivo, conexiones FROM contracts ORDER BY ruta_archivo").fetchall():
+            base = ruta.split("/")[-1]
+            for imp in (conex or "").split():
+                esperadas.add((base, imp))
+    else:
+        esperadas = _esperadas
     activas = {(o, d) for o, d in cur.execute(
         "SELECT origen,destino FROM dependencies WHERE tipo_arista='usa' "
         "AND COALESCE(estado,'active')='active'")}

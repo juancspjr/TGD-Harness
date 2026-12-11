@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010). Las figuras .mermaid acompañan a este documento en `mermaid/` (junto a esta vista) y su render exitoso valida que cada fuente parsea y cierra.
 >
-> GLOBAL_STATE_HASH: `5fca83e7f3057ed98c8bd91bec9081bb25cc33fbba7b22cb0d527e62458647ce` · 100 rutas activas en figuras · 100 rutas activas en diccionario · 169 átomos · 69 registros de almacén
+> GLOBAL_STATE_HASH: `6addda842445810aa6ee7760bc94198a6453b2613ef4047b4147d0d099fc6174` · 100 rutas activas en figuras · 100 rutas activas en diccionario · 169 átomos · 69 registros de almacén
 
 ## Nivel 0 — el taller y su contexto
 
@@ -724,7 +724,7 @@ flowchart TB
 | tgd_taller_write | `file:10_Frontend/ui/help.mjs` | `{"sha256": "5233b65f6625d40ce4a39fe93d25126409ca3986927501f7f5d859aba48f7246", "changeset_id": 2146, "motivo": "ejemplos Bueno/Malo de bateria con denominador vigente 100 (100/100 y 99/100)", "ref_decision": "ADR-HQ-BATOPT-FRONTEND"}` |
 | tgd_taller_write | `file:10_Frontend/ui/hierarchy.mjs` | `{"sha256": "3ed55aaf17c420fcc284b572575343e615d78f5b0943bd45dfd1223a94595866", "changeset_id": 2064, "motivo": "N1 lleva composicion/sha/fecha/enlace declarados", "ref_decision": "ADR-HQ-FRONTEND-CICLO"}` |
 | tgd_taller_write | `file:10_Frontend/ui/ui.mjs` | `{"sha256": "672a670e0464ab98d9fe7f02f4e3f7b011a79a3d65b001b088e55f3d097104df", "changeset_id": 2018, "motivo": "shortDate usa Intl con la zona del navegador; zoneLabel expone la zona detectada", "ref_decision": "ADR-HQ-UI-ZONE"}` |
-| tgd_taller_write | `file:10_Frontend/ui/views/atlas.mjs` | `{"sha256": "bfcf289b28aaaaf6c1ee0b66d94475175115f2fc14e36514546aec97cf56b748", "changeset_id": 2064, "motivo": "detalle de arista seleccionada en Atlas", "ref_decision": "ADR-HQ-FRONTEND-CICLO"}` |
+| tgd_taller_write | `file:10_Frontend/ui/views/atlas.mjs` | `{"sha256": "eb23359bfd8b119e7efa531806ca2f4b25c8c2e3d57b463f521c8debec9f8a3c", "changeset_id": 2155, "motivo": "inspector por direccion (depsOf) + transitivos/horizontales + copiar comando tgd_deps + Enter abre nodo + deep-link ?nodo=", "ref_decision": "ADR-HQ-ATLAS-DEPS"}` |
 | tgd_taller_write | `file:10_Frontend/ui/views/audit.mjs` | `{"sha256": "b0f771bad43c8a3649b5ed1aebc13099e2ad1c17024e862f51cf70d5aa6bed9a", "changeset_id": 2064, "motivo": "tabla de propuestas con 9 columnas declaradas y sha", "ref_decision": "ADR-HQ-FRONTEND-CICLO"}` |
 | tgd_taller_write | `file:10_Frontend/ui/views/flow.mjs` | `{"sha256": "992652b5e848a902726678381a33e03c697807949bb3980446db1a5f5adf916b", "changeset_id": 2146, "motivo": "panel bateria: titulo/summary sin denominador fijo, columnas copias/subprocesos del artefacto, BAT_CHECK P36-P38, grupo BATOPT", "ref_decision": "ADR-HQ-BATOPT-FRONTEND"}` |
 | tgd_taller_write | `file:10_Frontend/ui/views/session.mjs` | `{"sha256": "71c6678a2f6413f858db8838e58d1e2197e0284a5f5a4a939c3f741053bc2772", "changeset_id": 2059, "motivo": "cobertura de procesos con censo honesto de ramas; t?tulo niveles 1-3", "ref_decision": "ADR-HQ-AUDIT-FIX"}` |

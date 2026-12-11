@@ -15,6 +15,7 @@
 # y lectura ro; filesystem -> specs de prueba en la copia; subprocesos ->
 # tgd_jev_api / tgd_preflight sobre copias. Red: NINGUNA (mock local).
 # Autoriza: ADR-021 (changeset #123), ADR-010 (#119), PDR-009, D-07.
+import hashlib
 import json
 import os
 import re
@@ -538,6 +539,137 @@ def _p27_14():
         return ok, ("cuarentena con spec_sha256, latencia_ms y liberación "
                     "documentada · PASA con acción concreta — contrato de salida "
                     "completo en ambas bandas")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _p36_hardlink_guardian():
+    """BATOPT P36 · guardian del aislamiento con hardlinks (S3): la copia de
+    ataque enlaza subarboles de solo lectura; mutar la copia jamas puede tocar
+    el snapshot compartido. Demuestra el peligro (escribir in-place sobre un
+    enlace corrompe el origen, sobre un par sacrificial), el protocolo seguro
+    (_escribible: unlink + copia real; el snapshot queda intacto por sha) y
+    que el guardian por stat DETECTA la escritura ingenua."""
+    import tgd_battery as B
+    tmp, copia = _copia()
+    try:
+        snap = B._snapshot_raiz()
+        # 1) peligro real en par sacrificial dentro de la copia
+        origen = os.path.join(copia, "instalador", "_exp38_origen.txt")
+        enlace = os.path.join(copia, "instalador", "_exp38_enlace.txt")
+        with open(origen, "w", encoding="utf-8") as f:
+            f.write("ORIGINAL")
+        os.link(origen, enlace)
+        with open(enlace, "a", encoding="utf-8") as f:
+            f.write("+PELIGRO")
+        peligro = open(origen, encoding="utf-8").read().startswith("ORIGINAL+PELIGRO")
+        # 3) el guardian por stat detecta esa escritura ingenua sobre la copia
+        antes = B._stat_links(copia)
+        with open(enlace, "a", encoding="utf-8") as f:
+            f.write("+OTRO")
+        detecta = B._stat_links(copia) != antes
+        for sacrificial in (origen, enlace):
+            try:
+                os.remove(sacrificial)
+            except OSError:
+                pass
+        # 2) protocolo seguro sobre un archivo enlazado real de instalador/
+        rel = None
+        for root, _dirs, files in os.walk(os.path.join(copia, "instalador")):
+            for nombre in sorted(files):
+                if nombre.endswith(".py") or nombre.endswith(".md"):
+                    rel = os.path.relpath(os.path.join(root, nombre), copia)
+                    break
+            if rel:
+                break
+        if rel is None:
+            return False, "P36: sin archivo enlazado de instalador para probar"
+        def _sha(r):
+            return hashlib.sha256(open(os.path.join(r, rel), "rb").read()).hexdigest()
+        sha_antes = _sha(snap)
+        destino = B._escribible(copia, rel)
+        with open(destino, "ab") as f:
+            f.write(b"\nBATOPT-GUARDIAN-P36\n")
+        intacto = _sha(snap) == sha_antes and _sha(copia) != sha_antes
+        ok = bool(peligro and detecta and intacto)
+        return ok, (f"hardlink: escritura in-place ingenua corrompe el origen (peligro real: {peligro}), "
+                    f"el guardian por stat la DETECTA ({detecta}) y _escribible muta solo la copia "
+                    f"con el snapshot intacto por sha ({intacto}, {rel})")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _p37_utc_explicito():
+    """BATOPT P37 · check 61 UTC-EXPLICITO sin caso adversarial hasta hoy
+    (0 menciones en la familia): baseline VERDE, plantada una conversion
+    naive fromisoformat().timestamp() en el motor de la copia -> ROJO con
+    el archivo y la linea nombrados. Si el check dejara de cazarla, este
+    caso cae en rojo (no es verde por construccion)."""
+    import tgd_battery as B
+    tmp, copia = _copia()
+    try:
+        vc1, vs1 = B._validar(copia, ("UTC-EXPLICITO",))
+        base = vc1 == 0 and "[VERDE] UTC-EXPLICITO" in vs1
+        motor = os.path.join(copia, "01_Motor_SSoT", "tgd_cache.py")
+        with open(motor, "a", encoding="utf-8") as f:
+            f.write('\n\ndef _batopt_utc_naive():\n'
+                    '    import datetime as _dt\n'
+                    '    return _dt.datetime.fromisoformat("2026-01-01T00:00:00").timestamp()\n')
+        vc2, vs2 = B._validar(copia, ("UTC-EXPLICITO",))
+        caza = vc2 != 0 and "[ROJO] UTC-EXPLICITO" in vs2 and "tgd_cache.py" in vs2
+        ok = bool(base and caza)
+        return ok, (f"UTC-EXPLICITO: baseline {'VERDE' if base else 'NO-VERDE'} -> plantado naive "
+                    f"cazado con archivo/linea ({caza}) en la copia")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _p38_cache_ast_tamper():
+    """BATOPT P38 · la cache AST persistente firmada (H2) no tenia caso en la
+    bateria: frio puebla entradas, una entrada manipulada se detecta por HMAC
+    y se recomputa (mismo VERDE en F09), y una clave erronea sobre la cache
+    ajena es miss con recomputo (mismo VERDE). Si el tamper pasara, F09 daria
+    un hash falso y este caso caeria en rojo."""
+    if not os.environ.get("TGD_CLAVE_RAIZ"):
+        return False, "P38: sin TGD_CLAVE_RAIZ en el entorno el motor no arranca — caso no ejecutable (fail-closed)"
+    tmp, copia = _copia()
+    try:
+        cache_dir = os.path.join(tmp, "_astcache_p38")
+        os.makedirs(cache_dir, exist_ok=True)
+        prev_dir = os.environ.get("TGD_AST_CACHE_DIR")
+        prev_clave = os.environ.get("TGD_CLAVE_RAIZ")
+        os.environ["TGD_AST_CACHE_DIR"] = cache_dir
+        # --sin-diario deliberado: con clave erronea el validate acierta F09
+        # pero aborta al sellar el checkpoint (fail-closed correcto); aislar
+        # la cache de ese sellado para medir solo la recomputacion.
+        def _f09():
+            return correr([sys.executable, "-B", "01_Motor_SSoT/tgd_validate.py",
+                           "--sin-diario", "--solo", "F09"], cwd=copia)
+        try:
+            vc1, vs1 = _f09()
+            entradas = [n for n in os.listdir(cache_dir) if n.endswith(".json")]
+            frio = vc1 == 0 and "[VERDE] F09" in vs1 and len(entradas) >= 1
+            ruta = os.path.join(cache_dir, entradas[0]) if entradas else None
+            if ruta:
+                d = json.loads(open(ruta, encoding="utf-8").read())
+                d["ast"] = "0" * 64
+                with open(ruta, "w", encoding="utf-8") as f:
+                    f.write(json.dumps(d))
+            vc2, vs2 = _f09()
+            tamper = vc2 == 0 and "[VERDE] F09" in vs2
+            os.environ["TGD_CLAVE_RAIZ"] = "f" * 64
+            vc3, vs3 = _f09()
+            clave_err = vc3 == 0 and "[VERDE] F09" in vs3
+        finally:
+            if prev_dir is None:
+                os.environ.pop("TGD_AST_CACHE_DIR", None)
+            else:
+                os.environ["TGD_AST_CACHE_DIR"] = prev_dir
+            os.environ["TGD_CLAVE_RAIZ"] = prev_clave
+        ok = bool(frio and tamper and clave_err)
+        return ok, (f"cache AST firmada: frio VERDE con {len(entradas)} entrada(s) ({frio}), "
+                    f"tamper de una entrada detectado y recomputado mismo VERDE ({tamper}), "
+                    f"clave erronea = miss mismo VERDE ({clave_err})")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

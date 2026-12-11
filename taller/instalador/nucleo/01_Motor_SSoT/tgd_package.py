@@ -185,8 +185,8 @@ def main():
     ap.add_argument("--salida", default=os.path.join(os.path.dirname(RAIZ), "TGD_Audit_Package_v6.zip"))
     ap.add_argument("--solo-pruebas", action="store_true",
                     help="solo corre la batería adversarial sobre copias (no re-empaqueta)")
-    ap.add_argument("--workers", type=int, default=min(8, os.cpu_count() or 8),
-                    help="pruebas de batería en procesos paralelos (default: núcleos, tope 8; 1 = serial)")
+    ap.add_argument("--workers", type=int, default=max(1, min(4, (os.cpu_count() or 4) // 2)),
+                    help="pruebas de batería en procesos paralelos (default: cpu//2, tope 4 — BATOPT S1 medido; 1 = serial)")
     ap.add_argument("--solo-zip", action="store_true",
                     help="re-empaqueta sin re-correr aceptación/batería/ataques: para incluir "
                          "evidencia viva acumulada DESPUÉS de una corrida completa (tgd_logs_v6_fix "

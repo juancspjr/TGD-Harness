@@ -1,0 +1,1 @@
+{"veredicto": "ROJO", "n_conformes": 71, "n_total": 72, "rojos": [{"code": "OBS-2", "detalle": "DERIVATION != REALITY: graph_derivations #211 (changeset 2148) declara nodo 'tg' que NO existe en el grafo"}], "gsh": "67e3aaf5b3a0efeea4f2bdca32556313140ab58ead3ff4ec2c38f1754f88bf09", "toctou": false}

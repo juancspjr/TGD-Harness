@@ -1,0 +1,6 @@
+escanar-en-copia: rc=0 ['[ARBITER] DRIFT: PAT-FORM-SPEC-PROOF-LINK marcado requiere_revalidacion=1 (hash e0bf653fdc40… ≠ vivo 709cdb21d2ac…)', '[ARBITER] DRIFT: PAT-FORM-ENTITY-RETIRE marcado requiere_revalidacion=1 (hash e0bf653fdc40… ≠ vivo 709cdb21d2ac…)']
+revalidar-1-en-copia: rc=0 ['[ARBITER] PAT-FORM-SPEC-PROOF-LINK REVALIDADO: forma re-extraída, hash 709cdb21d2ac…, flag limpio', '[ARBITER] PAT-FORM-ENTITY-RETIRE REVALIDADO: forma re-extraída, hash 709cdb21d2ac…, flag limpio']
+revalidar-2-en-copia: rc=0 ['[ARBITER] 0 patrones marcados — nada que revalidar']
+validate-PATTERN-en-copia: rc=0 ['[VERDE] PATTERN [CUMPLIMIENTO] PATTERN_CONFORMANCE: conformidad de forma post-umbral — 3 códigos ROJO + grandfathering (F16, ADR-027 §3)', 'VEREDICTO: VERDE — 1/1 verificaciones conformes, 0 defecto(s) bloqueante(s)']
+[CONFORME] PATTERN verde en copia tras re-extraccion del arbiter
+BATERIA sandbox PATTERN revalidacion: 2/2 conformes

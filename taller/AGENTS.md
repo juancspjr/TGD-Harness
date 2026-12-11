@@ -1,4 +1,4 @@
-> Firmada: 0c425d9ee443a2a9cb0f11a7
+> Firmada: 98e0f4a3cbddb2bf4ea4ea86
 # AGENTS.md · Taller TGD · tarjeta de arranque (60 segundos)
 
 > Firmada por bloques: invariante (ley) · derivado (vista BD,
@@ -45,13 +45,13 @@ determinista: Chao1 `f1=0` AND mutation score 100%.
 La tarjeta CONSULTA, no ejecuta.
 <!-- BLOQUE_INVARIANTE_END -->
 
-<!-- BLOQUE_DERIVADO_BEGIN · generado:<C2> · gsh:5fca83e7f3057ed9… -->
+<!-- BLOQUE_DERIVADO_BEGIN · generado:<C2> · gsh:6addda842445810a… -->
 # Estado vivo del taller — VISTA, no snapshot
 
-- **GSH**: `5fca83e7f3057ed98c8bd91bec9081bb25cc33fbba7b22cb0d527e62458647ce`
-- **Eslabones**: 2146 (1996 aplicados · 150 abortados leídos
+- **GSH**: `6addda842445810aa6ee7760bc94198a6453b2613ef4047b4147d0d099fc6174`
+- **Eslabones**: 2156 (2005 aplicados · 151 abortados leídos
   como spec)
-- **Criterios**: 314 (5 superseded) · **Contratos AST**: 90 · **Checks del gate**: 72 · **Disparadores**: 167
+- **Criterios**: 314 (5 superseded) · **Contratos AST**: 91 · **Checks del gate**: 72 · **Disparadores**: 167
 - **Deudas abiertas**: 9 · **Tareas pendientes**: 17
 - **Cobertura por check**: VERDE_PARCIAL por diseño — el check 54
   examina 66 de ~601 archivos (ventana contratable, ADR-069)
@@ -86,12 +86,13 @@ La tarjeta CONSULTA, no ejecuta.
   - `AGENTS-DOMINIO-C4` → runner: tgd_agents_card.py --check
     dominio (schema + runner por criterio)
 - **Extractores activos**: CAP:EXTRACTOR_CSV_STDLIB, CAP:EXTRACTOR_JSON_STDLIB, CAP:EXTRACTOR_MARKDOWN_STDLIB
-  (90 contratos Python; json/md/csv en canary)
+  (91 contratos Python; json/md/csv en canary)
 <!-- BLOQUE_DOMINIO_END -->
 
 ## Comandos (todos ejecutados o marcados NO_VERIFICADO)
 
 - `python3 -B 01_Motor_SSoT/tgd_validate.py | tail -3` — raíz y GSH
+- `python3 -B 01_Motor_SSoT/tgd_deps.py <nodo|archivo>` — dependencias SUPERIORES/INFERIORES/HORIZONTALES **antes** de escribir la spec (SUPERIORES va entero en impacto.nodos, ADR-031)
 - `python3 -B 01_Motor_SSoT/tgd_preflight.py <spec.json>` — preflight
 - `python3 -B 01_Motor_SSoT/tgd_amend.py <spec.json> --expect-hash <GSH>` — enmienda
 - `python3 -B 06_Herramientas_Auditor/tgd_cierre_sesion.py --fase <F> --resguardo upload/` — cierre (C2 regenera el bloque derivado)

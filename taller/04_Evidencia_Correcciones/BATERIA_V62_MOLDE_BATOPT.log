@@ -1,0 +1,4 @@
+[CONFORME] instalacion fresca desde staging REF (nucleo+motor vivo BATOPT+frontend vivo): INSTALAR rc=0 en 102s, micro-test 9/9, refuerzos R1-R8 VERDE
+[CONFORME] validate del hijo fresco: VERDE 72/72 (gsh hijo 20fd04f586c1bbf2336e8902513ad964c95835ee2a3b06b124ba2b28732b09d5, dominio NO_APLICA por perfil)
+[CONFORME] el hijo real NO fue arrancado (orden expresa): la prueba es instalacion temporal en estado/MOLDE_BATOPT_REF, descartable
+BATERIA sandbox molde BATOPT: hijo-72/72

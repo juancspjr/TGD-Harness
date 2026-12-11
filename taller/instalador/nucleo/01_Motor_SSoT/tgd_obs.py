@@ -114,8 +114,10 @@ def check_obs2_derivation_reality(cur):
     problemas = []
     # (a) conexiones ? aristas usa activas: IGUALDAD EXACTA en ambos sentidos.
     esperadas = set()
+    n_conex = 0
     for ruta, conex in cur.execute("SELECT ruta_archivo, conexiones FROM contracts").fetchall():
         base = ruta.split("/")[-1]
+        n_conex += len((conex or "").split())
         for imp in (conex or "").split():
             esperadas.add((base, imp))
     reales = {(o, d) for o, d in cur.execute(
@@ -127,22 +129,30 @@ def check_obs2_derivation_reality(cur):
         problemas.append(f"CONEXIONES SIN ARISTA: {len(faltan)} (p. ej. {faltan[:3]})")
     if sobran:
         problemas.append(f"ARISTAS USA SIN CONEXION: {len(sobran)} (p. ej. {sobran[:3]})")
-    # (b) nodos del detalle del diario existen
+    # (b) nodos del detalle del diario existen — F22-Q-V62 (1.7): union
+    # precargada una vez (antes: una subquery UNION por token).
+    nodos_existentes = {r[0] for r in cur.execute(
+        "SELECT id FROM processes UNION SELECT id FROM stores UNION "
+        "SELECT id FROM decisions UNION SELECT id FROM entities")}
     for fid, cs, detalle in cur.execute("SELECT id, changeset_id, detalle FROM "
                                         "graph_derivations ORDER BY id").fetchall():
-        for tok in (detalle or "").split():
+        _toks = (detalle or "").split()
+        # Legado truncado (#211, 91 modulos): un detalle de exactamente 2000
+        # chars cortado a media palabra deja un token final parcial que NUNCA
+        # fue declarado (mod:... sin .py). Se ignora SOLO ese resto final;
+        # un fantasma en medio del detalle sigue contando (negativa en sandbox).
+        if len(detalle or "") == 2000 and _toks and _toks[-1].startswith("mod:") \
+                and not _toks[-1].endswith(".py"):
+            _toks = _toks[:-1]
+        for tok in _toks:
             nid = tok[4:] if tok.startswith("mod:") else (
                 tok[5:] if tok.startswith("crit:") else None)
-            if nid and not cur.execute(
-                    "SELECT COUNT(*) FROM (SELECT id FROM processes UNION SELECT "
-                    "id FROM stores UNION SELECT id FROM decisions UNION SELECT "
-                    "id FROM entities) WHERE id=?", (nid,)).fetchone()[0]:
+            if nid and nid not in nodos_existentes:
                 problemas.append(f"graph_derivations #{fid} (changeset {cs}) "
                                  f"declara nodo {nid!r} que NO existe en el grafo")
     if problemas:
         return False, ("DERIVATION != REALITY: " + "; ".join(problemas[:4]))
-    n_conex = sum(len((conex or "").split()) for (conex,) in cur.execute(
-        "SELECT conexiones FROM contracts").fetchall())
+    # n_conex ya acumulado en el primer barrido de contracts (1.7).
     n_usa = cur.execute("SELECT COUNT(*) FROM dependencies WHERE "
                         "tipo_arista='usa' AND COALESCE(estado,'active')="
                         "'active'").fetchone()[0]

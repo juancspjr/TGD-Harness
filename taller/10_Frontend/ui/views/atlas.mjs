@@ -1,5 +1,35 @@
 // TGD · views/atlas.mjs — el mapa: grafo force-directed 2D/3D + inspector.
 import { ForceGraph } from '../graph.mjs';
+
+// Dependencias por direccion de un nodo, desde las aristas del grafo (BATOPT):
+// salientes = de que depende (inferiores); entrantes = quien depende de el
+// (superiores directas + cierre transitivo); horizontales = comparte
+// dependencia o comparte dependiente con el nodo.
+export function depsOf(id, links) {
+  const salientesDe = new Map(); const entrantesDe = new Map();
+  const push = (m, k, v) => { if (!m.has(k)) m.set(k, []); m.get(k).push(v); };
+  for (const l of links || []) {
+    push(salientesDe, l.source, l.target);
+    push(entrantesDe, l.target, l.source);
+  }
+  const salientes = (links || []).filter((l) => l.source === id);
+  const entrantes = (links || []).filter((l) => l.target === id);
+  const vistos = new Set([id]); const cola = [[id, 0]]; const transitivos = [];
+  while (cola.length) {
+    const [act, nivel] = cola.shift();
+    for (const o of entrantesDe.get(act) || []) {
+      if (!vistos.has(o)) { vistos.add(o); transitivos.push({ nodo: o, nivel: nivel + 1 }); cola.push([o, nivel + 1]); }
+    }
+  }
+  const horiz = new Map();
+  const addH = (n, via) => { if (n !== id) { if (!horiz.has(n)) horiz.set(n, new Set()); horiz.get(n).add(via); } };
+  for (const l of salientes) for (const o of entrantesDe.get(l.target) || []) addH(o, `co-depende de ${l.target}`);
+  for (const l of entrantes) for (const d of salientesDe.get(l.source) || []) addH(d, `comparte dependiente ${l.source}`);
+  return {
+    salientes, entrantes, transitivos,
+    horizontales: [...horiz.entries()].map(([nodo, via]) => ({ nodo, via: [...via] })),
+  };
+}
 import { api } from '../api.mjs';
 import { esc, shortHash, fmtInt, nodeDrawer, openDrawer, toast } from '../ui.mjs';
 
@@ -73,6 +103,7 @@ export function mount(host, ctx) {
   const legend = host.querySelector('#atlas-legend');
   const kindsEl = host.querySelector('#atlas-kinds');
   const search = host.querySelector('#atlas-search');
+  let fullLinks = []; let fullNodes = [];
   const seg = host.querySelectorAll('[data-mode]');
   const backbone = host.querySelector('#atlas-backbone');
   if (!canvas) return;
@@ -104,10 +135,8 @@ export function mount(host, ctx) {
           <p class="tiny dim" style="margin-top:8px">La misma arista se muestra en Flujo con estos datos declarados; la ausencia se dice, no se inventa.</p>`;
         return;
       }
-      const others = edges.slice(0, 12).map((e) => {
-        const other = e.source === node.id ? e.target : e.source;
-        return `<li><span class="t">${esc(e.type)}</span><span class="mono">${esc(other)}</span></li>`;
-      }).join('');
+      const d = depsOf(node.id, fullLinks.length ? fullLinks : edges);
+      const li = (arr, f) => arr.slice(0, 12).map(f).join('') || '<li class="dim">ninguna</li>';
       side.innerHTML = `
         <p class="side-title">${esc(node.layer)}</p>
         <div class="side-node">${esc(node.label || node.id)}</div>
@@ -117,16 +146,28 @@ export function mount(host, ctx) {
           <dt>tipo</dt><dd>${esc(node.kind)}</dd>
           <dt>grado</dt><dd class="mono">${fmtInt(node.degree)}</dd>
           <dt>ref</dt><dd class="mono">${esc(node.ref || '—')}</dd>
+          <dt>transitivos</dt><dd class="mono">${fmtInt(d.transitivos.length)} dependen (en cadena)</dd>
         </div>
         <div class="hr"></div>
-        <p class="side-title">aristas (${edges.length})</p>
-        <ul class="edge-list">${others || '<li class="dim">sin aristas</li>'}</ul>
+        <p class="side-title">depende de · inferiores (${d.salientes.length})</p>
+        <ul class="edge-list">${li(d.salientes, (e) => `<li><span class="t">${esc(e.type)}</span><span class="mono">${esc(e.target)}</span></li>`)}</ul>
+        <p class="side-title">dependen de él · superiores (${d.entrantes.length} directas)</p>
+        <ul class="edge-list">${li(d.entrantes, (e) => `<li><span class="t">${esc(e.type)}</span><span class="mono">${esc(e.source)}</span></li>`)}</ul>
+        ${d.transitivos.length ? `<p class="tiny dim">en cadena dependen también: ${esc(d.transitivos.slice(0, 10).map((t) => t.nodo).join(', '))}${d.transitivos.length > 10 ? ' …' : ''}</p>` : ''}
+        <p class="side-title">horizontales (${d.horizontales.length})</p>
+        <ul class="edge-list">${li(d.horizontales, (h) => `<li><span class="mono">${esc(h.nodo)}</span> <span class="dim">${esc(h.via[0] || '')}</span></li>`)}</ul>
         <div class="row" style="margin-top:12px">
           <button type="button" class="btn ghost" id="atlas-focus">enfocar</button>
           <button type="button" class="btn ghost" id="atlas-drawer">abrir ficha</button>
+          <button type="button" class="btn ghost" id="atlas-agent" title="Copia el comando que el agente debe correr antes de tocar este nodo">para el agente</button>
         </div>`;
       side.querySelector('#atlas-focus')?.addEventListener('click', () => graph.focus(node.id));
       side.querySelector('#atlas-drawer')?.addEventListener('click', () => nodeDrawer(node, edges));
+      side.querySelector('#atlas-agent')?.addEventListener('click', async () => {
+        const cmd = `python3 -B 01_Motor_SSoT/tgd_deps.py ${node.id}`;
+        try { await navigator.clipboard.writeText(cmd); toast('comando del agente copiado'); }
+        catch { toast(cmd); }
+      });
     },
   });
   window.__TGD_CLEANUP__ = () => graph.destroy();
@@ -145,6 +186,7 @@ export function mount(host, ctx) {
     const full = g;
     const allNodes = full.nodes || [];
     const allLinks = full.links || [];
+    fullLinks = allLinks; fullNodes = allNodes;
     const degrees = allNodes.map((n) => n.degree || 0).sort((a, b) => b - a);
     const orphans = degrees.filter((d) => d === 0).length;
     const hotspots = degrees.filter((d) => d >= 10).length;
@@ -182,6 +224,15 @@ export function mount(host, ctx) {
       apply();
     }));
     apply();
+    // Enlace directo #/atlas?nodo=<id>: abre el inspector en ese nodo (lo usa
+    // el agente / cualquier enlace) sin teclear la busqueda.
+    try {
+      const nodoParam = new URLSearchParams((location.hash.split('?')[1] || '')).get('nodo');
+      if (nodoParam && fullNodes.some((n) => n.id === nodoParam)) {
+        search.value = nodoParam;
+        graph.focus(nodoParam);
+      }
+    } catch { /* sin enlace directo: el mapa sigue en su estado inicial */ }
     const rows = full.nodes.slice().sort((a, b) => (b.degree || 0) - (a.degree || 0)).slice(0, 60);
     host.querySelector('#atlas-table').innerHTML = rows.map((n) => `<tr class="rowlink" data-node="${esc(n.id)}"><td>${esc(n.label)}</td><td class="mono">${esc(n.layer)}</td><td class="r mono">${fmtInt(n.degree)}</td></tr>`).join('');
     host.querySelectorAll('[data-node]').forEach((tr) => tr.addEventListener('click', () => {
@@ -197,6 +248,15 @@ export function mount(host, ctx) {
   });
 
   search.addEventListener('input', () => graph.setFilter({ query: search.value }));
+  search.addEventListener('keydown', (ev) => {
+    if (ev.key !== 'Enter') return;
+    const q = search.value.trim().toLowerCase();
+    if (!q) return;
+    const hit = fullNodes.find((n) => n.id.toLowerCase() === q)
+      || fullNodes.find((n) => (n.label || '').toLowerCase().includes(q) || n.id.toLowerCase().includes(q));
+    if (hit) graph.focus(hit.id);
+    else toast(`sin nodo para «${search.value}»`);
+  });
   let onlyBackbone = false;
   backbone.addEventListener('click', () => {
     onlyBackbone = !onlyBackbone;
@@ -209,7 +269,7 @@ export function mount(host, ctx) {
       html: `<div class="prov">
         <div class="item"><div class="k">consulta</div><div class="v">entities ∪ processes ∪ decisions(accepted) ∪ endpoints(dependencies)</div></div>
         <div class="item"><div class="k">aristas</div><div class="v">dependencies WHERE estado='active'</div></div>
-        <div class="item"><div class="k">checks</div><div class="v">H06 · H07 · OBS-2 (validate 70/70)</div></div>
+        <div class="item"><div class="k">checks</div><div class="v">H06 · H07 · OBS-2 (validate vigente del snapshot)</div></div>
         <div class="item"><div class="k">BD</div><div class="v">${esc(ctx.snapshot?.db || '')} · readOnly + query_only</div></div>
         <div class="item"><div class="k">límite</div><p>El grafo no reconstruye el estado histórico: proyecta el snapshot actual. La estela sí conserva la cadena y los rechazos. No hay una segunda verdad.</p></div>
       </div>`,

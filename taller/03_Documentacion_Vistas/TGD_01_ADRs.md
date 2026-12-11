@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `5fca83e7f3057ed98c8bd91bec9081bb25cc33fbba7b22cb0d527e62458647ce` · 215 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `6addda842445810aa6ee7760bc94198a6453b2613ef4047b4147d0d099fc6174` · 220 registros · 199 criterios verificables
 
 ## Índice
 
@@ -108,6 +108,7 @@
 | ADR-HQ-AMEND-PRELOAD | Amend sin triple trabajo: F16 combinado, sincronizar y derivacion con preloads | accepted | 0 |
 | ADR-HQ-ARBOL-COMPARTIDO | Árbol AST compartido: preflight/diagnostic/arbiter consumen arbol_cacheado | accepted | 0 |
 | ADR-HQ-AST-CACHE | Cache AST por proceso con clave (ruta, mtime_ns, tamano) | accepted | 0 |
+| ADR-HQ-ATLAS-DEPS | Atlas: el inspector separa inferiores/superiores/horizontales y entrega el comando del agente | accepted | 0 |
 | ADR-HQ-AUDIT-FIX | Correcciones de la auditor?a externa: ramas N2, documentaci?n y script hu?rfano | accepted | 0 |
 | ADR-HQ-BAT-REAL | Correccion gobernada del proof de bateria del ciclo frontend | accepted | 0 |
 | ADR-HQ-BAT-REAL-2 | Aclaracion del proof de bateria (supersedes ADR-HQ-BAT-REAL) | accepted | 0 |
@@ -131,6 +132,7 @@
 | ADR-HQ-CHECKPOINTS-PRELOAD | CHECKPOINTS: precarga única por verificar() (cobertura/artefactos/cuerpos/findings/rowids) | accepted | 0 |
 | ADR-HQ-CKPT-BISECT | Cobertura por bisect con excepcion de techo declarada | accepted | 0 |
 | ADR-HQ-DELTA-GOB | Gobernanza del delta de la negativa controlada de escritura | accepted | 0 |
+| ADR-HQ-DEPS-CLI | tgd_deps: dependencias superiores/inferiores/horizontales para el agente antes de la spec | accepted | 0 |
 | ADR-HQ-DICT-JSON | Registros JSON estructurados fuera de la amnistía de tokens del diccionario | accepted | 0 |
 | ADR-HQ-DRILL-FRESH | Frescura visible del drill de restauración con alerta a 90 días | accepted | 0 |
 | ADR-HQ-EXTRAER-HASH | extraer_contrato reusa el hash AST cacheado (sin re-hashear) | accepted | 0 |
@@ -150,6 +152,8 @@
 | ADR-HQ-MICROTEST-FIX | Micro-test vivo: revisores en su fundación y E3c caza SQL en operación | accepted | 0 |
 | ADR-HQ-MODULO-RENAME | Nombre propio del check de escritura gobernada y reparación de arista | accepted | 0 |
 | ADR-HQ-MOLDE-CIERRE-GENESIS | Génesis v2 del molde: manifiesto, entrega ZIP, dataset reconciliado y publicación final | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT | Molde sincronizado con el motor BATOPT (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT2 | Molde re-sincronizado tras deps/atlas (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-V62 | Molde sincronizado con el motor mejorado V62 (hijo fresco 72/72, deuda cerrada) | accepted | 0 |
 | ADR-HQ-MOLDE-VIVO | Molde del instalador refrescado al motor vivo con deuda declarada (hijo 61/72 al nacer) | accepted | 0 |
 | ADR-HQ-NEC-COBERTURA-2063 | Viabilidad gobernada de N-COBERTURA | accepted | 0 |
@@ -160,6 +164,7 @@
 | ADR-HQ-NEC-PUERTOS-2063 | Viabilidad gobernada de N-PUERTOS | accepted | 0 |
 | ADR-HQ-NEEDS-SELECT | Selección de necesidades sin veredicto como propuesta a estudiar | accepted | 0 |
 | ADR-HQ-OBS2-DERIVE | Derivar las aristas usa de contracts.conexiones (OBS-2 tras #2099) | accepted | 0 |
+| ADR-HQ-OBS2-TRUNCADO | OBS-2: detalle de derivacion sin truncar a media palabra + perdon acotado de la cola legada | accepted | 0 |
 | ADR-HQ-OBS3-BATCH | Conteo OBS-3 en una pasada con semantica identica | accepted | 0 |
 | ADR-HQ-PERFIL-AGNOSTICO | Checks de perfil: AGENTS-NUCLEO/HIJO-VERIFIED se adaptan al hijo agnóstico | accepted | 0 |
 | ADR-HQ-PERFIL-DOMINIO | Perfil agnóstico: A01/A03/CAP-01/CAP-05 NO_APLICA declarado (opt-in por meta) | accepted | 0 |
@@ -1295,6 +1300,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** ast_sha256 cachea por (ruta absoluta, mtime_ns, tamano) dentro del proceso: si el archivo cambia, la clave cambia. extraer_contrato reutiliza su arbol para hash_codigo en vez de re-parsear. Misma salida byte a byte verificada contra baseline de 90 hashes; segunda pasada 1,01 s -> 0,0 s en sandbox.
 
+## ADR-HQ-ATLAS-DEPS — Atlas: el inspector separa inferiores/superiores/horizontales y entrega el comando del agente
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El inspector del Atlas agrupaba las aristas en una lista plana truncada a 12 sin direccion: un agente (o una persona) no podia ver de un vistazo de que depende un nodo, quien depende de el (directo y en cadena) ni sus pares. Ahora depsOf() clasifica salientes (inferiores), entrantes (superiores) con cierre transitivo, y horizontales (co-dependientes), con la misma semantica que tgd_deps.py: verificado en sandbox contra el grafo real del gateway (tgd_battery.py: 8 salientes, 13 entrantes, 182 transitivos, identicos en ambas surface) y con grafo sintetico dirigido. El boton «para el agente» copia el comando tgd_deps del nodo; Enter en la busqueda abre el nodo en el inspector; el enlace #/atlas?nodo=<id> abre directo en el nodo. La procedencia ya no cita un validate rancio (decía 70/70).
+
 ## ADR-HQ-AUDIT-FIX — Correcciones de la auditor?a externa: ramas N2, documentaci?n y script hu?rfano
 
 **Estado:** accepted · **Fecha:** 2026-12-06 · **Dominio:** arquitectura
@@ -1433,6 +1444,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** La escritura directa en 10_Frontend/README.md fue cazada como ROJO por TALLER_WRITE_GOVERNED. El delta se gobierna con store_record file:<ruta> que ancla sha256 y changeset, con battery_proof; no se amnistía ni se oculta.
 
+## ADR-HQ-DEPS-CLI — tgd_deps: dependencias superiores/inferiores/horizontales para el agente antes de la spec
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Consulta rapida de dependencias en 0.18s por nodo desde dependencies activas y contracts: INFERIORES (directas salientes), SUPERIORES (entrantes directas + cierre transitivo, que es lo que un cambio puede romper y debe ir en impacto.nodos segun ADR-031) y HORIZONTALES (co-dependientes). Sandbox en vivo: salida identica al SQL directo independiente en tgd_battery.py (13 superiores directos, 182 transitivos), tgd_contract_scan.py (hub: 15 directos) y ADR-033; nodo inexistente sale con codigo 2 y candidatos. La tarjeta de arranque (tgd_agents_card, seccion Comandos) ahora ordena correr tgd_deps ANTES de escribir la spec: la obligacion ya existia en la pared de preflight (impacto incompleto = rechazo), esto la hace cumplible en segundos en vez de reconstruir el grafo a mano. contract_sync raiz incluido para derivar la arista usa del modulo nuevo (patron #2142). Sin escritura: conexion solo lectura.
+
 ## ADR-HQ-DICT-JSON — Registros JSON estructurados fuera de la amnistía de tokens del diccionario
 
 **Estado:** accepted · **Fecha:** 2026-12-06 · **Dominio:** arquitectura
@@ -1547,6 +1564,18 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** La genesis del molde (tgd_activar_hijo, solo en el núcleo) se corrige en los puntos medidos uno a uno instalando desde staging: (1) el manifiesto se publica de verdad (--publicar tras regenerar vistas; sin flag solo imprimía ayuda y NEW-02 nacía roto); (2) la entrega OBS-1 es un ZIP real en el padre del proyecto (donde OBS-1 lo busca) con el manifiesto publicado dentro, registrado con su sha — no el sha del .db; (3) el dataset PREFLIGHT nace reconciliado 0=0 CON reset de la secuencia AUTOINCREMENT (borrar filas sin reset descuadra el conteo para siempre, medido en el micro-test del hijo); (4) vistas/índice/manifiesto finales DESPUÉS de entrega y reconciliación (TGD_07 los cuenta: generarlos antes los deja rancios, H01); (5) ssot_meta.ADAPTER_MIGRADOS sembrado en fundación (la lista que el scan vivo exige como fuente, F09). Instalación fresca medida: rc=0, pared cazada+aplicada, refuerzos VERDE, micro-test 9/9, hijo 68/72 — los 4 rojos restantes son dominio propio del proyecto (A01/A03/CAP-01/CAP-05), que no se siembran (sin plantillas): los declara la gobernanza de cada hijo y quedan en DEUDA-MOLDE-VIVO-72 revisada.
 
+## ADR-HQ-MOLDE-SYNC-BATOPT — Molde sincronizado con el motor BATOPT (hijo fresco 72/72, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo de taller/instalador se sincroniza con el motor vivo tras BATOPT (#2138 workers, #2139 telemetria, #2141 hardcopy+guardian, #2142 deriva, #2144 casos P37/P38, #2145 P38 sin-diario, #2146 frontend): los 90 modulos vivos + los 4 de genesis con sus parches de la genesis v2 intactos + frontend vivo (77 archivos). Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT_REF, nunca el hijo real): instalacion fresca rc=0, micro-test 9/9, refuerzos R1-R8 VERDE y validate del hijo fresco 72/72 VERDE (dominio NO_APLICA declarado por perfil, exigible con PERFIL_EXIGIR_DOMINIO=1). Asi todo proyecto hijo nuevo nace con el motor actual y puede trabajar su propio dominio (p. ej. Rust) sin sembrar el del taller. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
+
+## ADR-HQ-MOLDE-SYNC-BATOPT2 — Molde re-sincronizado tras deps/atlas (hijo fresco 72/72, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras deps/atlas/arbiter (#2148 tgd_deps, #2150 OBS-2 truncado, #2151-2154 revalidacion PATTERN, #2155 Atlas) (incluye lo de BATOPT #2138-#2146 y #2141 hardcopy+guardian, #2142 deriva, #2144 casos P37/P38, #2145 P38 sin-diario, #2146 frontend): los 91 modulos vivos + los 4 de genesis con sus parches de la genesis v2 intactos + frontend vivo (77 archivos). Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT2_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test 9/9, refuerzos R1-R8 VERDE y validate del hijo fresco 72/72 VERDE (dominio NO_APLICA declarado por perfil, exigible con PERFIL_EXIGIR_DOMINIO=1). Asi todo proyecto hijo nuevo nace con el motor actual y puede trabajar su propio dominio (p. ej. Rust) sin sembrar el del taller. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
+
 ## ADR-HQ-MOLDE-SYNC-V62 — Molde sincronizado con el motor mejorado V62 (hijo fresco 72/72, deuda cerrada)
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -1606,6 +1635,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** La arista 'usa' tgd_check_54.py -> tgd_contract_scan.py nace de la conexion declarada en el contrato #2099 pero no se derivo porque la derivacion de usa exige la clave raiz contract_sync en la spec (F22-I, reparar_derivacion_usa). OBS-2 cazo la divergencia en el validate posterior (DERIVATION != REALITY: CONEXIONES SIN ARISTA). Este changeset deriva con contract_sync raiz: sincroniza contratos (sin cambio de hashes) y deriva las aristas usa que contracts.conexiones ya declara. Sin edicion de motor; el grafo queda igual que el codigo.
+
+## ADR-HQ-OBS2-TRUNCADO — OBS-2: detalle de derivacion sin truncar a media palabra + perdon acotado de la cola legada
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Al crecer el motor a 91 modulos, la fila de derivacion #211 del changeset de tgd_deps quedo truncada a 2000 caracteres a media palabra (mod:tg) y OBS-2 la cazaba como nodo fantasma en cada validate. Dos correcciones: (1) el generador (tgd_graph, sitios ADR-033 y ADR-033-REG) ahora corta el detalle en limite de token con marcador +TRUNCADO (que no es nodo), nunca a media palabra; (2) OBS-2 ignora SOLO el token final cuando el detalle legado mide exactamente 2000 y ese token mod: no termina en .py (resto de truncado, no declaracion). Sandbox en copia: _detalle_corto deja 116 tokens completos + marcador; OBS-2 en copia con la fila #211 legacy da VERDE; un fantasma plantado en medio del detalle (via sesion del motor en la copia) sigue dando ROJO nombrado. Sin amnistia: la divergencia real se arreglo en el generador y la regla legacy esta acotada a la cola truncada exacta. El primer amend de este slice aborto por un defecto de la propia edicion (helper insertado dentro de _derivar_registro, TypeError al desempaquetar, changeset #2149 abortado registrado); corregido y reprobado en sandbox con llamada real a derivar_grafo en copia antes de re-gobernar.
 
 ## ADR-HQ-OBS3-BATCH — Conteo OBS-3 en una pasada con semantica identica
 

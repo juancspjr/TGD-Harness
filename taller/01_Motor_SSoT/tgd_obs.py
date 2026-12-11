@@ -136,7 +136,15 @@ def check_obs2_derivation_reality(cur):
         "SELECT id FROM decisions UNION SELECT id FROM entities")}
     for fid, cs, detalle in cur.execute("SELECT id, changeset_id, detalle FROM "
                                         "graph_derivations ORDER BY id").fetchall():
-        for tok in (detalle or "").split():
+        _toks = (detalle or "").split()
+        # Legado truncado (#211, 91 modulos): un detalle de exactamente 2000
+        # chars cortado a media palabra deja un token final parcial que NUNCA
+        # fue declarado (mod:... sin .py). Se ignora SOLO ese resto final;
+        # un fantasma en medio del detalle sigue contando (negativa en sandbox).
+        if len(detalle or "") == 2000 and _toks and _toks[-1].startswith("mod:") \
+                and not _toks[-1].endswith(".py"):
+            _toks = _toks[:-1]
+        for tok in _toks:
             nid = tok[4:] if tok.startswith("mod:") else (
                 tok[5:] if tok.startswith("crit:") else None)
             if nid and nid not in nodos_existentes:

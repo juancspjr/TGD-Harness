@@ -2,17 +2,17 @@
 
 > README dinámico: lo regenera P9 (Generador de README) desde el SSoT tras cada cambio estructural (PDR-005). No se escribe a mano ni envejece.
 >
-> GLOBAL_STATE_HASH: `5fca83e7f3057ed98c8bd91bec9081bb25cc33fbba7b22cb0d527e62458647ce`
+> GLOBAL_STATE_HASH: `6addda842445810aa6ee7760bc94198a6453b2613ef4047b4147d0d099fc6174`
 
 El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`, ADR-010). La tríada documental, el README y los diagramas son vistas regeneradas por script; la coherencia no se declara, se calcula.
 
 ## Estado del sistema
 
-- Decisiones Nivel 1: **489** (215 ADRs · 273 PDRs)
+- Decisiones Nivel 1: **494** (220 ADRs · 273 PDRs)
 - Criterios verificables con código estable: **319**
 - Procesos en el DFD: **40** · Almacenes D1–D9: **29**
 - Flujos activos (rutas): **100** · Átomos del diccionario: **169**
-- Contratos de código vigentes: **90** (generados por AST)
+- Contratos de código vigentes: **91** (generados por AST)
 
 ## El motor (scripts con contrato, F09)
 
@@ -57,6 +57,7 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_cycle_audit.py` | 1 | 2 | — |
 | `tgd_debt_governance.py` | 6 | 1 | ADR-015 ADR-050 |
 | `tgd_delivery.py` | 3 | 1 | ADR-050 |
+| `tgd_deps.py` | 3 | 1 | ADR-031 ADR-033 ADR-037 |
 | `tgd_diagnostic_check.py` | 27 | 8 | ADR-018 ADR-026 ADR-039 ADR-043 ADR-046 ADR-047 |
 | `tgd_diagram_gate.py` | 5 | 0 | — |
 | `tgd_dict_check.py` | 3 | 1 | ADR-010 ADR-012 |
@@ -71,7 +72,7 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_generate_estado.py` | 12 | 1 | ADR-028 |
 | `tgd_generate_project_docs.py` | 14 | 1 | ADR-002 ADR-003 ADR-010 |
 | `tgd_generate_views.py` | 18 | 1 | ADR-001 ADR-010 ADR-012 ADR-014 ADR-015 PDR-005 |
-| `tgd_graph.py` | 17 | 2 | ADR-033 ADR-037 |
+| `tgd_graph.py` | 18 | 2 | ADR-033 ADR-037 |
 | `tgd_init.py` | 1 | 2 | ADR-001 ADR-009 ADR-010 |
 | `tgd_instrument_check.py` | 5 | 0 | ADR-007 ADR-023 PDR-011 |
 | `tgd_instrument_write.py` | 7 | 8 | ADR-007 ADR-023 ADR-031 |

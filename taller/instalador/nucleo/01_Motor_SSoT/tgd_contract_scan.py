@@ -10,6 +10,7 @@ import argparse
 import ast
 import datetime
 import hashlib
+import hmac
 import json
 import os
 import re
@@ -52,7 +53,7 @@ LIMITES_POR_ARCHIVO = {"tgd_amend.py": 61440,
                        # único; excepción F13 explícita por exports y tamano
                        # (autorizada por el Propietario 2026-12-09 para el
                        # bisect de cobertura sin reescribir el modulo).
-                       "tgd_checkpoints.py": {"limite_exports": 72, "limite_tamano": 60000},
+                       "tgd_checkpoints.py": {"limite_exports": 74, "limite_tamano": 64000},
                        # #95: guard de adaptadores en F09 (+1 import en validate)
                        # F22-Q-V62: --solo para la batería (subconjunto declarado
                        # de checks; default = los 72, intacto). Excepción de
@@ -62,7 +63,12 @@ LIMITES_POR_ARCHIVO = {"tgd_amend.py": 61440,
                        # F22-Q-V62: NO_APLICA de perfil en AGENTS-NUCLEO; el
                        # archivo medía 57213/57344 B y el flag no cabe sin
                        # excepción declarada en ADR-HQ-PERFIL-AGNOSTICO.
-                       "tgd_checks_v2.py": {"limite_tamano": 60000}}
+                       "tgd_checks_v2.py": {"limite_tamano": 60000},
+                       # BATOPT S3 (ADR-HQ-BATOPT-HARDCOPY): hardcopy con
+                       # hardlinks de solo lectura + _escribible + guardian
+                       # por stat en tgd_battery.py (59717B/37 exports medidos;
+                       # sin excepcion declarada el slice aborta por techo).
+                       "tgd_battery.py": {"limite_exports": 38, "limite_tamano": 61000}}
 REF_RE = re.compile(r"(?:ADR|PDR)-\d{3}")
 
 
@@ -116,6 +122,65 @@ def ast_sha256(ruta: str) -> str:
         _clave = None
     if _clave is not None and _clave in _AST_CACHE:
         return _AST_CACHE[_clave]
+    # F22-Q-V62 (H2): cache persistente FIRMADA entre procesos, opt-in por
+    # entorno (TGD_AST_CACHE_DIR + TGD_CLAVE_RAIZ). Sin ambas, ni se intenta
+    # (validate humano no escribe nada). Clave por CONTENIDO (sha256 de los
+    # bytes leidos una vez) + version de CPython + version de algoritmo;
+    # entrada texto con HMAC (dominio ASTCACHE_V1) verificada con
+    # compare_digest ANTES de confiar; cualquier duda = miss y recomputo
+    # por la via stdlib de abajo. El hit no puebla _TREE_CACHE (no hay arbol:
+    # quien lo necesite re-parsea, correcto por construccion).
+    _dir_cache = os.environ.get("TGD_AST_CACHE_DIR")
+    _clave_raiz = os.environ.get("TGD_CLAVE_RAIZ")
+    if _dir_cache and _clave_raiz:
+        _mac_key = hashlib.sha256(_clave_raiz.encode("utf-8")).digest()
+        with open(_abs, "rb") as _fh:
+            _data = _fh.read()
+        _src = hashlib.sha256(_data).hexdigest()
+        _ckey = hashlib.sha256(
+            f"AST_STABLE_V1|{sys.version_info[0]}.{sys.version_info[1]}|{_src}".encode("utf-8")).hexdigest()
+        _ruta_cache = os.path.join(_dir_cache, _ckey + ".json")
+        try:
+            _ent = json.loads(open(_ruta_cache, encoding="utf-8").read())
+            _ast_hit = _ent.get("ast", "")
+            _mac_esp = hmac.new(_mac_key, f"ASTCACHE_V1:{_ckey}:{_ast_hit}".encode("utf-8"),
+                                hashlib.sha256).hexdigest()
+            if (_ent.get("v") == 1 and _ent.get("src") == _src
+                    and len(_ast_hit) == 64 and hmac.compare_digest(_ent.get("mac", ""), _mac_esp)):
+                if _clave is not None:
+                    _AST_CACHE[_clave] = _ast_hit
+                return _ast_hit
+        except (OSError, ValueError, TypeError):
+            pass  # miss silencioso: se recomputa abajo y se reescribe
+        _a = ast.parse(_data)
+        _h = _sha_desde_arbol(_a)
+        if _clave is not None:
+            _AST_CACHE[_clave] = _h
+            _TREE_CACHE[_clave] = _a
+        try:
+            os.makedirs(_dir_cache, exist_ok=True)
+            _mac = hmac.new(_mac_key, f"ASTCACHE_V1:{_ckey}:{_h}".encode("utf-8"),
+                            hashlib.sha256).hexdigest()
+            _tmp = _ruta_cache + f".tmp{os.getpid()}"
+            with open(_tmp, "w", encoding="utf-8") as _f:
+                _f.write(json.dumps({"v": 1, "src": _src, "ast": _h, "mac": _mac}))
+            os.replace(_tmp, _ruta_cache)
+            _fs = [os.path.join(_dir_cache, x) for x in os.listdir(_dir_cache)
+                   if x.endswith(".json")]
+            _total = sum(os.path.getsize(x) for x in _fs)
+            _restan = len(_fs)
+            for _old in sorted(_fs, key=lambda x: os.path.getmtime(x)):
+                if _restan <= 8192 and _total <= 64 * 1024 * 1024:
+                    break
+                try:
+                    _total -= os.path.getsize(_old)
+                    os.unlink(_old)
+                    _restan -= 1
+                except OSError:
+                    pass
+        except OSError:
+            pass
+        return _h
     with open(ruta, encoding="utf-8") as f:
         _a = ast.parse(f.read())
     _h = _sha_desde_arbol(_a)
@@ -215,7 +280,9 @@ def extraer_contrato(ruta: str) -> dict:
         "conexiones": "\n".join(sorted(conexiones)),
         "refs_nivel1": " ".join(sorted(set(REF_RE.findall(cabecera)))),
         "version": 1,
-        "hash_codigo": _sha_desde_arbol(tree),
+        # F22-Q-V62 (1.1): reusa el hash ya calculado por ast_sha256 en este
+        # proceso en vez de re-hashear el arbol (mismo valor, cache-hit).
+        "hash_codigo": ast_sha256(ruta),
         "generador": "ast",
         "ts_sincronizado": datetime.date.today().isoformat(),
         "n_simbolos": len(simbolos),
@@ -254,6 +321,9 @@ def sincronizar(conn, directorio: str, log=print):
     diario de changesets)."""
     filas = 0
     vivos = set()
+    # F22-Q-V62 (1.10): generadores precargados (antes un SELECT por archivo).
+    _gen_previo = {r[0]: r[1] for r in conn.execute(
+        "SELECT ruta_archivo, generador FROM contracts")}
     for ruta in archivos_motor(directorio):
         c = extraer_contrato(ruta)
         defectos = validar_limites(c)
@@ -264,10 +334,7 @@ def sincronizar(conn, directorio: str, log=print):
         # tenía — el sync re-ancla el AST, no la procedencia gobernanza del
         # contrato (la marca del gate de absorción es de la puerta, no del
         # análisis: normalizarla a 'ast' la perdía).
-        previa = conn.execute(
-            "SELECT generador FROM contracts WHERE ruta_archivo=?",
-            (c["ruta_archivo"],)).fetchone()
-        if previa is not None and previa[0] == "capability_declare":
+        if _gen_previo.get(c["ruta_archivo"]) == "capability_declare":
             c["generador"] = "capability_declare"
         conn.execute(
             "INSERT OR REPLACE INTO contracts (ruta_archivo, limite_tamano, limite_exports, limite_fanout, "

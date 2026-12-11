@@ -100,3 +100,37 @@ no la vigente; reescribirla falsearía el registro.
 - Pendiente declarado: H-G4/H-G5/H-C5a (Propietario), hijo en vivo sin
   arrancar, remoto `tgd` sin forzar, molde instalador por sincronizar
   cuando se autorice (los hijos no heredan solos), S7 diferido con mapa.
+
+
+## Fase 2 (2026-12-11): custodia, molde, deps, Atlas y Rust
+
+Orden del Propietario: aceptar riesgo H-G4, copia de custodia H-G5 (hijo SIN
+encender), sincronizar el molde asegurando funcionamiento, y rehacer el uso
+del Atlas para que los agentes conozcan dependencias obligatoriamente.
+
+- **H-G4 riesgo aceptado** registrado en `estado/CUSTODIA_HIJO_20261211.md` y
+  en el escalamiento. El respaldo sigue en claro por aceptaci?n formal (no es VERDE).
+- **H-G5 copia de custodia** creada fuera del repo
+  (`C:\Users\juancarlos\TGD_CUSTODIA\hijo_TGD_NUEVO_PROYECTO_20261211\`),
+  verificada byte a byte (sha256 `da48866d?`). El hijo real NO se encendi?.
+  Sigue abierto el drill de restauraci?n (NO_VERIFICADO hasta hacerlo).
+- **Molde #2147 + re-sync #2156**: n?cleo sincronizado dos veces (tras BATOPT y
+  tras deps/atlas). Verificado con instalaci?n fresca desde el n?cleo real:
+  hijo temporal 72/72 VERDE en ambas (hu?rfano de staging descartable; el hijo
+  real intacto y sin arrancar). Medido: 90/90 archivos del motor iguales tras #2147.
+- **#2148 `tgd_deps.py`**: consulta de dependencias en 0,18s (superiores/
+  inferiores/horizontales), id?ntica al SQL directo; obligatoria v?a tarjeta
+  de arranque antes de escribir la spec (la pared ya exig?a el impacto completo).
+- **#2150 OBS-2 truncado** (+ abort #2149 por defecto propio del edit, corregido
+  y reprobado en sandbox con derivar_grafo real): el generador corta por token
+  con marcador; OBS-2 perdona solo la cola truncada legada (fila #211).
+- **#2151-#2154 ?rbitro PATTERN**: re-extracci?n de PAT-FORM-SPEC-PROOF-LINK y
+  PAT-FORM-ENTITY-RETIRE (drift por los edits a tgd_graph), probada en copia y
+  aplicada en vivo por la puerta propia del ?rbitro; regen re-publica y
+  validate vuelve a 72/72.
+- **#2155 Atlas**: inspector por direcci?n (depsOf == tgd_deps en el grafo real:
+  8/13/182), bot?n ?para el agente?, Enter abre nodo, deep-link `?nodo=`.
+  An?lisis completo: `ATLAS_ANALISIS.md`.
+- **Rust**: evaluaci?n con prototipo medido en `RUST_DOMAIN_EVAL.md`
+  (sint?tico 13/13 + cargo check; real itoa 15/15 nombres). Componente
+  propuesto: `CAP:EXTRACTOR_RUST_STDLIB` por perfil de dominio. Sin aplicar.

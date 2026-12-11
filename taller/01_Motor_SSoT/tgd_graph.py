@@ -216,8 +216,19 @@ def _derivar_registro(cur, _decids=None):
                     "(changeset_id, regla, nodos, aristas, detalle) "
                     "VALUES (?,?,?,?,?)",
                     (int(cs_id), "ADR-033-REG", n_nodos, n_aristas,
-                     " ".join(hechos)[:2000]))
+                     _detalle_corto(hechos)))
     return n_nodos, n_aristas, hechos
+
+
+def _detalle_corto(hechos):
+    """Detalle del diario sin truncar a media palabra (BATOPT, OBS-2 #2148):
+    cortar en limite de token y marcarlo; el marcador no es un nodo."""
+    texto = " ".join(hechos)
+    if len(texto) <= 2000:
+        return texto
+    corte = texto[:2000]
+    corte = corte.rsplit(" ", 1)[0] if " " in corte else corte
+    return corte + " +TRUNCADO"
 
 
 def derivar_grafo(cur, spec, _out_esperadas=None):
@@ -311,7 +322,7 @@ def derivar_grafo(cur, spec, _out_esperadas=None):
                     "(changeset_id, regla, nodos, aristas, detalle) "
                     "VALUES (?,?,?,?,?)",
                     (int(cs_id), "ADR-033", n_nodos, n_aristas,
-                     " ".join(sorted(hechos))[:2000]))
+                     _detalle_corto(sorted(hechos))))
     # F21-G1 (#1739): registro de deudas y metadatos. Va en fila propia
     # (ADR-033-REG) para que el detalle no se trunque y OBS-3 coteje exacto.
     _n_reg, _a_reg, _h_reg = _derivar_registro(cur, _decids)

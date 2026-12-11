@@ -280,8 +280,8 @@ def _derivar_formas() -> dict:
     import ast as _ast
     out = {}
     for fuente in ("tgd_amend.py", "tgd_amend_ops.py", "tgd_telemetry.py"):
-        with open(os.path.join(C.BASE_DIR, fuente), encoding="utf-8") as f:
-            arbol = _ast.parse(f.read())
+        import tgd_contract_scan as _SCAN
+        arbol = _SCAN.arbol_cacheado(os.path.join(C.BASE_DIR, fuente))
         for nodo in arbol.body:
             if not (isinstance(nodo, _ast.FunctionDef) and nodo.name.startswith("op_")):
                 continue
@@ -327,8 +327,8 @@ def _derivar_rutas() -> dict:
 
     out = {}
     for fuente in ("tgd_amend.py", "tgd_amend_ops.py", "tgd_telemetry.py"):
-        with open(os.path.join(C.BASE_DIR, fuente), encoding="utf-8") as f:
-            arbol = _ast.parse(f.read())
+        import tgd_contract_scan as _SCAN
+        arbol = _SCAN.arbol_cacheado(os.path.join(C.BASE_DIR, fuente))
         for nodo in arbol.body:
             if not (isinstance(nodo, _ast.FunctionDef) and nodo.name.startswith("op_")):
                 continue

@@ -9,44 +9,70 @@ export function render(ctx) {
   const s = ctx.snapshot;
   if (!s?.ok) return `<div class="page"><div class="empty"><strong>Sin BD para ${esc(ctx.scope)}.</strong><span>El gateway no encontró la base del alcance; revisa el perfil o el drill del hijo.</span></div></div>`;
   const bat = ['validate', 'battery', 'restore', 'criteria'].map((id) => ctx.metrics.find((m) => m.id === id)).filter(Boolean);
+  // F22-Q-V62 · veracidad del strip: el artefacto de validate solo vale si su
+  // gsh es el vivo del snapshot; si es de otro estado se declara vencido.
+  const snapGsh = String(s.gsh || '').slice(0, 12);
+  const valM = bat.find((m) => m.id === 'validate');
+  const artGsh = String(valM?.check?.detail || '').match(/gsh ([0-9a-f]+)/i)?.[1] || '';
+  const valVencido = Boolean(valM && snapGsh && artGsh && !snapGsh.startsWith(artGsh));
   const shortBat = (m) => {
+    if (m.id === 'validate' && valVencido) return 'vencido';
     if (m.id === 'battery') return String(m.display).match(/\d+\/\d+/)?.[0] || m.display;
-    if (m.id === 'restore') return '70/70 · hijo';
+    if (m.id === 'restore') return String(m.display).split('·').slice(0, 2).join('·').trim();
     return m.display;
   };
-  const aborted = ctx.chain.filter((c) => c.estado === 'abortado').length;
+  const aborted = s.counts?.changesets_aborted ?? ctx.chain.filter((c) => c.estado === 'abortado').length;
   return `
   <div class="page">
     <div class="page-head">
       <div>
-        <p class="eyebrow">flujo · ${esc(ctx.scope)}</p>
-        <h1 class="h-serif h-xl">El plano y la película</h1>
-        <p class="lead">DFD jerárquico dirigido: N0 agrega, N1 procesos, N2 procesos→módulos, N3 módulo→archivo→símbolo. La estela conserva la cadena, los rechazos y los incidentes.</p>
+        <p class="eyebrow">el proceso · ${esc(ctx.scope)}</p>
+        <h1 class="h-serif h-xl">El camino de un cambio, paso a paso</h1>
+        <p class="lead">Cómo una propuesta se vuelve un hecho verificado: se prueba en una copia, la pared la rechaza si miente (y dice por qué), se sella con huella (hash) y queda en la historia firmada. Los números de arriba salen de la base viva y de sus artefactos; si un artefacto está vencido, se declara vencido.</p>
       </div>
       <span class="spacer"></span>
       <div class="row wrap">
         ${badge(`${fmtInt(s.counts.flows)} flujos`, 'cyan')}
         ${badge(`${fmtInt(s.counts.processes)} procesos`, '')}
+        ${badge(`${fmtInt(s.counts.changesets)} cambios sellados`, 'cyan')}
         ${badge(`${aborted} abortos`, 'red')}
       </div>
     </div>
 
     <div class="battery-strip">
-      ${bat.map((m) => `<div class="battery"><div class="n">${esc(shortBat(m))}</div><div class="l">${esc(m.label)}</div><div class="s ${m.check?.status === 'red' ? 'bad' : ''}">${esc(m.check?.code || 'sin check')}</div></div>`).join('')}
+      ${bat.map((m) => {
+        const vencido = m.id === 'validate' && valVencido;
+        const sub = vencido ? `artefacto ${artGsh}… ≠ vivo ${snapGsh}…` : (m.check?.code || 'sin check');
+        const bad = m.check?.status === 'red' || vencido || (m.check?.status && m.check.status !== 'green');
+        const art = m.check?.artifact ? String(m.check.artifact).split(/[\\/]/).pop() : '';
+        const title = m.check?.artifact ? `${m.check.artifact} · sha ${String(m.check.sha256 || '').slice(0, 12)}…` : '';
+        const inner = `<div class="n">${esc(shortBat(m))}</div><div class="l">${esc(m.label)}</div><div class="s ${bad ? 'bad' : ''}">${esc(sub)}</div>${art ? `<div class="s dim">${esc(art)}</div>` : ''}`;
+        const href = (m.id === 'validate' || m.id === 'criteria') ? '#/audit' : null;
+        return href ? `<a class="battery" href="${href}" title="${esc(title)}">${inner}</a>` : `<div class="battery" title="${esc(title)}">${inner}</div>`;
+      }).join('')}
     </div>
 
+    <section class="section" id="battery-panel">
+      <div class="section-head"><h2>Las pruebas de la batería</h2><span class="line"></span><span class="mono-s dim" id="battery-meta">cargando última corrida…</span></div>
+      <p class="tiny dim" style="margin-bottom:8px">Cada prueba ataca una <strong>copia desechable</strong> y exige que la mentira dispare. «Check que ejercita» es el gate que esa prueba pone a prueba: donde dice <em>solo</em>, el validate corrió únicamente ese check (la aserción es de un defecto concreto); donde dice <em>completo</em>, corrió los 72 (la aserción es de verde total o de conteos). El resultado sale del artefacto de la última corrida, no de un número tecleado. «Copias» y «subprocs.» cuentan el mecanismo de cada prueba en esa corrida: es la telemetría que gobierna el coste de la batería.</p>
+      <details id="battery-details">
+        <summary class="mono-s">verlas una por una</summary>
+        <div class="table-wrap" style="margin-top:8px"><table><thead><tr><th>resultado</th><th>prueba</th><th>qué ataca</th><th>check que ejercita</th><th>copias</th><th>subprocs.</th><th>segundos</th></tr></thead><tbody id="battery-rows"><tr><td colspan="7" class="skeleton">cargando…</td></tr></tbody></table></div>
+      </details>
+    </section>
+
     <section class="section">
-      <div class="section-head"><h2>Dos vistas separadas</h2><span class="line"></span>
+      <div class="section-head"><h2>El mismo camino, dos miradas</h2><span class="line"></span>
         <div class="seg" id="flow-view-mode" role="group" aria-label="Tipo de vista">
-          <button type="button" data-flow-view="dfd" class="is-on">DFD jerárquico</button>
-          <button type="button" data-flow-view="payload">DFD · dato que viaja</button>
-          <button type="button" data-flow-view="stages">Flujo de proceso · etapas</button>
+          <button type="button" data-flow-view="stages" class="is-on">El camino (etapas)</button>
+          <button type="button" data-flow-view="dfd">El plano técnico (DFD)</button>
+          <button type="button" data-flow-view="payload">Dato que viaja</button>
         </div>
         <span class="check-chip" id="hierarchy-check">jerarquía —</span>
         <div class="seg" id="dfd-levels" role="group" aria-label="Nivel de detalle"></div>
       </div>
-      <p class="tiny dim" style="margin-bottom:8px"><strong>DFD</strong> = viaje del dato: origen → transformación → destino, con el payload nombrado y niveles N0..N3. <strong>Flujo de proceso</strong> = etapas de decisión (propuesta → … → monitor), con fecha y sha. No se mezclan.</p>
-      <div id="flow-panel-dfd">
+      <p class="tiny dim" style="margin-bottom:8px"><strong>El camino</strong> = las etapas que recorre todo cambio, con eventos reales. <strong>El plano técnico (DFD)</strong> = el mapa de procesos y datos para auditar: qué entra, qué lo transforma y qué sale. Empieza por el camino; baja al plano solo si quieres auditar.</p>
+      <div id="flow-panel-dfd" hidden>
       <div class="flow-grid">
         <div class="dfd">
           <div class="row wrap" style="justify-content:space-between;margin-bottom:6px;gap:8px">
@@ -101,9 +127,11 @@ export function render(ctx) {
         <p class="small muted">Cada fila nombra el dato que viaja (payload), su origen, su transformación y su destino. Es el DFD; no son etapas de decisión. Las aristas trazadas se derivan de <code>dependencies</code> (<code>implementa</code>, <code>deriva</code>, <code>autoriza</code>) y de <code>flows</code>: son relaciones declaradas, no decoración; pulsa una para ver su payload declarado.</p>
         <div class="table-wrap"><table><thead><tr><th>nivel</th><th>flujo</th><th>payload (dato que viaja)</th><th>origen → destino</th></tr></thead><tbody id="payload-table"><tr><td colspan="4" class="skeleton">cargando payloads…</td></tr></tbody></table></div>
       </div>
-      <div id="flow-panel-stages" hidden data-testid="flow-stages-view">
-        <p class="small muted">Etapas del proceso de decisión, con eventos reales (<code>/api/session</code> + SSE). Si no hay evento &lt;30 s se muestra <b>sesión inactiva · histórico fechado</b>: nunca se simula movimiento. Cada etapa enlaza al evento real en la vista Sesión.</p>
+      <div id="flow-panel-stages" data-testid="flow-stages-view">
+        <p class="small muted">Cada cambio recorre este camino. Si la pared detecta una mentira (sin evidencia, hash viejo, impacto sin declarar), el cambio no entra: queda registrado como rechazo con su motivo, visible en la estela. Si no hay evento &lt;30 s se muestra <b>sesión inactiva · histórico fechado</b>: nunca se simula movimiento.</p>
+        <div class="tour-explain" style="margin-bottom:10px"><strong>¿Qué es esto?</strong> El viaje de un cambio, de la idea al hecho sellado. <strong>¿Cómo sé que es verdad?</strong> Cada número de arriba trae su artefacto y su hash: se recalcula, no se cree. <strong>¿Y si miente?</strong> La pared lo rechaza con el motivo escrito — y ese rechazo también queda en la historia.</div>
         <div id="stages-list" class="board-grid"></div>
+        <p class="tiny dim" style="margin-top:8px">Conteos sobre la ventana de eventos cargada (no son totales del SSoT). «Check» aquí son controles de la propia sesión — el validate de verdad es la tarjeta de arriba.</p>
       </div>
     </section>
 
@@ -122,11 +150,30 @@ const KIND_FILL = {
   cluster: '#6f7785', referencia: '#6f7785',
 };
 
+const KIND_LLAMADO = {
+  changeset: 'cambio aplicado', abort: 'no entró', reject: 'la pared dijo no',
+  incident: 'hallazgo', proposal: 'pedido', decision: 'decisión',
+  check: 'control de sesión', session: 'sesión',
+};
+
 const EVENT_EXPLAIN = {
   changeset: 'Propuesta aplicada por la puerta: el hash antes/después y el spec son la evidencia de que entró.',
   abort: 'Changeset abortado: no se aplicó. Se lee como spec para corregir el siguiente intento.',
   reject: 'Negativa que disparó: el cambio no entró. El código y el artefacto dicen por qué.',
   incident: 'Hallazgo con evidencia: sesión, comando, salida y razonamiento registrado.',
+};
+
+// F22-Q-V62 · los rechazos frecuentes traducidos (conteo real en la BD):
+// la pared no dice «no» a secas — dice qué faltó, en llano.
+const REJECT_EXPLAIN = {
+  PREFLIGHT_IMPACTO_INCOMPLETO: 'Faltó declarar a quién afecta el cambio (el grafo lo calculó y la propuesta no lo citó completo).',
+  PREFLIGHT_IMPACTO_TRANSITIVO_INCOMPLETO: 'Faltó declarar a quién afecta indirectamente, en cadena.',
+  PREFLIGHT_IMPACTO_EXIGIDO: 'El cambio toca algo con dependientes y la propuesta llegó sin análisis de impacto.',
+  PREFLIGHT_IMPACTO_INVISIBLE: 'La propuesta cita algo que no existe en el grafo: no se inventan nodos.',
+  PREFLIGHT_BATTERY_LOG_REUTILIZADO: 'La prueba de batería adjunta ya se usó en otro cambio: hace falta una corrida nueva, no la misma evidencia dos veces.',
+  PREFLIGHT_BATTERY_EXIGIDA: 'Falta la prueba de batería: correrla antes de pedir entrar.',
+  PREFLIGHT_RUTA_PROTEGIDA: 'Ruta protegida: por ahí no se escribe; todo entra por la puerta.',
+  PREFLIGHT_NO_JSON: 'La propuesta no era un JSON válido: no se pudo ni leer.',
 };
 
 export function mount(host, ctx) {
@@ -189,7 +236,7 @@ export function mount(host, ctx) {
       const seq = tourSeq();
       stepEl.textContent = `paso ${tour.i + 1}/${seq.length}`;
       const kind = ev?.kind || seq[tour.i]?.kind || '—';
-      kindEl.textContent = kind;
+      kindEl.textContent = KIND_LLAMADO[kind] || kind;
       kindEl.className = `badge ${kind === 'reject' || kind === 'abort' ? 'red' : (kind === 'changeset' ? 'cyan' : (kind === 'incident' ? 'violet' : ''))}`;
       explainEl.textContent = EVENT_EXPLAIN[kind] || '';
     }
@@ -306,7 +353,7 @@ export function mount(host, ctx) {
     list.innerHTML = shown.map((e) => `<li data-ev="${e.kind}:${e.id}" data-testid="event-item" class="${selected && selected.kind === e.kind && String(selected.id) === String(e.id) ? 'is-on' : ''}">
       <span class="id">${e.kind === 'changeset' || e.kind === 'abort' ? `#${e.id}` : esc(String(e.id).slice(0, 18))}</span>
       <span class="what">${esc(e.title || '')}</span>
-      <span class="tag ${e.kind === 'abort' || e.kind === 'reject' ? 'dim' : ''}">${esc(e.kind)}</span>
+      <span class="tag ${e.kind === 'abort' || e.kind === 'reject' ? 'dim' : ''}">${esc(KIND_LLAMADO[e.kind] || e.kind)}</span>
     </li>`).join('') || `<li class="dim">sin eventos</li>`;
     list.querySelectorAll('[data-ev]').forEach((li) => li.addEventListener('click', () => {
       const [kind, id] = li.dataset.ev.split(':');
@@ -327,10 +374,10 @@ export function mount(host, ctx) {
     }
     renderEvents();
     const d = e.data;
-    const why = `<p class="tour-why">${esc(EVENT_EXPLAIN[kind] || 'Evento registrado en la estela.')}</p>`;
+    const why = `<p class="tour-why">${esc(EVENT_EXPLAIN[kind] || 'Evento registrado en la estela.')}</p>${kind === 'reject' && REJECT_EXPLAIN[d.code] ? `<p class="tour-why"><strong>${esc(REJECT_EXPLAIN[d.code])}</strong></p>` : ''}`;
     if (kind === 'changeset' || kind === 'abort') {
       detail.innerHTML = `${why}<strong>#${esc(d.id)} · ${esc(d.estado)}</strong><p>${esc(d.motivo)}</p>
-        <div class="kv"><dt>finding</dt><dd class="mono">changeset #${esc(d.id)}</dd>
+        <div class="kv"><dt>registro</dt><dd class="mono">changeset #${esc(d.id)}</dd>
         <dt>sesión</dt><dd class="mono">${esc(d.tasks || 'sin tarea enlazada')}</dd>
         <dt>comando</dt><dd class="mono">tgd_amend --expect-hash</dd>
         <dt>hash antes</dt><dd class="mono">${esc(shortHash(d.state_hash_before, 18))}</dd>
@@ -339,10 +386,10 @@ export function mount(host, ctx) {
     } else if (kind === 'reject') {
       detail.innerHTML = `${why}<strong>${esc(d.code)}</strong><p>${esc(d.detalle)}</p>
         <div class="kv"><dt>finding</dt><dd class="mono">preflight_reject #${esc(d.id)}</dd>
-        <dt>sesión</dt><dd class="mono">${esc(d.agente_id || '—')}</dd>
+        <dt>sesión</dt><dd class="mono">${esc(d.agente_id && d.agente_id !== 'desconocido:x@x' ? d.agente_id : 'sin agente declarado')}</dd>
         <dt>comando</dt><dd class="mono">tgd_preflight.py</dd>
         <dt>spec sha</dt><dd class="mono">${esc(d.spec_sha256 || '—')}</dd>
-        <dt>ruta</dt><dd class="mono">${esc(d.ruta_spec || '—')}</dd></div>`;
+        <dt>ruta</dt><dd class="mono">${esc(String(d.ruta_spec || '—').split(/[\\/]/).pop())}</dd></div>`;
     } else {
       detail.innerHTML = `${why}<strong>${esc(d.finding_id)} · ${esc(d.tipo)}</strong><p>${esc(d.objetivo)}</p>
         <div class="kv"><dt>finding</dt><dd class="mono">${esc(d.finding_id)}</dd>
@@ -528,14 +575,15 @@ export function mount(host, ctx) {
   ]).then(([h, f, ss]) => {
     hierarchy = h; flows = f; liveSession = ss; events = allEvents();
     const stagesList = host.querySelector('#stages-list');
-    if (stagesList && ss?.flow?.stages) stagesList.innerHTML = ss.flow.stages.map((x) => `<div class="board-cell ${x.status === 'activo' ? 'is-fresh' : ''}"><span class="eyebrow">${esc(x.label)}</span><strong>${fmtInt(x.count)}</strong><span class="mono-s dim">${esc(x.role)} · ${esc(x.status)}</span><span class="mono-s dim">último ${esc(shortDate(x.last_ts))}</span><a href="#/session" class="mono-s dim">ver evento</a></div>`).join('');
+    if (stagesList && ss?.flow?.stages) stagesList.innerHTML = ss.flow.stages.map((x, i) => `<div class="board-cell ${x.status === 'activo' ? 'is-fresh' : ''}"><span class="eyebrow">${i + 1} · ${esc(x.label)}</span><strong>${fmtInt(x.count)}</strong><span class="small muted">${esc(x.simple || '')}</span><span class="mono-s dim">${esc(x.role)} · ${esc(x.status)} · último ${esc(shortDate(x.last_ts))}</span><a href="#/session" class="mono-s dim">ver evento</a></div>`).join('');
     const payloadRows = (f.flows || f.items || []).map((x) => `<tr><td class="mono">${esc(x.nivel || x.level || '')}</td><td>${esc(x.etiqueta || x.label || x.id || '')}</td><td class="small">${esc(x.composicion || x.payload || x.descripcion || 'sin payload nombrado')}</td><td class="mono-s dim">${esc(x.origen || x.source || '—')} → ${esc(x.destino || x.target || '—')}</td></tr>`).join('');
     const payloadTable = host.querySelector('#payload-table');
     if (payloadTable) payloadTable.innerHTML = payloadRows || '<tr><td colspan="4" class="dim">sin flujos con payload declarado</td></tr>';
     window.__TGD_HIERARCHY__ = h;
     hierChip.textContent = h.ok ? `jerarquía ${h.check.code}` : `ROJO ${h.check.code}`;
     hierChip.className = `check-chip ${h.ok ? 'green' : 'red'}`;
-    levelsEl.innerHTML = (h.levels || []).map((l) => `<button type="button" data-lvl="${esc(l.id)}">${esc(l.id)}</button>`).join('');
+    const NIVEL_LLAMADO = { N0: 'Mapa general', N1: 'Procesos', N2: 'Procesos y módulos', N3: 'Módulos y archivos' };
+    levelsEl.innerHTML = (h.levels || []).map((l) => `<button type="button" data-lvl="${esc(l.id)}" title="${esc(l.id)} · ${esc(NIVEL_LLAMADO[l.id] || '')}">${esc(l.id)} · ${esc(NIVEL_LLAMADO[l.id] || l.id)}</button>`).join('');
     levelsEl.querySelectorAll('[data-lvl]').forEach((b) => b.addEventListener('click', () => renderLevel(b.dataset.lvl)));
     if (!h.ok) {
       caption.textContent = 'JERARQUIA_DECRECIENTE';
@@ -544,7 +592,14 @@ export function mount(host, ctx) {
       return;
     }
     renderLevel(level);
-    const rows = (f.processes || []).map((p) => `<tr><td class="mono">${esc(p.id)}</td><td class="mono">${esc(p.level)}</td><td>${esc(p.name)}</td><td class="small dim">${esc(p.rol || '')}</td></tr>`).join('');
+    // F22-Q-V62 · agrupados por dominio con el criterio impreso: TGD =
+    // P<número> y FRONT/P-FRONTEND; el resto son dominios sembrados de
+    // ejemplo (bodega, caja, p_*). Derivado del id, nada inventado.
+    const _esTgd = (p) => /^P\d+$/.test(p.id) || p.id === 'P-FRONTEND' || p.id === 'FRONT';
+    const _filaProc = (p) => `<tr><td class="mono">${esc(p.id)}</td><td class="mono">${esc(p.level)}</td><td>${esc(p.name)}</td><td class="small dim">${esc(p.rol || '')}</td></tr>`;
+    const _lps = f.processes || [];
+    const rows = (_lps.some(_esTgd) ? `<tr><td colspan="4"><strong>TGD</strong> <span class="dim">(procesos P1…, FRONT)</span></td></tr>` + _lps.filter(_esTgd).map(_filaProc).join('') : '')
+      + (_lps.some((p) => !_esTgd(p)) ? `<tr><td colspan="4"><strong>Otros dominios sembrados</strong> <span class="dim">(ejemplo: bodega, caja…)</span></td></tr>` + _lps.filter((p) => !_esTgd(p)).map(_filaProc).join('') : '');
     host.querySelector('#proc-table').innerHTML = rows || `<tr><td colspan="4" class="dim">sin procesos</td></tr>`;
   }).catch((e) => {
     hierChip.textContent = 'jerarquía no disponible';
@@ -554,6 +609,51 @@ export function mount(host, ctx) {
 
   renderEvents();
   updateTourUI(null);
+
+  // F22-Q-V62 · las 97: artefacto JSON de la última corrida (lectura
+  // read-only vía /api/files/read); sin artefacto legible se declara
+  // sin-dato, jamás un número tecleado. El mapa check-por-prueba es la
+  // declaración de diseño de los slices B/C/D (solo donde la aserción es
+  // de un defecto concreto); el resto ejercita la puerta o el completo.
+  const BAT_CHECK = {
+    P01: 'H02 (solo)', P06: 'NEW-01 (solo)', P07: 'H01 (solo)', P08: 'NEW-02 (solo)',
+    P09: 'NEW-02 (solo)', P10: 'NEW-01 (solo)', P11: 'CHECKPOINTS (solo)',
+    P12: 'H01 (solo)', P13: 'NEW-02 (solo)', P14: 'NEW-02 (solo, ×3 casos)',
+    P15: 'H01 (solo)', 'P24.7': 'H02 (solo) + completo (verde total)',
+    'P25.18': 'PREFLIGHT (solo, ×2)', 'P28.04': 'HONESTY (solo, f15)',
+    P30: 'HONESTY (solo, f16)', P31: 'PATTERN (solo en el drift; completo en base/fin)',
+    P36: 'guardián hardlink (sin validate)', P37: 'UTC-EXPLICITO (solo)',
+    P38: 'F09 (solo, ×3 corridas de caché)',
+  };
+  api.get('/api/files/read', { path: 'taller/04_Evidencia_Correcciones/tgd_logs_v7_5/11_pruebas_activas_v7_5.json' }).then((f) => {
+    const d = JSON.parse(f.text);
+    const meta = host.querySelector('#battery-meta');
+    const rowsEl = host.querySelector('#battery-rows');
+    if (!meta || !rowsEl || !Array.isArray(d.pruebas)) return;
+    meta.textContent = `última corrida ${d.fecha || '?'} · ${d.conformes}/${d.total} conformes · workers ${d.workers ?? '—'}`;
+    const grupo = (id) => id.startsWith('P28.') ? 'P28 · familia f15'
+      : (['P29', 'P30', 'P31', 'P32', 'P33', 'P34'].includes(id) ? 'P29–P34 · familia f16'
+        : (['P36', 'P37', 'P38'].includes(id) ? 'P36–P38 · guardianes BATOPT'
+        : (/^P(0[1-9]|1[0-6]|23|24)$/.test(id) ? 'P01–P24 · casos base y aceptación' : id.split('.')[0])));
+    const checkDe = (id) => BAT_CHECK[id]
+      || (id.startsWith('P28.') ? 'familia f15 (validate completo en su corrida)'
+        : (['P29', 'P30', 'P31', 'P32', 'P33', 'P34'].includes(id)
+          ? 'familia f16 (validate completo en su corrida)'
+          : (/^P2[567]\./.test(id) ? 'la puerta (preflight / amend / broker)' : 'validate completo')));
+    let html = ''; let gActual = null;
+    for (const p of d.pruebas) {
+      const g = grupo(p.id);
+      if (g !== gActual) { gActual = g; html += `<tr><td colspan="7"><strong>${esc(g)}</strong></td></tr>`; }
+      html += `<tr><td>${p.conforme ? '✓ conforme' : '✗ FALLA'}</td><td class="mono">${esc(p.id)}</td><td>${esc(p.ataque || '')}</td><td class="mono-s">${esc(checkDe(p.id))}</td><td class="mono-s">${esc(p.copias ?? '—')}</td><td class="mono-s">${esc(p.subprocesos ?? '—')}</td><td class="mono-s">${esc(p.segundos)}s</td></tr>`;
+    }
+    rowsEl.innerHTML = html || '<tr><td colspan="7" class="dim">sin pruebas en el artefacto</td></tr>';
+  }).catch(() => {
+    const meta = host.querySelector('#battery-meta');
+    const rowsEl = host.querySelector('#battery-rows');
+    if (meta) meta.textContent = 'sin dato de corrida';
+    if (rowsEl) rowsEl.innerHTML = '<tr><td colspan="7" class="dim">sin dato: la última corrida no está en evidencia legible</td></tr>';
+  });
+
   host.querySelector('#stele-filter').addEventListener('change', () => {
     stopTour();
     tour.i = -1;

@@ -1,5 +1,5 @@
-GSH_CERTIFICADO: 5fca83e7f3057ed98c8bd91bec9081bb25cc33fbba7b22cb0d527e62458647ce
-BATERIA: 100/100 conformes conformes RE-EJECUTADA tras BATOPT (#2138 workers cpu//2, #2139 telemetria, #2141 hardcopy+guardian P36, #2142 deriva OBS-2, #2144 casos P37/P38, #2145 P38 sin-diario; S6 solape y S4 solo-audit evaluados sin aplicar) (tgd_package.py --solo-pruebas default workers; log BATERIA_V62_FINAL9.log sha256 c92b91be8fd7c72f557b1aa65be5c5d5d599d3f58a70f304287bdfa9827d9f54; GSH 5fca83e7f3057ed98c8bd91bec9081bb25cc33fbba7b22cb0d527e62458647ce)
+GSH_CERTIFICADO: 6addda842445810aa6ee7760bc94198a6453b2613ef4047b4147d0d099fc6174
+BATERIA: 100/100 conformes conformes RE-EJECUTADA tras BATOPT (#2138 workers cpu//2, #2139 telemetria, #2141 hardcopy+guardian P36, #2142 deriva OBS-2, #2144 casos P37/P38, #2145 P38 sin-diario; S6 solape y S4 solo-audit evaluados sin aplicar) (tgd_package.py --solo-pruebas default workers; log BATERIA_V62_FINAL9.log sha256 c92b91be8fd7c72f557b1aa65be5c5d5d599d3f58a70f304287bdfa9827d9f54; GSH 6addda842445810aa6ee7760bc94198a6453b2613ef4047b4147d0d099fc6174)
 sha256 del zip: ver RECIBO_GITHUB_V40_233.json
 FRONTEND: taller/10_Frontend · 7431/7433 padre · 7432/7434 hijo · read-only
 ANCLA_0025: d60a1648951ced6c84fe670ff49e028e6016c510d94823487a2875a883677cb3

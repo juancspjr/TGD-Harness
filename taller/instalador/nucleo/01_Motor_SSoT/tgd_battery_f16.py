@@ -49,6 +49,14 @@ def _copia(tag):
         finally:
             _b.close()
             _a.close()
+    # F22-Q-V62 (B2): hash-pyc de esta copia (mismo mecanismo seguro que la
+    # bateria principal: CHECKED_HASH; si falla, los subprocesos recompilan).
+    subprocess.run([sys.executable, "-c",
+                    "import py_compile; from pathlib import Path; "
+                    "[py_compile.compile(str(p), invalidation_mode="
+                    "py_compile.PycInvalidationMode.CHECKED_HASH, quiet=2) "
+                    "for p in Path('01_Motor_SSoT').glob('*.py')]"],
+                   cwd=os.path.join(d, "taller"), capture_output=True, text=True, timeout=300)
     return d, os.path.join(d, "taller")
 
 
@@ -376,21 +384,30 @@ PRUEBAS_P29_P32 = [
 ]
 
 
+def _ejecutar_una(par):
+    # F22-Q-V62 (B1): cada test de familia en su propio proceso (aisla
+    # sys.modules/sys.path, que algunos tests manipulan en proceso).
+    idx, (pid, desc, fn) = par
+    try:
+        ok, detalle = fn()
+    except Exception as exc:
+        ok, detalle = False, f"error de la prueba ({type(exc).__name__}: {exc})"
+    return idx, {"id": pid, "ataque": desc, "observado": detalle, "conforme": bool(ok)}
+
+
 def main():
     ap = argparse.ArgumentParser(description="P29-P34 (F16): el registro de formas en vivo")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
-    resultados, conformes = [], 0
-    for pid, desc, fn in PRUEBAS_P29_P32:
-        try:
-            ok, detalle = fn()
-        except Exception as exc:
-            ok, detalle = False, f"error de la prueba ({type(exc).__name__}: {exc})"
-        conformes += 1 if ok else 0
-        resultados.append({"id": pid, "ataque": desc, "observado": detalle,
-                           "conforme": bool(ok)})
-        print(f"[{'CONFORME' if ok else 'FALLA'}] {pid} · {desc}", file=sys.stderr)
-        print(f"          {detalle}", file=sys.stderr)
+    resultados = [None] * len(PRUEBAS_P29_P32)
+    from concurrent.futures import ProcessPoolExecutor as _PPE
+    with _PPE(max_workers=3) as _ex:
+        for _idx, _res in _ex.map(_ejecutar_una, enumerate(PRUEBAS_P29_P32)):
+            resultados[_idx] = _res
+    conformes = sum(1 for r in resultados if r["conforme"])
+    for r in resultados:
+        print(f"[{'CONFORME' if r['conforme'] else 'FALLA'}] {r['id']} · {r['ataque']}", file=sys.stderr)
+        print(f"          {r['observado']}", file=sys.stderr)
     print(f"P29-P34: {conformes}/{len(PRUEBAS_P29_P32)} conformes", file=sys.stderr)
     # F16 (C7/F16-PROC-ARBITER): la corrida deja su log como EVIDENCIA del
     # proyecto â€” es la battery_proof que autoriza la siembra de los

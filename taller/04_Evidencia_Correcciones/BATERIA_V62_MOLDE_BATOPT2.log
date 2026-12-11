@@ -1,0 +1,4 @@
+[CONFORME] instalacion fresca desde el nucleo REAL re-sincronizado (sin overlay, estado/MOLDE_BATOPT2_REAL): INSTALAR rc=0, micro-test 9/9, refuerzos R1-R8 VERDE
+[CONFORME] validate del hijo fresco: VERDE 72/72 (gsh hijo 1c21d815cadb150791038f34fb353d50435e9ec31c3a36ab5bd15fbd99e43cfb) con tgd_deps y Atlas nuevos ya en el nucleo (91 modulos)
+[CONFORME] el hijo real NO fue arrancado (orden expresa): prueba en carpeta temporal de staging, descartable
+BATERIA sandbox molde2 BATOPT: hijo-72/72
