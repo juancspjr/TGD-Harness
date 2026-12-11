@@ -263,6 +263,84 @@ SLICES = {
         proof_log='BATERIA_V62_SLICE_R.log', proof_bateria='2/2',
         extras_nodos=['ADR-014', 'ADR-016', 'ADR-019', 'ADR-033', 'ADR-035', 'ADR-037', 'ADR-042', 'ADR-053', 'ADR-068', 'ADR-069', 'ADR-074', 'ADR-HQ-VALIDATE-SOLO', 'ADR-HQ-BAT-SOLO-B', 'ADR-HQ-BAT-SOLO-C', 'ADR-HQ-BAT-SOLO-D', 'ADR-HQ-MICROTEST-FIX', 'ADR-HQ-FRESCO-DB', 'ADR-HQ-MOLDE-VIVO', 'ADR-HQ-MOLDE-CIERRE-GENESIS', 'ADR-HQ-EXTRAER-TREE', 'ADR-HQ-FAM-OVERLAP', 'ADR-HQ-WORKERS-CORES', 'ADR-HQ-PERFIL-AGNOSTICO', 'ADR-HQ-FAM-PARALELAS', 'ADR-HQ-PYCACHE-HASH', 'ADR-HQ-CHECK54-TREE', 'ADR-HQ-OBS2-DERIVE', 'ADR-MICROTEST-CTX', 'tgd_amend.py', 'tgd_battery_f10.py', 'tgd_battery_f11.py', 'tgd_battery_f11b.py', 'tgd_battery_f11c.py', 'tgd_battery_f8.py', 'tgd_battery_f9.py', 'tgd_battery_parallel.py', 'tgd_cache.py', 'tgd_debt_governance.py', 'tgd_exceptions.py', 'tgd_package.py', 'tgd_persistence_adapter.py'],
         extras_trans=['tgd_battery_f11d.py', 'tgd_graph.py', 'tgd_testsel.py', 'tgd_battery_f15.py', 'tgd_broker.py', 'tgd_ciclo.py', 'tgd_connections_index.py', 'tgd_cycle_audit.py', 'tgd_delivery.py', 'P-HQ-WRITE-CHECK', 'tgd_doc_status.py', 'tgd_epistemic_status.py']),
+    '11': dict(
+        decision_id='ADR-HQ-EXTRAER-HASH',
+        title='extraer_contrato reusa el hash AST cacheado (sin re-hashear)',
+        txt=('extraer_contrato calculaba _sha_desde_arbol(tree) siempre, aunque ast_sha256 ya habia '
+             'calculado y cacheado ese mismo hash en el proceso (doble hash por archivo en F09 y en cada '
+             'amend con contract_sync). Ahora hash_codigo sale de ast_sha256(ruta): mismo valor por '
+             'construccion (misma funcion sobre el mismo arbol), cache-hit tras el primer calculo. '
+             'Sandbox: huellas de contrato identicas en 89/90 archivos (la unica distinta es '
+             'tgd_contract_scan.py por su propio edit, que re-ancla contract_sync) y extraccion x90 en '
+             'caliente de 1,09s a 0,26s.'),
+        motivo='F22-Q-V62 algoritmo 1.1: extraer_contrato reusa ast_sha256 cacheado (huellas 89/90, 1.09->0.26s)',
+        task_id='TAREA-HQ-EXTRAER-HASH',
+        objetivo='Eliminar el doble hash AST por archivo en extraer_contrato reusando ast_sha256',
+        criterio='Huellas identicas 89/90; extraer x90 1.09->0.26s; validate VERDE post-amend cronometrado',
+        evidencia='estado/SPECS_V62/SANDBOX_11.log',
+        negativa='Si una huella difiere mas alla del propio archivo editado, se revierte: el reuso no puede cambiar contratos.',
+        proof_log='BATERIA_V62_11.log', proof_bateria='2/2',
+        extras_nodos=['ADR-014', 'ADR-016', 'ADR-019', 'ADR-033', 'ADR-035', 'ADR-037', 'ADR-042', 'ADR-053', 'ADR-068', 'ADR-069', 'ADR-074', 'ADR-HQ-VALIDATE-SOLO', 'ADR-HQ-BAT-SOLO-B', 'ADR-HQ-BAT-SOLO-C', 'ADR-HQ-BAT-SOLO-D', 'ADR-HQ-MICROTEST-FIX', 'ADR-HQ-FRESCO-DB', 'ADR-HQ-MOLDE-VIVO', 'ADR-HQ-MOLDE-CIERRE-GENESIS', 'ADR-HQ-EXTRAER-TREE', 'ADR-HQ-FAM-OVERLAP', 'ADR-HQ-WORKERS-CORES', 'ADR-HQ-PERFIL-AGNOSTICO', 'ADR-HQ-FAM-PARALELAS', 'ADR-HQ-PYCACHE-HASH', 'ADR-HQ-CHECK54-TREE', 'ADR-HQ-FLOW-BASELINE', 'ADR-HQ-FLOW-BATTERY97', 'ADR-HQ-FLOW-CLARO', 'ADR-HQ-FLOW-UX', 'ADR-HQ-MOLDE-SYNC-V62', 'ADR-HQ-PERFIL-DOMINIO', 'ADR-HQ-OBS2-DERIVE', 'ADR-MICROTEST-CTX', 'tgd_amend.py', 'tgd_battery_f10.py', 'tgd_battery_f11.py', 'tgd_battery_f11b.py', 'tgd_battery_f11c.py', 'tgd_battery_f8.py', 'tgd_battery_f9.py', 'tgd_battery_parallel.py', 'tgd_cache.py', 'tgd_package.py'],
+        extras_trans=['tgd_battery_f11d.py', 'tgd_graph.py', 'tgd_testsel.py', 'tgd_battery_f15.py', 'tgd_broker.py', 'tgd_ciclo.py', 'tgd_connections_index.py', 'tgd_cycle_audit.py', 'tgd_delivery.py', 'P-HQ-WRITE-CHECK', 'tgd_doc_status.py', 'tgd_epistemic_status.py']),
+    '12': dict(
+        decision_id='ADR-HQ-IMPACT-1PASS',
+        title='IMPACT-EVIDENCE en una pasada (sets precargados, spec parseada una vez)',
+        txt=('tgd_instrument_check ejecutaba ~3.000 queries puntuales (una por changeset en contexto, otra '
+             'en impacto, otra en cobertura) y parseaba cada spec dos veces: medido 1,54s de su tiempo en '
+             '2.278 executes. Ahora una sola precarga compartida (ids aplicados ordenados, set de sesiones, '
+             'set de impact_analyses, specs parseadas una vez con centinela de ilegible) alimenta los tres '
+             'checks, con firmas publicas intactas y ramas de error preservadas (ilegible: impacto salta, '
+             'cobertura cuenta spec_ilegible). Sandbox: listas reales y plantadas (sin sesion, sin impacto, '
+             'sin spec, spec corrupta) byte a byte identicas antes/despues; tiempo real 1,54s -> 0,29s.'),
+        motivo='F22-Q-V62 algoritmo 1.2: IMPACT-EVIDENCE una pasada con preloads (1.54->0.29s, listas identicas)',
+        task_id='TAREA-HQ-IMPACT-1PASS',
+        objetivo='Eliminar el N+1 de IMPACT-EVIDENCE con una precarga compartida entre sus tres checks',
+        criterio='Listas reales y plantadas identicas; tiempo 1.54->0.29s; validate VERDE post-amend',
+        evidencia='estado/SPECS_V62/SANDBOX_12.log',
+        negativa='Si una lista difiere en un solo id, se revierte: la pasada unica no puede cambiar gaps.',
+        proof_log='BATERIA_V62_12.log', proof_bateria='2/2',
+        extras_nodos=['ADR-014', 'ADR-016', 'ADR-019', 'ADR-033', 'ADR-035', 'ADR-037', 'ADR-042', 'ADR-053', 'ADR-068', 'ADR-069', 'ADR-074', 'ADR-HQ-VALIDATE-SOLO', 'ADR-HQ-BAT-SOLO-B', 'ADR-HQ-BAT-SOLO-C', 'ADR-HQ-BAT-SOLO-D', 'ADR-HQ-MICROTEST-FIX', 'ADR-HQ-FRESCO-DB', 'ADR-HQ-MOLDE-VIVO', 'ADR-HQ-MOLDE-CIERRE-GENESIS', 'ADR-HQ-EXTRAER-TREE', 'ADR-HQ-FAM-OVERLAP', 'ADR-HQ-WORKERS-CORES', 'ADR-HQ-PERFIL-AGNOSTICO', 'ADR-HQ-FAM-PARALELAS', 'ADR-HQ-PYCACHE-HASH', 'ADR-HQ-CHECK54-TREE', 'ADR-007', 'ADR-023', 'ADR-HQ-FLOW-BASELINE', 'ADR-HQ-FLOW-BATTERY97', 'ADR-HQ-FLOW-CLARO', 'ADR-HQ-FLOW-UX', 'ADR-HQ-MOLDE-SYNC-V62', 'ADR-HQ-PERFIL-DOMINIO', 'PDR-011', 'ADR-HQ-OBS2-DERIVE', 'ADR-HQ-EXTRAER-HASH', 'ADR-MICROTEST-CTX', 'tgd_amend.py', 'tgd_battery_f10.py', 'tgd_battery_f11.py', 'tgd_battery_f11b.py', 'tgd_battery_f11c.py', 'tgd_battery_f8.py', 'tgd_battery_f9.py', 'tgd_battery_parallel.py', 'tgd_cache.py', 'tgd_package.py'],
+        extras_trans=['tgd_battery_f11d.py', 'tgd_graph.py', 'tgd_testsel.py', 'tgd_battery_f15.py', 'tgd_broker.py', 'tgd_ciclo.py', 'tgd_connections_index.py', 'tgd_cycle_audit.py', 'tgd_delivery.py', 'P-HQ-WRITE-CHECK', 'tgd_doc_status.py', 'tgd_epistemic_status.py', 'tgd_generate_views.py']),
+    '15': dict(
+        decision_id='ADR-HQ-HASH-STREAM',
+        title='Hashing canónico en streaming (mismos bytes, sin materializar el dump)',
+        txt=('hash_tabla_where y state_hash materializaban la carga completa (join gigante + query '
+             'LIMIT 0 extra para las columnas) en cada llamada. Ahora hashean por filas con los mismos '
+             'separadores y prefijos, alimentados desde un generador _dump_partes compartido con '
+             'dump_canonico (que conserva su salida de texto para compatibilidad). Sandbox: GSH y '
+             'hash_tabla de 4 tablas byte a byte identicos antes/despues; defect_log (el diario grande) '
+             '0,46s -> 0,38s y state_hash 0,06s -> 0,05s. Sin cambio de identidad: el GSH publicado no '
+             'se mueve ni un bit.'),
+        motivo='F22-Q-V62 algoritmo 1.5: hashing canonico en streaming (digests identicos, defect_log 0.46->0.38s)',
+        task_id='TAREA-HQ-HASH-STREAM',
+        objetivo='Hashear en streaming sin materializar dumps ni cargas canonicas completas',
+        criterio='GSH y hash_tabla identicos antes/despues en las tablas medidas; validate VERDE post-amend',
+        evidencia='estado/SPECS_V62/SANDBOX_15B.log',
+        negativa='Si un digest difiere en un bit, se revierte: la identidad del sistema no se negocia por velocidad.',
+        proof_log='BATERIA_V62_15B.log', proof_bateria='2/2',
+        extras_nodos=['ADR-001', 'ADR-034', 'ADR-HQ-FLOW-BASELINE', 'ADR-HQ-FLOW-BATTERY97', 'ADR-HQ-FLOW-CLARO', 'ADR-HQ-FLOW-UX', 'ADR-HQ-MOLDE-SYNC-V62', 'ADR-HQ-PERFIL-DOMINIO', 'tgd_anchor.py', 'tgd_audit.py', 'tgd_battery_f11d.py', 'tgd_battery_f15.py', 'tgd_broker.py', 'tgd_capability_registry.py', 'tgd_checkpoint_anchors.py', 'tgd_checkpoint_legacy.py', 'tgd_ciclo.py', 'tgd_connections_index.py', 'tgd_cycle_audit.py', 'tgd_debt_governance.py', 'tgd_delivery.py', 'tgd_doc_status.py', 'tgd_epistemic_status.py', 'tgd_estado.py', 'tgd_evolve.py', 'tgd_exceptions.py', 'tgd_faro.py', 'tgd_gate_classification.py', 'tgd_generate_estado.py', 'tgd_generate_project_docs.py', 'tgd_generate_views.py', 'tgd_graph.py', 'tgd_init.py', 'tgd_jev_api.py', 'tgd_jev_gate.py', 'tgd_memory.py', 'tgd_memory_compiler.py', 'tgd_n6.py', 'tgd_restore.py', 'tgd_sanitize.py', 'tgd_schema_compat.py', 'tgd_testsel.py', 'ADR-014', 'ADR-016', 'ADR-019', 'ADR-033', 'ADR-035', 'ADR-037', 'ADR-042', 'ADR-053', 'ADR-068', 'ADR-069', 'ADR-074', 'ADR-HQ-VALIDATE-SOLO', 'ADR-HQ-BAT-SOLO-B', 'ADR-HQ-BAT-SOLO-C', 'ADR-HQ-BAT-SOLO-D', 'ADR-HQ-MICROTEST-FIX', 'ADR-HQ-FRESCO-DB', 'ADR-HQ-MOLDE-VIVO', 'ADR-HQ-MOLDE-CIERRE-GENESIS', 'ADR-HQ-EXTRAER-TREE', 'ADR-HQ-FAM-OVERLAP', 'ADR-HQ-WORKERS-CORES', 'ADR-HQ-PERFIL-AGNOSTICO', 'ADR-HQ-FAM-PARALELAS', 'ADR-HQ-PYCACHE-HASH', 'ADR-HQ-CHECK54-TREE', 'ADR-HQ-OBS2-DERIVE', 'ADR-HQ-EXTRAER-HASH', 'ADR-HQ-IMPACT-1PASS', 'ADR-MICROTEST-CTX', 'tgd_amend.py', 'tgd_battery_f10.py', 'tgd_battery_f11.py', 'tgd_battery_f11b.py', 'tgd_battery_f11c.py', 'tgd_battery_f8.py', 'tgd_battery_f9.py', 'tgd_battery_parallel.py', 'tgd_cache.py', 'tgd_package.py'],
+        extras_trans=['tgd_battery_f11d.py', 'tgd_graph.py', 'tgd_testsel.py', 'tgd_battery_f15.py', 'tgd_broker.py', 'tgd_ciclo.py', 'tgd_connections_index.py', 'tgd_cycle_audit.py', 'tgd_delivery.py', 'P-HQ-WRITE-CHECK', 'tgd_doc_status.py', 'tgd_epistemic_status.py', 'tgd_generate_views.py']),
+    '13': dict(
+        decision_id='ADR-HQ-CHECKPOINTS-PRELOAD',
+        title='CHECKPOINTS: precarga única por verificar() (cobertura/artefactos/cuerpos/findings/rowids)',
+        txt=('verificar() de checkpoints releía lo mismo varias veces: cobertura y artefactos por bloque '
+             'con query por bloque en la cadena, cuerpos parseados en cadena y otra vez en artefactos, '
+             '_canon dos veces por bloque, _existe+SELECT por artefacto, rowids por intervalo con '
+             '_max_rowid repetido y conteo de abiertas por intervalo, y estado_sesiones dos veces entre '
+             'verificar() y check(). Ahora _precargar_cp carga todo una vez y lo comparte (parametros '
+             'opcionales _previo en las funciones publicas, firmas compatibles); _verificar_full devuelve '
+             'problemas+reporte calculando estado_sesiones una sola vez. Sandbox: listas de problemas '
+             'reales y plantadas (hash roto, cobertura borrada, sha roto) byte a byte identicas antes/'
+             'despues; verificar() 1,92s -> 1,28s.'),
+        motivo='F22-Q-V62 algoritmo 1.3+1.4: CHECKPOINTS con precarga unica por verificar (1.92->1.28s, listas identicas)',
+        task_id='TAREA-HQ-CHECKPOINTS-PRELOAD',
+        objetivo='Eliminar las releuras por bloque/intervalo en la verificacion de checkpoints',
+        criterio='Problemas reales y plantados identicos; verificar 1.92->1.28s; validate VERDE post-amend',
+        evidencia='estado/SPECS_V62/SANDBOX_13B.log',
+        negativa='Si una lista de problemas difiere en un codigo, se revierte: la precarga no puede cambiar veredictos.',
+        proof_log='BATERIA_V62_13B.log', proof_bateria='2/2',
+        extras_nodos=['ADR-014', 'ADR-016', 'ADR-019', 'ADR-033', 'ADR-035', 'ADR-037', 'ADR-042', 'ADR-053', 'ADR-068', 'ADR-069', 'ADR-074', 'ADR-HQ-VALIDATE-SOLO', 'ADR-HQ-BAT-SOLO-B', 'ADR-HQ-BAT-SOLO-C', 'ADR-HQ-BAT-SOLO-D', 'ADR-HQ-MICROTEST-FIX', 'ADR-HQ-FRESCO-DB', 'ADR-HQ-MOLDE-VIVO', 'ADR-HQ-MOLDE-CIERRE-GENESIS', 'ADR-HQ-EXTRAER-TREE', 'ADR-HQ-FAM-OVERLAP', 'ADR-HQ-WORKERS-CORES', 'ADR-HQ-PERFIL-AGNOSTICO', 'ADR-HQ-FAM-PARALELAS', 'ADR-HQ-PYCACHE-HASH', 'ADR-HQ-CHECK54-TREE', 'ADR-124', 'ADR-HQ-FLOW-BASELINE', 'ADR-HQ-FLOW-BATTERY97', 'ADR-HQ-FLOW-CLARO', 'ADR-HQ-FLOW-UX', 'ADR-HQ-MOLDE-SYNC-V62', 'ADR-HQ-PERFIL-DOMINIO', 'tgd_audit.py', 'tgd_checkpoint_anchors.py', 'tgd_checkpoint_integration.py', 'tgd_checkpoint_legacy.py', 'ADR-HQ-OBS2-DERIVE', 'ADR-HQ-EXTRAER-HASH', 'ADR-HQ-IMPACT-1PASS', 'ADR-HQ-HASH-STREAM', 'ADR-MICROTEST-CTX', 'tgd_amend.py', 'tgd_battery_f10.py', 'tgd_battery_f11.py', 'tgd_battery_f11b.py', 'tgd_battery_f11c.py', 'tgd_battery_f8.py', 'tgd_battery_f9.py', 'tgd_battery_parallel.py', 'tgd_cache.py', 'tgd_package.py'],
+        extras_trans=['tgd_battery_f11d.py', 'tgd_graph.py', 'tgd_testsel.py', 'tgd_battery_f15.py', 'tgd_broker.py', 'tgd_ciclo.py', 'tgd_connections_index.py', 'tgd_cycle_audit.py', 'tgd_delivery.py', 'P-HQ-WRITE-CHECK', 'tgd_doc_status.py', 'tgd_epistemic_status.py', 'tgd_generate_views.py']),
 }
 
 

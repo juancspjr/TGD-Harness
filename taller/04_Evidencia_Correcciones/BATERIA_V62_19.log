@@ -1,0 +1,3 @@
+[CONFORME] arbol compartido: FORMAS_POR_OP, RUTAS_POR_OP, OPERACIONES_VALIDAS (como conjuntos), derivaciones diagnostic y formas arbiter identicas antes/despues
+[CONFORME] import de preflight en frio: antes 0.23s despues 0.22s (en validate el arbol ya viene poblado por F09)
+BATERIA sandbox 1.9: 2/2 conformes

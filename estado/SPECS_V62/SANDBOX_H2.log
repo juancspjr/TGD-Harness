@@ -1,0 +1,3 @@
+[CONFORME] F09 en copia: frio 4.81s -> caliente 2.5s (mismo veredicto en los 4 modos), entradas firmadas=90
+[CONFORME] tamper en una entrada: detectado por HMAC y recomputado (mismo veredicto); sin dir de cache: apagada por env y correcta (2.69s)
+BATERIA sandbox H2 (cache firmada): 2/2 conformes

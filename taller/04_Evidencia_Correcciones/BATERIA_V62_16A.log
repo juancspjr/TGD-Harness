@@ -1,0 +1,3 @@
+[CONFORME] check_54 1.6a: hallazgos en snippets plantados identicos antes/despues (10 hallazgos comparados) y detalle real identico
+[CONFORME] regex precompiladas (dominio y plantilla con semantica exacta de 4 backslashes preservada), import fuera del bucle, sin lectura de fuente si hay arbol cacheado
+BATERIA sandbox 1.6a: 2/2 conformes

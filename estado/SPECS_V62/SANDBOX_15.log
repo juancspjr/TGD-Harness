@@ -1,0 +1,3 @@
+[CONFORME] streaming: GSH y hash_tabla identicos antes/despues en 4 tablas + state_hash completo (digest byte a byte igual)
+[CONFORME] tiempos: state_hash 0.06->0.05s; defect_log 0.46->0.38s (sin materializar dump ni carga)
+BATERIA sandbox 1.5: 2/2 conformes

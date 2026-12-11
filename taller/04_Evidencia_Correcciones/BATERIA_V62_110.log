@@ -1,0 +1,3 @@
+[CONFORME] 1.10: contracts tras sincronizar identicos salvo los 4 archivos editados en este slice (su propio hash re-ancla contract_sync); grafo derivado (entities/deps/hechos) y retorno identicos; clasificacion F16 vieja==combinada en las 3 muestras (conforme/divergente/variante)
+[CONFORME] preloads: generadores (1 query), decisions/entities sets en derivar, esperadas derivar->reparar sin recalculo, F16 una fila/_comparar por op y patron_de cacheado por nombre en el hook
+BATERIA sandbox 1.10: 2/2 conformes

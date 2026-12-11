@@ -1,0 +1,16 @@
+{
+  "_key": "B",
+  "decision_id": "ADR-HQ-BATERIA-PALANCAS",
+  "title": "Batería: familias en procesos paralelos, hash-pyc en sus copias y scheduling LPT",
+  "txt": "Tres palancas de la evaluacion de presupuesto, sin tocar amplitud: (B1) los mains de f15/f16 corren sus tests en ProcessPoolExecutor(3) — por proceso, nunca hilos, porque algunos tests manipulan sys.modules/sys.path en proceso — con resultados recolectados por indice (orden y log identicos); medido f15 29s->23s y f16 154s->128s, mismas conformidades. (B2) _copia de ambas familias compila el motor con CHECKED_HASH tras copiar (mismo mecanismo seguro #2098; P31 muta tgd_amend_ops en su copia y el hash recompila al importar). (B3) El padre paralelo envia primero los tests mas largos segun el artefacto previo (heuristica de orden, no asercion; los resultados se ordenan por idx como siempre). Sandbox: familias CLI 13/13 y subconjunto en copia 5/5 en 177s.",
+  "motivo": "F22-Q-V62 bateria B1+B2+B3: familias en procesos paralelos, hash-pyc en copias de familia y scheduling LPT (subconjunto 5/5)",
+  "task_id": "TAREA-HQ-BATERIA-PALANCAS",
+  "objetivo": "Reducir la pared de la bateria sin tocar copias por test, subprocesos ni amplitud",
+  "criterio": "f15/f16 CLI conformes con tiempos menores; subconjunto en copia 5/5; validate VERDE post-amend",
+  "evidencia": "estado/SPECS_V62/SANDBOX_B.log",
+  "negativa": "Si un test de familia se contamina de otro por el paralelismo interno, se revierte a serial: el aislamiento por copia es invariante.",
+  "proof_log": "BATERIA_V62_B.log",
+  "proof_bateria": "3/3",
+  "extras_nodos": ["ADR-014", "ADR-016", "ADR-019", "ADR-033", "ADR-035", "ADR-037", "ADR-042", "ADR-053", "ADR-068", "ADR-069", "ADR-074", "ADR-HQ-VALIDATE-SOLO", "ADR-HQ-BAT-SOLO-B", "ADR-HQ-BAT-SOLO-C", "ADR-HQ-BAT-SOLO-D", "ADR-HQ-MICROTEST-FIX", "ADR-HQ-FRESCO-DB", "ADR-HQ-MOLDE-VIVO", "ADR-HQ-MOLDE-CIERRE-GENESIS", "ADR-HQ-EXTRAER-TREE", "ADR-HQ-FAM-OVERLAP", "ADR-HQ-WORKERS-CORES", "ADR-HQ-PERFIL-AGNOSTICO", "ADR-HQ-FAM-PARALELAS", "ADR-HQ-PYCACHE-HASH", "ADR-HQ-CHECK54-TREE", "ADR-HQ-OBS2-DERIVE", "ADR-HQ-EXTRAER-HASH", "ADR-HQ-IMPACT-1PASS", "ADR-HQ-HASH-STREAM", "ADR-HQ-CHECKPOINTS-PRELOAD", "ADR-HQ-PRELOAD-MENOR", "ADR-HQ-CHECK54-REGEX", "ADR-HQ-ARBOL-COMPARTIDO", "ADR-HQ-AMEND-PRELOAD", "ADR-HQ-MEMO-RO", "ADR-HQ-FLOW-BASELINE", "ADR-HQ-FLOW-BATTERY97", "ADR-HQ-FLOW-CLARO", "ADR-HQ-FLOW-UX", "ADR-HQ-MOLDE-SYNC-V62", "ADR-HQ-PERFIL-DOMINIO", "ADR-001", "ADR-004", "ADR-007", "ADR-013", "ADR-023", "ADR-034", "ADR-038", "ADR-124", "ADR-MICROTEST-CTX", "PDR-011", "tgd_amend.py", "tgd_battery_f10.py", "tgd_battery_f11.py", "tgd_battery_f11b.py", "tgd_battery_f11c.py", "tgd_battery_f8.py", "tgd_battery_f9.py", "tgd_battery_parallel.py", "tgd_cache.py", "tgd_package.py"],
+  "extras_trans": ["tgd_battery_f11d.py", "tgd_graph.py", "tgd_testsel.py", "tgd_battery_f15.py", "tgd_broker.py", "tgd_ciclo.py", "tgd_connections_index.py", "tgd_cycle_audit.py", "tgd_delivery.py", "P-HQ-WRITE-CHECK", "tgd_doc_status.py", "tgd_epistemic_status.py", "tgd_generate_views.py"]
+}

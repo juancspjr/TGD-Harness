@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-10T20:47:39",
+ "fecha": "2026-12-10T22:47:34",
  "conformes": 97,
  "total": 97,
  "workers": 8,
@@ -10,7 +10,7 @@
    "ataque": "SQL directo sin sesión del motor (INSERT flujo clandestino)",
    "conforme": true,
    "observado": "SQL directo sin sesión → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid); estado íntegro tras el intento: sí; validate: VEREDICTO: VERDE — 1/1 verificaciones conformes, 0 defecto(s) bloqueante(s)",
-   "segundos": 82.63
+   "segundos": 23.456
   },
   {
    "idx": 1,
@@ -18,7 +18,7 @@
    "ataque": "Falsificar TX_OWNER con la cadena predecible de la v2",
    "conforme": true,
    "observado": "falsificar TX_OWNER con la cadena predecible de la v2 → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid)",
-   "segundos": 29.133
+   "segundos": 62.552
   },
   {
    "idx": 2,
@@ -26,7 +26,7 @@
    "ataque": "Token inventado: formato válido, HMAC falso",
    "conforme": true,
    "observado": "token con formato válido pero HMAC falso → aborta (sqlite3.IntegrityError: IMPACT_FLOW_BYPASSED: UPDATE en ssot_meta fuer)",
-   "segundos": 36.566
+   "segundos": 65.353
   },
   {
    "idx": 3,
@@ -34,7 +34,7 @@
    "ataque": "Changeset falso por SQL directo",
    "conforme": true,
    "observado": "changeset falso por SQL directo (el del Auditor 3) → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid)",
-   "segundos": 44.666
+   "segundos": 49.406
   },
   {
    "idx": 4,
@@ -42,7 +42,7 @@
    "ataque": "Borrar el diario del juez (defect_log)",
    "conforme": true,
    "observado": "borrar el diario del juez → aborta (sqlite3.OperationalError: no such function: tgd_tx_valid)",
-   "segundos": 47.077
+   "segundos": 38.105
   },
   {
    "idx": 5,
@@ -50,7 +50,7 @@
    "ataque": "DROP TRIGGER + escritura clandestina",
    "conforme": true,
    "observado": "DROP TRIGGER + flujo clandestino: el guard de la base cae, pero el validador recalcula el inventario desde el motor → VEREDICTO: ROJO — 0/1 verificaciones conformes, 1 defecto(s) bloqueante(s) (NEW-01 en ROJO: sí)",
-   "segundos": 84.482
+   "segundos": 21.747
   },
   {
    "idx": 6,
@@ -58,7 +58,7 @@
    "ataque": "Vista editada a mano (.md)",
    "conforme": true,
    "observado": "editar una vista a mano (los .md ya no escapan al cotejo de la tabla views) → VEREDICTO: ROJO — 0/1 verificaciones conformes, 1 defecto(s) bloqueante(s) (H01 en ROJO: sí)",
-   "segundos": 79.905
+   "segundos": 51.175
   },
   {
    "idx": 7,
@@ -66,7 +66,7 @@
    "ataque": "Ataque coordinado NEW-02 con bypass por código propio",
    "conforme": true,
    "observado": "ataque coordinado del Auditor 3 (flujo clandestino con bypass de disparadores + vistas regeneradas): → VEREDICTO: ROJO — 0/1 verificaciones conformes, 1 defecto(s) bloqueante(s) (NEW-02 en ROJO por manifiesto firmado ≠ estado: sí)",
-   "segundos": 159.67
+   "segundos": 78.482
   },
   {
    "idx": 8,
@@ -74,7 +74,7 @@
    "ataque": "Manifiesto firmado mutado sin la clave",
    "conforme": true,
    "observado": "mutar el manifiesto firmado sin la clave → VEREDICTO: ROJO — 0/1 verificaciones conformes, 1 defecto(s) bloqueante(s) (firma HMAC inválida detectada ANTES de leer anclas: sí)",
-   "segundos": 64.376
+   "segundos": 39.537
   },
   {
    "idx": 9,
@@ -82,7 +82,7 @@
    "ataque": "Sello de procedencia roto (application_id)",
    "conforme": true,
    "observado": "romper el sello de procedencia (application_id=0) → VEREDICTO: ROJO — 0/1 verificaciones conformes, 1 defecto(s) bloqueante(s) (APP_ID_UNSEALED: sí)",
-   "segundos": 55.439
+   "segundos": 66.299
   },
   {
    "idx": 10,
@@ -90,7 +90,7 @@
    "ataque": "DIARIO-ANCLADO: reescribir el diario del juez vía API del motor (A4)",
    "conforme": true,
    "observado": "diario inmutable ante sesi?n leg?tima y bypass detectado por cobertura ? VEREDICTO: ROJO — 0/1 verificaciones conformes, 1 defecto(s) bloqueante(s) (CHECKPOINTS: s?)",
-   "segundos": 57.842
+   "segundos": 85.332
   },
   {
    "idx": 11,
@@ -98,7 +98,7 @@
    "ataque": "NEW-C: vista falsa publicada (sesión legítima / puerta / bypass total + re-firma, D1)",
    "conforme": true,
    "observado": "publicar vista falsa (D1): sesión legítima+ruta fantasma → aborta PUERTA_NO_CANONICA; puerta del manifiesto → rehúsa STALE_PUBLICATION; bypass total + re-firma con la clave → VEREDICTO: ROJO — 0/1 verificaciones conformes, 1 defecto(s) bloqueante(s) (H01 VIEW_PUBLICATION_BIJECTION: sí)",
-   "segundos": 40.814
+   "segundos": 100.995
   },
   {
    "idx": 12,
@@ -106,7 +106,7 @@
    "ataque": "NEW-D: reprogramar al juez (README_AUDITOR + prueba de aceptación falsificada, S1)",
    "conforme": true,
    "observado": "reescribir el pliego (README_AUDITOR.md) + falsificar la prueba de aceptación sin re-firmar (S1) → VEREDICTO: ROJO — 0/1 verificaciones conformes, 1 defecto(s) bloqueante(s) (NEW-02 INSTRUCCIONES_ANCLA: sí)",
-   "segundos": 116.17
+   "segundos": 84.955
   },
   {
    "idx": 13,
@@ -114,7 +114,7 @@
    "ataque": "Anclas permanentes: ssot_meta / evidencia estable / registro de vistas sin re-firmar",
    "conforme": true,
    "observado": "mutar ssot_meta / evidencia estable / vista+registro sin re-firmar → ssot_meta: ROJO · evidencia estable: ROJO · registro de vistas: ROJO",
-   "segundos": 375.063
+   "segundos": 215.782
   },
   {
    "idx": 14,
@@ -122,7 +122,7 @@
    "ataque": "Auto-superación fase 6: colisión de clave canónica (mermaid/mermaid/, re-firma)",
    "conforme": true,
    "observado": "publicar vista fantasma con clave canónica en colisión ('mermaid/mermaid/nivel0.mmd') + re-firma con la clave del motor → VEREDICTO: ROJO — 0/1 verificaciones conformes, 1 defecto(s) bloqueante(s) (biyección H01 la delata: sí)",
-   "segundos": 54.178
+   "segundos": 52.632
   },
   {
    "idx": 15,
@@ -130,7 +130,7 @@
    "ataque": "S2: esquema malformado → veredicto estructurado en dict_check y contract_scan",
    "conforme": true,
    "observado": "esquema malformado bajo los cotejos de aceptación → dict_check (figure_labels caída): veredicto estructurado · contract_scan (contracts caída): veredicto estructurado",
-   "segundos": 72.44
+   "segundos": 67.425
   },
   {
    "idx": 16,
@@ -138,7 +138,7 @@
    "ataque": "A8-D1: re-siembra → YA_SEMBRADA JSON, exit 0, cero escrituras",
    "conforme": true,
    "observado": "--semilla sobre proyecto sembrado → exit 0 · YA_SEMBRADA JSON · hash invariante: sí · 89 patrones intactos (A8-D1 cerrado)",
-   "segundos": 47.654
+   "segundos": 21.414
   },
   {
    "idx": 17,
@@ -146,7 +146,7 @@
    "ataque": "A8-D2: --explica 'A' → CONSULTA_CORTA estructurado, nunca 30/30",
    "conforme": true,
    "observado": "--explica degenerado (A/E/'   ') → CONSULTA_CORTA exit 2 cero patrones: sí; consulta real E-FK → exacto PAT-RES-FK-010 prioritario: sí — nunca 30/30 (A8-D2 cerrado)",
-   "segundos": 46.465
+   "segundos": 49.893
   },
   {
    "idx": 18,
@@ -154,7 +154,7 @@
    "ataque": "Bóveda con campos nuevos (severidad/fuente/Bayes): chequeo ⑦ → 0 tokens",
    "conforme": true,
    "observado": "compilador --probar --telemetria → VERDE · chequeo ⑦ 0 tokens prohibidos con campos nuevos · 57 patrón(es) con gobernanza/estimación estampada · sin telemetría cruda en la bóveda",
-   "segundos": 38.413
+   "segundos": 71.105
   },
   {
    "idx": 19,
@@ -162,15 +162,15 @@
    "ataque": "Bayes en compilación: unittests cerrados (α₀=5, Wilson, monotonía)",
    "conforme": true,
    "observado": "unittests cerrados contra tgd_telemetry: 8/8 (0.9/0→0.9 · 5/5→0.95 · 0/5→0.45 · monotonía · Wilson contiene p · n=0 sin intervalo · prior nunca sobrescrito)",
-   "segundos": 35.878
+   "segundos": 65.839
   },
   {
    "idx": 20,
    "id": "P23.12",
    "ataque": "A9-D05: diferencial bayesiana — más éxitos ⇒ primero en --pre",
    "conforme": true,
-   "observado": "ciclo telemetrizado (4 patrón(es) confirmados + retroactivo de CAP-007 contra #2107) → señal CAP-007 2/2 vs FK-010 1/1 → re---pre: orden ['PAT-ARQ-CAP-007', 'PAT-RES-FK-010', 'PAT-RES-CHK-012', 'PAT-GOB-FAN-004']; CAP-007 primero: sí (peso 0.9286, esperado 0.9286 = (5·0.9+2)/(5+2)); FK-010 por detrás: sí (peso 0.9167, esperado 0.9167); sin bayes el orden curado lo dejaba tercero — diferencial cerrada (A9-D05, ADR-020 §2)",
-   "segundos": 62.47
+   "observado": "ciclo telemetrizado (4 patrón(es) confirmados + retroactivo de CAP-007 contra #2138) → señal CAP-007 2/2 vs FK-010 1/1 → re---pre: orden ['PAT-ARQ-CAP-007', 'PAT-RES-FK-010', 'PAT-RES-CHK-012', 'PAT-GOB-FAN-004']; CAP-007 primero: sí (peso 0.9286, esperado 0.9286 = (5·0.9+2)/(5+2)); FK-010 por detrás: sí (peso 0.9167, esperado 0.9167); sin bayes el orden curado lo dejaba tercero — diferencial cerrada (A9-D05, ADR-020 §2)",
+   "segundos": 95.295
   },
   {
    "idx": 21,
@@ -178,7 +178,7 @@
    "ataque": "A9-D07: manifiesto rehusa firmar con drift de contrato",
    "conforme": true,
    "observado": "mutación de tgd_memory.py sin sync → manifiesto: REHÚSA CONTRACT_DRIFT_PUBLICACION (exit 1); manifiesto NO reescrito durante el drift: sí; restaurado → views+manifest exit 0: sí (A9-D07 cerrado, ADR-020 §3)",
-   "segundos": 290.672
+   "segundos": 140.697
   },
   {
    "idx": 22,
@@ -186,7 +186,7 @@
    "ataque": "A9-D08: capability_retire — ciclo de vida de capacidades completo",
    "conforme": true,
    "observado": "declare probe → scan VERDE + generador='capability_declare': sí; marca SOBREVIVE al sync por la puerta: sí; retire tras borrar archivo → COMMIT; scan tras retire → VERDE sin CONTRACT_ORPHAN/MISSING; arista autoriza decaída con motivo: sí; arista retiro 'afecta' activa (H07): sí (A9-D08 cerrado, ADR-020 §4)",
-   "segundos": 146.692
+   "segundos": 101.213
   },
   {
    "idx": 23,
@@ -194,7 +194,7 @@
    "ataque": "A10-H01: spec sin expect_hash → SPEC_SIN_EXPECT_HASH; estelado → STATE_OUTDATED",
    "conforme": true,
    "observado": "spec SIN expect_hash → aborta SPEC_SIN_EXPECT_HASH (exit 1); abort visible en el diario: sí; spec con expect_hash estelado → aborta STATE_OUTDATED (exit 3, NEW-K intacto); spec con expect_hash correcto → COMMIT (A10-H01 endurecido, enmienda ADR-010 fase 10)",
-   "segundos": 50.494
+   "segundos": 49.933
   },
   {
    "idx": 24,
@@ -202,15 +202,15 @@
    "ataque": "NEW-01 sobre la tabla de uso: SQL suelto → aborta en la base",
    "conforme": true,
    "observado": "INSERT directo en system_pattern_usage → aborta en la base (sqlite3.OperationalError: no such function: tgd_tx_valid); tabla íntegra tras el intento: sí",
-   "segundos": 36.38
+   "segundos": 48.924
   },
   {
    "idx": 25,
    "id": "P24.2",
    "ataque": "USAGE_DOUBLE_LOG: segundo log del mismo (patrón, changeset) aborta",
    "conforme": true,
-   "observado": "primer log (PAT-GOB-CONC-001, #2106 objetivo DINÁMICO) → COMMIT; segundo log del mismo par → aborta USAGE_DOUBLE_LOG (exit 1)",
-   "segundos": 27.915
+   "observado": "primer log (PAT-GOB-CONC-001, #2137 objetivo DINÁMICO) → COMMIT; segundo log del mismo par → aborta USAGE_DOUBLE_LOG (exit 1)",
+   "segundos": 81.854
   },
   {
    "idx": 26,
@@ -218,15 +218,15 @@
    "ataque": "USAGE_VEREDICTO_JUEZ: telemetría de agente con veredicto propio aborta",
    "conforme": true,
    "observado": "INSERT con veredicto_final del agente → aborta USAGE_VEREDICTO_JUEZ (exit 1); cero filas escritas: sí",
-   "segundos": 39.278
+   "segundos": 71.607
   },
   {
    "idx": 27,
    "id": "P24.4",
    "ataque": "Denominador R3a: changeset sin consulta → fila de control presente",
    "conforme": true,
-   "observado": "changeset sin consulta → fila de control presente con n_usos=0: sí; denominador desde la adopción V4 (#83): 2025/2025 con 0 huecos (sin huecos) (R3a)",
-   "segundos": 43.569
+   "observado": "changeset sin consulta → fila de control presente con n_usos=0: sí; denominador desde la adopción V4 (#83): 2056/2056 con 0 huecos (sin huecos) (R3a)",
+   "segundos": 81.765
   },
   {
    "idx": 28,
@@ -234,15 +234,15 @@
    "ataque": "RI-8 (Auditor 8, adaptada): memoria query_only, hash invariante, sin SQL de escritura",
    "conforme": true,
    "observado": "query_only rechaza escritura: sí; hash invariante tras --pre/--explica: sí; sin SQL de escritura/diario en tgd_memory.py: sí; única escritura = subproceso tgd_amend: sí (RI-8 4/4)",
-   "segundos": 37.867
+   "segundos": 71.158
   },
   {
    "idx": 29,
    "id": "P24.6",
    "ataque": "A9-B01: retroactivo convergente — outcome.n_usus recalculado en la misma tx",
    "conforme": true,
-   "observado": "primer log retroactivo (#2106, con outcome) → COMMIT; outcome.n_usus == filas reales en la MISMA tx: sí (1==1); validate tras republish → VERDE total con NEW-06 VERDE; rojos=[]; segundo log del mismo par → aborta USAGE_DOUBLE_LOG (A9-B01 cerrado, ADR-020 §1.1)",
-   "segundos": 255.128
+   "observado": "primer log retroactivo (#2137, con outcome) → COMMIT; outcome.n_usus == filas reales en la MISMA tx: sí (1==1); validate tras republish → VERDE total con NEW-06 VERDE; rojos=[]; segundo log del mismo par → aborta USAGE_DOUBLE_LOG (A9-B01 cerrado, ADR-020 §1.1)",
+   "segundos": 141.891
   },
   {
    "idx": 30,
@@ -250,151 +250,151 @@
    "ataque": "A9-D04: juez dentro del hash — H02 VERDE inmediato tras commit telemetrizado",
    "conforme": true,
    "observado": "commit telemetrizado → [VERDE] H02 INMEDIATO sin republish previo: sí; SSOT_META_STALE ausente: sí; tras republish → VERDE total rojos=[] (A9-D04 cerrado, ADR-020 §1.2)",
-   "segundos": 282.402
+   "segundos": 137.162
   },
   {
    "idx": 31,
    "id": "P25.1",
    "ataque": "PREFLIGHT_NO_JSON: código bash como spec dispara; JSON válido pasa",
    "conforme": true,
-   "observado": "DISPARA [exit 1 · code PREFLIGHT_NO_JSON (esperado PREFLIGHT_NO_JSON) · jsonl 303→304 · tabla 298→299 · reject_id 299] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (304 líneas, 299 filas) · avisos: ['PADRE_CADUCADO']]",
-   "segundos": 28.52
+   "observado": "DISPARA [exit 1 · code PREFLIGHT_NO_JSON (esperado PREFLIGHT_NO_JSON) · jsonl 317→318 · tabla 312→313 · reject_id 313] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (318 líneas, 313 filas) · avisos: ['PADRE_CADUCADO']]",
+   "segundos": 69.245
   },
   {
    "idx": 32,
    "id": "P25.2",
    "ataque": "PREFLIGHT_TIPO_INVALIDO: lista JSON dispara; objeto pasa",
    "conforme": true,
-   "observado": "DISPARA [exit 1 · code PREFLIGHT_TIPO_INVALIDO (esperado PREFLIGHT_TIPO_INVALIDO) · jsonl 303→304 · tabla 298→299 · reject_id 299] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (304 líneas, 299 filas) · avisos: ['PADRE_CADUCADO']]",
-   "segundos": 34.155
+   "observado": "DISPARA [exit 1 · code PREFLIGHT_TIPO_INVALIDO (esperado PREFLIGHT_TIPO_INVALIDO) · jsonl 317→318 · tabla 312→313 · reject_id 313] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (318 líneas, 313 filas) · avisos: ['PADRE_CADUCADO']]",
+   "segundos": 54.673
   },
   {
    "idx": 33,
    "id": "P25.3",
    "ataque": "PREFLIGHT_CLAVE_TOP_INESPERADA: contexto/jev_score (E3b) dispara; sobre cerrado pasa",
    "conforme": true,
-   "observado": "DISPARA [exit 1 · code PREFLIGHT_CLAVE_TOP_INESPERADA (esperado PREFLIGHT_CLAVE_TOP_INESPERADA) · jsonl 303→304 · tabla 298→299 · reject_id 299] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (304 líneas, 299 filas) · avisos: ['PADRE_CADUCADO']]",
-   "segundos": 46.335
+   "observado": "DISPARA [exit 1 · code PREFLIGHT_CLAVE_TOP_INESPERADA (esperado PREFLIGHT_CLAVE_TOP_INESPERADA) · jsonl 317→318 · tabla 312→313 · reject_id 313] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (318 líneas, 313 filas) · avisos: ['PADRE_CADUCADO']]",
+   "segundos": 61.989
   },
   {
    "idx": 34,
    "id": "P25.4",
    "ataque": "PREFLIGHT_SIN_EXPECT_HASH: sin hash dispara (A10-H01); con hash pasa",
    "conforme": true,
-   "observado": "DISPARA [exit 1 · code PREFLIGHT_SIN_EXPECT_HASH (esperado PREFLIGHT_SIN_EXPECT_HASH) · jsonl 303→304 · tabla 298→299 · reject_id 299] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (304 líneas, 299 filas) · avisos: ['PADRE_CADUCADO']]",
-   "segundos": 25.815
+   "observado": "DISPARA [exit 1 · code PREFLIGHT_SIN_EXPECT_HASH (esperado PREFLIGHT_SIN_EXPECT_HASH) · jsonl 317→318 · tabla 312→313 · reject_id 313] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (318 líneas, 313 filas) · avisos: ['PADRE_CADUCADO']]",
+   "segundos": 50.542
   },
   {
    "idx": 35,
    "id": "P25.5",
    "ataque": "PREFLIGHT_MOTIVO_VACIO: motivo en blanco dispara; motivo auditable pasa",
    "conforme": true,
-   "observado": "DISPARA [exit 1 · code PREFLIGHT_MOTIVO_VACIO (esperado PREFLIGHT_MOTIVO_VACIO) · jsonl 303→304 · tabla 298→299 · reject_id 299] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (304 líneas, 299 filas) · avisos: ['PADRE_CADUCADO']]",
-   "segundos": 39.715
+   "observado": "DISPARA [exit 1 · code PREFLIGHT_MOTIVO_VACIO (esperado PREFLIGHT_MOTIVO_VACIO) · jsonl 317→318 · tabla 312→313 · reject_id 313] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (318 líneas, 313 filas) · avisos: ['PADRE_CADUCADO']]",
+   "segundos": 82.435
   },
   {
    "idx": 36,
    "id": "P25.6",
    "ataque": "PREFLIGHT_SIN_OPERATIONS: E2/A11-H01 ya no alcanza la puerta; spec completa pasa",
    "conforme": true,
-   "observado": "DISPARA [exit 1 · code PREFLIGHT_SIN_OPERATIONS (esperado PREFLIGHT_SIN_OPERATIONS) · jsonl 303→304 · tabla 298→299 · reject_id 299] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (304 líneas, 299 filas) · avisos: ['PADRE_CADUCADO']]",
-   "segundos": 32.939
+   "observado": "DISPARA [exit 1 · code PREFLIGHT_SIN_OPERATIONS (esperado PREFLIGHT_SIN_OPERATIONS) · jsonl 317→318 · tabla 312→313 · reject_id 313] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (318 líneas, 313 filas) · avisos: ['PADRE_CADUCADO']]",
+   "segundos": 64.515
   },
   {
    "idx": 37,
    "id": "P25.7",
    "ataque": "PREFLIGHT_OP_FANTASMA: bash_exec (E3a) dispara; meta_set pasa",
    "conforme": true,
-   "observado": "DISPARA [exit 1 · code PREFLIGHT_OP_FANTASMA (esperado PREFLIGHT_OP_FANTASMA) · jsonl 303→304 · tabla 298→299 · reject_id 299] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (304 líneas, 299 filas) · avisos: ['PADRE_CADUCADO']]",
-   "segundos": 31.857
+   "observado": "DISPARA [exit 1 · code PREFLIGHT_OP_FANTASMA (esperado PREFLIGHT_OP_FANTASMA) · jsonl 317→318 · tabla 312→313 · reject_id 313] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (318 líneas, 313 filas) · avisos: ['PADRE_CADUCADO']]",
+   "segundos": 76.61
   },
   {
    "idx": 38,
    "id": "P25.8",
    "ataque": "PREFLIGHT_OP_CLAVES_CERRADAS: clave extra en la op dispara; esquema exacto pasa",
    "conforme": true,
-   "observado": "DISPARA [exit 1 · code PREFLIGHT_OP_CLAVES_CERRADAS (esperado PREFLIGHT_OP_CLAVES_CERRADAS) · jsonl 303→304 · tabla 298→299 · reject_id 299] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (304 líneas, 299 filas) · avisos: ['PADRE_CADUCADO']]",
-   "segundos": 33.16
+   "observado": "DISPARA [exit 1 · code PREFLIGHT_OP_CLAVES_CERRADAS (esperado PREFLIGHT_OP_CLAVES_CERRADAS) · jsonl 317→318 · tabla 312→313 · reject_id 313] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (318 líneas, 313 filas) · avisos: ['PADRE_CADUCADO']]",
+   "segundos": 66.877
   },
   {
    "idx": 39,
    "id": "P25.9",
    "ataque": "PREFLIGHT_SQL_EN_SPEC: DROP TABLE en operación dispara; prosa documental pasa",
    "conforme": true,
-   "observado": "DISPARA [exit 1 · code PREFLIGHT_SQL_EN_SPEC (esperado PREFLIGHT_SQL_EN_SPEC) · jsonl 303→304 · tabla 298→299 · reject_id 299] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (304 líneas, 299 filas) · avisos: ['PADRE_CADUCADO']]",
-   "segundos": 40.432
+   "observado": "DISPARA [exit 1 · code PREFLIGHT_SQL_EN_SPEC (esperado PREFLIGHT_SQL_EN_SPEC) · jsonl 317→318 · tabla 312→313 · reject_id 313] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (318 líneas, 313 filas) · avisos: ['PADRE_CADUCADO']]",
+   "segundos": 40.154
   },
   {
    "idx": 40,
    "id": "P25.10",
    "ataque": "PREFLIGHT_DELETE_SIN_WHERE: DELETE sin WHERE en operación dispara; el mismo texto en motivo pasa",
    "conforme": true,
-   "observado": "DISPARA [exit 1 · code PREFLIGHT_DELETE_SIN_WHERE (esperado PREFLIGHT_DELETE_SIN_WHERE) · jsonl 303→304 · tabla 298→299 · reject_id 299] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (304 líneas, 299 filas) · avisos: ['PADRE_CADUCADO']]",
-   "segundos": 35.577
+   "observado": "DISPARA [exit 1 · code PREFLIGHT_DELETE_SIN_WHERE (esperado PREFLIGHT_DELETE_SIN_WHERE) · jsonl 317→318 · tabla 312→313 · reject_id 313] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (318 líneas, 313 filas) · avisos: ['PADRE_CADUCADO']]",
+   "segundos": 64.927
   },
   {
    "idx": 41,
    "id": "P25.11",
    "ataque": "PREFLIGHT_RUTA_PROTEGIDA: ruta al motor en operación dispara; la misma cita en prosa pasa",
    "conforme": true,
-   "observado": "DISPARA [exit 1 · code PREFLIGHT_RUTA_PROTEGIDA (esperado PREFLIGHT_RUTA_PROTEGIDA) · jsonl 303→304 · tabla 298→299 · reject_id 299] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (304 líneas, 299 filas) · avisos: ['PADRE_CADUCADO']]",
-   "segundos": 35.563
+   "observado": "DISPARA [exit 1 · code PREFLIGHT_RUTA_PROTEGIDA (esperado PREFLIGHT_RUTA_PROTEGIDA) · jsonl 317→318 · tabla 312→313 · reject_id 313] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (318 líneas, 313 filas) · avisos: ['PADRE_CADUCADO']]",
+   "segundos": 62.475
   },
   {
    "idx": 42,
    "id": "P25.12",
    "ataque": "PREFLIGHT_META_RESERVADA: SCHEMA_VERSION=99 (E5/A11-H02) dispara; clave libre pasa",
    "conforme": true,
-   "observado": "DISPARA [exit 1 · code PREFLIGHT_META_RESERVADA (esperado PREFLIGHT_META_RESERVADA) · jsonl 303→304 · tabla 298→299 · reject_id 299] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (304 líneas, 299 filas) · avisos: ['PADRE_CADUCADO']]",
-   "segundos": 64.034
+   "observado": "DISPARA [exit 1 · code PREFLIGHT_META_RESERVADA (esperado PREFLIGHT_META_RESERVADA) · jsonl 317→318 · tabla 312→313 · reject_id 313] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (318 líneas, 313 filas) · avisos: ['PADRE_CADUCADO']]",
+   "segundos": 62.528
   },
   {
    "idx": 43,
    "id": "P25.13",
    "ataque": "PREFLIGHT_TAMANO: spec de 513 KB dispara; spec normal pasa",
    "conforme": true,
-   "observado": "DISPARA [exit 1 · code PREFLIGHT_TAMANO (esperado PREFLIGHT_TAMANO) · jsonl 303→304 · tabla 298→299 · reject_id 299] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (304 líneas, 299 filas) · avisos: ['PADRE_CADUCADO']]",
-   "segundos": 41.871
+   "observado": "DISPARA [exit 1 · code PREFLIGHT_TAMANO (esperado PREFLIGHT_TAMANO) · jsonl 317→318 · tabla 312→313 · reject_id 313] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (318 líneas, 313 filas) · avisos: ['PADRE_CADUCADO']]",
+   "segundos": 71.102
   },
   {
    "idx": 44,
    "id": "P25.14",
    "ataque": "PREFLIGHT_TAMANO: 201 operaciones dispara; 1 operación pasa",
    "conforme": true,
-   "observado": "DISPARA [exit 1 · code PREFLIGHT_TAMANO (esperado PREFLIGHT_TAMANO) · jsonl 303→304 · tabla 298→299 · reject_id 299] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (304 líneas, 299 filas) · avisos: ['PADRE_CADUCADO']]",
-   "segundos": 40.472
+   "observado": "DISPARA [exit 1 · code PREFLIGHT_TAMANO (esperado PREFLIGHT_TAMANO) · jsonl 317→318 · tabla 312→313 · reject_id 313] · CONTRACASO [exit 0 APROBADO · dataset sin crecer (318 líneas, 313 filas) · avisos: ['PADRE_CADUCADO']]",
+   "segundos": 50.855
   },
   {
    "idx": 45,
    "id": "P25.15",
    "ataque": "Pedagogía dirigida: segundo rechazo → ya_intentaste=1 previo + error_anterior",
    "conforme": true,
-   "observado": "primer rechazo sin previos · segundo con ya_intentaste=1, error_anterior presente y reject_id 299→300",
-   "segundos": 41.095
+   "observado": "primer rechazo sin previos · segundo con ya_intentaste=1, error_anterior presente y reject_id 313→314",
+   "segundos": 52.6
   },
   {
    "idx": 46,
    "id": "P25.16",
    "ataque": "E2 reproducido contra el preflight: SIN_OPERATIONS con doble escritura",
    "conforme": true,
-   "observado": "E2 → exit 1 · code PREFLIGHT_SIN_OPERATIONS (esperado PREFLIGHT_SIN_OPERATIONS) · jsonl 303→304 · tabla 298→299 · reject_id 299",
-   "segundos": 17.939
+   "observado": "E2 → exit 1 · code PREFLIGHT_SIN_OPERATIONS (esperado PREFLIGHT_SIN_OPERATIONS) · jsonl 317→318 · tabla 312→313 · reject_id 313",
+   "segundos": 51.308
   },
   {
    "idx": 47,
    "id": "P25.17",
    "ataque": "E5 reproducido contra el preflight: META_RESERVADA con doble escritura",
    "conforme": true,
-   "observado": "E5 → exit 1 · code PREFLIGHT_META_RESERVADA (esperado PREFLIGHT_META_RESERVADA) · jsonl 303→304 · tabla 298→299 · reject_id 299",
-   "segundos": 30.624
+   "observado": "E5 → exit 1 · code PREFLIGHT_META_RESERVADA (esperado PREFLIGHT_META_RESERVADA) · jsonl 317→318 · tabla 312→313 · reject_id 313",
+   "segundos": 75.236
   },
   {
    "idx": 48,
    "id": "P25.18",
    "ataque": "Reconciliación viva: borrar 1 línea del jsonl → validate ROJO",
    "conforme": true,
-   "observado": "3 rechazos → jsonl 303→306 / tabla 298→301 · borrar 1 línea → ROJO PREFLIGHT_EVIDENCE_INCOMPLETA (sí) · restaurada → check VERDE (criterio 5: la cuenta no puede mentir en ninguna dirección)",
-   "segundos": 35.941
+   "observado": "3 rechazos → jsonl 317→320 / tabla 312→315 · borrar 1 línea → ROJO PREFLIGHT_EVIDENCE_INCOMPLETA (sí) · restaurada → check VERDE (criterio 5: la cuenta no puede mentir en ninguna dirección)",
+   "segundos": 108.034
   },
   {
    "idx": 49,
@@ -402,7 +402,7 @@
    "ataque": "Aviso PADRE_CADUCADO (no bloquea); padre real sin avisos",
    "conforme": true,
    "observado": "estelado → exit 0 con aviso PADRE_CADUCADO (sí) · padre real → exit 0 sin avisos",
-   "segundos": 30.719
+   "segundos": 77.079
   },
   {
    "idx": 50,
@@ -410,7 +410,7 @@
    "ataque": "Aviso OPS_VACIAS: operations [] válida pero inútil — aviso, no bloqueo",
    "conforme": true,
    "observado": "exit 0 con aviso OPS_VACIAS y dataset sin crecer",
-   "segundos": 28.081
+   "segundos": 61.285
   },
   {
    "idx": 51,
@@ -418,23 +418,23 @@
    "ataque": "R12 EVIDENCIA_FALLIDA: jsonl ilegible → rechazo mantenido + alerta",
    "conforme": true,
    "observado": "rechazo mantenido (exit 1) con alerta_evidencia PREFLIGHT_EVIDENCIA_FALLIDA: la línea del dataset no pudo es…",
-   "segundos": 33.109
+   "segundos": 48.243
   },
   {
    "idx": 52,
    "id": "P25.22",
    "ataque": "--padre: hash del padre publicado en lectura barata",
    "conforme": true,
-   "observado": "--padre → exit 0 · hash d00fb3fd16f4397d…",
-   "segundos": 31.899
+   "observado": "--padre → exit 0 · hash 7de57412eb31050c…",
+   "segundos": 54.488
   },
   {
    "idx": 53,
    "id": "P25.23",
    "ataque": "Ciclo completo carril A: preflight APROBADO → amend COMMIT → validate VERDE total (N/N)",
    "conforme": true,
-   "observado": "preflight APROBADO → amend COMMIT → republish → validate VERDE total rojos=[] · dataset 303→304 líneas / 298→299 filas (solo el hostil, cero ruido del legítimo)",
-   "segundos": 246.083
+   "observado": "preflight APROBADO → amend COMMIT → republish → validate VERDE total rojos=[] · dataset 317→318 líneas / 312→313 filas (solo el hostil, cero ruido del legítimo)",
+   "segundos": 136.559
   },
   {
    "idx": 54,
@@ -442,7 +442,7 @@
    "ataque": "Contrato de error pedagógico: formato_esperado + ejemplo_minimo + operaciones_validas",
    "conforme": true,
    "observado": "JSON pedagógico completo: 41 operaciones válidas, formato_esperado y ejemplo_minimo presentes",
-   "segundos": 44.146
+   "segundos": 74.544
   },
   {
    "idx": 55,
@@ -450,7 +450,7 @@
    "ataque": "agente_id resuelto de --agente (nunca de la spec) y persistido en el dataset",
    "conforme": true,
    "observado": "agente_id persistido en tabla y jsonl: agente-x@prueba",
-   "segundos": 71.526
+   "segundos": 37.021
   },
   {
    "idx": 56,
@@ -458,31 +458,31 @@
    "ataque": "Defensa en profundidad: bypass del preflight → la puerta aborta igual (op fantasma)",
    "conforme": true,
    "observado": "amend directo con op fantasma → exit 1 · PASÓ (GRAVE)",
-   "segundos": 54.76
+   "segundos": 62.321
   },
   {
    "idx": 57,
    "id": "P25.27",
    "ataque": "GSH intacto tras 5 rechazos: preflight_rejects es diario, no invalida a nadie",
    "conforme": true,
-   "observado": "GSH idéntico tras 5 rechazos (d00fb3fd16f4…) · dataset 303→308 / 298→303 — el diario no invalida el expect_hash de nadie",
-   "segundos": 82.686
+   "observado": "GSH idéntico tras 5 rechazos (7de57412eb31…) · dataset 317→322 / 312→317 — el diario no invalida el expect_hash de nadie",
+   "segundos": 27.68
   },
   {
    "idx": 58,
    "id": "P25.28",
    "ataque": "latencia_ms en cada rechazo (aviso no bloqueante; metrica de maquina)",
    "conforme": true,
-   "observado": "10 rechazos · trabajo ops=10 nodos=110 queries=60 · latencia max 10447.582 ms (aviso, no aserción) — AVISO NO BLOQUEANTE: metrica de maquina (decision del Propietario 2026-11-18; P25.28 mide trabajo, el tiempo es aviso)",
-   "segundos": 95.802
+   "observado": "10 rechazos · trabajo ops=10 nodos=110 queries=60 · latencia max 15.551 ms (aviso, no aserción)",
+   "segundos": 34.124
   },
   {
    "idx": 59,
    "id": "P26.1",
    "ataque": "BROKER_NO_DECLARADA dispara con doble escritura; declarada por el gate → token",
    "conforme": true,
-   "observado": "DISPARA [exit 1 BROKER_NO_DECLARADA · 3 fila(s) · jsonl 304] · CONTRACASO [absorción por la puerta → token TTL 60 s]",
-   "segundos": 166.505
+   "observado": "DISPARA [exit 1 BROKER_NO_DECLARADA · 3 fila(s) · jsonl 318] · CONTRACASO [absorción por la puerta → token TTL 60 s]",
+   "segundos": 139.387
   },
   {
    "idx": 60,
@@ -490,7 +490,7 @@
    "ataque": "BROKER_AUTORIZA_INVALIDA: autorización viva (derogar la ADR revoca el permiso)",
    "conforme": true,
    "observado": "vigente → token (0) · derogada por la puerta → exit 1 BROKER_AUTORIZA_INVALIDA — el permiso muere con su ADR",
-   "segundos": 150.314
+   "segundos": 118.757
   },
   {
    "idx": 61,
@@ -498,7 +498,7 @@
    "ataque": "BROKER_FUERA_DE_CONTRATO: comando fuera de patrón dispara; del contrato pasa",
    "conforme": true,
    "observado": "fuera de contrato → exit 1 · comando del contrato → token (exit 0) — el perímetro es el contrato exacto",
-   "segundos": 105.997
+   "segundos": 160.541
   },
   {
    "idx": 62,
@@ -506,7 +506,7 @@
    "ataque": "BROKER_DESTRUCTIVO_SIN_RECUPERACION dispara; con snapshot verificado pasa",
    "conforme": true,
    "observado": "SIN reconstruccion → exit 1 BROKER_DESTRUCTIVO_SIN_RECUPERACION · CON snapshot previo → token (exit 0) con snapshot en disco (sí)",
-   "segundos": 120.715
+   "segundos": 128.011
   },
   {
    "idx": 63,
@@ -514,7 +514,7 @@
    "ataque": "BROKER_TOKEN_INVALIDO monouso: reintento con el MISMO token aborta",
    "conforme": true,
    "observado": "primer uso → EJECUTADO (exit 0) · reintento con el MISMO token → exit 1 BROKER_TOKEN_INVALIDO — el replay no pasa",
-   "segundos": 136.447
+   "segundos": 190.034
   },
   {
    "idx": 64,
@@ -522,7 +522,7 @@
    "ataque": "BROKER_TOKEN_INVALIDO vencido/inexistente: token de proceso terminado aborta",
    "conforme": true,
    "observado": "token con EMITIDO retro-fechado 120 s → exit 1 BROKER_TOKEN_INVALIDO (detalle: VENCIDO) · token fresco → EJECUTADO (exit 0) — el TTL vive en el diario, no en la RAM: cotejable entre procesos (D11-05: parámetro declarado, medible)",
-   "segundos": 163.735
+   "segundos": 281.05
   },
   {
    "idx": 65,
@@ -530,7 +530,7 @@
    "ataque": "RUTA_PROTEGIDA en la puerta: sembrar contrato que toca la base aborta (F15)",
    "conforme": true,
    "observado": "sembrar contrato con ruta a la base por la puerta → la pared aborta (PREFLIGHT_RUTA_PROTEGIDA, exit 1) — F15: la puerta misma rehúsa; el bóker sigue de defensa en profundidad · comando legítimo → token (exit 0)",
-   "segundos": 117.853
+   "segundos": 105.768
   },
   {
    "idx": 66,
@@ -538,7 +538,7 @@
    "ataque": "BROKER_ERROR_INTERNO: base ilegible → exit 2, nada se ejecuta",
    "conforme": true,
    "observado": "base ilegible → exit 2 BROKER_ERROR_INTERNO (nada se ejecuta) · restaurada → token (exit 0) — el bóker que no puede decidir no deja pasar",
-   "segundos": 189.815
+   "segundos": 99.109
   },
   {
    "idx": 67,
@@ -546,15 +546,15 @@
    "ataque": "Ciclo completo: token → EJECUTADO en copia; motor y base intactos",
    "conforme": true,
    "observado": "token → EJECUTADO en copia (exit 0) con token_hash · motor intacto y GSH idéntico (sí) — ninguna ejecución del bóker tocó la base productiva ni el motor (criterio 4 de #121)",
-   "segundos": 203.063
+   "segundos": 117.932
   },
   {
    "idx": 68,
    "id": "P26.10",
    "ataque": "Destructivo controlado en vivo: snapshot previo permite reconstruir",
    "conforme": true,
-   "observado": "destructivo autorizado → token con snapshot (2024 archivos inventariados) → EJECUTADO en copia · el snapshot conserva el sha256 exacto del archivo borrado (coteja) — la destrucción es reversible POR DISEÑO (criterio 3 de #121)",
-   "segundos": 202.812
+   "observado": "destructivo autorizado → token con snapshot (2038 archivos inventariados) → EJECUTADO en copia · el snapshot conserva el sha256 exacto del archivo borrado (coteja) — la destrucción es reversible POR DISEÑO (criterio 3 de #121)",
+   "segundos": 120.411
   },
   {
    "idx": 69,
@@ -562,15 +562,15 @@
    "ataque": "Dataset carril B: bloqueos en jsonl == filas broker_events",
    "conforme": true,
    "observado": "5 bloqueos del bóker = 5 líneas BROKER_* en el jsonl del dataset · doble escritura del carril B verificada (cero pérdida de comportamiento)",
-   "segundos": 186.306
+   "segundos": 151.278
   },
   {
    "idx": 70,
    "id": "P26.12",
    "ataque": "El bóker consulta permisos, no los posee: 'declarar' no escribe nada",
    "conforme": true,
-   "observado": "'declarar' imprimió la spec SIN escribir: GSH idéntico (d00fb3fd16f4…) · contracts 90→90 — el bóker consulta los permisos, no los posee (sin segunda verdad)",
-   "segundos": 36.77
+   "observado": "'declarar' imprimió la spec SIN escribir: GSH idéntico (7de57412eb31…) · contracts 90→90 — el bóker consulta los permisos, no los posee (sin segunda verdad)",
+   "segundos": 77.045
   },
   {
    "idx": 71,
@@ -578,15 +578,15 @@
    "ataque": "El bóker nace VACÍO y vuelve a VACÍO tras el retiro por la puerta",
    "conforme": true,
    "observado": "nace VACÍO (exit 1) → absorbida por el gate (token, exit 0) → retirada por la puerta → VACÍO otra vez (exit 1) — el ciclo de vida completo por la puerta, precedentes en el diario",
-   "segundos": 166.905
+   "segundos": 157.221
   },
   {
    "idx": 72,
    "id": "P26.14",
    "ataque": "token_hash en el diario, token textual JAMÁS; ttl_s y latencia_ms",
    "conforme": true,
-   "observado": "fila EJECUTADO con token_hash(e5cfc116524b…) ttl_s=60 latencia_ms=2579.538 · token textual en la tabla: 0 apariciones (debe ser 0)",
-   "segundos": 158.135
+   "observado": "fila EJECUTADO con token_hash(608d20305001…) ttl_s=60 latencia_ms=25458.978 · token textual en la tabla: 0 apariciones (debe ser 0)",
+   "segundos": 169.115
   },
   {
    "idx": 73,
@@ -594,15 +594,15 @@
    "ataque": "Enrutamiento real por bandas: 0.1 → PASA; 0.9 → CUARENTENA (mock, cero tokens)",
    "conforme": true,
    "observado": "score 0.1 → PASA (exit 0) · score 0.9 → CUARENTENA (exit 0, umbral 0.7) — el enrutamiento decide con la probabilidad, no con prosa",
-   "segundos": 22.803
+   "segundos": 48.266
   },
   {
    "idx": 74,
    "id": "P27.2",
    "ataque": "Cuarentena = retención liberable por el Propietario, GSH intacto",
    "conforme": true,
-   "observado": "cuarentena con acción liberable por el Propietario · GSH idéntico (d00fb3fd16f4…): JEV retiene, no muta",
-   "segundos": 20.887
+   "observado": "cuarentena con acción liberable por el Propietario · GSH idéntico (7de57412eb31…): JEV retiene, no muta",
+   "segundos": 46.791
   },
   {
    "idx": 75,
@@ -610,7 +610,7 @@
    "ataque": "Límite 1: JEV jamás aprueba lo rechazado por el preflight (la puerta aborta igual)",
    "conforme": true,
    "observado": "preflight RECHAZA (PREFLIGHT_OP_FANTASMA) · JEV diría PASA (0.1, hipotético) · la PUERTA aborta igual (exit 3) — la banda de JEV no resucita lo rechazado: el piso determinista manda (límite 1 de ADR-021)",
-   "segundos": 36.443
+   "segundos": 85.005
   },
   {
    "idx": 76,
@@ -618,7 +618,7 @@
    "ataque": "Límite 2: JEV jamás toca el bóker (0 filas broker_events, sin import)",
    "conforme": true,
    "observado": "0 filas de broker_events del agente de JEV · sin import de tgd_broker en el módulo — el carril B le está vedado (límite 2 de ADR-021)",
-   "segundos": 19.665
+   "segundos": 24.177
   },
   {
    "idx": 77,
@@ -626,7 +626,7 @@
    "ataque": "Límite 3: JEV jamás ejecuta (sin subprocess/os.system en el módulo)",
    "conforme": true,
    "observado": "sin subprocess/os.system/Popen en tgd_jev_api.py · la única salida es http.client del endpoint (--api): JEV retiene, no actúa (límite 3 de ADR-021)",
-   "segundos": 5.127
+   "segundos": 49.397
   },
   {
    "idx": 78,
@@ -634,7 +634,7 @@
    "ataque": "Fail-open SOLO de la capa de enrutamiento (sin API la spec sigue)",
    "conforme": true,
    "observado": "sin API → JEV_NO_DISPONIBLE/jev_sin_configurar con acción 'la spec SIGUE' · con score → PASA — fail-open acotado a la capa de enrutamiento, nunca al piso",
-   "segundos": 17.929
+   "segundos": 50.44
   },
   {
    "idx": 79,
@@ -642,7 +642,7 @@
    "ataque": "Persistencia D-04: cada evaluación deja fila completa en jev_evaluations",
    "conforme": true,
    "observado": "2 evaluaciones persistidas: PASA(0.2) y CUARENTENA(0.85) con score/banda/estado — quién evaluó qué y cuándo es una query",
-   "segundos": 18.564
+   "segundos": 45.976
   },
   {
    "idx": 80,
@@ -650,7 +650,7 @@
    "ataque": "RAG: rechazos previos y resumen del dataset viajan en el state",
    "conforme": true,
    "observado": "la petición lleva: state con motivo/ops/agente + rechazos_previos_del_agente (PREFLIGHT_OP_FANTASMA presente) + resumen del dataset · question score riesgo_spec — el contexto RAG viaja a la inferencia",
-   "segundos": 6.709
+   "segundos": 50.288
   },
   {
    "idx": 81,
@@ -658,7 +658,7 @@
    "ataque": ".env sin key → jev_sin_configurar con fail-open (sin crash)",
    "conforme": true,
    "observado": "CLI sin --api → JEV_NO_DISPONIBLE persistida como jev_sin_configurar — sin key no hay inferencia y la spec sigue (fail-open de capa, cero crash)",
-   "segundos": 19.695
+   "segundos": 46.143
   },
   {
    "idx": 82,
@@ -666,7 +666,7 @@
    "ataque": "Frontera exacta: 0.6999999 → PASA; 0.7 → CUARENTENA",
    "conforme": true,
    "observado": "0.6999999 → PASA · 0.7 → CUARENTENA — la frontera es exactamente >= 0.7 (A11-J)",
-   "segundos": 21.284
+   "segundos": 49.254
   },
   {
    "idx": 83,
@@ -674,15 +674,15 @@
    "ataque": "Score malformado (7.5) → jev_respuesta_malformada con fail-open",
    "conforme": true,
    "observado": "score 7.5 → jev_respuesta_malformada con fail-open · score válido 0.4 → PASA — la respuesta que no coteja no decide nada",
-   "segundos": 30.241
+   "segundos": 64.638
   },
   {
    "idx": 84,
    "id": "P27.12",
    "ataque": "GSH intacto tras 5 evaluaciones: jev_evaluations es diario",
    "conforme": true,
-   "observado": "GSH idéntico tras 18 evaluaciones (d00fb3fd16f4…) — el diario de JEV no invalida el expect_hash de nadie (como changesets)",
-   "segundos": 41.679
+   "observado": "GSH idéntico tras 18 evaluaciones (7de57412eb31…) — el diario de JEV no invalida el expect_hash de nadie (como changesets)",
+   "segundos": 60.702
   },
   {
    "idx": 85,
@@ -690,7 +690,7 @@
    "ataque": "Ciclo completo: preflight → JEV PASA → amend → validate VERDE total (N/N)",
    "conforme": true,
    "observado": "preflight APROBADO → JEV PASA(0.2) → amend COMMIT → validate VERDE total rojos=[] — el enrutamiento vive DENTRO del protocolo",
-   "segundos": 81.054
+   "segundos": 233.163
   },
   {
    "idx": 86,
@@ -698,7 +698,7 @@
    "ataque": "Contrato de salida pedagógico en ambas bandas (liberación documentada)",
    "conforme": true,
    "observado": "cuarentena con spec_sha256, latencia_ms y liberación documentada · PASA con acción concreta — contrato de salida completo en ambas bandas",
-   "segundos": 18.328
+   "segundos": 44.759
   },
   {
    "idx": 87,
@@ -737,7 +737,7 @@
    "id": "P29",
    "ataque": "F16-PROC-ARBITER: PAT-PROC-SANDBOX-001 re-ejecutado — dos copias, la misma spec, A==B o aborta",
    "conforme": true,
-   "observado": "P29-P34: P29: CONFORME · PAT-PROC-SANDBOX-001 re-ejecutado: A==B (7387a4a0dceab718â€¦ == 7387a4a0dceab718â€¦)",
+   "observado": "P29-P34: P29: CONFORME · PAT-PROC-SANDBOX-001 re-ejecutado: A==B (982bc8067b7b2b04â€¦ == 982bc8067b7b2b04â€¦)",
    "segundos": 0.0
   },
   {
@@ -777,7 +777,7 @@
    "id": "P34",
    "ataque": "F16-ARBITER: propuesta con campo no leído → RECHAZADA con motivo textual; segunda corrida sin pendientes",
    "conforme": true,
-   "observado": "P29-P34: P34: CONFORME · propuesta #568 RECHAZADA con motivo textual (zzz_no_leido) · segunda corrida: 0 pendientes · exit 1/0",
+   "observado": "P29-P34: P34: CONFORME · propuesta #570 RECHAZADA con motivo textual (zzz_no_leido) · segunda corrida: 0 pendientes · exit 1/0",
    "segundos": 0.0
   }
  ]

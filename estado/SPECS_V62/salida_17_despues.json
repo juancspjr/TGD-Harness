@@ -1,0 +1,17 @@
+{
+ "obs2_real": [
+  true,
+  "derivation == reality: 204 conexiones de contracts = 204 aristas usa activas; 209 filas del diario con nodos existentes — el grafo derivado coincide con su fuente (recomputado ahora, no confiado)"
+ ],
+ "seg_obs2": 0.01,
+ "obs2_plantado": [
+  false,
+  "DERIVATION != REALITY: graph_derivations #1 (changeset 196) declara nodo 'INEXISTENTE_XYZ_777' que NO existe en el grafo"
+ ],
+ "fid_plantado": 1,
+ "file_sha": {
+  "antes": "d28270ea1fe6c2b38aadc95b122b3b88e6aae22f33772cda82461c8e18d97b50",
+  "mutado_ok": true,
+  "distinto": true
+ }
+}

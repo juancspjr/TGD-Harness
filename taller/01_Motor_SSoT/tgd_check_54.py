@@ -35,6 +35,11 @@ HEX64 = re.compile(r"^[0-9a-fA-F]{64}$")
 RUTA_POSIX_ABS = re.compile(r"^/(home|tmp|root|Users|var|opt)/")
 RUTA_WIN_ABS = re.compile(r"^[A-Za-z]:[\\/]")
 DOMINIOS = ("granos", "meteorologia", "cafeteria", "caja_de", "SILO_")
+# F22-Q-V62 (1.6a): regex de dominio precompilada (una sola búsqueda por
+# constante; antes: hasta 5 re.search con patrón armado por constante, y
+# antes del filtro barato de longitud).
+_RE_DOMINIO = re.compile(r"\b(?:granos|meteorologia|cafeteria|caja_de|SILO_)\b")
+_RE_PLANTILLA = re.compile(r"\\\\[dswWDSWB]")
 TABLAS_GOBERNADAS = ("contracts", "dependencies", "entities", "views",
                      "deliverables", "ssot_meta", "graph_derivaciones")
 
@@ -100,7 +105,7 @@ def _literales_semilla():
 
 def _es_regex_o_plantilla(v):
     """Un literal con clases \\d \\s \\w o llaves {} es regex/plantilla, no ruta."""
-    return bool(re.search(r"\\\\[dswWDSWB]", v)) or ("{" in v and "}" in v)
+    return bool(_RE_PLANTILLA.search(v)) or ("{" in v and "}" in v)
 
 
 def _programa_literal(call):
@@ -263,10 +268,8 @@ def _examinar_archivo(nombre, src, binds=None, valores_dominio=None, tree=None):
                     h.append(("H4", nombre, lin, v[:90]))
             if HEX64.fullmatch(v.strip()):
                 h.append(("H12", nombre, lin, v[:40]))
-            for dom in DOMINIOS:
-                if re.search(r"\b" + dom + r"\b", v) and len(v) < 60:
-                    h.append(("H7", nombre, lin, v[:60]))
-                    break
+            if len(v) < 60 and _RE_DOMINIO.search(v):
+                h.append(("H7", nombre, lin, v[:60]))
             # H10: valor de dominio hardcodeado en contexto ejecutable. Las
             # claves de binding son la indirección correcta; ADR/PDR son
             # referencias normativas; diccionarios, .get y mensajes no son uso.
@@ -401,6 +404,8 @@ def check_54(conn):
                        if len(str(v)) < 40 and " " not in str(v)
                        and not str(v).startswith(("ADR-", "PDR-")) and v not in normativos}
     hallazgos, examinados, exentos, inventario, fuentes_normativas = [], 0, 0, 0, 0
+    # F22-Q-V62 (1.6a): import único fuera del bucle (antes: por archivo).
+    import tgd_contract_scan as _SCAN54
     # F22-Q-V8.3 (N-6): la historia ENTRA a la ventana para contarse como
     # inventario exento (la ley ADR-069 se APLICA y declara su conteo);
     # V8.2 daba «0 de historia» porque la historia no estaba en la ventana.
@@ -420,16 +425,20 @@ def check_54(conn):
                 fuentes_normativas += 1
                 continue
             examinados += 1
-            try:
-                src = p.read_text(encoding="utf-8")
-            except OSError:
-                continue
+            # F22-Q-V62 (1.6a): árbol primero; el texto solo se lee si no hay
+            # árbol cacheado (src solo alimenta el fallback ast.parse).
             _tree = None
             try:
-                import tgd_contract_scan as _SCAN54
                 _tree = _SCAN54.arbol_cacheado(str(p))
             except Exception:
                 _tree = None
+            if _tree is None:
+                try:
+                    src = p.read_text(encoding="utf-8")
+                except OSError:
+                    continue
+            else:
+                src = ""
             hallazgos.extend(_examinar_archivo(p.name, src, binds=_binds,
                                                valores_dominio=valores_dominio,
                                                tree=_tree))

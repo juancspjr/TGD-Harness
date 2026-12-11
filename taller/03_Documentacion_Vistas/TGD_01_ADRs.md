@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `d00fb3fd16f4397d575e02742fc299c4a2dbbc3fa38278fb8405b1f27970ea5b` · 197 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `7de57412eb31050c7db910ba1a5acc483c70c3b1c8df638ad865d282dab75533` · 208 registros · 199 criterios verificables
 
 ## Índice
 
@@ -105,6 +105,8 @@
 | ADR-HI-1 | Estabilizador de arranque: handoff y presupuesto de contexto como capability gobernada | accepted | 0 |
 | ADR-HQ-ADV-LOADONCE | Conteo de hallazgos test en memoria con equivalencia total | accepted | 0 |
 | ADR-HQ-ADV-MUTA | ADV mide mutación de motor por contratos, no por menciones del grafo | accepted | 0 |
+| ADR-HQ-AMEND-PRELOAD | Amend sin triple trabajo: F16 combinado, sincronizar y derivacion con preloads | accepted | 0 |
+| ADR-HQ-ARBOL-COMPARTIDO | Árbol AST compartido: preflight/diagnostic/arbiter consumen arbol_cacheado | accepted | 0 |
 | ADR-HQ-AST-CACHE | Cache AST por proceso con clave (ruta, mtime_ns, tamano) | accepted | 0 |
 | ADR-HQ-AUDIT-FIX | Correcciones de la auditor?a externa: ramas N2, documentaci?n y script hu?rfano | accepted | 0 |
 | ADR-HQ-BAT-REAL | Correccion gobernada del proof de bateria del ciclo frontend | accepted | 0 |
@@ -112,14 +114,19 @@
 | ADR-HQ-BAT-SOLO-B | Batería: validate --solo por caso en P01/P06-P15 | accepted | 0 |
 | ADR-HQ-BAT-SOLO-C | Batería: validate --solo en f10 (H02) y f11b (PREFLIGHT) | accepted | 0 |
 | ADR-HQ-BAT-SOLO-D | Batería: validate --solo HONESTY/PATTERN en familias f15/f16 | accepted | 0 |
+| ADR-HQ-BATERIA-PALANCAS | Batería: familias en procesos paralelos, hash-pyc en sus copias y scheduling LPT | accepted | 0 |
+| ADR-HQ-CACHE-FIRMADA | Caché AST persistente firmada entre procesos (opt-in por entorno) | accepted | 0 |
 | ADR-HQ-CARD-DERIVED | La tarjeta deriva sus conteos de las fuentes vivas | accepted | 0 |
 | ADR-HQ-CHECK | Check de escritura gobernada en taller | accepted | 0 |
 | ADR-HQ-CHECK54-1P | Check 54 en una pasada con huella identica | accepted | 0 |
+| ADR-HQ-CHECK54-REGEX | check_54: regex precompiladas, import único y sin leer fuente si hay árbol | accepted | 0 |
 | ADR-HQ-CHECK54-TREE | check_54 reusa el árbol AST cacheado (sin re-parsear el motor) | accepted | 0 |
+| ADR-HQ-CHECKPOINTS-PRELOAD | CHECKPOINTS: precarga única por verificar() (cobertura/artefactos/cuerpos/findings/rowids) | accepted | 0 |
 | ADR-HQ-CKPT-BISECT | Cobertura por bisect con excepcion de techo declarada | accepted | 0 |
 | ADR-HQ-DELTA-GOB | Gobernanza del delta de la negativa controlada de escritura | accepted | 0 |
 | ADR-HQ-DICT-JSON | Registros JSON estructurados fuera de la amnistía de tokens del diccionario | accepted | 0 |
 | ADR-HQ-DRILL-FRESH | Frescura visible del drill de restauración con alerta a 90 días | accepted | 0 |
+| ADR-HQ-EXTRAER-HASH | extraer_contrato reusa el hash AST cacheado (sin re-hashear) | accepted | 0 |
 | ADR-HQ-EXTRAER-TREE | extraer_contrato reusa el árbol AST cacheado (sin re-parsear) | accepted | 0 |
 | ADR-HQ-FAM-OVERLAP | Batería: familias f15/f16 solapadas con el pool (worker por PID) | accepted | 0 |
 | ADR-HQ-FAM-PARALELAS | Batería: familias f15/f16 en paralelo entre sí (solape con pool descartado por medido) | accepted | 0 |
@@ -130,6 +137,9 @@
 | ADR-HQ-FRESCO-DB | Base fresca: derivación FK-segura y micro-test autocontenido (DIAG/H06) | accepted | 0 |
 | ADR-HQ-FRONTEND-CICLO | Frontend y flujo en vivo: campos declarados, aristas explicadas y movimiento real | accepted | 0 |
 | ADR-HQ-HANDOFF-HEAD | Correcci?n gobernada de cabeceras de HANDOFF y HQ | accepted | 0 |
+| ADR-HQ-HASH-STREAM | Hashing canónico en streaming (mismos bytes, sin materializar el dump) | accepted | 0 |
+| ADR-HQ-IMPACT-1PASS | IMPACT-EVIDENCE en una pasada (sets precargados, spec parseada una vez) | accepted | 0 |
+| ADR-HQ-MEMO-RO | Memoización solo-lectura de hashes canónicos (snapshot + data_version) | accepted | 0 |
 | ADR-HQ-MICROTEST-FIX | Micro-test vivo: revisores en su fundación y E3c caza SQL en operación | accepted | 0 |
 | ADR-HQ-MODULO-RENAME | Nombre propio del check de escritura gobernada y reparación de arista | accepted | 0 |
 | ADR-HQ-MOLDE-CIERRE-GENESIS | Génesis v2 del molde: manifiesto, entrega ZIP, dataset reconciliado y publicación final | accepted | 0 |
@@ -146,6 +156,7 @@
 | ADR-HQ-OBS3-BATCH | Conteo OBS-3 en una pasada con semantica identica | accepted | 0 |
 | ADR-HQ-PERFIL-AGNOSTICO | Checks de perfil: AGENTS-NUCLEO/HIJO-VERIFIED se adaptan al hijo agnóstico | accepted | 0 |
 | ADR-HQ-PERFIL-DOMINIO | Perfil agnóstico: A01/A03/CAP-01/CAP-05 NO_APLICA declarado (opt-in por meta) | accepted | 0 |
+| ADR-HQ-PRELOAD-MENOR | OBS-2 por sets precargados + file_sha256 con caché en proceso | accepted | 0 |
 | ADR-HQ-PROOF-LINK | Reparación gobernada del enlace battery_proof↔estado | accepted | 0 |
 | ADR-HQ-PYCACHE-HASH | Batería: snapshot con bytecode hash-validado (PEP 552), nunca por timestamp | accepted | 0 |
 | ADR-HQ-RETIRE | Retiro event-sourced de declaraciones redundantes y escritor del check de escritura | accepted | 0 |
@@ -1259,6 +1270,18 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** Un changeset que solo añade aristas o metadatos no muta el código del motor: ADV y ADVERSARIAL solo exigen battery_proof cuando la spec trae contract_sync, capability_declare o capability_retire. Las menciones de módulos en impacto por aristas de grafo no cuentan como mutación.
 
+## ADR-HQ-AMEND-PRELOAD — Amend sin triple trabajo: F16 combinado, sincronizar y derivacion con preloads
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Tres cortes de precarga en la ruta caliente del amend (cada amend de bateria paga esto): (1) sincronizar precarga el dict de generadores con una sola query en vez de un SELECT por archivo (sin saltar INSERTs: ts_sincronizado es semantica, no gasto). (2) El hook F16 llamaba clasificar_op + divergentes_de (2 queries de la misma fila + 2 _comparar por op variante) y patron_de por op; ahora clasificar_y_divergentes devuelve veredicto+divergentes con una fila/_comparar y el hook cachea patron_de por nombre en la tx. (3) derivar_grafo precarga decisions y entities como sets (antes un SELECT por ref/autor/modulo) y pasa las aristas esperadas ya calculadas a reparar_derivacion_usa (antes re-escaneaba contracts). Sandbox: contracts tras sincronizar identicos salvo los 4 archivos editados (su propio hash), grafo derivado byte a byte identico, y clasificacion F16 nueva==vieja en muestras conforme/divergente/variante.
+
+## ADR-HQ-ARBOL-COMPARTIDO — Árbol AST compartido: preflight/diagnostic/arbiter consumen arbol_cacheado
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** tgd_preflight parseaba los modulos grandes de ops tres veces al importar (claves, formas y rutas), diagnostic los re-parseaba dos veces mas al derivar, y el arbiter mantenia su propia cache de arboles: ~7 parses de los mismos archivos por validate y 12 por amend en frio. Ahora los seis sitios consumen tgd_contract_scan.arbol_cacheado (mismo arbol, solo lectura en todos los usos). La pared no se vuelve tautologica: PARED-PUERTA sigue comparando el dict declarado contra el re-derivado por codigo independiente; solo se comparte el parseo. Sandbox: FORMAS_POR_OP, RUTAS_POR_OP, OPERACIONES_VALIDAS (como conjuntos), derivaciones de diagnostic y formas del arbiter identicos antes/despues; import de preflight 0,23s -> 0,22s en frio (en validate completo el arbol ya viene poblado por F09).
+
 ## ADR-HQ-AST-CACHE — Cache AST por proceso con clave (ruta, mtime_ns, tamano)
 
 **Estado:** accepted · **Fecha:** 2026-12-09 · **Dominio:** arquitectura
@@ -1301,6 +1324,18 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** tgd_battery_f15 P28.04 y tgd_battery_f16 P30 asertan [ROJO] HONESTY -> --solo HONESTY. tgd_battery_f16 P31: la corrida de drift aserta el token PATTERN_DRIFT_STALE -> --solo PATTERN; la corrida base y la final cuentan [ROJO] totales (relativo a la base) y quedan FULL por diseño. Las familias corren una vez por batería (caché _FAMILIA_CACHE), así que el ahorro es por corrida de familia.
 
+## ADR-HQ-BATERIA-PALANCAS — Batería: familias en procesos paralelos, hash-pyc en sus copias y scheduling LPT
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Tres palancas de la evaluacion de presupuesto, sin tocar amplitud: (B1) los mains de f15/f16 corren sus tests en ProcessPoolExecutor(3) — por proceso, nunca hilos, porque algunos tests manipulan sys.modules/sys.path en proceso — con resultados recolectados por indice (orden y log identicos); medido f15 29s->23s y f16 154s->128s, mismas conformidades. (B2) _copia de ambas familias compila el motor con CHECKED_HASH tras copiar (mismo mecanismo seguro #2098; P31 muta tgd_amend_ops en su copia y el hash recompila al importar). (B3) El padre paralelo envia primero los tests mas largos segun el artefacto previo (heuristica de orden, no asercion; los resultados se ordenan por idx como siempre). Sandbox: familias CLI 13/13 y subconjunto en copia 5/5 en 177s.
+
+## ADR-HQ-CACHE-FIRMADA — Caché AST persistente firmada entre procesos (opt-in por entorno)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** ast_sha256 puede consultar una cache persistente firmada cuando TGD_AST_CACHE_DIR y la clave maestra del entorno del proceso estan en el entorno (la bateria la fija por defecto a un dir temporal): clave por contenido (sha256 de los bytes leidos una vez + version de CPython + AST_STABLE_V1), entrada texto {v,src,ast,mac} con HMAC de dominio ASTCACHE_V1 verificada con compare_digest antes de confiar, escritura atomica (tmp+replace), topes 8192 ficheros/64MiB con expulsion LRU. Sin ambas variables la cache ni se intenta (validate humano no escribe nada); cualquier duda (formato, firma, tamano) es miss y recomputo stdlib. El hit no puebla el arbol cacheado (quien necesita el arbol re-parsea, correcto). Sandbox en copias: F09 frio 4,81s -> caliente 2,5s con el mismo veredicto en los 4 modos (frio/caliente/tamper/sin-dir); entrada manipulada detectada por HMAC y recomputada. Sin dependencias nuevas (stdlib puro: hmac+hashlib ya estaban).
+
 ## ADR-HQ-CARD-DERIVED — La tarjeta deriva sus conteos de las fuentes vivas
 
 **Estado:** accepted · **Fecha:** 2026-12-09 · **Dominio:** arquitectura
@@ -1319,11 +1354,23 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** _examinar_archivo construye padres, docstrings, guardas H9 y dumps de If en una sola BFS y reutiliza ese material en H8/H9; H3 hace una sola caminata por funcion (canon estructural mas caso literal, vars de join/relpath y executes) en vez de dump(fun) entero y dos walks. Huella de hallazgos sobre 100 archivos identica (sha 80457347e3cb...) y tiempo 3,36 -> 1,65 s.
 
+## ADR-HQ-CHECK54-REGEX — check_54: regex precompiladas, import único y sin leer fuente si hay árbol
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** check_54 compilaba patrones con re.search por constante (hasta 5 busquedas de dominio por literal, armando el patron cada vez y antes del filtro barato de longitud), importaba tgd_contract_scan dentro del bucle por archivo y leia el fuente completo aunque el arbol cacheado ya existiera. Ahora: regex de dominio y de plantilla precompiladas a nivel de modulo (la de plantilla conserva la semantica exacta original de doble backslash literal, verificada con snippets plantados), filtro len<60 primero, un solo import fuera del bucle y lectura de fuente solo si no hay arbol cacheado. Sandbox: hallazgos en snippets plantados por clase (H2/H4/H7/H12/H5/H6) y detalle real identicos antes/despues; tiempo en caliente 0,96s -> 0,83s.
+
 ## ADR-HQ-CHECK54-TREE — check_54 reusa el árbol AST cacheado (sin re-parsear el motor)
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** tgd_check_54 re-parseaba cada archivo del motor aunque F09/contract_scan ya había parseado y cacheado su árbol en el mismo proceso de validate. Ahora el barrido pasa arbol_cacheado(ruta) a _examinar_archivo (solo lectura: BFS/walk sin mutar el árbol) y _literales_semilla usa el mismo cache. Sandbox: detalle de hallazgos byte a byte idéntico antes/después; tiempo en caliente 1,19-1,34s -> 0,85-1,02s (la primera corrida paga el poblamiento, que en validate ya ocurrió en F09). Sin cambio de amplitud: mismas 12 clases, mismo veredicto.
+
+## ADR-HQ-CHECKPOINTS-PRELOAD — CHECKPOINTS: precarga única por verificar() (cobertura/artefactos/cuerpos/findings/rowids)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** verificar() de checkpoints releía lo mismo varias veces: cobertura y artefactos por bloque con query por bloque en la cadena, cuerpos parseados en cadena y otra vez en artefactos, _canon dos veces por bloque, _existe+SELECT por artefacto, rowids por intervalo con _max_rowid repetido y conteo de abiertas por intervalo, y estado_sesiones dos veces entre verificar() y check(). Ahora _precargar_cp carga todo una vez y lo comparte (parametros opcionales _previo en las funciones publicas, firmas compatibles); _verificar_full devuelve problemas+reporte calculando estado_sesiones una sola vez. Sandbox: listas de problemas reales y plantadas (hash roto, cobertura borrada, sha roto) byte a byte identicas antes/despues; verificar() 1,92s -> 1,28s.
 
 ## ADR-HQ-CKPT-BISECT — Cobertura por bisect con excepcion de techo declarada
 
@@ -1348,6 +1395,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-06 · **Dominio:** arquitectura
 
 **Decisión.** El drill de restauración se muestra con días transcurridos desde el artefacto HG_DRILL_*.json más nuevo (mtime declarado), alerta ROJA si supera 90 días y ámbar entre 61 y 90, siempre con el sha256 del artefacto. La función drillState es pura para que el umbral se verifique con fecha simulada sin tocar la evidencia real.
+
+## ADR-HQ-EXTRAER-HASH — extraer_contrato reusa el hash AST cacheado (sin re-hashear)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** extraer_contrato calculaba _sha_desde_arbol(tree) siempre, aunque ast_sha256 ya habia calculado y cacheado ese mismo hash en el proceso (doble hash por archivo en F09 y en cada amend con contract_sync). Ahora hash_codigo sale de ast_sha256(ruta): mismo valor por construccion (misma funcion sobre el mismo arbol), cache-hit tras el primer calculo. Sandbox: huellas de contrato identicas en 89/90 archivos (la unica distinta es tgd_contract_scan.py por su propio edit, que re-ancla contract_sync) y extraccion x90 en caliente de 1,09s a 0,26s.
 
 ## ADR-HQ-EXTRAER-TREE — extraer_contrato reusa el árbol AST cacheado (sin re-parsear)
 
@@ -1408,6 +1461,24 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-07 · **Dominio:** arquitectura
 
 **Decisión.** La GSH ya estaba al d?a; se corrigen fecha validate y censo de abiertas. El bloque siguiente original se conserva y se a?ade rengl?n de correcci?n con changeset. HQ declara el valor vivo: VERDE 72/72, cerrado por H-Q con deudas externas no cerradas.
+
+## ADR-HQ-HASH-STREAM — Hashing canónico en streaming (mismos bytes, sin materializar el dump)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** hash_tabla_where y state_hash materializaban la carga completa (join gigante + query LIMIT 0 extra para las columnas) en cada llamada. Ahora hashean por filas con los mismos separadores y prefijos, alimentados desde un generador _dump_partes compartido con dump_canonico (que conserva su salida de texto para compatibilidad). Sandbox: GSH y hash_tabla de 4 tablas byte a byte identicos antes/despues; defect_log (el diario grande) 0,46s -> 0,38s y state_hash 0,06s -> 0,05s. Sin cambio de identidad: el GSH publicado no se mueve ni un bit.
+
+## ADR-HQ-IMPACT-1PASS — IMPACT-EVIDENCE en una pasada (sets precargados, spec parseada una vez)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** tgd_instrument_check ejecutaba ~3.000 queries puntuales (una por changeset en contexto, otra en impacto, otra en cobertura) y parseaba cada spec dos veces: medido 1,54s de su tiempo en 2.278 executes. Ahora una sola precarga compartida (ids aplicados ordenados, set de sesiones, set de impact_analyses, specs parseadas una vez con centinela de ilegible) alimenta los tres checks, con firmas publicas intactas y ramas de error preservadas (ilegible: impacto salta, cobertura cuenta spec_ilegible). Sandbox: listas reales y plantadas (sin sesion, sin impacto, sin spec, spec corrupta) byte a byte identicas antes/despues; tiempo real 1,54s -> 0,29s.
+
+## ADR-HQ-MEMO-RO — Memoización solo-lectura de hashes canónicos (snapshot + data_version)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** hash_tabla_where y state_hash se calculaban 2-3 veces por validate sobre el mismo snapshot (changeset_spec en NEW-02 y SPEC-ANCLA; state_hash al inicio, en NEW-02 y al cierre). Ahora se memorizan por conexion solo cuando es readonly (PRAGMA query_only) y dentro de la transaccion snapshot, con PRAGMA data_version en la clave; fuera de ese regimen (escritura/publicacion, TOCTOU tras COMMIT) nunca se memoriza y se recalcula. Sandbox: segunda llamada en el snapshot ~0,0s con el mismo digest; en copia plantada el valor queda congelado dentro de la tx y difiere correctamente al salir y recomputar. Sin exports nuevos en tgd_common (inline, limite 34 intacto).
 
 ## ADR-HQ-MICROTEST-FIX — Micro-test vivo: revisores en su fundación y E3c caza SQL en operación
 
@@ -1504,6 +1575,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** Los cuatro checks de dominio del taller (A01 quién testea al tester, A03 SLA/fallback, CAP-01 biyección contra el mapa C1 hardcodeado del taller, CAP-05 techo/ventana de capacidades) nacen rojos en todo hijo agnóstico: su dominio no se siembra (sin plantillas, diseño hexagonal: son checks del adaptador de perfil taller). Ahora, solo con SEMILLA_ORIGEN_SHA256 presente y sin opt-in: A01/A03 declaran NO_APLICA nombrando el binding sembrado; CAP-01 declara NO_APLICA con los faltan vs el mapa visibles; CAP-05 declara NO_APLICA sin ventana del proyecto. Con PERFIL_EXIGIR_DOMINIO=1 (meta que el hijo fija por su puerta cuando declara su dominio) los cuatro aplican completos. En el taller (sin SEMILLA) la ruta es byte a byte la anterior: sandbox 4/4 VERDE en copia del taller y 4/4 NO_APLICA declarado en hijo agnóstico.
+
+## ADR-HQ-PRELOAD-MENOR — OBS-2 por sets precargados + file_sha256 con caché en proceso
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Dos cortes menores de la misma familia (no releer lo mismo): OBS-2 ejecutaba una subquery UNION por token del diario de derivaciones y recontaba las conexiones con una segunda query; ahora precarga la union de nodos una vez y acumula el conteo en su primer barrido (0,09s -> 0,01s medido). Y file_sha256 cachea por (ruta, mtime_ns, tamano) en proceso — mismo patron ya aceptado en _AST_CACHE: una reescritura cambia mtime o tamano y recomputa (sandbox: contenido mutado detectado, hash correcto). Sin cambio semantico en ninguno de los dos.
 
 ## ADR-HQ-PROOF-LINK — Reparación gobernada del enlace battery_proof↔estado
 

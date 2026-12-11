@@ -1,3 +1,3 @@
 [CONFORME] slice H solape familias: subconjunto 5 tests (3 normales + P28.04 + P29) en copia, conformes=5/5 ids=['P01', 'P06', 'P13', 'P28.04', 'P29']
-[CONFORME] pared subconjunto 212s (familias f15+f16 solapadas con el pool; antes en serie sumaban 28+184s antes de empezar)
+[CONFORME] pared subconjunto 177s (familias f15+f16 solapadas con el pool; antes en serie sumaban 28+184s antes de empezar)
 BATERÍA sandbox slice H: 5/5/5 conformes

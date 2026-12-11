@@ -125,6 +125,29 @@ Deudas del hijo abordadas (DEUDA-MOLDE-VIVO-72, actualizada en #2096):
 
 Hijo en vivo: **no arrancado** (orden expresa). Queda el checklist de §8 para cuando se autorice.
 
+## 12 · Ejecución H1+H2+B y descartes medidos (2026-12-10)
+
+Aplicado por la puerta, slice a slice (validate tras cada uno, de ~11s a ~8,1–8,5s):
+
+- **#2107 (1.1)** extraer reusa `ast_sha256`: huellas 89/90, extracción 1,09→0,26s.
+- **#2108 (1.2)** IMPACT-EVIDENCE en una pasada: listas reales/plantadas idénticas, 1,54→0,29s.
+- **#2110 (1.5)** hashing en streaming: digests byte a byte idénticos (GSH no se movió).
+- **#2112 (1.3+1.4)** CHECKPOINTS preloads: 57 problemas plantados idénticos, verificar 1,92→1,28s. Excepción de techo declarada (exports 74 / 64000 B), primer intento abortado limpio por ese techo (#2111 abortado registrado).
+- **#2113 (1.6a)** check_54 regex/imports/lectura: hallazgos idénticos en snippets plantados por clase.
+- **#2114 (1.7+1.8)** OBS-2 por sets (0,09→0,01s) + `file_sha256` cacheada.
+- **#2115 (1.9)** árbol compartido preflight/diagnostic/arbiter: salidas idénticas como conjuntos.
+- **#2116 + árbitro #2117–#2134 (1.10)** amend sin triple trabajo: contracts/grafo/F16 idénticos salvo el propio hash de los 4 archivos editados.
+- **#2135 (1.11)** memoización solo-lectura con `data_version`: hits en snapshot, invalidación correcta en copia plantada.
+- **#2136 (B1+B2+B3)** familias en procesos paralelos (f15 29→23s, f16 154→128s), hash-pyc en copias de familia, scheduling LPT.
+- **#2137 (H2)** caché AST persistente firmada opt-in: frío 4,81s → caliente 2,5s en F09-copia, tamper detectado y recomputado, apagada sin env.
+
+**Descartado con medida (no aplicado):**
+- **1.6b fusión BFS de check_54**: ahorra ~0,2s de validate (2%) pero cambia el orden de hallazgos (el detalle muestra los primeros 4) — riesgo de paridad sin ganancia proporcional. Diferido.
+- **H3 paralelismo de checks**: prototipo top-5 aislado −43%, pero en el validate completo **no ahorra** (8,56s paralelo vs 8,45s serial, salidas byte a byte idénticas): cada worker paga arranque+populate AST. Revertido sin restos. La variante free-threaded queda sin objeto (mismo coste fijo, sin intérprete instalado).
+- **B4/B5** (`_py` puros in-process, `--padre` RO): ganancia estimada ~10–20s de batería frente a equivalencia por sitio; diferidos como microcirugía futura, no ahora.
+
+Pendiente declarado: nada de H1/H2/B queda sin gobernar salvo lo diferido arriba. El reflejo en el frontend es automático por artefactos (validate artifact fresco en cada cierre; panel 97 lee la corrida vigente).
+
 ## 11 · Revisión de algoritmo y diseño (2026-12-10, tras las mejoras)
 
 **Veredicto: el diseño está bien planteado.** Puerta única con `expect_hash` (concurrencia optimista real), checks puros sobre un snapshot lector único (TOCTOU cerrado), vistas derivadas regenerables, fail-closed en cada frontera. Las mejoras de esta fase atacaron la multiplicidad (re-derivar lo mismo N veces); lo que queda no es multiplicidad grosera sino el coste intrínseco de re-verificar todo en cada corrida — que es la virtud del sistema (amplitud), no un defecto.

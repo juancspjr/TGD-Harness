@@ -1,0 +1,3 @@
+[CONFORME] CHECKPOINTS preloads: listas de problemas reales y plantadas identicas antes/despues (verificar, cobertura y check)
+[CONFORME] tiempo verificar(): antes 1.92s despues 1.28s (precarga unica cob/art/cuerpos/findings/rowids + estado_sesiones una vez)
+BATERIA sandbox 1.3+1.4: 2/2 conformes

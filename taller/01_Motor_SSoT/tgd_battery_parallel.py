@@ -44,6 +44,11 @@ def _worker(payload):
 def pruebas_paralelas(workers=None, log=print):
     """97 pruebas en procesos; mismo formato de log/JSON que el serial."""
     os.makedirs(B.EVID, exist_ok=True)
+    # F22-Q-V62 (H2): cache AST firmada compartida entre subprocesos de la
+    # bateria (opt-in por env en ast_sha256; sin clave en el entorno de los
+    # workers simplemente no se usa). Los workers heredan el entorno.
+    os.environ.setdefault("TGD_AST_CACHE_DIR",
+                          os.path.join(tempfile.gettempdir(), "tgd_ast_cache"))
     snap = B._snapshot_raiz()
     # H11: una sola corrida por familia (f15/f16) para TODOS los workers.
     # Antes, con 8 workers, P29-P34 lanzaban 6 familias f16 en paralelo y
@@ -92,7 +97,17 @@ def pruebas_paralelas(workers=None, log=print):
             if res is not None:
                 fam[mod] = res
     with ProcessPoolExecutor(max_workers=workers) as ex:
-        futs = [ex.submit(_worker, p) for p in otros_payloads]
+        # F22-Q-V62 (B3): scheduling LPT — primero las caras segun el artefacto
+        # previo (heuristica de orden, no asercion); el resultado se ordena por
+        # idx al final igual que siempre.
+        try:
+            _prev = {q["id"]: q.get("segundos", 0) for q in json.load(open(
+                os.path.join(B.RAIZ, "04_Evidencia_Correcciones", "tgd_logs_v7_5",
+                             "11_pruebas_activas_v7_5.json"), encoding="utf-8-sig")).get("pruebas", [])}
+        except Exception:
+            _prev = {}
+        otros_ordenados = sorted(otros_payloads, key=lambda p: -_prev.get(p[1], 0))
+        futs = [ex.submit(_worker, p) for p in otros_ordenados]
         futs += [ex.submit(_worker, (i, pid, snap, evid, fam))
                  for (i, pid, snap, evid, _x) in fam_payloads]
         for f in as_completed(futs):

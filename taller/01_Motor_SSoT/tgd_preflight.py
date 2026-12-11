@@ -32,6 +32,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tgd_common as C
+import tgd_contract_scan as _SCAN
 from tgd_json_out import resumir_preflight
 
 # ── Constantes del contrato (declaradas, ajustables por changeset) ───────────
@@ -110,8 +111,7 @@ def _claves_por_operacion() -> dict:
     out = {}
     for fuente in ("tgd_amend.py", "tgd_amend_ops.py", "tgd_telemetry.py", "tgd_delivery.py", "tgd_capability_registry.py", "tgd_graph.py"):
         ruta = os.path.join(C.BASE_DIR, fuente)
-        with open(ruta, encoding="utf-8") as f:
-            arbol = ast.parse(f.read())
+        arbol = _SCAN.arbol_cacheado(ruta)
         for nodo in arbol.body:
             if not (isinstance(nodo, ast.FunctionDef) and nodo.name.startswith("op_")):
                 continue
@@ -158,8 +158,7 @@ def _formas_por_operacion() -> dict:
     import ast as _ast
     out = {}
     for fuente in ("tgd_amend.py", "tgd_amend_ops.py", "tgd_telemetry.py"):
-        with open(os.path.join(C.BASE_DIR, fuente), encoding="utf-8") as f:
-            arbol = _ast.parse(f.read())
+        arbol = _SCAN.arbol_cacheado(os.path.join(C.BASE_DIR, fuente))
         for nodo in arbol.body:
             if not (isinstance(nodo, _ast.FunctionDef) and nodo.name.startswith("op_")):
                 continue
@@ -213,8 +212,7 @@ def _rutas_por_operacion() -> dict:
     import ast as _ast
     out = {}
     for fuente in ("tgd_amend.py", "tgd_amend_ops.py", "tgd_telemetry.py"):
-        with open(os.path.join(C.BASE_DIR, fuente), encoding="utf-8") as f:
-            arbol = _ast.parse(f.read())
+        arbol = _SCAN.arbol_cacheado(os.path.join(C.BASE_DIR, fuente))
         for nodo in arbol.body:
             if not (isinstance(nodo, _ast.FunctionDef) and nodo.name.startswith("op_")):
                 continue

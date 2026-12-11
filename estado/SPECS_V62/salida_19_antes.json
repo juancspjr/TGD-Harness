@@ -1,0 +1,276 @@
+{
+ "arbiter_formas": {
+  "decision_upsert": "{'requeridos': ['decision_txt', 'domain', 'id', 'title'], 'opcionales': ['estado', 'evaluador_id', 'fecha', 'id', 'nota_enmienda', 'proponente_id', 'replaced_by', 'supersedes'], 'subcampos': {}}",
+  "meta_set": "{'requeridos': ['key', 'value'], 'opcionales': ['key'], 'subcampos': {}}",
+  "task_upsert": "{'requeridos': ['tareas'], 'opcionales': [], 'subcampos': {'tareas': {'requeridos': ['id'], 'opcionales': ['changeset_id', 'criterio_completitud', 'estado', 'evidencia', 'fase', 'id', 'motivo_salto', 'objetivo', 'prioridad', 'reservada_a']}}}"
+ },
+ "formas_diag": {
+  "bindings_upsert": {
+   "bindings": "lista"
+  },
+  "capability_declare": {
+   "capabilities": "lista"
+  },
+  "capability_retire": {
+   "capabilities": "lista"
+  },
+  "capability_ventana": {
+   "cambios": "lista"
+  },
+  "criteria_insert": {
+   "criteria": "lista"
+  },
+  "debt_insert": {
+   "debts": "lista"
+  },
+  "dependency_add": {
+   "edges": "lista"
+  },
+  "dependency_deprecate": {
+   "edges": "lista"
+  },
+  "element_insert": {
+   "elements": "lista"
+  },
+  "entity_upsert": {
+   "entities": "lista"
+  },
+  "exception_upsert": {
+   "excepciones": "lista"
+  },
+  "literal_insert": {
+   "literals": "lista"
+  },
+  "pattern_upsert": {
+   "patrones": "lista"
+  },
+  "task_link_correct": {
+   "correcciones": "lista"
+  },
+  "task_upsert": {
+   "tareas": "lista"
+  }
+ },
+ "formas_preflight": {
+  "bindings_upsert": {
+   "bindings": "lista"
+  },
+  "capability_declare": {
+   "capabilities": "lista"
+  },
+  "capability_retire": {
+   "capabilities": "lista"
+  },
+  "capability_ventana": {
+   "cambios": "lista"
+  },
+  "criteria_insert": {
+   "criteria": "lista"
+  },
+  "debt_insert": {
+   "debts": "lista"
+  },
+  "dependency_add": {
+   "edges": "lista"
+  },
+  "dependency_deprecate": {
+   "edges": "lista"
+  },
+  "element_insert": {
+   "elements": "lista"
+  },
+  "entity_upsert": {
+   "entities": "lista"
+  },
+  "exception_upsert": {
+   "excepciones": "lista"
+  },
+  "literal_insert": {
+   "literals": "lista"
+  },
+  "pattern_upsert": {
+   "patrones": "lista"
+  },
+  "task_link_correct": {
+   "correcciones": "lista"
+  },
+  "task_upsert": {
+   "tareas": "lista"
+  }
+ },
+ "operaciones_validas": {
+  "absorcion_abrir": [
+   "frozenset()",
+   "frozenset({'absorcion_id', 'patrones', 'proyecto_origen_id'})"
+  ],
+  "absorcion_cerrar": [
+   "frozenset()",
+   "frozenset({'absorcion_id'})"
+  ],
+  "bindings_upsert": [
+   "frozenset()",
+   "frozenset({'bindings'})"
+  ],
+  "capability_declare": [
+   "frozenset()",
+   "frozenset({'capabilities'})"
+  ],
+  "capability_retire": [
+   "frozenset()",
+   "frozenset({'capabilities'})"
+  ],
+  "capability_upsert": [
+   "frozenset({'fuente'})",
+   "frozenset({'fuente_sha256'})"
+  ],
+  "capability_ventana": [
+   "frozenset()",
+   "frozenset({'cambios'})"
+  ],
+  "contract_sync": [
+   "frozenset()",
+   "frozenset()"
+  ],
+  "criteria_evidence_upsert": [
+   "frozenset({'fuente'})",
+   "frozenset({'fuente_sha256'})"
+  ],
+  "criteria_insert": [
+   "frozenset()",
+   "frozenset({'suffix', 'code', 'criteria'})"
+  ],
+  "criteria_supersede": [
+   "frozenset()",
+   "frozenset({'supersede'})"
+  ],
+  "debt_insert": [
+   "frozenset()",
+   "frozenset({'debts'})"
+  ],
+  "debt_update": [
+   "frozenset({'estado', 'id'})",
+   "frozenset({'plazo', 'nota', 'dueno', 'id'})"
+  ],
+  "decision_retire": [
+   "frozenset({'replaced_by', 'id'})",
+   "frozenset({'replaced_by', 'nota_enmienda', 'proponente_id', 'evaluador_id', 'id'})"
+  ],
+  "decision_upsert": [
+   "frozenset({'replaced_by', 'fecha', 'supersedes', 'estado', 'nota_enmienda', 'proponente_id', 'evaluador_id', 'id'})",
+   "frozenset({'title', 'decision_txt', 'id', 'domain'})"
+  ],
+  "delivery_insert": [
+   "frozenset({'nombre', 'id'})",
+   "frozenset({'ruta', 'changeset_id', 'id', 'dominio', 'recibo', 'gsh', 'sha256'})"
+  ],
+  "delivery_update": [
+   "frozenset({'nombre', 'id'})",
+   "frozenset({'ruta', 'changeset_id', 'gsh', 'sha256'})"
+  ],
+  "dependency_add": [
+   "frozenset()",
+   "frozenset({'edges'})"
+  ],
+  "dependency_deprecate": [
+   "frozenset()",
+   "frozenset({'edges'})"
+  ],
+  "element_insert": [
+   "frozenset()",
+   "frozenset({'elements'})"
+  ],
+  "entity_retire": [
+   "frozenset()",
+   "frozenset({'changeset_id', 'ids', 'motivo'})"
+  ],
+  "entity_upsert": [
+   "frozenset()",
+   "frozenset({'entities'})"
+  ],
+  "evidence_checkpoint_append": [
+   "frozenset({'finding_id'})",
+   "frozenset({'source_path', 'policy_ref', 'kind'})"
+  ],
+  "exception_upsert": [
+   "frozenset({'excepciones'})",
+   "frozenset({'retirar', 'cerrar'})"
+  ],
+  "flow_add": [
+   "frozenset()",
+   "frozenset({'origen', 'etiqueta', 'composicion', 'nivel', 'destino'})"
+  ],
+  "flow_route_add": [
+   "frozenset({'etiqueta', 'nivel'})",
+   "frozenset({'origen', 'etiqueta', 'destino', 'nivel'})"
+  ],
+  "flow_set": [
+   "frozenset()",
+   "frozenset({'origen', 'etiqueta', 'composicion', 'nivel', 'destino', 'motivo'})"
+  ],
+  "journal_checkpoint_append": [
+   "frozenset({'mode', 'scopes', 'policy_ref', 'kind'})",
+   "frozenset({'origin_id', 'origin_tipo'})"
+  ],
+  "label_deprecate": [
+   "frozenset({'origen', 'etiqueta', 'only_id', 'reactivar_id', 'nivel', 'estado', 'destino', 'motivo'})",
+   "frozenset({'tabla'})"
+  ],
+  "literal_insert": [
+   "frozenset()",
+   "frozenset({'literals'})"
+  ],
+  "meta_set": [
+   "frozenset({'key', 'value'})",
+   "frozenset({'key'})"
+  ],
+  "pattern_upsert": [
+   "frozenset()",
+   "frozenset({'patrones'})"
+  ],
+  "pattern_usage_log": [
+   "frozenset()",
+   "frozenset({'patron_id', 'changeset_id', 'changeset_previsto', 'n_ops'})"
+  ],
+  "process_insert": [
+   "frozenset({'id'})",
+   "frozenset({'name', 'level', 'description', 'rol', 'suffix', 'parent_id', 'id'})"
+  ],
+  "spec_proof_link": [
+   "frozenset({'changeset_id', 'gsh'})",
+   "frozenset({'log_sha256', 'log'})"
+  ],
+  "store_amend": [
+   "frozenset()",
+   "frozenset({'suffix', 'id'})"
+  ],
+  "store_insert": [
+   "frozenset({'tech'})",
+   "frozenset({'writer', 'name', 'description', 'id'})"
+  ],
+  "store_record_upsert": [
+   "frozenset()",
+   "frozenset({'composicion', 'registro', 'store_id'})"
+  ],
+  "store_writer_declare": [
+   "frozenset({'registro', 'motivo', 'writer', 'store_id'})",
+   "frozenset({'writer', 'store_id', 'primario'})"
+  ],
+  "task_link_correct": [
+   "frozenset()",
+   "frozenset({'correcciones'})"
+  ],
+  "task_upsert": [
+   "frozenset()",
+   "frozenset({'tareas'})"
+  ]
+ },
+ "rutas_diag": {
+  "criteria_insert": "{'campo': 'suffix', 'ruta': ['code', 'suffix'], 'canonica': ['criteria'], 'siempre': []}",
+  "process_insert": "{'campo': 'suffix', 'ruta': ['id', 'suffix'], 'canonica': ['description', 'id', 'level', 'name'], 'siempre': ['id']}"
+ },
+ "rutas_preflight": {
+  "criteria_insert": "{'campo': 'suffix', 'ruta': ['code', 'suffix'], 'canonica': ['criteria'], 'siempre': []}",
+  "process_insert": "{'campo': 'suffix', 'ruta': ['id', 'suffix'], 'canonica': ['description', 'id', 'level', 'name'], 'siempre': ['id']}"
+ },
+ "t_import_preflight": 0.23
+}

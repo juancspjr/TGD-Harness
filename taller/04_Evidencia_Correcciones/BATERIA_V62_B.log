@@ -1,0 +1,4 @@
+[CONFORME] B1 familias en procesos paralelos (3 workers, por proceso para aislar sys.modules): f15 29s->23s y f16 154s->128s, ambas 100% conformes igual que antes
+[CONFORME] B2 hash-pyc en _copia de f15/f16 (CHECKED_HASH tras copytree+backup): subprocesos de las copias arrancan compilados; P31 muta tgd_amend_ops y sigue conforme (el hash recompila al mutar)
+[CONFORME] B3 scheduling LPT en el padre (orden por duracion del artefacto previo, resultados ordenados por idx): subconjunto en copia 5/5 en 177s
+BATERIA sandbox B (familias+pool): 3/3 conformes

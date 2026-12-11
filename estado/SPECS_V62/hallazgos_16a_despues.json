@@ -1,0 +1,74 @@
+{
+ "H2_win": [
+  [
+   "H2",
+   "probe.py",
+   1,
+   "C:\\temp\\cosa.py"
+  ],
+  [
+   "H4",
+   "probe.py",
+   1,
+   "C:\\temp\\cosa.py"
+  ]
+ ],
+ "H7_dominio": [
+  [
+   "H7",
+   "probe.py",
+   1,
+   "carga de granos en silo"
+  ],
+  [
+   "H7",
+   "probe.py",
+   2,
+   "meteorologia hoy"
+  ]
+ ],
+ "H7_largo": [],
+ "H4_backslash": [
+  [
+   "H4",
+   "probe.py",
+   1,
+   "carpeta\\archivo.py"
+  ]
+ ],
+ "H12_hex": [
+  [
+   "H12",
+   "probe.py",
+   1,
+   "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  ]
+ ],
+ "limpio": [],
+ "H5_H6_open": [
+  [
+   "H6",
+   "probe.py",
+   1,
+   "None"
+  ],
+  [
+   "H5",
+   "probe.py",
+   1,
+   "relativo.txt"
+  ],
+  [
+   "H6",
+   "probe.py",
+   2,
+   "r"
+  ],
+  [
+   "H5",
+   "probe.py",
+   2,
+   "taller/x.txt"
+  ]
+ ]
+}

@@ -1,0 +1,100 @@
+[GATE] preflight re-ejecutado sobre la MISMA spec: APROBADO — la puerta no abre sin pared (D13P-07, ADR-026 §2)
+[JEV] advisory=NO_VERIFICADO estado=JEV_TTL_INVALIDO receipt=- — no resucita preflight rechazado
+[TX] BEGIN IMMEDIATE · guardia NEW-K: el hash se lee DENTRO del bloqueo de escritura
+[TX] hash del padre bajo bloqueo: d31918dd549eb5fab227990f6dc1770391fcbb423adcf5ed066dba167a3413a9
+[TX]   op 01 · decision_upsert        ADR-HQ-MEMO-RO
+[TX]   op 02 · dependency_add         ADR-HQ-MEMO-RO
+   [CONTRATO] ../01_Motor_SSoT/tgd_adapters_gate.py: 4 símbolos, 0 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_amend.py: 10 símbolos, 8 conexiones, refs N1: ADR-010 ADR-012 ADR-015 PDR-011
+   [CONTRATO] ../01_Motor_SSoT/tgd_amend_ops.py: 34 símbolos, 8 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_anchor.py: 8 símbolos, 1 conexiones, refs N1: ADR-014
+   [CONTRATO] ../01_Motor_SSoT/tgd_apply_change.py: 25 símbolos, 2 conexiones, refs N1: ADR-001 ADR-006 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_audit.py: 12 símbolos, 3 conexiones, refs N1: ADR-014 ADR-021 ADR-024
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery.py: 34 símbolos, 8 conexiones, refs N1: ADR-015 ADR-016 ADR-051
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f10.py: 13 símbolos, 3 conexiones, refs N1: ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f11.py: 24 símbolos, 2 conexiones, refs N1: ADR-010 ADR-012 PDR-009
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f11b.py: 18 símbolos, 2 conexiones, refs N1: ADR-010 ADR-012
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f11c.py: 24 símbolos, 5 conexiones, refs N1: ADR-010 ADR-011 ADR-012 PDR-009
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f11d.py: 22 símbolos, 2 conexiones, refs N1: ADR-012 ADR-027 PDR-009
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f15.py: 11 símbolos, 2 conexiones, refs N1: ADR-026
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f16.py: 15 símbolos, 0 conexiones, refs N1: ADR-027
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f8.py: 20 símbolos, 2 conexiones, refs N1: ADR-012 ADR-019 PDR-009
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_f9.py: 6 símbolos, 2 conexiones, refs N1: ADR-010 ADR-020
+   [CONTRATO] ../01_Motor_SSoT/tgd_battery_parallel.py: 2 símbolos, 1 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_broker.py: 19 símbolos, 2 conexiones, refs N1: ADR-010 ADR-011 ADR-012 ADR-015
+   [CONTRATO] ../01_Motor_SSoT/tgd_cache.py: 9 símbolos, 3 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_canon.py: 1 símbolos, 0 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_capability_check.py: 10 símbolos, 5 conexiones, refs N1: ADR-074
+   [CONTRATO] ../01_Motor_SSoT/tgd_capability_registry.py: 7 símbolos, 1 conexiones, refs N1: ADR-074
+   [CONTRATO] ../01_Motor_SSoT/tgd_check_54.py: 10 símbolos, 2 conexiones, refs N1: ADR-027 ADR-042 ADR-053 ADR-068 ADR-069
+   [CONTRATO] ../01_Motor_SSoT/tgd_checkpoint_anchors.py: 4 símbolos, 2 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_checkpoint_integration.py: 3 símbolos, 1 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_checkpoint_legacy.py: 10 símbolos, 2 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_checkpoints.py: 73 símbolos, 1 conexiones, refs N1: ADR-015 ADR-024 ADR-124
+   [CONTRATO] ../01_Motor_SSoT/tgd_checks_v2.py: 24 símbolos, 7 conexiones, refs N1: ADR-004 ADR-010 ADR-012 ADR-013 ADR-015
+   [CONTRATO] ../01_Motor_SSoT/tgd_ciclo.py: 34 símbolos, 8 conexiones, refs N1: ADR-125
+   [CONTRATO] ../01_Motor_SSoT/tgd_ciclo_runner.py: 30 símbolos, 1 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_cierre.py: 4 símbolos, 0 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_common.py: 34 símbolos, 0 conexiones, refs N1: ADR-001 ADR-003 ADR-010 ADR-012 ADR-015
+   [CONTRATO] ../01_Motor_SSoT/tgd_connections_check.py: 2 símbolos, 1 conexiones, refs N1: ADR-010 ADR-015 ADR-039
+   [CONTRATO] ../01_Motor_SSoT/tgd_connections_index.py: 4 símbolos, 1 conexiones, refs N1: ADR-010 ADR-015 ADR-039
+   [CONTRATO] ../01_Motor_SSoT/tgd_context_judge.py: 3 símbolos, 1 conexiones, refs N1: ADR-051 PDR-002 PDR-009
+   [CONTRATO] ../01_Motor_SSoT/tgd_contract_scan.py: 11 símbolos, 2 conexiones, refs N1: ADR-003 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_cycle_audit.py: 1 símbolos, 2 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_debt_governance.py: 6 símbolos, 1 conexiones, refs N1: ADR-015 ADR-050
+   [CONTRATO] ../01_Motor_SSoT/tgd_delivery.py: 3 símbolos, 1 conexiones, refs N1: ADR-050
+   [CONTRATO] ../01_Motor_SSoT/tgd_diagnostic_check.py: 27 símbolos, 8 conexiones, refs N1: ADR-018 ADR-026 ADR-039 ADR-043 ADR-046 ADR-047
+   [CONTRATO] ../01_Motor_SSoT/tgd_diagram_gate.py: 5 símbolos, 0 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_dict_check.py: 3 símbolos, 1 conexiones, refs N1: ADR-010 ADR-012
+   [CONTRATO] ../01_Motor_SSoT/tgd_doc_status.py: 1 símbolos, 1 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_epistemic_status.py: 3 símbolos, 2 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_estado.py: 19 símbolos, 3 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_evolve.py: 9 símbolos, 2 conexiones, refs N1: ADR-016 ADR-017 ADR-018
+   [CONTRATO] ../01_Motor_SSoT/tgd_exceptions.py: 13 símbolos, 1 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_faro.py: 11 símbolos, 7 conexiones, refs N1: ADR-142 ADR-143 ADR-144
+   [CONTRATO] ../01_Motor_SSoT/tgd_gate_classification.py: 8 símbolos, 2 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_gate_double.py: 4 símbolos, 0 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_generate_estado.py: 12 símbolos, 1 conexiones, refs N1: ADR-028
+   [CONTRATO] ../01_Motor_SSoT/tgd_generate_project_docs.py: 14 símbolos, 1 conexiones, refs N1: ADR-002 ADR-003 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_generate_views.py: 18 símbolos, 1 conexiones, refs N1: ADR-001 ADR-010 ADR-012 ADR-014 ADR-015 PDR-005
+   [CONTRATO] ../01_Motor_SSoT/tgd_graph.py: 17 símbolos, 2 conexiones, refs N1: ADR-033 ADR-037
+   [CONTRATO] ../01_Motor_SSoT/tgd_init.py: 1 símbolos, 2 conexiones, refs N1: ADR-001 ADR-009 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_instrument_check.py: 5 símbolos, 0 conexiones, refs N1: ADR-007 ADR-023 PDR-011
+   [CONTRATO] ../01_Motor_SSoT/tgd_instrument_write.py: 7 símbolos, 8 conexiones, refs N1: ADR-007 ADR-023 ADR-031
+   [CONTRATO] ../01_Motor_SSoT/tgd_jev_api.py: 16 símbolos, 2 conexiones, refs N1: ADR-010 ADR-012 ADR-021
+   [CONTRATO] ../01_Motor_SSoT/tgd_jev_auto.py: 2 símbolos, 2 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_jev_gate.py: 10 símbolos, 1 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_json_out.py: 5 símbolos, 0 conexiones, refs N1: ADR-077
+   [CONTRATO] ../01_Motor_SSoT/tgd_logref.py: 2 símbolos, 0 conexiones, refs N1: ADR-143
+   [CONTRATO] ../01_Motor_SSoT/tgd_manifest.py: 10 símbolos, 7 conexiones, refs N1: ADR-002 ADR-010 ADR-015
+   [CONTRATO] ../01_Motor_SSoT/tgd_memory.py: 11 símbolos, 3 conexiones, refs N1: ADR-017 ADR-018
+   [CONTRATO] ../01_Motor_SSoT/tgd_memory_compiler.py: 5 símbolos, 2 conexiones, refs N1: ADR-017 ADR-018
+   [CONTRATO] ../01_Motor_SSoT/tgd_merkle.py: 11 símbolos, 1 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_microtest_f11.py: 6 símbolos, 0 conexiones, refs N1: ADR-012 ADR-019
+   [CONTRATO] ../01_Motor_SSoT/tgd_n6.py: 5 símbolos, 1 conexiones, refs N1: ADR-027
+   [CONTRATO] ../01_Motor_SSoT/tgd_obs.py: 4 símbolos, 2 conexiones, refs N1: ADR-010 ADR-015 ADR-033 ADR-037 ADR-038
+   [CONTRATO] ../01_Motor_SSoT/tgd_orchestrator.py: 9 símbolos, 1 conexiones, refs N1: ADR-015 ADR-046 ADR-048 ADR-051
+   [CONTRATO] ../01_Motor_SSoT/tgd_package.py: 5 símbolos, 3 conexiones, refs N1: ADR-014 ADR-015 ADR-016
+   [CONTRATO] ../01_Motor_SSoT/tgd_panel_check.py: 2 símbolos, 1 conexiones, refs N1: ADR-133 ADR-134
+   [CONTRATO] ../01_Motor_SSoT/tgd_pattern_arbiter.py: 29 símbolos, 7 conexiones, refs N1: ADR-027
+   [CONTRATO] ../01_Motor_SSoT/tgd_persistence_adapter.py: 3 símbolos, 0 conexiones, refs N1: ADR-011 ADR-053 PDR-008
+   [CONTRATO] ../01_Motor_SSoT/tgd_preflight.py: 23 símbolos, 8 conexiones, refs N1: ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_restore.py: 5 símbolos, 2 conexiones, refs N1: ADR-010 ADR-015 ADR-038
+   [CONTRATO] ../01_Motor_SSoT/tgd_roles.py: 7 símbolos, 0 conexiones, refs N1: ADR-021 ADR-051 PDR-002
+   [CONTRATO] ../01_Motor_SSoT/tgd_sanitize.py: 5 símbolos, 2 conexiones, refs N1: ADR-010 ADR-012 ADR-013 ADR-015 ADR-016
+   [CONTRATO] ../01_Motor_SSoT/tgd_schema_compat.py: 1 símbolos, 1 conexiones, refs N1: ADR-045
+   [CONTRATO] ../01_Motor_SSoT/tgd_seed_data.py: 0 símbolos, 0 conexiones, refs N1: ADR-000 ADR-001 ADR-010
+   [CONTRATO] ../01_Motor_SSoT/tgd_spec_gob.py: 8 símbolos, 3 conexiones, refs N1: ADR-078
+   [CONTRATO] ../01_Motor_SSoT/tgd_startup_stabilizer.py: 4 símbolos, 0 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_sustrato_adapter.py: 1 símbolos, 0 conexiones, refs N1: ADR-011 ADR-053 PDR-008
+   [CONTRATO] ../01_Motor_SSoT/tgd_taller_write_gate.py: 3 símbolos, 1 conexiones, refs N1: (ninguna)
+   [CONTRATO] ../01_Motor_SSoT/tgd_tasks_check.py: 1 símbolos, 1 conexiones, refs N1: ADR-010 ADR-015 ADR-039
+   [CONTRATO] ../01_Motor_SSoT/tgd_telemetry.py: 24 símbolos, 4 conexiones, refs N1: ADR-015 ADR-018 ADR-019 ADR-027
+   [CONTRATO] ../01_Motor_SSoT/tgd_testsel.py: 6 símbolos, 2 conexiones, refs N1: ADR-016 ADR-026 PDR-003
+   [CONTRATO] ../01_Motor_SSoT/tgd_trabajo.py: 1 símbolos, 0 conexiones, refs N1: ADR-128
+   [CONTRATO] ../01_Motor_SSoT/tgd_validate.py: 32 símbolos, 10 conexiones, refs N1: ADR-006
+   [CONTRATO] ../01_Motor_SSoT/tgd_verif_reg.py: 15 símbolos, 0 conexiones, refs N1: ADR-112
+[TX]   op 03 · contract_sync          
+[TX]   op 04 · task_upsert            
+[F16] formas: 4 éxito(s) deduplicado(s) por (patrón, changeset) · 1 propuesta(s) de variante
+[TX] COMMIT · changeset #2135 · 4 operaciones · hash final: 0f6988d52a7c66a06d712741813024f038b576b2a614c53eeff986c9d79834ad

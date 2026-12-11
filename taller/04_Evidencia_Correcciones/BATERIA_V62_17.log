@@ -1,0 +1,4 @@
+[CONFORME] OBS-2 con union precargada y n_conex acumulado: problemas reales y plantados identicos antes/despues
+[CONFORME] file_sha256 con cache (ruta,mtime_ns,tamano): mutacion detectada (hash nuevo correcto) en ambas versiones
+[CONFORME] tiempo OBS-2: antes 0.09s despues 0.01s
+BATERIA sandbox 1.7+1.8: 3/3 conformes

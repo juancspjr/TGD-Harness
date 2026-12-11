@@ -1,0 +1,3 @@
+[CONFORME] streaming anidado (sin export nuevo): GSH y hash_tabla identicos en 4 tablas + state_hash completo
+[CONFORME] tiempos: state_hash 0.06->0.05s; defect_log 0.46->0.39s; exports de tgd_common=34 (limite 34, sin excepcion)
+BATERIA sandbox 1.5: 2/2 conformes

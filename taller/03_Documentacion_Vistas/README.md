@@ -2,13 +2,13 @@
 
 > README dinámico: lo regenera P9 (Generador de README) desde el SSoT tras cada cambio estructural (PDR-005). No se escribe a mano ni envejece.
 >
-> GLOBAL_STATE_HASH: `d00fb3fd16f4397d575e02742fc299c4a2dbbc3fa38278fb8405b1f27970ea5b`
+> GLOBAL_STATE_HASH: `7de57412eb31050c7db910ba1a5acc483c70c3b1c8df638ad865d282dab75533`
 
 El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`, ADR-010). La tríada documental, el README y los diagramas son vistas regeneradas por script; la coherencia no se declara, se calcula.
 
 ## Estado del sistema
 
-- Decisiones Nivel 1: **471** (197 ADRs · 273 PDRs)
+- Decisiones Nivel 1: **482** (208 ADRs · 273 PDRs)
 - Criterios verificables con código estable: **319**
 - Procesos en el DFD: **40** · Almacenes D1–D9: **29**
 - Flujos activos (rutas): **100** · Átomos del diccionario: **169**
@@ -30,8 +30,8 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_battery_f11b.py` | 18 | 2 | ADR-010 ADR-012 |
 | `tgd_battery_f11c.py` | 24 | 5 | ADR-010 ADR-011 ADR-012 PDR-009 |
 | `tgd_battery_f11d.py` | 22 | 2 | ADR-012 ADR-027 PDR-009 |
-| `tgd_battery_f15.py` | 11 | 2 | ADR-026 |
-| `tgd_battery_f16.py` | 15 | 0 | ADR-027 |
+| `tgd_battery_f15.py` | 12 | 2 | ADR-026 |
+| `tgd_battery_f16.py` | 16 | 0 | ADR-027 |
 | `tgd_battery_f8.py` | 20 | 2 | ADR-012 ADR-019 PDR-009 |
 | `tgd_battery_f9.py` | 6 | 2 | ADR-010 ADR-020 |
 | `tgd_battery_parallel.py` | 2 | 1 | — |
@@ -44,7 +44,7 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_checkpoint_anchors.py` | 4 | 2 | — |
 | `tgd_checkpoint_integration.py` | 3 | 1 | — |
 | `tgd_checkpoint_legacy.py` | 10 | 2 | — |
-| `tgd_checkpoints.py` | 71 | 1 | ADR-015 ADR-024 ADR-124 |
+| `tgd_checkpoints.py` | 73 | 1 | ADR-015 ADR-024 ADR-124 |
 | `tgd_checks_v2.py` | 24 | 7 | ADR-004 ADR-010 ADR-012 ADR-013 ADR-015 |
 | `tgd_ciclo.py` | 34 | 8 | ADR-125 |
 | `tgd_ciclo_runner.py` | 30 | 1 | — |
@@ -73,7 +73,7 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_generate_views.py` | 18 | 1 | ADR-001 ADR-010 ADR-012 ADR-014 ADR-015 PDR-005 |
 | `tgd_graph.py` | 17 | 2 | ADR-033 ADR-037 |
 | `tgd_init.py` | 1 | 2 | ADR-001 ADR-009 ADR-010 |
-| `tgd_instrument_check.py` | 4 | 0 | ADR-007 ADR-023 PDR-011 |
+| `tgd_instrument_check.py` | 5 | 0 | ADR-007 ADR-023 PDR-011 |
 | `tgd_instrument_write.py` | 7 | 8 | ADR-007 ADR-023 ADR-031 |
 | `tgd_jev_api.py` | 16 | 2 | ADR-010 ADR-012 ADR-021 |
 | `tgd_jev_auto.py` | 2 | 2 | — |
@@ -90,7 +90,7 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_orchestrator.py` | 9 | 1 | ADR-015 ADR-046 ADR-048 ADR-051 |
 | `tgd_package.py` | 5 | 3 | ADR-014 ADR-015 ADR-016 |
 | `tgd_panel_check.py` | 2 | 1 | ADR-133 ADR-134 |
-| `tgd_pattern_arbiter.py` | 28 | 7 | ADR-027 |
+| `tgd_pattern_arbiter.py` | 29 | 7 | ADR-027 |
 | `tgd_persistence_adapter.py` | 3 | 0 | ADR-011 ADR-053 PDR-008 |
 | `tgd_preflight.py` | 23 | 8 | ADR-010 |
 | `tgd_restore.py` | 5 | 2 | ADR-010 ADR-015 ADR-038 |

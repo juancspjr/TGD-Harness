@@ -452,28 +452,32 @@ def cerrar_sesion_escritura(conn: sqlite3.Connection):
     conn.commit()
 
 
-def dump_canonico(conn: sqlite3.Connection) -> str:
+def dump_canonico(conn: sqlite3.Connection, _stream: bool = False):
     """Serializa el estado lógico completo en un orden total determinista.
 
     El hash se calcula sobre ESTE dump, nunca sobre el archivo binario:
     mismas filas => mismo hash en cualquier máquina (GATE_NONDETERMINISTIC queda
     cubierto por construcción: el veredicto es función pura del estado lógico).
+    Con _stream=True devuelve el generador de partes (mismos bytes, sin
+    materializar el dump entero; lo usa state_hash, F22-Q-V62).
     """
-    partes = []
-    for tabla, orden in TABLES:
-        try:
-            filas = conn.execute(
-                f"SELECT * FROM {tabla} ORDER BY {orden}"
-            ).fetchall()
-        except sqlite3.OperationalError:
-            continue  # tabla aún no creada (fases tempranas del despliegue)
-        columnas = [d[0] for d in conn.execute(f"SELECT * FROM {tabla} LIMIT 0").description]
-        partes.append(f"## {tabla} ({len(filas)})")
-        for fila in filas:
-            campos = "\x1f".join("" if v is None else str(v) for v in fila)
-            partes.append(f"{tabla}|{campos}")
-        partes.append(f"# columnas {tabla}: {','.join(columnas)}")
-    return "\x1e".join(partes)
+    def _partes():
+        for tabla, orden in TABLES:
+            try:
+                n = conn.execute(f"SELECT COUNT(*) FROM {tabla}").fetchone()[0]
+                cur = conn.execute(f"SELECT * FROM {tabla} ORDER BY {orden}")
+            except sqlite3.OperationalError:
+                continue  # tabla aún no creada (fases tempranas del despliegue)
+            columnas = [d[0] for d in cur.description]
+            yield f"## {tabla} ({n})"
+            for fila in cur:
+                campos = "\x1f".join("" if v is None else str(v) for v in fila)
+                yield f"{tabla}|{campos}"
+            yield f"# columnas {tabla}: {','.join(columnas)}"
+
+    if _stream:
+        return _partes()
+    return "\x1e".join(_partes())
 
 
 def proof_log_anclado(conn, nombre):
@@ -493,7 +497,32 @@ def proof_log_anclado(conn, nombre):
 def state_hash(conn: sqlite3.Connection) -> str:
     """GLOBAL_STATE_HASH: sha256 del dump canónico. Se inyecta a los agentes;
     si la DB cambia mientras un agente trabaja, su guardado se rechaza (STATE_OUTDATED)."""
-    return hashlib.sha256(dump_canonico(conn).encode("utf-8")).hexdigest()
+    # F22-Q-V62: mismo digest sin materializar el dump entero.
+    # F22-Q-V62 (1.11): memo solo en snapshot readonly (ver hash_tabla_where);
+    # el recalculo TOCTOU fuera de la transaccion nunca se memoriza.
+    _dv = None
+    if conn.in_transaction:
+        try:
+            if conn.execute("PRAGMA query_only").fetchone()[0]:
+                _dv = conn.execute("PRAGMA data_version").fetchone()[0]
+        except sqlite3.Error:
+            _dv = None
+    _clave = ("__state_hash__", _dv) if _dv is not None else None
+    if _clave is not None and _clave in _MEMO_HASH:
+        return _MEMO_HASH[_clave]
+    h = hashlib.sha256()
+    primero = True
+    for parte in dump_canonico(conn, _stream=True):
+        if not primero:
+            h.update(b"\x1e")
+        primero = False
+        h.update(parte.encode("utf-8"))
+    _digest = h.hexdigest()
+    if _clave is not None:
+        if len(_MEMO_HASH) > 64:
+            _MEMO_HASH.clear()
+        _MEMO_HASH[_clave] = _digest
+    return _digest
 
 
 def hash_tabla(conn: sqlite3.Connection, tabla: str, orden: str) -> str:
@@ -508,19 +537,69 @@ def hash_tabla_where(conn: sqlite3.Connection, tabla: str, orden: str, where: st
     canónica que hash_tabla). Fase 5 (ancla de diarios, ADR-015 enmendado): el
     manifiesto firma el PREFIJO append-only del diario del juez (defect_log con
     id <= hasta_id) y ssot_meta excluyendo la fila transitoria TX_OWNER."""
-    filas = conn.execute(f"SELECT * FROM {tabla} WHERE {where} ORDER BY {orden}",
-                         params).fetchall()
-    columnas = [d[0] for d in conn.execute(f"SELECT * FROM {tabla} LIMIT 0").description]
-    carga = "\x1e".join("\x1f".join("" if v is None else str(v) for v in fila) for fila in filas)
-    return hashlib.sha256(f"{tabla}|{','.join(columnas)}|{carga}".encode("utf-8")).hexdigest()
+    # F22-Q-V62 (1.11): memo solo-lectura dentro de la transaccion snapshot
+    # (query_only + in_transaction + data_version en la clave): el snapshot
+    # esta congelado, el valor memoizado es el del snapshot; fuera de ese
+    # regimen (escritura/publicacion) nunca se memoriza.
+    _dv = None
+    if conn.in_transaction:
+        try:
+            if conn.execute("PRAGMA query_only").fetchone()[0]:
+                _dv = conn.execute("PRAGMA data_version").fetchone()[0]
+        except sqlite3.Error:
+            _dv = None
+    _clave = (tabla, orden, where, tuple(params), _dv) if _dv is not None else None
+    if _clave is not None and _clave in _MEMO_HASH:
+        return _MEMO_HASH[_clave]
+    # F22-Q-V62: streaming por filas (mismos bytes: prefijo + filas unidas
+    # por \x1e, campos por \x1f); sin materializar la carga entera ni la
+    # query extra LIMIT 0 para las columnas.
+    cur = conn.execute(f"SELECT * FROM {tabla} WHERE {where} ORDER BY {orden}",
+                       params)
+    columnas = [d[0] for d in cur.description]
+    h = hashlib.sha256(f"{tabla}|{','.join(columnas)}|".encode("utf-8"))
+    primero = True
+    for fila in cur:
+        if not primero:
+            h.update(b"\x1e")
+        primero = False
+        h.update("\x1f".join("" if v is None else str(v) for v in fila).encode("utf-8"))
+    _digest = h.hexdigest()
+    if _clave is not None:
+        if len(_MEMO_HASH) > 64:
+            _MEMO_HASH.clear()
+        _MEMO_HASH[_clave] = _digest
+    return _digest
+
+
+# F22-Q-V62 (1.8): cache en proceso por (ruta, mtime_ns, tamano) — mismo
+# patron aceptado en _AST_CACHE; una reescritura cambia mtime_ns o tamano y
+# recomputa (la ventana residual es identica a la de la cache AST vigente).
+_FILE_SHA_CACHE = {}
+
+# F22-Q-V62 (1.11): memo de hashes solo dentro de transacciones readonly
+# (query_only + snapshot BEGIN abierto), invalidado por PRAGMA data_version
+# en la clave. Fuera de ese regimen nunca se memoriza (ver hash_tabla_where).
+_MEMO_HASH = {}
 
 
 def file_sha256(path: str) -> str:
+    _abs = os.path.abspath(path)
+    try:
+        _st = os.stat(_abs)
+        _clave = (_abs, _st.st_mtime_ns, _st.st_size)
+    except OSError:
+        _clave = None
+    if _clave is not None and _clave in _FILE_SHA_CACHE:
+        return _FILE_SHA_CACHE[_clave]
     h = hashlib.sha256()
     with open(path, "rb") as f:
         for bloque in iter(lambda: f.read(65536), b""):
             h.update(bloque)
-    return h.hexdigest()
+    _digest = h.hexdigest()
+    if _clave is not None:
+        _FILE_SHA_CACHE[_clave] = _digest
+    return _digest
 
 
 def checkpoint_cerrado(conn: sqlite3.Connection):

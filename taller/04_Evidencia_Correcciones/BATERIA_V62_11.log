@@ -1,0 +1,3 @@
+[CONFORME] extraer_contrato reusa ast_sha256 cacheado: huellas identicas en 89/90 (unica distinta: tgd_contract_scan.py por su propio edit)
+[CONFORME] tiempo extraer x90 caliente: antes 1.09s despues 0.26s
+BATERIA sandbox 1.1: 2/2 conformes

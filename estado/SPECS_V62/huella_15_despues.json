@@ -1,0 +1,22 @@
+{
+ "gsh": "e34856ba852017849940c78fbe52c32f5490bcdaad3a4577c4a9251615836bfc",
+ "seg_gsh": 0.05,
+ "tablas": {
+  "changeset_spec": {
+   "sha": "2b39f36e43eedaac1b57875f0cd718b57d9fe343cacab45a8a04ac193a04a31a",
+   "seg": 0.04
+  },
+  "defect_log": {
+   "sha": "2a7bf7e2f00dcfdf9c05f3540f8317800a2623d3a12e96709878f05d5ba79a68",
+   "seg": 0.38
+  },
+  "audit_findings": {
+   "sha": "e9df83afe3cc54bf7a1392b2ab9550d4bde2603655192e3c015e3073419bf581",
+   "seg": 0.02
+  },
+  "decisions": {
+   "sha": "e8605daefe5807e3a66726e6f6f94f1ca616d0fa310bdf496e90a69fba9627c1",
+   "seg": 0.0
+  }
+ }
+}

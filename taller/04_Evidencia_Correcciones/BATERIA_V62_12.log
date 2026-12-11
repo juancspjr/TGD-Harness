@@ -1,0 +1,3 @@
+[CONFORME] IMPACT-EVIDENCE una pasada: listas reales y plantadas identicas antes/despues (ctx/imp/cob y evidencia)
+[CONFORME] tiempo real: antes 1.54s despues 0.29s (3 checks con preload compartido)
+BATERIA sandbox 1.2: 2/2 conformes
