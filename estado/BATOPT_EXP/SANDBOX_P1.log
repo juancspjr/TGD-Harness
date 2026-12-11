@@ -1,0 +1,3 @@
+[CONFORME] P42 en vivo via _worker: conforme=True segundos=3.909 detalle=proceso: inventario viejas/nuevas exacto (True), limpieza solo-viejas (True), capacidad faltante tsx-react detectada (True, faltan=['tsx-react'])
+[CONFORME] proceso en vivo: 16 procesos nombrados (prompt, atomico, deps, JEV, sandbox, negativas, suficiencia, tests, limpieza, patrones, capacidades, rechazos, memoria, encoding, dataset, herencia) con pendientes declarados
+BATERIA sandbox P1 (proceso agente): 2/2 conformes

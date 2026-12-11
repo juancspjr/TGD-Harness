@@ -9,6 +9,7 @@
     "tgd_checks_v2.py": 1,
     "tgd_context_judge.py": 2,
     "tgd_cycle_audit.py": 1,
+    "tgd_dataset_health.py": 3,
     "tgd_diagnostic_check.py": 8,
     "tgd_estado.py": 2,
     "tgd_faro.py": 2,
@@ -27,6 +28,7 @@
     "tgd_audit.py": 1,
     "tgd_context_judge.py": 1,
     "tgd_cycle_audit.py": 1,
+    "tgd_dataset_health.py": 4,
     "tgd_diagnostic_check.py": 2,
     "tgd_generate_estado.py": 2,
     "tgd_generate_views.py": 1
@@ -181,6 +183,7 @@
    "lectores": {
     "tgd_capability_check.py": 2,
     "tgd_common.py": 1,
+    "tgd_dataset_health.py": 3,
     "tgd_diagnostic_check.py": 2,
     "tgd_generate_estado.py": 1,
     "tgd_graph.py": 1,
@@ -216,6 +219,7 @@
     "tgd_checks_v2.py": 4,
     "tgd_ciclo.py": 4,
     "tgd_connections_check.py": 1,
+    "tgd_dataset_health.py": 2,
     "tgd_diagnostic_check.py": 8,
     "tgd_doc_status.py": 1,
     "tgd_estado.py": 2,
@@ -234,6 +238,7 @@
     "tgd_package.py": 2,
     "tgd_pattern_arbiter.py": 2,
     "tgd_preflight.py": 1,
+    "tgd_proceso.py": 1,
     "tgd_sanitize.py": 1,
     "tgd_spec_gob.py": 2,
     "tgd_tasks_check.py": 2,
@@ -303,6 +308,7 @@
     "tgd_panel_check.py": 1,
     "tgd_pattern_arbiter.py": 2,
     "tgd_preflight.py": 2,
+    "tgd_proceso.py": 1,
     "tgd_telemetry.py": 2,
     "tgd_validate.py": 1
    },
@@ -579,6 +585,7 @@
    "alimenta_gate": false,
    "lectores": {
     "tgd_battery_f11d.py": 1,
+    "tgd_dataset_health.py": 3,
     "tgd_generate_estado.py": 1,
     "tgd_generate_project_docs.py": 2
    },
@@ -589,6 +596,7 @@
   {
    "alimenta_gate": true,
    "lectores": {
+    "tgd_dataset_health.py": 3,
     "tgd_jev_gate.py": 1
    },
    "lectores_gate": [
@@ -612,6 +620,7 @@
     "tgd_amend.py": 1,
     "tgd_battery_f16.py": 2,
     "tgd_ciclo.py": 1,
+    "tgd_dataset_health.py": 3,
     "tgd_pattern_arbiter.py": 2,
     "tgd_telemetry.py": 2
    },
@@ -628,9 +637,11 @@
     "tgd_battery_f11b.py": 1,
     "tgd_battery_f11c.py": 1,
     "tgd_battery_f9.py": 1,
+    "tgd_dataset_health.py": 3,
     "tgd_generate_project_docs.py": 2,
     "tgd_jev_api.py": 2,
-    "tgd_preflight.py": 3
+    "tgd_preflight.py": 3,
+    "tgd_proceso.py": 2
    },
    "lectores_gate": [
     "tgd_preflight.py"
@@ -678,6 +689,7 @@
     "tgd_common.py": 5,
     "tgd_connections_index.py": 1,
     "tgd_contract_scan.py": 3,
+    "tgd_dataset_health.py": 1,
     "tgd_debt_governance.py": 1,
     "tgd_delivery.py": 1,
     "tgd_diagnostic_check.py": 6,
@@ -698,6 +710,7 @@
     "tgd_panel_check.py": 1,
     "tgd_pattern_arbiter.py": 3,
     "tgd_preflight.py": 1,
+    "tgd_proceso.py": 1,
     "tgd_restore.py": 1,
     "tgd_sanitize.py": 1,
     "tgd_telemetry.py": 7,
@@ -787,6 +800,7 @@
    "lectores": {
     "tgd_battery_f16.py": 6,
     "tgd_battery_f8.py": 1,
+    "tgd_dataset_health.py": 1,
     "tgd_generate_estado.py": 5,
     "tgd_generate_views.py": 1,
     "tgd_memory.py": 2,
@@ -1401,6 +1415,7 @@
     "tgd_ciclo.py": 3,
     "tgd_common.py": 3,
     "tgd_contract_scan.py": 1,
+    "tgd_dataset_health.py": 1,
     "tgd_doc_status.py": 1,
     "tgd_estado.py": 2,
     "tgd_evolve.py": 3,
@@ -1418,6 +1433,7 @@
     "tgd_package.py": 3,
     "tgd_panel_check.py": 1,
     "tgd_pattern_arbiter.py": 1,
+    "tgd_proceso.py": 1,
     "tgd_restore.py": 1,
     "tgd_sanitize.py": 2,
     "tgd_validate.py": 1
@@ -1497,7 +1513,8 @@
   {
    "alimenta_gate": false,
    "lectores": {
-    "tgd_jev_api.py": 4
+    "tgd_jev_api.py": 4,
+    "tgd_proceso.py": 1
    },
    "lectores_gate": [],
    "productor": "JEV_PROVEEDOR",

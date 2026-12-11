@@ -1,11 +1,11 @@
 {
   "schema": "TGD_BUILD_FRESCO_V1",
-  "at": "2026-12-11T19:02:32Z",
-  "gsh": "137791f32b6a20d821fd81716dd10062e529900cd3b805e42631b3cbc7613b57",
-  "paquete": "estado/EMPAQUETADO_N/tgd_fresco_137791f32b6a.zip",
-  "bytes": 4338692,
-  "sha256": "99fc3090fa05f480f5416877d52730ac1aa416ba72f2cd1261e18b0e75a7daf3",
-  "manifiesto_sha256": "88c8d5e881ff23ffe34ec60d36c56079ea90d901adec17a024f08f3dadddda9d",
+  "at": "2026-12-11T19:46:22Z",
+  "gsh": "274d3bf25e778eda1d33ef64772e387c3b3c46c58120dd542e884fdc69fe21ed",
+  "paquete": "estado/EMPAQUETADO_N/tgd_fresco_274d3bf25e77.zip",
+  "bytes": 4338783,
+  "sha256": "ee611057ca66e222b9d7cd4e44fc1549190a9a1d8b29aa4affa14ad7f783921e",
+  "manifiesto_sha256": "2ced19ec44accfba7f8ae1e7bf4241f911316bce44f9e69042401c781a86a928",
   "rebuild_reproducible": true,
   "frontend": {
     "sha256": "05c34ea903a69e570598f4395e0ff7f423f8f99fa880b598c4be472a7df15698",

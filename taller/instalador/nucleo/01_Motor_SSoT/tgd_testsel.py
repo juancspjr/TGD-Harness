@@ -25,6 +25,12 @@ BATOPT R1 (2026-12-11): la poblacion crece a 101 (P39 extractor Rust);
 este parrafo re-clavea la cache para la nueva poblacion.
 BATOPT G1 (2026-12-11): la poblacion crece a 102 (P40 extractor Go);
 este parrafo re-clavea la cache para la nueva poblacion.
+BATOPT E1 (2026-12-11): la poblacion crece a 103 (P41 detector de encoding);
+este parrafo re-clavea la cache para la nueva poblacion.
+BATOPT P1 (2026-12-11): la poblacion crece a 104 (P42 proceso del agente);
+este parrafo re-clavea la cache para la nueva poblacion.
+BATOPT D1 (2026-12-11): la poblacion crece a 105 (P43 salud del dataset);
+este parrafo re-clavea la cache para la nueva poblacion.
 """
 
 ESTADOS = ("active", "probation", "retired")

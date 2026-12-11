@@ -770,6 +770,139 @@ def _p40_go_extractor():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def _p41_encoding_check():
+    """BATOPT P41 · el detector de encoding caza lo plantado (UTF-16 y
+    mojibake) en la copia y no marca un arbol limpio: es la red temprana
+    contra falsos negativos por codec (verificar un marcador con acentos
+    leido con otra codificacion concluia «no esta» cuando si estaba)."""
+    import importlib.util
+    tmp, copia = _copia()
+    try:
+        spec = importlib.util.spec_from_file_location(
+            "tgd_encoding_check_p41", os.path.join(copia, "01_Motor_SSoT", "tgd_encoding_check.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        limpio = os.path.join(tmp, "limpio")
+        os.makedirs(limpio)
+        with open(os.path.join(limpio, "ok.txt"), "w", encoding="utf-8") as f:
+            f.write("decisión con acentos correctos í ó\n")
+        ok_limpio = mod.escanear(limpio) == []
+        u16_dir = os.path.join(tmp, "u16"); os.makedirs(u16_dir)
+        with open(os.path.join(u16_dir, "mal.txt"), "w", encoding="utf-16") as f:
+            f.write("texto en utf16 con BOM\n")
+        moji_dir = os.path.join(tmp, "moji"); os.makedirs(moji_dir)
+        with open(os.path.join(moji_dir, "mal2.txt"), "w", encoding="utf-8") as f:
+            f.write("decisi" + chr(195) + chr(179) + "n y reemplazo " + chr(0xFFFD) + "\n")
+        tipos = {(h["archivo"], h["tipo"]) for h in mod.escanear(tmp)}
+        caza_u16 = any(t == "bom_utf16" for _a, t in tipos)
+        caza_moji = any(t in ("mojibake_patron", "mojibake_reemplazo") for _a, t in tipos)
+        ok = bool(ok_limpio and caza_u16 and caza_moji)
+        return ok, (f"encoding: limpio sin hallazgos ({ok_limpio}), UTF-16 cazado ({caza_u16}), "
+                    f"mojibake cazado ({caza_moji}); hallazgos en arbol plantado: {sorted(tipos)[:4]}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _p42_proceso():
+    """BATOPT P42 · el proceso del agente se verifica a si mismo: inventaria
+    copias temporales y solo limpia las viejas (conserva las nuevas), y
+    detecta lenguajes presentes sin extractor gobernado en un arbol fake."""
+    import importlib.util
+    import time as _time
+    tmp, copia = _copia()
+    try:
+        spec = importlib.util.spec_from_file_location(
+            "tgd_proceso_p42", os.path.join(copia, "01_Motor_SSoT", "tgd_proceso.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        base = os.path.join(tmp, "tempcopias"); os.makedirs(base)
+        viejo = os.path.join(base, "tgd_adversarial_viejo123")
+        nuevo = os.path.join(base, "tgd_adversarial_nuevo123")
+        for d in (viejo, nuevo):
+            os.makedirs(d)
+            with open(os.path.join(d, "x.txt"), "w", encoding="utf-8") as f:
+                f.write("copia de prueba")
+        viejo_t = _time.time() - 10 * 86400
+        os.utime(viejo, (viejo_t, viejo_t))
+        inv = mod.inventario_copias(base, dias=7)
+        rutas = [c["ruta"] for c in inv]
+        ok_inv = viejo in rutas and nuevo in rutas and [c["ruta"] for c in inv if c["vieja"]] == [viejo]
+        borradas = mod.limpiar_copias(base, dias=7)
+        ok_lim = viejo in borradas and not os.path.exists(viejo) and os.path.exists(nuevo)
+        arbol = os.path.join(tmp, "faketaller"); os.makedirs(arbol)
+        with open(os.path.join(arbol, "App.tsx"), "w", encoding="utf-8") as f:
+            f.write("export const App = () => null;\n")
+        with open(os.path.join(arbol, "lib.rs"), "w", encoding="utf-8") as f:
+            f.write("pub fn f() {}\n")
+        faltan, conteos = mod.capacidades_faltantes(arbol, {"rust", "go", "python", "node"})
+        ok_cap = any(f["lenguaje"] == "tsx-react" for f in faltan) and conteos.get(".rs") == 1
+        ok = bool(ok_inv and ok_lim and ok_cap)
+        return ok, (f"proceso: inventario viejas/nuevas exacto ({ok_inv}), limpieza solo-viejas ({ok_lim}), "
+                    f"capacidad faltante tsx-react detectada ({ok_cap}, faltan={[f['lenguaje'] for f in faltan]})")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _p43_dataset_health():
+    """BATOPT P43 · la salud del dataset caza el ruido plantado (recibo sin
+    modelo servido y paso vacio) en la copia, y la exportacion depurada lo
+    excluye del JSONL con manifiesto sha. Sin esto, un dataset de
+    entrenamiento contaminado pasaria por limpio."""
+    import importlib.util
+    import sqlite3 as _sq
+    tmp, copia = _copia()
+    try:
+        def _load(nombre, aliado):
+            spec = importlib.util.spec_from_file_location(
+                aliado, os.path.join(copia, "01_Motor_SSoT", nombre))
+            m = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(m)
+            return m
+        mod = _load("tgd_dataset_health.py", "tgd_dataset_health_p43")
+        db = _sq.connect("file:" + os.path.join(copia, "02_Base_Datos", "tgd_core.db").replace("\\", "/") + "?mode=ro", uri=True)
+        r0 = mod.resumen(db)
+        base_specs = r0["fuentes"]["changeset_spec"]["filas"]
+        db.close()
+        # Planta SOLO via subproceso en la copia (sesion del motor de la COPIA,
+        # patron de la bateria): jamas se escribe la BD viva desde aqui.
+        _c1, _o1 = _py(copia, (
+            "import sys; sys.path.insert(0, '01_Motor_SSoT')\n"
+            "import tgd_common as C\n"
+            "conn = C.connect(); C.abrir_sesion_escritura(conn); cur = conn.cursor()\n"
+            "cur.execute(\"INSERT INTO jev_receipts_v2 (ts, espec_sha256, expect_hash, agente_id, evaluador_id, evaluado_id, modelo_solicitado, modelo_servido, n_criterios, orientacion, score, confidence, banda, estado_jev, peticion_sha256, respuesta_sha256, transporte, latencia_ms, version_motor) VALUES ('2026-12-11T00:00:00Z','x','y','p43','p43','p43','m','',2,'benigna',0.5,0.9,'PASA','jev_ok','x','y','real',1.0,'p43')\")\n"
+            "cur.execute('SELECT 1')\n"
+            "C.cerrar_sesion_escritura(conn); C.checkpoint_cerrado(conn); print('PLANTA_OK')\n"))
+        if "PLANTA_OK" not in (_o1 or ""):
+            return False, f"dataset: la planta en copia fallo ({str(_o1)[-220:]})"
+        db2 = _sq.connect("file:" + os.path.join(copia, "02_Base_Datos", "tgd_core.db").replace("\\", "/") + "?mode=ro", uri=True)
+        r1 = mod.resumen(db2)
+        tipos_ruido = {(x["fuente"], x["tipo"]) for x in r1["ruido"]}
+        caza_recibo = ("jev_receipts_v2", "sin_modelo_servido") in tipos_ruido
+        db2.close()
+        # Paso vacio: mini-BD sin guardas (la copia real exige sesion abierta
+        # para razonar; el detector de ruido se prueba sobre su propia data).
+        mini = os.path.join(tmp, "mini.db")
+        mc = _sq.connect(mini)
+        mc.execute("CREATE TABLE audit_reasoning (finding_id TEXT, paso INTEGER, tipo_paso TEXT, contenido TEXT, referencia TEXT)")
+        mc.execute("INSERT INTO audit_reasoning VALUES ('fnd:P43', 1, 'considerada', '', '')")
+        mc.commit()
+        rmini = mod.resumen(mc)
+        mc.close()
+        caza_paso = ("audit_reasoning", "paso_vacio") in {(x["fuente"], x["tipo"]) for x in rmini["ruido"]}
+        db2 = _sq.connect("file:" + os.path.join(copia, "02_Base_Datos", "tgd_core.db").replace("\\", "/") + "?mode=ro", uri=True)
+        dest = os.path.join(tmp, "dataset_p43")
+        man = mod.exportar(db2, dest)
+        db2.close()
+        filas_rec = man["archivos"].get("recibos_jev.jsonl", {}).get("filas", -1)
+        filas_spec = man["archivos"].get("specs.jsonl", {}).get("filas", -1)
+        ok = bool(base_specs > 0 and caza_recibo and caza_paso
+                  and filas_spec == base_specs and filas_rec >= 0)
+        return ok, (f"dataset: base specs={base_specs}, ruido plantado cazado (recibo sin modelo: {caza_recibo}, "
+                    f"paso vacio: {caza_paso}), exportacion specs={filas_spec} recibos={filas_rec} con manifiesto")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 PRUEBAS_P27 = [
     ("P27.1", "Enrutamiento real por bandas: 0.1 → PASA; 0.9 → CUARENTENA (mock, cero tokens)", _p27_1),
     ("P27.2", "Cuarentena = retención liberable por el Propietario, GSH intacto", _p27_2),

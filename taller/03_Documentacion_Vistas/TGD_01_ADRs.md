@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `137791f32b6a20d821fd81716dd10062e529900cd3b805e42631b3cbc7613b57` · 238 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `274d3bf25e778eda1d33ef64772e387c3b3c46c58120dd542e884fdc69fe21ed` · 242 registros · 199 criterios verificables
 
 ## Índice
 
@@ -134,10 +134,12 @@
 | ADR-HQ-CHECK54-TREE | check_54 reusa el árbol AST cacheado (sin re-parsear el motor) | accepted | 0 |
 | ADR-HQ-CHECKPOINTS-PRELOAD | CHECKPOINTS: precarga única por verificar() (cobertura/artefactos/cuerpos/findings/rowids) | accepted | 0 |
 | ADR-HQ-CKPT-BISECT | Cobertura por bisect con excepcion de techo declarada | accepted | 0 |
+| ADR-HQ-DATASET-HEALTH | Salud del dataset de entrenamiento: auditoria de ruido y exportacion depurada versionada | accepted | 0 |
 | ADR-HQ-DELTA-GOB | Gobernanza del delta de la negativa controlada de escritura | accepted | 0 |
 | ADR-HQ-DEPS-CLI | tgd_deps: dependencias superiores/inferiores/horizontales para el agente antes de la spec | accepted | 0 |
 | ADR-HQ-DICT-JSON | Registros JSON estructurados fuera de la amnistía de tokens del diccionario | accepted | 0 |
 | ADR-HQ-DRILL-FRESH | Frescura visible del drill de restauración con alerta a 90 días | accepted | 0 |
+| ADR-HQ-ENCODING-CHECK | Detector de encoding en el arbol: caza UTF-16/mojibake antes del falso negativo | accepted | 0 |
 | ADR-HQ-EXTRAER-HASH | extraer_contrato reusa el hash AST cacheado (sin re-hashear) | accepted | 0 |
 | ADR-HQ-EXTRAER-TREE | extraer_contrato reusa el árbol AST cacheado (sin re-parsear) | accepted | 0 |
 | ADR-HQ-FAM-OVERLAP | Batería: familias f15/f16 solapadas con el pool (worker por PID) | accepted | 0 |
@@ -167,6 +169,7 @@
 | ADR-HQ-MOLDE-SYNC-BATOPT5 | Molde re-sincronizado tras JEV-CFG/honestidad (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT6 | Molde re-sincronizado tras flujo/auditoria accionable (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT7 | Molde re-sincronizado tras patrones/JEV visible (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT8 | Molde re-sincronizado tras encoding/proceso/dataset (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-V62 | Molde sincronizado con el motor mejorado V62 (hijo fresco 72/72, deuda cerrada) | accepted | 0 |
 | ADR-HQ-MOLDE-VIVO | Molde del instalador refrescado al motor vivo con deuda declarada (hijo 61/72 al nacer) | accepted | 0 |
 | ADR-HQ-MWG-TABLES | Tablas del frontend segun Modern Web Guidance (responsive-table): caption, region, scope y sticky | accepted | 0 |
@@ -184,6 +187,7 @@
 | ADR-HQ-PERFIL-AGNOSTICO | Checks de perfil: AGENTS-NUCLEO/HIJO-VERIFIED se adaptan al hijo agnóstico | accepted | 0 |
 | ADR-HQ-PERFIL-DOMINIO | Perfil agnóstico: A01/A03/CAP-01/CAP-05 NO_APLICA declarado (opt-in por meta) | accepted | 0 |
 | ADR-HQ-PRELOAD-MENOR | OBS-2 por sets precargados + file_sha256 con caché en proceso | accepted | 0 |
+| ADR-HQ-PROCESO-AGENTE | Proceso del agente obligatorio y ejecutable: checklist completa sin que el usuario tenga que pedirla | accepted | 0 |
 | ADR-HQ-PROOF-LINK | Reparación gobernada del enlace battery_proof↔estado | accepted | 0 |
 | ADR-HQ-PYCACHE-HASH | Batería: snapshot con bytecode hash-validado (PEP 552), nunca por timestamp | accepted | 0 |
 | ADR-HQ-RETIRE | Retiro event-sourced de declaraciones redundantes y escritor del check de escritura | accepted | 0 |
@@ -1474,6 +1478,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** _no_cubiertos precuenta inicios ordenados y maximo prefijo de fines (bisect) en vez de any lineal por fila: defect_log 0,17 -> 0,02 s, equivalencia exhaustiva 300 trials sinteticos y problemas [] identicos (sha 4f53cda1...). El Propietario autorizo el 2026-12-09 aumentar el techo en vez de reescribir el modulo: tgd_checkpoints.py pasa a limite_tamano 60000 y limite_exports 72 en LIMITES_POR_ARCHIVO, con esta decision como nota F13.
 
+## ADR-HQ-DATASET-HEALTH — Salud del dataset de entrenamiento: auditoria de ruido y exportacion depurada versionada
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Nuevo modulo tgd_dataset_health.py: audita en solo lectura la data que el taller ya construyo sin llamarla asi (2011 specs completas con su resultado, 2145 pasos de razonamiento sobre 525 hallazgos, 81 recibos del juez externo con score/confidence, 338 rechazos codificados, 569 propuestas de patron con motivo, 2514 hallazgos) y nombra el ruido con conteos: medido hoy, UNA sola clase real (110 hallazgos sin veredicto, 4.4%) y cero en todas las demas fuentes. Con --exportar escribe el dataset depurado (JSONL por fuente + manifiesto con sha256 por archivo y GSH) excluyendo el ruido con filtros declarados ? la salud se integra al checklist del proceso (tgd_proceso, seccion dataset_health). Caso de bateria P43 permanente (denominador 104->105, re-claveo de seleccion en tgd_testsel): ruido plantado en copia (recibo sin modelo servido via sesion del motor de la copia; paso vacio sobre mini-BD sin guardas) cazado por el auditor y excluido de la exportacion con manifiesto. Evaluacion completa (inventario, por que la estructura sirve para entrenar y mejoras propuestas: dedup por spec_sha, particion temporal, descontaminacion, balanceo, cierre del ruido en origen, versionado) en estado/HQ_234/DATASET_EVAL.md. La exportacion es de uso interno (contiene textos del proyecto): no es dato publico.
+
 ## ADR-HQ-DELTA-GOB — Gobernanza del delta de la negativa controlada de escritura
 
 **Estado:** accepted · **Fecha:** 2026-12-06 · **Dominio:** arquitectura
@@ -1497,6 +1507,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-06 · **Dominio:** arquitectura
 
 **Decisión.** El drill de restauración se muestra con días transcurridos desde el artefacto HG_DRILL_*.json más nuevo (mtime declarado), alerta ROJA si supera 90 días y ámbar entre 61 y 90, siempre con el sha256 del artefacto. La función drillState es pura para que el umbral se verifique con fecha simulada sin tocar la evidencia real.
+
+## ADR-HQ-ENCODING-CHECK — Detector de encoding en el arbol: caza UTF-16/mojibake antes del falso negativo
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Un falso negativo real de esta jornada (marcador con acento buscado como texto sobre un artefacto leido con otro codec) concluyo ?no esta? cuando si estaba: la comprobacion miente y nadie la nota. Nuevo modulo tgd_encoding_check.py que escanea el arbol (texto: BOM UTF-16, UTF-8 invalido, nulos, reemplazos U+FFFD y patrones de mojibake construidos por codepoints para no auto-detectarse) y sale con codigo 1 si hay hallazgos. Baseline medida en el arbol vivo: 13 hallazgos preexistentes declarados (mojibake historico en tgd_battery_f16 y su copia del molde, vistas generadas desde textos de decisiones con mojibake, measure_cwv y text.mjs) ? el detector los nombra; limpiarlos es slice posterior por archivo con su equivalencia. Caso de bateria P41 permanente (denominador 102->103, re-claveo de seleccion en tgd_testsel) y orden en la tarjeta de arranque: correrlo ANTES de afirmar un verificado por texto. contract_sync raiz para derivar la arista usa a tgd_common (canon de rutas).
 
 ## ADR-HQ-EXTRAER-HASH — extraer_contrato reusa el hash AST cacheado (sin re-hashear)
 
@@ -1672,6 +1688,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras deps/atlas/arbiter (#2148 tgd_deps, #2150 OBS-2 truncado, #2151-2154 revalidacion PATTERN, #2155 Atlas) (incluye lo de BATOPT #2138-#2146 y #2141 hardcopy+guardian, #2142 deriva, #2144 casos P37/P38, #2145 P38 sin-diario, #2146 frontend): los 93 modulos vivos + los 4 de genesis con sus parches de la genesis v2 intactos + frontend vivo (77 archivos). Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT8_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test 9/9, refuerzos R1-R8 VERDE y validate del hijo fresco 72/72 VERDE (dominio NO_APLICA declarado por perfil, exigible con PERFIL_EXIGIR_DOMINIO=1). Asi todo proyecto hijo nuevo nace con el motor actual y puede trabajar su propio dominio (p. ej. Rust) sin sembrar el del taller. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
 
+## ADR-HQ-MOLDE-SYNC-BATOPT8 — Molde re-sincronizado tras encoding/proceso/dataset (hijo fresco 72/72, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras deps/atlas/arbiter (#2148 tgd_deps, #2150 OBS-2 truncado, #2151-2154 revalidacion PATTERN, #2155 Atlas) (incluye lo de BATOPT #2138-#2146 y #2141 hardcopy+guardian, #2142 deriva, #2144 casos P37/P38, #2145 P38 sin-diario, #2146 frontend): los 93 modulos vivos + los 4 de genesis con sus parches de la genesis v2 intactos + frontend vivo (77 archivos). Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT9_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test 9/9, refuerzos R1-R8 VERDE y validate del hijo fresco 72/72 VERDE (dominio NO_APLICA declarado por perfil, exigible con PERFIL_EXIGIR_DOMINIO=1). Asi todo proyecto hijo nuevo nace con el motor actual y puede trabajar su propio dominio (p. ej. Rust) sin sembrar el del taller. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
+
 ## ADR-HQ-MOLDE-SYNC-V62 — Molde sincronizado con el motor mejorado V62 (hijo fresco 72/72, deuda cerrada)
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -1773,6 +1795,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** Dos cortes menores de la misma familia (no releer lo mismo): OBS-2 ejecutaba una subquery UNION por token del diario de derivaciones y recontaba las conexiones con una segunda query; ahora precarga la union de nodos una vez y acumula el conteo en su primer barrido (0,09s -> 0,01s medido). Y file_sha256 cachea por (ruta, mtime_ns, tamano) en proceso — mismo patron ya aceptado en _AST_CACHE: una reescritura cambia mtime o tamano y recomputa (sandbox: contenido mutado detectado, hash correcto). Sin cambio semantico en ninguno de los dos.
+
+## ADR-HQ-PROCESO-AGENTE — Proceso del agente obligatorio y ejecutable: checklist completa sin que el usuario tenga que pedirla
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Nuevo modulo tgd_proceso.py: una sola pasada nombra y mide TODOS los procesos del trabajo (ninguno se descarta ni se olvida): plantilla de prompt mejorado (objetivo/criterio/negativa/dependencias), plan atomico por slices, consulta de dependencias previa por archivo tocado, revision JEV (proveedor/modelo/configurado sin secretos), sandbox en copia antes de la puerta, negativas y ataques constantes (ultima bateria registrada y negativas acumuladas), suficiencia de ataques (denominador vivo de casos), revision de los propios tests y herramientas, limpieza de copias temporales que llenan el disco (inventario por edad; borrado solo con --limpiar-copias y solo >=7 dias), recordatorio de patrones segun el caso (formas del vault y drift vigilado por PATTERN), capacidades que faltan (lenguajes presentes sin extractor gobernado), deteccion de rechazos y correcciones (rechazos y abortados en BD), memoria y estrategias (handoff contra el GSH vivo), encoding del arbol, salud del dataset y herencia al molde (hashes vivo vs nucleo). Es consultiva por defecto (sale 0) y estricta con --estricto (sale 1 si algo queda PENDIENTE): la obligacion vive en la tarjeta de arranque, que ordena correrla ANTES de afirmar un cambio listo ? el mismo mecanismo sirve a un agente debil (le recuerda cada paso) y fuerza el procesamiento completo (inteligencia, memoria y parseo estrategico de la tarea) sin depender de que el usuario lo pida. Caso de bateria P42 (denominador 103->104, re-claveo de seleccion en tgd_testsel): inventario/limpieza solo-viejas y capacidad faltante tsx-react detectada en arbol fake. contract_sync raiz para derivar la arista usa del modulo nuevo a tgd_common.
 
 ## ADR-HQ-PROOF-LINK — Reparación gobernada del enlace battery_proof↔estado
 

@@ -1,0 +1,3 @@
+[CONFORME] instalacion fresca desde el nucleo REAL9 (molde8: encoding+proceso+dataset ya en nucleo): rc=0, micro-test 9/9, refuerzos VERDE, validate hijo 72/72 VERDE (gsh hijo bf277020b0e480a279e346e8f36c696b099824db4cd4345a757eacc42c7ed93b)
+[CONFORME] nucleo: 100 modulos (96 vivos + 4 genesis); hijo real sin encender (orden expresa); limpieza de copias temporales ejecutada con tgd_proceso --limpiar-copias (solo >=1 dia)
+BATERIA sandbox molde8 BATOPT: hijo-72/72

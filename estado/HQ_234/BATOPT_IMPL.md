@@ -368,3 +368,50 @@ Veredicto por hipotesis del Propietario, medido en vivo (no de memoria):
   del vault, validate/faro verdes al GSH vivo 137791f3?, CAP-02 gap honesto.
 - Cierre: validate 72/72 VERDE (GSH 137791f3?), faro 0.9809 publicable,
   build 99fc3090fa05f480 reproducible NO entrega.
+
+
+## Fase 10 (2026-12-11): encoding temprano, proceso obligatorio y dataset
+
+Pedido del Propietario, descompuesto en slices atomicos (cada uno con su
+sandbox en copia, su negativa y su medicion):
+
+- **#2174 E1 encoding**: `tgd_encoding_check.py` caza BOM UTF-16, UTF-8
+  invalido, nulos y mojibake (construido por codepoints para no
+  auto-detectarse; excluye los propios detectores y caches ocultas).
+  Baseline viva medida: **13 hallazgos preexistentes declarados** (f16 x20
+  en live+molde, vistas generadas desde textos con mojibake, measure_cwv,
+  text.mjs, 11_pruebas json) ? su limpieza queda como slice futuro por
+  archivo con su equivalencia; el detector ya los nombra todos.
+  Caso P41 (102->103) y orden en la tarjeta de arranque.
+- **#2175 P1 proceso del agente**: `tgd_proceso.py` nombra y mide los 16
+  procesos obligatorios sin que el usuario tenga que pedirlos ?
+  prompt mejorado, plan atomico, deps previo, JEV, sandbox en copia,
+  negativas/ataques constantes, suficiencia de ataques, revision de tests
+  y herramientas, limpieza de copias (inventario por edad; borrado solo
+  con flag explicito y solo >=7 dias por defecto), patrones segun el caso,
+  capacidades faltantes, rechazos/correcciones, memoria (handoff vs vivo),
+  encoding, salud del dataset y herencia al molde (hashes vivo vs nucleo).
+  Caso P42 (103->104). Corrida viva: 912 copias temporales inventariadas
+  (5 de >=7 dias; limpieza ejecutada >=1 dia tras cerrar las baterias).
+- **#2176 D1 dataset**: `tgd_dataset_health.py` ? salud medida en vivo
+  (specs 2011/0 ilegibles, pasos 2145/525 con 0 vacios, recibos 81/0 sin
+  modelo, rechazos 338/0 sin sha, propuestas 569/0 sin estado; UNICO ruido:
+  110 hallazgos sin veredicto = 4.4%) y exportacion depurada versionada
+  (`estado/DATASET_v1/`, manifiesto con sha por archivo). Caso P43
+  (104->105): ruido plantado cazado (recibo sin modelo via sesion de la
+  copia; paso vacio sobre mini-BD) y excluido de la exportacion.
+  Evaluacion completa y mejoras propuestas en `DATASET_EVAL.md`
+  (dedup por spec_sha, particion temporal, descontaminacion, balanceo,
+  cerrar el ruido en origen, versionado encadenado por manifiesto).
+- **#2177 molde8**: nucleo re-sincronizado (encoding/proceso/dataset);
+  hijo fresco temporal REAL9 72/72. Hijo real sin encender.
+- **FINAL17**: 105/105 pared 984.6s, suma pool 1630.4 worker-s, mediana 13.8s,
+  max 63.5s, 0 casos >120s; P41 15.7s, P42 3.9s, P43 10.4s conformes; log sha
+  19aa0485? Orden de cierre repetido: bateria -> artefactos desde VERDE ->
+  regen (re-ancla) -> validate FINAL VERDE sin mover GSH.
+- **Proceso en vivo** (al cierre): 14 de 16 sin pendiente bloqueante y 1
+  pendiente NOMBRADO: encoding baseline 13 (slice de limpieza por archivo
+  queda como trabajo futuro declarado, no escondido). herencia_molde OK
+  (96/96 modulos iguales), dataset_health INFO con conteos reales.
+- Cierre: validate 72/72 VERDE (GSH 274d3bf2?), faro 0.9809 publicable,
+  build ee611057ca66e222 reproducible NO entrega.

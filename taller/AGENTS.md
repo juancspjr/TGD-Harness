@@ -1,4 +1,4 @@
-> Firmada: 4cd9566c832525e9f5bb11b8
+> Firmada: 1f1a037a90ddec34c05476f9
 # AGENTS.md · Taller TGD · tarjeta de arranque (60 segundos)
 
 > Firmada por bloques: invariante (ley) · derivado (vista BD,
@@ -45,13 +45,13 @@ determinista: Chao1 `f1=0` AND mutation score 100%.
 La tarjeta CONSULTA, no ejecuta.
 <!-- BLOQUE_INVARIANTE_END -->
 
-<!-- BLOQUE_DERIVADO_BEGIN · generado:<C2> · gsh:137791f32b6a20d8… -->
+<!-- BLOQUE_DERIVADO_BEGIN · generado:<C2> · gsh:274d3bf25e778eda… -->
 # Estado vivo del taller — VISTA, no snapshot
 
-- **GSH**: `137791f32b6a20d821fd81716dd10062e529900cd3b805e42631b3cbc7613b57`
-- **Eslabones**: 2173 (2022 aplicados · 151 abortados leídos
+- **GSH**: `274d3bf25e778eda1d33ef64772e387c3b3c46c58120dd542e884fdc69fe21ed`
+- **Eslabones**: 2177 (2026 aplicados · 151 abortados leídos
   como spec)
-- **Criterios**: 314 (5 superseded) · **Contratos AST**: 93 · **Checks del gate**: 72 · **Disparadores**: 167
+- **Criterios**: 314 (5 superseded) · **Contratos AST**: 96 · **Checks del gate**: 72 · **Disparadores**: 167
 - **Deudas abiertas**: 9 · **Tareas pendientes**: 17
 - **Cobertura por check**: VERDE_PARCIAL por diseño — el check 54
   examina 66 de ~601 archivos (ventana contratable, ADR-069)
@@ -86,13 +86,15 @@ La tarjeta CONSULTA, no ejecuta.
   - `AGENTS-DOMINIO-C4` → runner: tgd_agents_card.py --check
     dominio (schema + runner por criterio)
 - **Extractores activos**: CAP:EXTRACTOR_CSV_STDLIB, CAP:EXTRACTOR_JSON_STDLIB, CAP:EXTRACTOR_MARKDOWN_STDLIB
-  (93 contratos Python; json/md/csv en canary)
+  (96 contratos Python; json/md/csv en canary)
 <!-- BLOQUE_DOMINIO_END -->
 
 ## Comandos (todos ejecutados o marcados NO_VERIFICADO)
 
 - `python3 -B 01_Motor_SSoT/tgd_validate.py | tail -3` — raíz y GSH
 - `python3 -B 01_Motor_SSoT/tgd_deps.py <nodo|archivo>` — dependencias SUPERIORES/INFERIORES/HORIZONTALES **antes** de escribir la spec (SUPERIORES va entero en impacto.nodos, ADR-031)
+- `python3 -B 01_Motor_SSoT/tgd_encoding_check.py` — encoding del arbol (UTF-16/mojibake) **antes** de afirmar un verificado por texto
+- `python3 -B 01_Motor_SSoT/tgd_proceso.py <archivos>` — checklist obligatoria del proceso (**antes** de afirmar un cambio listo)
 - `python3 -B 01_Motor_SSoT/tgd_preflight.py <spec.json>` — preflight
 - `python3 -B 01_Motor_SSoT/tgd_amend.py <spec.json> --expect-hash <GSH>` — enmienda
 - `python3 -B 06_Herramientas_Auditor/tgd_cierre_sesion.py --fase <F> --resguardo upload/` — cierre (C2 regenera el bloque derivado)

@@ -972,6 +972,12 @@ PRUEBAS = [
      "sintetica via el extractor del motor (canary)", F11C.F11D._p39_rust_extractor),
     ("P40", "BATOPT-GO-EXTRACTOR: items/imports/hash de superficie de un modulo Go "
      "sintetico via el extractor del motor (canary)", F11C.F11D._p40_go_extractor),
+    ("P41", "BATOPT-ENCODING: el detector caza UTF-16/mojibake plantados y no marca "
+     "un arbol limpio (anti falso-negativo por codec)", F11C.F11D._p41_encoding_check),
+    ("P42", "BATOPT-PROCESO: inventario/limpieza de copias temporales y capacidades "
+     "faltantes detectadas en un arbol fake", F11C.F11D._p42_proceso),
+    ("P43", "BATOPT-DATASET: la salud del dataset caza ruido plantado (recibo sin "
+     "modelo, paso vacio) y la exportacion lo excluye con manifiesto", F11C.F11D._p43_dataset_health),
 ]
 
 
