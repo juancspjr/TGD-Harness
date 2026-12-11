@@ -348,6 +348,11 @@ export function metrics(scope = 'parent') {
   const add = (m) => items.push({ schema: 'METRIC_V1', ...m });
 
   const mf = s.manifest;
+  // Artefacto del panel vigente (MAPA_AB mas reciente): los checks de conteo
+  // citan este archivo con su sha real; sin artefacto, nunca un verde inventado.
+  const mapaAb = latestArtifact('MAPA_AB_', '.json');
+  const mapaPath = mapaAb ? path.relative(WORKSPACE_ROOT, mapaAb.p).replaceAll('\\', '/') : null;
+  const mapaSha = mapaAb ? sha256File(mapaAb.p) : null;
   add({
     id: 'gsh', label: 'Global State Hash', value: s.gsh, display: `${s.gsh.slice(0, 12)}…`,
     check: {
@@ -368,7 +373,7 @@ export function metrics(scope = 'parent') {
     add({
       id: 'criteria', label: 'Criterios ejecutados', value: s.counts.criteria_executed,
       display: `${s.counts.criteria_executed ?? '—'}/${s.counts.criteria}`,
-      check: { code: 'PANEL-SSOT', status: s.counts.criteria_executed === s.counts.criteria ? 'green' : 'gap', detail: 'cada criterio con contraejemplo EJECUTADO; denominador vivo', artifact: scope === 'parent' ? evidenceInfo('estado/MAPA_AB_1897.json').path : null, sha256: scope === 'parent' ? evidenceInfo('estado/MAPA_AB_1897.json').sha256 : null },
+      check: { code: 'PANEL-SSOT', status: s.counts.criteria_executed === s.counts.criteria ? 'green' : 'gap', detail: 'cada criterio con contraejemplo EJECUTADO; denominador vivo', artifact: scope === 'parent' ? mapaPath : null, sha256: scope === 'parent' ? mapaSha : null },
       source: { kind: 'sql', ref: 'criteria (superseded_by si existe)' },
     });
   }
@@ -376,7 +381,7 @@ export function metrics(scope = 'parent') {
     add({
       id: 'capabilities', label: 'Capacidades COMPLETA', value: s.counts.capabilities_complete,
       display: `${s.counts.capabilities_complete}/${s.counts.capabilities}`,
-      check: { code: 'CAP-02', status: 'green', detail: 'COMPLETA exige >=1 criterio EJECUTADO y N/N en su cobertura', artifact: null, sha256: null },
+      check: { code: 'CAP-02', status: (s.counts.capabilities > 0 && s.counts.capabilities_complete === s.counts.capabilities) ? 'green' : 'gap', detail: 'COMPLETA exige >=1 criterio EJECUTADO y N/N en su cobertura', artifact: mapaPath, sha256: mapaSha },
       source: { kind: 'sql', ref: 'capabilities GROUP BY estado' },
     });
   }
@@ -390,7 +395,7 @@ export function metrics(scope = 'parent') {
     add({
       id: 'debts', label: 'Deudas abiertas', value: s.counts.debts_open,
       display: `${s.counts.debts_open} abiertas`,
-      check: { code: 'PANEL-SSOT', status: 'gap', detail: 'deuda declarada, no amnistiada; las del Propietario quedan diferidas', artifact: scope === 'parent' ? evidenceInfo('estado/MAPA_AB_1897.json').path : null, sha256: scope === 'parent' ? evidenceInfo('estado/MAPA_AB_1897.json').sha256 : null },
+      check: { code: 'PANEL-SSOT', status: 'gap', detail: 'deuda declarada, no amnistiada; las del Propietario quedan diferidas', artifact: scope === 'parent' ? mapaPath : null, sha256: scope === 'parent' ? mapaSha : null },
       source: { kind: 'sql', ref: "debts WHERE estado!='cerrada'" },
     });
   }
@@ -478,10 +483,23 @@ export function constitution() {
 
 export function status(scope = 'parent') {
   const s = snapshot(scope);
+  // JEV config gobernada (solo lectura, sin secretos): proveedor/modelo desde
+  // ssot_meta (meta_set por la puerta) o defaults del codigo; la llave JAMAS
+  // se sirve: solo se declara si el proceso la tiene en su entorno.
+  let mj = {};
+  try { mj = Object.fromEntries(all(scope, "SELECT key, value FROM ssot_meta WHERE key IN ('JEV_PROVEEDOR','JEV_MODELO','JEV_ENDPOINT')").map((r) => [r.key, r.value])); }
+  catch { mj = {}; }
   return {
     ok: s.ok, scope, gsh: s.gsh, changesets: s.counts?.changesets,
     chain_seq: s.chain_head?.seq || null,
     checkpoints: s.counts?.checkpoints || null,
+    jev: {
+      proveedor: mj.JEV_PROVEEDOR || 'openrouter (default del codigo)',
+      modelo: mj.JEV_MODELO || 'typesafe/jev-1.14 (default del codigo)',
+      endpoint: mj.JEV_ENDPOINT || 'https://openrouter.ai/api/alpha/decisions (default)',
+      configurado: Boolean(process.env.TGD_JEV_API_KEY || process.env.OPENROUTER_API_KEY),
+      clave: 'solo entorno del proceso del gateway/motor; nunca servida a la UI',
+    },
     at: new Date().toISOString(),
   };
 }

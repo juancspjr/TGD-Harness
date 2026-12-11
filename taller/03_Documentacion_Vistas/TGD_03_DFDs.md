@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010). Las figuras .mermaid acompañan a este documento en `mermaid/` (junto a esta vista) y su render exitoso valida que cada fuente parsea y cierra.
 >
-> GLOBAL_STATE_HASH: `53c1f000cbdcbe2d22d87cac59751d0502e1576e35bae8ab64d8c7d88773b058` · 100 rutas activas en figuras · 100 rutas activas en diccionario · 169 átomos · 70 registros de almacén
+> GLOBAL_STATE_HASH: `ec89675fc874e92dd542368466d7788b2b97ced50fb47bcac54d886b1f415c2b` · 100 rutas activas en figuras · 100 rutas activas en diccionario · 169 átomos · 70 registros de almacén
 
 ## Nivel 0 — el taller y su contexto
 
@@ -713,7 +713,7 @@ flowchart TB
 | tgd_taller_write | `file:09_PROMO_HUB/README.md` | `{"sha256": "d28066d445e9f4eae219019f6a75096f0ba3d354a9f9f2557f3b4a54e6d64bcc", "changeset_id": 2059, "motivo": "24?28 reglas, alineado con el descriptor y #1864", "ref_decision": "ADR-HQ-AUDIT-FIX"}` |
 | tgd_taller_write | `file:09_PROMO_HUB/descriptor_promo_hub_csv.json` | `{"sha256": "8e351a99400091fdd079414396802dd7790af65b12d73b5cae7ef0cc56541823", "changeset_id": 2059, "motivo": "t?tulo/descripci?n/nota 24?28 reglas", "ref_decision": "ADR-HQ-AUDIT-FIX"}` |
 | tgd_taller_write | `file:10_Frontend/README.md` | `{"sha256": "22fd50090265bce4115a61d7f1385780378083d8ae3ffd24353dac6dcc3220b7", "changeset_id": 2011, "motivo": "Negativa controlada H-Q: escritura directa cazada como ROJO y gobernada por la puerta", "ref_decision": "ADR-HQ-DELTA-GOB"}` |
-| tgd_taller_write | `file:10_Frontend/gateway/catalog.mjs` | `{"sha256": "e480c711b3a15416c4832565d04ac468e584f9c614a3fa2a20aceedd07c597f7", "changeset_id": 2165, "motivo": "CAP-02 derivado del conteo + artifact MAPA_AB vigente con sha real (criteria/debts igual)", "ref_decision": "ADR-HQ-HONESTIDAD-CHECKS"}` |
+| tgd_taller_write | `file:10_Frontend/gateway/catalog.mjs` | `{"sha256": "530a7b1ac4d077fe7a6c298a2cec0e0b729dca1b7c5701bebaf1d52ed3bf6688", "changeset_id": 2166, "motivo": "status(): resumen JEV (proveedor/modelo/configurado) sin secretos, desde ssot_meta + presencia de llave en entorno", "ref_decision": "ADR-HQ-JEV-CONFIG"}` |
 | tgd_taller_write | `file:10_Frontend/gateway/needs_state.mjs` | `{"sha256": "0db49db4dc3ad91fdf5fe688aa6f0ec050780aa54cc643c9785a252a597c5515", "changeset_id": 2022, "motivo": "historial usa sha de la evidencia de cada necesidad (o del changeset), no el sha global del plan; expone edge y evidencia", "ref_decision": "ADR-HQ-DRILL-FRESH"}` |
 | tgd_taller_write | `file:10_Frontend/gateway/registry.mjs` | `{"sha256": "c270cf96631d83ddee2c7cae7d9bd290cf3eec6ec2590a3c6d51d9ae8a22889b", "changeset_id": 2064, "motivo": "/api/proposals deriva solo campos declarados; ausencia = sin dato declarado", "ref_decision": "ADR-HQ-FRONTEND-CICLO"}` |
 | tgd_taller_write | `file:10_Frontend/gateway/server.mjs` | `{"sha256": "a803d8aea9fa20a110273ed8c1c01f65a2b8a35904ede41fac3a23e13d0f2205", "changeset_id": 2060, "motivo": "nivel derivado de kind proceso?nN; censo por nivel sin inventar ramas", "ref_decision": "ADR-HQ-AUDIT-FIX"}` |

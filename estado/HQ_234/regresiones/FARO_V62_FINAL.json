@@ -1,5 +1,5 @@
 {
- "gsh": "53c1f000cbdcbe2d22d87cac59751d0502e1576e35bae8ab64d8c7d88773b058",
+ "gsh": "ec89675fc874e92dd542368466d7788b2b97ced50fb47bcac54d886b1f415c2b",
  "indices": {
   "leyes": {
    "formula": "criteria EJECUTADO / total",
@@ -37,10 +37,10 @@
    "formula": "gate cumplimiento / checks",
    "fuente": "GATE_CHECKS",
    "base": 0.7049,
-   "actual": 0.0,
+   "actual": 1.0,
    "meta": 1.0,
-   "estado": "HISTORICO_SIN_GSH",
-   "gsh_archivo": "a6e7765929fd25ebf4574bf7c0a8d349a26911ebe238f9957839cfa38799ab86",
+   "estado": "ACTUAL",
+   "gsh_archivo": "ec89675fc874e92dd542368466d7788b2b97ced50fb47bcac54d886b1f415c2b",
    "anti_trampa": "bajar la clasificaci?n a declaraci?n o reutilizar un GATE_CHECKS de otro GSH"
   },
   "aserciones": {
@@ -55,7 +55,7 @@
    "formula": "findings con antes.log / total",
    "fuente": "audit_findings",
    "base": 0.1791,
-   "actual": 0.4062,
+   "actual": 0.4058,
    "meta": 1.0,
    "techo": {
     "id": "EXC-TECHO-EVIDENCIA-365-2027-12",
@@ -138,22 +138,19 @@
    "anti_trampa": "enlace vacio sin check"
   }
  },
- "compuesto": 0.0,
- "compuesto_publico": null,
- "publicable": false,
- "estado_publico": "ROJO",
+ "compuesto": 0.9809,
+ "compuesto_publico": 0.9809,
+ "publicable": true,
+ "estado_publico": "VERDE",
  "hard_gate": {
-  "motivos": [
-   "BATERIA_OTRO_GSH",
-   "JUEZ_HISTORICO"
-  ],
-  "validate_gsh": "53c1f000cbdcbe2d22d87cac59751d0502e1576e35bae8ab64d8c7d88773b058",
-  "bateria_gsh": "a6e7765929fd25ebf4574bf7c0a8d349a26911ebe238f9957839cfa38799ab86",
-  "juez_gsh": "a6e7765929fd25ebf4574bf7c0a8d349a26911ebe238f9957839cfa38799ab86",
+  "motivos": [],
+  "validate_gsh": "ec89675fc874e92dd542368466d7788b2b97ced50fb47bcac54d886b1f415c2b",
+  "bateria_gsh": "ec89675fc874e92dd542368466d7788b2b97ced50fb47bcac54d886b1f415c2b",
+  "juez_gsh": "ec89675fc874e92dd542368466d7788b2b97ced50fb47bcac54d886b1f415c2b",
   "excepciones_vencidas": [],
   "excepciones_invalidas": []
  },
- "cuello": "juez",
+ "cuello": "interconexion_criterios",
  "techo": {
   "id": "EXC-TECHO-EVIDENCIA-365-2027-12",
   "tipo": "techo_historico",

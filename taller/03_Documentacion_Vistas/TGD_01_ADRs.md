@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `53c1f000cbdcbe2d22d87cac59751d0502e1576e35bae8ab64d8c7d88773b058` · 229 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `ec89675fc874e92dd542368466d7788b2b97ced50fb47bcac54d886b1f415c2b` · 231 registros · 199 criterios verificables
 
 ## Índice
 
@@ -152,6 +152,7 @@
 | ADR-HQ-HASH-STREAM | Hashing canónico en streaming (mismos bytes, sin materializar el dump) | accepted | 0 |
 | ADR-HQ-HONESTIDAD-CHECKS | Sin checks fabricados: CAP-02 derivado con artefacto real, Sesion sin check inventado y propuestas paginadas | accepted | 0 |
 | ADR-HQ-IMPACT-1PASS | IMPACT-EVIDENCE en una pasada (sets precargados, spec parseada una vez) | accepted | 0 |
+| ADR-HQ-JEV-CONFIG | Proveedor y modelo de JEV gobernados por meta; la llave solo por entorno | accepted | 0 |
 | ADR-HQ-MEMO-RO | Memoización solo-lectura de hashes canónicos (snapshot + data_version) | accepted | 0 |
 | ADR-HQ-MICROTEST-FIX | Micro-test vivo: revisores en su fundación y E3c caza SQL en operación | accepted | 0 |
 | ADR-HQ-MODULO-RENAME | Nombre propio del check de escritura gobernada y reparación de arista | accepted | 0 |
@@ -160,6 +161,7 @@
 | ADR-HQ-MOLDE-SYNC-BATOPT2 | Molde re-sincronizado tras deps/atlas (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT3 | Molde re-sincronizado tras Rust (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT5 | Molde re-sincronizado tras JEV-CFG/honestidad (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-V62 | Molde sincronizado con el motor mejorado V62 (hijo fresco 72/72, deuda cerrada) | accepted | 0 |
 | ADR-HQ-MOLDE-VIVO | Molde del instalador refrescado al motor vivo con deuda declarada (hijo 61/72 al nacer) | accepted | 0 |
 | ADR-HQ-MWG-TABLES | Tablas del frontend segun Modern Web Guidance (responsive-table): caption, region, scope y sticky | accepted | 0 |
@@ -1573,6 +1575,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** tgd_instrument_check ejecutaba ~3.000 queries puntuales (una por changeset en contexto, otra en impacto, otra en cobertura) y parseaba cada spec dos veces: medido 1,54s de su tiempo en 2.278 executes. Ahora una sola precarga compartida (ids aplicados ordenados, set de sesiones, set de impact_analyses, specs parseadas una vez con centinela de ilegible) alimenta los tres checks, con firmas publicas intactas y ramas de error preservadas (ilegible: impacto salta, cobertura cuenta spec_ilegible). Sandbox: listas reales y plantadas (sin sesion, sin impacto, sin spec, spec corrupta) byte a byte identicas antes/despues; tiempo real 1,54s -> 0,29s.
 
+## ADR-HQ-JEV-CONFIG — Proveedor y modelo de JEV gobernados por meta; la llave solo por entorno
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El proveedor/modelo de JEV vivian como defaults en el codigo mas .env opcional (sin .env en el taller): cambiarlos exigia editar codigo sin rastro de configuracion. Ahora se gobiernan en ssot_meta (JEV_PROVEEDOR=openrouter, JEV_MODELO=typesafe/jev-1.14, JEV_ENDPOINT=decisions de OpenRouter — los valores de los 81 recibos reales registrados en jev_receipts_v2) y tgd_jev_api.cargar_env(conn) los lee con precedencia entorno > meta > .env > defaults. La llave SIGUE solo por entorno (TGD_JEV_API_KEY u OPENROUTER_API_KEY, ADR-082): jamas en la BD, jamas en el frontend. El status del gateway publica proveedor/modelo/configurado sin valores secretos. Verificado en copia: sin meta manda el default typesafe/jev-1.14, con meta manda la meta, y TGD_JEV_MODEL del entorno gana a ambas; regresion P27.4 (mock) conforme. Historico: el camino analogico z-ai-chat de las evaluaciones de noviembre ya no existe en el codigo (solo quedan sus filas); el modelo de decision vigente es el de typesafe.
+
 ## ADR-HQ-MEMO-RO — Memoización solo-lectura de hashes canónicos (snapshot + data_version)
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -1620,6 +1628,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
 
 **Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras deps/atlas/arbiter (#2148 tgd_deps, #2150 OBS-2 truncado, #2151-2154 revalidacion PATTERN, #2155 Atlas) (incluye lo de BATOPT #2138-#2146 y #2141 hardcopy+guardian, #2142 deriva, #2144 casos P37/P38, #2145 P38 sin-diario, #2146 frontend): los 93 modulos vivos + los 4 de genesis con sus parches de la genesis v2 intactos + frontend vivo (77 archivos). Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT5_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test 9/9, refuerzos R1-R8 VERDE y validate del hijo fresco 72/72 VERDE (dominio NO_APLICA declarado por perfil, exigible con PERFIL_EXIGIR_DOMINIO=1). Asi todo proyecto hijo nuevo nace con el motor actual y puede trabajar su propio dominio (p. ej. Rust) sin sembrar el del taller. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
+
+## ADR-HQ-MOLDE-SYNC-BATOPT5 — Molde re-sincronizado tras JEV-CFG/honestidad (hijo fresco 72/72, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras deps/atlas/arbiter (#2148 tgd_deps, #2150 OBS-2 truncado, #2151-2154 revalidacion PATTERN, #2155 Atlas) (incluye lo de BATOPT #2138-#2146 y #2141 hardcopy+guardian, #2142 deriva, #2144 casos P37/P38, #2145 P38 sin-diario, #2146 frontend): los 93 modulos vivos + los 4 de genesis con sus parches de la genesis v2 intactos + frontend vivo (77 archivos). Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT6_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test 9/9, refuerzos R1-R8 VERDE y validate del hijo fresco 72/72 VERDE (dominio NO_APLICA declarado por perfil, exigible con PERFIL_EXIGIR_DOMINIO=1). Asi todo proyecto hijo nuevo nace con el motor actual y puede trabajar su propio dominio (p. ej. Rust) sin sembrar el del taller. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
 
 ## ADR-HQ-MOLDE-SYNC-V62 — Molde sincronizado con el motor mejorado V62 (hijo fresco 72/72, deuda cerrada)
 

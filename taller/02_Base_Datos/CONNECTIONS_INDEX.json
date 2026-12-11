@@ -688,6 +688,7 @@
     "tgd_gate_classification.py": 1,
     "tgd_generate_estado.py": 3,
     "tgd_graph.py": 4,
+    "tgd_jev_api.py": 1,
     "tgd_manifest.py": 1,
     "tgd_memory.py": 1,
     "tgd_memory_compiler.py": 1,
@@ -1476,6 +1477,33 @@
    "tipo": "clave_ssot_meta"
   },
   {
+   "alimenta_gate": false,
+   "lectores": {
+    "tgd_jev_api.py": 11
+   },
+   "lectores_gate": [],
+   "productor": "JEV_ENDPOINT",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {
+    "tgd_jev_api.py": 3
+   },
+   "lectores_gate": [],
+   "productor": "JEV_MODELO",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {
+    "tgd_jev_api.py": 4
+   },
+   "lectores_gate": [],
+   "productor": "JEV_PROVEEDOR",
+   "tipo": "clave_ssot_meta"
+  },
+  {
    "alimenta_gate": true,
    "lectores": {
     "tgd_amend_ops.py": 2,
@@ -1820,8 +1848,8 @@
  "generado_por": "tgd_connections_index.py",
  "resumen": {
   "alimenta_gate": 39,
-  "productores": 161,
-  "sin_gate": 122
+  "productores": 164,
+  "sin_gate": 125
  },
  "umbral_grandfathering": {
   "changeset_id": 257,

@@ -1,0 +1,3 @@
+[CONFORME] instalacion fresca desde el nucleo REAL6 (molde5: JEV-CFG+honestidad ya en nucleo): rc=0, micro-test 9/9, refuerzos VERDE, validate hijo 72/72 VERDE (gsh hijo 7a91720bf1d2fc5ce5ef89db4582eb248b8456c13445e1636f080f28b5a86ce9)
+[CONFORME] nucleo: 97 modulos (93 vivos + 4 genesis); hijo real sin encender (orden expresa)
+BATERIA sandbox molde5 BATOPT: hijo-72/72

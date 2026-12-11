@@ -79,12 +79,17 @@ def version_motor() -> str:
     return "SCHEMA_V5+" + C.file_sha256(__file__)[:12]
 
 
-def cargar_env():
+def cargar_env(conn=None):
     """Lee .env de la raíz del paquete (formato KEY="valor"; sin dependencias
-    externas — parseo manual seguro, comillas y espacios tolerados)."""
+    externas — parseo manual seguro, comillas y espacios tolerados).
+    BATOPT JEV-CFG: proveedor/modelo/endpoint tambien se gobiernan en
+    ssot_meta (JEV_PROVEEDOR/JEV_MODELO/JEV_ENDPOINT, por meta_set en la
+    puerta). Precedencia: entorno > meta gobernada > .env > defaults del
+    codigo. La clave sigue SOLO desde el entorno (ADR-082), nunca de la BD."""
     cfg = {"TGD_JEV_ENDPOINT": "https://openrouter.ai/api/alpha/decisions",
            "TGD_JEV_API_KEY": "",
-           "TGD_JEV_MODEL": "typesafe/jev-1.14"}
+           "TGD_JEV_MODEL": "typesafe/jev-1.14",
+           "TGD_JEV_PROVEEDOR": "openrouter"}
     try:
         with open(ENV_PATH, encoding="utf-8") as f:
             for linea in f:
@@ -95,10 +100,24 @@ def cargar_env():
                 cfg[k.strip()] = v.strip().strip('"').strip("'")
     except OSError:
         pass  # sin .env: defaults
+    if conn is not None:
+        try:
+            for _k, _ck in (("JEV_PROVEEDOR", "TGD_JEV_PROVEEDOR"),
+                            ("JEV_MODELO", "TGD_JEV_MODEL"),
+                            ("JEV_ENDPOINT", "TGD_JEV_ENDPOINT")):
+                _fila = conn.execute("SELECT value FROM ssot_meta WHERE key=?", (_k,)).fetchone()
+                if _fila and _fila[0]:
+                    cfg[_ck] = _fila[0]
+        except Exception:
+            pass  # sin tabla/meta legible: defaults (capa de config fail-soft declarada)
     # ADR-082 (config point): la clave SOLO desde el entorno; jamas del .env ni de
-    # artefactos. Cambiar proveedor/modelo = editar estos defaults, no el codigo.
+    # artefactos ni de la BD. El entorno manda sobre meta y defaults.
     cfg["TGD_JEV_API_KEY"] = (os.environ.get("TGD_JEV_API_KEY")
                               or os.environ.get("OPENROUTER_API_KEY") or "")
+    if os.environ.get("TGD_JEV_MODEL"):
+        cfg["TGD_JEV_MODEL"] = os.environ["TGD_JEV_MODEL"]
+    if os.environ.get("TGD_JEV_ENDPOINT"):
+        cfg["TGD_JEV_ENDPOINT"] = os.environ["TGD_JEV_ENDPOINT"]
     if os.environ.get("TGD_JEV_TTL_S") is not None:
         cfg["TGD_JEV_TTL_S"] = os.environ["TGD_JEV_TTL_S"]
     return cfg
@@ -543,8 +562,8 @@ def main():
         peticion["protocolo"] = "JEV_DECISIONES_V2_SIN_RECEIPT"
         print(json.dumps(peticion, ensure_ascii=False, indent=1))
         return 0
-    cfg = cargar_env()
     conn_ro = C.connect(readonly=True)
+    cfg = cargar_env(conn_ro)
     try:
         try:
             with open(args.spec, encoding="utf-8") as f:

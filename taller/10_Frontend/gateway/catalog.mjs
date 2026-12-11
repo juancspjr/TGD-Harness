@@ -483,10 +483,23 @@ export function constitution() {
 
 export function status(scope = 'parent') {
   const s = snapshot(scope);
+  // JEV config gobernada (solo lectura, sin secretos): proveedor/modelo desde
+  // ssot_meta (meta_set por la puerta) o defaults del codigo; la llave JAMAS
+  // se sirve: solo se declara si el proceso la tiene en su entorno.
+  let mj = {};
+  try { mj = Object.fromEntries(all(scope, "SELECT key, value FROM ssot_meta WHERE key IN ('JEV_PROVEEDOR','JEV_MODELO','JEV_ENDPOINT')").map((r) => [r.key, r.value])); }
+  catch { mj = {}; }
   return {
     ok: s.ok, scope, gsh: s.gsh, changesets: s.counts?.changesets,
     chain_seq: s.chain_head?.seq || null,
     checkpoints: s.counts?.checkpoints || null,
+    jev: {
+      proveedor: mj.JEV_PROVEEDOR || 'openrouter (default del codigo)',
+      modelo: mj.JEV_MODELO || 'typesafe/jev-1.14 (default del codigo)',
+      endpoint: mj.JEV_ENDPOINT || 'https://openrouter.ai/api/alpha/decisions (default)',
+      configurado: Boolean(process.env.TGD_JEV_API_KEY || process.env.OPENROUTER_API_KEY),
+      clave: 'solo entorno del proceso del gateway/motor; nunca servida a la UI',
+    },
     at: new Date().toISOString(),
   };
 }

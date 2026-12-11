@@ -652,7 +652,7 @@ export function mount(host, ctx) {
     }).join('');
     metricsEl.querySelectorAll('[data-metric-id]').forEach((b) => b.addEventListener('click', () => {
       const m = snap.metrics.find((x) => x.id === b.dataset.metricId);
-      if (m) metricDrawer({ ...m, label: m.label, display: m.display, check: { code: m.id, status: m.status === 'red' ? 'red' : (m.status === 'warn' ? 'gap' : 'green'), detail: m.kind === 'live' ? 'métrica live' : 'snapshot de la BD', artifact: 'estado/FRONTEND_234', sha256: null } });
+      if (m) metricDrawer({ ...m });
     }));
   }
 

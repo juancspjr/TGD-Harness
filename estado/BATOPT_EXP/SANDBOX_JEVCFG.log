@@ -1,0 +1,5 @@
+copia sin meta -> con meta: ['SIN_META typesafe/jev-1.14 openrouter', 'CON_META modelo-sandbox-x openrouter']
+[CONFORME] precedencia: entorno > meta > defaults (defaults sin meta = typesafe/jev-1.14)
+[CONFORME] regresion P27.4 (mock JEV) via _worker: conforme=True segundos=3.528
+[CONFORME] configuracion JEV gobernada por meta con precedencia verificada y P27 intacto
+BATERIA sandbox JEV-CFG: 2/2 conformes

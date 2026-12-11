@@ -262,3 +262,31 @@ Veredicto por hipotesis del Propietario, medido en vivo (no de memoria):
    Recomendacion: no implementar escritura de secretos desde el frontend;
    si se quiere, un slice de solo-lectura de estado (proveedor/modelo/configurado)
    en Sesion/Configuracion, sin campos de clave.
+
+
+## Fase 6 (2026-12-11): JEV gobernado, gateway reiniciado, FINAL13
+
+- **#2166 JEV-CFG**: proveedor/modelo/endpoint en ssot_meta por meta_set
+  (openrouter / typesafe/jev-1.14 / decisions, valores de los 81 recibos
+  reales); cargar_env(conn) con precedencia entorno > meta > .env > defaults;
+  la llave SOLO por entorno (TGD_JEV_API_KEY u OPENROUTER_API_KEY, ya presente
+  y verificada por nombre sin exponer valor). Sandbox en copia: sin meta
+  default typesafe, con meta modelo-sandbox-x, entorno gana a la meta;
+  regresion P27.4 conforme. callers cableados (main y jev_auto con su conexion;
+  la bateria mock sigue sin conexion por diseno). Status del gateway publica
+  el resumen sin secretos. El camino analogico z-ai-chat ya no existe en el
+  codigo (solo quedan sus filas historicas de noviembre).
+- **#2167 molde5**: nucleo re-sincronizado (JEV-CFG+honestidad incluidos);
+  instalacion fresca temporal REAL6 72/72. Hijo real sin encender.
+- **Gateway reiniciado** (orden del Propietario, PID nuevo verificado):
+  CAP-02 ya se ve en vivo como gap 22/23 con artifact MAPA_AB_2167 y sha real;
+  status jev configurado true sin secretos; Sesion fresca (ultimo evento ==
+  ultima fila real de la BD; sin eventos nuevos entre acciones gobernadas,
+  el mecanismo SSE/poll no tiene atraso medido).
+- **FINAL13**: 102/102 pared 862.0s, suma pool 1396.4 worker-s, mediana 10.4s,
+  max 57.6s, 0 casos >120s, log sha 922f572e? Orden de cierre correcto:
+  bateria -> artefactos desde validate VERDE -> regen (re-ancla) -> validate
+  FINAL VERDE sin mover GSH. Gateway: validate 72/72 VERDE gsh ec89675f?,
+  faro 0.9809 publicable (artifact FARO_V62_FINAL.json raiz de estado).
+- Cierre: validate 72/72 VERDE (GSH ec89675f?), faro 0.9809 publicable,
+  build ce1bd086832f16db reproducible NO entrega.

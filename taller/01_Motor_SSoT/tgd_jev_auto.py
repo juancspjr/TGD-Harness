@@ -49,7 +49,7 @@ def auto_advisory(conn, spec_texto, espec_sha256, expect_hash, agente_id, ttl_s=
         return {**actual, "auto": "sin_clave"}
     try:
         import tgd_jev_api as _api
-        cfg = _api.cargar_env()
+        cfg = _api.cargar_env(conn)
         if ttl_s is None:
             ttl_s = os.environ.get("TGD_JEV_TTL_S")
         if ttl_s is not None:
