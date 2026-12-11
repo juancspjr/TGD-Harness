@@ -1,0 +1,4 @@
+[CONFORME] CLI --benchmark-impacto: declarado P=0.671 R=0.6456 F1=0.5996; top50 F1=0.2176; vacio 0; n_evaluados=157
+[CONFORME] P44 en snapshot conforme (re-claveo F4b en tgd_testsel; primer amend aborto CACHE_KEY_AMBIGUOUS fail-closed con rollback limpio)
+[CONFORME] segundo amend aborto FILE_TOO_LARGE (tgd_battery.py 61180B > 61000B) con rollback limpio; excepcion de techo declarada en LIMITES_POR_ARCHIVO (62000, patron S3) en este mismo slice; log nuevo BENCHIMP3
+BATERIA sandbox BENCHIMP3: 3/3 conformes

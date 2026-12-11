@@ -1,0 +1,4 @@
+[CONFORME] CLIs en vivo con el motor editado: patron test=11 (frecuente=0 memoria=0 vacio=0: formas nuevas no vistas en train); razonamiento markov1=1.0 n=331 vs frecuente=0.0121 (tuberia fija declarada); solape proxy prevalencia=0.4 pares=130 siempre_disjunto=0.6
+[CONFORME] prototipo independiente previo (SQL ro): razonamiento y patron coinciden; el solape con nodos ubicuos daba prevalencia 0.89 (no discrimina) y se corrigio a nodo raro <=5% en train antes de implementar
+[CONFORME] P47 en snapshot: conforme (5.5s); denominador 108->109 con re-claveo G en tgd_testsel
+BATERIA sandbox G: 3/3 conformes

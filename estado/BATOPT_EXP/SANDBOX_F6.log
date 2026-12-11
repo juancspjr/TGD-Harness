@@ -1,0 +1,4 @@
+[CONFORME] prototipo en snapshot: preflight converge citando impacto, amend COMMIT y ssot_meta con ocupacion:agente-p46@test:motor persistida dentro de la TX
+[CONFORME] P46 en snapshot: A declara rc=0 persiste=True; B mismo nodo otro carril rc=1 PREFLIGHT_OCUPACION_SOLAPADA; C disjunta rc=0 (17.0s)
+[CONFORME] muros cazados y declarados en el slice: tgd_preflight 61123B>59392 y tgd_battery_f11d 59269B>57344 -> excepciones de tamano en LIMITES_POR_ARCHIVO (62000) patron S3/F4b; denominador 107->108 con re-claveo F6
+BATERIA sandbox F6: 3/3 conformes

@@ -1,0 +1,3 @@
+[CONFORME] export de prueba con el motor editado: evaluaciones_jev=6 filas (13-7), manifiesto jev_sin_score_excluidos=7, rutas_post_redaccion=0
+[CONFORME] P43 en snapshot actualizada: conforme con jev_sin_score_excluidos==conteo SQL en la copia (7==7), 6.5s
+BATERIA sandbox F4C: 2/2 conformes

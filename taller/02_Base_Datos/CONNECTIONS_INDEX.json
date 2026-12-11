@@ -28,7 +28,7 @@
     "tgd_audit.py": 1,
     "tgd_context_judge.py": 1,
     "tgd_cycle_audit.py": 1,
-    "tgd_dataset_health.py": 5,
+    "tgd_dataset_health.py": 6,
     "tgd_diagnostic_check.py": 2,
     "tgd_generate_estado.py": 2,
     "tgd_generate_views.py": 1
@@ -181,9 +181,10 @@
   {
    "alimenta_gate": true,
    "lectores": {
+    "tgd_battery_f11d.py": 3,
     "tgd_capability_check.py": 2,
     "tgd_common.py": 1,
-    "tgd_dataset_health.py": 6,
+    "tgd_dataset_health.py": 7,
     "tgd_diagnostic_check.py": 2,
     "tgd_generate_estado.py": 1,
     "tgd_graph.py": 1,
@@ -209,7 +210,7 @@
     "tgd_battery.py": 1,
     "tgd_battery_f10.py": 7,
     "tgd_battery_f11b.py": 1,
-    "tgd_battery_f11d.py": 2,
+    "tgd_battery_f11d.py": 6,
     "tgd_battery_f15.py": 1,
     "tgd_battery_f8.py": 7,
     "tgd_battery_f9.py": 7,
@@ -219,7 +220,7 @@
     "tgd_checks_v2.py": 4,
     "tgd_ciclo.py": 4,
     "tgd_connections_check.py": 1,
-    "tgd_dataset_health.py": 6,
+    "tgd_dataset_health.py": 8,
     "tgd_diagnostic_check.py": 8,
     "tgd_doc_status.py": 1,
     "tgd_estado.py": 2,
@@ -370,6 +371,7 @@
     "tgd_amend.py": 1,
     "tgd_amend_ops.py": 7,
     "tgd_battery_f11.py": 3,
+    "tgd_battery_f11d.py": 1,
     "tgd_battery_f16.py": 2,
     "tgd_broker.py": 1,
     "tgd_check_54.py": 1,
@@ -575,6 +577,7 @@
   {
    "alimenta_gate": false,
    "lectores": {
+    "tgd_dataset_health.py": 2,
     "tgd_instrument_check.py": 1,
     "tgd_instrument_write.py": 1
    },
@@ -585,8 +588,8 @@
   {
    "alimenta_gate": false,
    "lectores": {
-    "tgd_battery_f11d.py": 1,
-    "tgd_dataset_health.py": 3,
+    "tgd_battery_f11d.py": 2,
+    "tgd_dataset_health.py": 4,
     "tgd_generate_estado.py": 1,
     "tgd_generate_project_docs.py": 2
    },
@@ -677,7 +680,7 @@
     "tgd_anchor.py": 2,
     "tgd_audit.py": 1,
     "tgd_battery.py": 2,
-    "tgd_battery_f11d.py": 1,
+    "tgd_battery_f11d.py": 2,
     "tgd_battery_f15.py": 2,
     "tgd_battery_f16.py": 1,
     "tgd_capability_check.py": 7,
@@ -710,7 +713,7 @@
     "tgd_orchestrator.py": 1,
     "tgd_panel_check.py": 1,
     "tgd_pattern_arbiter.py": 3,
-    "tgd_preflight.py": 1,
+    "tgd_preflight.py": 2,
     "tgd_proceso.py": 1,
     "tgd_restore.py": 1,
     "tgd_sanitize.py": 1,
@@ -801,7 +804,7 @@
    "lectores": {
     "tgd_battery_f16.py": 6,
     "tgd_battery_f8.py": 1,
-    "tgd_dataset_health.py": 1,
+    "tgd_dataset_health.py": 2,
     "tgd_generate_estado.py": 5,
     "tgd_generate_views.py": 1,
     "tgd_memory.py": 2,

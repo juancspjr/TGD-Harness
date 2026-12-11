@@ -209,17 +209,249 @@ def benchmark_base(conn):
     }
 
 
-def exportar(conn, destino):
-    """Exporta el dataset depurado (JSONL por fuente + manifiesto con sha).
+def benchmark_impacto(conn):
+    """Linea base de prediccion de impacto SIN entrenar (F4): entrada spec,
+    salida conjunto de nodos de impact_analyses. Baselines: vacio, lo
+    declarado en la propia spec (impacto.nodos), pistas de las operaciones
+    (ids/rutas que la spec nombra) y los 50 nodos mas frecuentes del train.
+    Macro P/R/F1 solo sobre test CON oro declarado (sin filas de impacto
+    no hay verdad que medir); el recall es el error caro (declarar de
+    menos). Split temporal 80/20 por orden de changeset, como adjudicacion."""
+    from collections import Counter
+    cur = conn.cursor()
+    vistos, pares = set(), []
+    for cid, sha, sj in cur.execute(
+            "SELECT changeset_id, spec_sha256, spec_json FROM changeset_spec ORDER BY changeset_id"):
+        if sha in vistos:
+            continue
+        vistos.add(sha)
+        try:
+            pares.append((cid, json.loads(sj)))
+        except Exception:
+            continue
+    estados = {r[0]: r[1] for r in cur.execute("SELECT id, estado FROM changesets")}
+    pares = [(cid, o) for cid, o in pares if estados.get(cid) in ("aplicado", "abortado")]
+    oro = {}
+    try:
+        for cid, nodo in cur.execute("SELECT changeset_id, nodo FROM impact_analyses"):
+            oro.setdefault(cid, set()).add(nodo)
+    except Exception:
+        pass
+    corte = int(len(pares) * 0.8)
+    train, test = pares[:corte], pares[corte:]
+    freq = Counter()
+    for cid, _o in train:
+        for n in oro.get(cid, ()):
+            freq[n] += 1
+    top50 = {n for n, _c in freq.most_common(50)}
 
+    def _decl(o):
+        return set(((o.get("impacto") or {}).get("nodos") or [])) if isinstance(o, dict) else set()
+
+    def _ops(o):
+        s = set()
+        if isinstance(o, dict):
+            for op in (o.get("operations") or []):
+                if isinstance(op, dict):
+                    for k in ("path", "ruta", "registro", "id", "destino", "origen"):
+                        if isinstance(op.get(k), str):
+                            s.add(op[k])
+        return s
+
+    def _macro(pred):
+        P = R = F = 0.0
+        n = 0
+        for cid, o in test:
+            g = oro.get(cid, set())
+            if not g:
+                continue
+            p = pred(cid, o)
+            n += 1
+            tp = len(p & g)
+            prec = tp / len(p) if p else 0.0
+            rec = tp / len(g) if g else 0.0
+            P += prec
+            R += rec
+            F += (2 * prec * rec / (prec + rec)) if (prec + rec) > 0 else 0.0
+        return {"precision": round(P / n, 4) if n else 0.0,
+                "recall": round(R / n, 4) if n else 0.0,
+                "f1": round(F / n, 4) if n else 0.0, "n_evaluados": n}
+    return {"split": {"train": corte, "test": len(test),
+                      "corte_changeset_id": test[0][0] if test else None},
+            "vacio": _macro(lambda cid, o: set()),
+            "declarado_en_spec": _macro(lambda cid, o: _decl(o)),
+            "pistas_en_operaciones": _macro(lambda cid, o: _ops(o)),
+            "top50_frecuentes_train": _macro(lambda cid, o: set(top50))}
+
+
+def benchmark_patron(conn):
+    """Linea base de extraccion de forma SIN entrenar (F4): entrada =
+    patron_id de una forma activa, salida = su canonical_shape. Split
+    temporal por first_seen_cs (80/20). Baselines: vacio (0), forma mas
+    frecuente del train, y memoria por patron_id (la forma que ese patron
+    tenia en el train; mide estabilidad, no generalizacion). Universo
+    chico y declarado: son decenas de formas, no miles de ejemplos."""
+    cur = conn.cursor()
+    try:
+        filas = cur.execute(
+            "SELECT patron_id, canonical_shape, COALESCE(first_seen_cs,0) FROM system_patterns "
+            "WHERE estado='active' AND canonical_shape IS NOT NULL ORDER BY COALESCE(first_seen_cs,0), patron_id").fetchall()
+    except Exception:
+        filas = []
+    corte = int(len(filas) * 0.8)
+    train, test = filas[:corte], filas[corte:]
+    from collections import Counter
+    frec = Counter(s for _p, s, _f in train)
+    top = frec.most_common(1)[0][0] if frec else None
+    mem = {}
+    for p, s, _f in train:
+        mem[p] = s
+
+    def _acc(pred):
+        ok = sum(1 for p, s, _f in test if pred(p) == s)
+        return round(ok / len(test), 4) if test else 0.0
+    return {"split": {"train": corte, "test": len(test)},
+            "vacio": 0.0,
+            "mas_frecuente_train": _acc(lambda p: top),
+            "memoria_por_patron": _acc(lambda p: mem.get(p, top))}
+
+
+def benchmark_razonamiento(conn):
+    """Linea base de siguiente paso SIN entrenar (F4): entrada = secuencia
+    de tipos del hallazgo hasta el paso k, salida = tipo del paso k+1.
+    Baselines: tipo mas frecuente del train y Markov-1 (transicion mas
+    frecuente). CAVEAT declarado: el flujo de auditoria es una tuberia
+    fija (considerada->evidencia->elegida->resultado), asi que Markov-1
+    roza el techo por construccion de la plantilla, no por virtud del
+    modelo — el numero mide la plantilla, no una capacidad transferible.
+    Split temporal por orden de primera aparicion del hallazgo."""
+    from collections import Counter, defaultdict
+    cur = conn.cursor()
+    seqs, orden, vistos = defaultdict(list), [], set()
+    try:
+        filas = cur.execute("SELECT finding_id, tipo_paso FROM audit_reasoning "
+                            "ORDER BY razon_id").fetchall()
+    except Exception:
+        filas = []
+    for fid, tipo in filas:
+        seqs[fid].append(tipo)
+        if fid not in vistos:
+            vistos.add(fid)
+            orden.append(fid)
+    corte = int(len(orden) * 0.8)
+    train = [seqs[f] for f in orden[:corte]]
+    test = [seqs[f] for f in orden[corte:]]
+    glob = Counter(t for s in train for t in s)
+    top = glob.most_common(1)[0][0] if glob else None
+    trans = defaultdict(Counter)
+    for s in train:
+        for a, b in zip(s, s[1:]):
+            trans[a][b] += 1
+
+    def _acc(mode):
+        ok = n = 0
+        for s in test:
+            for a, b in zip(s, s[1:]):
+                n += 1
+                pred = top if mode == "frecuente" else (
+                    trans[a].most_common(1)[0][0] if trans.get(a) else top)
+                ok += int(pred == b)
+        return {"accuracy": round(ok / n, 4) if n else 0.0, "n_transiciones": n}
+    return {"split": {"train": corte, "test": len(test)},
+            "mas_frecuente": _acc("frecuente"), "markov1": _acc("markov"),
+            "nota": "flujo de auditoria es tuberia fija: markov1 ~1.0 mide la plantilla, no transferencia"}
+
+
+def benchmark_solape(conn):
+    """Proxy declarado del benchmark de solape (F6): aun no hay ocupaciones
+    historicas etiquetadas (el registro nace con F6), asi que la etiqueta
+    proxy es 'comparten un nodo de impacto RARO' (frecuencia en train <=5%
+    de los ids): los nodos ubicuos (tgd_taller_write y similares) solapan
+    casi todo y no discriminan. Pares = changesets aplicados consecutivos
+    con impacto, split temporal por id. Baselines: siempre-disjunto y
+    memoria de pares exactos del train. Cuando el registro de ocupaciones
+    acumule declaraciones reales, la etiqueta pasa a ser declaracion contra
+    declaracion y este proxy se retira."""
+    from collections import Counter, defaultdict
+    cur = conn.cursor()
+    imp = defaultdict(set)
+    try:
+        for cid, nodo in cur.execute(
+                "SELECT changeset_id, nodo FROM impact_analyses WHERE changeset_id IN "
+                "(SELECT id FROM changesets WHERE estado='aplicado')"):
+            imp[cid].add(nodo)
+    except Exception:
+        pass
+    ids = sorted(imp)
+    corte = ids[int(len(ids) * 0.8)] if ids else None
+    train_ids = [i for i in ids if corte is None or i < corte]
+    test_ids = [i for i in ids if corte is not None and i >= corte]
+    freq = Counter()
+    for cid in train_ids:
+        for n in imp[cid]:
+            freq[n] += 1
+    raros = {n for n, c in freq.items() if train_ids and c <= 0.05 * len(train_ids)}
+
+    def _etiqueta(a, b):
+        return bool((imp[a] & imp[b]) & raros)
+    pares_test = [(a, b) for a, b in zip(test_ids, test_ids[1:])]
+    pares_train = {(a, b): _etiqueta(a, b) for a, b in zip(train_ids, train_ids[1:])}
+    ok0 = sum(1 for a, b in pares_test if not _etiqueta(a, b))
+    okm = sum(1 for a, b in pares_test if pares_train.get((a, b), False) == _etiqueta(a, b))
+    n = len(pares_test)
+    return {"split": {"train_ids": len(train_ids), "test_pares": n, "corte_changeset_id": corte},
+            "prevalencia_duro_raro": round(sum(1 for a, b in pares_test if _etiqueta(a, b)) / n, 4) if n else 0.0,
+            "siempre_disjunto": {"accuracy": round(ok0 / n, 4) if n else 0.0},
+            "memoria_pares": {"accuracy": round(okm / n, 4) if n else 0.0},
+            "nota": "proxy por nodo raro; la etiqueta real sera declaracion contra declaracion (F6)"}
+
+
+FORMATOS_EXPORT = ("jsonl", "json", "csv")
+
+
+def _serializar(filas, formato):
+    """Serializa filas (dicts ya redactados) al formato pedido (stdlib)."""
+    if formato == "jsonl":
+        lineas = [json.dumps(f, ensure_ascii=False, sort_keys=True) for f in filas]
+        return ("\n".join(lineas) + ("\n" if lineas else "")).encode("utf-8")
+    if formato == "json":
+        return (json.dumps(filas, ensure_ascii=False, indent=1, sort_keys=True) + "\n").encode("utf-8")
+    if formato == "csv":
+        import csv as _csv
+        import io as _io
+        columnas = []
+        for f in filas:
+            for k in f:
+                if k not in columnas:
+                    columnas.append(k)
+        buf = _io.StringIO()
+        w = _csv.writer(buf, lineterminator="\n")
+        if columnas:
+            w.writerow(columnas)
+            for f in filas:
+                w.writerow([("" if f.get(k) is None else
+                             json.dumps(f.get(k), ensure_ascii=False, sort_keys=True)
+                             if isinstance(f.get(k), (dict, list)) else f.get(k))
+                            for k in columnas])
+        return buf.getvalue().encode("utf-8")
+    raise ValueError(f"formato no soportado: {formato!r} (usar {FORMATOS_EXPORT})")
+
+
+def exportar(conn, destino, formato="jsonl"):
+    """Exporta el dataset depurado (por fuente + manifiesto con sha).
+
+    Formatos (stdlib): jsonl (1 objeto/linea), json (array unico) y csv
+    (columnas union de claves; dicts/listas como JSON en la celda).
     Filtros de ruido declarados (fuera del dataset): specs ilegibles, pasos
-    vacios, recibos sin modelo servido, evaluaciones contradictorias,
-    rechazos sin spec_sha256, propuestas sin estado, hallazgos sin veredicto.
-    `antes`/`despues` de hallazgos se excluyen por tamano (queda su hash)."""
+    vacios, recibos sin modelo servido, evaluaciones contradictorias o sin
+    score, rechazos sin spec_sha256, propuestas sin estado, hallazgos sin
+    veredicto. `antes`/`despues` de hallazgos se excluyen por tamano."""
+    if formato not in FORMATOS_EXPORT:
+        raise ValueError(f"formato no soportado: {formato!r} (usar {FORMATOS_EXPORT})")
     cur = conn.cursor()
     res = resumen(conn)
     os.makedirs(destino, exist_ok=True)
-    manifiesto = {"generado": datetime.now(timezone.utc).isoformat(),
+    manifiesto = {"generado": datetime.now(timezone.utc).isoformat(), "formato": formato,
                   "gsh": None, "archivos": {}, "filtros_ruido": res["ruido"]}
     try:
         manifiesto["gsh"] = cur.execute(
@@ -230,13 +462,16 @@ def exportar(conn, destino):
     _contador_rutas = [0]
 
     def volcar(nombre, filas):
+        # El nombre llega con extension legada (.jsonl): la base es lo que
+        # cuenta; la extension final la manda el formato pedido.
+        base = nombre[:-6] if nombre.endswith(".jsonl") else nombre
+        nombre = f"{base}.{formato}"
         ruta = os.path.join(destino, nombre)
         filas = [_redactar(f, _contador_rutas) for f in filas]
-        lineas = [json.dumps(f, ensure_ascii=False, sort_keys=True) for f in filas]
-        datos = ("\n".join(lineas) + ("\n" if lineas else "")).encode("utf-8")
+        datos = _serializar(filas, formato)
         with open(ruta, "wb") as f:
             f.write(datos)
-        manifiesto["archivos"][nombre] = {"filas": len(lineas),
+        manifiesto["archivos"][nombre] = {"filas": len(filas),
                                           "sha256": hashlib.sha256(datos).hexdigest()}
 
     specs, vistos_sha = [], set()
@@ -309,11 +544,17 @@ def exportar(conn, destino):
         for r in cur.execute("SELECT ts, espec_sha256, agente_id, modelo_solicitado, modelo_servido, "
                              "n_criterios, score, confidence, banda FROM jev_receipts_v2 "
                              "WHERE coalesce(modelo_servido,'')<>'' ORDER BY id")])
+    # F4c: las evaluaciones sin score (juez no disponible, p. ej. APROBADO
+    # legado sin puntuar) son veneno como etiqueta positiva: fuera del
+    # export, con conteo en el manifiesto (nunca entrenar sobre ellas).
+    manifiesto["jev_sin_score_excluidos"] = cur.execute(
+        "SELECT COUNT(*) FROM jev_evaluations WHERE score IS NULL").fetchone()[0]
     volcar("evaluaciones_jev.jsonl", [
         {"ts": r[0], "spec_sha256": r[1], "veredicto": r[2], "score": r[3], "banda": r[4],
          "modelo": r[5], "estado_jev": r[6]}
         for r in cur.execute("SELECT ts, spec_sha256, veredicto, score, banda, modelo, estado_jev "
-                             "FROM jev_evaluations WHERE NOT (score IS NOT NULL AND banda='JEV_NO_DISPONIBLE') ORDER BY id")])
+                             "FROM jev_evaluations WHERE score IS NOT NULL "
+                             "AND NOT (score IS NOT NULL AND banda='JEV_NO_DISPONIBLE') ORDER BY id")])
     volcar("rechazos_preflight.jsonl", [
         {"ts": r[0], "code": r[1], "detalle": r[2], "agente_id": r[3], "spec_sha256": r[4]}
         for r in cur.execute("SELECT ts, code, detalle, agente_id, spec_sha256 FROM preflight_rejects "
@@ -346,8 +587,18 @@ def exportar(conn, destino):
 def main():
     ap = argparse.ArgumentParser(description="salud del dataset de entrenamiento en la BD (solo lectura)")
     ap.add_argument("--json", action="store_true")
-    ap.add_argument("--exportar", metavar="DIR", help="exporta el dataset depurado a DIR (JSONL + manifiesto)")
+    ap.add_argument("--exportar", metavar="DIR", help="exporta el dataset depurado a DIR (manifiesto + archivos por fuente)")
+    ap.add_argument("--formato", default="jsonl", choices=FORMATOS_EXPORT,
+                    help="formato de los archivos exportados (default jsonl)")
     ap.add_argument("--benchmark", action="store_true", help="benchmark base sin entrenar (reglas simples, split temporal)")
+    ap.add_argument("--benchmark-impacto", action="store_true",
+                    help="benchmark de prediccion de impacto sin entrenar (macro P/R/F1 sobre el test con oro)")
+    ap.add_argument("--benchmark-patron", action="store_true",
+                    help="benchmark de extraccion de forma (vacio/frecuente/memoria por patron)")
+    ap.add_argument("--benchmark-razonamiento", action="store_true",
+                    help="benchmark de siguiente paso de razonamiento (frecuente/markov1)")
+    ap.add_argument("--benchmark-solape", action="store_true",
+                    help="benchmark proxy de solape por nodo raro (siempre-disjunto/memoria)")
     a = ap.parse_args()
     conn = C.connect(readonly=True)
     try:
@@ -362,9 +613,33 @@ def main():
                     print(f"  {nombre}: accuracy={m['accuracy']} falsos_verdes={m['falsos_verdes']} "
                           f"tasa={m['tasa_falsos_verdes']} n_test={m['n_test']}")
             return 0
+        if a.benchmark_impacto:
+            b = benchmark_impacto(conn)
+            if a.json:
+                print(json.dumps(b, ensure_ascii=False, indent=1))
+            else:
+                print(f"[BENCHMARK-IMPACTO] split={b['split']}")
+                for nombre in ("vacio", "declarado_en_spec", "pistas_en_operaciones", "top50_frecuentes_train"):
+                    m = b[nombre]
+                    print(f"  {nombre}: precision={m['precision']} recall={m['recall']} f1={m['f1']} n_evaluados={m['n_evaluados']}")
+            return 0
+        if a.benchmark_patron or a.benchmark_razonamiento or a.benchmark_solape:
+            out = {}
+            if a.benchmark_patron:
+                out["patron"] = benchmark_patron(conn)
+            if a.benchmark_razonamiento:
+                out["razonamiento"] = benchmark_razonamiento(conn)
+            if a.benchmark_solape:
+                out["solape"] = benchmark_solape(conn)
+            if a.json:
+                print(json.dumps(out, ensure_ascii=False, indent=1))
+            else:
+                for k, v in out.items():
+                    print(f"[BENCHMARK-{k.upper()}] {v}")
+            return 0
         if a.exportar:
-            m = exportar(conn, a.exportar)
-            print(f"[DATASET] exportado a {a.exportar}: "
+            m = exportar(conn, a.exportar, a.formato)
+            print(f"[DATASET] exportado a {a.exportar} (formato={a.formato}): "
                   + ", ".join(f"{k}={v['filas']}" for k, v in m["archivos"].items()))
             return 0
         r = resumen(conn)

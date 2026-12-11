@@ -40,7 +40,7 @@ TAMANO_MAX_SPEC = 512 * 1024   # R11: 512 KB
 OPS_MAX_SPEC = 200             # R11: 200 operaciones
 SOBRE_CERRADO = frozenset({"spec_version", "motivo", "expect_hash",
                            "operations", "contract_sync", "impacto", "battery_proof",
-                           "verif_paso", "rentabilidad"})
+                           "verif_paso", "rentabilidad", "ocupacion"})
 # Fase 12 (A11-H02, fuente única): el denylist vive en la PUERTA
 # (tgd_amend.CLAVES_META_RESERVADAS) y esta pared lo importa — la regla R10 de
 # este preflight y la verificación de fondo de op_meta_set comparten el mismo
@@ -625,6 +625,53 @@ def validar_spec(spec_texto, ruta_spec, agente, conn_ro):
         return rechazar("PREFLIGHT_TAMANO",
                         f"la spec trae {len(operaciones)} operaciones > {OPS_MAX_SPEC} — "
                         "divide el cambio en changesets menores")
+    # R11c · OCUPACION (F6): declaracion firmada opcional {actor,lane,conjunto,
+    # vence_ts}. La identidad viene del entorno (TGD_AGENTE_ID), jamas del
+    # texto; el conjunto cita el impacto declarado; un nodo vigente ocupado
+    # por otro carril/actor es solape duro.
+    _oc = spec.get("ocupacion")
+    if _oc is not None:
+        _now = datetime.datetime.now(datetime.timezone.utc)
+        _firma = os.environ.get("TGD_AGENTE_ID", "")
+        if (not isinstance(_oc, dict) or set(_oc) - {"actor", "lane", "conjunto", "vence_ts"}
+                or _oc.get("actor") != _firma or not _firma
+                or not str(_oc.get("lane", "")).strip()
+                or not isinstance(_oc.get("conjunto"), list) or not _oc.get("conjunto")
+                or not all(isinstance(x, str) for x in _oc["conjunto"])):
+            return rechazar("PREFLIGHT_OCUPACION_INVALIDA",
+                            "ocupacion exige {actor==TGD_AGENTE_ID del entorno, lane, conjunto no "
+                            "vacio de nodos, vence_ts} — la identidad se firma desde el entorno, "
+                            "no desde el texto de la spec (F6)")
+        try:
+            _vence = datetime.datetime.fromisoformat(str(_oc.get("vence_ts", "")))
+        except ValueError:
+            _vence = None
+        if _vence is None or _vence.tzinfo is None or _vence <= _now:
+            return rechazar("PREFLIGHT_OCUPACION_INVALIDA",
+                            f"vence_ts {_oc.get('vence_ts')!r} debe ser ISO con zona y futura "
+                            "(UTC-EXPLICITO, F6)")
+        _imp = spec.get("impacto") or {}
+        _citados = set(_imp.get("nodos") or []) | set(_imp.get("nodos_transitivos") or [])
+        _fuera = sorted(set(_oc["conjunto"]) - _citados)
+        if _fuera:
+            return rechazar("PREFLIGHT_OCUPACION_INVALIDA",
+                            f"conjunto cita nodos fuera del impacto declarado: {_fuera} "
+                            "(F6: declarar es citar el grafo, ADR-031)")
+        for _k, _val in conn_ro.execute(
+                "SELECT key, value FROM ssot_meta WHERE key LIKE 'ocupacion:%'"):
+            try:
+                _v = json.loads(_val)
+                _vv = datetime.datetime.fromisoformat(str(_v.get("vence_ts", "")))
+            except Exception:
+                continue
+            if _vv.tzinfo is None or _vv <= _now:
+                continue
+            _choque = sorted(set(_oc["conjunto"]) & set(_v.get("conjunto") or []))
+            if _choque and (_v.get("lane") != _oc["lane"] or _v.get("actor") != _oc["actor"]):
+                return rechazar("PREFLIGHT_OCUPACION_SOLAPADA",
+                                f"solape duro en {_choque}: {_k} (lane {_v.get('lane')}, actor "
+                                f"{_v.get('actor')}, vence {_v.get('vence_ts')}) vs lane "
+                                f"{_oc['lane']} de {_oc['actor']} — un nodo, un carril vigente (F6)")
     # R6 · OP_FANTASMA y R7 · OP_CLAVES_CERRADAS (por operación).
     for i, op in enumerate(operaciones):
         if not isinstance(op, dict) or not isinstance(op.get("op"), str):

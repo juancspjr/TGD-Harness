@@ -1,0 +1,4 @@
+[CONFORME] ensayo completo en copia desechable: preflight rc=0, amend COMMIT (contract_sync re-ancla el arbitro editado), escanar+revalidar rc=0 y validate --solo PATTERN VERDE 1/1 en la copia
+[CONFORME] diagnostico previo: ocupacion salia requerida en extraer_forma('spec') y faltaba en specs historicas (#1820/#1827/#1843 con propuesta rechazada TTL_PAR -> STRUCTURAL); comparar #1820 contra la forma corregida solo falta battery_proof, cubierto por la relajacion con _drift falso
+[CONFORME] la adopcion sigue el patron de contract_sync/impacto: campo nuevo del sobre = opcional en la forma, nunca requerido retroactivo
+BATERIA ensayo F6B: PATTERN-copia-VERDE

@@ -31,6 +31,14 @@ BATOPT P1 (2026-12-11): la poblacion crece a 104 (P42 proceso del agente);
 este parrafo re-clavea la cache para la nueva poblacion.
 BATOPT D1 (2026-12-11): la poblacion crece a 105 (P43 salud del dataset);
 este parrafo re-clavea la cache para la nueva poblacion.
+BATOPT F4b (2026-12-11): la poblacion crece a 106 (P44 benchmark de impacto);
+este parrafo re-clavea la cache para la nueva poblacion.
+BATOPT F5 (2026-12-11): la poblacion crece a 107 (P45 abort atribuido);
+este parrafo re-clavea la cache para la nueva poblacion.
+BATOPT F6 (2026-12-11): la poblacion crece a 108 (P46 ocupacion firmada);
+este parrafo re-clavea la cache para la nueva poblacion.
+BATOPT G (2026-12-11): la poblacion crece a 109 (P47 benchmarks derivados);
+este parrafo re-clavea la cache para la nueva poblacion.
 """
 
 ESTADOS = ("active", "probation", "retired")

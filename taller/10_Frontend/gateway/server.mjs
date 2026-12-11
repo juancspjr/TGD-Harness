@@ -220,13 +220,18 @@ export function createServer() {
     try {
       if (req.method === 'POST') {
         if (p === '/api/dataset/export') {
+          const body = await readBody(req).catch(() => ({}));
+          const formato = String(body.formato || 'jsonl');
+          if (!['jsonl', 'json', 'csv'].includes(formato)) {
+            return json(res, 400, { ok: false, code: 'DATASET_FORMATO_INVALIDO', detalle: `formato ${formato} no soportado (usar jsonl, json o csv)` }, origin);
+          }
           const version = siguienteVersionDataset();
           const dest = path.join(WORKSPACE_ROOT, 'estado', version);
-          const r = await runPythonDataset(['--exportar', dest]);
+          const r = await runPythonDataset(['--exportar', dest, '--formato', formato]);
           if (!r.ok) return json(res, 503, { ok: false, code: 'DATASET_EXPORT_FALLA', detalle: r.error }, origin);
           let man = null;
           try { man = JSON.parse(readFileSync(path.join(dest, 'manifiesto.json'), 'utf8')); } catch { man = null; }
-          return json(res, 201, { ok: true, version, manifiesto: man, detalle: r.stdout }, origin);
+          return json(res, 201, { ok: true, version, formato, manifiesto: man, detalle: r.stdout }, origin);
         }
         if (p === '/api/intake/analyze' || p === '/api/intake/proposal') {
           const body = await readBody(req);

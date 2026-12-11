@@ -978,6 +978,14 @@ PRUEBAS = [
      "faltantes detectadas en un arbol fake", F11C.F11D._p42_proceso),
     ("P43", "BATOPT-DATASET: la salud del dataset caza ruido plantado (recibo sin "
      "modelo, paso vacio) y la exportacion lo excluye con manifiesto", F11C.F11D._p43_dataset_health),
+    ("P44", "BATOPT-BENCH-IMPACTO: el benchmark de impacto sin entrenar ordena sus "
+     "baselines como lo medido (declarado > top50 > vacio)", F11C.F11D._p44_benchmark_impacto),
+    ("P45", "BATOPT-ABORT-AGENTE: el abort del amend persiste con el agente del "
+     "entorno (F5 salud-puerta), igual que el commit", F11C.F11D._p45_abort_agente),
+    ("P46", "BATOPT-OCUPACION: ocupacion firmada persiste al commitear y el "
+     "solape entre carriles lo rechaza el preflight (F6)", F11C.F11D._p46_ocupacion),
+    ("P47", "BATOPT-BENCHDERIV: patron/razonamiento/solape sin entrenar con "
+     "baselines medidas (F4)", F11C.F11D._p47_benchmarks_derivados),
 ]
 
 

@@ -1,0 +1,4 @@
+[CONFORME] CLI --benchmark-impacto: declarado P=0.671 R=0.6456 F1=0.5996; top50 F1=0.2176; vacio 0; n_evaluados=157
+[CONFORME] P44 en snapshot conforme tras el re-claveo de cache (parrafo F4b en tgd_testsel: el primer amend aborto CACHE_KEY_AMBIGUOUS fail-closed con rollback limpio, sin fila nueva; log nuevo BENCHIMP2 no reutiliza el del intento)
+[CONFORME] denominador 105->106 con su re-claveo deliberado (regla BATOPT S3 en tgd_testsel)
+BATERIA sandbox BENCHIMP2: 3/3 conformes

@@ -116,7 +116,7 @@ export function render(ctx) {
       <div class="grid grid-2">
         <div class="card flat"><h3>Salud por fuente</h3><div id="dataset-health" class="tiny dim">cargando salud del dataset…</div></div>
         <div class="card flat"><h3>Cómo se conecta para entrenar</h3><div id="dataset-links" class="tiny dim">…</div>
-          <div class="row" style="margin-top:10px"><button type="button" class="chip-btn" id="dataset-export">exportar dataset depurado (nueva versión)</button><span class="mono-s dim" id="dataset-export-state"></span></div>
+          <div class="row" style="margin-top:10px"><label class="tiny dim">formato <select id="dataset-formato" aria-label="formato de exportación"><option value="jsonl">JSONL</option><option value="csv">CSV</option><option value="json">JSON</option></select></label><button type="button" class="chip-btn" id="dataset-export">exportar dataset depurado (nueva versión)</button><span class="mono-s dim" id="dataset-export-state"></span></div>
           <p class="tiny dim" style="margin-top:6px">Exportar escribe <code>estado/DATASET_vN</code> con manifiesto y sha por archivo (specs deduplicadas por sha). Cargarlo en un entrenamiento es decisión aparte, fuera de esta vista.</p></div>
       </div>
     </section>
@@ -532,9 +532,10 @@ export function mount(host, ctx) {
     const st = host.querySelector('#dataset-export-state');
     if (st) st.textContent = 'exportando…';
     try {
-      const r = await api.post('/api/dataset/export', {});
+      const formato = host.querySelector('#dataset-formato')?.value || 'jsonl';
+      const r = await api.post('/api/dataset/export', { formato });
       const tot = r.manifiesto ? Object.values(r.manifiesto.archivos || {}).reduce((a, x) => a + (x.filas || 0), 0) : 0;
-      if (st) st.textContent = `${r.version} · ${fmtInt(tot)} filas depuradas · gsh ${String(r.manifiesto?.gsh || '').slice(0, 12)}…`;
+      if (st) st.textContent = `${r.version} (${String(r.formato || formato)}) · ${fmtInt(tot)} filas depuradas · gsh ${String(r.manifiesto?.gsh || '').slice(0, 12)}…`;
       toast('Dataset exportado con manifiesto');
       cargarDataset();
     } catch (e) { if (st) st.textContent = e.code || e.message; }

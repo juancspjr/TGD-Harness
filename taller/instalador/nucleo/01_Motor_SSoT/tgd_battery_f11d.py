@@ -890,6 +890,7 @@ def _p43_dataset_health():
         mc.close()
         caza_paso = ("audit_reasoning", "paso_vacio") in {(x["fuente"], x["tipo"]) for x in rmini["ruido"]}
         db2 = _sq.connect("file:" + os.path.join(copia, "02_Base_Datos", "tgd_core.db").replace("\\", "/") + "?mode=ro", uri=True)
+        n_sin_score = db2.execute("SELECT COUNT(*) FROM jev_evaluations WHERE score IS NULL").fetchone()[0]
         dest = os.path.join(tmp, "dataset_p43")
         man = mod.exportar(db2, dest)
         db2.close()
@@ -897,13 +898,241 @@ def _p43_dataset_health():
         filas_spec = man["archivos"].get("specs.jsonl", {}).get("filas", -1)
         unicas = r0["fuentes"]["changeset_spec"].get("unicas_sha256", base_specs)
         filas_ej = man["archivos"].get("ejemplos_adjudicacion.jsonl", {}).get("filas", -1)
+        # F4c: las evaluaciones JEV sin score (juez no disponible) quedan
+        # FUERA del export, declaradas en el manifiesto con su conteo exacto.
+        jev_excl_ok = man.get("jev_sin_score_excluidos") == n_sin_score
+        # Formatos: csv y json exportan las mismas filas, tambien con
+        # rutas_post_redaccion==0 asertado (la redaccion es pre-serializar).
+        db3 = _sq.connect("file:" + os.path.join(copia, "02_Base_Datos", "tgd_core.db").replace("\\", "/") + "?mode=ro", uri=True)
+        man_csv = mod.exportar(db3, os.path.join(tmp, "dataset_p43_csv"), "csv")
+        man_json = mod.exportar(db3, os.path.join(tmp, "dataset_p43_json"), "json")
+        db3.close()
+        fmt_ok = bool(man_csv.get("formato") == "csv" and man_json.get("formato") == "json"
+                      and man_csv["archivos"].get("specs.csv", {}).get("filas") == unicas
+                      and man_json["archivos"].get("specs.json", {}).get("filas") == unicas
+                      and man_csv.get("rutas_post_redaccion") == 0
+                      and man_json.get("rutas_post_redaccion") == 0)
         ok = bool(base_specs > 0 and caza_recibo and caza_paso
                   and filas_spec == unicas and filas_rec >= 0
                   and filas_ej == filas_spec and man.get("rutas_post_redaccion") == 0
-                  and man.get("split_temporal", {}).get("test", 0) > 0)
+                  and man.get("split_temporal", {}).get("test", 0) > 0 and jev_excl_ok and fmt_ok)
         return ok, (f"dataset: base specs={base_specs}, ruido plantado cazado (recibo sin modelo: {caza_recibo}, "
                     f"paso vacio: {caza_paso}), exportacion specs={filas_spec} recibos={filas_rec} ejemplos={filas_ej} "
+                    f"jev_sin_score_excluidos={man.get('jev_sin_score_excluidos')} (esperado {n_sin_score}) "
                     f"rutas_post={man.get('rutas_post_redaccion')} split={man.get('split_temporal')} con manifiesto")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _p44_benchmark_impacto():
+    """BATOPT P44 · el benchmark de impacto corre y sus baselines se ordenan
+    como lo medido en vivo: lo declarado en la spec (F1~0.60, recall~0.65)
+    supera a los top-50 frecuentes del train (F1~0.22) y al vacio (0). Sin
+    esta linea base medida, cualquier 'modelo de impacto' futuro no tendria
+    contra que compararse (F4 de DATASET_HIPOTESIS)."""
+    import importlib.util
+    import sqlite3 as _sq
+    tmp, copia = _copia()
+    try:
+        spec = importlib.util.spec_from_file_location(
+            "tgd_dataset_health_p44", os.path.join(copia, "01_Motor_SSoT", "tgd_dataset_health.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        db = _sq.connect("file:" + os.path.join(copia, "02_Base_Datos", "tgd_core.db").replace("\\", "/") + "?mode=ro", uri=True)
+        b = mod.benchmark_impacto(db)
+        db.close()
+        dec, top, vac = b["declarado_en_spec"], b["top50_frecuentes_train"], b["vacio"]
+        ok = bool(dec["n_evaluados"] > 0 and vac["f1"] == 0.0
+                  and dec["f1"] > top["f1"] and dec["recall"] >= 0.5)
+        return ok, (f"impacto: declarado P={dec['precision']} R={dec['recall']} F1={dec['f1']} "
+                    f"top50 F1={top['f1']} vacio F1={vac['f1']} n_evaluados={dec['n_evaluados']} split={b['split']}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _p45_abort_agente():
+    """BATOPT P45 · el abort del amend nace atribuido (F5 salud-puerta): con
+    TGD_AGENTE_ID en el entorno, la fila 'abortado' que el amend persiste
+    lleva ese agente igual que el commit. Hueco medido en vivo: aborts
+    #2184/#2191 con agente_id NULL pese al entorno. Disparador: spec que
+    pasa preflight y aborta en ops (decision inmutable), en la copia."""
+    import hashlib
+    import json as _json
+    import sqlite3 as _sq
+    tmp, copia = _copia()
+    try:
+        dbp = os.path.join(copia, "02_Base_Datos", "tgd_core.db")
+        db = _sq.connect("file:" + dbp.replace("\\", "/") + "?mode=ro", uri=True)
+        gsh = db.execute("SELECT state_hash_after FROM changesets WHERE estado='aplicado' "
+                         "ORDER BY id DESC LIMIT 1").fetchone()[0]
+        sj = db.execute("SELECT spec_json FROM changeset_spec WHERE changeset_id="
+                        "(SELECT MAX(changeset_id) FROM changeset_spec)").fetchone()[0]
+        dec = db.execute("SELECT id FROM decisions WHERE id='ADR-HQ-BATOPT-WORKERS'").fetchone()
+        db.close()
+        if not dec:
+            return False, "abort-agente: falta ADR-HQ-BATOPT-WORKERS en la copia"
+        spec = _json.loads(sj)
+        logp = os.path.join(copia, "04_Evidencia_Correcciones", "BATERIA_V62_P45.log")
+        with open(logp, "w", encoding="utf-8") as f:
+            f.write("[CONFORME] caso P45 en copia\n")
+        with open(logp, "rb") as f:
+            lsha = hashlib.sha256(f.read()).hexdigest()
+        spec["battery_proof"] = {"bateria": "p45", "gsh": gsh, "log": "BATERIA_V62_P45.log",
+                                 "log_sha256": lsha}
+        spec["motivo"] = "P45: abort por decision inmutable (esperado)"
+        spec["operations"] = [{"op": "decision_upsert", "id": dec[0], "domain": "arquitectura",
+                               "title": "ATAQUE P45 titulo distinto", "estado": "accepted",
+                               "fecha": "2026-12-11", "decision_txt": "ataque",
+                               "proponente_id": "agente-p45@test", "evaluador_id": "otro@test"}]
+        imp = spec.get("impacto") or {}
+        imp["nodos"] = sorted(set(imp.get("nodos") or []) |
+                              {"tgd_capability_registry.py", "tgd_delivery.py", "tgd_taller_write", dec[0]})
+        imp["nodos_transitivos"] = sorted(set(imp.get("nodos_transitivos") or []) |
+                                          {"tgd_estado.py", "tgd_faro.py"})
+        spec["impacto"] = imp
+        with open(os.path.join(copia, "spec_p45.json"), "w", encoding="utf-8") as f:
+            _json.dump(spec, f, ensure_ascii=False)
+        _c, _o = _py(copia, (
+            "import os, subprocess, sys\n"
+            "env = dict(os.environ); env['TGD_AGENTE_ID'] = 'agente-p45@test'; env['TGD_RAIZ'] = os.getcwd()\n"
+            f"r = subprocess.run([sys.executable, '-B', '01_Motor_SSoT/tgd_amend.py', 'spec_p45.json', '--expect-hash', '{gsh}'], capture_output=True, text=True, env=env)\n"
+            "print('RC', r.returncode)\n"))
+        db = _sq.connect("file:" + dbp.replace("\\", "/") + "?mode=ro", uri=True)
+        mx = db.execute("SELECT MAX(id) FROM changesets").fetchone()[0]
+        fila = db.execute("SELECT estado, agente_id FROM changesets WHERE id=?", (mx,)).fetchone()
+        db.close()
+        ok = bool(fila and fila[0] == "abortado" and fila[1] == "agente-p45@test")
+        return ok, f"abort-agente: fila #{mx} estado={fila[0] if fila else '?'} agente={fila[1] if fila else '?'} (amend rc en salida: {'RC 1' in (_o or '')})"
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _p46_ocupacion():
+    """BATOPT P46 · ocupacion firmada (F6): declarar commitea y persiste en
+    ssot_meta; solapar el mismo nodo desde otro carril lo rechaza el
+    preflight (PREFLIGHT_OCUPACION_SOLAPADA); conjunto disjunto aprueba.
+    La identidad viene del entorno del subproceso, no del texto."""
+    import copy as _copy
+    import datetime as _dt
+    import hashlib
+    import json as _json
+    import sqlite3 as _sq
+    import subprocess as _sp
+    tmp, copia = _copia()
+    try:
+        dbp = os.path.join(copia, "02_Base_Datos", "tgd_core.db")
+        db = _sq.connect("file:" + dbp.replace("\\", "/") + "?mode=ro", uri=True)
+        gsh = db.execute("SELECT state_hash_after FROM changesets WHERE estado='aplicado' "
+                         "ORDER BY id DESC LIMIT 1").fetchone()[0]
+        base = None
+        for (sj,) in db.execute("SELECT spec_json FROM changeset_spec ORDER BY changeset_id DESC LIMIT 60"):
+            _cand = _json.loads(sj)
+            if len(((_cand.get("impacto") or {}).get("nodos") or [])) >= 2 and _cand.get("battery_proof"):
+                base = _cand
+                break
+        db.close()
+        if base is None:
+            return False, "ocupacion: ninguna spec reciente trae impacto con 2+ nodos"
+        nodos = sorted(((base.get("impacto") or {}).get("nodos") or []))
+        nodo_a = "tgd_dataset_health.py" if "tgd_dataset_health.py" in nodos else nodos[0]
+        nodo_b = next(n for n in nodos if n != nodo_a)
+        vence = (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(days=1)).isoformat()
+        evid = os.path.join(copia, "04_Evidencia_Correcciones")
+
+        def _spec(nombre_log, lane, conjunto, motivo):
+            s = _copy.deepcopy(base)
+            lp = os.path.join(evid, nombre_log)
+            with open(lp, "w", encoding="utf-8") as f:
+                f.write("[CONFORME] caso P46 en copia\n")
+            with open(lp, "rb") as f:
+                s["battery_proof"] = {"bateria": "p46", "gsh": gsh, "log": nombre_log,
+                                      "log_sha256": hashlib.sha256(f.read()).hexdigest()}
+            s["motivo"] = motivo
+            s["ocupacion"] = {"actor": "agente-p46@test", "lane": lane,
+                              "conjunto": conjunto, "vence_ts": vence}
+            return s
+
+        env = dict(os.environ)
+        env["TGD_RAIZ"] = copia
+        env["TGD_AGENTE_ID"] = "agente-p46@test"
+
+        def _run(spec, nombre, *args):
+            sp_ = os.path.join(copia, nombre)
+            with open(sp_, "w", encoding="utf-8") as f:
+                _json.dump(spec, f, ensure_ascii=False)
+            return _sp.run([sys.executable, "-B", "01_Motor_SRoT/tgd_amend.py".replace("SRoT", "SSoT"), sp_,
+                            "--expect-hash", gsh] if args == ("amend",) else
+                           [sys.executable, "-B", "01_Motor_SSoT/tgd_preflight.py", sp_],
+                           cwd=copia, env=env, capture_output=True, text=True)
+
+        def _converge(spec, nombre):
+            # El grafo crece entre la spec base y hoy: citar los nodos que la
+            # pared nombra en el detalle hasta que el preflight apruebe.
+            r = None
+            for _i in range(5):
+                r = _run(spec, nombre)
+                if r.returncode == 0:
+                    return spec, r
+                txt = r.stdout + r.stderr
+                if "IMPACTO" not in txt:
+                    return spec, r
+                m = re.search(r"detalle.*?\[([^\]]*)\]", txt, re.S)
+                if not m:
+                    return spec, r
+                faltan = re.findall(r"'([^']+)'", m.group(1))
+                imp = spec.setdefault("impacto", {})
+                clave = "nodos_transitivos" if "TRANSITIVO" in txt else "nodos"
+                imp[clave] = sorted(set(imp.get(clave) or []) | set(faltan))
+            return spec, r
+
+        spec_a, _rv = _converge(_spec("BATERIA_V62_P46.log", "motor", [nodo_a], "P46 A declara"),
+                                "spec_p46a.json")
+        base = spec_a
+        ra = _run(spec_a, "spec_p46a.json", "amend") if _rv.returncode == 0 else _rv
+        db = _sq.connect("file:" + dbp.replace("\\", "/") + "?mode=ro", uri=True)
+        fila = db.execute("SELECT value FROM ssot_meta WHERE key='ocupacion:agente-p46@test:motor'").fetchone()
+        db.close()
+        rb = _run(_spec("BATERIA_V62_P46B.log", "frontend", [nodo_a], "P46 B solapa"), "spec_p46b.json")
+        rc = _run(_spec("BATERIA_V62_P46C.log", "frontend", [nodo_b], "P46 C disjunta"), "spec_p46c.json")
+        ok = bool(ra.returncode == 0 and fila
+                  and rb.returncode != 0 and "PREFLIGHT_OCUPACION_SOLAPADA" in (rb.stdout + rb.stderr)
+                  and rc.returncode == 0)
+        return ok, (f"ocupacion: A rc={ra.returncode} persiste={bool(fila)} nodo={nodo_a}; "
+                    f"B-solapa rc={rb.returncode} codigo_ok={'PREFLIGHT_OCUPACION_SOLAPADA' in (rb.stdout + rb.stderr)}; "
+                    f"C-disjunta rc={rc.returncode} nodo={nodo_b}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _p47_benchmarks_derivados():
+    """BATOPT P47 · benchmarks derivados (patron/razonamiento/solape) corren
+    y dejan sus baselines medidas: memoria de patron >= frecuente (o n>0 con
+    vacio=0), markov1 de razonamiento supera al frecuente (la tuberia fija
+    lo lleva ~1.0: mide la plantilla, declarado), y el proxy de solape
+    reporta prevalencia sobre pares reales. Sin estas lineas base, ningun
+    modelo futuro de formas/pasos/solapes tendria contra que medirse."""
+    import importlib.util
+    import sqlite3 as _sq
+    tmp, copia = _copia()
+    try:
+        spec = importlib.util.spec_from_file_location(
+            "tgd_dataset_health_p47", os.path.join(copia, "01_Motor_SSoT", "tgd_dataset_health.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        db = _sq.connect("file:" + os.path.join(copia, "02_Base_Datos", "tgd_core.db").replace("\\", "/") + "?mode=ro", uri=True)
+        bp = mod.benchmark_patron(db)
+        br = mod.benchmark_razonamiento(db)
+        bs = mod.benchmark_solape(db)
+        db.close()
+        ok = bool(bp["split"]["test"] > 0 and bp["vacio"] == 0.0
+                  and bp["memoria_por_patron"] >= bp["mas_frecuente_train"]
+                  and br["markov1"]["accuracy"] > br["mas_frecuente"]["accuracy"]
+                  and br["markov1"]["n_transiciones"] > 0
+                  and bs["split"]["test_pares"] > 0)
+        return ok, (f"derivados: patron test={bp['split']['test']} frecuente={bp['mas_frecuente_train']} "
+                    f"memoria={bp['memoria_por_patron']}; razonamiento markov1={br['markov1']['accuracy']} "
+                    f"(n={br['markov1']['n_transiciones']}) frecuente={br['mas_frecuente']['accuracy']}; "
+                    f"solape prevalencia={bs['prevalencia_duro_raro']} pares={bs['split']['test_pares']}")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

@@ -1,0 +1,4 @@
+[CONFORME] exports de prueba csv y json con el motor editado: specs=1995 en ambos, manifiesto formato declarado, jev_sin_score_excluidos=7, rutas_post_redaccion=0 en los tres formatos
+[CONFORME] csv verificable: recibos_jev.csv con header ts,espec_sha256,agente_id,... y 81 filas de datos leidas con csv.reader
+[CONFORME] P43 en snapshot extendida: conforme exportando jsonl+csv+json con el mismo conteo de unicas (9.4s)
+BATERIA sandbox FMT: 3/3 conformes

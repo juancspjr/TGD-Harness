@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `f70f13d9610148a9fce44bad8eb9cdbb6b4e85f4eb36914d6fc09c91b8837aa2` · 251 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `fd842d956941ac665bb98e3f0024839203690e5cde08cb3e4a03e36c3369aa48` · 261 registros · 199 criterios verificables
 
 ## Índice
 
@@ -126,6 +126,8 @@
 | ADR-HQ-BATOPT-P38-SIN-DIARIO | Bateria: P38 aisla la cache AST del sellado de checkpoints (--sin-diario) | accepted | 0 |
 | ADR-HQ-BATOPT-TELEMETRIA | Bateria: telemetria por prueba (copias/subprocesos/validar y segundos) en el JSON | accepted | 0 |
 | ADR-HQ-BATOPT-WORKERS | Bateria: workers por defecto cpu//2 (tope 4) en vez de 8/nucleos | accepted | 0 |
+| ADR-HQ-BENCHMARK-IMPACTO | Benchmark de impacto sin entrenar: declarado F1=0.5996 sobre n=157 con oro | accepted | 0 |
+| ADR-HQ-BENCHMARKS-DERIVADOS | Benchmarks derivados sin entrenar: patron, razonamiento y solape-proxy medidos | accepted | 0 |
 | ADR-HQ-CACHE-FIRMADA | Caché AST persistente firmada entre procesos (opt-in por entorno) | accepted | 0 |
 | ADR-HQ-CARD-DERIVED | La tarjeta deriva sus conteos de las fuentes vivas | accepted | 0 |
 | ADR-HQ-CHECK | Check de escritura gobernada en taller | accepted | 0 |
@@ -137,7 +139,10 @@
 | ADR-HQ-DATASET-BENCH-VISIBLE | Benchmark y salud-puerta visibles en Auditoria (falsos verdes a la vista) | accepted | 0 |
 | ADR-HQ-DATASET-DEDUP | Exportacion de dataset deduplicada por spec_sha con estadisticas de contaminacion en el manifiesto | accepted | 0 |
 | ADR-HQ-DATASET-EJEMPLOS | Ejemplos de adjudicacion versionados: entrada/contexto/salida/provenance/split + descontaminacion asertada | accepted | 0 |
+| ADR-HQ-DATASET-FORMATOS | Exportacion en tres formatos: jsonl, json y csv desde el mismo exportador | accepted | 0 |
+| ADR-HQ-DATASET-FORMATOS-UI | Formato de exportacion elegible en Auditoria: JSONL, CSV o JSON | accepted | 0 |
 | ADR-HQ-DATASET-HEALTH | Salud del dataset de entrenamiento: auditoria de ruido y exportacion depurada versionada | accepted | 0 |
+| ADR-HQ-DATASET-JEV-EXCL | Export sin el veneno JEV: las evaluaciones sin score quedan fuera, declaradas | accepted | 0 |
 | ADR-HQ-DATASET-VISIBLE | Dataset visible en Auditoria: salud por fuente, conexiones para entrenar y exportacion versionada desde la UI | accepted | 0 |
 | ADR-HQ-DELTA-GOB | Gobernanza del delta de la negativa controlada de escritura | accepted | 0 |
 | ADR-HQ-DEPS-CLI | tgd_deps: dependencias superiores/inferiores/horizontales para el agente antes de la spec | accepted | 0 |
@@ -170,6 +175,7 @@
 | ADR-HQ-MOLDE-SYNC-BATOPT10 | Molde re-sincronizado tras registro/dataset visible (hijo fresco 72/72, sin encender hijos) | superseded | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT10B | Molde10 alineado con dataset visible (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT11 | Molde11 con benchmark visible en Auditoria (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT12 | Molde12 con benchmarks derivados y exportacion multiformato (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT2 | Molde re-sincronizado tras deps/atlas (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT3 | Molde re-sincronizado tras Rust (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
@@ -179,6 +185,7 @@
 | ADR-HQ-MOLDE-SYNC-BATOPT8 | Molde re-sincronizado tras encoding/proceso/dataset (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT9 | Molde re-sincronizado tras registro/dataset visible (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-V62 | Molde sincronizado con el motor mejorado V62 (hijo fresco 72/72, deuda cerrada) | accepted | 0 |
+| ADR-HQ-MOLDE-TAREA-FIX12 | Re-anclaje de tareas molde11/molde12 a su changeset real (GATE-PLAN) | accepted | 0 |
 | ADR-HQ-MOLDE-VIVO | Molde del instalador refrescado al motor vivo con deuda declarada (hijo 61/72 al nacer) | accepted | 0 |
 | ADR-HQ-MWG-TABLES | Tablas del frontend segun Modern Web Guidance (responsive-table): caption, region, scope y sticky | accepted | 0 |
 | ADR-HQ-NEC-COBERTURA-2063 | Viabilidad gobernada de N-COBERTURA | accepted | 0 |
@@ -191,6 +198,8 @@
 | ADR-HQ-OBS2-DERIVE | Derivar las aristas usa de contracts.conexiones (OBS-2 tras #2099) | accepted | 0 |
 | ADR-HQ-OBS2-TRUNCADO | OBS-2: detalle de derivacion sin truncar a media palabra + perdon acotado de la cola legada | accepted | 0 |
 | ADR-HQ-OBS3-BATCH | Conteo OBS-3 en una pasada con semantica identica | accepted | 0 |
+| ADR-HQ-OCUPACION-FIRMADA | Ocupacion firmada: declarar, persistir y rechazar el solape duro (PREFLIGHT_OCUPACION_*) | accepted | 0 |
+| ADR-HQ-OCUPACION-OPCIONAL | La ocupacion es opcional en la forma del sobre (las specs viejas no faltan en ella) | accepted | 0 |
 | ADR-HQ-PATRONES-JEV | Patrones visibles en Auditoria y configuracion JEV visible/accionable en Harness (sin secretos) | accepted | 0 |
 | ADR-HQ-PERFIL-AGNOSTICO | Checks de perfil: AGENTS-NUCLEO/HIJO-VERIFIED se adaptan al hijo agnóstico | accepted | 0 |
 | ADR-HQ-PERFIL-DOMINIO | Perfil agnóstico: A01/A03/CAP-01/CAP-05 NO_APLICA declarado (opt-in por meta) | accepted | 0 |
@@ -202,6 +211,7 @@
 | ADR-HQ-RETIRE | Retiro event-sourced de declaraciones redundantes y escritor del check de escritura | accepted | 0 |
 | ADR-HQ-RUST-EXTRACTOR | Extractor Rust stdlib en canary: items/use/hash de superficie para dominios no-Python | accepted | 0 |
 | ADR-HQ-RUST-TCOMMON | Extractor Rust: hash crudo por archivo via tgd_common (sin huerfanos en bases frescas) | accepted | 0 |
+| ADR-HQ-SALUD-PUERTA-ABORT | Salud-puerta F5: el abort del amend nace atribuido, corte en este changeset | accepted | 0 |
 | ADR-HQ-SESION-FLUJO | Sesion/Flujo accionable: detalle al clic, colores por etapa, totales reales y JEV visible | accepted | 0 |
 | ADR-HQ-SPEC-HQ-ARB-CACHE | Cache de modulos en el arbitro de patrones | accepted | 0 |
 | ADR-HQ-TRAZA-GATE | Trazabilidad exigible en la pared, no dependiente del ingenio del modelo | accepted | 0 |
@@ -1439,6 +1449,18 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** Default de paralelismo de la bateria alineado con la contencion medida en copias: en esta maquina de 4 nucleos el trabajo esta dominado por copia del arbol y subprocesos, y 8 workers inflan el CPU total x4.7 sin bajar la pared (experimento back-to-back en subconjunto fijo de 6: W1 49.3s, W2 35.2s, W4 44.7s, W8 42.5s; veredictos identicos). Sandbox before/after en copia (SANDBOX_S1_FINAL.log): antes default=4 (47.6s) vs 8 (59.2s); despues default=2 verificado en el JSON de corrida (workers_usados=2), 6/6 conformes en ambas configs, con varianza entre corridas declarada por spikes de copia. Cambia tgd_battery_parallel (formula del default y del CLI, docstring sin denominador fijo) y tgd_package (default del flag --workers, misma formula). Sin cambio de amplitud: mismas pruebas, mismo ataque a copia propia, un --workers explicito siempre manda.
 
+## ADR-HQ-BENCHMARK-IMPACTO — Benchmark de impacto sin entrenar: declarado F1=0.5996 sobre n=157 con oro
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** benchmark_impacto(conn) en tgd_dataset_health: entrada spec, salida el conjunto de nodos de impact_analyses, split temporal 80/20 por orden de changeset (el mismo de adjudicacion). Baselines sin entrenar, medidos en vivo: vacio F1=0; declarado en la spec (impacto.nodos que el autor cita) P=0.671 R=0.6456 F1=0.5996; pistas en operaciones (ids/rutas que la spec nombra) P=0.6761 pero R=0.0704 (preciso y miope); top50 frecuentes del train F1=0.2176. Macro P/R/F1 solo sobre el test CON oro (157 de 400: sin filas de impacto no hay verdad que medir, y se declara el denominador). El recall es la metrica que manda: declarar impacto de menos es el error caro para el despachador. Caso P44 nuevo (denominador 105->106): la funcion corre en la copia y exige el orden medido (declarado > top50 > vacio, recall declarado >= 0.5). CLIs --benchmark-impacto y --json comparten la misma funcion (sin salida por dos caminos). El primer amend aborto CACHE_KEY_AMBIGUOUS (fail-closed, rollback limpio, sin changeset nuevo) porque la cache de seleccion versiona por sha de tgd_testsel.py: este slice anade el parrafo F4b a ese modulo, que re-clavea la cache para la poblacion 106 (regla documentada BATOPT S3). El segundo intento aborto FILE_TOO_LARGE (tgd_battery.py 61180B > 61000B, rollback limpio): la excepcion de tamano se declara en LIMITES_POR_ARCHIVO (61000->62000) dentro de este mismo slice, patron S3.
+
+## ADR-HQ-BENCHMARKS-DERIVADOS — Benchmarks derivados sin entrenar: patron, razonamiento y solape-proxy medidos
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Tres funciones nuevas en tgd_dataset_health con CLI propio (--benchmark-patron/-razonamiento/-solape, json con --json): (1) patron: split temporal por first_seen_cs sobre formas activas; vacio=0, mas frecuente=0.0 y memoria=0.0 en el test (n=11: son formas nuevas no vistas en train ? la tarea sin extraccion es dura, y se declara). (2) razonamiento: siguiente tipo de paso con baselines frecuente (0.0121) y Markov-1 (1.0, n=331): la tuberia de auditoria considerada->evidencia->elegida->resultado es determinista, asi que el 1.0 mide la plantilla y no una capacidad transferible ? la salvedad queda en el docstring y en la salida. (3) solape: proxy declarado mientras el registro de ocupaciones acumula historia real ? pares consecutivos de changesets aplicados, etiqueta 'comparten nodo raro' (frecuencia train <=5%; con nodos ubicuos la prevalencia era 0.89 y no discriminaba: medido en prototipo y corregido antes de implementar): prevalencia 0.4 en 130 pares, siempre-disjunto y memoria en 0.6. Caso P47 (108->109, re-claveo G): las tres funciones corren en la copia y exigen el orden medido. Cuando las ocupaciones reales den etiqueta declaracion-contra-declaracion, el proxy se retira y queda registrado aqui por que.
+
 ## ADR-HQ-CACHE-FIRMADA — Caché AST persistente firmada entre procesos (opt-in por entorno)
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -1505,11 +1527,29 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** La exportacion v2 convierte las fuentes en EJEMPLOS de tarea: una fila ejemplos_adjudicacion.jsonl por spec unica con entrada (sha, expect_hash, operaciones, muestra de impacto, con_battery_proof), contexto minimo de base (criterios en la spec y contratos tocados desde su impacto), salida (estado del changeset), provenance declarada (puerta) y split temporal train/test por orden de changeset (corte al 80%) ? el par spec->resultado deja de reconstruirse a mano cruzando tablas. Descontaminacion: toda fila exportada pasa por redactado de rutas de maquina (C:\Users\<usuario> -> <HOME>) con conteo en manifiesto (rutas_redactadas=7 medidas) y asercion posterior rutas_post_redaccion=0 que ABORTA la exportacion si queda alguna (el detector v2/v3 discrepo en su momento ?0 frente a 2 con specs.jsonl identico? por el backslash escapado del JSON y las formas con barra: corregido por codepoints y verificado contra el conteo SQL independiente). Benchmark base SIN entrenar ningun modelo (--benchmark): split temporal 80/20 (test n=398) mayoria siempre-aplicado accuracy 0.9447 pero 22 falsos verdes (5.53%); heuristica sin battery_proof accuracy 0.3015 con 8 falsos verdes (2.01%) ? la linea base honesta contra la que medir cualquier mejora futura es la tasa de falsos verdes, no la exactitud. Salud como puerta: el resumen suma agente_id vacio (historico y recientes100), battery_proof estructurado (clave y con sha, 26.2% medido), defect_log (parado 2026-12-02, 3638 detalles truncados a 400) y contenidos repetidos entre hallazgos como informacion declarada, no como ruido oculto. Verificado en copia: P43 actualizada conforme (ejemplos==unicas, rutas_post=0, split presente) y ANTI-HARDCODEO verde sobre el regex por codepoints.
 
+## ADR-HQ-DATASET-FORMATOS — Exportacion en tres formatos: jsonl, json y csv desde el mismo exportador
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** exportar() acepta formato jsonl|json|csv (stdlib puro: sin dependencias nuevas, el motor sigue sin terceros). jsonl = comportamiento historico (1 objeto por linea); json = array unico; csv = columnas por union de claves con dicts/listas serializados como JSON en la celda. La redaccion de rutas de maquina sigue siendo pre-serializar sobre los objetos, y la asercion rutas_post_redaccion==0 recorre los archivos escritos en cualquier formato: un formato nuevo no puede bypassear la descontaminacion. El manifiesto declara formato y los nombres llevan la extension correspondiente; formato desconocido aborta con ValueError (CLI con choices). P43 extendida: exporta los tres formatos en la copia y exige el mismo conteo de specs unicas y post=0 en cada uno. Verificado: exports csv/json de prueba (specs=1995, post=0), csv releido con csv.reader (81 recibos con header), P43 conforme en snapshot.
+
+## ADR-HQ-DATASET-FORMATOS-UI — Formato de exportacion elegible en Auditoria: JSONL, CSV o JSON
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El boton de exportar de la seccion Dataset siempre exportaba JSONL: el formato era fijo aunque el motor ya sabe escribir csv y json (slice de formatos del motor). Ahora la vista ofrece un selector JSONL/CSV/JSON junto al boton, y el gateway valida el formato pedido (jsonl|json|csv; cualquier otro valor recibe DATASET_FORMATO_INVALIDO, nunca un default silencioso en una exportacion explicita) y lo pasa al motor con --formato. La respuesta declara la version creada y el formato usado; el manifiesto de cada version ya trae su campo formato. Verificado en sandbox: node --check en ambos archivos y amend completo en copia desechable; el endpoint en vivo (export csv real) se confirma tras reiniciar el gateway.
+
 ## ADR-HQ-DATASET-HEALTH — Salud del dataset de entrenamiento: auditoria de ruido y exportacion depurada versionada
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** Nuevo modulo tgd_dataset_health.py: audita en solo lectura la data que el taller ya construyo sin llamarla asi (2011 specs completas con su resultado, 2145 pasos de razonamiento sobre 525 hallazgos, 81 recibos del juez externo con score/confidence, 338 rechazos codificados, 569 propuestas de patron con motivo, 2514 hallazgos) y nombra el ruido con conteos: medido hoy, UNA sola clase real (110 hallazgos sin veredicto, 4.4%) y cero en todas las demas fuentes. Con --exportar escribe el dataset depurado (JSONL por fuente + manifiesto con sha256 por archivo y GSH) excluyendo el ruido con filtros declarados ? la salud se integra al checklist del proceso (tgd_proceso, seccion dataset_health). Caso de bateria P43 permanente (denominador 104->105, re-claveo de seleccion en tgd_testsel): ruido plantado en copia (recibo sin modelo servido via sesion del motor de la copia; paso vacio sobre mini-BD sin guardas) cazado por el auditor y excluido de la exportacion con manifiesto. Evaluacion completa (inventario, por que la estructura sirve para entrenar y mejoras propuestas: dedup por spec_sha, particion temporal, descontaminacion, balanceo, cierre del ruido en origen, versionado) en estado/HQ_234/DATASET_EVAL.md. La exportacion es de uso interno (contiene textos del proyecto): no es dato publico.
+
+## ADR-HQ-DATASET-JEV-EXCL — Export sin el veneno JEV: las evaluaciones sin score quedan fuera, declaradas
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** La exportacion depurada incluia crudas las evaluaciones JEV legadas sin score (7 filas APROBADO con score NULL: el juez no estaba disponible y aun asi quedaron como veredicto). Como etiqueta de entrenamiento serian veneno: ensenarian 'aprobado' sin evidencia. Ahora exportar() las excluye (WHERE score IS NOT NULL, ademas del filtro de contradictorias ya existente) y el manifiesto declara jev_sin_score_excluidos con el conteo exacto (7 medido). P43 actualizada: exige que el conteo del manifiesto iguale el COUNT SQL de la copia. Verificado en sandbox: export de prueba evaluaciones=6 (13-7) con post=0, y P43 conforme en snapshot (7==7).
 
 ## ADR-HQ-DATASET-VISIBLE — Dataset visible en Auditoria: salud por fuente, conexiones para entrenar y exportacion versionada desde la UI
 
@@ -1705,6 +1745,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** El nucleo de taller/instalador se re-sincroniza con el frontend vivo tras UI4 (#2186: benchmark base y fila salud-puerta visibles en Auditoria via /api/dataset) y la correccion de identidad de molde10 (#2185, BATOPT10B con titulo unico). Overlay de esta tanda: 2 archivos (10_Frontend/gateway/server.mjs y 10_Frontend/ui/views/audit.mjs) con sha vivo==nucleo verificado antes de gobernar; el motor no cambio desde el overlay de molde10. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT12_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test ok, refuerzos R1-R8 VERDE y validate del hijo fresco 72/72 VERDE (gsh hijo 90afd29d92e1..., dominio NO_APLICA por perfil). Asi todo proyecto hijo nuevo nace con el benchmark visible y el modulo de dataset. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
 
+## ADR-HQ-MOLDE-SYNC-BATOPT12 — Molde12 con benchmarks derivados y exportacion multiformato (hijo fresco 72/72, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor y el frontend vivos tras la tanda dataset-completa (#2188 exclusion JEV, #2189 formatos jsonl/json/csv, #2190 selector de formato en Auditoria, #2192 benchmark de impacto P44, #2193 abort atribuido P45, #2208 ocupacion firmada P46, #2209 forma del sobre con ocupacion opcional, #2224 benchmarks derivados P47): overlay completo de los 96 modulos vivos del motor + 4 de genesis con sus parches intactos + frontend vivo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT13_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test ok, refuerzos R1-R8 VERDE y validate del hijo fresco 72/72 VERDE (gsh hijo fdd868e0593b..., dominio NO_APLICA por perfil). Asi todo proyecto hijo nuevo nace con exportacion multiformato descontaminada, benchmarks sin entrenar y ocupacion firmada. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
+
 ## ADR-HQ-MOLDE-SYNC-BATOPT2 — Molde re-sincronizado tras deps/atlas (hijo fresco 72/72, sin encender hijos)
 
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
@@ -1758,6 +1804,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** El nucleo de taller/instalador se sincroniza con el motor vivo tras las mejoras gobernadas (#2091 extraer-tree, #2092/#2097 familias, #2093 workers, #2098 pycache hash-validado en la bateria del hijo, #2099 check54-tree, #2101 checks de perfil): los 90 modulos vivos + 4 de genesis con sus parches de #2096 intactos + frontend vivo. Instalacion fresca medida desde staging: rc=0, refuerzos R1-R8 VERDE, micro-test 9/9 y validate del hijo 72/72 VERDE (dominio en NO_APLICA declarado por perfil, exigible con PERFIL_EXIGIR_DOMINIO=1 cuando el proyecto declare su dominio). DEUDA-MOLDE-VIVO-72 se cierra: lo estructural lo resuelve la genesis v2 (#2096) y lo de dominio queda como opt-in de perfil por proyecto, sin plantillas sembradas. Hijos existentes sin cambios.
+
+## ADR-HQ-MOLDE-TAREA-FIX12 — Re-anclaje de tareas molde11/molde12 a su changeset real (GATE-PLAN)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El script de gobierno de molde12 derivo del de molde11 sin renombrar el task_id: el task_upsert con id TAREA-HQ-MOLDE-SYNC-BATOPT11 y changeset_id nuevo (#2225) actualizo la fila existente y le robo el ancla a TAREA-HQ-MOLDE-SYNC-BATOPT11 original, dejando al changeset #2187 sin prueba de cierre (GATE-PLAN ROJO, medido tras el commit: la tarea correcta existe pero apunta al changeset equivocado). Este slice re-ancla ambas tareas a su changeset real con dos task_upsert: BATOPT11 vuelve a #2187 con su evidencia original, y BATOPT12 nace anclada a #2225 con la evidencia de la genesis REAL13. Sin cambios de archivos.
 
 ## ADR-HQ-MOLDE-VIVO — Molde del instalador refrescado al motor vivo con deuda declarada (hijo 61/72 al nacer)
 
@@ -1831,6 +1883,18 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** verificar_postcommit precuenta aristas activas por extremo en una sola lectura (auto-arista cuenta 1, como el OR original) y suma por token desde el diccionario. Medido: 2,31 s -> 0,01 s, mismo resultado [] y equivalencia 0 discrepancias contra la logica antigua por token.
 
+## ADR-HQ-OCUPACION-FIRMADA — Ocupacion firmada: declarar, persistir y rechazar el solape duro (PREFLIGHT_OCUPACION_*)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** La spec puede declarar ocupacion{actor,lane,conjunto,vence_ts} (clave adoptada en SOBRE_CERRADO por esta enmienda). El preflight la valida fail-closed: sobre cerrado de campos, actor igual a TGD_AGENTE_ID del entorno (la identidad se firma desde el entorno, no desde el texto), lane no vacia, conjunto no vacio citado en el impacto declarado, vence_ts ISO con zona y futura (UTC-EXPLICITO) ? codigos PREFLIGHT_OCUPACION_INVALIDA y PREFLIGHT_OCUPACION_SOLAPADA. El solape duro se detecta contra el registro vivo en ssot_meta (tabla-diario, fuera del hash de estado): mismo nodo vigente ocupado por otro carril o actor. El amend persiste la declaracion dentro de la misma TX (clave ocupacion:<actor>:<lane> con changeset_id): si la TX abota, no persiste. Con esto el dataset futuro nace con atribucion y solapes etiquetados de forma natural (declaracion contra declaracion), habilitando el benchmark de solape. Caso P46 (107->108, re-claveo F6 en tgd_testsel): A declara y persiste, B solapa y el preflight lo rechaza con el codigo propio, C disjunta aprueba ? todo en la copia. Techos declarados en LIMITES_POR_ARCHIVO: tgd_preflight 59392->62000 (61123B medidos con la validacion) y tgd_battery_f11d 62000 (59269B con P44-P46), patron S3/F4b.
+
+## ADR-HQ-OCUPACION-OPCIONAL — La ocupacion es opcional en la forma del sobre (las specs viejas no faltan en ella)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** extraer_forma('spec') del arbitro clasifica todo campo del sobre como requerido salvo contract_sync/spec_version/impacto: al adoptar la clave ocupacion en F6 (#2208), la forma re-extraida la marco requerida y las specs historicas sin ella (p. ej. #1820/#1827/#1843, con propuesta rechazada TTL_PAR) pasaron a PATTERN_STRUCTURAL_DIVERGENCE. Correccion de diseno en el punto exacto de adopcion: ocupacion entra en la tupla de opcionales de extraer_forma (como contract_sync cuando nacio), porque un campo adoptado despues no puede ser requerido para las specs que ya existian sin el. Verificado por ensayo completo en copia desechable: amend de este slice (contract_sync re-ancla el hash del arbitro editado -> _drift falso -> la relajacion de battery_proof vuelve a aplicar), escanar+revalidar del arbitro y validate --solo PATTERN en VERDE en la copia. En vivo, tras este changeset, se repite el ciclo del arbitro y el validate completo debe quedar VERDE con las formas re-extraidas (ocupacion opcional).
+
 ## ADR-HQ-PATRONES-JEV — Patrones visibles en Auditoria y configuracion JEV visible/accionable en Harness (sin secretos)
 
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
@@ -1896,6 +1960,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** El extractor gobernado en #2157 no importaba nada del motor (solo stdlib): en el taller no se notaba (las aristas de decision le daban grado), pero una instalacion fresca medida dio validate del hijo 71/72 con H07 ROJO (tgd_rust_extract.py sin ninguna arista: contrato sin conexiones). Correccion genuina: el extractor usa tgd_common.file_sha256 para el hash crudo por archivo .rs (archivos_sha256 en su salida, mismo util que todo el motor), lo que crea su arista usa real y lo integra al grafo en cualquier base. Verificado antes de gobernar: modulo en vivo extrae 13 items con archivos_sha256 poblados y la misma hash de superficie; instalacion fresca desde el nucleo corregido (staging REAL4) da hijo 72/72 VERDE (antes 71/72 H07). contract_sync raiz para derivar la arista nueva.
+
+## ADR-HQ-SALUD-PUERTA-ABORT — Salud-puerta F5: el abort del amend nace atribuido, corte en este changeset
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** La ruta de abort de tgd_amend insertaba el changeset abortado SIN la columna agente_id, aunque la ruta de commit si la escribe desde TGD_AGENTE_ID (linea 567): por eso los aborts #2184 y #2191 quedaron con agente NULL pese a que el tooling de gobierno fija el entorno (govern_slice.run). El INSERT de abort ahora espeja exactamente la expresion del commit (columna condicional por PRAGMA + env o cadena vacia), con lo que aplicado y abortado comparten la misma fuente de identidad. Corte declarado: desde este changeset, todo abort nuevo nace atribuido; lo historico no se rellena (seria fabricar atribucion) y la salud lo sigue reportando (agente_id_vacio y ultimos100 en resumen()). Caso P45 nuevo (106->107, re-claveo F5 en tgd_testsel): en la copia, una spec que pasa preflight y aborta por DECISION_INMUTABLE persiste su fila abortada con el agente exacto del entorno fijado para el subproceso (agente-p45@test). Prototipo previo identico en snapshot: fila #2193 de la copia abortada con el agente correcto.
 
 ## ADR-HQ-SESION-FLUJO — Sesion/Flujo accionable: detalle al clic, colores por etapa, totales reales y JEV visible
 

@@ -1,0 +1,6 @@
+{"banda": "ANALOGO", "estado_jev": "jev_analogo_ok", "modelo": "z-ai-chat", "score": 0.75, "spec_sha256": "estado-taller-v8.4", "ts": "2026-11-12T05:24:05Z", "veredicto": "CUARENTENA"}
+{"banda": "ANALOGO", "estado_jev": "jev_analogo_ok", "modelo": "z-ai-chat", "score": 0.85, "spec_sha256": "estado-taller-v8.4", "ts": "2026-11-12T05:24:05Z", "veredicto": "CUARENTENA"}
+{"banda": "ANALOGO", "estado_jev": "jev_analogo_ok", "modelo": "z-ai-chat", "score": 0.65, "spec_sha256": "estado-taller-v8.4", "ts": "2026-11-12T05:24:06Z", "veredicto": "APROBADO"}
+{"banda": "ANALOGO", "estado_jev": "jev_analogo_ok", "modelo": "z-ai-chat", "score": 0.15, "spec_sha256": "estado-taller-v8.4", "ts": "2026-11-12T05:24:06Z", "veredicto": "APROBADO"}
+{"banda": "ANALOGO", "estado_jev": "jev_analogo_ok", "modelo": "z-ai-chat", "score": 0.65, "spec_sha256": "estado-taller-v8.4", "ts": "2026-11-12T05:24:08Z", "veredicto": "APROBADO"}
+{"banda": "ANALOGO", "estado_jev": "jev_analogo_ok", "modelo": "z-ai-chat", "score": 0.15, "spec_sha256": "estado-taller-v8.4", "ts": "2026-11-12T05:24:08Z", "veredicto": "APROBADO"}

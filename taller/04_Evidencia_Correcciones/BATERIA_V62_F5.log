@@ -1,0 +1,4 @@
+[CONFORME] prototipo en snapshot: amend aborta por DECISION_INMUTABLE y la fila abortada (#2193 en la copia) lleva agente_id=agente-p45@test desde TGD_AGENTE_ID
+[CONFORME] P45 codificado y conforme en snapshot (6.1s): estado=abortado, agente exacto del entorno; denominador 106->107 con re-claveo F5 en tgd_testsel
+[CONFORME] hueco original medido en vivo: aborts #2184 y #2191 con agente_id NULL pese a TGD_AGENTE_ID fijado por el tooling (la ruta de abort no incluia la columna)
+BATERIA sandbox F5: 2/2 conformes

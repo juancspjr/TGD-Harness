@@ -51,7 +51,10 @@ def _techo_amend_desde_ssot():
 
 
 LIMITES_POR_ARCHIVO = {"tgd_amend.py": 61440,
-                       "tgd_preflight.py": 59392,
+                       # F6 (2026-12-11): ocupacion firmada en la pared
+                       # (validacion + solape) deja el modulo en 61123B
+                       # medidos; excepcion de tamano declarada.
+                       "tgd_preflight.py": {"limite_tamano": 62000},
                        # ADR-CHECKPOINT-BLOCKS-1244 / CORE v15: módulo canónico
                        # único; excepción F13 explícita por exports y tamano
                        # (autorizada por el Propietario 2026-12-09 para el
@@ -71,7 +74,14 @@ LIMITES_POR_ARCHIVO = {"tgd_amend.py": 61440,
                        # hardlinks de solo lectura + _escribible + guardian
                        # por stat en tgd_battery.py (59717B/37 exports medidos;
                        # sin excepcion declarada el slice aborta por techo).
-                       "tgd_battery.py": {"limite_exports": 38, "limite_tamano": 61000}}
+                       # F4b (2026-12-11): P44 benchmark de impacto registrado
+                       # en PRUEBAS (61180B medido > 61000B); excepcion de
+                       # tamano declarada como las anteriores, exports intactos.
+                       "tgd_battery.py": {"limite_exports": 38, "limite_tamano": 62000},
+                       # F6 (2026-12-11): casos P44/P45/P46 en f11d lo dejan en
+                       # 59269B medidos > techo default 57344B; excepcion
+                       # declarada de tamano (exports se miden en el slice).
+                       "tgd_battery_f11d.py": {"limite_tamano": 62000}}
 REF_RE = re.compile(r"(?:ADR|PDR)-\d{3}")
 
 

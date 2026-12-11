@@ -566,6 +566,16 @@ def aplicar_spec(spec: dict, log=print, checkpoint_control=None):
             (spec.get("motivo", "Enmienda genérica vía tgd_amend.py"), h0, h0, n)
             + ((os.environ.get("TGD_AGENTE_ID", ""),) if _t10f else ()))
         cs_previsto = conn.execute("SELECT MAX(id) FROM changesets").fetchone()[0]
+        # F6 ocupacion firmada: registro vivo en ssot_meta (tabla-diario,
+        # fuera del hash de estado); va dentro de esta TX: si abota, no persiste.
+        _oc = spec.get("ocupacion")
+        if isinstance(_oc, dict) and _oc.get("actor"):
+            cur.execute("INSERT INTO ssot_meta (key, value) VALUES (?,?) "
+                        "ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+                        (f"ocupacion:{_oc['actor']}:{_oc.get('lane', '')}",
+                         json.dumps({"actor": _oc["actor"], "lane": _oc.get("lane"),
+                                     "conjunto": _oc.get("conjunto"), "vence_ts": _oc.get("vence_ts"),
+                                     "changeset_id": int(cs_previsto)}, sort_keys=True)))
         # Fase 12 (A11-H06 / DEUDA-D11-06): la spec ACEPTADA se persiste íntegra
         # en el diario changeset_spec (JSON canónico + sha256) — qué entró por
         # la puerta deja de ser un archivo perdido y pasa a ser una query.
@@ -711,9 +721,16 @@ def aplicar_spec(spec: dict, log=print, checkpoint_control=None):
             # continuidad after[i]==before[i+1] que exige H02.
             C.abrir_sesion_escritura(conn)
             h_abort = hash_previo_publicado(conn)
-            conn.execute("INSERT INTO changesets (ts, motivo, state_hash_before, state_hash_after, cambios, estado) "
-                         "VALUES (datetime('now'), ?, ?, ?, 0, 'abortado')",
-                         (f"ABORT tgd_amend: {exc}", h_abort, h_abort))
+            # F5 salud-puerta: el abort nace atribuido igual que el commit
+            # (misma fuente: TGD_AGENTE_ID del entorno). El hueco medido:
+            # aborts historicos con agente NULL (#2184, #2191) pese a env.
+            _t10f_ab = "agente_id" in {r[1] for r in conn.execute(
+                "PRAGMA table_info(changesets)")}
+            conn.execute("INSERT INTO changesets (ts, motivo, state_hash_before, state_hash_after, cambios, estado"
+                         + (", agente_id" if _t10f_ab else "") + ") "
+                         "VALUES (datetime('now'), ?, ?, ?, 0, 'abortado'" + (", ?" if _t10f_ab else "") + ")",
+                         (f"ABORT tgd_amend: {exc}", h_abort, h_abort)
+                         + ((os.environ.get("TGD_AGENTE_ID", ""),) if _t10f_ab else ()))
             cs_abort = conn.execute("SELECT MAX(id) FROM changesets").fetchone()[0]
             # Fase 12 (A11-H06): la spec del ABORT también se persiste — pasó
             # el preflight y su contenido es evidencia forense del fallo.

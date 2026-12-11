@@ -1,0 +1,3 @@
+[CONFORME] diagnostico medido: TAREA-HQ-MOLDE-SYNC-BATOPT11 apunta a changeset 2225 (robada por el upsert del script derivado de molde12); changeset #2187 sin prueba de cierre en tasks
+[CONFORME] sandbox en copia: preflight+amend del re-anclaje y validate --solo GATE-PLAN VERDE en la copia
+BATERIA sandbox FIX12: changeset vivo #2226 pendiente de amend

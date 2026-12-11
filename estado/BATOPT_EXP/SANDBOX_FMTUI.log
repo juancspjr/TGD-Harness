@@ -1,0 +1,5 @@
+[CONFORME] node --check server.mjs y audit.mjs rc=0
+[CONFORME] motor ya exporta csv/json gobernado (#2189): specs=1995 en ambos formatos con rutas_post=0 (sandbox FMT)
+[CONFORME] sandbox en copia desechable: preflight rc=0 y amend COMMIT con las 2 operaciones store_record_upsert de los archivos editados
+[CONFORME] POST /api/dataset/export con formato csv se verifica en vivo tras reiniciar el gateway (declarado en la tarea); formato invalido -> DATASET_FORMATO_INVALIDO
+BATERIA sandbox FMTUI: changeset vivo #2190 pendiente de amend

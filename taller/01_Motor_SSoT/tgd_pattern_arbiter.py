@@ -101,11 +101,12 @@ def extraer_forma(nombre):
     sobre de la pared. Caché por nombre."""
     if nombre == "spec":
         campos = _campos_sobre()
+        # ocupacion (F6) opcional por diseno: las specs historicas no la traen
         return {"requeridos": sorted(c for c in campos if c not in
-                                     ("contract_sync", "spec_version", "impacto")),
+                                     ("contract_sync", "spec_version", "impacto", "ocupacion")),
                 "opcionales": sorted(c for c in campos if c in ("contract_sync",
                                                                 "spec_version",
-                                                                "impacto")),
+                                                                "impacto", "ocupacion")),
                 "subcampos": {}}
     if nombre in _CACHE:
         return _CACHE[nombre]
