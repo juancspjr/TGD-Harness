@@ -199,3 +199,11 @@ GSH vivo: `4ce63de5922e05492374ba739cbd26ed720e6b02250a7cfff73d9226a5e15773` (ch
 - **Molde28 #2577 + Molde29 #2579**: genesis REAL34/REAL35 73/73.
 - **Hijo real ACTUALIZADO** (orden expresa): respaldo prev_20261212 (original) y prev_molde26 intactos; reinstalado fresco desde molde29 en TGD_NUEVO_PROYECTO: INSTALAR rc=0, microtest 9/9, refuerzos VERDE, **validate 73/73 VERDE en su raiz (gsh 38d463bd...)**, llave nueva en destino. **NO encendido** (7432/7434 sin listener): encenderlo sigue esperando orden.
 - Log BATERIA_V62_ATLAS.log (#2155) restaurado intacto tras sobrescritura accidental (git checkout; sin linea en git status).
+
+## Actualizacion 2026-12-12 (tarde 6) ? pregunta de necesidad registrada (#2580)
+
+GSH vivo: `42d465b84e196be0cac4c8c4f976b159d59c7309f639faff86f6a79ca103d341` (changeset 2580). Solo pregunta, sin recortes: **ADR-HQ-AUDITORIA-NECESIDAD**
+registra la respuesta medida (informe `estado/HQ_234/AUDITORIA_NECESIDAD.md`): no todos los procesos/ciclos
+son igualmente necesarios ? nucleo necesario en uso, periferia cara/poco ejercitada/dormida y ceremonia
+revisable, con numeros de uso y coste por capa. Sin molde ni repaquete (no cambia motor/frontend;
+paquete_listo sigue OK).

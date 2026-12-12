@@ -18,8 +18,8 @@ ANTES de hacer NADA:
 
 ## Estado vivo (medido al cierre 2026-12-12 tarde)
 
-- GSH `4ce63de5922e05492374ba739cbd26ed720e6b02250a7cfff73d9226a5e15773`
-  (changeset 2579) · validate **73/73 VERDE** · batería **118/118** en el
+- GSH `42d465b84e196be0cac4c8c4f976b159d59c7309f639faff86f6a79ca103d341`
+  (changeset 2580) · validate **73/73 VERDE** · batería **118/118** en el
   paquete completo FINAL39.
 - Molde vigente: **molde29** (#2579, génesis REAL35 73/73). Zip instalable
   listo en disco: `TGD_Audit_Package_v6.zip` (27.567.493 B, sha256
@@ -35,6 +35,9 @@ ANTES de hacer NADA:
   estado/éxitos/usos y censo real, más el vault de diseño (30) aparte.
   Un patrón activo ya está absorbido; seleccionarlo solo crea una
   propuesta de análisis (nada se aplica sin la puerta).
+- **¿Son necesarios todos los procesos?** Auditoría medida en
+  `estado\HQ_234\AUDITORIA_NECESIDAD.md` (ADR-HQ-AUDITORIA-NECESIDAD #2580):
+  núcleo necesario en uso; periferia cara, poco ejercitada o dormida declarada.
 - **Eventos vivos**: decisiones y checks vuelven a aparecer en Sesión y
   Flujo — se alimentan de la tabla `decisions` y del último `FINAL*.log`
   real, con representantes garantizados en la ventana (nada retirado).

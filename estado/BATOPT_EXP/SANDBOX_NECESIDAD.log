@@ -1,0 +1,5 @@
+[CONFORME] inventario medido: 97 modulos, 73 checks (~10s), 118 casos (paquete FINAL39 1546s), proceso 17 filas, 2579 changesets (36 de molde)
+[CONFORME] uso real medido: patrones success>0 12/92 (usos 5), cache_access 21, checkpoint_artifacts 0, solape prevalencia 0, defect_log 76768 VERDE vs 1566 ROJO, preflight_rejects 362
+[CONFORME] informe completo en estado/HQ_234/AUDITORIA_NECESIDAD.md clasificado necesario/caro/bajo-uso/dormido/ceremonia, sin ejecutar recortes
+[CONFORME] ensayo en copia del slice NECESIDAD (lane motor, solo decision+tarea)
+BATERIA sandbox NECESIDAD: 3/3 conformes

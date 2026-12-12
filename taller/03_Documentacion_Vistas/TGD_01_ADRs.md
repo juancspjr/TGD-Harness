@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `4ce63de5922e05492374ba739cbd26ed720e6b02250a7cfff73d9226a5e15773` · 344 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `42d465b84e196be0cac4c8c4f976b159d59c7309f639faff86f6a79ca103d341` · 345 registros · 199 criterios verificables
 
 ## Índice
 
@@ -119,6 +119,7 @@
 | ADR-HQ-AUDIT-ACCIONABLE | Auditoria accionable: razonamiento con tasa y filtro sin-pasos, leyes citadas reales, glosario sin blanco y contador de propuestas | accepted | 0 |
 | ADR-HQ-AUDIT-FIX | Correcciones de la auditor?a externa: ramas N2, documentaci?n y script hu?rfano | accepted | 0 |
 | ADR-HQ-AUDITORIA-CALIDAD | Auditoria de calidad gobernada: evaluacion registrada, arreglos por slices posteriores | accepted | 0 |
+| ADR-HQ-AUDITORIA-NECESIDAD | Auditoria de necesidad: respuesta medida a si todos los procesos y ciclos son necesarios | accepted | 0 |
 | ADR-HQ-B3-REVISION-A | Revision manual B3 (tanda A): 55 hallazgos con veredicto por la puerta | accepted | 0 |
 | ADR-HQ-B3-REVISION-B | Revision manual B3 (tanda B): 55 hallazgos restantes, vacios a cero | accepted | 0 |
 | ADR-HQ-B4-REVISION | Revision B4: propuestas pendientes arbitradas (0) y excepciones activas re-confirmadas con vencimiento | accepted | 0 |
@@ -1489,6 +1490,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
 
 **Decisión.** Evaluacion exhaustiva de calidad de gobernanza SIN implementar arreglos (documento estado/HQ_234/AUDITORIA_CALIDAD.md, mediciones read-only sobre BD viva y filesystem). Veredicto: la gobernanza es mas fuerte en lo que registra que en lo que se ve — cadena, contratos, bateria y nucleo cuadran a sha (96/96 modulos con contrato, nucleo==vivo motor y frontend, AGENTS==BD), y lo que falta es superficie honesta y aire en los techos. Hallazgos registrados como deudas firmadas (no amnistiadas, no corregidas en este changeset): 8 modulos a >94% de su techo (telemetry a 9 bytes), 2 huerfanos reales sin main ni importadores, sin vista/accion Motor en la UI (el motor esta activo pero disperso e invisible como identidad), 4 rutas HTTP de escritura sin consumidor, cache_access muerta en vivo, 2 tablas en cero sin proposito declarado, 'patrones' con dos universos (vault 30 vs BD 89), 61 modulos sin caso nominal y cobertura fina NO_MEDIDA, versiones de dataset sin registro en BD, y jev_receipts_v2 fuera de las listas canonicas. Cada deuda trae su slice propuesto en el documento; implementarlos requiere orden expresa posterior.
+
+## ADR-HQ-AUDITORIA-NECESIDAD — Auditoria de necesidad: respuesta medida a si todos los procesos y ciclos son necesarios
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Pregunta expresa del Propietario (solo pregunta, sin recortes): si todos los procesos y ciclos del motor son necesarios. Respuesta medida y clasificada en estado/HQ_234/AUDITORIA_NECESIDAD.md: NO todos por igual. Necesarios y en uso: puerta preflight/amend, F09, checks de cadena/firma/ancla/drift/escritura, sandbox por slice, bateria de 118 ataques, dataset depurado, cotejo_registro. Necesarios pero caros: bateria completa por paquete (FINAL39: 1546s), molde+genesis por cambio frontend, regen doble por slice, FINALes seriados (39). Bajo uso medido: patrones con exito 12/92, cache_access 21, JEV 192 recibos (uso fuerte solo en B3). Dormidos declarados: checkpoint_artifacts (0), solape multi-actor (prevalencia 0), drill vencido, encoding baseline 13. Ceremonia revisable: 6 filas INFO del proceso que no miden, defect_log 76768 VERDE de ruido. Conclusion: sistema evidencia-maximalista, no minimo; cada capa nacio de un incidente real y nunca hubo poda periodica. Podar queda como decision futura del Propietario con esta evidencia; hoy no se retira nada.
 
 ## ADR-HQ-B3-REVISION-A — Revision manual B3 (tanda A): 55 hallazgos con veredicto por la puerta
 
