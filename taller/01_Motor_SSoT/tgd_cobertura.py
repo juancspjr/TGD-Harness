@@ -130,14 +130,75 @@ def mapa():
     checks = {c: {"via": "solo" if c in solo else "validate_completo",
                   "usos_solo": solo.get(c, 0)} for c in codigos}
     sin_via = [n for n, d in modulos.items() if d["via"] == "SIN_VIA"]
-    return {"modulos": modulos, "checks": checks,
+    criterios = _mapa_criterios(textos, codigos, solo)
+    return {"modulos": modulos, "checks": checks, "criterios": criterios,
             "resumen": {"modulos": len(modulos),
                         "sin_via": sin_via,
                         "nominal": sum(1 for d in modulos.values() if d["via"] == "nominal"),
                         "clausura": sum(1 for d in modulos.values() if d["via"] == "clausura"),
                         "entrypoint": sum(1 for d in modulos.values() if d["via"] == "entrypoint"),
                         "checks": len(checks),
-                        "checks_solo": sorted(solo)}}
+                        "checks_solo": sorted(solo),
+                        "criterios": len(criterios),
+                        "criterios_sin_runner": sorted(c for c, d in criterios.items()
+                                                       if d["clase"] == "sin_runner")}}
+
+
+def _mapa_criterios(textos, codigos_check, _solo):
+    """C4: clasifica cada criterio por como se ejercita hoy, sin afirmar de
+    mas: con_emisor (su codigo aparece en el motor ex-semilla o en
+    06_Herramientas_Auditor), dominio_dormido (su cotejo-SQL apunta a
+    tablas que no existen en este taller: criterios de dominio para hijos,
+    dormidos por perfil), via_cotejo (el cotejo nombra un check del
+    registro, un caso Pxx existente o una herramienta tgd_* que existe), o
+    sin_runner (declarado: exige clasificacion explicita, ver P54)."""
+    try:
+        conn = C.connect(readonly=True)
+        filas = conn.execute("SELECT code, severity, cotejo FROM criteria").fetchall()
+        tablas = {r[0] for r in conn.execute(
+            "SELECT name FROM sqlite_master WHERE type='table'")}
+        C.cerrar_lector(conn)
+    except Exception:
+        return {}
+    textos06 = {}
+    dir06 = MOTOR.parent / "06_Herramientas_Auditor"
+    if dir06.is_dir():
+        for p in dir06.glob("*.py"):
+            textos06[p.name] = p.read_text(encoding="utf-8", errors="ignore")
+    # Emisor = codigo productivo: fuera semilla Y fuera bateria (un caso que
+    # nombra el codigo en su lista esperada no lo emite: medido en P54).
+    corpus = {n: t for n, t in textos.items()
+              if n != "tgd_seed_data.py" and not n.startswith("tgd_battery")}
+    corpus.update(textos06)
+    casos = set()
+    for n, tx in textos.items():
+        if n.startswith("tgd_battery"):
+            casos |= set(re.findall(r"\bP\d+(?:\.\d+)?\b", tx))
+    out = {}
+    nombres_py = list(textos) + list(textos06)
+    for code, severity, cotejo in filas:
+        emisores = sorted(n for n, tx in corpus.items() if code in tx)[:3]
+        cot = cotejo or ""
+        if emisores:
+            clase = "con_emisor"
+        else:
+            m = re.search(r"\bFROM\s+([a-z_][a-z0-9_]*)", cot)
+            if m and m.group(1) not in tablas:
+                clase = "dominio_dormido"
+            elif (any(c in cot for c in codigos_check)
+                  or any(re.search(re.escape(cas) + r"\b", cot) for cas in casos)
+                  or any(fn in cot for fn in nombres_py)):
+                clase = "via_cotejo"
+            elif re.search(r"SELECT\s+COUNT", cot) or re.search(r"[\w/.-]+\.(json|log|mmd)\b", cot) \
+                    or "salida del validate" in cot or "salida del check" in cot \
+                    or cot.lower().startswith("re-derivaci"):
+                # Verificacion puntual ya descargada en su fase (conteo o
+                # evidencia archivada): historico, no runner continuo.
+                clase = "historico"
+            else:
+                clase = "sin_runner"
+        out[code] = {"severity": severity, "clase": clase, "emisores": emisores}
+    return out
 
 
 def main():

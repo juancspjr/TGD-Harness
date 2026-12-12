@@ -15,6 +15,7 @@ const VIEWS = [
   { id: 'audit', n: '05', name: 'Auditoría', d: 'cada número con su check', dSimple: 'números con comprobación', mod: () => import('./views/audit.mjs') },
   { id: 'harness', n: '06', name: 'Harness', d: 'IDE y adaptadores CLI', dSimple: 'entorno de la sesión', mod: () => import('./views/harness.mjs') },
   { id: 'session', n: '07', name: 'Sesión', d: 'observación en vivo', dSimple: 'observación en vivo', mod: () => import('./views/session.mjs') },
+{ id: 'motor', n: '08', name: 'Motor', d: 'estado, cobertura y acciones del motor', dSimple: 'motor en vivo', mod: () => import('./views/motor.mjs') },
 ];
 
 const state = {

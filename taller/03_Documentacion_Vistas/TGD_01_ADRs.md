@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `def9f1f81dc0b62388f5efb6ffe0bd4733b7d6d08abeeaf93cafc5666a3ba2e6` · 292 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `2fbb233be4aed237b50631dfa1d9148840bb630879a9e45c3c21e2ca5d2b7b0b` · 299 registros · 199 criterios verificables
 
 ## Índice
 
@@ -133,6 +133,7 @@
 | ADR-HQ-BENCHMARK-IMPACTO | Benchmark de impacto sin entrenar: declarado F1=0.5996 sobre n=157 con oro | accepted | 0 |
 | ADR-HQ-BENCHMARKS-DERIVADOS | Benchmarks derivados sin entrenar: patron, razonamiento y solape-proxy medidos | accepted | 0 |
 | ADR-HQ-C09-REWIRE | Rewire C09->C20: la deduplicacion declarada en #1117 se completa en los enlaces | accepted | 0 |
+| ADR-HQ-C4-MAPA | Mapa de criterios completo: 319 clasificados y 5 advertencia declarados informativos sin runner | accepted | 0 |
 | ADR-HQ-CACHE-FIRMADA | Caché AST persistente firmada entre procesos (opt-in por entorno) | accepted | 0 |
 | ADR-HQ-CACHE-VIVA | Cache de seleccion poblada en vivo: cada bateria deja su acceso registrado | accepted | 0 |
 | ADR-HQ-CAPREF-C09 | C09 declarada con su destino: elements_ref cierra la deduplicacion sin resucitarla | accepted | 0 |
@@ -146,6 +147,8 @@
 | ADR-HQ-CKPT-BISECT | Cobertura por bisect con excepcion de techo declarada | accepted | 0 |
 | ADR-HQ-COBERTURA-MAPA | tgd_cobertura: el mapa modulo/check <-> casos se genera, no se afirma | accepted | 0 |
 | ADR-HQ-COBERTURA-RETIRO | Retiro de capability_coverage: tabla gobernada sin un solo escritor en el arbol | accepted | 0 |
+| ADR-HQ-D1-NOMBRES | Nombres que no colisionan: patrones del vault (30) vs formas operacionales (89 en BD) | accepted | 0 |
+| ADR-HQ-D6-TELEMETRIA | Telemetria de familias real: segundos por caso desde el JSON de f15/f16 al worker | accepted | 0 |
 | ADR-HQ-DATASET-BENCH-VISIBLE | Benchmark y salud-puerta visibles en Auditoria (falsos verdes a la vista) | accepted | 0 |
 | ADR-HQ-DATASET-DEDUP | Exportacion de dataset deduplicada por spec_sha con estadisticas de contaminacion en el manifiesto | accepted | 0 |
 | ADR-HQ-DATASET-EJEMPLOS | Ejemplos de adjudicacion versionados: entrada/contexto/salida/provenance/split + descontaminacion asertada | accepted | 0 |
@@ -153,6 +156,7 @@
 | ADR-HQ-DATASET-FORMATOS-UI | Formato de exportacion elegible en Auditoria: JSONL, CSV o JSON | accepted | 0 |
 | ADR-HQ-DATASET-HEALTH | Salud del dataset de entrenamiento: auditoria de ruido y exportacion depurada versionada | accepted | 0 |
 | ADR-HQ-DATASET-JEV-EXCL | Export sin el veneno JEV: las evaluaciones sin score quedan fuera, declaradas | accepted | 0 |
+| ADR-HQ-DATASET-REGISTRO | Cada version real del dataset queda registrada en ssot_meta al exportar | accepted | 0 |
 | ADR-HQ-DATASET-VISIBLE | Dataset visible en Auditoria: salud por fuente, conexiones para entrenar y exportacion versionada desde la UI | accepted | 0 |
 | ADR-HQ-DELIVERY-ESTATICO | tgd_delivery adoptado: import estatico en amend (consumo visible en el grafo) | accepted | 0 |
 | ADR-HQ-DELTA-GOB | Gobernanza del delta de la negativa controlada de escritura | accepted | 0 |
@@ -200,6 +204,7 @@
 | ADR-HQ-MOLDE-SYNC-BATOPT16 | Molde16 ciclo 3: datos sin tablas fantasma y dedup C09 completada (hijo fresco 72/72) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT17 | Molde17 con P51 idempotente (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT18 | Molde18 ciclo 4: JEV permanente, revisiones B3 y check54 total (hijo fresco 72/72) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT19 | Molde19 ciclos 4-5: JEV permanente, B3 completo y superficie Motor (hijo fresco 72/72) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT2 | Molde re-sincronizado tras deps/atlas (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT3 | Molde re-sincronizado tras Rust (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
@@ -239,6 +244,7 @@
 | ADR-HQ-RETIRO-CYCLE-AUDIT | Retiro de tgd_cycle_audit: huerfano real verificado por AST (0 usos vivos) | accepted | 0 |
 | ADR-HQ-RUST-EXTRACTOR | Extractor Rust stdlib en canary: items/use/hash de superficie para dominios no-Python | accepted | 0 |
 | ADR-HQ-RUST-TCOMMON | Extractor Rust: hash crudo por archivo via tgd_common (sin huerfanos en bases frescas) | accepted | 0 |
+| ADR-HQ-RUTAS-GUARDIA | Rutas files/write|delete: guardia 405 deliberada documentada (el retiro quedo refutado por medicion) | accepted | 0 |
 | ADR-HQ-SALUD-PUERTA-ABORT | Salud-puerta F5: el abort del amend nace atribuido, corte en este changeset | accepted | 0 |
 | ADR-HQ-SESION-FLUJO | Sesion/Flujo accionable: detalle al clic, colores por etapa, totales reales y JEV visible | accepted | 0 |
 | ADR-HQ-SPEC-HQ-ARB-CACHE | Cache de modulos en el arbitro de patrones | accepted | 0 |
@@ -249,6 +255,7 @@
 | ADR-HQ-VALIDATE-SOLO | validate --solo: subconjunto declarado de checks para la batería, default intacto | accepted | 0 |
 | ADR-HQ-VENTANA-PREFIRMA | Ventana pre-firma declarada: excepcion formal + marca sin_firma en el dataset | accepted | 0 |
 | ADR-HQ-VIABILIDAD-2061 | Veredicto de viabilidad gobernado de las necesidades abiertas | accepted | 0 |
+| ADR-HQ-VISTA-MOTOR | Vista Motor: el motor se ve como tal (estado, cobertura, dataset y su accion, agrupados) | accepted | 0 |
 | ADR-HQ-WHITELIST-FUNDACION | Whitelist anti-hardcodeo asegurada en la fundacion (el hijo nace con sus exenciones declaradas) | accepted | 0 |
 | ADR-HQ-WORKERS-CORES | Batería: workers por defecto = núcleos (tope 8), explícito manda | accepted | 0 |
 | ADR-HSM-ENTORNO-UMBRAL-1261 | H15: clave de entorno y separación de umbrales HSM/retención | accepted | 0 |
@@ -325,10 +332,10 @@
 
 | Código | Criterio | Severidad | Cotejo por script |
 |---|---|---|---|
-| `NUMBERING_GAP` | la numeración de registros no tiene huecos ni repeticiones [ENMIENDA ADR-NUMBERING-GAP-1741: la ley se ejecuta desde la frontera del changeset #1741; los 12 huecos historicos (29,36,40,41,54,55,62,63,83,115,119,198) quedan declarados irrecuperables y no se rellenan; un hueco nuevo despues de la frontera (p. ej. 235) es ROJO] | advertencia | enumerar el directorio y verificar la secuencia |
+| `NUMBERING_GAP` | la numeración de registros no tiene huecos ni repeticiones [ENMIENDA ADR-NUMBERING-GAP-1741: la ley se ejecuta desde la frontera del changeset #1741; los 12 huecos historicos (29,36,40,41,54,55,62,63,83,115,119,198) quedan declarados irrecuperables y no se rellenan; un hueco nuevo despues de la frontera (p. ej. 235) es ROJO] INFORMATIVO DECLARADO (C4 2026-12-12): sin runner automatico a la fecha; advertencia no bloqueante por diseno ? su caza es manual/externa y queda inventariada en tgd_cobertura (mapa de criterios). | advertencia | enumerar el directorio y verificar la secuencia |
 | `RECORD_SCHEMA_INVALID` | todo registro valida contra la plantilla canónica | bloqueante | validación de campos obligatorios y tipos al guardar |
 | `STATE_UNKNOWN` | todo estado pertenece al alfabeto cerrado de cuatro valores | bloqueante | validación contra la lista de estados |
-| `SUPERSEDE_MISSING` | todo registro superseded cita a su reemplazo, y viceversa | advertencia | grafo de reemplazos bidireccional completo |
+| `SUPERSEDE_MISSING` | todo registro superseded cita a su reemplazo, y viceversa INFORMATIVO DECLARADO (C4 2026-12-12): sin runner automatico a la fecha; advertencia no bloqueante por diseno ? su caza es manual/externa y queda inventariada en tgd_cobertura (mapa de criterios). | advertencia | grafo de reemplazos bidireccional completo |
 
 ## ADR-002 — Evidencia append-only: Merkle, firma Ed25519 y anclaje
 
@@ -372,7 +379,7 @@
 
 | Código | Criterio | Severidad | Cotejo por script |
 |---|---|---|---|
-| `GRAPH_CYCLE` | no hay ciclos no justificados en el grafo de dependencias | advertencia | detección de ciclos con excepciones documentadas |
+| `GRAPH_CYCLE` | no hay ciclos no justificados en el grafo de dependencias INFORMATIVO DECLARADO (C4 2026-12-12): sin runner automatico a la fecha; advertencia no bloqueante por diseno ? su caza es manual/externa y queda inventariada en tgd_cobertura (mapa de criterios). | advertencia | detección de ciclos con excepciones documentadas |
 | `GRAPH_ORPHAN` | ningún nodo carece de aristas que lo conecten al sistema (Ampliado por ADR-012/remediación v2: ningún nodo declarado (proceso, almacén, decisión) carece de aristas que lo conecten al sistema — cotejo: check H07 de tgd_validate.py: processes ∪ stores ∪ decisions contra orígenes y destinos de dependencies.) | advertencia | conteo de nodos aislados por tipo |
 | `GRAPH_SYNC_STALE` | la proyección GraphFlow coincide con el almacén estructural | bloqueante | comparar firmas estructurales entre proyección y fuente |
 | `IMPACT_UNRESOLVED` | todo impacto reportado se resuelve o se declara deuda | bloqueante | consultar aristas afecta pendientes tras cada cambio |
@@ -541,7 +548,7 @@ ENMIENDA DE FASE 12 (Diseñador 12, T-01, changeset #155 del plan) — tres decl
 |---|---|---|---|
 | `F12-AUTHORIZER-DEFENSA-PROFUNDIDAD` | el autorizador de conexiones del motor deniega DDL fuera de las ventanas declaradas y NO cierra la conexión cruda (sigue siendo límite ⑤ del ADR-014, detección post-hoc) | bloqueante | re-ejecución de AT-04 sobre copia: conexión del motor denegada; conexión cruda ejecuta y el validador la detecta en ROJO |
 | `F12-EVID-VIVAS-POR-NOMBRE` | la evidencia viva se excluye del ancla por componente de directorio O por nombre de archivo (dataset de rechazos, marcador del micro-test, log del caso onboordeado) | bloqueante | re-correr el caso onboordeado sobre el paquete publicado: el validador sigue VERDE 35/35 (AT-18; en v11 caía a 34/35) |
-| `SCOPE_CREEP` | toda capacidad fuera del alcance declarado entra por enmienda que amplíe este ADR de forma explícita | advertencia | contrastar los changesets aplicados contra el alcance vigente de ADR-014 |
+| `SCOPE_CREEP` | toda capacidad fuera del alcance declarado entra por enmienda que amplíe este ADR de forma explícita INFORMATIVO DECLARADO (C4 2026-12-12): sin runner automatico a la fecha; advertencia no bloqueante por diseno ? su caza es manual/externa y queda inventariada en tgd_cobertura (mapa de criterios). | advertencia | contrastar los changesets aplicados contra el alcance vigente de ADR-014 |
 | `SCOPE_LIMITS_DECLARED` | los límites y el alcance del taller están declarados en el SSoT (ADR-014) y se renderizan en el README dinámico | bloqueante | la vista README regenerada debe contener la sección de límites generada desde ADR-014; ausente = ROJO |
 
 ## ADR-015 — Raíz de confianza del motor: guard total, token de sesión HMAC y manifiesto firmado
@@ -1522,6 +1529,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** La capacidad C09 (absorcion de documentacion de dominios) fue retirada por dedup hacia C20 en #1117 con el motivo registrado, pero sus enlaces quedaron vivos: 6 modulos de herramientas de dominio, el check NEW-04 y 19 criterios seguian declarados bajo una capacidad retirada (medido por SQL en la auditoria C5). Los 19 criterios ya estaban en C20 (subconjunto completo); los modulos y NEW-04 solo vivian en C09. Este slice completa la deduplicacion con la op nueva capability_rewire (falla cerrado si el origen no esta RETIRADA o el destino no existe): mueve modulos/checks/criterios de C09 a C20 y retira los enlaces y aristas del origen. Caso P51 (112->113, re-claveo C5): la op real en la copia deja C09 sin enlaces y a C20 con los 6 modulos y NEW-04. Sin cambios en los modulos movidos: solo cambia quien los declara. Techos declarados en este slice: tgd_amend_ops exports 36 y tgd_battery tamano 64000 (63245B medidos con P51) y tgd_battery_f11d 72000 (70210B medidos).
 
+## ADR-HQ-C4-MAPA — Mapa de criterios completo: 319 clasificados y 5 advertencia declarados informativos sin runner
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Extension de tgd_cobertura con la seccion de criterios: cada uno de los 319 queda clasificado por como se ejercita hoy (con_emisor en codigo productivo ex-semilla y ex-bateria, via_cotejo cuando su cotejo nombra un check/caso/herramienta existente, dominio_dormido cuando su SQL apunta a tablas fuera de este taller, historico cuando su cotejo es evidencia puntual ya descargada en su fase, o sin_runner). Medido: con_emisor 101, via_cotejo 54, historico 56, dominio_dormido 34, sin_runner 75. El subconjunto advertencia sin runner es exactamente 5 (GRAPH_CYCLE/NUMBERING_GAP/REEXECUTION_WASTE/SCOPE_CREEP/SUPERSEDE_MISSING): se marcan INFORMATIVO DECLARADO por suffix gobernado en este slice ? sin inventar runners para criterios cuya especificacion ejecutable no existe en el arbol. Los 70 bloqueantes sin runner nominal quedan inventariados por el mapa (principios enforced por checks con otros nombres o por cotejo historico) como pendientes de mapeo fino, visibles y contados, no ocultos. Caso P54 (115->116, re-claveo C4) como centinela: si aparece un sexto advertencia sin runner, la bateria lo caza hasta declararlo. Techo de tgd_battery_f11d declarado en 79000B/42 exports en este slice (78598B/41 medidos con P54).
+
 ## ADR-HQ-CACHE-FIRMADA — Caché AST persistente firmada entre procesos (opt-in por entorno)
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -1600,6 +1613,18 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** capability_coverage estaba en TABLES (dump canonico y GSH) y en el DDL del registro de capacidades, con 0 filas en el taller y en un hijo fresco, y ningun INSERT en todo el motor (medido: ni un escritor). Una tabla gobernada sin productor no es cobertura de nada: es superficie de esquema que el hash protege y nadie usa. Retiro en tres piezas coordinadas: sale de TABLES en tgd_common, sale su CREATE del DDL de tgd_capability_registry, y la migracion v18 de la cadena del amend la dropea (retiro de la tabla dentro de la TX, SCHEMA_VERSION 17->18) para que las bases existentes converjan en el primer amend posterior ? el mismo patron idempotente de v17. Los checks de capacidad CAP-* no la leen (viven de capability_modules/checks/criteria/edges, que quedan intactos). Verificado en copia: amend C2, tabla ausente tras el commit y F09/H02/CAP-05 VERDE; la genesis fresca ya no la crea porque su DDL salio del registro.
 
+## ADR-HQ-D1-NOMBRES — Nombres que no colisionan: patrones del vault (30) vs formas operacionales (89 en BD)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** La metrica publica 'Patrones' mostraba el conteo del vault curado (30 en TGD_Pattern_Vault.json) mientras la BD sostiene 89 formas operacionales activas que el arbiter verifica: dos numeros reales con la misma palabra, ilegibles para cualquier lector (y para cualquier modelo entrenado con la superficie). Correccion de superficie en catalog.mjs: la metrica existente se renombra 'Patrones del vault' con su detalle y fuente citados, y se publica la hermana 'Formas operacionales' con el conteo vivo de system_patterns activas desde la BD y el mismo check PATTERN. Sin cambios de datos: solo nombres y una consulta de conteo ya disponible en el catalogo.
+
+## ADR-HQ-D6-TELEMETRIA — Telemetria de familias real: segundos por caso desde el JSON de f15/f16 al worker
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** La bateria rendia los tiempos de las familias f15/f16 como ~0 en cada corrida: el worker en ruta de cache de familia devuelve al instante y su pared era el numero publicado, mientras el JSON del subproceso de la familia ni siquiera traia segundos por caso. Correccion en dos piezas cohesivas: (1) _ejecutar_una de tgd_battery_f15 y tgd_battery_f16 mide cada caso y emite segundos en su JSON; (2) _worker en tgd_battery_parallel usa ese segundos real cuando el caso viene de la cache de familia (con fallback a su pared si el campo no existe). El camino serial no cambia (ya media la pared incluyendo el subproceso). Verificado en snapshot: familia f15 corrida real y worker P28.04 con cache -> segundos=10.8 (antes ~0.0).
+
 ## ADR-HQ-DATASET-BENCH-VISIBLE — Benchmark y salud-puerta visibles en Auditoria (falsos verdes a la vista)
 
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
@@ -1641,6 +1666,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** La exportacion depurada incluia crudas las evaluaciones JEV legadas sin score (7 filas APROBADO con score NULL: el juez no estaba disponible y aun asi quedaron como veredicto). Como etiqueta de entrenamiento serian veneno: ensenarian 'aprobado' sin evidencia. Ahora exportar() las excluye (WHERE score IS NOT NULL, ademas del filtro de contradictorias ya existente) y el manifiesto declara jev_sin_score_excluidos con el conteo exacto (7 medido). P43 actualizada: exige que el conteo del manifiesto iguale el COUNT SQL de la copia. Verificado en sandbox: export de prueba evaluaciones=6 (13-7) con post=0, y P43 conforme en snapshot (7==7).
+
+## ADR-HQ-DATASET-REGISTRO — Cada version real del dataset queda registrada en ssot_meta al exportar
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Las versiones DATASET_vN vivian solo como carpetas en estado/: ninguna consulta a la BD podia decir que versiones existen, con que GSH o en que formato. Ahora exportar() registra cada version REAL (destino estado/DATASET_vN) en ssot_meta bajo dataset:<version> con gsh, formato, conteos por archivo y sha del manifiesto, en la misma operacion de exportar (sesion de escritura del motor; si el registro falla, la exportacion se declara incompleta). Los destinos de prueba (tmp, BATOPT_EXP, copias de bateria) NO registran: la condicion es la ruta declarada, y P43 lo aserta contando las claves antes y despues de sus exportaciones de prueba en la copia. Es diario (fuera del GSH): registrar un export no invalida el expect_hash de ningun agente en vuelo. Verificado en copia: destino estado/DATASET_v99 dentro de la copia deja su fila solo en esa BD. Techo de tgd_battery_f11d declarado en 80000 en este slice (79005B medidos con la asercion D4 en P43).
 
 ## ADR-HQ-DATASET-VISIBLE — Dataset visible en Auditoria: salud por fuente, conexiones para entrenar y exportacion versionada desde la UI
 
@@ -1926,6 +1957,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras el ciclo 4 del plan adaptativo (#2375 configuracion JEV permanente consumida y visible, #2376 ventana pre-firma B2, arbitraje de propuestas a 0 pendientes, #2384/#2454 revisiones manuales B3 de los 110 hallazgos con JEV como segundo revisor, #2385 forma de finding_revision): overlay completo de los modulos vivos del motor + frontend vivo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT24_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test ok, validate del hijo fresco 72/72 VERDE (gsh hijo 9e929ebecfba...). Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
 
+## ADR-HQ-MOLDE-SYNC-BATOPT19 — Molde19 ciclos 4-5: JEV permanente, B3 completo y superficie Motor (hijo fresco 72/72)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras los ciclos 4-5 del plan adaptativo (#2375 configuracion JEV permanente y visible, #2376 ventana pre-firma B2, arbitraje a 0 pendientes y revision B4R #2383, revisiones manuales B3 110/110 con JEV #2384/#2454 y forma #2385, #2456 mapa de criterios C4 con 5 advertencia declarados informativos, #2457 rutas-guardia D3, #2458 registro de versiones de dataset D4, #2459 telemetria de familias D6, #2460 nombres D1 y #2461 vista Motor D2): overlay completo de los modulos vivos del motor + frontend vivo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT25_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test ok, validate del hijo fresco 72/72 VERDE (gsh hijo 3f8b76af4da1...). Asi todo proyecto hijo nuevo nace con la superficie del motor visible y el dataset registrable. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
+
 ## ADR-HQ-MOLDE-SYNC-BATOPT2 — Molde re-sincronizado tras deps/atlas (hijo fresco 72/72, sin encender hijos)
 
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
@@ -2160,6 +2197,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** El extractor gobernado en #2157 no importaba nada del motor (solo stdlib): en el taller no se notaba (las aristas de decision le daban grado), pero una instalacion fresca medida dio validate del hijo 71/72 con H07 ROJO (tgd_rust_extract.py sin ninguna arista: contrato sin conexiones). Correccion genuina: el extractor usa tgd_common.file_sha256 para el hash crudo por archivo .rs (archivos_sha256 en su salida, mismo util que todo el motor), lo que crea su arista usa real y lo integra al grafo en cualquier base. Verificado antes de gobernar: modulo en vivo extrae 13 items con archivos_sha256 poblados y la misma hash de superficie; instalacion fresca desde el nucleo corregido (staging REAL4) da hijo 72/72 VERDE (antes 71/72 H07). contract_sync raiz para derivar la arista nueva.
 
+## ADR-HQ-RUTAS-GUARDIA — Rutas files/write|delete: guardia 405 deliberada documentada (el retiro quedo refutado por medicion)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** La auditoria D3 marco /api/files/write, /api/files/delete, /api/files/uploads y /api/activity como rutas sin consumidor en la UI. Medido en el Ciclo 5: uploads lo usa el intake y activity el cliente api (falsos positivos de la busqueda literal); write/delete YA responden 405 EXPLORADOR_READONLY por diseno — son la pared declarada del explorador read-only, y el tool de negativas tools/upload_negative.mjs aserta exactamente ese contrato (status 405 + codigo). Retirarlas no endureceria nada: cambiaria un rechazo explicito con codigo por un 404 ambiguo y romperia la prueba negativa. La hipotesis de retiro queda REFUTADA con evidencia; este slice documenta la guardia en el propio server.mjs (comentario junto a la ruta) y deja el inventario de rutas clasificado en esta decision: write/delete = guardia 405 intencional, uploads/activity con consumidor real.
+
 ## ADR-HQ-SALUD-PUERTA-ABORT — Salud-puerta F5: el abort del amend nace atribuido, corte en este changeset
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -2219,6 +2262,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-07 · **Dominio:** arquitectura
 
 **Decisión.** Se declara viabilidad de las 6 necesidades abiertas con evidencia medida y condici?n de cierre. Ninguna se cierra por decreto: el cambio sigue exigiendo preflight?amend y la deuda Node permanece hasta contrato AST real.
+
+## ADR-HQ-VISTA-MOTOR — Vista Motor: el motor se ve como tal (estado, cobertura, dataset y su accion, agrupados)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** El hueco D2 medido: el motor estaba activo pero invisible como identidad ? no habia vista ni accion llamada Motor en las 7 superficies, y el usuario no encontro 'la accion en modo motor' porque lo del motor vivia disperso con otros nombres (exportar en Auditoria, para-el-agente en Atlas, JEV en Harness). Este slice crea la vista Motor (08, sin renumerar las existentes ni sus atajos): estado vivo desde /api/status (GSH, changesets, JEV con fuente_llave), cobertura generada en vivo via la ruta nueva /api/cobertura (tgd_cobertura --json: vias de los modulos y checks con solo), dataset (salud, version vigente, benchmark de falsos verdes) y la accion de exportar del motor con selector de formato ? cada seccion declara sin dato cuando su API no responde, nunca inventa numeros. Verificado en sandbox: node --check en los tres archivos y ensayo del amend en copia.
 
 ## ADR-HQ-WHITELIST-FUNDACION — Whitelist anti-hardcodeo asegurada en la fundacion (el hijo nace con sus exenciones declaradas)
 

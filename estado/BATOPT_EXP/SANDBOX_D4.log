@@ -1,0 +1,4 @@
+[CONFORME] sandbox en copia: export a estado/DATASET_v99 dentro de la copia deja dataset:DATASET_v99 en ssot_meta de la copia (gsh/formato/archivos/manifiesto_sha); los destinos de prueba no registran (condicion de ruta declarada)
+[CONFORME] P43 en snapshot: conforme con la asercion D4 (conteo dataset: invariante tras exports a tmp en jsonl/csv/json)
+[CONFORME] el registro es diario (ssot_meta): fuera del GSH, registrar un export no invalida el expect_hash de nadie; si el registro falla, la exportacion se declara incompleta (fail-closed)
+BATERIA sandbox D4: 2/2 conformes

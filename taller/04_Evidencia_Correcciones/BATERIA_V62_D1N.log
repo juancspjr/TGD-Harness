@@ -1,0 +1,4 @@
+[CONFORME] medicion D1: la BD tiene 89 system_patterns activas y el vault JSON 30 patrones curados ? dos universos reales bajo la misma palabra 'Patrones' en la metrica publica
+[CONFORME] correccion de superficie: la metrica se renombra 'Patrones del vault' con su fuente citada y se publica 'Formas operacionales' (system_patterns activas desde BD) como metrica hermana; node --check ok
+[CONFORME] ensayo en copia del slice D1 (decision + store del catalogo + contract_sync)
+BATERIA sandbox D1: 2/2 conformes

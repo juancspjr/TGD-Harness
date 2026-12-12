@@ -51,6 +51,19 @@ function runPythonDataset(args) {
       });
   });
 }
+function runPythonCobertura() {
+  return new Promise((resolve) => {
+    execFile(PYEXE, ['-B', path.join(TALLER_ROOT, '01_Motor_SSoT', 'tgd_cobertura.py'), '--json'],
+      { cwd: TALLER_ROOT, timeout: 180000, env: process.env, maxBuffer: 16 * 1024 * 1024 }, (err, stdout, stderr) => {
+        if (err) resolve({ ok: false, error: String(stderr || err.message || '').slice(0, 300) });
+        else {
+          let data = null;
+          try { data = JSON.parse(stdout); } catch { data = null; }
+          resolve({ ok: data !== null, data, error: data === null ? 'salida JSON invalida de tgd_cobertura' : null });
+        }
+      });
+  });
+}
 function datasetVigente() {
   const base = path.join(WORKSPACE_ROOT, 'estado');
   let dirs = [];
@@ -251,6 +264,10 @@ export function createServer() {
           const r = uploadFile(body);
           return json(res, r.ok ? 201 : 422, r, origin);
         }
+        // Guardia deliberada (D3, 2026-12-12): write/delete del explorador
+        // responden 405 EXPLORADOR_READONLY a proposito — el tool de negativas
+        // tools/upload_negative.mjs aserta exactamente este contrato. No son
+        // rutas muertas: son la pared declarada del explorador read-only.
         if (p === '/api/files/write' || p === '/api/files/delete') {
           return json(res, 405, {
             ok: false, code: 'EXPLORADOR_READONLY',
@@ -408,6 +425,12 @@ export function createServer() {
         if (!r.ok) return json(res, 503, { ok: false, code: 'DATASET_NO_DISPONIBLE', detalle: r.error }, origin);
         const b = await runPythonDataset(['--benchmark', '--json']);
         return json(res, 200, { ok: true, scope: scopeOf(url), salud: r.data, benchmark: b.ok ? b.data : null, export_vigente: datasetVigente() }, origin);
+      }
+      if (p === '/api/cobertura') {
+        const c = await runPythonCobertura();
+        if (!c.ok) return json(res, 503, { ok: false, code: 'COBERTURA_NO_DISPONIBLE', detalle: c.error }, origin);
+        return json(res, 200, { ok: true, scope: scopeOf(url), resumen: c.data.resumen,
+                                 criterios_sin_runner: c.data.resumen?.criterios_sin_runner || [] }, origin);
       }
       if (p === '/api/process-coverage') {
         const scope = scopeOf(url);

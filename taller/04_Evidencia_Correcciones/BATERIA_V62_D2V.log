@@ -1,0 +1,4 @@
+[CONFORME] vista Motor creada (ui/views/motor.mjs) con el contrato render+mount de las demas vistas: estado vivo (/api/status), cobertura (/api/cobertura nueva), dataset+benchmark y accion exportar del motor, todo etiquetado como del motor
+[CONFORME] registro en navegacion como 08 sin renumerar las 7 existentes (atajos de teclado intactos); node --check en motor.mjs, server.mjs y app.mjs
+[CONFORME] ensayo en copia del slice D2 (decision + ruta + vista + 3 store records + contract_sync)
+BATERIA sandbox D2: 2/2 conformes

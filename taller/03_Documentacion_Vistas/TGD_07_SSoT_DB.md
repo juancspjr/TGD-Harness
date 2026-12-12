@@ -2,7 +2,7 @@
 
 > Este documento describe `tgd_core.db`, la fuente única de verdad del Taller 3.0. Se genera desde la propia base (ADR-010): el esquema se lee con PRAGMA, no se recuerda de memoria.
 >
-> GLOBAL_STATE_HASH: `def9f1f81dc0b62388f5efb6ffe0bd4733b7d6d08abeeaf93cafc5666a3ba2e6`
+> GLOBAL_STATE_HASH: `2fbb233be4aed237b50631dfa1d9148840bb630879a9e45c3c21e2ca5d2b7b0b`
 
 ## El paradigma
 
@@ -21,7 +21,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 
 ## Esquema — tablas y columnas
 
-### `audit_findings` — 2792 fila(s)
+### `audit_findings` — 2799 fila(s)
 
 
 
@@ -53,7 +53,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | contenido | TEXT | — |
 | referencia | TEXT | — |
 
-### `audit_sessions` — 3080 fila(s)
+### `audit_sessions` — 3094 fila(s)
 
 
 
@@ -93,7 +93,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | pasada | INTEGER | — |
 | id_padre | INTEGER | — |
 
-### `cache_access` — 7 fila(s)
+### `cache_access` — 8 fila(s)
 
 
 
@@ -106,7 +106,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | estado | TEXT | — |
 | ts | TEXT | — |
 
-### `cache_entries` — 18 fila(s)
+### `cache_entries` — 19 fila(s)
 
 
 
@@ -185,11 +185,11 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | capability_id | TEXT | PK |
 | op | TEXT | PK |
 
-### `changeset_outcome` — 2373 fila(s) al render de esta vista
+### `changeset_outcome` — 2380 fila(s) al render de esta vista
 
 denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin consulta de memoria (ADR-019; diario del juez). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
-### `changeset_spec` — 2291 fila(s)
+### `changeset_spec` — 2298 fila(s)
 
 
 
@@ -200,7 +200,7 @@ denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin con
 | spec_json | TEXT | — |
 | ts | TEXT | — |
 
-### `changesets` — 2455 fila(s) al render de esta vista
+### `changesets` — 2462 fila(s) al render de esta vista
 
 transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -219,7 +219,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | bytes | INTEGER | — |
 | finding_id | TEXT | — |
 
-### `checkpoint_blocks` — 5867 fila(s)
+### `checkpoint_blocks` — 5888 fila(s)
 
 
 
@@ -239,7 +239,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | policy_ref | TEXT | — |
 | created_at | TEXT | — |
 
-### `checkpoint_coverage` — 5873 fila(s)
+### `checkpoint_coverage` — 5894 fila(s)
 
 
 
@@ -253,7 +253,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | sha256 | TEXT | — |
 | n_items | INTEGER | — |
 
-### `contracts` — 147 fila(s)
+### `contracts` — 148 fila(s)
 
 contratos por archivo generados por AST (ADR-003, F09)
 
@@ -303,7 +303,7 @@ criterios verificables con código estable, por decisión
 | firma | TEXT | — |
 | firmada_en | TEXT | — |
 
-### `decisions` — 566 fila(s)
+### `decisions` — 573 fila(s)
 
 Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 
@@ -341,7 +341,7 @@ observaciones del juez (diario; crece con cada validación). Contador vivo recal
 | recibo | TEXT | — |
 | estado | TEXT | — |
 
-### `dependencies` — 2022 fila(s)
+### `dependencies` — 2035 fila(s)
 
 grafo de impacto: aristas tipadas autoriza/implementa/valida/afecta/deriva; decaen con estado/motivo (event sourcing, ADR-015), jamás DELETE físico
 
@@ -387,7 +387,7 @@ alfabetos cerrados de literales de dominio
 | ref_decision | TEXT | — |
 | estado | TEXT | — |
 
-### `entities` — 748 fila(s)
+### `entities` — 750 fila(s)
 
 
 
@@ -451,7 +451,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | estado | TEXT | — |
 | motivo | TEXT | — |
 
-### `graph_derivations` — 255 fila(s)
+### `graph_derivations` — 262 fila(s)
 
 
 
@@ -465,7 +465,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | detalle | TEXT | — |
 | ts | TEXT | — |
 
-### `impact_analyses` — 54976 fila(s)
+### `impact_analyses` — 56232 fila(s)
 
 
 
@@ -590,7 +590,7 @@ procesos del DFD por nivel (P1–P9, P2.x, P6.x, P4.x)
 | description | TEXT | — |
 | rol | TEXT | — |
 
-### `ssot_meta` — 116 fila(s)
+### `ssot_meta` — 117 fila(s)
 
 metadatos del SSoT (versión, hash global publicado, fundación)
 
@@ -599,7 +599,7 @@ metadatos del SSoT (versión, hash global publicado, fundación)
 | key | TEXT | PK |
 | value | TEXT | — |
 
-### `store_records` — 84 fila(s)
+### `store_records` — 86 fila(s)
 
 registros de almacén §9 con su composición gramatical
 
@@ -696,7 +696,7 @@ almacenes D1–D9 y particiones de D4, con escritor único
 | motivo | TEXT | — |
 | fecha | TEXT | — |
 
-### `tasks` — 2272 fila(s)
+### `tasks` — 2279 fila(s)
 
 
 
@@ -1353,6 +1353,7 @@ erDiagram
 | ADR-010 | interpretations.mjs | autoriza | active |
 | ADR-010 | invocations.mjs | autoriza | active |
 | ADR-010 | measure_cwv.mjs | autoriza | active |
+| ADR-010 | motor.mjs | autoriza | active |
 | ADR-010 | needs_measure.mjs | autoriza | active |
 | ADR-010 | needs_state.mjs | autoriza | active |
 | ADR-010 | onboarding.mjs | autoriza | active |
@@ -2210,6 +2211,7 @@ erDiagram
 | ADR-HQ-BENCHMARK-IMPACTO | tgd_taller_write | autoriza | active |
 | ADR-HQ-BENCHMARKS-DERIVADOS | tgd_taller_write | autoriza | active |
 | ADR-HQ-C09-REWIRE | tgd_taller_write | autoriza | active |
+| ADR-HQ-C4-MAPA | tgd_taller_write | autoriza | active |
 | ADR-HQ-CACHE-FIRMADA | tgd_taller_write | autoriza | active |
 | ADR-HQ-CACHE-VIVA | tgd_taller_write | autoriza | active |
 | ADR-HQ-CAPREF-C09 | tgd_taller_write | autoriza | active |
@@ -2227,6 +2229,8 @@ erDiagram
 | ADR-HQ-CKPT-BISECT | tgd_taller_write | autoriza | active |
 | ADR-HQ-COBERTURA-MAPA | tgd_taller_write | autoriza | active |
 | ADR-HQ-COBERTURA-RETIRO | tgd_taller_write | autoriza | active |
+| ADR-HQ-D1-NOMBRES | tgd_taller_write | autoriza | active |
+| ADR-HQ-D6-TELEMETRIA | tgd_taller_write | autoriza | active |
 | ADR-HQ-DATASET-BENCH-VISIBLE | tgd_taller_write | autoriza | active |
 | ADR-HQ-DATASET-DEDUP | tgd_taller_write | autoriza | active |
 | ADR-HQ-DATASET-EJEMPLOS | tgd_taller_write | autoriza | active |
@@ -2234,6 +2238,7 @@ erDiagram
 | ADR-HQ-DATASET-FORMATOS-UI | tgd_taller_write | autoriza | active |
 | ADR-HQ-DATASET-HEALTH | tgd_taller_write | autoriza | active |
 | ADR-HQ-DATASET-JEV-EXCL | tgd_taller_write | autoriza | active |
+| ADR-HQ-DATASET-REGISTRO | tgd_taller_write | autoriza | active |
 | ADR-HQ-DATASET-VISIBLE | tgd_taller_write | autoriza | active |
 | ADR-HQ-DELIVERY-ESTATICO | tgd_taller_write | autoriza | active |
 | ADR-HQ-DELTA-GOB | 10_Frontend/README.md | autoriza | deprecated — deprecada: Extremo no declarado en el grafo (H06): la gobernanza del delta se registra en store_records, no como arista hacia un archivo de UI |
@@ -2285,6 +2290,7 @@ erDiagram
 | ADR-HQ-MOLDE-SYNC-BATOPT16 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT17 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT18 | tgd_taller_write | autoriza | active |
+| ADR-HQ-MOLDE-SYNC-BATOPT19 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT2 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT3 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | tgd_taller_write | autoriza | active |
@@ -2326,6 +2332,7 @@ erDiagram
 | ADR-HQ-RUST-EXTRACTOR | tgd_rust_extract.py | autoriza | active |
 | ADR-HQ-RUST-EXTRACTOR | tgd_taller_write | autoriza | active |
 | ADR-HQ-RUST-TCOMMON | tgd_taller_write | autoriza | active |
+| ADR-HQ-RUTAS-GUARDIA | tgd_taller_write | autoriza | active |
 | ADR-HQ-SALUD-PUERTA-ABORT | tgd_taller_write | autoriza | active |
 | ADR-HQ-SESION-FLUJO | tgd_taller_write | autoriza | active |
 | ADR-HQ-SPEC-HQ-ARB-CACHE | tgd_taller_write | autoriza | active |
@@ -2337,6 +2344,7 @@ erDiagram
 | ADR-HQ-VALIDATE-SOLO | tgd_taller_write | autoriza | active |
 | ADR-HQ-VENTANA-PREFIRMA | tgd_taller_write | autoriza | active |
 | ADR-HQ-VIABILIDAD-2061 | tgd_taller_write | autoriza | active |
+| ADR-HQ-VISTA-MOTOR | tgd_taller_write | autoriza | active |
 | ADR-HQ-WHITELIST-FUNDACION | tgd_taller_write | autoriza | active |
 | ADR-HQ-WORKERS-CORES | tgd_taller_write | autoriza | active |
 | ADR-HSM-ENTORNO-UMBRAL-1261 | ADR-022 | deriva | active |
@@ -2878,6 +2886,7 @@ erDiagram
 | REGISTRO:SSOT_META | ssot_meta:TECHO_AMEND_PROXIMO | deriva | active |
 | REGISTRO:SSOT_META | ssot_meta:TX_OWNER | deriva | active |
 | REGISTRO:SSOT_META | ssot_meta:VENTANA_HISTORIA_EXENTA | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:dataset:DATASET_v8 | deriva | active |
 | REGISTRO:SSOT_META | ssot_meta:ocupacion:agente-hq62@fase62:motor | deriva | active |
 | TAREA-CICLO-1264 | ADR-JEV-RAG-1263 | implementa | deprecated — deprecada: extremo TAREA no declarado en el grafo; la tarea se ancla por changeset_id, no por arista |
 | TGD | ADR-010 | implementa | active |
@@ -2893,6 +2902,7 @@ erDiagram
 | app.mjs | harness.mjs | usa | active |
 | app.mjs | help.mjs | usa | active |
 | app.mjs | intake.mjs | usa | active |
+| app.mjs | motor.mjs | usa | active |
 | app.mjs | onboarding.mjs | usa | active |
 | app.mjs | registry.mjs | usa | active |
 | app.mjs | session.mjs | usa | active |
@@ -2960,6 +2970,9 @@ erDiagram
 | invocations.mjs | db.mjs | usa | active |
 | invocations.mjs | tgd_js_extract.py | usa | active |
 | measure_cwv.mjs | tgd_js_extract.py | usa | active |
+| motor.mjs | api.mjs | usa | active |
+| motor.mjs | tgd_js_extract.py | usa | active |
+| motor.mjs | ui.mjs | usa | active |
 | motor_v8 | padre_t14_congelado | valida | active |
 | needs_measure.mjs | tgd_js_extract.py | usa | active |
 | needs_state.mjs | db.mjs | usa | active |
@@ -3760,6 +3773,7 @@ erDiagram
 | interpretations.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 | invocations.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 | measure_cwv.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| motor.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 | motor_v8 | almacen_logico | Linaje de evolución V8 | Este taller: el motor muta bajo ley (ADR-061). | ADR-061 |
 | needs_measure.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 | needs_state.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
@@ -3890,6 +3904,7 @@ erDiagram
 | ssot_meta:TECHO_AMEND_PROXIMO | almacen_logico | Metadato de estado TECHO_AMEND_PROXIMO | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
 | ssot_meta:TX_OWNER | almacen_logico | Metadato de estado TX_OWNER | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
 | ssot_meta:VENTANA_HISTORIA_EXENTA | almacen_logico | Metadato de estado VENTANA_HISTORIA_EXENTA | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:dataset:DATASET_v8 | almacen_logico | Metadato de estado dataset:DATASET_v8 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
 | ssot_meta:ocupacion:agente-hq62@fase62:motor | almacen_logico | Metadato de estado ocupacion:agente-hq62@fase62:motor | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
 | start.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 | style_audit.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
@@ -6594,6 +6609,13 @@ erDiagram
 | 2453 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-CRITERIA-INSERT-SUFFIX — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `b29525f4dd… → 3d31b3bdd6…` |
 | 2454 | Ciclo 4 B3B: revision manual con JEV de 55 hallazgos (finding_revision por la puerta) | 60 | aplicado | `3d31b3bdd6… → a011cc4a72…` |
 | 2455 | BATOPT molde18: nucleo ciclo 4 (#2375-#2454); genesis REAL24 72/72 | 3 | aplicado | `a011cc4a72… → def9f1f81d…` |
+| 2456 | Ciclo 2/4 C4: mapa completo de criterios en tgd_cobertura (P54) + 5 advertencia marcados informativos declarados | 10 | aplicado | `def9f1f81d… → 1886f517bc…` |
+| 2457 | Ciclo 5 D3: rutas files/write|delete documentadas como guardia 405 deliberada (retiro refutado por medicion) | 6 | aplicado | `1886f517bc… → fb588e9880…` |
+| 2458 | Ciclo 5 D4: registro de versiones del dataset en ssot_meta al exportar (solo destinos reales estado/DATASET_vN) | 5 | aplicado | `fb588e9880… → af3779960f…` |
+| 2459 | Ciclo 5 D6: segundos reales por caso de familia en la telemetria de bateria (f15/f16 + worker) | 5 | aplicado | `af3779960f… → e82b7a8256…` |
+| 2460 | Ciclo 5 D1: separar en superficie patrones del vault (30) de formas operacionales (89 BD) | 6 | aplicado | `e82b7a8256… → 49df798800…` |
+| 2461 | Ciclo 5 D2: vista Motor + ruta /api/cobertura (el motor visible como identidad, sin renumerar vistas) | 8 | aplicado | `49df798800… → e85720e640…` |
+| 2462 | BATOPT molde19: nucleo ciclos 4-5 (#2375-#2461); genesis REAL25 72/72 | 3 | aplicado | `e85720e640… → 2fbb233be4…` |
 
-Contadores al render: changesets **2455** · defect_log **76801** · views **16** · changeset_outcome **2373** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
+Contadores al render: changesets **2462** · defect_log **76801** · views **16** · changeset_outcome **2380** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
 

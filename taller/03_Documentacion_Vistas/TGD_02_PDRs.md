@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `def9f1f81dc0b62388f5efb6ffe0bd4733b7d6d08abeeaf93cafc5666a3ba2e6` · 273 registros · 120 criterios verificables
+> GLOBAL_STATE_HASH: `2fbb233be4aed237b50631dfa1d9148840bb630879a9e45c3c21e2ca5d2b7b0b` · 273 registros · 120 criterios verificables
 
 ## Índice
 
@@ -2302,7 +2302,7 @@
 
 | Código | Criterio | Severidad | Cotejo por script |
 |---|---|---|---|
-| `REEXECUTION_WASTE` | ningún agente re-ejecuta una búsqueda ya registrada en la caché | advertencia | contrastar las ejecuciones del ciclo contra la caché de herramientas |
+| `REEXECUTION_WASTE` | ningún agente re-ejecuta una búsqueda ya registrada en la caché INFORMATIVO DECLARADO (C4 2026-12-12): sin runner automatico a la fecha; advertencia no bloqueante por diseno ? su caza es manual/externa y queda inventariada en tgd_cobertura (mapa de criterios). | advertencia | contrastar las ejecuciones del ciclo contra la caché de herramientas |
 | `SEQUENCE_BYPASS` | ningún agente interviene antes de que su predecesor haya depositado el contexto | bloqueante | ordenar los eventos del ciclo contra el orden de secuencia declarado |
 
 ## PDR-002 — Equilibrio adversarial: cinco roles, juez y asesores

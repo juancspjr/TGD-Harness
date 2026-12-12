@@ -599,7 +599,36 @@ def exportar(conn, destino, formato="jsonl"):
         raise RuntimeError(f"descontaminacion incompleta: {_post} ruta(s) de maquina tras redactar")
     with open(os.path.join(destino, "manifiesto.json"), "w", encoding="utf-8") as f:
         json.dump(manifiesto, f, ensure_ascii=False, indent=1, sort_keys=True)
+    _registrar_version(destino, manifiesto)
     return manifiesto
+
+
+def _registrar_version(destino, manifiesto):
+    """D4 (2026-12-12): una version REAL (estado/DATASET_vN) se registra en
+    ssot_meta (dataset:<version>) para que el dataset sea consultable desde
+    la BD y no solo por carpetas. Los destinos de prueba (tmp, BATOPT_EXP)
+    NO registran: el registro es parte del contrato de la version, y su
+    fallo aborta la exportacion declarada (fail-closed). Es diario: fuera
+    del GSH, registrar un export no invalida expect_hash de nadie."""
+    import re as _re
+    from pathlib import Path as _Path
+    _dest = _Path(destino)
+    if not _re.fullmatch(r"DATASET_v\d+", _dest.name) or _dest.parent.name != "estado":
+        return
+    _man_sha = hashlib.sha256(
+        _Path(destino, "manifiesto.json").read_bytes()).hexdigest()
+    _valor = json.dumps({"gsh": manifiesto.get("gsh"), "formato": manifiesto.get("formato"),
+                         "archivos": {k: v["filas"] for k, v in manifiesto["archivos"].items()},
+                         "manifiesto_sha256": _man_sha}, ensure_ascii=False, sort_keys=True)
+    _conn = C.connect()
+    try:
+        C.abrir_sesion_escritura(_conn)
+        _conn.execute("INSERT OR REPLACE INTO ssot_meta VALUES (?,?)",
+                      (f"dataset:{_dest.name}", _valor))
+        _conn.commit()
+    finally:
+        C.cerrar_sesion_escritura(_conn)
+        C.checkpoint_cerrado(_conn)
 
 
 def main():

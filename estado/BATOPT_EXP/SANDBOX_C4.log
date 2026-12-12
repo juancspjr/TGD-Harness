@@ -1,0 +1,4 @@
+[CONFORME] mapa de criterios medido en vivo: 319 clasificados (con_emisor 101, via_cotejo 54, historico 56, dominio_dormido 34, sin_runner 75); advertencia sin runner = 5 exactos (GRAPH_CYCLE/NUMBERING_GAP/REEXECUTION_WASTE/SCOPE_CREEP/SUPERSEDE_MISSING)
+[CONFORME] P54 en snapshot: el mapa en la copia cuadra (319 totales, checks 72) y el conjunto advertencia-sin-runner es el declarado; trampa de autorreferencia cazada y corregida (la bateria no cuenta como emisora)
+[CONFORME] los 5 se marcan INFORMATIVO declarado por suffix gobernado (sin runner inventado); los 70 sin_runner bloqueantes restantes quedan inventariados por el mapa como pendientes de mapeo fino, no ocultos
+BATERIA sandbox C4: 2/2 conformes

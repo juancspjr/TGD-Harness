@@ -1,0 +1,4 @@
+[CONFORME] medicion D3 corregida: /api/files/write|delete ya responden 405 EXPLORADOR_READONLY (guardia deliberada, no endpoints muertos) y tools/upload_negative.mjs aserta ese contrato exacto; /api/files/uploads y /api/activity si tienen consumidor real (intake/cliente api)
+[CONFORME] la hipotesis de retiro queda REFUTADA por la evidencia: borrarlas cambiaria 405 por 404 y romperia la negativa; en su lugar se documenta la guardia en el codigo y en la decision
+[CONFORME] node --check en server.mjs y ensayo en copia del slice D3
+BATERIA sandbox D3: 2/2 conformes

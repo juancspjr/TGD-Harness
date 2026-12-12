@@ -441,10 +441,21 @@ export function metrics(scope = 'parent') {
   }
   const patRojos = val ? (parseLastJsonLine(val.p)?.rojos || []) : [];
   add({
-    id: 'patrones', label: 'Patrones', value: formasPat,
-    display: formasPat !== null ? `${formasPat} formas en vault` : 'sin vault',
-    check: { code: 'PATTERN', status: !val ? 'gap' : (Array.isArray(patRojos) && patRojos.some((x) => (x.code || x) === 'PATTERN') ? 'red' : 'green'), detail: 'conformidad de forma F16: el drift se marca y se re-extrae con el arbiter; las formas viven en el vault', artifact: vaultInfo.exists ? vaultInfo.path : null, sha256: vaultInfo.exists ? vaultInfo.sha256 : null },
+    id: 'patrones', label: 'Patrones del vault', value: formasPat,
+    display: formasPat !== null ? `${formasPat} patrones curados en vault` : 'sin vault',
+    check: { code: 'PATTERN', status: !val ? 'gap' : (Array.isArray(patRojos) && patRojos.some((x) => (x.code || x) === 'PATTERN') ? 'red' : 'green'), detail: 'vault curado (TGD_Pattern_Vault.json): patrones de diseno declarados; distinto de las formas operacionales de la BD (metrica siguiente)', artifact: vaultInfo.exists ? vaultInfo.path : null, sha256: vaultInfo.exists ? vaultInfo.sha256 : null },
     source: { kind: 'file', ref: 'taller/TGD_Pattern_Vault.json' },
+  });
+  // D1 (2026-12-12): las formas operacionales viven en la BD (system_patterns
+  // activas del arbitro F16) y no son el vault curado de arriba: dos numeros
+  // reales con nombres distintos, para que nadie lea 30 donde hay 89 ni al reves.
+  let formasDb = null;
+  try { formasDb = Number(all(scope, "SELECT COUNT(*) AS n FROM system_patterns WHERE estado='active'")[0]?.n ?? 0); } catch { formasDb = null; }
+  add({
+    id: 'formas', label: 'Formas operacionales', value: formasDb,
+    display: formasDb !== null ? `${formasDb} formas activas en BD` : 'sin dato',
+    check: { code: 'PATTERN', status: formasDb === null ? 'gap' : (Array.isArray(patRojos) && patRojos.some((x) => (x.code || x) === 'PATTERN') ? 'red' : 'green'), detail: 'formas canonicas que el arbiter verifica contra el codigo (system_patterns activas); el vault curado es la metrica anterior', artifact: null, sha256: null },
+    source: { kind: 'db', ref: 'system_patterns (estado=active)' },
   });
   const pkg = evidenceInfo('estado/PACKAGE_FINAL.out');
   if (pkg.exists) {

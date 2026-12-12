@@ -253,11 +253,14 @@ def _ejecutar_una(par):
     # F22-Q-V62 (B1): cada test de familia en su propio proceso (aisla
     # sys.modules/sys.path, que algunos tests manipulan en proceso).
     idx, (pid, desc, fn) = par
+    import time as _time_d6
+    _t0 = _time_d6.time()
     try:
         ok, detalle = fn()
     except Exception as exc:
         ok, detalle = False, f"error de la prueba ({type(exc).__name__}: {exc})"
-    return idx, {"id": pid, "ataque": desc, "observado": detalle, "conforme": bool(ok)}
+    return idx, {"id": pid, "ataque": desc, "observado": detalle, "conforme": bool(ok),
+                 "segundos": round(_time_d6.time() - _t0, 3)}
 
 
 def main():

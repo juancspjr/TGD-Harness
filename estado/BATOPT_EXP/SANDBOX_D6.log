@@ -1,0 +1,4 @@
+[CONFORME] diagnostico D6 medido: el JSON de familia no traia segundos por caso y el worker en ruta de cache rendia ~0.0s en cada FINAL (f15/f16 invisibles en la telemetria)
+[CONFORME] correccion en dos piezas: _ejecutar_una de f15/f16 mide y emite segundos por caso; _worker usa ese valor real cuando viene de la cache de familia (fallback: pared del worker)
+[CONFORME] sandbox en snapshot: familia f15 corrida real + worker P28.04 con fam cacheada -> segundos=10.8 (antes ~0.0)
+BATERIA sandbox D6: 2/2 conformes

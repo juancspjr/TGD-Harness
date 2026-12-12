@@ -1,3 +1,4 @@
-[CONFORME] P43 en vivo via _worker: conforme=True segundos=4.243 detalle=dataset: base specs=2011, ruido plantado cazado (recibo sin modelo: True, paso vacio: True), exportacion specs=2011 recibos=81 con manifiesto
-[CONFORME] salud viva medida: specs=2011 (0 ilegibles) pasos=2145/525 hallazgos (0 vacios) recibos=81 (0 sin modelo) rechazos=338 (0 sin sha) propuestas=569 (0 sin estado); unico ruido: 110 hallazgos sin veredicto (4.4%) excluidos de la exportacion v1 con manifiesto sha
-BATERIA sandbox D1 (dataset): 2/2 conformes
+[CONFORME] medicion D1: la BD tiene 89 system_patterns activas y el vault JSON 30 patrones curados ? dos universos reales bajo la misma palabra 'Patrones' en la metrica publica
+[CONFORME] correccion de superficie: la metrica se renombra 'Patrones del vault' con su fuente citada y se publica 'Formas operacionales' (system_patterns activas desde BD) como metrica hermana; node --check ok
+[CONFORME] ensayo en copia del slice D1 (decision + store del catalogo + contract_sync)
+BATERIA sandbox D1: 2/2 conformes

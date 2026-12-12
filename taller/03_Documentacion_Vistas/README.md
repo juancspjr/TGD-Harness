@@ -2,17 +2,17 @@
 
 > README dinámico: lo regenera P9 (Generador de README) desde el SSoT tras cada cambio estructural (PDR-005). No se escribe a mano ni envejece.
 >
-> GLOBAL_STATE_HASH: `def9f1f81dc0b62388f5efb6ffe0bd4733b7d6d08abeeaf93cafc5666a3ba2e6`
+> GLOBAL_STATE_HASH: `2fbb233be4aed237b50631dfa1d9148840bb630879a9e45c3c21e2ca5d2b7b0b`
 
 El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`, ADR-010). La tríada documental, el README y los diagramas son vistas regeneradas por script; la coherencia no se declara, se calcula.
 
 ## Estado del sistema
 
-- Decisiones Nivel 1: **566** (292 ADRs · 273 PDRs)
+- Decisiones Nivel 1: **573** (299 ADRs · 273 PDRs)
 - Criterios verificables con código estable: **319**
 - Procesos en el DFD: **40** · Almacenes D1–D9: **29**
 - Flujos activos (rutas): **100** · Átomos del diccionario: **169**
-- Contratos de código vigentes: **147** (generados por AST)
+- Contratos de código vigentes: **148** (generados por AST)
 
 ## El motor (scripts con contrato, F09)
 
@@ -29,7 +29,7 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_battery_f11.py` | 24 | 2 | ADR-010 ADR-012 PDR-009 |
 | `tgd_battery_f11b.py` | 18 | 2 | ADR-010 ADR-012 |
 | `tgd_battery_f11c.py` | 24 | 5 | ADR-010 ADR-011 ADR-012 PDR-009 |
-| `tgd_battery_f11d.py` | 40 | 3 | ADR-012 ADR-027 PDR-009 |
+| `tgd_battery_f11d.py` | 41 | 3 | ADR-012 ADR-027 PDR-009 |
 | `tgd_battery_f15.py` | 12 | 2 | ADR-026 |
 | `tgd_battery_f16.py` | 16 | 0 | ADR-027 |
 | `tgd_battery_f8.py` | 20 | 2 | ADR-012 ADR-019 PDR-009 |
@@ -49,13 +49,13 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_ciclo.py` | 34 | 8 | ADR-125 |
 | `tgd_ciclo_runner.py` | 30 | 1 | — |
 | `tgd_cierre.py` | 4 | 0 | — |
-| `tgd_cobertura.py` | 4 | 1 | — |
+| `tgd_cobertura.py` | 5 | 1 | — |
 | `tgd_common.py` | 34 | 0 | ADR-001 ADR-003 ADR-010 ADR-012 ADR-015 |
 | `tgd_connections_check.py` | 2 | 1 | ADR-010 ADR-015 ADR-039 |
 | `tgd_connections_index.py` | 4 | 1 | ADR-010 ADR-015 ADR-039 |
 | `tgd_context_judge.py` | 3 | 1 | ADR-051 PDR-002 PDR-009 |
 | `tgd_contract_scan.py` | 14 | 5 | ADR-003 ADR-010 |
-| `tgd_dataset_health.py` | 11 | 1 | — |
+| `tgd_dataset_health.py` | 12 | 1 | — |
 | `tgd_debt_governance.py` | 6 | 1 | ADR-015 ADR-050 |
 | `tgd_delivery.py` | 3 | 1 | ADR-050 |
 | `tgd_deps.py` | 3 | 1 | ADR-031 ADR-033 ADR-037 |
@@ -117,7 +117,7 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_verif_reg.py` | 15 | 0 | ADR-112 |
 | `adapters.mjs` | 57 | 2 | — |
 | `backup.mjs` | 61 | 2 | — |
-| `catalog.mjs` | 128 | 2 | — |
+| `catalog.mjs` | 129 | 2 | — |
 | `db.mjs` | 41 | 1 | — |
 | `files.mjs` | 40 | 2 | — |
 | `harness.mjs` | 84 | 2 | — |
@@ -127,7 +127,7 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `invocations.mjs` | 32 | 2 | — |
 | `needs_state.mjs` | 44 | 2 | — |
 | `registry.mjs` | 63 | 4 | — |
-| `server.mjs` | 203 | 13 | — |
+| `server.mjs` | 207 | 13 | — |
 | `session.mjs` | 216 | 6 | — |
 | `text.mjs` | 7 | 1 | — |
 | `zip.mjs` | 54 | 1 | — |
@@ -146,7 +146,7 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `style_audit.mjs` | 24 | 1 | — |
 | `upload_negative.mjs` | 23 | 1 | — |
 | `api.mjs` | 30 | 1 | — |
-| `app.mjs` | 52 | 15 | — |
+| `app.mjs` | 52 | 16 | — |
 | `diagram.mjs` | 79 | 1 | — |
 | `glossary.mjs` | 60 | 2 | — |
 | `graph.mjs` | 134 | 1 | — |
@@ -163,6 +163,7 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `flow.mjs` | 170 | 4 | — |
 | `harness.mjs` | 45 | 3 | — |
 | `intake.mjs` | 50 | 3 | — |
+| `motor.mjs` | 26 | 3 | — |
 | `registry.mjs` | 51 | 3 | — |
 | `session.mjs` | 363 | 4 | — |
 

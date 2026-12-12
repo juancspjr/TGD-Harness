@@ -3,7 +3,7 @@
  "fase": "F22-Q-V60 ? ciclo propio, chat?puerta y paquete fresco",
  "desde": "estado/CIERRE_234.md",
  "fecha": "2026-12-11",
- "gsh": "def9f1f81dc0b62388f5efb6ffe0bd4733b7d6d08abeeaf93cafc5666a3ba2e6",
+ "gsh": "2fbb233be4aed237b50631dfa1d9148840bb630879a9e45c3c21e2ca5d2b7b0b",
  "validate": "VERDE 72/72",
  "hijo_restore": "53/53",
  "estado_previo": {
@@ -374,7 +374,7 @@
   "nota": "Bloque siguiente original conservado intacto; esta compactacion resume el estado vivo verificado al 2026-12-10. Repo local: ~7600 entradas fuera de commits (instalaciones de prueba en estado/, proofs sueltos, custodia/, zips raiz) ? triage pendiente si se quiere repo limpio."
  },
  "compactacion_batopt": {
-  "gsh_vivo": "def9f1f81dc0b62388f5efb6ffe0bd4733b7d6d08abeeaf93cafc5666a3ba2e6",
+  "gsh_vivo": "2fbb233be4aed237b50631dfa1d9148840bb630879a9e45c3c21e2ca5d2b7b0b",
   "bateria": "105/105 FINAL18 sha 038ef3d6aeabad817e3b8e9ac332ed484e0fa2611a355a01b9d54f4b49b08e0b pared 906.7s suma 1480.8 mediana 10.9s",
   "aplicado": "BATOPT #2138-#2146 + molde #2147/#2156/#2159 + deps #2148 + OBS-2 #2150 + arbitro #2151-2154 + atlas #2155 + Rust #2157/#2158",
   "evaluado_sin_aplicar": [
@@ -417,7 +417,7 @@
    "Adaptador Postgres solo si el volumen lo exige",
    "Hijo real: NO encender sin orden; drill custodia H-G5 pendiente; git-tree triage pendiente; encoding baseline 13 pendiente de limpieza por slice"
   ],
-  "gsh_vivo": "def9f1f81dc0b62388f5efb6ffe0bd4733b7d6d08abeeaf93cafc5666a3ba2e6",
+  "gsh_vivo": "2fbb233be4aed237b50631dfa1d9148840bb630879a9e45c3c21e2ca5d2b7b0b",
   "f4c": "#2188 exclusion JEV sin score (evaluaciones 13->6, manifiesto jev_sin_score_excluidos=7)",
   "formatos": "#2189 motor jsonl/json/csv + #2190 selector UI/gateway validado (xml->400 DATASET_FORMATO_INVALIDO); vivo DATASET_v6 csv y checkpoint final DATASET_v7 jsonl@fd842d95",
   "f4b": "#2192 benchmark impacto P44 (declarado P0.671 R0.6456 F1=0.5996 n=157; 2 abortos fail-closed resueltos: re-claveo testsel y techo battery.py 62000)",
@@ -430,6 +430,7 @@
   "plan_calidad_ejecucion": "Ciclo0 medido + C1 #2228 + A1 #2229 + A2a retiro cycle_audit #2230 + A2b delivery estatico #2231 + B6 cache viva P48 #2246 + C1b fundacion jev_receipts (fallo genesis REAL14/15 corregido: preparar en TX + fanout amend 10) #2247 + molde13 #2262 + FIXP46 #2263 + FIXP45 #2264 + molde14 #2265. FINAL23 110/110 pared 777.5s sha 013bcee0...; cache_access vivo=4. Siguiente: Ciclo 2 (A3/B5 mapa, B7 check54 total, A4 extractor JS) y resto Ciclo 3 (C2 migracion, C4/C5), Ciclo 4 (B2/B3/B4), Ciclo 5 (D1/D2/D3/D4/D5/D6).",
   "ciclo2": "#2266 tgd_cobertura P49 / #2267 extractor JS P50 / #2268 ancla JS 50 contratos / #2269 check54 total 157 examinados / #2270 whitelist en fundacion (genesis REAL21 VERDE tras REAL19/20 rojas cazadas) / molde15 #2285. FINAL24 112/112 pared 1347s sha 37805e44...",
   "ciclo3": "C1 #2228 + C1b #2247 (fundacion sana) + B6 #2246 P48 + C2 #2286 (capability_coverage fuera: TABLES/DDL/v18; genesis REAL22 sin tabla, SCHEMA 18) + C5 #2305 rewire P51 + #2306 capref P52 + FORMS #2371 + FIXP46 #2263 + FIXP45 #2264 + FIXP51 #2373 + molde13/14/16/17 (#2262/#2265/#2372/#2374). FINAL26 114/114 pared 1046.8s sha 7ef10dc0... C4 medido parcial (2/6 codigos advertencia solo-seed), C6 conteo 12 specs/1 par (proxy sigue). Siguiente: resto C4 con mapa completo, Ciclo 4 (B2/B3/B4), Ciclo 5 (D1-D6).",
-  "ciclo4": "JEVC #2375 (JEV permanente visible) + B2 #2376 ventana pre-firma + B4 arbitraje a 0 pendientes y revision B4R #2383 + B3 #2384/#2454 revisiones 110/110 con JEV (102 REPRODUCIDO/3 REFUTADO/5 TECHO; originales sellados intactos, revisiones *-REV-B3) + FORMS2 #2385 + molde18 #2455. FINAL27 115/115 pared 1124.6s sha a1e4ae59... C4: 55/60 advertencia sin emisor literal (mapa completo = slice siguiente). C6: 23 specs/1 par, proxy sigue. Siguiente: C4 completo y Ciclo 5 (D1-D6, Vista Motor)."
+  "ciclo4": "JEVC #2375 (JEV permanente visible) + B2 #2376 ventana pre-firma + B4 arbitraje a 0 pendientes y revision B4R #2383 + B3 #2384/#2454 revisiones 110/110 con JEV (102 REPRODUCIDO/3 REFUTADO/5 TECHO; originales sellados intactos, revisiones *-REV-B3) + FORMS2 #2385 + molde18 #2455. FINAL27 115/115 pared 1124.6s sha a1e4ae59... C4: 55/60 advertencia sin emisor literal (mapa completo = slice siguiente). C6: 23 specs/1 par, proxy sigue. Siguiente: C4 completo y Ciclo 5 (D1-D6, Vista Motor).",
+  "ciclos45": "JEVC #2375 JEV permanente visible / B2 #2376 ventana pre-firma / B4 arbitraje 0 pendientes + B4R #2383 / B3 #2384+#2454 110 revisiones con JEV (102 REPROD/3 REFUT/5 TECHO) + FORMS2 #2385 / C4 #2456 mapa 319 criterios (5 advertencia informativos declarados) / D3R #2457 guardia 405 / D4 #2458 registro dataset en ssot_meta (v8 vivo) / D6 #2459 telemetria familias / D1 #2460 nombres vault-vs-formas / D2 #2461 Vista Motor+/api/cobertura / D5 README por script / molde19 #2462. FINAL28 116/116 pared 1187.5s sha e9a20fbc... Pendiente declarado: C6 solape real (23 specs 1 par, proxy sigue), mapeo fino de 70 bloqueantes sin_runner nominal, resto Ciclo 6 = cierre ya ejecutado por ciclo (molde+FINAL+push en cada tanda)."
  }
 }

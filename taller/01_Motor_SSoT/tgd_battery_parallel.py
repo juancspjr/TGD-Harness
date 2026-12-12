@@ -99,8 +99,22 @@ def _worker(payload):
         ok = False
         detalle = (f"{detalle} | GUARDIAN_HARDLINK: el snapshot compartido cambio "
                    "durante la prueba (escritura in-place sobre enlace) — INVALIDO")
+    # D6 (2026-12-12): en ruta de cache de familia, la pared del worker es
+    # ~0 (acierto instantaneo); el tiempo REAL del caso viene en el JSON del
+    # subproceso de la familia (pruebas[].segundos). Sin este override, la
+    # telemetria de familias f15/f16 rendia ~0 en cada FINAL.
+    _seg = round(time.time() - t0, 3)
+    if fam:
+        try:
+            import json as _json
+            for _rc, _out, _err in fam.values():
+                for _q in _json.loads(_out).get("pruebas", []):
+                    if _q.get("id") == pid and isinstance(_q.get("segundos"), (int, float)):
+                        _seg = round(float(_q["segundos"]), 3)
+        except Exception:
+            pass
     return {"idx": idx, "id": pid, "ataque": desc, "conforme": bool(ok),
-            "observado": detalle, "segundos": round(time.time() - t0, 3),
+            "observado": detalle, "segundos": _seg,
             "copias": cnt["copias_n"], "seg_copias": round(cnt["copias_t"], 3),
             "subprocesos": cnt["subprocesos_n"],
             "seg_subprocesos": round(cnt["subprocesos_t"], 3),

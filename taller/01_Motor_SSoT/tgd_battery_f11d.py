@@ -891,6 +891,7 @@ def _p43_dataset_health():
         caza_paso = ("audit_reasoning", "paso_vacio") in {(x["fuente"], x["tipo"]) for x in rmini["ruido"]}
         db2 = _sq.connect("file:" + os.path.join(copia, "02_Base_Datos", "tgd_core.db").replace("\\", "/") + "?mode=ro", uri=True)
         n_sin_score = db2.execute("SELECT COUNT(*) FROM jev_evaluations WHERE score IS NULL").fetchone()[0]
+        n_meta0 = db2.execute("SELECT COUNT(*) FROM ssot_meta WHERE key LIKE 'dataset:%'").fetchone()[0]
         dest = os.path.join(tmp, "dataset_p43")
         man = mod.exportar(db2, dest)
         db2.close()
@@ -908,6 +909,9 @@ def _p43_dataset_health():
         man_csv = mod.exportar(db3, os.path.join(tmp, "dataset_p43_csv"), "csv")
         man_json = mod.exportar(db3, os.path.join(tmp, "dataset_p43_json"), "json")
         db3.close()
+        db4 = _sq.connect("file:" + os.path.join(copia, "02_Base_Datos", "tgd_core.db").replace("\\", "/") + "?mode=ro", uri=True)
+        n_meta1 = db4.execute("SELECT COUNT(*) FROM ssot_meta WHERE key LIKE 'dataset:%'").fetchone()[0]
+        db4.close()
         fmt_ok = bool(man_csv.get("formato") == "csv" and man_json.get("formato") == "json"
                       and man_csv["archivos"].get("specs.csv", {}).get("filas") == unicas
                       and man_json["archivos"].get("specs.json", {}).get("filas") == unicas
@@ -919,7 +923,8 @@ def _p43_dataset_health():
         ok = bool(base_specs > 0 and caza_recibo and caza_paso and pre_ok
                   and filas_spec == unicas and filas_rec >= 0
                   and filas_ej == filas_spec and man.get("rutas_post_redaccion") == 0
-                  and man.get("split_temporal", {}).get("test", 0) > 0 and jev_excl_ok and fmt_ok)
+                  and man.get("split_temporal", {}).get("test", 0) > 0 and jev_excl_ok and fmt_ok
+                  and n_meta1 == n_meta0)
         return ok, (f"dataset: base specs={base_specs}, ruido plantado cazado (recibo sin modelo: {caza_recibo}, "
                     f"paso vacio: {caza_paso}), exportacion specs={filas_spec} recibos={filas_rec} ejemplos={filas_ej} "
                     f"jev_sin_score_excluidos={man.get('jev_sin_score_excluidos')} (esperado {n_sin_score}) "
@@ -1369,6 +1374,39 @@ def _p53_finding_verdict():
                   and v2 and not (v2[0] or "").strip()
                   and "SEGUNDA_ABORTA" in (_o or "") and "ENUM_ABORTA" in (_o or ""))
         return ok, f"revision: original1 vacio={not (v1 and (v1[0] or '').strip())} rev={vr[0] if vr else '?'} original2 vacio={not (v2 and (v2[0] or '').strip())}"
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _p54_cobertura_criterios():
+    """BATOPT P54 · el mapa de criterios de tgd_cobertura cuadra en la copia:
+    clasifica los 319 criterios (emisor/cotejo/historico/dominio/sin_runner)
+    y el conjunto advertencia-sin-runner es exactamente el declarado
+    {GRAPH_CYCLE, NUMBERING_GAP, REEXECUTION_WASTE, SCOPE_CREEP,
+    SUPERSEDE_MISSING}: un sexto sin runner obliga a declararlo, no a
+    esconderlo (C4)."""
+    import json as _json
+    import sqlite3 as _sq
+    tmp, copia = _copia()
+    try:
+        db = _sq.connect("file:" + os.path.join(copia, "02_Base_Datos", "tgd_core.db").replace("\\", "/") + "?mode=ro", uri=True)
+        n_crit = db.execute("SELECT COUNT(*) FROM criteria").fetchone()[0]
+        db.close()
+        _c, _o = _py(copia, (
+            "import os, sys, json\n"
+            "os.environ['TGD_RAIZ'] = os.getcwd()\n"
+            "sys.path.insert(0, '01_Motor_SSoT')\n"
+            "import tgd_cobertura as CB\n"
+            "m = CB.mapa()\n"
+            "print('MAPA_JSON:' + json.dumps(m['resumen'], ensure_ascii=False))\n"
+            "print('ADV_SIN:' + json.dumps(sorted(c for c, d in m['criterios'].items() if d['clase'] == 'sin_runner' and d['severity'] == 'advertencia'), ensure_ascii=False))\n"))
+        linea = next((l for l in (_o or "").splitlines() if l.startswith("MAPA_JSON:")), "")
+        res = _json.loads(linea[len("MAPA_JSON:"):]) if linea else {}
+        esperado = ["GRAPH_CYCLE", "NUMBERING_GAP", "REEXECUTION_WASTE", "SCOPE_CREEP", "SUPERSEDE_MISSING"]
+        linea_adv = next((l for l in (_o or "").splitlines() if l.startswith("ADV_SIN:")), "")
+        adv_sin = _json.loads(linea_adv[len("ADV_SIN:"):]) if linea_adv else []
+        ok = bool(res.get("criterios") == n_crit and res.get("checks") == 72 and adv_sin == esperado)
+        return ok, f"cobertura-criterios: total={res.get('criterios')}/{n_crit} sin_runner={len(res.get('criterios_sin_runner', []))} adv_esperado={esperado}"
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

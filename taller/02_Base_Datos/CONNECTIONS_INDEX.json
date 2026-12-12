@@ -327,10 +327,12 @@
    "alimenta_gate": true,
    "lectores": {
     "tgd_apply_change.py": 1,
+    "tgd_battery_f11d.py": 1,
     "tgd_capability_check.py": 2,
     "tgd_capability_registry.py": 4,
     "tgd_check_54.py": 1,
     "tgd_ciclo.py": 5,
+    "tgd_cobertura.py": 1,
     "tgd_estado.py": 7,
     "tgd_exceptions.py": 2,
     "tgd_faro.py": 6,
@@ -683,7 +685,7 @@
     "tgd_anchor.py": 2,
     "tgd_audit.py": 1,
     "tgd_battery.py": 2,
-    "tgd_battery_f11d.py": 3,
+    "tgd_battery_f11d.py": 5,
     "tgd_battery_f15.py": 2,
     "tgd_battery_f16.py": 1,
     "tgd_capability_check.py": 7,
@@ -1869,6 +1871,13 @@
    "alimenta_gate": false,
    "lectores": {},
    "lectores_gate": [],
+   "productor": "dataset:DATASET_v8",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
    "productor": "ocupacion:agente-hq62@fase62:motor",
    "tipo": "clave_ssot_meta"
   }
@@ -1888,8 +1897,8 @@
  "generado_por": "tgd_connections_index.py",
  "resumen": {
   "alimenta_gate": 39,
-  "productores": 165,
-  "sin_gate": 126
+  "productores": 166,
+  "sin_gate": 127
  },
  "umbral_grandfathering": {
   "changeset_id": 257,
