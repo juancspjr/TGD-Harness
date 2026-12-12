@@ -1158,7 +1158,7 @@ def _p47_benchmarks_derivados():
     """BATOPT P47 · benchmarks derivados (patron/razonamiento/solape) corren
     y dejan sus baselines medidas: memoria de patron >= frecuente (o n>0 con
     vacio=0), markov1 de razonamiento supera al frecuente (la tuberia fija
-    lo lleva ~1.0: mide la plantilla, declarado), y el proxy de solape
+    lo lleva ~1.0: mide la plantilla, declarado), y el solape real declaracion-contra-declaracion
     reporta prevalencia sobre pares reales. Sin estas lineas base, ningun
     modelo futuro de formas/pasos/solapes tendria contra que medirse."""
     import importlib.util
@@ -1172,7 +1172,7 @@ def _p47_benchmarks_derivados():
         db = _sq.connect("file:" + os.path.join(copia, "02_Base_Datos", "tgd_core.db").replace("\\", "/") + "?mode=ro", uri=True)
         bp = mod.benchmark_patron(db)
         br = mod.benchmark_razonamiento(db)
-        bs = mod.benchmark_solape(db)
+        bs = mod.benchmark_solape_real(db)
         db.close()
         ok = bool(bp["split"]["test"] > 0 and bp["vacio"] == 0.0
                   and bp["memoria_por_patron"] >= bp["mas_frecuente_train"]
@@ -1182,7 +1182,7 @@ def _p47_benchmarks_derivados():
         return ok, (f"derivados: patron test={bp['split']['test']} frecuente={bp['mas_frecuente_train']} "
                     f"memoria={bp['memoria_por_patron']}; razonamiento markov1={br['markov1']['accuracy']} "
                     f"(n={br['markov1']['n_transiciones']}) frecuente={br['mas_frecuente']['accuracy']}; "
-                    f"solape prevalencia={bs['prevalencia_duro_raro']} pares={bs['split']['test_pares']}")
+                    f"solape prevalencia={bs['prevalencia_duro']} pares={bs['split']['test_pares']}")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -1385,10 +1385,13 @@ def _p54_cobertura_criterios():
     {GRAPH_CYCLE, NUMBERING_GAP, REEXECUTION_WASTE, SCOPE_CREEP,
     SUPERSEDE_MISSING}: un sexto sin runner obliga a declararlo, no a
     esconderlo (C4)."""
+    import importlib.util
     import json as _json
     import sqlite3 as _sq
     tmp, copia = _copia()
     try:
+        _spv = importlib.util.spec_from_file_location("tgd_validate_p54", os.path.join(copia, "01_Motor_SSoT", "tgd_validate.py"))
+        val = importlib.util.module_from_spec(_spv); _spv.loader.exec_module(val)
         db = _sq.connect("file:" + os.path.join(copia, "02_Base_Datos", "tgd_core.db").replace("\\", "/") + "?mode=ro", uri=True)
         n_crit = db.execute("SELECT COUNT(*) FROM criteria").fetchone()[0]
         db.close()
@@ -1402,11 +1405,90 @@ def _p54_cobertura_criterios():
             "print('ADV_SIN:' + json.dumps(sorted(c for c, d in m['criterios'].items() if d['clase'] == 'sin_runner' and d['severity'] == 'advertencia'), ensure_ascii=False))\n"))
         linea = next((l for l in (_o or "").splitlines() if l.startswith("MAPA_JSON:")), "")
         res = _json.loads(linea[len("MAPA_JSON:"):]) if linea else {}
-        esperado = ["GRAPH_CYCLE", "NUMBERING_GAP", "REEXECUTION_WASTE", "SCOPE_CREEP", "SUPERSEDE_MISSING"]
+        esperado = []  # C4+: GRAPH_CYCLE via H06 (override) y SUPERSEDE con runner
         linea_adv = next((l for l in (_o or "").splitlines() if l.startswith("ADV_SIN:")), "")
         adv_sin = _json.loads(linea_adv[len("ADV_SIN:"):]) if linea_adv else []
-        ok = bool(res.get("criterios") == n_crit and res.get("checks") == 72 and adv_sin == esperado)
+        ok = bool(res.get("criterios") == n_crit and res.get("checks") == len(val.CHECKS) and adv_sin == esperado)
         return ok, f"cobertura-criterios: total={res.get('criterios')}/{n_crit} sin_runner={len(res.get('criterios_sin_runner', []))} adv_esperado={esperado}"
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _p55_solape_real():
+    """BATOPT P55 · benchmark_solape_real (C6 madurado, sustituye al proxy
+    retirado): con 4 declaraciones plantadas en la copia (2 actores x 2
+    lanes), la etiqueta real detecta el duro (mismo nodo, otro lane) y la
+    regla ingenua de interseccion falla en el par mismo-lane. Sin variedad
+    plantada el benchmark es degenerado por declaracion, no por defecto."""
+    import json as _json
+    import sqlite3 as _sq
+    tmp, copia = _copia()
+    try:
+        dbp = os.path.join(copia, "02_Base_Datos", "tgd_core.db")
+        db = _sq.connect("file:" + dbp.replace("\\", "/") + "?mode=ro", uri=True)
+        mx = db.execute("SELECT MAX(changeset_id) FROM changeset_spec").fetchone()[0]
+        db.close()
+        plantadas = [
+            {"actor": "p55-a@test", "lane": "lane1", "conjunto": ["NODO_X"]},
+            {"actor": "p55-a@test", "lane": "lane2", "conjunto": ["NODO_X"]},
+            {"actor": "p55-a@test", "lane": "lane2", "conjunto": ["NODO_Y"]},
+            {"actor": "p55-a@test", "lane": "lane2", "conjunto": ["NODO_Y"]},
+        ]
+        lineas = "\n".join(
+            "cur.execute(\"INSERT INTO changesets (id, ts, motivo, state_hash_before, state_hash_after, cambios, estado, agente_id) VALUES (?, datetime('now'), 'P55 planta solape', '0'*64, '0'*64, 0, 'aplicado', 'agente-p55@test')\", (%d,))\n"
+            "cur.execute(\"INSERT INTO changeset_spec VALUES (?,?,?,datetime('now'))\", (%d, 'p55plant%d', json.dumps({'ocupacion': %r})))" % (
+                mx + 1 + i, mx + 1 + i, i, oc) for i, oc in enumerate(plantadas))
+        _c, _o = _py(copia, (
+            "import sys, os, json; sys.path.insert(0, '01_Motor_SSoT')\n"
+            "import tgd_common as C\n"
+            "conn = C.connect(); C.abrir_sesion_escritura(conn); cur = conn.cursor()\n"
+            + lineas + "\n"
+            "conn.commit(); C.cerrar_sesion_escritura(conn); C.checkpoint_cerrado(conn)\n"
+            "os.environ['TGD_RAIZ'] = os.getcwd()\n"
+            "import importlib.util\n"
+            "spec = importlib.util.spec_from_file_location('ds_p55', '01_Motor_SSoT/tgd_dataset_health.py')\n"
+            "m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)\n"
+            "import sqlite3 as sq\n"
+            "db = sq.connect('file:' + os.path.join(os.getcwd(), '02_Base_Datos', 'tgd_core.db').replace('\\\\', '/') + '?mode=ro', uri=True)\n"
+            "b = m.benchmark_solape_real(db); db.close()\n"
+            "print('SOLAPE_JSON:' + json.dumps(b, ensure_ascii=False))\n"))
+        linea = next((l for l in (_o or "").splitlines() if l.startswith("SOLAPE_JSON:")), "")
+        b = _json.loads(linea[len("SOLAPE_JSON:"):]) if linea else {}
+        ok = bool(b.get("prevalencia_duro", 0) > 0 and b.get("regla_interseccion", {}).get("accuracy", 1) < 1.0
+                  and len(b.get("variedad_pares_actor_lane", [])) >= 2)
+        return ok, (f"solape-real: declaraciones={b.get('split', {}).get('declaraciones')} "
+                    f"prevalencia={b.get('prevalencia_duro')} regla={b.get('regla_interseccion', {}).get('accuracy')} "
+                    f"variedad={b.get('variedad_pares_actor_lane')}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _p56_supersede():
+    """BATOPT P56 ? SUPERSEDE-MISSING (check 73): en la copia, una decision
+    que declara supersedes sin su replaced_by espejo hace ROJO el check; al
+    fijar el espejo vuelve a VERDE. Sin runner, el criterio era solo texto."""
+    import sqlite3 as _sq
+    tmp, copia = _copia()
+    try:
+        _c, _o = _py(copia, (
+            "import sys, os; sys.path.insert(0, '01_Motor_SSoT')\n"
+            "import tgd_common as C, tgd_capability_check as CC\n"
+            "conn = C.connect(); C.abrir_sesion_escritura(conn); cur = conn.cursor()\n"
+            "a = cur.execute(\"SELECT id FROM decisions WHERE coalesce(supersedes,'')='' ORDER BY id LIMIT 1\").fetchone()[0]\n"
+            "b = cur.execute(\"SELECT id FROM decisions WHERE id='ADR-001'\").fetchone()[0]\n"
+            "cur.execute(\"UPDATE decisions SET supersedes=? WHERE id=?\", (b, a)); conn.commit()\n"
+            "ok1, det1 = CC.check_supersede_consistente(cur)\n"
+            "cur.execute(\"UPDATE decisions SET replaced_by=? WHERE id=?\", (a, b)); conn.commit()\n"
+            "ok2, det2 = CC.check_supersede_consistente(cur)\n"
+            "print('DET1:', det1)\n"
+            "print('DET2:', det2)\n"
+            "C.cerrar_sesion_escritura(conn); C.checkpoint_cerrado(conn)\n"))
+        import re as _re2
+        _m1 = _re2.search(r"DET1: SUPERSEDE-MISSING: (\d+)", _o or "")
+        _m2 = _re2.search(r"DET2: SUPERSEDE-MISSING: (\d+)", _o or "")
+        _despues_ok = "DET2: SUPERSEDE-MISSING: grafo" in (_o or "")
+        ok = bool(_m1 and ((_m2 and int(_m2.group(1)) == int(_m1.group(1)) - 1) or _despues_ok))
+        return ok, f"supersede: antes={_m1.group(1) if _m1 else '?'} despues={_m2.group(1) if _m2 else ('verde' if _despues_ok else '?')}"
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

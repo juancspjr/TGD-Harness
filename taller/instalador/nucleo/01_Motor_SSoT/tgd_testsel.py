@@ -53,6 +53,10 @@ BATOPT B3 (2026-12-12): la poblacion crece a 115 (P53 veredictos);
 este parrafo re-clavea la cache para la nueva poblacion.
 BATOPT C4 (2026-12-12): la poblacion crece a 116 (P54 mapa criterios);
 este parrafo re-clavea la cache para la nueva poblacion.
+BATOPT C6 (2026-12-12): la poblacion crece a 117 (P55 solape real);
+este parrafo re-clavea la cache para la nueva poblacion.
+BATOPT SUP (2026-12-12): la poblacion crece a 118 (P56 supersede);
+este parrafo re-clavea la cache para la nueva poblacion.
 """
 
 ESTADOS = ("active", "probation", "retired")

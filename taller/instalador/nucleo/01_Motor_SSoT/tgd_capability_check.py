@@ -227,6 +227,27 @@ def check_cap_modules(cur):
     return True, f"CAP-MODULES: {len(rutas)} rutas existentes"
 
 
+def check_supersede_consistente(cur):
+    """SUPERSEDE-MISSING (C4): el grafo de reemplazos es bidireccional ?
+    toda decision que declara supersedes a otra debe ser su replaced_by, y
+    viceversa. Runner del criterio advertencia homonimo (antes sin emisor,
+    medido por el mapa de cobertura C4)."""
+    mal = cur.execute("""
+        SELECT a.id FROM decisions a JOIN decisions b ON b.id = a.supersedes
+        WHERE a.supersedes IS NOT NULL AND TRIM(a.supersedes) <> ''
+          AND COALESCE(b.replaced_by, '') <> a.id
+        UNION
+        SELECT b.id FROM decisions b JOIN decisions a ON a.id = b.replaced_by
+        WHERE b.replaced_by IS NOT NULL AND TRIM(b.replaced_by) <> ''
+          AND COALESCE(a.supersedes, '') <> b.id
+        ORDER BY 1 LIMIT 5""").fetchall()
+    if mal:
+        return False, ("SUPERSEDE-MISSING: " + str(len(mal))
+                       + " decision(es) con enlace supersede/replaced_by inconsistente (ej. "
+                       + str(mal[0][0]) + ")")
+    return True, "SUPERSEDE-MISSING: grafo de reemplazos bidireccional completo"
+
+
 CHECKS_CAP = [
     ("CAP-01", "[CUMPLIMIENTO] CAP-01 BIYECCION: conjunto del registro == conjunto del mapa C1, en ambos sentidos (ADR-074)", check_cap_01),
     ("CAP-02", "[CUMPLIMIENTO] CAP-02 COMPLETA-EXIGE-EJECUTADO: anti-join COMPLETA - con >=1 criterio EJECUTADO = 0 (ADR-074)", check_cap_02),
@@ -239,4 +260,5 @@ CHECKS_CAP = [
     ("CAP-DAG", "[CUMPLIMIENTO] CAP-DAG: extremos de capability_edges declarados (ADR-074)", check_cap_dag),
     ("CAP-OPS", "[CUMPLIMIENTO] CAP-OPS: ops de capability_ops en el registro tipado (ADR-074)", check_cap_ops),
     ("CAP-MODULES", "[CUMPLIMIENTO] CAP-MODULES: rutas de capability_modules existen (ADR-074)", check_cap_modules),
+    ("SUPERSEDE-MISSING", "[CUMPLIMIENTO] SUPERSEDE-MISSING: grafo de reemplazos bidireccional completo (supersedes <-> replaced_by)", check_supersede_consistente),
 ]

@@ -1,0 +1,4 @@
+[CONFORME] LAW_CONFLICT medido en vivo: ADR-HQ-MOLDE-SYNC-BATOPT19 y BATOPT20 comparten titulo exacto (la transformacion del script de molde20 no renombro el titulo y el reemplazo fallo en silencio, mismo antipatron de #2183)
+[CONFORME] correccion por sustitucion (las decisiones son inmutables): nueva decision con titulo unico que supersede a BATOPT20 y la retira con su contenido intacto; la tarea de molde20 sigue anclada a su changeset
+[CONFORME] ensayo en copia: amend de sustitucion + validate --solo INTEGRIDAD-DECISION,F09
+BATERIA sandbox FIXM20: 2/2 conformes

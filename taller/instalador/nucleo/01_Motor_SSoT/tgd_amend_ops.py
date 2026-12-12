@@ -42,6 +42,12 @@ def op_decision_upsert(cur, op):
         # El contenido es inmutable; solo el ciclo de vida puede retirarse y
         # ?nicamente si existe una decisi?n sustituta accepted que lo supersede.
         contenido = (1, 2, 4, 5, 6, 7, 9, 10) if firma else (1, 2, 4, 5, 6, 7)
+        # SUP (2026-12-12): filas pre-firma (proponente/evaluador NULL) no
+        # tienen firmantes que preservar: el retiro lo firman los autores de
+        # la sustituta (par distinto exigido abajo) y la guarda dura ?sustituta
+        # accepted que declara supersedes? se mantiene intacta.
+        if firma and actual[9] is None and actual[10] is None:
+            contenido = (1, 2, 4, 5, 6, 7)
         mismo_texto = all(actual[i] == valores[i] for i in contenido)
         old_estado = actual[3]
         if mismo_texto and old_estado == "accepted" and op.get("estado") == "superseded" \

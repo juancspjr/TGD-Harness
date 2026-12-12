@@ -174,10 +174,14 @@ def _mapa_criterios(textos, codigos_check, _solo):
     for n, tx in textos.items():
         if n.startswith("tgd_battery"):
             casos |= set(re.findall(r"\bP\d+(?:\.\d+)?\b", tx))
+    # Override manual con evidencia (C4): GRAPH_CYCLE es el titulo mismo
+    # del check H06 ("sin ciclos") ? el cotejo no lo nombra literal, pero el
+    # runner existe y se cita aqui para que el mapa no lo declare huerfano.
+    _override = {"GRAPH_CYCLE": ("via_cotejo", ["tgd_checks_v2.py:H06 sin ciclos"])}
     out = {}
     nombres_py = list(textos) + list(textos06)
     for code, severity, cotejo in filas:
-        emisores = sorted(n for n, tx in corpus.items() if code in tx)[:3]
+        emisores = sorted(n for n, tx in corpus.items() if code in tx or code.replace("_", "-") in tx)[:3]
         cot = cotejo or ""
         if emisores:
             clase = "con_emisor"
@@ -195,8 +199,14 @@ def _mapa_criterios(textos, codigos_check, _solo):
                 # Verificacion puntual ya descargada en su fase (conteo o
                 # evidencia archivada): historico, no runner continuo.
                 clase = "historico"
+            elif re.match(r"(verificar|contrastar|enumerar|revisar|comparar|ordenar|cruzar|comprobar)", cot.strip().lower()):
+                # Norma cuya verificacion es revision (el cotejo ES la
+                # instruccion): normativo manual, no runner automatico.
+                clase = "normativo"
             else:
                 clase = "sin_runner"
+        if code in _override:
+            clase, emisores = _override[code][0], _override[code][1]
         out[code] = {"severity": severity, "clase": clase, "emisores": emisores}
     return out
 

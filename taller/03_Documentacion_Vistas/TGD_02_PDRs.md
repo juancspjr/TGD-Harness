@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `2fbb233be4aed237b50631dfa1d9148840bb630879a9e45c3c21e2ca5d2b7b0b` · 273 registros · 120 criterios verificables
+> GLOBAL_STATE_HASH: `87328adbcda2a967b75c52954e31fe7fcf613301c4ce15591e35cf480ca806f7` · 273 registros · 120 criterios verificables
 
 ## Índice
 
@@ -253,7 +253,7 @@
 | ADR-SLA-133 | ADR-SLA-133 | accepted | 0 |
 | ADR-SUPERSEDES-CIERRE-1255 | Correcciones append-only de metadatos de cierre | accepted | 0 |
 | ADR-TASK-LINKS-1241 | Correcciones append-only de enlaces de tareas | accepted | 0 |
-| ADR-TECHO-TRAZ-147 | ADR-TECHO-TRAZ-147 | accepted | 0 |
+| ADR-TECHO-TRAZ-147 | ADR-TECHO-TRAZ-147 | superseded | 0 |
 | ADR-TECHOS-FAIL-CLOSED-1253 | Centinela de techos fail-closed | accepted | 0 |
 | ADR-TECHOS-VIGENTES-1233 | Techos tipados con caducidad y ancla | accepted | 0 |
 | ADR-TRAZABILIDAD-144 | ADR-TRAZABILIDAD-144 | accepted | 0 |
@@ -280,7 +280,7 @@
 | PDR-010 | SLA de revisión humana: 72 horas, escalado y decaimiento del flujo | accepted | 1 |
 | PDR-011 | Flujo de Impacto y Adaptación de cambios no documentados | accepted | 1 |
 | PDR-040 | dbbff422 = hash de sandbox de F22-H (declaración de naturaleza) | accepted | 0 |
-| PDR-041 | jev_evaluations y broker_events: auditoría pura medida (0 lectores de gate) | accepted | 0 |
+| PDR-041 | jev_evaluations y broker_events: auditoría pura medida (0 lectores de gate) | superseded | 0 |
 
 ## ADR-030 — Régimen de hallazgos del diagnóstico conductual: deudas gobernadas con comando de reproducción
 
@@ -2195,7 +2195,7 @@
 
 ## ADR-TECHO-TRAZ-147 — ADR-TECHO-TRAZ-147
 
-**Estado:** accepted · **Fecha:** 2026-11-24 · **Dominio:** proceso
+**Estado:** superseded · **Fecha:** 2026-11-24 · **Dominio:** proceso
 
 **Decisión.** 12 prosas históricas irrecuperables: techo vigente con plazo; al vencer se re-verifica.
 
@@ -2459,7 +2459,7 @@
 
 ## PDR-041 — jev_evaluations y broker_events: auditoría pura medida (0 lectores de gate)
 
-**Estado:** accepted · **Fecha:** 2026-11-07 · **Dominio:** proceso
+**Estado:** superseded · **Fecha:** 2026-11-07 · **Dominio:** proceso
 
 **Decisión.** Clasificación medida con CONNECTIONS_INDEX.json (F22-M-02 C09): jev_evaluations — lectores tgd_battery_f11d, tgd_generate_estado, tgd_generate_project_docs, tgd_jev_api (0 de gate); broker_events — lectores tgd_battery_f11c, tgd_battery_f11d, tgd_broker, tgd_generate_estado, tgd_generate_project_docs (0 de gate). AMBAS siguen como auditoría pura: no alimentan el gate. Pendiente decisión del Propietario (conectar a un check o aceptar como auditoría declarada) — tarea p2 registrada en la misma spec.
 

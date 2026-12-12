@@ -362,48 +362,46 @@ def benchmark_razonamiento(conn):
             "nota": "flujo de auditoria es tuberia fija: markov1 ~1.0 mide la plantilla, no transferencia"}
 
 
-def benchmark_solape(conn):
-    """Proxy declarado del benchmark de solape (F6): aun no hay ocupaciones
-    historicas etiquetadas (el registro nace con F6), asi que la etiqueta
-    proxy es 'comparten un nodo de impacto RARO' (frecuencia en train <=5%
-    de los ids): los nodos ubicuos (tgd_taller_write y similares) solapan
-    casi todo y no discriminan. Pares = changesets aplicados consecutivos
-    con impacto, split temporal por id. Baselines: siempre-disjunto y
-    memoria de pares exactos del train. Cuando el registro de ocupaciones
-    acumule declaraciones reales, la etiqueta pasa a ser declaracion contra
-    declaracion y este proxy se retira."""
-    from collections import Counter, defaultdict
+def benchmark_solape_real(conn):
+    """Benchmark REAL de solape (C6 madurado, sustituye al proxy por nodo
+    raro retirado por decision del Propietario: sin dependencia ni uso).
+    Pares = specs consecutivas en orden de changeset AMBAS con ocupacion
+    declarada (campo ocupacion de la spec persistida); etiqueta duro =
+    conjuntos que se intersectan con lane o actor distinto (la regla F6
+    del preflight, PREFLIGHT_OCUPACION_SOLAPADA). Baselines sin entrenar:
+    siempre-disjunto y la regla ingenua (duro si intersecta, sin mirar
+    lane/actor). Reporta variedad real (pares (actor,lane) distintos): si
+    solo hay un par, la prevalencia 0 es el dato honesto, no un fallo.
+    Split temporal: pares cuyo segundo changeset cae en el ultimo 20%."""
     cur = conn.cursor()
-    imp = defaultdict(set)
+    decls = []
     try:
-        for cid, nodo in cur.execute(
-                "SELECT changeset_id, nodo FROM impact_analyses WHERE changeset_id IN "
-                "(SELECT id FROM changesets WHERE estado='aplicado')"):
-            imp[cid].add(nodo)
+        filas = cur.execute("SELECT changeset_id, spec_json FROM changeset_spec ORDER BY changeset_id").fetchall()
     except Exception:
-        pass
-    ids = sorted(imp)
-    corte = ids[int(len(ids) * 0.8)] if ids else None
-    train_ids = [i for i in ids if corte is None or i < corte]
-    test_ids = [i for i in ids if corte is not None and i >= corte]
-    freq = Counter()
-    for cid in train_ids:
-        for n in imp[cid]:
-            freq[n] += 1
-    raros = {n for n, c in freq.items() if train_ids and c <= 0.05 * len(train_ids)}
-
-    def _etiqueta(a, b):
-        return bool((imp[a] & imp[b]) & raros)
-    pares_test = [(a, b) for a, b in zip(test_ids, test_ids[1:])]
-    pares_train = {(a, b): _etiqueta(a, b) for a, b in zip(train_ids, train_ids[1:])}
-    ok0 = sum(1 for a, b in pares_test if not _etiqueta(a, b))
-    okm = sum(1 for a, b in pares_test if pares_train.get((a, b), False) == _etiqueta(a, b))
-    n = len(pares_test)
-    return {"split": {"train_ids": len(train_ids), "test_pares": n, "corte_changeset_id": corte},
-            "prevalencia_duro_raro": round(sum(1 for a, b in pares_test if _etiqueta(a, b)) / n, 4) if n else 0.0,
-            "siempre_disjunto": {"accuracy": round(ok0 / n, 4) if n else 0.0},
-            "memoria_pares": {"accuracy": round(okm / n, 4) if n else 0.0},
-            "nota": "proxy por nodo raro; la etiqueta real sera declaracion contra declaracion (F6)"}
+        filas = []
+    for cid, sj in filas:
+        try:
+            oc = (json.loads(sj) or {}).get("ocupacion")
+        except Exception:
+            continue
+        if isinstance(oc, dict) and oc.get("conjunto"):
+            decls.append((cid, oc))
+    def _duro(a, b):
+        return bool(set(a.get("conjunto") or []) & set(b.get("conjunto") or [])
+                    and (a.get("lane") != b.get("lane") or a.get("actor") != b.get("actor")))
+    pares = [(a, b) for (a, b) in zip(decls, decls[1:])]
+    corte = decls[int(len(decls) * 0.8)][0] if len(decls) >= 5 else None
+    test = [(a, b) for (a, b) in pares if corte is not None and b[0] >= corte] or pares
+    def _acc(pred):
+        ok = sum(1 for (ca, oa), (cb, ob) in test if pred(oa, ob) == _duro(oa, ob))
+        return round(ok / len(test), 4) if test else 0.0
+    return {"split": {"declaraciones": len(decls), "test_pares": len(test),
+                      "corte_changeset_id": corte},
+            "variedad_pares_actor_lane": sorted({f"{o.get('actor')}|{o.get('lane')}" for _c, o in decls}),
+            "prevalencia_duro": round(sum(1 for (ca, oa), (cb, ob) in test if _duro(oa, ob)) / len(test), 4) if test else 0.0,
+            "siempre_disjunto": {"accuracy": _acc(lambda a, b: False)},
+            "regla_interseccion": {"accuracy": _acc(lambda a, b: bool(set(a.get("conjunto") or []) & set(b.get("conjunto") or [])))},
+            "nota": "etiqueta real declaracion-contra-declaracion (regla F6); variedad insuficiente se declara, no se rellena"}
 
 
 FORMATOS_EXPORT = ("jsonl", "json", "csv")
@@ -677,7 +675,7 @@ def main():
             if a.benchmark_razonamiento:
                 out["razonamiento"] = benchmark_razonamiento(conn)
             if a.benchmark_solape:
-                out["solape"] = benchmark_solape(conn)
+                out["solape"] = benchmark_solape_real(conn)
             if a.json:
                 print(json.dumps(out, ensure_ascii=False, indent=1))
             else:

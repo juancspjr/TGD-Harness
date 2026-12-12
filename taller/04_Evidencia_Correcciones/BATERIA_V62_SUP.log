@@ -1,0 +1,4 @@
+[CONFORME] el runner nuevo SUPERSEDE-MISSING (check 73) caza 4 inconsistencias reales en vivo: ADR-043/PDR-041, ADR-058/ADR-023, ADR-HSM-ENTORNO-UMBRAL-1261/ADR-022, ADR-SUPERSEDE-TECHO-155/ADR-TECHO-TRAZ-147 (supersede declarado sin replaced_by espejo; el destino sigue accepted)
+[CONFORME] P56 en snapshot: la inconsistencia plantada hace ROJO el check y fijar el espejo baja el conteo (5->4 con las preexistentes); P54 actualizado a checks dinamicos y conjunto advertencia vacio
+[CONFORME] reparacion por la via de retiro de la propia op de decisiones (mismo contenido, estado superseded, replaced_by=la sustituta accepted que ya declara supersedes)
+BATERIA sandbox SUP: 2/2 conformes

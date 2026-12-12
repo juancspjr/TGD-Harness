@@ -183,10 +183,10 @@
   {
    "alimenta_gate": true,
    "lectores": {
-    "tgd_battery_f11d.py": 3,
+    "tgd_battery_f11d.py": 4,
     "tgd_capability_check.py": 2,
     "tgd_common.py": 1,
-    "tgd_dataset_health.py": 7,
+    "tgd_dataset_health.py": 8,
     "tgd_diagnostic_check.py": 2,
     "tgd_generate_estado.py": 1,
     "tgd_graph.py": 1,
@@ -222,7 +222,7 @@
     "tgd_checks_v2.py": 4,
     "tgd_ciclo.py": 4,
     "tgd_connections_check.py": 1,
-    "tgd_dataset_health.py": 8,
+    "tgd_dataset_health.py": 7,
     "tgd_diagnostic_check.py": 8,
     "tgd_doc_status.py": 1,
     "tgd_estado.py": 2,
@@ -375,9 +375,10 @@
     "tgd_amend.py": 1,
     "tgd_amend_ops.py": 7,
     "tgd_battery_f11.py": 3,
-    "tgd_battery_f11d.py": 2,
+    "tgd_battery_f11d.py": 4,
     "tgd_battery_f16.py": 2,
     "tgd_broker.py": 1,
+    "tgd_capability_check.py": 4,
     "tgd_check_54.py": 1,
     "tgd_checks_v2.py": 1,
     "tgd_dataset_health.py": 1,
@@ -582,7 +583,7 @@
   {
    "alimenta_gate": false,
    "lectores": {
-    "tgd_dataset_health.py": 2,
+    "tgd_dataset_health.py": 1,
     "tgd_instrument_check.py": 1,
     "tgd_instrument_write.py": 1
    },

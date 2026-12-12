@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `2fbb233be4aed237b50631dfa1d9148840bb630879a9e45c3c21e2ca5d2b7b0b` · 299 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `87328adbcda2a967b75c52954e31fe7fcf613301c4ce15591e35cf480ca806f7` · 302 registros · 199 criterios verificables
 
 ## Índice
 
@@ -30,8 +30,8 @@
 | ADR-019 | Memoria Instrumentada: telemetría gobernada y confianza Bayesiana | accepted | 11 |
 | ADR-020 | Telemetría Retroactiva Convergente y ciclo de vida de capacidades | accepted | 1 |
 | ADR-021 | JEV V2: agente real de enrutamiento por inferencia externa con contexto RAG (fase 11) | accepted | 7 |
-| ADR-022 | Criptografía de operador diferida: HSM/KMS con triggers de activación (fase 13) | accepted | 1 |
-| ADR-023 | Contrato F13 v2: techo de tamaño 52 KiB con nota, cobertura de auditoría completa e inderogable | accepted | 2 |
+| ADR-022 | Criptografía de operador diferida: HSM/KMS con triggers de activación (fase 13) | superseded | 1 |
+| ADR-023 | Contrato F13 v2: techo de tamaño 52 KiB con nota, cobertura de auditoría completa e inderogable | superseded | 2 |
 | ADR-024 | Diario de auditoría nativo (SCHEMA_V7): el diagnóstico vive en la base, EAGER, con hash de evidencia anclable | accepted | 5 |
 | ADR-025 | Registro de techos formales de fase 13: lo que la evidencia de ataque demostró que no se cierra desde el stdlib | accepted | 0 |
 | ADR-026 | Plan F15 verificado: sandbox² como política, gate obligatorio, DB_PATH_GUARD, check 37 y retiro de residuos | accepted | 3 |
@@ -206,6 +206,8 @@
 | ADR-HQ-MOLDE-SYNC-BATOPT18 | Molde18 ciclo 4: JEV permanente, revisiones B3 y check54 total (hijo fresco 72/72) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT19 | Molde19 ciclos 4-5: JEV permanente, B3 completo y superficie Motor (hijo fresco 72/72) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT2 | Molde re-sincronizado tras deps/atlas (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT20 | Molde19 ciclos 4-5: JEV permanente, B3 completo y superficie Motor (hijo fresco 72/72) | superseded | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT20B | Molde20 con solape real y check SUPERSEDE (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT3 | Molde re-sincronizado tras Rust (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT5 | Molde re-sincronizado tras JEV-CFG/honestidad (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
@@ -248,6 +250,7 @@
 | ADR-HQ-SALUD-PUERTA-ABORT | Salud-puerta F5: el abort del amend nace atribuido, corte en este changeset | accepted | 0 |
 | ADR-HQ-SESION-FLUJO | Sesion/Flujo accionable: detalle al clic, colores por etapa, totales reales y JEV visible | accepted | 0 |
 | ADR-HQ-SPEC-HQ-ARB-CACHE | Cache de modulos en el arbitro de patrones | accepted | 0 |
+| ADR-HQ-SUPERSEDE-REPAIR | SUPERSEDE-MISSING con runner (check 73) y las 4 inconsistencias reales reparadas | accepted | 0 |
 | ADR-HQ-TECHOS-JUSTIFICADOS | Techos justificados sin partir: telemetry y diagnostic con techo declarado y porqu? medido | accepted | 0 |
 | ADR-HQ-TRAZA-GATE | Trazabilidad exigible en la pared, no dependiente del ingenio del modelo | accepted | 0 |
 | ADR-HQ-TREE-CACHE | Arboles AST y locales cacheados por proceso con clave de frescura | accepted | 0 |
@@ -697,7 +700,7 @@ ENMIENDA DE FASE 12 (Diseñador 12, T-01, changeset #155 del plan): jev_evaluati
 
 ## ADR-022 — Criptografía de operador diferida: HSM/KMS con triggers de activación (fase 13)
 
-**Estado:** accepted · **Fecha:** 2026-11-06 · **Dominio:** arquitectura
+**Estado:** superseded · **Fecha:** 2026-11-06 · **Dominio:** arquitectura
 
 **Decisión.** DECISIÓN DEL PROPIETARIO (fase 13, Diseñador 13 por la puerta). La identidad de operador real (H21/H23/H25, techo ⑤b) exige gestión de claves asimétricas fuera del paquete (HSM/KMS). La evaluación de costo/beneficio de fase 13 concluye DIFERIR esa inversión con triggers explícitos, no ignorarla: la criptografía stdlib embebida no resiste a quien controla el filesystem (AT-07: VERDE fabricado 1cd27c33… solo delatable por canal externo — demostrado, no especulado). Mientras tanto la defensa ES el canal separado (los TRES valores + regla del validador JSON). TRIGGERS DE ACTIVACIÓN (cualquiera dispara la enmienda de implementación): T1 — el taller supera ~10^4 filas de defect_log o el diario sin cuotas (H22) cruza el umbral declarado y la pérdida de una publicación impediría reconstruir la cadena de confianza; T2 — un incidente real de falsificación de VERDE detectado solo por canal externo (se materializa ⑤b en producción, no en laboratorio); T3 — el diario de auditoría (audit_*, SCHEMA_V7) supera ~10.000 registros y los hashes de evidencia pasan a usarse para decisiones automáticas (no solo consulta): la atribución se vuelve carga; T4 — un requisito regulatorio o contractual del Propietario exija no-repudio de operador. Fuera de estos triggers, HSM/KMS no es deuda vencida: es inversión diferida con expediente (este ADR). El resto del alcance de ADR-014 queda intacto.
 
@@ -711,7 +714,7 @@ ENMIENDA DE FASE 12 (Diseñador 12, T-01, changeset #155 del plan): jev_evaluati
 
 ## ADR-023 — Contrato F13 v2: techo de tamaño 52 KiB con nota, cobertura de auditoría completa e inderogable
 
-**Estado:** accepted · **Fecha:** 2026-11-06 · **Dominio:** arquitectura
+**Estado:** superseded · **Fecha:** 2026-11-06 · **Dominio:** arquitectura
 
 **Decisión.** DECISIÓN DEL PROPIETARIO (fase 13, Diseñador 13 por la puerta). (1) TECHO DE TAMAÑO: el límite de tamaño de archivo del motor (contrato F13, tgd_contract_scan LIMITES.limite_tamano) sube de 48000 B a 53248 B (52 KiB). No es una relajación ciega: los 48000 B dejaban a el módulo de checks del juez con 12 B de holgura (A13-C01) y cualquier mantenimiento del juez exigía mover código primero; 52 KiB da aire sin convertir el límite en decoración (los archivos actuales quedan bajo control, y quien lo supere sigue quebrando el contrato). El techo es para CASOS JUSTIFICADOS con nota en el motivo del changeset: un changeset que deje un archivo del motor entre 48000 y 53248 B declara en su motivo por qué (p. ej. 'check 36 + helpers movidos, 48→51 KB, techo ADR-023'); entre 48000 y 53248 sin nota es deuda declarable, no ROJO del contrato. (2) COBERTURA DE AUDITORÍA: la verificación se corre SIEMPRE y COMPLETA para todo changeset, sin importar tamaño, tipo, autor o criticidad declarada. Lo que escala con el riesgo es la EXTENSIÓN DEL INFORME, no la cobertura de la verificación. El auditor NO decide qué se audita; solo cómo se reporta. El Diseñador NO puede auto-eximirse de auditoría. Reducir cobertura exige enmienda ADR del Propietario. Modo de fallo que previene: un actor que puede fabricar un VERDE falso (⑤b) no puede además decidir no ser verificado — sería peor que ⑤b: no habría GSH fabricado que delatar. (3) El límite de exports (30) y fan-out (8) de F13 quedan intactos: solo el tamaño sube.
 
@@ -1969,6 +1972,20 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras deps/atlas/arbiter (#2148 tgd_deps, #2150 OBS-2 truncado, #2151-2154 revalidacion PATTERN, #2155 Atlas) (incluye lo de BATOPT #2138-#2146 y #2141 hardcopy+guardian, #2142 deriva, #2144 casos P37/P38, #2145 P38 sin-diario, #2146 frontend): los 91 modulos vivos + los 4 de genesis con sus parches de la genesis v2 intactos + frontend vivo (77 archivos). Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT2_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test 9/9, refuerzos R1-R8 VERDE y validate del hijo fresco 72/72 VERDE (dominio NO_APLICA declarado por perfil, exigible con PERFIL_EXIGIR_DOMINIO=1). Asi todo proyecto hijo nuevo nace con el motor actual y puede trabajar su propio dominio (p. ej. Rust) sin sembrar el del taller. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
 
+## ADR-HQ-MOLDE-SYNC-BATOPT20 — Molde19 ciclos 4-5: JEV permanente, B3 completo y superficie Motor (hijo fresco 72/72)
+
+**Estado:** superseded · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras el cierre del ciclo 4 y el resto del 3: el proxy de solape se retiro por decision del Propietario (sin dependencia ni uso real) y lo sustituye benchmark_solape_real declaracion-contra-declaracion (P55), el mapa de criterios C4 quedo completo con clasificacion en cinco clases y centinela P54, y el criterio SUPERSEDE_MISSING gano runner real como check 73 del gate, que caz? y este molde acompana la reparacion de las 4 inconsistencias historicas (#2463). Overlay completo de los modulos vivos del motor + frontend vivo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT26_REAL, nunca el hijo real): instalacion fresca rc=0, validate del hijo fresco 73/73 VERDE (gsh hijo b50b6985ccc7...). Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
+
+## ADR-HQ-MOLDE-SYNC-BATOPT20B — Molde20 con solape real y check SUPERSEDE (hijo fresco 73/73, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** El criterio SUPERSEDE_MISSING (advertencia) no tenia runner: el mapa C4 lo clasifico sin emisor y al construirle su check el veredicto fue inmediato ? 4 decisiones aceptadas declaran superseder a otra que sigue accepted sin replaced_by (ADR-043 sobre PDR-041, ADR-058 sobre ADR-023, ADR-HSM-ENTORNO-UMBRAL-1261 sobre ADR-022, ADR-SUPERSEDE-TECHO-155 sobre ADR-TECHO-TRAZ-147). Este slice gobierna las dos piezas: (1) el runner check_supersede_consistente en tgd_capability_check (registro bidireccional supersedes<->replaced_by, check 73 del gate), ejercitado por P56 (la inconsistencia plantada hace ROJO y el espejo la baja); (2) la reparacion de los 4 pares por la via de retiro que la propia op de decisiones ya gobernaba (mismo contenido intacto, estado superseded, replaced_by=la sustituta accepted que ya declaraba el supersede). Sin reescribir texto de ninguna decision: solo se completa el ciclo de vida que quedo a medias. Con esto el conjunto advertencia sin runner queda vacio (P54 actualizado a registro dinamico de checks). Techo de tgd_battery_f11d declarado en 86000B/44 exports en este slice (84378B/43 medidos con P54-P56). Las tres filas pre-firma (firmantes NULL) se retiran firmadas por los autores de la sustituta: la op excluye proponente/evaluador de la comparacion de contenido solo cuando la fila original carece de ambos (la guarda de sustituta aceptada no cambia).
+
+**Nota de enmienda.** Correccion de identidad: titulo duplicado con ADR-HQ-MOLDE-SYNC-BATOPT19 por transformacion silenciosa del script; se sustituye sin tocar el contenido tecnico (nucleo ya sincronizado y probado en genesis REAL26).
+
 ## ADR-HQ-MOLDE-SYNC-BATOPT3 — Molde re-sincronizado tras Rust (hijo fresco 72/72, sin encender hijos)
 
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
@@ -2220,6 +2237,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-09 · **Dominio:** arquitectura
 
 **Decisión.** extraer_forma y modulo_de_op reutilizan texto/arbol cacheados por (ruta, mtime_ns, tamano) en vez de re-leer y re-parsear los 6 modulos por operacion. Formas identicas a la baseline (18 nombres, 0,61 -> 0,20 s en frio); los arboles son de solo lectura durante la extraccion.
+
+## ADR-HQ-SUPERSEDE-REPAIR — SUPERSEDE-MISSING con runner (check 73) y las 4 inconsistencias reales reparadas
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** El criterio SUPERSEDE_MISSING (advertencia) no tenia runner: el mapa C4 lo clasifico sin emisor y al construirle su check el veredicto fue inmediato ? 4 decisiones aceptadas declaran superseder a otra que sigue accepted sin replaced_by (ADR-043 sobre PDR-041, ADR-058 sobre ADR-023, ADR-HSM-ENTORNO-UMBRAL-1261 sobre ADR-022, ADR-SUPERSEDE-TECHO-155 sobre ADR-TECHO-TRAZ-147). Este slice gobierna las dos piezas: (1) el runner check_supersede_consistente en tgd_capability_check (registro bidireccional supersedes<->replaced_by, check 73 del gate), ejercitado por P56 (la inconsistencia plantada hace ROJO y el espejo la baja); (2) la reparacion de los 4 pares por la via de retiro que la propia op de decisiones ya gobernaba (mismo contenido intacto, estado superseded, replaced_by=la sustituta accepted que ya declaraba el supersede). Sin reescribir texto de ninguna decision: solo se completa el ciclo de vida que quedo a medias. Con esto el conjunto advertencia sin runner queda vacio (P54 actualizado a registro dinamico de checks). Techo de tgd_battery_f11d declarado en 86000B/44 exports en este slice (84378B/43 medidos con P54-P56). Las tres filas pre-firma (firmantes NULL) se retiran firmadas por los autores de la sustituta: la op excluye proponente/evaluador de la comparacion de contenido solo cuando la fila original carece de ambos (la guarda de sustituta aceptada no cambia).
 
 ## ADR-HQ-TECHOS-JUSTIFICADOS — Techos justificados sin partir: telemetry y diagnostic con techo declarado y porqu? medido
 

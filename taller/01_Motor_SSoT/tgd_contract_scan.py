@@ -87,7 +87,7 @@ LIMITES_POR_ARCHIVO = {"tgd_amend.py": {"limite_tamano": 61440, "limite_fanout":
                        # declarada de tamano (exports se miden en el slice).
                        # B6 (2026-12-11): P48 lo deja en 62364B/35 exports
                        # medidos; excepcion declarada de ambos limites.
-                       "tgd_battery_f11d.py": {"limite_tamano": 80000, "limite_exports": 42},
+                       "tgd_battery_f11d.py": {"limite_tamano": 86000, "limite_exports": 44},
                        # C5 (2026-12-11): capability_rewire suma 1 export
                        # a amend_ops (35 medidos > default 34).
                        "tgd_amend_ops.py": {"limite_exports": 40},
