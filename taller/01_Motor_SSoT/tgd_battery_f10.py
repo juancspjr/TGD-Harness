@@ -37,6 +37,11 @@ def _copia():
     return B._copia()
 
 
+def _liberar_copia(tmp):
+    import tgd_battery as B
+    return B._liberar_copia(tmp)
+
+
 def _py(copia, codigo):
     import tgd_battery as B
     return B._py(copia, codigo)
@@ -208,7 +213,7 @@ def _p24_7_juez_dentro_del_hash():
             f"{'VERDE total' if verde_total else _linea(r_val2[1])} rojos={rojos7} "
             f"(A9-D04 cerrado, ADR-020 §1.2)")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 
@@ -431,7 +436,7 @@ def _p23_12_bayes_diferencial():
             f"sin bayes el orden curado lo dejaba tercero — diferencial cerrada (A9-D05, "
             f"ADR-020 §2)")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 # ── Fase 9 (ADR-020 §3, PLAN_MAESTRO_V9 §3.101): P24.8 — el manifiesto rehusa
@@ -509,4 +514,4 @@ def _p24_8_manifesto_vs_drift():
             f"{'sí' if publica else 'NO: ' + (rm2[1].strip()[-100:] if rm2[0] != 0 else 'views falló')} "
             f"(A9-D07 cerrado, ADR-020 §3)")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)

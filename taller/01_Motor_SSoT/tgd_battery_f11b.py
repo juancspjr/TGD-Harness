@@ -21,7 +21,7 @@ import shutil
 import sqlite3
 import sys
 
-from tgd_battery_f11 import PREFLIGHT, _copia, _cuentas, _espera_aprobado, \
+from tgd_battery_f11 import PREFLIGHT, _copia, _liberar_copia, _cuentas, _espera_aprobado, \
     _espera_rechazo, _espera_salida, _nueva, _pre, _py, _spec, correr
 
 
@@ -55,7 +55,7 @@ def _p25_15():
                     f"{'presente' if salida.get('error_anterior') else 'AUSENTE'} y "
                     f"reject_id {s1.get('reject_id')}→{salida.get('reject_id')}")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p25_16():
@@ -74,7 +74,7 @@ def _p25_16():
         # la intercepta ANTES: ya no hace falta tocar tgd_amend.py (D-03).
         return ok, f"E2 → {det}"
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p25_17():
@@ -90,7 +90,7 @@ def _p25_17():
         ok, det = _espera_rechazo(copia, antes, "PREFLIGHT_META_RESERVADA")
         return ok, f"E5 → {det}"
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p25_18():
@@ -133,7 +133,7 @@ def _p25_18():
                     f"{'VERDE' if verde_parcial else 'ROJO (la restauración no reconcilia)'} "
                     "(criterio 5: la cuenta no puede mentir en ninguna dirección)")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p25_19():
@@ -153,7 +153,7 @@ def _p25_19():
         return ok, (f"estelado → exit {c1} con aviso PADRE_CADUCADO "
                     f"({'sí' if caduco else 'NO'}) · padre real → exit {c2} sin avisos")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p25_20():
@@ -168,7 +168,7 @@ def _p25_20():
               and _cuentas(copia)[:2] == (antes[0], antes[1]))
         return ok, f"exit {code} con aviso OPS_VACIAS y dataset sin crecer"
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p25_21():
@@ -196,7 +196,7 @@ def _p25_21():
         return ok, (f"rechazo mantenido (exit {code}) con alerta_evidencia "
                     f"{salida.get('alerta_evidencia', '(AUSENTE)')[:60]}…")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p25_22():
@@ -209,7 +209,7 @@ def _p25_22():
         ok = code == 0 and _re.fullmatch(r"[0-9a-f]{64}", out.strip()) is not None
         return ok, f"--padre → exit {code} · hash {out.strip()[:16]}…"
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 # v17 · D-05 (cierre F17): el conteo de checks del validador crece con cada
@@ -319,7 +319,7 @@ def _p25_23():
                     f"· dataset {antes[0]}→{n_jsonl} líneas / {antes[1]}→{n_tabla} filas "
                     "(solo el hostil, cero ruido del legítimo)")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p25_24():
@@ -337,7 +337,7 @@ def _p25_24():
         return ok, (f"JSON pedagógico completo: {len(ops_validas)} operaciones válidas, "
                     "formato_esperado y ejemplo_minimo presentes")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p25_25():
@@ -356,7 +356,7 @@ def _p25_25():
         ok = (fila[0] == "agente-x@prueba" and ultima["agente_id"] == "agente-x@prueba")
         return ok, f"agente_id persistido en tabla y jsonl: {fila[0]}"
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p25_26():
@@ -377,7 +377,7 @@ def _p25_26():
         return ok, (f"amend directo con op fantasma → exit {code} · "
                     f"{'abortada por la puerta' if 'operación desconocida' in out else 'PASÓ (GRAVE)'}")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p25_27():
@@ -405,7 +405,7 @@ def _p25_27():
                     f"{antes[0]}→{n_jsonl} / {antes[1]}→{n_tabla} — el diario "
                     "no invalida el expect_hash de nadie")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p25_28():
@@ -430,7 +430,7 @@ def _p25_28():
                     + (" — AVISO NO BLOQUEANTE: metrica de maquina (decision del Propietario "
                        "2026-11-18; P25.28 mide trabajo, el tiempo es aviso)" if aviso else ""))
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 PRUEBAS_P25_B = [
     ("P25.15", "Pedagogía dirigida: segundo rechazo → ya_intentaste=1 previo + error_anterior", _p25_15),

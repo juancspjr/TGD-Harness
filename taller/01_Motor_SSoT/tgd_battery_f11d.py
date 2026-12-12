@@ -23,7 +23,7 @@ import shutil
 import sqlite3
 import sys
 
-from tgd_battery_f11 import PREFLIGHT, _copia, _nueva, _py, _spec, correr
+from tgd_battery_f11 import PREFLIGHT, _copia, _liberar_copia, _nueva, _py, _spec, correr
 
 JEV = os.path.join("01_Motor_SSoT", "tgd_jev_api.py")
 
@@ -106,7 +106,7 @@ def _p27_1():
                     f"(exit {c2}, umbral 0.7) — el enrutamiento decide con la "
                     "probabilidad, no con prosa")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p27_2():
@@ -133,7 +133,7 @@ def _p27_2():
         return ok, (f"cuarentena con acción liberable por el Propietario · GSH "
                     f"idéntico ({h0[:12]}…): JEV retiene, no muta")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p27_3():
@@ -166,7 +166,7 @@ def _p27_3():
                     "la banda de JEV no resucita lo rechazado: el piso determinista "
                     "manda (límite 1 de ADR-021)")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p27_4():
@@ -194,7 +194,7 @@ def _p27_4():
                     "de tgd_broker en el módulo — el carril B le está vedado "
                     "(límite 2 de ADR-021)")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p27_5():
@@ -211,7 +211,7 @@ def _p27_5():
                     "salida es http.client del endpoint (--api): JEV retiene, "
                     "no actúa (límite 3 de ADR-021)")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p27_6():
@@ -232,7 +232,7 @@ def _p27_6():
                     f"acción 'la spec SIGUE' · con score → PASA — fail-open "
                     "acotado a la capa de enrutamiento, nunca al piso")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p27_7():
@@ -256,7 +256,7 @@ def _p27_7():
         return ok, (f"2 evaluaciones persistidas: PASA(0.2) y CUARENTENA(0.85) "
                     "con score/banda/estado — quién evaluó qué y cuándo es una query")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p27_8():
@@ -298,7 +298,7 @@ def _p27_8():
                     "+ resumen del dataset · question score riesgo_spec — el "
                     "contexto RAG viaja a la inferencia")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p27_9():
@@ -316,7 +316,7 @@ def _p27_9():
                     "jev_sin_configurar — sin key no hay inferencia y la spec "
                     "sigue (fail-open de capa, cero crash)")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p27_10():
@@ -332,7 +332,7 @@ def _p27_10():
         return ok, (f"0.6999999 → {s1.get('banda')} · 0.7 → {s2.get('banda')} — "
                     "la frontera es exactamente >= 0.7 (A11-J)")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p27_11():
@@ -371,7 +371,7 @@ def _p27_11():
                     f"válido 0.4 → {s2.get('banda')} — la respuesta que no coteja "
                     "no decide nada")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p27_12():
@@ -397,7 +397,7 @@ def _p27_12():
         return ok, (f"GSH idéntico tras {n} evaluaciones ({h0[:12]}…) — el diario "
                     "de JEV no invalida el expect_hash de nadie (como changesets)")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 # v17 · D-05 (cierre F17): el conteo de checks del validador crece con cada
@@ -519,7 +519,7 @@ def _p27_13():
                     f"{'VERDE total' if _verde_total(s_val) else s_val[-40:]} rojos={rojos27} — el "
                     "enrutamiento vive DENTRO del protocolo")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p27_14():
@@ -540,7 +540,7 @@ def _p27_14():
                     "documentada · PASA con acción concreta — contrato de salida "
                     "completo en ambas bandas")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p36_hardlink_guardian():
@@ -596,7 +596,7 @@ def _p36_hardlink_guardian():
                     f"el guardian por stat la DETECTA ({detecta}) y _escribible muta solo la copia "
                     f"con el snapshot intacto por sha ({intacto}, {rel})")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p37_utc_explicito():
@@ -621,7 +621,7 @@ def _p37_utc_explicito():
         return ok, (f"UTC-EXPLICITO: baseline {'VERDE' if base else 'NO-VERDE'} -> plantado naive "
                     f"cazado con archivo/linea ({caza}) en la copia")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p38_cache_ast_tamper():
@@ -671,7 +671,7 @@ def _p38_cache_ast_tamper():
                     f"tamper de una entrada detectado y recomputado mismo VERDE ({tamper}), "
                     f"clave erronea = miss mismo VERDE ({clave_err})")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p39_rust_extractor():
@@ -714,7 +714,7 @@ def _p39_rust_extractor():
         return ok, (f"extractor Rust: items exactos {sorted(items)} ({ok_items}), "
                     f"hash estable ante comentarios ({h1 == h2}) y cambia al renombrar ({h3 != h1})")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p40_go_extractor():
@@ -767,7 +767,7 @@ def _p40_go_extractor():
         return ok, (f"extractor Go: items exactos {len(items)} ({ok_items}), imports std/interno ({ok_imps}), "
                     f"hash estable ante comentarios ({h1 == h2}) y cambia al renombrar metodo ({h3 != h1})")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p41_encoding_check():
@@ -800,7 +800,7 @@ def _p41_encoding_check():
         return ok, (f"encoding: limpio sin hallazgos ({ok_limpio}), UTF-16 cazado ({caza_u16}), "
                     f"mojibake cazado ({caza_moji}); hallazgos en arbol plantado: {sorted(tipos)[:4]}")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p42_proceso():
@@ -845,7 +845,7 @@ def _p42_proceso():
                     f"capacidad faltante tsx-react detectada ({ok_cap}, faltan={[f['lenguaje'] for f in faltan]}), "
                     f"cotejo registro ({ok_cot}, delta_frontend={cot['delta_frontend']}, sin_exc={cot['sin_excepcion']})")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p43_dataset_health():
@@ -935,7 +935,7 @@ def _p43_dataset_health():
                     f"jev_sin_score_excluidos={man.get('jev_sin_score_excluidos')} (esperado {n_sin_score}) "
                     f"rutas_post={man.get('rutas_post_redaccion')} split={man.get('split_temporal')} con manifiesto")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p44_benchmark_impacto():
@@ -961,7 +961,7 @@ def _p44_benchmark_impacto():
         return ok, (f"impacto: declarado P={dec['precision']} R={dec['recall']} F1={dec['f1']} "
                     f"top50 F1={top['f1']} vacio F1={vac['f1']} n_evaluados={dec['n_evaluados']} split={b['split']}")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p45_abort_agente():
@@ -1045,7 +1045,7 @@ def _p45_abort_agente():
         ok = bool(fila and fila[0] == "abortado" and fila[1] == "agente-p45@test")
         return ok, f"abort-agente: fila #{mx} estado={fila[0] if fila else '?'} agente={fila[1] if fila else '?'} (amend rc en salida: {'RC 1' in (_o or '')})"
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p46_ocupacion():
@@ -1156,7 +1156,7 @@ def _p46_ocupacion():
                     f"B-solapa rc={rb.returncode} codigo_ok={'PREFLIGHT_OCUPACION_SOLAPADA' in (rb.stdout + rb.stderr)}; "
                     f"C-disjunta rc={rc.returncode} nodo={nodo_b}")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p47_benchmarks_derivados():
@@ -1189,7 +1189,7 @@ def _p47_benchmarks_derivados():
                     f"(n={br['markov1']['n_transiciones']}) frecuente={br['mas_frecuente']['accuracy']}; "
                     f"solape prevalencia={bs['prevalencia_duro']} pares={bs['split']['test_pares']}")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p48_cache_viva():
@@ -1213,7 +1213,7 @@ def _p48_cache_viva():
         ok = bool(n_acc > 0 and n_ent > 0 and "MOTIVO:" in (_o or ""))
         return ok, f"cache-viva: cache_access={n_acc} cache_entries={n_ent} motivo_en_salida={'MOTIVO:' in (_o or '')}"
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p49_cobertura():
@@ -1239,7 +1239,7 @@ def _p49_cobertura():
         return ok, (f"cobertura: modulos={r['modulos']} nominal={r['nominal']} clausura={r['clausura']} "
                     f"entrypoint={r['entrypoint']} sin_via={r['sin_via']} checks={r['checks']}/{len(val.CHECKS)}")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p50_js_extract():
@@ -1276,7 +1276,7 @@ def _p50_js_extract():
                     f"hash_cambia={r1['hash_superficie'] != r2['hash_superficie']} "
                     f"real archivos={len(real['archivos_sha256'])} items={len(real['items'])} rutas={len(rutas)}")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p51_capability_rewire():
@@ -1311,7 +1311,7 @@ def _p51_capability_rewire():
         ok = bool(resto == 0 and gana_mod >= 1 and gana_chk >= 1 and "REWIRE_OK" in (_o or ""))
         return ok, f"rewire: antes={antes} resto_C09={resto} C20_mod_runner={gana_mod} C20_NEW04={gana_chk}"
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p52_capability_ref():
@@ -1336,7 +1336,7 @@ def _p52_capability_ref():
         ok = bool(mods == 0 and ref and "C20" in ref and "REF_OK" in (_o or ""))
         return ok, f"cap-ref: C09 modulos={mods} elements_ref={str(ref)[:60]!r}"
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p53_finding_verdict():
@@ -1380,7 +1380,7 @@ def _p53_finding_verdict():
                   and "SEGUNDA_ABORTA" in (_o or "") and "ENUM_ABORTA" in (_o or ""))
         return ok, f"revision: original1 vacio={not (v1 and (v1[0] or '').strip())} rev={vr[0] if vr else '?'} original2 vacio={not (v2 and (v2[0] or '').strip())}"
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p54_cobertura_criterios():
@@ -1416,7 +1416,7 @@ def _p54_cobertura_criterios():
         ok = bool(res.get("criterios") == n_crit and res.get("checks") == len(val.CHECKS) and adv_sin == esperado and res.get("criterios_sin_runner") == [])
         return ok, f"cobertura-criterios: total={res.get('criterios')}/{n_crit} sin_runner={len(res.get('criterios_sin_runner', []))} adv_esperado={esperado}"
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p55_solape_real():
@@ -1465,7 +1465,7 @@ def _p55_solape_real():
                     f"prevalencia={b.get('prevalencia_duro')} regla={b.get('regla_interseccion', {}).get('accuracy')} "
                     f"variedad={b.get('variedad_pares_actor_lane')}")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p56_supersede():
@@ -1495,7 +1495,7 @@ def _p56_supersede():
         ok = bool(_m1 and ((_m2 and int(_m2.group(1)) == int(_m1.group(1)) - 1) or _despues_ok))
         return ok, f"supersede: antes={_m1.group(1) if _m1 else '?'} despues={_m2.group(1) if _m2 else ('verde' if _despues_ok else '?')}"
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 PRUEBAS_P27 = [

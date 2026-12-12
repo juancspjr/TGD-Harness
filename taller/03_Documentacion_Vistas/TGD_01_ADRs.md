@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `aedf035bdc0e0f5bcdc47e1301020132ee465c181590d6e96457a80d1474d34f` · 348 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `82edc9da587de5c371d48a074fe74e5b13ecddfda4d51f30ac02961f4a24c5d7` · 354 registros · 199 criterios verificables
 
 ## Índice
 
@@ -182,6 +182,8 @@
 | ADR-HQ-FAM-OVERLAP | Batería: familias f15/f16 solapadas con el pool (worker por PID) | accepted | 0 |
 | ADR-HQ-FAM-PARALELAS | Batería: familias f15/f16 en paralelo entre sí (solape con pool descartado por medido) | accepted | 0 |
 | ADR-HQ-FIXH9-CANCELAR | FIXH9: cancelar el paquete con guarda de plataforma (check54 limpio) | accepted | 0 |
+| ADR-HQ-FIXLIB-POOL | FIXLIB: wrappers _liberar_copia por modulo en f10/f11 (FINAL41 cazado en seco, nada roto en vivo) | accepted | 0 |
+| ADR-HQ-FIXLIB2-POOL | FIXLIB2: wrappers _liberar_copia en f8/f9 (mismo patron perezoso, FINAL42 cazado en seco) | accepted | 0 |
 | ADR-HQ-FIXREP-EVENTOS | FIXREP: representantes completos y check desde el FINAL mas nuevo real | accepted | 0 |
 | ADR-HQ-FLOW-BASELINE | Baseline TALLER_WRITE con nombre canónico 10_Frontend/ (corrección de #2103) | accepted | 0 |
 | ADR-HQ-FLOW-BATTERY97 | Las 97 visibles en Flujo: cada prueba con su check, desde el artefacto de la corrida | accepted | 0 |
@@ -241,6 +243,9 @@
 | ADR-HQ-MOLDE-SYNC-BATOPT29 | Molde29 nucleo resincronizado con hijo-autorreconocido (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT3 | Molde re-sincronizado tras Rust (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT30 | Molde30 nucleo resincronizado con _copia hibrida (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT31 | Molde31 nucleo resincronizado con pool de copias (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT32 | Molde32 nucleo resincronizado con fixlib-pool (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT33 | Molde33 nucleo resincronizado con fixlib2-pool (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT5 | Molde re-sincronizado tras JEV-CFG/honestidad (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT6 | Molde re-sincronizado tras flujo/auditoria accionable (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
@@ -264,6 +269,7 @@
 | ADR-HQ-OCUPACION-FIRMADA | Ocupacion firmada: declarar, persistir y rechazar el solape duro (PREFLIGHT_OCUPACION_*) | accepted | 0 |
 | ADR-HQ-OCUPACION-OPCIONAL | La ocupacion es opcional en la forma del sobre (las specs viejas no faltan en ella) | accepted | 0 |
 | ADR-HQ-OPT-CUANTIADA | Optimizacion cuantificada del cuello _copia: zips enlazados + copia real en paralelo (32 hipotesis medidas) | accepted | 0 |
+| ADR-HQ-OPT-RESET | Pool de copias con reset en la bateria: crear+liberar en 0.19s (antes ~3.4s) | accepted | 0 |
 | ADR-HQ-P45-OCUPACION | P45 declara su propia ocupacion y converge su impacto (el gate ya no lo deja sin fila) | accepted | 0 |
 | ADR-HQ-P46-AISLAMIENTO | P46 aislado del registro vivo de ocupaciones (nodos libres del conjunto vigente) | accepted | 0 |
 | ADR-HQ-P51-IDEMPOTENTE | P51 idempotente: el desenlace del rewire se exige igual antes y despues del slice C5 | accepted | 0 |
@@ -1872,6 +1878,18 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** El slice CANCEL (#2567) entro por la puerta pero dejo el validate ROJO 72/73: check54 H9 cazo el programa literal taskkill en execFile (server.mjs) como subproceso sin guarda. No se amnistia: este slice lo corrige eligiendo el programa por plataforma en variable (win32: taskkill /T /F para matar el arbol; resto de plataformas: SIGTERM al hijo), misma semantica de cancelacion y H9 limpio como el resto del gateway (PYEXE por variable).
 
+## ADR-HQ-FIXLIB-POOL — FIXLIB: wrappers _liberar_copia por modulo en f10/f11 (FINAL41 cazado en seco, nada roto en vivo)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** El paquete FINAL41 aborto fail-closed (89/118, nada empaquetado) ANTES de empaquetar: la migracion de liberaciones del slice RESET dejo B._liberar_copia(tmp) en f10/f11, donde B es import perezoso dentro de _copia() y no existe a nivel de modulo en los casos (NameError B en P23/P24/P25). El pool en si no fallo: los demas familias pasaron y los casos aislados f11._p25_1 y f10._p24_8 dan True con el arreglo. Este slice restaura el patron de la casa: wrapper _liberar_copia por modulo con import perezoso dentro (como _copia() en f8/f10/f11) y llamadas sin prefijo en f10/f11. La equivalencia completa la exige el paquete FINAL42 (118/118); si volviera a fallar, el pool se revierte por la puerta conservando el resto de OPT.
+
+## ADR-HQ-FIXLIB2-POOL — FIXLIB2: wrappers _liberar_copia en f8/f9 (mismo patron perezoso, FINAL42 cazado en seco)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** El paquete FINAL42 aborto fail-closed (12 casos, nada empaquetado): los casos de f8/f9 (P23.8-P24.6, P24.9/P24.10) quedaron con B._liberar_copia sin B a nivel de modulo, porque su import de tgd_battery tambien es perezoso dentro de _copia() - el mismo defecto que FIXLIB arreglo en f10/f11 y que mi auditoria inicial dio por bueno al ver el import en las primeras lineas. Este slice aplica el mismo patron de la casa en f8/f9: wrapper _liberar_copia por modulo con import perezoso dentro y llamadas locales. Casos reales aislados f8._p23_8 y f9._p24_9 en True con el pool activo. La equivalencia completa la exige el paquete FINAL43 (118/118); si el pool volviera a fallar, se revierte entero por la puerta conservando OPT.
+
 ## ADR-HQ-FIXREP-EVENTOS — FIXREP: representantes completos y check desde el FINAL mas nuevo real
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -2234,6 +2252,24 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** El nucleo se re-sincroniza tras OPT (#2582): 32 hipotesis medidas en estado/HQ_234/OPTIMIZACION_CUANTIADA.md y la hibrida segura aplicada al _copia de la bateria (zips de entrega por enlace duro auditado sin escritores in-place; copias reales en 8 hilos medido 2.82s->1.64s; _copia completa nueva mediana 1.25s en caliente). Rechazadas con evidencia: enlazar evidencia (C2 corrompe el snapshot), copia minimal general (validate 68/73), motor enlazado sin auditoria de escritores. Techo de tgd_battery.py declarado 66000B. La equivalencia la prueba la bateria completa del paquete FINAL40 con su wall-clock frente a FINAL39 (1546s). Overlay completo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT36_REAL): instalacion fresca rc=0, hijo fresco 73/73 VERDE (gsh hijo 51046c5e78d0...). El hijo real actualizado a molde29 NO se reinstala en esta tanda (sin orden nueva); sigue apagado.
 
+## ADR-HQ-MOLDE-SYNC-BATOPT31 — Molde31 nucleo resincronizado con pool de copias (hijo fresco 73/73, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo se re-sincroniza tras RESET (#2584): pool de copias con reset auditado en la bateria (liberar resetea al snapshot - reales por stat con recopia en hilos, enlaces re-enlazados, BD siempre recopiada, extras del caso borrados - o borra con rmtree ante cualquier duda; sin marcador, comportamiento clasico). 111 liberaciones migradas en 8 ficheros. Medido: ciclo crear+liberar en caliente 0.19s frente a ~1.25s crear + ~2.2s borrar; correccion verificada en 3 procesos frescos (mutaciones restauradas, GSH copia == snapshot); P42 ok. La equivalencia completa la exige el paquete FINAL41 (118/118 con wall comparado contra FINAL40 905s). Overlay completo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT37_REAL): instalacion fresca rc=0, hijo fresco 73/73 VERDE (gsh hijo ab66edd9fdc3...). El hijo real queda en molde29 sin encender; reinstalarlo a molde31 espera orden.
+
+## ADR-HQ-MOLDE-SYNC-BATOPT32 — Molde32 nucleo resincronizado con fixlib-pool (hijo fresco 73/73, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo se re-sincroniza tras FIXLIB (#2586): el paquete FINAL41 aborto fail-closed (89/118, nada empaquetado) porque la migracion de liberaciones del pool dejo B._liberar_copia en f10/f11 donde B es import perezoso local a _copia() (NameError en P23/P24/P25, medido en el log). El arreglo restaura el patron de la casa: wrapper _liberar_copia por modulo con import perezoso dentro, como _copia(). Casos reales f11._p25_1 y f10._p24_8 en True aislados con el pool activo. La equivalencia completa la exige el paquete FINAL42 (118/118 con wall comparado contra FINAL40 905s). Overlay completo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT38_REAL): instalacion fresca rc=0, hijo fresco 73/73 VERDE (gsh hijo c438eacb5884...). El hijo real queda en molde29 sin encender.
+
+## ADR-HQ-MOLDE-SYNC-BATOPT33 — Molde33 nucleo resincronizado con fixlib2-pool (hijo fresco 73/73, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo se re-sincroniza tras FIXLIB2 (#2588): FINAL42 aborto fail-closed (12 casos, nada empaquetado) por el mismo patron perezoso en f8/f9 que FIXLIB arreglo en f10/f11 - B no existe a nivel de modulo en esas familias (NameError medido en el log). Wrappers _liberar_copia por modulo con import perezoso dentro, como _copia() en la casa; casos reales f8._p23_8 y f9._p24_9 en True aislados con el pool activo. La equivalencia completa la exige el paquete FINAL43 (118/118 con wall comparado contra FINAL40 905s). Overlay completo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT39_REAL): instalacion fresca rc=0, hijo fresco 73/73 VERDE (gsh hijo e5ee45a6cdda...). El hijo real queda en molde29 sin encender.
+
 ## ADR-HQ-MOLDE-SYNC-BATOPT4 — Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos)
 
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
@@ -2371,6 +2407,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** Sobre la auditoria forense (cuello = copias del sandbox por caso), 32 hipotesis medidas en estado/HQ_234/OPTIMIZACION_CUANTIADA.md. Aplicada la hibrida segura: los zips de entrega de la raiz viajan por enlace duro (fallback a copia; ningun caso de bateria escribe in-place un zip existente - auditado por grep: el unico escritor crea entrega_bateria.zip nuevo) y las copias reales de _copia_arbol (1.667 ficheros) van en paralelo con 8 hilos (medido 2.82s serial vs 1.64s; _copia completa nueva: mediana 1.25s en caliente frente a 6.26s de la anterior en las mismas condiciones de medicion). Rechazadas con evidencia: enlazar evidencia (una escritura in-place sobre enlace corrompe el snapshot, demostrado), copia minimal general (validate completo 68/73 en minimal), mas workers (contencion medida), validate in-process (ahorro ~18s contra perder aislamiento). Techo de tgd_battery.py declarado 66000B en LIMITES_POR_ARCHIVO (exports intactos). La equivalencia la exige el paquete: bateria completa 118/118 con wall-clock comparado contra FINAL39 (1546s); si no mejora o rompe, se revierte por la puerta.
+
+## ADR-HQ-OPT-RESET — Pool de copias con reset en la bateria: crear+liberar en 0.19s (antes ~3.4s)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Siguiente palanca medida tras OPT: borrar una copia costaba ~2-3s y crearla ~1.25s, por caso. Este slice reutiliza las copias: _copia() saca de un pool por proceso (tope 4) una copia ya reseteada por _liberar_copia(), que restaura el estado del snapshot (reales por stat+recopia en hilos, enlaces re-enlazados si fueron des-enlazados, BD siempre recopiada del snapshot, extras del caso borrados, zips re-enlazados, estado/registro recreados) y ante cualquier duda borra con rmtree como siempre. Las 111 liberaciones rmtree(tmp) de los 8 ficheros de bateria migran a _liberar_copia (sin marcador de pool el comportamiento es el clasico, fail-safe). Medido: ciclo crear+liberar en caliente 0.19s x3; correccion verificada en 3 procesos frescos (BD/fichero/motor mutados quedan restaurados, GSH copia == snapshot); P42 ok. Techos declarados: tgd_battery.py 71000B/42 exports. La equivalencia completa la exige el paquete FINAL41 (118/118 con wall comparado contra FINAL40 905s).
 
 ## ADR-HQ-P45-OCUPACION — P45 declara su propia ocupacion y converge su impacto (el gate ya no lo deja sin fila)
 

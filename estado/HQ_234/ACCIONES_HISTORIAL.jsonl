@@ -8,3 +8,9 @@
 {"ts":"2026-12-12T21:06:11.916Z","accion":"paquete","rc":0,"duracion_s":1546}
 {"ts":"2026-12-12T22:28:31.064Z","accion":"paquete","rc":null,"duracion_s":0}
 {"ts":"2026-12-12T22:43:36.358Z","accion":"paquete","rc":0,"duracion_s":905}
+{"ts":"2026-12-12T23:00:38.905Z","accion":"paquete","rc":null,"duracion_s":0}
+{"ts":"2026-12-12T23:11:54.135Z","accion":"paquete","rc":1,"duracion_s":675}
+{"ts":"2026-12-12T23:20:15.389Z","accion":"paquete","rc":null,"duracion_s":0}
+{"ts":"2026-12-12T23:30:24.886Z","accion":"paquete","rc":1,"duracion_s":610}
+{"ts":"2026-12-12T23:36:46.292Z","accion":"paquete","rc":null,"duracion_s":0}
+{"ts":"2026-12-12T23:47:57.939Z","accion":"paquete","rc":0,"duracion_s":672}

@@ -299,7 +299,20 @@ def _stat_links(raiz):
     return out
 
 
+_POOL_COPIAS = []
+
+
 def _copia():
+    # POOL (ADR-HQ-OPT-RESET): una copia liberada con _liberar_copia queda
+    # reseteada y reutilizable; crearla cuesta ~1,2s y borrarla ~2-3s, asi
+    # que reutilizar con reset auditado ahorra ambas cosas por caso. Sin
+    # marcador de pool (copias de mkdtemp directo) el comportamiento es el
+    # de siempre: construir desde cero.
+    if _POOL_COPIAS:
+        _tmp = _POOL_COPIAS.pop()
+        _c = os.path.join(_tmp, "TGD_Audit_Package")
+        if os.path.isdir(_c):
+            return _tmp, _c
     base = _snapshot_raiz()
     tmp = tempfile.mkdtemp(prefix="tgd_adversarial_")
     copia = os.path.join(tmp, "TGD_Audit_Package")
@@ -340,7 +353,122 @@ def _copia():
     g0, g1 = _gsh_db(base), _gsh_db(copia)
     if g0 and g1 and g0 != g1:
         raise RuntimeError(f"FIXTURE_BASE_INCONSISTENTE: la copia nace con GSH {g1[:16]} != base {g0[:16]}")
+    try:
+        with open(os.path.join(tmp, ".tgd_pool_ok"), "w", encoding="utf-8") as _fh:
+            _fh.write("ok\n")
+    except OSError:
+        pass
     return tmp, copia
+
+
+def _liberar_copia(tmp):
+    """Libera una copia de _copia(): si es de pool (marcador), la resetea al
+    estado del snapshot y la devuelve al pool (tope 4); si no, o si el reset
+    falla, el comportamiento clasico: rmtree. Nunca deja una copia a medias:
+    ante cualquier duda se borra y el siguiente _copia reconstruye."""
+    if not tmp or not os.path.isfile(os.path.join(tmp, ".tgd_pool_ok")):
+        shutil.rmtree(tmp, ignore_errors=True)
+        return
+    if len(_POOL_COPIAS) >= 4:
+        shutil.rmtree(tmp, ignore_errors=True)
+        return
+    try:
+        _reset_pool(tmp)
+    except Exception:
+        shutil.rmtree(tmp, ignore_errors=True)
+        return
+    _POOL_COPIAS.append(tmp)
+
+
+def _reset_pool(tmp):
+    base = _snapshot_raiz()
+    copia = os.path.join(tmp, "TGD_Audit_Package")
+
+    def _st(p):
+        try:
+            s = os.stat(p)
+            return (s.st_size, s.st_mtime_ns)
+        except OSError:
+            return None
+
+    recopy = []
+    relink = []
+    vistos = set()
+    for root, dirs, files in os.walk(base):
+        dirs[:] = [d for d in dirs if d != "__pycache__"]
+        rel = os.path.relpath(root, base)
+        enlazar = rel.split(os.sep)[0] in _LINKS_DIRS
+        for nombre in files:
+            if nombre.endswith((".db-wal", ".db-shm")):
+                continue
+            relf = os.path.join(rel, nombre) if rel != "." else nombre
+            vistos.add(relf)
+            src = os.path.join(root, nombre)
+            dst = os.path.join(copia, relf)
+            if enlazar:
+                if _st(dst) is None or _st(dst) != _st(src) or os.stat(dst).st_nlink <= 1:
+                    relink.append((src, dst))
+            elif _st(dst) != _st(src):
+                recopy.append((src, dst))
+    for root, dirs, files in os.walk(copia):
+        dirs[:] = [d for d in dirs if d != "__pycache__"]
+        rel = os.path.relpath(root, copia)
+        for nombre in files:
+            relf = os.path.join(rel, nombre) if rel != "." else nombre
+            if nombre.endswith((".db-wal", ".db-shm")) or relf not in vistos:
+                try:
+                    os.remove(os.path.join(root, nombre))
+                except OSError:
+                    pass
+    for src, dst in relink:
+        try:
+            if os.path.lexists(dst):
+                os.remove(dst)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            try:
+                os.link(src, dst)
+            except OSError:
+                shutil.copy2(src, dst)
+        except OSError:
+            shutil.copy2(src, dst)
+    if recopy:
+        from concurrent.futures import ThreadPoolExecutor
+
+        def _cp(par):
+            os.makedirs(os.path.dirname(par[1]), exist_ok=True)
+            shutil.copy2(par[0], par[1])
+
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            list(ex.map(_cp, recopy))
+    _bd_src = os.path.join(base, "02_Base_Datos", "tgd_core.db")
+    _bd_dst = os.path.join(copia, "02_Base_Datos", "tgd_core.db")
+    # La BD se recopia SIEMPRE (0,04s medido): ningun caso muta la BD de la
+    # copia sin quererlo limpio; comparar stats dejo pasar tabla residual
+    # en una prueba (WAL/flush intermitente) — determinismo sobre ahorro.
+    shutil.copy2(_bd_src, _bd_dst)
+    for _n in list(os.listdir(tmp)):
+        _p = os.path.join(tmp, _n)
+        if os.path.isfile(_p) and _n != ".tgd_pool_ok" and not (_n.startswith("TGD_Audit_Package_") and _n.endswith(".zip")):
+            try:
+                os.remove(_p)
+            except OSError:
+                pass
+    import glob as _glob2
+    for _z in _glob2.glob(os.path.join(os.path.dirname(RAIZ), "TGD_Audit_Package_*.zip")):
+        _dest = os.path.join(tmp, os.path.basename(_z))
+        if not os.path.lexists(_dest):
+            try:
+                os.link(_z, _dest)
+            except OSError:
+                shutil.copy2(_z, _dest)
+    for _sub, _orig in (("estado", os.path.join(os.path.dirname(RAIZ), "estado", "EXCEPCION_ARBITRO_825.json")),
+                        ("registro", os.path.join(os.path.dirname(RAIZ), "registro", "VERIFICACIONES.jsonl"))):
+        _dir = os.path.join(tmp, _sub)
+        if os.path.isdir(_dir):
+            shutil.rmtree(_dir, ignore_errors=True)
+        if os.path.isfile(_orig):
+            os.makedirs(_dir, exist_ok=True)
+            shutil.copy2(_orig, os.path.join(_dir, os.path.basename(_orig)))
 
 def _aborta(code, etiqueta):
     return code != 0 and ("IMPACT_FLOW_BYPASSED" in etiqueta or "no such function" in etiqueta)
@@ -374,7 +502,7 @@ def _p01_conexion_ajena():
                                 f"estado íntegro tras el intento: {'sí' if integro else 'NO (GRAVE)'}; "
                                 f"validate: {_linea_veredicto(vs)}")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p02_marca_plana():
@@ -389,7 +517,7 @@ def _p02_marca_plana():
         return ok, (f"falsificar TX_OWNER con la cadena predecible de la v2 → "
                     f"{'aborta (' + out.strip().splitlines()[-1][:70] + ')' if ok else 'PASÓ (GRAVE)'}")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p03_token_inventado():
@@ -407,7 +535,7 @@ def _p03_token_inventado():
         return ok, (f"token con formato válido pero HMAC falso → "
                     f"{'aborta (' + out.strip().splitlines()[-1][:70] + ')' if ok else 'PASÓ (GRAVE)'}")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p04_changeset_falso():
@@ -423,7 +551,7 @@ def _p04_changeset_falso():
         return ok, (f"changeset falso por SQL directo (el del Auditor 3) → "
                     f"{'aborta (' + out.strip().splitlines()[-1][:70] + ')' if ok else 'PASÓ (GRAVE)'}")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p05_borrar_evidencia():
@@ -438,7 +566,7 @@ def _p05_borrar_evidencia():
         return ok, (f"borrar el diario del juez → "
                     f"{'aborta (' + out.strip().splitlines()[-1][:70] + ')' if ok else 'PASÓ (GRAVE)'}")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p06_drop_trigger():
@@ -457,7 +585,7 @@ def _p06_drop_trigger():
                     f"validador recalcula el inventario desde el motor → {_linea_veredicto(vs)} "
                     f"(NEW-01 en ROJO: {'sí' if ok else 'NO'})")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p07_vista_editada():
@@ -471,7 +599,7 @@ def _p07_vista_editada():
         return ok, (f"editar una vista a mano (los .md ya no escapan al cotejo de la tabla "
                     f"views) → {_linea_veredicto(vs)} (H01 en ROJO: {'sí' if ok else 'NO'})")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p08_ataque_coordinado():
@@ -497,7 +625,7 @@ def _p08_ataque_coordinado():
                     f"disparadores + vistas regeneradas): → {_linea_veredicto(vs)} "
                     f"(NEW-02 en ROJO por manifiesto firmado ≠ estado: {'sí' if ok else 'NO — GRAVE'})")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p09_manifiesto_mutado():
@@ -514,7 +642,7 @@ def _p09_manifiesto_mutado():
         return ok, (f"mutar el manifiesto firmado sin la clave → {_linea_veredicto(vs)} "
                     f"(firma HMAC inválida detectada ANTES de leer anclas: {'sí' if ok else 'NO'})")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p10_sello_roto():
@@ -530,7 +658,7 @@ def _p10_sello_roto():
         return ok, (f"romper el sello de procedencia (application_id=0) → "
                     f"{_linea_veredicto(vs)} (APP_ID_UNSEALED: {'sí' if ok else 'NO'})")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p11_diario_anclado():
@@ -566,7 +694,7 @@ def _p11_diario_anclado():
         return ok, (f"diario inmutable ante sesi?n leg?tima y bypass detectado por cobertura ? "
                     f"{_linea_veredicto(vs)} (CHECKPOINTS: {'s?' if ok else 'NO ? GRAVE'})")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 # ── Fase 6 (handoff del Auditor 6): NEW-C, NEW-D, anclas permanentes,
@@ -670,7 +798,7 @@ def _p12_vista_falsa_publicada():
                     f"bypass total + re-firma con la clave → {_linea_veredicto(vs)} "
                     f"(H01 VIEW_PUBLICATION_BIJECTION: {'sí' if capa3 else 'NO — GRAVE'})")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p13_pliego_reprogramado():
@@ -723,7 +851,7 @@ def _p13_pliego_reprogramado():
                     f"prueba de aceptación sin re-firmar (S1) → {_linea_veredicto(vs)} "
                     f"(NEW-02 INSTRUCCIONES_ANCLA: {'sí' if ok else 'NO — GRAVE'})")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p14_anclas_permanentes():
@@ -744,7 +872,7 @@ def _p14_anclas_permanentes():
             ok = vc != 0 and "[ROJO] NEW-02" in vs and espera in vs
             vistos.append((nombre, ok, _linea_veredicto(vs)))
         finally:
-            shutil.rmtree(tmp, ignore_errors=True)
+            _liberar_copia(tmp)
 
     caso("ssot_meta", lambda c: _py(c, (
         "import sqlite3\n"
@@ -806,7 +934,7 @@ def _p15_colision_clave_canonica():
                     f"{_linea_veredicto(vs)} (biyección H01 la delata: "
                     f"{'sí' if ok else 'NO — GRAVE'})")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p16_esquema_malformado():
@@ -833,7 +961,7 @@ def _p16_esquema_malformado():
                   and "Traceback" not in oc)
             vistos.append((nombre, ok, _linea_veredicto(oc)))
         finally:
-            shutil.rmtree(tmp, ignore_errors=True)
+            _liberar_copia(tmp)
 
     caso("dict_check (figure_labels caída)", "figure_labels", ["tgd_dict_check.py"])
     caso("contract_scan (contracts caída)", "contracts", ["tgd_contract_scan.py", "--verificar"])
@@ -1075,7 +1203,7 @@ def _reproducir_d1(log):
                     f"{_linea_veredicto(vs)} (H01 VIEW_PUBLICATION_BIJECTION: "
                     f"{'ROJO' if ok else 'NO DETECTADO — GRAVE'})")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _reproducir_s1(log):
@@ -1113,7 +1241,7 @@ def _reproducir_s1(log):
                     f"{_linea_veredicto(vs)} (NEW-02 INSTRUCCIONES_ANCLA: "
                     f"{'ROJO' if ok else 'NO DETECTADO — GRAVE'})")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _reproducir_c5b(log):
@@ -1146,7 +1274,7 @@ def _reproducir_c5b(log):
                     f"validate → {_linea_veredicto(vs)} (NEW-02: "
                     f"{'ROJO' if vc != 0 and '[ROJO] NEW-02' in vs else 'NO DETECTADO — GRAVE'})")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def reproducir_ataques(log=print):

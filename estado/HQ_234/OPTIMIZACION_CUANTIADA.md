@@ -85,3 +85,19 @@ evidencia enlazada (C2), copia mínima general (G2: 68/73), motor enlazado
 - Siguiente palanca si se quiere más: reutilización de copias con reset
   (borrar una copia cuesta ~2–3 s, O11/O32) y snapshot compartido entre
   procesos (O09/O10). Ambas requieren su propia prueba A/B; no se aplicaron.
+
+## Pool de copias con reset (aplicado después, #2584/#2586/#2588)
+
+- `_copia()` reutiliza copias liberadas y reseteadas por `_liberar_copia()`
+  (reales por stat+recopia en hilos, enlaces re-enlazados, BD siempre
+  recopiada, extras del caso borrados; sin marcador, `rmtree` clásico).
+  Ciclo crear+liberar en caliente: **0,19 s** (antes ~1,25 s crear + ~2,2 s
+  borrar). 111 liberaciones migradas en 8 ficheros de batería.
+- Dos abortos fail-closed en seco antes de acertar (FINAL41: 89/118 y
+  FINAL42: 106/118, ambos por `B._liberar_copia` sin alias de módulo en
+  familias con import perezoso — f10/f11 y luego f8/f9 — corregidos con
+  wrapper por módulo, FIXLIB/FIXLIB2; nada se empaquetó en los abortos).
+- **FINAL43 (molde33): batería 118/118 en 672 s** (historial `paquete rc=0`),
+  contra 905 s (FINAL40) y 1.546 s (FINAL39): **−56,5 % acumulado** con la
+  misma máquina y el mismo paquete. El pool queda como comportamiento por
+  defecto con fallback seguro ante cualquier duda del reset.

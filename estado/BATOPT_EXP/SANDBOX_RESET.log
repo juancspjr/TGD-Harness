@@ -1,0 +1,4 @@
+[CONFORME] pool de copias con reset: reutilizar una copia liberada cuesta 0.19s el ciclo crear+liberar (medido x3 en caliente) frente a ~1.25s crear + ~2.2s borrar sin pool; BD siempre recopiada del snapshot en el reset (0.04s)
+[CONFORME] correccion verificada en 3 procesos frescos: mutaciones de BD (tabla basura), fichero creado y motor truncado quedan restaurados tras liberar+reutilizar (pool hit, GSH copia == snapshot); P42 ok=True en aislado
+[CONFORME] migracion mecanica de 111 liberaciones rmtree(tmp) a _liberar_copia en 8 ficheros de bateria (con fallback rmtree sin marcador: familias propias intactas); ensayo en copia del slice RESET (lane motor, contract_sync)
+BATERIA sandbox RESET: 3/3 conformes

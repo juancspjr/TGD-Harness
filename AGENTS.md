@@ -18,12 +18,12 @@ ANTES de hacer NADA:
 
 ## Estado vivo (medido al cierre 2026-12-12 tarde)
 
-- GSH `aedf035bdc0e0f5bcdc47e1301020132ee465c181590d6e96457a80d1474d34f`
-  (changeset 2583) · validate **73/73 VERDE** · batería **118/118** en el
-  paquete completo FINAL40 (**905 s**, −41 % frente a FINAL39).
-- Molde vigente: **molde30** (#2583, génesis REAL36 73/73). Zip instalable
-  listo en disco: `TGD_Audit_Package_v6.zip` (27.620.764 B, sha256
-  `f61a571c6724…`), posterior al último molde — `paquete_listo` en OK.
+- GSH `82edc9da587de5c371d48a074fe74e5b13ecddfda4d51f30ac02961f4a24c5d7`
+  (changeset 2589) · validate **73/73 VERDE** · batería **118/118** en el
+  paquete completo FINAL43 (**672 s**; FINAL40 905 s, FINAL39 1.546 s).
+- Molde vigente: **molde33** (#2589, génesis REAL39 73/73). Zip instalable
+  listo en disco: `TGD_Audit_Package_v6.zip` (27.704.516 B, sha256
+  `35e3d0befbb0…`), posterior al último molde — `paquete_listo` en OK.
   Toda actualización de motor/frontend exige molde + reempaquetado.
 - Checklist del proceso (`01_Motor_SSoT\tgd_proceso.py`): incluye
   `paquete_listo`, `herencia_molde` (97/97) y **`cotejo_registro`** —
@@ -44,6 +44,9 @@ ANTES de hacer NADA:
   Optimización aplicada (#2582, molde30): `_copia` híbrida (zips enlazados +
   copia real en paralelo, 32 hipótesis medidas en `OPTIMIZACION_CUANTIADA.md`)
   — FINAL40 en 905 s vs 1.546 s con la misma batería 118/118.
+  Pool de copias con reset (#2584 + FIXLIB #2586/#2588, molde33): FINAL43 en
+  **672 s** con los 118 casos intactos (dos abortos fail-closed en el camino,
+  corregidos por la puerta sin empaquetar nada roto).
 - **Eventos vivos**: decisiones y checks vuelven a aparecer en Sesión y
   Flujo — se alimentan de la tabla `decisions` y del último `FINAL*.log`
   real, con representantes garantizados en la ventana (nada retirado).

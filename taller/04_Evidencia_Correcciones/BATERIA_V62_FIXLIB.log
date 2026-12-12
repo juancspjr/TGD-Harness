@@ -1,0 +1,4 @@
+[CONFORME] FIXLIB: f10/f11 usaban B._liberar_copia sin B de modulo (import perezoso): FINAL41 aborto fail-closed 89/118 con NameError B en P23/P24/P25 y nada se empaqueto; wrappers por modulo restaurados (llamada a B._liberar_copia dentro del wrapper)
+[CONFORME] casos reales en aislado con pool activo: f11._p25_1 True (PREFLIGHT_NO_JSON dispara + contracaso) y f10._p24_8 True (manifiesto rehusa con drift, restaurado exit 0)
+[CONFORME] ensayo en copia del slice FIXLIB (lane motor, contract_sync)
+BATERIA sandbox FIXLIB: 2/2 conformes

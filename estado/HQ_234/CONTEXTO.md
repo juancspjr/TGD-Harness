@@ -227,3 +227,14 @@ sha `f61a571c67243f771397938c0555dcef9519d4b3684206c5a29c0981fed75290` (posterio
 - **OPT #2582**: _copia hibrida segura (zips por enlace duro auditado + copias reales en 8 hilos; _copia caliente ~1.25s vs 3-6s). Rechazadas con evidencia en OPTIMIZACION_CUANTIADA.md (32 hipotesis): evidencia enlazada (corrompe snapshot, C2), copia minimal (68/73), motor enlazado sin auditoria, mas workers, in-process. Techo tgd_battery 66000 declarado.
 - **Molde30 #2583**: genesis REAL36 73/73 (hijo 51046c5e...). FINAL40 primero con progreso visible 5->57->98%.
 - El hijo real queda en molde29 (73/73 sin encender); reinstalarlo a molde30 espera orden tuya.
+
+## Actualizacion 2026-12-12 (tarde 9) ? pool de copias aplicado (#2584-#2589, FINAL43 en 672s)
+
+GSH vivo: `82edc9da587de5c371d48a074fe74e5b13ecddfda4d51f30ac02961f4a24c5d7` (changeset 2589) ? validate **73/73 VERDE** ? paquete FINAL43
+**118/118 por boton en 672s** (FINAL40 905s, FINAL39 1546s: -56.5% acumulado) ?
+zip `27704516B` sha `35e3d0befbb0cd0edb4339aa2861eb1f11d4f7543cdcb6f181f4d62632acb404` (posterior a molde33 #2589).
+
+- **RESET #2584**: _copia() reutiliza copias liberadas con reset auditado (stat+recopia en hilos, BD siempre recopiada, re-enlaces, extras borrados; sin marcador = rmtree clasico). Ciclo crear+liberar 0.19s medido; correccion verificada en 3 procesos frescos + P42.
+- **FINAL41/42 abortaron fail-closed** (89/118 y 106/118, nada empaquetado): B._liberar_copia sin alias en familias con import perezoso (f10/f11, luego f8/f9). **FIXLIB #2586 + FIXLIB2 #2588**: wrappers por modulo como _copia(); casos reales aislados True en las 4 familias.
+- **Molde31 #2585, Molde32 #2587, Molde33 #2589** (genesis REAL37/38/39 73/73). FINAL43 rc=0 672s con progreso visible.
+- El hijo real queda en molde29 (73/73 sin encender); molde33 disponible en el zip para cuando ordenes reinstalar.

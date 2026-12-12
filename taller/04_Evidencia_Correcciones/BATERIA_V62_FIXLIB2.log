@@ -1,0 +1,4 @@
+[CONFORME] FIXLIB2: f8/f9 tenian el mismo patron de import perezoso que f10/f11 (FINAL42 aborto fail-closed 12 casos P23.8-P24.10 NameError B; nada roto en vivo); wrappers _liberar_copia por modulo restaurados en ambos
+[CONFORME] casos reales aislados con pool activo: f8._p23_8 True (YA_SEMBRADA, hash invariante) y f9._p24_9 True (ciclo de capacidades completo por la puerta)
+[CONFORME] ensayo en copia del slice FIXLIB2 (lane motor, contract_sync)
+BATERIA sandbox FIXLIB2: 2/2 conformes

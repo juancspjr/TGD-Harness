@@ -20,7 +20,7 @@ import sqlite3
 import subprocess
 import sys
 
-from tgd_battery_f11 import PREFLIGHT, _copia, _nueva, _spec, correr
+from tgd_battery_f11 import PREFLIGHT, _copia, _liberar_copia, _nueva, _spec, correr
 # Fase 11 (changeset #123): encadenado — f11d (familia P27, JEV V2) se importa
 # aquí para no romper el límite F13 de conexiones de tgd_battery.py (9 > 8).
 import tgd_battery_f11d as F11D
@@ -277,7 +277,7 @@ def _p26_1():
             f"DISPARA [exit {c1} BROKER_NO_DECLARADA · {n_ev} fila(s) · jsonl {n_jsonl}] · "
             f"CONTRACASO [absorción por la puerta → token TTL {s2.get('ttl_s')} s]")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p26_2():
@@ -321,7 +321,7 @@ def _p26_2():
         return ok, (f"vigente → token ({c1}) · derogada por la puerta → "
                     f"exit {c2} {s2.get('code')} — el permiso muere con su ADR")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p26_3():
@@ -339,7 +339,7 @@ def _p26_3():
         return ok, (f"fuera de contrato → exit {c1} · comando del contrato → token "
                     f"(exit {c2}) — el perímetro es el contrato exacto")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p26_4():
@@ -377,7 +377,7 @@ def _p26_4():
                     f"previo → token (exit {c2}) con snapshot en disco "
                     f"({'sí' if snap_ok else 'NO'})")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p26_5():
@@ -399,7 +399,7 @@ def _p26_5():
         return ok, (f"primer uso → EJECUTADO (exit {c1}) · reintento con el MISMO token "
                     f"→ exit {c2} {s2.get('code')} — el replay no pasa")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p26_6():
@@ -445,7 +445,7 @@ def _p26_6():
                     f"(exit {c2}) — el TTL vive en el diario, no en la RAM: cotejable "
                     "entre procesos (D11-05: parámetro declarado, medible)")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p26_7():
@@ -482,7 +482,7 @@ def _p26_7():
                     "misma rehúsa; el bóker sigue de defensa en profundidad · comando "
                     f"legítimo → token (exit {c_ok})")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p26_8():
@@ -507,7 +507,7 @@ def _p26_8():
                     f"ejecuta) · restaurada → token (exit {c2}) — el bóker que no puede "
                     "decidir no deja pasar")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p26_9():
@@ -550,7 +550,7 @@ def _p26_9():
                     "— ninguna ejecución del bóker tocó la base productiva ni el motor "
                     "(criterio 4 de #121)")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p26_10():
@@ -596,7 +596,7 @@ def _p26_10():
                     f"el sha256 exacto del archivo borrado ({'coteja' if sha_archivo == sha_real else 'NO coteja'}) "
                     "— la destrucción es reversible POR DISEÑO (criterio 3 de #121)")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p26_11():
@@ -628,7 +628,7 @@ def _p26_11():
                     "en el jsonl del dataset · doble escritura del carril B verificada "
                     "(cero pérdida de comportamiento)")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p26_12():
@@ -655,7 +655,7 @@ def _p26_12():
                     f"({h0[:12]}…) · contracts {n_contratos}→{n1} — el bóker consulta "
                     "los permisos, no los posee (sin segunda verdad)")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p26_13():
@@ -676,7 +676,7 @@ def _p26_13():
                     f"→ retirada por la puerta → VACÍO otra vez (exit {c2}) — el ciclo "
                     "de vida completo por la puerta, precedentes en el diario")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p26_14():
@@ -713,7 +713,7 @@ def _p26_14():
                     f"ttl_s={fila[1] if fila else '—'} latencia_ms={fila[2] if fila else '—'} "
                     f"· token textual en la tabla: {en_tabla} apariciones (debe ser 0)")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 PRUEBAS_P26 = [

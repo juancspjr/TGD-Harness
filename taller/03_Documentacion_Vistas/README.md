@@ -2,13 +2,13 @@
 
 > README dinámico: lo regenera P9 (Generador de README) desde el SSoT tras cada cambio estructural (PDR-005). No se escribe a mano ni envejece.
 >
-> GLOBAL_STATE_HASH: `aedf035bdc0e0f5bcdc47e1301020132ee465c181590d6e96457a80d1474d34f`
+> GLOBAL_STATE_HASH: `82edc9da587de5c371d48a074fe74e5b13ecddfda4d51f30ac02961f4a24c5d7`
 
 El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`, ADR-010). La tríada documental, el README y los diagramas son vistas regeneradas por script; la coherencia no se declara, se calcula.
 
 ## Estado del sistema
 
-- Decisiones Nivel 1: **622** (348 ADRs · 273 PDRs)
+- Decisiones Nivel 1: **628** (354 ADRs · 273 PDRs)
 - Criterios verificables con código estable: **319**
 - Procesos en el DFD: **41** · Almacenes D1–D9: **29**
 - Flujos activos (rutas): **101** · Átomos del diccionario: **170**
@@ -24,16 +24,16 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_anchor.py` | 8 | 1 | ADR-014 |
 | `tgd_apply_change.py` | 25 | 2 | ADR-001 ADR-006 ADR-010 |
 | `tgd_audit.py` | 12 | 3 | ADR-014 ADR-021 ADR-024 |
-| `tgd_battery.py` | 37 | 8 | ADR-015 ADR-016 ADR-051 |
-| `tgd_battery_f10.py` | 13 | 3 | ADR-010 |
-| `tgd_battery_f11.py` | 24 | 2 | ADR-010 ADR-012 PDR-009 |
+| `tgd_battery.py` | 39 | 8 | ADR-015 ADR-016 ADR-051 |
+| `tgd_battery_f10.py` | 14 | 3 | ADR-010 |
+| `tgd_battery_f11.py` | 25 | 2 | ADR-010 ADR-012 PDR-009 |
 | `tgd_battery_f11b.py` | 18 | 2 | ADR-010 ADR-012 |
 | `tgd_battery_f11c.py` | 24 | 5 | ADR-010 ADR-011 ADR-012 PDR-009 |
 | `tgd_battery_f11d.py` | 43 | 3 | ADR-012 ADR-027 PDR-009 |
 | `tgd_battery_f15.py` | 12 | 2 | ADR-026 |
 | `tgd_battery_f16.py` | 16 | 0 | ADR-027 |
-| `tgd_battery_f8.py` | 20 | 2 | ADR-012 ADR-019 PDR-009 |
-| `tgd_battery_f9.py` | 6 | 2 | ADR-010 ADR-020 |
+| `tgd_battery_f8.py` | 21 | 2 | ADR-012 ADR-019 PDR-009 |
+| `tgd_battery_f9.py` | 7 | 2 | ADR-010 ADR-020 |
 | `tgd_battery_parallel.py` | 4 | 1 | — |
 | `tgd_broker.py` | 19 | 2 | ADR-010 ADR-011 ADR-012 ADR-015 |
 | `tgd_cache.py` | 9 | 3 | — |

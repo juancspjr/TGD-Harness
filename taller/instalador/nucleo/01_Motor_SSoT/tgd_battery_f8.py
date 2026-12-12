@@ -32,6 +32,11 @@ def _copia():
     return B._copia()
 
 
+def _liberar_copia(tmp):
+    import tgd_battery as B
+    return B._liberar_copia(tmp)
+
+
 def _py(copia, codigo):
     import tgd_battery as B
     return B._py(copia, codigo)
@@ -72,7 +77,7 @@ def _p23_8_re_siembra():
                     f"hash invariante: {'sí' if h_antes == h_despues else 'NO (GRAVE)'} · "
                     f"{n_pat} patrones intactos (A8-D1 cerrado)")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p23_9_explica_degenerado():
@@ -103,7 +108,7 @@ def _p23_9_explica_degenerado():
                     f"consulta real E-FK → exacto PAT-RES-FK-010 prioritario: "
                     f"{'sí' if exacto_ok else 'NO'} — nunca 30/30 (A8-D2 cerrado)")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p23_10_boveda_campos_nuevos():
@@ -136,7 +141,7 @@ def _p23_10_boveda_campos_nuevos():
                     f"{n_campos} patrón(es) con gobernanza/estimación estampada · "
                     "sin telemetría cruda en la bóveda")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p23_11_bayes():
@@ -169,7 +174,7 @@ def _p23_11_bayes():
         return ok, (f"unittests cerrados contra tgd_telemetry: "
                     f"{detalle_ok if ok else out.strip()[-200:]}")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p24_1_sql_suelto_uso():
@@ -199,7 +204,7 @@ def _p24_1_sql_suelto_uso():
             f"{'aborta en la base (' + out.strip().splitlines()[-1][:70] + ')' if ok else 'PASA (GRAVE)'}; "
             f"tabla íntegra tras el intento: {'sí' if 'INTG 0' in integro else 'NO'}")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _spec_telemetria(copia, patron, cs, extra="", n_ops=0):
@@ -267,7 +272,7 @@ def _p24_2_doble_log():
             f"segundo log del mismo par → {'aborta USAGE_DOUBLE_LOG' if segundo else 'PASA (GRAVE)'} "
             f"(exit {r2[0]})")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p24_3_veredicto_agente():
@@ -291,7 +296,7 @@ def _p24_3_veredicto_agente():
             f"{'aborta USAGE_VEREDICTO_JUEZ (exit ' + str(r[0]) + ')' if ok else 'PASA (GRAVE)'}; "
             f"cero filas escritas: {'sí' if 'INTG 0' in integro else 'NO (GRAVE)'}")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p24_4_denominador():
@@ -343,7 +348,7 @@ def _p24_4_denominador():
             f"con {m.group(4) if m else '?'} huecos "
             f"({'sin huecos' if cobertura else 'CON HUECOS — GRAVE'}) (R3a)")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p24_5_ri8():
@@ -418,7 +423,7 @@ def _p24_5_ri8():
                     f"única escritura = subproceso tgd_amend: "
                     f"{'sí' if paso4 else 'NO'} (RI-8 4/4)")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 # ── Fase 9 (ADR-020, PLAN_MAESTRO_V9 §4): P24.6 — el bloqueante A9-B01 en
@@ -540,7 +545,7 @@ def _p24_6_retroactivo_convergente():
             f"{'aborta USAGE_DOUBLE_LOG' if paso4 else 'PASA (GRAVE)'} "
             f"(A9-B01 cerrado, ADR-020 §1.1)")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _rojos(salida):

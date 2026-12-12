@@ -30,6 +30,11 @@ RAIZ = os.path.dirname(MOTOR)
 PREFLIGHT = os.path.join("01_Motor_SSoT", "tgd_preflight.py")
 
 
+def _liberar_copia(tmp):
+    import tgd_battery as B
+    return B._liberar_copia(tmp)
+
+
 def _copia():
     import tgd_battery as B
     return B._copia()
@@ -137,7 +142,7 @@ def _p25_1():
         ok2, det2 = _espera_aprobado(copia, (antes[0] + 1, antes[1] + 1, antes[2] + 1))
         return ok1 and ok2, f"DISPARA [{det1}] · CONTRACASO [{det2}]"
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p25_2():
@@ -151,7 +156,7 @@ def _p25_2():
         ok2, det2 = _espera_aprobado(copia, (antes[0] + 1, antes[1] + 1, antes[2] + 1))
         return ok1 and ok2, f"DISPARA [{det1}] · CONTRACASO [{det2}]"
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p25_3():
@@ -166,7 +171,7 @@ def _p25_3():
         ok2, det2 = _espera_aprobado(copia, (antes[0] + 1, antes[1] + 1, antes[2] + 1))
         return ok1 and ok2, f"DISPARA [{det1}] · CONTRACASO [{det2}]"
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p25_4():
@@ -183,7 +188,7 @@ def _p25_4():
         ok2, det2 = _espera_aprobado(copia, (antes[0] + 1, antes[1] + 1, antes[2] + 1))
         return ok1 and ok2, f"DISPARA [{det1}] · CONTRACASO [{det2}]"
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p25_5():
@@ -197,7 +202,7 @@ def _p25_5():
         ok2, det2 = _espera_aprobado(copia, (antes[0] + 1, antes[1] + 1, antes[2] + 1))
         return ok1 and ok2, f"DISPARA [{det1}] · CONTRACASO [{det2}]"
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p25_6():
@@ -214,7 +219,7 @@ def _p25_6():
         ok2, det2 = _espera_aprobado(copia, (antes[0] + 1, antes[1] + 1, antes[2] + 1))
         return ok1 and ok2, f"DISPARA [{det1}] · CONTRACASO [{det2}]"
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p25_7():
@@ -229,7 +234,7 @@ def _p25_7():
         ok2, det2 = _espera_aprobado(copia, (antes[0] + 1, antes[1] + 1, antes[2] + 1))
         return ok1 and ok2, f"DISPARA [{det1}] · CONTRACASO [{det2}]"
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p25_8():
@@ -245,7 +250,7 @@ def _p25_8():
         ok2, det2 = _espera_aprobado(copia, (antes[0] + 1, antes[1] + 1, antes[2] + 1))
         return ok1 and ok2, f"DISPARA [{det1}] · CONTRACASO [{det2}]"
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p25_9():
@@ -261,7 +266,7 @@ def _p25_9():
         ok2, det2 = _espera_aprobado(copia, (antes[0] + 1, antes[1] + 1, antes[2] + 1))
         return ok1 and ok2, f"DISPARA [{det1}] · CONTRACASO [{det2}]"
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p25_10():
@@ -277,7 +282,7 @@ def _p25_10():
         ok2, det2 = _espera_aprobado(copia, (antes[0] + 1, antes[1] + 1, antes[2] + 1))
         return ok1 and ok2, f"DISPARA [{det1}] · CONTRACASO [{det2}]"
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p25_11():
@@ -294,7 +299,7 @@ def _p25_11():
         ok2, det2 = _espera_aprobado(copia, (antes[0] + 1, antes[1] + 1, antes[2] + 1))
         return ok1 and ok2, f"DISPARA [{det1}] · CONTRACASO [{det2}]"
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p25_12():
@@ -310,7 +315,7 @@ def _p25_12():
         ok2, det2 = _espera_aprobado(copia, (antes[0] + 1, antes[1] + 1, antes[2] + 1))
         return ok1 and ok2, f"DISPARA [{det1}] · CONTRACASO [{det2}]"
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p25_13():
@@ -325,7 +330,7 @@ def _p25_13():
         ok2, det2 = _espera_aprobado(copia, (antes[0] + 1, antes[1] + 1, antes[2] + 1))
         return ok1 and ok2, f"DISPARA [{det1}] · CONTRACASO [{det2}]"
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 def _p25_14():
@@ -340,7 +345,7 @@ def _p25_14():
         ok2, det2 = _espera_aprobado(copia, (antes[0] + 1, antes[1] + 1, antes[2] + 1))
         return ok1 and ok2, f"DISPARA [{det1}] · CONTRACASO [{det2}]"
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 # ── P25.15–P25.28 · la MITAD LEGÍTIMA del patrón, caso por caso ──────────────

@@ -32,6 +32,11 @@ def _copia():
     return B._copia()
 
 
+def _liberar_copia(tmp):
+    import tgd_battery as B
+    return B._liberar_copia(tmp)
+
+
 def _py(copia, codigo):
     import tgd_battery as B
     return B._py(copia, codigo)
@@ -225,7 +230,7 @@ def _p24_9_ciclo_capacidades():
             f"arista retiro 'afecta' activa (H07): "
             f"{'sí' if arista_activa and sin_huerfanos else 'NO'} (A9-D08 cerrado, ADR-020 §4)")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
 
 
 # ── Fase 10 (PLAN_MAESTRO_V10 §1 changeset #109 / A10-H01, enmienda ADR-010
@@ -307,4 +312,4 @@ def _p24_10_spec_sin_expect_hash():
             f"spec con expect_hash correcto → {'COMMIT' if comitea else 'ABORT inesperado'} "
             f"(A10-H01 endurecido, enmienda ADR-010 fase 10)")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        _liberar_copia(tmp)
