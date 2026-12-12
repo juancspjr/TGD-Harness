@@ -1,0 +1,4 @@
+{"ts":"2026-12-12T18:57:41.840Z","accion":"validar","rc":0,"duracion_s":10}
+{"ts":"2026-12-12T19:00:04.373Z","accion":"hijo-fresco","rc":0,"duracion_s":137}
+{"ts":"2026-12-12T19:03:40.952Z","accion":"paquete","rc":null,"duracion_s":0}
+{"ts":"2026-12-12T19:33:25.841Z","accion":"paquete","rc":0,"duracion_s":1785}

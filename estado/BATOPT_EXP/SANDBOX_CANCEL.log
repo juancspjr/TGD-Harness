@@ -1,0 +1,4 @@
+[CONFORME] cancelar paquete: POST /api/actions/paquete/cancelar marca cancelled y mata el arbol (taskkill /T /F) porque tgd_package anida procesos de bateria; el cierre del job deja rc=-2 cancelado; sin job en curso responde 409
+[CONFORME] el estado del paquete declara progreso aproximado por bitacora (bytes vs corrida previa, etiquetado aprox) y segundos transcurridos; la Vista Motor muestra ambos y el boton cancelar
+[CONFORME] node --check en server.mjs y motor.mjs; ensayo en copia del slice CANCEL (lane frontend)
+BATERIA sandbox CANCEL: 2/2 conformes

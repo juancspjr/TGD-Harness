@@ -1,0 +1,4 @@
+[CONFORME] el cliente api soporta timeoutMs por peticion (AbortController, error TIMEOUT tipado) sin cambiar las llamadas existentes
+[CONFORME] Motor (cobertura y dataset) y Registro (patrones): aviso a los 8s si tarda, timeout duro 60-120s y boton reintentar cableado a la misma carga; node --check en los tres archivos
+[CONFORME] ensayo en copia del slice TIMEOUT (lane frontend)
+BATERIA sandbox TIMEOUT: 3/3 conformes

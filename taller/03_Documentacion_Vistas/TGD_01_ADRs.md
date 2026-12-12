@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `71a21c21553f125f3c7b5994119d3514a50110f1f064c07a15e396e902607c4a` · 330 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `6aff55b12a1c9ef40f99943cdcabf7dd0825907a9ad87f5447adfa3a040708e2` · 337 registros · 199 criterios verificables
 
 ## Índice
 
@@ -103,6 +103,7 @@
 | ADR-HA-1 | Adaptadores de reloj de proceso independientes del harness (H-A1..H-A6) | accepted | 0 |
 | ADR-HA-2 | Absorción supply-chain del skill Diagram Design para autoría editorial de diagramas | accepted | 0 |
 | ADR-HI-1 | Estabilizador de arranque: handoff y presupuesto de contexto como capability gobernada | accepted | 0 |
+| ADR-HQ-ACCIONES-HISTORIAL | Historial de acciones por boton en estado/ (ts, accion, rc, duracion) | accepted | 0 |
 | ADR-HQ-ACCIONES-SCRIPT | Botones de mantenimiento por script en la Vista Motor (validar, cotejo, limpiar, regenerar, paquete) | accepted | 0 |
 | ADR-HQ-ACTUALIZACION-AUTO | Actualizacion automatica de las vistas (refresco suave + ventana de Sesion ampliable) | accepted | 0 |
 | ADR-HQ-ADV-LOADONCE | Conteo de hallazgos test en memoria con equivalencia total | accepted | 0 |
@@ -112,6 +113,7 @@
 | ADR-HQ-ARBOL-COMPARTIDO | Árbol AST compartido: preflight/diagnostic/arbiter consumen arbol_cacheado | accepted | 0 |
 | ADR-HQ-ARTEFACTOS-DORMIDOS | checkpoint_artifacts dormida por diseno: escritor vivo, cero artefactos declarados en el taller | accepted | 0 |
 | ADR-HQ-AST-CACHE | Cache AST por proceso con clave (ruta, mtime_ns, tamano) | accepted | 0 |
+| ADR-HQ-ATLAS-DENOMINADOR | Atlas con denominador honesto y tour que no reaparece tras el refresco | accepted | 0 |
 | ADR-HQ-ATLAS-DEPS | Atlas: el inspector separa inferiores/superiores/horizontales y entrega el comando del agente | accepted | 0 |
 | ADR-HQ-ATOMICIDAD | Atomicidad obligatoria: cada pedido se descompone en cambiosets atomicos con su sandbox y su prueba | accepted | 0 |
 | ADR-HQ-AUDIT-ACCIONABLE | Auditoria accionable: razonamiento con tasa y filtro sin-pasos, leyes citadas reales, glosario sin blanco y contador de propuestas | accepted | 0 |
@@ -176,6 +178,7 @@
 | ADR-HQ-EXTRAER-TREE | extraer_contrato reusa el árbol AST cacheado (sin re-parsear) | accepted | 0 |
 | ADR-HQ-FAM-OVERLAP | Batería: familias f15/f16 solapadas con el pool (worker por PID) | accepted | 0 |
 | ADR-HQ-FAM-PARALELAS | Batería: familias f15/f16 en paralelo entre sí (solape con pool descartado por medido) | accepted | 0 |
+| ADR-HQ-FIXH9-CANCELAR | FIXH9: cancelar el paquete con guarda de plataforma (check54 limpio) | accepted | 0 |
 | ADR-HQ-FLOW-BASELINE | Baseline TALLER_WRITE con nombre canónico 10_Frontend/ (corrección de #2103) | accepted | 0 |
 | ADR-HQ-FLOW-BATTERY97 | Las 97 visibles en Flujo: cada prueba con su check, desde el artefacto de la corrida | accepted | 0 |
 | ADR-HQ-FLOW-CLARO | Flujo legible y veraz: etapas por defecto, strip con artefacto vencido declarado, rechazos traducidos | accepted | 0 |
@@ -190,6 +193,7 @@
 | ADR-HQ-GO-EXTRACTOR | Extractor Go stdlib en canary: items/imports/hash de superficie para dominios no-Python | accepted | 0 |
 | ADR-HQ-HANDOFF-HEAD | Correcci?n gobernada de cabeceras de HANDOFF y HQ | accepted | 0 |
 | ADR-HQ-HASH-STREAM | Hashing canónico en streaming (mismos bytes, sin materializar el dump) | accepted | 0 |
+| ADR-HQ-HIJO-ASISTENTE | Asistente de hijo fresco por boton (genesis en staging, sin encender el hijo) | accepted | 0 |
 | ADR-HQ-HONESTIDAD-CHECKS | Sin checks fabricados: CAP-02 derivado con artefacto real, Sesion sin check inventado y propuestas paginadas | accepted | 0 |
 | ADR-HQ-IMPACT-1PASS | IMPACT-EVIDENCE en una pasada (sets precargados, spec parseada una vez) | accepted | 0 |
 | ADR-HQ-JEV-CONFIG | Proveedor y modelo de JEV gobernados por meta; la llave solo por entorno | accepted | 0 |
@@ -226,6 +230,7 @@
 | ADR-HQ-MOLDE-SYNC-BATOPT24 | Molde24 nucleo resincronizado con patrones/totales/cotejo (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT25 | Molde25 nucleo resincronizado con actualizacion auto y acciones (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT26 | Molde26 nucleo resincronizado con build-reload/cobcache/vivo/limpieza (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT27 | Molde27 nucleo resincronizado con timeout/cancelar/historial/hijo/atlas (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT3 | Molde re-sincronizado tras Rust (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT5 | Molde re-sincronizado tras JEV-CFG/honestidad (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
@@ -256,6 +261,7 @@
 | ADR-HQ-PAQ-FLUJO | El flujo paquete_instalable se compone con el atomo paquete (diccionario cerrado respetado) | accepted | 0 |
 | ADR-HQ-PAQ-ZONAHORARIA | paquete_listo compara en UTC: el zip fresco ya no nace PENDIENTE por zona horaria | accepted | 0 |
 | ADR-HQ-PAQFIX-PROSA | La cita ADR-050 en delivery vuelve a ser prosa (el vaciador ya no la cuenta como rastro) | accepted | 0 |
+| ADR-HQ-PAQUETE-CANCELAR | Cancelar el paquete en curso con progreso aproximado declarado | accepted | 0 |
 | ADR-HQ-PAQUETE-LISTO | Paquete listo permanente: paso 17 del proceso verifica el zip instalable contra el ultimo molde | accepted | 0 |
 | ADR-HQ-PATRONES-ABSORB | Absorcion de patrones GOBERNANZA analizados: 10 cuadran y 2 formas --suffix se corrigen a su uso real | accepted | 0 |
 | ADR-HQ-PATRONES-JEV | Patrones visibles en Auditoria y configuracion JEV visible/accionable en Harness (sin secretos) | accepted | 0 |
@@ -279,6 +285,7 @@
 | ADR-HQ-SUPERSEDE-REPAIR | SUPERSEDE-MISSING con runner (check 73) y las 4 inconsistencias reales reparadas | accepted | 0 |
 | ADR-HQ-TARJETA-HONESTA | Tarjeta AGENTS honesta: sin numeros rancios en el bloque derivado | accepted | 0 |
 | ADR-HQ-TECHOS-JUSTIFICADOS | Techos justificados sin partir: telemetry y diagnostic con techo declarado y porqu? medido | accepted | 0 |
+| ADR-HQ-TIMEOUT-RETRY | Timeouts con reintentar en las secciones lentas (cobertura, dataset, patrones) | accepted | 0 |
 | ADR-HQ-TOTALES-VISIBLES | Totales reales de BD visibles en Sesion y Auditoria (ventana honesta, nada borrado) | accepted | 0 |
 | ADR-HQ-TRAZA-GATE | Trazabilidad exigible en la pared, no dependiente del ingenio del modelo | accepted | 0 |
 | ADR-HQ-TREE-CACHE | Arboles AST y locales cacheados por proceso con clave de frescura | accepted | 0 |
@@ -1380,6 +1387,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** El estabilizador lee AGENTS.md, el handoff vigente y harness.config.json; alerta HANDOFF_AUSENTE / PRESUPUESTO_EXCEDIDO y desaparece al corregir. Es read-only, no instala nada y no escribe en la BD. Su negativa exige que la alerta desaparezca al crear el handoff o subir el presupuesto.
 
+## ADR-HQ-ACCIONES-HISTORIAL — Historial de acciones por boton en estado/ (ts, accion, rc, duracion)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Los botones ejecutaban scripts invisibles: no quedaba registro de quien ejecuto que ni con que resultado. Este slice appende una linea JSON por accion a estado/HQ_234/ACCIONES_HISTORIAL.jsonl (validar/proceso/limpiar/regen al terminar; paquete al lanzarse y al cerrar con su rc real -2 si fue cancelado; cancelar al pedirse), expone historial_ultimo en /api/actions/estado y la lista completa en /api/actions/historial. El panel de la Vista Motor muestra la ultima accion registrada al abrirse. El historial vive en estado/ como el outbox: evidencia operativa, no SSoT.
+
 ## ADR-HQ-ACCIONES-SCRIPT — Botones de mantenimiento por script en la Vista Motor (validar, cotejo, limpiar, regenerar, paquete)
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -1433,6 +1446,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-09 · **Dominio:** arquitectura
 
 **Decisión.** ast_sha256 cachea por (ruta absoluta, mtime_ns, tamano) dentro del proceso: si el archivo cambia, la clave cambia. extraer_contrato reutiliza su arbol para hash_codigo en vez de re-parsear. Misma salida byte a byte verificada contra baseline de 90 hashes; segunda pasada 1,01 s -> 0,0 s en sandbox.
+
+## ADR-HQ-ATLAS-DENOMINADOR — Atlas con denominador honesto y tour que no reaparece tras el refresco
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Dos hallazgos de la auditoria por modulo: la capa decisiones del Atlas (585 nodos derivados) no cuadraba con la tabla decisions (588 accepted + superseded) sin que la vista lo declarara, y el tour de bienvenida volvia a aparecer sobre la vista cada vez que el refresco suave re-renderizaba. Este slice agrega a la leyenda la nota ?capas = nodos del grafo derivado ? decisiones en BD: N? con el conteo del snapshot, y marca los re-render por refresco (_sinGuia) para que la guia solo aparezca en navegacion real del usuario, nunca por una actualizacion automatica.
 
 ## ADR-HQ-ATLAS-DEPS — Atlas: el inspector separa inferiores/superiores/horizontales y entrega el comando del agente
 
@@ -1818,6 +1837,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** Corrección del solape de #2092, descartado por medido: en la batería final completa la familia f16, compitiendo con 8 workers sobre 4 núcleos, superó su timeout de 900 s y la corrida murió sin veredicto (rc=1). La forma segura conserva la mitad del ahorro: f15 y f16 corren en hilos concurrentes ENTRE SÍ antes del pool (ahorro: la más corta deja de sumar en serie), con la máquina dedicada a ellas como hasta ahora, y los tests de familia entran al pool con la cache lista (H11 intacto). Sandbox en copia: subconjunto de 5 tests 5/5 en 212s. El worker por PID de #2092 se conserva.
 
+## ADR-HQ-FIXH9-CANCELAR — FIXH9: cancelar el paquete con guarda de plataforma (check54 limpio)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** El slice CANCEL (#2567) entro por la puerta pero dejo el validate ROJO 72/73: check54 H9 cazo el programa literal taskkill en execFile (server.mjs) como subproceso sin guarda. No se amnistia: este slice lo corrige eligiendo el programa por plataforma en variable (win32: taskkill /T /F para matar el arbol; resto de plataformas: SIGTERM al hijo), misma semantica de cancelacion y H9 limpio como el resto del gateway (PYEXE por variable).
+
 ## ADR-HQ-FLOW-BASELINE — Baseline TALLER_WRITE con nombre canónico 10_Frontend/ (corrección de #2103)
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -1901,6 +1926,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** hash_tabla_where y state_hash materializaban la carga completa (join gigante + query LIMIT 0 extra para las columnas) en cada llamada. Ahora hashean por filas con los mismos separadores y prefijos, alimentados desde un generador _dump_partes compartido con dump_canonico (que conserva su salida de texto para compatibilidad). Sandbox: GSH y hash_tabla de 4 tablas byte a byte identicos antes/despues; defect_log (el diario grande) 0,46s -> 0,38s y state_hash 0,06s -> 0,05s. Sin cambio de identidad: el GSH publicado no se mueve ni un bit.
+
+## ADR-HQ-HIJO-ASISTENTE — Asistente de hijo fresco por boton (genesis en staging, sin encender el hijo)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Probar que un hijo nuevo nace sano exigia correr a mano el patron de molde (copiar instalador/ a un staging, instalar_molde.py, leer su validate). Este slice lo vuelve un boton: POST /api/actions/hijo copia taller/instalador a estado/HIJO_FRESCO_<fecha>/ y ejecuta instalar_molde.py sobre ese staging (genesis + microtest + validate del hijo fresco), devolviendo staging, rc y salida, con registro en el historial. Sin input de rutas del usuario (el nombre lo genera el servidor), sin SQL y SIN encender ningun servidor del hijo: el hijo real sigue apagado por orden expresa. Donde instalar_molde.py no existe (hijo instalado) responde 501 honesto.
 
 ## ADR-HQ-HONESTIDAD-CHECKS — Sin checks fabricados: CAP-02 derivado con artefacto real, Sesion sin check inventado y propuestas paginadas
 
@@ -2126,6 +2157,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor y el frontend vivos tras los slices BUILD (#2561: /api/status publica ui_build y la SPA recarga duro al cambiar el codigo, sin Ctrl+F5), COBCACHE (#2562: cobertura cacheada por GSH exacta en el gateway - fria 1403ms, caliente 2ms medidos - nunca rancia), VIVO (#2563: alarma SIN VIVO con antiguedad de datos si el SSE se corta) y LIMPIEZA (#2564: el inventario de copias del sandbox suma los prefijos propios tgd_broker y p28_/p29_ medidos en TEMP; 103 copias >=1d borradas ejecutando la limpieza, solo TEMP). Overlay completo del motor y el frontend vivos. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT32_REAL, nunca el hijo real): instalacion fresca rc=0, validate del hijo fresco 73/73 VERDE (gsh hijo 21fc6a02d7ae...). Tras este changeset se genera el paquete completo con la accion por script, que deja el zip instalable posterior a este molde con paquete_listo en OK. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
 
+## ADR-HQ-MOLDE-SYNC-BATOPT27 — Molde27 nucleo resincronizado con timeout/cancelar/historial/hijo/atlas (hijo fresco 73/73, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor y el frontend vivos tras las propuestas 4-8 de la auditoria: TIMEOUT (#2566: timeoutMs en api.mjs, aviso a los 8s y boton reintentar en cobertura/dataset/patrones), CANCEL (#2567 + FIXH9 #2568: cancelar el paquete por el arbol con guarda de plataforma, rc=-2, progreso aproximado por bitacora etiquetado; verificado en vivo con job real cancelado y validate restaurado), HIST (#2569: ACCIONES_HISTORIAL.jsonl con ts/accion/rc/duracion y ultima accion visible), HIJO (#2570: asistente hijo-fresco por boton - staging HIJO_FRESCO_<ts> + genesis sin encender el hijo; verificado en vivo 73/73) y ATLAS (#2571: leyenda con denominador BD declarado y tour que no reaparece tras el refresco). Overlay completo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT33_REAL, nunca el hijo real): instalacion fresca rc=0, validate del hijo fresco 73/73 VERDE (gsh hijo 3971deaa6ba9...). Tras este changeset se genera el paquete completo con la accion por script. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
+
 ## ADR-HQ-MOLDE-SYNC-BATOPT3 — Molde re-sincronizado tras Rust (hijo fresco 72/72, sin encender hijos)
 
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
@@ -2306,6 +2343,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** El empaquetado completo aborto en el Vaciador Evolutivo (NEW-E/B5): el mensaje de error de delivery_insert cita la ley como (ADR-050 seccion 3) en un literal cuyo resto fuera del id mide exactamente 5 caracteres ? la regla exige mas de 5 para contar como cita en prosa, asi que el identificador pelado se conto como valor cableado del taller y el nucleo no pudo viajar. La correccion no borra la cita ni la esconde en un comentario: la convierte en la prosa completa que siempre fue (segun la ley de entregas ADR-050, valida el recibo externo), con lo que B5 la reconoce como cita y el vaciador verifica 0 rastros. Verificado en solitario antes de gobernar: tgd_evolve rc=0 con nucleo limpio (NEW-01/02/03 VERDE en su validador; los checks de datos en ROJO por diseno hasta el onboarding, deuda H20 ya revisada).
 
+## ADR-HQ-PAQUETE-CANCELAR — Cancelar el paquete en curso con progreso aproximado declarado
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** El job del paquete completo corria ~25 min sin manera de detenerlo desde la UI. Este slice agrega la cancelacion por el arbol de procesos (taskkill /T /F: tgd_package anida los procesos de la bateria y matar solo al padre dejaria huerfanos), con cierre rc=-2 cancelado, 409 honesto si no hay job, y progreso aproximado en el estado (bytes de bitacora frente a la corrida previa, etiquetado siempre como aproximado, mas segundos transcurridos). La Vista Motor estrena el boton cancelar y muestra avance y tiempo en su polling.
+
 ## ADR-HQ-PAQUETE-LISTO — Paquete listo permanente: paso 17 del proceso verifica el zip instalable contra el ultimo molde
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -2443,6 +2486,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** Auditoria A1 medida: 8 modulos a >94% de su techo, con tgd_telemetry.py a 9 bytes del limite default (57335/57344B). Decision del Propietario en el plan adaptativo: techos justificados sin partir, en vez de descomposiciones rapidas o subidas silenciosas. Este slice declara techo explicito para los dos modulos que vivian del default (telemetry 62000, diagnostic_check 60000) con la justificacion escrita en LIMITES_POR_ARCHIVO: hubs transversales de responsabilidad unica (telemetria del gate / diagnostico de checks) cuyo corte dispersaria invariantes que hoy se leen en un solo modulo; con revision obligada si un slice los toca y supera el 98% (ahi la descomposicion se re-discute con numeros nuevos). Los techos ya declarados de battery, validate, f11d, preflight, checkpoints y checks_v2 quedan como estaban, ahora amparados por la misma regla de revision. Sin cambios de logica: solo comentarios y dos entradas de techo en el registro.
+
+## ADR-HQ-TIMEOUT-RETRY — Timeouts con reintentar en las secciones lentas (cobertura, dataset, patrones)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Las secciones lentas (cobertura y dataset de la Vista Motor, patrones del Registro) se quedaban en ?consultando?? sin limite ni salida: si el calculo tardaba, parecian rotas. Este slice agrega timeoutMs al cliente api (AbortController y error TIMEOUT tipado, retrocompatible con las llamadas actuales), aviso honesto a los 8 s (?tardando mas de 8 s, calculo real en curso?) y, al vencer el timeout duro (60 s cobertura/patrones, 120 s dataset), mensaje con boton reintentar que recarga exactamente la misma seccion. Nada se inventa mientras tanto: sin respuesta no hay numeros.
 
 ## ADR-HQ-TOTALES-VISIBLES — Totales reales de BD visibles en Sesion y Auditoria (ventana honesta, nada borrado)
 

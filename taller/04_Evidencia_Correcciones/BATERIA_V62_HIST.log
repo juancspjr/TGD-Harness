@@ -1,0 +1,4 @@
+[CONFORME] cada accion por boton (validar/proceso/limpiar/regen, lanzar y cerrar paquete, cancelar) appende una linea JSON a estado/HQ_234/ACCIONES_HISTORIAL.jsonl con ts, accion, rc y duracion; el historial nunca rompe la accion si falla
+[CONFORME] GET /api/actions/estado declara historial_ultimo y GET /api/actions/historial lista las ultimas N; la Vista Motor muestra la ultima accion registrada al abrirse; node --check en ambos archivos
+[CONFORME] ensayo en copia del slice HIST (lane frontend)
+BATERIA sandbox HIST: 2/2 conformes

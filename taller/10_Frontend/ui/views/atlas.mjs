@@ -204,7 +204,7 @@ export function mount(host, ctx) {
     const colors = { entity: 'var(--ink-2)', process: 'var(--cyan)', decision: 'var(--violet)', reference: 'var(--muted-2)' };
     const labelOf = { entity: 'entidades', process: 'procesos', decision: 'decisiones', reference: 'referencias' };
     const clusterColor = { motor: '#7fd4d6', registros: '#e6b45a', autoridad: '#b496dc', procesos: '#78c896', promo_hub: '#dc6e64', frontera: '#d7dce5', dominio: '#9aa3b2' };
-    legend.innerHTML = layers.map(([k, n]) => `<span><i class="sw" style="background:${colors[k] || 'var(--muted)'}"></i>${esc(labelOf[k] || k)} ${fmtInt(n)}</span>`).join('');
+    legend.innerHTML = layers.map(([k, n]) => `<span><i class="sw" style="background:${colors[k] || 'var(--muted)'}"></i>${esc(labelOf[k] || k)} ${fmtInt(n)}</span>`).join('') + `<span class="dim">capas = nodos del grafo derivado · decisiones en BD: ${fmtInt(ctx.snapshot?.counts?.decisions || 0)}</span>`;
     const clustersEl = host.querySelector('#atlas-clusters');
     if (clustersEl) clustersEl.innerHTML = Object.entries(g.stats.byCluster || {}).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<span class="badge" style="border-color:${clusterColor[k] || 'var(--line)'};color:${clusterColor[k] || 'var(--muted)'}">${esc(k)} ${fmtInt(n)}</span>`).join('');
     kindsEl.innerHTML = layers.map(([k, n]) => `<button type="button" class="chip-btn ${k === 'entity' || k === 'process' ? 'is-on' : ''}" data-kind="${esc(k)}">${esc(labelOf[k] || k)} ${fmtInt(n)}</button>`).join('');

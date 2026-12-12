@@ -1,7 +1,4 @@
-[CONFORME] node --check atlas.mjs rc=0 
-[CONFORME] depsOf sintetico (salientes/entrantes/transitivos/horizontales) rc=0
-grafo real via http://127.0.0.1:7433/api/graph?scope=padre: nodos=1241 links=1711
-[CONFORME] cruce Atlas vs CLI tgd_battery.py: atlas sal=8 ent=13 trans=182 horiz=141 | CLI inf=8 sup=13 trans=182 (atlas es subconjunto por capas visibles)
-[CONFORME] atlas depsOf == semantica tgd_deps sobre el grafo real
-BATERIA sandbox atlas: 2/2 conformes
-[CONFORME] servidor 7431 sirve atlas.mjs == disco (17688 B, con depsOf y boton para-el-agente)
+[CONFORME] la leyenda del Atlas declara capas = nodos del grafo derivado junto al total de decisiones en BD del snapshot (denominadores distintos, ya no silenciosos)
+[CONFORME] el refresco suave marca _sinGuia: render tras refresco no reabre el tour/guia; la guia sigue apareciendo solo en navegacion real del usuario
+[CONFORME] node --check en atlas.mjs y app.mjs; ensayo en copia del slice ATLAS (lane frontend)
+BATERIA sandbox ATLAS: 2/2 conformes

@@ -18,12 +18,12 @@ ANTES de hacer NADA:
 
 ## Estado vivo (medido al cierre 2026-12-12 tarde)
 
-- GSH `71a21c21553f125f3c7b5994119d3514a50110f1f064c07a15e396e902607c4a`
-  (changeset 2565) · validate **73/73 VERDE** · batería **118/118** en el
-  paquete completo FINAL36.
-- Molde vigente: **molde26** (#2565, génesis REAL32 73/73). Zip instalable
-  listo en disco: `TGD_Audit_Package_v6.zip` (27.406.893 B, sha256
-  `7c9298aa1467…`), posterior al último molde — `paquete_listo` en OK.
+- GSH `6aff55b12a1c9ef40f99943cdcabf7dd0825907a9ad87f5447adfa3a040708e2`
+  (changeset 2572) · validate **73/73 VERDE** · batería **118/118** en el
+  paquete completo FINAL37.
+- Molde vigente: **molde27** (#2572, génesis REAL33 73/73). Zip instalable
+  listo en disco: `TGD_Audit_Package_v6.zip` (27.483.022 B, sha256
+  `49930943f798…`), posterior al último molde — `paquete_listo` en OK.
   Toda actualización de motor/frontend exige molde + reempaquetado.
 - Checklist del proceso (`01_Motor_SSoT\tgd_proceso.py`): incluye
   `paquete_listo`, `herencia_molde` (97/97) y **`cotejo_registro`** —
@@ -44,6 +44,11 @@ ANTES de hacer NADA:
   SPA recarga duro sola al cambiar el código (sin Ctrl+F5); la cobertura va
   cacheada por GSH exacta (fría ~1,4 s, caliente 2 ms, nunca rancia); si el
   SSE se corta, la chrome declara «SIN VIVO» con la antigüedad de los datos.
+- **Panel Motor completo**: timeouts con reintentar en secciones lentas,
+  cancelar el paquete en curso, historial de acciones en
+  `estado\HQ_234\ACCIONES_HISTORIAL.jsonl` y asistente de hijo fresco
+  (génesis en staging, sin encender el hijo). Atlas declara capas =
+  nodos derivados vs decisiones en BD; el tour no reaparece tras refrescar.
 - **Actualización automática y por script**: refresco suave cada 30 s en
   todas las vistas (con guardas: foco/drawer/pestaña) y panel
   «Mantenimiento por script» en la Vista Motor — botones validar,

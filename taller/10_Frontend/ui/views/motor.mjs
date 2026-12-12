@@ -49,6 +49,8 @@ export function render() {
         <button type="button" class="chip-btn" data-accion="limpiar">limpiar copias ≥1d</button>
         <button type="button" class="chip-btn" data-accion="regen">regenerar vistas</button>
         <button type="button" class="chip-btn" data-accion="paquete">generar paquete completo</button>
+        <button type="button" class="chip-btn" data-cancelar="paquete">cancelar paquete en curso</button>
+        <button type="button" class="chip-btn" data-accion="hijo">probar hijo fresco (génesis, sin encender)</button>
       </div>
       <pre id="motor-accion-out" class="code-block" style="margin-top:8px;max-height:300px;overflow:auto">sin ejecutar: la salida de cada acción aparece aquí.</pre>
     </section>
@@ -77,7 +79,11 @@ export function mount(host) {
 
   const cobEl = host.querySelector('#motor-cobertura');
   const cobState = host.querySelector('#motor-cobertura-state');
-  api.get('/api/cobertura', { scope: 'padre' }).then((c) => {
+  const cargarCobertura = () => {
+    if (cobState) cobState.textContent = 'calculando…';
+    let resuelta = false;
+    const lento = setTimeout(() => { if (!resuelta && cobState && cobState.textContent === 'calculando…') cobState.textContent = 'tardando más de 8 s (cálculo real en curso)…'; }, 8000);
+    api.get('/api/cobertura', { scope: 'padre' }, { timeoutMs: 60000 }).then((c) => { resuelta = true; clearTimeout(lento);
     const r = c?.resumen || {};
     if (!c?.ok || !r.modulos) throw new Error('sin cobertura');
     if (cobEl) cobEl.innerHTML = [
@@ -87,10 +93,14 @@ export function mount(host) {
       fila('criterios por clase', Object.entries(c.criterios_por_clase || {}).map(([k, v]) => `${k} ${fmtInt(v)}`).join(' · ') || 'sin clases'),
     ].join('');
     if (cobState) cobState.textContent = c.desde_cache ? 'mapa de tgd_cobertura · caché por GSH (instantánea)' : 'mapa generado por tgd_cobertura';
-  }).catch(() => {
-    if (cobEl) cobEl.innerHTML = '<p class="tiny dim">cobertura no disponible; no se inventan números.</p>';
-    if (cobState) state_text(cobState);
-  });
+    }).catch((e) => {
+      resuelta = true; clearTimeout(lento);
+      if (cobEl) cobEl.innerHTML = `<p class="tiny dim">${e?.code === 'TIMEOUT' ? 'cobertura tardó demasiado; reintenta (el cálculo es real y puede tardar)' : 'cobertura no disponible; no se inventan números.'} <button type="button" class="chip-btn" id="motor-cob-retry">reintentar</button></p>`;
+      host.querySelector('#motor-cob-retry')?.addEventListener('click', cargarCobertura);
+      if (cobState) state_text(cobState);
+    });
+  };
+  cargarCobertura();
 
   const dsEl = host.querySelector('#motor-dataset');
   const dsState = host.querySelector('#motor-dataset-state');
@@ -106,10 +116,12 @@ export function mount(host) {
     ].join('');
     if (dsState) dsState.textContent = d.salud?.resumen || 'salud medida';
   };
-  const cargarDataset = () => api.get('/api/dataset', { scope: 'padre' }).then((d) => {
+  const cargarDataset = () => api.get('/api/dataset', { scope: 'padre' }, { timeoutMs: 120000 }).then((d) => {
     if (d.ok) pintarDataset(d);
-    else if (dsEl) dsEl.innerHTML = '<p class="tiny dim">dataset no disponible; no se inventan conteos.</p>';
-  }).catch(() => { if (dsEl) dsEl.innerHTML = '<p class="tiny dim">dataset no disponible; no se inventan conteos.</p>'; });
+    else if (dsEl) dsEl.innerHTML = '<p class="tiny dim">dataset no disponible; no se inventan conteos. <button type="button" class="chip-btn" id="motor-ds-retry">reintentar</button></p>';
+  }).catch(() => {
+    if (dsEl) dsEl.innerHTML = '<p class="tiny dim">dataset no disponible o tardó demasiado; no se inventan conteos. <button type="button" class="chip-btn" id="motor-ds-retry">reintentar</button></p>';
+  }).then(() => { host.querySelector('#motor-ds-retry')?.addEventListener('click', cargarDataset); });
   cargarDataset();
 
   host.querySelector('#motor-export')?.addEventListener('click', async () => {
@@ -128,6 +140,10 @@ export function mount(host) {
   const accOut = host.querySelector('#motor-accion-out');
   const accState = host.querySelector('#motor-accion-state');
   let accPoll = null;
+  api.get('/api/actions/estado').then((e) => {
+    const h = e.historial_ultimo;
+    if (h && accState) accState.textContent = `última acción registrada: ${h.accion} · rc=${h.rc ?? 'en curso'} · ${String(h.ts || '').replace('T', ' ').slice(0, 19)}`;
+  }).catch(() => {});
   host.querySelectorAll('[data-accion]').forEach((b) => b.addEventListener('click', async () => {
     const nombre = b.dataset.accion;
     if (accState) accState.textContent = nombre === 'paquete' ? 'paquete en curso (segundo plano, ~25 min)…' : 'ejecutando…';
@@ -139,8 +155,8 @@ export function mount(host) {
         accPoll = setInterval(async () => {
           try {
             const e = await api.get('/api/actions/estado');
-            if (accOut) accOut.textContent = `paquete · ${e.paquete?.running ? 'corriendo desde ' + e.paquete.started_at : 'rc=' + e.paquete?.rc}\n${String(e.cola || '').slice(-4000)}`;
-            if (!e.paquete?.running) { clearInterval(accPoll); accPoll = null; if (accState) accState.textContent = 'paquete terminado'; toast('Paquete terminado; paquete_listo se refleja al refrescar'); }
+            if (accOut) accOut.textContent = `paquete · ${e.paquete?.running ? `corriendo desde ${e.paquete.started_at} · ~${e.paquete.progreso_pct ?? '—'}% aprox por bitácora · ${e.paquete.elapsed_s ?? '—'}s${e.paquete.cancelled ? ' · cancelación pedida' : ''}` : `rc=${e.paquete?.rc}${e.paquete?.cancelled ? ' (cancelado)' : ''}`}\n${String(e.cola || '').slice(-4000)}`;
+            if (!e.paquete?.running) { clearInterval(accPoll); accPoll = null; if (accState) accState.textContent = e.paquete?.cancelled ? 'paquete cancelado' : 'paquete terminado'; toast(e.paquete?.cancelled ? 'Paquete cancelado' : 'Paquete terminado; paquete_listo se refleja al refrescar'); }
           } catch { /* reintenta en el siguiente pulso */ }
         }, 10000);
         return;
@@ -149,6 +165,13 @@ export function mount(host) {
       if (accState) accState.textContent = r.ok ? 'terminado' : 'con error (ver salida)';
     } catch (e) { if (accState) accState.textContent = e.code || e.message; if (accOut) accOut.textContent = `${e.code || ''} ${e.message || ''}`; }
   }));
+  host.querySelector('[data-cancelar="paquete"]')?.addEventListener('click', async () => {
+    if (accState) accState.textContent = 'pidiendo cancelación del paquete…';
+    try {
+      const r = await api.post('/api/actions/paquete/cancelar', {});
+      if (accState) accState.textContent = r.ok ? 'cancelación pedida; el estado se actualiza solo' : 'sin paquete en curso';
+    } catch (e) { if (accState) accState.textContent = e.code || e.message; }
+  });
 }
 
 function state_text(el) { if (el) el.textContent = 'sin dato'; }

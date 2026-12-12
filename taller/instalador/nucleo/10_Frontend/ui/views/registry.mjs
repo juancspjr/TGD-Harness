@@ -177,7 +177,9 @@ export function mount(host, ctx) {
   }).catch((e) => { summary.innerHTML = `<div class="errbox">Registro no disponible: ${esc(e.code || e.message)}</div>`; });
 
   let patData = null;
-  api.get('/api/patterns', { scope: ctx.scope }).then((p) => {
+  const cargarPatrones = () => {
+    const lentoPat = setTimeout(() => { if (patternCenso && patternCenso.textContent === '—') patternCenso.textContent = 'tardando más de 8 s…'; }, 8000);
+    api.get('/api/patterns', { scope: ctx.scope }, { timeoutMs: 60000 }).then((p) => { clearTimeout(lentoPat);
     patData = p;
     if (patternCenso) patternCenso.textContent = `${p.censo?.patrones || 0} en BD · ${p.vault?.total || 0} en vault · ${p.censo?.propuestas || 0} propuestas · ${p.censo?.exitos || 0} éxitos`;
     if (patternSteps) patternSteps.innerHTML = (p.pasos || []).map((s) => `<div class="card flat" title="${esc(s.fuente || '')}"><p class="eyebrow">${esc(s.label)}</p><strong>${fmtInt(s.count)}</strong><p class="tiny dim">fuente: ${esc(s.fuente || '')}</p></div>`).join('') || '<p class="tiny dim">sin etapa de patrones</p>';
@@ -217,7 +219,13 @@ export function mount(host, ctx) {
       }
       vaultRowsEl.innerHTML = vhtml || '<tr><td colspan="4" class="dim">sin vault legible en este alcance</td></tr>';
     }
-  }).catch(() => { if (patternSteps) patternSteps.innerHTML = '<div class="errbox">etapa de patrones no disponible</div>'; });
+    }).catch(() => {
+      clearTimeout(lentoPat);
+      if (patternSteps) patternSteps.innerHTML = '<div class="errbox">etapa de patrones no disponible o tardó demasiado <button type="button" class="chip-btn" id="pattern-retry">reintentar</button></div>';
+      host.querySelector('#pattern-retry')?.addEventListener('click', cargarPatrones);
+    });
+  };
+  cargarPatrones();
 
   host.querySelector('#pattern-analyze')?.addEventListener('click', async () => {
     const st = host.querySelector('#pattern-analyze-state');

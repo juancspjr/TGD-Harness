@@ -171,3 +171,17 @@ GSH vivo: `71a21c21553f125f3c7b5994119d3514a50110f1f064c07a15e396e902607c4a` (ch
 - **VIVO #2563**: si el SSE se corta, la chrome declara SIN VIVO con hora y antiguedad de los datos; se limpia sola al reconectar.
 - **LIMPIEZA #2564**: el inventario de copias suma tgd_broker (412) y p28_/p29_ (medido 1762 totales, 101 de >=1d); ejecutada: 103 borradas. Solo TEMP, el proyecto no se toca. P42 ok.
 - **Molde26 #2565**: genesis REAL32 73/73 (hijo 21fc6a02...). FINAL36 via boton rc=0.
+
+## Actualizacion 2026-12-12 (tarde 4) ? propuestas 4-8 (#2566-#2572)
+
+GSH vivo: `6aff55b12a1c9ef40f99943cdcabf7dd0825907a9ad87f5447adfa3a040708e2` (changeset 2572) ? validate **73/73 VERDE** ? paquete FINAL37
+**118/118 por boton** (job rc=0, 1785s, registrado en el historial) ? zip
+`27483022B` sha `49930943f7982bed87c76a6870fd7c189b8797ee44025c78a6ee4913a0e55589` (posterior a molde27 #2572).
+
+- **TIMEOUT #2566**: timeoutMs en api.mjs (error TIMEOUT tipado); cobertura/dataset/patrones con aviso a los 8s y boton reintentar.
+- **CANCEL #2567 + FIXH9 #2568**: cancelar paquete por arbol (taskkill /T /F con guarda de plataforma en variable; resto SIGTERM), rc=-2, 409 sin job. Verificado en vivo con job real cancelado + regen/validate restaurado. El validate llego a ROJO 72/73 por H9 literal y se corrigio por la puerta en FIXH9 (sin amnistia).
+- **HIST #2569**: ACCIONES_HISTORIAL.jsonl (ts/accion/rc/duracion) por cada boton; /api/actions/historial + historial_ultimo en estado; ultima accion visible en el panel.
+- **HIJO #2570**: boton hijo-fresco (staging HIJO_FRESCO_<ts> + instalar_molde, genesis sin encender nada). Verificado en vivo: rc=0 en 137s, hijo fresco 73/73 (gsh f8fb78e2...).
+- **ATLAS #2571**: leyenda declara capas=nodos derivados vs decisiones en BD; _sinGuia impide que el tour reaparezca tras refresco suave. (Log ATLASDEN: BATERIA_V62_ATLAS.log ya estaba anclado en #2155 y fue restaurado intacto.)
+- **Molde27 #2572**: genesis REAL33 73/73 (hijo 3971deaa...). FINAL37 por boton rc=0.
+- Residual declarado: el % aprox por bitacora apenas se movio en FINAL37 (la salida de tgd_package va buffereada al pipe); los segundos transcurridos si son exactos. Mejora siguiente posible: lanzar con -u (unbuffered).

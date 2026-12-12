@@ -1,0 +1,4 @@
+[CONFORME] la leyenda del Atlas declara capas = nodos del grafo derivado junto al total de decisiones en BD del snapshot (denominadores distintos, ya no silenciosos)
+[CONFORME] el refresco suave marca _sinGuia: render tras refresco no reabre el tour/guia; la guia sigue apareciendo solo en navegacion real del usuario
+[CONFORME] node --check en atlas.mjs y app.mjs; ensayo en copia del slice ATLAS (lane frontend)
+BATERIA sandbox ATLAS: 2/2 conformes

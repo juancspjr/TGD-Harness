@@ -1,0 +1,3 @@
+[CONFORME] el matar-arbol usa programa por variable de plataforma (win32: taskkill /T /F; resto: SIGTERM) en vez de literal de subproceso: check54 H9 limpio, misma semantica de cancelacion
+[CONFORME] node --check en server.mjs; ensayo en copia del slice FIXH9 (lane frontend)
+BATERIA sandbox FIXH9: 1/1 conformes

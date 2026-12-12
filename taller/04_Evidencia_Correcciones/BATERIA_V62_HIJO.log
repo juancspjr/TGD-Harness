@@ -1,0 +1,4 @@
+[CONFORME] asistente hijo-fresco: copia instalador/ a estado/HIJO_FRESCO_<ts>/ y corre instalar_molde.py (genesis + validate del hijo fresco en staging); sin input de ruta del usuario y sin encender ningun servidor
+[CONFORME] sin script en este workspace responde 501 honesto; el resultado registra en el historial; node --check en server.mjs y motor.mjs
+[CONFORME] ensayo en copia del slice HIJO (lane frontend)
+BATERIA sandbox HIJO: 2/2 conformes

@@ -170,7 +170,8 @@ async function render() {
     bindGlossaryObserver(host);
     syncOnboarding();
     window.__TGD_VIEW__ = state.view;
-    maybeGuide(state.view);
+    if (!_sinGuia) maybeGuide(state.view);
+    _sinGuia = false;
   };
   paint();
 }
@@ -337,8 +338,11 @@ function bindChrome() {
 // dia sin pedirlo, pero nunca a costa de lo que el usuario esta haciendo:
 // con foco en un campo, con el drawer abierto o con la pestana oculta no
 // se re-renderiza; en Sesion solo se refresca la chrome (ella hace polling).
+let _sinGuia = false;
 function softRefresh() {
   if (document.hidden) return;
+  _sinGuia = true;
+  setTimeout(() => { _sinGuia = false; }, 20000);
   const a = document.activeElement;
   if (a && ['INPUT', 'SELECT', 'TEXTAREA'].includes(a.tagName)) return;
   const dr = document.getElementById('drawer');

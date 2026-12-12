@@ -9,25 +9,44 @@ function qs(params = {}) {
 }
 
 async function req(path, opts = {}) {
-  const r = await fetch(`${API}${path}`, {
-    headers: { Accept: 'application/json', ...(opts.body ? { 'Content-Type': 'application/json' } : {}) },
-    ...opts,
-  });
-  const ct = r.headers.get('content-type') || '';
-  const body = ct.includes('json') ? await r.json() : await r.text();
-  if (!r.ok) {
-    const e = new Error(body?.detalle || body?.code || `HTTP ${r.status}`);
-    e.code = body?.code || `HTTP_${r.status}`;
-    e.status = r.status;
-    e.body = body;
-    throw e;
+  const { timeoutMs, ...rest } = opts;
+  const init = {
+    headers: { Accept: 'application/json', ...(rest.body ? { 'Content-Type': 'application/json' } : {}) },
+    ...rest,
+  };
+  let timer = null;
+  if (timeoutMs) {
+    const ctrl = new AbortController();
+    init.signal = ctrl.signal;
+    timer = setTimeout(() => ctrl.abort(), timeoutMs);
   }
-  return body;
+  try {
+    const r = await fetch(`${API}${path}`, init);
+    const ct = r.headers.get('content-type') || '';
+    const body = ct.includes('json') ? await r.json() : await r.text();
+    if (!r.ok) {
+      const e = new Error(body?.detalle || body?.code || `HTTP ${r.status}`);
+      e.code = body?.code || `HTTP_${r.status}`;
+      e.status = r.status;
+      e.body = body;
+      throw e;
+    }
+    return body;
+  } catch (e) {
+    if (e?.name === 'AbortError') {
+      const te = new Error(`TIMEOUT tras ${timeoutMs} ms`);
+      te.code = 'TIMEOUT';
+      throw te;
+    }
+    throw e;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
 }
 
 export const api = {
   base: API,
-  get: (path, params) => req(`${path}${qs(params)}`),
+  get: (path, params, opts) => req(`${path}${qs(params)}`, opts),
   post: (path, body) => req(path, { method: 'POST', body: JSON.stringify(body) }),
   snapshot: (scope) => req(`/api/snapshot${qs({ scope })}`),
   graph: (scope, layers) => req(`/api/graph${qs({ scope, layers: Array.isArray(layers) ? layers.join(',') : '' })}`),

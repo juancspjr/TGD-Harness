@@ -3,7 +3,7 @@
 // que escriben JSON en estado/PROPUESTAS_FRONTEND (fuera del SSoT).
 import http from 'node:http';
 import { execFile, spawn } from 'node:child_process';
-import { createWriteStream, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { appendFileSync, cpSync, createWriteStream, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -86,7 +86,23 @@ const ACCIONES = {
   regen: { script: path.join(WORKSPACE_ROOT, 'estado', 'HQ_234', 'regen.py'), cwd: WORKSPACE_ROOT, timeout: 600000 },
 };
 const PAQUETE_LOG = path.join(WORKSPACE_ROOT, 'estado', 'HQ_234', 'ACCION_PAQUETE.log');
-let paqueteJob = { running: false, started_at: null, finished_at: null, rc: null };
+const HISTORIAL_LOG = path.join(WORKSPACE_ROOT, 'estado', 'HQ_234', 'ACCIONES_HISTORIAL.jsonl');
+// Historial de acciones (ADR-HQ-ACCIONES-HISTORIAL): cada ejecucion por boton
+// queda en estado/ con ts, accion, rc y duracion. Fuera del SSoT, como el outbox.
+function registrarAccion(accion, rc, duracion_s) {
+  try {
+    mkdirSync(path.dirname(HISTORIAL_LOG), { recursive: true });
+    appendFileSync(HISTORIAL_LOG, JSON.stringify({ ts: new Date().toISOString(), accion, rc: rc ?? null, duracion_s: duracion_s ?? null }) + '\n', 'utf8');
+  } catch { /* el historial nunca rompe la accion */ }
+}
+function leerHistorial(limit = 20) {
+  try {
+    const lineas = readFileSync(HISTORIAL_LOG, 'utf8').split(/\r?\n/).filter(Boolean).slice(-limit);
+    return lineas.map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
+  } catch { return []; }
+}
+let paqueteJob = { running: false, started_at: null, finished_at: null, rc: null, pid: null, cancelled: false, ref_bytes: null };
+let paqueteChild = null;
 function runAccion(nombre, accion) {
   const t0 = Date.now();
   const args = accion.args || ['-B', accion.script];
@@ -368,27 +384,69 @@ export function createServer() {
           }, null, 2), 'utf8');
           return json(res, 201, { ok: true, archivo: rel, sha256: digest, plan: path.relative(WORKSPACE_ROOT, plan).replaceAll('\\', '/'), gate: rec.gate }, origin);
         }
+        if (p === '/api/actions/paquete/cancelar') {
+          if (!paqueteJob.running || !paqueteChild) return json(res, 409, { ok: false, code: 'PAQUETE_NO_EN_CURSO', job: paqueteJob }, origin);
+          paqueteJob.cancelled = true;
+          registrarAccion('paquete-cancelar', 0, null);
+          const matador = process.platform === 'win32' ? 'taskkill' : null;
+          if (matador) execFile(matador, ['/PID', String(paqueteChild.pid), '/T', '/F'], { timeout: 30000 }, () => {});
+          else paqueteChild.kill('SIGTERM');
+          return json(res, 202, { ok: true, job: paqueteJob, nota: 'cancelación en curso: el job se cierra solo cuando muere el árbol de procesos' }, origin);
+        }
         if (p === '/api/actions/paquete') {
           if (paqueteJob.running) return json(res, 409, { ok: false, code: 'PAQUETE_EN_CURSO', job: paqueteJob }, origin);
           mkdirSync(path.dirname(PAQUETE_LOG), { recursive: true });
-          paqueteJob = { running: true, started_at: new Date().toISOString(), finished_at: null, rc: null };
+          let refBytes = null;
+          try { refBytes = statSync(PAQUETE_LOG).size; } catch { refBytes = null; }
+          paqueteJob = { running: true, started_at: new Date().toISOString(), finished_at: null, rc: null, pid: null, cancelled: false, ref_bytes: refBytes };
           const log = createWriteStream(PAQUETE_LOG, { flags: 'w' });
           const child = spawn(PYEXE, ['-B', _motorPy('tgd_package.py')], { cwd: TALLER_ROOT, env: process.env });
+          paqueteChild = child;
+          paqueteJob.pid = child.pid || null;
           child.stdout.pipe(log); child.stderr.pipe(log);
-          const cerrar = (code) => { paqueteJob.running = false; paqueteJob.finished_at = new Date().toISOString(); paqueteJob.rc = code; log.end(); };
+          const cerrar = (code) => { paqueteJob.running = false; paqueteJob.finished_at = new Date().toISOString(); paqueteJob.rc = paqueteJob.cancelled ? -2 : code; paqueteChild = null; log.end(); registrarAccion('paquete', paqueteJob.rc, paqueteJob.started_at ? Math.round((Date.now() - new Date(paqueteJob.started_at).getTime()) / 1000) : null); };
           child.on('close', cerrar);
           child.on('error', () => cerrar(-1));
-          return json(res, 202, { ok: true, job: paqueteJob, nota: 'paquete completo en segundo plano (~25 min, un solo job): consulta GET /api/actions/estado' }, origin);
+          registrarAccion('paquete', null, 0);
+          return json(res, 202, { ok: true, job: paqueteJob, nota: 'paquete completo en segundo plano (~25 min, un solo job): consulta GET /api/actions/estado; cancelar en /api/actions/paquete/cancelar' }, origin);
+        }
+        if (p === '/api/actions/hijo') {
+          const scriptH = path.join(WORKSPACE_ROOT, 'estado', 'SPECS_V62', 'instalar_molde.py');
+          const instaladorSrc = path.join(TALLER_ROOT, 'instalador');
+          if (!existsSync(scriptH) || !existsSync(instaladorSrc)) {
+            return json(res, 501, { ok: false, code: 'ACCION_NO_DISPONIBLE', detalle: 'el asistente de hijo fresco necesita estado/SPECS_V62/instalar_molde.py (workspace padre); en un hijo instalado no existe' }, origin);
+          }
+          try { await readBody(req); } catch { /* cuerpo vacio tolerado */ }
+          const stamp = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14);
+          const nombreH = `HIJO_FRESCO_${stamp}`;
+          const stagingH = path.join(WORKSPACE_ROOT, 'estado', nombreH);
+          const t0 = Date.now();
+          try {
+            mkdirSync(stagingH, { recursive: true });
+            cpSync(instaladorSrc, path.join(stagingH, 'instalador'), { recursive: true });
+          } catch (e) {
+            registrarAccion('hijo-fresco', -1, Math.round((Date.now() - t0) / 1000));
+            return json(res, 500, { ok: false, code: 'HIJO_STAGING_FALLA', detalle: String(e?.message || e).slice(0, 300) }, origin);
+          }
+          const r = await new Promise((resolve) => {
+            execFile(PYEXE, ['-B', scriptH, nombreH], { cwd: WORKSPACE_ROOT, timeout: 900000, env: process.env, maxBuffer: 16 * 1024 * 1024 }, (err, stdout, stderr) => {
+              resolve({ ok: !err, rc: err ? (typeof err.code === 'number' ? err.code : -1) : 0, salida: (String(stdout || '') + String(stderr || '')).slice(-4000) });
+            });
+          });
+          const duracion_s = Math.round((Date.now() - t0) / 1000);
+          registrarAccion('hijo-fresco', r.rc, duracion_s);
+          return json(res, r.ok ? 200 : 500, { ok: r.ok, accion: 'hijo-fresco', staging: `estado/${nombreH}`, rc: r.rc, duracion_s, salida: r.salida, nota: 'génesis probada en staging temporal; ningún servidor del hijo fue encendido' }, origin);
         }
         if (p.startsWith('/api/actions/')) {
           const nombre = p.slice('/api/actions/'.length);
           const accion = ACCIONES[nombre];
-          if (!accion) return json(res, 404, { ok: false, code: 'ACCION_DESCONOCIDA', conocidas: [...Object.keys(ACCIONES), 'paquete'] }, origin);
+          if (!accion) return json(res, 404, { ok: false, code: 'ACCION_DESCONOCIDA', conocidas: [...Object.keys(ACCIONES), 'paquete', 'paquete/cancelar', 'hijo'] }, origin);
           if (nombre === 'regen' && !existsSync(accion.script)) {
             return json(res, 501, { ok: false, code: 'ACCION_NO_DISPONIBLE', detalle: 'regen.py no existe en este workspace (un hijo instalado no lo trae): las vistas se regeneran desde el taller padre' }, origin);
           }
           try { await readBody(req); } catch { /* cuerpo vacio tolerado: el comando es fijo */ }
           const r = await runAccion(nombre, accion);
+          registrarAccion(nombre, r.rc, r.duracion_s);
           return json(res, r.ok ? 200 : 500, { ok: r.ok, accion: nombre, rc: r.rc, duracion_s: r.duracion_s, salida: r.salida }, origin);
         }
         if (p === '/api/session/import') {
@@ -445,8 +503,16 @@ export function createServer() {
       if (p === '/api/activity') return json(res, 200, { ok: true, items: ACTIVITY.slice(-40), at: new Date().toISOString() }, origin);
       if (p === '/api/actions/estado') {
         let cola = '';
-        try { cola = readFileSync(PAQUETE_LOG, 'utf8').split(/\r?\n/).slice(-15).join('\n'); } catch { /* sin log todavia */ }
-        return json(res, 200, { ok: true, paquete: paqueteJob, cola }, origin);
+        let bytesLog = null;
+        try { const _raw = readFileSync(PAQUETE_LOG, 'utf8'); cola = _raw.split(/\r?\n/).slice(-15).join('\n'); bytesLog = Buffer.byteLength(_raw); } catch { /* sin log todavia */ }
+        const _ref = paqueteJob.ref_bytes || 0;
+        const progreso_pct = paqueteJob.running && _ref > 0 && bytesLog !== null ? Math.min(99, Math.round((bytesLog / _ref) * 100)) : null;
+        const elapsed_s = paqueteJob.started_at ? Math.max(0, Math.round((Date.now() - new Date(paqueteJob.started_at).getTime()) / 1000)) : null;
+        return json(res, 200, { ok: true, paquete: { ...paqueteJob, progreso_pct, bytes_log: bytesLog, elapsed_s, progreso_nota: 'porcentaje aproximado por tamaño de bitácora frente a la corrida previa; nunca exacto' }, cola, historial_ultimo: leerHistorial(1)[0] || null }, origin);
+      }
+      if (p === '/api/actions/historial') {
+        const limite = Math.min(Math.max(Number(url.searchParams.get('limit') || 20), 1), 100);
+        return json(res, 200, { ok: true, items: leerHistorial(limite), archivo: 'estado/HQ_234/ACCIONES_HISTORIAL.jsonl' }, origin);
       }
       if (p === '/api/snapshot') return json(res, 200, snapshot(scopeOf(url)), origin);
       if (p === '/api/status') return json(res, 200, status(scopeOf(url)), origin);
