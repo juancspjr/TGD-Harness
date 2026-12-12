@@ -31,6 +31,7 @@ const state = {
   stream: null,
   loadSeq: 0,
   lastStatus: null,
+  lastLoadAt: 0,
 };
 
 const ctx = {
@@ -101,7 +102,7 @@ function renderChrome() {
   });
   document.getElementById('live-dot').className = `dot ${state.lastStatus ? 'on' : ''}`;
   document.getElementById('rail-status').textContent = state.lastStatus
-    ? `${getSimple() ? 'fuente' : 'SSoT'} ${shortHash(state.lastStatus.gsh, 8)} · ${state.lastStatus.at?.slice(11, 19) || '—'}`
+    ? `${getSimple() ? 'fuente' : 'SSoT'} ${shortHash(state.lastStatus.gsh, 8)} · ${state.lastStatus.at?.slice(11, 19) || '—'} · datos ${state.lastLoadAt ? new Date(state.lastLoadAt).toLocaleTimeString() : '—'}`
     : 'conectando…';
 }
 
@@ -116,6 +117,7 @@ async function loadScope(scope, rerender = false) {
     state.incidents = incidents.items || [];
     state.incidentsMeta = { total: incidents.total || 0, ultimo: incidents.ultimo || null };
     state.metrics = metrics.items || [];
+    state.lastLoadAt = Date.now();
     renderChrome();
     renderStele();
     if (rerender) render();
@@ -244,12 +246,12 @@ function startStream() {
     const dot = document.getElementById('live-dot');
     if (dot) dot.className = 'dot on';
     const rs = document.getElementById('rail-status');
-    if (rs) rs.textContent = `${getSimple() ? 'fuente' : 'SSoT'} ${shortHash(st.gsh, 8)} · ${st.at?.slice(11, 19) || '—'}`;
+    if (rs) rs.textContent = `${getSimple() ? 'fuente' : 'SSoT'} ${shortHash(st.gsh, 8)} · ${st.at?.slice(11, 19) || '—'} · datos ${state.lastLoadAt ? new Date(state.lastLoadAt).toLocaleTimeString() : '—'}`;
     beat();
     if (state.snapshot?.ok && st.gsh && st.gsh !== state.snapshot.gsh) {
       if (!state._pendingReload) {
         state._pendingReload = true;
-        setTimeout(() => { state._pendingReload = false; loadScope(state.scope, true); }, 400);
+        setTimeout(() => { state._pendingReload = false; softRefresh(); }, 400);
       }
     }
   }, () => {
@@ -318,6 +320,19 @@ function bindChrome() {
   window.addEventListener('tgd:motion', () => { /* vistas pueden reaccionar */ });
 }
 
+// Refresco suave (ADR-HQ-ACTUALIZACION-AUTO): las vistas se mantienen al
+// dia sin pedirlo, pero nunca a costa de lo que el usuario esta haciendo:
+// con foco en un campo, con el drawer abierto o con la pestana oculta no
+// se re-renderiza; en Sesion solo se refresca la chrome (ella hace polling).
+function softRefresh() {
+  if (document.hidden) return;
+  const a = document.activeElement;
+  if (a && ['INPUT', 'SELECT', 'TEXTAREA'].includes(a.tagName)) return;
+  const dr = document.getElementById('drawer');
+  if (dr && !dr.hidden) return;
+  loadScope(state.scope, state.view !== 'session');
+}
+
 async function boot() {
   initSimple();
   bindChrome();
@@ -325,6 +340,7 @@ async function boot() {
   renderNav();
   await loadScope(state.scope, false);
   render();
+  setInterval(softRefresh, 30000);
   setTimeout(() => {
     let onboarded = false;
     try { onboarded = localStorage.getItem('tgd.onboarded') === '1'; } catch { /* noop */ }

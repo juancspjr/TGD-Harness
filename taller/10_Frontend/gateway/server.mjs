@@ -2,8 +2,8 @@
 // No escribe la BD gobernada. Solo GET/HEAD; POST únicamente a intake/propuestas,
 // que escriben JSON en estado/PROPUESTAS_FRONTEND (fuera del SSoT).
 import http from 'node:http';
-import { execFile } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { execFile, spawn } from 'node:child_process';
+import { createWriteStream, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -62,6 +62,29 @@ function runPythonCobertura() {
           resolve({ ok: data !== null, data, error: data === null ? 'salida JSON invalida de tgd_cobertura' : null });
         }
       });
+  });
+}
+// Acciones por script (ADR-HQ-ACCIONES-SCRIPT): whitelist cerrada de
+// herramientas gobernadas del motor. Sin input del usuario en el comando,
+// sin SQL: el gateway solo ejecuta el script y devuelve su salida. El
+// paquete completo (tgd_package) corre como job unico en segundo plano.
+const _motorPy = (n) => path.join(TALLER_ROOT, '01_Motor_SSoT', n);
+const ACCIONES = {
+  validar: { args: ['-B', _motorPy('tgd_validate.py'), '--json', '--sin-diario'], cwd: TALLER_ROOT, timeout: 180000 },
+  proceso: { args: ['-B', _motorPy('tgd_proceso.py'), '--json'], cwd: TALLER_ROOT, timeout: 180000 },
+  limpiar: { args: ['-B', _motorPy('tgd_proceso.py'), '--limpiar-copias', '--json'], cwd: TALLER_ROOT, timeout: 180000 },
+  regen: { script: path.join(WORKSPACE_ROOT, 'estado', 'HQ_234', 'regen.py'), cwd: WORKSPACE_ROOT, timeout: 600000 },
+};
+const PAQUETE_LOG = path.join(WORKSPACE_ROOT, 'estado', 'HQ_234', 'ACCION_PAQUETE.log');
+let paqueteJob = { running: false, started_at: null, finished_at: null, rc: null };
+function runAccion(nombre, accion) {
+  const t0 = Date.now();
+  const args = accion.args || ['-B', accion.script];
+  return new Promise((resolve) => {
+    execFile(PYEXE, args, { cwd: accion.cwd, timeout: accion.timeout, env: process.env, maxBuffer: 16 * 1024 * 1024 }, (err, stdout, stderr) => {
+      const salida = String(stdout || '') + String(stderr || '');
+      resolve({ ok: !err, rc: err ? (typeof err.code === 'number' ? err.code : -1) : 0, duracion_s: Math.round((Date.now() - t0) / 1000), salida: salida.slice(-4000) });
+    });
   });
 }
 function datasetVigente() {
@@ -335,6 +358,29 @@ export function createServer() {
           }, null, 2), 'utf8');
           return json(res, 201, { ok: true, archivo: rel, sha256: digest, plan: path.relative(WORKSPACE_ROOT, plan).replaceAll('\\', '/'), gate: rec.gate }, origin);
         }
+        if (p === '/api/actions/paquete') {
+          if (paqueteJob.running) return json(res, 409, { ok: false, code: 'PAQUETE_EN_CURSO', job: paqueteJob }, origin);
+          mkdirSync(path.dirname(PAQUETE_LOG), { recursive: true });
+          paqueteJob = { running: true, started_at: new Date().toISOString(), finished_at: null, rc: null };
+          const log = createWriteStream(PAQUETE_LOG, { flags: 'w' });
+          const child = spawn(PYEXE, ['-B', _motorPy('tgd_package.py')], { cwd: TALLER_ROOT, env: process.env });
+          child.stdout.pipe(log); child.stderr.pipe(log);
+          const cerrar = (code) => { paqueteJob.running = false; paqueteJob.finished_at = new Date().toISOString(); paqueteJob.rc = code; log.end(); };
+          child.on('close', cerrar);
+          child.on('error', () => cerrar(-1));
+          return json(res, 202, { ok: true, job: paqueteJob, nota: 'paquete completo en segundo plano (~25 min, un solo job): consulta GET /api/actions/estado' }, origin);
+        }
+        if (p.startsWith('/api/actions/')) {
+          const nombre = p.slice('/api/actions/'.length);
+          const accion = ACCIONES[nombre];
+          if (!accion) return json(res, 404, { ok: false, code: 'ACCION_DESCONOCIDA', conocidas: [...Object.keys(ACCIONES), 'paquete'] }, origin);
+          if (nombre === 'regen' && !existsSync(accion.script)) {
+            return json(res, 501, { ok: false, code: 'ACCION_NO_DISPONIBLE', detalle: 'regen.py no existe en este workspace (un hijo instalado no lo trae): las vistas se regeneran desde el taller padre' }, origin);
+          }
+          try { await readBody(req); } catch { /* cuerpo vacio tolerado: el comando es fijo */ }
+          const r = await runAccion(nombre, accion);
+          return json(res, r.ok ? 200 : 500, { ok: r.ok, accion: nombre, rc: r.rc, duracion_s: r.duracion_s, salida: r.salida }, origin);
+        }
         if (p === '/api/session/import') {
           const body = await readBody(req, 70 * 1024 * 1024);
           return json(res, 200, verifyExport(body?.dataBase64 || ''), origin);
@@ -387,6 +433,11 @@ export function createServer() {
         }, origin);
       }
       if (p === '/api/activity') return json(res, 200, { ok: true, items: ACTIVITY.slice(-40), at: new Date().toISOString() }, origin);
+      if (p === '/api/actions/estado') {
+        let cola = '';
+        try { cola = readFileSync(PAQUETE_LOG, 'utf8').split(/\r?\n/).slice(-15).join('\n'); } catch { /* sin log todavia */ }
+        return json(res, 200, { ok: true, paquete: paqueteJob, cola }, origin);
+      }
       if (p === '/api/snapshot') return json(res, 200, snapshot(scopeOf(url)), origin);
       if (p === '/api/status') return json(res, 200, status(scopeOf(url)), origin);
       if (p === '/api/graph') {

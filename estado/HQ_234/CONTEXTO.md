@@ -137,3 +137,25 @@ GSH vivo: `1c2169084df16b193579a293be621fe8c3b310e9c74e2a264ad8e993ea4b78f1` (ch
 - **Molde24 #2557**: overlay completo; genesis REAL30 73/73 (hijo 7dab1ec9...).
   FINAL34 paquete completo rc=0, bateria 118/118, zip vigente, paquete_listo OK.
 - **AGENTS.md raiz** actualizado con este estado (fuera de taller/, libre).
+
+## Actualizacion 2026-12-12 (tarde 2) ? auditoria por modulo + slices #2558-#2560
+
+GSH vivo: `76a1bbf1a2e9ed71d45e1b68c3af6b4e6f33036d6df228931713523235e8faca` (changeset 2560) ? validate **73/73 VERDE** ? paquete FINAL35
+**118/118 generado con el propio boton por script** (job rc=0, ~27 min) ?
+zip `27348763B` sha `37a412b9098de0e7285980e5addd07275a7a57882c5a8c499d5e7923d40bf0b9` (posterior a molde25 #2560).
+
+- **Auditoria por modulo** (navegador real, 8 vistas): 0 errores de consola,
+  0 HTTP>=400. Informe: `estado/HQ_234/AUDITORIA_FRONTEND_MODULOS.md`.
+  Faltaba frescura, no datos. Declarado: capa decisiones del Atlas (585 nodos
+  derivados) != tabla decisions (588 accepted); cobertura tarda segundos.
+- **AUTO #2558**: refresco suave cada 30 s y ante cambio de GSH (guardas:
+  foco en campo, drawer abierto, pestana oculta; en Sesion solo chrome);
+  hora de datos en la chrome; ?cargar mas? en Sesion amplia la ventana
+  600->8000 al agotarla; backup sin sha fijo en el texto.
+- **ACCIONES #2559**: whitelist `/api/actions/*` (validar sin diario,
+  proceso+cotejo, limpiar >=1d, regen 501 honesto sin script, paquete como
+  job unico async con estado en `/api/actions/estado`) + panel
+  ?Mantenimiento por script? en la Vista Motor. Verificado en vivo:
+  validar VERDE rc=0 (12s), proceso con cotejo, desconocida 404, regen
+  REGEN_OK (22s) y paquete FINAL35 completo por el boton (rc=0).
+- **Molde25 #2560**: overlay completo; genesis REAL31 73/73 (hijo c1c7fc93...).

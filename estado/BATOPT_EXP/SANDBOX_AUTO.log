@@ -1,0 +1,6 @@
+[CONFORME] refresco suave cada 30s y ante cambio de GSH por SSE (softRefresh): salta con foco en campo, drawer abierto o pestana oculta; en Sesion solo refresca chrome (ella hace su polling); la chrome muestra datos de la ultima carga
+[CONFORME] Sesion: al agotar la ventana de 600, cargar mas amplia winLimit a 8000 sin disparar alertas (marca visto); el contador declara ventana agotada con el total construido
+[CONFORME] el texto del comparador de backup ya no fija nombre ni sha: se leen del endpoint del archivo real; node --check en app.mjs y session.mjs
+[CONFORME] auditoria por modulo en estado/HQ_234/AUDITORIA_FRONTEND_MODULOS.md (8 vistas, 0 errores de consola, 0 HTTP>=400)
+[CONFORME] ensayo en copia del slice AUTO (lane frontend)
+BATERIA sandbox AUTO: 3/3 conformes

@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `1c2169084df16b193579a293be621fe8c3b310e9c74e2a264ad8e993ea4b78f1` · 322 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `76a1bbf1a2e9ed71d45e1b68c3af6b4e6f33036d6df228931713523235e8faca` · 325 registros · 199 criterios verificables
 
 ## Índice
 
@@ -103,6 +103,8 @@
 | ADR-HA-1 | Adaptadores de reloj de proceso independientes del harness (H-A1..H-A6) | accepted | 0 |
 | ADR-HA-2 | Absorción supply-chain del skill Diagram Design para autoría editorial de diagramas | accepted | 0 |
 | ADR-HI-1 | Estabilizador de arranque: handoff y presupuesto de contexto como capability gobernada | accepted | 0 |
+| ADR-HQ-ACCIONES-SCRIPT | Botones de mantenimiento por script en la Vista Motor (validar, cotejo, limpiar, regenerar, paquete) | accepted | 0 |
+| ADR-HQ-ACTUALIZACION-AUTO | Actualizacion automatica de las vistas (refresco suave + ventana de Sesion ampliable) | accepted | 0 |
 | ADR-HQ-ADV-LOADONCE | Conteo de hallazgos test en memoria con equivalencia total | accepted | 0 |
 | ADR-HQ-ADV-MUTA | ADV mide mutación de motor por contratos, no por menciones del grafo | accepted | 0 |
 | ADR-HQ-AMEND-PRELOAD | Amend sin triple trabajo: F16 combinado, sincronizar y derivacion con preloads | accepted | 0 |
@@ -218,6 +220,7 @@
 | ADR-HQ-MOLDE-SYNC-BATOPT22B | Molde22 con mapa C4 completo y solape real (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT23 | Molde23 nucleo resincronizado (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT24 | Molde24 nucleo resincronizado con patrones/totales/cotejo (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT25 | Molde25 nucleo resincronizado con actualizacion auto y acciones (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT3 | Molde re-sincronizado tras Rust (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT5 | Molde re-sincronizado tras JEV-CFG/honestidad (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
@@ -1372,6 +1375,18 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** El estabilizador lee AGENTS.md, el handoff vigente y harness.config.json; alerta HANDOFF_AUSENTE / PRESUPUESTO_EXCEDIDO y desaparece al corregir. Es read-only, no instala nada y no escribe en la BD. Su negativa exige que la alerta desaparezca al crear el handoff o subir el presupuesto.
 
+## ADR-HQ-ACCIONES-SCRIPT — Botones de mantenimiento por script en la Vista Motor (validar, cotejo, limpiar, regenerar, paquete)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** La auditoria por modulo encontro lo que faltaba: ninguna vista podia actualizarse sola ni ejecutar un mantenimiento sin pedirlo por chat (regenerar vistas, validar, cotejar, limpiar el sandbox o empaquetar). Este slice agrega el runner whitelist del gateway (/api/actions/*): comandos fijos sin input del usuario y sin SQL - validar con --sin-diario, proceso+cotejo, limpiar copias >=1d, regen (501 honesto donde el script no existe, p. ej. un hijo) - y el paquete completo tgd_package como job unico en segundo plano (202; 409 si ya corre) con estado y cola en /api/actions/estado. La Vista Motor estrena la seccion Mantenimiento por script con los cinco botones, salida visible y polling del paquete. El guard read-only de la BD queda intacto: son las herramientas gobernadas las que ejecutan, como siempre por la puerta fuera de la UI.
+
+## ADR-HQ-ACTUALIZACION-AUTO — Actualizacion automatica de las vistas (refresco suave + ventana de Sesion ampliable)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Auditoria por modulo en vivo (estado/HQ_234/AUDITORIA_FRONTEND_MODULOS.md: 8 vistas, 0 errores de consola, 0 HTTP>=400): lo que faltaba no era datos sino frescura. Fuera de Sesion las vistas se congelaban hasta navegar, y en Sesion ?cargar mas? no podia pasar de la ventana de 600 aunque el gateway construye 2857. Este slice: refresco suave cada 30 s (y ante cambio de GSH por SSE) que nunca pisa al usuario - salta con foco en un campo, drawer abierto o pestana oculta, y en Sesion solo refresca la chrome porque ella ya hace polling -; la chrome muestra la hora de los datos; ?cargar mas? en Sesion amplia la ventana a 8000 al agotarla sin disparar alertas; y el texto del comparador de backup deja de fijar nombre/sha (hoy coincid?an, ma?ana mentirian: se leen del endpoint del archivo real).
+
 ## ADR-HQ-ADV-LOADONCE — Conteo de hallazgos test en memoria con equivalencia total
 
 **Estado:** accepted · **Fecha:** 2026-12-09 · **Dominio:** arquitectura
@@ -2069,6 +2084,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
 
 **Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras los slices PATRONES (#2553: tabla completa de patrones absorbidos por categoria en el Registro, BD 92 + vault 30 con censo real), TOTVIS (#2554: totales_db en Sesion e incidentes total/ultimo en Auditoria, ventana honesta sin borrar nada), COTEJO (#2555: fila cotejo_registro en el proceso - ultimo changeset vs ultimo hallazgo, sha del frontend vivo, techos declarados - y limpieza de copias >=1 dia ejecutada) y TARJETA (#2556: plantilla AGENTS sin numeros rancios). Overlay completo de los modulos vivos del motor y el frontend vivo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT30_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test ok, refuerzos VERDE, validate del hijo fresco 73/73 VERDE (gsh hijo 7dab1ec98101...). Tras este changeset se corre el empaquetado completo, que deja el zip instalable posterior a este molde con paquete_listo en OK. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
+
+## ADR-HQ-MOLDE-SYNC-BATOPT25 — Molde25 nucleo resincronizado con actualizacion auto y acciones (hijo fresco 73/73, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo de taller/instalador se re-sincroniza con el frontend vivo tras los slices AUTO (#2558: refresco suave cada 30s con guardas, ventana de Sesion ampliable 600->8000 y backup sin sha fijo; auditoria por modulo en estado/HQ_234/AUDITORIA_FRONTEND_MODULOS.md) y ACCIONES (#2559: whitelist /api/actions/* en el gateway - validar/proceso/limpiar/regen y paquete completo como job asincrono con estado - mas el panel Mantenimiento por script en la Vista Motor; verificadas en vivo: validar VERDE rc=0, proceso con cotejo, desconocida 404, regen REGEN_OK). Overlay completo del frontend vivo y el motor. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT31_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test ok, refuerzos VERDE, validate del hijo fresco 73/73 VERDE (gsh hijo c1c7fc934812...). Tras este changeset se genera el paquete completo (via la propia accion por script), que deja el zip instalable posterior a este molde con paquete_listo en OK. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
 
 ## ADR-HQ-MOLDE-SYNC-BATOPT3 — Molde re-sincronizado tras Rust (hijo fresco 72/72, sin encender hijos)
 

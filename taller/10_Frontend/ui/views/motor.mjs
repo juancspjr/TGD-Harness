@@ -39,6 +39,19 @@ export function render() {
         <span class="mono-s dim" id="motor-export-state"></span>
       </div>
     </section>
+
+    <section class="section" id="motor-acciones-section">
+      <div class="section-head"><h2>Mantenimiento por script</h2><span class="line"></span><span class="mono-s dim" id="motor-accion-state">herramientas gobernadas, sin SQL desde la UI</span></div>
+      <p class="tiny dim">Botones que ejecutan los scripts del motor (whitelist del gateway): validar sin escribir el diario, cotejar el proceso completo, limpiar copias del sandbox de ≥1 día, regenerar vistas/tarjeta y generar el paquete completo de instalación. El paquete tarda ~25 min: corre en segundo plano, un solo job, con su estado aquí mismo.</p>
+      <div class="row wrap" style="margin-top:8px">
+        <button type="button" class="chip-btn" data-accion="validar">validar (sin diario)</button>
+        <button type="button" class="chip-btn" data-accion="proceso">proceso + cotejo</button>
+        <button type="button" class="chip-btn" data-accion="limpiar">limpiar copias ≥1d</button>
+        <button type="button" class="chip-btn" data-accion="regen">regenerar vistas</button>
+        <button type="button" class="chip-btn" data-accion="paquete">generar paquete completo</button>
+      </div>
+      <pre id="motor-accion-out" class="code-block" style="margin-top:8px;max-height:300px;overflow:auto">sin ejecutar: la salida de cada acción aparece aquí.</pre>
+    </section>
   </div>`;
 }
 
@@ -111,6 +124,31 @@ export function mount(host) {
       cargarDataset();
     } catch (e) { if (st) st.textContent = e.code || e.message; }
   });
+
+  const accOut = host.querySelector('#motor-accion-out');
+  const accState = host.querySelector('#motor-accion-state');
+  let accPoll = null;
+  host.querySelectorAll('[data-accion]').forEach((b) => b.addEventListener('click', async () => {
+    const nombre = b.dataset.accion;
+    if (accState) accState.textContent = nombre === 'paquete' ? 'paquete en curso (segundo plano, ~25 min)…' : 'ejecutando…';
+    try {
+      const r = await api.post(`/api/actions/${nombre}`, {});
+      if (nombre === 'paquete') {
+        if (accState) accState.textContent = 'paquete lanzado; consultando estado cada 10 s…';
+        if (accPoll) clearInterval(accPoll);
+        accPoll = setInterval(async () => {
+          try {
+            const e = await api.get('/api/actions/estado');
+            if (accOut) accOut.textContent = `paquete · ${e.paquete?.running ? 'corriendo desde ' + e.paquete.started_at : 'rc=' + e.paquete?.rc}\n${String(e.cola || '').slice(-4000)}`;
+            if (!e.paquete?.running) { clearInterval(accPoll); accPoll = null; if (accState) accState.textContent = 'paquete terminado'; toast('Paquete terminado; paquete_listo se refleja al refrescar'); }
+          } catch { /* reintenta en el siguiente pulso */ }
+        }, 10000);
+        return;
+      }
+      if (accOut) accOut.textContent = `${nombre} · rc=${r.rc ?? '—'} · ${r.duracion_s ?? '—'}s\n${String(r.salida || '').slice(-4000)}`;
+      if (accState) accState.textContent = r.ok ? 'terminado' : 'con error (ver salida)';
+    } catch (e) { if (accState) accState.textContent = e.code || e.message; if (accOut) accOut.textContent = `${e.code || ''} ${e.message || ''}`; }
+  }));
 }
 
 function state_text(el) { if (el) el.textContent = 'sin dato'; }

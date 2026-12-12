@@ -216,7 +216,7 @@ export function render(ctx) {
           </details>
           <details class="sess-audit" style="margin-top:10px">
             <summary>Comparar con el backup (auditoría bajo demanda)</summary>
-            <p class="tiny dim">Fuente: <span class="mono-s">TGD_Backup_6d180731_normal.zip</span> · sha <span class="mono-s">37503833…</span>. Es <strong>deriva acumulada</strong>, no progreso gobernado: no se mezcla con el flujo. Muestra acotada, sin snapshots.</p>
+            <p class="tiny dim">Fuente: el backup disponible — nombre, tamaño y sha reales se leen del archivo al comparar (abajo), nunca de un texto fijo. Es <strong>deriva acumulada</strong>, no progreso gobernado: no se mezcla con el flujo. Muestra acotada, sin snapshots.</p>
             <div class="row"><button type="button" class="chip-btn" id="session-backup-diff">comparar ahora</button><span class="mono-s dim" id="session-backup-state"></span></div>
             <div id="session-backup-result" data-testid="session-backup-result"></div>
           </details>
@@ -307,6 +307,7 @@ export function mount(host, ctx) {
   let module = 'all';
   let q = '';
   let pageSize = 60;
+  let winLimit = 600;
   let seen = new Set();
   let fingerprint = '';
   let alerts = loadAlerts();
@@ -626,8 +627,9 @@ export function mount(host, ctx) {
       li.addEventListener('click', () => selectEvent(li.dataset.ev));
       li.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selectEvent(li.dataset.ev); } });
     });
-    moreBtn.hidden = all.length <= pageSize;
-    moreState.textContent = all.length > pageSize ? `mostrando ${shown.length} de ${all.length}` : '';
+    const hayMasVentana = (snap.total || 0) > (snap.events?.length || 0);
+    moreBtn.hidden = all.length <= pageSize && !hayMasVentana;
+    moreState.textContent = all.length > pageSize ? `mostrando ${shown.length} de ${all.length}` : (hayMasVentana ? `ventana de ${snap.events.length} agotada · hay ${fmtInt(snap.total)} construidos: «cargar más» amplía la ventana` : '');
   }
 
   function renderBranches() {
@@ -1208,13 +1210,20 @@ export function mount(host, ctx) {
     }
   }
 
-  async function load({ initial = false } = {}) {
+  async function load({ initial = false, ampliar = false } = {}) {
     // 600 eventos recientes bastan para la vista y el flujo; el total sigue
     // viniendo del snapshot. Pedir 8.000 bloqueaba el gateway y retrasaba las
-    // alertas (H-E6) varios segundos.
-    const s = await api.get('/api/session', { scope: ctx.scope, limit: 600 });
+    // alertas (H-E6) varios segundos: por eso la ventana amplia solo cuando
+    // el usuario agota la de 600 con «cargar más» (winLimit), nunca de inicio.
+    const s = await api.get('/api/session', { scope: ctx.scope, limit: winLimit });
     snap = s;
     fingerprint = s.fingerprint || fingerprint;
+    if (ampliar) {
+      // Todo lo amplio ya existia: se marca visto sin disparar alertas.
+      seen = new Set(s.events.map((e) => e.id));
+      renderAll();
+      return;
+    }
     if (initial) {
       seen = new Set(s.events.map((e) => e.id));
       updateLive(s);
@@ -1262,7 +1271,17 @@ export function mount(host, ctx) {
   severitySel.addEventListener('change', () => { severity = severitySel.value; pageSize = 60; renderEvents(); });
   moduleSel.addEventListener('change', () => { module = moduleSel.value; pageSize = 60; renderEvents(); });
   search.addEventListener('input', () => { q = search.value; pageSize = 60; renderEvents(); });
-  moreBtn.addEventListener('click', () => { pageSize += 60; renderEvents(); });
+  moreBtn.addEventListener('click', async () => {
+    if (pageSize + 60 <= (snap?.events?.length || 0)) { pageSize += 60; renderEvents(); return; }
+    if ((snap?.total || 0) > (snap?.events?.length || 0)) {
+      moreState.textContent = 'ampliando ventana al histórico construido…';
+      winLimit = 8000;
+      try { await load({ ampliar: true }); pageSize += 60; renderEvents(); }
+      catch (e) { moreState.textContent = e.code || e.message; }
+      return;
+    }
+    pageSize += 60; renderEvents();
+  });
 
   chatSend?.addEventListener('click', async () => {
     const texto = chatRequest?.value?.trim();

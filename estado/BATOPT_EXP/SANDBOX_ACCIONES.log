@@ -1,0 +1,5 @@
+[CONFORME] runner whitelist /api/actions/* en el gateway: validar (--sin-diario), proceso/cotejo, limpiar copias y regen ejecutan scripts gobernados fijos sin input del usuario ni SQL; accion desconocida 404 y regen sin script 501 honesto
+[CONFORME] paquete completo como job unico asincrono (202, un solo job, 409 si hay otro) con estado y cola de log en GET /api/actions/estado; spawn de tgd_package.py sin pasar por la BD
+[CONFORME] Vista Motor: seccion Mantenimiento por script con los 5 botones, salida visible y polling de estado del paquete cada 10s; node --check en ambos archivos
+[CONFORME] ensayo en copia del slice ACCIONES (lane frontend)
+BATERIA sandbox ACCIONES: 3/3 conformes

@@ -18,12 +18,12 @@ ANTES de hacer NADA:
 
 ## Estado vivo (medido al cierre 2026-12-12 tarde)
 
-- GSH `1c2169084df16b193579a293be621fe8c3b310e9c74e2a264ad8e993ea4b78f1`
-  (changeset 2557) · validate **73/73 VERDE** · batería **118/118** en el
-  paquete completo FINAL34.
-- Molde vigente: **molde24** (#2557, génesis REAL30 73/73). Zip instalable
-  listo en disco: `TGD_Audit_Package_v6.zip` (27.304.784 B, sha256
-  `87cc380880b7…`), posterior al último molde — `paquete_listo` en OK.
+- GSH `76a1bbf1a2e9ed71d45e1b68c3af6b4e6f33036d6df228931713523235e8faca`
+  (changeset 2560) · validate **73/73 VERDE** · batería **118/118** en el
+  paquete completo FINAL35.
+- Molde vigente: **molde25** (#2560, génesis REAL31 73/73). Zip instalable
+  listo en disco: `TGD_Audit_Package_v6.zip` (27.348.763 B, sha256
+  `37a412b9098d…`), posterior al último molde — `paquete_listo` en OK.
   Toda actualización de motor/frontend exige molde + reempaquetado.
 - Checklist del proceso (`01_Motor_SSoT\tgd_proceso.py`): incluye
   `paquete_listo`, `herencia_molde` (97/97) y **`cotejo_registro`** —
@@ -40,6 +40,13 @@ ANTES de hacer NADA:
   Auditoría declara reconstruibles visibles, total en BD (2.855+) y
   último hallazgo registrado. Nada se borró: la ventana es el límite
   pedido (600/paginación 60), no pérdida de datos.
+- **Actualización automática y por script**: refresco suave cada 30 s en
+  todas las vistas (con guardas: foco/drawer/pestaña) y panel
+  «Mantenimiento por script» en la Vista Motor — botones validar,
+  proceso+cotejo, limpiar copias, regenerar vistas y **generar el paquete
+  completo** (job asíncrono con estado, verificado en vivo con FINAL35).
+  Auditoría por módulo:
+  `estado\HQ_234\AUDITORIA_FRONTEND_MODULOS.md`.
 - **Sandbox y limpieza**: el sandbox corre en copia antes de cada slice
   (esas copias en TEMP son su evidencia). La limpieza de copias viejas
   es con `tgd_proceso.py --limpiar-copias` (umbral **≥1 día**); las del

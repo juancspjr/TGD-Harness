@@ -3,11 +3,11 @@
    bóveda                  : 60 patrones activos, generación 1 (compilada ANTES de vaciar; chequeo ⑦ VERDE)
    clave raíz del origen   : AUSENTE del núcleo (verificada byte a byte, leída del propio paquete)
    clave raíz del núcleo   : nueva, os.urandom(32), POR CANAL SEPARADO (no viaja en el zip ni en el código; el adoptante la exporta):
-   TGD_CLAVE_RAIZ=9e8eb318caa16c0c2008a29be6e75c68c3c0439642c73715d35050800255cec1
+   TGD_CLAVE_RAIZ=d801da9cd6d7b728d44d89140364a4c99636f860c7a46e7a8ed65b064777dc78
    datos del proyecto      : 0 filas en tablas gobernadas; diarios limpios (1 changeset de fundación)
    sembradores del taller  : EXCLUIDOS (tgd_init/tgd_seed_data/tgd_apply_change no viajan — NEW-E)
    rastro del taller       : 0 prefijos ADR-0/PDR-0 en los archivos del núcleo (excepción documental: ADR-017/018 como autorización de la capa, NEW-E)
    pliego del núcleo       : Skill + bóveda + tgd_memory + tgd_memory_compiler + tgd_evolve + README_MICROTEST BAJO FIRMA (NEW-L extendido, P18)
    validador sobre el núcleo: VEREDICTO: ROJO — 47/73 verificaciones conformes, 26 defecto(s) bloqueante(s) — NEW-01/02/03 en VERDE; checks de datos ROJO por diseño hasta el onboarding (DEUDA-H20 revisada)
-   salida                  : 04_Evidencia_Correcciones\onboarding\TGD_Core_Evolution.zip (643552 bytes)
-   NUCLEO_ORIGEN_SHA256    : 7fa1a83432bf43acdbaf7ebde106616452ee9b3592f77fc494c8b05b6385b96f (publicar por CANAL SEPARADO — META-4)
+   salida                  : 04_Evidencia_Correcciones\onboarding\TGD_Core_Evolution.zip (643550 bytes)
+   NUCLEO_ORIGEN_SHA256    : f6c275ec7fd00d275bb740564d6045c1e283407f653515c9f279f262bdcd0787 (publicar por CANAL SEPARADO — META-4)
