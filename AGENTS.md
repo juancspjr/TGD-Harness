@@ -18,8 +18,8 @@ ANTES de hacer NADA:
 
 ## Estado vivo (medido al cierre 2026-12-12 tarde)
 
-- GSH `42d465b84e196be0cac4c8c4f976b159d59c7309f639faff86f6a79ca103d341`
-  (changeset 2580) · validate **73/73 VERDE** · batería **118/118** en el
+- GSH `b5268a94faa49be41b6f99714562a028788206fafb1000cea964f645907d6757`
+  (changeset 2581) · validate **73/73 VERDE** · batería **118/118** en el
   paquete completo FINAL39.
 - Molde vigente: **molde29** (#2579, génesis REAL35 73/73). Zip instalable
   listo en disco: `TGD_Audit_Package_v6.zip` (27.567.493 B, sha256
@@ -38,6 +38,9 @@ ANTES de hacer NADA:
 - **¿Son necesarios todos los procesos?** Auditoría medida en
   `estado\HQ_234\AUDITORIA_NECESIDAD.md` (ADR-HQ-AUDITORIA-NECESIDAD #2580):
   núcleo necesario en uso; periferia cara, poco ejercitada o dormida declarada.
+  Forense ampliada en `AUDITORIA_FORENSE.md` (#2581): el cuello es `_copia()`
+  (120 llamadas/batería); el 94 % del diario VERDE no aporta novedad pero está
+  anclado al manifiesto. Toda poda futura sigue **PAT-PROC-PODA-001**.
 - **Eventos vivos**: decisiones y checks vuelven a aparecer en Sesión y
   Flujo — se alimentan de la tabla `decisions` y del último `FINAL*.log`
   real, con representantes garantizados en la ventana (nada retirado).

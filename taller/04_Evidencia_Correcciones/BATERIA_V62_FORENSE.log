@@ -1,0 +1,5 @@
+[CONFORME] PODA-SEGURA: criterio de ruido declarado y medido (94.28% de defect_log sin novedad ni transicion) con su ancla de manifiesto como limite de poda
+[CONFORME] cuello de botella confirmado en las copias: 120 _copia() en bateria, _copia real 8.85s (n=1) vs copytree 2.62s y hardcopy historico 1.477s (BATOPT_DIAG E2); la BD sola copia en 0.04s
+[CONFORME] 34 hipotesis analizadas con veredicto en estado/HQ_234/AUDITORIA_FORENSE.md; raiz inventariada (35 zips 463MB, 98 spec sueltos, git 8280 entradas) sin borrar nada en esta tanda
+[CONFORME] ensayo en copia del slice FORENSE con PAT-PROC-PODA-001 (lane motor)
+BATERIA sandbox FORENSE: 3/3 conformes

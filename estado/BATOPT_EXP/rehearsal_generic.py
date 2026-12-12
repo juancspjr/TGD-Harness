@@ -42,7 +42,8 @@ def run(raiz, args):
 
 logp = snap / "04_Evidencia_Correcciones" / cfg["proof_log"]
 logp.parent.mkdir(parents=True, exist_ok=True)
-logp.write_text("[CONFORME] ensayo en copia (veredicto al cierre)\n", encoding="utf-8")
+_marca = cfg.pop("_prueba_marca", None)
+logp.write_text((f"[CONFORME] {_marca}\n" if _marca else "") + "[CONFORME] ensayo en copia (veredicto al cierre)\n", encoding="utf-8")
 G.proof = lambda nombre: sha(snap / "04_Evidencia_Correcciones" / nombre)
 spec = G.build_spec(key, cid, gsh, cfg)
 sp = TGD / f"estado/BATOPT_EXP/spec_{key}_ensayo.json"

@@ -207,3 +207,13 @@ registra la respuesta medida (informe `estado/HQ_234/AUDITORIA_NECESIDAD.md`): n
 son igualmente necesarios ? nucleo necesario en uso, periferia cara/poco ejercitada/dormida y ceremonia
 revisable, con numeros de uso y coste por capa. Sin molde ni repaquete (no cambia motor/frontend;
 paquete_listo sigue OK).
+
+## Actualizacion 2026-12-12 (tarde 7) ? auditoria forense + patron de poda (#2581)
+
+GSH vivo: `b5268a94faa49be41b6f99714562a028788206fafb1000cea964f645907d6757` (changeset 2581) ? validate **73/73 VERDE** ? sin molde/repaquete (solo decision + patron).
+
+- **AUDITORIA_FORENSE.md** (estado/HQ_234): 34 hipotesis con veredicto medido sobre las previas (BATOPT_DIAG E2).
+- **Ruido**: criterio declarado (sin novedad ni transicion). defect_log: 78334 filas, 4477 primeras apariciones, **0 transiciones**, 94.28% sin novedad; pero anclado al manifiesto (tgd_checks_v2 hasta_id) -> poda solo con reanclaje + equivalencia.
+- **Cuello**: _copia() 120 llamadas en bateria; copytree hoy 2.62s, _copia real 8.85s (n=1, varianza), hardcopy dic-10 1.477s; BD 50MB copia en 0.04s (dominan operaciones por fichero: 2213 ficheros/94.7MB). Re-medir A/B antes de optimizar.
+- **Raiz**: 35 zips (463MB), 98 spec_*.json, git 8280 entradas (estado 6971). Clasificados podables fuera de gobernanza tras verificar referencias; nada borrado en esta tanda.
+- **PAT-PROC-PODA-001 registrado** (forma_procedimiento activa): telemetria -> equivalencia en copia -> negativa que dispara -> reversion probada, con battery_proof PODA-SEGURA. Ninguna poda sin recorrerlo.
