@@ -71,6 +71,7 @@ export function mount(host) {
       fila('módulos del motor', `${fmtInt(r.modulos)} (${fmtInt(r.nominal || 0)} con caso nominal · ${fmtInt(r.clausura || 0)} por clausura · ${fmtInt(r.entrypoint || 0)} entrypoint)`),
       fila('checks del gate', `${fmtInt(r.checks || 0)} (${(r.checks_solo || []).length} con caso --solo: ${(r.checks_solo || []).join(', ') || '—'}; el resto vía validate completo)`),
       fila('criterios clasificados', `${fmtInt(r.criterios || 0)} · sin runner (advertencia): ${esc((r.criterios_sin_runner || []).join(', ') || '—')}`),
+      fila('criterios por clase', Object.entries(c.criterios_por_clase || {}).map(([k, v]) => `${k} ${fmtInt(v)}`).join(' · ') || 'sin clases'),
     ].join('');
     if (cobState) cobState.textContent = 'mapa generado por tgd_cobertura';
   }).catch(() => {

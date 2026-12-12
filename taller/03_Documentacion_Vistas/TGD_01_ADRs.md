@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `2aa63c2a607f04b569d360b38f906731965e596e20802fe273aef9baa39fb159` · 315 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `3ddfb2e3d670b3ab18a334c681539263686a1f2a9dc047f6684e43b030c8c824` · 317 registros · 199 criterios verificables
 
 ## Índice
 
@@ -178,6 +178,7 @@
 | ADR-HQ-FORMS-B3 | Forma registrada para finding_revision (las revisiones B3 ya tienen canon) | accepted | 0 |
 | ADR-HQ-FORMS-REWIRE | Formas registradas para capability_rewire y capability_elements_ref (sin unidades huerfanas) | accepted | 0 |
 | ADR-HQ-FRESCO-DB | Base fresca: derivación FK-segura y micro-test autocontenido (DIAG/H06) | accepted | 0 |
+| ADR-HQ-FRONT-COBERTURA | Cobertura por clase visible en la Vista Motor (lane frontend, primera variedad real de ocupacion) | accepted | 0 |
 | ADR-HQ-FRONTEND-CICLO | Frontend y flujo en vivo: campos declarados, aristas explicadas y movimiento real | accepted | 0 |
 | ADR-HQ-GO-DERIVA | Grafo: derivar la arista usa tgd_go_extract -> tgd_common (OBS-2 tras #2160) | accepted | 0 |
 | ADR-HQ-GO-EXTRACTOR | Extractor Go stdlib en canary: items/imports/hash de superficie para dominios no-Python | accepted | 0 |
@@ -214,6 +215,7 @@
 | ADR-HQ-MOLDE-SYNC-BATOPT21B | Molde21 con paquete_listo en UTC (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT22 | Molde19 ciclos 4-5: JEV permanente, B3 completo y superficie Motor (hijo fresco 72/72) | superseded | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT22B | Molde22 con mapa C4 completo y solape real (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT23 | Molde23 nucleo resincronizado (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT3 | Molde re-sincronizado tras Rust (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT5 | Molde re-sincronizado tras JEV-CFG/honestidad (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
@@ -1815,6 +1817,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** En una base recién fundada (hijo sin sembrar) el motor vivo abortaba: derivar_grafo insertaba entities con ref_decision ADR-030/ADR-033 y aristas autoriza desde esos ADR sin comprobar existencia en ESTA base (IntegrityError FK y DEP_ENDPOINT_UNDECLARED en el micro-test de instalación, medido en sandbox de hijo fresco). Fix en tgd_graph: _ref_decision() devuelve la ref solo si la decisión existe aquí; las aristas autoriza de registro y de contract_sync solo se emiten con origen declarado. En el taller (ADR-030/033 presentes) el comportamiento es idéntico. Fix en tgd_microtest_f11: tras su fundación en el sandbox registra Parte 0 y T.11/T.12 de F22-Q-V9 (ids MT-P0/MT-T11, en la copia desechable) para que DIAG-VERIFIED/GATE-PLAN no regresen en bases frescas sin hallazgos de la fase. Sandbox: hijo fresco ok_global=true sin regresión; copia del taller fundación/legítimo commit y 9/9 ataques (SPEC-ANCLA pre-amend = drift interim del propio fix).
 
+## ADR-HQ-FRONT-COBERTURA — Cobertura por clase visible en la Vista Motor (lane frontend, primera variedad real de ocupacion)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** La Vista Motor mostraba de la cobertura solo el total y la lista de sin runner; el mapa de criterios (319) tiene cinco clases con conteos que la superficie no exponia. Este slice las publica: /api/cobertura suma criterios_por_clase (conteo directo del mapa de tgd_cobertura) y la vista los pinta como fila propia. Ademas es la primera declaracion de ocupacion con lane frontend en la historia: el tooling ahora toma el conjunto de los extras del slice (nodos propios) en vez de los primeros diez globales, asi que la variedad de carriles nace de trabajo real sin colisionar con la declaracion motor vigente ? el benchmark de solape real deja de ser degenerado por construccion y pasa a medir variedad verdadera (su prevalencia seguira en 0 hasta que dos lanes se solapen de verdad, declarado en su nota).
+
 ## ADR-HQ-FRONTEND-CICLO — Frontend y flujo en vivo: campos declarados, aristas explicadas y movimiento real
 
 **Estado:** accepted · **Fecha:** 2026-12-07 · **Dominio:** arquitectura
@@ -2038,6 +2046,12 @@ CREATE TABLE pattern_absorptions (
 **Decisión.** El criterio SUPERSEDE_MISSING (advertencia) no tenia runner: el mapa C4 lo clasifico sin emisor y al construirle su check el veredicto fue inmediato ? 4 decisiones aceptadas declaran superseder a otra que sigue accepted sin replaced_by (ADR-043 sobre PDR-041, ADR-058 sobre ADR-023, ADR-HSM-ENTORNO-UMBRAL-1261 sobre ADR-022, ADR-SUPERSEDE-TECHO-155 sobre ADR-TECHO-TRAZ-147). Este slice gobierna las dos piezas: (1) el runner check_supersede_consistente en tgd_capability_check (registro bidireccional supersedes<->replaced_by, check 73 del gate), ejercitado por P56 (la inconsistencia plantada hace ROJO y el espejo la baja); (2) la reparacion de los 4 pares por la via de retiro que la propia op de decisiones ya gobernaba (mismo contenido intacto, estado superseded, replaced_by=la sustituta accepted que ya declaraba el supersede). Sin reescribir texto de ninguna decision: solo se completa el ciclo de vida que quedo a medias. Con esto el conjunto advertencia sin runner queda vacio (P54 actualizado a registro dinamico de checks). Techo de tgd_battery_f11d declarado en 86000B/44 exports en este slice (84378B/43 medidos con P54-P56). Las tres filas pre-firma (firmantes NULL) se retiran firmadas por los autores de la sustituta: la op excluye proponente/evaluador de la comparacion de contenido solo cuando la fila original carece de ambos (la guarda de sustituta aceptada no cambia).
 
 **Nota de enmienda.** Correccion de identidad: titulo duplicado con ADR-HQ-MOLDE-SYNC-BATOPT19 por transformacion silenciosa del script de molde (cuarto caso); se sustituye sin tocar el contenido tecnico (nucleo ya sincronizado y probado en genesis REAL28).
+
+## ADR-HQ-MOLDE-SYNC-BATOPT23 — Molde23 nucleo resincronizado (hijo fresco 73/73, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras el slice FRONT (#2551: cobertura por clase en la ruta y la Vista Motor, con la primera ocupacion de lane frontend de la historia ? el benchmark de solape real ya muestra 2 pares (actor,lane) con trabajo verdadero). Overlay completo de los modulos vivos del motor (97) + frontend vivo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT29_REAL, nunca el hijo real): instalacion fresca rc=0, validate del hijo fresco 73/73 VERDE (gsh hijo d593e23e13a7...). Tras este changeset se corre el empaquetado completo, que deja el zip instalable posterior a este molde con paquete_listo en OK. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
 
 ## ADR-HQ-MOLDE-SYNC-BATOPT3 — Molde re-sincronizado tras Rust (hijo fresco 72/72, sin encender hijos)
 

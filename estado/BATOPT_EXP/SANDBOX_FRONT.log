@@ -1,7 +1,4 @@
-[CONFORME] App.tsx: componentes~2 hooks~2 runes~0 tags~0 (esperado comp>=2 hooks/runes>=2)
-[CONFORME] Panel.svelte: componentes~1 hooks~0 runes~2 tags~0 (esperado comp>=1 hooks/runes>=2)
-[CONFORME] Panel.vue: componentes~1 hooks~2 runes~0 tags~0 (esperado comp>=1 hooks/runes>=2)
-[CONFORME] index.astro: componentes~1 hooks~2 runes~0 tags~1 (esperado comp>=1 hooks/runes>=1)
-[CONFORME] Panel.jsx: componentes~1 hooks~2 runes~0 tags~0 (esperado comp>=1 hooks/runes>=2)
-[CONFORME] patron extractor por framework viable con regex stdlib en muestras por construccion (limitacion: sin AST real, JSX/langs complejos degradan)
-BATERIA sandbox frontproto: 2/2 conformes
+[CONFORME] el conjunto de ocupacion del tooling ahora sale de los extras del slice (nodos propios) y no de los primeros 10 globales: la variedad por lane puede nacer sin colisionar con la declaracion vigente de otro lane
+[CONFORME] /api/cobertura publica criterios_por_clase (conteo por clase del mapa de 319) y la Vista Motor lo muestra como fila propia; node --check en server.mjs y motor.mjs
+[CONFORME] ensayo en copia del slice FRONT (lane frontend real en la ocupacion de su spec)
+BATERIA sandbox FRONT: 2/2 conformes

@@ -2,13 +2,13 @@
 
 > README dinámico: lo regenera P9 (Generador de README) desde el SSoT tras cada cambio estructural (PDR-005). No se escribe a mano ni envejece.
 >
-> GLOBAL_STATE_HASH: `2aa63c2a607f04b569d360b38f906731965e596e20802fe273aef9baa39fb159`
+> GLOBAL_STATE_HASH: `3ddfb2e3d670b3ab18a334c681539263686a1f2a9dc047f6684e43b030c8c824`
 
 El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`, ADR-010). La tríada documental, el README y los diagramas son vistas regeneradas por script; la coherencia no se declara, se calcula.
 
 ## Estado del sistema
 
-- Decisiones Nivel 1: **589** (315 ADRs · 273 PDRs)
+- Decisiones Nivel 1: **591** (317 ADRs · 273 PDRs)
 - Criterios verificables con código estable: **319**
 - Procesos en el DFD: **41** · Almacenes D1–D9: **29**
 - Flujos activos (rutas): **101** · Átomos del diccionario: **170**
@@ -127,7 +127,7 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `invocations.mjs` | 32 | 2 | — |
 | `needs_state.mjs` | 44 | 2 | — |
 | `registry.mjs` | 63 | 4 | — |
-| `server.mjs` | 207 | 13 | — |
+| `server.mjs` | 208 | 13 | — |
 | `session.mjs` | 216 | 6 | — |
 | `text.mjs` | 7 | 1 | — |
 | `zip.mjs` | 54 | 1 | — |

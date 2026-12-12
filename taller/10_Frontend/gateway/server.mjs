@@ -429,7 +429,10 @@ export function createServer() {
       if (p === '/api/cobertura') {
         const c = await runPythonCobertura();
         if (!c.ok) return json(res, 503, { ok: false, code: 'COBERTURA_NO_DISPONIBLE', detalle: c.error }, origin);
+        const _clases = {};
+        for (const _d of Object.values(c.data.criterios || {})) _clases[_d.clase] = (_clases[_d.clase] || 0) + 1;
         return json(res, 200, { ok: true, scope: scopeOf(url), resumen: c.data.resumen,
+                                 criterios_por_clase: _clases,
                                  criterios_sin_runner: c.data.resumen?.criterios_sin_runner || [] }, origin);
       }
       if (p === '/api/process-coverage') {

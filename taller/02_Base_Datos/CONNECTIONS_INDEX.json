@@ -1880,6 +1880,13 @@
    "alimenta_gate": false,
    "lectores": {},
    "lectores_gate": [],
+   "productor": "ocupacion:agente-hq62@fase62:frontend",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
    "productor": "ocupacion:agente-hq62@fase62:motor",
    "tipo": "clave_ssot_meta"
   }
@@ -1899,8 +1906,8 @@
  "generado_por": "tgd_connections_index.py",
  "resumen": {
   "alimenta_gate": 39,
-  "productores": 166,
-  "sin_gate": 127
+  "productores": 167,
+  "sin_gate": 128
  },
  "umbral_grandfathering": {
   "changeset_id": 257,
