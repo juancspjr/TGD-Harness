@@ -185,3 +185,17 @@ GSH vivo: `6aff55b12a1c9ef40f99943cdcabf7dd0825907a9ad87f5447adfa3a040708e2` (ch
 - **ATLAS #2571**: leyenda declara capas=nodos derivados vs decisiones en BD; _sinGuia impide que el tour reaparezca tras refresco suave. (Log ATLASDEN: BATERIA_V62_ATLAS.log ya estaba anclado en #2155 y fue restaurado intacto.)
 - **Molde27 #2572**: genesis REAL33 73/73 (hijo 3971deaa...). FINAL37 por boton rc=0.
 - Residual declarado: el % aprox por bitacora apenas se movio en FINAL37 (la salida de tgd_package va buffereada al pipe); los segundos transcurridos si son exactos. Mejora siguiente posible: lanzar con -u (unbuffered).
+
+## Actualizacion 2026-12-12 (tarde 5) ? decisiones/checks vivos + Flujo sin falso vencido + hijo actualizado (#2573-#2579)
+
+GSH vivo: `4ce63de5922e05492374ba739cbd26ed720e6b02250a7cfff73d9226a5e15773` (changeset 2579) ? validate **73/73 VERDE** ? paquete FINAL39
+**118/118 por boton** (rc=0, 1546s) ? zip `27567493B` sha `ab344c048b8c36412a74b9c0f900b2f92f50ab27b163dc549b8b9b284e3c760e` (posterior a molde29 #2579).
+
+- **Diagnostico (medido)**: en la ventana de 600 eventos habia decision=0 y check=0 (totales 524/10 historicos fuera del corte). Causas: branches solo de audit_reasoning historico; checks solo de 9 evidencias viejas; decisiones nuevas y corridas nuevas nunca entraban. No se retiro nada: se alimento cada mecanismo.
+- **EVENTOS #2573 + FIXREP #2576**: ultimas 400 decisiones de tabla como eventos con branch (ts = fecha+mediodia UTC declarado), ultimo FINAL*.log como check vigente (busca en ambas evidencias), representantes top-up a 3 por tipo en ventana. Verificado en vivo: ventana600 decision=3 check=3, check = FINAL37 (118/118).
+- **FLOW #2574**: la tira deriva de fuentes vivas: validate por ultima audit_sessions (gsh_al_cierre vs vivo; VERDE sesion vigente medido, adios falso vencido), baterias por ultimo FINAL (118/118), drill vencido declarado con su orden. El vencido de la captura era artefacto VALIDATE_FINAL_V62.json de otro GSH + PACKAGE_FINAL.out congelado (105/105): fuentes que nadie regeneraba.
+- **UNBUF #2575**: paquete con -u; el % por bitacora se movio 5->57 en FINAL39 (la bateria interna bufferiza el resto; segundos exactos siempre).
+- **FIXHIJO #2578**: HIJO-VERIFIED se reconoce a si mismo (LLAVE_HIJO.txt+SEMILLA_V3.json; el padre no los tiene y su ruta 08_Hijo sigue intacta). Sandbox fiel con check=True en ambos contextos.
+- **Molde28 #2577 + Molde29 #2579**: genesis REAL34/REAL35 73/73.
+- **Hijo real ACTUALIZADO** (orden expresa): respaldo prev_20261212 (original) y prev_molde26 intactos; reinstalado fresco desde molde29 en TGD_NUEVO_PROYECTO: INSTALAR rc=0, microtest 9/9, refuerzos VERDE, **validate 73/73 VERDE en su raiz (gsh 38d463bd...)**, llave nueva en destino. **NO encendido** (7432/7434 sin listener): encenderlo sigue esperando orden.
+- Log BATERIA_V62_ATLAS.log (#2155) restaurado intacto tras sobrescritura accidental (git checkout; sin linea en git status).

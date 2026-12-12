@@ -2,7 +2,7 @@
 
 > Este documento describe `tgd_core.db`, la fuente única de verdad del Taller 3.0. Se genera desde la propia base (ADR-010): el esquema se lee con PRAGMA, no se recuerda de memoria.
 >
-> GLOBAL_STATE_HASH: `6aff55b12a1c9ef40f99943cdcabf7dd0825907a9ad87f5447adfa3a040708e2`
+> GLOBAL_STATE_HASH: `4ce63de5922e05492374ba739cbd26ed720e6b02250a7cfff73d9226a5e15773`
 
 ## El paradigma
 
@@ -21,7 +21,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 
 ## Esquema — tablas y columnas
 
-### `audit_findings` — 2873 fila(s)
+### `audit_findings` — 2880 fila(s)
 
 
 
@@ -53,7 +53,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | contenido | TEXT | — |
 | referencia | TEXT | — |
 
-### `audit_sessions` — 3244 fila(s)
+### `audit_sessions` — 3258 fila(s)
 
 
 
@@ -93,7 +93,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | pasada | INTEGER | — |
 | id_padre | INTEGER | — |
 
-### `cache_access` — 19 fila(s)
+### `cache_access` — 21 fila(s)
 
 
 
@@ -185,11 +185,11 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | capability_id | TEXT | PK |
 | op | TEXT | PK |
 
-### `changeset_outcome` — 2490 fila(s) al render de esta vista
+### `changeset_outcome` — 2497 fila(s) al render de esta vista
 
 denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin consulta de memoria (ADR-019; diario del juez). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
-### `changeset_spec` — 2408 fila(s)
+### `changeset_spec` — 2415 fila(s)
 
 
 
@@ -200,7 +200,7 @@ denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin con
 | spec_json | TEXT | — |
 | ts | TEXT | — |
 
-### `changesets` — 2572 fila(s) al render de esta vista
+### `changesets` — 2579 fila(s) al render de esta vista
 
 transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -219,7 +219,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | bytes | INTEGER | — |
 | finding_id | TEXT | — |
 
-### `checkpoint_blocks` — 6129 fila(s)
+### `checkpoint_blocks` — 6154 fila(s)
 
 
 
@@ -239,7 +239,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | policy_ref | TEXT | — |
 | created_at | TEXT | — |
 
-### `checkpoint_coverage` — 6135 fila(s)
+### `checkpoint_coverage` — 6160 fila(s)
 
 
 
@@ -303,7 +303,7 @@ criterios verificables con código estable, por decisión
 | firma | TEXT | — |
 | firmada_en | TEXT | — |
 
-### `decisions` — 611 fila(s)
+### `decisions` — 618 fila(s)
 
 Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 
@@ -321,7 +321,7 @@ Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 | proponente_id | TEXT | — |
 | evaluador_id | TEXT | — |
 
-### `defect_log` — 78042 fila(s) al render de esta vista
+### `defect_log` — 78334 fila(s) al render de esta vista
 
 observaciones del juez (diario; crece con cada validación). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -341,7 +341,7 @@ observaciones del juez (diario; crece con cada validación). Contador vivo recal
 | recibo | TEXT | — |
 | estado | TEXT | — |
 
-### `dependencies` — 2076 fila(s)
+### `dependencies` — 2083 fila(s)
 
 grafo de impacto: aristas tipadas autoriza/implementa/valida/afecta/deriva; decaen con estado/motivo (event sourcing, ADR-015), jamás DELETE físico
 
@@ -451,7 +451,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | estado | TEXT | — |
 | motivo | TEXT | — |
 
-### `graph_derivations` — 293 fila(s)
+### `graph_derivations` — 298 fila(s)
 
 
 
@@ -465,7 +465,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | detalle | TEXT | — |
 | ts | TEXT | — |
 
-### `impact_analyses` — 63151 fila(s)
+### `impact_analyses` — 64558 fila(s)
 
 
 
@@ -696,7 +696,7 @@ almacenes D1–D9 y particiones de D4, con escritor único
 | motivo | TEXT | — |
 | fecha | TEXT | — |
 
-### `tasks` — 2389 fila(s)
+### `tasks` — 2396 fila(s)
 
 
 
@@ -2258,15 +2258,18 @@ erDiagram
 | ADR-HQ-DRILL-FRESH | N-DRILL-EDAD | autoriza | active |
 | ADR-HQ-DRILL-FRESH | tgd_taller_write | autoriza | active |
 | ADR-HQ-ENCODING-CHECK | tgd_taller_write | autoriza | active |
+| ADR-HQ-EVENTOS-VIVOS | tgd_taller_write | autoriza | active |
 | ADR-HQ-EXTRAER-HASH | tgd_taller_write | autoriza | active |
 | ADR-HQ-EXTRAER-TREE | tgd_taller_write | autoriza | active |
 | ADR-HQ-FAM-OVERLAP | tgd_taller_write | autoriza | active |
 | ADR-HQ-FAM-PARALELAS | tgd_taller_write | autoriza | active |
 | ADR-HQ-FIXH9-CANCELAR | tgd_taller_write | autoriza | active |
+| ADR-HQ-FIXREP-EVENTOS | tgd_taller_write | autoriza | active |
 | ADR-HQ-FLOW-BASELINE | tgd_taller_write | autoriza | active |
 | ADR-HQ-FLOW-BATTERY97 | tgd_taller_write | autoriza | active |
 | ADR-HQ-FLOW-CLARO | tgd_taller_write | autoriza | active |
 | ADR-HQ-FLOW-UX | tgd_taller_write | autoriza | active |
+| ADR-HQ-FLOW-VIVO | tgd_taller_write | autoriza | active |
 | ADR-HQ-FLUJO-ACTUALIZADO | tgd_taller_write | autoriza | active |
 | ADR-HQ-FORMS-B3 | tgd_taller_write | autoriza | active |
 | ADR-HQ-FORMS-REWIRE | tgd_taller_write | autoriza | active |
@@ -2279,6 +2282,7 @@ erDiagram
 | ADR-HQ-HANDOFF-HEAD | tgd_taller_write | autoriza | active |
 | ADR-HQ-HASH-STREAM | tgd_taller_write | autoriza | active |
 | ADR-HQ-HIJO-ASISTENTE | tgd_taller_write | autoriza | active |
+| ADR-HQ-HIJO-SELFRECONOCIDO | tgd_taller_write | autoriza | active |
 | ADR-HQ-HONESTIDAD-CHECKS | tgd_taller_write | autoriza | active |
 | ADR-HQ-IMPACT-1PASS | tgd_taller_write | autoriza | active |
 | ADR-HQ-JEV-CONFIG | tgd_taller_write | autoriza | active |
@@ -2317,6 +2321,8 @@ erDiagram
 | ADR-HQ-MOLDE-SYNC-BATOPT25 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT26 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT27 | tgd_taller_write | autoriza | active |
+| ADR-HQ-MOLDE-SYNC-BATOPT28 | tgd_taller_write | autoriza | active |
+| ADR-HQ-MOLDE-SYNC-BATOPT29 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT3 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT5 | tgd_taller_write | autoriza | active |
@@ -2349,6 +2355,7 @@ erDiagram
 | ADR-HQ-PAQFIX-PROSA | tgd_taller_write | autoriza | active |
 | ADR-HQ-PAQUETE-CANCELAR | tgd_taller_write | autoriza | active |
 | ADR-HQ-PAQUETE-LISTO | tgd_taller_write | autoriza | active |
+| ADR-HQ-PAQUETE-UNBUF | tgd_taller_write | autoriza | active |
 | ADR-HQ-PATRONES-ABSORB | tgd_taller_write | autoriza | active |
 | ADR-HQ-PATRONES-JEV | tgd_taller_write | autoriza | active |
 | ADR-HQ-PATRONES-TABLA | tgd_taller_write | autoriza | active |
@@ -6768,6 +6775,13 @@ erDiagram
 | 2570 | HIJO: /api/actions/hijo copia instalador a staging HIJO_FRESCO_<ts> y corre la genesis sin encender servidores | 7 | aplicado | `195f7fdbd3… → c7eee5d4de…` |
 | 2571 | ATLAS: leyenda con denominador BD declarado + _sinGuia en el refresco suave (tour no reaparece) | 7 | aplicado | `c7eee5d4de… → 43b5537887…` |
 | 2572 | BATOPT molde27: nucleo con FRONT (#2551); genesis REAL29 73/73 | 3 | aplicado | `43b5537887… → 6aff55b12a…` |
+| 2573 | EVENTOS: decisiones de tabla + bateria vigente como eventos decision/check con representantes en ventana | 6 | aplicado | `6aff55b12a… → a698a6f22c…` |
+| 2574 | FLOW: metricas validate (sesion BD) y battery (ultimo FINAL) vivas en catalog.mjs; drill vencido declarado | 6 | aplicado | `a698a6f22c… → 06252eb66a…` |
+| 2575 | UNBUF: spawn del paquete con -u para bitacora en vivo y progreso creciente | 6 | aplicado | `06252eb66a… → 9fb2834370…` |
+| 2576 | FIXREP: top-up a 3 representantes decision/check y FINAL mas nuevo entre ambas evidencias | 6 | aplicado | `9fb2834370… → 07078ac52a…` |
+| 2577 | BATOPT molde28: nucleo con FRONT (#2551); genesis REAL29 73/73 | 3 | aplicado | `07078ac52a… → 870f69ee62…` |
+| 2578 | FIXHIJO: _resolver_hijos reconoce la raiz auto-hijo (LLAVE_HIJO.txt+SEMILLA_V3.json) y el hijo valida 73/73 en su sitio | 5 | aplicado | `870f69ee62… → 9ac189170b…` |
+| 2579 | BATOPT molde29: nucleo con FRONT (#2551); genesis REAL29 73/73 | 3 | aplicado | `9ac189170b… → 4ce63de592…` |
 
-Contadores al render: changesets **2572** · defect_log **78042** · views **16** · changeset_outcome **2490** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
+Contadores al render: changesets **2579** · defect_log **78334** · views **16** · changeset_outcome **2497** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
 

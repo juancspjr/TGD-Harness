@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `6aff55b12a1c9ef40f99943cdcabf7dd0825907a9ad87f5447adfa3a040708e2` · 337 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `4ce63de5922e05492374ba739cbd26ed720e6b02250a7cfff73d9226a5e15773` · 344 registros · 199 criterios verificables
 
 ## Índice
 
@@ -174,15 +174,18 @@
 | ADR-HQ-DICT-JSON | Registros JSON estructurados fuera de la amnistía de tokens del diccionario | accepted | 0 |
 | ADR-HQ-DRILL-FRESH | Frescura visible del drill de restauración con alerta a 90 días | accepted | 0 |
 | ADR-HQ-ENCODING-CHECK | Detector de encoding en el arbol: caza UTF-16/mojibake antes del falso negativo | accepted | 0 |
+| ADR-HQ-EVENTOS-VIVOS | Eventos vivos de decisiones y checks en Sesion (sin retirarlos: alimentarlos) | accepted | 0 |
 | ADR-HQ-EXTRAER-HASH | extraer_contrato reusa el hash AST cacheado (sin re-hashear) | accepted | 0 |
 | ADR-HQ-EXTRAER-TREE | extraer_contrato reusa el árbol AST cacheado (sin re-parsear) | accepted | 0 |
 | ADR-HQ-FAM-OVERLAP | Batería: familias f15/f16 solapadas con el pool (worker por PID) | accepted | 0 |
 | ADR-HQ-FAM-PARALELAS | Batería: familias f15/f16 en paralelo entre sí (solape con pool descartado por medido) | accepted | 0 |
 | ADR-HQ-FIXH9-CANCELAR | FIXH9: cancelar el paquete con guarda de plataforma (check54 limpio) | accepted | 0 |
+| ADR-HQ-FIXREP-EVENTOS | FIXREP: representantes completos y check desde el FINAL mas nuevo real | accepted | 0 |
 | ADR-HQ-FLOW-BASELINE | Baseline TALLER_WRITE con nombre canónico 10_Frontend/ (corrección de #2103) | accepted | 0 |
 | ADR-HQ-FLOW-BATTERY97 | Las 97 visibles en Flujo: cada prueba con su check, desde el artefacto de la corrida | accepted | 0 |
 | ADR-HQ-FLOW-CLARO | Flujo legible y veraz: etapas por defecto, strip con artefacto vencido declarado, rechazos traducidos | accepted | 0 |
 | ADR-HQ-FLOW-UX | Flujo entendible: intro guiada, evidencia a un clic y etiquetas llanas (solo presentación) | accepted | 0 |
+| ADR-HQ-FLOW-VIVO | Tira de Flujo viva: validate por sesion BD y bateria por ultimo FINAL (sin artefactos congelados) | accepted | 0 |
 | ADR-HQ-FLUJO-ACTUALIZADO | Etapas del flujo alineadas con la arquitectura vigente (tgd_deps, JEV, bateria telemetrica) + chip JEV en Sesion | accepted | 0 |
 | ADR-HQ-FORMS-B3 | Forma registrada para finding_revision (las revisiones B3 ya tienen canon) | accepted | 0 |
 | ADR-HQ-FORMS-REWIRE | Formas registradas para capability_rewire y capability_elements_ref (sin unidades huerfanas) | accepted | 0 |
@@ -194,6 +197,7 @@
 | ADR-HQ-HANDOFF-HEAD | Correcci?n gobernada de cabeceras de HANDOFF y HQ | accepted | 0 |
 | ADR-HQ-HASH-STREAM | Hashing canónico en streaming (mismos bytes, sin materializar el dump) | accepted | 0 |
 | ADR-HQ-HIJO-ASISTENTE | Asistente de hijo fresco por boton (genesis en staging, sin encender el hijo) | accepted | 0 |
+| ADR-HQ-HIJO-SELFRECONOCIDO | HIJO-VERIFIED se reconoce a si mismo (hijo instalado en su raiz, validate 73/73 en sitio) | accepted | 0 |
 | ADR-HQ-HONESTIDAD-CHECKS | Sin checks fabricados: CAP-02 derivado con artefacto real, Sesion sin check inventado y propuestas paginadas | accepted | 0 |
 | ADR-HQ-IMPACT-1PASS | IMPACT-EVIDENCE en una pasada (sets precargados, spec parseada una vez) | accepted | 0 |
 | ADR-HQ-JEV-CONFIG | Proveedor y modelo de JEV gobernados por meta; la llave solo por entorno | accepted | 0 |
@@ -231,6 +235,8 @@
 | ADR-HQ-MOLDE-SYNC-BATOPT25 | Molde25 nucleo resincronizado con actualizacion auto y acciones (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT26 | Molde26 nucleo resincronizado con build-reload/cobcache/vivo/limpieza (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT27 | Molde27 nucleo resincronizado con timeout/cancelar/historial/hijo/atlas (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT28 | Molde28 nucleo resincronizado con eventos/flow vivos (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT29 | Molde29 nucleo resincronizado con hijo-autorreconocido (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT3 | Molde re-sincronizado tras Rust (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT5 | Molde re-sincronizado tras JEV-CFG/honestidad (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
@@ -263,6 +269,7 @@
 | ADR-HQ-PAQFIX-PROSA | La cita ADR-050 en delivery vuelve a ser prosa (el vaciador ya no la cuenta como rastro) | accepted | 0 |
 | ADR-HQ-PAQUETE-CANCELAR | Cancelar el paquete en curso con progreso aproximado declarado | accepted | 0 |
 | ADR-HQ-PAQUETE-LISTO | Paquete listo permanente: paso 17 del proceso verifica el zip instalable contra el ultimo molde | accepted | 0 |
+| ADR-HQ-PAQUETE-UNBUF | Paquete por boton sin buffer (-u): progreso visible durante la corrida | accepted | 0 |
 | ADR-HQ-PATRONES-ABSORB | Absorcion de patrones GOBERNANZA analizados: 10 cuadran y 2 formas --suffix se corrigen a su uso real | accepted | 0 |
 | ADR-HQ-PATRONES-JEV | Patrones visibles en Auditoria y configuracion JEV visible/accionable en Harness (sin secretos) | accepted | 0 |
 | ADR-HQ-PATRONES-TABLA | Tabla completa de patrones absorbidos por categoria en el Registro (BD + vault) | accepted | 0 |
@@ -1813,6 +1820,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** Un falso negativo real de esta jornada (marcador con acento buscado como texto sobre un artefacto leido con otro codec) concluyo ?no esta? cuando si estaba: la comprobacion miente y nadie la nota. Nuevo modulo tgd_encoding_check.py que escanea el arbol (texto: BOM UTF-16, UTF-8 invalido, nulos, reemplazos U+FFFD y patrones de mojibake construidos por codepoints para no auto-detectarse) y sale con codigo 1 si hay hallazgos. Baseline medida en el arbol vivo: 13 hallazgos preexistentes declarados (mojibake historico en tgd_battery_f16 y su copia del molde, vistas generadas desde textos de decisiones con mojibake, measure_cwv y text.mjs) ? el detector los nombra; limpiarlos es slice posterior por archivo con su equivalencia. Caso de bateria P41 permanente (denominador 102->103, re-claveo de seleccion en tgd_testsel) y orden en la tarjeta de arranque: correrlo ANTES de afirmar un verificado por texto. contract_sync raiz para derivar la arista usa a tgd_common (canon de rutas).
 
+## ADR-HQ-EVENTOS-VIVOS — Eventos vivos de decisiones y checks en Sesion (sin retirarlos: alimentarlos)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Diagnostico medido: en la ventana de 600 eventos habia 0 decisiones y 0 checks, aunque los totales por tipo declaran decision=524 y check=10. Causa: los branches salian solo de audit_reasoning historico y los checks solo de nueve ficheros de evidencia antiguos; las decisiones nuevas de cada slice y las corridas nuevas nunca entraban, y lo historico quedaba fuera del corte por fecha. Son mecanismos del ecosistema y se quedan: este slice los alimenta. Las ultimas 400 decisiones de la tabla entran como eventos decision con su branch (titulo, texto, decisions#id; ts = fecha al mediodia UTC, declarado porque la tabla no guarda hora), el ultimo log BATERIA_V62_FINAL entra como evento check de hoy con su N/N real, y la ventana garantiza hasta 3 representantes recientes por tipo aunque la fecha los deje fuera del limite.
+
 ## ADR-HQ-EXTRAER-HASH — extraer_contrato reusa el hash AST cacheado (sin re-hashear)
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -1843,6 +1856,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** El slice CANCEL (#2567) entro por la puerta pero dejo el validate ROJO 72/73: check54 H9 cazo el programa literal taskkill en execFile (server.mjs) como subproceso sin guarda. No se amnistia: este slice lo corrige eligiendo el programa por plataforma en variable (win32: taskkill /T /F para matar el arbol; resto de plataformas: SIGTERM al hijo), misma semantica de cancelacion y H9 limpio como el resto del gateway (PYEXE por variable).
 
+## ADR-HQ-FIXREP-EVENTOS — FIXREP: representantes completos y check desde el FINAL mas nuevo real
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** La verificacion en vivo del slice EVENTOS encontro dos restos: la ventana traia una sola decision (el representante solo se agregaba si el kind estaba ausente del todo) y el evento check tomo el BATERIA_V62_FINAL18 local porque buscaba en un solo directorio, cuando las corridas recientes por boton dejan su FINAL en estado/HQ_234. Este slice completa: top-up hasta 3 representantes recientes por kind decision/check y busqueda del FINAL mas nuevo entre ambas evidencias con deduplicacion por nombre.
+
 ## ADR-HQ-FLOW-BASELINE — Baseline TALLER_WRITE con nombre canónico 10_Frontend/ (corrección de #2103)
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -1866,6 +1885,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** La vista Flujo gana la capa de lectura para quien no sabe nada (propuestas U1-U6 en estado/HQ_234/FLOW_UX_V62.md), sin tocar backend ni datos: intro guiada en 3 preguntas en el panel de etapas; tarjetas del strip clicables a su evidencia (validate/criteria a #/audit) con nombre de artefacto visible y sha en el titulo (el que ya servia metrics.check); niveles DFD con nombre llano conservando el id (N1 Procesos, N2 Procesos y modulos, N3 Modulos y archivos); tabla de Procesos agrupada TGD vs otros dominios sembrados con el criterio impreso; etiquetas de evento en llano en la estela y en el recorrido; badge de cambios sellados con el total vivo del snapshot. Verificado en navegador sobre 7431 (sandbox slice U): todo numero visible deriva de snapshot/metricas/artefactos ya servidos; nada nuevo se teclea.
+
+## ADR-HQ-FLOW-VIVO — Tira de Flujo viva: validate por sesion BD y bateria por ultimo FINAL (sin artefactos congelados)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** El strip de Flujo declaraba ?vencido? sobre Validate y mostraba baterias 105/105 correctas en su dia pero congeladas: leia artefactos historicos (VALIDATE_FINAL_V62.json de otro GSH, PACKAGE_FINAL.out) que nadie volvia a escribir. La honestidad era correcta y la fuente, no. Este slice deriva las metricas de fuentes vivas: validate desde la ultima audit_sessions (veredicto y gsh_al_cierre contra el vivo; si difieren, el vencido se sigue declarando con ambos gsh) y baterias desde el ultimo BATERIA_V62_FINAL*.log real (118/118); el drill vencido conserva su alerta y declara su orden de repeticion al autorizar custodia. Los artefactos viejos quedan como rastro citado, nunca como verdad del presente.
 
 ## ADR-HQ-FLUJO-ACTUALIZADO — Etapas del flujo alineadas con la arquitectura vigente (tgd_deps, JEV, bateria telemetrica) + chip JEV en Sesion
 
@@ -1932,6 +1957,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** Probar que un hijo nuevo nace sano exigia correr a mano el patron de molde (copiar instalador/ a un staging, instalar_molde.py, leer su validate). Este slice lo vuelve un boton: POST /api/actions/hijo copia taller/instalador a estado/HIJO_FRESCO_<fecha>/ y ejecuta instalar_molde.py sobre ese staging (genesis + microtest + validate del hijo fresco), devolviendo staging, rc y salida, con registro en el historial. Sin input de rutas del usuario (el nombre lo genera el servidor), sin SQL y SIN encender ningun servidor del hijo: el hijo real sigue apagado por orden expresa. Donde instalar_molde.py no existe (hijo instalado) responde 501 honesto.
+
+## ADR-HQ-HIJO-SELFRECONOCIDO — HIJO-VERIFIED se reconoce a si mismo (hijo instalado en su raiz, validate 73/73 en sitio)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Al actualizar el hijo real (instalado fresco desde el molde26 en TGD_NUEVO_PROYECTO, microtest 9/9 y refuerzos VERDE), su validate quedo 72/73 con el unico rojo HIJO-VERIFIED: el resolver buscaba el paquete hijo en hijo_generado/hijo anidados o junto al taller, pero un hijo agnostico instalado ES el proyecto (su raiz tiene LLAVE_HIJO.txt + SEMILLA_V3.json + SEMILLA_ORIGEN_SHA256, exactamente la forma que el propio check ya contempla para dir_hijo). Este slice suma la forma auto-hijo al resolver solo con ambos marcadores presentes (el padre no los tiene: su resolucion por 08_Hijo queda intacta, medida True en ambos contextos).
 
 ## ADR-HQ-HONESTIDAD-CHECKS — Sin checks fabricados: CAP-02 derivado con artefacto real, Sesion sin check inventado y propuestas paginadas
 
@@ -2163,6 +2194,18 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor y el frontend vivos tras las propuestas 4-8 de la auditoria: TIMEOUT (#2566: timeoutMs en api.mjs, aviso a los 8s y boton reintentar en cobertura/dataset/patrones), CANCEL (#2567 + FIXH9 #2568: cancelar el paquete por el arbol con guarda de plataforma, rc=-2, progreso aproximado por bitacora etiquetado; verificado en vivo con job real cancelado y validate restaurado), HIST (#2569: ACCIONES_HISTORIAL.jsonl con ts/accion/rc/duracion y ultima accion visible), HIJO (#2570: asistente hijo-fresco por boton - staging HIJO_FRESCO_<ts> + genesis sin encender el hijo; verificado en vivo 73/73) y ATLAS (#2571: leyenda con denominador BD declarado y tour que no reaparece tras el refresco). Overlay completo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT33_REAL, nunca el hijo real): instalacion fresca rc=0, validate del hijo fresco 73/73 VERDE (gsh hijo 3971deaa6ba9...). Tras este changeset se genera el paquete completo con la accion por script. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
 
+## ADR-HQ-MOLDE-SYNC-BATOPT28 — Molde28 nucleo resincronizado con eventos/flow vivos (hijo fresco 73/73, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor y el frontend vivos tras atender la observacion del Propietario: decisiones y checks no aparecian en Eventos (ventana 600 con 0 de cada uno, medido) pese a ser parte del ecosistema. EVENTOS (#2573) los alimenta sin retirarlos: ultimas 400 decisiones de la tabla como eventos con branch, ultimo FINAL de bateria como check vigente y representantes por tipo en ventana; FLOW (#2574) deriva la tira de fuentes vivas (validate por la ultima sesion BD, bateria por el ultimo FINAL 118/118, drill vencido declarado) en vez de artefactos congelados que declaraban ?vencido?; UNBUF (#2575) lanza el paquete con -u para que su progreso se mueva en vivo; FIXREP (#2576) completa representantes a 3 y busca el FINAL mas nuevo entre ambas evidencias. Overlay completo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT34_REAL, nunca el hijo real): instalacion fresca rc=0, validate del hijo fresco 73/73 VERDE (gsh hijo dd1a897b5e1c...). Tras este changeset se genera el paquete completo con la accion por script. El hijo real se actualiza desde ese paquete sin encenderlo aun. Hijos existentes: no heredan solos.
+
+## ADR-HQ-MOLDE-SYNC-BATOPT29 — Molde29 nucleo resincronizado con hijo-autorreconocido (hijo fresco 73/73, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo se re-sincroniza tras FIXHIJO (#2578): al actualizar el hijo real desde el molde26, su validate en su propia raiz quedo 72/73 con el unico rojo HIJO-VERIFIED, porque el resolver solo buscaba paquetes anidados (hijo_generado/hijo) y no la forma auto-hijo instalada (raiz con LLAVE_HIJO.txt + SEMILLA_V3.json + SEMILLA_ORIGEN_SHA256, la misma que el check ya contemplaba para dir_hijo). El resolver ahora se reconoce a si mismo solo con ambos marcadores (el padre no los tiene: su ruta 08_Hijo queda intacta, medida). Probado en sandbox fiel (check=True en ambos contextos) y por la puerta. Overlay completo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT35_REAL): instalacion fresca rc=0, hijo fresco 73/73 VERDE (gsh hijo 8de6b63eba3b...). Tras este changeset: paquete FINAL39 por boton y reinstalacion del hijo real desde el molde29 (respaldo del anterior), sin encenderlo.
+
 ## ADR-HQ-MOLDE-SYNC-BATOPT3 — Molde re-sincronizado tras Rust (hijo fresco 72/72, sin encender hijos)
 
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
@@ -2354,6 +2397,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** Regla del Propietario: con cada actualizacion debe quedar un hijo empaquetado listo para instalar cuando el decida. Medido: el zip existente era del 2026-12-01, anterior a todos los moldes de diciembre ? vencido en silencio. Este slice lo convierte en procedimiento verificable: el checklist del agente (tgd_proceso) gana el paso paquete_listo, que exige el zip posterior al ultimo changeset de molde (si no, PENDIENTE con la evidencia exacta y el comando a correr), y el proceso queda registrado en la tabla processes por process_insert. El empaquetado mismo se ejecuta tras este slice con tgd_package completo (publica, acepta, corre la bateria y firma el zip con sus valores externos), y el paso 17 lo deja en OK observable en cada sesion siguiente.
+
+## ADR-HQ-PAQUETE-UNBUF — Paquete por boton sin buffer (-u): progreso visible durante la corrida
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** En FINAL37 el progreso aproximado por bitacora se quedo en ~0 casi toda la corrida: la salida de tgd_package al pipe va buffereada y el log solo crec?a al final. Este slice lanza el paquete con python -u, asi la bitacora del job se escribe en vivo y el porcentaje aproximado (y la cola visible) se mueven durante los ~25 minutos, no solo al terminar.
 
 ## ADR-HQ-PATRONES-ABSORB — Absorcion de patrones GOBERNANZA analizados: 10 cuadran y 2 formas --suffix se corrigen a su uso real
 

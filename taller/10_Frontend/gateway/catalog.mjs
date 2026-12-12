@@ -410,14 +410,23 @@ export function metrics(scope = 'parent') {
 
   if (scope === 'parent') {
   const val = latestArtifact('VALIDATE_FINAL_', '.json');
-  if (val) {
-    const d = parseLastJsonLine(val.p);
-    const ok = d && d.veredicto === 'VERDE';
+  // Validate vivo (ADR-HQ-FLOW-VIVO): la última sesión de auditoría cerrada
+  // por regen trae veredicto + gsh_al_cierre de la BD; el artefacto JSON del
+  // pasado solo vale si coincide. Sin sesión ni artefacto: sin métrica.
+  let sesUlt = null;
+  try { sesUlt = one(scope, 'SELECT session_id, veredicto, gsh_al_cierre FROM audit_sessions ORDER BY rowid DESC LIMIT 1'); } catch { sesUlt = null; }
+  if (val || sesUlt) {
+    const d = val ? parseLastJsonLine(val.p) : null;
+    const okArt = d && d.veredicto === 'VERDE';
+    const okSes = Boolean(sesUlt && sesUlt.gsh_al_cierre === s.gsh && /VERDE/i.test(String(sesUlt.veredicto || '')));
     add({
-      id: 'validate', label: 'Validate', value: ok ? `${d.n_conformes}/${d.n_total}` : 'ROJO',
-      display: ok ? `${d.n_conformes}/${d.n_total} VERDE` : 'ROJO',
-      check: { code: 'VALIDATE', status: ok ? 'green' : 'red', detail: d ? `gsh ${String(d.gsh).slice(0, 12)}… · artefacto, no vivo` : 'artefacto ilegible', artifact: path.relative(WORKSPACE_ROOT, val.p).replaceAll('\\', '/'), sha256: sha256File(val.p) },
-      source: { kind: 'file', ref: path.basename(val.p) },
+      id: 'validate', label: 'Validate',
+      value: okSes ? 'VERDE' : (sesUlt ? String(sesUlt.veredicto || 'ROJO') : (okArt ? `${d.n_conformes}/${d.n_total}` : 'ROJO')),
+      display: okSes ? 'VERDE (sesión vigente)' : (sesUlt ? `${sesUlt.veredicto || 'sin veredicto'}` : (okArt ? `${d.n_conformes}/${d.n_total} VERDE` : 'ROJO')),
+      check: { code: 'VALIDATE', status: (okSes || (!sesUlt && okArt)) ? 'green' : 'red',
+        detail: sesUlt ? `sesión ${sesUlt.session_id} · gsh ${String(sesUlt.gsh_al_cierre || '').slice(0, 12)}… ${sesUlt.gsh_al_cierre === s.gsh ? 'coincide con vivo' : '≠ vivo'}${val ? ` · artefacto ${path.basename(val.p)}` : ''}` : (d ? `gsh ${String(d.gsh).slice(0, 12)}… · artefacto, no vivo` : 'artefacto ilegible'),
+        artifact: val ? path.relative(WORKSPACE_ROOT, val.p).replaceAll('\\', '/') : null, sha256: val ? sha256File(val.p) : null },
+      source: sesUlt ? { kind: 'db', ref: 'audit_sessions (última)' } : { kind: 'file', ref: path.basename(val.p) },
     });
   }
   const faro = latestArtifact('FARO_', '.json');
@@ -459,15 +468,31 @@ export function metrics(scope = 'parent') {
     check: { code: 'PATTERN', status: formasDb === null ? 'gap' : (Array.isArray(patRojos) && patRojos.some((x) => (x.code || x) === 'PATTERN') ? 'red' : 'green'), detail: 'formas canonicas que el arbiter verifica contra el codigo (system_patterns activas); el vault curado es la metrica anterior', artifact: null, sha256: null },
     source: { kind: 'db', ref: 'system_patterns (estado=active)' },
   });
-  const pkg = evidenceInfo('estado/PACKAGE_FINAL.out');
-  if (pkg.exists) {
-    const txt = readFileSync(resolveEvidence('estado/PACKAGE_FINAL.out'), 'utf8');
-    const bat = txt.match(/BATER[IÍ]A:\s*([^\n]+)/);
+  // Batería viva (ADR-HQ-FLOW-VIVO): último FINAL*.log real de la evidencia
+  // HQ (el PACKAGE_FINAL.out histórico quedó congelado en 105/105).
+  let batTxt = null; let batArt = null; let batSha = null; let batRef = 'PACKAGE_FINAL.out';
+  try {
+    const dirB = path.join(WORKSPACE_ROOT, 'estado', 'HQ_234');
+    const finals = readdirSync(dirB).filter((f) => /^BATERIA_V62_FINAL\d+\.log$/.test(f))
+      .map((f) => ({ f, p: path.join(dirB, f), m: statSync(path.join(dirB, f)).mtimeMs })).sort((a, b) => b.m - a.m);
+    if (finals.length) {
+      batTxt = readFileSync(finals[0].p, 'utf8');
+      batArt = path.relative(WORKSPACE_ROOT, finals[0].p).replaceAll('\\', '/');
+      batSha = sha256File(finals[0].p);
+      batRef = finals[0].f;
+    }
+  } catch { batTxt = null; }
+  if (!batTxt) {
+    const pkg = evidenceInfo('estado/PACKAGE_FINAL.out');
+    if (pkg.exists) { batTxt = readFileSync(resolveEvidence('estado/PACKAGE_FINAL.out'), 'utf8'); batArt = pkg.path; batSha = pkg.sha256; }
+  }
+  if (batTxt) {
+    const bat = batTxt.match(/BATER[IÍ]A:\s*(\d+\/\d+)\s*conformes/);
     add({
-      id: 'battery', label: 'Baterías', value: bat ? bat[1].trim() : 'declaradas',
-      display: bat ? bat[1].trim() : 'sin dato',
-      check: { code: 'ADVERSARIAL-VERIFIED', status: bat ? 'green' : 'gap', detail: 'corrida registrada en evidencia; no se fuerza verde', artifact: pkg.path, sha256: pkg.sha256 },
-      source: { kind: 'file', ref: 'PACKAGE_FINAL.out' },
+      id: 'battery', label: 'Baterías', value: bat ? bat[1] : 'declaradas',
+      display: bat ? `${bat[1]} conformes` : 'sin dato',
+      check: { code: 'ADVERSARIAL-VERIFIED', status: bat && bat[1].split('/')[0] === bat[1].split('/')[1] ? 'green' : 'gap', detail: 'última corrida completa registrada en evidencia; no se fuerza verde', artifact: batArt, sha256: batSha },
+      source: { kind: 'file', ref: batRef },
     });
   }
   // Drill de restauración: el backup puede existir y el drill ser antiguo.
@@ -489,7 +514,7 @@ export function metrics(scope = 'parent') {
     add({
       id: 'restore', label: 'Drill de restauración', value: ok ? (fresh.vencido ? 'CONFORME · VENCIDO' : 'CONFORME') : 'NO',
       display: `${fresh.dias === null ? 'sin fecha' : `hace ${fresh.dias} día(s)`} · ${d.drill?.validate?.conformes || '?'} · hijo ${d.drill?.hijo?.veredicto || '?'} · subset ${Object.values(d.drill?.subset || {}).filter(Boolean).length}/3`,
-      check: { code: 'HG_DRILL', status: !ok || fresh.vencido ? 'red' : fresh.nivel, detail: `${fresh.detalle} · backup extraído en Windows normal + MTIME + clave de gestor`, artifact: drill.path, sha256: drill.sha256 },
+      check: { code: 'HG_DRILL', status: !ok || fresh.vencido ? 'red' : fresh.nivel, detail: `${fresh.detalle} · backup extraído en Windows normal + MTIME + clave de gestor${fresh.vencido ? ' · VENCIDO: repetir el drill cuando se autorice (custodia diferida por orden expresa)' : ''}`, artifact: drill.path, sha256: drill.sha256 },
       source: { kind: 'file', ref: path.basename(drill.path) },
     });
   }

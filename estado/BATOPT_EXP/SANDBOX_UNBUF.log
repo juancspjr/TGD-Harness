@@ -1,0 +1,3 @@
+[CONFORME] el paquete por boton corre con python -u (salida sin buffer): la bitacora del job crece en vivo y el progreso aproximado del estado se mueve durante la corrida
+[CONFORME] node --check en server.mjs; ensayo en copia del slice UNBUF (lane frontend)
+BATERIA sandbox UNBUF: 1/1 conformes

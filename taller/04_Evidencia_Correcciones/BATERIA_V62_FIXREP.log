@@ -1,0 +1,4 @@
+[CONFORME] el check de bateria vigente busca el FINAL mas nuevo entre taller/04_Evidencia_Correcciones y estado/HQ_234 (sin quedarse en el FINAL18 local)
+[CONFORME] la ventana garantiza hasta 3 representantes recientes por kind decision/check (top-up, no solo si el kind esta ausente)
+[CONFORME] node --check en session.mjs; ensayo en copia del slice FIXREP (lane frontend)
+BATERIA sandbox FIXREP: 2/2 conformes

@@ -108,6 +108,41 @@ function checkEvents() {
       sha: f.sha256, before: null, after: null, checks: [], has_diff: false,
     });
   }
+  // Corrida de batería vigente (ADR-HQ-EVENTOS-VIVOS): el último FINAL*.log
+  // es el check real de hoy; sin esto el kind check era solo evidencia vieja.
+  try {
+    const porNombre = new Map();
+    for (const dirB of [path.join(TALLER_ROOT, '04_Evidencia_Correcciones'), path.join(WORKSPACE_ROOT, 'estado', 'HQ_234')]) {
+      try {
+        for (const f of readdirSync(dirB).filter((x) => /^BATERIA_V62_FINAL\d+\.log$/.test(x))) {
+          const p = path.join(dirB, f);
+          const m = statSync(p).mtimeMs;
+          if (!porNombre.has(f) || porNombre.get(f).m < m) porNombre.set(f, { f, p, m });
+        }
+      } catch { /* directorio ausente en este alcance */ }
+    }
+    const finals = [...porNombre.values()].sort((a, b) => b.m - a.m);
+    if (finals.length) {
+      const f0 = finals[0];
+      const fi = fileInfo(f0.p);
+      let res = '';
+      try {
+        const t = readFileSync(f0.p, 'utf8');
+        const mm = [...t.matchAll(/(\d+)\/(\d+)\s*conformes/g)];
+        if (mm.length) res = `${mm[mm.length - 1][1]}/${mm[mm.length - 1][2]}`;
+      } catch { res = ''; }
+      const partes = res.split('/');
+      events.push({
+        id: `check:bateria:${f0.f}:${(fi.sha256 || '').slice(0, 8)}`, kind: 'check',
+        severity: res && partes[0] !== partes[1] ? 'red' : 'info',
+        ts: fi.mtime || nowIso(), title: `check · batería ${f0.f}${res ? ` (${res})` : ''}`,
+        detail: `última corrida completa del motor registrada en evidencia${res ? ` · ${res} conformes` : ''}`,
+        module: 'batería', source: 'evidencia de batería',
+        artifact: { type: 'file', ref: path.relative(WORKSPACE_ROOT, f0.p).replaceAll('\\', '/'), sha256: fi.sha256 },
+        sha: fi.sha256, before: null, after: null, checks: [], has_diff: false,
+      });
+    }
+  } catch { /* sin evidencia legible: quedan los checks previos */ }
   return events;
 }
 
@@ -190,6 +225,31 @@ function branchEvents(scope) {
       artifact: { type: 'branch', ref: artifact || `audit_reasoning#${finding_id}`, sha256: null },
       sha: null, before: null, after: null, checks: [], has_diff: false, branch,
     });
+  }
+  // Decisiones gobernadas recientes (ADR-HQ-EVENTOS-VIVOS): la tabla decisions
+  // crece con cada slice pero no tenía eventos; sin esto el kind decision
+  // quedó congelado en el histórico con razonamiento. La tabla guarda fecha
+  // sin hora: el ts usa el mediodía UTC de esa fecha (declarado, no inventado).
+  if (tableExists(scope, 'decisions')) {
+    try {
+      const decs = all(scope, 'SELECT id, title, estado, fecha, decision_txt FROM decisions ORDER BY rowid DESC LIMIT 400');
+      const vistas = new Set(events.map((e) => e.branch?.artifact || ''));
+      for (const d of decs) {
+        if (vistas.has(d.id)) continue;
+        const reason = String(d.decision_txt || '').replace(/\s+/g, ' ').slice(0, 300);
+        const branch = { id: `decision-dec:${d.id}`, finding_id: null, title: d.title || d.id, reason, artifact: d.id, needs_reason: !reason, chosen: reason ? { text: reason, ref: d.id, paso: null } : null, options: [] };
+        events.push({
+          id: `decision-dec:${d.id}`, kind: 'decision',
+          severity: !reason ? 'warn' : 'info',
+          ts: iso(d.fecha ? `${d.fecha}T12:00:00Z` : ''),
+          title: (d.title || d.id).slice(0, 180),
+          detail: `decisión ${d.estado || ''}${reason ? ' · con texto registrado' : ' · sin texto'}`,
+          module: modulesFrom(`${d.title || ''} ${reason}`), source: 'decisions (tabla gobernada)',
+          artifact: { type: 'table', ref: `decisions#${d.id}`, sha256: null },
+          sha: null, before: null, after: null, checks: [], has_diff: false, branch,
+        });
+      }
+    } catch { /* sin tabla en este alcance: el histórico sigue igual */ }
   }
   return events;
 }
@@ -589,6 +649,16 @@ export function collectSession(scope = 'parent', { limit = DEFAULT_LIMIT, activi
     .sort((a, b) => String(b.ts).localeCompare(String(a.ts)) || String(b.id).localeCompare(String(a.id)));
   const allCount = events.length;
   const visible = events.slice(0, limit);
+  // Representantes por tipo (ADR-HQ-EVENTOS-VIVOS): decision/check históricos
+  // no deben quedar fuera de la ventana solo por fecha; el filtro por tipo
+  // los necesita visibles. Se añaden los 3 más recientes de cada kind ausente.
+  for (const kindRep of ['decision', 'check']) {
+    let enVentana = visible.filter((e) => e.kind === kindRep).length;
+    for (const rep of events.filter((e) => e.kind === kindRep)) {
+      if (enVentana >= 3) break;
+      if (!visible.some((e) => e.id === rep.id)) { visible.push(rep); enVentana += 1; }
+    }
+  }
   const lastTs = visible.reduce((max, e) => (e.ts && e.ts > max ? e.ts : max), '');
   const lastAge = ageSeconds(lastTs);
   const inactive = lastAge === null || lastAge > Math.round(INACTIVE_MS / 1000);

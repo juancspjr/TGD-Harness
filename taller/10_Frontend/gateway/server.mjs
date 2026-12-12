@@ -400,7 +400,7 @@ export function createServer() {
           try { refBytes = statSync(PAQUETE_LOG).size; } catch { refBytes = null; }
           paqueteJob = { running: true, started_at: new Date().toISOString(), finished_at: null, rc: null, pid: null, cancelled: false, ref_bytes: refBytes };
           const log = createWriteStream(PAQUETE_LOG, { flags: 'w' });
-          const child = spawn(PYEXE, ['-B', _motorPy('tgd_package.py')], { cwd: TALLER_ROOT, env: process.env });
+          const child = spawn(PYEXE, ['-u', '-B', _motorPy('tgd_package.py')], { cwd: TALLER_ROOT, env: process.env });
           paqueteChild = child;
           paqueteJob.pid = child.pid || null;
           child.stdout.pipe(log); child.stderr.pipe(log);

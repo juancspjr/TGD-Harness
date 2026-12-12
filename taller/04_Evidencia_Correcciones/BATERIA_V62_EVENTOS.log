@@ -1,0 +1,5 @@
+[CONFORME] las decisiones gobernadas recientes de la tabla decisions entran como eventos kind decision (con branch: titulo, texto registrado y artefacto decisions#id), sin tocar el historico con razonamiento
+[CONFORME] el kind check suma la ultima corrida BATERIA_V62_FINAL*.log real como evento de hoy (con su resultado N/N) ademas de las evidencias previas
+[CONFORME] la ventana garantiza representantes decision/check recientes aunque su fecha los deje fuera del corte por limite; node --check en session.mjs
+[CONFORME] ensayo en copia del slice EVENTOS (lane frontend)
+BATERIA sandbox EVENTOS: 3/3 conformes

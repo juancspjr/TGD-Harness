@@ -1,0 +1,4 @@
+[CONFORME] sandbox fiel (copia del motor del hijo + modulo editado en temp): HIJO-VERIFIED resuelve el registro a si mismo (04_Evidencia_Correcciones/microtest_scoreboard.json propio) y check_hijo_verificado=True contra la BD real del hijo
+[CONFORME] en el padre la resolucion no cambia (sin LLAVE_HIJO.txt ni SEMILLA_V3.json en la raiz: sigue 08_Hijo, check=True medido)
+[CONFORME] ensayo en copia del slice FIXHIJO (lane motor, contract_sync)
+BATERIA sandbox FIXHIJO: 2/2 conformes

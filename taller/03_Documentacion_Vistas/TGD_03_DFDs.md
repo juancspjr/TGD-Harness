@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010). Las figuras .mermaid acompañan a este documento en `mermaid/` (junto a esta vista) y su render exitoso valida que cada fuente parsea y cierra.
 >
-> GLOBAL_STATE_HASH: `6aff55b12a1c9ef40f99943cdcabf7dd0825907a9ad87f5447adfa3a040708e2` · 101 rutas activas en figuras · 101 rutas activas en diccionario · 170 átomos · 87 registros de almacén
+> GLOBAL_STATE_HASH: `4ce63de5922e05492374ba739cbd26ed720e6b02250a7cfff73d9226a5e15773` · 101 rutas activas en figuras · 101 rutas activas en diccionario · 170 átomos · 87 registros de almacén
 
 ## Nivel 0 — el taller y su contexto
 
@@ -720,11 +720,11 @@ flowchart TB
 | tgd_taller_write | `file:09_PROMO_HUB/README.md` | `{"sha256": "d28066d445e9f4eae219019f6a75096f0ba3d354a9f9f2557f3b4a54e6d64bcc", "changeset_id": 2059, "motivo": "24?28 reglas, alineado con el descriptor y #1864", "ref_decision": "ADR-HQ-AUDIT-FIX"}` |
 | tgd_taller_write | `file:09_PROMO_HUB/descriptor_promo_hub_csv.json` | `{"sha256": "8e351a99400091fdd079414396802dd7790af65b12d73b5cae7ef0cc56541823", "changeset_id": 2059, "motivo": "t?tulo/descripci?n/nota 24?28 reglas", "ref_decision": "ADR-HQ-AUDIT-FIX"}` |
 | tgd_taller_write | `file:10_Frontend/README.md` | `{"sha256": "22fd50090265bce4115a61d7f1385780378083d8ae3ffd24353dac6dcc3220b7", "changeset_id": 2011, "motivo": "Negativa controlada H-Q: escritura directa cazada como ROJO y gobernada por la puerta", "ref_decision": "ADR-HQ-DELTA-GOB"}` |
-| tgd_taller_write | `file:10_Frontend/gateway/catalog.mjs` | `{"sha256": "72c2bd9c325678c44b9efae50ec9dc59cddab4eccf6dcb990de7427b9346b6dc", "changeset_id": 0, "motivo": "/api/status publica ui_build (huella del codigo UI en disco)", "ref_decision": "ADR-HQ-BUILD-RELOAD"}` |
+| tgd_taller_write | `file:10_Frontend/gateway/catalog.mjs` | `{"sha256": "86a1c288c829b414ae0421b65daf96dd8eab471cba4d88f734924a93737eb289", "changeset_id": 0, "motivo": "metricas validate/bateria del strip desde fuentes vivas (sesion BD y ultimo FINAL)", "ref_decision": "ADR-HQ-FLOW-VIVO"}` |
 | tgd_taller_write | `file:10_Frontend/gateway/needs_state.mjs` | `{"sha256": "0db49db4dc3ad91fdf5fe688aa6f0ec050780aa54cc643c9785a252a597c5515", "changeset_id": 2022, "motivo": "historial usa sha de la evidencia de cada necesidad (o del changeset), no el sha global del plan; expone edge y evidencia", "ref_decision": "ADR-HQ-DRILL-FRESH"}` |
 | tgd_taller_write | `file:10_Frontend/gateway/registry.mjs` | `{"sha256": "c270cf96631d83ddee2c7cae7d9bd290cf3eec6ec2590a3c6d51d9ae8a22889b", "changeset_id": 2064, "motivo": "/api/proposals deriva solo campos declarados; ausencia = sin dato declarado", "ref_decision": "ADR-HQ-FRONTEND-CICLO"}` |
-| tgd_taller_write | `file:10_Frontend/gateway/server.mjs` | `{"sha256": "e43bdd293d95c19aa71b40d7252f40526e7b8d7262e49a6a9fdc955d14a3c111", "changeset_id": 0, "motivo": "asistente hijo-fresco (staging + genesis, sin encender nada)", "ref_decision": "ADR-HQ-HIJO-ASISTENTE"}` |
-| tgd_taller_write | `file:10_Frontend/gateway/session.mjs` | `{"sha256": "784e44b7c6ea936fb465af5e3f8eedddba4477ec0244641dca2c474711bbc69c", "changeset_id": 0, "motivo": "/api/session expone totales_db y eventos construidos", "ref_decision": "ADR-HQ-TOTALES-VISIBLES"}` |
+| tgd_taller_write | `file:10_Frontend/gateway/server.mjs` | `{"sha256": "9b80495b722feb962c15a356cff895b0b275354cb1b1368157f4a2a4f24e22f4", "changeset_id": 0, "motivo": "paquete por boton con python -u (bitacora en vivo, progreso real)", "ref_decision": "ADR-HQ-PAQUETE-UNBUF"}` |
+| tgd_taller_write | `file:10_Frontend/gateway/session.mjs` | `{"sha256": "0038686ea70b9d36bc799948d250090d4b71c6306850a517dbdf580f41166440", "changeset_id": 0, "motivo": "check desde el FINAL mas nuevo de ambas evidencias + representantes top-up a 3", "ref_decision": "ADR-HQ-FIXREP-EVENTOS"}` |
 | tgd_taller_write | `file:10_Frontend/package.json` | `{"sha256": "c042add1371dd288374b685d60e4808e2df122540a3fa59392c35aaecf35fa2f", "changeset_id": 2059, "motivo": "quitar script fixtures.mjs inexistente", "ref_decision": "ADR-HQ-AUDIT-FIX"}` |
 | tgd_taller_write | `file:10_Frontend/tools/audit_measure.mjs` | `{"sha256": "35dcfa304ad6dc1dda598498698dad5b080226b27491505873ee76f10db4f6db", "changeset_id": 2269, "motivo": "raiz del workspace derivada sin literal de maquina (B7)", "ref_decision": "ADR-HQ-CHECK54-TOTAL"}` |
 | tgd_taller_write | `file:10_Frontend/tools/encoding_scan.mjs` | `{"sha256": "9339372715edb27fb3a0ebd2f033bf0714da284878fa9c799776bf891b6a8f76", "changeset_id": 2269, "motivo": "raiz del workspace derivada sin literal de maquina (B7)", "ref_decision": "ADR-HQ-CHECK54-TOTAL"}` |

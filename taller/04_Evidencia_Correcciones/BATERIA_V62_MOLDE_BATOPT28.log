@@ -1,0 +1,3 @@
+[CONFORME] instalacion fresca desde el nucleo REAL34 (molde28: eventos-vivos #2573, flow-vivo #2574, paquete-unbuf #2575, fixrep #2576): rc=0, micro-test ok, refuerzos VERDE, validate hijo 73/73 VERDE (gsh hijo dd1a897b5e1cb914c1b1d86fbd96d58b73c59ae86aa6e846eb328b1721153340)
+[CONFORME] nucleo: overlay completo motor+frontend de esta tanda (gw session/catalog/server + ui app/atlas); hijo real sin encender (orden expresa)
+BATERIA sandbox molde28: hijo-73/73

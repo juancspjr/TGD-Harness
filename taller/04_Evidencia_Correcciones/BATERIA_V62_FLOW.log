@@ -1,0 +1,4 @@
+[CONFORME] la metrica validate del strip usa la ultima sesion de auditoria de la BD (veredicto + gsh_al_cierre): si coincide con el vivo no hay vencido; si no, se declara vencido con ambos gsh
+[CONFORME] la metrica de bateria lee el ultimo BATERIA_V62_FINAL*.log real (118/118) en vez del PACKAGE_FINAL.out congelado en 105/105; el drill vencido se declara con su orden de repetirlo al autorizar custodia
+[CONFORME] node --check en catalog.mjs; ensayo en copia del slice FLOW (lane frontend)
+BATERIA sandbox FLOW: 2/2 conformes

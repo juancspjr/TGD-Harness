@@ -63,6 +63,12 @@ def _resolver_hijos() -> dict:
     raiz = _C.descubrir_raiz()
     if raiz is not None:
         r = _pl.Path(raiz)
+        # Forma auto-hijo (ADR-HQ-HIJO-SELFRECONOCIDO): este proyecto ES el
+        # hijo agnostico (LLAVE_HIJO.txt + SEMILLA_V3.json propios en su raiz)
+        # y se resuelve a si mismo; sin ambos marcadores, jamas (el padre no
+        # los tiene y su resolucion historica queda intacta).
+        if (r / "LLAVE_HIJO.txt").is_file() and (r / "SEMILLA_V3.json").is_file():
+            dirs.append(r)
         dirs += [r / "hijo_generado", r / "hijo",
                  r.parent / "hijo_generado", r.parent / "hijo"]
     aqui = _C.disco(__file__).resolve().parent.parent  # taller

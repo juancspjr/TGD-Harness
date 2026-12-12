@@ -18,12 +18,12 @@ ANTES de hacer NADA:
 
 ## Estado vivo (medido al cierre 2026-12-12 tarde)
 
-- GSH `6aff55b12a1c9ef40f99943cdcabf7dd0825907a9ad87f5447adfa3a040708e2`
-  (changeset 2572) · validate **73/73 VERDE** · batería **118/118** en el
-  paquete completo FINAL37.
-- Molde vigente: **molde27** (#2572, génesis REAL33 73/73). Zip instalable
-  listo en disco: `TGD_Audit_Package_v6.zip` (27.483.022 B, sha256
-  `49930943f798…`), posterior al último molde — `paquete_listo` en OK.
+- GSH `4ce63de5922e05492374ba739cbd26ed720e6b02250a7cfff73d9226a5e15773`
+  (changeset 2579) · validate **73/73 VERDE** · batería **118/118** en el
+  paquete completo FINAL39.
+- Molde vigente: **molde29** (#2579, génesis REAL35 73/73). Zip instalable
+  listo en disco: `TGD_Audit_Package_v6.zip` (27.567.493 B, sha256
+  `ab344c048b8c…`), posterior al último molde — `paquete_listo` en OK.
   Toda actualización de motor/frontend exige molde + reempaquetado.
 - Checklist del proceso (`01_Motor_SSoT\tgd_proceso.py`): incluye
   `paquete_listo`, `herencia_molde` (97/97) y **`cotejo_registro`** —
@@ -35,6 +35,9 @@ ANTES de hacer NADA:
   estado/éxitos/usos y censo real, más el vault de diseño (30) aparte.
   Un patrón activo ya está absorbido; seleccionarlo solo crea una
   propuesta de análisis (nada se aplica sin la puerta).
+- **Eventos vivos**: decisiones y checks vuelven a aparecer en Sesión y
+  Flujo — se alimentan de la tabla `decisions` y del último `FINAL*.log`
+  real, con representantes garantizados en la ventana (nada retirado).
 - **Sesión/Auditoría**: denominadores siempre visibles. Sesión declara
   visibles/ventana/construidos frente al histórico en BD (`totales_db`);
   Auditoría declara reconstruibles visibles, total en BD (2.855+) y
@@ -68,8 +71,10 @@ ANTES de hacer NADA:
 
 ## Diferidos por orden expresa (no tocar sin orden nueva)
 
-- Hijo real (`C:\Users\juancarlos\TGD_NUEVO_PROYECTO`) **sin encender**;
-  instalar el zip cuando el Propietario decida.
+- Hijo real (`C:\Users\juancarlos\TGD_NUEVO_PROYECTO`) **actualizado al
+  molde29** (validate 73/73 en su raíz, llave nueva en destino; respaldos
+  `TGD_NUEVO_PROYECTO_prev_20261212` y `TGD_NUEVO_PROYECTO_prev_molde26`
+  intactos) pero **sin encender**: arrancarlo espera orden expresa.
 - Drill de custodia H-G5 y triage del git-tree sucio (~7.600 entradas
   fuera de `taller\`).
 - Hijos existentes no heredan solos: nacen actualizados solo los nuevos
