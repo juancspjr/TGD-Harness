@@ -21,6 +21,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tgd_common as C
 import tgd_go_extract
+import tgd_js_extract
 import tgd_rust_extract
 import tgd_telemetry
 
@@ -80,13 +81,13 @@ LIMITES_POR_ARCHIVO = {"tgd_amend.py": {"limite_tamano": 61440, "limite_fanout":
                        # F4b (2026-12-11): P44 benchmark de impacto registrado
                        # en PRUEBAS (61180B medido > 61000B); excepcion de
                        # tamano declarada como las anteriores, exports intactos.
-                       "tgd_battery.py": {"limite_exports": 38, "limite_tamano": 62000},
+                       "tgd_battery.py": {"limite_exports": 38, "limite_tamano": 63000},
                        # F6 (2026-12-11): casos P44/P45/P46 en f11d lo dejan en
                        # 59269B medidos > techo default 57344B; excepcion
                        # declarada de tamano (exports se miden en el slice).
                        # B6 (2026-12-11): P48 lo deja en 62364B/35 exports
                        # medidos; excepcion declarada de ambos limites.
-                       "tgd_battery_f11d.py": {"limite_tamano": 66000, "limite_exports": 36},
+                       "tgd_battery_f11d.py": {"limite_tamano": 69000, "limite_exports": 38},
                        # A1 calidad (2026-12-11, plan adaptativo): techos
                        # JUSTIFICADOS sin partir (decision del Propietario).
                        # Medido: telemetry 57335B sobre el default 57344 (9B
@@ -331,7 +332,7 @@ def archivos_motor(directorio: str):
 
 # BATOPT A1 · ancla de dominio por perfil (Rust/Go): un proyecto hijo declara
 # sus raices de dominio en ssot_meta DOMINIO_EXTRAER_RAICES (JSON: lista de
-# {"raiz": "<relativa a la raiz del proyecto>", "lenguaje": "rust"|"go"}),
+# {"raiz": "<relativa a la raiz del proyecto>", "lenguaje": "rust"|"go"|"js"}),
 # gobernado por meta_set en su propia puerta. Sin esa meta (el taller y todo
 # proyecto que no declara dominio) el ancla no genera nada: cero efecto.
 # PUERTA ABIERTA para otros lenguajes: nuevo extractor tgd_<lang>_extract con
@@ -339,7 +340,8 @@ def archivos_motor(directorio: str):
 # entrada en este mapa + capacidad declarada. El resto (contratos, derivacion
 # al grafo, drift en F09, Atlas/deps) ya es generico sobre la tabla contracts.
 _EXTRACTORES_DOMINIO = {"rust": (tgd_rust_extract, "extractor-rust", ".rs"),
-                        "go": (tgd_go_extract, "extractor-go", ".go")}
+                        "go": (tgd_go_extract, "extractor-go", ".go"),
+                        "js": (tgd_js_extract, "extractor-js", ".mjs")}
 _SALTA_DIRS = {"target", "vendor", "node_modules", ".git", "__pycache__"}
 
 
@@ -429,6 +431,12 @@ def _contratos_dominio(conn, raiz_base):
                 elif ext == ".go" and a.get("clase") == "interno":
                     sub = a["hacia"][len(modulo_go) + 1:] if modulo_go and a["hacia"].startswith(modulo_go) else a["hacia"]
                     conex.update(dirmap.get(sub.replace(os.sep, "/"), []))
+                elif ext == ".mjs" and a.get("tipo") == "import":
+                    # JS: la arista ya trae la ruta normalizada del dominio;
+                    # la conexion es el basename si el destino es del dominio.
+                    _h = a["hacia"].replace(os.sep, "/")
+                    if _h.endswith((".mjs", ".js")):
+                        conex.add(os.path.basename(_h))
             tam = os.path.getsize(ruta)
             out.append({
                 "ruta_archivo": C.canon(os.path.relpath(ruta, os.path.dirname(C.DB_PATH))),

@@ -1,13 +1,13 @@
 [CONFORME] P29 · F16-PROC-ARBITER: PAT-PROC-SANDBOX-001 re-ejecutado â€” dos copias, la misma spec, A==B o aborta (§9)
-          PAT-PROC-SANDBOX-001 re-ejecutado: A==B (4a8a41e1e626e541â€¦ == 4a8a41e1e626e541â€¦)
+          PAT-PROC-SANDBOX-001 re-ejecutado: A==B (f658ff62f4f8fcddâ€¦ == f658ff62f4f8fcddâ€¦)
 [CONFORME] P30 · F16-PROC-ARBITER: PAT-PROC-HONESTY-001 re-ejecutado â€” NO_VERIFICADO abierta bloquea el VERDE (orden bateríaâ†’FIX_REPORTâ†’publicación)
           PAT-PROC-HONESTY-001 re-ejecutado: hallazgo NO_VERIFICADO â†’ validate ROJO por HONESTY â€” el orden bateríaâ†’FIX_REPORTâ†’publicación es estructural (la publicación queda bloqueada)
 [CONFORME] P31 · C3: drift de op_* â†’ PATTERN_DRIFT_STALE â†’ arbiter marca, re-extrae y limpia
           drift: ROJO PATTERN_DRIFT_STALE â†’ marca (1) â†’ re-extrae (1) â†’ validate vuelve a su base (2 ROJO = 5 previos)
 [CONFORME] P32 · C8/F16-NO-FARM: 3 ops conformes en un changeset â†’ success_count +1, no +3
-          3 ops triviales conformes en UN changeset â†’ success_count 6â†’7 (+1, esperado +1): el farming de éxitos está cerrado (C8, F16-NO-FARM)
+          3 ops triviales conformes en UN changeset â†’ success_count 7â†’8 (+1, esperado +1): el farming de éxitos está cerrado (C8, F16-NO-FARM)
 [CONFORME] P33 · F16-HELP-PATTERN: --help-pattern con/sin patrones y sección patrones_pre (advisory pura)
           meta_set: patrones_pre=1 · op_zzz: 0 · advisory pura · forma_codigo=si
 [CONFORME] P34 · F16-ARBITER: propuesta con campo no leido -> RECHAZADA con motivo textual; segunda corrida sin pendientes
-          propuesta #572 RECHAZADA con motivo textual (zzz_no_leido) · segunda corrida: 0 pendientes · exit 1/0
+          propuesta #573 RECHAZADA con motivo textual (zzz_no_leido) · segunda corrida: 0 pendientes · exit 1/0
 P29-P34: 6/6 conformes

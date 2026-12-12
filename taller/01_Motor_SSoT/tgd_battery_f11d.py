@@ -1202,6 +1202,69 @@ def _p48_cache_viva():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def _p49_cobertura():
+    """BATOPT P49 · el mapa de cobertura (tgd_cobertura) cuadra contra el
+    registro vivo en la copia: todo modulo tiene via declarada (nominal,
+    clausura o entrypoint) y el registro de checks del mapa iguala al de
+    tgd_validate importado de la copia (72). Sin este mapa, A3/B5 eran
+    afirmaciones; con el, son datos regenerables."""
+    import importlib.util
+    tmp, copia = _copia()
+    try:
+        def _load(nombre, aliado):
+            spec = importlib.util.spec_from_file_location(
+                aliado, os.path.join(copia, "01_Motor_SSoT", nombre))
+            m = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(m)
+            return m
+        cob = _load("tgd_cobertura.py", "tgd_cobertura_p49")
+        val = _load("tgd_validate.py", "tgd_validate_p49")
+        m = cob.mapa()
+        r = m["resumen"]
+        ok = bool(r["sin_via"] == [] and r["checks"] == len(val.CHECKS) and r["modulos"] >= 90)
+        return ok, (f"cobertura: modulos={r['modulos']} nominal={r['nominal']} clausura={r['clausura']} "
+                    f"entrypoint={r['entrypoint']} sin_via={r['sin_via']} checks={r['checks']}/{len(val.CHECKS)}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _p50_js_extract():
+    """BATOPT P50 · el extractor JS (A4) lee el dominio sintetico exacto
+    (items/import/ruta, fantasma en comentario excluido), su hash de
+    superficie cambia al mutar un archivo, y sobre el frontend real de la
+    copia encuentra las superficies contratables (rutas /api/dataset)."""
+    import importlib.util
+    tmp, copia = _copia()
+    try:
+        spec = importlib.util.spec_from_file_location(
+            "tgd_js_extract_p50", os.path.join(copia, "01_Motor_SSoT", "tgd_js_extract.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        dom = os.path.join(tmp, "dom")
+        os.makedirs(os.path.join(dom, "sub"))
+        with open(os.path.join(dom, "a.mjs"), "w", encoding="utf-8") as f:
+            f.write("import {b} from './sub/b.mjs';\nexport async function alpha(){ return fetch('/api/dataset'); }\n// function fantasma(){}\n")
+        with open(os.path.join(dom, "sub", "b.mjs"), "w", encoding="utf-8") as f:
+            f.write("export const b = () => 1;\n")
+        r1 = mod.extraer(dom)
+        nombres = {(i["kind"], i["nombre"]) for i in r1["items"]}
+        with open(os.path.join(dom, "sub", "b.mjs"), "a", encoding="utf-8") as f:
+            f.write("export function extra(){}\n")
+        r2 = mod.extraer(dom)
+        real = mod.extraer(os.path.join(copia, "10_Frontend"))
+        rutas = {i["nombre"] for i in real["items"] if i["kind"] == "ruta"}
+        ok = bool(("funcion", "alpha") in nombres and ("ruta", "/api/dataset") in nombres
+                  and ("funcion", "fantasma") not in nombres
+                  and any(a["hacia"] == "sub/b.mjs" for a in r1["aristas"])
+                  and r1["hash_superficie"] != r2["hash_superficie"]
+                  and len(real["archivos_sha256"]) >= 40 and "/api/dataset" in rutas)
+        return ok, (f"js: sintetico items={len(r1['items'])} aristas={len(r1['aristas'])} "
+                    f"hash_cambia={r1['hash_superficie'] != r2['hash_superficie']} "
+                    f"real archivos={len(real['archivos_sha256'])} items={len(real['items'])} rutas={len(rutas)}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 PRUEBAS_P27 = [
     ("P27.1", "Enrutamiento real por bandas: 0.1 → PASA; 0.9 → CUARENTENA (mock, cero tokens)", _p27_1),
     ("P27.2", "Cuarentena = retención liberable por el Propietario, GSH intacto", _p27_2),

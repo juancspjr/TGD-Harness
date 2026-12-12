@@ -1,0 +1,4 @@
+[CONFORME] prototipo independiente: sintetico exacto (fantasma en comentario excluido, import resuelto sub/b.mjs) y frontend real 50 archivos/3025 items/180 aristas con rutas /api/dataset presentes
+[CONFORME] P50 en snapshot: sintetico items=5 + hash cambia al mutar, real archivos=50 items=3025 rutas=63; denominador 111->112 con re-claveo A4
+[CONFORME] techos declarados en el slice: tgd_battery 62000->63000 y tgd_battery_f11d 66000->68000 por el crecimiento de casos (medido por el ensayo)
+BATERIA sandbox JS1: 2/2 conformes

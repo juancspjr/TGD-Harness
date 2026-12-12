@@ -2,7 +2,7 @@
 
 > Este documento describe `tgd_core.db`, la fuente única de verdad del Taller 3.0. Se genera desde la propia base (ADR-010): el esquema se lee con PRAGMA, no se recuerda de memoria.
 >
-> GLOBAL_STATE_HASH: `448194f729a86da0372a20b0dea8b1b8ba45c70d4f32c30889b28ccdcb1ace3d`
+> GLOBAL_STATE_HASH: `8b39f3273ad2eb43fb2afcf28982467ca9924de1019545e730661a9995459999`
 
 ## El paradigma
 
@@ -21,7 +21,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 
 ## Esquema — tablas y columnas
 
-### `audit_findings` — 2574 fila(s)
+### `audit_findings` — 2587 fila(s)
 
 
 
@@ -53,7 +53,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | contenido | TEXT | — |
 | referencia | TEXT | — |
 
-### `audit_sessions` — 2858 fila(s)
+### `audit_sessions` — 2885 fila(s)
 
 
 
@@ -93,7 +93,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | pasada | INTEGER | — |
 | id_padre | INTEGER | — |
 
-### `cache_access` — 3 fila(s)
+### `cache_access` — 4 fila(s)
 
 
 
@@ -106,7 +106,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | estado | TEXT | — |
 | ts | TEXT | — |
 
-### `cache_entries` — 13 fila(s)
+### `cache_entries` — 15 fila(s)
 
 
 
@@ -197,11 +197,11 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | capability_id | TEXT | PK |
 | op | TEXT | PK |
 
-### `changeset_outcome` — 2183 fila(s) al render de esta vista
+### `changeset_outcome` — 2203 fila(s) al render de esta vista
 
 denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin consulta de memoria (ADR-019; diario del juez). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
-### `changeset_spec` — 2101 fila(s)
+### `changeset_spec` — 2121 fila(s)
 
 
 
@@ -212,7 +212,7 @@ denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin con
 | spec_json | TEXT | — |
 | ts | TEXT | — |
 
-### `changesets` — 2265 fila(s) al render de esta vista
+### `changesets` — 2285 fila(s) al render de esta vista
 
 transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -231,7 +231,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | bytes | INTEGER | — |
 | finding_id | TEXT | — |
 
-### `checkpoint_blocks` — 5537 fila(s)
+### `checkpoint_blocks` — 5577 fila(s)
 
 
 
@@ -251,7 +251,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | policy_ref | TEXT | — |
 | created_at | TEXT | — |
 
-### `checkpoint_coverage` — 5541 fila(s)
+### `checkpoint_coverage` — 5581 fila(s)
 
 
 
@@ -265,7 +265,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | sha256 | TEXT | — |
 | n_items | INTEGER | — |
 
-### `contracts` — 95 fila(s)
+### `contracts` — 147 fila(s)
 
 contratos por archivo generados por AST (ADR-003, F09)
 
@@ -315,7 +315,7 @@ criterios verificables con código estable, por decisión
 | firma | TEXT | — |
 | firmada_en | TEXT | — |
 
-### `decisions` — 546 fila(s)
+### `decisions` — 552 fila(s)
 
 Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 
@@ -353,7 +353,7 @@ observaciones del juez (diario; crece con cada validación). Contador vivo recal
 | recibo | TEXT | — |
 | estado | TEXT | — |
 
-### `dependencies` — 1831 fila(s)
+### `dependencies` — 2008 fila(s)
 
 grafo de impacto: aristas tipadas autoriza/implementa/valida/afecta/deriva; decaen con estado/motivo (event sourcing, ADR-015), jamás DELETE físico
 
@@ -378,7 +378,7 @@ grafo de impacto: aristas tipadas autoriza/implementa/valida/afecta/deriva; deca
 | ref_decision | TEXT | — |
 | estado | TEXT | — |
 
-### `domain_literals` — 71 fila(s)
+### `domain_literals` — 72 fila(s)
 
 alfabetos cerrados de literales de dominio
 
@@ -399,7 +399,7 @@ alfabetos cerrados de literales de dominio
 | ref_decision | TEXT | — |
 | estado | TEXT | — |
 
-### `entities` — 702 fila(s)
+### `entities` — 748 fila(s)
 
 
 
@@ -463,7 +463,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | estado | TEXT | — |
 | motivo | TEXT | — |
 
-### `graph_derivations` — 238 fila(s)
+### `graph_derivations` — 244 fila(s)
 
 
 
@@ -477,7 +477,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | detalle | TEXT | — |
 | ts | TEXT | — |
 
-### `impact_analyses` — 51360 fila(s)
+### `impact_analyses` — 52485 fila(s)
 
 
 
@@ -557,7 +557,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | ops_dominio_verificadas | INTEGER | — |
 | changeset_cierre | INTEGER | — |
 
-### `pattern_proposals` — 571 fila(s)
+### `pattern_proposals` — 572 fila(s)
 
 
 
@@ -602,7 +602,7 @@ procesos del DFD por nivel (P1–P9, P2.x, P6.x, P4.x)
 | description | TEXT | — |
 | rol | TEXT | — |
 
-### `ssot_meta` — 115 fila(s)
+### `ssot_meta` — 116 fila(s)
 
 metadatos del SSoT (versión, hash global publicado, fundación)
 
@@ -611,7 +611,7 @@ metadatos del SSoT (versión, hash global publicado, fundación)
 | key | TEXT | PK |
 | value | TEXT | — |
 
-### `store_records` — 72 fila(s)
+### `store_records` — 84 fila(s)
 
 registros de almacén §9 con su composición gramatical
 
@@ -708,7 +708,7 @@ almacenes D1–D9 y particiones de D4, con escritor único
 | motivo | TEXT | — |
 | fecha | TEXT | — |
 
-### `tasks` — 2082 fila(s)
+### `tasks` — 2102 fila(s)
 
 
 
@@ -1344,6 +1344,45 @@ erDiagram
 | ADR-010 | CRIT:SSOT_META_STALE | deriva | active |
 | ADR-010 | CRIT:STATE_OUTDATED | deriva | active |
 | ADR-010 | CRIT:VIEW_EDITED_BY_HAND | deriva | active |
+| ADR-010 | adapters.mjs | autoriza | active |
+| ADR-010 | api.mjs | autoriza | active |
+| ADR-010 | app.mjs | autoriza | active |
+| ADR-010 | atlas.mjs | autoriza | active |
+| ADR-010 | audit.mjs | autoriza | active |
+| ADR-010 | audit_measure.mjs | autoriza | active |
+| ADR-010 | backup.mjs | autoriza | active |
+| ADR-010 | catalog.mjs | autoriza | active |
+| ADR-010 | check.mjs | autoriza | active |
+| ADR-010 | db.mjs | autoriza | active |
+| ADR-010 | diagram.mjs | autoriza | active |
+| ADR-010 | encoding_scan.mjs | autoriza | active |
+| ADR-010 | files.mjs | autoriza | active |
+| ADR-010 | flow.mjs | autoriza | active |
+| ADR-010 | glossary.mjs | autoriza | active |
+| ADR-010 | graph.mjs | autoriza | active |
+| ADR-010 | guides.mjs | autoriza | active |
+| ADR-010 | harness.mjs | autoriza | active |
+| ADR-010 | harness_measure.mjs | autoriza | active |
+| ADR-010 | harness_negative.mjs | autoriza | active |
+| ADR-010 | help.mjs | autoriza | active |
+| ADR-010 | hierarchy.mjs | autoriza | active |
+| ADR-010 | hierarchy_negative.mjs | autoriza | active |
+| ADR-010 | intake.mjs | autoriza | active |
+| ADR-010 | intake_measure.mjs | autoriza | active |
+| ADR-010 | interpretations.mjs | autoriza | active |
+| ADR-010 | invocations.mjs | autoriza | active |
+| ADR-010 | measure_cwv.mjs | autoriza | active |
+| ADR-010 | needs_measure.mjs | autoriza | active |
+| ADR-010 | needs_state.mjs | autoriza | active |
+| ADR-010 | onboarding.mjs | autoriza | active |
+| ADR-010 | perf.mjs | autoriza | active |
+| ADR-010 | registry.mjs | autoriza | active |
+| ADR-010 | registry_measure.mjs | autoriza | active |
+| ADR-010 | server.mjs | autoriza | active |
+| ADR-010 | session.mjs | autoriza | active |
+| ADR-010 | start.mjs | autoriza | active |
+| ADR-010 | style_audit.mjs | autoriza | active |
+| ADR-010 | text.mjs | autoriza | active |
 | ADR-010 | tgd_adapters_gate.py | autoriza | active |
 | ADR-010 | tgd_amend.py | autoriza | active |
 | ADR-010 | tgd_amend_ops.py | autoriza | active |
@@ -1365,6 +1404,7 @@ erDiagram
 | ADR-010 | tgd_checks_v2.py | autoriza | active |
 | ADR-010 | tgd_ciclo_runner.py | autoriza | active |
 | ADR-010 | tgd_cierre.py | autoriza | active |
+| ADR-010 | tgd_cobertura.py | autoriza | active |
 | ADR-010 | tgd_common.py | autoriza | active |
 | ADR-010 | tgd_connections_check.py | autoriza | active |
 | ADR-010 | tgd_connections_index.py | autoriza | active |
@@ -1407,7 +1447,11 @@ erDiagram
 | ADR-010 | tgd_trabajo.py | autoriza | active |
 | ADR-010 | tgd_validate.py | autoriza | active |
 | ADR-010 | tgd_view_progreso.py | autoriza | active |
+| ADR-010 | timeline.mjs | autoriza | active |
+| ADR-010 | ui.mjs | autoriza | active |
+| ADR-010 | upload_negative.mjs | autoriza | active |
 | ADR-010 | vistas | autoriza | active |
+| ADR-010 | zip.mjs | autoriza | active |
 | ADR-011 | ADR-008 | deriva | active |
 | ADR-011 | CRIT:MCP_UNAUTHORIZED | deriva | active |
 | ADR-011 | CRIT:VIEW_READ_FROM_PDF | deriva | active |
@@ -1765,6 +1809,7 @@ erDiagram
 | ADR-071 | CRIT:LEY9-L8 | deriva | active |
 | ADR-071 | CRIT:LEY9-L9 | deriva | active |
 | ADR-071 | tgd_go_extract.py | autoriza | active |
+| ADR-071 | tgd_js_extract.py | autoriza | active |
 | ADR-071 | tgd_rust_extract.py | autoriza | active |
 | ADR-072 | CRIT:AGENTS-DOMINIO-C4 | deriva | active |
 | ADR-072 | CRIT:AGENTS-NUCLEO-C3 | deriva | active |
@@ -2190,9 +2235,11 @@ erDiagram
 | ADR-HQ-CHECK | tgd_taller_write_gate.py | autoriza | active |
 | ADR-HQ-CHECK54-1P | tgd_taller_write | autoriza | active |
 | ADR-HQ-CHECK54-REGEX | tgd_taller_write | autoriza | active |
+| ADR-HQ-CHECK54-TOTAL | tgd_taller_write | autoriza | active |
 | ADR-HQ-CHECK54-TREE | tgd_taller_write | autoriza | active |
 | ADR-HQ-CHECKPOINTS-PRELOAD | tgd_taller_write | autoriza | active |
 | ADR-HQ-CKPT-BISECT | tgd_taller_write | autoriza | active |
+| ADR-HQ-COBERTURA-MAPA | tgd_taller_write | autoriza | active |
 | ADR-HQ-DATASET-BENCH-VISIBLE | tgd_taller_write | autoriza | active |
 | ADR-HQ-DATASET-DEDUP | tgd_taller_write | autoriza | active |
 | ADR-HQ-DATASET-EJEMPLOS | tgd_taller_write | autoriza | active |
@@ -2230,6 +2277,9 @@ erDiagram
 | ADR-HQ-JEV-CONFIG | tgd_taller_write | autoriza | active |
 | ADR-HQ-JEV-DIARIO | tgd_taller_write | autoriza | active |
 | ADR-HQ-JEV-FUNDACION | tgd_taller_write | autoriza | active |
+| ADR-HQ-JS-ANCLA | tgd_taller_write | autoriza | active |
+| ADR-HQ-JS-EXTRACTOR | tgd_js_extract.py | autoriza | active |
+| ADR-HQ-JS-EXTRACTOR | tgd_taller_write | autoriza | active |
 | ADR-HQ-MEMO-RO | tgd_taller_write | autoriza | active |
 | ADR-HQ-MICROTEST-FIX | tgd_taller_write | autoriza | active |
 | ADR-HQ-MODULO-RENAME | tgd_taller_write_gate.py | autoriza | active |
@@ -2241,6 +2291,7 @@ erDiagram
 | ADR-HQ-MOLDE-SYNC-BATOPT12 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT13 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT14 | tgd_taller_write | autoriza | active |
+| ADR-HQ-MOLDE-SYNC-BATOPT15 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT2 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT3 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | tgd_taller_write | autoriza | active |
@@ -2291,6 +2342,7 @@ erDiagram
 | ADR-HQ-UI-ZONE | tgd_taller_write | autoriza | active |
 | ADR-HQ-VALIDATE-SOLO | tgd_taller_write | autoriza | active |
 | ADR-HQ-VIABILIDAD-2061 | tgd_taller_write | autoriza | active |
+| ADR-HQ-WHITELIST-FUNDACION | tgd_taller_write | autoriza | active |
 | ADR-HQ-WORKERS-CORES | tgd_taller_write | autoriza | active |
 | ADR-HSM-ENTORNO-UMBRAL-1261 | ADR-022 | deriva | active |
 | ADR-HSM-ENTORNO-UMBRAL-1261 | ADR-025 | deriva | active |
@@ -2735,6 +2787,7 @@ erDiagram
 | REGISTRO:SSOT_META | ssot_meta:CONTEXT_COMPACT_1248 | deriva | active |
 | REGISTRO:SSOT_META | ssot_meta:CONTEXT_HOTFIX_1250 | deriva | active |
 | REGISTRO:SSOT_META | ssot_meta:DIVISION_F13_BATERIA_F10 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:DOMINIO_EXTRAER_RAICES | deriva | active |
 | REGISTRO:SSOT_META | ssot_meta:DOMINIO_V52_DIAG | deriva | active |
 | REGISTRO:SSOT_META | ssot_meta:DOMINIO_V52_EVAL | deriva | active |
 | REGISTRO:SSOT_META | ssot_meta:DOMINIO_V52_RUN | deriva | active |
@@ -2833,10 +2886,90 @@ erDiagram
 | REGISTRO:SSOT_META | ssot_meta:ocupacion:agente-hq62@fase62:motor | deriva | active |
 | TAREA-CICLO-1264 | ADR-JEV-RAG-1263 | implementa | deprecated — deprecada: extremo TAREA no declarado en el grafo; la tarea se ancla por changeset_id, no por arista |
 | TGD | ADR-010 | implementa | active |
+| adapters.mjs | db.mjs | usa | active |
+| adapters.mjs | tgd_js_extract.py | usa | active |
+| api.mjs | tgd_js_extract.py | usa | active |
+| app.mjs | api.mjs | usa | active |
+| app.mjs | atlas.mjs | usa | active |
+| app.mjs | audit.mjs | usa | active |
+| app.mjs | flow.mjs | usa | active |
+| app.mjs | glossary.mjs | usa | active |
+| app.mjs | guides.mjs | usa | active |
+| app.mjs | harness.mjs | usa | active |
+| app.mjs | help.mjs | usa | active |
+| app.mjs | intake.mjs | usa | active |
+| app.mjs | onboarding.mjs | usa | active |
+| app.mjs | registry.mjs | usa | active |
+| app.mjs | session.mjs | usa | active |
+| app.mjs | tgd_js_extract.py | usa | active |
+| app.mjs | timeline.mjs | usa | active |
+| app.mjs | ui.mjs | usa | active |
+| atlas.mjs | api.mjs | usa | active |
+| atlas.mjs | graph.mjs | usa | active |
+| atlas.mjs | tgd_js_extract.py | usa | active |
+| atlas.mjs | ui.mjs | usa | active |
+| audit.mjs | api.mjs | usa | active |
+| audit.mjs | glossary.mjs | usa | active |
+| audit.mjs | help.mjs | usa | active |
+| audit.mjs | tgd_js_extract.py | usa | active |
+| audit.mjs | ui.mjs | usa | active |
+| audit_measure.mjs | tgd_js_extract.py | usa | active |
+| backup.mjs | db.mjs | usa | active |
+| backup.mjs | tgd_js_extract.py | usa | active |
+| catalog.mjs | db.mjs | usa | active |
+| catalog.mjs | tgd_js_extract.py | usa | active |
+| check.mjs | catalog.mjs | usa | active |
+| check.mjs | db.mjs | usa | active |
+| check.mjs | registry.mjs | usa | active |
+| check.mjs | server.mjs | usa | active |
+| check.mjs | start.mjs | usa | active |
+| check.mjs | tgd_js_extract.py | usa | active |
+| db.mjs | tgd_js_extract.py | usa | active |
+| diagram.mjs | tgd_js_extract.py | usa | active |
 | elements | flows | afecta | active |
+| encoding_scan.mjs | tgd_js_extract.py | usa | active |
 | entrada del ciclo | PDR-001 | deriva | active |
+| files.mjs | db.mjs | usa | active |
+| files.mjs | tgd_js_extract.py | usa | active |
+| flow.mjs | api.mjs | usa | active |
+| flow.mjs | diagram.mjs | usa | active |
+| flow.mjs | tgd_js_extract.py | usa | active |
+| flow.mjs | ui.mjs | usa | active |
 | flows | vistas | afecta | active |
+| glossary.mjs | help.mjs | usa | active |
+| glossary.mjs | tgd_js_extract.py | usa | active |
+| graph.mjs | tgd_js_extract.py | usa | active |
+| guides.mjs | tgd_js_extract.py | usa | active |
+| harness.mjs | api.mjs | usa | active |
+| harness.mjs | db.mjs | usa | active |
+| harness.mjs | tgd_js_extract.py | usa | active |
+| harness.mjs | ui.mjs | usa | active |
+| harness_measure.mjs | harness.mjs | usa | active |
+| harness_measure.mjs | tgd_js_extract.py | usa | active |
+| harness_negative.mjs | harness.mjs | usa | active |
+| harness_negative.mjs | tgd_js_extract.py | usa | active |
+| help.mjs | tgd_js_extract.py | usa | active |
+| hierarchy.mjs | db.mjs | usa | active |
+| hierarchy.mjs | diagram.mjs | usa | active |
+| hierarchy.mjs | hierarchy.mjs | usa | active |
+| hierarchy.mjs | tgd_js_extract.py | usa | active |
+| hierarchy_negative.mjs | hierarchy.mjs | usa | active |
+| hierarchy_negative.mjs | tgd_js_extract.py | usa | active |
+| intake.mjs | api.mjs | usa | active |
+| intake.mjs | tgd_js_extract.py | usa | active |
+| intake.mjs | ui.mjs | usa | active |
+| intake_measure.mjs | intake.mjs | usa | active |
+| intake_measure.mjs | tgd_js_extract.py | usa | active |
+| interpretations.mjs | db.mjs | usa | active |
+| interpretations.mjs | tgd_js_extract.py | usa | active |
+| invocations.mjs | db.mjs | usa | active |
+| invocations.mjs | tgd_js_extract.py | usa | active |
+| measure_cwv.mjs | tgd_js_extract.py | usa | active |
 | motor_v8 | padre_t14_congelado | valida | active |
+| needs_measure.mjs | tgd_js_extract.py | usa | active |
+| needs_state.mjs | db.mjs | usa | active |
+| needs_state.mjs | tgd_js_extract.py | usa | active |
+| onboarding.mjs | tgd_js_extract.py | usa | active |
 | p_comentarios | d_comentarios | deriva | active |
 | p_efectos | d_efectos | deriva | active |
 | p_enlaces | d_enlaces | deriva | active |
@@ -2855,6 +2988,41 @@ erDiagram
 | p_secciones | d_secciones | deriva | active |
 | p_sitio | d_sitio | deriva | active |
 | p_sustituciones | d_sustituciones | deriva | active |
+| perf.mjs | tgd_js_extract.py | usa | active |
+| registry.mjs | api.mjs | usa | active |
+| registry.mjs | db.mjs | usa | active |
+| registry.mjs | harness.mjs | usa | active |
+| registry.mjs | invocations.mjs | usa | active |
+| registry.mjs | tgd_js_extract.py | usa | active |
+| registry.mjs | ui.mjs | usa | active |
+| registry_measure.mjs | registry.mjs | usa | active |
+| registry_measure.mjs | tgd_js_extract.py | usa | active |
+| server.mjs | backup.mjs | usa | active |
+| server.mjs | catalog.mjs | usa | active |
+| server.mjs | db.mjs | usa | active |
+| server.mjs | files.mjs | usa | active |
+| server.mjs | harness.mjs | usa | active |
+| server.mjs | hierarchy.mjs | usa | active |
+| server.mjs | intake.mjs | usa | active |
+| server.mjs | interpretations.mjs | usa | active |
+| server.mjs | needs_state.mjs | usa | active |
+| server.mjs | registry.mjs | usa | active |
+| server.mjs | session.mjs | usa | active |
+| server.mjs | text.mjs | usa | active |
+| server.mjs | tgd_js_extract.py | usa | active |
+| session.mjs | adapters.mjs | usa | active |
+| session.mjs | api.mjs | usa | active |
+| session.mjs | db.mjs | usa | active |
+| session.mjs | diagram.mjs | usa | active |
+| session.mjs | harness.mjs | usa | active |
+| session.mjs | text.mjs | usa | active |
+| session.mjs | tgd_js_extract.py | usa | active |
+| session.mjs | ui.mjs | usa | active |
+| session.mjs | zip.mjs | usa | active |
+| start.mjs | server.mjs | usa | active |
+| start.mjs | tgd_js_extract.py | usa | active |
+| style_audit.mjs | tgd_js_extract.py | usa | active |
+| text.mjs | tgd_js_extract.py | usa | active |
 | tgd_amend.py | tgd_amend_ops.py | usa | active |
 | tgd_amend.py | tgd_capability_registry.py | usa | active |
 | tgd_amend.py | tgd_common.py | usa | active |
@@ -2948,11 +3116,13 @@ erDiagram
 | tgd_ciclo.py | tgd_faro.py | usa | active |
 | tgd_ciclo.py | tgd_gate_double.py | usa | active |
 | tgd_ciclo_runner.py | tgd_cierre.py | usa | active |
+| tgd_cobertura.py | tgd_common.py | usa | active |
 | tgd_connections_check.py | tgd_common.py | usa | active |
 | tgd_connections_index.py | tgd_common.py | usa | active |
 | tgd_context_judge.py | tgd_roles.py | usa | active |
 | tgd_contract_scan.py | tgd_common.py | usa | active |
 | tgd_contract_scan.py | tgd_go_extract.py | usa | active |
+| tgd_contract_scan.py | tgd_js_extract.py | usa | active |
 | tgd_contract_scan.py | tgd_rust_extract.py | usa | active |
 | tgd_contract_scan.py | tgd_telemetry.py | usa | active |
 | tgd_cycle_audit.py | tgd_audit.py | usa | deprecated — deprecada: usa sin conexi?n AST: reconciliaci?n contract_sync |
@@ -3014,6 +3184,7 @@ erDiagram
 | tgd_jev_auto.py | tgd_jev_api.py | usa | active |
 | tgd_jev_auto.py | tgd_jev_gate.py | usa | active |
 | tgd_jev_gate.py | tgd_common.py | usa | active |
+| tgd_js_extract.py | tgd_common.py | usa | active |
 | tgd_manifest.py | tgd_checkpoint_anchors.py | usa | active |
 | tgd_manifest.py | tgd_checkpoints.py | usa | active |
 | tgd_manifest.py | tgd_checks_v2.py | usa | active |
@@ -3086,6 +3257,12 @@ erDiagram
 | tgd_validate.py | tgd_panel_check.py | usa | active |
 | tgd_validate.py | tgd_preflight.py | usa | active |
 | tgd_validate.py | tgd_tasks_check.py | usa | active |
+| timeline.mjs | tgd_js_extract.py | usa | active |
+| timeline.mjs | ui.mjs | usa | active |
+| ui.mjs | help.mjs | usa | active |
+| ui.mjs | tgd_js_extract.py | usa | active |
+| upload_negative.mjs | tgd_js_extract.py | usa | active |
+| zip.mjs | tgd_js_extract.py | usa | active |
 
 ## Entidades del sistema (registro de identidades, ADR-012)
 
@@ -3555,18 +3732,54 @@ erDiagram
 | TECHO-TRAZABILIDAD-147 | almacen_logico | Deuda gobernada TECHO-TRAZABILIDAD-147 | Nodo declarado (ADR-033-REG): deuda categoria techo_declarado; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
 | TGD | rol | TGD (el taller) | El taller completo actuando como un proceso único frente al mundo: frontera del sistema en el nivel 0 (E1↔TGD, TGD↔E2/E3/E4). Declarado en el SSoT para retirar la whitelist hardcodeada del validador y del generador de vistas (pseudo-nodo, auditoría fase 4). | ADR-010 |
 | VERIF-REG-AUSENTE | almacen_logico | Deuda gobernada VERIF-REG-AUSENTE | Nodo declarado (ADR-033-REG): deuda categoria observabilidad; arista deriva del registro de deudas; sin autoridad semantica. | ADR-030 |
+| adapters.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| api.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| app.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| atlas.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| audit.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| audit_measure.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 | autoeval@instalador | rol | Evaluador de dominio generico | evaluador de dominio generico · nivel medicion_reproducible · instrumentos: cotejos SQL ejecutables, mutación declarada con violación observada, cobertura por regla · nivel probatorio medicion_reproducible | ADR-T14-GENERICO-001 |
+| backup.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| catalog.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| check.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| db.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| diagram.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 | docs_f15.py | almacen_logico | Regenerador documental F15 | Herramienta externa declarada ante el gate de absorción (capability_declare): la documentación de 05_ es vista regenerada del estado vivo (ADR-010) | ADR-026 |
 | elements | almacen_logico | Tabla elements (átomos §7) | Artefacto lógico: la tabla gobernada del diccionario de átomos. Declarado como entidad para que la arista elements -afecta-> flows tenga extremos declarados (H06) | ADR-010 |
+| encoding_scan.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 | entrada del ciclo | entidad_externa | entrada del ciclo | La consigna que abre el turno de P4.1 (PDR-001): frontera del ciclo de agentes en el nivel 3. Declarada en el SSoT para retirar la whitelist hardcodeada del validador (pseudo-nodo, auditoría fase 4). | PDR-001 |
+| files.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| flow.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 | flows | almacen_logico | Tabla flows (diccionario de flujos) | Artefacto lógico: la tabla gobernada del diccionario de flujos por nivel. Declarado como entidad para que las aristas flows -afecta-> vistas y elements -afecta-> flows tengan extremos declarados (H06) | ADR-010 |
+| glossary.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| graph.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| guides.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| harness.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| harness_measure.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| harness_negative.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| help.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| hierarchy.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| hierarchy_negative.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| intake.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| intake_measure.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| interpretations.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| invocations.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| measure_cwv.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 | motor_v8 | almacen_logico | Linaje de evolución V8 | Este taller: el motor muta bajo ley (ADR-061). | ADR-061 |
+| needs_measure.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| needs_state.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| onboarding.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 | padre_t14_congelado | almacen_logico | Linaje de referencia inmutable T14 | Copia byte a byte del T14 (342, 6cbfa041…, motor sha256-concat fe256c35…, solo lectura). Referencia de toda comparación de motor (ADR-056). | ADR-056 |
 | padre_v5_2 | almacen_logico | Linaje de trabajo V5.2 | Taller de trabajo F22-Q-V5.2, nacido del congelado; muta SOLO por la puerta. | ADR-056 |
 | padre_v7 | almacen_logico | Tronco sucesor V7 | Linaje de trabajo continuo desde padre_v5_2 (371); motor 43/43 byte-idéntico al congelado; muta solo por la puerta bajo el ciclo de 7 puertas (ADR-060). | ADR-059 |
 | padre_v8_datos | almacen_logico | Tronco de datos V8 | Motor byte-idéntico al congelado; datos del taller. | ADR-061 |
+| perf.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 | promo-evaluador@dominio | rol | Evaluador de dominio promo_hub | evaluador de dominio promo_hub · nivel medicion_reproducible · instrumentos: cotejos SQL sobre el export del hub, mutacion declarada con violacion observada, cobertura por regla · nivel probatorio medicion_reproducible | ADR-T14-PROMO_HUB-001 |
 | propietario-evaluador@f22qt14 | rol | Evaluador de dominio multimedia_usb | evaluador de dominio multimedia_usb · nivel medicion_reproducible · instrumentos: sha256 de las 6 fuentes (00-VISION..05-DISENO), conteo de identificadores MM/DU/INT/SEG/CAL/R medidos en Parte 0, cotejos SQL ejecutados por M3 sobre la ingesta · nivel probatorio medicion_reproducible | ADR-T14-MULTIMEDIA_USB-001 |
+| registry.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| registry_measure.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| server.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| session.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 | ssot_meta:ADAPTER_MIGRADOS | almacen_logico | Metadato de estado ADAPTER_MIGRADOS | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
 | ssot_meta:ADV_FRESCURA_DESDE | almacen_logico | Metadato de estado ADV_FRESCURA_DESDE | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
 | ssot_meta:ADV_UMBRAL | almacen_logico | Metadato de estado ADV_UMBRAL | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
@@ -3586,6 +3799,7 @@ erDiagram
 | ssot_meta:CONTEXT_COMPACT_1248 | almacen_logico | Metadato de estado CONTEXT_COMPACT_1248 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
 | ssot_meta:CONTEXT_HOTFIX_1250 | almacen_logico | Metadato de estado CONTEXT_HOTFIX_1250 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
 | ssot_meta:DIVISION_F13_BATERIA_F10 | almacen_logico | Metadato de estado DIVISION_F13_BATERIA_F10 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:DOMINIO_EXTRAER_RAICES | almacen_logico | Metadato de estado DOMINIO_EXTRAER_RAICES | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
 | ssot_meta:DOMINIO_V52_DIAG | almacen_logico | Metadato de estado DOMINIO_V52_DIAG | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
 | ssot_meta:DOMINIO_V52_EVAL | almacen_logico | Metadato de estado DOMINIO_V52_EVAL | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
 | ssot_meta:DOMINIO_V52_RUN | almacen_logico | Metadato de estado DOMINIO_V52_RUN | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
@@ -3682,6 +3896,9 @@ erDiagram
 | ssot_meta:TX_OWNER | almacen_logico | Metadato de estado TX_OWNER | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
 | ssot_meta:VENTANA_HISTORIA_EXENTA | almacen_logico | Metadato de estado VENTANA_HISTORIA_EXENTA | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
 | ssot_meta:ocupacion:agente-hq62@fase62:motor | almacen_logico | Metadato de estado ocupacion:agente-hq62@fase62:motor | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| start.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| style_audit.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| text.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 | tgd_adapters_gate.py | almacen_logico | CAP:ADAPTADORES_RELOJ | Herramienta externa declarada ante el gate de absorción (capability_declare): Puerta de lectura del registro de adaptadores: valida firmas, negativa de hardcode fuera del registro y negativa de zombie como trabajo. | ADR-HA-1 |
 | tgd_amend.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-012 ADR-015 PDR-011 | ADR-010 |
 | tgd_amend_ops.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
@@ -3713,6 +3930,7 @@ erDiagram
 | tgd_ciclo.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-125 | ADR-125 |
 | tgd_ciclo_runner.py | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 | tgd_cierre.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| tgd_cobertura.py | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 | tgd_common.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-001 ADR-003 ADR-010 ADR-012 ADR-015 | ADR-001 |
 | tgd_connections_check.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-015 ADR-039 | ADR-010 |
 | tgd_connections_index.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-015 ADR-039 | ADR-010 |
@@ -3755,6 +3973,7 @@ erDiagram
 | tgd_jev_api.py | almacen_logico | jev-v2-api | Herramienta externa declarada ante el gate de absorción (capability_declare): Agente real de enrutamiento por inferencia externa con contexto RAG (API de Decisiones TypeSafe JEV 1.14; mock local en batería: cero tokens) | ADR-021 |
 | tgd_jev_auto.py | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 | tgd_jev_gate.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| tgd_js_extract.py | almacen_logico | CAP:EXTRACTOR_JS_STDLIB | Herramienta externa declarada ante el gate de absorción (capability_declare): Extractor estructural JS stdlib canary: items/imports/rutas /api/ + hash de superficie por archivo (sintetico exacto, real 50 archivos/3025 items); sin activacion de ancla JS aun. | ADR-HQ-JS-EXTRACTOR |
 | tgd_json_out.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-077 | ADR-077 |
 | tgd_logref.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 | tgd_manifest.py | almacen_logico | Módulo del motor (contrato v1 · 3 exports) | Nodo de cobertura ADR-032: artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); ref documental ADR-002 de contracts.refs_nivel1. | ADR-002 |
@@ -3792,7 +4011,11 @@ erDiagram
 | tgd_validate.py | almacen_logico | Validador forense (P6.1) | Artefacto lógico: el script del juez. Declarado como entidad para que la arista ADR-012 -autoriza-> tgd_validate.py tenga extremo declarado (H06): la edición del validador exige enmienda previa desde ADR-012 | ADR-012 |
 | tgd_verif_reg.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-112 | ADR-112 |
 | tgd_view_progreso.py | almacen_logico | Módulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de código contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ADR-010 ADR-015 ADR-027 ADR-070 | ADR-010 |
+| timeline.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| ui.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
+| upload_negative.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 | vistas | almacen_logico | Vistas publicadas | Artefacto lógico: los documentos generados (tríada, mermaid, README) publicados en 03_Documentacion_Vistas; su registro con sha256 vive en la tabla views. Declarado como entidad para que las aristas del grafo que lo citan (ADR-010 autoriza, D1 afecta, flows afecta) tengan extremo declarado (H06) | ADR-010 |
+| zip.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
 
 ## Deudas declaradas (PDR-007)
 
@@ -6186,6 +6409,26 @@ erDiagram
 | 2263 | FIX P46: aislamiento del caso frente al registro vivo de ocupaciones (hallazgo FINAL21) | 5 | aplicado | `41f2490c26… → 90052cc878…` |
 | 2264 | FIX P45: ocupacion propia del caso + convergencia dinamica de impacto (hallazgo FINAL22) | 5 | aplicado | `90052cc878… → 7e351c1ecb…` |
 | 2265 | BATOPT molde14: nucleo con arreglos P45/P46 (#2263/#2264); genesis REAL18 72/72 | 3 | aplicado | `7e351c1ecb… → 448194f729…` |
+| 2266 | Ciclo 2 A3/B5: mapa de cobertura generado por el motor (modulo/check <-> casos) + caso P49 | 5 | aplicado | `448194f729… → 74c955d813…` |
+| 2267 | Ciclo 2 A4a: extractor JS stdlib en canary (capability_declare) + caso P50, sin ancla aun | 6 | aplicado | `74c955d813… → 86fd30b60f…` |
+| 2268 | Ciclo 2 A4b: ancla de dominio JS (meta DOMINIO_EXTRAER_RAICES + extractor-js en contracts) | 6 | aplicado | `86fd30b60f… → a6b175a4c9…` |
+| 2269 | Ciclo 2 B7: check_54 automatico total (.py AST + .mjs/.js textual) + tools sin literales + whitelist JS declarada | 19 | aplicado | `a6b175a4c9… → ffcf5a867f…` |
+| 2270 | Ciclo 2 B7b: whitelist anti-hardcodeo asegurada en fundacion (seed + TX del amend); genesis REAL21 VERDE | 5 | aplicado | `ffcf5a867f… → 00c3ba1f22…` |
+| 2271 | F22-Q-V62 · F16 arbiter: drift de módulo en 449 — marcado requiere_revalidacion=1 (hash citado cc1a46873b7f… ≠ vivo 6f012e019201…) | 2 | aplicado | `00c3ba1f22… → f104977713…` |
+| 2272 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-CHAIN-001 — marcado requiere_revalidacion=1 (hash citado cc1a46873b7f… ≠ vivo 6f012e019201…) | 2 | aplicado | `f104977713… → 25e2f4d68b…` |
+| 2273 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-DECRET-004 — marcado requiere_revalidacion=1 (hash citado cc1a46873b7f… ≠ vivo 6f012e019201…) | 2 | aplicado | `25e2f4d68b… → 08c548c6bc…` |
+| 2274 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-EXPECTHASH-003 — marcado requiere_revalidacion=1 (hash citado cc1a46873b7f… ≠ vivo 6f012e019201…) | 2 | aplicado | `08c548c6bc… → 6bd5130fe5…` |
+| 2275 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-PROCESS-DROP — marcado requiere_revalidacion=1 (hash citado cc1a46873b7f… ≠ vivo 6f012e019201…) | 2 | aplicado | `6bd5130fe5… → bcd44d4169…` |
+| 2276 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-SPEC-RECOVERY-1251 — marcado requiere_revalidacion=1 (hash citado cc1a46873b7f… ≠ vivo 6f012e019201…) | 2 | aplicado | `bcd44d4169… → e622fbe0b8…` |
+| 2277 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-PROCESS-DROP-OP — marcado requiere_revalidacion=1 (hash citado cc1a46873b7f… ≠ vivo 6f012e019201…) | 2 | aplicado | `e622fbe0b8… → 50560e7d53…` |
+| 2278 | F22-Q-V62 · F16 arbiter: revalidación de 449 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `50560e7d53… → 8fd6411a65…` |
+| 2279 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-CHAIN-001 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `8fd6411a65… → a794e56582…` |
+| 2280 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-DECRET-004 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `a794e56582… → 5e6087f95e…` |
+| 2281 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-EXPECTHASH-003 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `5e6087f95e… → 39cfff2fb0…` |
+| 2282 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-PROCESS-DROP — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `39cfff2fb0… → 4089b5f851…` |
+| 2283 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-SPEC-RECOVERY-1251 — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `4089b5f851… → 2276bd17eb…` |
+| 2284 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-PROCESS-DROP-OP — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `2276bd17eb… → d23d951b8b…` |
+| 2285 | BATOPT molde15: nucleo ciclo 2 (#2266-#2270); genesis REAL21 72/72 | 3 | aplicado | `d23d951b8b… → 8b39f3273a…` |
 
-Contadores al render: changesets **2265** · defect_log **76801** · views **16** · changeset_outcome **2183** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
+Contadores al render: changesets **2285** · defect_log **76801** · views **16** · changeset_outcome **2203** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
 

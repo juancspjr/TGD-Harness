@@ -2,8 +2,10 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+const __ws = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
-const ROOT = process.env.TGD_WORKSPACE || 'C:/Users/juancarlos/TGD';
+const ROOT = process.env.TGD_WORKSPACE || __ws;
 const OUT = path.join(ROOT, 'estado', 'FRONTEND_234');
 const css = readFileSync(path.join(ROOT, 'taller', '10_Frontend', 'ui', 'styles.css'), 'utf8');
 const cwv = JSON.parse(readFileSync(path.join(ROOT, 'estado', 'FRONTEND_234', 'CWV.json'), 'utf8'));

@@ -5,8 +5,10 @@ import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
+const __ws = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
-const ROOT = 'C:/Users/juancarlos/TGD';
+const ROOT = process.env.TGD_WORKSPACE || __ws;
 const STORE = path.join(ROOT, 'estado/INTERPRETACIONES');
 const CACHE = path.join(STORE, 'cache');
 const V = await import(pathToFileURL(path.join(ROOT, 'taller/10_Frontend/gateway/interpretations.mjs')).href);

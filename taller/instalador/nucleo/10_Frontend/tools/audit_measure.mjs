@@ -4,8 +4,10 @@ import { DatabaseSync } from 'node:sqlite';
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+const __ws = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
-const ROOT = process.env.TGD_WORKSPACE || 'C:/Users/juancarlos/TGD';
+const ROOT = process.env.TGD_WORKSPACE || __ws;
 const OUT = path.join(ROOT, 'estado', 'FRONTEND_233');
 const DB = path.join(ROOT, 'taller', '02_Base_Datos', 'tgd_core.db');
 const sha = (b) => createHash('sha256').update(b).digest('hex');

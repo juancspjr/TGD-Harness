@@ -1,4 +1,4 @@
-> Firmada: 8a753d1ba8454fd4edd56161
+> Firmada: aec664fbbd0297e60d826f06
 # AGENTS.md · Taller TGD · tarjeta de arranque (60 segundos)
 
 > Firmada por bloques: invariante (ley) · derivado (vista BD,
@@ -45,13 +45,13 @@ determinista: Chao1 `f1=0` AND mutation score 100%.
 La tarjeta CONSULTA, no ejecuta.
 <!-- BLOQUE_INVARIANTE_END -->
 
-<!-- BLOQUE_DERIVADO_BEGIN · generado:<C2> · gsh:448194f729a86da0… -->
+<!-- BLOQUE_DERIVADO_BEGIN · generado:<C2> · gsh:8b39f3273ad2eb43… -->
 # Estado vivo del taller — VISTA, no snapshot
 
-- **GSH**: `448194f729a86da0372a20b0dea8b1b8ba45c70d4f32c30889b28ccdcb1ace3d`
-- **Eslabones**: 2265 (2112 aplicados · 153 abortados leídos
+- **GSH**: `8b39f3273ad2eb43fb2afcf28982467ca9924de1019545e730661a9995459999`
+- **Eslabones**: 2285 (2132 aplicados · 153 abortados leídos
   como spec)
-- **Criterios**: 314 (5 superseded) · **Contratos AST**: 95 · **Checks del gate**: 72 · **Disparadores**: 170
+- **Criterios**: 314 (5 superseded) · **Contratos AST**: 147 · **Checks del gate**: 72 · **Disparadores**: 170
 - **Deudas abiertas**: 19 · **Tareas pendientes**: 17
 - **Cobertura por check**: VERDE_PARCIAL por diseño — el check 54
   examina 66 de ~601 archivos (ventana contratable, ADR-069)
@@ -86,7 +86,7 @@ La tarjeta CONSULTA, no ejecuta.
   - `AGENTS-DOMINIO-C4` → runner: tgd_agents_card.py --check
     dominio (schema + runner por criterio)
 - **Extractores activos**: CAP:EXTRACTOR_CSV_STDLIB, CAP:EXTRACTOR_JSON_STDLIB, CAP:EXTRACTOR_MARKDOWN_STDLIB
-  (95 contratos Python; json/md/csv en canary)
+  (97 contratos Python; json/md/csv en canary)
 <!-- BLOQUE_DOMINIO_END -->
 
 ## Comandos (todos ejecutados o marcados NO_VERIFICADO)

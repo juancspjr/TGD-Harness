@@ -477,7 +477,7 @@
   {
    "alimenta_gate": true,
    "lectores": {
-    "tgd_check_54.py": 1,
+    "tgd_check_54.py": 2,
     "tgd_dict_check.py": 1,
     "tgd_generate_views.py": 1,
     "tgd_validate.py": 2
@@ -1035,6 +1035,15 @@
    "lectores": {},
    "lectores_gate": [],
    "productor": "DIVISION_F13_BATERIA_F10",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {
+    "tgd_contract_scan.py": 5
+   },
+   "lectores_gate": [],
+   "productor": "DOMINIO_EXTRAER_RAICES",
    "tipo": "clave_ssot_meta"
   },
   {
@@ -1876,8 +1885,8 @@
  "generado_por": "tgd_connections_index.py",
  "resumen": {
   "alimenta_gate": 39,
-  "productores": 165,
-  "sin_gate": 126
+  "productores": 166,
+  "sin_gate": 127
  },
  "umbral_grandfathering": {
   "changeset_id": 257,

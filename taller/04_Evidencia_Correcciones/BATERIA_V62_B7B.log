@@ -1,0 +1,5 @@
+[CONFORME] genesis REAL19/20 ROJO ANTI-HARDCODEO en el hijo (H9 lanzadores): el hijo fresco nace sin filas whitelist (domain_literals=3, ninguna WHITELIST) porque la siembra agnostica no corre LITERALS de seed_data
+[CONFORME] correccion estructural: el amend asegura las filas whitelist en cada TX (preparar_whitelist en instrument_write, defaults = copia exacta de las filas gobernadas, INSERT OR IGNORE) + siembra LITERALS con ambas filas
+[CONFORME] genesis REAL21 completa en staging temporal: instalacion rc=0, microtest ok, refuerzos VERDE, validate hijo 72/72 VERDE (gsh hijo 985c7ea09e71...)
+[CONFORME] ensayo en copia del slice B7b: amend + validate --solo F09,CAP-05 (PATTERN se re-extrae con el arbiter tras el commit, flujo probado)
+BATERIA sandbox B7B: ensayo+genesis

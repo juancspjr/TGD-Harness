@@ -41,6 +41,10 @@ BATOPT G (2026-12-11): la poblacion crece a 109 (P47 benchmarks derivados);
 este parrafo re-clavea la cache para la nueva poblacion.
 BATOPT B6 (2026-12-11): la poblacion crece a 110 (P48 cache viva poblada);
 este parrafo re-clavea la cache para la nueva poblacion.
+BATOPT COB (2026-12-11): la poblacion crece a 111 (P49 mapa de cobertura);
+este parrafo re-clavea la cache para la nueva poblacion.
+BATOPT A4 (2026-12-11): la poblacion crece a 112 (P50 extractor JS);
+este parrafo re-clavea la cache para la nueva poblacion.
 """
 
 ESTADOS = ("active", "probation", "retired")

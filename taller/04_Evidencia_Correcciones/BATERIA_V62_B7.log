@@ -1,0 +1,3 @@
+[CONFORME] prototipo medido sobre el arbol vivo: universo extendido examina 157 archivos; bloqueantes nuevos = 15 literales H1 en 12 tools (corregidos: raiz derivada de import.meta.url) + 4 H9 de lanzadores (adoptados por whitelist JS declarada)
+[CONFORME] sandbox en copia: amend B7 (check54 total + whitelist JS + criterio CRIT-069-1 enmendado + 12 store records) con ANTI-HARDCODEO/F09/TALLER_WRITE_GOVERNED VERDE
+BATERIA sandbox B7: changeset vivo #2269 pendiente de amend

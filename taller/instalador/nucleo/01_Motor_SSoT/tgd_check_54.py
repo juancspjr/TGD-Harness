@@ -73,6 +73,14 @@ def _whitelist(conn):
                 for clave in list(d):
                     if "/" not in clave and "\\" not in clave:
                         d[f"{base}/{clave}"] = d[clave]
+                # B7 (2026-12-11): segunda fila declarada para la zona JS
+                fila_js = conn.execute(
+                    "SELECT fuente FROM domain_literals WHERE literal=?",
+                    ("WHITELIST_ANTI_HARDCODEO_JS",)).fetchone()
+                if fila_js and fila_js[0]:
+                    d_js = json.loads(fila_js[0])
+                    if isinstance(d_js, dict):
+                        d.update(d_js)
                 return d
     except Exception:
         pass
@@ -388,6 +396,29 @@ def _h10_h11(conn, hallazgos):
     return list(hallazgos)
 
 
+_RE_RUTA_MAQ_JS = re.compile(r"""[A-Za-z]:(?:\\|/)+Users(?:\\|/)|/home/[^/\s'"]+/|/Users/[^/\s'"]+/""")
+_RE_STR_JS = re.compile(r"""['"`]([^'"`\n]{1,80})['"`]""")
+_RE_EXEC_JS = re.compile(r"""\b(?:execFile|spawn|exec)\s*\(\s*['"`]([A-Za-z0-9_.\-]+)['"`]""")
+
+
+def _examinar_js(nombre, src, valores_dominio=None):
+    """Examen textual de una superficie .mjs/.js (B7): las clases AST de
+    Python no aplican; se espejan H1 (ruta de maquina literal), H2 (literal
+    igual a un valor de dominio, debia resolverse) y H9 (programa literal
+    de subproceso) sobre el texto, con linea exacta. Las clases restantes
+    se declaran fuera de alcance para JS en el detalle de la ventana."""
+    h = []
+    for m in _RE_RUTA_MAQ_JS.finditer(src):
+        h.append(("H1", nombre, src.count("\n", 0, m.start()) + 1, "ruta de maquina literal en JS"))
+    for m in _RE_EXEC_JS.finditer(src):
+        h.append(("H9", nombre, src.count("\n", 0, m.start()) + 1, "programa literal " + m.group(1)))
+    if valores_dominio:
+        for m in _RE_STR_JS.finditer(src):
+            if m.group(1) in valores_dominio:
+                h.append(("H2", nombre, src.count("\n", 0, m.start()) + 1, m.group(1)[:60]))
+    return h
+
+
 def check_54(conn):
     """54 · ANTI-HARDCODEO por AST. Ventana: código vivo del motor +
     herramientas de auditoría; historia = inventario; whitelist = SSoT."""
@@ -442,6 +473,23 @@ def check_54(conn):
             hallazgos.extend(_examinar_archivo(p.name, src, binds=_binds,
                                                valores_dominio=valores_dominio,
                                                tree=_tree))
+    # B7 (2026-12-11): la ventana deja de ser parcial por zona ? el
+    # frontend vivo (.mjs/.js) entra con examen textual H1/H2/H9; el
+    # universo lo calcula este bucle en cada corrida (sin tope fijo).
+    _front = TALLER / "10_Frontend"
+    if _front.is_dir():
+        for p in sorted([q for q in _front.rglob("*") if q.suffix in (".mjs", ".js")
+                         and "node_modules" not in q.parts]):
+            rel = C.canon(p.relative_to(TALLER))
+            if str(rel) in wl:
+                exentos += 1
+                continue
+            try:
+                src = p.read_text(encoding="utf-8")
+            except OSError:
+                continue
+            examinados += 1
+            hallazgos.extend(_examinar_js(p.name, src, valores_dominio=valores_dominio))
     hallazgos = _h10_h11(conn, hallazgos)
     bloqueantes = [x for x in hallazgos
                    if x[0] in ("H1", "H2", "H3", "H4", "H5", "H6", "H9", "H12")]

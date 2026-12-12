@@ -228,6 +228,8 @@ LITERALS = [
     ("constructor", "rol_agente"), ("hacker", "rol_agente"), ("auditor_dominio", "rol_agente"), ("auditor_ia", "rol_agente"), ("admin", "rol_agente"),
     ("documento", "tipo_nodo"), ("código", "tipo_nodo"), ("test", "tipo_nodo"), ("skill", "tipo_nodo"), ("rc", "tipo_nodo"),
     ("autoriza", "tipo_arista"), ("implementa", "tipo_arista"), ("valida", "tipo_arista"), ("afecta", "tipo_arista"), ("deriva", "tipo_arista"),
+    ("WHITELIST_ANTI_HARDCODEO", '{"tgd_check_54.py": "el detector de las 12 clases: sus literales de regex/dominio son la firma del cazador, no rutas del entorno (ADR-069 CRIT-069-2, exención con motivo)", "tgd_battery.py": "payloads sintéticos de casos de prueba del juez embebidos como código-string: historia de evidencia, no literales del módulo (ADR-069)"}'),
+    ("WHITELIST_ANTI_HARDCODEO_JS", '{"10_Frontend/gateway/session.mjs": "execFile powershell.exe deliberado para backup-diff del taller (adaptador de sistema, timeout acotado): el programa literal es la herramienta del adaptador", "10_Frontend/start.mjs": "lanzador del taller: spawns de apertura por plataforma (cmd.exe/open/xdg-open) son su funcion declarada; el programa literal es el sistema operativo, no un atajo"}'),
 ]
 
 # ── flows: 64 flujos de §8, composiciones y rutas fieles al TGD_03 ──

@@ -2,8 +2,10 @@
 // de UTF-8 leído como Latin-1 y el carácter de reemplazo U+FFFD.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const __ws = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
-const ROOT = 'C:/Users/juancarlos/TGD';
+const ROOT = process.env.TGD_WORKSPACE || __ws;
 const BAD = /(Ã[\x80-\xBF]|Â[\x80-\xBF]|â€|ï¿½|\uFFFD)/g;
 const files = [
   'taller/10_Frontend/ui/views/session.mjs',

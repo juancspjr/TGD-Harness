@@ -2,17 +2,17 @@
 
 > README dinámico: lo regenera P9 (Generador de README) desde el SSoT tras cada cambio estructural (PDR-005). No se escribe a mano ni envejece.
 >
-> GLOBAL_STATE_HASH: `448194f729a86da0372a20b0dea8b1b8ba45c70d4f32c30889b28ccdcb1ace3d`
+> GLOBAL_STATE_HASH: `8b39f3273ad2eb43fb2afcf28982467ca9924de1019545e730661a9995459999`
 
 El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`, ADR-010). La tríada documental, el README y los diagramas son vistas regeneradas por script; la coherencia no se declara, se calcula.
 
 ## Estado del sistema
 
-- Decisiones Nivel 1: **546** (272 ADRs · 273 PDRs)
+- Decisiones Nivel 1: **552** (278 ADRs · 273 PDRs)
 - Criterios verificables con código estable: **319**
 - Procesos en el DFD: **40** · Almacenes D1–D9: **29**
 - Flujos activos (rutas): **100** · Átomos del diccionario: **169**
-- Contratos de código vigentes: **95** (generados por AST)
+- Contratos de código vigentes: **147** (generados por AST)
 
 ## El motor (scripts con contrato, F09)
 
@@ -29,7 +29,7 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_battery_f11.py` | 24 | 2 | ADR-010 ADR-012 PDR-009 |
 | `tgd_battery_f11b.py` | 18 | 2 | ADR-010 ADR-012 |
 | `tgd_battery_f11c.py` | 24 | 5 | ADR-010 ADR-011 ADR-012 PDR-009 |
-| `tgd_battery_f11d.py` | 35 | 3 | ADR-012 ADR-027 PDR-009 |
+| `tgd_battery_f11d.py` | 37 | 3 | ADR-012 ADR-027 PDR-009 |
 | `tgd_battery_f15.py` | 12 | 2 | ADR-026 |
 | `tgd_battery_f16.py` | 16 | 0 | ADR-027 |
 | `tgd_battery_f8.py` | 20 | 2 | ADR-012 ADR-019 PDR-009 |
@@ -40,7 +40,7 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_canon.py` | 1 | 0 | — |
 | `tgd_capability_check.py` | 10 | 5 | ADR-074 |
 | `tgd_capability_registry.py` | 7 | 1 | ADR-074 |
-| `tgd_check_54.py` | 10 | 2 | ADR-027 ADR-042 ADR-053 ADR-068 ADR-069 |
+| `tgd_check_54.py` | 11 | 2 | ADR-027 ADR-042 ADR-053 ADR-068 ADR-069 |
 | `tgd_checkpoint_anchors.py` | 4 | 2 | — |
 | `tgd_checkpoint_integration.py` | 3 | 1 | — |
 | `tgd_checkpoint_legacy.py` | 10 | 2 | — |
@@ -49,11 +49,12 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_ciclo.py` | 34 | 8 | ADR-125 |
 | `tgd_ciclo_runner.py` | 30 | 1 | — |
 | `tgd_cierre.py` | 4 | 0 | — |
+| `tgd_cobertura.py` | 4 | 1 | — |
 | `tgd_common.py` | 34 | 0 | ADR-001 ADR-003 ADR-010 ADR-012 ADR-015 |
 | `tgd_connections_check.py` | 2 | 1 | ADR-010 ADR-015 ADR-039 |
 | `tgd_connections_index.py` | 4 | 1 | ADR-010 ADR-015 ADR-039 |
 | `tgd_context_judge.py` | 3 | 1 | ADR-051 PDR-002 PDR-009 |
-| `tgd_contract_scan.py` | 14 | 4 | ADR-003 ADR-010 |
+| `tgd_contract_scan.py` | 14 | 5 | ADR-003 ADR-010 |
 | `tgd_dataset_health.py` | 11 | 1 | — |
 | `tgd_debt_governance.py` | 6 | 1 | ADR-015 ADR-050 |
 | `tgd_delivery.py` | 3 | 1 | ADR-050 |
@@ -77,10 +78,11 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_graph.py` | 18 | 2 | ADR-033 ADR-037 |
 | `tgd_init.py` | 1 | 2 | ADR-001 ADR-009 ADR-010 |
 | `tgd_instrument_check.py` | 5 | 0 | ADR-007 ADR-023 PDR-011 |
-| `tgd_instrument_write.py` | 7 | 8 | ADR-007 ADR-023 ADR-031 |
+| `tgd_instrument_write.py` | 8 | 8 | ADR-007 ADR-023 ADR-031 |
 | `tgd_jev_api.py` | 16 | 2 | ADR-010 ADR-012 ADR-021 |
 | `tgd_jev_auto.py` | 2 | 2 | — |
 | `tgd_jev_gate.py` | 10 | 1 | — |
+| `tgd_js_extract.py` | 3 | 1 | ADR-071 |
 | `tgd_json_out.py` | 5 | 0 | ADR-077 |
 | `tgd_logref.py` | 2 | 0 | ADR-143 |
 | `tgd_manifest.py` | 10 | 7 | ADR-002 ADR-010 ADR-015 |
@@ -113,6 +115,56 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_trabajo.py` | 1 | 0 | ADR-128 |
 | `tgd_validate.py` | 32 | 10 | ADR-006 |
 | `tgd_verif_reg.py` | 15 | 0 | ADR-112 |
+| `adapters.mjs` | 57 | 2 | — |
+| `backup.mjs` | 61 | 2 | — |
+| `catalog.mjs` | 128 | 2 | — |
+| `db.mjs` | 41 | 1 | — |
+| `files.mjs` | 40 | 2 | — |
+| `harness.mjs` | 84 | 2 | — |
+| `hierarchy.mjs` | 14 | 4 | — |
+| `intake.mjs` | 80 | 1 | — |
+| `interpretations.mjs` | 71 | 2 | — |
+| `invocations.mjs` | 32 | 2 | — |
+| `needs_state.mjs` | 44 | 2 | — |
+| `registry.mjs` | 63 | 4 | — |
+| `server.mjs` | 203 | 13 | — |
+| `session.mjs` | 216 | 6 | — |
+| `text.mjs` | 7 | 1 | — |
+| `zip.mjs` | 54 | 1 | — |
+| `start.mjs` | 21 | 2 | — |
+| `audit_measure.mjs` | 15 | 1 | — |
+| `check.mjs` | 58 | 6 | — |
+| `encoding_scan.mjs` | 14 | 1 | — |
+| `harness_measure.mjs` | 7 | 2 | — |
+| `harness_negative.mjs` | 12 | 2 | — |
+| `hierarchy_negative.mjs` | 12 | 2 | — |
+| `intake_measure.mjs` | 13 | 2 | — |
+| `interpretations.mjs` | 31 | 1 | — |
+| `measure_cwv.mjs` | 66 | 1 | — |
+| `needs_measure.mjs` | 18 | 1 | — |
+| `registry_measure.mjs` | 9 | 2 | — |
+| `style_audit.mjs` | 24 | 1 | — |
+| `upload_negative.mjs` | 23 | 1 | — |
+| `api.mjs` | 30 | 1 | — |
+| `app.mjs` | 52 | 15 | — |
+| `diagram.mjs` | 79 | 1 | — |
+| `glossary.mjs` | 60 | 2 | — |
+| `graph.mjs` | 134 | 1 | — |
+| `guides.mjs` | 16 | 1 | — |
+| `help.mjs` | 71 | 1 | — |
+| `hierarchy.mjs` | 80 | 1 | — |
+| `onboarding.mjs` | 38 | 1 | — |
+| `perf.mjs` | 3 | 1 | — |
+| `server.mjs` | 15 | 1 | — |
+| `timeline.mjs` | 25 | 2 | — |
+| `ui.mjs` | 51 | 2 | — |
+| `atlas.mjs` | 66 | 4 | — |
+| `audit.mjs` | 121 | 5 | — |
+| `flow.mjs` | 170 | 4 | — |
+| `harness.mjs` | 44 | 3 | — |
+| `intake.mjs` | 50 | 3 | — |
+| `registry.mjs` | 51 | 3 | — |
+| `session.mjs` | 363 | 4 | — |
 
 ## Cómo se opera
 

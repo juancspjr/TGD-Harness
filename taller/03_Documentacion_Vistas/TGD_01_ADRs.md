@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `448194f729a86da0372a20b0dea8b1b8ba45c70d4f32c30889b28ccdcb1ace3d` · 272 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `8b39f3273ad2eb43fb2afcf28982467ca9924de1019545e730661a9995459999` · 278 registros · 199 criterios verificables
 
 ## Índice
 
@@ -135,9 +135,11 @@
 | ADR-HQ-CHECK | Check de escritura gobernada en taller | accepted | 0 |
 | ADR-HQ-CHECK54-1P | Check 54 en una pasada con huella identica | accepted | 0 |
 | ADR-HQ-CHECK54-REGEX | check_54: regex precompiladas, import único y sin leer fuente si hay árbol | accepted | 0 |
+| ADR-HQ-CHECK54-TOTAL | check_54 automatico total: universo vivo .py + .mjs/.js sin tope fijo | accepted | 0 |
 | ADR-HQ-CHECK54-TREE | check_54 reusa el árbol AST cacheado (sin re-parsear el motor) | accepted | 0 |
 | ADR-HQ-CHECKPOINTS-PRELOAD | CHECKPOINTS: precarga única por verificar() (cobertura/artefactos/cuerpos/findings/rowids) | accepted | 0 |
 | ADR-HQ-CKPT-BISECT | Cobertura por bisect con excepcion de techo declarada | accepted | 0 |
+| ADR-HQ-COBERTURA-MAPA | tgd_cobertura: el mapa modulo/check <-> casos se genera, no se afirma | accepted | 0 |
 | ADR-HQ-DATASET-BENCH-VISIBLE | Benchmark y salud-puerta visibles en Auditoria (falsos verdes a la vista) | accepted | 0 |
 | ADR-HQ-DATASET-DEDUP | Exportacion de dataset deduplicada por spec_sha con estadisticas de contaminacion en el manifiesto | accepted | 0 |
 | ADR-HQ-DATASET-EJEMPLOS | Ejemplos de adjudicacion versionados: entrada/contexto/salida/provenance/split + descontaminacion asertada | accepted | 0 |
@@ -172,6 +174,8 @@
 | ADR-HQ-JEV-CONFIG | Proveedor y modelo de JEV gobernados por meta; la llave solo por entorno | accepted | 0 |
 | ADR-HQ-JEV-DIARIO | jev_receipts_v2 clasificada como diario (guard total, fuera del GSH) | accepted | 0 |
 | ADR-HQ-JEV-FUNDACION | jev_receipts_v2 nace en la fundacion y fanout de amend declarado en 10 | accepted | 0 |
+| ADR-HQ-JS-ANCLA | Ancla de dominio JS: el frontend entra a contracts (drift cazado por F09) | accepted | 0 |
+| ADR-HQ-JS-EXTRACTOR | Extractor JS stdlib en canary: items/imports/rutas + hash de superficie del frontend | accepted | 0 |
 | ADR-HQ-MEMO-RO | Memoización solo-lectura de hashes canónicos (snapshot + data_version) | accepted | 0 |
 | ADR-HQ-MICROTEST-FIX | Micro-test vivo: revisores en su fundación y E3c caza SQL en operación | accepted | 0 |
 | ADR-HQ-MODULO-RENAME | Nombre propio del check de escritura gobernada y reparación de arista | accepted | 0 |
@@ -183,6 +187,7 @@
 | ADR-HQ-MOLDE-SYNC-BATOPT12 | Molde12 con benchmarks derivados y exportacion multiformato (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT13 | Molde13 ciclo calidad 1-3: techos, huerfanos, cache viva (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT14 | Molde14 con casos P45/P46 aislados del registro vivo (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT15 | Molde15 ciclo 2: cobertura, extractor JS y check54 total (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT2 | Molde re-sincronizado tras deps/atlas (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT3 | Molde re-sincronizado tras Rust (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
@@ -230,6 +235,7 @@
 | ADR-HQ-UI-ZONE | Zona horaria del navegador, fuente única de necesidades y procedencia legible | accepted | 0 |
 | ADR-HQ-VALIDATE-SOLO | validate --solo: subconjunto declarado de checks para la batería, default intacto | accepted | 0 |
 | ADR-HQ-VIABILIDAD-2061 | Veredicto de viabilidad gobernado de las necesidades abiertas | accepted | 0 |
+| ADR-HQ-WHITELIST-FUNDACION | Whitelist anti-hardcodeo asegurada en la fundacion (el hijo nace con sus exenciones declaradas) | accepted | 0 |
 | ADR-HQ-WORKERS-CORES | Batería: workers por defecto = núcleos (tope 8), explícito manda | accepted | 0 |
 | ADR-HSM-ENTORNO-UMBRAL-1261 | H15: clave de entorno y separación de umbrales HSM/retención | accepted | 0 |
 | ADR-IMPACT-EVIDENCE-1731 | IMPACT-EVIDENCE en el validador | accepted | 0 |
@@ -990,7 +996,7 @@ CREATE TABLE pattern_absorptions (
 
 | Código | Criterio | Severidad | Cotejo por script |
 |---|---|---|---|
-| `CRIT-069-1` | el check 54 examina por AST las 12 clases H1-H12 sobre el código vivo del motor y devuelve hallazgo con archivo, línea y valor; grep ciego está prohibido como detector | bloqueante | correr el check 54 sobre el motor: hallazgos con línea exacta; inyectar un defecto de cada clase en copia sandbox y verificar que lo caza (12 negativas armadas) |
+| `CRIT-069-1` | el check 54 examina por AST las 12 clases H1-H12 sobre el código vivo del motor y devuelve hallazgo con archivo, línea y valor; grep ciego está prohibido como detector Ampliado por B7 (2026-12-11): universo automatico sobre todo archivo fuente vivo (.py por AST en motor+herramientas, .mjs/.js por examen textual H1/H2/H9 en 10_Frontend), sin tope fijo; historia e instalador-fotos inventariados exentos por ley. | bloqueante | correr el check 54 sobre el motor: hallazgos con línea exacta; inyectar un defecto de cada clase en copia sandbox y verificar que lo caza (12 negativas armadas) |
 | `CRIT-069-2` | historia exenta por ley: 09_Ejemplos/, 04_Evidencia_Correcciones/, changeset_spec.spec_json y audit_findings.comando se listan como inventario, no como defectos; toda whitelist declara motivo y vive en el SSoT, no en el código | bloqueante | correr el check con la exención activa: los archivos de historia aparecen como inventario contado con ventana, no como ROJO |
 | `CRIT-069-3` | el check EVIDENCIA-FABRICADA marca ROJO cuando un artefacto de evidencia se crea fuera de la puerta para satisfacer un check (negativa armada: crear hijo_estado.json dummy y verificar caza) | bloqueante | negativa armada en sandbox²: crear el dummy → check ROJO nombrando el archivo y el check que lo buscaba |
 | `CRIT-069-4` | la salida del check declara ventana: constantes examinadas N desde eslabón #X, exentas M con motivo — un conteo sin ventana es NO_VERIFICADO | bloqueante | inspección de la salida del check: números con numerador/denominador y origen |
@@ -1514,6 +1520,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** check_54 compilaba patrones con re.search por constante (hasta 5 busquedas de dominio por literal, armando el patron cada vez y antes del filtro barato de longitud), importaba tgd_contract_scan dentro del bucle por archivo y leia el fuente completo aunque el arbol cacheado ya existiera. Ahora: regex de dominio y de plantilla precompiladas a nivel de modulo (la de plantilla conserva la semantica exacta original de doble backslash literal, verificada con snippets plantados), filtro len<60 primero, un solo import fuera del bucle y lectura de fuente solo si no hay arbol cacheado. Sandbox: hallazgos en snippets plantados por clase (H2/H4/H7/H12/H5/H6) y detalle real identicos antes/despues; tiempo en caliente 0,96s -> 0,83s.
 
+## ADR-HQ-CHECK54-TOTAL — check_54 automatico total: universo vivo .py + .mjs/.js sin tope fijo
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El check 54 deja de tener ventana parcial por zona: el universo se calcula en cada corrida sobre todo archivo fuente vivo — motor y herramientas .py por AST (12 clases) y frontend .mjs/.js por examen textual espejo (H1 ruta de maquina, H2 literal de dominio, H9 programa literal), con linea exacta. Excluidos declarados: instalador/ (foto) e historia por ley ADR-069 (inventario contado, no defecto). Medido antes de gobernar sobre el arbol vivo: 157 archivos examinados; los unicos bloqueantes nuevos fueron 15 literales de ruta de maquina en 12 tools de medicion del frontend (corregidos en este mismo slice: la raiz del workspace ahora se deriva de import.meta.url con override por entorno, sin literales) y 4 spawns literales de los lanzadores (start.mjs abre el navegador por plataforma; session.mjs invoca powershell para backup-diff), adoptados por la whitelist JS declarada en el SSoT con su motivo (fila WHITELIST_ANTI_HARDCODEO_JS, fusionada en _whitelist sin tocar la fila historica). Criterio CRIT-069-1 enmendado con el alcance nuevo. Verificado en copia: amend + ANTI-HARDCODEO/F09/TALLER_WRITE_GOVERNED VERDE con el universo completo.
+
 ## ADR-HQ-CHECK54-TREE — check_54 reusa el árbol AST cacheado (sin re-parsear el motor)
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -1531,6 +1543,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-09 · **Dominio:** arquitectura
 
 **Decisión.** _no_cubiertos precuenta inicios ordenados y maximo prefijo de fines (bisect) en vez de any lineal por fila: defect_log 0,17 -> 0,02 s, equivalencia exhaustiva 300 trials sinteticos y problemas [] identicos (sha 4f53cda1...). El Propietario autorizo el 2026-12-09 aumentar el techo en vez de reescribir el modulo: tgd_checkpoints.py pasa a limite_tamano 60000 y limite_exports 72 en LIMITES_POR_ARCHIVO, con esta decision como nota F13.
+
+## ADR-HQ-COBERTURA-MAPA — tgd_cobertura: el mapa modulo/check <-> casos se genera, no se afirma
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Nueva herramienta consultiva tgd_cobertura.py (patron tgd_proceso/tgd_deps): por cada modulo del motor declara su via de ejercicio medida ? nominal (su nombre en las fuentes de la bateria), clausura de imports desde los entrypoints del flujo completo (bateria, validate, amend, preflight, package, regen, microtest, init y todo CLI con __main__ como raiz), entrypoint propio, o SIN_VIA ? y por cada check si corre con --solo en algun caso o via validate completo. El registro de checks se parsea del codigo vivo (lista CHECKS + appends + extend CHECKS_CAP/CHECKS_ADV con resolucion de re-exportes): 72/72 cuadran contra el import vivo, y SIN_VIA=0 sobre 96 modulos (36 nominal, 36 clausura, 24 entrypoint). Con --estricto sale 1 si aparece un SIN_VIA. Caso P49 (110->111, re-claveo COB): el mapa sobre la copia iguala el registro de tgd_validate importado de la misma copia. Esto cierra la parte medible de A3/B5: los huecos reales que el mapa senale en el futuro seran filas con nombre propio.
 
 ## ADR-HQ-DATASET-BENCH-VISIBLE — Benchmark y salud-puerta visibles en Auditoria (falsos verdes a la vista)
 
@@ -1736,6 +1754,18 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** Consecuencia medida de C1 (#2228): al clasificar jev_receipts_v2 como diario, el inventario esperado de guards la exige desde la fundacion, pero la tabla solo nacia en la primera evaluacion JEV real ? un hijo fresco abortaba la genesis (V3_MANIFEST_PRELIM_FALLO en REAL14, sin manifiesto publicado). La correccion estructural no es filtrar el inventario (el check NEW-02 prohibe filtrar por existencia desde A13b), sino crear la tabla donde nacen las demas del esquema esperado: el amend ahora llama tgd_jev_gate.preparar_schema(conn) en cada TX (idempotente, patron v17). Segunda consecuencia medida al reintentar la genesis: los imports estaticos de A2b/C1b subieron el fanout de tgd_amend a 9 > 8 y la fundacion abortaba por CONTRACT_FANOUT_EXCEEDED; el limite se declara en 10 en LIMITES_POR_ARCHIVO con su porqu? (mismo patron que validate). Verificado con genesis completa REAL17 en staging temporal: instalacion rc=0 y validate del hijo 72/72 VERDE. El slice anterior de molde (REAL14) queda como evidencia del fallo, no como entrega.
 
+## ADR-HQ-JS-ANCLA — Ancla de dominio JS: el frontend entra a contracts (drift cazado por F09)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El taller declara su raiz de dominio frontend en ssot_meta DOMINIO_EXTRAER_RAICES ([{raiz: 10_Frontend, lenguaje: js}]) y el mapa de extractores de tgd_contract_scan suma el lenguaje js (tgd_js_extract, generador extractor-js, extension .mjs: los 50 archivos del frontend vivo son .mjs, 0 .js). Con contract_sync, las 50 superficies .mjs entran a la tabla contracts con su hash de superficie por archivo y sus conexiones internas resueltas (imports relativos a basenames del dominio): desde aqui, editar el frontend sin contract_sync es drift cazado por F09, igual que un .py. Verificado en copia antes de gobernar: amend con el ancla, contratos extractor-js creados, mutacion plantada en un .mjs -> F09 ROJO en la copia, y restauracion -> F09 VERDE. Limitacion declarada: las aristas salen del extractor por regex (imports con expresion no se numeran) y .js queda fuera del ancla hasta que exista el primero.
+
+## ADR-HQ-JS-EXTRACTOR — Extractor JS stdlib en canary: items/imports/rutas + hash de superficie del frontend
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** tgd_js_extract.py espeja el patron gobernado de los extractores Rust/Go (ADR-071): extraer(raiz) devuelve items (funcion/clase/constante/export/ruta /api/), aristas de import entre archivos del dominio, archivos_sha256 via el util comun y hash_superficie (kind:nombre@modulo). Las rutas se leen de los literales antes de blanquear (son las aristas hacia el gateway); los comentarios se blanquean (un fantasma en comentario no cuenta). Limitaciones declaradas en su docstring (plantillas por prefijo, imports dinamicos no numerados, sin JSX/TS). Se declara en canary CAP:EXTRACTOR_JS_STDLIB (probation, patron spec_2157) SIN ancla de dominio todavia: la activacion (meta DOMINIO_EXTRAER_RAICES con raiz 10_Frontend) es el slice siguiente, tras ver F09/OBS-2 en copia. Caso P50 (111->112): sintetico exacto + hash que cambia al mutar + frontend real de la copia (50 archivos, 3025 items, rutas /api/dataset). Techos declarados en este slice: tgd_battery 62000->63000 y tgd_battery_f11d 66000->69000 por el crecimiento medido de la bateria (68105B con P50).
+
 ## ADR-HQ-MEMO-RO — Memoización solo-lectura de hashes canónicos (snapshot + data_version)
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -1803,6 +1833,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
 
 **Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras los arreglos de aislamiento de los casos P45/P46 (#2263/#2264): ambos casos se volvieron fragiles cuando el registro vivo de ocupaciones (C6) y el crecimiento del grafo los alcanzaron, y hoy eligen nodos libres del conjunto vigente y citan el impacto que la pared nombra. Overlay completo de los modulos vivos del motor (95 tras el retiro de A2a) + genesis. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT18_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test ok, refuerzos R1-R8 VERDE y validate del hijo fresco 72/72 VERDE (gsh hijo cc78cf46278b...). Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
+
+## ADR-HQ-MOLDE-SYNC-BATOPT15 — Molde15 ciclo 2: cobertura, extractor JS y check54 total (hijo fresco 72/72, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras el ciclo 2 del plan adaptativo (#2266 mapa de cobertura P49, #2267 extractor JS en canary P50, #2268 ancla de dominio JS en contracts, #2269 check_54 automatico total con whitelist JS y tools sin literales, #2270 whitelist asegurada en la fundacion): overlay completo de los modulos vivos del motor + frontend vivo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT21_REAL, nunca el hijo real): instalacion fresca rc=0 tras corregir dos fallos cazados por la propia genesis (tabla jev_receipts ausente en fundacion y whitelist no sembrada), micro-test ok,validate del hijo fresco 72/72 VERDE (gsh hijo 985c7ea09e71...). Asi todo proyecto hijo nuevo nace con cobertura medible, superficie JS contratada y check_54 completo. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
 
 ## ADR-HQ-MOLDE-SYNC-BATOPT2 — Molde re-sincronizado tras deps/atlas (hijo fresco 72/72, sin encender hijos)
 
@@ -2085,6 +2121,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-07 · **Dominio:** arquitectura
 
 **Decisión.** Se declara viabilidad de las 6 necesidades abiertas con evidencia medida y condici?n de cierre. Ninguna se cierra por decreto: el cambio sigue exigiendo preflight?amend y la deuda Node permanece hasta contrato AST real.
+
+## ADR-HQ-WHITELIST-FUNDACION — Whitelist anti-hardcodeo asegurada en la fundacion (el hijo nace con sus exenciones declaradas)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Consecuencia medida de B7 (#2269): el check_54 extendido examina el frontend tambien en un hijo fresco, pero la genesis agnostica no siembra las filas WHITELIST_* de domain_literals (el hijo nacia con 3 literales y ninguna whitelist), asi que los lanzadores declarados exentos en el taller nacian bloqueantes H9 en el hijo (genesis REAL19/REAL20 ROJO 71/72 ANTI-HARDCODEO, medido). Correccion en el camino de fundacion, no en el detector: (1) tgd_seed_data.LITERALS suma ambas filas whitelist para quien siembre desde la semilla, y (2) el amend asegura las filas en cada TX (preparar_whitelist en tgd_instrument_write, INSERT OR IGNORE con los defaults exactos de las filas gobernadas a esta fecha; si el taller las enmienda despues, el default no se toca solo: diverge y se re-discute). Verificado con genesis completa REAL21 en staging temporal: hijo fresco 72/72 VERDE. El slice de molde anterior (REAL19) queda como evidencia del fallo cazado.
 
 ## ADR-HQ-WORKERS-CORES — Batería: workers por defecto = núcleos (tope 8), explícito manda
 

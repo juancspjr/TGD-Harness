@@ -1,0 +1,4 @@
+[CONFORME] tgd_cobertura en vivo: 96 modulos clasificados (nominal 36, clausura 36, entrypoint 24, SIN_VIA 0), checks 72/72 con solo en 5 (F09/H02/HONESTY/PATTERN/PREFLIGHT) y el resto via validate completo
+[CONFORME] P49 en snapshot: mapa contra el registro vivo importado de la copia (checks 72/72, sin_via=[])
+[CONFORME] denominador 110->111 con re-claveo COB en tgd_testsel; exports de f11d declarados 38 y techo battery.py intacto (descripcion corta de P49)
+BATERIA sandbox COB: 2/2 conformes

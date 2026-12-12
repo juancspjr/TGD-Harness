@@ -3,8 +3,10 @@ import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { detectHarness } from '../gateway/harness.mjs';
+import { fileURLToPath } from 'node:url';
+const __ws = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
-const ROOT = process.env.TGD_WORKSPACE || 'C:/Users/juancarlos/TGD';
+const ROOT = process.env.TGD_WORKSPACE || __ws;
 const OUT = path.join(ROOT, 'estado', 'FRONTEND_233');
 const sha = (b) => createHash('sha256').update(b).digest('hex');
 const h = detectHarness(true);

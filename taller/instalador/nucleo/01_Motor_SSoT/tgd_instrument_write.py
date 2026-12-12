@@ -98,3 +98,20 @@ def preparar_cache(conn, cur, gsh):
     import tgd_cache as _cache
     _cache.preparar_schema(conn)
     _cache.poblar_desde_bateria(cur, gsh)
+
+# B7b (2026-12-11): defaults de whitelist anti-hardcodeo asegurados en cada
+# TX del amend (patron C1b): un hijo fresco nace sin filas de domain_literals
+# y su check_54 no puede eximir lo declarado; la genesis REAL19/20 lo midio
+# (H9 de lanzadores en rojo solo en el hijo). Los defaults son copia exacta
+# de las filas gobernadas del taller a esta fecha; si el taller las enmienda,
+# estos defaults NO se tocan solos: divergen y se re-discuten en su slice.
+WHITELIST_DEFAULT = {
+    "WHITELIST_ANTI_HARDCODEO": '{"tgd_check_54.py": "el detector de las 12 clases: sus literales de regex/dominio son la firma del cazador, no rutas del entorno (ADR-069 CRIT-069-2, exención con motivo)", "tgd_battery.py": "payloads sintéticos de casos de prueba del juez embebidos como código-string: historia de evidencia, no literales del módulo (ADR-069)"}',
+    "WHITELIST_ANTI_HARDCODEO_JS": '{"10_Frontend/gateway/session.mjs": "execFile powershell.exe deliberado para backup-diff del taller (adaptador de sistema, timeout acotado): el programa literal es la herramienta del adaptador", "10_Frontend/start.mjs": "lanzador del taller: spawns de apertura por plataforma (cmd.exe/open/xdg-open) son su funcion declarada; el programa literal es el sistema operativo, no un atajo"}',
+}
+
+
+def preparar_whitelist(conn, cur):
+    """Asegura las filas whitelist del check 54 si faltan (idempotente)."""
+    for lit, fuente in WHITELIST_DEFAULT.items():
+        cur.execute("INSERT OR IGNORE INTO domain_literals VALUES (?,?)", (lit, fuente))

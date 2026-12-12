@@ -5,8 +5,10 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+const __ws = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
-const OUT = path.resolve(process.env.TGD_WORKSPACE || 'C:/Users/juancarlos/TGD', 'estado', 'FRONTEND_234');
+const OUT = path.resolve(process.env.TGD_WORKSPACE || __ws, 'estado', 'FRONTEND_234');
 const URL_UI = process.env.TGD_UI_URL || 'http://127.0.0.1:7431/';
 const sha = (b) => createHash('sha256').update(b).digest('hex');
 
@@ -236,13 +238,13 @@ async function main() {
       graph: graphStats,
       graph_bench: bench,
       metrics_raw: { first: metrics, after_interaction: metrics2 },
-      screenshot: { path: path.relative(process.env.TGD_WORKSPACE || 'C:/Users/juancarlos/TGD', shotPath).replaceAll('\\', '/'), sha256: sha(readFileSync(shotPath)) },
-      screenshot_atlas: { path: path.relative(process.env.TGD_WORKSPACE || 'C:/Users/juancarlos/TGD', atlasPath).replaceAll('\\', '/'), sha256: sha(readFileSync(atlasPath)) },
+      screenshot: { path: path.relative(process.env.TGD_WORKSPACE || __ws, shotPath).replaceAll('\\', '/'), sha256: sha(readFileSync(shotPath)) },
+      screenshot_atlas: { path: path.relative(process.env.TGD_WORKSPACE || __ws, atlasPath).replaceAll('\\', '/'), sha256: sha(readFileSync(atlasPath)) },
     };
     const file = path.join(OUT, 'CWV.json');
     writeFileSync(file, JSON.stringify(report, null, 2), 'utf8');
     console.log(JSON.stringify({
-      ok, file: path.relative(process.env.TGD_WORKSPACE || 'C:/Users/juancarlos/TGD', file).replaceAll('\\', '/'),
+      ok, file: path.relative(process.env.TGD_WORKSPACE || __ws, file).replaceAll('\\', '/'),
       sha256: sha(readFileSync(file)), lcp: report.cwv.lcp_ms, inp: report.cwv.inp_ms,
       cls: report.cwv.cls, fps_median: fpsMedian, fps_min: fpsMin, contrast_min: contrastMin,
       contrast_fail: contrastRows.filter((r) => !r.ok).map((r) => r.sel),

@@ -988,6 +988,8 @@ PRUEBAS = [
      "baselines medidas (F4)", F11C.F11D._p47_benchmarks_derivados),
     ("P48", "BATOPT-CACHEVIVA: la seleccion puebla cache_access en vivo al "
      "abrir la bateria (B6)", F11C.F11D._p48_cache_viva),
+    ("P49", "BATOPT-COBERTURA: el mapa modulo/check <-> casos cuadra (A3/B5)", F11C.F11D._p49_cobertura),
+    ("P50", "BATOPT-JSEXTRACT: extractor JS lee sintetico y frontend real (A4)", F11C.F11D._p50_js_extract),
 ]
 
 

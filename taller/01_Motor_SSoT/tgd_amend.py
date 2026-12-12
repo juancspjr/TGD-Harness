@@ -488,6 +488,7 @@ def aplicar_spec(spec: dict, log=print, checkpoint_control=None):
     _iw125.preparar_excepciones(conn, cur)
     _iw125.preparar_compatibilidad(conn)
     _iw125.preparar_cache(conn, cur, h0)
+    _iw125.preparar_whitelist(conn, cur)
     # V17 (EVAL3/N6): el modelo de recibo externo nace por migración dentro
     # de la tx; las columnas viven en el diario deliverables (fuera del GSH).
     tgd_delivery.preparar_schema_v17(conn)

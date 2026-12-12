@@ -4,8 +4,10 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { analyzeIntake } from '../gateway/intake.mjs';
+import { fileURLToPath } from 'node:url';
+const __ws = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
-const ROOT = process.env.TGD_WORKSPACE || 'C:/Users/juancarlos/TGD';
+const ROOT = process.env.TGD_WORKSPACE || __ws;
 const OUT = path.join(ROOT, 'estado', 'FRONTEND_233');
 const sha = (b) => createHash('sha256').update(b).digest('hex');
 const readmePath = path.join(ROOT, 'taller', '09_PROMO_HUB', 'README.md');
