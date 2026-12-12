@@ -90,6 +90,8 @@
   {
    "alimenta_gate": false,
    "lectores": {
+    "tgd_amend_ops.py": 2,
+    "tgd_battery_f11d.py": 1,
     "tgd_capability_check.py": 7,
     "tgd_capability_registry.py": 1,
     "tgd_ciclo.py": 3,
@@ -105,6 +107,7 @@
   {
    "alimenta_gate": false,
    "lectores": {
+    "tgd_battery_f11d.py": 2,
     "tgd_capability_check.py": 1
    },
    "lectores_gate": [],
@@ -113,14 +116,8 @@
   },
   {
    "alimenta_gate": false,
-   "lectores": {},
-   "lectores_gate": [],
-   "productor": "capability_coverage",
-   "tipo": "tabla"
-  },
-  {
-   "alimenta_gate": false,
    "lectores": {
+    "tgd_battery_f11d.py": 1,
     "tgd_capability_check.py": 1,
     "tgd_capability_registry.py": 2,
     "tgd_ciclo.py": 3,
@@ -135,6 +132,8 @@
   {
    "alimenta_gate": false,
    "lectores": {
+    "tgd_amend_ops.py": 1,
+    "tgd_battery_f11d.py": 1,
     "tgd_capability_check.py": 1
    },
    "lectores_gate": [],
@@ -144,6 +143,7 @@
   {
    "alimenta_gate": false,
    "lectores": {
+    "tgd_battery_f11d.py": 4,
     "tgd_capability_check.py": 2
    },
    "lectores_gate": [],
@@ -675,7 +675,7 @@
   {
    "alimenta_gate": true,
    "lectores": {
-    "tgd_amend.py": 5,
+    "tgd_amend.py": 6,
     "tgd_amend_ops.py": 5,
     "tgd_anchor.py": 2,
     "tgd_audit.py": 1,
@@ -1757,7 +1757,7 @@
   {
    "alimenta_gate": true,
    "lectores": {
-    "tgd_amend.py": 8,
+    "tgd_amend.py": 10,
     "tgd_amend_ops.py": 8,
     "tgd_battery_f11.py": 3,
     "tgd_battery_f11b.py": 2,
@@ -1885,8 +1885,8 @@
  "generado_por": "tgd_connections_index.py",
  "resumen": {
   "alimenta_gate": 39,
-  "productores": 166,
-  "sin_gate": 127
+  "productores": 165,
+  "sin_gate": 126
  },
  "umbral_grandfathering": {
   "changeset_id": 257,

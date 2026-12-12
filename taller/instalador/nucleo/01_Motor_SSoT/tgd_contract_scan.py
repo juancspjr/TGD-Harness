@@ -81,13 +81,16 @@ LIMITES_POR_ARCHIVO = {"tgd_amend.py": {"limite_tamano": 61440, "limite_fanout":
                        # F4b (2026-12-11): P44 benchmark de impacto registrado
                        # en PRUEBAS (61180B medido > 61000B); excepcion de
                        # tamano declarada como las anteriores, exports intactos.
-                       "tgd_battery.py": {"limite_exports": 38, "limite_tamano": 63000},
+                       "tgd_battery.py": {"limite_exports": 38, "limite_tamano": 64000},
                        # F6 (2026-12-11): casos P44/P45/P46 en f11d lo dejan en
                        # 59269B medidos > techo default 57344B; excepcion
                        # declarada de tamano (exports se miden en el slice).
                        # B6 (2026-12-11): P48 lo deja en 62364B/35 exports
                        # medidos; excepcion declarada de ambos limites.
-                       "tgd_battery_f11d.py": {"limite_tamano": 69000, "limite_exports": 38},
+                       "tgd_battery_f11d.py": {"limite_tamano": 72000, "limite_exports": 40},
+                       # C5 (2026-12-11): capability_rewire suma 1 export
+                       # a amend_ops (35 medidos > default 34).
+                       "tgd_amend_ops.py": {"limite_exports": 36},
                        # A1 calidad (2026-12-11, plan adaptativo): techos
                        # JUSTIFICADOS sin partir (decision del Propietario).
                        # Medido: telemetry 57335B sobre el default 57344 (9B

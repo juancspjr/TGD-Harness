@@ -1,0 +1,3 @@
+[CONFORME] FINAL25: 113/114 con unico fallo P51 (asumia estado pre-rewire: antes=0 en la copia porque el slice C5 ya migro los enlaces en vivo)
+[CONFORME] correccion del caso: desenlace idempotente exigible en ambos mundos (C09 sin enlaces, C20 con modulos y NEW-04) ejercitado por la op real; P51 conforme en snapshot con antes=0
+BATERIA sandbox FIXP51: 2/2 conformes

@@ -1,0 +1,3 @@
+[CONFORME] PATTERN_SIN_FORMAS medido tras C5/FIXC09: 2 unidades (los specs #2305/#2306) sin forma registrada para las ops nuevas capability_rewire y capability_elements_ref
+[CONFORME] formas extraidas por el arbiter (--extraer) desde el codigo vivo e insertadas por pattern_upsert con ref_decision aceptada en el mismo slice; ensayo en copia: PATTERN VERDE tras el alta
+BATERIA sandbox FORMS: 2/2 conformes

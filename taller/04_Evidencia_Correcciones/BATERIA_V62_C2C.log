@@ -1,0 +1,4 @@
+[CONFORME] medicion: capability_coverage con 0 escritores en todo el motor y 0 filas en vivo e hijo fresco; tabla gobernada en TABLES sin productor ni lector
+[CONFORME] ensayo en copia manual completa (el snapshot de bateria rechaza la base editada sin gobernar por FIXTURE_BASE_SUCIA, esperado): convergencia de impacto + amend C2 + tabla ausente (0 en sqlite_master) + SCHEMA_VERSION=18 + validate --solo F09,H02,CAP-05 VERDE en la copia
+[CONFORME] intentos previos del ensayo abortados limpio y leidos como specs: lenguaje SQL en el texto de la decision (PREFLIGHT_SQL_EN_SPEC, reescrito), CHECKPOINT_SCHEMA_FUTURE v18>v17 (soportada declarada en 18 con su linea de fase)
+BATERIA sandbox C2C: ensayo-copia

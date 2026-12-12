@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `8b39f3273ad2eb43fb2afcf28982467ca9924de1019545e730661a9995459999` · 278 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `56aab81bcc05e355bf72c62d968becd1bdc3f0a5d8084f032a3ed281600ba0f7` · 285 registros · 199 criterios verificables
 
 ## Índice
 
@@ -129,8 +129,10 @@
 | ADR-HQ-BATOPT-WORKERS | Bateria: workers por defecto cpu//2 (tope 4) en vez de 8/nucleos | accepted | 0 |
 | ADR-HQ-BENCHMARK-IMPACTO | Benchmark de impacto sin entrenar: declarado F1=0.5996 sobre n=157 con oro | accepted | 0 |
 | ADR-HQ-BENCHMARKS-DERIVADOS | Benchmarks derivados sin entrenar: patron, razonamiento y solape-proxy medidos | accepted | 0 |
+| ADR-HQ-C09-REWIRE | Rewire C09->C20: la deduplicacion declarada en #1117 se completa en los enlaces | accepted | 0 |
 | ADR-HQ-CACHE-FIRMADA | Caché AST persistente firmada entre procesos (opt-in por entorno) | accepted | 0 |
 | ADR-HQ-CACHE-VIVA | Cache de seleccion poblada en vivo: cada bateria deja su acceso registrado | accepted | 0 |
+| ADR-HQ-CAPREF-C09 | C09 declarada con su destino: elements_ref cierra la deduplicacion sin resucitarla | accepted | 0 |
 | ADR-HQ-CARD-DERIVED | La tarjeta deriva sus conteos de las fuentes vivas | accepted | 0 |
 | ADR-HQ-CHECK | Check de escritura gobernada en taller | accepted | 0 |
 | ADR-HQ-CHECK54-1P | Check 54 en una pasada con huella identica | accepted | 0 |
@@ -140,6 +142,7 @@
 | ADR-HQ-CHECKPOINTS-PRELOAD | CHECKPOINTS: precarga única por verificar() (cobertura/artefactos/cuerpos/findings/rowids) | accepted | 0 |
 | ADR-HQ-CKPT-BISECT | Cobertura por bisect con excepcion de techo declarada | accepted | 0 |
 | ADR-HQ-COBERTURA-MAPA | tgd_cobertura: el mapa modulo/check <-> casos se genera, no se afirma | accepted | 0 |
+| ADR-HQ-COBERTURA-RETIRO | Retiro de capability_coverage: tabla gobernada sin un solo escritor en el arbol | accepted | 0 |
 | ADR-HQ-DATASET-BENCH-VISIBLE | Benchmark y salud-puerta visibles en Auditoria (falsos verdes a la vista) | accepted | 0 |
 | ADR-HQ-DATASET-DEDUP | Exportacion de dataset deduplicada por spec_sha con estadisticas de contaminacion en el manifiesto | accepted | 0 |
 | ADR-HQ-DATASET-EJEMPLOS | Ejemplos de adjudicacion versionados: entrada/contexto/salida/provenance/split + descontaminacion asertada | accepted | 0 |
@@ -163,6 +166,7 @@
 | ADR-HQ-FLOW-CLARO | Flujo legible y veraz: etapas por defecto, strip con artefacto vencido declarado, rechazos traducidos | accepted | 0 |
 | ADR-HQ-FLOW-UX | Flujo entendible: intro guiada, evidencia a un clic y etiquetas llanas (solo presentación) | accepted | 0 |
 | ADR-HQ-FLUJO-ACTUALIZADO | Etapas del flujo alineadas con la arquitectura vigente (tgd_deps, JEV, bateria telemetrica) + chip JEV en Sesion | accepted | 0 |
+| ADR-HQ-FORMS-REWIRE | Formas registradas para capability_rewire y capability_elements_ref (sin unidades huerfanas) | accepted | 0 |
 | ADR-HQ-FRESCO-DB | Base fresca: derivación FK-segura y micro-test autocontenido (DIAG/H06) | accepted | 0 |
 | ADR-HQ-FRONTEND-CICLO | Frontend y flujo en vivo: campos declarados, aristas explicadas y movimiento real | accepted | 0 |
 | ADR-HQ-GO-DERIVA | Grafo: derivar la arista usa tgd_go_extract -> tgd_common (OBS-2 tras #2160) | accepted | 0 |
@@ -188,6 +192,8 @@
 | ADR-HQ-MOLDE-SYNC-BATOPT13 | Molde13 ciclo calidad 1-3: techos, huerfanos, cache viva (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT14 | Molde14 con casos P45/P46 aislados del registro vivo (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT15 | Molde15 ciclo 2: cobertura, extractor JS y check54 total (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT16 | Molde16 ciclo 3: datos sin tablas fantasma y dedup C09 completada (hijo fresco 72/72) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT17 | Molde17 con P51 idempotente (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT2 | Molde re-sincronizado tras deps/atlas (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT3 | Molde re-sincronizado tras Rust (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
@@ -214,6 +220,7 @@
 | ADR-HQ-OCUPACION-OPCIONAL | La ocupacion es opcional en la forma del sobre (las specs viejas no faltan en ella) | accepted | 0 |
 | ADR-HQ-P45-OCUPACION | P45 declara su propia ocupacion y converge su impacto (el gate ya no lo deja sin fila) | accepted | 0 |
 | ADR-HQ-P46-AISLAMIENTO | P46 aislado del registro vivo de ocupaciones (nodos libres del conjunto vigente) | accepted | 0 |
+| ADR-HQ-P51-IDEMPOTENTE | P51 idempotente: el desenlace del rewire se exige igual antes y despues del slice C5 | accepted | 0 |
 | ADR-HQ-PATRONES-JEV | Patrones visibles en Auditoria y configuracion JEV visible/accionable en Harness (sin secretos) | accepted | 0 |
 | ADR-HQ-PERFIL-AGNOSTICO | Checks de perfil: AGENTS-NUCLEO/HIJO-VERIFIED se adaptan al hijo agnóstico | accepted | 0 |
 | ADR-HQ-PERFIL-DOMINIO | Perfil agnóstico: A01/A03/CAP-01/CAP-05 NO_APLICA declarado (opt-in por meta) | accepted | 0 |
@@ -1484,6 +1491,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** Tres funciones nuevas en tgd_dataset_health con CLI propio (--benchmark-patron/-razonamiento/-solape, json con --json): (1) patron: split temporal por first_seen_cs sobre formas activas; vacio=0, mas frecuente=0.0 y memoria=0.0 en el test (n=11: son formas nuevas no vistas en train ? la tarea sin extraccion es dura, y se declara). (2) razonamiento: siguiente tipo de paso con baselines frecuente (0.0121) y Markov-1 (1.0, n=331): la tuberia de auditoria considerada->evidencia->elegida->resultado es determinista, asi que el 1.0 mide la plantilla y no una capacidad transferible ? la salvedad queda en el docstring y en la salida. (3) solape: proxy declarado mientras el registro de ocupaciones acumula historia real ? pares consecutivos de changesets aplicados, etiqueta 'comparten nodo raro' (frecuencia train <=5%; con nodos ubicuos la prevalencia era 0.89 y no discriminaba: medido en prototipo y corregido antes de implementar): prevalencia 0.4 en 130 pares, siempre-disjunto y memoria en 0.6. Caso P47 (108->109, re-claveo G): las tres funciones corren en la copia y exigen el orden medido. Cuando las ocupaciones reales den etiqueta declaracion-contra-declaracion, el proxy se retira y queda registrado aqui por que.
 
+## ADR-HQ-C09-REWIRE — Rewire C09->C20: la deduplicacion declarada en #1117 se completa en los enlaces
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** La capacidad C09 (absorcion de documentacion de dominios) fue retirada por dedup hacia C20 en #1117 con el motivo registrado, pero sus enlaces quedaron vivos: 6 modulos de herramientas de dominio, el check NEW-04 y 19 criterios seguian declarados bajo una capacidad retirada (medido por SQL en la auditoria C5). Los 19 criterios ya estaban en C20 (subconjunto completo); los modulos y NEW-04 solo vivian en C09. Este slice completa la deduplicacion con la op nueva capability_rewire (falla cerrado si el origen no esta RETIRADA o el destino no existe): mueve modulos/checks/criterios de C09 a C20 y retira los enlaces y aristas del origen. Caso P51 (112->113, re-claveo C5): la op real en la copia deja C09 sin enlaces y a C20 con los 6 modulos y NEW-04. Sin cambios en los modulos movidos: solo cambia quien los declara. Techos declarados en este slice: tgd_amend_ops exports 36 y tgd_battery tamano 64000 (63245B medidos con P51) y tgd_battery_f11d 72000 (70210B medidos).
+
 ## ADR-HQ-CACHE-FIRMADA — Caché AST persistente firmada entre procesos (opt-in por entorno)
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -1495,6 +1508,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** tgd_cache.resolver ya escribia en cache_access en cada llamada y poblar_desde_bateria ya corria en cada amend (preparar_cache), pero seleccionar_con_cache no tenia ningun llamante en vivo: cache_access llevaba 0 filas mientras cache_entries tenia 12 ? telemetria muerta. Ahora tgd_package._correr_bateria abre la tanda resolviendo la seleccion contra la BD viva (_poblar_cache_viva: pobla y resuelve con el GSH vigente, deja la fila de acceso, y devuelve el motivo impreso en el log de la bateria). Si el poblado falla, se declara en el log y la bateria corre igual: la cache es telemetria de seleccion, nunca la prueba de aceptacion. Caso P48 (109->110, re-claveo B6 en tgd_testsel): en la copia, _poblar_cache_viva deja cache_access>=1. Decision del Propietario en el plan adaptativo (Ciclo 3): poblarlo en vivo.
+
+## ADR-HQ-CAPREF-C09 — C09 declarada con su destino: elements_ref cierra la deduplicacion sin resucitarla
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Consecuencia medida del slice C5 (#2305): al migrar los enlaces de C09 a C20, la capacidad retirada quedo sin modulos y sin elements_ref, y CAP-04 la lista como SIN-HUERFANA (validate 70/72 junto a la ola PATTERN esperada del hash de tgd_amend_ops). La salida honesta no es borrar la fila retirada (su motivo_estado es la trazabilidad de la dedup #1117) ni resucitarla con un modulo de adorno: es declararla con su destino. La op nueva capability_elements_ref fija elements_ref con fail-closed por id, sin tocar estado ni funcional; C09 queda RETIRADA y declarada (absorbida por C20, enlaces migrados por rewire #2305). Caso P52 (113->114, re-claveo C5b): en la copia, rewire + elements_ref dejan C09 en 0 modulos con su ref exacta. Techo de exports de tgd_battery_f11d declarado en 40 por el caso nuevo.
 
 ## ADR-HQ-CARD-DERIVED — La tarjeta deriva sus conteos de las fuentes vivas
 
@@ -1549,6 +1568,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** Nueva herramienta consultiva tgd_cobertura.py (patron tgd_proceso/tgd_deps): por cada modulo del motor declara su via de ejercicio medida ? nominal (su nombre en las fuentes de la bateria), clausura de imports desde los entrypoints del flujo completo (bateria, validate, amend, preflight, package, regen, microtest, init y todo CLI con __main__ como raiz), entrypoint propio, o SIN_VIA ? y por cada check si corre con --solo en algun caso o via validate completo. El registro de checks se parsea del codigo vivo (lista CHECKS + appends + extend CHECKS_CAP/CHECKS_ADV con resolucion de re-exportes): 72/72 cuadran contra el import vivo, y SIN_VIA=0 sobre 96 modulos (36 nominal, 36 clausura, 24 entrypoint). Con --estricto sale 1 si aparece un SIN_VIA. Caso P49 (110->111, re-claveo COB): el mapa sobre la copia iguala el registro de tgd_validate importado de la misma copia. Esto cierra la parte medible de A3/B5: los huecos reales que el mapa senale en el futuro seran filas con nombre propio.
+
+## ADR-HQ-COBERTURA-RETIRO — Retiro de capability_coverage: tabla gobernada sin un solo escritor en el arbol
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** capability_coverage estaba en TABLES (dump canonico y GSH) y en el DDL del registro de capacidades, con 0 filas en el taller y en un hijo fresco, y ningun INSERT en todo el motor (medido: ni un escritor). Una tabla gobernada sin productor no es cobertura de nada: es superficie de esquema que el hash protege y nadie usa. Retiro en tres piezas coordinadas: sale de TABLES en tgd_common, sale su CREATE del DDL de tgd_capability_registry, y la migracion v18 de la cadena del amend la dropea (retiro de la tabla dentro de la TX, SCHEMA_VERSION 17->18) para que las bases existentes converjan en el primer amend posterior ? el mismo patron idempotente de v17. Los checks de capacidad CAP-* no la leen (viven de capability_modules/checks/criteria/edges, que quedan intactos). Verificado en copia: amend C2, tabla ausente tras el commit y F09/H02/CAP-05 VERDE; la genesis fresca ya no la crea porque su DDL salio del registro.
 
 ## ADR-HQ-DATASET-BENCH-VISIBLE — Benchmark y salud-puerta visibles en Auditoria (falsos verdes a la vista)
 
@@ -1687,6 +1712,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
 
 **Decisión.** Las etapas del Flujo (nivel 1) y su proyeccion en Sesion describian el ciclo anterior a BATOPT: sin el paso de dependencias previo a la spec, sin JEV en la decision y con un check generico sin telemetria. Ahora los textos simples de etapa nombran el mecanismo real: preflight llega tras tgd_deps (la consulta obligatoria de la tarjeta), la decision se toma con JEV si esta configurado, el changeset se aplica sobre copia verificada y el check es la bateria con copias/subprocesos medidos. Ademas, la tarjeta de Metricas de Sesion muestra el estado JEV sin secretos (proveedor/modelo/configurado desde /api/status): el agente y la persona ven la misma configuracion gobernada (#2166) sin que ninguna llave viaje a la UI. Verificado: node --check en ambos archivos, la UI sirve el session.mjs nuevo desde disco y las etapas nuevas se sirven tras reiniciar el gateway (declarado).
+
+## ADR-HQ-FORMS-REWIRE — Formas registradas para capability_rewire y capability_elements_ref (sin unidades huerfanas)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Las dos ops nuevas del ciclo C5 (capability_rewire en #2305 y capability_elements_ref en #2306) commitearon y funcionaron, pero ninguna forma canonica quedo registrada para ellas: el check PATTERN_CONTORMANCE las cuenta como PATTERN_SIN_FORMAS (2 de 5609 unidades sin forma), porque la telemetria solo propone variantes de formas existentes, no formas de operaciones nuevas. Este slice las registra por pattern_upsert con la forma exacta que el arbiter extrae del codigo vivo hoy (--extraer sobre cada op), la misma plantilla de PAT-FORM-CAPABILITY-DECLARE y ref_decision en este mismo changeset. Verificado en copia: tras el alta, PATTERN vuelve a VERDE con 0 sin formas.
 
 ## ADR-HQ-FRESCO-DB — Base fresca: derivación FK-segura y micro-test autocontenido (DIAG/H06)
 
@@ -1839,6 +1870,18 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
 
 **Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras el ciclo 2 del plan adaptativo (#2266 mapa de cobertura P49, #2267 extractor JS en canary P50, #2268 ancla de dominio JS en contracts, #2269 check_54 automatico total con whitelist JS y tools sin literales, #2270 whitelist asegurada en la fundacion): overlay completo de los modulos vivos del motor + frontend vivo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT21_REAL, nunca el hijo real): instalacion fresca rc=0 tras corregir dos fallos cazados por la propia genesis (tabla jev_receipts ausente en fundacion y whitelist no sembrada), micro-test ok,validate del hijo fresco 72/72 VERDE (gsh hijo 985c7ea09e71...). Asi todo proyecto hijo nuevo nace con cobertura medible, superficie JS contratada y check_54 completo. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
+
+## ADR-HQ-MOLDE-SYNC-BATOPT16 — Molde16 ciclo 3: datos sin tablas fantasma y dedup C09 completada (hijo fresco 72/72)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras el ciclo 3 del plan adaptativo (#2286 retiro de capability_coverage con migracion v18, #2305 rewire C09->C20, #2306 elements_ref de C09, #2371 formas de las ops nuevas): overlay completo de los modulos vivos del motor + frontend vivo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT22_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test ok,validate del hijo fresco 72/72 VERDE (gsh hijo 912001a294e4...), sin capability_coverage en su esquema (SCHEMA_VERSION 18) y con ambas filas whitelist de nacimiento. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
+
+## ADR-HQ-MOLDE-SYNC-BATOPT17 — Molde17 con P51 idempotente (hijo fresco 72/72, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras el arreglo de idempotencia de P51 (#2373): el caso de rewire ahora exige el desenlace (C09 sin enlaces, C20 con modulos y NEW-04) en ambos mundos, antes y despues del slice que lo produjo. Overlay del unico archivo cambiado (tgd_battery_f11d.py) sobre el nucleo de molde16. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT23_REAL, nunca el hijo real): instalacion fresca rc=0, validate del hijo fresco 72/72 VERDE (gsh hijo a2c01c4b2986...). Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
 
 ## ADR-HQ-MOLDE-SYNC-BATOPT2 — Molde re-sincronizado tras deps/atlas (hijo fresco 72/72, sin encender hijos)
 
@@ -1995,6 +2038,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** FINAL21 lo cazo: con el tooling declarando ocupacion en cada slice (C6), la copia de la bateria hereda el registro vivo y el caso P46 elegia su nodo A sin mirar: la propia pared rechazaba su spec A por solape contra la ocupacion real del tooling (mismo nodo, otro actor) y el caso caia aunque el mecanismo F6 funcionaba ? de hecho funcionaba demasiado bien. Correccion del caso: antes de elegir nodos, se leen los conjuntos vigentes de ssot_meta en la copia y solo se usan nodos del impacto fuera de todo conjunto vivo (si no quedan 2, el caso falla con el detalle). Sin cambios en el motor de ocupacion: la pared tenia razon. La corrida 1 de FINAL21 (36/110) fue un fallo ambiental de esa ejecucion (validate sin veredicto en workers; los casos muestreados pasan en aislamiento y la corrida 2 identica dio 109/110 con este unico fallo real).
+
+## ADR-HQ-P51-IDEMPOTENTE — P51 idempotente: el desenlace del rewire se exige igual antes y despues del slice C5
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** FINAL25 lo cazo: P51 exigia antes>0 enlaces en C09 (estado pre-rewire), pero tras gobernar C5 en vivo la copia de la bateria ya nace con C09 recableada y el caso caia sobre un estado que el propio slice habia producido. Correccion del caso, sin tocar la op: el desenlace exigible es el mismo en ambos mundos (C09 sin enlaces; C20 con los modulos migrados y NEW-04), y la op es idempotente sobre un origen ya vacio (mueve 0 filas y no falla). El detalle del caso sigue reportando el antes medido para que la transicion quede visible en el log.
 
 ## ADR-HQ-PATRONES-JEV — Patrones visibles en Auditoria y configuracion JEV visible/accionable en Harness (sin secretos)
 

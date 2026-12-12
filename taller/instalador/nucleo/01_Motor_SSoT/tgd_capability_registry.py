@@ -37,10 +37,6 @@ CREATE TABLE IF NOT EXISTS capability_checks (
 CREATE TABLE IF NOT EXISTS capability_edges (
   origen TEXT, destino TEXT, tipo TEXT, PRIMARY KEY (origen, destino, tipo)
 );
-CREATE TABLE IF NOT EXISTS capability_coverage (
-  capability_id TEXT, lenguaje TEXT, dominio TEXT, cubierto INTEGER, total INTEGER,
-  PRIMARY KEY (capability_id, lenguaje, dominio)
-);
 """
 
 

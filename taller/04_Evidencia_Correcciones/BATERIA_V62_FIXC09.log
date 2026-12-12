@@ -1,0 +1,4 @@
+[CONFORME] consecuencia medida de C5: tras el rewire, C09 quedo sin modulos ni elements_ref y CAP-04 la lista como SIN-HUERFANA (validate 70/72 con PATTERN tambien en rojo por el hash de amend_ops)
+[CONFORME] op nueva capability_elements_ref (fail-closed por id) ejercitada por P52 en snapshot: C09 modulos=0 con elements_ref de absorcion a C20; denominador 113->114
+[CONFORME] ensayo en copia del slice FIXC09: amend + validate --solo CAP-04,F09,CAP-05 (PATTERN se re-extrae tras el commit, flujo probado)
+BATERIA sandbox FIXC09: 2/2 conformes

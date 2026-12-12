@@ -1,0 +1,4 @@
+[CONFORME] medicion: capability_coverage con 0 escritores en todo el motor (ni un INSERT en ningun modulo) y 0 filas en vivo e hijo fresco; tabla gobernada en TABLES sin productor
+[CONFORME] correccion en 3 piezas: fuera de TABLES (tgd_common), fuera del DDL (tgd_capability_registry) y DROP IF EXISTS en migracion v18 de la TX del amend (SCHEMA_VERSION 17->18, soportada declarada en tgd_common)
+[CONFORME] ensayo en copia manual (el snapshot de bateria rechaza la base editada sin gobernar, FIXTURE_BASE_SUCIA): convergencia de impacto + amend C2 + tabla ausente + validate --solo F09,H02,CAP-05 en la copia
+BATERIA sandbox C2B: ensayo-copia

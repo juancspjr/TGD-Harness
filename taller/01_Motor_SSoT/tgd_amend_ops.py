@@ -284,6 +284,37 @@ def op_capability_ventana(cur, op):
             raise RuntimeError("CAPABILITY_VENTANA_AUSENTE: " + str(c["id"]))
 
 
+def op_capability_rewire(cur, op):
+    """C5 calidad (2026-12-11): completa una deduplicacion ya declarada —
+    mueve los enlaces (modulos/checks/criterios) de una capacidad RETIRADA
+    a su destino y borra los del origen con las aristas entre ambas.
+    Fail-closed: el origen debe estar RETIRADA y el destino debe existir."""
+    desde, hacia = op["desde"], op["hacia"]
+    est = cur.execute("SELECT estado FROM capabilities WHERE id=?", (desde,)).fetchone()
+    if not est or est[0] != "RETIRADA":
+        raise RuntimeError("CAPABILITY_REWIRE_NO_RETIRADA: " + str(desde))
+    if not cur.execute("SELECT 1 FROM capabilities WHERE id=?", (hacia,)).fetchone():
+        raise RuntimeError("CAPABILITY_REWIRE_DESTINO_AUSENTE: " + str(hacia))
+    for tabla, col in (("capability_modules", "ruta_archivo"),
+                       ("capability_checks", "check_code"),
+                       ("capability_criteria", "criterion_code")):
+        cur.execute(f"INSERT OR IGNORE INTO {tabla} (capability_id, {col}) "
+                    f"SELECT ?, {col} FROM {tabla} WHERE capability_id=?", (hacia, desde))
+        cur.execute(f"DELETE FROM {tabla} WHERE capability_id=?", (desde,))
+    cur.execute("DELETE FROM capability_edges WHERE (origen=? AND destino=?) "
+                "OR (origen=? AND destino=?)", (desde, hacia, hacia, desde))
+
+
+def op_capability_elements_ref(cur, op):
+    """C5b calidad (2026-12-11): fija elements_ref de una capacidad sin tocar
+    estado/funcional (cierre de la deduplicacion C09: la fila retirada queda
+    declarada con su destino en vez de huerfana para CAP-04). Fail-closed."""
+    cur.execute("UPDATE capabilities SET elements_ref=? WHERE id=?",
+                (op["elements_ref"], op["id"]))
+    if cur.rowcount != 1:
+        raise RuntimeError("CAPABILITY_REF_AUSENTE: " + str(op["id"]))
+
+
 def op_entity_upsert(cur, op):
     for e in op["entities"]:
         cur.execute("INSERT OR REPLACE INTO entities VALUES (?,?,?,?,?,?)",

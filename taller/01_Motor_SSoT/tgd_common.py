@@ -111,7 +111,9 @@ TABLES = [
     ("capability_ops", "capability_id, op"),
     ("capability_checks", "capability_id, check_code"),
     ("capability_edges", "origen, destino, tipo"),
-    ("capability_coverage", "capability_id, lenguaje, dominio"),
+    # capability_coverage retirada en C2 (2026-12-11): 0 escritores en todo
+    # el arbol; una tabla gobernada sin productor no es cobertura de nada.
+    # El DROP vive en la migracion v18 del amend (tgd_amend.aplicar_spec).
 ]
 # Diarios y metadatos (ADR-015, NEW-01): también llevan guard de disparadores.
 # Fase 8 (ADR-019): changeset_outcome es un DIARIO DEL JUEZ (una fila por
@@ -252,7 +254,9 @@ TAXONOMIA_CERRADA = {
 # introduce la migración soporta lo que migra (precedente v4–v8).
 # F22-C (CS-B, ADR-035): SCHEMA_V10 — el enum de rol de impact_analyses
 # gana 'dependiente_transitivo' (misma técnica de tabla recreada).
-SCHEMA_VERSION_SOPORTADA = 17
+# Calidad C2 (2026-12-11): SCHEMA_V18 — retiro de capability_coverage
+# (tabla gobernada sin escritor; DROP en la TX del amend, v17->v18).
+SCHEMA_VERSION_SOPORTADA = 18
 
 # ── Raíz de confianza (ADR-015) ──────────────────────────────────────────────
 # Sello de procedencia: marca el archivo como producido por este motor. Lo fijan

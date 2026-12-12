@@ -1,0 +1,4 @@
+[CONFORME] medicion C5: C09 RETIRADA por dedup hacia C20 (#1117) seguia con 6 modulos, 1 check (NEW-04) y 19 criterios enlazados; los criterios ya ? C20, pero modulos y check solo vivian en C09
+[CONFORME] op nueva capability_rewire (fail-closed: origen RETIRADA y destino existente) ejercitada por P51 en snapshot: C09 links=0 tras el rewire, C20 gana los 6 modulos y NEW-04
+[CONFORME] ensayo en copia del slice C5: amend con rewire real C09->C20 + validate --solo F09,CAP-05; denominador 112->113 con re-claveo C5
+BATERIA sandbox C5: 2/2 conformes

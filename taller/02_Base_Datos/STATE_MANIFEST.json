@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T22:39:21",
+  "generated_at": "2026-12-11T23:46:43",
   "ssot": {
     "version": "3.0",
     "db_file": "02_Base_Datos\\tgd_core.db",
@@ -9,23 +9,23 @@
     "foreign_key_violations": 0
   },
   "anclajes": {
-    "global_state_hash": "8b39f3273ad2eb43fb2afcf28982467ca9924de1019545e730661a9995459999",
+    "global_state_hash": "56aab81bcc05e355bf72c62d968becd1bdc3f0a5d8084f032a3ed281600ba0f7",
     "global_state_hash_def": "sha256 del dump canónico de las tablas gobernadas (tgd_common.TABLES) — no del archivo binario",
     "application_id": 1413956659,
-    "trigger_inventory_sha256": "11046ee7fe7e7ec95671842101213eeb344437056bdbabfee760d07a52fc23c6",
+    "trigger_inventory_sha256": "2416960f79060d47bac8a18bf200e41797867450bd4e67f732ac583adf0b4896",
     "contratos": {
       "tgd_adapters_gate.py": "162a6b97499951398b15a836305d809875f4968ec67653328d9d6374885433c0",
-      "tgd_amend.py": "6f012e019201083a2d99d08d64bfa13eaad687b79b28c885c3289432200864f3",
-      "tgd_amend_ops.py": "81c31a6cb02a7f462e03f2472aa1d5e5cb856ff127362c1b567c445d78d68cc6",
+      "tgd_amend.py": "37536d94ff8c38a07d5d779e0fa244594f76afdf27187c3899a0ef3fb4fc4135",
+      "tgd_amend_ops.py": "9981d3dc763b05df50eb40f24154caebed73a3c48cb8d9317ae64e38bfb42afb",
       "tgd_anchor.py": "9baf4afec02c2aac3c5604bd60ea0e189af73fdc8d48a9cd2d593c4a970eaa8f",
       "tgd_apply_change.py": "315ac5da1d056dcd016235b6fda8361a75a6644c292909a810046a76ebce8039",
       "tgd_audit.py": "9809ea7dfe7fa61118e337aa52e493e92a9123df78dd37e19c4601f7c3fb1e54",
-      "tgd_battery.py": "d61b73142ab4706567ad3872d6fc1bde2890df721adf6b8657ec1caca1b71333",
+      "tgd_battery.py": "1ffcfaf9bbd2a2d07516c5b8a02ef17867ce8526c67d78badbf25044cbd90fb3",
       "tgd_battery_f10.py": "360f824f2af8cb70a5f726fc952639f569ff75b08516edcfc8607f15ea23a447",
       "tgd_battery_f11.py": "66176fed2ea498c3e845d7e0878dfc09f4e56737b4db0f5348575d8bf5d73485",
       "tgd_battery_f11b.py": "7e4da3c8d03624ecb9537869189cdd66cf18627ab02c387d46190ba536f5042a",
       "tgd_battery_f11c.py": "3a70ba326f0b9adb60b9fea177c892a90c7956e6413fd68939630a4486b0a48f",
-      "tgd_battery_f11d.py": "a47c49381edcf23a128233c34ef8c73d3119332cff39d09d1c144ef12226b709",
+      "tgd_battery_f11d.py": "ddcd61994dd3c02f0033c8ff0a3c08b10001a81aba3bbe5f75e88df3e6ba144e",
       "tgd_battery_f15.py": "9f98d4a7d9cd828b67d7b36637ef7cb3368ca7cb2a54b612115c6e33bad3a7e3",
       "tgd_battery_f16.py": "2189ea08a613116dd23d13a6269cb660306462cf562f6f765285f033d3405f55",
       "tgd_battery_f8.py": "0f6395145e622b4d123f0ace9720b15d5e75c8b941e66e5dff51bdbd4284b498",
@@ -35,7 +35,7 @@
       "tgd_cache.py": "cc9309c612437e1cfedd73e745d08cf599cc045fb2fa4c2b6a60490a908395aa",
       "tgd_canon.py": "5328ae5a0be3e310c3c770e89609970193a70bf219007965c0ffc5ea8478d775",
       "tgd_capability_check.py": "c9db562bc3719d8f5ad81261b2c7b07845571d2f74f0392f411dfda94559de10",
-      "tgd_capability_registry.py": "72c2c4e0294ab8fcb47547c65fa6c971d082c8c650ecaac25d64a2f9eae1707b",
+      "tgd_capability_registry.py": "ed1de78b63c7118806e3c820b5251c1f7f859ef86e8f2d88c593c2170527e5a2",
       "tgd_check_54.py": "a837e5082f15f36ad089d1f29b87cd06dc70f9a78e2a3b67b45b5dd27c309d12",
       "tgd_checkpoint_anchors.py": "782540fc53cf35e6e5735d0c26edc567660439189e7cb41a0e52057886411bc5",
       "tgd_checkpoint_integration.py": "7f2564a8ccd8da8b27562bdd5c90920e47fb0c3ac4decea2499ee3a1b6d86bea",
@@ -46,11 +46,11 @@
       "tgd_ciclo_runner.py": "5c388dff9ec99e07d2160a1b3fcd0a5771a8171eb8b921e56c6c394f59f5c514",
       "tgd_cierre.py": "c7ea3b39b07eebf6dbeb09ad4016a2758cfb78e5b4fb6c073d33ace81bf6cd4b",
       "tgd_cobertura.py": "71d87dc651b6f5cb19c736fdac593adb70d834dbe5236227d2f40ec3ef11b81e",
-      "tgd_common.py": "6e0206d2d343c4c429a5cb483f07dbdffbe453c534b7abf025d2ed28eaeb3053",
+      "tgd_common.py": "ce11f4ec7e2b1a1bad272f9d89c662f51f914ad8e4c19b836eb321b1c80a6642",
       "tgd_connections_check.py": "80679fafbf433251f845a5dab1f99482d892f33cf8615f7be54e2fa9eee3ab87",
       "tgd_connections_index.py": "d5d2c36bb52d75b7bfba40384ea3da4a9d4f6fe91305f86055c42ea77cdd8678",
       "tgd_context_judge.py": "7a562b82f80c51e889588ce78286d793afcd7658e8c49f5d525908f086294245",
-      "tgd_contract_scan.py": "14b922c302b2a009bc333c2602e1331bfe9bb27013b730c743a3632877d20ff1",
+      "tgd_contract_scan.py": "e583f4bc006409abbf2b3899374f6f6e591043a318b916f7f275666551ef6d1a",
       "tgd_dataset_health.py": "3f8f16f4fb4974524d0482c0ec4ad7c07d52dd241d29dded7fa215b59471b360",
       "tgd_debt_governance.py": "943d45a6219e2e93f0f22f656cf8e4ada381d1f1b5148b88f0a6266f1f204756",
       "tgd_delivery.py": "0d90ae5ffd7b929f18959dae538898962c9f2a0fe604fddcd0ac9409b8f4648f",
@@ -107,22 +107,22 @@
       "tgd_taller_write_gate.py": "f1d7a8842c39e41757b62becf55191e136dd4806d659e0c8ef6b3a1cc5013165",
       "tgd_tasks_check.py": "1a3e7f3df0775d4b97d3484c0ba70ea7b61abc04e1859caf9a42f3e2d1745bbb",
       "tgd_telemetry.py": "f91bdc6a1e85c555a1dc3e8ea709d95f6422943437bd450318b419986539d5eb",
-      "tgd_testsel.py": "a4e8a717ac29455a17235667160180adf4f81392f966410f6d07785c8dd0ae36",
+      "tgd_testsel.py": "6445d7197986d2ce12764301178436b88743a622f1d0e3550c6ac731c021dfaf",
       "tgd_trabajo.py": "d0ebc9ab7f92f20aa9b608b1b39bd3f187412abb14b5b89992d10c8a11b2ab20",
       "tgd_validate.py": "72af3c2cfa9d14ba5d0dea50135b6dc484b129733162f3c484acdac2c6ae4c50",
       "tgd_verif_reg.py": "ec1e47dafeb33d58f8a1ac108fca801b9920d7d27f623c51b7803aca446ddb74"
     },
     "vistas": {
-      "README.md": "c770e9e71ae15c7bd2f7cf9309b90d7b5f85b6d5ac6d93a733ac325b2c1af071",
-      "TGD_01_ADRs.md": "917c294694eca1ed46098356151fd97efbaccc0097a17962f847c0ed13ba9b6d",
-      "TGD_02_PDRs.md": "aeede6faf51c2e4d3c3fb9dc29ccdd7085ae3e06ed6a18d937de4dd2641bc94f",
-      "TGD_03_DFDs.md": "ba86e608325687b46b7a608751dcdf8ca04a24fa04107b9e6bfb65003d1728c9",
-      "TGD_07_SSoT_DB.md": "638622464c5a83ba5fcc61fa783fc51be0bba0ea5197bfe1b8d5ad26fd337658",
-      "mermaid/er_ssot.mmd": "4d56e4f77d743cf90da59e1df568f54be93a21f6467b296db4fb651c0397902a",
+      "README.md": "230e13c2d4f655ba2bdad407867a1fa17f75a65a897d967b67838828b388b46d",
+      "TGD_01_ADRs.md": "322e5b5b3d581c4a336d76e49893c520c7d329ba0a40d63572ac03b28b90d86c",
+      "TGD_02_PDRs.md": "e8c9c8886b8a60a7c123be604e6f663680825b86653a05b4e4bfe3e75cbb180f",
+      "TGD_03_DFDs.md": "1d5f41e2963cf0f2a4e33d2c106048e109e36ed2e1bafae7caab10174ba049e0",
+      "TGD_07_SSoT_DB.md": "9ad2ee8e3f824e516899c98c253cc7899663072002ae58a3a252d62f6e400cb9",
+      "mermaid/er_ssot.mmd": "5cf78337134919ab67b4989552437e57e3b8d73808b59784c11b2a155e1a31f3",
       "mermaid/flujo_puerta.mmd": "56086f2bfd8e7ecfd6bb2e14654be7e29b5a85f2a376e266aa0de91e06782c0e",
       "mermaid/mapa_capacidades.mmd": "9e1f291d5fb8a603f64475e10207e34c10a9630d52702d4203581ccab177d615",
       "mermaid/mapa_deudas.mmd": "415ace79026b17f0277a7971c93c26bb0c37a6bed5da4647c7c4e77183a178d4",
-      "mermaid/mapa_patrones.mmd": "5bb5a6bd5f06fec28453e9c3722f2500f08a70c1cff11e0a4a33397551f41cea",
+      "mermaid/mapa_patrones.mmd": "3cd4aaac534903c38757fb9b59715e1b756b6f460781f392d137faf4f66575ee",
       "mermaid/nivel0.mmd": "da28636b4c0aa36606d60577980c3a9ba4c129a921af8328ad3273a5f9625175",
       "mermaid/nivel1.mmd": "08fc88633bd024427abc15edefc1d02a976e681a8767eaeede73ab76168be07c",
       "mermaid/nivel2.mmd": "03639c55f9ec6d630f26e9e059d2008f661a26a132bc3fc58476f059461e9ce6",
@@ -133,16 +133,15 @@
     "tablas_gobernadas": {
       "capabilities": 23,
       "capability_checks": 31,
-      "capability_coverage": 0,
-      "capability_criteria": 424,
-      "capability_edges": 45,
+      "capability_criteria": 405,
+      "capability_edges": 43,
       "capability_modules": 80,
       "capability_ops": 46,
       "contracts": 147,
       "criteria": 319,
       "debts": 118,
-      "decisions": 552,
-      "dependencies": 2008,
+      "decisions": 559,
+      "dependencies": 2015,
       "domain_bindings": 50,
       "domain_literals": 72,
       "elements": 169,
@@ -154,14 +153,14 @@
       "store_writers": 37,
       "stores": 29,
       "system_pattern_usage": 26,
-      "system_patterns": 89,
+      "system_patterns": 91,
       "task_link_corrections": 3,
-      "tasks": 2102
+      "tasks": 2191
     },
     "changesets": {
-      "aplicadas": 2132,
+      "aplicadas": 2221,
       "abortadas": 153,
-      "sha256": "2585bb86bddaaba03a0e2c3be81914f0c6ab80cc946adb4dcca4ca9a71fb8a64"
+      "sha256": "0eff535887742c5465c1e1a055b67ce640acc4a67627c1648b1b315748835c0d"
     },
     "publicaciones": {
       "n_publicadas": 26,
@@ -176,17 +175,17 @@
       },
       "ssot_meta": {
         "excluye": "TX_OWNER",
-        "sha256": "ab788b1efa52908444ffefd742bb91a099861e915ecae7e6d3d0ae16b6b82fc8"
+        "sha256": "67329dfa4995343f8ceab04398db14daefaaf713eeeb1da3e4c08845e25cd403"
       },
       "views": {
-        "sha256": "f81fe1b2ace9f84f59a57ea7920cc1f686a2ea1daad8adf28ae8b952904b7117"
+        "sha256": "5fbf9bf91cd7c31d4f1bcf277af189883ade2aa2d06efac61fdcd79ece69f9cc"
       },
       "changeset_spec": {
-        "sha256": "1348212f9051c5fb9029c2706cf0da6973323c502d0a2c2f6d297b6065c44431",
+        "sha256": "ce4fc97636b3d5c2dd670073f3931da0caf9adb071a121d7444657785d72298f",
         "def": "sha256 del dump canónico de la tabla completa (por changeset_id); verificación: SPEC_ANCLA_ROTA en NEW-02 (F22-K R.5.3 midió el ataque; F22-L lo cierra)"
       },
       "changeset_outcome": {
-        "sha256": "e6822cf82c1bb530dfb6702cf0fa213198afd80306cf687d4e7f68d120feacc3",
+        "sha256": "7a1da0137f428ef932bffb06c1b3657ccece827255dc68a2c867146c3da46f88",
         "def": "Fase 8: sha256 del diario de outcomes del juez (denominador de telemetría, ADR-019); None en bases pre-V4 legítimas"
       },
       "exception_registry": {
@@ -196,12 +195,12 @@
     },
     "checkpoint_heads": {
       "head": {
-        "seq": 5577,
-        "block_hash": "e56f09beb9003d463d98e93c12e6bb5d23efab8b723b2ecb5025ab2d2cf8d36f"
+        "seq": 5723,
+        "block_hash": "3b09cc170be266e178267f854bb41d1d6ea31538b690144de9ac08596e37b86d"
       },
       "journal": {
-        "seq": 5577,
-        "block_hash": "e56f09beb9003d463d98e93c12e6bb5d23efab8b723b2ecb5025ab2d2cf8d36f"
+        "seq": 5723,
+        "block_hash": "3b09cc170be266e178267f854bb41d1d6ea31538b690144de9ac08596e37b86d"
       },
       "evidence": null
     },
@@ -314,6 +313,10 @@
         "BATERIA_V62_BENCHIMP3.log": "ec6ac541a115d1f2806313d6a8ce2ba36b0e8a817935ce10142fcaa32220d572",
         "BATERIA_V62_C1.log": "88af4bea60572120a22a50574d64874b30eb07343c25169e47644378c632a8d3",
         "BATERIA_V62_C1B.log": "b6af3276592befd0d40459fb1b7eb7aeabfb35564ac04c70e23e4b2eb68665ea",
+        "BATERIA_V62_C2.log": "5bfa6c87243f2530069b4035ed24e1386b3afb9417043bf13f2b4f7de1f9d959",
+        "BATERIA_V62_C2B.log": "2d77dfe3ffd98d8eb2bf667f6ec47d665be9e3fdcdad009c0983b98eee70655f",
+        "BATERIA_V62_C2C.log": "f10e1c0f1dbabb7fe8caa664ab68b388028e05bbc0f0b2c6d930de294918be38",
+        "BATERIA_V62_C5.log": "8be4228275a71936dfeb566691ff125ab72c93dfb4596ba63eb16e2ee672322a",
         "BATERIA_V62_COB.log": "9bec90db61a15fb96661f69b01c010c5fc3e1d19b911c39c2676c6231274822b",
         "BATERIA_V62_D1.log": "236c2a55f7356e4e5a9878f9ad84603a9ee1976daf633ea45db67831405709da",
         "BATERIA_V62_D2.log": "fe765f6172be6a93bf60b7b2578d04a1e5b94a08cd956880f93589c231f1591e",
@@ -343,11 +346,14 @@
         "BATERIA_V62_FINAL8.log": "f9e0f2e139726572dd9306bf85891a2e8340196ec607de8cc08f94f46433428a",
         "BATERIA_V62_FINAL9.log": "c92b91be8fd7c72f557b1aa65be5c5d5d599d3f58a70f304287bdfa9827d9f54",
         "BATERIA_V62_FIX12.log": "6facff22fb533840ae0f8d177ae1e7e6a1beea66a763c34e5d23276ee7c9817b",
+        "BATERIA_V62_FIXC09.log": "05b813482adefee8978a4c7ac7c240fb415136812ea17ce0bfcee2d8deb79921",
         "BATERIA_V62_FIXP45.log": "e891b9b037fa4613e07a9cd0a5f5aa72dfb119c1c59ceed2d88954f39820a453",
         "BATERIA_V62_FIXP46.log": "7517d717cd6d3250d11cc1f60d385e8b9e1e00b5d7d57850845b87d8c30cba30",
+        "BATERIA_V62_FIXP51.log": "a61ba3f1503da4c00796f29c23e26bccc9ea7dff00470cd2725af937a78aaa0a",
         "BATERIA_V62_FLUJO.log": "4bc0119a96a68a4ed40a6c0b8b6b85e4f65dd7c8ed976d87fd71518718de09e8",
         "BATERIA_V62_FMT.log": "95dac8eebcb7564b324fb48a791f684ca64cda88ee186104dfc24273d4f96969",
         "BATERIA_V62_FMTUI.log": "81021eb76a123c48b7bde59c090605074ef70dbf8798eaea7745e3b7bf647202",
+        "BATERIA_V62_FORMS.log": "f3ac9bb61a8d56e5942abb6087a86922435a6a250778cb7daac06fe5ea168de3",
         "BATERIA_V62_FRESCO.log": "d617802b408f47c6b5be715dd5c2d5b5b1bab0b32f49251346182fc9bd3ef875",
         "BATERIA_V62_G.log": "a95fe0d19e4b74eb584b69cc3cfc0518b07710ef80c67d7bd497ba891b044172",
         "BATERIA_V62_GO1.log": "6423043b1a87c38a93053b7a7336b9928aa7c89196d9c0fd305d7aafe2c8eb50",
@@ -367,6 +373,8 @@
         "BATERIA_V62_MOLDE_BATOPT13.log": "83d2fe007c31a021b5e5a9e6d958168e3a0f5fe784a786810d6f6a8a2b34c679",
         "BATERIA_V62_MOLDE_BATOPT14.log": "2985edad9e2d99392edfb0b88074ee015cac6b86c20615e0c8d2d0ed716a7bde",
         "BATERIA_V62_MOLDE_BATOPT15.log": "23693370c12474b9b290295e029f95b7b24426054276dd70aa23a774e54741a1",
+        "BATERIA_V62_MOLDE_BATOPT16.log": "55be6251e6a7abe0f9e04d338c66b853f9c5a5e2e61a5e32b5970139255fa5f9",
+        "BATERIA_V62_MOLDE_BATOPT17.log": "8688792876e25bd940766cb7cfca9e8de96c2cb4e41ec2a5363a4e98f1e662ff",
         "BATERIA_V62_MOLDE_BATOPT2.log": "dd8de59fc0324a92b9f18f61025e52eaac8990270b476c6453167a6dd7761a71",
         "BATERIA_V62_MOLDE_BATOPT3.log": "23422ac3fb210f4f563dd5d9c3601ac7612b2ff19668f8dd311393c19e0100e4",
         "BATERIA_V62_MOLDE_BATOPT4.log": "dc2fec712cb4eb0acbb37744ee97efdd9e3cd433c6f32e0e17f3e78de1c6d8d7",
@@ -592,8 +600,8 @@
         "CONTROL_SESIONES_1246.json": "9fcce40e7ae5f51b35901953f67f8e9497facdf0fa7d58d4990cbb3e3ac50a4d",
         "CONTROL_SESIONES_DERIVADO.json": "3b7b7caeac8e57a335badc2958e6fec58ee554327df292e5d2152e65447f5e7a",
         "CORRIGE_736_TASK.log": "2e11055ca103dfd16e1de33fcab8db9478bd289330a90f42907f6c93b47558df",
-        "D5_EVIDENCIA.jsonl": "1cf2e28002e943611c1884437a2c42af430128bf370d983876e607c132081ea3",
-        "D5_ROOT.json": "5753e09ea6e85ae8c805fe64d3f4aedd884a7cce44b8cb8455df95d8dba618fc",
+        "D5_EVIDENCIA.jsonl": "ee9f0773c58f20172afb9f35bbd0e0e53078852203aa668bfb2ffd80dfd9f9b1",
+        "D5_ROOT.json": "fb2c636eaec2d44ee5d312432b04c738991a575fd6af11282f9443492655f02a",
         "DOMINIO_GENERICO_222/criterios_estado.json": "b262dc31e18d6d7613107f28727e65a5e94b669a67dd211ea4522dae008ab9b7",
         "DOMINIO_GENERICO_222/criterios_estado_eval3.json": "c8df762fcffea635ded23954745b45c637d431b624548f4279144cf19107bb43",
         "DOMINIO_GENERICO_222/journal_runner.json": "99dc50ccc74cb998d6b05db7bbdbf8bb294099913aead89fc3feb01e6513e908",
@@ -1341,7 +1349,7 @@
     "pliego": {
       "archivos": {
         "00_Instrucciones_Auditor/README_AUDITOR.md": "7147487c914f52f999ed4b13b2481f1f3c10c384fa9f14347e56b0328f2714ff",
-        "00_Instrucciones_Auditor/MANIFEST.json": "5b942a7a070778a8d2587ae3a741714807ce87a2ca52ca5668c84edf625852b6",
+        "00_Instrucciones_Auditor/MANIFEST.json": "a8f0e01660bde7f6758486a288a8b08f593f00bbef7866e4968e42806e6f0567",
         "FIX_REPORT_PHASE_6.json": "3ecc6a1fc3cc0390e3aeab4c97df4812bd1bd7c9da9ba219b738db443b0b2b97",
         "FIX_REPORT_PHASE_7_5.json": "ca6c162f43fbe984b023248117ff6472ae3edad9af183ec0a05107effa5b8d8f",
         "TGD_Pattern_Vault.json": "8271a2136d075b36dd753a6f8e1a40e28c960adbca2eaacdd7e8a6cb3d08d239",
@@ -1386,35 +1394,34 @@
     }
   },
   "informativo_no_ancla": {
-    "db_file_sha256": "d9ec87556fe2e324332513be1b182574e3e53804abdace8b4961a2eaee2d8cf7",
-    "db_file_bytes": 45850624,
+    "db_file_sha256": "40a8d59958ebaca0f6449cf9b09f8ed008b38d5e07fc8ea3f01c4ead56b3ede8",
+    "db_file_bytes": 46546944,
     "tablas_todas": {
-      "audit_findings": 2587,
+      "audit_findings": 2635,
       "audit_reasoning": 2145,
-      "audit_sessions": 2885,
+      "audit_sessions": 2983,
       "broker_events": 8,
-      "cache_access": 4,
-      "cache_entries": 15,
+      "cache_access": 6,
+      "cache_entries": 17,
       "capabilities": 23,
       "capability_checks": 31,
-      "capability_coverage": 0,
-      "capability_criteria": 424,
-      "capability_edges": 45,
+      "capability_criteria": 405,
+      "capability_edges": 43,
       "capability_modules": 80,
       "capability_ops": 46,
-      "changeset_outcome": 2203,
-      "changeset_spec": 2121,
-      "changesets": 2285,
+      "changeset_outcome": 2292,
+      "changeset_spec": 2210,
+      "changesets": 2374,
       "checkpoint_artifacts": 0,
-      "checkpoint_blocks": 5577,
-      "checkpoint_coverage": 5581,
+      "checkpoint_blocks": 5723,
+      "checkpoint_coverage": 5727,
       "contracts": 147,
       "criteria": 319,
       "debts": 118,
-      "decisions": 552,
+      "decisions": 559,
       "defect_log": 76801,
       "deliverables": 9,
-      "dependencies": 2008,
+      "dependencies": 2015,
       "domain_bindings": 50,
       "domain_literals": 72,
       "elements": 169,
@@ -1422,8 +1429,8 @@
       "exception_registry": 35,
       "figure_labels": 113,
       "flows": 113,
-      "graph_derivations": 244,
-      "impact_analyses": 52485,
+      "graph_derivations": 249,
+      "impact_analyses": 53811,
       "jev_evaluations": 13,
       "jev_receipts_v2": 81,
       "pattern_absorptions": 1,
@@ -1435,9 +1442,9 @@
       "store_writers": 37,
       "stores": 29,
       "system_pattern_usage": 26,
-      "system_patterns": 89,
+      "system_patterns": 91,
       "task_link_corrections": 3,
-      "tasks": 2102,
+      "tasks": 2191,
       "views": 26
     },
     "nota": "H09: el sha del ARCHIVO binario y los contadores completos crecen con cada corrida del juez y con cada re-publicación, y por diseño no se cotejan; el DIARIO del juez sí está anclado por PREFIJO (anclajes.diarios, fase 5): las filas hasta hasta_id quedan bajo firma y las posteriores viven sin ancla hasta la próxima publicación (DEUDA-H16)."
@@ -1460,16 +1467,16 @@
   "d5_merkle": {
     "algoritmo": "RFC6962",
     "canonizacion": "JCS-RESTRINGIDO-V1",
-    "n_hojas": 2121,
-    "raiz": "b1276809f53fe55aab8d3c140282d7db03cf5c1a5c7016e87dfaa5ce23f06ba4",
+    "n_hojas": 2210,
+    "raiz": "085152eadd49eb72d58d9dd27baa15b8a72016ebe2f2990342ea5207c69b96e5",
     "evidencia": "04_Evidencia_Correcciones/D5_EVIDENCIA.jsonl",
-    "evidencia_sha256": "1cf2e28002e943611c1884437a2c42af430128bf370d983876e607c132081ea3",
+    "evidencia_sha256": "ee9f0773c58f20172afb9f35bbd0e0e53078852203aa668bfb2ffd80dfd9f9b1",
     "receipt": "04_Evidencia_Correcciones/D5_ROOT.json",
-    "receipt_sha256": "5753e09ea6e85ae8c805fe64d3f4aedd884a7cce44b8cb8455df95d8dba618fc"
+    "receipt_sha256": "fb2c636eaec2d44ee5d312432b04c738991a575fd6af11282f9443492655f02a"
   },
   "firma": {
     "algoritmo": "hmac-sha256",
-    "digest": "413f1e003bc7aa3e49ecc523fa418a46a47d5cf47e025a5d9f57aeff7b2bd174",
+    "digest": "125fa6ecc7faee96768f3fed357dce5641968b7fedf60906c3106745403167b7",
     "nota": "HMAC-SHA256 sobre el JSON canónico de este manifiesto sin el campo firma (clave raíz del motor, ADR-015; DEUDA-H15: criptografía declarativa)."
   }
 }

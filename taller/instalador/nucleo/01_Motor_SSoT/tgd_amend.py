@@ -497,6 +497,16 @@ def aplicar_spec(spec: dict, log=print, checkpoint_control=None):
     # TABLAS_DIARIO declara y la publicacion del manifiesto abortaba la
     # genesis (V3_MANIFEST_PRELIM_FALLO, medido en REAL14). Idempotente.
     tgd_jev_gate.preparar_schema(conn)
+    # C2 calidad (2026-12-11): migracion v18 — DROP de capability_coverage
+    # (retirada de TABLES y del DDL del registro; 0 escritores medido).
+    _v18 = conn.execute("SELECT value FROM ssot_meta WHERE key='SCHEMA_VERSION'").fetchone()
+    if _v18 is None or not str(_v18[0]).isdigit() or int(_v18[0]) < 18:
+        C._DDL_PERMITIDO += 1
+        try:
+            conn.execute("DROP TABLE IF EXISTS capability_coverage")
+        finally:
+            C._DDL_PERMITIDO -= 1
+        conn.execute("INSERT OR REPLACE INTO ssot_meta VALUES ('SCHEMA_VERSION','18')")
     snapshots_rollback = []
     try:
         # v15 entra DENTRO del try que hace conn.rollback(): ni DDL, metadatos,

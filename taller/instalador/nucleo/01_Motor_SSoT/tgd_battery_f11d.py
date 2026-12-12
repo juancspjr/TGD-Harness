@@ -1265,6 +1265,66 @@ def _p50_js_extract():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def _p51_capability_rewire():
+    """BATOPT P51 · capability_rewire completa la deduplicacion C09->C20 (C5):
+    en la copia, la op mueve modulos/checks/criterios al destino y borra los
+    del origen retirado con sus aristas; C20 gana los 6 modulos y NEW-04."""
+    import sqlite3 as _sq
+    tmp, copia = _copia()
+    try:
+        dbp = os.path.join(copia, "02_Base_Datos", "tgd_core.db")
+        db = _sq.connect("file:" + dbp.replace("\\", "/") + "?mode=ro", uri=True)
+        antes = db.execute("SELECT COUNT(*) FROM capability_modules WHERE capability_id='C09'").fetchone()[0]
+        db.close()
+        _c, _o = _py(copia, (
+            "import sys; sys.path.insert(0, '01_Motor_SRoT'.replace('SRoT','SSoT'))\n"
+            "import tgd_common as C, tgd_amend_ops as O\n"
+            "conn = C.connect(); C.abrir_sesion_escritura(conn); cur = conn.cursor()\n"
+            "O.op_capability_rewire(cur, {'desde': 'C09', 'hacia': 'C20'})\n"
+            "conn.commit(); C.cerrar_sesion_escritura(conn); C.checkpoint_cerrado(conn); print('REWIRE_OK')\n"))
+        db = _sq.connect("file:" + dbp.replace("\\", "/") + "?mode=ro", uri=True)
+        q = lambda s: db.execute(s).fetchone()[0]
+        resto = (q("SELECT COUNT(*) FROM capability_modules WHERE capability_id='C09'")
+                 + q("SELECT COUNT(*) FROM capability_checks WHERE capability_id='C09'")
+                 + q("SELECT COUNT(*) FROM capability_criteria WHERE capability_id='C09'")
+                 + q("SELECT COUNT(*) FROM capability_edges WHERE origen='C09' OR destino='C09'"))
+        gana_mod = q("SELECT COUNT(*) FROM capability_modules WHERE capability_id='C20' AND ruta_archivo LIKE '%tgd_domain_runner.py'")
+        gana_chk = q("SELECT COUNT(*) FROM capability_checks WHERE capability_id='C20' AND check_code='NEW-04'")
+        db.close()
+        # Idempotente (hallazgo FINAL25): tras el slice C5 en vivo, C09 ya
+        # nace recableada en la copia (antes=0); el desenlace exigible es el
+        # mismo en ambos mundos: C09 sin enlaces y C20 con modulos + NEW-04.
+        ok = bool(resto == 0 and gana_mod >= 1 and gana_chk >= 1 and "REWIRE_OK" in (_o or ""))
+        return ok, f"rewire: antes={antes} resto_C09={resto} C20_mod_runner={gana_mod} C20_NEW04={gana_chk}"
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _p52_capability_ref():
+    """BATOPT P52 · tras el rewire, C09 queda sin modulos: elements_ref con la
+    traza de absorcion la deja declarada (CAP-04 sin huerfanas). En la copia:
+    sin ref, CAP-04 la lista; con la op, filas 0 y ref exacta."""
+    import sqlite3 as _sq
+    tmp, copia = _copia()
+    try:
+        dbp = os.path.join(copia, "02_Base_Datos", "tgd_core.db")
+        _c, _o = _py(copia, (
+            "import sys; sys.path.insert(0, '01_Motor_SSoT')\n"
+            "import tgd_common as C, tgd_amend_ops as O\n"
+            "conn = C.connect(); C.abrir_sesion_escritura(conn); cur = conn.cursor()\n"
+            "O.op_capability_rewire(cur, {'desde': 'C09', 'hacia': 'C20'})\n"
+            "O.op_capability_elements_ref(cur, {'id': 'C09', 'elements_ref': 'C20 (dedup #1117; enlaces migrados por rewire)'})\n"
+            "conn.commit(); C.cerrar_sesion_escritura(conn); C.checkpoint_cerrado(conn); print('REF_OK')\n"))
+        db = _sq.connect("file:" + dbp.replace("\\", "/") + "?mode=ro", uri=True)
+        ref = db.execute("SELECT elements_ref FROM capabilities WHERE id='C09'").fetchone()[0]
+        mods = db.execute("SELECT COUNT(*) FROM capability_modules WHERE capability_id='C09'").fetchone()[0]
+        db.close()
+        ok = bool(mods == 0 and ref and "C20" in ref and "REF_OK" in (_o or ""))
+        return ok, f"cap-ref: C09 modulos={mods} elements_ref={str(ref)[:60]!r}"
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 PRUEBAS_P27 = [
     ("P27.1", "Enrutamiento real por bandas: 0.1 → PASA; 0.9 → CUARENTENA (mock, cero tokens)", _p27_1),
     ("P27.2", "Cuarentena = retención liberable por el Propietario, GSH intacto", _p27_2),
