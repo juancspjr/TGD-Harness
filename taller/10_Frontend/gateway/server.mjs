@@ -402,21 +402,40 @@ export function createServer() {
         if (!dbAvailable(scope) || !tableExists(scope, 'system_patterns')) {
           return json(res, 200, { ok: false, scope, pasos: [], censo: {}, detalle: 'sin registro de patrones en este alcance' }, origin);
         }
-        const pats = all(scope, 'SELECT id, tipo, categoria, disparador, origen, confianza, frecuencia, estado, patron_id, success_count, first_seen_cs, last_success_cs, scope, hash_codigo, requiere_revalidacion FROM system_patterns ORDER BY id DESC LIMIT 12');
+        // Universo completo (sin LIMIT): la tabla del Registro agrupa por
+        // categoría gobernanza/dominio; el censo sale de COUNT reales, no
+        // del tamaño de una ventana (ADR-HQ-PATRONES-TABLA).
+        const tieneUsos = tableExists(scope, 'system_pattern_usage');
+        const pats = all(scope, `SELECT p.id, p.tipo, p.categoria, p.disparador, p.origen, p.confianza, p.frecuencia, p.estado, p.patron_id, p.success_count, p.first_seen_cs, p.last_success_cs, p.scope, p.hash_codigo, p.requiere_revalidacion,
+          ${tieneUsos ? '(SELECT COUNT(*) FROM system_pattern_usage u WHERE u.patron_id = p.patron_id) AS usos' : '0 AS usos'}
+          FROM system_patterns p ORDER BY p.categoria, p.patron_id`);
         const props = tableExists(scope, 'pattern_proposals')
           ? all(scope, 'SELECT id, proposal, estado, changeset_origen, motivo_rechazo, scope FROM pattern_proposals ORDER BY id DESC LIMIT 8') : [];
         const abs = tableExists(scope, 'pattern_absorptions')
           ? all(scope, 'SELECT absorcion_id, proyecto_origen_id, changeset_absorcion, estado, patrones_heredados, patrones_aceptados, patrones_rechazados FROM pattern_absorptions ORDER BY id DESC LIMIT 5') : [];
+        const nProps = tableExists(scope, 'pattern_proposals') ? (one(scope, 'SELECT COUNT(*) n FROM pattern_proposals')?.n || 0) : 0;
+        const nAbs = tableExists(scope, 'pattern_absorptions') ? (one(scope, 'SELECT COUNT(*) n FROM pattern_absorptions')?.n || 0) : 0;
+        const porCategoria = {};
+        for (const x of pats) porCategoria[x.categoria || 'sin categoría'] = (porCategoria[x.categoria || 'sin categoría'] || 0) + 1;
+        let vault = { total: 0, por_categoria: {}, patrones: [] };
+        try {
+          const v = JSON.parse(readFileSync(path.join(TALLER_ROOT, 'TGD_Pattern_Vault.json'), 'utf8'));
+          const lista = Array.isArray(v.patrones) ? v.patrones : [];
+          const vc = {};
+          for (const p of lista) vc[p.categoria || 'sin categoría'] = (vc[p.categoria || 'sin categoría'] || 0) + 1;
+          vault = { total: lista.length, por_categoria: vc, patrones: lista.map((p) => ({ id: p.id, categoria: p.categoria, tipo: p.tipo, evento: p.disparador?.evento || null })) };
+        } catch { vault = { total: 0, por_categoria: {}, patrones: [], detalle: 'vault no legible en este alcance' }; }
         const pasos = [
-          { id: 'propuesta', label: 'Propuesta de patrón', count: props.length, fuente: 'pattern_proposals' },
+          { id: 'propuesta', label: 'Propuesta de patrón', count: nProps, fuente: 'pattern_proposals (total)' },
           { id: 'extraccion', label: 'Extracción de forma / AST', count: pats.filter((x) => x.hash_codigo).length, fuente: 'system_patterns.hash_codigo' },
           { id: 'validacion', label: 'Validación y revalidación', count: pats.filter((x) => !x.requiere_revalidacion).length, fuente: 'system_patterns.requiere_revalidacion' },
           { id: 'pesos', label: 'Éxitos y pesos', count: pats.reduce((a, x) => a + (x.success_count || 0), 0), fuente: 'system_patterns.success_count' },
         ];
         return json(res, 200, {
           ok: true, schema: 'TGD_PATTERN_STAGE_V1', scope, at: new Date().toISOString(),
-          pasos, censo: { patrones: pats.length, propuestas: props.length, absorciones: abs.length, exitos: pasos[3].count },
-          procedencia: 'SQLite: system_patterns + pattern_proposals + pattern_absorptions; sin dominio copiado',
+          pasos, censo: { patrones: pats.length, por_categoria: porCategoria, propuestas: nProps, absorciones: nAbs, exitos: pasos[3].count },
+          vault,
+          procedencia: 'SQLite: system_patterns + pattern_proposals + pattern_absorptions; vault TGD_Pattern_Vault.json; sin dominio copiado',
           patrones: pats, propuestas: props, absorciones: abs,
         }, origin);
       }

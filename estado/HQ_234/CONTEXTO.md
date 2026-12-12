@@ -110,3 +110,30 @@ segundo actor/lane real para madurar el solape, (b) instalar el paquete en un
 hijo nuevo y verificarlo en vivo, o (c) abrir una capacidad nueva sobre la
 base actual (el mapa de cobertura dirá dónde hay hueco real). Sin orden
 expresa, no se enciende el hijo real ni se toca custodia.
+
+## Actualizacion 2026-12-12 (tarde) ? slices #2553-#2557 (esta sesion)
+
+GSH vivo: `1c2169084df16b193579a293be621fe8c3b310e9c74e2a264ad8e993ea4b78f1` (changeset 2557) ? validate **73/73 VERDE** ? paquete FINAL34
+**118/118** ? zip `27304784B` sha `87cc380880b71f3b136a8051ddd93cca4868c39dbf2bf68eaa65fc0becbfc1eb` (posterior a molde24 #2557).
+
+- **PATRONES #2553**: el Registro ya no muestra una ventana de 12 "para analizar".
+  `/api/patterns` devuelve el universo completo (92 activos: GOBERNANZA 68 +
+  SEGURIDAD_HACKER 7, RESILIENCIA 5, resto 12) con tipo/estado/confianza/exitos/usos,
+  censo real por COUNT (propuestas 572, no 8) y tabla separada del vault (30).
+  Un patron activo ya esta absorbido; marcarlo solo crea propuesta.
+- **TOTVIS #2554**: Sesion y Auditoria declaran denominador. `/api/session` trae
+  `totales_db` por tipo desde la BD (la vista dice visibles/ventana/construidos/
+  historico); `/api/incidents` trae total + ultimo (HQ-ADV-2557 al cierre).
+  Medido: nada se borro ? Sesion limit600 construye 2857 y muestra 600 paginando
+  de 60; BD intacta (2853+ hallazgos). La bajada 600->211 era ventana+filtro.
+- **COTEJO #2555**: `tgd_proceso` suma `cotejo_registro` (punto unico cambio->registro):
+  ultimo changeset vs ultimo hallazgo, delta sha del frontend vivo (0/33) y techos
+  (6 modulos sobre el default 57344B, los 6 con excepcion declarada verificada por
+  F09 ? excepcion declarada no es pase silencioso). Limpieza TEMP: umbral 7d->1d y
+  ejecucion real (99 copias borradas; las de hoy <1d se limpian al cumplir el dia).
+  El sandbox SI corre: esas copias son su evidencia; todo slice se ensaya en copia.
+- **TARJETA #2556**: plantilla AGENTS sin "66 de ~601" ni JEV-inexistente;
+  `--check stale/nucleo` VERDE tras regen.
+- **Molde24 #2557**: overlay completo; genesis REAL30 73/73 (hijo 7dab1ec9...).
+  FINAL34 paquete completo rc=0, bateria 118/118, zip vigente, paquete_listo OK.
+- **AGENTS.md raiz** actualizado con este estado (fuera de taller/, libre).

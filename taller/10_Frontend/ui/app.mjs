@@ -25,6 +25,7 @@ const state = {
   chain: [],
   rejects: [],
   incidents: [],
+  incidentsMeta: { total: 0, ultimo: null },
   metrics: [],
   motion: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   stream: null,
@@ -39,6 +40,7 @@ const ctx = {
   get chain() { return state.chain; },
   get rejects() { return state.rejects; },
   get incidents() { return state.incidents; },
+  get incidentsMeta() { return state.incidentsMeta; },
   get metrics() { return state.metrics; },
   get motion() { return state.motion; },
   navigate,
@@ -111,7 +113,9 @@ async function loadScope(scope, rerender = false) {
     ]);
     if (seq !== state.loadSeq) return;
     state.snapshot = snapshot; state.chain = chain.items || []; state.rejects = rejects.items || [];
-    state.incidents = incidents.items || []; state.metrics = metrics.items || [];
+    state.incidents = incidents.items || [];
+    state.incidentsMeta = { total: incidents.total || 0, ultimo: incidents.ultimo || null };
+    state.metrics = metrics.items || [];
     renderChrome();
     renderStele();
     if (rerender) render();
@@ -132,7 +136,7 @@ function renderStele() {
     setTimeout(() => window.dispatchEvent(new CustomEvent('tgd:stele-select', { detail: ev })), 80);
   });
   const sub = document.getElementById('timeline-sub');
-  if (sub) sub.textContent = `${state.chain.length} cambios · ${state.rejects.length} rechazos · ${state.incidents.length} incidentes · ${state.scope}`;
+  if (sub) sub.textContent = `${state.chain.length} cambios · ${state.rejects.length} rechazos · ${state.incidentsMeta.total || state.incidents.length} incidentes en BD · ${state.scope}`;
 }
 
 async function render() {

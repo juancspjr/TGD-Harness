@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `3ddfb2e3d670b3ab18a334c681539263686a1f2a9dc047f6684e43b030c8c824` · 317 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `1c2169084df16b193579a293be621fe8c3b310e9c74e2a264ad8e993ea4b78f1` · 322 registros · 199 criterios verificables
 
 ## Índice
 
@@ -149,6 +149,7 @@
 | ADR-HQ-CKPT-BISECT | Cobertura por bisect con excepcion de techo declarada | accepted | 0 |
 | ADR-HQ-COBERTURA-MAPA | tgd_cobertura: el mapa modulo/check <-> casos se genera, no se afirma | accepted | 0 |
 | ADR-HQ-COBERTURA-RETIRO | Retiro de capability_coverage: tabla gobernada sin un solo escritor en el arbol | accepted | 0 |
+| ADR-HQ-COTEJO-REGISTRO | Cotejo unico cambio->registro en el proceso y limpieza de copias a >=1 dia | accepted | 0 |
 | ADR-HQ-D1-NOMBRES | Nombres que no colisionan: patrones del vault (30) vs formas operacionales (89 en BD) | accepted | 0 |
 | ADR-HQ-D6-TELEMETRIA | Telemetria de familias real: segundos por caso desde el JSON de f15/f16 al worker | accepted | 0 |
 | ADR-HQ-DATASET-BENCH-VISIBLE | Benchmark y salud-puerta visibles en Auditoria (falsos verdes a la vista) | accepted | 0 |
@@ -216,6 +217,7 @@
 | ADR-HQ-MOLDE-SYNC-BATOPT22 | Molde19 ciclos 4-5: JEV permanente, B3 completo y superficie Motor (hijo fresco 72/72) | superseded | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT22B | Molde22 con mapa C4 completo y solape real (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT23 | Molde23 nucleo resincronizado (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT24 | Molde24 nucleo resincronizado con patrones/totales/cotejo (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT3 | Molde re-sincronizado tras Rust (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT5 | Molde re-sincronizado tras JEV-CFG/honestidad (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
@@ -249,6 +251,7 @@
 | ADR-HQ-PAQUETE-LISTO | Paquete listo permanente: paso 17 del proceso verifica el zip instalable contra el ultimo molde | accepted | 0 |
 | ADR-HQ-PATRONES-ABSORB | Absorcion de patrones GOBERNANZA analizados: 10 cuadran y 2 formas --suffix se corrigen a su uso real | accepted | 0 |
 | ADR-HQ-PATRONES-JEV | Patrones visibles en Auditoria y configuracion JEV visible/accionable en Harness (sin secretos) | accepted | 0 |
+| ADR-HQ-PATRONES-TABLA | Tabla completa de patrones absorbidos por categoria en el Registro (BD + vault) | accepted | 0 |
 | ADR-HQ-PERFIL-AGNOSTICO | Checks de perfil: AGENTS-NUCLEO/HIJO-VERIFIED se adaptan al hijo agnóstico | accepted | 0 |
 | ADR-HQ-PERFIL-DOMINIO | Perfil agnóstico: A01/A03/CAP-01/CAP-05 NO_APLICA declarado (opt-in por meta) | accepted | 0 |
 | ADR-HQ-PRELOAD-MENOR | OBS-2 por sets precargados + file_sha256 con caché en proceso | accepted | 0 |
@@ -266,7 +269,9 @@
 | ADR-HQ-SOLAPE-REAL | Solape real declaracion-contra-declaracion (el proxy por nodo raro se retira por decision del Propietario) | accepted | 0 |
 | ADR-HQ-SPEC-HQ-ARB-CACHE | Cache de modulos en el arbitro de patrones | accepted | 0 |
 | ADR-HQ-SUPERSEDE-REPAIR | SUPERSEDE-MISSING con runner (check 73) y las 4 inconsistencias reales reparadas | accepted | 0 |
+| ADR-HQ-TARJETA-HONESTA | Tarjeta AGENTS honesta: sin numeros rancios en el bloque derivado | accepted | 0 |
 | ADR-HQ-TECHOS-JUSTIFICADOS | Techos justificados sin partir: telemetry y diagnostic con techo declarado y porqu? medido | accepted | 0 |
+| ADR-HQ-TOTALES-VISIBLES | Totales reales de BD visibles en Sesion y Auditoria (ventana honesta, nada borrado) | accepted | 0 |
 | ADR-HQ-TRAZA-GATE | Trazabilidad exigible en la pared, no dependiente del ingenio del modelo | accepted | 0 |
 | ADR-HQ-TREE-CACHE | Arboles AST y locales cacheados por proceso con clave de frescura | accepted | 0 |
 | ADR-HQ-UI-ZONE | Zona horaria del navegador, fuente única de necesidades y procedencia legible | accepted | 0 |
@@ -1643,6 +1648,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** capability_coverage estaba en TABLES (dump canonico y GSH) y en el DDL del registro de capacidades, con 0 filas en el taller y en un hijo fresco, y ningun INSERT en todo el motor (medido: ni un escritor). Una tabla gobernada sin productor no es cobertura de nada: es superficie de esquema que el hash protege y nadie usa. Retiro en tres piezas coordinadas: sale de TABLES en tgd_common, sale su CREATE del DDL de tgd_capability_registry, y la migracion v18 de la cadena del amend la dropea (retiro de la tabla dentro de la TX, SCHEMA_VERSION 17->18) para que las bases existentes converjan en el primer amend posterior ? el mismo patron idempotente de v17. Los checks de capacidad CAP-* no la leen (viven de capability_modules/checks/criteria/edges, que quedan intactos). Verificado en copia: amend C2, tabla ausente tras el commit y F09/H02/CAP-05 VERDE; la genesis fresca ya no la crea porque su DDL salio del registro.
 
+## ADR-HQ-COTEJO-REGISTRO — Cotejo unico cambio->registro en el proceso y limpieza de copias a >=1 dia
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Los cambios se observaban sin saber si quedaban registrados: los hallazgos nacen solo por la puerta (uno por changeset gobernado) y nada cotejaba en un solo punto el ultimo cambio contra su registro. tgd_proceso suma la fila cotejo_registro: ultimo changeset aplicado vs ultimo hallazgo (si el cambio es mas nuevo que el hallazgo, PENDIENTE antes de seguir), frontend vivo contra su sha gobernado en store_records (delta sin gobernar) y modulos sobre el techo por defecto contra su excepcion declarada en LIMITES_POR_ARCHIVO (F09 verifica cada uno contra su techo: la excepcion es declarada, no un pase silencioso; medido 6 sobre default, 6 con excepcion, 0 sin ella). De paso, la limpieza de copias del sandbox pasa de umbral >=7 dias (que nunca disparaba: 1185 copias <7d) a >=1 dia, y se ejecuta.
+
 ## ADR-HQ-D1-NOMBRES — Nombres que no colisionan: patrones del vault (30) vs formas operacionales (89 en BD)
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -2053,6 +2064,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras el slice FRONT (#2551: cobertura por clase en la ruta y la Vista Motor, con la primera ocupacion de lane frontend de la historia ? el benchmark de solape real ya muestra 2 pares (actor,lane) con trabajo verdadero). Overlay completo de los modulos vivos del motor (97) + frontend vivo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT29_REAL, nunca el hijo real): instalacion fresca rc=0, validate del hijo fresco 73/73 VERDE (gsh hijo d593e23e13a7...). Tras este changeset se corre el empaquetado completo, que deja el zip instalable posterior a este molde con paquete_listo en OK. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
 
+## ADR-HQ-MOLDE-SYNC-BATOPT24 — Molde24 nucleo resincronizado con patrones/totales/cotejo (hijo fresco 73/73, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras los slices PATRONES (#2553: tabla completa de patrones absorbidos por categoria en el Registro, BD 92 + vault 30 con censo real), TOTVIS (#2554: totales_db en Sesion e incidentes total/ultimo en Auditoria, ventana honesta sin borrar nada), COTEJO (#2555: fila cotejo_registro en el proceso - ultimo changeset vs ultimo hallazgo, sha del frontend vivo, techos declarados - y limpieza de copias >=1 dia ejecutada) y TARJETA (#2556: plantilla AGENTS sin numeros rancios). Overlay completo de los modulos vivos del motor y el frontend vivo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT30_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test ok, refuerzos VERDE, validate del hijo fresco 73/73 VERDE (gsh hijo 7dab1ec98101...). Tras este changeset se corre el empaquetado completo, que deja el zip instalable posterior a este molde con paquete_listo en OK. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
+
 ## ADR-HQ-MOLDE-SYNC-BATOPT3 — Molde re-sincronizado tras Rust (hijo fresco 72/72, sin encender hijos)
 
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
@@ -2251,6 +2268,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** Dos huecos de visibilidad cerrados con el mismo principio (lo que se afirma se ve, con artefacto): (1) Patrones: las formas F16 se vigilaban en cada validate pero no tenian elemento propio en pantalla; el catalogo ahora publica la metrica Patrones con el conteo de formas del vault (30), estado derivado del artefacto validate vigente (rojo solo si PATTERN rojea) y el sha real de TGD_Pattern_Vault.json. (2) Configuracion JEV en la vista Harness: seccion Modelo de decision que muestra lo gobernado (proveedor/modelo/endpoint/configurado desde /api/status, sin secretos) y permite preparar el cambio con selectores de variable de entorno (solo el NOMBRE, jamas el valor), proveedor y modelo (seleccion o texto libre, con sugerencias de los registros reales), guardando una PROPUESTA con sha en el outbox ? aplicar sigue exigiendo meta_set por la puerta (#2166). Verificado: node --check en ambos archivos, metrica Patrones por importacion directa del catalogo (30 formas, green, sha del vault) y la UI sirviendo el harness nuevo desde disco; el catalogo en vivo se actualiza al reiniciar el gateway (declarado en la tarea).
 
+## ADR-HQ-PATRONES-TABLA — Tabla completa de patrones absorbidos por categoria en el Registro (BD + vault)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** El Registro mostraba como 'patrones para analizar' los ultimos 12 de system_patterns (LIMIT 12 en /api/patterns), sin estado ni universo: los patrones ya absorbidos seguian pareciendo pendientes y el censo mentia (12/8/1 salian de la ventana, no de la tabla; propuestas reales 572). Este slice publica el universo completo: la ruta devuelve los 92 patrones activos agrupados en la vista por categoria (GOBERNANZA y el resto de dominio/seguridad/resiliencia) con tipo, estado, disparador, confianza, exitos y usos reales (system_pattern_usage), censo por COUNT y un resumen del vault de diseno (30) como tabla separada. Seleccionar un patron activo solo crea una propuesta de analisis: nada se aplica sin la puerta, como siempre.
+
 ## ADR-HQ-PERFIL-AGNOSTICO — Checks de perfil: AGENTS-NUCLEO/HIJO-VERIFIED se adaptan al hijo agnóstico
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -2353,11 +2376,23 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** El criterio SUPERSEDE_MISSING (advertencia) no tenia runner: el mapa C4 lo clasifico sin emisor y al construirle su check el veredicto fue inmediato ? 4 decisiones aceptadas declaran superseder a otra que sigue accepted sin replaced_by (ADR-043 sobre PDR-041, ADR-058 sobre ADR-023, ADR-HSM-ENTORNO-UMBRAL-1261 sobre ADR-022, ADR-SUPERSEDE-TECHO-155 sobre ADR-TECHO-TRAZ-147). Este slice gobierna las dos piezas: (1) el runner check_supersede_consistente en tgd_capability_check (registro bidireccional supersedes<->replaced_by, check 73 del gate), ejercitado por P56 (la inconsistencia plantada hace ROJO y el espejo la baja); (2) la reparacion de los 4 pares por la via de retiro que la propia op de decisiones ya gobernaba (mismo contenido intacto, estado superseded, replaced_by=la sustituta accepted que ya declaraba el supersede). Sin reescribir texto de ninguna decision: solo se completa el ciclo de vida que quedo a medias. Con esto el conjunto advertencia sin runner queda vacio (P54 actualizado a registro dinamico de checks). Techo de tgd_battery_f11d declarado en 86000B/44 exports en este slice (84378B/43 medidos con P54-P56). Las tres filas pre-firma (firmantes NULL) se retiran firmadas por los autores de la sustituta: la op excluye proponente/evaluador de la comparacion de contenido solo cuando la fila original carece de ambos (la guarda de sustituta aceptada no cambia).
 
+## ADR-HQ-TARJETA-HONESTA — Tarjeta AGENTS honesta: sin numeros rancios en el bloque derivado
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** La plantilla del bloque derivado afirmaba que el check 54 examina 66 de ~601 archivos (ventana superada en #2269: universo completo 157 examinados, .py por AST y .js/.mjs textual) y que el endpoint JEV no existia (gobernado por ssot_meta desde #2166, verificado en vivo). La tarjeta se presentaba como VISTA y mentia en prosa. Este slice retira los numeros de la plantilla (la ventana la declara la salida del check54) y actualiza lo no-existente a lo medido; la tarjeta viva se regenera en el cierre con la firma C2, nunca a mano.
+
 ## ADR-HQ-TECHOS-JUSTIFICADOS — Techos justificados sin partir: telemetry y diagnostic con techo declarado y porqu? medido
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** Auditoria A1 medida: 8 modulos a >94% de su techo, con tgd_telemetry.py a 9 bytes del limite default (57335/57344B). Decision del Propietario en el plan adaptativo: techos justificados sin partir, en vez de descomposiciones rapidas o subidas silenciosas. Este slice declara techo explicito para los dos modulos que vivian del default (telemetry 62000, diagnostic_check 60000) con la justificacion escrita en LIMITES_POR_ARCHIVO: hubs transversales de responsabilidad unica (telemetria del gate / diagnostico de checks) cuyo corte dispersaria invariantes que hoy se leen en un solo modulo; con revision obligada si un slice los toca y supera el 98% (ahi la descomposicion se re-discute con numeros nuevos). Los techos ya declarados de battery, validate, f11d, preflight, checkpoints y checks_v2 quedan como estaban, ahora amparados por la misma regla de revision. Sin cambios de logica: solo comentarios y dos entradas de techo en el registro.
+
+## ADR-HQ-TOTALES-VISIBLES — Totales reales de BD visibles en Sesion y Auditoria (ventana honesta, nada borrado)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Sesion mostraba 211 eventos y Auditoria pocos incidentes sin denominador: parecia perdida de datos. Medido: la BD esta intacta (2552 changesets, 2853 hallazgos, 77458 defect_log); lo que cambio es la ventana construida por el gateway (limit 600 por defecto en la UI, paginacion de 60). Este slice hace la ventana honesta: /api/session expone totales_db por tipo contados en la BD y la vista declara visibles, ventana, construidos e historico; /api/incidents devuelve el total y el ultimo hallazgo, y Auditoria muestra reconstruibles visibles, total en BD y ultimo registrado (HQ-ADV-2552 al cierre). Si un cambio no tiene hallazgo, se ve aqui y el cotejo del proceso lo marca.
 
 ## ADR-HQ-TRAZA-GATE — Trazabilidad exigible en la pared, no dependiente del ingenio del modelo
 

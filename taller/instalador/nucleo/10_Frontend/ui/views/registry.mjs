@@ -31,10 +31,13 @@ export function render(ctx) {
       <p class="tiny dim">Etapa visible del sistema: propuesta → extracción de forma → validación/revalidación → pesos. Procedencia: tablas gobernadas; sin dominio del padre.</p>
       <div class="grid grid-4" id="pattern-steps"><div class="skeleton">leyendo etapa…</div></div>
       <div class="card flat" style="margin-top:10px"><p class="eyebrow">patrón recomendado</p><div id="pattern-rec"><p class="tiny dim">calculando recomendación desde los éxitos registrados…</p></div></div>
-      <div class="card flat" style="margin-top:10px"><p class="eyebrow">patrones para analizar · selecciona los que apliquen a tu caso</p>
-        <div class="table-wrap" role="region" aria-label="Patrones del registro" tabindex="0" style="margin-top:8px"><table class="pat-table"><caption>Patrones recientes del registro (selecciona para analizar)</caption><thead><tr><th scope="col">sel.</th><th scope="col">patrón</th><th scope="col">categoría</th><th scope="col">disparador</th><th scope="col">confianza</th><th scope="col">éxitos</th></tr></thead><tbody id="pattern-rows"><tr><td colspan="6" class="dim">leyendo patrones…</td></tr></tbody></table></div>
+      <div class="card flat" style="margin-top:10px"><p class="eyebrow">patrones absorvidos en la BD · gobernanza y dominio (todos los activos)</p>
+        <div class="table-wrap" role="region" aria-label="Patrones absorbidos de la BD" tabindex="0" style="margin-top:8px"><table class="pat-table"><caption>Todos los patrones registrados en system_patterns, agrupados por categoría — un patrón activo ya está absorbido; marcar uno solo crea una propuesta de análisis en tu caso</caption><thead><tr><th scope="col">sel.</th><th scope="col">patrón</th><th scope="col">tipo</th><th scope="col">estado</th><th scope="col">disparador</th><th scope="col">confianza</th><th scope="col">éxitos</th><th scope="col">usos</th></tr></thead><tbody id="pattern-rows"><tr><td colspan="8" class="dim">leyendo patrones…</td></tr></tbody></table></div>
         <div class="row" style="margin-top:8px"><button type="button" class="chip-btn" id="pattern-analyze">analizar seleccionados y adicionales</button><span class="mono-s dim" id="pattern-analyze-state"></span></div>
         <p class="tiny dim" style="margin-top:6px">Recomendado = mayor success_count registrado (los éxitos mandan, no la opinión). Analizar guarda una propuesta con sha en el outbox: no aplica nada; los patrones que apliquen irán por la puerta como siempre.</p>
+      </div>
+      <div class="card flat" style="margin-top:10px"><p class="eyebrow">patrones del vault de diseño · archivo curado (distinto de las formas de la BD)</p>
+        <div class="table-wrap" role="region" aria-label="Patrones del vault" tabindex="0" style="margin-top:8px"><table class="pat-table"><caption>Patrones de diseño del vault, agrupados por categoría</caption><thead><tr><th scope="col">patrón</th><th scope="col">categoría</th><th scope="col">tipo</th><th scope="col">evento disparador</th></tr></thead><tbody id="pattern-vault-rows"><tr><td colspan="4" class="dim">leyendo vault…</td></tr></tbody></table></div>
       </div>
     </section>
 
@@ -176,7 +179,7 @@ export function mount(host, ctx) {
   let patData = null;
   api.get('/api/patterns', { scope: ctx.scope }).then((p) => {
     patData = p;
-    if (patternCenso) patternCenso.textContent = `${p.censo?.patrones || 0} patrones · ${p.censo?.propuestas || 0} propuestas · ${p.censo?.exitos || 0} éxitos`;
+    if (patternCenso) patternCenso.textContent = `${p.censo?.patrones || 0} en BD · ${p.vault?.total || 0} en vault · ${p.censo?.propuestas || 0} propuestas · ${p.censo?.exitos || 0} éxitos`;
     if (patternSteps) patternSteps.innerHTML = (p.pasos || []).map((s) => `<div class="card flat" title="${esc(s.fuente || '')}"><p class="eyebrow">${esc(s.label)}</p><strong>${fmtInt(s.count)}</strong><p class="tiny dim">fuente: ${esc(s.fuente || '')}</p></div>`).join('') || '<p class="tiny dim">sin etapa de patrones</p>';
     const pats = p.patrones || [];
     const codeDe = (d) => { try { return JSON.parse(d || '{}').code || String(d || '').slice(0, 60); } catch { return String(d || '').slice(0, 60); } };
@@ -188,11 +191,32 @@ export function mount(host, ctx) {
         : '<p class="tiny dim">sin patrones activos para recomendar todavía</p>';
     }
     const rowsEl = host.querySelector('#pattern-rows');
-    if (rowsEl) rowsEl.innerHTML = pats.map((x) => `<tr>
+    if (rowsEl) {
+      const rank = (c) => (c === 'GOBERNANZA' ? 0 : 1);
+      const ord = pats.slice().sort((a, b) => (rank(a.categoria) - rank(b.categoria)) || String(a.categoria || '').localeCompare(String(b.categoria || '')) || String(a.patron_id || '').localeCompare(String(b.patron_id || '')));
+      let html = ''; let cat = null;
+      for (const x of ord) {
+        const c = x.categoria || 'sin categoría';
+        if (c !== cat) { cat = c; html += `<tr><td colspan="8"><strong>${esc(c)}</strong> <span class="mono-s dim">${fmtInt((p.censo?.por_categoria || {})[c] || 0)} en BD</span></td></tr>`; }
+        html += `<tr>
       <td><input type="checkbox" data-pat="${esc(x.patron_id)}" aria-label="seleccionar ${esc(x.patron_id)}"></td>
-      <td class="mono">${esc(x.patron_id)}</td><td>${esc(x.categoria || '—')}</td>
+      <td class="mono">${esc(x.patron_id)}</td><td>${esc(x.tipo || '—')}</td><td><span class="badge ${x.estado === 'active' ? 'cyan' : ''}">${esc(x.estado || '—')}</span></td>
       <td class="mono-s">${esc(codeDe(x.disparador))}</td><td class="mono">${esc(x.confianza ?? '—')}</td>
-      <td class="mono">${fmtInt(x.success_count || 0)}</td></tr>`).join('') || '<tr><td colspan="6" class="dim">sin patrones en este alcance</td></tr>';
+      <td class="mono">${fmtInt(x.success_count || 0)}</td><td class="mono">${fmtInt(x.usos || 0)}</td></tr>`;
+      }
+      rowsEl.innerHTML = html || '<tr><td colspan="8" class="dim">sin patrones en este alcance</td></tr>';
+    }
+    const vaultRowsEl = host.querySelector('#pattern-vault-rows');
+    if (vaultRowsEl) {
+      const vord = (p.vault?.patrones || []).slice().sort((a, b) => String(a.categoria || '').localeCompare(String(b.categoria || '')) || String(a.id || '').localeCompare(String(b.id || '')));
+      let vhtml = ''; let vcat = null;
+      for (const x of vord) {
+        const c = x.categoria || 'sin categoría';
+        if (c !== vcat) { vcat = c; vhtml += `<tr><td colspan="4"><strong>${esc(c)}</strong> <span class="mono-s dim">${fmtInt((p.vault?.por_categoria || {})[c] || 0)} en vault</span></td></tr>`; }
+        vhtml += `<tr><td class="mono">${esc(x.id)}</td><td>${esc(c)}</td><td>${esc(x.tipo || '—')}</td><td class="mono-s">${esc(x.evento || '—')}</td></tr>`;
+      }
+      vaultRowsEl.innerHTML = vhtml || '<tr><td colspan="4" class="dim">sin vault legible en este alcance</td></tr>';
+    }
   }).catch(() => { if (patternSteps) patternSteps.innerHTML = '<div class="errbox">etapa de patrones no disponible</div>'; });
 
   host.querySelector('#pattern-analyze')?.addEventListener('click', async () => {

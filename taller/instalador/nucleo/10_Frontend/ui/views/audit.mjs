@@ -20,7 +20,7 @@ export function render(ctx) {
         <p class="lead">La UI no opina: muestra el valor, el check que lo sostiene y el sha del artefacto. Los incidentes se reconstruyen desde <code>audit_findings</code> y su razonamiento, no desde una narrativa.</p>
       </div>
       <span class="spacer"></span>
-      <div class="row wrap">${badge(`${ctx.metrics.length} métricas`, 'cyan')}${badge(`${incidents.length} incidentes`, 'violet')}<button type="button" class="chip-btn" id="jump-incidents">ir a incidentes ↓</button></div>
+      <div class="row wrap">${badge(`${ctx.metrics.length} métricas`, 'cyan')}${badge(`${incidents.length} reconstruibles visibles · ${fmtInt(ctx.incidentsMeta?.total || 0)} en BD`, 'violet')}<button type="button" class="chip-btn" id="jump-incidents">ir a incidentes ↓</button></div>
     </div>
 
     <div class="howto" role="note" aria-label="Cómo se usa la auditoría">
@@ -45,7 +45,7 @@ export function render(ctx) {
         <span class="mono-s dim">un expediente a la vez · la lista queda a la izquierda</span>
         <button type="button" class="chip-btn" id="inc-three" title="Abre los 3 incidentes con razonamiento registrado como un recorrido: tira de casos, anterior/siguiente y expediente visible">recorrer 3 casos</button>
       </div>
-      <p class="section-note" id="incidents-help">Cada caso conserva <strong>antes/después</strong>, la sesión, el comando y el hash. Elige uno; el detalle no sustituye la lista, la acompaña. <strong>Recorrer 3 casos</strong> deja los tres a la vista y permite pasar de uno a otro sin perder el expediente.</p>
+      <p class="section-note" id="incidents-help">Cada caso conserva <strong>antes/después</strong>, la sesión, el comando y el hash. Elige uno; el detalle no sustituye la lista, la acompaña. <strong>Recorrer 3 casos</strong> deja los tres a la vista y permite pasar de uno a otro sin perder el expediente. Ventana honesta: se muestran ${fmtInt(incidents.length)} reconstruibles de ${fmtInt(ctx.incidentsMeta?.total || 0)} hallazgos en la BD; el último registrado es <code>${esc(ctx.incidentsMeta?.ultimo || '—')}</code> — si un cambio no aparece, aún no tiene hallazgo: el cotejo del proceso lo marca antes de seguir.</p>
       <div class="inc-tour" id="inc-tour" hidden></div>
       <div class="incident-grid">
         <div class="incident-list" id="incident-list">

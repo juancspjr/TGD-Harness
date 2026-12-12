@@ -2,13 +2,13 @@
 
 > README dinámico: lo regenera P9 (Generador de README) desde el SSoT tras cada cambio estructural (PDR-005). No se escribe a mano ni envejece.
 >
-> GLOBAL_STATE_HASH: `3ddfb2e3d670b3ab18a334c681539263686a1f2a9dc047f6684e43b030c8c824`
+> GLOBAL_STATE_HASH: `1c2169084df16b193579a293be621fe8c3b310e9c74e2a264ad8e993ea4b78f1`
 
 El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`, ADR-010). La tríada documental, el README y los diagramas son vistas regeneradas por script; la coherencia no se declara, se calcula.
 
 ## Estado del sistema
 
-- Decisiones Nivel 1: **591** (317 ADRs · 273 PDRs)
+- Decisiones Nivel 1: **596** (322 ADRs · 273 PDRs)
 - Criterios verificables con código estable: **319**
 - Procesos en el DFD: **41** · Almacenes D1–D9: **29**
 - Flujos activos (rutas): **101** · Átomos del diccionario: **170**
@@ -98,7 +98,7 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_pattern_arbiter.py` | 29 | 7 | ADR-027 |
 | `tgd_persistence_adapter.py` | 3 | 0 | ADR-011 ADR-053 PDR-008 |
 | `tgd_preflight.py` | 23 | 8 | ADR-010 |
-| `tgd_proceso.py` | 5 | 5 | — |
+| `tgd_proceso.py` | 7 | 6 | — |
 | `tgd_restore.py` | 5 | 2 | ADR-010 ADR-015 ADR-038 |
 | `tgd_roles.py` | 7 | 0 | ADR-021 ADR-051 PDR-002 |
 | `tgd_rust_extract.py` | 4 | 1 | ADR-071 |
@@ -117,7 +117,7 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_verif_reg.py` | 15 | 0 | ADR-112 |
 | `adapters.mjs` | 57 | 2 | — |
 | `backup.mjs` | 61 | 2 | — |
-| `catalog.mjs` | 129 | 2 | — |
+| `catalog.mjs` | 131 | 2 | — |
 | `db.mjs` | 41 | 1 | — |
 | `files.mjs` | 40 | 2 | — |
 | `harness.mjs` | 84 | 2 | — |
@@ -127,7 +127,7 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `invocations.mjs` | 32 | 2 | — |
 | `needs_state.mjs` | 44 | 2 | — |
 | `registry.mjs` | 63 | 4 | — |
-| `server.mjs` | 208 | 13 | — |
+| `server.mjs` | 216 | 13 | — |
 | `session.mjs` | 216 | 6 | — |
 | `text.mjs` | 7 | 1 | — |
 | `zip.mjs` | 54 | 1 | — |
@@ -164,8 +164,8 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `harness.mjs` | 45 | 3 | — |
 | `intake.mjs` | 50 | 3 | — |
 | `motor.mjs` | 26 | 3 | — |
-| `registry.mjs` | 51 | 3 | — |
-| `session.mjs` | 363 | 4 | — |
+| `registry.mjs` | 61 | 3 | — |
+| `session.mjs` | 365 | 4 | — |
 
 ## Cómo se opera
 

@@ -1,0 +1,5 @@
+[CONFORME] /api/session expone totales_db por tipo desde la BD y eventos_construidos; la vista Sesion declara visibles/ventana/construidos/historico BD (nada se borro: la ventana es el limite pedido)
+[CONFORME] /api/incidents devuelve total y ultimo hallazgo de audit_findings; Auditora muestra reconstruibles visibles, total en BD y ultimo registrado, y la estela usa el total BD
+[CONFORME] node --check en session.mjs/catalog.mjs (gateway) y app.mjs/audit.mjs/session.mjs (ui)
+[CONFORME] ensayo en copia del slice TOTVIS (lane frontend)
+BATERIA sandbox TOTVIS: 3/3 conformes

@@ -1,4 +1,4 @@
-> Firmada: a4325b76b270c198c6584b8f
+> Firmada: 4b8d8be681f8781cc1d13df8
 # AGENTS.md · Taller TGD · tarjeta de arranque (60 segundos)
 
 > Firmada por bloques: invariante (ley) · derivado (vista BD,
@@ -45,25 +45,24 @@ determinista: Chao1 `f1=0` AND mutation score 100%.
 La tarjeta CONSULTA, no ejecuta.
 <!-- BLOQUE_INVARIANTE_END -->
 
-<!-- BLOQUE_DERIVADO_BEGIN · generado:<C2> · gsh:3ddfb2e3d670b3ab… -->
+<!-- BLOQUE_DERIVADO_BEGIN · generado:<C2> · gsh:1c2169084df16b19… -->
 # Estado vivo del taller — VISTA, no snapshot
 
-- **GSH**: `3ddfb2e3d670b3ab18a334c681539263686a1f2a9dc047f6684e43b030c8c824`
-- **Eslabones**: 2552 (2399 aplicados · 153 abortados leídos
+- **GSH**: `1c2169084df16b193579a293be621fe8c3b310e9c74e2a264ad8e993ea4b78f1`
+- **Eslabones**: 2557 (2404 aplicados · 153 abortados leídos
   como spec)
 - **Criterios**: 314 (5 superseded) · **Contratos AST**: 148 · **Checks del gate**: 73 · **Disparadores**: 167
 - **Deudas abiertas**: 19 · **Tareas pendientes**: 17
 - **Cobertura por check**: VERDE_PARCIAL por diseño — el check 54
-  examina 66 de ~601 archivos (ventana contratable, ADR-069)
+  examina el árbol vivo completo (.py por AST, .js/.mjs textual) y
+  su salida declara la ventana examinada (ADR-069)
 - **Ops observadas en specs aplicadas** (41): absorcion_abrir absorcion_cerrar bindings_upsert capability_declare capability_elements_ref capability_retire capability_rewire capability_upsert capability_ventana contract_sync criteria_evidence_upsert criteria_insert criteria_supersede debt_insert debt_update decision_upsert delivery_insert delivery_update dependency_add dependency_deprecate element_insert entity_retire entity_upsert exception_upsert finding_revision flow_add flow_set journal_checkpoint_append label_deprecate literal_insert meta_set pattern_upsert pattern_usage_log process_drop process_insert spec_proof_link store_insert store_record_upsert store_writer_declare task_link_correct task_upsert
 - **Lo que NO existe (medido, no afirmado)**: instalador Windows
   standalone fuera del durable (viaja en `instalador/` + zip
-  aparte), endpoint JEV real (región 401/403 — ver
-  JEV_CALIBRACION.json), extractores no-Python YA EXISTEN como
-  capabilities (json/md/csv stdlib, #499) con contratos en canary
-  esperando activación por la puerta.
-- Los 5 campos falsos de la tarjeta rancio se corrigen SOLO con la
-  regeneración — jamás a mano.
+  aparte). JEV gobernado por ssot_meta (proveedor/modelo/endpoint;
+  la llave vive solo en el entorno). Extractores no-Python
+  gobernados: js/rust/go + stdlib json/md/csv, por la puerta.
+- Esta tarjeta se corrige SOLO regenerando — jamás a mano.
 <!-- BLOQUE_DERIVADO_END -->
 
 <!-- BLOQUE_DOMINIO_BEGIN · schema:AGENTS_DOMINIO_V1 -->

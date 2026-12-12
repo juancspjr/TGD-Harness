@@ -303,9 +303,11 @@ export function negatives(scope = 'parent') {
 }
 
 export function incidents(scope = 'parent', limit = 80) {
-  if (!dbAvailable(scope) || !tableExists(scope, 'audit_findings')) return { ok: true, items: [] };
+  if (!dbAvailable(scope) || !tableExists(scope, 'audit_findings')) return { ok: true, total: 0, ultimo: null, items: [] };
+  const total = one(scope, 'SELECT COUNT(*) n FROM audit_findings')?.n || 0;
+  const ultimo = one(scope, 'SELECT finding_id FROM audit_findings ORDER BY rowid DESC LIMIT 1')?.finding_id || null;
   return {
-    ok: true,
+    ok: true, total, ultimo,
     items: all(scope, `
       SELECT f.finding_id, f.session_id, f.fase, f.tipo, f.objetivo, f.hipotesis,
              f.comando, f.salida_hash, f.resultado, f.veredicto, f.antes, f.despues,

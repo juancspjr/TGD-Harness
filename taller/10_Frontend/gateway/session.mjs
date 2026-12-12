@@ -636,7 +636,7 @@ export function collectSession(scope = 'parent', { limit = DEFAULT_LIMIT, activi
   return cleanDeep({
     ok: true, schema: 'TGD_SESSION_V1', scope, profile: PROFILE,
     gsh: one(scope, "SELECT value FROM ssot_meta WHERE key='GLOBAL_STATE_HASH'")?.value || null,
-    generated_at: nowIso(), limit, total: allCount, events: visible, by_kind: byKind,
+    generated_at: nowIso(), limit, total: allCount, eventos_construidos: allCount, totales_db: totalesKind, events: visible, by_kind: byKind,
     branches, diffs: db.diffs || [], checks: checks.slice(0, 40), proposals, recent_rejections: recentRejections,
     metrics, needs: observationNeeds(), needs_board: board, flow,
     harness_detected: harnessId,

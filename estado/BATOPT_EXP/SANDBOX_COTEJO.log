@@ -1,0 +1,5 @@
+[CONFORME] tgd_proceso gana la fila cotejo_registro (punto unico cambio->registro): ultimo changeset aplicado vs ultimo hallazgo, delta del frontend vivo contra su sha gobernado, y modulos sobre el techo default con su excepcion declarada o SIN excepcion
+[CONFORME] medido en vivo pre-amend: ultimo changeset #2554 vs HQ-ADV-2554 al dia=True; frontend delta 0/33; 6 modulos sobre default 57344B, los 6 con excepcion declarada en LIMITES_POR_ARCHIVO (F09 verifica contra el techo declarado, no es pase silencioso)
+[CONFORME] limpieza de copias: umbral por defecto 7d->1d (inventario/limpiar/CLI); medido 1187 copias en TEMP, 99 de >=1 dia; P42 extendido en aislado ok=True con cotejo (delta=0, sin_exc=[])
+[CONFORME] ensayo en copia del slice COTEJO (lane motor, contract_sync)
+BATERIA sandbox COTEJO: 3/3 conformes

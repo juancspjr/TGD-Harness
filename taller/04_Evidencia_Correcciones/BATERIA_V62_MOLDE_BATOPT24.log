@@ -1,0 +1,3 @@
+[CONFORME] instalacion fresca desde el nucleo REAL30 (molde24: patrones-tabla #2553, totales-visibles #2554, cotejo #2555, tarjeta #2556): rc=0, micro-test ok, refuerzos VERDE, validate hijo 73/73 VERDE (gsh hijo 7dab1ec981014d6d1c67d3ff95bd997ba009092313a00aed29bc815ab78413c4)
+[CONFORME] nucleo: overlay completo motor+frontend de esta tanda (gw server/session/catalog + ui app/registry/audit/session + tgd_proceso/tgd_battery_f11d/tgd_agents_card); hijo real sin encender (orden expresa)
+BATERIA sandbox molde24: hijo-73/73

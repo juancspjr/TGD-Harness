@@ -5,11 +5,58 @@ Este es el WORKSPACE (libre). El proyecto gobernado vive en `taller\`.
 ANTES de hacer NADA:
 1. Lee `taller\AGENTS.md` — la ley anclada en 3 bloques
    (invariante / derivado / dominio). Es la única fuente de verdad.
-2. Para DIAGNOSTICAR usa solo herramientas read-only
-   (`tgd_validate.py`, `tgd_agents_card.py --check *`).
-3. Escribir dentro de `taller\` SOLO por
-   `tgd_preflight.py` → `tgd_amend.py --expect-hash <GSH>`.
-   Nada a mano. Los checks y anclas abortan el atajo.
+2. Lee `estado\HQ_234\CONTEXTO.md` — contexto de la siguiente sesión
+   (estado certificado, playbook y trampas ya cazadas) y
+   `estado\HANDOFF_234.json`.
+3. Para DIAGNOSTICAR usa solo herramientas read-only
+   (`tgd_validate.py`, `tgd_proceso.py`, `tgd_agents_card.py --check *`
+   con la raíz en `taller\`).
+4. Escribir dentro de `taller\` SOLO por
+   `tgd_preflight.py` → `tgd_amend.py --expect-hash <GSH>`, con ensayo
+   previo en copia (sandbox por slice). Nada a mano. Los checks y
+   anclas abortan el atajo.
+
+## Estado vivo (medido al cierre 2026-12-12 tarde)
+
+- GSH `1c2169084df16b193579a293be621fe8c3b310e9c74e2a264ad8e993ea4b78f1`
+  (changeset 2557) · validate **73/73 VERDE** · batería **118/118** en el
+  paquete completo FINAL34.
+- Molde vigente: **molde24** (#2557, génesis REAL30 73/73). Zip instalable
+  listo en disco: `TGD_Audit_Package_v6.zip` (27.304.784 B, sha256
+  `87cc380880b7…`), posterior al último molde — `paquete_listo` en OK.
+  Toda actualización de motor/frontend exige molde + reempaquetado.
+- Checklist del proceso (`01_Motor_SSoT\tgd_proceso.py`): incluye
+  `paquete_listo`, `herencia_molde` (97/97) y **`cotejo_registro`** —
+  el punto único que coteja todo cambio visible contra su registro
+  (último changeset vs último hallazgo, sha gobernado del frontend
+  vivo y techos con excepción declarada) **antes de seguir**.
+- **Patrones**: el Registro muestra la tabla completa — 92 patrones de
+  la BD agrupados por categoría (GOBERNANZA 68 + dominio/otros 24) con
+  estado/éxitos/usos y censo real, más el vault de diseño (30) aparte.
+  Un patrón activo ya está absorbido; seleccionarlo solo crea una
+  propuesta de análisis (nada se aplica sin la puerta).
+- **Sesión/Auditoría**: denominadores siempre visibles. Sesión declara
+  visibles/ventana/construidos frente al histórico en BD (`totales_db`);
+  Auditoría declara reconstruibles visibles, total en BD (2.855+) y
+  último hallazgo registrado. Nada se borró: la ventana es el límite
+  pedido (600/paginación 60), no pérdida de datos.
+- **Sandbox y limpieza**: el sandbox corre en copia antes de cada slice
+  (esas copias en TEMP son su evidencia). La limpieza de copias viejas
+  es con `tgd_proceso.py --limpiar-copias` (umbral **≥1 día**); las del
+  día se limpian al cumplirlo. Los techos de tamaño/excepciones son
+  **declarados por archivo** en `tgd_contract_scan.py` y F09 verifica
+  cada módulo contra su techo declarado — excepción declarada no es
+  pase silencioso (medido: 6 sobre el default, 6 declarados, 0 sin declarar).
+- Dataset vigente registrado: `DATASET_v8` en `ssot_meta`.
+
+## Diferidos por orden expresa (no tocar sin orden nueva)
+
+- Hijo real (`C:\Users\juancarlos\TGD_NUEVO_PROYECTO`) **sin encender**;
+  instalar el zip cuando el Propietario decida.
+- Drill de custodia H-G5 y triage del git-tree sucio (~7.600 entradas
+  fuera de `taller\`).
+- Hijos existentes no heredan solos: nacen actualizados solo los nuevos
+  desde el molde.
 
 Zonas del workspace: ver ESTRUCTURA.md.
 Fuente de verdad: taller\02_Base_Datos\tgd_core.db y el MANIFEST ancla.

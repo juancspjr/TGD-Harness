@@ -1,0 +1,4 @@
+[CONFORME] /api/patterns devuelve el universo completo de system_patterns (sin LIMIT 12) con usos por patron y censo real por COUNT (patrones/propuestas/absorciones), mas el resumen del vault TGD_Pattern_Vault.json
+[CONFORME] la Vista Registro agrupa los patrones de la BD por categoria (gobernanza primero) con tipo/estado/disparador/confianza/exitos/usos y una tabla separada del vault por categoria; node --check en server.mjs y registry.mjs
+[CONFORME] ensayo en copia del slice PATRONES (lane frontend real P-FRONTEND)
+BATERIA sandbox PATRONES: 2/2 conformes

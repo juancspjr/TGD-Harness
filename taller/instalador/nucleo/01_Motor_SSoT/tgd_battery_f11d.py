@@ -836,9 +836,14 @@ def _p42_proceso():
             f.write("pub fn f() {}\n")
         faltan, conteos = mod.capacidades_faltantes(arbol, {"rust", "go", "python", "node"})
         ok_cap = any(f["lenguaje"] == "tsx-react" for f in faltan) and conteos.get(".rs") == 1
-        ok = bool(ok_inv and ok_lim and ok_cap)
+        import sqlite3 as _sq
+        _db = _sq.connect("file:" + os.path.join(copia, "02_Base_Datos", "tgd_core.db").replace("\\", "/") + "?mode=ro", uri=True)
+        cot = mod.cotejo_registro(_db); _db.close()
+        ok_cot = set(cot) >= {"al_dia", "delta_frontend", "sin_excepcion"} and cot["delta_frontend"] == 0
+        ok = bool(ok_inv and ok_lim and ok_cap and ok_cot)
         return ok, (f"proceso: inventario viejas/nuevas exacto ({ok_inv}), limpieza solo-viejas ({ok_lim}), "
-                    f"capacidad faltante tsx-react detectada ({ok_cap}, faltan={[f['lenguaje'] for f in faltan]})")
+                    f"capacidad faltante tsx-react detectada ({ok_cap}, faltan={[f['lenguaje'] for f in faltan]}), "
+                    f"cotejo registro ({ok_cot}, delta_frontend={cot['delta_frontend']}, sin_exc={cot['sin_excepcion']})")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

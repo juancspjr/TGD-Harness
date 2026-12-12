@@ -36,7 +36,7 @@ _PREFIJOS_COPIA = ("tgd_adversarial_", "tgd_snap_", "tgd_evid_")
 _SKIP_DIRS = {"node_modules", ".git", "__pycache__", "target", "venv_juez", "venv", ".venv"}
 
 
-def inventario_copias(raiz_temp=None, dias=7):
+def inventario_copias(raiz_temp=None, dias=1):
     raiz_temp = raiz_temp or tempfile.gettempdir()
     ahora = time.time()
     out = []
@@ -59,7 +59,7 @@ def inventario_copias(raiz_temp=None, dias=7):
     return out
 
 
-def limpiar_copias(raiz_temp=None, dias=7):
+def limpiar_copias(raiz_temp=None, dias=1):
     borradas = []
     for c in inventario_copias(raiz_temp, dias):
         if c["vieja"]:
@@ -87,6 +87,70 @@ def capacidades_faltantes(raiz_taller, cubiertos):
     faltan = [{"extension": e, "lenguaje": _EXT_A_LENGUAJE[e], "archivos": n}
               for e, n in sorted(conteos.items()) if _EXT_A_LENGUAJE[e] not in cubiertos]
     return faltan, conteos
+
+
+def _ts_norm(s):
+    return str(s or "").replace(" ", "T").rstrip("Z")
+
+
+def cotejo_registro(conn, raiz=None):
+    """Punto unico cambio->registro (ADR-HQ-COTEJO-REGISTRO): coteja en una
+    pasada el ultimo changeset aplicado contra el ultimo hallazgo, los
+    archivos del frontend vivo contra su sha gobernado en store_records, y
+    los modulos sobre el techo por defecto contra su excepcion declarada.
+    Solo lectura: dice que falta registrar ANTES de seguir, no lo inventa."""
+    raiz = raiz or os.path.dirname(os.path.dirname(C.DB_PATH))
+    ultimo_cs = conn.execute(
+        "SELECT id, ts FROM changesets WHERE estado='aplicado' "
+        "ORDER BY id DESC LIMIT 1").fetchone()
+    ultimo_fnd = conn.execute(
+        "SELECT f.finding_id, s.ts_fin FROM audit_findings f "
+        "LEFT JOIN audit_sessions s ON s.session_id=f.session_id "
+        "ORDER BY f.rowid DESC LIMIT 1").fetchone()
+    al_dia = bool(ultimo_cs and ultimo_fnd
+                  and _ts_norm(ultimo_fnd[1]) >= _ts_norm(ultimo_cs[1]))
+    import hashlib as _h
+    delta = 0
+    revisados = 0
+    try:
+        filas = conn.execute(
+            "SELECT registro, composicion FROM store_records "
+            "WHERE registro LIKE 'file:10_Frontend/%'").fetchall()
+    except Exception:
+        filas = []
+    for registro, composicion in filas:
+        ruta = os.path.join(raiz, *registro[5:].split("/"))
+        if not os.path.isfile(ruta):
+            continue
+        revisados += 1
+        try:
+            want = json.loads(composicion or "{}").get("sha256")
+        except Exception:
+            want = None
+        if want and _h.sha256(open(ruta, "rb").read()).hexdigest() != want:
+            delta += 1
+    sobre = 0
+    con_exc = 0
+    sin_exc = []
+    try:
+        import tgd_contract_scan as _CS
+        motor = os.path.join(raiz, "01_Motor_SSoT")
+        for nombre in sorted(os.listdir(motor)):
+            if not nombre.endswith(".py"):
+                continue
+            if os.path.getsize(os.path.join(motor, nombre)) > _CS.LIMITES["limite_tamano"]:
+                sobre += 1
+                if nombre in _CS.LIMITES_POR_ARCHIVO:
+                    con_exc += 1
+                else:
+                    sin_exc.append(nombre)
+    except Exception:
+        pass
+    return {"ultimo_changeset": ultimo_cs[0] if ultimo_cs else None,
+            "ultimo_hallazgo": ultimo_fnd[0] if ultimo_fnd else None,
+            "al_dia": al_dia, "delta_frontend": delta,
+            "frontend_revisados": revisados, "sobre_default": sobre,
+            "con_excepcion": con_exc, "sin_excepcion": sin_exc}
 
 
 def resumen(conn=None, raiz_temp=None, archivos=()):
@@ -142,7 +206,7 @@ def resumen(conn=None, raiz_temp=None, archivos=()):
     inv = inventario_copias(raiz_temp)
     viejas = [c for c in inv if c["vieja"]]
     add("limpieza_copias", "PENDIENTE" if viejas else "OK",
-        f"{len(inv)} copias temporales en disco ({len(viejas)} de >=7 dias); limpiar con --limpiar-copias")
+        f"{len(inv)} copias temporales en disco ({len(viejas)} de >=1 dias); limpiar con --limpiar-copias")
     # patrones segun el caso
     try:
         vault = os.path.join(os.path.dirname(os.path.dirname(C.DB_PATH)), "TGD_Pattern_Vault.json")
@@ -223,6 +287,20 @@ def resumen(conn=None, raiz_temp=None, archivos=()):
             add("paquete_listo", "PENDIENTE", f"sin paquete en {_zip}: correr tgd_package.py completo")
     except Exception as e:
         add("paquete_listo", "PENDIENTE", f"paquete no verificable: {type(e).__name__}")
+    # COTEJO (2026-12-12): un solo punto donde cualquier cambio se coteja
+    # contra su registro antes de seguir — hallazgo del ultimo changeset,
+    # sha gobernado del frontend vivo y techos con excepcion declarada.
+    try:
+        cot = cotejo_registro(conn)
+        _okc = cot["al_dia"] and cot["delta_frontend"] == 0 and not cot["sin_excepcion"]
+        add("cotejo_registro", "OK" if _okc else "PENDIENTE",
+            f"ultimo changeset #{cot['ultimo_changeset']} vs ultimo hallazgo {cot['ultimo_hallazgo']} "
+            f"(al dia: {cot['al_dia']}); frontend vivo delta {cot['delta_frontend']}/{cot['frontend_revisados']} "
+            f"sin gobernar; modulos sobre techo default {cot['sobre_default']} "
+            f"({cot['con_excepcion']} con excepcion declarada verificada por F09"
+            + (f"; SIN excepcion: {cot['sin_excepcion']}" if cot["sin_excepcion"] else "") + ")")
+    except Exception as e:
+        add("cotejo_registro", "PENDIENTE", f"cotejo no ejecutable: {type(e).__name__}")
     if propia:
         try:
             C.cerrar_lector(conn)
@@ -236,8 +314,8 @@ def main():
     ap.add_argument("archivos", nargs="*", help="archivos que vas a tocar (recuerda tgd_deps por cada uno)")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--estricto", action="store_true", help="sale 1 si algun proceso queda PENDIENTE")
-    ap.add_argument("--limpiar-copias", action="store_true", help="borra copias temporales de >=7 dias")
-    ap.add_argument("--dias", type=int, default=7)
+    ap.add_argument("--limpiar-copias", action="store_true", help="borra copias temporales de >=1 dias")
+    ap.add_argument("--dias", type=int, default=1)
     a = ap.parse_args()
     borradas = limpiar_copias(dias=a.dias) if a.limpiar_copias else []
     S = resumen(archivos=a.archivos)

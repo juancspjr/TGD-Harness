@@ -618,7 +618,9 @@ export function mount(host, ctx) {
   function renderEvents() {
     const all = filtered();
     const shown = all.slice(0, pageSize);
-    countEl.textContent = `${shown.length} de ${all.length} eventos · filtro ${kind === 'all' ? 'todo' : kind}`;
+    const _tdb = snap.totales_db || {};
+    const _totDb = Object.values(_tdb).reduce((a, n) => a + (Number(n) || 0), 0);
+    countEl.textContent = `${shown.length} visibles · ${all.length} en ventana (limit ${snap.limit || '—'}) · ${fmtInt(snap.total || 0)} construidos · histórico en BD ${fmtInt(_totDb)} por tipo · filtro ${kind === 'all' ? 'todo' : kind}`;
     list.innerHTML = shown.map((e) => eventRow(e, selectedId === e.id)).join('') || '<li class="empty">Sin eventos con este filtro.</li>';
     list.querySelectorAll('[data-ev]').forEach((li) => {
       li.addEventListener('click', () => selectEvent(li.dataset.ev));

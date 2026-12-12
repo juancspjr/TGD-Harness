@@ -14,7 +14,8 @@
     "tgd_estado.py": 2,
     "tgd_faro.py": 2,
     "tgd_generate_estado.py": 2,
-    "tgd_generate_views.py": 1
+    "tgd_generate_views.py": 1,
+    "tgd_proceso.py": 1
    },
    "lectores_gate": [
     "tgd_checks_v2.py"
@@ -47,7 +48,8 @@
     "tgd_context_judge.py": 1,
     "tgd_diagnostic_check.py": 1,
     "tgd_generate_estado.py": 2,
-    "tgd_instrument_check.py": 1
+    "tgd_instrument_check.py": 1,
+    "tgd_proceso.py": 1
    },
    "lectores_gate": [
     "tgd_checks_v2.py"
@@ -241,7 +243,7 @@
     "tgd_package.py": 2,
     "tgd_pattern_arbiter.py": 2,
     "tgd_preflight.py": 1,
-    "tgd_proceso.py": 2,
+    "tgd_proceso.py": 3,
     "tgd_sanitize.py": 1,
     "tgd_spec_gob.py": 2,
     "tgd_tasks_check.py": 2,
@@ -744,6 +746,7 @@
     "tgd_dict_check.py": 2,
     "tgd_generate_project_docs.py": 3,
     "tgd_generate_views.py": 1,
+    "tgd_proceso.py": 1,
     "tgd_taller_write_gate.py": 1,
     "tgd_validate.py": 3
    },
