@@ -1,0 +1,4 @@
+[CONFORME] clasificador v4 medido en vivo: 319 criterios = con_emisor 101 + via_cotejo 70 + historico 80 + normativo 34 + dominio_dormido 34; sin_runner=0
+[CONFORME] overrides manuales con evidencia nombrable (GRAPH_CYCLE->H06, TX_TOKEN->P02/P03, EMPTY_STORE->CERTEZA-SIN-NULL, GATE_EDIT->F09, MT-CONTEXTO->microtest, ONBOARDING->SKILL en nucleo, SIN-LENGUAJE->P29-P34, SCOPE_LIMITS->regenerar_readme, CAFE_ESCRITOR->H08, historicos de fase F16/CRIT-068/070)
+[CONFORME] P54 en snapshot: mapa cuadra (319, checks dinamico) y sin_runner vacio en ambas severidades; el centinela obliga a declarar cualquier criterio futuro sin clasificar
+BATERIA sandbox C4F: 2/2 conformes

@@ -1,0 +1,4 @@
+[CONFORME] FIXPAQ en vivo (#2540) dejo la arista afecta activa (H07 verde en ensayo) pero el flujo nuevo usa tokens sin definir: F02/DFD-1 en ROJO (composicion en prosa libre sin atomos del diccionario)
+[CONFORME] correccion por la puerta: elemento paquete creado en elements (formato+regla+ref) y flujo recompuesto como { paquete } via flow_set (versiona: depreca la activa y crea la nueva con su etiqueta)
+[CONFORME] ensayo en copia: amend FIXPAQ2 + validate --solo F02,DFD-1,DFD-2,H07
+BATERIA sandbox FIXPAQ2: 2/2 conformes

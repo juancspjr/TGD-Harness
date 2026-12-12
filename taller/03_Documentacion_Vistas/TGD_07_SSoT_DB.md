@@ -2,7 +2,7 @@
 
 > Este documento describe `tgd_core.db`, la fuente única de verdad del Taller 3.0. Se genera desde la propia base (ADR-010): el esquema se lee con PRAGMA, no se recuerda de memoria.
 >
-> GLOBAL_STATE_HASH: `87328adbcda2a967b75c52954e31fe7fcf613301c4ce15591e35cf480ca806f7`
+> GLOBAL_STATE_HASH: `2aa63c2a607f04b569d360b38f906731965e596e20802fe273aef9baa39fb159`
 
 ## El paradigma
 
@@ -21,7 +21,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 
 ## Esquema — tablas y columnas
 
-### `audit_findings` — 2837 fila(s)
+### `audit_findings` — 2851 fila(s)
 
 
 
@@ -53,7 +53,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | contenido | TEXT | — |
 | referencia | TEXT | — |
 
-### `audit_sessions` — 3171 fila(s)
+### `audit_sessions` — 3200 fila(s)
 
 
 
@@ -93,7 +93,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | pasada | INTEGER | — |
 | id_padre | INTEGER | — |
 
-### `cache_access` — 9 fila(s)
+### `cache_access` — 14 fila(s)
 
 
 
@@ -185,11 +185,11 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | capability_id | TEXT | PK |
 | op | TEXT | PK |
 
-### `changeset_outcome` — 2453 fila(s) al render de esta vista
+### `changeset_outcome` — 2468 fila(s) al render de esta vista
 
 denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin consulta de memoria (ADR-019; diario del juez). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
-### `changeset_spec` — 2371 fila(s)
+### `changeset_spec` — 2386 fila(s)
 
 
 
@@ -200,7 +200,7 @@ denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin con
 | spec_json | TEXT | — |
 | ts | TEXT | — |
 
-### `changesets` — 2535 fila(s) al render de esta vista
+### `changesets` — 2550 fila(s) al render de esta vista
 
 transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -219,7 +219,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | bytes | INTEGER | — |
 | finding_id | TEXT | — |
 
-### `checkpoint_blocks` — 6003 fila(s)
+### `checkpoint_blocks` — 6052 fila(s)
 
 
 
@@ -239,7 +239,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | policy_ref | TEXT | — |
 | created_at | TEXT | — |
 
-### `checkpoint_coverage` — 6009 fila(s)
+### `checkpoint_coverage` — 6058 fila(s)
 
 
 
@@ -303,7 +303,7 @@ criterios verificables con código estable, por decisión
 | firma | TEXT | — |
 | firmada_en | TEXT | — |
 
-### `decisions` — 576 fila(s)
+### `decisions` — 589 fila(s)
 
 Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 
@@ -321,7 +321,7 @@ Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 | proponente_id | TEXT | — |
 | evaluador_id | TEXT | — |
 
-### `defect_log` — 76801 fila(s) al render de esta vista
+### `defect_log` — 77239 fila(s) al render de esta vista
 
 observaciones del juez (diario; crece con cada validación). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -341,7 +341,7 @@ observaciones del juez (diario; crece con cada validación). Contador vivo recal
 | recibo | TEXT | — |
 | estado | TEXT | — |
 
-### `dependencies` — 2038 fila(s)
+### `dependencies` — 2052 fila(s)
 
 grafo de impacto: aristas tipadas autoriza/implementa/valida/afecta/deriva; decaen con estado/motivo (event sourcing, ADR-015), jamás DELETE físico
 
@@ -375,7 +375,7 @@ alfabetos cerrados de literales de dominio
 | literal | TEXT | PK |
 | fuente | TEXT | — |
 
-### `elements` — 169 fila(s)
+### `elements` — 170 fila(s)
 
 átomos del diccionario §7 (estado active/deprecated/retired)
 
@@ -422,7 +422,7 @@ alfabetos cerrados de literales de dominio
 | supersedes | TEXT | — |
 | firma | TEXT | — |
 
-### `figure_labels` — 113 fila(s)
+### `figure_labels` — 115 fila(s)
 
 etiquetas dibujadas en las figuras (el cotejo contra flows caza DICT_FLOW_MISSING/DICT_DRIFT)
 
@@ -436,7 +436,7 @@ etiquetas dibujadas en las figuras (el cotejo contra flows caza DICT_FLOW_MISSIN
 | estado | TEXT | — |
 | motivo | TEXT | — |
 
-### `flows` — 113 fila(s)
+### `flows` — 115 fila(s)
 
 entradas del diccionario por nivel (etiqueta + composición + ruta)
 
@@ -451,7 +451,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | estado | TEXT | — |
 | motivo | TEXT | — |
 
-### `graph_derivations` — 264 fila(s)
+### `graph_derivations` — 275 fila(s)
 
 
 
@@ -465,7 +465,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | detalle | TEXT | — |
 | ts | TEXT | — |
 
-### `impact_analyses` — 56830 fila(s)
+### `impact_analyses` — 59108 fila(s)
 
 
 
@@ -559,7 +559,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | scope | TEXT | — |
 | proyecto_id | TEXT | — |
 
-### `preflight_rejects` — 353 fila(s)
+### `preflight_rejects` — 359 fila(s)
 
 
 
@@ -577,7 +577,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | latencia_ms | REAL | — |
 | version_motor | TEXT | — |
 
-### `processes` — 40 fila(s)
+### `processes` — 41 fila(s)
 
 procesos del DFD por nivel (P1–P9, P2.x, P6.x, P4.x)
 
@@ -696,7 +696,7 @@ almacenes D1–D9 y particiones de D4, con escritor único
 | motivo | TEXT | — |
 | fecha | TEXT | — |
 
-### `tasks` — 2352 fila(s)
+### `tasks` — 2367 fila(s)
 
 
 
@@ -2184,6 +2184,7 @@ erDiagram
 | ADR-HQ-AMEND-PRELOAD | tgd_taller_write | autoriza | active |
 | ADR-HQ-ANCLA-DOMINIO | tgd_taller_write | autoriza | active |
 | ADR-HQ-ARBOL-COMPARTIDO | tgd_taller_write | autoriza | active |
+| ADR-HQ-ARTEFACTOS-DORMIDOS | tgd_taller_write | autoriza | active |
 | ADR-HQ-AST-CACHE | tgd_contract_scan.py | implementa | active |
 | ADR-HQ-AST-CACHE | tgd_taller_write | autoriza | active |
 | ADR-HQ-ATLAS-DEPS | tgd_taller_write | autoriza | active |
@@ -2212,6 +2213,7 @@ erDiagram
 | ADR-HQ-BENCHMARKS-DERIVADOS | tgd_taller_write | autoriza | active |
 | ADR-HQ-C09-REWIRE | tgd_taller_write | autoriza | active |
 | ADR-HQ-C4-MAPA | tgd_taller_write | autoriza | active |
+| ADR-HQ-C4-MAPAFINO | tgd_taller_write | autoriza | active |
 | ADR-HQ-CACHE-FIRMADA | tgd_taller_write | autoriza | active |
 | ADR-HQ-CACHE-VIVA | tgd_taller_write | autoriza | active |
 | ADR-HQ-CAPREF-C09 | tgd_taller_write | autoriza | active |
@@ -2294,6 +2296,10 @@ erDiagram
 | ADR-HQ-MOLDE-SYNC-BATOPT2 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT20 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT20B | tgd_taller_write | autoriza | active |
+| ADR-HQ-MOLDE-SYNC-BATOPT21 | tgd_taller_write | autoriza | active |
+| ADR-HQ-MOLDE-SYNC-BATOPT21B | tgd_taller_write | autoriza | active |
+| ADR-HQ-MOLDE-SYNC-BATOPT22 | tgd_taller_write | autoriza | active |
+| ADR-HQ-MOLDE-SYNC-BATOPT22B | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT3 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT5 | tgd_taller_write | autoriza | active |
@@ -2320,6 +2326,12 @@ erDiagram
 | ADR-HQ-P45-OCUPACION | tgd_taller_write | autoriza | active |
 | ADR-HQ-P46-AISLAMIENTO | tgd_taller_write | autoriza | active |
 | ADR-HQ-P51-IDEMPOTENTE | tgd_taller_write | autoriza | active |
+| ADR-HQ-PAQ-ENLACE | tgd_taller_write | autoriza | active |
+| ADR-HQ-PAQ-FLUJO | tgd_taller_write | autoriza | active |
+| ADR-HQ-PAQ-ZONAHORARIA | tgd_taller_write | autoriza | active |
+| ADR-HQ-PAQFIX-PROSA | tgd_taller_write | autoriza | active |
+| ADR-HQ-PAQUETE-LISTO | tgd_taller_write | autoriza | active |
+| ADR-HQ-PATRONES-ABSORB | tgd_taller_write | autoriza | active |
 | ADR-HQ-PATRONES-JEV | tgd_taller_write | autoriza | active |
 | ADR-HQ-PERFIL-AGNOSTICO | tgd_taller_write | autoriza | active |
 | ADR-HQ-PERFIL-DOMINIO | tgd_taller_write | autoriza | active |
@@ -2337,6 +2349,7 @@ erDiagram
 | ADR-HQ-RUTAS-GUARDIA | tgd_taller_write | autoriza | active |
 | ADR-HQ-SALUD-PUERTA-ABORT | tgd_taller_write | autoriza | active |
 | ADR-HQ-SESION-FLUJO | tgd_taller_write | autoriza | active |
+| ADR-HQ-SOLAPE-REAL | tgd_taller_write | autoriza | active |
 | ADR-HQ-SPEC-HQ-ARB-CACHE | tgd_taller_write | autoriza | active |
 | ADR-HQ-SUPERSEDE-REPAIR | tgd_taller_write | autoriza | active |
 | ADR-HQ-TECHOS-JUSTIFICADOS | tgd_taller_write | autoriza | active |
@@ -2999,6 +3012,7 @@ erDiagram
 | p_secciones | d_secciones | deriva | active |
 | p_sitio | d_sitio | deriva | active |
 | p_sustituciones | d_sustituciones | deriva | active |
+| paquete_listo | P7 | afecta | active |
 | perf.mjs | tgd_js_extract.py | usa | active |
 | registry.mjs | api.mjs | usa | active |
 | registry.mjs | db.mjs | usa | active |
@@ -6692,6 +6706,21 @@ erDiagram
 | 2533 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-CRITERIA-INSERT-SUFFIX — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `63f04d58f9… → 3839662baf…` |
 | 2534 | BATOPT molde20: nucleo cierre ciclo 4 (#2456-#2463); genesis REAL26 73/73 | 3 | aplicado | `3839662baf… → 745ead8d8b…` |
 | 2535 | FIXM20: titulo unico para la decision de molde20 (LAW_CONFLICT con BATOPT19 por transformacion silenciosa) | 6 | aplicado | `745ead8d8b… → 87328adbcd…` |
+| 2536 | Ciclo 4 C4F: clasificador v4 de criterios (319/319, sin_runner=0) + centinela P54 completo | 5 | aplicado | `87328adbcd… → 433403e3ca…` |
+| 2537 | Ciclo 4/6 C6: solape real declaracion-contra-declaracion sustituye al proxy retirado (P55) | 5 | aplicado | `433403e3ca… → d711806bf6…` |
+| 2538 | Ciclo 5 PATABS: absorcion analizada de 12 formas GOBERNANZA (10 tal cual, 2 --suffix corregidas a su uso real) | 6 | aplicado | `d711806bf6… → c567c0673e…` |
+| 2539 | Ciclo 5 PAQ: paso paquete_listo en el checklist del agente + proceso registrado (zip siempre vigente tras cada actualizacion) | 6 | aplicado | `c567c0673e… → 8778eb9c39…` |
+| 2540 | FIX PAQ: paquete_listo enlazado a P7 (dependencia usa + flujo) ? fin de H07/DFD-2 huerfanos | 7 | aplicado | `8778eb9c39… → f1378570e7…` |
+| 2541 | FIX PAQ2: atomo paquete en elements + flujo recompuesto { paquete } (F02/DFD-1 verdes) | 7 | aplicado | `f1378570e7… → 1c2b5cec17…` |
+| 2542 | Ciclo 3 ART: checkpoint_artifacts declarada dormida por diseno (escritor vivo, cero artefactos declarados) | 5 | aplicado | `1c2b5cec17… → d75d4f67af…` |
+| 2543 | PAQFIX: cita ADR-050 en delivery como prosa completa (vaciador NEW-E verde, paquete puede cerrar) | 5 | aplicado | `d75d4f67af… → e3bb86f0fd…` |
+| 2544 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-DELIVERY-INSERT — marcado requiere_revalidacion=1 (hash citado 0d90ae5ffd7b… ≠ vivo b698aaf1d0dd…) | 2 | aplicado | `e3bb86f0fd… → 1adddedc93…` |
+| 2545 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-DELIVERY-INSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `1adddedc93… → 48a632765f…` |
+| 2546 | PAQFIX2: comparacion UTC del zip en paquete_listo (falso PENDIENTE por zona horaria, medido tras el empaquetado) | 5 | aplicado | `48a632765f… → e6e4d6652d…` |
+| 2547 | BATOPT molde21: nucleo con PAQFIX2 (#2546); genesis REAL27 73/73 | 3 | aplicado | `e6e4d6652d… → 8f32c531dd…` |
+| 2548 | FIXM21: titulo unico para la decision de molde21 (LAW_CONFLICT con BATOPT19 por transformacion silenciosa, tercer caso) | 6 | aplicado | `8f32c531dd… → 471525fd9b…` |
+| 2549 | BATOPT molde22: nucleo resincronizado (3 archivos); genesis REAL28 73/73 | 3 | aplicado | `471525fd9b… → 48a435c2ce…` |
+| 2550 | FIXM22: titulo unico para la decision de molde22 (LAW_CONFLICT con BATOPT19, cuarto caso del antipatron) | 6 | aplicado | `48a435c2ce… → 2aa63c2a60…` |
 
-Contadores al render: changesets **2535** · defect_log **76801** · views **16** · changeset_outcome **2453** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
+Contadores al render: changesets **2550** · defect_log **77239** · views **16** · changeset_outcome **2468** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
 

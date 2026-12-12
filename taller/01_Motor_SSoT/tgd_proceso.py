@@ -204,6 +204,25 @@ def resumen(conn=None, raiz_temp=None, archivos=()):
             + (f"; difieren: {diff[:6]}" if diff else ""))
     except Exception as e:
         add("herencia_molde", "PENDIENTE", f"molde no comparable: {type(e).__name__}")
+    # PAQ (2026-12-12): paquete listo para instalar cuando el Propietario
+    # decida ? el zip existe y es posterior al ultimo changeset de molde
+    # (prepararlo es parte de cada actualizacion, no un favor posterior).
+    try:
+        import datetime as _dtp
+        _ws = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        _zip = os.path.join(_ws, "TGD_Audit_Package_v6.zip")
+        _ult_molde = q("SELECT MAX(ts) FROM changesets WHERE lower(motivo) LIKE '%molde%'")
+        _ult_molde = _ult_molde[0] if _ult_molde else None
+        if os.path.exists(_zip):
+            _zm = _dtp.datetime.fromtimestamp(os.path.getmtime(_zip), _dtp.timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+            _ok = _ult_molde is None or _zm >= _ult_molde
+            add("paquete_listo", "OK" if _ok else "PENDIENTE",
+                f"zip {_zip} ({os.path.getsize(_zip)}B, {_zm})"
+                + ("" if _ok else f" anterior al ultimo molde ({_ult_molde}): re-empaquetar con tgd_package"))
+        else:
+            add("paquete_listo", "PENDIENTE", f"sin paquete en {_zip}: correr tgd_package.py completo")
+    except Exception as e:
+        add("paquete_listo", "PENDIENTE", f"paquete no verificable: {type(e).__name__}")
     if propia:
         try:
             C.cerrar_lector(conn)

@@ -1,0 +1,4 @@
+[CONFORME] el paquete completo cerro: bateria 118/118, ataques D1/S1/C5b cerrados por la raiz, vaciador NEW-E en verde sobre el nucleo y zip nuevo de 27145701B sha 8c31451705b1... con valores externos publicados (GSH 48a63276... al momento del empaquetado)
+[CONFORME] defecto del propio chequeo PAQ: comparaba mtime local contra ts UTC de la BD y marcaba PENDIENTE un zip recien hecho; corregido a UTC explicito
+[CONFORME] ensayo en copia del slice PAQFIX2
+BATERIA sandbox PAQFIX2: 2/2 conformes

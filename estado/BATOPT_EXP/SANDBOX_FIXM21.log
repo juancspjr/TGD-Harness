@@ -1,0 +1,4 @@
+[CONFORME] LAW_CONFLICT medido: ADR-HQ-MOLDE-SYNC-BATOPT21 nacio con el titulo exacto de BATOPT19 (la transformacion del script de molde no renombro el titulo; tercer caso del mismo antipatron tras #2183 y FIXM20)
+[CONFORME] correccion por sustitucion: BATOPT21B con titulo unico supersede y retira a BATOPT21 con su contenido intacto; guarda permanente en el patron de scripts de molde (asercion de titulo unico contra la decision anterior antes de preflight)
+[CONFORME] ensayo en copia: sustitucion + INTEGRIDAD-DECISION VERDE
+BATERIA sandbox FIXM21: 2/2 conformes

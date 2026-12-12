@@ -1,0 +1,4 @@
+[CONFORME] CLI --benchmark-impacto con el motor editado: declarado P=0.671 R=0.6456 F1=0.5996; pistas-en-ops P=0.6761 R=0.0704; top50 F1=0.2176; vacio 0; n_evaluados=157 (test con oro)
+[CONFORME] prototipo independiente previo en SQL ro: mismos numeros exactos (split train=1597/test=400 corte 1791)
+[CONFORME] P44 en snapshot: conforme (declarado f1 > top50 f1, recall>=0.5, vacio f1=0), 6.1s; denominador 105->106
+BATERIA sandbox BENCHIMP: 3/3 conformes

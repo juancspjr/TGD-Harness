@@ -1,0 +1,4 @@
+[CONFORME] LAW_CONFLICT medido: BATOPT22 nacio con el titulo exacto de BATOPT19 (cuarto caso del mismo antipatron: la transformacion por texto del script de molde no encontro su ancla y fallo en silencio; la guarda nueva compara solo contra la ultima decision aceptada, que era 21B, no contra todo el historial)
+[CONFORME] correccion por sustitucion: BATOPT22B con titulo unico supersede y retira a BATOPT22 con su contenido intacto; el script patron de molde queda con titulo calculado desde el numero de molde, no interpolado por reemplazos
+[CONFORME] ensayo en copia: sustitucion + INTEGRIDAD-DECISION VERDE
+BATERIA sandbox FIXM22: 2/2 conformes

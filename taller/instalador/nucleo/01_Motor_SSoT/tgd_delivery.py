@@ -56,7 +56,7 @@ def _validar_recibo(raw):
     faltan = [k for k in ("asset_id", "url", "digest", "created_at")
               if not str(r.get(k) or "").strip()]
     if faltan:
-        raise RuntimeError(f"delivery_insert: recibo sin {faltan} (ADR-050 §3)")
+        raise RuntimeError(f"delivery_insert: recibo sin {faltan} (segun la ley de entregas ADR-050, valida el recibo externo)")
     if not re.match(r"^https?://", str(r["url"])):
         raise RuntimeError("delivery_insert: recibo.url no es http(s) — ruta local no es entrega")
     if not re.fullmatch(r"[0-9a-fA-F]{64}", str(r["digest"])):

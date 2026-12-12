@@ -1,5 +1,5 @@
 [CONFORME] P29 · F16-PROC-ARBITER: PAT-PROC-SANDBOX-001 re-ejecutado â€” dos copias, la misma spec, A==B o aborta (§9)
-          PAT-PROC-SANDBOX-001 re-ejecutado: A==B (26fddba02bc848a3â€¦ == 26fddba02bc848a3â€¦)
+          PAT-PROC-SANDBOX-001 re-ejecutado: A==B (c83f7005001cac76â€¦ == c83f7005001cac76â€¦)
 [CONFORME] P30 · F16-PROC-ARBITER: PAT-PROC-HONESTY-001 re-ejecutado â€” NO_VERIFICADO abierta bloquea el VERDE (orden bateríaâ†’FIX_REPORTâ†’publicación)
           PAT-PROC-HONESTY-001 re-ejecutado: hallazgo NO_VERIFICADO â†’ validate ROJO por HONESTY â€” el orden bateríaâ†’FIX_REPORTâ†’publicación es estructural (la publicación queda bloqueada)
 [CONFORME] P31 · C3: drift de op_* â†’ PATTERN_DRIFT_STALE â†’ arbiter marca, re-extrae y limpia

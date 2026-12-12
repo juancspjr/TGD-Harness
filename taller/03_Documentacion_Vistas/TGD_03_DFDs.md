@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010). Las figuras .mermaid acompañan a este documento en `mermaid/` (junto a esta vista) y su render exitoso valida que cada fuente parsea y cierra.
 >
-> GLOBAL_STATE_HASH: `87328adbcda2a967b75c52954e31fe7fcf613301c4ce15591e35cf480ca806f7` · 100 rutas activas en figuras · 100 rutas activas en diccionario · 169 átomos · 86 registros de almacén
+> GLOBAL_STATE_HASH: `2aa63c2a607f04b569d360b38f906731965e596e20802fe273aef9baa39fb159` · 101 rutas activas en figuras · 101 rutas activas en diccionario · 170 átomos · 86 registros de almacén
 
 ## Nivel 0 — el taller y su contexto
 
@@ -249,7 +249,9 @@ flowchart TB
     P6_1["Cotejo"]
     P6_2["Veredicto"]
     P6_3["Registro"]
+    P7["Publicación y acta"]
     P8["Juez independiente"]
+    paquete_listo["paquete_listo"]
 
     P6_2 -->|"PAUSA: enmienda primero"| P1
     E1 -->|"PDF · normativa · política"| P2_1
@@ -269,6 +271,7 @@ flowchart TB
     P6_2 -->|"enmienda pendiente"| P1
     P2_3 -->|"matriz cubierto·cubrible·conflicto"| D2
     P6_2 -->|"notificación de pausa"| E2
+    paquete_listo -->|"paquete_instalable"| P7
     P2_1 -->|"reglas extraídas"| P2_2
     D9 -->|"resolución aplicada"| P2_3
     D5 -->|"respaldo de claims"| P6_1
@@ -277,7 +280,7 @@ flowchart TB
     classDef proc fill:#EFF6FF,stroke:#3B82F6,stroke-width:1.5px
     classDef store fill:#F0FDF4,stroke:#10B981,stroke-width:1.5px
     classDef ent fill:#FFF7ED,stroke:#F59E0B,stroke-width:1.5px
-    class P1,P2_1,P2_2,P2_3,P4,P6_1,P6_2,P6_3,P8 proc;
+    class P1,P2_1,P2_2,P2_3,P4,P6_1,P6_2,P6_3,P7,P8,paquete_listo proc;
     class D1,D2,D3,D5,D6,D9 store;
     class E1,E2 ent;
 
@@ -303,7 +306,9 @@ flowchart TB
 | P6.1 | proceso | Cotejo — Diff del ciclo + documentos vigentes + contratos → lista de defectos con código estable |
 | P6.2 | proceso | Veredicto — Defectos + deudas + waivers firmados → VERDE, ROJO o PAUSA |
 | P6.3 | proceso | Registro — Veredicto + evidencia del ciclo → acta con firma del juez y entrada en el registro de veredictos |
+| P7 | proceso | Publicación y acta — Cierra el ciclo con acta reconciliada, README regenerado y, en Modo Build, el empaquetado del propio taller |
 | P8 | proceso | Juez independiente — Firma el acta del ciclo tras verificar que el veredicto del gate está respaldado por la evidencia citada |
+| paquete_listo | proceso | paquete_listo — El zip instalable |
 
 ### Flujos del nivel
 
@@ -326,6 +331,7 @@ flowchart TB
 | enmienda pendiente | `codigo_defecto + { registro_decision · estado_registro = draft }` | P6.2 → P1 |
 | matriz cubierto·cubrible·conflicto | `{ cruce_cobertura }` | P2.3 → D2 |
 | notificación de pausa | `codigo_defecto + severidad + id_registro` | P6.2 → E2 |
+| paquete_instalable | `{ paquete }` | paquete_listo → P7 |
 | reglas extraídas | `{ regla }` | P2.1 → P2.2 |
 | resolución aplicada | `decision_humana + firma_humana` | D9 → P2.3 |
 | respaldo de claims | `{ entrada_evidencia }` | D5 → P6.1 |
@@ -606,6 +612,7 @@ flowchart TB
 | `nombre` | token estructural ?9 | campo estructural de registro declarado como ?tomo ?7; no altera flujos ni composiciones | ADR-H11-1230 |
 | `objecion` | hallazgo adversarial + evidencia | el disenso se registra en el acta, no se borra | PDR-002 |
 | `opcion_resolucion` | alternativa + alcance + consecuencia | el conflicto viaja con opciones, jamás con decisión ya tomada | ADR-005 |
+| `paquete` | zip posterior al molde | el paquete instalable se regenera tras cada actualizacion y alimenta la publicacion (P7) | ADR-HQ-PAQ-FLUJO |
 | `parametro` | token estructural ?9 | campo estructural de registro declarado como ?tomo ?7; no altera flujos ni composiciones | ADR-H11-1230 |
 | `perfiles_edad_confirmada` | texto | columna edad_confirmada de la tabla de ingesta perfiles del dominio promo_hub | ADR-T14-PROMO_HUB-001 |
 | `perfiles_id` | texto | columna id de la tabla de ingesta perfiles del dominio promo_hub | ADR-T14-PROMO_HUB-001 |
@@ -970,7 +977,7 @@ flowchart TB
 | P6.1 | 6 | dentro del límite |
 | P6.2 | 4 | dentro del límite |
 | P6.3 | 3 | dentro del límite |
-| P7 | 5 | dentro del límite |
+| P7 | 6 | dentro del límite |
 | P8 | 3 | dentro del límite |
 | P9 | 2 | dentro del límite |
 | p_comentarios | 1 | dentro del límite |
@@ -987,6 +994,7 @@ flowchart TB
 | p_secciones | 1 | dentro del límite |
 | p_sitio | 1 | dentro del límite |
 | p_sustituciones | 1 | dentro del límite |
+| paquete_listo | 1 | dentro del límite |
 
 ## Reglas de integridad del diccionario
 

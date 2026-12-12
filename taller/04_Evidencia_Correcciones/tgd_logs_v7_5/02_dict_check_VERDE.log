@@ -1,17 +1,17 @@
 ==============================================================================
 TGD · tgd_dict_check.py — cotejo del diccionario contra figuras y átomos
 ==============================================================================
-figure_labels activas (rutas)          : 77
-flows activos (rutas)                  : 77
+figure_labels activas (rutas)          : 101
+flows activos (rutas)                  : 101
 
 ── Chequeo 1 · correspondencia figura ↔ diccionario a nivel de RUTA (DICT_FLOW_MISSING / DICT_DRIFT / FIGURE_LABEL_DUPLICATE / FIGURE_ROUTE_MISSING)
-   VERDE: 77 rutas = 77 rutas, multiconjunto idéntico.
+   VERDE: 101 rutas = 101 rutas, multiconjunto idéntico.
 
 ── Chequeo 2 · composiciones contra átomos §7 / registros §9 / alfabetos (DICT_ATOM_UNDEFINED)
    VERDE: todo token de toda composición activa está definido (elemento, registro o literal).
 
 ── Chequeo 3 · escritores declarados (STORE_WRITER_UNDECLARED) y completos (H08)
-   VERDE: los 16 almacenes/particiones declaran escritor y los 24 escritores reales por flujos están declarados en store_writers.
+   VERDE: los 29 almacenes/particiones declaran escritor y los 37 escritores reales por flujos están declarados en store_writers.
 
 ── Chequeo 4 · fan-out de flujos por proceso (PROCESS_FANOUT_EXCEEDED, límite 8)
    VERDE: ningún proceso supera 8 vecinos sin deuda declarada (0 con deuda declarada, ADR-012).

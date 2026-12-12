@@ -1408,7 +1408,7 @@ def _p54_cobertura_criterios():
         esperado = []  # C4+: GRAPH_CYCLE via H06 (override) y SUPERSEDE con runner
         linea_adv = next((l for l in (_o or "").splitlines() if l.startswith("ADV_SIN:")), "")
         adv_sin = _json.loads(linea_adv[len("ADV_SIN:"):]) if linea_adv else []
-        ok = bool(res.get("criterios") == n_crit and res.get("checks") == len(val.CHECKS) and adv_sin == esperado)
+        ok = bool(res.get("criterios") == n_crit and res.get("checks") == len(val.CHECKS) and adv_sin == esperado and res.get("criterios_sin_runner") == [])
         return ok, f"cobertura-criterios: total={res.get('criterios')}/{n_crit} sin_runner={len(res.get('criterios_sin_runner', []))} adv_esperado={esperado}"
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

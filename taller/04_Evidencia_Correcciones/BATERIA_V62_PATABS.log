@@ -1,0 +1,4 @@
+[CONFORME] analisis de las 12 formas citadas contra extraer_forma vivo: 8 cuadran exactas (EXCEPTION-UPSERT, CAPABILITY-REWIRE, CRITERIA-INSERT, TASK-UPSERT(8 exitos), TASK-LINK-CORRECT, STORE-RECORD-UPSERT, STORE-INSERT, STORE-AMEND); 2 registradas mas estrictas que la extraccion y correctas asi (CAPABILITY-ELEMENTS-REF, STORE-WRITER-DECLARE: la extraccion sobre-aproxima opcionales via .get)
+[CONFORME] 2 formas --suffix con shape erroneo: exigen los campos de la variante base (criteria/description...) que las unidades suffix reales no traen ? corregidas a su uso real (CRITERIA-INSERT-SUFFIX req code+suffix; PROCESS-INSERT-SUFFIX req id+suffix opt parent_id/rol)
+[CONFORME] ensayo en copia: pattern_upsert x2 + validate --solo PATTERN (las unidades suffix historicas conforma con la forma corregida)
+BATERIA sandbox PATABS: 2/2 conformes

@@ -1,0 +1,4 @@
+[CONFORME] medicion: el zip TGD_Audit_Package_v6.zip existente es del 2026-12-01, anterior al ultimo molde: el paquete instalable estaba vencido en silencio
+[CONFORME] tgd_proceso gana el paso paquete_listo: OK solo si el zip existe y es posterior al ultimo changeset de molde; P42 no aserta conteos de procesos (verificado) y sigue verde
+[CONFORME] ensayo en copia del slice PAQ (decision + process_insert + contract_sync)
+BATERIA sandbox PAQ: 2/2 conformes

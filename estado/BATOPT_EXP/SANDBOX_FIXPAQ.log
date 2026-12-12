@@ -1,0 +1,4 @@
+[CONFORME] PAQ en vivo (#2539) dejo paquete_listo huerfano en el grafo: H07 y DFD-2 en ROJO 71/73 (la fila de proceso nacio sin aristas ni flujo; el resto del checklist vive solo en codigo y no necesita fila)
+[CONFORME] destino semantico real: P7 Publicacion y acta declara en su descripcion el empaquetado del taller ? paquete_listo se enlaza a P7 por dependencia usa y por flujo paquete_instalable
+[CONFORME] ensayo en copia: enlace PAQ + validate --solo H07,DFD-2
+BATERIA sandbox FIXPAQ: 2/2 conformes

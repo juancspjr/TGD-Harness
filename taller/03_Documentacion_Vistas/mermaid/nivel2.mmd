@@ -16,7 +16,9 @@ flowchart TB
     P6_1["Cotejo"]
     P6_2["Veredicto"]
     P6_3["Registro"]
+    P7["Publicación y acta"]
     P8["Juez independiente"]
+    paquete_listo["paquete_listo"]
 
     P6_2 -->|"PAUSA: enmienda primero"| P1
     E1 -->|"PDF · normativa · política"| P2_1
@@ -36,6 +38,7 @@ flowchart TB
     P6_2 -->|"enmienda pendiente"| P1
     P2_3 -->|"matriz cubierto·cubrible·conflicto"| D2
     P6_2 -->|"notificación de pausa"| E2
+    paquete_listo -->|"paquete_instalable"| P7
     P2_1 -->|"reglas extraídas"| P2_2
     D9 -->|"resolución aplicada"| P2_3
     D5 -->|"respaldo de claims"| P6_1
@@ -44,6 +47,6 @@ flowchart TB
     classDef proc fill:#EFF6FF,stroke:#3B82F6,stroke-width:1.5px
     classDef store fill:#F0FDF4,stroke:#10B981,stroke-width:1.5px
     classDef ent fill:#FFF7ED,stroke:#F59E0B,stroke-width:1.5px
-    class P1,P2_1,P2_2,P2_3,P4,P6_1,P6_2,P6_3,P8 proc;
+    class P1,P2_1,P2_2,P2_3,P4,P6_1,P6_2,P6_3,P7,P8,paquete_listo proc;
     class D1,D2,D3,D5,D6,D9 store;
     class E1,E2 ent;

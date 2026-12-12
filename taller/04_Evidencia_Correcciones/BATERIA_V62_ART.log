@@ -1,0 +1,4 @@
+[CONFORME] escritor verificado: tgd_checkpoints inserta en checkpoint_artifacts por cada artefacto declarado al crear un bloque (append con artefactos); en vivo hay 0 filas porque ningun bloque del taller declara artefactos ? dormida por ausencia de uso, no por codigo muerto
+[CONFORME] ningun changeset del taller pasa artefactos al append de checkpoints (medido por grep en el arbol vivo); el camino queda ejercitable por cualquier slice futuro que ancle un artefacto a un bloque
+[CONFORME] ensayo en copia del slice ART (solo declaracion + tarea, sin cambios de codigo)
+BATERIA sandbox ART: 1/1 conforme

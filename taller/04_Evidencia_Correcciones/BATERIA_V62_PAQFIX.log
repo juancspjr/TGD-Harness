@@ -1,0 +1,4 @@
+[CONFORME] el paquete completo aborto en el Vaciador (NEW-E): la cita ADR-050 en el f-string de tgd_delivery quedaba en el filo de la regla B5 (resto=5, no >5) y se contaba como valor, no como cita
+[CONFORME] correccion: la cita pasa a prosa completa en el mismo mensaje de error (sigue citando la ley, ya no es el identificador pelado); el vaciador solo ahora pasa con 0 rastros y nucleo verificado
+[CONFORME] ensayo en copia del slice PAQFIX (amend + F09)
+BATERIA sandbox PAQFIX: 2/2 conformes

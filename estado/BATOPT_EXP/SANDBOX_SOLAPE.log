@@ -1,0 +1,4 @@
+[CONFORME] medicion del proxy retirado: benchmark_solape por nodo raro rendia prevalencia 0.4 sobre pares consecutivos con nodos comunes de infraestructura ? sin dependencia ni uso en ninguna decision posterior (decision del Propietario: sacarlo)
+[CONFORME] benchmark_solape_real en vivo: 29 declaraciones, 1 solo par (actor,lane), prevalencia duro=0.0 declarada (sin variedad todavia); el tooling ya acepta lane por slice para que la variedad nazca de trabajo real
+[CONFORME] P55 en snapshot: 4 declaraciones plantadas (2 actores x 2 lanes) -> duro detectado con prevalencia>0 y regla ingenua <1.0; P47 actualizado a los campos reales (prevalencia_duro)
+BATERIA sandbox SOLAPE: 2/2 conformes

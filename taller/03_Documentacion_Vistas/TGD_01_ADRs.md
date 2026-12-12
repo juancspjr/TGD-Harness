@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `87328adbcda2a967b75c52954e31fe7fcf613301c4ce15591e35cf480ca806f7` · 302 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `2aa63c2a607f04b569d360b38f906731965e596e20802fe273aef9baa39fb159` · 315 registros · 199 criterios verificables
 
 ## Índice
 
@@ -108,6 +108,7 @@
 | ADR-HQ-AMEND-PRELOAD | Amend sin triple trabajo: F16 combinado, sincronizar y derivacion con preloads | accepted | 0 |
 | ADR-HQ-ANCLA-DOMINIO | Ancla de dominio por perfil: contratos .rs/.go derivados al grafo (puerta abierta a otros lenguajes) | accepted | 0 |
 | ADR-HQ-ARBOL-COMPARTIDO | Árbol AST compartido: preflight/diagnostic/arbiter consumen arbol_cacheado | accepted | 0 |
+| ADR-HQ-ARTEFACTOS-DORMIDOS | checkpoint_artifacts dormida por diseno: escritor vivo, cero artefactos declarados en el taller | accepted | 0 |
 | ADR-HQ-AST-CACHE | Cache AST por proceso con clave (ruta, mtime_ns, tamano) | accepted | 0 |
 | ADR-HQ-ATLAS-DEPS | Atlas: el inspector separa inferiores/superiores/horizontales y entrega el comando del agente | accepted | 0 |
 | ADR-HQ-ATOMICIDAD | Atomicidad obligatoria: cada pedido se descompone en cambiosets atomicos con su sandbox y su prueba | accepted | 0 |
@@ -134,6 +135,7 @@
 | ADR-HQ-BENCHMARKS-DERIVADOS | Benchmarks derivados sin entrenar: patron, razonamiento y solape-proxy medidos | accepted | 0 |
 | ADR-HQ-C09-REWIRE | Rewire C09->C20: la deduplicacion declarada en #1117 se completa en los enlaces | accepted | 0 |
 | ADR-HQ-C4-MAPA | Mapa de criterios completo: 319 clasificados y 5 advertencia declarados informativos sin runner | accepted | 0 |
+| ADR-HQ-C4-MAPAFINO | Mapeo fino C4 completo: los 319 criterios clasificados, cero sin runner | accepted | 0 |
 | ADR-HQ-CACHE-FIRMADA | Caché AST persistente firmada entre procesos (opt-in por entorno) | accepted | 0 |
 | ADR-HQ-CACHE-VIVA | Cache de seleccion poblada en vivo: cada bateria deja su acceso registrado | accepted | 0 |
 | ADR-HQ-CAPREF-C09 | C09 declarada con su destino: elements_ref cierra la deduplicacion sin resucitarla | accepted | 0 |
@@ -208,6 +210,10 @@
 | ADR-HQ-MOLDE-SYNC-BATOPT2 | Molde re-sincronizado tras deps/atlas (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT20 | Molde19 ciclos 4-5: JEV permanente, B3 completo y superficie Motor (hijo fresco 72/72) | superseded | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT20B | Molde20 con solape real y check SUPERSEDE (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT21 | Molde19 ciclos 4-5: JEV permanente, B3 completo y superficie Motor (hijo fresco 72/72) | superseded | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT21B | Molde21 con paquete_listo en UTC (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT22 | Molde19 ciclos 4-5: JEV permanente, B3 completo y superficie Motor (hijo fresco 72/72) | superseded | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT22B | Molde22 con mapa C4 completo y solape real (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT3 | Molde re-sincronizado tras Rust (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT5 | Molde re-sincronizado tras JEV-CFG/honestidad (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
@@ -234,6 +240,12 @@
 | ADR-HQ-P45-OCUPACION | P45 declara su propia ocupacion y converge su impacto (el gate ya no lo deja sin fila) | accepted | 0 |
 | ADR-HQ-P46-AISLAMIENTO | P46 aislado del registro vivo de ocupaciones (nodos libres del conjunto vigente) | accepted | 0 |
 | ADR-HQ-P51-IDEMPOTENTE | P51 idempotente: el desenlace del rewire se exige igual antes y despues del slice C5 | accepted | 0 |
+| ADR-HQ-PAQ-ENLACE | paquete_listo enlazado a P7 Publicacion (fin de la huerfan?a del grafo) | accepted | 0 |
+| ADR-HQ-PAQ-FLUJO | El flujo paquete_instalable se compone con el atomo paquete (diccionario cerrado respetado) | accepted | 0 |
+| ADR-HQ-PAQ-ZONAHORARIA | paquete_listo compara en UTC: el zip fresco ya no nace PENDIENTE por zona horaria | accepted | 0 |
+| ADR-HQ-PAQFIX-PROSA | La cita ADR-050 en delivery vuelve a ser prosa (el vaciador ya no la cuenta como rastro) | accepted | 0 |
+| ADR-HQ-PAQUETE-LISTO | Paquete listo permanente: paso 17 del proceso verifica el zip instalable contra el ultimo molde | accepted | 0 |
+| ADR-HQ-PATRONES-ABSORB | Absorcion de patrones GOBERNANZA analizados: 10 cuadran y 2 formas --suffix se corrigen a su uso real | accepted | 0 |
 | ADR-HQ-PATRONES-JEV | Patrones visibles en Auditoria y configuracion JEV visible/accionable en Harness (sin secretos) | accepted | 0 |
 | ADR-HQ-PERFIL-AGNOSTICO | Checks de perfil: AGENTS-NUCLEO/HIJO-VERIFIED se adaptan al hijo agnóstico | accepted | 0 |
 | ADR-HQ-PERFIL-DOMINIO | Perfil agnóstico: A01/A03/CAP-01/CAP-05 NO_APLICA declarado (opt-in por meta) | accepted | 0 |
@@ -249,6 +261,7 @@
 | ADR-HQ-RUTAS-GUARDIA | Rutas files/write|delete: guardia 405 deliberada documentada (el retiro quedo refutado por medicion) | accepted | 0 |
 | ADR-HQ-SALUD-PUERTA-ABORT | Salud-puerta F5: el abort del amend nace atribuido, corte en este changeset | accepted | 0 |
 | ADR-HQ-SESION-FLUJO | Sesion/Flujo accionable: detalle al clic, colores por etapa, totales reales y JEV visible | accepted | 0 |
+| ADR-HQ-SOLAPE-REAL | Solape real declaracion-contra-declaracion (el proxy por nodo raro se retira por decision del Propietario) | accepted | 0 |
 | ADR-HQ-SPEC-HQ-ARB-CACHE | Cache de modulos en el arbitro de patrones | accepted | 0 |
 | ADR-HQ-SUPERSEDE-REPAIR | SUPERSEDE-MISSING con runner (check 73) y las 4 inconsistencias reales reparadas | accepted | 0 |
 | ADR-HQ-TECHOS-JUSTIFICADOS | Techos justificados sin partir: telemetry y diagnostic con techo declarado y porqu? medido | accepted | 0 |
@@ -1382,6 +1395,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** tgd_preflight parseaba los modulos grandes de ops tres veces al importar (claves, formas y rutas), diagnostic los re-parseaba dos veces mas al derivar, y el arbiter mantenia su propia cache de arboles: ~7 parses de los mismos archivos por validate y 12 por amend en frio. Ahora los seis sitios consumen tgd_contract_scan.arbol_cacheado (mismo arbol, solo lectura en todos los usos). La pared no se vuelve tautologica: PARED-PUERTA sigue comparando el dict declarado contra el re-derivado por codigo independiente; solo se comparte el parseo. Sandbox: FORMAS_POR_OP, RUTAS_POR_OP, OPERACIONES_VALIDAS (como conjuntos), derivaciones de diagnostic y formas del arbiter identicos antes/despues; import de preflight 0,23s -> 0,22s en frio (en validate completo el arbol ya viene poblado por F09).
 
+## ADR-HQ-ARTEFACTOS-DORMIDOS — checkpoint_artifacts dormida por diseno: escritor vivo, cero artefactos declarados en el taller
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** checkpoint_artifacts lleva 0 filas en vivo y en un hijo fresco, con el escritor vivo en tgd_checkpoints (inserta una fila por artefacto declarado al crear cada bloque de checkpoint). Medido: ningun changeset del taller pasa artefactos al append de checkpoints ? la tabla duerme por ausencia de uso, no por codigo muerto, y poblarla artificialmente (registrar los logs que ya viven como evidencia ordinaria) seria inventar una semantica que nadie pidio. Declaracion de este slice: la tabla queda dormida-por-diseno hasta que un slice ancle un artefacto real a un bloque (entonces su fila nace con el bloque y CHECKPOINTS la audita como hoy con coverage). Sin cambios de codigo: solo se registra la decision con su evidencia de busqueda.
+
 ## ADR-HQ-AST-CACHE — Cache AST por proceso con clave (ruta, mtime_ns, tamano)
 
 **Estado:** accepted · **Fecha:** 2026-12-09 · **Dominio:** arquitectura
@@ -1537,6 +1556,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** Extension de tgd_cobertura con la seccion de criterios: cada uno de los 319 queda clasificado por como se ejercita hoy (con_emisor en codigo productivo ex-semilla y ex-bateria, via_cotejo cuando su cotejo nombra un check/caso/herramienta existente, dominio_dormido cuando su SQL apunta a tablas fuera de este taller, historico cuando su cotejo es evidencia puntual ya descargada en su fase, o sin_runner). Medido: con_emisor 101, via_cotejo 54, historico 56, dominio_dormido 34, sin_runner 75. El subconjunto advertencia sin runner es exactamente 5 (GRAPH_CYCLE/NUMBERING_GAP/REEXECUTION_WASTE/SCOPE_CREEP/SUPERSEDE_MISSING): se marcan INFORMATIVO DECLARADO por suffix gobernado en este slice ? sin inventar runners para criterios cuya especificacion ejecutable no existe en el arbol. Los 70 bloqueantes sin runner nominal quedan inventariados por el mapa (principios enforced por checks con otros nombres o por cotejo historico) como pendientes de mapeo fino, visibles y contados, no ocultos. Caso P54 (115->116, re-claveo C4) como centinela: si aparece un sexto advertencia sin runner, la bateria lo caza hasta declararlo. Techo de tgd_battery_f11d declarado en 79000B/42 exports en este slice (78598B/41 medidos con P54).
+
+## ADR-HQ-C4-MAPAFINO — Mapeo fino C4 completo: los 319 criterios clasificados, cero sin runner
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** El clasificador de criterios de tgd_cobertura pasa a cinco clases con reglas deterministas y overrides manuales citados: con_emisor (codigo en motor ex-semilla/ex-bateria o en 06 tools, con normalizacion guion-bajo/guion), via_cotejo (el cotejo nombra un check del registro, un caso Pxx existente o una herramienta que existe), dominio_dormido (SQL sobre tablas fuera del taller), historico (verificacion puntual ya descargada: conteos y evidencia archivada de su fase) y normativo (el cotejo ES la instruccion de revision). Medido en vivo: 101/70/80/34/34 = 319 y sin_runner=0 en ambas severidades; los 5 advertencia antes sin runner quedaron clasificados (GRAPH_CYCLE via H06, SUPERSEDE_MISSING con emisor desde su runner del slice SUP, y NUMBERING_GAP/REEXECUTION_WASTE/SCOPE_CREEP como normativos con su instruccion en el cotejo ? sus marcas INFORMATIVO del slice C4 siguen siendo ciertas en el fondo). Los overrides manuales (15) llevan su evidencia nombrable en el propio mapa. P54 aserta el conjunto vacio: cualquier criterio nuevo sin clasificar rompe la bateria hasta declararlo.
 
 ## ADR-HQ-CACHE-FIRMADA — Caché AST persistente firmada entre procesos (opt-in por entorno)
 
@@ -1986,6 +2011,34 @@ CREATE TABLE pattern_absorptions (
 
 **Nota de enmienda.** Correccion de identidad: titulo duplicado con ADR-HQ-MOLDE-SYNC-BATOPT19 por transformacion silenciosa del script; se sustituye sin tocar el contenido tecnico (nucleo ya sincronizado y probado en genesis REAL26).
 
+## ADR-HQ-MOLDE-SYNC-BATOPT21 — Molde19 ciclos 4-5: JEV permanente, B3 completo y superficie Motor (hijo fresco 72/72)
+
+**Estado:** superseded · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras el arreglo de zona horaria de paquete_listo (#2546) y el cierre de los ciclos 4-5: unico archivo cambiado desde molde20, tgd_proceso.py (comparacion UTC del zip). Overlay de ese archivo sobre el nucleo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT27_REAL, nunca el hijo real): instalacion fresca rc=0, validate del hijo fresco 73/73 VERDE (gsh hijo 750163bef205...). Tras este changeset se ejecuta el empaquetado completo, que deja el zip instalable posterior a este molde y el paso 17 del checklist en OK. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
+
+## ADR-HQ-MOLDE-SYNC-BATOPT21B — Molde21 con paquete_listo en UTC (hijo fresco 73/73, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** El criterio SUPERSEDE_MISSING (advertencia) no tenia runner: el mapa C4 lo clasifico sin emisor y al construirle su check el veredicto fue inmediato ? 4 decisiones aceptadas declaran superseder a otra que sigue accepted sin replaced_by (ADR-043 sobre PDR-041, ADR-058 sobre ADR-023, ADR-HSM-ENTORNO-UMBRAL-1261 sobre ADR-022, ADR-SUPERSEDE-TECHO-155 sobre ADR-TECHO-TRAZ-147). Este slice gobierna las dos piezas: (1) el runner check_supersede_consistente en tgd_capability_check (registro bidireccional supersedes<->replaced_by, check 73 del gate), ejercitado por P56 (la inconsistencia plantada hace ROJO y el espejo la baja); (2) la reparacion de los 4 pares por la via de retiro que la propia op de decisiones ya gobernaba (mismo contenido intacto, estado superseded, replaced_by=la sustituta accepted que ya declaraba el supersede). Sin reescribir texto de ninguna decision: solo se completa el ciclo de vida que quedo a medias. Con esto el conjunto advertencia sin runner queda vacio (P54 actualizado a registro dinamico de checks). Techo de tgd_battery_f11d declarado en 86000B/44 exports en este slice (84378B/43 medidos con P54-P56). Las tres filas pre-firma (firmantes NULL) se retiran firmadas por los autores de la sustituta: la op excluye proponente/evaluador de la comparacion de contenido solo cuando la fila original carece de ambos (la guarda de sustituta aceptada no cambia).
+
+**Nota de enmienda.** Correccion de identidad: titulo duplicado con ADR-HQ-MOLDE-SYNC-BATOPT19 por transformacion silenciosa del script de molde; se sustituye sin tocar el contenido tecnico (nucleo ya sincronizado y probado en genesis REAL27).
+
+## ADR-HQ-MOLDE-SYNC-BATOPT22 — Molde19 ciclos 4-5: JEV permanente, B3 completo y superficie Motor (hijo fresco 72/72)
+
+**Estado:** superseded · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras el cierre de los ciclos 4-5 y el resto del 3: el overlay de molde21 quedo atras en tres archivos editados despues (tgd_battery_f11d, tgd_cobertura, tgd_delivery), medido por tgd_proceso (herencia_molde PENDIENTE 94/97). Este slice lo resincroniza completo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT28_REAL, nunca el hijo real): instalacion fresca rc=0, validate del hijo fresco 73/73 VERDE (gsh hijo 8350c2d5f0c4...). Tras este changeset se corre el empaquetado completo, que deja el zip instalable posterior a este molde con paquete_listo en OK. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
+
+## ADR-HQ-MOLDE-SYNC-BATOPT22B — Molde22 con mapa C4 completo y solape real (hijo fresco 73/73, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** El criterio SUPERSEDE_MISSING (advertencia) no tenia runner: el mapa C4 lo clasifico sin emisor y al construirle su check el veredicto fue inmediato ? 4 decisiones aceptadas declaran superseder a otra que sigue accepted sin replaced_by (ADR-043 sobre PDR-041, ADR-058 sobre ADR-023, ADR-HSM-ENTORNO-UMBRAL-1261 sobre ADR-022, ADR-SUPERSEDE-TECHO-155 sobre ADR-TECHO-TRAZ-147). Este slice gobierna las dos piezas: (1) el runner check_supersede_consistente en tgd_capability_check (registro bidireccional supersedes<->replaced_by, check 73 del gate), ejercitado por P56 (la inconsistencia plantada hace ROJO y el espejo la baja); (2) la reparacion de los 4 pares por la via de retiro que la propia op de decisiones ya gobernaba (mismo contenido intacto, estado superseded, replaced_by=la sustituta accepted que ya declaraba el supersede). Sin reescribir texto de ninguna decision: solo se completa el ciclo de vida que quedo a medias. Con esto el conjunto advertencia sin runner queda vacio (P54 actualizado a registro dinamico de checks). Techo de tgd_battery_f11d declarado en 86000B/44 exports en este slice (84378B/43 medidos con P54-P56). Las tres filas pre-firma (firmantes NULL) se retiran firmadas por los autores de la sustituta: la op excluye proponente/evaluador de la comparacion de contenido solo cuando la fila original carece de ambos (la guarda de sustituta aceptada no cambia).
+
+**Nota de enmienda.** Correccion de identidad: titulo duplicado con ADR-HQ-MOLDE-SYNC-BATOPT19 por transformacion silenciosa del script de molde (cuarto caso); se sustituye sin tocar el contenido tecnico (nucleo ya sincronizado y probado en genesis REAL28).
+
 ## ADR-HQ-MOLDE-SYNC-BATOPT3 — Molde re-sincronizado tras Rust (hijo fresco 72/72, sin encender hijos)
 
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
@@ -2142,6 +2195,42 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** FINAL25 lo cazo: P51 exigia antes>0 enlaces en C09 (estado pre-rewire), pero tras gobernar C5 en vivo la copia de la bateria ya nace con C09 recableada y el caso caia sobre un estado que el propio slice habia producido. Correccion del caso, sin tocar la op: el desenlace exigible es el mismo en ambos mundos (C09 sin enlaces; C20 con los modulos migrados y NEW-04), y la op es idempotente sobre un origen ya vacio (mueve 0 filas y no falla). El detalle del caso sigue reportando el antes medido para que la transicion quede visible en el log.
 
+## ADR-HQ-PAQ-ENLACE — paquete_listo enlazado a P7 Publicacion (fin de la huerfan?a del grafo)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** El slice PAQ registro el proceso paquete_listo en la tabla processes pero sin aristas: H07 lo declara nodo sin ninguna relacion (blast radius ciego) y DFD-2 sin flujo que lo cubra (validate 71/73, medido tras el commit). El enlace con semantica real ya existe en el grafo: P7 Publicacion y acta declara en su descripcion el empaquetado del taller como parte de su cierre. Este slice enlaza paquete_listo -> P7 con dependencia afecta (la reconciliacion depreca las usa sin conexion AST, medido) y flujo paquete_instalable (el zip posterior al molde alimenta la publicacion), y deja la fila del proceso exactamente donde el grafo la necesita. Verificado en copia: H07 y DFD-2 VERDE tras el enlace.
+
+## ADR-HQ-PAQ-FLUJO — El flujo paquete_instalable se compone con el atomo paquete (diccionario cerrado respetado)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** El slice FIXPAQ (#2540) enlazo paquete_listo a P7 con dependencia afecta y flujo nuevo, pero la composicion del flujo se escribio en prosa libre (zip posterior al molde -> publicacion): el chequeo de diccionario (F02/DFD-1) exige que todo token de una composicion sea un atomo definido en elements o en los registros, y nacio ROJO por tokens sin definir. Correccion gobernada en dos piezas: (1) el atomo paquete entra a elements con su formato y regla (el zip instalable posterior al molde que alimenta la publicacion), y (2) el flujo se versiona con flow_set a la composicion { paquete }, que es el vocabulario cerrado del DFD. La arista afecta activa no cambia: H07 sigue verde y DFD-2 sigue cubierto, ahora con composicion valida.
+
+## ADR-HQ-PAQ-ZONAHORARIA — paquete_listo compara en UTC: el zip fresco ya no nace PENDIENTE por zona horaria
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Tras el empaquetado completo que dejo paquete_listo en PENDIENTE sobre un zip recien escrito, la causa medida es de comparacion, no de paquete: el chequeo formatea el mtime del zip con fromtimestamp sin zona (hora local) y lo compara contra los ts UTC de changesets en la BD; en UTC-4 todo zip parece anterior a su propio molde durante 4 horas. Correccion de una linea con su porqu? en el codigo: el mtime se convierte a UTC explicito antes de comparar (UTC-EXPLICITO, ADR-076). El paquete completo ya cerro antes de este arreglo (zip 27145701B, bateria 118/118, ataques cerrados); este slice solo gobierna la comparacion para que el paso 17 diga la verdad.
+
+## ADR-HQ-PAQFIX-PROSA — La cita ADR-050 en delivery vuelve a ser prosa (el vaciador ya no la cuenta como rastro)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** El empaquetado completo aborto en el Vaciador Evolutivo (NEW-E/B5): el mensaje de error de delivery_insert cita la ley como (ADR-050 seccion 3) en un literal cuyo resto fuera del id mide exactamente 5 caracteres ? la regla exige mas de 5 para contar como cita en prosa, asi que el identificador pelado se conto como valor cableado del taller y el nucleo no pudo viajar. La correccion no borra la cita ni la esconde en un comentario: la convierte en la prosa completa que siempre fue (segun la ley de entregas ADR-050, valida el recibo externo), con lo que B5 la reconoce como cita y el vaciador verifica 0 rastros. Verificado en solitario antes de gobernar: tgd_evolve rc=0 con nucleo limpio (NEW-01/02/03 VERDE en su validador; los checks de datos en ROJO por diseno hasta el onboarding, deuda H20 ya revisada).
+
+## ADR-HQ-PAQUETE-LISTO — Paquete listo permanente: paso 17 del proceso verifica el zip instalable contra el ultimo molde
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Regla del Propietario: con cada actualizacion debe quedar un hijo empaquetado listo para instalar cuando el decida. Medido: el zip existente era del 2026-12-01, anterior a todos los moldes de diciembre ? vencido en silencio. Este slice lo convierte en procedimiento verificable: el checklist del agente (tgd_proceso) gana el paso paquete_listo, que exige el zip posterior al ultimo changeset de molde (si no, PENDIENTE con la evidencia exacta y el comando a correr), y el proceso queda registrado en la tabla processes por process_insert. El empaquetado mismo se ejecuta tras este slice con tgd_package completo (publica, acepta, corre la bateria y firma el zip con sus valores externos), y el paso 17 lo deja en OK observable en cada sesion siguiente.
+
+## ADR-HQ-PATRONES-ABSORB — Absorcion de patrones GOBERNANZA analizados: 10 cuadran y 2 formas --suffix se corrigen a su uso real
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Analisis uno a uno de las 12 formas PAT-FORM s en GOBERNANZA solicitadas para absorcion, contra la forma que el codigo vivo lee hoy (extraer_forma del arbiter): 8 coinciden exactas (EXCEPTION-UPSERT, CAPABILITY-REWIRE, CRITERIA-INSERT, TASK-UPSERT con 8 exitos, TASK-LINK-CORRECT, STORE-RECORD-UPSERT, STORE-INSERT, STORE-AMEND) y quedan absorbidas tal cual; 2 registradas son mas estrictas que la sobre-aproximacion del extractor y eso es correcto (CAPABILITY-ELEMENTS-REF exige id que el codigo siempre lee por subscrito; STORE-WRITER-DECLARE exige store_id/writer que son su contrato) y tambien se absorben sin cambios. Las 2 restantes estan mal registradas: sus shapes exigen los campos de la variante base (criteria / description+level+name) que ninguna unidad --suffix trae jamas ? el uso real de CRITERIA-INSERT-SUFFIX es {code, suffix} y el de PROCESS-INSERT-SUFFIX es {id, suffix} (opcionales parent_id/rol): se corrigen por pattern_upsert a su shape real en este slice, con la misma plantilla y ref_decision. Verificado en copia: tras el alta corregida, PATTERN sigue VERDE (las unidades suffix historicas conforman con la forma corregida).
+
 ## ADR-HQ-PATRONES-JEV — Patrones visibles en Auditoria y configuracion JEV visible/accionable en Harness (sin secretos)
 
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
@@ -2231,6 +2320,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
 
 **Decisión.** La vista de Sesion se vuelve accionable en vez de observadora: (1) el conteo principal de cada etapa paso de estar saturado por la carga visible (600) a los totales historicos de la BD (2168 changesets, 334 rechazos, 506 decisiones, 2507 hallazgos, 2720 sesiones, 154 propuestas — medidos por importacion directa del gateway); (2) cada etapa lleva su color en nivel 1 y en el mapa nivel 2, con subdivisiones visibles (abortados, rojos, avisos) calculadas de los eventos cargados y declaradas como tal; las flechas van del color de su etapa destino y las vivas se animan (con guarda prefers-reduced-motion); el mapa ya no solapa las capas al crecer (alto dinamico); (3) clic en un evento abre el detalle completo (cuando, etapa/rol, gravedad, artefacto y sha, fuente, leyes citadas con enlace al Atlas); (4) decisiones/rechazos enlazan a su procedencia y al nodo citado, con el historial declarado; (5) el panel de mando lleva subtitulos por bloque y el kanban muestra conteos por columna con vacios explicados (sin propuestas ni aplicadas es el estado real, no un hueco); (6) Metricas declara la fuente y el detalle de cada numero (13/13 con fuente tras este cambio) y la configuracion JEV se ve como linea propia, nunca como badge tenue. Las etapas siguen siendo 7: lo que cambia es que cada una se lee con su color, su actor y su movimiento.
+
+## ADR-HQ-SOLAPE-REAL — Solape real declaracion-contra-declaracion (el proxy por nodo raro se retira por decision del Propietario)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** El benchmark proxy de solape (etiqueta 'comparten nodo raro <=5%', prevalencia 0.4 medida) no tenia dependencia ni uso en ninguna decision posterior: era una metrica en busca de pregunta. Decision del Propietario: sacarlo. Lo sustituye benchmark_solape_real sobre las declaraciones de ocupacion persistidas en las specs (campo ocupacion de changeset_spec): pares consecutivos declarados, etiqueta duro por la regla F6 del preflight (interseccion con lane o actor distinto), baselines siempre-disjunto y regla ingenua de interseccion. Medido en vivo: 29 declaraciones, un solo par (actor,lane) ? prevalencia 0 declarada como dato honesto, no como fallo: sin variedad de actores no hay benchmark que valga, y la variedad no se fabrica (el tooling ya acepta lane por slice para que nazca de trabajo real futuro). Caso P55 (116->117): con 4 declaraciones plantadas en la copia (2 actores x 2 lanes) el benchmark detecta el duro entre carriles y discrimina el par mismo-lane donde la regla ingenua falla. P47 actualizado a los campos reales.
 
 ## ADR-HQ-SPEC-HQ-ARB-CACHE — Cache de modulos en el arbitro de patrones
 
