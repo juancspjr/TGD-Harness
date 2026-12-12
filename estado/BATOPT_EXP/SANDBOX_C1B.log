@@ -1,0 +1,5 @@
+[CONFORME] genesis REAL14 abortaba V3_MANIFEST_PRELIM_FALLO (sin manifiesto publicado) y REAL15/16 CONTRACT_FANOUT_EXCEEDED amend 9>8: dos causas medidas encadenadas al clasificar jev_receipts_v2 como diario en C1
+[CONFORME] correccion 1: tgd_amend llama tgd_jev_gate.preparar_schema en cada TX (la tabla nace en la fundacion, no en la primera evaluacion); correccion 2: limite_fanout de amend declarado 10 en LIMITES_POR_ARCHIVO con su porqu?
+[CONFORME] genesis REAL17 completa en staging temporal: instalacion rc=0, microtest ok, refuerzos VERDE, validate hijo 72/72 (gsh hijo a22ab8c76fd4...)
+[CONFORME] ensayo en copia del slice C1b: amend + validate --solo F09,CAP-05 en la copia (PATTERN se re-extrae con el arbiter tras el commit, flujo probado)
+BATERIA sandbox C1B: ensayo+genesis

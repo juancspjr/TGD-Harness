@@ -1,0 +1,4 @@
+[CONFORME] diagnostico: resolver() ya escribe cache_access en cada llamada, pero nadie resolvia contra la BD viva (cache_access=0 en vivo con cache_entries=12 pobladas por preparar_cache en cada amend)
+[CONFORME] P48 en snapshot: _poblar_cache_viva deja cache_access>=1 y cache_entries>=1 en la copia (5.8s); denominador 109->110 con re-claveo B6 en tgd_testsel
+[CONFORME] decision del Propietario (plan adaptativo Ciclo 3): poblarlo en vivo; el fallo de poblado se declara y NO bloquea la bateria (es telemetria de seleccion, no la prueba)
+BATERIA sandbox B6: 2/2 conformes

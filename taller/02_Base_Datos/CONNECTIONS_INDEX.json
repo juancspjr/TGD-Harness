@@ -8,7 +8,6 @@
     "tgd_checkpoints.py": 4,
     "tgd_checks_v2.py": 1,
     "tgd_context_judge.py": 2,
-    "tgd_cycle_audit.py": 1,
     "tgd_dataset_health.py": 3,
     "tgd_diagnostic_check.py": 8,
     "tgd_estado.py": 2,
@@ -27,7 +26,6 @@
    "lectores": {
     "tgd_audit.py": 1,
     "tgd_context_judge.py": 1,
-    "tgd_cycle_audit.py": 1,
     "tgd_dataset_health.py": 6,
     "tgd_diagnostic_check.py": 2,
     "tgd_generate_estado.py": 2,
@@ -72,6 +70,7 @@
   {
    "alimenta_gate": false,
    "lectores": {
+    "tgd_battery_f11d.py": 1,
     "tgd_cache.py": 2
    },
    "lectores_gate": [],
@@ -81,6 +80,7 @@
   {
    "alimenta_gate": false,
    "lectores": {
+    "tgd_battery_f11d.py": 1,
     "tgd_cache.py": 4
    },
    "lectores_gate": [],
@@ -680,7 +680,7 @@
     "tgd_anchor.py": 2,
     "tgd_audit.py": 1,
     "tgd_battery.py": 2,
-    "tgd_battery_f11d.py": 2,
+    "tgd_battery_f11d.py": 3,
     "tgd_battery_f15.py": 2,
     "tgd_battery_f16.py": 1,
     "tgd_capability_check.py": 7,
@@ -1852,6 +1852,13 @@
    "lectores_gate": [],
    "productor": "VENTANA_HISTORIA_EXENTA",
    "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
+   "productor": "ocupacion:agente-hq62@fase62:motor",
+   "tipo": "clave_ssot_meta"
   }
  ],
  "determinista": true,
@@ -1869,8 +1876,8 @@
  "generado_por": "tgd_connections_index.py",
  "resumen": {
   "alimenta_gate": 39,
-  "productores": 164,
-  "sin_gate": 125
+  "productores": 165,
+  "sin_gate": 126
  },
  "umbral_grandfathering": {
   "changeset_id": 257,

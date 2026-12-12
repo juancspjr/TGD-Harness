@@ -986,6 +986,8 @@ PRUEBAS = [
      "solape entre carriles lo rechaza el preflight (F6)", F11C.F11D._p46_ocupacion),
     ("P47", "BATOPT-BENCHDERIV: patron/razonamiento/solape sin entrenar con "
      "baselines medidas (F4)", F11C.F11D._p47_benchmarks_derivados),
+    ("P48", "BATOPT-CACHEVIVA: la seleccion puebla cache_access en vivo al "
+     "abrir la bateria (B6)", F11C.F11D._p48_cache_viva),
 ]
 
 

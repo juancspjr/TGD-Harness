@@ -1,0 +1,4 @@
+[CONFORME] medicion A1: telemetry 57335/57344B (9B de margen, 100.0%), battery 99.4%, validate 98.8%, f11d 98.7%, preflight 98.6%, checkpoints 97.8%, checks_v2 96.7%, diagnostic 94.5% (contracts vs disco)
+[CONFORME] decision del Propietario (plan adaptativo): techos justificados sin partir, con revision obligada si un slice los toca y supera el 98%
+[CONFORME] ensayo en copia: amend del slice A1 (LIMITES con justificacion + telemetry 62000 + diagnostic 60000) y validate --solo F09,CAP-05 en la copia
+BATERIA sandbox A1: ensayo-copia

@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `45a57c9704558cfe3139f73c834b0cb9b56223ebd577e9c41e4385ac34a4c38d` · 263 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `448194f729a86da0372a20b0dea8b1b8ba45c70d4f32c30889b28ccdcb1ace3d` · 272 registros · 199 criterios verificables
 
 ## Índice
 
@@ -130,6 +130,7 @@
 | ADR-HQ-BENCHMARK-IMPACTO | Benchmark de impacto sin entrenar: declarado F1=0.5996 sobre n=157 con oro | accepted | 0 |
 | ADR-HQ-BENCHMARKS-DERIVADOS | Benchmarks derivados sin entrenar: patron, razonamiento y solape-proxy medidos | accepted | 0 |
 | ADR-HQ-CACHE-FIRMADA | Caché AST persistente firmada entre procesos (opt-in por entorno) | accepted | 0 |
+| ADR-HQ-CACHE-VIVA | Cache de seleccion poblada en vivo: cada bateria deja su acceso registrado | accepted | 0 |
 | ADR-HQ-CARD-DERIVED | La tarjeta deriva sus conteos de las fuentes vivas | accepted | 0 |
 | ADR-HQ-CHECK | Check de escritura gobernada en taller | accepted | 0 |
 | ADR-HQ-CHECK54-1P | Check 54 en una pasada con huella identica | accepted | 0 |
@@ -145,6 +146,7 @@
 | ADR-HQ-DATASET-HEALTH | Salud del dataset de entrenamiento: auditoria de ruido y exportacion depurada versionada | accepted | 0 |
 | ADR-HQ-DATASET-JEV-EXCL | Export sin el veneno JEV: las evaluaciones sin score quedan fuera, declaradas | accepted | 0 |
 | ADR-HQ-DATASET-VISIBLE | Dataset visible en Auditoria: salud por fuente, conexiones para entrenar y exportacion versionada desde la UI | accepted | 0 |
+| ADR-HQ-DELIVERY-ESTATICO | tgd_delivery adoptado: import estatico en amend (consumo visible en el grafo) | accepted | 0 |
 | ADR-HQ-DELTA-GOB | Gobernanza del delta de la negativa controlada de escritura | accepted | 0 |
 | ADR-HQ-DEPS-CLI | tgd_deps: dependencias superiores/inferiores/horizontales para el agente antes de la spec | accepted | 0 |
 | ADR-HQ-DICT-JSON | Registros JSON estructurados fuera de la amnistía de tokens del diccionario | accepted | 0 |
@@ -169,6 +171,7 @@
 | ADR-HQ-IMPACT-1PASS | IMPACT-EVIDENCE en una pasada (sets precargados, spec parseada una vez) | accepted | 0 |
 | ADR-HQ-JEV-CONFIG | Proveedor y modelo de JEV gobernados por meta; la llave solo por entorno | accepted | 0 |
 | ADR-HQ-JEV-DIARIO | jev_receipts_v2 clasificada como diario (guard total, fuera del GSH) | accepted | 0 |
+| ADR-HQ-JEV-FUNDACION | jev_receipts_v2 nace en la fundacion y fanout de amend declarado en 10 | accepted | 0 |
 | ADR-HQ-MEMO-RO | Memoización solo-lectura de hashes canónicos (snapshot + data_version) | accepted | 0 |
 | ADR-HQ-MICROTEST-FIX | Micro-test vivo: revisores en su fundación y E3c caza SQL en operación | accepted | 0 |
 | ADR-HQ-MODULO-RENAME | Nombre propio del check de escritura gobernada y reparación de arista | accepted | 0 |
@@ -178,6 +181,8 @@
 | ADR-HQ-MOLDE-SYNC-BATOPT10B | Molde10 alineado con dataset visible (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT11 | Molde11 con benchmark visible en Auditoria (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT12 | Molde12 con benchmarks derivados y exportacion multiformato (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT13 | Molde13 ciclo calidad 1-3: techos, huerfanos, cache viva (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT14 | Molde14 con casos P45/P46 aislados del registro vivo (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT2 | Molde re-sincronizado tras deps/atlas (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT3 | Molde re-sincronizado tras Rust (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
@@ -202,6 +207,8 @@
 | ADR-HQ-OBS3-BATCH | Conteo OBS-3 en una pasada con semantica identica | accepted | 0 |
 | ADR-HQ-OCUPACION-FIRMADA | Ocupacion firmada: declarar, persistir y rechazar el solape duro (PREFLIGHT_OCUPACION_*) | accepted | 0 |
 | ADR-HQ-OCUPACION-OPCIONAL | La ocupacion es opcional en la forma del sobre (las specs viejas no faltan en ella) | accepted | 0 |
+| ADR-HQ-P45-OCUPACION | P45 declara su propia ocupacion y converge su impacto (el gate ya no lo deja sin fila) | accepted | 0 |
+| ADR-HQ-P46-AISLAMIENTO | P46 aislado del registro vivo de ocupaciones (nodos libres del conjunto vigente) | accepted | 0 |
 | ADR-HQ-PATRONES-JEV | Patrones visibles en Auditoria y configuracion JEV visible/accionable en Harness (sin secretos) | accepted | 0 |
 | ADR-HQ-PERFIL-AGNOSTICO | Checks de perfil: AGENTS-NUCLEO/HIJO-VERIFIED se adaptan al hijo agnóstico | accepted | 0 |
 | ADR-HQ-PERFIL-DOMINIO | Perfil agnóstico: A01/A03/CAP-01/CAP-05 NO_APLICA declarado (opt-in por meta) | accepted | 0 |
@@ -211,11 +218,13 @@
 | ADR-HQ-PYCACHE-HASH | Batería: snapshot con bytecode hash-validado (PEP 552), nunca por timestamp | accepted | 0 |
 | ADR-HQ-REGISTRO-DATASET | Registro de patrones con recomendacion y seleccion, dataset visible en Auditoria y endpoint de exportacion | accepted | 0 |
 | ADR-HQ-RETIRE | Retiro event-sourced de declaraciones redundantes y escritor del check de escritura | accepted | 0 |
+| ADR-HQ-RETIRO-CYCLE-AUDIT | Retiro de tgd_cycle_audit: huerfano real verificado por AST (0 usos vivos) | accepted | 0 |
 | ADR-HQ-RUST-EXTRACTOR | Extractor Rust stdlib en canary: items/use/hash de superficie para dominios no-Python | accepted | 0 |
 | ADR-HQ-RUST-TCOMMON | Extractor Rust: hash crudo por archivo via tgd_common (sin huerfanos en bases frescas) | accepted | 0 |
 | ADR-HQ-SALUD-PUERTA-ABORT | Salud-puerta F5: el abort del amend nace atribuido, corte en este changeset | accepted | 0 |
 | ADR-HQ-SESION-FLUJO | Sesion/Flujo accionable: detalle al clic, colores por etapa, totales reales y JEV visible | accepted | 0 |
 | ADR-HQ-SPEC-HQ-ARB-CACHE | Cache de modulos en el arbitro de patrones | accepted | 0 |
+| ADR-HQ-TECHOS-JUSTIFICADOS | Techos justificados sin partir: telemetry y diagnostic con techo declarado y porqu? medido | accepted | 0 |
 | ADR-HQ-TRAZA-GATE | Trazabilidad exigible en la pared, no dependiente del ingenio del modelo | accepted | 0 |
 | ADR-HQ-TREE-CACHE | Arboles AST y locales cacheados por proceso con clave de frescura | accepted | 0 |
 | ADR-HQ-UI-ZONE | Zona horaria del navegador, fuente única de necesidades y procedencia legible | accepted | 0 |
@@ -1475,6 +1484,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** ast_sha256 puede consultar una cache persistente firmada cuando TGD_AST_CACHE_DIR y la clave maestra del entorno del proceso estan en el entorno (la bateria la fija por defecto a un dir temporal): clave por contenido (sha256 de los bytes leidos una vez + version de CPython + AST_STABLE_V1), entrada texto {v,src,ast,mac} con HMAC de dominio ASTCACHE_V1 verificada con compare_digest antes de confiar, escritura atomica (tmp+replace), topes 8192 ficheros/64MiB con expulsion LRU. Sin ambas variables la cache ni se intenta (validate humano no escribe nada); cualquier duda (formato, firma, tamano) es miss y recomputo stdlib. El hit no puebla el arbol cacheado (quien necesita el arbol re-parsea, correcto). Sandbox en copias: F09 frio 4,81s -> caliente 2,5s con el mismo veredicto en los 4 modos (frio/caliente/tamper/sin-dir); entrada manipulada detectada por HMAC y recomputada. Sin dependencias nuevas (stdlib puro: hmac+hashlib ya estaban).
 
+## ADR-HQ-CACHE-VIVA — Cache de seleccion poblada en vivo: cada bateria deja su acceso registrado
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** tgd_cache.resolver ya escribia en cache_access en cada llamada y poblar_desde_bateria ya corria en cada amend (preparar_cache), pero seleccionar_con_cache no tenia ningun llamante en vivo: cache_access llevaba 0 filas mientras cache_entries tenia 12 ? telemetria muerta. Ahora tgd_package._correr_bateria abre la tanda resolviendo la seleccion contra la BD viva (_poblar_cache_viva: pobla y resuelve con el GSH vigente, deja la fila de acceso, y devuelve el motivo impreso en el log de la bateria). Si el poblado falla, se declara en el log y la bateria corre igual: la cache es telemetria de seleccion, nunca la prueba de aceptacion. Caso P48 (109->110, re-claveo B6 en tgd_testsel): en la copia, _poblar_cache_viva deja cache_access>=1. Decision del Propietario en el plan adaptativo (Ciclo 3): poblarlo en vivo.
+
 ## ADR-HQ-CARD-DERIVED — La tarjeta deriva sus conteos de las fuentes vivas
 
 **Estado:** accepted · **Fecha:** 2026-12-09 · **Dominio:** arquitectura
@@ -1564,6 +1579,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
 
 **Decisión.** La salud del dataset era un informe de terminal: nadie la veia en la superficie gobernada. Ahora Auditoria monta la seccion Dataset para entrenamiento con tres piezas verificables: (1) salud por fuente medida en vivo via /api/dataset (el motor tgd_dataset_health en solo lectura: specs unicas por sha, pasos con/sin, recibos, rechazos, patrones y el ruido total con su clase), (2) como se conecta cada fuente para post-entrenamiento (spec->resultado, razonamiento->hallazgo, recibos y rechazos enlazados a su spec por sha) con los conteos reales, y (3) boton de exportacion que crea la siguiente version depurada en estado/DATASET_vN via /api/dataset/export (el gateway invoca al motor; escribe solo en estado/, como las propuestas, y nunca en la BD gobernada). El endpoint de salud reutiliza datasetVigente() del manifiesto vigente (version, gsh, duplicadas, split temporal y rutas post-redaccion). Verificado: node --check en ambos archivos, la UI sirviendo audit.mjs nuevo desde disco con la seccion presente, y la logica de exportacion ya probada via motor en D3 (DATASET_v2 con dedup y rutas_post=0). El endpoint en vivo se confirma tras reiniciar el gateway con este codigo, declarado en la tarea.
+
+## ADR-HQ-DELIVERY-ESTATICO — tgd_delivery adoptado: import estatico en amend (consumo visible en el grafo)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** tgd_cycle_audit resulto huerfano real y se retiro en A2a; tgd_delivery es el caso contrario medido uno a uno: tgd_amend lo consumia via __import__ en dos sitios (registro de la op delivery_insert y preparar_schema_v17 dentro de la tx), invisible para el grafo de contratos y para cualquier clausura de imports. El modulo solo importa tgd_common, asi que el import estatico en la cabecera de tgd_amend no crea ciclo (verificado por AST y en ensayo). Con esto su consumidor queda declarado en el contrato (fanout de amend +1, re-anclado por contract_sync de este changeset) y ningun analisis futuro lo marcara huerfano por error. tgd_capability_registry sigue con __import__ en dos sitios: queda para su propia evaluacion uno a uno (su grafo de imports es otro).
 
 ## ADR-HQ-DELTA-GOB — Gobernanza del delta de la negativa controlada de escritura
 
@@ -1709,6 +1730,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** jev_receipts_v2 (81 recibos del juez externo, la unica etiqueta no autorreferencial del dataset) no aparecia en ninguna lista canonica de tgd_common: tabla viva sin clasificar (medido en la auditoria de calidad: 0 menciones). La misma historia le paso a jev_evaluations en Fase 12 (declarada diario y nunca anadida: escribible por SQL crudo sin traza, AT-16/AT-16c). Decision del Propietario (plan adaptativo, Ciclo 3): se clasifica como DIARIO en TABLAS_DIARIO con su comentario de fase — guard total sobre la tabla, FUERA del GSH (registrar un recibo no invalida el expect_hash de un agente en vuelo, mismo regimen que defect_log/jev_evaluations). Sin cambios de comportamiento en el camino de escritura del juez (ya escribe dentro de sesion del motor).
 
+## ADR-HQ-JEV-FUNDACION — jev_receipts_v2 nace en la fundacion y fanout de amend declarado en 10
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Consecuencia medida de C1 (#2228): al clasificar jev_receipts_v2 como diario, el inventario esperado de guards la exige desde la fundacion, pero la tabla solo nacia en la primera evaluacion JEV real ? un hijo fresco abortaba la genesis (V3_MANIFEST_PRELIM_FALLO en REAL14, sin manifiesto publicado). La correccion estructural no es filtrar el inventario (el check NEW-02 prohibe filtrar por existencia desde A13b), sino crear la tabla donde nacen las demas del esquema esperado: el amend ahora llama tgd_jev_gate.preparar_schema(conn) en cada TX (idempotente, patron v17). Segunda consecuencia medida al reintentar la genesis: los imports estaticos de A2b/C1b subieron el fanout de tgd_amend a 9 > 8 y la fundacion abortaba por CONTRACT_FANOUT_EXCEEDED; el limite se declara en 10 en LIMITES_POR_ARCHIVO con su porqu? (mismo patron que validate). Verificado con genesis completa REAL17 en staging temporal: instalacion rc=0 y validate del hijo 72/72 VERDE. El slice anterior de molde (REAL14) queda como evidencia del fallo, no como entrega.
+
 ## ADR-HQ-MEMO-RO — Memoización solo-lectura de hashes canónicos (snapshot + data_version)
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -1764,6 +1791,18 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
 
 **Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor y el frontend vivos tras la tanda dataset-completa (#2188 exclusion JEV, #2189 formatos jsonl/json/csv, #2190 selector de formato en Auditoria, #2192 benchmark de impacto P44, #2193 abort atribuido P45, #2208 ocupacion firmada P46, #2209 forma del sobre con ocupacion opcional, #2224 benchmarks derivados P47): overlay completo de los 96 modulos vivos del motor + 4 de genesis con sus parches intactos + frontend vivo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT13_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test ok, refuerzos R1-R8 VERDE y validate del hijo fresco 72/72 VERDE (gsh hijo fdd868e0593b..., dominio NO_APLICA por perfil). Asi todo proyecto hijo nuevo nace con exportacion multiformato descontaminada, benchmarks sin entrenar y ocupacion firmada. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
+
+## ADR-HQ-MOLDE-SYNC-BATOPT13 — Molde13 ciclo calidad 1-3: techos, huerfanos, cache viva (hijo fresco 72/72, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras el ciclo de calidad 1-3 del plan adaptativo (#2228 jev_receipts_v2 como diario, #2229 techos justificados sin partir, #2230 retiro del huerfano tgd_cycle_audit, #2231 import estatico de tgd_delivery, #2246 cache de seleccion poblada en vivo P48, #2247 jev_receipts_v2 creada en cada TX del amend + fanout de amend declarado en 10): overlay completo de los modulos vivos del motor (95 tras el retiro) + 4 de genesis con sus parches intactos + frontend vivo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT17_REAL, nunca el hijo real): instalacion fresca rc=0 tras dos abortos diagnosticados y corregidos (manifiesto sin publicar por tabla ausente en fundacion, y fanout 9>8 de amend), micro-test ok, refuerzos R1-R8 VERDE y validate del hijo fresco 72/72 VERDE (gsh hijo a22ab8c76fd4...). Asi todo proyecto hijo nuevo nace con la fundacion sana y la cache de seleccion viva. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
+
+## ADR-HQ-MOLDE-SYNC-BATOPT14 — Molde14 con casos P45/P46 aislados del registro vivo (hijo fresco 72/72, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras los arreglos de aislamiento de los casos P45/P46 (#2263/#2264): ambos casos se volvieron fragiles cuando el registro vivo de ocupaciones (C6) y el crecimiento del grafo los alcanzaron, y hoy eligen nodos libres del conjunto vigente y citan el impacto que la pared nombra. Overlay completo de los modulos vivos del motor (95 tras el retiro de A2a) + genesis. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT18_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test ok, refuerzos R1-R8 VERDE y validate del hijo fresco 72/72 VERDE (gsh hijo cc78cf46278b...). Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
 
 ## ADR-HQ-MOLDE-SYNC-BATOPT2 — Molde re-sincronizado tras deps/atlas (hijo fresco 72/72, sin encender hijos)
 
@@ -1909,6 +1948,18 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** extraer_forma('spec') del arbitro clasifica todo campo del sobre como requerido salvo contract_sync/spec_version/impacto: al adoptar la clave ocupacion en F6 (#2208), la forma re-extraida la marco requerida y las specs historicas sin ella (p. ej. #1820/#1827/#1843, con propuesta rechazada TTL_PAR) pasaron a PATTERN_STRUCTURAL_DIVERGENCE. Correccion de diseno en el punto exacto de adopcion: ocupacion entra en la tupla de opcionales de extraer_forma (como contract_sync cuando nacio), porque un campo adoptado despues no puede ser requerido para las specs que ya existian sin el. Verificado por ensayo completo en copia desechable: amend de este slice (contract_sync re-ancla el hash del arbitro editado -> _drift falso -> la relajacion de battery_proof vuelve a aplicar), escanar+revalidar del arbitro y validate --solo PATTERN en VERDE en la copia. En vivo, tras este changeset, se repite el ciclo del arbitro y el validate completo debe quedar VERDE con las formas re-extraidas (ocupacion opcional).
 
+## ADR-HQ-P45-OCUPACION — P45 declara su propia ocupacion y converge su impacto (el gate ya no lo deja sin fila)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** FINAL22 cazo la segunda fragilidad de caso por crecimiento del sistema: P45 mutaba la spec mas reciente, que desde C6 ya trae ocupacion{actor del tooling} generada por govern_slice.build_spec; el caso fijaba otro actor solo en el entorno, la pared rechazaba en el gate (PREFLIGHT_OCUPACION_INVALIDA por actor distinto al firmado) y el amend no persistia fila abortada ? el caso media una fila que nunca nacio. Correccion en dos piezas, mismo patron que FIXP46: (1) el caso declara su propia ocupacion firmada (agente-p45@test, lane motor, conjunto=[la decision atacada], vence +1d), y (2) convergencia dinamica del impacto citando los nodos que la pared nombra en cada rechazo, en vez de la lista fija que el grafo ya supero. Sin cambios en el motor: la pared tenia razon dos veces. La corrida FINAL22 queda como evidencia (109/110, unico fallo este); esta correccion se recertifica en la FINAL siguiente. El crecimiento del caso (convergencia+ocupacion) declara su techo en 66000B en LIMITES_POR_ARCHIVO dentro de este mismo slice (64667B medidos, patron B6); exports intactos en 36.
+
+## ADR-HQ-P46-AISLAMIENTO — P46 aislado del registro vivo de ocupaciones (nodos libres del conjunto vigente)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** FINAL21 lo cazo: con el tooling declarando ocupacion en cada slice (C6), la copia de la bateria hereda el registro vivo y el caso P46 elegia su nodo A sin mirar: la propia pared rechazaba su spec A por solape contra la ocupacion real del tooling (mismo nodo, otro actor) y el caso caia aunque el mecanismo F6 funcionaba ? de hecho funcionaba demasiado bien. Correccion del caso: antes de elegir nodos, se leen los conjuntos vigentes de ssot_meta en la copia y solo se usan nodos del impacto fuera de todo conjunto vivo (si no quedan 2, el caso falla con el detalle). Sin cambios en el motor de ocupacion: la pared tenia razon. La corrida 1 de FINAL21 (36/110) fue un fallo ambiental de esa ejecucion (validate sin veredicto en workers; los casos muestreados pasan en aislamiento y la corrida 2 identica dio 109/110 con este unico fallo real).
+
 ## ADR-HQ-PATRONES-JEV — Patrones visibles en Auditoria y configuracion JEV visible/accionable en Harness (sin secretos)
 
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
@@ -1963,6 +2014,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** La entidad tgd_taller_write era redundante: el almacén ya estaba declarado por store_insert en #1988. Se retira renombrando la fila (ADR-010, sin DELETE físico) y se declara el proceso P-HQ-WRITE-CHECK como escritor primario del almacén, con aristas que cierran el grafo.
 
+## ADR-HQ-RETIRO-CYCLE-AUDIT — Retiro de tgd_cycle_audit: huerfano real verificado por AST (0 usos vivos)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** tgd_cycle_audit.py (4296B) no tiene main, ningun importador y ninguna referencia en codigo vivo (medido por AST sobre los 96 modulos: 0 imports, 0 strings; solo lo nombran specs congeladas en la raiz del taller y documentos generados). Es peso muerto contratado: ocupa contrato, nucleo y superficie de auditoria sin consumidor. Este changeset lo retira del motor vivo y del nucleo del instalador, con contract_sync que elimina su contrato del ancla. Verificado antes en copia desechable: archivo borrado en la copia + amend + validate --solo F09,CAP-MODULES,CAP-05 VERDE (ninguna capacidad lo declara, ningun check lo necesita). Si un uso dinamico apareciera fuera del arbol auditado, el modulo queda en git y se repone con consumidor declarado.
+
 ## ADR-HQ-RUST-EXTRACTOR — Extractor Rust stdlib en canary: items/use/hash de superficie para dominios no-Python
 
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
@@ -1992,6 +2049,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-09 · **Dominio:** arquitectura
 
 **Decisión.** extraer_forma y modulo_de_op reutilizan texto/arbol cacheados por (ruta, mtime_ns, tamano) en vez de re-leer y re-parsear los 6 modulos por operacion. Formas identicas a la baseline (18 nombres, 0,61 -> 0,20 s en frio); los arboles son de solo lectura durante la extraccion.
+
+## ADR-HQ-TECHOS-JUSTIFICADOS — Techos justificados sin partir: telemetry y diagnostic con techo declarado y porqu? medido
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Auditoria A1 medida: 8 modulos a >94% de su techo, con tgd_telemetry.py a 9 bytes del limite default (57335/57344B). Decision del Propietario en el plan adaptativo: techos justificados sin partir, en vez de descomposiciones rapidas o subidas silenciosas. Este slice declara techo explicito para los dos modulos que vivian del default (telemetry 62000, diagnostic_check 60000) con la justificacion escrita en LIMITES_POR_ARCHIVO: hubs transversales de responsabilidad unica (telemetria del gate / diagnostico de checks) cuyo corte dispersaria invariantes que hoy se leen en un solo modulo; con revision obligada si un slice los toca y supera el 98% (ahi la descomposicion se re-discute con numeros nuevos). Los techos ya declarados de battery, validate, f11d, preflight, checkpoints y checks_v2 quedan como estaban, ahora amparados por la misma regla de revision. Sin cambios de logica: solo comentarios y dos entradas de techo en el registro.
 
 ## ADR-HQ-TRAZA-GATE — Trazabilidad exigible en la pared, no dependiente del ingenio del modelo
 

@@ -3,7 +3,7 @@
  "fase": "F22-Q-V60 ? ciclo propio, chat?puerta y paquete fresco",
  "desde": "estado/CIERRE_234.md",
  "fecha": "2026-12-11",
- "gsh": "45a57c9704558cfe3139f73c834b0cb9b56223ebd577e9c41e4385ac34a4c38d",
+ "gsh": "448194f729a86da0372a20b0dea8b1b8ba45c70d4f32c30889b28ccdcb1ace3d",
  "validate": "VERDE 72/72",
  "hijo_restore": "53/53",
  "estado_previo": {
@@ -374,7 +374,7 @@
   "nota": "Bloque siguiente original conservado intacto; esta compactacion resume el estado vivo verificado al 2026-12-10. Repo local: ~7600 entradas fuera de commits (instalaciones de prueba en estado/, proofs sueltos, custodia/, zips raiz) ? triage pendiente si se quiere repo limpio."
  },
  "compactacion_batopt": {
-  "gsh_vivo": "45a57c9704558cfe3139f73c834b0cb9b56223ebd577e9c41e4385ac34a4c38d",
+  "gsh_vivo": "448194f729a86da0372a20b0dea8b1b8ba45c70d4f32c30889b28ccdcb1ace3d",
   "bateria": "105/105 FINAL18 sha 038ef3d6aeabad817e3b8e9ac332ed484e0fa2611a355a01b9d54f4b49b08e0b pared 906.7s suma 1480.8 mediana 10.9s",
   "aplicado": "BATOPT #2138-#2146 + molde #2147/#2156/#2159 + deps #2148 + OBS-2 #2150 + arbitro #2151-2154 + atlas #2155 + Rust #2157/#2158",
   "evaluado_sin_aplicar": [
@@ -417,7 +417,7 @@
    "Adaptador Postgres solo si el volumen lo exige",
    "Hijo real: NO encender sin orden; drill custodia H-G5 pendiente; git-tree triage pendiente; encoding baseline 13 pendiente de limpieza por slice"
   ],
-  "gsh_vivo": "45a57c9704558cfe3139f73c834b0cb9b56223ebd577e9c41e4385ac34a4c38d",
+  "gsh_vivo": "448194f729a86da0372a20b0dea8b1b8ba45c70d4f32c30889b28ccdcb1ace3d",
   "f4c": "#2188 exclusion JEV sin score (evaluaciones 13->6, manifiesto jev_sin_score_excluidos=7)",
   "formatos": "#2189 motor jsonl/json/csv + #2190 selector UI/gateway validado (xml->400 DATASET_FORMATO_INVALIDO); vivo DATASET_v6 csv y checkpoint final DATASET_v7 jsonl@fd842d95",
   "f4b": "#2192 benchmark impacto P44 (declarado P0.671 R0.6456 F1=0.5996 n=157; 2 abortos fail-closed resueltos: re-claveo testsel y techo battery.py 62000)",
@@ -426,6 +426,7 @@
   "g_derivados": "#2224 benchmarks patron (test11 todo 0), razonamiento (markov1=1.0 plantilla, frecuente=0.0121), solape-proxy nodo raro (prevalencia 0.4/130 pares) + P47",
   "molde12": "#2225 overlay completo + genesis REAL13 72/72 (hijo fdd868e0) + #2226 FIX12 re-anclaje tareas GATE-PLAN",
   "final20": "109/109 pared 941.6s log sha256 de77d1a74734ffd6ca285df75dda1fd4671e5f6ac4b72f0503cd3868225aae3e; validate 72/72 VERDE GSH fd842d95",
-  "plan_calidad": "estado/HQ_234/PLAN_ADAPTATIVO_CALIDAD.md (Ciclo0 medido: A2 1 huerfano real + 1 dudoso, A3 31 sin ejercicio nominal/clausura acotada, B5 solo 5 checks, B7 universo ~149 fuente viva, C2 capability_coverage sin escritores, D3 solo files/write sin consumidor); C1 HECHO #2228 (jev_receipts_v2 diario+guard). Resto de ciclos por orden del plan."
+  "plan_calidad": "estado/HQ_234/PLAN_ADAPTATIVO_CALIDAD.md (Ciclo0 medido: A2 1 huerfano real + 1 dudoso, A3 31 sin ejercicio nominal/clausura acotada, B5 solo 5 checks, B7 universo ~149 fuente viva, C2 capability_coverage sin escritores, D3 solo files/write sin consumidor); C1 HECHO #2228 (jev_receipts_v2 diario+guard). Resto de ciclos por orden del plan.",
+  "plan_calidad_ejecucion": "Ciclo0 medido + C1 #2228 + A1 #2229 + A2a retiro cycle_audit #2230 + A2b delivery estatico #2231 + B6 cache viva P48 #2246 + C1b fundacion jev_receipts (fallo genesis REAL14/15 corregido: preparar en TX + fanout amend 10) #2247 + molde13 #2262 + FIXP46 #2263 + FIXP45 #2264 + molde14 #2265. FINAL23 110/110 pared 777.5s sha 013bcee0...; cache_access vivo=4. Siguiente: Ciclo 2 (A3/B5 mapa, B7 check54 total, A4 extractor JS) y resto Ciclo 3 (C2 migracion, C4/C5), Ciclo 4 (B2/B3/B4), Ciclo 5 (D1/D2/D3/D4/D5/D6)."
  }
 }

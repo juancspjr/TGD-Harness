@@ -980,6 +980,12 @@ def _p45_abort_agente():
         spec["battery_proof"] = {"bateria": "p45", "gsh": gsh, "log": "BATERIA_V62_P45.log",
                                  "log_sha256": lsha}
         spec["motivo"] = "P45: abort por decision inmutable (esperado)"
+        # La spec base trae ocupacion del tooling (C6) con otro actor: la pared
+        # la rechaza en el gate y no hay fila abortada. El caso declara la suya.
+        import datetime as _dt45
+        spec["ocupacion"] = {"actor": "agente-p45@test", "lane": "motor",
+                             "conjunto": [dec[0]],
+                             "vence_ts": (_dt45.datetime.now(_dt45.timezone.utc) + _dt45.timedelta(days=1)).isoformat()}
         spec["operations"] = [{"op": "decision_upsert", "id": dec[0], "domain": "arquitectura",
                                "title": "ATAQUE P45 titulo distinto", "estado": "accepted",
                                "fecha": "2026-12-11", "decision_txt": "ataque",
@@ -990,13 +996,34 @@ def _p45_abort_agente():
         imp["nodos_transitivos"] = sorted(set(imp.get("nodos_transitivos") or []) |
                                           {"tgd_estado.py", "tgd_faro.py"})
         spec["impacto"] = imp
-        with open(os.path.join(copia, "spec_p45.json"), "w", encoding="utf-8") as f:
-            _json.dump(spec, f, ensure_ascii=False)
-        _c, _o = _py(copia, (
-            "import os, subprocess, sys\n"
-            "env = dict(os.environ); env['TGD_AGENTE_ID'] = 'agente-p45@test'; env['TGD_RAIZ'] = os.getcwd()\n"
-            f"r = subprocess.run([sys.executable, '-B', '01_Motor_SSoT/tgd_amend.py', 'spec_p45.json', '--expect-hash', '{gsh}'], capture_output=True, text=True, env=env)\n"
-            "print('RC', r.returncode)\n"))
+        # Convergencia dinamica (hallazgo FINAL22): el grafo crece y la lista
+        # fija de arriba queda corta; el gate rechaza SIN fila abortada. Se
+        # citan los nodos que la pared nombra hasta que el preflight apruebe
+        # (mismo patron que P46), y recien entonces el amend aborta en ops.
+        import subprocess as _sp
+        _env45 = dict(os.environ); _env45["TGD_AGENTE_ID"] = "agente-p45@test"; _env45["TGD_RAIZ"] = copia
+        _sp45 = os.path.join(copia, "spec_p45.json")
+        _cod45 = "?"
+        for _int in range(5):
+            with open(_sp45, "w", encoding="utf-8") as f:
+                _json.dump(spec, f, ensure_ascii=False)
+            _rp = _sp.run([sys.executable, "-B", "01_Motor_SSoT/tgd_preflight.py", _sp45],
+                          cwd=copia, env=_env45, capture_output=True, text=True)
+            if _rp.returncode == 0:
+                break
+            _txt = _rp.stdout + _rp.stderr
+            _m = re.search(r'"code":\s*"([^"]+)"', _txt)
+            _cod45 = _m.group(1) if _m else "?"
+            if "IMPACTO" not in _txt:
+                break
+            _mm = re.search(r"detalle.*?\[([^\]]*)\]", _txt, re.S)
+            if not _mm:
+                break
+            _cl = "nodos_transitivos" if "TRANSITIVO" in _txt else "nodos"
+            imp[_cl] = sorted(set(imp.get(_cl) or []) | set(re.findall(r"'([^']+)'", _mm.group(1))))
+        _ra = _sp.run([sys.executable, "-B", "01_Motor_SSoT/tgd_amend.py", _sp45, "--expect-hash", gsh],
+                      cwd=copia, env=_env45, capture_output=True, text=True)
+        _o = f"RC {_ra.returncode} preflight={_cod45}"
         db = _sq.connect("file:" + dbp.replace("\\", "/") + "?mode=ro", uri=True)
         mx = db.execute("SELECT MAX(id) FROM changesets").fetchone()[0]
         fila = db.execute("SELECT estado, agente_id FROM changesets WHERE id=?", (mx,)).fetchone()
@@ -1034,8 +1061,22 @@ def _p46_ocupacion():
         if base is None:
             return False, "ocupacion: ninguna spec reciente trae impacto con 2+ nodos"
         nodos = sorted(((base.get("impacto") or {}).get("nodos") or []))
-        nodo_a = "tgd_dataset_health.py" if "tgd_dataset_health.py" in nodos else nodos[0]
-        nodo_b = next(n for n in nodos if n != nodo_a)
+        # Aislamiento (hallazgo FINAL21): la copia hereda las ocupaciones
+        # VIVAS del registro (las declara el tooling desde C6); elegir nodos
+        # fuera de todo conjunto vigente o la propia pared rechaza la A.
+        db = _sq.connect("file:" + dbp.replace("\\", "/") + "?mode=ro", uri=True)
+        _vivos = set()
+        for (_vk, _vv) in db.execute("SELECT key, value FROM ssot_meta WHERE key LIKE 'ocupacion:%'"):
+            try:
+                _vivos |= set(_json.loads(_vv).get("conjunto") or [])
+            except Exception:
+                pass
+        libres = [n for n in nodos if n not in _vivos]
+        if len(libres) < 2:
+            db.close()
+            return False, f"ocupacion: sin 2 nodos libres en el impacto (vivos={len(_vivos)})"
+        nodo_a = "tgd_dataset_health.py" if "tgd_dataset_health.py" in libres else libres[0]
+        nodo_b = next(n for n in libres if n != nodo_a)
         vence = (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(days=1)).isoformat()
         evid = os.path.join(copia, "04_Evidencia_Correcciones")
 
@@ -1133,6 +1174,30 @@ def _p47_benchmarks_derivados():
                     f"memoria={bp['memoria_por_patron']}; razonamiento markov1={br['markov1']['accuracy']} "
                     f"(n={br['markov1']['n_transiciones']}) frecuente={br['mas_frecuente']['accuracy']}; "
                     f"solape prevalencia={bs['prevalencia_duro_raro']} pares={bs['split']['test_pares']}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _p48_cache_viva():
+    """BATOPT P48 · la seleccion de la bateria corre contra la BD viva al
+    abrir el paquete: resolver escribe en cache_access (B6, decision del
+    Propietario: poblarlo en vivo). En la copia: _poblar_cache_viva deja
+    filas de acceso y devuelve motivo de resolucion."""
+    import sqlite3 as _sq
+    tmp, copia = _copia()
+    try:
+        _c, _o = _py(copia, (
+            "import os, sys\n"
+            "os.environ['TGD_RAIZ'] = os.getcwd()\n"
+            "sys.path.insert(0, '01_Motor_SSoT')\n"
+            "import tgd_package as PK\n"
+            "print('MOTIVO:', PK._poblar_cache_viva())\n"))
+        db = _sq.connect("file:" + os.path.join(copia, "02_Base_Datos", "tgd_core.db").replace("\\", "/") + "?mode=ro", uri=True)
+        n_acc = db.execute("SELECT COUNT(*) FROM cache_access").fetchone()[0]
+        n_ent = db.execute("SELECT COUNT(*) FROM cache_entries").fetchone()[0]
+        db.close()
+        ok = bool(n_acc > 0 and n_ent > 0 and "MOTIVO:" in (_o or ""))
+        return ok, f"cache-viva: cache_access={n_acc} cache_entries={n_ent} motivo_en_salida={'MOTIVO:' in (_o or '')}"
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

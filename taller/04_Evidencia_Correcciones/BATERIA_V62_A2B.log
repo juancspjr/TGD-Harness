@@ -1,0 +1,3 @@
+[CONFORME] uso real medido (AST): tgd_delivery consumido por tgd_amend via __import__ en 2 sitios (registro delivery_insert y preparar_schema_v17); el modulo solo importa tgd_common (sin ciclo)
+[CONFORME] ensayo en copia: import estatico en amend + amend COMMIT + validate --solo F09,CAP-05 (fanout/contratos) en la copia
+BATERIA sandbox A2B: ensayo-copia

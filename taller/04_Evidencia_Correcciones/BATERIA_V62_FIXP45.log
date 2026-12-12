@@ -1,0 +1,4 @@
+[CONFORME] FINAL22: 109/110 con unico fallo P45 (fila max sin abortar: el gate rechazaba la spec mutada sin fila abortada)
+[CONFORME] causa medida: la spec base reciente ya trae ocupacion{} del tooling (C6) con actor agente-hq62; el caso fija agente-p45@test en el entorno pero no en la spec -> PREFLIGHT_OCUPACION_INVALIDA en el gate, sin fila abortada que medir
+[CONFORME] correccion del caso: convergencia dinamica de impacto (patron P46) + ocupacion propia declarada (actor del caso, conjunto=[decision atacada], vence +1d); P45 conforme en snapshot (fila abortada agente-p45@test exacta)
+BATERIA sandbox FIXP45: 2/2 conformes

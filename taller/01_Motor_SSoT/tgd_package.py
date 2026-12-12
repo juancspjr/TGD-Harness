@@ -172,8 +172,40 @@ def _valores_externos(salida_zip):
     print("=" * 78)
 
 
+def _poblar_cache_viva():
+    """B6 calidad (2026-12-11): la seleccion de la bateria se resuelve contra
+    la BD VIVA antes de correr (resolver escribe cache_access en cada llamada;
+    poblar_desde_bateria ya corria en cada amend via preparar_cache, pero
+    nadie resolvia en vivo y cache_access llevaba 0 filas). Devuelve el
+    motivo de la resolucion; un fallo aqui se declara y NO bloquea la bateria
+    (la cache es telemetria de seleccion, no la prueba)."""
+    import tgd_battery as _B
+    import tgd_cache as _cache
+    import tgd_testsel as _TS
+    conn = C.connect()
+    C.abrir_sesion_escritura(conn)
+    try:
+        _cache.preparar_schema(conn)
+        cur = conn.cursor()
+        _cache.poblar_desde_bateria(cur, C.state_hash(conn))
+        tests = [{"id": pid, "estado": "active"} for pid, _d, _f in _B.PRUEBAS]
+        impacto = {"grafo_ok": True, "impacto_hash": C.state_hash(conn),
+                   "seleccion": [t["id"] for t in tests]}
+        r = _TS.seleccionar_con_cache(tests, impacto, cur)
+        conn.commit()
+        return r["motivo"]
+    finally:
+        C.cerrar_sesion_escritura(conn)
+        C.checkpoint_cerrado(conn)
+
+
 def _correr_bateria(workers=1):
     """Serial por defecto; paralelo solo si el invocador lo pide (H1)."""
+    try:
+        _m = _poblar_cache_viva()
+        print(f"[PKG] cache de seleccion en vivo: {_m} (cache_access poblado)")
+    except Exception as _e:
+        print(f"[PKG] cache de seleccion en vivo NO poblada ({type(_e).__name__}: {_e}); la bateria corre igual")
     if workers and int(workers) > 1:
         import tgd_battery_parallel as _P
         return _P.pruebas_paralelas(int(workers))

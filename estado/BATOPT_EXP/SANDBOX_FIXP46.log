@@ -1,0 +1,4 @@
+[CONFORME] FINAL21 corrida 1: 36/110 por fallo ambiental de la corrida (validate sin veredicto en workers); corrida 2 identica: 109/110 ? los 3 casos muestreados pasan en aislamiento
+[CONFORME] unico fallo real de la corrida 2: P46 no aislado del registro vivo de ocupaciones (C6): su nodo A chocaba contra la ocupacion del tooling heredada en la copia; caso corregido eligiendo nodos fuera de todo conjunto vigente
+[CONFORME] P46 corregido en snapshot: A rc=0 persiste, B solapa rechazado con codigo, C disjunta rc=0 (nodos ADR-016/ADR-017 libres del registro vivo)
+BATERIA sandbox FIXP46: 2/2 conformes

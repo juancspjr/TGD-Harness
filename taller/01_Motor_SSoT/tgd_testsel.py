@@ -39,6 +39,8 @@ BATOPT F6 (2026-12-11): la poblacion crece a 108 (P46 ocupacion firmada);
 este parrafo re-clavea la cache para la nueva poblacion.
 BATOPT G (2026-12-11): la poblacion crece a 109 (P47 benchmarks derivados);
 este parrafo re-clavea la cache para la nueva poblacion.
+BATOPT B6 (2026-12-11): la poblacion crece a 110 (P48 cache viva poblada);
+este parrafo re-clavea la cache para la nueva poblacion.
 """
 
 ESTADOS = ("active", "probation", "retired")

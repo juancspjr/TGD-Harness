@@ -50,7 +50,10 @@ def _techo_amend_desde_ssot():
         return None
 
 
-LIMITES_POR_ARCHIVO = {"tgd_amend.py": 61440,
+# fanout 10 de amend: A2b/C1b (2026-12-11) sumaron dos imports estaticos
+# deliberados (tgd_delivery, tgd_jev_gate) para hacer visibles sus consumos;
+# 9 > 8 default abortaba la fundacion de un hijo fresco (medido en genesis).
+LIMITES_POR_ARCHIVO = {"tgd_amend.py": {"limite_tamano": 61440, "limite_fanout": 10},
                        # F6 (2026-12-11): ocupacion firmada en la pared
                        # (validacion + solape) deja el modulo en 61123B
                        # medidos; excepcion de tamano declarada.
@@ -81,7 +84,22 @@ LIMITES_POR_ARCHIVO = {"tgd_amend.py": 61440,
                        # F6 (2026-12-11): casos P44/P45/P46 en f11d lo dejan en
                        # 59269B medidos > techo default 57344B; excepcion
                        # declarada de tamano (exports se miden en el slice).
-                       "tgd_battery_f11d.py": {"limite_tamano": 62000}}
+                       # B6 (2026-12-11): P48 lo deja en 62364B/35 exports
+                       # medidos; excepcion declarada de ambos limites.
+                       "tgd_battery_f11d.py": {"limite_tamano": 66000, "limite_exports": 36},
+                       # A1 calidad (2026-12-11, plan adaptativo): techos
+                       # JUSTIFICADOS sin partir (decision del Propietario).
+                       # Medido: telemetry 57335B sobre el default 57344 (9B
+                       # de margen) y diagnostic_check 54209B (94.5%): ambos
+                       # son hubs transversales de responsabilidad unica
+                       # (telemetria del gate / diagnostico de checks) cuyo
+                       # corte a la fuerza dispersaria invariantes que hoy se
+                       # leen en un solo modulo. Techo definitivo declarado
+                       # con revision obligada si cualquier slice los toca y
+                       # supera el 98%: ahi la descomposicion se re-discute
+                       # con numeros nuevos, no por inercia.
+                       "tgd_telemetry.py": {"limite_tamano": 62000},
+                       "tgd_diagnostic_check.py": {"limite_tamano": 60000}}
 REF_RE = re.compile(r"(?:ADR|PDR)-\d{3}")
 
 

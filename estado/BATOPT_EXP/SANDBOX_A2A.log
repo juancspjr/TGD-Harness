@@ -1,0 +1,3 @@
+[CONFORME] uso real medido (AST): tgd_cycle_audit con 0 imports, 0 referencias string en codigo vivo (solo specs congeladas en raiz y documentos generados lo nombran); sin main; no es genesis-only
+[CONFORME] ensayo en copia: archivo borrado en la copia + amend contract_sync (el contrato desaparece del ancla) + validate --solo F09,CAP-MODULES,CAP-05 en la copia
+BATERIA sandbox A2A: ensayo-copia

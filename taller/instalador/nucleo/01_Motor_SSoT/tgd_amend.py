@@ -34,6 +34,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tgd_common as C
 import tgd_instrument_write as _iw125
 tgd_telemetry = _iw125.telemetry
+# A2b calidad (2026-12-11): consumo estatico de tgd_delivery (antes via
+# __import__ en dos sitios: invisible para el grafo de contratos). El modulo
+# solo importa tgd_common: sin ciclo posible (verificado por AST).
+import tgd_delivery
+import tgd_jev_gate
 
 # Fase 8 (ADR-019): la op de telemetría vive en tgd_telemetry.py (límite de
 # exports del contrato F13: este archivo estaba a 29 símbolos y la op no cabía
@@ -43,7 +48,7 @@ tgd_telemetry = _iw125.telemetry
 # Se re-exportan con * para conservar la API y el registro OPERACIONES.
 from tgd_amend_ops import *  # noqa: F401,F403
 
-OPERACIONES["delivery_insert"] = __import__("tgd_delivery").op_delivery_insert
+OPERACIONES["delivery_insert"] = tgd_delivery.op_delivery_insert
 OPERACIONES["criteria_supersede"] = __import__("tgd_capability_registry").op_criteria_supersede
 OPERACIONES["criteria_evidence_upsert"] = __import__(
     "tgd_capability_registry").op_criteria_evidence_upsert
@@ -485,7 +490,12 @@ def aplicar_spec(spec: dict, log=print, checkpoint_control=None):
     _iw125.preparar_cache(conn, cur, h0)
     # V17 (EVAL3/N6): el modelo de recibo externo nace por migración dentro
     # de la tx; las columnas viven en el diario deliverables (fuera del GSH).
-    __import__("tgd_delivery").preparar_schema_v17(conn)
+    tgd_delivery.preparar_schema_v17(conn)
+    # C1b calidad (2026-12-11): jev_receipts_v2 nace en la fundacion, no en la
+    # primera evaluacion JEV. Sin esto, un hijo fresco no tenia la tabla que
+    # TABLAS_DIARIO declara y la publicacion del manifiesto abortaba la
+    # genesis (V3_MANIFEST_PRELIM_FALLO, medido en REAL14). Idempotente.
+    tgd_jev_gate.preparar_schema(conn)
     snapshots_rollback = []
     try:
         # v15 entra DENTRO del try que hace conn.rollback(): ni DDL, metadatos,
