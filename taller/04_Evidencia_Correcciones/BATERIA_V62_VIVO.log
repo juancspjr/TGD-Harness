@@ -1,0 +1,3 @@
+[CONFORME] si el SSE de estado se corta, la chrome declara SIN VIVO con la hora y antiguedad de los datos (hace Xs, actualizado cada 5s) y el punto pasa a error; al volver cualquier mensaje de estado o actividad, la alarma se limpia sola
+[CONFORME] node --check en app.mjs; ensayo en copia del slice VIVO (lane frontend)
+BATERIA sandbox VIVO: 2/2 conformes

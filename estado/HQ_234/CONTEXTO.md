@@ -159,3 +159,15 @@ zip `27348763B` sha `37a412b9098de0e7285980e5addd07275a7a57882c5a8c499d5e7923d40
   validar VERDE rc=0 (12s), proceso con cotejo, desconocida 404, regen
   REGEN_OK (22s) y paquete FINAL35 completo por el boton (rc=0).
 - **Molde25 #2560**: overlay completo; genesis REAL31 73/73 (hijo c1c7fc93...).
+
+## Actualizacion 2026-12-12 (tarde 3) ? frescura total + limpieza completa (#2561-#2565)
+
+GSH vivo: `71a21c21553f125f3c7b5994119d3514a50110f1f064c07a15e396e902607c4a` (changeset 2565) ? validate **73/73 VERDE** ? paquete FINAL36
+**118/118 por el boton por script** (job rc=0) ? zip `27406893B` sha `7c9298aa1467e447708f0d57223fd0e9d8ed506a607cb7c55397667d47321afb`
+(posterior a molde26 #2565).
+
+- **BUILD #2561**: `/api/status` publica `ui_build`; la SPA recarga duro al cambiar el codigo UI (guardas foco/drawer/oculta), sin Ctrl+F5 manual. El no-store ya existia: el problema era la SPA viva.
+- **COBCACHE #2562**: cobertura cacheada por GSH exacta en el gateway. Medido en vivo: fria 1403ms, caliente 2ms (desde_cache=true). Nunca rancia: GSH nueva recalcula.
+- **VIVO #2563**: si el SSE se corta, la chrome declara SIN VIVO con hora y antiguedad de los datos; se limpia sola al reconectar.
+- **LIMPIEZA #2564**: el inventario de copias suma tgd_broker (412) y p28_/p29_ (medido 1762 totales, 101 de >=1d); ejecutada: 103 borradas. Solo TEMP, el proyecto no se toca. P42 ok.
+- **Molde26 #2565**: genesis REAL32 73/73 (hijo 21fc6a02...). FINAL36 via boton rc=0.

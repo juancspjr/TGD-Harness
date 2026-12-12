@@ -18,12 +18,12 @@ ANTES de hacer NADA:
 
 ## Estado vivo (medido al cierre 2026-12-12 tarde)
 
-- GSH `76a1bbf1a2e9ed71d45e1b68c3af6b4e6f33036d6df228931713523235e8faca`
-  (changeset 2560) · validate **73/73 VERDE** · batería **118/118** en el
-  paquete completo FINAL35.
-- Molde vigente: **molde25** (#2560, génesis REAL31 73/73). Zip instalable
-  listo en disco: `TGD_Audit_Package_v6.zip` (27.348.763 B, sha256
-  `37a412b9098d…`), posterior al último molde — `paquete_listo` en OK.
+- GSH `71a21c21553f125f3c7b5994119d3514a50110f1f064c07a15e396e902607c4a`
+  (changeset 2565) · validate **73/73 VERDE** · batería **118/118** en el
+  paquete completo FINAL36.
+- Molde vigente: **molde26** (#2565, génesis REAL32 73/73). Zip instalable
+  listo en disco: `TGD_Audit_Package_v6.zip` (27.406.893 B, sha256
+  `7c9298aa1467…`), posterior al último molde — `paquete_listo` en OK.
   Toda actualización de motor/frontend exige molde + reempaquetado.
 - Checklist del proceso (`01_Motor_SSoT\tgd_proceso.py`): incluye
   `paquete_listo`, `herencia_molde` (97/97) y **`cotejo_registro`** —
@@ -40,6 +40,10 @@ ANTES de hacer NADA:
   Auditoría declara reconstruibles visibles, total en BD (2.855+) y
   último hallazgo registrado. Nada se borró: la ventana es el límite
   pedido (600/paginación 60), no pérdida de datos.
+- **Sin caché vieja ni datos viejos**: `/api/status` publica `ui_build` y la
+  SPA recarga duro sola al cambiar el código (sin Ctrl+F5); la cobertura va
+  cacheada por GSH exacta (fría ~1,4 s, caliente 2 ms, nunca rancia); si el
+  SSE se corta, la chrome declara «SIN VIVO» con la antigüedad de los datos.
 - **Actualización automática y por script**: refresco suave cada 30 s en
   todas las vistas (con guardas: foco/drawer/pestaña) y panel
   «Mantenimiento por script» en la Vista Motor — botones validar,
@@ -49,8 +53,9 @@ ANTES de hacer NADA:
   `estado\HQ_234\AUDITORIA_FRONTEND_MODULOS.md`.
 - **Sandbox y limpieza**: el sandbox corre en copia antes de cada slice
   (esas copias en TEMP son su evidencia). La limpieza de copias viejas
-  es con `tgd_proceso.py --limpiar-copias` (umbral **≥1 día**); las del
-  día se limpian al cumplirlo. Los techos de tamaño/excepciones son
+  es con `tgd_proceso.py --limpiar-copias` (umbral **≥1 día**; inventario con
+  todos los prefijos propios —incl. `tgd_broker`, `p28_`, `p29_`— solo TEMP,
+  nunca el proyecto); las del día se limpian al cumplirlo. Los techos de tamaño/excepciones son
   **declarados por archivo** en `tgd_contract_scan.py` y F09 verifica
   cada módulo contra su techo declarado — excepción declarada no es
   pase silencioso (medido: 6 sobre el default, 6 declarados, 0 sin declarar).

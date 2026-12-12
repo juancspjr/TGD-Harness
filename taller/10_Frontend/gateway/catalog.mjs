@@ -511,6 +511,22 @@ export function constitution() {
   };
 }
 
+// Huella del codigo de la UI en disco (ADR-HQ-BUILD-RELOAD): si cambia, la
+// SPA recarga duro y importa los modulos nuevos sin Ctrl+F5 manual. Barata:
+// stat de los archivos del shell y las vistas, sin leer contenido.
+export function uiBuild() {
+  try {
+    const base = path.join(TALLER_ROOT, '10_Frontend', 'ui');
+    const archivos = ['index.html', 'app.mjs', 'api.mjs', 'ui.mjs'];
+    for (const f of readdirSync(path.join(base, 'views'))) if (f.endsWith('.mjs')) archivos.push(`views/${f}`);
+    const h = createHash('sha256');
+    for (const f of archivos.sort()) {
+      try { const st = statSync(path.join(base, f)); h.update(`${f}|${st.size}|${Math.round(st.mtimeMs)}\n`); } catch { h.update(`${f}|ausente\n`); }
+    }
+    return h.digest('hex').slice(0, 16);
+  } catch { return null; }
+}
+
 export function status(scope = 'parent') {
   const s = snapshot(scope);
   // JEV config gobernada (solo lectura, sin secretos): proveedor/modelo desde
@@ -520,7 +536,7 @@ export function status(scope = 'parent') {
   try { mj = Object.fromEntries(all(scope, "SELECT key, value FROM ssot_meta WHERE key IN ('JEV_PROVEEDOR','JEV_MODELO','JEV_ENDPOINT')").map((r) => [r.key, r.value])); }
   catch { mj = {}; }
   return {
-    ok: s.ok, scope, gsh: s.gsh, changesets: s.counts?.changesets,
+    ok: s.ok, scope, gsh: s.gsh, changesets: s.counts?.changesets, ui_build: uiBuild(),
     chain_seq: s.chain_head?.seq || null,
     checkpoints: s.counts?.checkpoints || null,
     jev: {

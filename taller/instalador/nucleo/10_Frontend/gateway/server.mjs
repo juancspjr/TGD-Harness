@@ -51,7 +51,16 @@ function runPythonDataset(args) {
       });
   });
 }
-function runPythonCobertura() {
+// Caché por GSH (ADR-HQ-COBERTURA-CACHE): el mapa de cobertura solo cambia
+// cuando cambia el estado gobernado; misma GSH = mismo mapa, sin recalcular
+// el subproceso Python. GSH distinta recalcula siempre (nunca rancio).
+let coberturaCache = { gsh: null, data: null };
+function runPythonCobertura(scope = 'parent') {
+  let gshKey = null;
+  try { gshKey = one(scope, "SELECT value FROM ssot_meta WHERE key='GLOBAL_STATE_HASH'")?.value || null; } catch { gshKey = null; }
+  if (gshKey && coberturaCache.gsh === gshKey && coberturaCache.data) {
+    return Promise.resolve({ ok: true, data: coberturaCache.data, desde_cache: true, gsh: gshKey });
+  }
   return new Promise((resolve) => {
     execFile(PYEXE, ['-B', path.join(TALLER_ROOT, '01_Motor_SSoT', 'tgd_cobertura.py'), '--json'],
       { cwd: TALLER_ROOT, timeout: 180000, env: process.env, maxBuffer: 16 * 1024 * 1024 }, (err, stdout, stderr) => {
@@ -59,7 +68,8 @@ function runPythonCobertura() {
         else {
           let data = null;
           try { data = JSON.parse(stdout); } catch { data = null; }
-          resolve({ ok: data !== null, data, error: data === null ? 'salida JSON invalida de tgd_cobertura' : null });
+          if (data !== null && gshKey) coberturaCache = { gsh: gshKey, data };
+          resolve({ ok: data !== null, data, desde_cache: false, gsh: gshKey, error: data === null ? 'salida JSON invalida de tgd_cobertura' : null });
         }
       });
   });
@@ -497,11 +507,12 @@ export function createServer() {
         return json(res, 200, { ok: true, scope: scopeOf(url), salud: r.data, benchmark: b.ok ? b.data : null, export_vigente: datasetVigente() }, origin);
       }
       if (p === '/api/cobertura') {
-        const c = await runPythonCobertura();
+        const scope = scopeOf(url);
+        const c = await runPythonCobertura(scope);
         if (!c.ok) return json(res, 503, { ok: false, code: 'COBERTURA_NO_DISPONIBLE', detalle: c.error }, origin);
         const _clases = {};
         for (const _d of Object.values(c.data.criterios || {})) _clases[_d.clase] = (_clases[_d.clase] || 0) + 1;
-        return json(res, 200, { ok: true, scope: scopeOf(url), resumen: c.data.resumen,
+        return json(res, 200, { ok: true, scope: scopeOf(url), desde_cache: !!c.desde_cache, resumen: c.data.resumen,
                                  criterios_por_clase: _clases,
                                  criterios_sin_runner: c.data.resumen?.criterios_sin_runner || [] }, origin);
       }

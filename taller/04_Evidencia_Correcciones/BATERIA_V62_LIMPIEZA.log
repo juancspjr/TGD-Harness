@@ -1,0 +1,4 @@
+[CONFORME] el inventario de copias del sandbox suma los prefijos propios medidos en TEMP que faltaban (tgd_broker 412 dirs, p28_/p29_ de las familias de bateria): de 1335 a 1762 copias inventariadas, 101 de >=1 dia; solo TEMP, el proyecto no se toca
+[CONFORME] P42 extendido en aislado ok=True con los prefijos nuevos (inventario/limpieza solo-viejas/cotejo intactos)
+[CONFORME] ensayo en copia del slice LIMPIEZA (lane motor, contract_sync)
+BATERIA sandbox LIMPIEZA: 2/2 conformes

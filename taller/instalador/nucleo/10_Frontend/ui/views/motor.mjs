@@ -86,7 +86,7 @@ export function mount(host) {
       fila('criterios clasificados', `${fmtInt(r.criterios || 0)} · sin runner (advertencia): ${esc((r.criterios_sin_runner || []).join(', ') || '—')}`),
       fila('criterios por clase', Object.entries(c.criterios_por_clase || {}).map(([k, v]) => `${k} ${fmtInt(v)}`).join(' · ') || 'sin clases'),
     ].join('');
-    if (cobState) cobState.textContent = 'mapa generado por tgd_cobertura';
+    if (cobState) cobState.textContent = c.desde_cache ? 'mapa de tgd_cobertura · caché por GSH (instantánea)' : 'mapa generado por tgd_cobertura';
   }).catch(() => {
     if (cobEl) cobEl.innerHTML = '<p class="tiny dim">cobertura no disponible; no se inventan números.</p>';
     if (cobState) state_text(cobState);

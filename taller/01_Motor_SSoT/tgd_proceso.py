@@ -32,7 +32,10 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tgd_common as C
 
-_PREFIJOS_COPIA = ("tgd_adversarial_", "tgd_snap_", "tgd_evid_")
+# Solo directorios TEMP con prefijo inequívoco del propio motor (medido
+# 2026-12-12: broker 412 y p28_/p29_ de las familias de batería quedaban
+# fuera del inventario; el proyecto nunca se toca, solo TEMP).
+_PREFIJOS_COPIA = ("tgd_adversarial_", "tgd_snap_", "tgd_evid_", "tgd_broker", "p28_", "p29_")
 _SKIP_DIRS = {"node_modules", ".git", "__pycache__", "target", "venv_juez", "venv", ".venv"}
 
 

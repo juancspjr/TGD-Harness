@@ -1,0 +1,4 @@
+[CONFORME] /api/status publica ui_build (huella stat del shell y las vistas); la SPA, al cambiar en los eventos de estado, recarga duro la pagina con las mismas guardas del refresco suave (foco/drawer/oculta) e importa los modulos nuevos sin Ctrl+F5 manual
+[CONFORME] el servidor UI ya enviaba Cache-Control no-store: el problema medido era la SPA viva con modulos ya importados; node --check en catalog.mjs y app.mjs
+[CONFORME] ensayo en copia del slice BUILD (lane frontend)
+BATERIA sandbox BUILD: 2/2 conformes

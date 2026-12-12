@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `76a1bbf1a2e9ed71d45e1b68c3af6b4e6f33036d6df228931713523235e8faca` · 325 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `71a21c21553f125f3c7b5994119d3514a50110f1f064c07a15e396e902607c4a` · 330 registros · 199 criterios verificables
 
 ## Índice
 
@@ -135,6 +135,7 @@
 | ADR-HQ-BATOPT-WORKERS | Bateria: workers por defecto cpu//2 (tope 4) en vez de 8/nucleos | accepted | 0 |
 | ADR-HQ-BENCHMARK-IMPACTO | Benchmark de impacto sin entrenar: declarado F1=0.5996 sobre n=157 con oro | accepted | 0 |
 | ADR-HQ-BENCHMARKS-DERIVADOS | Benchmarks derivados sin entrenar: patron, razonamiento y solape-proxy medidos | accepted | 0 |
+| ADR-HQ-BUILD-RELOAD | Recarga automatica al cambiar el codigo de la UI (ui_build en /api/status) | accepted | 0 |
 | ADR-HQ-C09-REWIRE | Rewire C09->C20: la deduplicacion declarada en #1117 se completa en los enlaces | accepted | 0 |
 | ADR-HQ-C4-MAPA | Mapa de criterios completo: 319 clasificados y 5 advertencia declarados informativos sin runner | accepted | 0 |
 | ADR-HQ-C4-MAPAFINO | Mapeo fino C4 completo: los 319 criterios clasificados, cero sin runner | accepted | 0 |
@@ -149,6 +150,7 @@
 | ADR-HQ-CHECK54-TREE | check_54 reusa el árbol AST cacheado (sin re-parsear el motor) | accepted | 0 |
 | ADR-HQ-CHECKPOINTS-PRELOAD | CHECKPOINTS: precarga única por verificar() (cobertura/artefactos/cuerpos/findings/rowids) | accepted | 0 |
 | ADR-HQ-CKPT-BISECT | Cobertura por bisect con excepcion de techo declarada | accepted | 0 |
+| ADR-HQ-COBERTURA-CACHE | Cobertura instantanea: cache por GSH en el gateway (nunca rancia) | accepted | 0 |
 | ADR-HQ-COBERTURA-MAPA | tgd_cobertura: el mapa modulo/check <-> casos se genera, no se afirma | accepted | 0 |
 | ADR-HQ-COBERTURA-RETIRO | Retiro de capability_coverage: tabla gobernada sin un solo escritor en el arbol | accepted | 0 |
 | ADR-HQ-COTEJO-REGISTRO | Cotejo unico cambio->registro en el proceso y limpieza de copias a >=1 dia | accepted | 0 |
@@ -163,6 +165,7 @@
 | ADR-HQ-DATASET-JEV-EXCL | Export sin el veneno JEV: las evaluaciones sin score quedan fuera, declaradas | accepted | 0 |
 | ADR-HQ-DATASET-REGISTRO | Cada version real del dataset queda registrada en ssot_meta al exportar | accepted | 0 |
 | ADR-HQ-DATASET-VISIBLE | Dataset visible en Auditoria: salud por fuente, conexiones para entrenar y exportacion versionada desde la UI | accepted | 0 |
+| ADR-HQ-DATOS-VIVOS | Alarma de datos viejos: SIN VIVO con antiguedad si el SSE se corta | accepted | 0 |
 | ADR-HQ-DELIVERY-ESTATICO | tgd_delivery adoptado: import estatico en amend (consumo visible en el grafo) | accepted | 0 |
 | ADR-HQ-DELTA-GOB | Gobernanza del delta de la negativa controlada de escritura | accepted | 0 |
 | ADR-HQ-DEPS-CLI | tgd_deps: dependencias superiores/inferiores/horizontales para el agente antes de la spec | accepted | 0 |
@@ -195,6 +198,7 @@
 | ADR-HQ-JEV-PERMANENTE | Configuracion JEV permanente: propuesta del Propietario consumida por la puerta | accepted | 0 |
 | ADR-HQ-JS-ANCLA | Ancla de dominio JS: el frontend entra a contracts (drift cazado por F09) | accepted | 0 |
 | ADR-HQ-JS-EXTRACTOR | Extractor JS stdlib en canary: items/imports/rutas + hash de superficie del frontend | accepted | 0 |
+| ADR-HQ-LIMPIEZA-COPIAS | Limpieza del sandbox completa: inventario con todos los prefijos propios en TEMP | accepted | 0 |
 | ADR-HQ-MEMO-RO | Memoización solo-lectura de hashes canónicos (snapshot + data_version) | accepted | 0 |
 | ADR-HQ-MICROTEST-FIX | Micro-test vivo: revisores en su fundación y E3c caza SQL en operación | accepted | 0 |
 | ADR-HQ-MODULO-RENAME | Nombre propio del check de escritura gobernada y reparación de arista | accepted | 0 |
@@ -221,6 +225,7 @@
 | ADR-HQ-MOLDE-SYNC-BATOPT23 | Molde23 nucleo resincronizado (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT24 | Molde24 nucleo resincronizado con patrones/totales/cotejo (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT25 | Molde25 nucleo resincronizado con actualizacion auto y acciones (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT26 | Molde26 nucleo resincronizado con build-reload/cobcache/vivo/limpieza (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT3 | Molde re-sincronizado tras Rust (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT5 | Molde re-sincronizado tras JEV-CFG/honestidad (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
@@ -1567,6 +1572,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** Tres funciones nuevas en tgd_dataset_health con CLI propio (--benchmark-patron/-razonamiento/-solape, json con --json): (1) patron: split temporal por first_seen_cs sobre formas activas; vacio=0, mas frecuente=0.0 y memoria=0.0 en el test (n=11: son formas nuevas no vistas en train ? la tarea sin extraccion es dura, y se declara). (2) razonamiento: siguiente tipo de paso con baselines frecuente (0.0121) y Markov-1 (1.0, n=331): la tuberia de auditoria considerada->evidencia->elegida->resultado es determinista, asi que el 1.0 mide la plantilla y no una capacidad transferible ? la salvedad queda en el docstring y en la salida. (3) solape: proxy declarado mientras el registro de ocupaciones acumula historia real ? pares consecutivos de changesets aplicados, etiqueta 'comparten nodo raro' (frecuencia train <=5%; con nodos ubicuos la prevalencia era 0.89 y no discriminaba: medido en prototipo y corregido antes de implementar): prevalencia 0.4 en 130 pares, siempre-disjunto y memoria en 0.6. Caso P47 (108->109, re-claveo G): las tres funciones corren en la copia y exigen el orden medido. Cuando las ocupaciones reales den etiqueta declaracion-contra-declaracion, el proxy se retira y queda registrado aqui por que.
 
+## ADR-HQ-BUILD-RELOAD — Recarga automatica al cambiar el codigo de la UI (ui_build en /api/status)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** El servidor UI ya enviaba Cache-Control no-store; el problema medido es otro: una SPA viva conserva los modulos ya importados y tras un cambio de codigo seguia ejecutando la version anterior hasta recargar a mano (verificado en la auditoria: la pesta?a mostraba 0 botones nuevos). Este slice publica ui_build en /api/status (huella por stat del shell y las vistas, barata de calcular) y la SPA, cuando la huella cambia en los eventos de estado, recarga duro la pagina - con las mismas guardas del refresco suave (foco en un campo, drawer abierto o pestana oculta lo impiden) - importando asi los modulos nuevos sin que nadie pida la actualizacion.
+
 ## ADR-HQ-C09-REWIRE — Rewire C09->C20: la deduplicacion declarada en #1117 se completa en los enlaces
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -1651,6 +1662,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** _no_cubiertos precuenta inicios ordenados y maximo prefijo de fines (bisect) en vez de any lineal por fila: defect_log 0,17 -> 0,02 s, equivalencia exhaustiva 300 trials sinteticos y problemas [] identicos (sha 4f53cda1...). El Propietario autorizo el 2026-12-09 aumentar el techo en vez de reescribir el modulo: tgd_checkpoints.py pasa a limite_tamano 60000 y limite_exports 72 en LIMITES_POR_ARCHIVO, con esta decision como nota F13.
 
+## ADR-HQ-COBERTURA-CACHE — Cobertura instantanea: cache por GSH en el gateway (nunca rancia)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** La Vista Motor tardaba segundos en pintar la cobertura porque cada visita reejecutaba tgd_cobertura por subproceso Python, aunque el mapa solo cambia cuando cambia el estado gobernado. Este slice cachea el mapa en el gateway indexado por la GSH viva leida de ssot_meta: misma GSH, mismo mapa, respuesta inmediata con desde_cache declarado; GSH nueva recalcula siempre, asi que la cache no puede quedar rancia por construccion. La vista rotula si el mapa viene de cache o recien calculado.
+
 ## ADR-HQ-COBERTURA-MAPA — tgd_cobertura: el mapa modulo/check <-> casos se genera, no se afirma
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -1734,6 +1751,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
 
 **Decisión.** La salud del dataset era un informe de terminal: nadie la veia en la superficie gobernada. Ahora Auditoria monta la seccion Dataset para entrenamiento con tres piezas verificables: (1) salud por fuente medida en vivo via /api/dataset (el motor tgd_dataset_health en solo lectura: specs unicas por sha, pasos con/sin, recibos, rechazos, patrones y el ruido total con su clase), (2) como se conecta cada fuente para post-entrenamiento (spec->resultado, razonamiento->hallazgo, recibos y rechazos enlazados a su spec por sha) con los conteos reales, y (3) boton de exportacion que crea la siguiente version depurada en estado/DATASET_vN via /api/dataset/export (el gateway invoca al motor; escribe solo en estado/, como las propuestas, y nunca en la BD gobernada). El endpoint de salud reutiliza datasetVigente() del manifiesto vigente (version, gsh, duplicadas, split temporal y rutas post-redaccion). Verificado: node --check en ambos archivos, la UI sirviendo audit.mjs nuevo desde disco con la seccion presente, y la logica de exportacion ya probada via motor en D3 (DATASET_v2 con dedup y rutas_post=0). El endpoint en vivo se confirma tras reiniciar el gateway con este codigo, declarado en la tarea.
+
+## ADR-HQ-DATOS-VIVOS — Alarma de datos viejos: SIN VIVO con antiguedad si el SSE se corta
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Con el refresco automatico, el riesgo nuevo es mostrar una foto vieja como si fuera viva cuando el canal SSE muere. Este slice declara la frescura en la chrome: si el stream de estado se corta, el punto pasa a error y el rail muestra SIN VIVO con la hora de los datos y su antiguedad en segundos (refrescada cada 5 s); cualquier mensaje de estado o actividad posterior limpia la alarma sola. Asi, una vista congelada se reconoce al instante y nunca se confunde con el estado vivo.
 
 ## ADR-HQ-DELIVERY-ESTATICO — tgd_delivery adoptado: import estatico en amend (consumo visible en el grafo)
 
@@ -1927,6 +1950,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** tgd_js_extract.py espeja el patron gobernado de los extractores Rust/Go (ADR-071): extraer(raiz) devuelve items (funcion/clase/constante/export/ruta /api/), aristas de import entre archivos del dominio, archivos_sha256 via el util comun y hash_superficie (kind:nombre@modulo). Las rutas se leen de los literales antes de blanquear (son las aristas hacia el gateway); los comentarios se blanquean (un fantasma en comentario no cuenta). Limitaciones declaradas en su docstring (plantillas por prefijo, imports dinamicos no numerados, sin JSX/TS). Se declara en canary CAP:EXTRACTOR_JS_STDLIB (probation, patron spec_2157) SIN ancla de dominio todavia: la activacion (meta DOMINIO_EXTRAER_RAICES con raiz 10_Frontend) es el slice siguiente, tras ver F09/OBS-2 en copia. Caso P50 (111->112): sintetico exacto + hash que cambia al mutar + frontend real de la copia (50 archivos, 3025 items, rutas /api/dataset). Techos declarados en este slice: tgd_battery 62000->63000 y tgd_battery_f11d 66000->69000 por el crecimiento medido de la bateria (68105B con P50).
 
+## ADR-HQ-LIMPIEZA-COPIAS — Limpieza del sandbox completa: inventario con todos los prefijos propios en TEMP
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** El inventario de copias temporales solo cubria tres prefijos (tgd_adversarial_/tgd_snap_/tgd_evid_): medido en TEMP quedaban fuera 412 directorios tgd_broker_* y los p28_/p29_ de las familias de bateria, que se acumulaban sin que nadie los viera ni los limpiara. Este slice suma esos prefijos al inventario de tgd_proceso (de 1335 a 1762 copias inventariadas, 101 de >=1 dia al medir): la limpieza sigue siendo solo TEMP >=1 dia via --limpiar-copias o el boton de la Vista Motor, y el proyecto jamas se toca.
+
 ## ADR-HQ-MEMO-RO — Memoización solo-lectura de hashes canónicos (snapshot + data_version)
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -2090,6 +2119,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
 
 **Decisión.** El nucleo de taller/instalador se re-sincroniza con el frontend vivo tras los slices AUTO (#2558: refresco suave cada 30s con guardas, ventana de Sesion ampliable 600->8000 y backup sin sha fijo; auditoria por modulo en estado/HQ_234/AUDITORIA_FRONTEND_MODULOS.md) y ACCIONES (#2559: whitelist /api/actions/* en el gateway - validar/proceso/limpiar/regen y paquete completo como job asincrono con estado - mas el panel Mantenimiento por script en la Vista Motor; verificadas en vivo: validar VERDE rc=0, proceso con cotejo, desconocida 404, regen REGEN_OK). Overlay completo del frontend vivo y el motor. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT31_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test ok, refuerzos VERDE, validate del hijo fresco 73/73 VERDE (gsh hijo c1c7fc934812...). Tras este changeset se genera el paquete completo (via la propia accion por script), que deja el zip instalable posterior a este molde con paquete_listo en OK. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
+
+## ADR-HQ-MOLDE-SYNC-BATOPT26 — Molde26 nucleo resincronizado con build-reload/cobcache/vivo/limpieza (hijo fresco 73/73, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor y el frontend vivos tras los slices BUILD (#2561: /api/status publica ui_build y la SPA recarga duro al cambiar el codigo, sin Ctrl+F5), COBCACHE (#2562: cobertura cacheada por GSH exacta en el gateway - fria 1403ms, caliente 2ms medidos - nunca rancia), VIVO (#2563: alarma SIN VIVO con antiguedad de datos si el SSE se corta) y LIMPIEZA (#2564: el inventario de copias del sandbox suma los prefijos propios tgd_broker y p28_/p29_ medidos en TEMP; 103 copias >=1d borradas ejecutando la limpieza, solo TEMP). Overlay completo del motor y el frontend vivos. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT32_REAL, nunca el hijo real): instalacion fresca rc=0, validate del hijo fresco 73/73 VERDE (gsh hijo 21fc6a02d7ae...). Tras este changeset se genera el paquete completo con la accion por script, que deja el zip instalable posterior a este molde con paquete_listo en OK. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
 
 ## ADR-HQ-MOLDE-SYNC-BATOPT3 — Molde re-sincronizado tras Rust (hijo fresco 72/72, sin encender hijos)
 

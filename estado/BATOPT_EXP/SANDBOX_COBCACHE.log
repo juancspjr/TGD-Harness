@@ -1,0 +1,4 @@
+[CONFORME] /api/cobertura cachea el mapa de tgd_cobertura por GSH: misma GSH devuelve el mismo mapa sin subproceso Python; GSH distinta recalcula siempre (nunca rancio) y la respuesta declara desde_cache
+[CONFORME] la Vista Motor rotula cache por GSH (instantanea) cuando viene de cache y recien calculado cuando no; node --check en server.mjs y motor.mjs
+[CONFORME] ensayo en copia del slice COBCACHE (lane frontend)
+BATERIA sandbox COBCACHE: 2/2 conformes

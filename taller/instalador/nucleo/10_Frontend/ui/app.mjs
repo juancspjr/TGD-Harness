@@ -32,6 +32,9 @@ const state = {
   loadSeq: 0,
   lastStatus: null,
   lastLoadAt: 0,
+  uiBuild: null,
+  streamOk: true,
+  streamDeadAt: 0,
 };
 
 const ctx = {
@@ -100,9 +103,11 @@ function renderChrome() {
     const on = b.dataset.scope === state.scope;
     b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', String(on));
   });
-  document.getElementById('live-dot').className = `dot ${state.lastStatus ? 'on' : ''}`;
+  document.getElementById('live-dot').className = `dot ${!state.streamOk ? 'err' : (state.lastStatus ? 'on' : '')}`;
+  const _horaDatos = state.lastLoadAt ? new Date(state.lastLoadAt).toLocaleTimeString() : '—';
+  const _hace = state.lastLoadAt ? `${Math.max(0, Math.round((Date.now() - state.lastLoadAt) / 1000))}s` : '—';
   document.getElementById('rail-status').textContent = state.lastStatus
-    ? `${getSimple() ? 'fuente' : 'SSoT'} ${shortHash(state.lastStatus.gsh, 8)} · ${state.lastStatus.at?.slice(11, 19) || '—'} · datos ${state.lastLoadAt ? new Date(state.lastLoadAt).toLocaleTimeString() : '—'}`
+    ? `${getSimple() ? 'fuente' : 'SSoT'} ${shortHash(state.lastStatus.gsh, 8)} · ${state.lastStatus.at?.slice(11, 19) || '—'} · datos ${_horaDatos}${state.streamOk ? '' : ` · SIN VIVO — hace ${_hace} (reconectando)`}`
     : 'conectando…';
 }
 
@@ -243,10 +248,16 @@ function startStream() {
   };
   state.stream = api.stream(state.scope, (st) => {
     state.lastStatus = st;
-    const dot = document.getElementById('live-dot');
-    if (dot) dot.className = 'dot on';
-    const rs = document.getElementById('rail-status');
-    if (rs) rs.textContent = `${getSimple() ? 'fuente' : 'SSoT'} ${shortHash(st.gsh, 8)} · ${st.at?.slice(11, 19) || '—'} · datos ${state.lastLoadAt ? new Date(state.lastLoadAt).toLocaleTimeString() : '—'}`;
+    state.streamOk = true; state.streamDeadAt = 0;
+    if (st.ui_build) {
+      if (state.uiBuild && st.ui_build !== state.uiBuild) {
+        state.uiBuild = st.ui_build;
+        const a = document.activeElement;
+        const dr = document.getElementById('drawer');
+        if (!document.hidden && !(a && ['INPUT', 'SELECT', 'TEXTAREA'].includes(a.tagName)) && !(dr && !dr.hidden)) { location.reload(); return; }
+      } else state.uiBuild = st.ui_build;
+    }
+    renderChrome();
     beat();
     if (state.snapshot?.ok && st.gsh && st.gsh !== state.snapshot.gsh) {
       if (!state._pendingReload) {
@@ -255,9 +266,11 @@ function startStream() {
       }
     }
   }, () => {
-    const dot = document.getElementById('live-dot');
-    if (dot) dot.className = 'dot err';
+    state.streamOk = false;
+    if (!state.streamDeadAt) state.streamDeadAt = Date.now();
+    renderChrome();
   }, (a) => {
+    state.streamOk = true; state.streamDeadAt = 0;
     window.__TGD_ACTIVITY__ = [...(window.__TGD_ACTIVITY__ || []).slice(-40), a];
     const el = document.getElementById('live-activity');
     if (el) el.textContent = `${a.method} ${a.path} · ${a.status}`;
@@ -341,6 +354,7 @@ async function boot() {
   await loadScope(state.scope, false);
   render();
   setInterval(softRefresh, 30000);
+  setInterval(() => { if (!state.streamOk && state.lastLoadAt) renderChrome(); }, 5000);
   setTimeout(() => {
     let onboarded = false;
     try { onboarded = localStorage.getItem('tgd.onboarded') === '1'; } catch { /* noop */ }

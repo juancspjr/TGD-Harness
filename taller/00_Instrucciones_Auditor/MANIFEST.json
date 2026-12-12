@@ -11,24 +11,24 @@
  ],
  "ssot": {
   "db_file": "02_Base_Datos/tgd_core.db",
-  "global_state_hash": "76a1bbf1a2e9ed71d45e1b68c3af6b4e6f33036d6df228931713523235e8faca",
+  "global_state_hash": "71a21c21553f125f3c7b5994119d3514a50110f1f064c07a15e396e902607c4a",
   "global_state_hash_def": "sha256 del dump canónico de las tablas gobernadas; debe coincidir con la línea GLOBAL_STATE_HASH de tgd_validate.py y con el ancla firmada de STATE_MANIFEST.json",
-  "db_file_sha256": "a7d02ae7df33fedd72717149ee5c968ff3450497aaf23b865b912182fa38bf28",
-  "db_file_bytes": 49225728,
+  "db_file_sha256": "257155f793c54162c33f3184cd5a18f635588bc0137a0da6c38800ce27ed63df",
+  "db_file_bytes": 49451008,
   "integrity_check": "ok",
   "transacciones": {
-   "aplicadas": 2407,
+   "aplicadas": 2412,
    "abortadas": 153
   },
   "guard_total": "147 disparadores BEFORE INSERT/UPDATE/DELETE sobre 18 tablas (14 gobernadas + 4 diarios: ssot_meta, changesets, views, defect_log) — ADR-015",
   "sello_procedencia": "PRAGMA application_id = 1413956659 (0x54474433, 'TGD3') — ADR-015",
   "manifiesto_firmado": "02_Base_Datos/STATE_MANIFEST.json · HMAC-SHA256 (ADR-015, NEW-02)",
   "tablas": {
-   "audit_findings": 2861,
+   "audit_findings": 2866,
    "audit_reasoning": 2145,
-   "audit_sessions": 3220,
+   "audit_sessions": 3230,
    "broker_events": 8,
-   "cache_access": 17,
+   "cache_access": 18,
    "cache_entries": 20,
    "capabilities": 23,
    "capability_checks": 31,
@@ -36,19 +36,19 @@
    "capability_edges": 43,
    "capability_modules": 80,
    "capability_ops": 46,
-   "changeset_outcome": 2478,
-   "changeset_spec": 2396,
-   "changesets": 2560,
+   "changeset_outcome": 2483,
+   "changeset_spec": 2401,
+   "changesets": 2565,
    "checkpoint_artifacts": 0,
-   "checkpoint_blocks": 6088,
-   "checkpoint_coverage": 6094,
+   "checkpoint_blocks": 6105,
+   "checkpoint_coverage": 6111,
    "contracts": 148,
    "criteria": 319,
    "debts": 118,
-   "decisions": 599,
-   "defect_log": 77677,
+   "decisions": 604,
+   "defect_log": 77823,
    "deliverables": 9,
-   "dependencies": 2064,
+   "dependencies": 2069,
    "domain_bindings": 50,
    "domain_literals": 72,
    "elements": 170,
@@ -56,8 +56,8 @@
    "exception_registry": 36,
    "figure_labels": 115,
    "flows": 115,
-   "graph_derivations": 283,
-   "impact_analyses": 60893,
+   "graph_derivations": 287,
+   "impact_analyses": 61837,
    "jev_evaluations": 13,
    "jev_receipts_v2": 192,
    "pattern_absorptions": 1,
@@ -71,7 +71,7 @@
    "system_pattern_usage": 26,
    "system_patterns": 92,
    "task_link_corrections": 3,
-   "tasks": 2377,
+   "tasks": 2382,
    "views": 26
   }
  },
@@ -973,8 +973,8 @@
   },
   {
    "ruta": "01_Motor_SSoT/tgd_proceso.py",
-   "bytes": 16812,
-   "sha256": "e0ab396fb753bfebca89e04fa11f199b73de7fcd70e39fa0a1265fd7e4aafb76"
+   "bytes": 17055,
+   "sha256": "785000161267138f2d98c93b7a77d1bd686abbbe36ffac47fb4d3ed3e278a370"
   },
   {
    "ruta": "01_Motor_SSoT/tgd_restore.py",
@@ -1533,18 +1533,18 @@
   },
   {
    "ruta": "02_Base_Datos/STATE_MANIFEST.json",
-   "bytes": 145668,
-   "sha256": "92f0d41e71c439bce48b213a38424dede7ed9eea6d398ede975f41d23864306e"
+   "bytes": 146187,
+   "sha256": "15734eb9c91a8ed89a66ffb2bf8d6485ea10ac14bdcc6d0b98823b52352b0c08"
   },
   {
    "ruta": "02_Base_Datos/tgd_core.db",
-   "bytes": 49225728,
-   "sha256": "a7d02ae7df33fedd72717149ee5c968ff3450497aaf23b865b912182fa38bf28"
+   "bytes": 49451008,
+   "sha256": "257155f793c54162c33f3184cd5a18f635588bc0137a0da6c38800ce27ed63df"
   },
   {
    "ruta": "02_Base_Datos/tgd_core.db-shm",
    "bytes": 32768,
-   "sha256": "e4cb07f6ef0ca07454b6886c94352bf1d0e0719c223c49b02019e25966d84ec7"
+   "sha256": "807d71cfb81402155d1583e2ec4fb2d60b1e6c8567f96be7721aadcee0a947fe"
   },
   {
    "ruta": "02_Base_Datos/tgd_core.db-wal",
@@ -1554,27 +1554,27 @@
   {
    "ruta": "03_Documentacion_Vistas/README.md",
    "bytes": 15999,
-   "sha256": "953a6fdc8ab4ce72b195da86faef8b8820aa909e9063391c382ffdf20f521b71"
+   "sha256": "072c774ba0e8ce4addf2a86df56aa70e6ce6f758addb8cd512db261d681badf3"
   },
   {
    "ruta": "03_Documentacion_Vistas/TGD_01_ADRs.md",
-   "bytes": 438059,
-   "sha256": "25699375c7557ddfa0f3241dd02dfb0db6b144de275f418fc6213f9c577ddaa4"
+   "bytes": 442898,
+   "sha256": "3f75b49dba8c393a7613a03ddb125b55475775c7bd62d80d3662da3dce0a7369"
   },
   {
    "ruta": "03_Documentacion_Vistas/TGD_02_PDRs.md",
    "bytes": 225023,
-   "sha256": "b98b847709fdfcbd76ad6e339ff8b6f85546b9ea607049813becb434a68fc0ac"
+   "sha256": "f276ea6876328f46daba41c4faca77daedbde8e5c685c7b7078348962ca1c1d7"
   },
   {
    "ruta": "03_Documentacion_Vistas/TGD_03_DFDs.md",
-   "bytes": 95921,
-   "sha256": "424e76d754dd047d814e73ed2060ff8a18b960591d4cc4a900ec5dd89b7681bc"
+   "bytes": 95919,
+   "sha256": "e5d1832b36e22dd61f1ff6380585979356874b97d7fe86c8eabd8a5f4e99152d"
   },
   {
    "ruta": "03_Documentacion_Vistas/TGD_07_SSoT_DB.md",
-   "bytes": 1021087,
-   "sha256": "ab76d956ca1b4d995ae33e051c7e5506f0baca2d09595bdd3988887bc6dfe09a"
+   "bytes": 1022157,
+   "sha256": "0e4be98c3d9d3594542536a40a9ad5a677854026c7684c2b005efaede17ef687"
   },
   {
    "ruta": "03_Documentacion_Vistas/mermaid/er_ssot.mmd",
@@ -2162,6 +2162,11 @@
    "sha256": "ec6ac541a115d1f2806313d6a8ce2ba36b0e8a817935ce10142fcaa32220d572"
   },
   {
+   "ruta": "04_Evidencia_Correcciones/BATERIA_V62_BUILD.log",
+   "bytes": 518,
+   "sha256": "e3f8f6c9945e1e2ec8ac406ba9b97dd63cb070bb07def8f64281eb758fb02914"
+  },
+  {
    "ruta": "04_Evidencia_Correcciones/BATERIA_V62_C1.log",
    "bytes": 459,
    "sha256": "88af4bea60572120a22a50574d64874b30eb07343c25169e47644378c632a8d3"
@@ -2205,6 +2210,11 @@
    "ruta": "04_Evidencia_Correcciones/BATERIA_V62_COB.log",
    "bytes": 502,
    "sha256": "9bec90db61a15fb96661f69b01c010c5fc3e1d19b911c39c2676c6231274822b"
+  },
+  {
+   "ruta": "04_Evidencia_Correcciones/BATERIA_V62_COBCACHE.log",
+   "bytes": 462,
+   "sha256": "a438b72bea3850ed738344fd17abb2f76fa6fce7c7f91cdc596fab4bad8c71f6"
   },
   {
    "ruta": "04_Evidencia_Correcciones/BATERIA_V62_COTEJO.log",
@@ -2502,6 +2512,11 @@
    "sha256": "84d0d52469c1772af6c40d2d283200e2ee8f6da39bb85c63ec95b85951ea523f"
   },
   {
+   "ruta": "04_Evidencia_Correcciones/BATERIA_V62_LIMPIEZA.log",
+   "bytes": 486,
+   "sha256": "a686a90550f20c8b20fa065ff0a6f74e0f4aae6f0c71f417ab9fe7dc63fa71e8"
+  },
+  {
    "ruta": "04_Evidencia_Correcciones/BATERIA_V62_MICROTEST.log",
    "bytes": 411,
    "sha256": "0ce3e497433f8732b4bb07ce36098b5bab2da0a3d84fff00c94680631962afe4"
@@ -2605,6 +2620,11 @@
    "ruta": "04_Evidencia_Correcciones/BATERIA_V62_MOLDE_BATOPT25.log",
    "bytes": 450,
    "sha256": "d32a283344d7aa7e81ffc831a2c8df3fdda1be6bf8a7f761346968cf8e0adc75"
+  },
+  {
+   "ruta": "04_Evidencia_Correcciones/BATERIA_V62_MOLDE_BATOPT26.log",
+   "bytes": 516,
+   "sha256": "46e9604b6fb57fa0f1d5f17dbbc3971bb3c2afc4fbbf2925d0c58801a0831535"
   },
   {
    "ruta": "04_Evidencia_Correcciones/BATERIA_V62_MOLDE_BATOPT3.log",
@@ -2825,6 +2845,11 @@
    "ruta": "04_Evidencia_Correcciones/BATERIA_V62_UI4.log",
    "bytes": 550,
    "sha256": "ae6f7de83184aface72a664c29480761ca4e0f29b0f8ce41a9f203153c861f8c"
+  },
+  {
+   "ruta": "04_Evidencia_Correcciones/BATERIA_V62_VIVO.log",
+   "bytes": 360,
+   "sha256": "7b8d8cfe41ef4eef987d2089b2f11f3d9d3ddb08d4326d48635d3f2eb85f302a"
   },
   {
    "ruta": "04_Evidencia_Correcciones/BATTERY_1045.log",
@@ -3773,13 +3798,13 @@
   },
   {
    "ruta": "04_Evidencia_Correcciones/D5_EVIDENCIA.jsonl",
-   "bytes": 672440,
-   "sha256": "b51f5532cda6dfcf63cc9532ec81d925150271bfaf44590b6ffa349c92d63f5a"
+   "bytes": 673845,
+   "sha256": "00a233256d334c14582209253c956cae0d3b6abf46d73cb176970e3c456df95f"
   },
   {
    "ruta": "04_Evidencia_Correcciones/D5_ROOT.json",
-   "bytes": 2157911,
-   "sha256": "5d20872b5d353742c222a38939dfb4631eff0214bdb46e3c5a5104774ae8a753"
+   "bytes": 2163417,
+   "sha256": "89575168a8994a77a577b30c7a425b0dec5318401fcd1a46fc20ef686a52f43a"
   },
   {
    "ruta": "04_Evidencia_Correcciones/DOMINIO_GENERICO_222/criterios_estado.json",
@@ -6993,8 +7018,8 @@
   },
   {
    "ruta": "04_Evidencia_Correcciones/onboarding/TGD_Core_Evolution.zip",
-   "bytes": 643550,
-   "sha256": "f6c275ec7fd00d275bb740564d6045c1e283407f653515c9f279f262bdcd0787"
+   "bytes": 643676,
+   "sha256": "69f5aee705d1a08796dbc79c6e4523c40366034c5de6cdd6f42a14d1fc86bb61"
   },
   {
    "ruta": "04_Evidencia_Correcciones/onboarding/log_microtest_onboardeado.txt",
@@ -7589,7 +7614,7 @@
   {
    "ruta": "04_Evidencia_Correcciones/tgd_logs_v7_5/01_validate_VERDE.log",
    "bytes": 26892,
-   "sha256": "2bbf333a5791922bd9d1223f4669fae4cdc6a82763b9fe74168ba38118cf63a6"
+   "sha256": "011e57e77b9e7ea49b326badc5f3cb13bacdb1fe662aad5c510a56487726bbaa"
   },
   {
    "ruta": "04_Evidencia_Correcciones/tgd_logs_v7_5/02_dict_check_VERDE.log",
@@ -7599,17 +7624,17 @@
   {
    "ruta": "04_Evidencia_Correcciones/tgd_logs_v7_5/03_ataques_cerrados_C5b_PROTOCOLO.log",
    "bytes": 27138,
-   "sha256": "539f16dc1691e938ee443962ea379e84eb5f86c0fb11ac3876c1919c06c85664"
+   "sha256": "f9ea0119b7fe67bbcca1c54d97b641849354f7c784f2495a54ae3b9c71b44019"
   },
   {
    "ruta": "04_Evidencia_Correcciones/tgd_logs_v7_5/03_ataques_cerrados_D1_NEW-C.log",
    "bytes": 26848,
-   "sha256": "a04cc9fbc290c13b6e6deab137674f1fca4f208faae92a2ecbe6a97ecc08daf9"
+   "sha256": "4aeca7aba2406531f30c739d85d0690025ef614cc99c9209eb08dd1546889b49"
   },
   {
    "ruta": "04_Evidencia_Correcciones/tgd_logs_v7_5/03_ataques_cerrados_S1_NEW-D.log",
    "bytes": 26878,
-   "sha256": "99247282f6a8d822eb4517079f767a675a03d96f8d502f29d665981dd55f54c5"
+   "sha256": "0eae1a3c909fe39e9559957be489efb7a2f228a2480c9193a4e91710ff333483"
   },
   {
    "ruta": "04_Evidencia_Correcciones/tgd_logs_v7_5/03_contract_verify.log",
@@ -7619,22 +7644,22 @@
   {
    "ruta": "04_Evidencia_Correcciones/tgd_logs_v7_5/05_fase_f_vaciador_evolutivo.log",
    "bytes": 1535,
-   "sha256": "11ac6ea841796ab20fc5a6b51adf7c3add845a9619e54780d7e86dc22469b921"
+   "sha256": "8f906fb852c52d3536a752a504721909bbab35e9718aa5f16045081be03b3d13"
   },
   {
    "ruta": "04_Evidencia_Correcciones/tgd_logs_v7_5/11_pruebas_activas_v7_5.json",
-   "bytes": 59390,
-   "sha256": "64a7e9ad5cb708a58289bcca87aa5918595bdf30d6d9296fe5cb127403c7cc72"
+   "bytes": 59508,
+   "sha256": "66ef477a0b28b03a682b58cf0bdd953f13538a00f72d65eacb4a0a0bc5e5c384"
   },
   {
    "ruta": "04_Evidencia_Correcciones/tgd_logs_v7_5/11_pruebas_activas_v7_5.log",
-   "bytes": 32535,
-   "sha256": "263c722e3ad17cd148ad3d7b2a5643c96d56698bf779d89f4ea319c231d7777d"
+   "bytes": 32660,
+   "sha256": "03f367943a77f4bfc115de968e78ce9d70a1a153ffcdc17d28f530e4b980d172"
   },
   {
    "ruta": "04_Evidencia_Correcciones/tgd_logs_v7_5/12_validate_final_publicado.log",
    "bytes": 26892,
-   "sha256": "8a5b2281a4081b7a8a095bdc88d7d0712cd06bc60e9d02310d53e19c84ac6053"
+   "sha256": "c30f28a1c486175d6132591b320a294bd0776ac3c2182ec72b55075789ca697e"
   },
   {
    "ruta": "04_Evidencia_Correcciones/tgd_logs_v7_5/D7_00_linea_base_bateria.log",
@@ -7699,7 +7724,7 @@
   {
    "ruta": "04_Evidencia_Correcciones/tgd_logs_v7_5/p29_f16_bateria.log",
    "bytes": 1591,
-   "sha256": "6045623d6090c5a7a77287b7ff5979c2cd267bb7c15bb3cb5e8552f09185aa48"
+   "sha256": "aca5bf29850f0a42c85257a459ec0cdc683a9f27d2259e1a700525eef60e7fc1"
   },
   {
    "ruta": "05_Documentacion_Proyecto/PROYECTO_ADR-048.md",
@@ -7724,7 +7749,7 @@
   {
    "ruta": "05_Documentacion_Proyecto/TGD_ESTADO_CAPACIDADES.md",
    "bytes": 27820,
-   "sha256": "dc1129e65548c1a410d76a42e9aa19dfee412fe342eb73319b28711198f424d8"
+   "sha256": "0a646ee75b7971c15919dbdd2bd424ac962c0e9362a243be7080dc21f11bfd42"
   },
   {
    "ruta": "05_Documentacion_Proyecto/VERIFICACION_ADR-048.md",
@@ -8843,8 +8868,8 @@
   },
   {
    "ruta": "10_Frontend/gateway/catalog.mjs",
-   "bytes": 27615,
-   "sha256": "c4fefdf2aca1049e74571ccd90ddf00d1c3b71197e41758bf1b80b1a84712864"
+   "bytes": 28438,
+   "sha256": "72c2bd9c325678c44b9efae50ec9dc59cddab4eccf6dcb990de7427b9346b6dc"
   },
   {
    "ruta": "10_Frontend/gateway/db.mjs",
@@ -8893,8 +8918,8 @@
   },
   {
    "ruta": "10_Frontend/gateway/server.mjs",
-   "bytes": 41610,
-   "sha256": "d379f2ae64387b27cd61f4494b8f0f4aff267ea6008d1d7ab21c3f670a58de55"
+   "bytes": 42424,
+   "sha256": "60767bc3cc7b6a5813740fdb9b70e3baf821000b9c8fb89c2529bda72d872ecf"
   },
   {
    "ruta": "10_Frontend/gateway/session.mjs",
@@ -9018,8 +9043,8 @@
   },
   {
    "ruta": "10_Frontend/ui/app.mjs",
-   "bytes": 16495,
-   "sha256": "d2515f8fda39315743704882458f0748a0a874e9a6e732bb71b5676484755394"
+   "bytes": 17088,
+   "sha256": "2d17f4f6d258e9694789217b66340ce53af13b1477be3c594ef4c5d86140f8ee"
   },
   {
    "ruta": "10_Frontend/ui/assets/guides/atlas-after.png",
@@ -9188,8 +9213,8 @@
   },
   {
    "ruta": "10_Frontend/ui/views/motor.mjs",
-   "bytes": 10437,
-   "sha256": "cfbe0ff8bbcd4a9ddf2053f45b56224384a697ea975366426fad675bc32ad5ed"
+   "bytes": 10512,
+   "sha256": "73d509480c9e6f22beb2a82d3e5d43e4e758a95db8555d8d2178634f196807d6"
   },
   {
    "ruta": "10_Frontend/ui/views/registry.mjs",
@@ -9209,7 +9234,7 @@
   {
    "ruta": "AGENTS.md",
    "bytes": 6110,
-   "sha256": "b5554c247fd00c516b031b0e1e11e5f4e6eeafe1c04a7872ba624534026c5096"
+   "sha256": "2a03ebf103ef3af92b5d450823d5affc285f7ace2e0d5f793f36a3b41dcd3ded"
   },
   {
    "ruta": "CANDIDATOS_V_NEXT.json",
@@ -9978,8 +10003,8 @@
   },
   {
    "ruta": "instalador/nucleo/01_Motor_SSoT/tgd_proceso.py",
-   "bytes": 16812,
-   "sha256": "e0ab396fb753bfebca89e04fa11f199b73de7fcd70e39fa0a1265fd7e4aafb76"
+   "bytes": 17055,
+   "sha256": "785000161267138f2d98c93b7a77d1bd686abbbe36ffac47fb4d3ed3e278a370"
   },
   {
    "ruta": "instalador/nucleo/01_Motor_SSoT/tgd_refuerzos.py",
@@ -10388,8 +10413,8 @@
   },
   {
    "ruta": "instalador/nucleo/10_Frontend/gateway/catalog.mjs",
-   "bytes": 27615,
-   "sha256": "c4fefdf2aca1049e74571ccd90ddf00d1c3b71197e41758bf1b80b1a84712864"
+   "bytes": 28438,
+   "sha256": "72c2bd9c325678c44b9efae50ec9dc59cddab4eccf6dcb990de7427b9346b6dc"
   },
   {
    "ruta": "instalador/nucleo/10_Frontend/gateway/db.mjs",
@@ -10438,8 +10463,8 @@
   },
   {
    "ruta": "instalador/nucleo/10_Frontend/gateway/server.mjs",
-   "bytes": 41610,
-   "sha256": "d379f2ae64387b27cd61f4494b8f0f4aff267ea6008d1d7ab21c3f670a58de55"
+   "bytes": 42424,
+   "sha256": "60767bc3cc7b6a5813740fdb9b70e3baf821000b9c8fb89c2529bda72d872ecf"
   },
   {
    "ruta": "instalador/nucleo/10_Frontend/gateway/session.mjs",
@@ -10563,8 +10588,8 @@
   },
   {
    "ruta": "instalador/nucleo/10_Frontend/ui/app.mjs",
-   "bytes": 16495,
-   "sha256": "d2515f8fda39315743704882458f0748a0a874e9a6e732bb71b5676484755394"
+   "bytes": 17088,
+   "sha256": "2d17f4f6d258e9694789217b66340ce53af13b1477be3c594ef4c5d86140f8ee"
   },
   {
    "ruta": "instalador/nucleo/10_Frontend/ui/assets/guides/atlas-after.png",
@@ -10733,8 +10758,8 @@
   },
   {
    "ruta": "instalador/nucleo/10_Frontend/ui/views/motor.mjs",
-   "bytes": 10437,
-   "sha256": "cfbe0ff8bbcd4a9ddf2053f45b56224384a697ea975366426fad675bc32ad5ed"
+   "bytes": 10512,
+   "sha256": "73d509480c9e6f22beb2a82d3e5d43e4e758a95db8555d8d2178634f196807d6"
   },
   {
    "ruta": "instalador/nucleo/10_Frontend/ui/views/registry.mjs",
@@ -11073,7 +11098,7 @@
   }
  ],
  "agents_md": {
-  "sha256": "479302539edf0747515d19e96c0d259dd30f68dbc4dd7296ee37ff2e0b1e664f",
+  "sha256": "bd13edce9bfe146b51bdc1f106624552b9671344e0c373f58422c628b8c7c6b2",
   "bytes": 6110,
   "regla": "reescribir AGENTS.md sin re-firmar = ROJO (ADR-015 §7)",
   "fecha": "2026-12-12"
