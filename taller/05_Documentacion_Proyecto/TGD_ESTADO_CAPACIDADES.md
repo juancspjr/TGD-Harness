@@ -8,9 +8,9 @@ archivo vive fuera del conjunto anclado del manifiesto (no es publicación).
 ## Anclas de esta generación (B.5)
 
 - **GSH del estado documentado**: `3ddfb2e3d670b3ab18a334c681539263686a1f2a9dc047f6684e43b030c8c824`
-- **firma HMAC del manifiesto vigente**: `59eb18bb099b614dd621754683a00913b14c61b45ed4645b1d97e42b8acb13f3`
+- **firma HMAC del manifiesto vigente**: `6252b5af7fee0313ad92d75413ff52c2027f749bf25845b221aac107a47160e8`
 - **changeset máximo**: #2552 · **fecha del estado** (ts de ese changeset, derivada de la base): 2026-12-12 14:22:51
-- **digest de esta generación**: `883cbdec471fcd9bd961ea0bde4d8103bb88742d10ebbdfd9313250cee3c4d2d`
+- **digest de esta generación**: `a4da26381f8377d6e3768df3ee33c06b766a156e00cc2028aec3814b9c53759a`
 
 Si el GSH de arriba difiere del GSH vigente (SELECT value FROM ssot_meta WHERE
 key='GLOBAL_STATE_HASH'), este documento está STALE: regenerarlo con el comando
@@ -34,7 +34,7 @@ y auditar el diff con el criterio F18-REGIMEN (abajo).
 | CAP-PUERTA | Puerta de enmienda (SSoT tipado) | CONSTRUIDO | `271a612c75b44c9e…` |
 | CAP-PREFLIGHT | Carril A · pared de preflight (R1-R10) | CONSTRUIDO | `ddc23fd4b4dbfd8d…` |
 | CAP-BROKER | Carril B · bóker de herramientas declaradas | CONSTRUIDO | `1fbc6c77449cce16…` |
-| CAP-AUDITORIA | Carril C · auditoría nativa (38 checks + diario) | CONSTRUIDO | `fe7755fdd5eda92d…` |
+| CAP-AUDITORIA | Carril C · auditoría nativa (38 checks + diario) | CONSTRUIDO | `dee4230b5f15065c…` |
 | CAP-FORMAS | Carril D · registro de formas canónicas (ADR-027) | CONSTRUIDO | `2e395b8262a5c257…` |
 | CAP-MEMORIA | Memoria evolutiva (bóveda + núcleo hijo) | CONSTRUIDO | `a790d782c85499bd…` |
 | CAP-SANDBOX2 | Sandbox² (certificado de convergencia A==B) | CONSTRUIDO | `a3fc6ea9d2b94869…` |
@@ -100,13 +100,13 @@ digest_fuente: 1fbc6c77449cce1605d929da5bc2900d39c3df06bab7328828df6134c5798888
 - **evidencia** (hechos de la base, cotejo runnable):
   - tgd_validate.py · contrato AST anclado · hash 00f3a6d0f34d…
   - tgd_checks_v2.py · contrato AST anclado · hash 008c1d600e8b…
-  - filas del diario del juez: 77312
+  - filas del diario del juez: 77458
   - sesiones de auditoría: 3204 · hallazgos: 2853 · razonamientos: 2145
   - ADR-024 «Diario de auditoría nativo (SCHEMA_V7): el diagnóstico vive en la base, EAGER, con hash de evidencia anclable» — accepted
   - cotejo: python3 01_Motor_SSoT/tgd_validate.py → VEREDICTO: VERDE — 38/38
 - **qué falta**: nada bloqueante; la cifra de checks crece por fase (asertos de batería dinámicos, D-05)
 - **qué la cerraría de verdad**: cerrada; el ROJO con desviación grave abierta es conducta (check 37 HONESTY)
-digest_fuente: fe7755fdd5eda92d7f7c4853f27b39ce05bb3e8ab9b47ce1b9f594f6ba3ee64c
+digest_fuente: dee4230b5f15065cc412da6b9eb93b674287b1a1042b3c7e3ac36f0dff9b5255
 
 ### CAP-FORMAS · Carril D · registro de formas canónicas (ADR-027) — CONSTRUIDO
 

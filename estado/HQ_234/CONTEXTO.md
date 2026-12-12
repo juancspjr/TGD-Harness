@@ -1,0 +1,112 @@
+# Contexto para la siguiente sesión · estado al cierre de los Ciclos 1–5
+
+Fecha: 2026-12-12 · GSH vivo: `3ddfb2e3d670b3ab18a334c681539263686a1f2a9dc047f6684e43b030c8c824`
+(validate **73/73 VERDE**, batería por paquete completo **118/118** en FINAL33,
+zip instalable vigente en disco). Este documento + `HANDOFF_234.json` +
+`PLAN_ADAPTATIVO_CALIDAD.md` son el contexto de arranque. Léelos en ese orden.
+
+## Estado certificado (medido, no afirmado)
+
+- Motor vivo == núcleo en 97/97 módulos; frontend vivo == núcleo.
+- Paquete listo: `C:\Users\juancarlos\TGD\TGD_Audit_Package_v6.zip`
+  (27.241.827 B, sha256 `15eed63197fb4b03e0f9742919bbefab117db5cfc5075cbccece182cdc008fc8`),
+  posterior al último molde (#2552). `tgd_proceso` paso 17 en OK.
+- Dataset vigente registrado: `DATASET_v8` en `ssot_meta` (dataset:DATASET_v8).
+- JEV: proveedor openrouter, modelo typesafe/jev-1.14, llave solo en entorno
+  (la sesión de trabajo la tiene en `OPENROUTER_API_KEY`); `/api/status`
+  publica `fuente_llave`.
+- Pila activa: lanzador `start.mjs` (UI 7431 / gateway 7433); verificar
+  puertos antes de asumir (los PID cambian al reiniciar).
+
+## Qué se completó (por la puerta, con sandbox en cada slice)
+
+- **Ciclo 0–1**: diagnóstico F0 → cierre LAW_CONFLICT por sustitución (#2185);
+  techos justificados sin partir (#2229); huérfano `tgd_cycle_audit` retirado
+  (#2230); `tgd_delivery` adoptado con import estático (#2231).
+- **Ciclo 2**: mapa de cobertura `tgd_cobertura` (P49); extractor JS canary
+  (P50) + ancla de dominio en contracts (#2268, deriva cazada por F09);
+  check_54 automático total sobre el árbol vivo — 157 examinados, `.py` por
+  AST y `.mjs/.js` textual H1/H2/H9 (#2269); whitelist asegurada en fundación
+  (#2270, génesis REAL21 verde tras REAL19/20 rojas cazadas).
+- **Ciclo 3 datos**: `jev_receipts_v2` = diario con guard total (#2228);
+  `capability_coverage` retirada con migración v18 (#2286, génesis sin ella);
+  caché de selección poblada en vivo (P48, `cache_access` ya no es 0);
+  `checkpoint_artifacts` declarada dormida por diseño (#2542, escritor vivo).
+- **Ciclo 4 gobernanza histórica**: ventana pre-firma B2 (#2376, 219
+  decisiones / 205 ejemplos marcados); arbitraje a **0 pendientes** ×2 tandas;
+  **110 revisiones manuales B3 con JEV** (102 REPRODUCIDO / 3 REFUTADO /
+  5 TECHO) vía `finding_revision` (los originales sellados quedan intactos:
+  la revisión nace como hallazgo nuevo enlazado); excepción pre-firma vigente.
+- **C4 completo**: 319 criterios clasificados (101 emisor / 70 cotejo /
+  80 histórico / 34 normativo / 34 dominio), **sin_runner = 0** centinela P54;
+  **check 73 SUPERSEDE-MISSING** con runner real que cazó y reparó 4
+  inconsistencias históricas (#2463, P56).
+- **Ciclo 5 superficie**: Vista Motor (08) + `/api/cobertura` verificados en
+  vivo; «Patrones del vault» (30) vs «Formas operacionales» (92) separados;
+  rutas files/write|delete documentadas como guardia 405 deliberada (el
+  retiro quedó refutado por medición); registro `dataset:<v>` en ssot_meta;
+  telemetría de familias real por caso; README regenerado por script desde BD.
+- **Solape real (C6 madurado)**: el proxy por nodo raro fue **eliminado por
+  decisión del Propietario**; `benchmark_solape_real` mide declaración contra
+  declaración (P55). Hoy: 43 declaraciones, 2 pares (motor, frontend),
+  prevalencia de duros observada = 0.
+- **Patrones**: 12 formas GOBERNANZA analizadas; 10 absorbidas tal cual,
+  2 `--suffix` corregidas a su uso real (#2538). Formas de ops nuevas siempre
+  se registran en su propio slice (lección FORMS/FORMS2).
+- **Molde**: molde23 (#2552) es el vigente; toda actualización de motor o
+  frontend exige overlay + génesis fresca + slice de molde + **reempaquetado**
+  (el zip debe nacer posterior al último molde o `paquete_listo` marca
+  PENDIENTE). El título del molde ahora se **calcula** (`N_MOLDE`) y hay
+  guarda anti-duplicado en el script patrón `govern_molde23.py`.
+
+## Pendiente declarado (no escondido)
+
+1. **Variedad multi-actor del solape**: solo hay 2 pares (actor, lane) reales
+   — el mismo agente con lanes motor/frontend. Un segundo actor real (otra
+   sesión en paralelo) daría duros observados; no se fabrica variedad falsa.
+   El tooling ya acepta `lane` y `ocupacion_conjunto` por slice.
+2. **Mapeo fino residual**: los 74 bloqueantes nominales ya quedaron
+   clasificados por el mapa (la clase es el mapeo); construirles runner
+   nominal propio solo tiene sentido caso a caso con especificación, no por
+   lote. El centinela P54 obliga a declarar cualquier criterio nuevo.
+3. **Diferidos por orden expresa del Propietario** (reactivar solo con orden):
+   encender el hijo real (`C:\Users\juancarlos\TGD_NUEVO_PROYECTO`, llave en
+   custodia `TGD_CUSTODIA\hijo_TGD_NUEVO_PROYECTO_20261211\`), drill de
+   custodia H-G5, triage del git-tree sucio (~7.600 entradas fuera de `taller/`).
+4. **Hijos existentes no heredan solos**: cada hijo conserva su motor/GSH;
+   solo nacen actualizados los hijos nuevos desde el molde.
+
+## Playbook operativo (lo que funciona, medido)
+
+- **Puerta**: todo cambio en `taller/` por `tgd_preflight.py → tgd_amend.py
+  --expect-hash <GSH vivo>`; un slice = una preocupación; sandbox en copia
+  (snapshot de batería o copia manual si el snapshot rechaza la base
+  editada-sin-gobernar: `FIXTURE_BASE_SUCIA` es esperado en ese caso).
+- **Tooling de gobierno**: `estado/SPECS_V62/govern_slice.py` (build_spec con
+  ocupación automática lane/conjunto por cfg, `extra_ops`, `capability`,
+  `supersedes_decision`) + `govern_generic.py <cfg.json>` +
+  `estado/BATOPT_EXP/rehearsal_generic.py <cfg>` para el ensayo en snapshot.
+  Scripts de molde en `estado/BATOPT_EXP/govern_molde*.py` (título calculado).
+- **Trampas ya cazadas** (no repetir): títulos de decisión duplicados
+  (cuatro casos: siempre sustitución, nunca renombrado); logs de batería
+  reutilizados (nombre nuevo por intento); techo de exports/tamaño de
+  `tgd_battery_f11d` y `tgd_amend_ops` (sube por caso nuevo: declararlo en el
+  mismo slice); ola PATTERN tras editar `tgd_amend.py`/`tgd_amend_ops.py`
+  (árbitro en copia → vivo → regen); snapshot rechaza bases editadas sin
+  gobernar cuando cambia el dump de TABLES.
+- **Cierre de ciclo**: molde (overlay+ génesis) → paquete completo
+  (`tgd_package.py` sin flags: publica, acepta, batería, vaciador, zip y
+  valores externos) → `regen.py` (el paquete avanza cabezas de checkpoint;
+  sin regen el validate queda ROJO H01/NEW-02) → `tgd_proceso.py` (verificar
+  herencia_molde y paquete_listo en OK) → regenerar README → commit + push
+  por `estado/SPECS_V62/push_sha256_v3.py` verificando `ls-remote`.
+- **Pearl de cierre**: el zip nunca se commitea (es artefacto local listo
+  para instalar); su sha y tamaño se declaran en el handoff.
+
+## Siguiente paso sugerido
+
+Lo que el plan deja abierto es decisión del Propietario: (a) trabajar con un
+segundo actor/lane real para madurar el solape, (b) instalar el paquete en un
+hijo nuevo y verificarlo en vivo, o (c) abrir una capacidad nueva sobre la
+base actual (el mapa de cobertura dirá dónde hay hueco real). Sin orden
+expresa, no se enciende el hijo real ni se toca custodia.

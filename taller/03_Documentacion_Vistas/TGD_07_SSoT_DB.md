@@ -219,7 +219,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | bytes | INTEGER | — |
 | finding_id | TEXT | — |
 
-### `checkpoint_blocks` — 6060 fila(s)
+### `checkpoint_blocks` — 6061 fila(s)
 
 
 
@@ -239,7 +239,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | policy_ref | TEXT | — |
 | created_at | TEXT | — |
 
-### `checkpoint_coverage` — 6066 fila(s)
+### `checkpoint_coverage` — 6067 fila(s)
 
 
 
@@ -321,7 +321,7 @@ Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 | proponente_id | TEXT | — |
 | evaluador_id | TEXT | — |
 
-### `defect_log` — 77385 fila(s) al render de esta vista
+### `defect_log` — 77458 fila(s) al render de esta vista
 
 observaciones del juez (diario; crece con cada validación). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -6728,5 +6728,5 @@ erDiagram
 | 2551 | FRONT: criterios por clase en /api/cobertura y en la Vista Motor; primera ocupacion lane frontend | 7 | aplicado | `2aa63c2a60… → 1062f60cec…` |
 | 2552 | BATOPT molde23: nucleo con FRONT (#2551); genesis REAL29 73/73 | 3 | aplicado | `1062f60cec… → 3ddfb2e3d6…` |
 
-Contadores al render: changesets **2552** · defect_log **77385** · views **16** · changeset_outcome **2470** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
+Contadores al render: changesets **2552** · defect_log **77458** · views **16** · changeset_outcome **2470** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
 
