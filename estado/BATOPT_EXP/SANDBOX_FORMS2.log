@@ -1,0 +1,3 @@
+[CONFORME] B3A en vivo (#2384): 55 revisiones aplicadas por la puerta; PATTERN marco ademas la ola de drift del hash de amend_ops (flujo del arbitro ya probado) y las unidades finding_revision sin forma registrada
+[CONFORME] forma extraida por --extraer finding_revision desde el codigo vivo e insertada por pattern_upsert con ref_decision en el mismo slice; ensayo en copia con validate --solo F09 (PATTERN se re-extrae tras el commit)
+BATERIA sandbox FORMS2: 2/2 conformes

@@ -1,0 +1,4 @@
+[CONFORME] revision manual uno a uno de 55 hallazgos (dossiers B3_dossiers.jsonl): hipotesis/comando/resultado leidos ficha a ficha; veredicto asignado por ficha en B3_verdicts.json
+[CONFORME] JEV como segundo revisor en los 110/110 dossiers (modo spec v2, recibos persistidos agente-b3rev): banda PASA en los 110, sin discrepancia con el veredicto del agente
+[CONFORME] P53 en snapshot: la op fija revision solo sobre vacios (segunda fijacion y enum invalido abortan); el original sellado por checkpoint queda intacto por diseno
+BATERIA sandbox B3B: 3/3 conformes

@@ -506,6 +506,16 @@ def exportar(conn, destino, formato="jsonl"):
         _cs_map = {r[0]: r[1] for r in cur.execute("SELECT id, estado FROM changesets")}
     except Exception:
         _cs_map = {}
+    # B2 (2026-12-11): ventana pre-firma ? decisiones sin proponente/
+    # evaluador (era anterior a la firma ADR-050; no se rellena jamas).
+    # Cada ejemplo declara sin_firma si alguna decision que su spec crea
+    # pertenece a esa ventana, para que ningun entrenamiento los aprenda
+    # como iguales a las firmadas.
+    try:
+        _sin_firma_dec = {r[0] for r in cur.execute(
+            "SELECT id FROM decisions WHERE coalesce(proponente_id,'')='' OR coalesce(evaluador_id,'')=''")}
+    except Exception:
+        _sin_firma_dec = set()
     _ids = sorted({s["changeset_id"] for s in specs})
     _corte = _ids[int(len(_ids) * 0.8)] if len(_ids) >= 5 else None
     ejemplos = []
@@ -517,11 +527,15 @@ def exportar(conn, destino, formato="jsonl"):
             if isinstance(o, dict) and o.get("op") == "criteria_insert":
                 _crits += [c.get("code") for c in (o.get("criteria") or []) if isinstance(c, dict) and c.get("code")]
         _nodos = ((_o.get("impacto") or {}).get("nodos") or [])
+        _decisiones_spec = [o.get("id") for o in (_o.get("operations") or [])
+                            if isinstance(o, dict) and o.get("op") == "decision_upsert" and o.get("id")]
         ejemplos.append({
             "changeset_id": s["changeset_id"], "ts": s["ts"],
             "entrada": {"spec_sha256": s["spec_sha256"], "expect_hash": _o.get("expect_hash"),
                         "operaciones": _ops, "impacto_nodos_muestra": list(_nodos)[:50],
-                        "con_battery_proof": isinstance(_o.get("battery_proof"), dict)},
+                        "con_battery_proof": isinstance(_o.get("battery_proof"), dict),
+                        "decisiones": _decisiones_spec,
+                        "sin_firma": any(d in _sin_firma_dec for d in _decisiones_spec)},
             "contexto": {"criterios_en_spec": _crits[:20],
                          "contratos_tocados": sorted({str(n).split("/")[-1] for n in _nodos if str(n).endswith(".py")})[:50]},
             "salida": {"estado": _cs_map.get(s["changeset_id"], "sin_changeset")},
@@ -529,6 +543,10 @@ def exportar(conn, destino, formato="jsonl"):
             "split": "test" if (_corte is not None and s["changeset_id"] >= _corte) else "train",
         })
     volcar("ejemplos_adjudicacion.jsonl", ejemplos)
+    manifiesto["ventana_prefirma"] = {
+        "decisiones_sin_firma": len(_sin_firma_dec),
+        "criterio": "proponente_id o evaluador_id vacio (era pre-firma; no se rellena)",
+        "ejemplos_sin_firma": sum(1 for e in ejemplos if e["entrada"].get("sin_firma"))}
     manifiesto["split_temporal"] = {
         "corte_changeset_id": _corte,
         "train": sum(1 for e in ejemplos if e["split"] == "train"),

@@ -1,4 +1,4 @@
-> Firmada: a1191c709e3320430b6d61b4
+> Firmada: 4ec6670147c43f2a0a5baa9b
 # AGENTS.md · Taller TGD · tarjeta de arranque (60 segundos)
 
 > Firmada por bloques: invariante (ley) · derivado (vista BD,
@@ -45,17 +45,17 @@ determinista: Chao1 `f1=0` AND mutation score 100%.
 La tarjeta CONSULTA, no ejecuta.
 <!-- BLOQUE_INVARIANTE_END -->
 
-<!-- BLOQUE_DERIVADO_BEGIN · generado:<C2> · gsh:56aab81bcc05e355… -->
+<!-- BLOQUE_DERIVADO_BEGIN · generado:<C2> · gsh:def9f1f81dc0b623… -->
 # Estado vivo del taller — VISTA, no snapshot
 
-- **GSH**: `56aab81bcc05e355bf72c62d968becd1bdc3f0a5d8084f032a3ed281600ba0f7`
-- **Eslabones**: 2374 (2221 aplicados · 153 abortados leídos
+- **GSH**: `def9f1f81dc0b62388f5efb6ffe0bd4733b7d6d08abeeaf93cafc5666a3ba2e6`
+- **Eslabones**: 2455 (2302 aplicados · 153 abortados leídos
   como spec)
 - **Criterios**: 314 (5 superseded) · **Contratos AST**: 147 · **Checks del gate**: 72 · **Disparadores**: 167
 - **Deudas abiertas**: 19 · **Tareas pendientes**: 17
 - **Cobertura por check**: VERDE_PARCIAL por diseño — el check 54
   examina 66 de ~601 archivos (ventana contratable, ADR-069)
-- **Ops observadas en specs aplicadas** (40): absorcion_abrir absorcion_cerrar bindings_upsert capability_declare capability_elements_ref capability_retire capability_rewire capability_upsert capability_ventana contract_sync criteria_evidence_upsert criteria_insert criteria_supersede debt_insert debt_update decision_upsert delivery_insert delivery_update dependency_add dependency_deprecate element_insert entity_retire entity_upsert exception_upsert flow_add flow_set journal_checkpoint_append label_deprecate literal_insert meta_set pattern_upsert pattern_usage_log process_drop process_insert spec_proof_link store_insert store_record_upsert store_writer_declare task_link_correct task_upsert
+- **Ops observadas en specs aplicadas** (41): absorcion_abrir absorcion_cerrar bindings_upsert capability_declare capability_elements_ref capability_retire capability_rewire capability_upsert capability_ventana contract_sync criteria_evidence_upsert criteria_insert criteria_supersede debt_insert debt_update decision_upsert delivery_insert delivery_update dependency_add dependency_deprecate element_insert entity_retire entity_upsert exception_upsert finding_revision flow_add flow_set journal_checkpoint_append label_deprecate literal_insert meta_set pattern_upsert pattern_usage_log process_drop process_insert spec_proof_link store_insert store_record_upsert store_writer_declare task_link_correct task_upsert
 - **Lo que NO existe (medido, no afirmado)**: instalador Windows
   standalone fuera del durable (viaja en `instalador/` + zip
   aparte), endpoint JEV real (región 401/403 — ver

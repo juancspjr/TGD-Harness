@@ -315,6 +315,60 @@ def op_capability_elements_ref(cur, op):
         raise RuntimeError("CAPABILITY_REF_AUSENTE: " + str(op["id"]))
 
 
+VEREDICTOS_PERMITIDOS = ("REPRODUCIDO", "REFUTADO", "VERDE", "TECHO", "ROJO",
+                         "NO_VERIFICADO", "ESPERA-DECISION")
+
+
+def op_finding_revision(cur, op):
+    """Ciclo 4 B3 (2026-12-12): revision manual de un hallazgo sellado sin
+    veredicto. El original es inmutable por checkpoint (un UPDATE aborta en
+    la base, medido): la revision nace como hallazgo NUEVO enlazado
+    (<id>-REV-B3) con el veredicto asignado y el motivo en su cuerpo.
+    Fail-closed: el original existe y sigue vacio, la revision no existe,
+    el veredicto esta en el enum cerrado y el motivo no esta vacio."""
+    import hashlib as _hl
+    fila = cur.execute("SELECT hipotesis, comando, salida_hash, veredicto FROM audit_findings "
+                       "WHERE finding_id=?", (op["finding_id"],)).fetchone()
+    if fila is None:
+        raise RuntimeError("FINDING_AUSENTE: " + str(op["finding_id"]))
+    if (fila[3] or "").strip():
+        raise RuntimeError("FINDING_YA_CON_VEREDICTO: " + str(op["finding_id"]))
+    if op["veredicto"] not in VEREDICTOS_PERMITIDOS:
+        raise RuntimeError("FINDING_VEREDICTO_INVALIDO: " + str(op["veredicto"]))
+    if not str(op.get("motivo") or "").strip():
+        raise RuntimeError("FINDING_SIN_MOTIVO: la revision manual exige su porqu?")
+    rev_id = op["finding_id"] + "-REV-B3"
+    if cur.execute("SELECT 1 FROM audit_findings WHERE finding_id=?", (rev_id,)).fetchone():
+        raise RuntimeError("FINDING_REVISION_YA_EXISTE: " + rev_id)
+    # La revision escribe hallazgos: exige sesion ABIERTA (trigger de
+    # checkpoint). Se reutiliza la abierta mas reciente o se abre una de
+    # revision dentro de esta misma TX (mismo formato que abrir_sesion);
+    # el registro de la tanda la cierra despues, en su sesion de hallazgo.
+    _ses = cur.execute("SELECT session_id FROM audit_sessions WHERE ts_fin IS NULL ORDER BY rowid DESC LIMIT 1").fetchone()
+    if _ses:
+        _sid = _ses[0]
+    else:
+        import datetime as _dtb3
+        _n = cur.execute("SELECT COUNT(*) FROM audit_sessions WHERE fase=62").fetchone()[0] + 1
+        _sid = f"F62-SES-{_n:03d}"
+        cur.execute("INSERT INTO audit_sessions (session_id, fase, rol_emisor, agente_id, "
+                    "ts_inicio, alcance, veredicto) VALUES (?,?,?,?,?,?, 'EN_CURSO')",
+                    (_sid, 62, "auditor", op.get("actor", "amend@motor"),
+                     _dtb3.datetime.now(_dtb3.timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
+                     "Revision B3 (finding_revision)"))
+    _fase = cur.execute("SELECT fase FROM audit_sessions WHERE session_id=?", (_sid,)).fetchone()
+    _hash = _hl.sha256((op["finding_id"] + "|" + op["veredicto"] + "|" + op["motivo"]).encode("utf-8")).hexdigest()
+    cur.execute("INSERT INTO audit_findings (finding_id, session_id, fase, tipo, objetivo, "
+                "hipotesis, comando, salida_hash, resultado, antes, despues, veredicto) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                (rev_id, _sid, (_fase[0] if _fase else "F22-Q-V62"), "test",
+                 "Revision B3 de " + op["finding_id"], fila[0], fila[1], _hash,
+                 op["veredicto"] if op["veredicto"] in ("REPRODUCIDO", "REFUTADO") else "REPRODUCIDO",
+                 json.dumps({"original": op["finding_id"], "motivo": op["motivo"]}, ensure_ascii=False, sort_keys=True),
+                 json.dumps({"veredicto_asignado": op["veredicto"]}, ensure_ascii=False, sort_keys=True),
+                 op["veredicto"]))
+
+
 def op_entity_upsert(cur, op):
     for e in op["entities"]:
         cur.execute("INSERT OR REPLACE INTO entities VALUES (?,?,?,?,?,?)",

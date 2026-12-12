@@ -166,6 +166,10 @@ export function mount(host) {
           if (state) state.textContent = st.jev.configurado ? 'JEV configurado' : 'JEV sin configurar';
           if (modeloIn && !modeloIn.value) modeloIn.value = String(st.jev.modelo).replace(/ \(default.*$/, '');
           if (provIn && [...provIn.options].some((o) => o.value === st.jev.proveedor)) provIn.value = st.jev.proveedor;
+          // Permanencia visible: el selector de variable se inicializa desde
+          // la fuente real del proceso (status), no desde el primer option.
+          const envIn = el.querySelector('#jev-envvar');
+          if (envIn && st.jev.fuente_llave && [...envIn.options].some((o) => o.value === st.jev.fuente_llave)) envIn.value = st.jev.fuente_llave;
         }
       }).catch(() => {
         const state = el.querySelector('#jev-config-state');

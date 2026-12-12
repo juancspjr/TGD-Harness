@@ -1,0 +1,4 @@
+[CONFORME] propuesta bbf90bbcafd2e551 leida: pide proveedor=openrouter modelo=typesafe/jev-1.14 variable=OPENROUTER_API_KEY, identico a lo ya gobernado en ssot_meta; estaba guardada como propuesta no consumida
+[CONFORME] sandbox en copia: amend JEVC (meta_set x3 + superficie) con F09/TALLER_WRITE_GOVERNED VERDE
+[CONFORME] el valor de la llave no se persiste en ningun lado: solo su NOMBRE se publica en /api/status (fuente_llave) y el selector de Harness arranca desde ahi
+BATERIA sandbox JEVC: changeset vivo #2375 pendiente de amend

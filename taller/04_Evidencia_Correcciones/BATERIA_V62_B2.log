@@ -1,0 +1,4 @@
+[CONFORME] export de prueba con la marca B2: ventana_prefirma decisiones_sin_firma=219 (SQL en vivo) y ejemplos_sin_firma=205 en el manifiesto; ninguna decision rellenada
+[CONFORME] P43 en snapshot actualizada: exige ventana==conteo SQL de la copia; conforme
+[CONFORME] decision del Propietario (plan adaptativo): ventana marcada + marca en dataset, sin fabricar firmas
+BATERIA sandbox B2: 2/2 conformes

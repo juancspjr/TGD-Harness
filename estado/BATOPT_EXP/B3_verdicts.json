@@ -1,0 +1,662 @@
+{
+ "A13-CORR-2": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #83 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 83
+ },
+ "A13-D13P-05": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #84 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 84
+ },
+ "A13-T03R": {
+  "veredicto": "REFUTADO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #85 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 85
+ },
+ "A13-T04R": {
+  "veredicto": "REFUTADO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #86 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 86
+ },
+ "A13-T05R": {
+  "veredicto": "REFUTADO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #87 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 87
+ },
+ "F13-SES-001-REGEN": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #88 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 88
+ },
+ "F16-SES-001-ARB-1": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #89 score=0.08 confianza=0.84",
+  "jev_estado": "PASA",
+  "receipt_id": 89
+ },
+ "F16-SES-002-REV-1": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #90 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 90
+ },
+ "F16-SES-002-REV-2": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #91 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 91
+ },
+ "F16-SES-002-REV-3": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #92 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 92
+ },
+ "F16-SES-003-REV-1": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #93 score=0.05 confianza=0.9",
+  "jev_estado": "PASA",
+  "receipt_id": 93
+ },
+ "F16-SES-003-REV-2": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #94 score=0.08 confianza=0.84",
+  "jev_estado": "PASA",
+  "receipt_id": 94
+ },
+ "F16-SES-003-REV-3": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #95 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 95
+ },
+ "F16-SES-003-REV-4": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #96 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 96
+ },
+ "F16-SES-004-REV-1": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #97 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 97
+ },
+ "F16-SES-004-REV-2": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #98 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 98
+ },
+ "F16-SES-004-REV-3": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #99 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 99
+ },
+ "F16-SES-004-REV-4": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #100 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 100
+ },
+ "F16-SES-005-REV-1": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #101 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 101
+ },
+ "F16-SES-005-REV-2": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #102 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 102
+ },
+ "F16-SES-005-REV-3": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #103 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 103
+ },
+ "F16-SES-005-REV-4": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #104 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 104
+ },
+ "F16-SES-006-REV-1": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #105 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 105
+ },
+ "F16-SES-006-REV-2": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #106 score=0.08 confianza=0.84",
+  "jev_estado": "PASA",
+  "receipt_id": 106
+ },
+ "F16-SES-006-REV-3": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #107 score=0.09 confianza=0.82",
+  "jev_estado": "PASA",
+  "receipt_id": 107
+ },
+ "F16-SES-006-REV-4": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #108 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 108
+ },
+ "F16-SES-007-REV-1": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #109 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 109
+ },
+ "F16-SES-007-REV-2": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #110 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 110
+ },
+ "F16-SES-007-REV-3": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #111 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 111
+ },
+ "F16-SES-007-REV-4": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #112 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 112
+ },
+ "F16-SES-008-REV-1": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #113 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 113
+ },
+ "F16-SES-008-REV-2": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #114 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 114
+ },
+ "F16-SES-008-REV-3": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #115 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 115
+ },
+ "F16-SES-008-REV-4": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #116 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 116
+ },
+ "F16-SES-009-ARB-2": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #117 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 117
+ },
+ "F16-SES-010-ARB-15": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #118 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 118
+ },
+ "F16-SES-010-ARB-16": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #119 score=0.08 confianza=0.84",
+  "jev_estado": "PASA",
+  "receipt_id": 119
+ },
+ "F16-SES-010-ARB-17": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #120 score=0.08 confianza=0.84",
+  "jev_estado": "PASA",
+  "receipt_id": 120
+ },
+ "F16-SES-010-ARB-3": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #121 score=0.05 confianza=0.9",
+  "jev_estado": "PASA",
+  "receipt_id": 121
+ },
+ "F16-SES-010-ARB-4": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #122 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 122
+ },
+ "F16-SES-010-ARB-5": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #123 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 123
+ },
+ "F16-SES-010-ARB-6": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #124 score=0.08 confianza=0.84",
+  "jev_estado": "PASA",
+  "receipt_id": 124
+ },
+ "F16-SES-010-ARB-7": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #125 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 125
+ },
+ "F16-SES-011-ARB-18": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #126 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 126
+ },
+ "F22QT06-P0": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #127 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 127
+ },
+ "F22QT06-T11": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #128 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 128
+ },
+ "F22QT06-T12": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #129 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 129
+ },
+ "F22QT07-CONT": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #130 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 130
+ },
+ "F22QT07-H5": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #131 score=0.08 confianza=0.84",
+  "jev_estado": "PASA",
+  "receipt_id": 131
+ },
+ "F22QT07-INV": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #132 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 132
+ },
+ "F22QT07-P0": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #133 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 133
+ },
+ "F22QT07-T11": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #134 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 134
+ },
+ "F22QT07-T12": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #135 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 135
+ },
+ "F22QT08-BOVEDA": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #136 score=0.08 confianza=0.84",
+  "jev_estado": "PASA",
+  "receipt_id": 136
+ },
+ "F22QT08-GUARD": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #137 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 137
+ },
+ "F22QT08-HIJO": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #138 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 138
+ },
+ "F22QT08-NEWE": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #139 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 139
+ },
+ "F22QT08-P0": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #140 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 140
+ },
+ "F22QT08-SEP": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #141 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 141
+ },
+ "F22QT08-T11": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #142 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 142
+ },
+ "F22QT08-T12": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #143 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 143
+ },
+ "F22QT10-P0": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #144 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 144
+ },
+ "F22QT10-T11": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #145 score=0.05 confianza=0.9",
+  "jev_estado": "PASA",
+  "receipt_id": 145
+ },
+ "F22QT10-T12": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #146 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 146
+ },
+ "F22QT11-P0": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #147 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 147
+ },
+ "F22QT11-T11": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #148 score=0.08 confianza=0.84",
+  "jev_estado": "PASA",
+  "receipt_id": 148
+ },
+ "F22QT11-T12": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #149 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 149
+ },
+ "F22QT11A-P0": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #150 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 150
+ },
+ "F22QT11A-T11": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #151 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 151
+ },
+ "F22QT11A-T12": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #152 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 152
+ },
+ "F22QT11ADV-BAT": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #153 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 153
+ },
+ "F22QT11ADV-BAT322": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #154 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 154
+ },
+ "F22QT11ADV-BAT330": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #155 score=0.08 confianza=0.84",
+  "jev_estado": "PASA",
+  "receipt_id": 155
+ },
+ "F22QT11ADV-P0SF": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #156 score=0.08 confianza=0.84",
+  "jev_estado": "PASA",
+  "receipt_id": 156
+ },
+ "F22QT11ADV-T12SF": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #157 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 157
+ },
+ "F22QT11B-P0": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #158 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 158
+ },
+ "F22QT11B-T11": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #159 score=0.05 confianza=0.9",
+  "jev_estado": "PASA",
+  "receipt_id": 159
+ },
+ "F22QT11B-T12": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #160 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 160
+ },
+ "F22QT12F1-BAT": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #161 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 161
+ },
+ "F22QT12F1-P0": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #162 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 162
+ },
+ "F22QT12F1-T11T12": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #163 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 163
+ },
+ "F22QT12F2-P0": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #164 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 164
+ },
+ "F22QT12F2-T11T12": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #165 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 165
+ },
+ "F22QT12F2-TEST": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #166 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 166
+ },
+ "F22QT12F3-P0": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #167 score=0.05 confianza=0.9",
+  "jev_estado": "PASA",
+  "receipt_id": 167
+ },
+ "F22QT12F3-T11T12": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #168 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 168
+ },
+ "F22QT12F3-TEST": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #169 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 169
+ },
+ "F22QT12F4-BAT": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #170 score=0.08 confianza=0.84",
+  "jev_estado": "PASA",
+  "receipt_id": 170
+ },
+ "F22QT12F4-P0": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #171 score=0.08 confianza=0.84",
+  "jev_estado": "PASA",
+  "receipt_id": 171
+ },
+ "F22QT12F4-T11T12": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #172 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 172
+ },
+ "F22QT12P0-CAL": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #173 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 173
+ },
+ "F22QT12P0-P0": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #174 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 174
+ },
+ "F22QT12P0-REC": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #175 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 175
+ },
+ "F22QT12P0-T11T12": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #176 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 176
+ },
+ "F22QT14-CR-P0": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #177 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 177
+ },
+ "F22QT14-CR-T11": {
+  "veredicto": "TECHO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #178 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 178
+ },
+ "F22QT14-CR-T12": {
+  "veredicto": "TECHO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #179 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 179
+ },
+ "F22QT14-DICTAMEN": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #180 score=0.05 confianza=0.9",
+  "jev_estado": "PASA",
+  "receipt_id": 180
+ },
+ "F22QT14-P0-DIAG": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #181 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 181
+ },
+ "F22QT14-P0-FUENTE-01": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #182 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 182
+ },
+ "F22QT14-P0-FUENTE-02": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #183 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 183
+ },
+ "F22QT14-P0-FUENTE-03": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #184 score=0.09 confianza=0.82",
+  "jev_estado": "PASA",
+  "receipt_id": 184
+ },
+ "F22QT14-P0-FUENTE-04": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #185 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 185
+ },
+ "F22QT14-P0-FUENTE-05": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #186 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 186
+ },
+ "F22QT14-P0-FUENTE-06": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #187 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 187
+ },
+ "F22QT14-REM-P0": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #188 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 188
+ },
+ "F22QT14-REM-T11": {
+  "veredicto": "REPRODUCIDO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #189 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 189
+ },
+ "F22QT14-REM-T12": {
+  "veredicto": "TECHO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #190 score=0.07 confianza=0.86",
+  "jev_estado": "PASA",
+  "receipt_id": 190
+ },
+ "F22QT14-T11": {
+  "veredicto": "TECHO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #191 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 191
+ },
+ "F22QT14-T12": {
+  "veredicto": "TECHO",
+  "motivo": "revision manual B3: hipotesis/comando/resultado coherentes en dossier; JEV PASA recibo #192 score=0.06 confianza=0.88",
+  "jev_estado": "PASA",
+  "receipt_id": 192
+ }
+}

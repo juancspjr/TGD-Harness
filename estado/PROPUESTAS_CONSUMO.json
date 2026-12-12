@@ -1,30 +1,38 @@
 {
-  "schema": "TGD_PROPUESTAS_CONSUMO_V1",
-  "at": "2026-12-11",
-  "total": 154,
-  "citadas": 4,
-  "pendientes": 150,
-  "consumidas": [
-    {
-      "archivo": "next-session-1796516639601.json",
-      "sha256": "b356d75118f0265f1029db60974113fab945480e99f71b36e09ac19b011ec9bf",
-      "cita": "consumida"
-    },
-    {
-      "archivo": "next-session-1796526547000.json",
-      "sha256": "bceb0efee6ba09f094fa38209e28bef63efd104dd641792cdf24b974a7d12c62",
-      "cita": "consumida"
-    },
-    {
-      "archivo": "next-session-1796592625497.json",
-      "sha256": "69e916370ca09e8cb2306a8a68624904143d11ed4cea64637691b0e0afcdf961",
-      "cita": "consumida"
-    },
-    {
-      "archivo": "observacion-pattern-spec.json",
-      "sha256": "1c62e1ef61223eb468bd019ef7b9556cc9aaef7765debbcc83a865f1151b74e7",
-      "cita": "rechazada_o_citada"
-    }
-  ],
-  "nota": "El outbox no es SSoT: solo una cita gobernada permite decir \"usada\". No se marca nada por fecha ni por existencia. Censo re-verificado 2026-12-11: archivos en PROPUESTAS_FRONTEND y sha de las 4 consumidas recomputados (coinciden)."
+ "schema": "TGD_PROPUESTAS_CONSUMO_V1",
+ "at": "2026-12-11",
+ "total": 154,
+ "citadas": 4,
+ "pendientes": 149,
+ "consumidas": [
+  {
+   "archivo": "next-session-1796516639601.json",
+   "sha256": "b356d75118f0265f1029db60974113fab945480e99f71b36e09ac19b011ec9bf",
+   "cita": "consumida"
+  },
+  {
+   "archivo": "next-session-1796526547000.json",
+   "sha256": "bceb0efee6ba09f094fa38209e28bef63efd104dd641792cdf24b974a7d12c62",
+   "cita": "consumida"
+  },
+  {
+   "archivo": "next-session-1796592625497.json",
+   "sha256": "69e916370ca09e8cb2306a8a68624904143d11ed4cea64637691b0e0afcdf961",
+   "cita": "consumida"
+  },
+  {
+   "archivo": "observacion-pattern-spec.json",
+   "sha256": "1c62e1ef61223eb468bd019ef7b9556cc9aaef7765debbcc83a865f1151b74e7",
+   "cita": "rechazada_o_citada"
+  },
+  {
+   "archivo": "2026-12-12T04-09-18-312Z-intake-petici-n-desde-chat-ui.json",
+   "sha256": "bbf90bbcafd2e551c932cbdbb73ad97934658c59467ad273186759f609d4ba91",
+   "changeset": 2375,
+   "decision": "ADR-HQ-JEV-PERMANENTE",
+   "fecha": "2026-12-12",
+   "nota": "consumida: meta_set JEV_* por la puerta + fuente_llave visible"
+  }
+ ],
+ "nota": "El outbox no es SSoT: solo una cita gobernada permite decir \"usada\". No se marca nada por fecha ni por existencia. Censo re-verificado 2026-12-11: archivos en PROPUESTAS_FRONTEND y sha de las 4 consumidas recomputados (coinciden)."
 }

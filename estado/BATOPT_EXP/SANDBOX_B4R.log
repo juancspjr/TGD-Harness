@@ -1,0 +1,4 @@
+[CONFORME] arbiter en copia: 6 propuestas aceptadas una a una (#561 exception_upsert, #568-571 process-drop, #572 criteria_insert suffix), pendientes=0 y PATTERN VERDE en la copia
+[CONFORME] arbiter en vivo: mismas 6 aceptadas por la puerta interna del arbitro (maximo changeset 2382), pendientes=0 verificado por SQL
+[CONFORME] excepciones activas revisadas una a una (18 con EXC-PREFIRMA): 7 muro_operativo vencen 2027-03-31 y 10 techo_historico vencen 2027-12-31, ninguna vencida hoy; se mantienen hasta su expiracion declarada sin renovacion anticipada en papel
+BATERIA sandbox B4R: 2/2 conformes

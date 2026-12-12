@@ -904,6 +904,7 @@ def _p43_dataset_health():
         # Formatos: csv y json exportan las mismas filas, tambien con
         # rutas_post_redaccion==0 asertado (la redaccion es pre-serializar).
         db3 = _sq.connect("file:" + os.path.join(copia, "02_Base_Datos", "tgd_core.db").replace("\\", "/") + "?mode=ro", uri=True)
+        n_prefirma = db3.execute("SELECT COUNT(*) FROM decisions WHERE coalesce(proponente_id,'')='' OR coalesce(evaluador_id,'')=''").fetchone()[0]
         man_csv = mod.exportar(db3, os.path.join(tmp, "dataset_p43_csv"), "csv")
         man_json = mod.exportar(db3, os.path.join(tmp, "dataset_p43_json"), "json")
         db3.close()
@@ -912,7 +913,10 @@ def _p43_dataset_health():
                       and man_json["archivos"].get("specs.json", {}).get("filas") == unicas
                       and man_csv.get("rutas_post_redaccion") == 0
                       and man_json.get("rutas_post_redaccion") == 0)
-        ok = bool(base_specs > 0 and caza_recibo and caza_paso
+        # B2: la ventana pre-firma del manifiesto cuadra contra SQL y los
+        # ejemplos declaran sin_firma (sin rellenar ninguna decision).
+        pre_ok = bool(man.get("ventana_prefirma", {}).get("decisiones_sin_firma") == n_prefirma)
+        ok = bool(base_specs > 0 and caza_recibo and caza_paso and pre_ok
                   and filas_spec == unicas and filas_rec >= 0
                   and filas_ej == filas_spec and man.get("rutas_post_redaccion") == 0
                   and man.get("split_temporal", {}).get("test", 0) > 0 and jev_excl_ok and fmt_ok)
@@ -1321,6 +1325,50 @@ def _p52_capability_ref():
         db.close()
         ok = bool(mods == 0 and ref and "C20" in ref and "REF_OK" in (_o or ""))
         return ok, f"cap-ref: C09 modulos={mods} elements_ref={str(ref)[:60]!r}"
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _p53_finding_verdict():
+    """BATOPT P53 ? finding_revision (B3): la revision manual nace como
+    hallazgo nuevo enlazado (el original sellado por checkpoint no se
+    reescribe: medido, un UPDATE aborta en la base). En la copia: planta
+    dos vacios, revisa el primero (la revision queda con veredicto y el
+    original sigue vacio), la segunda revision del mismo y el enum
+    invalido abortan fail-closed."""
+    import sqlite3 as _sq
+    tmp, copia = _copia()
+    try:
+        dbp = os.path.join(copia, "02_Base_Datos", "tgd_core.db")
+        _c, _o = _py(copia, (
+            "import sys; sys.path.insert(0, '01_Motor_SSoT')\n"
+            "import tgd_audit as A, tgd_amend_ops as O\n"
+            "sid = A.abrir_sesion(62, 'auditor', 'agente-p53@test', 'P53 planta')\n"
+            "A.registrar_hallazgo(sid, 'P53-TEST-1', 'test', 'planta 1', 'hipotesis p53', 'echo ok', '0'*64, 'REPRODUCIDO', veredicto='')\n"
+            "A.registrar_hallazgo(sid, 'P53-TEST-2', 'test', 'planta 2', 'hipotesis p53', 'echo ok', '0'*64, 'REPRODUCIDO', veredicto='')\n"
+            "A.cerrar_sesion(sid, 'VERDE')\n"
+            "import tgd_common as C\n"
+            "conn = C.connect(); C.abrir_sesion_escritura(conn); cur = conn.cursor()\n"
+            "O.op_finding_revision(cur, {'finding_id': 'P53-TEST-1', 'veredicto': 'REPRODUCIDO', 'motivo': 'caso P53 prueba'})\n"
+            "conn.commit()\n"
+            "try:\n"
+            "    O.op_finding_revision(cur, {'finding_id': 'P53-TEST-1', 'veredicto': 'VERDE', 'motivo': 'segunda'}); print('SEGUNDA_PASO')\n"
+            "except RuntimeError as e:\n"
+            "    print('SEGUNDA_ABORTA:', e)\n"
+            "try:\n"
+            "    O.op_finding_revision(cur, {'finding_id': 'P53-TEST-2', 'veredicto': 'INVENTADO', 'motivo': 'enum'}); print('ENUM_PASO')\n"
+            "except RuntimeError as e:\n"
+            "    print('ENUM_ABORTA:', e)\n"
+            "C.cerrar_sesion_escritura(conn); C.checkpoint_cerrado(conn); print('VERDICT_OK')\n"))
+        db = _sq.connect("file:" + dbp.replace("\\", "/") + "?mode=ro", uri=True)
+        v1 = db.execute("SELECT veredicto FROM audit_findings WHERE finding_id='P53-TEST-1'").fetchone()
+        vr = db.execute("SELECT veredicto FROM audit_findings WHERE finding_id='P53-TEST-1-REV-B3'").fetchone()
+        v2 = db.execute("SELECT veredicto FROM audit_findings WHERE finding_id='P53-TEST-2'").fetchone()
+        db.close()
+        ok = bool(v1 and not (v1[0] or "").strip() and vr and vr[0] == "REPRODUCIDO"
+                  and v2 and not (v2[0] or "").strip()
+                  and "SEGUNDA_ABORTA" in (_o or "") and "ENUM_ABORTA" in (_o or ""))
+        return ok, f"revision: original1 vacio={not (v1 and (v1[0] or '').strip())} rev={vr[0] if vr else '?'} original2 vacio={not (v2 and (v2[0] or '').strip())}"
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

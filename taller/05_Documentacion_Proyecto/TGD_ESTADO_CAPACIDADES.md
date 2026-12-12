@@ -7,10 +7,10 @@ archivo vive fuera del conjunto anclado del manifiesto (no es publicación).
 
 ## Anclas de esta generación (B.5)
 
-- **GSH del estado documentado**: `56aab81bcc05e355bf72c62d968becd1bdc3f0a5d8084f032a3ed281600ba0f7`
-- **firma HMAC del manifiesto vigente**: `3f832c14578b170fee17eddae8136c203b5bdf2ce956571523811f42197cda15`
-- **changeset máximo**: #2374 · **fecha del estado** (ts de ese changeset, derivada de la base): 2026-12-12 03:46:08
-- **digest de esta generación**: `b034115bafa3d255ef53f8705f5b9b07d9f287bb15932733e8990c53f21391ee`
+- **GSH del estado documentado**: `def9f1f81dc0b62388f5efb6ffe0bd4733b7d6d08abeeaf93cafc5666a3ba2e6`
+- **firma HMAC del manifiesto vigente**: `cb7b16a8084e86ea4c7bebeadb4067a65b3aaa8b6a3cc2a77af960c912f067ff`
+- **changeset máximo**: #2455 · **fecha del estado** (ts de ese changeset, derivada de la base): 2026-12-12 04:37:40
+- **digest de esta generación**: `3c903449ab1df494faf81ffe797ad6a9995c96d1998d6a483d43ea38a3905dae`
 
 Si el GSH de arriba difiere del GSH vigente (SELECT value FROM ssot_meta WHERE
 key='GLOBAL_STATE_HASH'), este documento está STALE: regenerarlo con el comando
@@ -31,11 +31,11 @@ y auditar el diff con el criterio F18-REGIMEN (abajo).
 
 | id | capacidad | clase | digest fuente |
 |---|---|---|---|
-| CAP-PUERTA | Puerta de enmienda (SSoT tipado) | CONSTRUIDO | `9f155c5d28da3f4c…` |
+| CAP-PUERTA | Puerta de enmienda (SSoT tipado) | CONSTRUIDO | `c03219d8a382457b…` |
 | CAP-PREFLIGHT | Carril A · pared de preflight (R1-R10) | CONSTRUIDO | `ddc23fd4b4dbfd8d…` |
 | CAP-BROKER | Carril B · bóker de herramientas declaradas | CONSTRUIDO | `153f5d042d4678c2…` |
-| CAP-AUDITORIA | Carril C · auditoría nativa (38 checks + diario) | CONSTRUIDO | `87795bf4a0da08d2…` |
-| CAP-FORMAS | Carril D · registro de formas canónicas (ADR-027) | CONSTRUIDO | `9579498d552077aa…` |
+| CAP-AUDITORIA | Carril C · auditoría nativa (38 checks + diario) | CONSTRUIDO | `690a824a92f825a1…` |
+| CAP-FORMAS | Carril D · registro de formas canónicas (ADR-027) | CONSTRUIDO | `2e395b8262a5c257…` |
 | CAP-MEMORIA | Memoria evolutiva (bóveda + núcleo hijo) | CONSTRUIDO | `a790d782c85499bd…` |
 | CAP-SANDBOX2 | Sandbox² (certificado de convergencia A==B) | CONSTRUIDO | `a3fc6ea9d2b94869…` |
 | CAP-CANAL-EXTERNO | Canal externo de verificación | CONSTRUIDO | `a6dff101d805ceaa…` |
@@ -44,8 +44,8 @@ y auditar el diff con el criterio F18-REGIMEN (abajo).
 | AMNISTIA-TOKENS | Amnistía de tokens del diccionario (H11) | DEUDA DECLARADA | `774a01e605b6100c…` |
 | TECHO-52KIB | Techo de tamaño de archivo del motor (52 KiB) | CONSTRUIDO | `f5aa7fdb571c1907…` |
 | CAP-JEV | JEV · enrutamiento por inferencia externa | CONSTRUIDO | `0ea866dfe812e4ab…` |
-| CAP-TELEMETRIA | Telemetría retroactiva convergente | CONSTRUIDO | `2f1a59b6e9f2d078…` |
-| CAP-DIARIO-AUDIT | Diario de auditoría nativo (SCHEMA_V7) | CONSTRUIDO | `89f78d4f49a1192b…` |
+| CAP-TELEMETRIA | Telemetría retroactiva convergente | CONSTRUIDO | `2dacdbc1804d2143…` |
+| CAP-DIARIO-AUDIT | Diario de auditoría nativo (SCHEMA_V7) | CONSTRUIDO | `9602a346c4ae5e8b…` |
 | CAP-DETERMINISMO | Determinismo de vistas y documentación | CONSTRUIDO | `ad77ea29ae50479b…` |
 | CAP-ROTACION | Rotación de claves raíz | MITIGADO | `d852e9510ad23ad4…` |
 | CAP-DOC-ESTADO | Documentación de estado epistémico | CONSTRUIDO | `1d503b107229165c…` |
@@ -58,14 +58,14 @@ y auditar el diff con el criterio F18-REGIMEN (abajo).
 - **qué es**: El estado gobernado solo cambia por changesets de operaciones tipadas en transacción atómica con hash encadenado (state_hash_before/after); SQL suelto, changesets falsos y sesiones colgantes abortan en la base misma (guard NEW-01, triggers y sellos).
 - **dónde vive**: tabla changesets/changeset_spec · módulo tgd_amend.py · ADR-010/ADR-012
 - **evidencia** (hechos de la base, cotejo runnable):
-  - changesets aplicados: 2374 · máximo #2374
-  - specs persistidas: 2210 · outcomes telemetrizados: 2292
+  - changesets aplicados: 2455 · máximo #2455
+  - specs persistidas: 2291 · outcomes telemetrizados: 2373
   - criterios bloqueantes vivos: 259
   - cotejo: python3 01_Motor_SSoT/tgd_validate.py → VERDE (NEW-01 sin sesiones colgantes)
   - ataques resistidos (batería, copias): P01 SQL directo · P02 TX_OWNER falsificado · P04 changeset falso · P06 DROP TRIGGER
 - **qué falta**: nada bloqueante; mantenimiento por la puerta
 - **qué la cerraría de verdad**: ya está cerrada como mecanismo; su historial es append-only (diarios anclados)
-digest_fuente: 9f155c5d28da3f4cf7cce26b762fc067f3370a037c58f506d748a41b0aca772e
+digest_fuente: c03219d8a382457b623ae7d662d9b7d54ed0580f1f2884b127b8081b3375adf5
 
 ### CAP-PREFLIGHT · Carril A · pared de preflight (R1-R10) — CONSTRUIDO
 
@@ -101,27 +101,27 @@ digest_fuente: 153f5d042d4678c21eedd7090eb224b54dbb39324724d31f7cebd7272ccdb8f6
   - tgd_validate.py · contrato AST anclado · hash 00f3a6d0f34d…
   - tgd_checks_v2.py · contrato AST anclado · hash 008c1d600e8b…
   - filas del diario del juez: 76801
-  - sesiones de auditoría: 2983 · hallazgos: 2635 · razonamientos: 2145
+  - sesiones de auditoría: 3080 · hallazgos: 2792 · razonamientos: 2145
   - ADR-024 «Diario de auditoría nativo (SCHEMA_V7): el diagnóstico vive en la base, EAGER, con hash de evidencia anclable» — accepted
   - cotejo: python3 01_Motor_SSoT/tgd_validate.py → VEREDICTO: VERDE — 38/38
 - **qué falta**: nada bloqueante; la cifra de checks crece por fase (asertos de batería dinámicos, D-05)
 - **qué la cerraría de verdad**: cerrada; el ROJO con desviación grave abierta es conducta (check 37 HONESTY)
-digest_fuente: 87795bf4a0da08d2b29e2b3cca58a15c86caa141cb814286dcf94bb53b2dcd4f
+digest_fuente: 690a824a92f825a18942e0312c6d7fdd00399993f9a6454bdfcc0f76c7c0ee7c
 
 ### CAP-FORMAS · Carril D · registro de formas canónicas (ADR-027) — CONSTRUIDO
 
 - **qué es**: Patrones canon de operaciones y procedimientos con arbiter por AST (valida contra el código, no contra el éxito), check 38 PATTERN_CONFORMANCE bloqueante, --help-pattern advisory puro, anti-farming de éxitos.
 - **dónde vive**: tabla system_patterns/system_pattern_usage · módulos tgd_pattern_arbiter.py/tgd_battery_f16.py · ADR-027
 - **evidencia** (hechos de la base, cotejo runnable):
-  - patrones: 91 · universales: 59 · proyecto: 32
-  - fundadores universales: 449, P-CONSTRUCCION-PLANES-001, P-FORMULA-PROMPT-EJECUCION-001, P-INTEGRIDAD-DECISION-001, P-ORQUESTACION-001, P-ORQUESTACION-002, P-TELEMETRIA-COHERENTE-001, PAT-FORM-ABORT-002, PAT-FORM-ABSORCION-ABRIR, PAT-FORM-ABSORCION-CERRAR, PAT-FORM-BINDINGS-UPSERT, PAT-FORM-CAPABILITY-DECLARE, PAT-FORM-CAPABILITY-ELEMENTS-REF, PAT-FORM-CAPABILITY-RETIRE, PAT-FORM-CAPABILITY-REWIRE, PAT-FORM-CAPABILITY-UPSERT, PAT-FORM-CAPABILITY-VENTANA, PAT-FORM-CHAIN-001, PAT-FORM-CHECKPOINT-EVIDENCE, PAT-FORM-CHECKPOINT-JOURNAL, PAT-FORM-CONTRACT-SYNC, PAT-FORM-CRITERIA-EVIDENCE-UPSERT, PAT-FORM-CRITERIA-INSERT, PAT-FORM-CRITERIA-INSERT-SUFFIX, PAT-FORM-CRITERIA-SUPERSEDE, PAT-FORM-DEBT-INSERT, PAT-FORM-DEBT-UPDATE, PAT-FORM-DECISION-RETIRE, PAT-FORM-DECISION-UPSERT, PAT-FORM-DECRET-004, PAT-FORM-DELIVERY-INSERT, PAT-FORM-DELIVERY-UPDATE, PAT-FORM-DEPENDENCY-ADD, PAT-FORM-DEPENDENCY-DEPRECATE, PAT-FORM-ELEMENT-INSERT, PAT-FORM-ENTITY-UPSERT, PAT-FORM-EXCEPTION-UPSERT, PAT-FORM-EXPECTHASH-003, PAT-FORM-FLOW-ADD, PAT-FORM-FLOW-ROUTE-ADD, PAT-FORM-FLOW-SET, PAT-FORM-LABEL-DEPRECATE, PAT-FORM-LITERAL-INSERT, PAT-FORM-META-SET, PAT-FORM-PATTERN-UPSERT, PAT-FORM-PATTERN-USAGE-LOG, PAT-FORM-PROCESS-DROP, PAT-FORM-PROCESS-DROP-OP, PAT-FORM-PROCESS-INSERT, PAT-FORM-PROCESS-INSERT-SUFFIX, PAT-FORM-SPEC-RECOVERY-1251, PAT-FORM-STORE-AMEND, PAT-FORM-STORE-INSERT, PAT-FORM-STORE-RECORD-UPSERT, PAT-FORM-STORE-WRITER-DECLARE, PAT-FORM-TASK-LINK-CORRECT, PAT-FORM-TASK-UPSERT, PAT-PROC-HONESTY-001, PAT-PROC-SANDBOX-001
+  - patrones: 92 · universales: 60 · proyecto: 32
+  - fundadores universales: 449, P-CONSTRUCCION-PLANES-001, P-FORMULA-PROMPT-EJECUCION-001, P-INTEGRIDAD-DECISION-001, P-ORQUESTACION-001, P-ORQUESTACION-002, P-TELEMETRIA-COHERENTE-001, PAT-FORM-ABORT-002, PAT-FORM-ABSORCION-ABRIR, PAT-FORM-ABSORCION-CERRAR, PAT-FORM-BINDINGS-UPSERT, PAT-FORM-CAPABILITY-DECLARE, PAT-FORM-CAPABILITY-ELEMENTS-REF, PAT-FORM-CAPABILITY-RETIRE, PAT-FORM-CAPABILITY-REWIRE, PAT-FORM-CAPABILITY-UPSERT, PAT-FORM-CAPABILITY-VENTANA, PAT-FORM-CHAIN-001, PAT-FORM-CHECKPOINT-EVIDENCE, PAT-FORM-CHECKPOINT-JOURNAL, PAT-FORM-CONTRACT-SYNC, PAT-FORM-CRITERIA-EVIDENCE-UPSERT, PAT-FORM-CRITERIA-INSERT, PAT-FORM-CRITERIA-INSERT-SUFFIX, PAT-FORM-CRITERIA-SUPERSEDE, PAT-FORM-DEBT-INSERT, PAT-FORM-DEBT-UPDATE, PAT-FORM-DECISION-RETIRE, PAT-FORM-DECISION-UPSERT, PAT-FORM-DECRET-004, PAT-FORM-DELIVERY-INSERT, PAT-FORM-DELIVERY-UPDATE, PAT-FORM-DEPENDENCY-ADD, PAT-FORM-DEPENDENCY-DEPRECATE, PAT-FORM-ELEMENT-INSERT, PAT-FORM-ENTITY-UPSERT, PAT-FORM-EXCEPTION-UPSERT, PAT-FORM-EXPECTHASH-003, PAT-FORM-FINDING-REVISION, PAT-FORM-FLOW-ADD, PAT-FORM-FLOW-ROUTE-ADD, PAT-FORM-FLOW-SET, PAT-FORM-LABEL-DEPRECATE, PAT-FORM-LITERAL-INSERT, PAT-FORM-META-SET, PAT-FORM-PATTERN-UPSERT, PAT-FORM-PATTERN-USAGE-LOG, PAT-FORM-PROCESS-DROP, PAT-FORM-PROCESS-DROP-OP, PAT-FORM-PROCESS-INSERT, PAT-FORM-PROCESS-INSERT-SUFFIX, PAT-FORM-SPEC-RECOVERY-1251, PAT-FORM-STORE-AMEND, PAT-FORM-STORE-INSERT, PAT-FORM-STORE-RECORD-UPSERT, PAT-FORM-STORE-WRITER-DECLARE, PAT-FORM-TASK-LINK-CORRECT, PAT-FORM-TASK-UPSERT, PAT-PROC-HONESTY-001, PAT-PROC-SANDBOX-001
   - criterios F16-*: 9
   - ADR-027 «Registro de formas canónicas de operaciones y procedimientos (memoria estructural del motor)» — accepted
   - cotejo: python3 01_Motor_SSoT/tgd_preflight.py --help-pattern meta_set --scope universal
   - ataques resistidos: P29/P30 re-ejecución de procedimientos · P31 drift · P32 farming
 - **qué falta**: variantes pendientes de absorción siguen en amarillo operativo por diseño
 - **qué la cerraría de verdad**: cerrada; el umbral FASE_16_PATTERNS_DESDE acota qué specs examina el check 38
-digest_fuente: 9579498d552077aa2cb0afd2909898a6037d9d3e6d0ba71a13d1462eb784658c
+digest_fuente: 2e395b8262a5c2576db14f091095f7bfe5784995c44aad003e4653f07f77539f
 
 ### CAP-MEMORIA · Memoria evolutiva (bóveda + núcleo hijo) — CONSTRUIDO
 
@@ -235,13 +235,13 @@ digest_fuente: 0ea866dfe812e4abb53cb3ff5d45824ec260c0fbbd5de6708906bf35d6e27eb2
 - **dónde vive**: tabla changeset_outcome · módulo tgd_telemetry.py · ADR-019/ADR-020
 - **evidencia** (hechos de la base, cotejo runnable):
   - tgd_telemetry.py · contrato AST anclado · hash 2f504487f955…
-  - outcomes: 2292
+  - outcomes: 2373
   - ADR-019 «Memoria Instrumentada: telemetría gobernada y confianza Bayesiana» — accepted
   - ADR-020 «Telemetría Retroactiva Convergente y ciclo de vida de capacidades» — accepted
   - cotejo: batería P24.6 (convergente, mismo tx) · P24.7 (H02 inmediato)
 - **qué falta**: nada bloqueante
 - **qué la cerraría de verdad**: cerrada; el doble log del mismo par aborta USAGE_DOUBLE_LOG
-digest_fuente: 2f1a59b6e9f2d078ef3f5d1b6dd6d4a379cf86e65369ad61a514d8cee8125bda
+digest_fuente: 2dacdbc1804d2143415aa8eb2ac6fbb52147a60c77248af92fbd13efd5f5faaf
 
 ### CAP-DIARIO-AUDIT · Diario de auditoría nativo (SCHEMA_V7) — CONSTRUIDO
 
@@ -249,11 +249,11 @@ digest_fuente: 2f1a59b6e9f2d078ef3f5d1b6dd6d4a379cf86e65369ad61a514d8cee8125bda
 - **dónde vive**: tablas audit_sessions/audit_findings/audit_reasoning · ADR-024 · #159/#160
 - **evidencia** (hechos de la base, cotejo runnable):
   - changeset #159: FASE 13 T-02 (Diseñador 13, A13-N04): implementación del diario de auditoría nativo SCHEMA_V7 por la…
-  - sesiones: 2983 · hallazgos: 2635 · razonamientos: 2145
+  - sesiones: 3080 · hallazgos: 2792 · razonamientos: 2145
   - ADR-024 «Diario de auditoría nativo (SCHEMA_V7): el diagnóstico vive en la base, EAGER, con hash de evidencia anclable» — accepted
 - **qué falta**: guía operativa de sus campos (dueño declarado en DOC_QUE_FALTA.md)
 - **qué la cerraría de verdad**: cerrada como mecanismo; la guía documental la cierra el Diseñador F19
-digest_fuente: 89f78d4f49a1192b21ace0291107fd25fc9e0f8fe6a25a0070a04ccc801e9396
+digest_fuente: 9602a346c4ae5e8b5c9e705842bb4ec6d8e10c2d891693d5e699c1095ebdc155
 
 ### CAP-DETERMINISMO · Determinismo de vistas y documentación — CONSTRUIDO
 

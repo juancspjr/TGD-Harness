@@ -515,6 +515,8 @@ export function status(scope = 'parent') {
       modelo: mj.JEV_MODELO || 'typesafe/jev-1.14 (default del codigo)',
       endpoint: mj.JEV_ENDPOINT || 'https://openrouter.ai/api/alpha/decisions (default)',
       configurado: Boolean(process.env.TGD_JEV_API_KEY || process.env.OPENROUTER_API_KEY),
+      fuente_llave: process.env.TGD_JEV_API_KEY ? 'TGD_JEV_API_KEY'
+        : (process.env.OPENROUTER_API_KEY ? 'OPENROUTER_API_KEY' : null),
       clave: 'solo entorno del proceso del gateway/motor; nunca servida a la UI',
     },
     at: new Date().toISOString(),

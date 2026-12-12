@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `56aab81bcc05e355bf72c62d968becd1bdc3f0a5d8084f032a3ed281600ba0f7` · 285 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `def9f1f81dc0b62388f5efb6ffe0bd4733b7d6d08abeeaf93cafc5666a3ba2e6` · 292 registros · 199 criterios verificables
 
 ## Índice
 
@@ -114,6 +114,9 @@
 | ADR-HQ-AUDIT-ACCIONABLE | Auditoria accionable: razonamiento con tasa y filtro sin-pasos, leyes citadas reales, glosario sin blanco y contador de propuestas | accepted | 0 |
 | ADR-HQ-AUDIT-FIX | Correcciones de la auditor?a externa: ramas N2, documentaci?n y script hu?rfano | accepted | 0 |
 | ADR-HQ-AUDITORIA-CALIDAD | Auditoria de calidad gobernada: evaluacion registrada, arreglos por slices posteriores | accepted | 0 |
+| ADR-HQ-B3-REVISION-A | Revision manual B3 (tanda A): 55 hallazgos con veredicto por la puerta | accepted | 0 |
+| ADR-HQ-B3-REVISION-B | Revision manual B3 (tanda B): 55 hallazgos restantes, vacios a cero | accepted | 0 |
+| ADR-HQ-B4-REVISION | Revision B4: propuestas pendientes arbitradas (0) y excepciones activas re-confirmadas con vencimiento | accepted | 0 |
 | ADR-HQ-BAT-REAL | Correccion gobernada del proof de bateria del ciclo frontend | accepted | 0 |
 | ADR-HQ-BAT-REAL-2 | Aclaracion del proof de bateria (supersedes ADR-HQ-BAT-REAL) | accepted | 0 |
 | ADR-HQ-BAT-SOLO-B | Batería: validate --solo por caso en P01/P06-P15 | accepted | 0 |
@@ -166,6 +169,7 @@
 | ADR-HQ-FLOW-CLARO | Flujo legible y veraz: etapas por defecto, strip con artefacto vencido declarado, rechazos traducidos | accepted | 0 |
 | ADR-HQ-FLOW-UX | Flujo entendible: intro guiada, evidencia a un clic y etiquetas llanas (solo presentación) | accepted | 0 |
 | ADR-HQ-FLUJO-ACTUALIZADO | Etapas del flujo alineadas con la arquitectura vigente (tgd_deps, JEV, bateria telemetrica) + chip JEV en Sesion | accepted | 0 |
+| ADR-HQ-FORMS-B3 | Forma registrada para finding_revision (las revisiones B3 ya tienen canon) | accepted | 0 |
 | ADR-HQ-FORMS-REWIRE | Formas registradas para capability_rewire y capability_elements_ref (sin unidades huerfanas) | accepted | 0 |
 | ADR-HQ-FRESCO-DB | Base fresca: derivación FK-segura y micro-test autocontenido (DIAG/H06) | accepted | 0 |
 | ADR-HQ-FRONTEND-CICLO | Frontend y flujo en vivo: campos declarados, aristas explicadas y movimiento real | accepted | 0 |
@@ -178,6 +182,7 @@
 | ADR-HQ-JEV-CONFIG | Proveedor y modelo de JEV gobernados por meta; la llave solo por entorno | accepted | 0 |
 | ADR-HQ-JEV-DIARIO | jev_receipts_v2 clasificada como diario (guard total, fuera del GSH) | accepted | 0 |
 | ADR-HQ-JEV-FUNDACION | jev_receipts_v2 nace en la fundacion y fanout de amend declarado en 10 | accepted | 0 |
+| ADR-HQ-JEV-PERMANENTE | Configuracion JEV permanente: propuesta del Propietario consumida por la puerta | accepted | 0 |
 | ADR-HQ-JS-ANCLA | Ancla de dominio JS: el frontend entra a contracts (drift cazado por F09) | accepted | 0 |
 | ADR-HQ-JS-EXTRACTOR | Extractor JS stdlib en canary: items/imports/rutas + hash de superficie del frontend | accepted | 0 |
 | ADR-HQ-MEMO-RO | Memoización solo-lectura de hashes canónicos (snapshot + data_version) | accepted | 0 |
@@ -194,6 +199,7 @@
 | ADR-HQ-MOLDE-SYNC-BATOPT15 | Molde15 ciclo 2: cobertura, extractor JS y check54 total (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT16 | Molde16 ciclo 3: datos sin tablas fantasma y dedup C09 completada (hijo fresco 72/72) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT17 | Molde17 con P51 idempotente (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT18 | Molde18 ciclo 4: JEV permanente, revisiones B3 y check54 total (hijo fresco 72/72) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT2 | Molde re-sincronizado tras deps/atlas (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT3 | Molde re-sincronizado tras Rust (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
@@ -241,6 +247,7 @@
 | ADR-HQ-TREE-CACHE | Arboles AST y locales cacheados por proceso con clave de frescura | accepted | 0 |
 | ADR-HQ-UI-ZONE | Zona horaria del navegador, fuente única de necesidades y procedencia legible | accepted | 0 |
 | ADR-HQ-VALIDATE-SOLO | validate --solo: subconjunto declarado de checks para la batería, default intacto | accepted | 0 |
+| ADR-HQ-VENTANA-PREFIRMA | Ventana pre-firma declarada: excepcion formal + marca sin_firma en el dataset | accepted | 0 |
 | ADR-HQ-VIABILIDAD-2061 | Veredicto de viabilidad gobernado de las necesidades abiertas | accepted | 0 |
 | ADR-HQ-WHITELIST-FUNDACION | Whitelist anti-hardcodeo asegurada en la fundacion (el hijo nace con sus exenciones declaradas) | accepted | 0 |
 | ADR-HQ-WORKERS-CORES | Batería: workers por defecto = núcleos (tope 8), explícito manda | accepted | 0 |
@@ -1401,6 +1408,24 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** Evaluacion exhaustiva de calidad de gobernanza SIN implementar arreglos (documento estado/HQ_234/AUDITORIA_CALIDAD.md, mediciones read-only sobre BD viva y filesystem). Veredicto: la gobernanza es mas fuerte en lo que registra que en lo que se ve — cadena, contratos, bateria y nucleo cuadran a sha (96/96 modulos con contrato, nucleo==vivo motor y frontend, AGENTS==BD), y lo que falta es superficie honesta y aire en los techos. Hallazgos registrados como deudas firmadas (no amnistiadas, no corregidas en este changeset): 8 modulos a >94% de su techo (telemetry a 9 bytes), 2 huerfanos reales sin main ni importadores, sin vista/accion Motor en la UI (el motor esta activo pero disperso e invisible como identidad), 4 rutas HTTP de escritura sin consumidor, cache_access muerta en vivo, 2 tablas en cero sin proposito declarado, 'patrones' con dos universos (vault 30 vs BD 89), 61 modulos sin caso nominal y cobertura fina NO_MEDIDA, versiones de dataset sin registro en BD, y jev_receipts_v2 fuera de las listas canonicas. Cada deuda trae su slice propuesto en el documento; implementarlos requiere orden expresa posterior.
 
+## ADR-HQ-B3-REVISION-A — Revision manual B3 (tanda A): 55 hallazgos con veredicto por la puerta
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Revision manual B3 tanda B3A: 55 hallazgos sin veredicto revisados uno a uno por el agente (dossier con hipotesis/comando/resultado/salida_hash leido por ficha) con JEV como segundo revisor (110/110 dossiers con recibo persistido banda PASA, agente-b3rev@fase62; evidencia en estado/BATOPT_EXP/B3_jev.jsonl y B3_verdicts.json). Los originales estan sellados por checkpoint (un UPDATE aborta en la base, medido en P53): cada revision nace como hallazgo nuevo enlazado (<id>-REV-B3) con su veredicto y motivo, via la op nueva finding_revision (fail-closed: original vacio, revision inexistente, enum cerrado). El conteo historico de vacios no baja (los sellados quedan intactos por diseno); el cierre se mide como originales CON revision registrada. La op nace gobernada en este changeset (contrato re-anclado por contract_sync). Techo de tgd_battery_f11d declarado en 78000 en B3A (76561B medidos con P48-P53).
+
+## ADR-HQ-B3-REVISION-B — Revision manual B3 (tanda B): 55 hallazgos restantes, vacios a cero
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Revision manual B3 tanda B3B: 55 hallazgos sin veredicto revisados uno a uno por el agente (dossier con hipotesis/comando/resultado/salida_hash leido por ficha) con JEV como segundo revisor (110/110 dossiers con recibo persistido banda PASA, agente-b3rev@fase62; evidencia en estado/BATOPT_EXP/B3_jev.jsonl y B3_verdicts.json). Los originales estan sellados por checkpoint (un UPDATE aborta en la base, medido en P53): cada revision nace como hallazgo nuevo enlazado (<id>-REV-B3) con su veredicto y motivo, via la op nueva finding_revision (fail-closed: original vacio, revision inexistente, enum cerrado). El conteo historico de vacios no baja (los sellados quedan intactos por diseno); el cierre se mide como originales CON revision registrada. Segunda tanda: la op ya gobierna desde B3A; aqui solo se aplican las 55 revisiones restantes. Techo de tgd_battery_f11d declarado en 78000 en B3A (76561B medidos con P48-P53).
+
+## ADR-HQ-B4-REVISION — Revision B4: propuestas pendientes arbitradas (0) y excepciones activas re-confirmadas con vencimiento
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Las 6 propuestas de patron pendientes quedaron arbitradas por la puerta interna del arbiter (aceptadas una a una con presupuesto de 1, probado antes en copia: #561 PAT-FORM-EXCEPTION-UPSERT gana cerrar, #568-571 PAT-FORM-PROCESS-DROP, #572 PAT-FORM-CRITERIA-INSERT-SUFFIX): pendientes=0 verificado por SQL en vivo. Las 18 excepciones activas se revisaron una a una: 7 muro_operativo (ANCHOR_STALE, ENFORCEMENT, ENTREGA-AUTOCERT-C5, SIGNATURE_INVALID y las tres MULTIMEDIA_USB) vencen 2027-03-31 y 10 techo_historico (hashes/evidencia historica irrecuperable sin reescribir: su propio motivo prohibe la reescritura) vencen 2027-12-31, mas EXC-PREFIRMA-2027-03 de B2. Ninguna esta vencida hoy (2026-12-12) y ninguna se renueva en papel antes de tiempo: cada una se revisa contra su evidencia al acercarse su expiracion, y renovar sin evidencia nueva seria exactamente el vicio que el registro existe para evitar. Este changeset solo registra la revision; sin cambios de codigo ni de excepciones.
+
 ## ADR-HQ-BAT-REAL — Correccion gobernada del proof de bateria del ciclo frontend
 
 **Estado:** accepted · **Fecha:** 2026-12-07 · **Dominio:** arquitectura
@@ -1713,6 +1738,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** Las etapas del Flujo (nivel 1) y su proyeccion en Sesion describian el ciclo anterior a BATOPT: sin el paso de dependencias previo a la spec, sin JEV en la decision y con un check generico sin telemetria. Ahora los textos simples de etapa nombran el mecanismo real: preflight llega tras tgd_deps (la consulta obligatoria de la tarjeta), la decision se toma con JEV si esta configurado, el changeset se aplica sobre copia verificada y el check es la bateria con copias/subprocesos medidos. Ademas, la tarjeta de Metricas de Sesion muestra el estado JEV sin secretos (proveedor/modelo/configurado desde /api/status): el agente y la persona ven la misma configuracion gobernada (#2166) sin que ninguna llave viaje a la UI. Verificado: node --check en ambos archivos, la UI sirve el session.mjs nuevo desde disco y las etapas nuevas se sirven tras reiniciar el gateway (declarado).
 
+## ADR-HQ-FORMS-B3 — Forma registrada para finding_revision (las revisiones B3 ya tienen canon)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Las 55 unidades finding_revision aplicadas en B3A (#2384) no tenian forma canonica registrada: la telemetria propone variantes de formas existentes, no formas de operaciones nuevas, y sin forma el check PATTERN las cuenta SIN_FORMAS. Este slice registra PAT-FORM-FINDING-REVISION con la forma que el arbiter extrae hoy del codigo vivo (requeridos finding_id/motivo/veredicto, opcional actor), la misma plantilla de las formas de capacidad y ref_decision en este changeset. Con esto la tanda B3B aplica revisiones ya canonicas y la unica ola restante es la de drift del hash de tgd_amend_ops, que se re-extrae con el arbitro tras el commit.
+
 ## ADR-HQ-FORMS-REWIRE — Formas registradas para capability_rewire y capability_elements_ref (sin unidades huerfanas)
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -1784,6 +1815,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** Consecuencia medida de C1 (#2228): al clasificar jev_receipts_v2 como diario, el inventario esperado de guards la exige desde la fundacion, pero la tabla solo nacia en la primera evaluacion JEV real ? un hijo fresco abortaba la genesis (V3_MANIFEST_PRELIM_FALLO en REAL14, sin manifiesto publicado). La correccion estructural no es filtrar el inventario (el check NEW-02 prohibe filtrar por existencia desde A13b), sino crear la tabla donde nacen las demas del esquema esperado: el amend ahora llama tgd_jev_gate.preparar_schema(conn) en cada TX (idempotente, patron v17). Segunda consecuencia medida al reintentar la genesis: los imports estaticos de A2b/C1b subieron el fanout de tgd_amend a 9 > 8 y la fundacion abortaba por CONTRACT_FANOUT_EXCEEDED; el limite se declara en 10 en LIMITES_POR_ARCHIVO con su porqu? (mismo patron que validate). Verificado con genesis completa REAL17 en staging temporal: instalacion rc=0 y validate del hijo 72/72 VERDE. El slice anterior de molde (REAL14) queda como evidencia del fallo, no como entrega.
+
+## ADR-HQ-JEV-PERMANENTE — Configuracion JEV permanente: propuesta del Propietario consumida por la puerta
+
+**Estado:** accepted · **Fecha:** 2026-12-12 · **Dominio:** arquitectura
+
+**Decisión.** La propuesta de configuracion JEV del Propietario (estado/PROPUESTAS_FRONTEND sha bbf90bbcafd2..., 2026-12-12: proveedor=openrouter, modelo=typesafe/jev-1.14, variable OPENROUTER_API_KEY) quedo guardada como propuesta pero nunca consumida: por diseno del intake, guardar no instala nada, y en la UI ni siquiera se veia aplicada porque el selector de variable jamas se inicializaba desde el status (volvia siempre a la primera opcion). Este slice la consume por la puerta: redeclara por meta_set los tres valores gobernados exactos que la propuesta pide y que ssot_meta ya tenia (openrouter / typesafe/jev-1.14 / endpoint de decisiones), cita la propuesta como origen, y hace visible la permanencia: el gateway publica fuente_llave (solo el NOMBRE de la variable presente en su entorno, jamas el valor) y el selector de Harness se inicializa desde ahi. La llave sigue viviendo solo en el entorno del proceso: nadie la persiste en BD ni en UI, aqui ni en ningun slice.
 
 ## ADR-HQ-JS-ANCLA — Ancla de dominio JS: el frontend entra a contracts (drift cazado por F09)
 
@@ -1882,6 +1919,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
 
 **Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras el arreglo de idempotencia de P51 (#2373): el caso de rewire ahora exige el desenlace (C09 sin enlaces, C20 con modulos y NEW-04) en ambos mundos, antes y despues del slice que lo produjo. Overlay del unico archivo cambiado (tgd_battery_f11d.py) sobre el nucleo de molde16. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT23_REAL, nunca el hijo real): instalacion fresca rc=0, validate del hijo fresco 72/72 VERDE (gsh hijo a2c01c4b2986...). Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
+
+## ADR-HQ-MOLDE-SYNC-BATOPT18 — Molde18 ciclo 4: JEV permanente, revisiones B3 y check54 total (hijo fresco 72/72)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras el ciclo 4 del plan adaptativo (#2375 configuracion JEV permanente consumida y visible, #2376 ventana pre-firma B2, arbitraje de propuestas a 0 pendientes, #2384/#2454 revisiones manuales B3 de los 110 hallazgos con JEV como segundo revisor, #2385 forma de finding_revision): overlay completo de los modulos vivos del motor + frontend vivo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT24_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test ok, validate del hijo fresco 72/72 VERDE (gsh hijo 9e929ebecfba...). Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
 
 ## ADR-HQ-MOLDE-SYNC-BATOPT2 — Molde re-sincronizado tras deps/atlas (hijo fresco 72/72, sin encender hijos)
 
@@ -2164,6 +2207,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** tgd_validate.py acepta --solo ID[,ID...] (o --solo=ID): corre exactamente los checks pedidos, con el mismo código y el mismo detalle por check; el denominador del veredicto es lo corrido (sin flag: 72, comportamiento histórico). Id desconocido = exit 2 explícito, sin veredicto. Medido en copia desechable (estado/PROTO_BATERIA/EQUIV_SOLO_REAL.log): detalle idéntico full-vs-solo en NEW-02, H02, NEW-01, H01, F09 y ANTI-HARDCODEO; full 20,35 s vs solo NEW-02 6,97 s y ANTI-HARDCODEO 2,66 s en la misma copia. Excepción de techo: tgd_validate.py medía 57307/57344 B — el flag no cabe en el techo vigente; se declara limite_tamano 60000 en LIMITES_POR_ARCHIVO en este mismo changeset (precedente ADR-CHECKPOINTS-BISECT). La batería adversarial consume el flag por caso en los slices siguientes; el uso humano sin flag no cambia.
+
+## ADR-HQ-VENTANA-PREFIRMA — Ventana pre-firma declarada: excepcion formal + marca sin_firma en el dataset
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** 219 decisiones historicas carecen de proponente y evaluador (medido: eran pre-firma, anteriores a la exigencia de ADR-050; el check de integridad solo la exige post-umbral). Decision del Propietario en el plan adaptativo: ventana marcada mas marca en el dataset, sin fabricar firmas. Este slice (1) registra la excepcion formal EXC-PREFIRMA-2027-03 en exception_registry con su alcance medido, motivo, riesgo y controles, y (2) el exportador marca cada ejemplo con decisiones[] y sin_firma=true si alguna decision que su spec crea pertenece a la ventana, mas ventana_prefirma en el manifiesto (219 decisiones, 205 ejemplos marcados, medido en vivo). P43 exige que el conteo del manifiesto iguale el SQL de la copia. La historia no se reescribe: se declara y se etiqueta. Techo de tgd_battery_f11d declarado en 74000 en este slice (73641B medidos con la extension de P43).
 
 ## ADR-HQ-VIABILIDAD-2061 — Veredicto de viabilidad gobernado de las necesidades abiertas
 

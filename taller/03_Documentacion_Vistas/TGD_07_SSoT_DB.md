@@ -2,7 +2,7 @@
 
 > Este documento describe `tgd_core.db`, la fuente única de verdad del Taller 3.0. Se genera desde la propia base (ADR-010): el esquema se lee con PRAGMA, no se recuerda de memoria.
 >
-> GLOBAL_STATE_HASH: `56aab81bcc05e355bf72c62d968becd1bdc3f0a5d8084f032a3ed281600ba0f7`
+> GLOBAL_STATE_HASH: `def9f1f81dc0b62388f5efb6ffe0bd4733b7d6d08abeeaf93cafc5666a3ba2e6`
 
 ## El paradigma
 
@@ -21,7 +21,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 
 ## Esquema — tablas y columnas
 
-### `audit_findings` — 2635 fila(s)
+### `audit_findings` — 2792 fila(s)
 
 
 
@@ -53,7 +53,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | contenido | TEXT | — |
 | referencia | TEXT | — |
 
-### `audit_sessions` — 2983 fila(s)
+### `audit_sessions` — 3080 fila(s)
 
 
 
@@ -93,7 +93,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | pasada | INTEGER | — |
 | id_padre | INTEGER | — |
 
-### `cache_access` — 6 fila(s)
+### `cache_access` — 7 fila(s)
 
 
 
@@ -106,7 +106,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | estado | TEXT | — |
 | ts | TEXT | — |
 
-### `cache_entries` — 17 fila(s)
+### `cache_entries` — 18 fila(s)
 
 
 
@@ -185,11 +185,11 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | capability_id | TEXT | PK |
 | op | TEXT | PK |
 
-### `changeset_outcome` — 2292 fila(s) al render de esta vista
+### `changeset_outcome` — 2373 fila(s) al render de esta vista
 
 denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin consulta de memoria (ADR-019; diario del juez). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
-### `changeset_spec` — 2210 fila(s)
+### `changeset_spec` — 2291 fila(s)
 
 
 
@@ -200,7 +200,7 @@ denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin con
 | spec_json | TEXT | — |
 | ts | TEXT | — |
 
-### `changesets` — 2374 fila(s) al render de esta vista
+### `changesets` — 2455 fila(s) al render de esta vista
 
 transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -219,7 +219,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | bytes | INTEGER | — |
 | finding_id | TEXT | — |
 
-### `checkpoint_blocks` — 5723 fila(s)
+### `checkpoint_blocks` — 5867 fila(s)
 
 
 
@@ -239,7 +239,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | policy_ref | TEXT | — |
 | created_at | TEXT | — |
 
-### `checkpoint_coverage` — 5727 fila(s)
+### `checkpoint_coverage` — 5873 fila(s)
 
 
 
@@ -303,7 +303,7 @@ criterios verificables con código estable, por decisión
 | firma | TEXT | — |
 | firmada_en | TEXT | — |
 
-### `decisions` — 559 fila(s)
+### `decisions` — 566 fila(s)
 
 Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 
@@ -341,7 +341,7 @@ observaciones del juez (diario; crece con cada validación). Contador vivo recal
 | recibo | TEXT | — |
 | estado | TEXT | — |
 
-### `dependencies` — 2015 fila(s)
+### `dependencies` — 2022 fila(s)
 
 grafo de impacto: aristas tipadas autoriza/implementa/valida/afecta/deriva; decaen con estado/motivo (event sourcing, ADR-015), jamás DELETE físico
 
@@ -400,7 +400,7 @@ alfabetos cerrados de literales de dominio
 | hash_identidad | TEXT | — |
 | ref_decision | TEXT | — |
 
-### `exception_registry` — 35 fila(s)
+### `exception_registry` — 36 fila(s)
 
 
 
@@ -451,7 +451,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | estado | TEXT | — |
 | motivo | TEXT | — |
 
-### `graph_derivations` — 249 fila(s)
+### `graph_derivations` — 255 fila(s)
 
 
 
@@ -465,7 +465,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | detalle | TEXT | — |
 | ts | TEXT | — |
 
-### `impact_analyses` — 53811 fila(s)
+### `impact_analyses` — 54976 fila(s)
 
 
 
@@ -498,7 +498,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | version_motor | TEXT | — |
 | evaluado_id | TEXT | — |
 
-### `jev_receipts_v2` — 81 fila(s)
+### `jev_receipts_v2` — 192 fila(s)
 
 
 
@@ -651,7 +651,7 @@ almacenes D1–D9 y particiones de D4, con escritor único
 | created_at | TEXT | — |
 | updated_at | TEXT | — |
 
-### `system_patterns` — 91 fila(s)
+### `system_patterns` — 92 fila(s)
 
 
 
@@ -696,7 +696,7 @@ almacenes D1–D9 y particiones de D4, con escritor único
 | motivo | TEXT | — |
 | fecha | TEXT | — |
 
-### `tasks` — 2191 fila(s)
+### `tasks` — 2272 fila(s)
 
 
 
@@ -2190,6 +2190,9 @@ erDiagram
 | ADR-HQ-AUDIT-ACCIONABLE | tgd_taller_write | autoriza | active |
 | ADR-HQ-AUDIT-FIX | tgd_taller_write | autoriza | active |
 | ADR-HQ-AUDITORIA-CALIDAD | tgd_taller_write | autoriza | active |
+| ADR-HQ-B3-REVISION-A | tgd_taller_write | autoriza | active |
+| ADR-HQ-B3-REVISION-B | tgd_taller_write | autoriza | active |
+| ADR-HQ-B4-REVISION | tgd_taller_write | autoriza | active |
 | ADR-HQ-BAT-REAL | tgd_taller_write | autoriza | active |
 | ADR-HQ-BAT-REAL-2 | ADR-HQ-BAT-REAL | deriva | active |
 | ADR-HQ-BAT-REAL-2 | tgd_taller_write | autoriza | active |
@@ -2249,6 +2252,7 @@ erDiagram
 | ADR-HQ-FLOW-CLARO | tgd_taller_write | autoriza | active |
 | ADR-HQ-FLOW-UX | tgd_taller_write | autoriza | active |
 | ADR-HQ-FLUJO-ACTUALIZADO | tgd_taller_write | autoriza | active |
+| ADR-HQ-FORMS-B3 | tgd_taller_write | autoriza | active |
 | ADR-HQ-FORMS-REWIRE | tgd_taller_write | autoriza | active |
 | ADR-HQ-FRESCO-DB | tgd_taller_write | autoriza | active |
 | ADR-HQ-FRONTEND-CICLO | tgd_taller_write | autoriza | active |
@@ -2262,6 +2266,7 @@ erDiagram
 | ADR-HQ-JEV-CONFIG | tgd_taller_write | autoriza | active |
 | ADR-HQ-JEV-DIARIO | tgd_taller_write | autoriza | active |
 | ADR-HQ-JEV-FUNDACION | tgd_taller_write | autoriza | active |
+| ADR-HQ-JEV-PERMANENTE | tgd_taller_write | autoriza | active |
 | ADR-HQ-JS-ANCLA | tgd_taller_write | autoriza | active |
 | ADR-HQ-JS-EXTRACTOR | tgd_js_extract.py | autoriza | active |
 | ADR-HQ-JS-EXTRACTOR | tgd_taller_write | autoriza | active |
@@ -2279,6 +2284,7 @@ erDiagram
 | ADR-HQ-MOLDE-SYNC-BATOPT15 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT16 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT17 | tgd_taller_write | autoriza | active |
+| ADR-HQ-MOLDE-SYNC-BATOPT18 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT2 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT3 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | tgd_taller_write | autoriza | active |
@@ -2329,6 +2335,7 @@ erDiagram
 | ADR-HQ-TREE-CACHE | tgd_taller_write | autoriza | active |
 | ADR-HQ-UI-ZONE | tgd_taller_write | autoriza | active |
 | ADR-HQ-VALIDATE-SOLO | tgd_taller_write | autoriza | active |
+| ADR-HQ-VENTANA-PREFIRMA | tgd_taller_write | autoriza | active |
 | ADR-HQ-VIABILIDAD-2061 | tgd_taller_write | autoriza | active |
 | ADR-HQ-WHITELIST-FUNDACION | tgd_taller_write | autoriza | active |
 | ADR-HQ-WORKERS-CORES | tgd_taller_write | autoriza | active |
@@ -6506,6 +6513,87 @@ erDiagram
 | 2372 | BATOPT molde16: nucleo ciclo 3 (#2286-#2371); genesis REAL22 72/72 sin capability_coverage | 3 | aplicado | `b8bbf65cbc… → 9f1036c4d8…` |
 | 2373 | FIX P51: desenlace idempotente del caso de rewire (hallazgo FINAL25 113/114) | 5 | aplicado | `9f1036c4d8… → 90b34aacba…` |
 | 2374 | BATOPT molde17: nucleo con FIXP51 (#2373); genesis REAL23 72/72 | 3 | aplicado | `90b34aacba… → 56aab81bcc…` |
+| 2375 | JEVC: consumo gobernado de la propuesta JEV bbf90bbc (meta_set) + fuente_llave visible en status/UI | 10 | aplicado | `56aab81bcc… → d38bfbfadc…` |
+| 2376 | Ciclo 4 B2: ventana pre-firma formal (excepcion EXC-PREFIRMA) + marca sin_firma en ejemplos | 6 | aplicado | `d38bfbfadc… → 2909b5da7a…` |
+| 2377 | F22-Q-V62 · F16 arbiter: PAT-FORM-EXCEPTION-UPSERT gana la variante ['cerrar'] (propuesta #561, validada contra el código local — changeset por la puerta) | 2 | aplicado | `2909b5da7a… → a8546763f3…` |
+| 2378 | F22-Q-V62 · F16 arbiter: PAT-FORM-PROCESS-DROP gana la variante [] (propuesta #568, validada contra el código local — changeset por la puerta) | 2 | aplicado | `a8546763f3… → d9656c77c7…` |
+| 2379 | F22-Q-V62 · F16 arbiter: PAT-FORM-PROCESS-DROP gana la variante [] (propuesta #569, validada contra el código local — changeset por la puerta) | 2 | aplicado | `d9656c77c7… → d24119ef9b…` |
+| 2380 | F22-Q-V62 · F16 arbiter: PAT-FORM-PROCESS-DROP gana la variante [] (propuesta #570, validada contra el código local — changeset por la puerta) | 2 | aplicado | `d24119ef9b… → c7157e72f3…` |
+| 2381 | F22-Q-V62 · F16 arbiter: PAT-FORM-PROCESS-DROP gana la variante [] (propuesta #571, validada contra el código local — changeset por la puerta) | 2 | aplicado | `c7157e72f3… → 379617c190…` |
+| 2382 | F22-Q-V62 · F16 arbiter: PAT-FORM-CRITERIA-INSERT-SUFFIX gana la variante [] (propuesta #572, validada contra el código local — changeset por la puerta) | 2 | aplicado | `379617c190… → fd9d36b1ac…` |
+| 2383 | Ciclo 4 B4R: registro de la revision (6 propuestas arbitradas a 0 pendientes; 18 excepciones re-confirmadas con vencimiento) | 5 | aplicado | `fd9d36b1ac… → 49220163bd…` |
+| 2384 | Ciclo 4 B3A: revision manual con JEV de 55 hallazgos (finding_revision por la puerta) | 60 | aplicado | `49220163bd… → c22f8f9f0e…` |
+| 2385 | Ciclo 4 FORMS2: forma canonica de finding_revision registrada antes de la tanda B3B | 6 | aplicado | `c22f8f9f0e… → 90c7f027ce…` |
+| 2386 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-BINDINGS-UPSERT — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `90c7f027ce… → e66ac65d72…` |
+| 2387 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-CAPABILITY-DECLARE — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `e66ac65d72… → 8e74fc9f8c…` |
+| 2388 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-CAPABILITY-VENTANA — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `8e74fc9f8c… → 6911f8542d…` |
+| 2389 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-CHECKPOINT-EVIDENCE — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `6911f8542d… → 279582a93a…` |
+| 2390 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-CHECKPOINT-JOURNAL — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `279582a93a… → 736c002c30…` |
+| 2391 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-CONTRACT-SYNC — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `736c002c30… → 5396537ad4…` |
+| 2392 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-DEBT-INSERT — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `5396537ad4… → 5cd8126a83…` |
+| 2393 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-DEBT-UPDATE — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `5cd8126a83… → 9c3d577c89…` |
+| 2394 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-DECISION-RETIRE — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `9c3d577c89… → 70c903a174…` |
+| 2395 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-DECISION-UPSERT — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `70c903a174… → aa0a28bffc…` |
+| 2396 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-DELIVERY-UPDATE — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `aa0a28bffc… → 24e5f8e290…` |
+| 2397 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-DEPENDENCY-ADD — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `24e5f8e290… → bb6fef9196…` |
+| 2398 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-DEPENDENCY-DEPRECATE — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `bb6fef9196… → a9a0056770…` |
+| 2399 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-ELEMENT-INSERT — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `a9a0056770… → 916eef8063…` |
+| 2400 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-ENTITY-UPSERT — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `916eef8063… → 4532a72b0c…` |
+| 2401 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-FLOW-ADD — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `4532a72b0c… → 9be59c5128…` |
+| 2402 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-FLOW-ROUTE-ADD — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `9be59c5128… → ca13056479…` |
+| 2403 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-FLOW-SET — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `ca13056479… → d3e75e9e7b…` |
+| 2404 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-LABEL-DEPRECATE — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `d3e75e9e7b… → b9af49bf7c…` |
+| 2405 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-LITERAL-INSERT — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `b9af49bf7c… → 6aee1c1e17…` |
+| 2406 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-META-SET — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `6aee1c1e17… → 4d8338e439…` |
+| 2407 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-PROCESS-INSERT — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `4d8338e439… → 5d9238e86a…` |
+| 2408 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-PROCESS-INSERT-SUFFIX — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `5d9238e86a… → 92e8a8da9f…` |
+| 2409 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-STORE-AMEND — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `92e8a8da9f… → 2c5477070a…` |
+| 2410 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-STORE-INSERT — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `2c5477070a… → bbf9ea5433…` |
+| 2411 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-STORE-RECORD-UPSERT — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `bbf9ea5433… → 2732686ca7…` |
+| 2412 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-STORE-WRITER-DECLARE — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `2732686ca7… → 61377449c1…` |
+| 2413 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-TASK-LINK-CORRECT — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `61377449c1… → b281324d2d…` |
+| 2414 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-TASK-UPSERT — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `b281324d2d… → 29b37da659…` |
+| 2415 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-CRITERIA-INSERT — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `29b37da659… → 617bb0df38…` |
+| 2416 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-CAPABILITY-REWIRE — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `617bb0df38… → fceacbe600…` |
+| 2417 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-CAPABILITY-ELEMENTS-REF — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `fceacbe600… → d38d8c4509…` |
+| 2418 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-EXCEPTION-UPSERT — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `d38d8c4509… → d4ac340298…` |
+| 2419 | F22-Q-V62 · F16 arbiter: drift de módulo en PAT-FORM-CRITERIA-INSERT-SUFFIX — marcado requiere_revalidacion=1 (hash citado 9981d3dc763b… ≠ vivo 23578fdd89bd…) | 2 | aplicado | `d4ac340298… → e9304a67bc…` |
+| 2420 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-BINDINGS-UPSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `e9304a67bc… → c33c6354b8…` |
+| 2421 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-CAPABILITY-DECLARE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `c33c6354b8… → 19821413c7…` |
+| 2422 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-CAPABILITY-VENTANA — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `19821413c7… → 6e42cce179…` |
+| 2423 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-CHECKPOINT-EVIDENCE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `6e42cce179… → 3d1c1f3b12…` |
+| 2424 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-CHECKPOINT-JOURNAL — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `3d1c1f3b12… → f8756956b0…` |
+| 2425 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-CONTRACT-SYNC — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `f8756956b0… → 2a5c4bf25b…` |
+| 2426 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-DEBT-INSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `2a5c4bf25b… → b2e6275ab7…` |
+| 2427 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-DEBT-UPDATE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `b2e6275ab7… → 99522383d7…` |
+| 2428 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-DECISION-RETIRE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `99522383d7… → 0eeb0deb79…` |
+| 2429 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-DECISION-UPSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `0eeb0deb79… → 73c6a7579f…` |
+| 2430 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-DELIVERY-UPDATE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `73c6a7579f… → b547af10f7…` |
+| 2431 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-DEPENDENCY-ADD — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `b547af10f7… → 364229dcd9…` |
+| 2432 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-DEPENDENCY-DEPRECATE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `364229dcd9… → b2ae95ad3a…` |
+| 2433 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-ELEMENT-INSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `b2ae95ad3a… → c36257f52b…` |
+| 2434 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-ENTITY-UPSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `c36257f52b… → 49043fc32b…` |
+| 2435 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-FLOW-ADD — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `49043fc32b… → 9aff9e2140…` |
+| 2436 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-FLOW-ROUTE-ADD — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `9aff9e2140… → 83c687ab3d…` |
+| 2437 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-FLOW-SET — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `83c687ab3d… → 31a29622c6…` |
+| 2438 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-LABEL-DEPRECATE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `31a29622c6… → 45365ad69c…` |
+| 2439 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-LITERAL-INSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `45365ad69c… → f69793a005…` |
+| 2440 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-META-SET — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `f69793a005… → af03f1de69…` |
+| 2441 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-PROCESS-INSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `af03f1de69… → 01336a9326…` |
+| 2442 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-PROCESS-INSERT-SUFFIX — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `01336a9326… → 30aea967b4…` |
+| 2443 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-STORE-AMEND — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `30aea967b4… → 598dc889a0…` |
+| 2444 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-STORE-INSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `598dc889a0… → 5c6e177549…` |
+| 2445 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-STORE-RECORD-UPSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `5c6e177549… → 0bdad9cfc4…` |
+| 2446 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-STORE-WRITER-DECLARE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `0bdad9cfc4… → 67374cf351…` |
+| 2447 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-TASK-LINK-CORRECT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `67374cf351… → 923c2068cc…` |
+| 2448 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-TASK-UPSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `923c2068cc… → 45a768f571…` |
+| 2449 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-CRITERIA-INSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `45a768f571… → 0e7a7b081f…` |
+| 2450 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-CAPABILITY-REWIRE — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `0e7a7b081f… → cd824f863a…` |
+| 2451 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-CAPABILITY-ELEMENTS-REF — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `cd824f863a… → 3ed12b5d7a…` |
+| 2452 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-EXCEPTION-UPSERT — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `3ed12b5d7a… → b29525f4dd…` |
+| 2453 | F22-Q-V62 · F16 arbiter: revalidación de PAT-FORM-CRITERIA-INSERT-SUFFIX — forma re-extraída del código vivo, hash re-anclado, requiere_revalidacion=0 | 2 | aplicado | `b29525f4dd… → 3d31b3bdd6…` |
+| 2454 | Ciclo 4 B3B: revision manual con JEV de 55 hallazgos (finding_revision por la puerta) | 60 | aplicado | `3d31b3bdd6… → a011cc4a72…` |
+| 2455 | BATOPT molde18: nucleo ciclo 4 (#2375-#2454); genesis REAL24 72/72 | 3 | aplicado | `a011cc4a72… → def9f1f81d…` |
 
-Contadores al render: changesets **2374** · defect_log **76801** · views **16** · changeset_outcome **2292** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
+Contadores al render: changesets **2455** · defect_log **76801** · views **16** · changeset_outcome **2373** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
 

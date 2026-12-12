@@ -2,13 +2,13 @@
 
 > README dinámico: lo regenera P9 (Generador de README) desde el SSoT tras cada cambio estructural (PDR-005). No se escribe a mano ni envejece.
 >
-> GLOBAL_STATE_HASH: `56aab81bcc05e355bf72c62d968becd1bdc3f0a5d8084f032a3ed281600ba0f7`
+> GLOBAL_STATE_HASH: `def9f1f81dc0b62388f5efb6ffe0bd4733b7d6d08abeeaf93cafc5666a3ba2e6`
 
 El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`, ADR-010). La tríada documental, el README y los diagramas son vistas regeneradas por script; la coherencia no se declara, se calcula.
 
 ## Estado del sistema
 
-- Decisiones Nivel 1: **559** (285 ADRs · 273 PDRs)
+- Decisiones Nivel 1: **566** (292 ADRs · 273 PDRs)
 - Criterios verificables con código estable: **319**
 - Procesos en el DFD: **40** · Almacenes D1–D9: **29**
 - Flujos activos (rutas): **100** · Átomos del diccionario: **169**
@@ -20,7 +20,7 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 |---|---|---|---|
 | `tgd_adapters_gate.py` | 4 | 0 | — |
 | `tgd_amend.py` | 10 | 9 | ADR-010 ADR-012 ADR-015 PDR-011 |
-| `tgd_amend_ops.py` | 36 | 8 | — |
+| `tgd_amend_ops.py` | 37 | 8 | — |
 | `tgd_anchor.py` | 8 | 1 | ADR-014 |
 | `tgd_apply_change.py` | 25 | 2 | ADR-001 ADR-006 ADR-010 |
 | `tgd_audit.py` | 12 | 3 | ADR-014 ADR-021 ADR-024 |
@@ -29,7 +29,7 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `tgd_battery_f11.py` | 24 | 2 | ADR-010 ADR-012 PDR-009 |
 | `tgd_battery_f11b.py` | 18 | 2 | ADR-010 ADR-012 |
 | `tgd_battery_f11c.py` | 24 | 5 | ADR-010 ADR-011 ADR-012 PDR-009 |
-| `tgd_battery_f11d.py` | 39 | 3 | ADR-012 ADR-027 PDR-009 |
+| `tgd_battery_f11d.py` | 40 | 3 | ADR-012 ADR-027 PDR-009 |
 | `tgd_battery_f15.py` | 12 | 2 | ADR-026 |
 | `tgd_battery_f16.py` | 16 | 0 | ADR-027 |
 | `tgd_battery_f8.py` | 20 | 2 | ADR-012 ADR-019 PDR-009 |
@@ -161,7 +161,7 @@ El taller se gobierna por una fuente única de verdad relacional (`tgd_core.db`,
 | `atlas.mjs` | 66 | 4 | — |
 | `audit.mjs` | 121 | 5 | — |
 | `flow.mjs` | 170 | 4 | — |
-| `harness.mjs` | 44 | 3 | — |
+| `harness.mjs` | 45 | 3 | — |
 | `intake.mjs` | 50 | 3 | — |
 | `registry.mjs` | 51 | 3 | — |
 | `session.mjs` | 363 | 4 | — |

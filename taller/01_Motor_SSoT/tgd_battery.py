@@ -989,7 +989,7 @@ PRUEBAS = [
     ("P48", "BATOPT-CACHEVIVA: la seleccion puebla cache_access en vivo al "
      "abrir la bateria (B6)", F11C.F11D._p48_cache_viva),
     ("P49", "BATOPT-COBERTURA: el mapa modulo/check <-> casos cuadra (A3/B5)", F11C.F11D._p49_cobertura),
-    ("P50", "BATOPT-JSEXTRACT: extractor JS lee sintetico y frontend real (A4)", F11C.F11D._p50_js_extract),    ("P51", "BATOPT-REWIRE: C09->C20 completa la dedup (C5)", F11C.F11D._p51_capability_rewire),    ("P52", "BATOPT-CAPREF: elements_ref cierra la dedup (C5b)", F11C.F11D._p52_capability_ref),
+    ("P50", "BATOPT-JSEXTRACT: extractor JS lee sintetico y frontend real (A4)", F11C.F11D._p50_js_extract),    ("P51", "BATOPT-REWIRE: C09->C20 completa la dedup (C5)", F11C.F11D._p51_capability_rewire),    ("P52", "BATOPT-CAPREF: elements_ref cierra la dedup (C5b)", F11C.F11D._p52_capability_ref),    ("P53", "BATOPT-VERDICT: fijar veredicto vacio fail-closed (B3)", F11C.F11D._p53_finding_verdict),
 ]
 
 
