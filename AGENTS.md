@@ -18,12 +18,12 @@ ANTES de hacer NADA:
 
 ## Estado vivo (medido al cierre 2026-12-12 tarde)
 
-- GSH `b5268a94faa49be41b6f99714562a028788206fafb1000cea964f645907d6757`
-  (changeset 2581) · validate **73/73 VERDE** · batería **118/118** en el
-  paquete completo FINAL39.
-- Molde vigente: **molde29** (#2579, génesis REAL35 73/73). Zip instalable
-  listo en disco: `TGD_Audit_Package_v6.zip` (27.567.493 B, sha256
-  `ab344c048b8c…`), posterior al último molde — `paquete_listo` en OK.
+- GSH `aedf035bdc0e0f5bcdc47e1301020132ee465c181590d6e96457a80d1474d34f`
+  (changeset 2583) · validate **73/73 VERDE** · batería **118/118** en el
+  paquete completo FINAL40 (**905 s**, −41 % frente a FINAL39).
+- Molde vigente: **molde30** (#2583, génesis REAL36 73/73). Zip instalable
+  listo en disco: `TGD_Audit_Package_v6.zip` (27.620.764 B, sha256
+  `f61a571c6724…`), posterior al último molde — `paquete_listo` en OK.
   Toda actualización de motor/frontend exige molde + reempaquetado.
 - Checklist del proceso (`01_Motor_SSoT\tgd_proceso.py`): incluye
   `paquete_listo`, `herencia_molde` (97/97) y **`cotejo_registro`** —
@@ -41,6 +41,9 @@ ANTES de hacer NADA:
   Forense ampliada en `AUDITORIA_FORENSE.md` (#2581): el cuello es `_copia()`
   (120 llamadas/batería); el 94 % del diario VERDE no aporta novedad pero está
   anclado al manifiesto. Toda poda futura sigue **PAT-PROC-PODA-001**.
+  Optimización aplicada (#2582, molde30): `_copia` híbrida (zips enlazados +
+  copia real en paralelo, 32 hipótesis medidas en `OPTIMIZACION_CUANTIADA.md`)
+  — FINAL40 en 905 s vs 1.546 s con la misma batería 118/118.
 - **Eventos vivos**: decisiones y checks vuelven a aparecer en Sesión y
   Flujo — se alimentan de la tabla `decisions` y del último `FINAL*.log`
   real, con representantes garantizados en la ventana (nada retirado).

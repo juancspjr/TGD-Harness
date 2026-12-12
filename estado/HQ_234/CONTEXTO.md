@@ -217,3 +217,13 @@ GSH vivo: `b5268a94faa49be41b6f99714562a028788206fafb1000cea964f645907d6757` (ch
 - **Cuello**: _copia() 120 llamadas en bateria; copytree hoy 2.62s, _copia real 8.85s (n=1, varianza), hardcopy dic-10 1.477s; BD 50MB copia en 0.04s (dominan operaciones por fichero: 2213 ficheros/94.7MB). Re-medir A/B antes de optimizar.
 - **Raiz**: 35 zips (463MB), 98 spec_*.json, git 8280 entradas (estado 6971). Clasificados podables fuera de gobernanza tras verificar referencias; nada borrado en esta tanda.
 - **PAT-PROC-PODA-001 registrado** (forma_procedimiento activa): telemetria -> equivalencia en copia -> negativa que dispara -> reversion probada, con battery_proof PODA-SEGURA. Ninguna poda sin recorrerlo.
+
+## Actualizacion 2026-12-12 (tarde 8) ? optimizacion cuantificada aplicada (#2582-#2583, FINAL40)
+
+GSH vivo: `aedf035bdc0e0f5bcdc47e1301020132ee465c181590d6e96457a80d1474d34f` (changeset 2583) ? validate **73/73 VERDE** ? paquete FINAL40
+**118/118 por boton en 905s (FINAL39: 1546s; -41.5% medido)** ? zip `27620764B`
+sha `f61a571c67243f771397938c0555dcef9519d4b3684206c5a29c0981fed75290` (posterior a molde30 #2583).
+
+- **OPT #2582**: _copia hibrida segura (zips por enlace duro auditado + copias reales en 8 hilos; _copia caliente ~1.25s vs 3-6s). Rechazadas con evidencia en OPTIMIZACION_CUANTIADA.md (32 hipotesis): evidencia enlazada (corrompe snapshot, C2), copia minimal (68/73), motor enlazado sin auditoria, mas workers, in-process. Techo tgd_battery 66000 declarado.
+- **Molde30 #2583**: genesis REAL36 73/73 (hijo 51046c5e...). FINAL40 primero con progreso visible 5->57->98%.
+- El hijo real queda en molde29 (73/73 sin encender); reinstalarlo a molde30 espera orden tuya.

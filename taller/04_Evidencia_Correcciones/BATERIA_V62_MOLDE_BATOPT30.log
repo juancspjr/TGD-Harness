@@ -1,0 +1,3 @@
+[CONFORME] instalacion fresca desde el nucleo REAL36 (molde30: opt-cuantiada #2582 _copia hibrida): rc=0, micro-test ok, refuerzos VERDE, validate hijo 73/73 VERDE (gsh hijo 51046c5e78d02d933143270a1b10605c63320d1d4da54786b581e2122780f49b)
+[CONFORME] nucleo: overlay completo motor+frontend de esta tanda (tgd_battery _copia hibrida + techo 66000 declarado); hijo real sin encender (orden expresa)
+BATERIA sandbox molde30: hijo-73/73

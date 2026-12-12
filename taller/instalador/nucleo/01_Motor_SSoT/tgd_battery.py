@@ -238,6 +238,12 @@ _LINKS_DIRS = ("instalador", "10_Frontend", "08_Hijo", "09_Ejemplos",
 
 
 def _copia_arbol(base, copia):
+    # Híbrida medida (ADR-HQ-OPT-CUANTIADA): los enlaces van en el paseo; las
+    # copias reales (1.667 ficheros: motor/BD/evidencia) van en paralelo con
+    # 8 hilos — medido 2,82s serial vs 1,64s en hilos (exp_hibrida G1). Los
+    # destinos ya existen (makedirs en el paseo) y cada hilo escribe un
+    # destino distinto: mismo resultado byte a byte que el serial.
+    reales = []
     for root, dirs, files in os.walk(base):
         dirs[:] = [d for d in dirs if d != "__pycache__"]
         rel = os.path.relpath(root, base)
@@ -255,7 +261,13 @@ def _copia_arbol(base, copia):
                     continue
                 except OSError:
                     pass
-            shutil.copy2(origen, salida)
+            reales.append((origen, salida))
+    if reales:
+        from concurrent.futures import ThreadPoolExecutor
+        def _copiar(par):
+            shutil.copy2(par[0], par[1])
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            list(ex.map(_copiar, reales))
 
 
 def _escribible(copia, rel):
@@ -304,7 +316,15 @@ def _copia():
     # puede apuntar al v7/v8 y OBS-1 debe encontrar el que declara.
     import glob as _glob
     for _z in _glob.glob(os.path.join(os.path.dirname(RAIZ), "TGD_Audit_Package_*.zip")):
-        shutil.copy2(_z, os.path.join(tmp, os.path.basename(_z)))
+        # Enlace duro medido seguro (buscar escritores: ningún caso escribe
+        # in-place un TGD_Audit_Package_*.zip existente; la única escritura
+        # de zip en la batería crea entrega_bateria.zip nuevo): 0,03s vs
+        # 0,48s por copia. Fallback a copia real si el enlace no es posible.
+        _dest = os.path.join(tmp, os.path.basename(_z))
+        try:
+            os.link(_z, _dest)
+        except OSError:
+            shutil.copy2(_z, _dest)
     # #83: el arbitro resuelve la excepcion desde <raiz>/estado; la copia
     # efimera debe llevar ese insumo para no perder la ventana declarada.
     _exc_origen = os.path.join(os.path.dirname(RAIZ), "estado", "EXCEPCION_ARBITRO_825.json")

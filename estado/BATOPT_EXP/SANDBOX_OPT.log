@@ -1,0 +1,5 @@
+[CONFORME] 32 hipotesis medidas en estado/HQ_234/OPTIMIZACION_CUANTIADA.md (exp_hibrida + tandas F/G): _copia actual mediana 6.26s, copytree 3.27s, zips copy2 0.48s vs link 0.03s, real-copy serial 2.82s vs 8 hilos 1.64s
+[CONFORME] _copia hibrida NUEVA medida en vivo pre-amend: mediana 1.25s en caliente (reps 6.22 frio/1.25/1.19) y P42 ok=True en aislado con el codigo editado
+[CONFORME] rechazadas con evidencia: evidencia enlazada (C2 corrompe snapshot), copia minimal general (validate completo 68/73), motor enlazado sin auditoria de escritores
+[CONFORME] ensayo en copia del slice OPT (lane motor, contract_sync)
+BATERIA sandbox OPT: 3/3 conformes

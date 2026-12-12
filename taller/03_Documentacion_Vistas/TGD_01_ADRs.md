@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `b5268a94faa49be41b6f99714562a028788206fafb1000cea964f645907d6757` · 346 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `aedf035bdc0e0f5bcdc47e1301020132ee465c181590d6e96457a80d1474d34f` · 348 registros · 199 criterios verificables
 
 ## Índice
 
@@ -240,6 +240,7 @@
 | ADR-HQ-MOLDE-SYNC-BATOPT28 | Molde28 nucleo resincronizado con eventos/flow vivos (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT29 | Molde29 nucleo resincronizado con hijo-autorreconocido (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT3 | Molde re-sincronizado tras Rust (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT30 | Molde30 nucleo resincronizado con _copia hibrida (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT5 | Molde re-sincronizado tras JEV-CFG/honestidad (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT6 | Molde re-sincronizado tras flujo/auditoria accionable (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
@@ -262,6 +263,7 @@
 | ADR-HQ-OBS3-BATCH | Conteo OBS-3 en una pasada con semantica identica | accepted | 0 |
 | ADR-HQ-OCUPACION-FIRMADA | Ocupacion firmada: declarar, persistir y rechazar el solape duro (PREFLIGHT_OCUPACION_*) | accepted | 0 |
 | ADR-HQ-OCUPACION-OPCIONAL | La ocupacion es opcional en la forma del sobre (las specs viejas no faltan en ella) | accepted | 0 |
+| ADR-HQ-OPT-CUANTIADA | Optimizacion cuantificada del cuello _copia: zips enlazados + copia real en paralelo (32 hipotesis medidas) | accepted | 0 |
 | ADR-HQ-P45-OCUPACION | P45 declara su propia ocupacion y converge su impacto (el gate ya no lo deja sin fila) | accepted | 0 |
 | ADR-HQ-P46-AISLAMIENTO | P46 aislado del registro vivo de ocupaciones (nodos libres del conjunto vigente) | accepted | 0 |
 | ADR-HQ-P51-IDEMPOTENTE | P51 idempotente: el desenlace del rewire se exige igual antes y despues del slice C5 | accepted | 0 |
@@ -2226,6 +2228,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras deps/atlas/arbiter (#2148 tgd_deps, #2150 OBS-2 truncado, #2151-2154 revalidacion PATTERN, #2155 Atlas) (incluye lo de BATOPT #2138-#2146 y #2141 hardcopy+guardian, #2142 deriva, #2144 casos P37/P38, #2145 P38 sin-diario, #2146 frontend): los 91 modulos vivos + los 4 de genesis con sus parches de la genesis v2 intactos + frontend vivo (77 archivos). Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT4_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test 9/9, refuerzos R1-R8 VERDE y validate del hijo fresco 72/72 VERDE (dominio NO_APLICA declarado por perfil, exigible con PERFIL_EXIGIR_DOMINIO=1). Asi todo proyecto hijo nuevo nace con el motor actual y puede trabajar su propio dominio (p. ej. Rust) sin sembrar el del taller. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
 
+## ADR-HQ-MOLDE-SYNC-BATOPT30 — Molde30 nucleo resincronizado con _copia hibrida (hijo fresco 73/73, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo se re-sincroniza tras OPT (#2582): 32 hipotesis medidas en estado/HQ_234/OPTIMIZACION_CUANTIADA.md y la hibrida segura aplicada al _copia de la bateria (zips de entrega por enlace duro auditado sin escritores in-place; copias reales en 8 hilos medido 2.82s->1.64s; _copia completa nueva mediana 1.25s en caliente). Rechazadas con evidencia: enlazar evidencia (C2 corrompe el snapshot), copia minimal general (validate 68/73), motor enlazado sin auditoria de escritores. Techo de tgd_battery.py declarado 66000B. La equivalencia la prueba la bateria completa del paquete FINAL40 con su wall-clock frente a FINAL39 (1546s). Overlay completo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT36_REAL): instalacion fresca rc=0, hijo fresco 73/73 VERDE (gsh hijo 51046c5e78d0...). El hijo real actualizado a molde29 NO se reinstala en esta tanda (sin orden nueva); sigue apagado.
+
 ## ADR-HQ-MOLDE-SYNC-BATOPT4 — Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos)
 
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
@@ -2357,6 +2365,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** extraer_forma('spec') del arbitro clasifica todo campo del sobre como requerido salvo contract_sync/spec_version/impacto: al adoptar la clave ocupacion en F6 (#2208), la forma re-extraida la marco requerida y las specs historicas sin ella (p. ej. #1820/#1827/#1843, con propuesta rechazada TTL_PAR) pasaron a PATTERN_STRUCTURAL_DIVERGENCE. Correccion de diseno en el punto exacto de adopcion: ocupacion entra en la tupla de opcionales de extraer_forma (como contract_sync cuando nacio), porque un campo adoptado despues no puede ser requerido para las specs que ya existian sin el. Verificado por ensayo completo en copia desechable: amend de este slice (contract_sync re-ancla el hash del arbitro editado -> _drift falso -> la relajacion de battery_proof vuelve a aplicar), escanar+revalidar del arbitro y validate --solo PATTERN en VERDE en la copia. En vivo, tras este changeset, se repite el ciclo del arbitro y el validate completo debe quedar VERDE con las formas re-extraidas (ocupacion opcional).
+
+## ADR-HQ-OPT-CUANTIADA — Optimizacion cuantificada del cuello _copia: zips enlazados + copia real en paralelo (32 hipotesis medidas)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Sobre la auditoria forense (cuello = copias del sandbox por caso), 32 hipotesis medidas en estado/HQ_234/OPTIMIZACION_CUANTIADA.md. Aplicada la hibrida segura: los zips de entrega de la raiz viajan por enlace duro (fallback a copia; ningun caso de bateria escribe in-place un zip existente - auditado por grep: el unico escritor crea entrega_bateria.zip nuevo) y las copias reales de _copia_arbol (1.667 ficheros) van en paralelo con 8 hilos (medido 2.82s serial vs 1.64s; _copia completa nueva: mediana 1.25s en caliente frente a 6.26s de la anterior en las mismas condiciones de medicion). Rechazadas con evidencia: enlazar evidencia (una escritura in-place sobre enlace corrompe el snapshot, demostrado), copia minimal general (validate completo 68/73 en minimal), mas workers (contencion medida), validate in-process (ahorro ~18s contra perder aislamiento). Techo de tgd_battery.py declarado 66000B en LIMITES_POR_ARCHIVO (exports intactos). La equivalencia la exige el paquete: bateria completa 118/118 con wall-clock comparado contra FINAL39 (1546s); si no mejora o rompe, se revierte por la puerta.
 
 ## ADR-HQ-P45-OCUPACION — P45 declara su propia ocupacion y converge su impacto (el gate ya no lo deja sin fila)
 
