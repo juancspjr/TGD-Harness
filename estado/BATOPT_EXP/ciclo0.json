@@ -1,0 +1,709 @@
+{
+ "A2": {
+  "tgd_cycle_audit": {
+   "menciones": [
+    "taller\\00_Instrucciones_Auditor\\MANIFEST.json",
+    "taller\\02_Base_Datos\\CONNECTIONS_INDEX.json",
+    "taller\\02_Base_Datos\\STATE_MANIFEST.json",
+    "taller\\03_Documentacion_Vistas\\README.md",
+    "taller\\03_Documentacion_Vistas\\TGD_07_SSoT_DB.md",
+    "taller\\04_Evidencia_Correcciones\\SANDBOX2_222\\SB1831\\RESULTADO.json",
+    "taller\\04_Evidencia_Correcciones\\SANDBOX2_222\\SB1836\\RESULTADO.json",
+    "taller\\04_Evidencia_Correcciones\\SANDBOX2_222\\SB1838\\RESULTADO.json",
+    "taller\\04_Evidencia_Correcciones\\SANDBOX2_222\\SB1857\\RESULTADO.json",
+    "taller\\04_Evidencia_Correcciones\\scripts_220\\cycle_audit_1266.py",
+    "taller\\04_Evidencia_Correcciones\\scripts_220\\cycle_audit_1267.py",
+    "taller\\spec_amend_guard2_1593.json",
+    "taller\\spec_amend_guard_1580.json",
+    "taller\\spec_arbiter_1814.json",
+    "taller\\spec_arbiter_fix_1394.json",
+    "taller\\spec_cap_checks_1726.json",
+    "taller\\spec_cap_guard_1725.json",
+    "taller\\spec_checkpoints_nucleo_1651.json",
+    "taller\\spec_integracion_v15.json",
+    "taller\\spec_jev_rag_1263.json",
+    "taller\\spec_order_fix_1411.json",
+    "taller\\spec_p24_fix_1636.json",
+    "taller\\spec_p5_legacy_1735.json",
+    "taller\\spec_pattern_cover_1413.json",
+    "taller\\spec_pattern_noprop_1579.json",
+    "taller\\spec_pattern_prop_1578.json",
+    "taller\\spec_preflight_r8_1615.json",
+    "taller\\spec_preflight_r8_revert_1616.json",
+    "taller\\spec_race_fix_1399.json",
+    "taller\\spec_spec_sin_hash_1617.json",
+    "taller\\spec_supersede_1811.json",
+    "taller\\spec_validate_json_1736.json",
+    "taller\\spec_verifpaso_fix_1412.json"
+   ],
+   "import_dinamico": false
+  },
+  "tgd_delivery": {
+   "menciones": [
+    "taller\\00_Instrucciones_Auditor\\MANIFEST.json",
+    "taller\\01_Motor_SSoT\\tgd_amend.py",
+    "taller\\01_Motor_SSoT\\tgd_battery_f11d.py",
+    "taller\\01_Motor_SSoT\\tgd_pattern_arbiter.py",
+    "taller\\01_Motor_SSoT\\tgd_preflight.py",
+    "taller\\02_Base_Datos\\CONNECTIONS_INDEX.json",
+    "taller\\02_Base_Datos\\STATE_MANIFEST.json",
+    "taller\\03_Documentacion_Vistas\\README.md",
+    "taller\\03_Documentacion_Vistas\\TGD_01_ADRs.md",
+    "taller\\03_Documentacion_Vistas\\TGD_07_SSoT_DB.md",
+    "taller\\04_Evidencia_Correcciones\\SANDBOX2_222\\SB1831\\RESULTADO.json",
+    "taller\\04_Evidencia_Correcciones\\SANDBOX2_222\\SB1836\\RESULTADO.json",
+    "taller\\04_Evidencia_Correcciones\\SANDBOX2_222\\SB1838\\RESULTADO.json",
+    "taller\\04_Evidencia_Correcciones\\SANDBOX2_222\\SB1857\\RESULTADO.json",
+    "taller\\instalador\\nucleo\\01_Motor_SSoT\\tgd_amend.py",
+    "taller\\instalador\\nucleo\\01_Motor_SSoT\\tgd_battery_f11d.py",
+    "taller\\instalador\\nucleo\\01_Motor_SSoT\\tgd_pattern_arbiter.py",
+    "taller\\instalador\\nucleo\\01_Motor_SSoT\\tgd_preflight.py",
+    "taller\\spec_amend_guard2_1593.json",
+    "taller\\spec_amend_guard_1580.json",
+    "taller\\spec_arbiter_1814.json",
+    "taller\\spec_arbiter_fix_1394.json",
+    "taller\\spec_cap_guard_1725.json",
+    "taller\\spec_checkpoints_nucleo_1651.json",
+    "taller\\spec_exceptions_lifecycle_1659.json",
+    "taller\\spec_f21_h4_1739.json",
+    "taller\\spec_integracion_v15.json",
+    "taller\\spec_jev_ancla_1808.json",
+    "taller\\spec_jev_rag_1263.json",
+    "taller\\spec_numbering_gap_1741.json",
+    "taller\\spec_order_fix_1411.json",
+    "taller\\spec_p24_fix_1636.json",
+    "taller\\spec_p28_fix_1622.json",
+    "taller\\spec_p5_legacy_1735.json",
+    "taller\\spec_pattern_cover_1413.json",
+    "taller\\spec_pattern_noprop_1579.json",
+    "taller\\spec_pattern_prop_1578.json",
+    "taller\\spec_preflight_r8_1615.json",
+    "taller\\spec_preflight_r8_revert_1616.json",
+    "taller\\spec_race_fix_1399.json",
+    "taller\\spec_spec_sin_hash_1617.json",
+    "taller\\spec_supersede_1811.json",
+    "taller\\spec_validate_json_1736.json",
+    "taller\\spec_verifpaso_fix_1412.json"
+   ],
+   "import_dinamico": true
+  }
+ },
+ "A3": {
+  "tgd_adapters_gate.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_amend.py": {
+   "caso_nominal": [
+    "tgd_battery_f10.py",
+    "tgd_battery_f11b.py",
+    "tgd_battery_f11c.py",
+    "tgd_battery_f11d.py",
+    "tgd_battery_f15.py",
+    "tgd_battery_f16.py",
+    "tgd_battery_f8.py",
+    "tgd_battery_f9.py"
+   ],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_amend_ops.py": {
+   "caso_nominal": [
+    "tgd_battery_f16.py"
+   ],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_anchor.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_apply_change.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_audit.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_battery.py": {
+   "caso_nominal": [
+    "tgd_battery.py",
+    "tgd_battery_f11c.py",
+    "tgd_battery_f15.py",
+    "tgd_battery_f16.py",
+    "tgd_battery_f8.py"
+   ],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_battery_f10.py": {
+   "caso_nominal": [
+    "tgd_battery.py",
+    "tgd_battery_f10.py"
+   ],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_battery_f11.py": {
+   "caso_nominal": [
+    "tgd_battery.py",
+    "tgd_battery_f11.py",
+    "tgd_battery_f11b.py"
+   ],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_battery_f11b.py": {
+   "caso_nominal": [
+    "tgd_battery.py",
+    "tgd_battery_f11b.py"
+   ],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_battery_f11c.py": {
+   "caso_nominal": [
+    "tgd_battery.py",
+    "tgd_battery_f11c.py"
+   ],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_battery_f11d.py": {
+   "caso_nominal": [
+    "tgd_battery.py",
+    "tgd_battery_f11d.py"
+   ],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_battery_f15.py": {
+   "caso_nominal": [
+    "tgd_battery.py",
+    "tgd_battery_f15.py",
+    "tgd_battery_parallel.py"
+   ],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_battery_f16.py": {
+   "caso_nominal": [
+    "tgd_battery.py",
+    "tgd_battery_f16.py",
+    "tgd_battery_parallel.py"
+   ],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_battery_f8.py": {
+   "caso_nominal": [
+    "tgd_battery.py",
+    "tgd_battery_f10.py",
+    "tgd_battery_f8.py",
+    "tgd_battery_f9.py"
+   ],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_battery_f9.py": {
+   "caso_nominal": [
+    "tgd_battery.py",
+    "tgd_battery_f10.py",
+    "tgd_battery_f9.py"
+   ],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_battery_parallel.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_broker.py": {
+   "caso_nominal": [
+    "tgd_battery_f11c.py"
+   ],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_cache.py": {
+   "caso_nominal": [
+    "tgd_battery_f11d.py"
+   ],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_canon.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_capability_check.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_capability_registry.py": {
+   "caso_nominal": [
+    "tgd_battery_f11d.py"
+   ],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_check_54.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_checkpoint_anchors.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_checkpoint_integration.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_checkpoint_legacy.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_checkpoints.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_checks_v2.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_ciclo.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_ciclo_runner.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_cierre.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_common.py": {
+   "caso_nominal": [
+    "tgd_battery_f11.py"
+   ],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_connections_check.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_connections_index.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_context_judge.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_contract_scan.py": {
+   "caso_nominal": [
+    "tgd_battery.py",
+    "tgd_battery_f9.py"
+   ],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_cycle_audit.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_dataset_health.py": {
+   "caso_nominal": [
+    "tgd_battery_f11d.py"
+   ],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_debt_governance.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_delivery.py": {
+   "caso_nominal": [
+    "tgd_battery_f11d.py"
+   ],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_deps.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_diagnostic_check.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_diagram_gate.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_dict_check.py": {
+   "caso_nominal": [
+    "tgd_battery.py",
+    "tgd_battery_f15.py"
+   ],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_doc_status.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_encoding_check.py": {
+   "caso_nominal": [
+    "tgd_battery_f11d.py"
+   ],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_epistemic_status.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_estado.py": {
+   "caso_nominal": [
+    "tgd_battery_f11d.py"
+   ],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_evolve.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_exceptions.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_faro.py": {
+   "caso_nominal": [
+    "tgd_battery_f11d.py"
+   ],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_gate_classification.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_gate_double.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_generate_estado.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_generate_project_docs.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_generate_views.py": {
+   "caso_nominal": [
+    "tgd_battery.py",
+    "tgd_battery_f10.py",
+    "tgd_battery_f11b.py",
+    "tgd_battery_f11d.py",
+    "tgd_battery_f16.py",
+    "tgd_battery_f8.py"
+   ],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_go_extract.py": {
+   "caso_nominal": [
+    "tgd_battery_f11d.py"
+   ],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_graph.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_init.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_instrument_check.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_instrument_write.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_jev_api.py": {
+   "caso_nominal": [
+    "tgd_battery_f11d.py"
+   ],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_jev_auto.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_jev_gate.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_json_out.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_logref.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_manifest.py": {
+   "caso_nominal": [
+    "tgd_battery.py",
+    "tgd_battery_f10.py",
+    "tgd_battery_f11b.py",
+    "tgd_battery_f11d.py",
+    "tgd_battery_f16.py",
+    "tgd_battery_f8.py"
+   ],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_memory.py": {
+   "caso_nominal": [
+    "tgd_battery_f10.py",
+    "tgd_battery_f8.py"
+   ],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_memory_compiler.py": {
+   "caso_nominal": [
+    "tgd_battery_f8.py"
+   ],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_merkle.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_microtest_f11.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_n6.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_obs.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_orchestrator.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_package.py": {
+   "caso_nominal": [
+    "tgd_battery.py",
+    "tgd_battery_parallel.py"
+   ],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_panel_check.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_pattern_arbiter.py": {
+   "caso_nominal": [
+    "tgd_battery_f16.py"
+   ],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_persistence_adapter.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_preflight.py": {
+   "caso_nominal": [
+    "tgd_battery_f11.py",
+    "tgd_battery_f11d.py",
+    "tgd_battery_f15.py",
+    "tgd_battery_f16.py"
+   ],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_proceso.py": {
+   "caso_nominal": [
+    "tgd_battery_f11d.py"
+   ],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_restore.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_roles.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_rust_extract.py": {
+   "caso_nominal": [
+    "tgd_battery_f11d.py"
+   ],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_sanitize.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_schema_compat.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_seed_data.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_spec_gob.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_startup_stabilizer.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_sustrato_adapter.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": false
+  },
+  "tgd_taller_write_gate.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_tasks_check.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_telemetry.py": {
+   "caso_nominal": [
+    "tgd_battery_f10.py",
+    "tgd_battery_f9.py"
+   ],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_testsel.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_trabajo.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_validate.py": {
+   "caso_nominal": [
+    "tgd_battery.py",
+    "tgd_battery_f10.py",
+    "tgd_battery_f11b.py",
+    "tgd_battery_f11d.py",
+    "tgd_battery_f15.py",
+    "tgd_battery_f16.py",
+    "tgd_battery_f8.py"
+   ],
+   "via_clausura_bateria_validate_amend": true
+  },
+  "tgd_verif_reg.py": {
+   "caso_nominal": [],
+   "via_clausura_bateria_validate_amend": true
+  }
+ },
+ "A3_sin_nada": [
+  "tgd_adapters_gate.py",
+  "tgd_anchor.py",
+  "tgd_apply_change.py",
+  "tgd_canon.py",
+  "tgd_ciclo.py",
+  "tgd_ciclo_runner.py",
+  "tgd_cierre.py",
+  "tgd_connections_index.py",
+  "tgd_context_judge.py",
+  "tgd_cycle_audit.py",
+  "tgd_deps.py",
+  "tgd_diagram_gate.py",
+  "tgd_doc_status.py",
+  "tgd_epistemic_status.py",
+  "tgd_evolve.py",
+  "tgd_gate_classification.py",
+  "tgd_gate_double.py",
+  "tgd_generate_estado.py",
+  "tgd_generate_project_docs.py",
+  "tgd_init.py",
+  "tgd_logref.py",
+  "tgd_merkle.py",
+  "tgd_microtest_f11.py",
+  "tgd_n6.py",
+  "tgd_orchestrator.py",
+  "tgd_restore.py",
+  "tgd_roles.py",
+  "tgd_sanitize.py",
+  "tgd_seed_data.py",
+  "tgd_startup_stabilizer.py",
+  "tgd_sustrato_adapter.py"
+ ],
+ "B5_solo_en_bateria": [
+  "F09",
+  "H02",
+  "HONESTY",
+  "PATTERN",
+  "PREFLIGHT"
+ ],
+ "B7_universo": {
+  "*.mjs:instalador": 50,
+  "*.mjs:vivo": 53,
+  "*.py:instalador": 107,
+  "*.py:vivo": 194
+ },
+ "C2 escritores": {
+  "capability_coverage": [],
+  "checkpoint_artifacts": [
+   "tgd_checkpoints.py"
+  ],
+  "cache_access": [
+   "tgd_cache.py"
+  ]
+ },
+ "D3": {
+  "/api/files/write": [
+   "taller\\00_Instrucciones_Auditor\\MANIFEST.json",
+   "taller\\01_Motor_SSoT\\.graphflow\\ast-cache\\01944b9f383a52ebccb59239c36e2e44afacdfc9.json",
+   "taller\\01_Motor_SSoT\\.graphflow\\ast-cache\\2863f730f7b3ddc85c8f0889c7a16f55cce1cb79.json",
+   "taller\\01_Motor_SSoT\\.graphflow\\ast-cache\\2e76f6c80c0db9d51ee9786e9f9bc081572bf645.json",
+   "taller\\01_Motor_SSoT\\.graphflow\\ast-cache\\34b9637bdfe0fb7ad00db094fdd922ab53c39041.json",
+   "taller\\01_Motor_SSoT\\.graphflow\\ast-cache\\36fbdca8c0859be223990aedea2c7d4cc6d2afd5.json",
+   "taller\\01_Motor_SSoT\\.graphflow\\ast-cache\\3a46b2c05037c136425243297dcde83782462e5e.json",
+   "taller\\01_Motor_SSoT\\.graphflow\\ast-cache\\44cdda42e51b53b198ab04791a313cb18539c0bc.json",
+   "taller\\01_Motor_SSoT\\.graphflow\\ast-cache\\48dd0b938560bfd80f739c706d08280b677951ed.json",
+   "taller\\01_Motor_SSoT\\.graphflow\\ast-cache\\5624602c7848e8a6f602427d000c509a17c59d4e.json",
+   "taller\\01_Motor_SSoT\\.graphflow\\ast-cache\\5de73db623deb0fe82dcfbafb3b5c32fb8cde9cf.json",
+   "taller\\01_Motor_SSoT\\.graphflow\\ast-cache\\6174970d95d66902fd413f4b23b5e9606e3c831b.json"
+  ],
+  "/api/files/delete": [
+   "taller\\01_Motor_SSoT\\.graphflow\\ast-cache\\2e76f6c80c0db9d51ee9786e9f9bc081572bf645.json",
+   "taller\\01_Motor_SSoT\\.graphflow\\name-index.json",
+   "taller\\01_Motor_SSoT\\.graphflow\\semantic-index.json",
+   "taller\\01_Motor_SSoT\\.graphflow\\zh-identifier-map.json",
+   "taller\\01_Motor_SSoT\\tgd_memory.py",
+   "taller\\01_Motor_SSoT\\tgd_preflight.py",
+   "taller\\01_Motor_SSoT\\tgd_telemetry.py",
+   "taller\\03_Documentacion_Vistas\\TGD_07_SSoT_DB.md",
+   "taller\\04_Evidencia_Correcciones\\tgd_logs_v2\\10_pruebas_activas.json",
+   "taller\\08_Hijo\\01_Motor_SSoT\\tgd_activar_hijo.py",
+   "taller\\08_Hijo\\01_Motor_SSoT\\tgd_memory.py",
+   "taller\\08_Hijo\\01_Motor_SSoT\\tgd_preflight.py"
+  ],
+  "/api/files/uploads": [
+   "taller\\03_Documentacion_Vistas\\TGD_07_SSoT_DB.md",
+   "taller\\10_Frontend\\gateway\\files.mjs",
+   "taller\\10_Frontend\\tools\\upload_negative.mjs",
+   "taller\\10_Frontend\\ui\\guides.mjs",
+   "taller\\10_Frontend\\ui\\help.mjs",
+   "taller\\10_Frontend\\ui\\views\\intake.mjs",
+   "taller\\instalador\\nucleo\\10_Frontend\\gateway\\files.mjs",
+   "taller\\instalador\\nucleo\\10_Frontend\\tools\\upload_negative.mjs",
+   "taller\\instalador\\nucleo\\10_Frontend\\ui\\guides.mjs",
+   "taller\\instalador\\nucleo\\10_Frontend\\ui\\help.mjs",
+   "taller\\instalador\\nucleo\\10_Frontend\\ui\\views\\intake.mjs"
+  ],
+  "/api/activity": [
+   "taller\\01_Motor_SSoT\\diagram_design\\references\\semantic-patterns.md",
+   "taller\\03_Documentacion_Vistas\\TGD_07_SSoT_DB.md",
+   "taller\\10_Frontend\\gateway\\session.mjs",
+   "taller\\10_Frontend\\needs.observation.json",
+   "taller\\10_Frontend\\ui\\api.mjs",
+   "taller\\10_Frontend\\ui\\app.mjs",
+   "taller\\instalador\\nucleo\\10_Frontend\\gateway\\session.mjs",
+   "taller\\instalador\\nucleo\\10_Frontend\\needs.observation.json",
+   "taller\\instalador\\nucleo\\10_Frontend\\ui\\api.mjs",
+   "taller\\instalador\\nucleo\\10_Frontend\\ui\\app.mjs"
+  ]
+ }
+}

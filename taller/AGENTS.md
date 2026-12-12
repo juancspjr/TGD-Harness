@@ -1,4 +1,4 @@
-> Firmada: 5b7aaaccbf217476ff7cd9cc
+> Firmada: b8eea57bea3a9e496f6a1c6c
 # AGENTS.md · Taller TGD · tarjeta de arranque (60 segundos)
 
 > Firmada por bloques: invariante (ley) · derivado (vista BD,
@@ -45,13 +45,13 @@ determinista: Chao1 `f1=0` AND mutation score 100%.
 La tarjeta CONSULTA, no ejecuta.
 <!-- BLOQUE_INVARIANTE_END -->
 
-<!-- BLOQUE_DERIVADO_BEGIN · generado:<C2> · gsh:aa352ba6513c087e… -->
+<!-- BLOQUE_DERIVADO_BEGIN · generado:<C2> · gsh:45a57c9704558cfe… -->
 # Estado vivo del taller — VISTA, no snapshot
 
-- **GSH**: `aa352ba6513c087e4a2d5c81f0cb1b957053b6a1472f4e5b0c4531d78b0862d3`
-- **Eslabones**: 2227 (2074 aplicados · 153 abortados leídos
+- **GSH**: `45a57c9704558cfe3139f73c834b0cb9b56223ebd577e9c41e4385ac34a4c38d`
+- **Eslabones**: 2228 (2075 aplicados · 153 abortados leídos
   como spec)
-- **Criterios**: 314 (5 superseded) · **Contratos AST**: 96 · **Checks del gate**: 72 · **Disparadores**: 167
+- **Criterios**: 314 (5 superseded) · **Contratos AST**: 96 · **Checks del gate**: 72 · **Disparadores**: 170
 - **Deudas abiertas**: 19 · **Tareas pendientes**: 17
 - **Cobertura por check**: VERDE_PARCIAL por diseño — el check 54
   examina 66 de ~601 archivos (ventana contratable, ADR-069)

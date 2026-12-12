@@ -158,7 +158,16 @@ TABLAS_DIARIO = ("ssot_meta", "changesets", "views", "defect_log", "changeset_ou
                  "deliverables",
                  "graph_derivations",
                  # Excepciones/techos tipados, firmados y caducos.
-                 "exception_registry", "cache_entries", "cache_access")
+                 "exception_registry", "cache_entries", "cache_access",
+                 # Ciclo C1 calidad (2026-12-11, decision del Propietario):
+                 # jev_receipts_v2 es el DIARIO del juez externo (81 recibos,
+                 # unica etiqueta externa del dataset) — misma historia que
+                 # jev_evaluations en Fase 12: declarada diario y nunca anadida
+                 # aqui; escribible por SQL crudo sin traza hasta hoy. Guard
+                 # total +3 disparadores / 51 -> 52 tablas en regimen diario;
+                 # FUERA del GSH (registrar un recibo no invalida el
+                 # expect_hash de un agente en vuelo).
+                 "jev_receipts_v2")
 
 # ── Fase 7.5 (ADR-017, Oleada C — NEW-F/META-3) ─────────────────────────────
 # BINDINGS_REQUERIDOS: mapa check → tupla de claves que ese check de dominio

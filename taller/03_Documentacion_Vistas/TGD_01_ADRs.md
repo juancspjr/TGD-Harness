@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `aa352ba6513c087e4a2d5c81f0cb1b957053b6a1472f4e5b0c4531d78b0862d3` · 262 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `45a57c9704558cfe3139f73c834b0cb9b56223ebd577e9c41e4385ac34a4c38d` · 263 registros · 199 criterios verificables
 
 ## Índice
 
@@ -168,6 +168,7 @@
 | ADR-HQ-HONESTIDAD-CHECKS | Sin checks fabricados: CAP-02 derivado con artefacto real, Sesion sin check inventado y propuestas paginadas | accepted | 0 |
 | ADR-HQ-IMPACT-1PASS | IMPACT-EVIDENCE en una pasada (sets precargados, spec parseada una vez) | accepted | 0 |
 | ADR-HQ-JEV-CONFIG | Proveedor y modelo de JEV gobernados por meta; la llave solo por entorno | accepted | 0 |
+| ADR-HQ-JEV-DIARIO | jev_receipts_v2 clasificada como diario (guard total, fuera del GSH) | accepted | 0 |
 | ADR-HQ-MEMO-RO | Memoización solo-lectura de hashes canónicos (snapshot + data_version) | accepted | 0 |
 | ADR-HQ-MICROTEST-FIX | Micro-test vivo: revisores en su fundación y E3c caza SQL en operación | accepted | 0 |
 | ADR-HQ-MODULO-RENAME | Nombre propio del check de escritura gobernada y reparación de arista | accepted | 0 |
@@ -1701,6 +1702,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
 
 **Decisión.** El proveedor/modelo de JEV vivian como defaults en el codigo mas .env opcional (sin .env en el taller): cambiarlos exigia editar codigo sin rastro de configuracion. Ahora se gobiernan en ssot_meta (JEV_PROVEEDOR=openrouter, JEV_MODELO=typesafe/jev-1.14, JEV_ENDPOINT=decisions de OpenRouter — los valores de los 81 recibos reales registrados en jev_receipts_v2) y tgd_jev_api.cargar_env(conn) los lee con precedencia entorno > meta > .env > defaults. La llave SIGUE solo por entorno (TGD_JEV_API_KEY u OPENROUTER_API_KEY, ADR-082): jamas en la BD, jamas en el frontend. El status del gateway publica proveedor/modelo/configurado sin valores secretos. Verificado en copia: sin meta manda el default typesafe/jev-1.14, con meta manda la meta, y TGD_JEV_MODEL del entorno gana a ambas; regresion P27.4 (mock) conforme. Historico: el camino analogico z-ai-chat de las evaluaciones de noviembre ya no existe en el codigo (solo quedan sus filas); el modelo de decision vigente es el de typesafe.
+
+## ADR-HQ-JEV-DIARIO — jev_receipts_v2 clasificada como diario (guard total, fuera del GSH)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** jev_receipts_v2 (81 recibos del juez externo, la unica etiqueta no autorreferencial del dataset) no aparecia en ninguna lista canonica de tgd_common: tabla viva sin clasificar (medido en la auditoria de calidad: 0 menciones). La misma historia le paso a jev_evaluations en Fase 12 (declarada diario y nunca anadida: escribible por SQL crudo sin traza, AT-16/AT-16c). Decision del Propietario (plan adaptativo, Ciclo 3): se clasifica como DIARIO en TABLAS_DIARIO con su comentario de fase — guard total sobre la tabla, FUERA del GSH (registrar un recibo no invalida el expect_hash de un agente en vuelo, mismo regimen que defect_log/jev_evaluations). Sin cambios de comportamiento en el camino de escritura del juez (ya escribe dentro de sesion del motor).
 
 ## ADR-HQ-MEMO-RO — Memoización solo-lectura de hashes canónicos (snapshot + data_version)
 

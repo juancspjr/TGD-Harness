@@ -1,0 +1,4 @@
+[CONFORME] auditoria medida: jev_receipts_v2 con 81 recibos y 0 menciones en tgd_common (fuera de toda lista canonica); jev_evaluaciones ya es diario desde Fase 12 por el mismo hueco
+[CONFORME] sandbox en copia: amend COMMIT y disparadores guard creados sobre jev_receipts_v2 en la copia
+[CONFORME] decision del Propietario en el plan adaptativo (Ciclo 3): clasificar como diario, fuera del GSH
+BATERIA sandbox C1: changeset vivo #2228 pendiente de amend
