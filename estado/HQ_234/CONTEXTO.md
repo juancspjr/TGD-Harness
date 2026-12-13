@@ -268,3 +268,13 @@ GSH vivo: `be2bdee399f4fc2628b6b131a66db4e66dd00a46839f81f9dd880128ef2f540e` (ch
 - **ENLACE #2594**: drawer de evento -> origen exacto (incidente/HQ-ADV en Auditoria con expediente abierto; negativa a su seccion; check a metrica battery; nodo ADR-HQ-* al Atlas con regex completa + artifact decisions#). Verificado clicando: cs:2595 -> #/audit?incidente=HQ-ADV-2595 abre el expediente; atlas?nodo= fija el buscador en el nodo. 0 errores de consola.
 - **Molde35 #2595** (genesis REAL41 73/73). FINAL45 rc=0 721s. TEMP tras el pool: 622 copias (antes 2708) ? reutilizar ademas deja menos residuo.
 - El hijo sigue en molde34 (validado, sin encender) correctamente al dia en motor (herencia_hijo OK mide .py); la UI nueva del molde35 llega al reinstalarlo o a hijos nuevos.
+
+## Actualizacion 2026-12-13 (tarde 13) ? Flujo sin tour y sin duplicados (#2596-#2598, FINAL46)
+
+GSH vivo: `c51b6a23ca40ddb4f892c9424c582b1ec801d0aac3cd91c3e039f608fb59d1f7` (changeset 2598) ? validate **73/73 VERDE** ? paquete FINAL46
+**118/118 por boton en 660s** ? zip `27832457B` sha `95fb6184ae11def98d64a0e005389af3a0d74f3bf6b241702d3868e38b0587cc` (posterior a molde36 #2598).
+
+- **TOUR #2596**: diagnosticado en navegador: Flujo cargaba completo (etapas/DFD/bateria/procesos, 0 errores) pero el tour tapaba la vista en cualquier ruta si nunca se salto, y cada recarga por cambio de codigo lo reiniciaba. Ahora solo arranca en Atlas y se salta solo (persistido) al navegar fuera; etapas con esqueleto de carga.
+- **MIRADA #2597**: adios 'El mismo camino, dos miradas' (eran 3 botones + tabla duplicada). Ahora: 'El recorrido de un cambio' con Etapas (simple) por defecto; Plano tecnico contiene la tabla de Procesos (movida, mismo #proc-table) en vez de duplicarla abajo; Datos que viajan intacto.
+- **Molde36 #2598** (genesis REAL43 73/73). Verificado clicando: aterrizar en #/flow sin tour, etapas pobladas, Plano tecnico muestra Procesos (43 filas) dentro del panel. 0 errores de consola.
+- El hijo sigue en molde34 sin encender (motor al dia 101/101; UI molde35/36 llega al reinstalar).

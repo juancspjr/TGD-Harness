@@ -5,7 +5,7 @@ import { renderTimeline } from './timeline.mjs';
 import { annotate, census, unknownTerms } from './glossary.mjs';
 import { annotateCodes, codeCensus, decorateHelp, bindHelp, initSimple, applySimple, getSimple } from './help.mjs';
 import { openGuide } from './guides.mjs';
-import { startOnboarding, replayOnboarding, syncOnboarding, onboardingActive } from './onboarding.mjs';
+import { startOnboarding, replayOnboarding, syncOnboarding, onboardingActive, finish } from './onboarding.mjs';
 
 const VIEWS = [
   { id: 'atlas', n: '01', name: 'Atlas', d: 'mapa vivo del grafo', dSimple: 'mapa de relaciones', mod: () => import('./views/atlas.mjs') },
@@ -148,6 +148,7 @@ function renderStele() {
 
 async function render() {
   state.view = currentView();
+  if (onboardingActive() && state.view !== 'atlas') finish();
   closeDrawer();
   const ht = document.getElementById('help-tip');
   if (ht) { ht.classList.remove('on'); ht.hidden = true; }
@@ -362,7 +363,7 @@ async function boot() {
   setTimeout(() => {
     let onboarded = false;
     try { onboarded = localStorage.getItem('tgd.onboarded') === '1'; } catch { /* noop */ }
-    if (!onboarded) {
+    if (!onboarded && currentView() === 'atlas') {
       startOnboarding({ onFinish: () => maybeGuide(currentView()) });
     }
   }, 850);

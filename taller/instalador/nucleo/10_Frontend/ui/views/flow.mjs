@@ -62,16 +62,16 @@ export function render(ctx) {
     </section>
 
     <section class="section">
-      <div class="section-head"><h2>El mismo camino, dos miradas</h2><span class="line"></span>
+      <div class="section-head"><h2>El recorrido de un cambio</h2><span class="line"></span>
         <div class="seg" id="flow-view-mode" role="group" aria-label="Tipo de vista">
-          <button type="button" data-flow-view="stages" class="is-on">El camino (etapas)</button>
-          <button type="button" data-flow-view="dfd">El plano técnico (DFD)</button>
-          <button type="button" data-flow-view="payload">Dato que viaja</button>
+          <button type="button" data-flow-view="stages" class="is-on">Etapas (simple)</button>
+          <button type="button" data-flow-view="dfd">Plano técnico</button>
+          <button type="button" data-flow-view="payload">Datos que viajan</button>
         </div>
         <span class="check-chip" id="hierarchy-check">jerarquía —</span>
         <div class="seg" id="dfd-levels" role="group" aria-label="Nivel de detalle"></div>
       </div>
-      <p class="tiny dim" style="margin-bottom:8px"><strong>El camino</strong> = las etapas que recorre todo cambio, con eventos reales. <strong>El plano técnico (DFD)</strong> = el mapa de procesos y datos para auditar: qué entra, qué lo transforma y qué sale. Empieza por el camino; baja al plano solo si quieres auditar.</p>
+      <p class="tiny dim" style="margin-bottom:8px"><strong>Etapas</strong> = el camino simple que recorre todo cambio, con eventos reales (esto es lo que miras cada día). <strong>Plano técnico</strong> = el mapa de procesos y datos para auditar qué entra, qué se transforma y qué sale — con su tabla de Procesos declarados dentro, no duplicada abajo. <strong>Datos</strong> = qué viaja entre procesos. Empieza por Etapas.</p>
       <div id="flow-panel-dfd" hidden>
       <div class="flow-grid">
         <div class="dfd">
@@ -122,6 +122,13 @@ export function render(ctx) {
           <div id="event-detail" class="event-detail" data-testid="event-detail">Selecciona un evento de la estela.</div>
         </div>
       </div>
+    <section class="section">
+      <div class="section-head"><h2>Procesos</h2><span class="line"></span><span class="mono-s dim">${fmtInt(s.counts.processes)} declarados</span></div>
+      <div class="grid grid-2">
+        <div class="table-wrap"><table><thead><tr><th>id</th><th>nivel</th><th>proceso</th><th>rol</th></tr></thead><tbody id="proc-table"></tbody></table></div>
+        <div class="card flat"><h3>Lectura del plano</h3><p class="small muted" style="margin-top:8px">N0 agrega por proceso raíz; N1 usa los flujos de nivel 1; N2 añade módulos contratados y sus decisiones; N3 baja a archivo y símbolo. El detalle debe crecer: si N2 o N3 tuvieran menos detalle, el check de jerarquía corta antes de renderizar.</p><div class="hr"></div><p class="mono-s dim">checks: DFD-1 ENTRADA · DFD-2 SALIDA · DFD-4 SECUENCIA · H06 · H-D2</p></div>
+      </div>
+    </section>
       </div>
       <div id="flow-panel-payload" hidden data-testid="flow-payload">
         <p class="small muted">Cada fila nombra el dato que viaja (payload), su origen, su transformación y su destino. Es el DFD; no son etapas de decisión. Las aristas trazadas se derivan de <code>dependencies</code> (<code>implementa</code>, <code>deriva</code>, <code>autoriza</code>) y de <code>flows</code>: son relaciones declaradas, no decoración; pulsa una para ver su payload declarado.</p>
@@ -130,18 +137,11 @@ export function render(ctx) {
       <div id="flow-panel-stages" data-testid="flow-stages-view">
         <p class="small muted">Cada cambio recorre este camino. Si la pared detecta una mentira (sin evidencia, hash viejo, impacto sin declarar), el cambio no entra: queda registrado como rechazo con su motivo, visible en la estela. Si no hay evento &lt;30 s se muestra <b>sesión inactiva · histórico fechado</b>: nunca se simula movimiento.</p>
         <div class="tour-explain" style="margin-bottom:10px"><strong>¿Qué es esto?</strong> El viaje de un cambio, de la idea al hecho sellado. <strong>¿Cómo sé que es verdad?</strong> Cada número de arriba trae su artefacto y su hash: se recalcula, no se cree. <strong>¿Y si miente?</strong> La pared lo rechaza con el motivo escrito — y ese rechazo también queda en la historia.</div>
-        <div id="stages-list" class="board-grid"></div>
+        <div id="stages-list" class="board-grid"><div class="skeleton">cargando etapas…</div></div>
         <p class="tiny dim" style="margin-top:8px">Conteos sobre la ventana de eventos cargada (no son totales del SSoT). «Check» aquí son controles de la propia sesión — el validate de verdad es la tarjeta de arriba.</p>
       </div>
     </section>
 
-    <section class="section">
-      <div class="section-head"><h2>Procesos</h2><span class="line"></span><span class="mono-s dim">${fmtInt(s.counts.processes)} declarados</span></div>
-      <div class="grid grid-2">
-        <div class="table-wrap"><table><thead><tr><th>id</th><th>nivel</th><th>proceso</th><th>rol</th></tr></thead><tbody id="proc-table"></tbody></table></div>
-        <div class="card flat"><h3>Lectura del plano</h3><p class="small muted" style="margin-top:8px">N0 agrega por proceso raíz; N1 usa los flujos de nivel 1; N2 añade módulos contratados y sus decisiones; N3 baja a archivo y símbolo. El detalle debe crecer: si N2 o N3 tuvieran menos detalle, el check de jerarquía corta antes de renderizar.</p><div class="hr"></div><p class="mono-s dim">checks: DFD-1 ENTRADA · DFD-2 SALIDA · DFD-4 SECUENCIA · H06 · H-D2</p></div>
-      </div>
-    </section>
   </div>`;
 }
 

@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `be2bdee399f4fc2628b6b131a66db4e66dd00a46839f81f9dd880128ef2f540e` · 360 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `c51b6a23ca40ddb4f892c9424c582b1ec801d0aac3cd91c3e039f608fb59d1f7` · 363 registros · 199 criterios verificables
 
 ## Índice
 
@@ -217,6 +217,7 @@
 | ADR-HQ-LIMPIEZA-COPIAS | Limpieza del sandbox completa: inventario con todos los prefijos propios en TEMP | accepted | 0 |
 | ADR-HQ-MEMO-RO | Memoización solo-lectura de hashes canónicos (snapshot + data_version) | accepted | 0 |
 | ADR-HQ-MICROTEST-FIX | Micro-test vivo: revisores en su fundación y E3c caza SQL en operación | accepted | 0 |
+| ADR-HQ-MIRADA-UNA | Una sola mirada por defecto en Flujo: adios 'dos miradas' y tabla de Procesos duplicada | accepted | 0 |
 | ADR-HQ-MODULO-RENAME | Nombre propio del check de escritura gobernada y reparación de arista | accepted | 0 |
 | ADR-HQ-MOLDE-CIERRE-GENESIS | Génesis v2 del molde: manifiesto, entrega ZIP, dataset reconciliado y publicación final | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT | Molde sincronizado con el motor BATOPT (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
@@ -252,6 +253,7 @@
 | ADR-HQ-MOLDE-SYNC-BATOPT33 | Molde33 nucleo resincronizado con fixlib2-pool (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT34 | Molde34 nucleo resincronizado con vigias herencia/dataset (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT35 | Molde35 nucleo resincronizado con alertas-honestas y enlaces (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT36 | Molde36 nucleo resincronizado con tour-vista y mirada-una (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT5 | Molde re-sincronizado tras JEV-CFG/honestidad (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT6 | Molde re-sincronizado tras flujo/auditoria accionable (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
@@ -310,6 +312,7 @@
 | ADR-HQ-TECHOS-JUSTIFICADOS | Techos justificados sin partir: telemetry y diagnostic con techo declarado y porqu? medido | accepted | 0 |
 | ADR-HQ-TIMEOUT-RETRY | Timeouts con reintentar en las secciones lentas (cobertura, dataset, patrones) | accepted | 0 |
 | ADR-HQ-TOTALES-VISIBLES | Totales reales de BD visibles en Sesion y Auditoria (ventana honesta, nada borrado) | accepted | 0 |
+| ADR-HQ-TOUR-VISTA | El tour ya no tapa Flujo: solo arranca en Atlas y se salta al navegar fuera | accepted | 0 |
 | ADR-HQ-TRAZA-GATE | Trazabilidad exigible en la pared, no dependiente del ingenio del modelo | accepted | 0 |
 | ADR-HQ-TREE-CACHE | Arboles AST y locales cacheados por proceso con clave de frescura | accepted | 0 |
 | ADR-HQ-UI-ZONE | Zona horaria del navegador, fuente única de necesidades y procedencia legible | accepted | 0 |
@@ -2094,6 +2097,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** El micro-test del motor vivo estaba roto en dos puntos (medido sobre copia del taller): su spec de fundación (ADR-MT-F11) no declaraba proponente/evaluador y el guard DECISION_SIN_REVISION la rechazaba (commit=False también en el taller, no solo en el hijo); y el ataque E3c esperaba PREFLIGHT_DELETE_SIN_WHERE por el motivo en prosa, cuando el preflight vigente caza el SQL solo en las operaciones (cierre PARED-SQL-PROSA documentado en tgd_preflight R8). Fix: revisores distintos declarados en la fundación y E3c mudado a una operación meta_set con DELETE sin WHERE (misma intención, código esperado idéntico). Sandbox sobre copia del taller: fundación commit=true, ataques 9/9, legítimo commit=true; el veredicto aún regresa SPEC-ANCLA por el drift interim de contratos del propio fix (lo resuelve el contract_sync de este changeset; se re-corre tras el amend).
 
+## ADR-HQ-MIRADA-UNA — Una sola mirada por defecto en Flujo: adios 'dos miradas' y tabla de Procesos duplicada
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** El Propietario pregunto por que 'El mismo camino, dos miradas' en la seccion de Procesos. Medido en el codigo: no eran dos, eran tres botones (etapas visible, DFD oculto, payload oculto) mas una seccion Procesos separada cuya tabla duplica el nivel N1 del propio DFD que ya define 'Procesos y modulos'. Este slice lo simplifica sin retirar contenido: titulo 'El recorrido de un cambio', botones en llano (Etapas (simple) por defecto, Plano tecnico, Datos que viajan), texto que lo explica en una frase, y la tabla de Procesos declarados fundida dentro del panel del plano tecnico donde pertenece (mismo #proc-table, el mount la sigue llenando igual).
+
 ## ADR-HQ-MODULO-RENAME — Nombre propio del check de escritura gobernada y reparación de arista
 
 **Estado:** accepted · **Fecha:** 2026-12-06 · **Dominio:** arquitectura
@@ -2311,6 +2320,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
 
 **Decisión.** El nucleo se re-sincroniza tras dos correcciones reportadas por el Propietario en el frontend: ALERTAS (#2593: la evidencia historica de checks ya no pinta rojo eterno - severidad solo si el artefacto tiene menos de 48h, p.ej. el CHECK.json del 2026-12-06 con fallo por puertos ocupados; banner de check rojo solo si es fresco <24h; negativas PREFLIGHT_* rotuladas como rechazo esperado de la puerta al iterar, no como error de escritura) y ENLACE (#2594: el drawer de un evento enlaza al origen exacto - incidente/HQ-ADV en Auditoria con expediente abierto, negativa a su seccion, check a la metrica de bateria, y nodo ADR-HQ-* al Atlas con la regex completa y artifact decisions#; Auditoria honra los parametros del hash al montar). Overlay completo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT41_REAL): instalacion fresca rc=0, hijo fresco 73/73 VERDE (gsh hijo 40e81c27c864...). El hijo real queda en molde34 sin encender; reinstalarlo a molde35 espera orden.
+
+## ADR-HQ-MOLDE-SYNC-BATOPT36 — Molde36 nucleo resincronizado con tour-vista y mirada-una (hijo fresco 73/73, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo se re-sincroniza tras TOUR (#2596) y MIRADA (#2597), reportadas por el Propietario en Flujo: el tour de bienvenida tapaba la vista en cualquier ruta (arrancaba siempre tras cada recarga por cambio de codigo si nunca se salto) - ahora solo arranca en Atlas y se salta solo al navegar fuera, persistiendo como su boton; y 'El mismo camino, dos miradas' eran en realidad tres botones con la tabla de Procesos duplicada abajo del nivel N1 del propio DFD - ahora una sola mirada por defecto (Etapas simple), Plano tecnico con su tabla de Procesos dentro, y Datos que viajan, con titulos en llano. Overlay completo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT43_REAL): instalacion fresca rc=0, hijo fresco 73/73 VERDE (gsh hijo d3ce973ff732...). El hijo real queda en molde34 sin encender; reinstalarlo a molde36 espera orden.
 
 ## ADR-HQ-MOLDE-SYNC-BATOPT4 — Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos)
 
@@ -2659,6 +2674,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** Sesion mostraba 211 eventos y Auditoria pocos incidentes sin denominador: parecia perdida de datos. Medido: la BD esta intacta (2552 changesets, 2853 hallazgos, 77458 defect_log); lo que cambio es la ventana construida por el gateway (limit 600 por defecto en la UI, paginacion de 60). Este slice hace la ventana honesta: /api/session expone totales_db por tipo contados en la BD y la vista declara visibles, ventana, construidos e historico; /api/incidents devuelve el total y el ultimo hallazgo, y Auditoria muestra reconstruibles visibles, total en BD y ultimo registrado (HQ-ADV-2552 al cierre). Si un cambio no tiene hallazgo, se ve aqui y el cotejo del proceso lo marca.
+
+## ADR-HQ-TOUR-VISTA — El tour ya no tapa Flujo: solo arranca en Atlas y se salta al navegar fuera
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Reportado: la vista de Flujo 'no carga bien ni completo'. Diagnosticado en el navegador real: todos los componentes cargan (tira viva, bateria con su tabla, etapas con conteos, DFD y procesos; 0 errores de consola y 0 HTTP>=400), pero el tour de bienvenida -que arranca en cualquier ruta si nunca se salto- se sentaba sobre la vista en su paso 1/7 (Atlas) y cada recarga dura por cambio de codigo lo reiniciaba. Este slice lo acota sin retirarlo: el tour solo arranca si la vista inicial es Atlas, y navegar a otra vista lo salta persistiendo como su propio boton de saltar (la guia contextual por vista sigue disponible con el boton de ayuda). Ademas la lista de etapas muestra su esqueleto de carga mientras llega /api/session.
 
 ## ADR-HQ-TRAZA-GATE — Trazabilidad exigible en la pared, no dependiente del ingenio del modelo
 

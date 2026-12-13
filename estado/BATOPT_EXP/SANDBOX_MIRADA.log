@@ -1,0 +1,4 @@
+[CONFORME] diagnosticado en el codigo: 'dos miradas' eran tres botones (etapas visible, DFD oculto, payload oculto) mas una tabla Procesos duplicada abajo del nivel N1 del propio DFD
+[CONFORME] simplificado: titulo 'El recorrido de un cambio', botones en llano (Etapas simple/Plano tecnico/Datos que viajan) y la tabla Procesos fundida dentro del panel del plano tecnico (mismo #proc-table, sin duplicar)
+[CONFORME] node --check en flow.mjs; ensayo en copia del slice MIRADA (lane frontend)
+BATERIA sandbox MIRADA: 2/2 conformes

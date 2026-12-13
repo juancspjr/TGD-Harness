@@ -18,12 +18,12 @@ ANTES de hacer NADA:
 
 ## Estado vivo (medido al cierre 2026-12-12 tarde)
 
-- GSH `be2bdee399f4fc2628b6b131a66db4e66dd00a46839f81f9dd880128ef2f540e`
-  (changeset 2595) · validate **73/73 VERDE** · batería **118/118** en el
-  paquete completo FINAL45 (**721 s**; FINAL44 783 s, FINAL39 1.546 s).
-- Molde vigente: **molde35** (#2595, génesis REAL41 73/73). Zip instalable
-  listo en disco: `TGD_Audit_Package_v6.zip` (27.792.267 B, sha256
-  `f58494d71a1d…`), posterior al último molde — `paquete_listo` en OK.
+- GSH `c51b6a23ca40ddb4f892c9424c582b1ec801d0aac3cd91c3e039f608fb59d1f7`
+  (changeset 2598) · validate **73/73 VERDE** · batería **118/118** en el
+  paquete completo FINAL46 (**660 s**; FINAL45 721 s, FINAL39 1.546 s).
+- Molde vigente: **molde36** (#2598, génesis REAL43 73/73). Zip instalable
+  listo en disco: `TGD_Audit_Package_v6.zip` (27.832.457 B, sha256
+  `95fb6184ae11…`), posterior al último molde — `paquete_listo` en OK.
   Toda actualización de motor/frontend exige molde + reempaquetado.
 - Checklist del proceso (`01_Motor_SSoT\tgd_proceso.py`): incluye
   `paquete_listo`, `herencia_molde` (97/97) y **`cotejo_registro`** —
@@ -93,7 +93,8 @@ ANTES de hacer NADA:
   molde34** (validate 73/73 en su raíz, llave nueva en destino; respaldos
   prev_20261212 / prev_molde26 / prev_molde29 intactos) pero **sin
   encender**: arrancarlo espera orden expresa. El proceso lo vigila
-  (`herencia_hijo` OK 101/101) y avisa si vuelve a atrasarse.
+  (`herencia_hijo` OK 101/101 en motor) y avisa si vuelve a atrasarse;
+  la UI molde35/36 llega al reinstalarlo.
 - Dataset: **DATASET_v9 vigente y acumulando** (2397 únicas al exportar;
   `dataset_vigente` avisa si el rezago supera 10 specs).
 - Drill de custodia H-G5 y triage del git-tree sucio (~7.600 entradas

@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010). Las figuras .mermaid acompañan a este documento en `mermaid/` (junto a esta vista) y su render exitoso valida que cada fuente parsea y cierra.
 >
-> GLOBAL_STATE_HASH: `be2bdee399f4fc2628b6b131a66db4e66dd00a46839f81f9dd880128ef2f540e` · 101 rutas activas en figuras · 101 rutas activas en diccionario · 170 átomos · 87 registros de almacén
+> GLOBAL_STATE_HASH: `c51b6a23ca40ddb4f892c9424c582b1ec801d0aac3cd91c3e039f608fb59d1f7` · 101 rutas activas en figuras · 101 rutas activas en diccionario · 170 átomos · 87 registros de almacén
 
 ## Nivel 0 — el taller y su contexto
 
@@ -739,7 +739,7 @@ flowchart TB
 | tgd_taller_write | `file:10_Frontend/tools/style_audit.mjs` | `{"sha256": "28a1970e01ae24c0a7a6858be3493c977fb7c409bc525df3e820a3892aba16af", "changeset_id": 2269, "motivo": "raiz del workspace derivada sin literal de maquina (B7)", "ref_decision": "ADR-HQ-CHECK54-TOTAL"}` |
 | tgd_taller_write | `file:10_Frontend/tools/upload_negative.mjs` | `{"sha256": "6228594fa57f0933b923b6dff0a13d2f6a19dd9ee198e794c9812ac423b6c1d2", "changeset_id": 2269, "motivo": "raiz del workspace derivada sin literal de maquina (B7)", "ref_decision": "ADR-HQ-CHECK54-TOTAL"}` |
 | tgd_taller_write | `file:10_Frontend/ui/api.mjs` | `{"sha256": "0d295571258de0e2db70080b0d270eea2ba990cec46023c3608a9d9e22a5b54f", "changeset_id": 0, "motivo": "timeoutMs por peticion con error TIMEOUT tipado", "ref_decision": "ADR-HQ-TIMEOUT-RETRY"}` |
-| tgd_taller_write | `file:10_Frontend/ui/app.mjs` | `{"sha256": "0ad7c99419add18729e7d6b8560a202ad1ac6b59f54859e4a96979f15d39d5c8", "changeset_id": 0, "motivo": "el refresco suave ya no reabre la guia/tour", "ref_decision": "ADR-HQ-ATLAS-DENOMINADOR"}` |
+| tgd_taller_write | `file:10_Frontend/ui/app.mjs` | `{"sha256": "ae23395b819e6c17a79521602a46f5f195aaa22f7d6d1d191fa738b40a297e85", "changeset_id": 0, "motivo": "tour solo en Atlas y salto automatico al navegar fuera (persistido)", "ref_decision": "ADR-HQ-TOUR-VISTA"}` |
 | tgd_taller_write | `file:10_Frontend/ui/glossary.mjs` | `{"sha256": "8f5eafb4aba655c0f08d4be278dbb5f6e0c19b662a90aadead4559bf99304fac", "changeset_id": 2104, "motivo": "baseline correcta: glosario sin denominador congelado", "ref_decision": "ADR-HQ-FLOW-BASELINE"}` |
 | tgd_taller_write | `file:10_Frontend/ui/graph.mjs` | `{"sha256": "122569aecdd337407a3e61c0a3f04a8c8af808e4bf1bb3967e8e41cd1ada4291", "changeset_id": 2064, "motivo": "hit-test de aristas en Atlas", "ref_decision": "ADR-HQ-FRONTEND-CICLO"}` |
 | tgd_taller_write | `file:10_Frontend/ui/help.mjs` | `{"sha256": "5233b65f6625d40ce4a39fe93d25126409ca3986927501f7f5d859aba48f7246", "changeset_id": 2146, "motivo": "ejemplos Bueno/Malo de bateria con denominador vigente 100 (100/100 y 99/100)", "ref_decision": "ADR-HQ-BATOPT-FRONTEND"}` |
@@ -748,7 +748,7 @@ flowchart TB
 | tgd_taller_write | `file:10_Frontend/ui/ui.mjs` | `{"sha256": "9c2c75f194f1efb2314f0d6fbb5cd88043fd069d65e69f590bf3e07f92e3e733", "changeset_id": 2169, "motivo": "metricDrawer muestra el detalle de procedencia de la metrica cuando existe", "ref_decision": "ADR-HQ-SESION-FLUJO"}` |
 | tgd_taller_write | `file:10_Frontend/ui/views/atlas.mjs` | `{"sha256": "13b972ef5a38cbd92c2f8ff6e5bce9e215b39b7be972e914ded87d3a30ff9c53", "changeset_id": 0, "motivo": "leyenda declara nodos derivados vs decisiones en BD", "ref_decision": "ADR-HQ-ATLAS-DENOMINADOR"}` |
 | tgd_taller_write | `file:10_Frontend/ui/views/audit.mjs` | `{"sha256": "2d88b995dc0b595796799e4baf663a6830784db72d09c146ea6c0ffea23e20b1", "changeset_id": 0, "motivo": "parametros incidente/metrica/negativa del hash al montar: abre expediente, drawer o seccion", "ref_decision": "ADR-HQ-ENLACE-PROCEDENCIA"}` |
-| tgd_taller_write | `file:10_Frontend/ui/views/flow.mjs` | `{"sha256": "023caa38fb3d960ebc04c238ef0f20967fb2288c9891d1ed4691f207021fec5f", "changeset_id": 2163, "motivo": "tabla bateria: caption + region tabindex + scope=col (guia responsive-table MWG)", "ref_decision": "ADR-HQ-MWG-TABLES"}` |
+| tgd_taller_write | `file:10_Frontend/ui/views/flow.mjs` | `{"sha256": "7df820d7f7e06a26d6d9a062879029100214b168e0ec0c727ec3a45ce4a71d44", "changeset_id": 0, "motivo": "una sola mirada por defecto: titulo claro, botones en llano y tabla Procesos dentro del plano tecnico", "ref_decision": "ADR-HQ-MIRADA-UNA"}` |
 | tgd_taller_write | `file:10_Frontend/ui/views/harness.mjs` | `{"sha256": "75f7c7be89627cfa0da2892d70d12644243bcc7bf229330f2f51b9f1c77fee02", "changeset_id": 2375, "motivo": "selector de variable de llave inicializado desde el status (permanencia visible)", "ref_decision": "ADR-HQ-JEV-PERMANENTE"}` |
 | tgd_taller_write | `file:10_Frontend/ui/views/motor.mjs` | `{"sha256": "4e2ff1517022944d9d39c457b6498a2db97196adef92ecaf2ed72a21c24ddee4", "changeset_id": 0, "motivo": "boton probar hijo fresco en el panel de acciones", "ref_decision": "ADR-HQ-HIJO-ASISTENTE"}` |
 | tgd_taller_write | `file:10_Frontend/ui/views/registry.mjs` | `{"sha256": "8373f8a74945cc1c654ed0edb133f4e7d28462e1f71a73c728112c56b82933b4", "changeset_id": 0, "motivo": "patrones con aviso de tardanza y boton reintentar", "ref_decision": "ADR-HQ-TIMEOUT-RETRY"}` |

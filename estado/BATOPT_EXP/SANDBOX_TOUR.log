@@ -1,0 +1,4 @@
+[CONFORME] diagnosticado en navegador real: Flujo carga completo (etapas, DFD, bateria 145 filas, procesos) con 0 errores; lo que lo tapaba era el tour de bienvenida (arrancaba en cualquier vista si nunca se salto y se repetia tras cada recarga por cambio de codigo)
+[CONFORME] el tour solo arranca en Atlas al boot y se salta solo (persistiendo como su boton) al navegar a otra vista; las etapas de Flujo muestran su esqueleto de carga; node --check en app.mjs y flow.mjs
+[CONFORME] ensayo en copia del slice TOUR (lane frontend)
+BATERIA sandbox TOUR: 2/2 conformes
