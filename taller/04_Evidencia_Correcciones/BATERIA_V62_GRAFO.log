@@ -1,0 +1,4 @@
+[CONFORME] /api/graph cacheado por (scope,GSH,layers) en el gateway: misma GSH devuelve el mismo grafo sin recalcular tablas; GSH nueva recalcula siempre y la respuesta declara desde_cache
+[CONFORME] la vista Atlas pide el grafo con timeout de 20s, avisa a los 8s si tarda (gateway ocupado) y ofrece reintentar en vez de quedarse en 'leyendo el grafo...' para siempre; node --check en los tres archivos
+[CONFORME] ensayo en copia del slice GRAFO (lane frontend)
+BATERIA sandbox GRAFO: 2/2 conformes

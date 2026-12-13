@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `c51b6a23ca40ddb4f892c9424c582b1ec801d0aac3cd91c3e039f608fb59d1f7` · 363 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `ceece5060ea22d20729878640984e5a359a214104e5f291bf0f67b2f542f82ef` · 365 registros · 199 criterios verificables
 
 ## Índice
 
@@ -201,6 +201,7 @@
 | ADR-HQ-FRONTEND-CICLO | Frontend y flujo en vivo: campos declarados, aristas explicadas y movimiento real | accepted | 0 |
 | ADR-HQ-GO-DERIVA | Grafo: derivar la arista usa tgd_go_extract -> tgd_common (OBS-2 tras #2160) | accepted | 0 |
 | ADR-HQ-GO-EXTRACTOR | Extractor Go stdlib en canary: items/imports/hash de superficie para dominios no-Python | accepted | 0 |
+| ADR-HQ-GRAFO-CACHE | Atlas sin espera infinita: grafo cacheado por GSH + timeout con reintentar | accepted | 0 |
 | ADR-HQ-HANDOFF-HEAD | Correcci?n gobernada de cabeceras de HANDOFF y HQ | accepted | 0 |
 | ADR-HQ-HASH-STREAM | Hashing canónico en streaming (mismos bytes, sin materializar el dump) | accepted | 0 |
 | ADR-HQ-HERENCIA-SIEMPRE | Vigias anti-congelamiento: herencia_hijo y dataset_vigente en el checklist del proceso | accepted | 0 |
@@ -254,6 +255,7 @@
 | ADR-HQ-MOLDE-SYNC-BATOPT34 | Molde34 nucleo resincronizado con vigias herencia/dataset (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT35 | Molde35 nucleo resincronizado con alertas-honestas y enlaces (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT36 | Molde36 nucleo resincronizado con tour-vista y mirada-una (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT37 | Molde37 nucleo resincronizado con grafo-cache (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT5 | Molde re-sincronizado tras JEV-CFG/honestidad (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT6 | Molde re-sincronizado tras flujo/auditoria accionable (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
@@ -2001,6 +2003,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** Nuevo modulo tgd_go_extract.py (stdlib puro, sin dependencias del motor): extrae items fn/struct/enum/trait/type/union/const/static/impl/macro_rules/mod con su modulo, aristas use/mod de la crate y un hash de superficie por archivo (kind:nombre@modulo) estable ante formato y comentarios, analogo al hash AST de Python. Medido antes de gobernar: crate sintetica 13/13 items y 4/4 use exactos con cargo check rc=0; archivo real itoa-1.0.19/src/lib.rs 15/15 nombres coincidentes con regex independiente; el hash no se mueve con comentarios y si al renombrar superficie. Limitaciones declaradas: macros opacos, ambas ramas cfg (sobre-aproxima, lado seguro), sin expansion de proc-macros, v1 sin hash de cuerpo. La capacidad C13 ya declaraba el hueco (0 TS/Rust; extractores en probacion): esta es la pieza de codigo que faltaba, en canary y sin activacion de ancla .rs todavia (el anclaje por perfil de dominio es el slice siguiente). Caso de bateria P39 permanente (denominador 100->101, re-claveo de la cache de seleccion en tgd_testsel conforme a la regla S3).
 
+## ADR-HQ-GRAFO-CACHE — Atlas sin espera infinita: grafo cacheado por GSH + timeout con reintentar
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Reportado: el Atlas se queda en 'leyendo el grafo...' esperando. Medido: en reposo el endpoint tarda 70-115ms, pero recalcula el grafo completo (1456 nodos, 2070 aristas, 4 tablas) en cada peticion y la vista esperaba sin timeout ni aviso - bajo carga (bateria/paquete ocupando el gateway) eso se convierte en espera indefinida percibida. Este slice cachea el grafo en el gateway por (scope, GSH, layers) exacta - misma GSH mismo grafo, GSH nueva recalcula, hit declarado desde_cache - y la vista pide con timeout de 20s, avisa a los 8s y ofrece reintentar. Nunca una espera muda.
+
 ## ADR-HQ-HANDOFF-HEAD — Correcci?n gobernada de cabeceras de HANDOFF y HQ
 
 **Estado:** accepted · **Fecha:** 2026-12-07 · **Dominio:** arquitectura
@@ -2326,6 +2334,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
 
 **Decisión.** El nucleo se re-sincroniza tras TOUR (#2596) y MIRADA (#2597), reportadas por el Propietario en Flujo: el tour de bienvenida tapaba la vista en cualquier ruta (arrancaba siempre tras cada recarga por cambio de codigo si nunca se salto) - ahora solo arranca en Atlas y se salta solo al navegar fuera, persistiendo como su boton; y 'El mismo camino, dos miradas' eran en realidad tres botones con la tabla de Procesos duplicada abajo del nivel N1 del propio DFD - ahora una sola mirada por defecto (Etapas simple), Plano tecnico con su tabla de Procesos dentro, y Datos que viajan, con titulos en llano. Overlay completo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT43_REAL): instalacion fresca rc=0, hijo fresco 73/73 VERDE (gsh hijo d3ce973ff732...). El hijo real queda en molde34 sin encender; reinstalarlo a molde36 espera orden.
+
+## ADR-HQ-MOLDE-SYNC-BATOPT37 — Molde37 nucleo resincronizado con grafo-cache (hijo fresco 73/73, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo se re-sincroniza tras GRAFO (#2599): el Atlas se quedaba en 'leyendo el grafo...' esperando sin timeout cuando el gateway tenia carga (el endpoint recalculaba el grafo completo en cada peticion: medido 70-115ms en reposo y picos de 695ms). Ahora /api/graph cachea por (scope,GSH,layers) exacta - misma GSH mismo grafo, GSH nueva recalcula, hit declarado desde_cache - y la vista pide con timeout de 20s, aviso a los 8s y boton reintentar: nunca una espera muda. Overlay completo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT44_REAL): instalacion fresca rc=0, hijo fresco 73/73 VERDE (gsh hijo b2575d4df96e...). El hijo real queda en molde34 sin encender.
 
 ## ADR-HQ-MOLDE-SYNC-BATOPT4 — Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos)
 

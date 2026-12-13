@@ -49,7 +49,7 @@ export const api = {
   get: (path, params, opts) => req(`${path}${qs(params)}`, opts),
   post: (path, body) => req(path, { method: 'POST', body: JSON.stringify(body) }),
   snapshot: (scope) => req(`/api/snapshot${qs({ scope })}`),
-  graph: (scope, layers) => req(`/api/graph${qs({ scope, layers: Array.isArray(layers) ? layers.join(',') : '' })}`),
+  graph: (scope, layers, opts) => req(`/api/graph${qs({ scope, layers: Array.isArray(layers) ? layers.join(',') : '' })}`, opts),
   chain: (scope, limit = 220) => req(`/api/chain${qs({ scope, limit })}`),
   rejects: (scope, limit = 140) => req(`/api/rejects${qs({ scope, limit })}`),
   negatives: (scope) => req(`/api/negatives${qs({ scope })}`),

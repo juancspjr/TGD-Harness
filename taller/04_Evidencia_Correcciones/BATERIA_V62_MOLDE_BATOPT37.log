@@ -1,0 +1,3 @@
+[CONFORME] instalacion fresca desde el nucleo REAL44 (molde37: grafo-cache #2599): rc=0, micro-test ok, refuerzos VERDE, validate hijo 73/73 VERDE (gsh hijo b2575d4df96e55aa4886d55b871a21adc77ed229ad6fd26e234aa03caa6ba0ca)
+[CONFORME] nucleo: overlay completo motor+frontend de esta tanda (gw catalog cache grafo + ui api/atlas timeout); hijo real en molde34 sin encender (orden expresa)
+BATERIA sandbox molde37: hijo-73/73

@@ -185,8 +185,19 @@ export function snapshot(scope = 'parent') {
   };
 }
 
+let _grafoCache = { clave: null, data: null };
+
 export function graph(scope = 'parent', layers = null) {
   if (!dbAvailable(scope)) return { ok: false, nodes: [], links: [], error: 'DB_NO_DISPONIBLE' };
+  // Caché por GSH (ADR-HQ-GRAFO-CACHE): el grafo deriva solo de tablas
+  // gobernadas cubiertas por el hash de estado — misma GSH, mismo grafo.
+  // GSH nueva recalcula siempre (nunca rancio); el hit declara desde_cache.
+  let _gsh = null;
+  try { _gsh = one(scope, "SELECT value FROM ssot_meta WHERE key='GLOBAL_STATE_HASH'")?.value || null; } catch { _gsh = null; }
+  const _clave = _gsh ? `${scope}|${_gsh}|${Array.isArray(layers) ? layers.join(',') : ''}` : null;
+  if (_clave && _grafoCache.clave === _clave && _grafoCache.data) {
+    return { ..._grafoCache.data, generated_at: new Date().toISOString(), desde_cache: true };
+  }
   const allow = Array.isArray(layers) && layers.length ? new Set(layers) : null;
   const nodes = new Map();
   const clusterOf = (n) => {
@@ -241,7 +252,9 @@ export function graph(scope = 'parent', layers = null) {
   const byLayer = arr.reduce((a, n) => { a[n.layer] = (a[n.layer] || 0) + 1; return a; }, {});
   const byCluster = arr.reduce((a, n) => { a[n.cluster] = (a[n.cluster] || 0) + 1; return a; }, {});
   const byType = links.reduce((a, l) => { a[l.type] = (a[l.type] || 0) + 1; return a; }, {});
-  return { ok: true, scope, nodes: arr, links, stats: { nodes: arr.length, links: links.length, byLayer, byCluster, byType }, generated_at: new Date().toISOString() };
+  const _out = { ok: true, scope, nodes: arr, links, stats: { nodes: arr.length, links: links.length, byLayer, byCluster, byType }, generated_at: new Date().toISOString(), desde_cache: false };
+  if (_clave) _grafoCache = { clave: _clave, data: _out };
+  return _out;
 }
 
 export function chain(scope = 'parent', limit = 160) {

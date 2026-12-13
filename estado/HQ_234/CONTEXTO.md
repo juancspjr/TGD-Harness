@@ -278,3 +278,13 @@ GSH vivo: `c51b6a23ca40ddb4f892c9424c582b1ec801d0aac3cd91c3e039f608fb59d1f7` (ch
 - **MIRADA #2597**: adios 'El mismo camino, dos miradas' (eran 3 botones + tabla duplicada). Ahora: 'El recorrido de un cambio' con Etapas (simple) por defecto; Plano tecnico contiene la tabla de Procesos (movida, mismo #proc-table) en vez de duplicarla abajo; Datos que viajan intacto.
 - **Molde36 #2598** (genesis REAL43 73/73). Verificado clicando: aterrizar en #/flow sin tour, etapas pobladas, Plano tecnico muestra Procesos (43 filas) dentro del panel. 0 errores de consola.
 - El hijo sigue en molde34 sin encender (motor al dia 101/101; UI molde35/36 llega al reinstalar).
+
+## Actualizacion 2026-12-13 (tarde 14) ? Atlas sin espera muda (#2599-#2600, FINAL47)
+
+GSH vivo: `ceece5060ea22d20729878640984e5a359a214104e5f291bf0f67b2f542f82ef` (changeset 2600) ? validate **73/73 VERDE** ? paquete FINAL47
+**118/118 por boton en 702s** ? zip `27859912B` sha `dff8442c1622115e05ad4025abc3d82e69ce8a567896b2dff4de5d741d7da9d9` (posterior a molde37 #2600).
+
+- **GRAFO #2599**: /api/graph cacheado por (scope,GSH,layers) exacta en el gateway (desde_cache declarado; en reposo 70-115ms sin cache, el hit evita recalcular 4 tablas bajo carga) y la vista Atlas pide con timeout 20s + aviso a los 8s + reintentar: nunca 'leyendo el grafo...' para siempre.
+- Verificado en navegador: Atlas pobla (793 de 1458 nodos, loading oculto) sin errores.
+- **Molde37 #2600** (genesis REAL44 73/73). FINAL47 rc=0 702s.
+- dataset_vigente en ?10 (borde del umbral): la proxima exportacion v10 avisara al superarlo; exportar es un clic del panel Motor.

@@ -180,7 +180,9 @@ export function mount(host, ctx) {
   seg.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
   window.addEventListener('tgd:motion', (e) => graph.setMotion(e.detail));
 
-  api.graph(ctx.scope).then((g) => {
+  const _lentoGrafo = setTimeout(() => { if (!loading.hidden) loading.textContent = 'tardando más de 8 s (el gateway puede estar ocupado con una corrida)…'; }, 8000);
+  api.graph(ctx.scope, null, { timeoutMs: 20000 }).then((g) => {
+    clearTimeout(_lentoGrafo);
     loading.hidden = true;
     if (!g.ok) { loading.textContent = g.error || 'sin grafo'; loading.hidden = false; return; }
     const full = g;
@@ -243,8 +245,10 @@ export function mount(host, ctx) {
       }
     }));
   }).catch((e) => {
-    loading.textContent = `grafo no disponible: ${e.code || e.message}`;
+    clearTimeout(_lentoGrafo);
+    loading.innerHTML = `grafo no disponible: ${esc(e.code || e.message)} <button type="button" class="chip-btn" id="atlas-retry">reintentar</button>`;
     loading.hidden = false;
+    host.querySelector('#atlas-retry')?.addEventListener('click', () => location.reload());
   });
 
   search.addEventListener('input', () => graph.setFilter({ query: search.value }));

@@ -2,7 +2,7 @@
 
 > Este documento describe `tgd_core.db`, la fuente única de verdad del Taller 3.0. Se genera desde la propia base (ADR-010): el esquema se lee con PRAGMA, no se recuerda de memoria.
 >
-> GLOBAL_STATE_HASH: `c51b6a23ca40ddb4f892c9424c582b1ec801d0aac3cd91c3e039f608fb59d1f7`
+> GLOBAL_STATE_HASH: `ceece5060ea22d20729878640984e5a359a214104e5f291bf0f67b2f542f82ef`
 
 ## El paradigma
 
@@ -21,7 +21,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 
 ## Esquema — tablas y columnas
 
-### `audit_findings` — 2899 fila(s)
+### `audit_findings` — 2901 fila(s)
 
 
 
@@ -53,7 +53,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | contenido | TEXT | — |
 | referencia | TEXT | — |
 
-### `audit_sessions` — 3296 fila(s)
+### `audit_sessions` — 3300 fila(s)
 
 
 
@@ -93,7 +93,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | pasada | INTEGER | — |
 | id_padre | INTEGER | — |
 
-### `cache_access` — 28 fila(s)
+### `cache_access` — 29 fila(s)
 
 
 
@@ -185,11 +185,11 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | capability_id | TEXT | PK |
 | op | TEXT | PK |
 
-### `changeset_outcome` — 2516 fila(s) al render de esta vista
+### `changeset_outcome` — 2518 fila(s) al render de esta vista
 
 denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin consulta de memoria (ADR-019; diario del juez). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
-### `changeset_spec` — 2434 fila(s)
+### `changeset_spec` — 2436 fila(s)
 
 
 
@@ -200,7 +200,7 @@ denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin con
 | spec_json | TEXT | — |
 | ts | TEXT | — |
 
-### `changesets` — 2598 fila(s) al render de esta vista
+### `changesets` — 2600 fila(s) al render de esta vista
 
 transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -219,7 +219,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | bytes | INTEGER | — |
 | finding_id | TEXT | — |
 
-### `checkpoint_blocks` — 6223 fila(s)
+### `checkpoint_blocks` — 6231 fila(s)
 
 
 
@@ -239,7 +239,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | policy_ref | TEXT | — |
 | created_at | TEXT | — |
 
-### `checkpoint_coverage` — 6229 fila(s)
+### `checkpoint_coverage` — 6237 fila(s)
 
 
 
@@ -303,7 +303,7 @@ criterios verificables con código estable, por decisión
 | firma | TEXT | — |
 | firmada_en | TEXT | — |
 
-### `decisions` — 637 fila(s)
+### `decisions` — 639 fila(s)
 
 Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 
@@ -321,7 +321,7 @@ Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 | proponente_id | TEXT | — |
 | evaluador_id | TEXT | — |
 
-### `defect_log` — 79210 fila(s) al render de esta vista
+### `defect_log` — 79356 fila(s) al render de esta vista
 
 observaciones del juez (diario; crece con cada validación). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -341,7 +341,7 @@ observaciones del juez (diario; crece con cada validación). Contador vivo recal
 | recibo | TEXT | — |
 | estado | TEXT | — |
 
-### `dependencies` — 2103 fila(s)
+### `dependencies` — 2105 fila(s)
 
 grafo de impacto: aristas tipadas autoriza/implementa/valida/afecta/deriva; decaen con estado/motivo (event sourcing, ADR-015), jamás DELETE físico
 
@@ -451,7 +451,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | estado | TEXT | — |
 | motivo | TEXT | — |
 
-### `graph_derivations` — 311 fila(s)
+### `graph_derivations` — 312 fila(s)
 
 
 
@@ -465,7 +465,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | detalle | TEXT | — |
 | ts | TEXT | — |
 
-### `impact_analyses` — 68819 fila(s)
+### `impact_analyses` — 69255 fila(s)
 
 
 
@@ -696,7 +696,7 @@ almacenes D1–D9 y particiones de D4, con escritor único
 | motivo | TEXT | — |
 | fecha | TEXT | — |
 
-### `tasks` — 2415 fila(s)
+### `tasks` — 2417 fila(s)
 
 
 
@@ -2286,6 +2286,7 @@ erDiagram
 | ADR-HQ-GO-DERIVA | tgd_taller_write | autoriza | active |
 | ADR-HQ-GO-EXTRACTOR | tgd_go_extract.py | autoriza | active |
 | ADR-HQ-GO-EXTRACTOR | tgd_taller_write | autoriza | active |
+| ADR-HQ-GRAFO-CACHE | tgd_taller_write | autoriza | active |
 | ADR-HQ-HANDOFF-HEAD | tgd_taller_write | autoriza | active |
 | ADR-HQ-HASH-STREAM | tgd_taller_write | autoriza | active |
 | ADR-HQ-HERENCIA-SIEMPRE | tgd_taller_write | autoriza | active |
@@ -2340,6 +2341,7 @@ erDiagram
 | ADR-HQ-MOLDE-SYNC-BATOPT34 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT35 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT36 | tgd_taller_write | autoriza | active |
+| ADR-HQ-MOLDE-SYNC-BATOPT37 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT5 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT6 | tgd_taller_write | autoriza | active |
@@ -6822,6 +6824,8 @@ erDiagram
 | 2596 | TOUR: onboarding solo en Atlas al boot + salto automatico al navegar fuera + esqueleto en etapas de Flujo | 7 | aplicado | `be2bdee399… → 42b749d651…` |
 | 2597 | MIRADA: titulo/botones en llano y tabla Procesos dentro del DFD (sin duplicar abajo) | 6 | aplicado | `42b749d651… → 1723e94921…` |
 | 2598 | BATOPT molde36: nucleo con FRONT (#2551); genesis REAL29 73/73 | 3 | aplicado | `1723e94921… → c51b6a23ca…` |
+| 2599 | GRAFO: cache de /api/graph por GSH en gateway + timeout/aviso/reintentar en la vista Atlas | 8 | aplicado | `c51b6a23ca… → c7a13e3c37…` |
+| 2600 | BATOPT molde37: nucleo con FRONT (#2551); genesis REAL29 73/73 | 3 | aplicado | `c7a13e3c37… → ceece5060e…` |
 
-Contadores al render: changesets **2598** · defect_log **79210** · views **16** · changeset_outcome **2516** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
+Contadores al render: changesets **2600** · defect_log **79356** · views **16** · changeset_outcome **2518** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
 
