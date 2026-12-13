@@ -2,7 +2,7 @@
 
 > Este documento describe `tgd_core.db`, la fuente única de verdad del Taller 3.0. Se genera desde la propia base (ADR-010): el esquema se lee con PRAGMA, no se recuerda de memoria.
 >
-> GLOBAL_STATE_HASH: `82edc9da587de5c371d48a074fe74e5b13ecddfda4d51f30ac02961f4a24c5d7`
+> GLOBAL_STATE_HASH: `c5687f98f58d14b1afdcc5e17f29b659d40f30be7b7e7ac154260734a2b40fb6`
 
 ## El paradigma
 
@@ -21,7 +21,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 
 ## Esquema — tablas y columnas
 
-### `audit_findings` — 2890 fila(s)
+### `audit_findings` — 2891 fila(s)
 
 
 
@@ -53,7 +53,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | contenido | TEXT | — |
 | referencia | TEXT | — |
 
-### `audit_sessions` — 3278 fila(s)
+### `audit_sessions` — 3280 fila(s)
 
 
 
@@ -185,11 +185,11 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | capability_id | TEXT | PK |
 | op | TEXT | PK |
 
-### `changeset_outcome` — 2507 fila(s) al render de esta vista
+### `changeset_outcome` — 2508 fila(s) al render de esta vista
 
 denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin consulta de memoria (ADR-019; diario del juez). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
-### `changeset_spec` — 2425 fila(s)
+### `changeset_spec` — 2426 fila(s)
 
 
 
@@ -200,7 +200,7 @@ denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin con
 | spec_json | TEXT | — |
 | ts | TEXT | — |
 
-### `changesets` — 2589 fila(s) al render de esta vista
+### `changesets` — 2590 fila(s) al render de esta vista
 
 transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -219,7 +219,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | bytes | INTEGER | — |
 | finding_id | TEXT | — |
 
-### `checkpoint_blocks` — 6190 fila(s)
+### `checkpoint_blocks` — 6193 fila(s)
 
 
 
@@ -239,7 +239,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | policy_ref | TEXT | — |
 | created_at | TEXT | — |
 
-### `checkpoint_coverage` — 6196 fila(s)
+### `checkpoint_coverage` — 6199 fila(s)
 
 
 
@@ -303,7 +303,7 @@ criterios verificables con código estable, por decisión
 | firma | TEXT | — |
 | firmada_en | TEXT | — |
 
-### `decisions` — 628 fila(s)
+### `decisions` — 629 fila(s)
 
 Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 
@@ -341,7 +341,7 @@ observaciones del juez (diario; crece con cada validación). Contador vivo recal
 | recibo | TEXT | — |
 | estado | TEXT | — |
 
-### `dependencies` — 2093 fila(s)
+### `dependencies` — 2094 fila(s)
 
 grafo de impacto: aristas tipadas autoriza/implementa/valida/afecta/deriva; decaen con estado/motivo (event sourcing, ADR-015), jamás DELETE físico
 
@@ -451,7 +451,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | estado | TEXT | — |
 | motivo | TEXT | — |
 
-### `graph_derivations` — 304 fila(s)
+### `graph_derivations` — 305 fila(s)
 
 
 
@@ -465,7 +465,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | detalle | TEXT | — |
 | ts | TEXT | — |
 
-### `impact_analyses` — 66874 fila(s)
+### `impact_analyses` — 67081 fila(s)
 
 
 
@@ -696,7 +696,7 @@ almacenes D1–D9 y particiones de D4, con escritor único
 | motivo | TEXT | — |
 | fecha | TEXT | — |
 
-### `tasks` — 2406 fila(s)
+### `tasks` — 2407 fila(s)
 
 
 
@@ -2198,6 +2198,7 @@ erDiagram
 | ADR-HQ-AUDITORIA-CALIDAD | tgd_taller_write | autoriza | active |
 | ADR-HQ-AUDITORIA-FORENSE | tgd_taller_write | autoriza | active |
 | ADR-HQ-AUDITORIA-NECESIDAD | tgd_taller_write | autoriza | active |
+| ADR-HQ-AUTOAUDITORIA | tgd_taller_write | autoriza | active |
 | ADR-HQ-B3-REVISION-A | tgd_taller_write | autoriza | active |
 | ADR-HQ-B3-REVISION-B | tgd_taller_write | autoriza | active |
 | ADR-HQ-B4-REVISION | tgd_taller_write | autoriza | active |
@@ -6802,6 +6803,7 @@ erDiagram
 | 2587 | BATOPT molde32: nucleo con FRONT (#2551); genesis REAL29 73/73 | 3 | aplicado | `5df6878fcf… → 86b69e6e29…` |
 | 2588 | FIXLIB2: wrappers _liberar_copia en f8/f9 tras aborto fail-closed de FINAL42 (NameError B) | 5 | aplicado | `86b69e6e29… → 8c5236a32e…` |
 | 2589 | BATOPT molde33: nucleo con FRONT (#2551); genesis REAL29 73/73 | 3 | aplicado | `8c5236a32e… → 82edc9da58…` |
+| 2590 | AUTOQ: auto-cuestionario calidad/beneficios/deudas respondido con evidencia y registrado (sin cambios de codigo) | 5 | aplicado | `82edc9da58… → c5687f98f5…` |
 
-Contadores al render: changesets **2589** · defect_log **78772** · views **16** · changeset_outcome **2507** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
+Contadores al render: changesets **2590** · defect_log **78772** · views **16** · changeset_outcome **2508** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
 

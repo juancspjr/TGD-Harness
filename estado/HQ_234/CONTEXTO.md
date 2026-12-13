@@ -238,3 +238,12 @@ zip `27704516B` sha `35e3d0befbb0cd0edb4339aa2861eb1f11d4f7543cdcb6f181f4d62632a
 - **FINAL41/42 abortaron fail-closed** (89/118 y 106/118, nada empaquetado): B._liberar_copia sin alias en familias con import perezoso (f10/f11, luego f8/f9). **FIXLIB #2586 + FIXLIB2 #2588**: wrappers por modulo como _copia(); casos reales aislados True en las 4 familias.
 - **Molde31 #2585, Molde32 #2587, Molde33 #2589** (genesis REAL37/38/39 73/73). FINAL43 rc=0 672s con progreso visible.
 - El hijo real queda en molde29 (73/73 sin encender); molde33 disponible en el zip para cuando ordenes reinstalar.
+
+## Actualizacion 2026-12-12 (tarde 10) ? auto-cuestionario registrado (#2590)
+
+GSH vivo: `c5687f98f58d14b1afdcc5e17f29b659d40f30be7b7e7ac154260734a2b40fb6` (changeset 2590). Solo decision+tarea, sin codigo: **ADR-HQ-AUTOAUDITORIA** con
+`estado/HQ_234/AUTOAUDITORIA.md` (15 preguntas respondidas con mediciones del dia: mejora con calidad
+intacta 118/118 y -56.5% de wall; hijo en molde29 sin heredar aun la optimizacion (92/101 iguales,
+validate propio 73/73); limpieza sandbox segura ejecutada (50 hoy, validate+git limpios tras ella);
+dataset v8 sirve como corpus pero congelado 05:53 y sin entrenar (NO_MEDIDO); deuda nueva declarada
+(techos, wrappers, complejidad del pool); cero podas ejecutadas).

@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `82edc9da587de5c371d48a074fe74e5b13ecddfda4d51f30ac02961f4a24c5d7` · 354 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `c5687f98f58d14b1afdcc5e17f29b659d40f30be7b7e7ac154260734a2b40fb6` · 355 registros · 199 criterios verificables
 
 ## Índice
 
@@ -121,6 +121,7 @@
 | ADR-HQ-AUDITORIA-CALIDAD | Auditoria de calidad gobernada: evaluacion registrada, arreglos por slices posteriores | accepted | 0 |
 | ADR-HQ-AUDITORIA-FORENSE | Auditoria forense: ruido medido, cuello _copia y patron de poda segura (sin podar aun) | accepted | 0 |
 | ADR-HQ-AUDITORIA-NECESIDAD | Auditoria de necesidad: respuesta medida a si todos los procesos y ciclos son necesarios | accepted | 0 |
+| ADR-HQ-AUTOAUDITORIA | Auto-cuestionario con evidencia: calidad, herencia en el hijo, limpieza, dataset y deudas nuevas | accepted | 0 |
 | ADR-HQ-B3-REVISION-A | Revision manual B3 (tanda A): 55 hallazgos con veredicto por la puerta | accepted | 0 |
 | ADR-HQ-B3-REVISION-B | Revision manual B3 (tanda B): 55 hallazgos restantes, vacios a cero | accepted | 0 |
 | ADR-HQ-B4-REVISION | Revision B4: propuestas pendientes arbitradas (0) y excepciones activas re-confirmadas con vencimiento | accepted | 0 |
@@ -1511,6 +1512,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** Pregunta expresa del Propietario (solo pregunta, sin recortes): si todos los procesos y ciclos del motor son necesarios. Respuesta medida y clasificada en estado/HQ_234/AUDITORIA_NECESIDAD.md: NO todos por igual. Necesarios y en uso: puerta preflight/amend, F09, checks de cadena/firma/ancla/drift/escritura, sandbox por slice, bateria de 118 ataques, dataset depurado, cotejo_registro. Necesarios pero caros: bateria completa por paquete (FINAL39: 1546s), molde+genesis por cambio frontend, regen doble por slice, FINALes seriados (39). Bajo uso medido: patrones con exito 12/92, cache_access 21, JEV 192 recibos (uso fuerte solo en B3). Dormidos declarados: checkpoint_artifacts (0), solape multi-actor (prevalencia 0), drill vencido, encoding baseline 13. Ceremonia revisable: 6 filas INFO del proceso que no miden, defect_log 76768 VERDE de ruido. Conclusion: sistema evidencia-maximalista, no minimo; cada capa nacio de un incidente real y nunca hubo poda periodica. Podar queda como decision futura del Propietario con esta evidencia; hoy no se retira nada.
+
+## ADR-HQ-AUTOAUDITORIA — Auto-cuestionario con evidencia: calidad, herencia en el hijo, limpieza, dataset y deudas nuevas
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Auto-cuestionario pedido por el Propietario y respondido con mediciones del dia en estado/HQ_234/AUTOAUDITORIA.md (15 preguntas). Veredictos: la mejora se ejecuto con calidad intacta (118/118 antes y despues, 73/73 tras cada slice, sin_runner=0); el hijo NO hereda aun la optimizacion (esta en molde29: sin pool/hilos/zips_link medidos en su tgd_battery.py, 92/101 ficheros iguales al nucleo33, validate propio 73/73; hereda reinstalando desde FINAL43); la limpieza del sandbox es segura (solo TEMP >=1d; tras ejecutarla hoy: validate VERDE, delta 0/34, git taller limpio); el dataset sirve como corpus gobernado (v8 vigente, split temporal, rutas 8->0, benchmark 1.25% falsos verdes) pero esta congelado (corte 2026-12-12 05:53, BD ya 2425 specs) y su utilidad de entrenamiento es NO_MEDIDA; el pool no contamina veredictos (guardan stat + BD siempre recopiada + dos abortos fail-closed que lo probaron); lo no medido queda listado (hijo encendido, entrenamiento, snapshot compartido, que checks dispararon); deuda nueva declarada (techos battery subidos con declaracion, wrappers en 8 ficheros, complejidad del pool); cero podas ejecutadas en la tanda.
 
 ## ADR-HQ-B3-REVISION-A — Revision manual B3 (tanda A): 55 hallazgos con veredicto por la puerta
 

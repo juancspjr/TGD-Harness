@@ -1,0 +1,5 @@
+[CONFORME] hijo medido hoy: sin pool ni hilos ni zips_link (molde29), 92/101 ficheros motor iguales al nucleo molde33 y validate propio VERDE 73/73; hereda la optimizacion solo al reinstalar desde el zip FINAL43
+[CONFORME] dataset medido hoy: DATASET_v8 vigente (2265 specs, split 1812/453, rutas 8->0) con benchmark mayoria 1.25% falsos verdes; congelado en 2026-12-12 05:53 (BD ya 2425 specs) y sin entrenamiento ejecutado (NO_MEDIDO)
+[CONFORME] limpieza segura verificada hoy: 50 copias >=1d borradas solo-TEMP; tras ella validate VERDE 73/73, cotejo delta 0/34 y git status taller/ en 0 entradas
+[CONFORME] 15 preguntas auto-formuladas y respondidas en estado/HQ_234/AUTOAUDITORIA.md; ensayo en copia del slice AUTOQ (lane motor, solo decision+tarea)
+BATERIA sandbox AUTOQ: 4/4 conformes

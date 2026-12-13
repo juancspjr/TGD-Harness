@@ -18,8 +18,8 @@ ANTES de hacer NADA:
 
 ## Estado vivo (medido al cierre 2026-12-12 tarde)
 
-- GSH `82edc9da587de5c371d48a074fe74e5b13ecddfda4d51f30ac02961f4a24c5d7`
-  (changeset 2589) · validate **73/73 VERDE** · batería **118/118** en el
+- GSH `c5687f98f58d14b1afdcc5e17f29b659d40f30be7b7e7ac154260734a2b40fb6`
+  (changeset 2590) · validate **73/73 VERDE** · batería **118/118** en el
   paquete completo FINAL43 (**672 s**; FINAL40 905 s, FINAL39 1.546 s).
 - Molde vigente: **molde33** (#2589, génesis REAL39 73/73). Zip instalable
   listo en disco: `TGD_Audit_Package_v6.zip` (27.704.516 B, sha256
@@ -47,6 +47,9 @@ ANTES de hacer NADA:
   Pool de copias con reset (#2584 + FIXLIB #2586/#2588, molde33): FINAL43 en
   **672 s** con los 118 casos intactos (dos abortos fail-closed en el camino,
   corregidos por la puerta sin empaquetar nada roto).
+  Auto-cuestionario (#2590, `AUTOAUDITORIA.md`): 15 preguntas respondidas con
+  evidencia — el hijo sigue en molde29 sin heredar aún la optimización; el
+  dataset v8 sirve pero está congelado y sin entrenar (NO_MEDIDO).
 - **Eventos vivos**: decisiones y checks vuelven a aparecer en Sesión y
   Flujo — se alimentan de la tabla `decisions` y del último `FINAL*.log`
   real, con representantes garantizados en la ventana (nada retirado).
