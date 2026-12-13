@@ -24,7 +24,7 @@ def main():
     n_deudas = c.execute("SELECT COUNT(*) FROM debts WHERE estado='declarada'").fetchone()[0]
     n_rev_b3 = c.execute("SELECT COUNT(*) FROM audit_findings WHERE finding_id LIKE '%-REV-B3'").fetchone()[0]
     n_sin_firma = c.execute("SELECT COUNT(*) FROM decisions WHERE coalesce(proponente_id,'')='' OR coalesce(evaluador_id,'')=''").fetchone()[0]
-    fila_ds = c.execute("SELECT key, value FROM ssot_meta WHERE key LIKE 'dataset:%' ORDER BY key DESC LIMIT 1").fetchone()
+    fila_ds = c.execute("SELECT key, value FROM ssot_meta WHERE key LIKE 'dataset:%' ORDER BY CAST(substr(key, 18) AS INTEGER) DESC LIMIT 1").fetchone()
     molde = c.execute("SELECT id FROM decisions WHERE id LIKE 'ADR-HQ-MOLDE-SYNC-%' ORDER BY id DESC LIMIT 1").fetchone()
     c.close()
     ds_txt = "sin registro todavia"

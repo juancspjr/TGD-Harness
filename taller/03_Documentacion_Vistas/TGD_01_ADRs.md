@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `ceece5060ea22d20729878640984e5a359a214104e5f291bf0f67b2f542f82ef` · 365 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `8045cbdc33083c09879f59eefe16029aaa2f5d292eb3e67cb1b7323eee193c3b` · 369 registros · 199 criterios verificables
 
 ## Índice
 
@@ -170,6 +170,7 @@
 | ADR-HQ-DATASET-HEALTH | Salud del dataset de entrenamiento: auditoria de ruido y exportacion depurada versionada | accepted | 0 |
 | ADR-HQ-DATASET-JEV-EXCL | Export sin el veneno JEV: las evaluaciones sin score quedan fuera, declaradas | accepted | 0 |
 | ADR-HQ-DATASET-REGISTRO | Cada version real del dataset queda registrada en ssot_meta al exportar | accepted | 0 |
+| ADR-HQ-DATASET-VIGENTE | Dataset vigente por numero de version: DATASET_v10 ya manda (v9 no tapaba a v10) | accepted | 0 |
 | ADR-HQ-DATASET-VISIBLE | Dataset visible en Auditoria: salud por fuente, conexiones para entrenar y exportacion versionada desde la UI | accepted | 0 |
 | ADR-HQ-DATOS-VIVOS | Alarma de datos viejos: SIN VIVO con antiguedad si el SSE se corta | accepted | 0 |
 | ADR-HQ-DELIVERY-ESTATICO | tgd_delivery adoptado: import estatico en amend (consumo visible en el grafo) | accepted | 0 |
@@ -256,6 +257,8 @@
 | ADR-HQ-MOLDE-SYNC-BATOPT35 | Molde35 nucleo resincronizado con alertas-honestas y enlaces (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT36 | Molde36 nucleo resincronizado con tour-vista y mirada-una (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT37 | Molde37 nucleo resincronizado con grafo-cache (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT38 | Molde38 nucleo resincronizado con respira-cache-sesion (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT39 | Molde39 nucleo resincronizado con dataset-vigente-por-numero (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT5 | Molde re-sincronizado tras JEV-CFG/honestidad (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT6 | Molde re-sincronizado tras flujo/auditoria accionable (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
@@ -300,6 +303,7 @@
 | ADR-HQ-PROOF-LINK | Reparación gobernada del enlace battery_proof↔estado | accepted | 0 |
 | ADR-HQ-PYCACHE-HASH | Batería: snapshot con bytecode hash-validado (PEP 552), nunca por timestamp | accepted | 0 |
 | ADR-HQ-REGISTRO-DATASET | Registro de patrones con recomendacion y seleccion, dataset visible en Auditoria y endpoint de exportacion | accepted | 0 |
+| ADR-HQ-RESPIRA | El frontend respira: cache TTL de sesion, timeout por defecto y cargas sin solape | accepted | 0 |
 | ADR-HQ-RETIRE | Retiro event-sourced de declaraciones redundantes y escritor del check de escritura | accepted | 0 |
 | ADR-HQ-RETIRO-CYCLE-AUDIT | Retiro de tgd_cycle_audit: huerfano real verificado por AST (0 usos vivos) | accepted | 0 |
 | ADR-HQ-RUST-EXTRACTOR | Extractor Rust stdlib en canary: items/use/hash de superficie para dominios no-Python | accepted | 0 |
@@ -1817,6 +1821,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** Las versiones DATASET_vN vivian solo como carpetas en estado/: ninguna consulta a la BD podia decir que versiones existen, con que GSH o en que formato. Ahora exportar() registra cada version REAL (destino estado/DATASET_vN) en ssot_meta bajo dataset:<version> con gsh, formato, conteos por archivo y sha del manifiesto, en la misma operacion de exportar (sesion de escritura del motor; si el registro falla, la exportacion se declara incompleta). Los destinos de prueba (tmp, BATOPT_EXP, copias de bateria) NO registran: la condicion es la ruta declarada, y P43 lo aserta contando las claves antes y despues de sus exportaciones de prueba en la copia. Es diario (fuera del GSH): registrar un export no invalida el expect_hash de ningun agente en vuelo. Verificado en copia: destino estado/DATASET_v99 dentro de la copia deja su fila solo en esa BD. Techo de tgd_battery_f11d declarado en 80000 en este slice (79005B medidos con la asercion D4 en P43).
 
+## ADR-HQ-DATASET-VIGENTE — Dataset vigente por numero de version: DATASET_v10 ya manda (v9 no tapaba a v10)
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Al exportar DATASET_v10 (2409 unicas, registrada en ssot_meta), tanto el gateway como la fila dataset_vigente del proceso seguian declarando v9 como vigente: el orden era lexicografico y 'v9' > 'v10' como texto. Este slice ordena por el numero de version en ambos sitios (server.mjs datasetVigente y tgd_proceso dataset_vigente). Medido tras el arreglo: proceso declara v10 con delta 0. La exportacion dejo el validate en rojo interim (meta reescrita fuera de TX: H01/NEW-02), que este mismo govern re-ancla (contract_sync en TX + regen re-publica manifiesto) dejando 73/73, como paso con v9 en su slice.
+
 ## ADR-HQ-DATASET-VISIBLE — Dataset visible en Auditoria: salud por fuente, conexiones para entrenar y exportacion versionada desde la UI
 
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
@@ -2341,6 +2351,18 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** El nucleo se re-sincroniza tras GRAFO (#2599): el Atlas se quedaba en 'leyendo el grafo...' esperando sin timeout cuando el gateway tenia carga (el endpoint recalculaba el grafo completo en cada peticion: medido 70-115ms en reposo y picos de 695ms). Ahora /api/graph cachea por (scope,GSH,layers) exacta - misma GSH mismo grafo, GSH nueva recalcula, hit declarado desde_cache - y la vista pide con timeout de 20s, aviso a los 8s y boton reintentar: nunca una espera muda. Overlay completo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT44_REAL): instalacion fresca rc=0, hijo fresco 73/73 VERDE (gsh hijo b2575d4df96e...). El hijo real queda en molde34 sin encender.
 
+## ADR-HQ-MOLDE-SYNC-BATOPT38 — Molde38 nucleo resincronizado con respira-cache-sesion (hijo fresco 73/73, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo se re-sincroniza tras RESPIRA (#2601): el frontend entero se quedaba esperando (Atlas en 'tardando >8s', Motor en 'consultando', Sesion en 'cargando') porque collectSession cuesta ~950ms sincronicos por llamada y lo invocan el poll de 5s, el push SSE de 10s y cada broadcast - bloqueando el bucle del gateway en cascada bajo carga. Ahora collectSession cachea 2s por (scope,limit) coalesciendo esas llamadas, api.get acota toda espera a 25s por defecto (TIMEOUT tipado que los catch ya pintan) y la vista Sesion no solapa cargas y declara el fallo con reintento por pulso. Overlay completo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT45_REAL): instalacion fresca rc=0, hijo fresco 73/73 VERDE (gsh hijo 479703f7cca7...). El hijo real queda en molde34 sin encender.
+
+## ADR-HQ-MOLDE-SYNC-BATOPT39 — Molde39 nucleo resincronizado con dataset-vigente-por-numero (hijo fresco 73/73, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo se re-sincroniza tras FIXVIG (#2603): al exportar DATASET_v10 (2409 unicas, registrada en ssot_meta), el vigente elegido por orden lexicografico seguia siendo v9 en el gateway y en la fila dataset_vigente del proceso ('v9' > 'v10' como texto). Ahora ambos ordenan por el numero de version: medido v10 vigente con delta 0 en el proceso y validate restaurado a 73/73 tras el govern (la exportacion fuera de TX deja H01/NEW-02 interim que este changeset re-ancla, mismo patron que v9). Overlay completo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT46_REAL): instalacion fresca rc=0, hijo fresco 73/73 VERDE (gsh hijo 3221bf3ba193...). El hijo real queda en molde34 sin encender.
+
 ## ADR-HQ-MOLDE-SYNC-BATOPT4 — Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos)
 
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
@@ -2604,6 +2626,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
 
 **Decisión.** La seccion de patrones del Registro solo mostraba conteos de etapa: sin patrones concretos, sin recomendacion (las condiciones de uso/reuso existen en el registro pero no se ofrecian) y sin seleccion. Ahora: tarjeta de patron recomendado (mayor success_count registrado, con su disparador y confianza declarados), tabla de patrones recientes con seleccion por checkbox y layout fijo que ya no solapa la columna id con el lado derecho; el boton de analisis guarda una propuesta con sha (seleccionados + los sin exito sugeridos) en el outbox, sin aplicar nada. En Auditoria nace la seccion Dataset para entrenamiento: salud por fuente medida en vivo desde el endpoint /api/dataset (que invoca al motor en solo lectura), como se conecta cada fuente para post-entrenamiento, version vigente exportada y boton de exportacion depurada que escribe una version nueva en estado/DATASET_vN con manifiesto. El endpoint de exportacion vive en el canal de escritura ya gobernado del gateway (solo a estado/, como las propuestas): ningun secreto viaja y la BD gobernada no se toca. Verificado: node --check en los cuatro archivos, exportacion de prueba con dedup (1984 unicas, 29 duplicadas fuera) y conteos de razonamiento desde la API.
+
+## ADR-HQ-RESPIRA — El frontend respira: cache TTL de sesion, timeout por defecto y cargas sin solape
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Reportado: todo el frontend se queda esperando (Atlas en 'tardando >8s', Motor en 'consultando', Sesion en 'cargando sesion...'). Medido: /api/session cuesta ~950ms SINCRONICOS por llamada (limit 600) y lo invocan el poll de la UI cada 5s, el push SSE cada 10s y cada broadcast por actividad: bloquea el bucle del gateway en cascada y, bajo la carga de una bateria, todas las vistas esperan minutos sin timeout. Este slice respira en tres capas: collectSession cachea 2s por (scope,limit) en el gateway coalesciendo polls/push/broadcasts; api.get gana timeout por defecto de 25s (error TIMEOUT que los catch existentes ya pintan, sin tocar los POST de acciones largas); y la vista Sesion no solapa cargas y declara el fallo con reintento por pulso en vez de 'cargando' eterno.
 
 ## ADR-HQ-RETIRE — Retiro event-sourced de declaraciones redundantes y escritor del check de escritura
 

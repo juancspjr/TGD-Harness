@@ -1,0 +1,4 @@
+[CONFORME] collectSession cachea 2s por (scope,limit) en el gateway: medido 950ms por llamada en frio; polls (5s), push SSE (10s) y broadcasts comparten resultado dentro de la ventana sin bloquear el bucle en cascada
+[CONFORME] api.get gana timeout por defecto de 25s (error TIMEOUT tipado que los catch ya muestran) y la vista Sesion no solapa cargas (guarda _cargando) y declara 'sesion no disponible: TIMEOUT - reintentando' en vez de quedarse en 'cargando sesion...'
+[CONFORME] node --check en los tres archivos; ensayo en copia del slice RESPIRA (lane frontend)
+BATERIA sandbox RESPIRA: 3/3 conformes

@@ -628,7 +628,22 @@ function processLiveness(adapterId) {
   };
 }
 
+let _sesCache = { at: 0, clave: '', data: null };
+
 export function collectSession(scope = 'parent', { limit = DEFAULT_LIMIT, activity = [], activityTotal = activity.length, liveNegatives = [] } = {}) {
+  // TTL 2s (ADR-HQ-RESPIRA): collectSession es síncrono y caro (~950ms con
+  // limit 600 medido); lo llaman el poll de la UI (5s), el push SSE (10s) y
+  // los broadcasts por actividad. Sin caché, cada llamada bloquea el bucle
+  // del gateway y en cascada todas las vistas esperan. 2s de coalescencia
+  // es invisible para el ojo (el poll es de 5s) y corta la tormenta.
+  const _claveSes = `${scope}|${limit}`;
+  if (_sesCache.clave === _claveSes && _sesCache.data && (Date.now() - _sesCache.at) < 2000) return _sesCache.data;
+  const _out = _collectSessionInner(scope, { limit, activity, activityTotal, liveNegatives });
+  _sesCache = { at: Date.now(), clave: _claveSes, data: _out };
+  return _out;
+}
+
+function _collectSessionInner(scope = 'parent', { limit = DEFAULT_LIMIT, activity = [], activityTotal = activity.length, liveNegatives = [] } = {}) {
   const db = dbEvents(scope, Math.max(limit, 80));
   const proposals = proposalEvents(Math.max(limit, 80));
   const checks = checkEvents();

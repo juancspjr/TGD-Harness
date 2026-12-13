@@ -288,3 +288,14 @@ GSH vivo: `ceece5060ea22d20729878640984e5a359a214104e5f291bf0f67b2f542f82ef` (ch
 - Verificado en navegador: Atlas pobla (793 de 1458 nodos, loading oculto) sin errores.
 - **Molde37 #2600** (genesis REAL44 73/73). FINAL47 rc=0 702s.
 - dataset_vigente en ?10 (borde del umbral): la proxima exportacion v10 avisara al superarlo; exportar es un clic del panel Motor.
+
+## Actualizacion 2026-12-13 (tarde 15) ? el frontend respira + hijo al molde39 (#2599-#2604, FINAL49)
+
+GSH vivo: `8045cbdc33083c09879f59eefe16029aaa2f5d292eb3e67cb1b7323eee193c3b` (changeset 2604) ? validate **73/73 VERDE** ? paquete FINAL49
+**118/118 por boton en 692s** ? zip `27920759B` sha `2646ea81d371891d9e85fc263f6bbcf532a40c09b205f25593cb00218743df2c` (posterior a molde39 #2604).
+
+- **GRAFO #2599**: /api/graph cacheado por (scope,GSH,layers) en el gateway + timeout 20s/aviso 8s/reintentar en la vista Atlas (nunca 'leyendo el grafo...' muda).
+- **RESPIRA #2601**: collectSession cachea 2s por (scope,limit) - era ~950ms sincronicos por llamada invocados por poll 5s + push SSE 10s + broadcasts, bloqueando el bucle del gateway en cascada (todo esperando: Atlas/Motor/Sesion a la vez). api.get con timeout por defecto 25s; Sesion sin solapes y con error visible/reintento por pulso. Medido: sesion frio ~1.0s -> caliente 0.29s (serializacion del payload de 2.5MB domina el hit).
+- **FIXVIG #2603**: vigente de dataset por numero de version en gateway y proceso (v10 ya no queda tapada por v9 lexicografico); la exportacion v10 fuera de TX dejo H01/NEW-02 interim que el govern re-anclo a 73/73.
+- **Molde37 #2600 + Molde38 #2602 + Molde39 #2604** (genesis REAL44/45/46 73/73). FINAL49 rc=0 692s.
+- **Hijo reinstalado a molde39** (respaldo prev_molde34 intacto; validate hijo 73/73 VERDE gsh 0f7a8e06; SIN encender). herencia_hijo OK 101/101 verificado desde el padre tras el cambio de proceso; dataset_vigente OK v10 ?2.

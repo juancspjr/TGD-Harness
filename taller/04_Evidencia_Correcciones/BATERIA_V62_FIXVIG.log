@@ -1,0 +1,4 @@
+[CONFORME] el vigente de dataset se elige por numero de version (int) en gateway y proceso: con v10 exportada y registrada, proceso declara dataset_vigente OK v10 delta 0 (antes lexicografico v9)
+[CONFORME] la exportacion v10 (2409 unicas) dejo el validate en rojo interim esperado (H01/NEW-02 por meta reescrita fuera de TX); el govern de esta slice re-ancla contratos y la regen re-publica manifiesto dejando 73/73
+[CONFORME] ensayo en copia del slice FIXVIG (lane frontend+motor proceso, contract_sync)
+BATERIA sandbox FIXVIG: 2/2 conformes

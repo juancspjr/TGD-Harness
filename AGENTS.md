@@ -18,12 +18,12 @@ ANTES de hacer NADA:
 
 ## Estado vivo (medido al cierre 2026-12-12 tarde)
 
-- GSH `ceece5060ea22d20729878640984e5a359a214104e5f291bf0f67b2f542f82ef`
-  (changeset 2600) · validate **73/73 VERDE** · batería **118/118** en el
-  paquete completo FINAL47 (**702 s**; FINAL46 660 s, FINAL39 1.546 s).
-- Molde vigente: **molde37** (#2600, génesis REAL44 73/73). Zip instalable
-  listo en disco: `TGD_Audit_Package_v6.zip` (27.859.912 B, sha256
-  `dff8442c1622…`), posterior al último molde — `paquete_listo` en OK.
+- GSH `8045cbdc33083c09879f59eefe16029aaa2f5d292eb3e67cb1b7323eee193c3b`
+  (changeset 2604) · validate **73/73 VERDE** · batería **118/118** en el
+  paquete completo FINAL49 (**692 s**; FINAL47 702 s, FINAL39 1.546 s).
+- Molde vigente: **molde39** (#2604, génesis REAL46 73/73). Zip instalable
+  listo en disco: `TGD_Audit_Package_v6.zip` (27.920.759 B, sha256
+  `2646ea81d371…`), posterior al último molde — `paquete_listo` en OK.
   Toda actualización de motor/frontend exige molde + reempaquetado.
 - Checklist del proceso (`01_Motor_SSoT\tgd_proceso.py`): incluye
   `paquete_listo`, `herencia_molde` (97/97) y **`cotejo_registro`** —
@@ -90,12 +90,11 @@ ANTES de hacer NADA:
 ## Diferidos por orden expresa (no tocar sin orden nueva)
 
 - Hijo real (`C:\Users\juancarlos\TGD_NUEVO_PROYECTO`) **actualizado al
-  molde34** (validate 73/73 en su raíz, llave nueva en destino; respaldos
-  prev_20261212 / prev_molde26 / prev_molde29 intactos) pero **sin
-  encender**: arrancarlo espera orden expresa. El proceso lo vigila
-  (`herencia_hijo` OK 101/101 en motor) y avisa si vuelve a atrasarse;
-  la UI molde35/36 llega al reinstalarlo.
-- Dataset: **DATASET_v9 vigente y acumulando** (2397 únicas al exportar;
+  molde39** (validate 73/73 en su raíz, llave nueva en destino; respaldos
+  prev_20261212 / prev_molde26 / prev_molde29 / prev_molde34 intactos) pero
+  **sin encender**: arrancarlo espera orden expresa. El proceso lo vigila
+  (`herencia_hijo` OK 101/101) y avisa si vuelve a atrasarse.
+- Dataset: **DATASET_v10 vigente y acumulando** (2409 únicas al exportar;
   `dataset_vigente` avisa si el rezago supera 10 specs).
 - Drill de custodia H-G5 y triage del git-tree sucio (~7.600 entradas
   fuera de `taller\`).

@@ -116,7 +116,7 @@ function runAccion(nombre, accion) {
 function datasetVigente() {
   const base = path.join(WORKSPACE_ROOT, 'estado');
   let dirs = [];
-  try { dirs = readdirSync(base).filter((f) => /^DATASET_v\d+$/.test(f)).sort(); } catch { return null; }
+  try { dirs = readdirSync(base).filter((f) => /^DATASET_v\d+$/.test(f)).sort((a, b) => parseInt(a.slice(9), 10) - parseInt(b.slice(9), 10)); } catch { return null; }
   if (!dirs.length) return null;
   const dir = dirs[dirs.length - 1];
   try {

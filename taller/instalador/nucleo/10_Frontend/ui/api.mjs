@@ -46,7 +46,7 @@ async function req(path, opts = {}) {
 
 export const api = {
   base: API,
-  get: (path, params, opts) => req(`${path}${qs(params)}`, opts),
+  get: (path, params, opts) => req(`${path}${qs(params)}`, { timeoutMs: 25000, ...opts }),
   post: (path, body) => req(path, { method: 'POST', body: JSON.stringify(body) }),
   snapshot: (scope) => req(`/api/snapshot${qs({ scope })}`),
   graph: (scope, layers, opts) => req(`/api/graph${qs({ scope, layers: Array.isArray(layers) ? layers.join(',') : '' })}`, opts),

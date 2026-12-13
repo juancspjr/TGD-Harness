@@ -332,8 +332,9 @@ def resumen(conn=None, raiz_temp=None, archivos=()):
         _ws4 = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         _vers = []
         try:
-            _vers = sorted(f for f in os.listdir(os.path.join(_ws4, "estado"))
-                           if f.startswith("DATASET_v") and f[len("DATASET_v"):].isdigit())
+            _vers = sorted((f for f in os.listdir(os.path.join(_ws4, "estado"))
+                            if f.startswith("DATASET_v") and f[len("DATASET_v"):].isdigit()),
+                           key=lambda f: int(f[len("DATASET_v"):]))
         except OSError:
             _vers = []
         _filas_exp = 0

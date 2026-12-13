@@ -312,6 +312,7 @@ export function mount(host, ctx) {
   let fingerprint = '';
   let alerts = loadAlerts();
   let poll = null;
+  let _cargando = false;
   let es = null;
   let refreshTimer = null;
 
@@ -1215,12 +1216,20 @@ export function mount(host, ctx) {
     }
   }
 
-  async function load({ initial = false, ampliar = false } = {}) {
+  async function load(opts = {}) {
+    if (_cargando) return;
+    _cargando = true;
+    try { await _loadCuerpo(opts); }
+    catch (e) { if (liveTitle) liveTitle.textContent = `sesión no disponible: ${e.code || e.message} · reintentando en el siguiente pulso`; }
+    finally { _cargando = false; }
+  }
+
+  async function _loadCuerpo({ initial = false, ampliar = false } = {}) {
     // 600 eventos recientes bastan para la vista y el flujo; el total sigue
     // viniendo del snapshot. Pedir 8.000 bloqueaba el gateway y retrasaba las
     // alertas (H-E6) varios segundos: por eso la ventana amplia solo cuando
     // el usuario agota la de 600 con «cargar más» (winLimit), nunca de inicio.
-    const s = await api.get('/api/session', { scope: ctx.scope, limit: winLimit });
+    const s = await api.get('/api/session', { scope: ctx.scope, limit: winLimit }, { timeoutMs: 60000 });
     snap = s;
     fingerprint = s.fingerprint || fingerprint;
     if (ampliar) {
