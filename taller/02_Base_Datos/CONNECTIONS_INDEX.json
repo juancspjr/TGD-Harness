@@ -196,6 +196,7 @@
     "tgd_merkle.py": 1,
     "tgd_n6.py": 1,
     "tgd_pattern_arbiter.py": 1,
+    "tgd_proceso.py": 1,
     "tgd_telemetry.py": 1,
     "tgd_validate.py": 1
    },
@@ -1883,6 +1884,13 @@
    "alimenta_gate": false,
    "lectores": {},
    "lectores_gate": [],
+   "productor": "dataset:DATASET_v9",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
    "productor": "ocupacion:agente-hq62@fase62:frontend",
    "tipo": "clave_ssot_meta"
   },
@@ -1909,8 +1917,8 @@
  "generado_por": "tgd_connections_index.py",
  "resumen": {
   "alimenta_gate": 39,
-  "productores": 167,
-  "sin_gate": 128
+  "productores": 168,
+  "sin_gate": 129
  },
  "umbral_grandfathering": {
   "changeset_id": 257,

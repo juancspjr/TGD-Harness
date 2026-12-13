@@ -2,7 +2,7 @@
 
 > Este documento describe `tgd_core.db`, la fuente única de verdad del Taller 3.0. Se genera desde la propia base (ADR-010): el esquema se lee con PRAGMA, no se recuerda de memoria.
 >
-> GLOBAL_STATE_HASH: `c5687f98f58d14b1afdcc5e17f29b659d40f30be7b7e7ac154260734a2b40fb6`
+> GLOBAL_STATE_HASH: `f5f9e3849ced724263e4d4ab898f805860904398d21a91d6701d570b0cfe50e4`
 
 ## El paradigma
 
@@ -21,7 +21,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 
 ## Esquema — tablas y columnas
 
-### `audit_findings` — 2891 fila(s)
+### `audit_findings` — 2893 fila(s)
 
 
 
@@ -53,7 +53,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | contenido | TEXT | — |
 | referencia | TEXT | — |
 
-### `audit_sessions` — 3280 fila(s)
+### `audit_sessions` — 3284 fila(s)
 
 
 
@@ -93,7 +93,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | pasada | INTEGER | — |
 | id_padre | INTEGER | — |
 
-### `cache_access` — 25 fila(s)
+### `cache_access` — 26 fila(s)
 
 
 
@@ -185,11 +185,11 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | capability_id | TEXT | PK |
 | op | TEXT | PK |
 
-### `changeset_outcome` — 2508 fila(s) al render de esta vista
+### `changeset_outcome` — 2510 fila(s) al render de esta vista
 
 denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin consulta de memoria (ADR-019; diario del juez). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
-### `changeset_spec` — 2426 fila(s)
+### `changeset_spec` — 2428 fila(s)
 
 
 
@@ -200,7 +200,7 @@ denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin con
 | spec_json | TEXT | — |
 | ts | TEXT | — |
 
-### `changesets` — 2590 fila(s) al render de esta vista
+### `changesets` — 2592 fila(s) al render de esta vista
 
 transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -219,7 +219,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | bytes | INTEGER | — |
 | finding_id | TEXT | — |
 
-### `checkpoint_blocks` — 6193 fila(s)
+### `checkpoint_blocks` — 6201 fila(s)
 
 
 
@@ -239,7 +239,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | policy_ref | TEXT | — |
 | created_at | TEXT | — |
 
-### `checkpoint_coverage` — 6199 fila(s)
+### `checkpoint_coverage` — 6207 fila(s)
 
 
 
@@ -303,7 +303,7 @@ criterios verificables con código estable, por decisión
 | firma | TEXT | — |
 | firmada_en | TEXT | — |
 
-### `decisions` — 629 fila(s)
+### `decisions` — 631 fila(s)
 
 Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 
@@ -321,7 +321,7 @@ Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 | proponente_id | TEXT | — |
 | evaluador_id | TEXT | — |
 
-### `defect_log` — 78772 fila(s) al render de esta vista
+### `defect_log` — 78918 fila(s) al render de esta vista
 
 observaciones del juez (diario; crece con cada validación). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -341,7 +341,7 @@ observaciones del juez (diario; crece con cada validación). Contador vivo recal
 | recibo | TEXT | — |
 | estado | TEXT | — |
 
-### `dependencies` — 2094 fila(s)
+### `dependencies` — 2097 fila(s)
 
 grafo de impacto: aristas tipadas autoriza/implementa/valida/afecta/deriva; decaen con estado/motivo (event sourcing, ADR-015), jamás DELETE físico
 
@@ -387,7 +387,7 @@ alfabetos cerrados de literales de dominio
 | ref_decision | TEXT | — |
 | estado | TEXT | — |
 
-### `entities` — 751 fila(s)
+### `entities` — 752 fila(s)
 
 
 
@@ -451,7 +451,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | estado | TEXT | — |
 | motivo | TEXT | — |
 
-### `graph_derivations` — 305 fila(s)
+### `graph_derivations` — 307 fila(s)
 
 
 
@@ -465,7 +465,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | detalle | TEXT | — |
 | ts | TEXT | — |
 
-### `impact_analyses` — 67081 fila(s)
+### `impact_analyses` — 67537 fila(s)
 
 
 
@@ -559,7 +559,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | scope | TEXT | — |
 | proyecto_id | TEXT | — |
 
-### `preflight_rejects` — 364 fila(s)
+### `preflight_rejects` — 366 fila(s)
 
 
 
@@ -590,7 +590,7 @@ procesos del DFD por nivel (P1–P9, P2.x, P6.x, P4.x)
 | description | TEXT | — |
 | rol | TEXT | — |
 
-### `ssot_meta` — 118 fila(s)
+### `ssot_meta` — 119 fila(s)
 
 metadatos del SSoT (versión, hash global publicado, fundación)
 
@@ -696,7 +696,7 @@ almacenes D1–D9 y particiones de D4, con escritor único
 | motivo | TEXT | — |
 | fecha | TEXT | — |
 
-### `tasks` — 2407 fila(s)
+### `tasks` — 2409 fila(s)
 
 
 
@@ -2286,6 +2286,7 @@ erDiagram
 | ADR-HQ-GO-EXTRACTOR | tgd_taller_write | autoriza | active |
 | ADR-HQ-HANDOFF-HEAD | tgd_taller_write | autoriza | active |
 | ADR-HQ-HASH-STREAM | tgd_taller_write | autoriza | active |
+| ADR-HQ-HERENCIA-SIEMPRE | tgd_taller_write | autoriza | active |
 | ADR-HQ-HIJO-ASISTENTE | tgd_taller_write | autoriza | active |
 | ADR-HQ-HIJO-SELFRECONOCIDO | tgd_taller_write | autoriza | active |
 | ADR-HQ-HONESTIDAD-CHECKS | tgd_taller_write | autoriza | active |
@@ -2333,6 +2334,7 @@ erDiagram
 | ADR-HQ-MOLDE-SYNC-BATOPT31 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT32 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT33 | tgd_taller_write | autoriza | active |
+| ADR-HQ-MOLDE-SYNC-BATOPT34 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT5 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT6 | tgd_taller_write | autoriza | active |
@@ -2943,6 +2945,7 @@ erDiagram
 | REGISTRO:SSOT_META | ssot_meta:TX_OWNER | deriva | active |
 | REGISTRO:SSOT_META | ssot_meta:VENTANA_HISTORIA_EXENTA | deriva | active |
 | REGISTRO:SSOT_META | ssot_meta:dataset:DATASET_v8 | deriva | active |
+| REGISTRO:SSOT_META | ssot_meta:dataset:DATASET_v9 | deriva | active |
 | REGISTRO:SSOT_META | ssot_meta:ocupacion:agente-hq62@fase62:frontend | deriva | active |
 | REGISTRO:SSOT_META | ssot_meta:ocupacion:agente-hq62@fase62:motor | deriva | active |
 | TAREA-CICLO-1264 | ADR-JEV-RAG-1263 | implementa | deprecated — deprecada: extremo TAREA no declarado en el grafo; la tarea se ancla por changeset_id, no por arista |
@@ -3964,6 +3967,7 @@ erDiagram
 | ssot_meta:TX_OWNER | almacen_logico | Metadato de estado TX_OWNER | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
 | ssot_meta:VENTANA_HISTORIA_EXENTA | almacen_logico | Metadato de estado VENTANA_HISTORIA_EXENTA | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
 | ssot_meta:dataset:DATASET_v8 | almacen_logico | Metadato de estado dataset:DATASET_v8 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
+| ssot_meta:dataset:DATASET_v9 | almacen_logico | Metadato de estado dataset:DATASET_v9 | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
 | ssot_meta:ocupacion:agente-hq62@fase62:frontend | almacen_logico | Metadato de estado ocupacion:agente-hq62@fase62:frontend | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
 | ssot_meta:ocupacion:agente-hq62@fase62:motor | almacen_logico | Metadato de estado ocupacion:agente-hq62@fase62:motor | Nodo declarado (ADR-033-REG): clave de ssot_meta; arista deriva del registro de metadatos; sin autoridad semantica. | ADR-033 |
 | start.mjs | almacen_logico | M?dulo del motor (contrato v1) | Nodo derivado (ADR-033): artefacto de c?digo contratado (AST anclado por el scan, drift vigilado por P24.8); refs_nivel1: ninguna | ADR-010 |
@@ -6804,6 +6808,8 @@ erDiagram
 | 2588 | FIXLIB2: wrappers _liberar_copia en f8/f9 tras aborto fail-closed de FINAL42 (NameError B) | 5 | aplicado | `86b69e6e29… → 8c5236a32e…` |
 | 2589 | BATOPT molde33: nucleo con FRONT (#2551); genesis REAL29 73/73 | 3 | aplicado | `8c5236a32e… → 82edc9da58…` |
 | 2590 | AUTOQ: auto-cuestionario calidad/beneficios/deudas respondido con evidencia y registrado (sin cambios de codigo) | 5 | aplicado | `82edc9da58… → c5687f98f5…` |
+| 2591 | HERENCIA: filas herencia_hijo (hijo==nucleo por sha) y dataset_vigente (rezago >10 avisa) en tgd_proceso | 5 | aplicado | `c5687f98f5… → a7df572f06…` |
+| 2592 | BATOPT molde34: nucleo con FRONT (#2551); genesis REAL29 73/73 | 3 | aplicado | `a7df572f06… → f5f9e3849c…` |
 
-Contadores al render: changesets **2590** · defect_log **78772** · views **16** · changeset_outcome **2508** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
+Contadores al render: changesets **2592** · defect_log **78918** · views **16** · changeset_outcome **2510** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
 

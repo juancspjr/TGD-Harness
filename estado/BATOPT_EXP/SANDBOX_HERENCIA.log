@@ -1,0 +1,3 @@
+[CONFORME] tgd_proceso suma herencia_hijo (compara el motor del hijo junto al workspace contra el nucleo vigente: medido PENDIENTE 92/101 con 9 atras) y dataset_vigente (exportado vs specs unicas vivas: medido OK DATASET_v9 2397, delta 0 tras exportar)
+[CONFORME] P42 ok=True en aislado con las filas nuevas; py_compile ok; ensayo en copia del slice HERENCIA (lane motor, contract_sync)
+BATERIA sandbox HERENCIA: 2/2 conformes

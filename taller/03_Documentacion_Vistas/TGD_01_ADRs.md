@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `c5687f98f58d14b1afdcc5e17f29b659d40f30be7b7e7ac154260734a2b40fb6` · 355 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `f5f9e3849ced724263e4d4ab898f805860904398d21a91d6701d570b0cfe50e4` · 357 registros · 199 criterios verificables
 
 ## Índice
 
@@ -201,6 +201,7 @@
 | ADR-HQ-GO-EXTRACTOR | Extractor Go stdlib en canary: items/imports/hash de superficie para dominios no-Python | accepted | 0 |
 | ADR-HQ-HANDOFF-HEAD | Correcci?n gobernada de cabeceras de HANDOFF y HQ | accepted | 0 |
 | ADR-HQ-HASH-STREAM | Hashing canónico en streaming (mismos bytes, sin materializar el dump) | accepted | 0 |
+| ADR-HQ-HERENCIA-SIEMPRE | Vigias anti-congelamiento: herencia_hijo y dataset_vigente en el checklist del proceso | accepted | 0 |
 | ADR-HQ-HIJO-ASISTENTE | Asistente de hijo fresco por boton (genesis en staging, sin encender el hijo) | accepted | 0 |
 | ADR-HQ-HIJO-SELFRECONOCIDO | HIJO-VERIFIED se reconoce a si mismo (hijo instalado en su raiz, validate 73/73 en sitio) | accepted | 0 |
 | ADR-HQ-HONESTIDAD-CHECKS | Sin checks fabricados: CAP-02 derivado con artefacto real, Sesion sin check inventado y propuestas paginadas | accepted | 0 |
@@ -247,6 +248,7 @@
 | ADR-HQ-MOLDE-SYNC-BATOPT31 | Molde31 nucleo resincronizado con pool de copias (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT32 | Molde32 nucleo resincronizado con fixlib-pool (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT33 | Molde33 nucleo resincronizado con fixlib2-pool (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT34 | Molde34 nucleo resincronizado con vigias herencia/dataset (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT5 | Molde re-sincronizado tras JEV-CFG/honestidad (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT6 | Molde re-sincronizado tras flujo/auditoria accionable (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
@@ -1993,6 +1995,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** hash_tabla_where y state_hash materializaban la carga completa (join gigante + query LIMIT 0 extra para las columnas) en cada llamada. Ahora hashean por filas con los mismos separadores y prefijos, alimentados desde un generador _dump_partes compartido con dump_canonico (que conserva su salida de texto para compatibilidad). Sandbox: GSH y hash_tabla de 4 tablas byte a byte identicos antes/despues; defect_log (el diario grande) 0,46s -> 0,38s y state_hash 0,06s -> 0,05s. Sin cambio de identidad: el GSH publicado no se mueve ni un bit.
 
+## ADR-HQ-HERENCIA-SIEMPRE — Vigias anti-congelamiento: herencia_hijo y dataset_vigente en el checklist del proceso
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** El hijo debe heredar siempre y el dataset nunca congelarse del todo sin avisar. Este slice suma dos filas medida en tgd_proceso: herencia_hijo compara por sha el motor del hijo junto al workspace contra el nucleo vigente del molde (PENDIENTE con la lista si va atras; INFO si no hay hijo) y dataset_vigente compara las specs unicas exportadas de la version vigente contra las vivas en la BD (PENDIENTE si el rezago supera 10: reexportar con el boton de la Vista Motor). Medido en vivo al escribirlo: herencia_hijo PENDIENTE 92/101 (9 modulos de bateria atras: el hijo esta en molde29) y, tras exportar DATASET_v9 (2397 unicas, split 1917/480, rutas 8->0), dataset_vigente OK con delta 0. P42 ok en aislado. Cierra el ciclo reinstalando el hijo desde el molde que nace de este slice y verificando herencia_hijo en OK.
+
 ## ADR-HQ-HIJO-ASISTENTE — Asistente de hijo fresco por boton (genesis en staging, sin encender el hijo)
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -2276,6 +2284,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
 
 **Decisión.** El nucleo se re-sincroniza tras FIXLIB2 (#2588): FINAL42 aborto fail-closed (12 casos, nada empaquetado) por el mismo patron perezoso en f8/f9 que FIXLIB arreglo en f10/f11 - B no existe a nivel de modulo en esas familias (NameError medido en el log). Wrappers _liberar_copia por modulo con import perezoso dentro, como _copia() en la casa; casos reales f8._p23_8 y f9._p24_9 en True aislados con el pool activo. La equivalencia completa la exige el paquete FINAL43 (118/118 con wall comparado contra FINAL40 905s). Overlay completo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT39_REAL): instalacion fresca rc=0, hijo fresco 73/73 VERDE (gsh hijo e5ee45a6cdda...). El hijo real queda en molde29 sin encender.
+
+## ADR-HQ-MOLDE-SYNC-BATOPT34 — Molde34 nucleo resincronizado con vigias herencia/dataset (hijo fresco 73/73, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo se re-sincroniza tras HERENCIA (#2591): el hijo debe heredar siempre y el dataset no congelarse sin avisar. tgd_proceso suma dos vigias medidas en cada corrida: herencia_hijo compara por sha el motor del hijo junto al workspace contra el nucleo vigente (medido PENDIENTE 92/101 al nacer el slice: el hijo estaba en molde29) y dataset_vigente compara specs unicas exportadas vs vivas (PENDIENTE si el rezago pasa de 10). DATASET_v9 exportada en esta tanda (2397 unicas, split 1917/480, delta 0). Overlay completo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT40_REAL): instalacion fresca rc=0, hijo fresco 73/73 VERDE (gsh hijo 350d4f93fb...). Tras el paquete FINAL44 se reinstala el hijo real desde este molde (con respaldo del molde29) y herencia_hijo debe pasar a OK; el hijo sigue sin encenderse.
 
 ## ADR-HQ-MOLDE-SYNC-BATOPT4 — Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos)
 

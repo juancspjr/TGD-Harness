@@ -1,0 +1,3 @@
+[CONFORME] instalacion fresca desde el nucleo REAL40 (molde34: herencia-siempre #2591): rc=0, micro-test ok, refuerzos VERDE, validate hijo 73/73 VERDE (gsh hijo 350d4f93fbfdebea3c08e6c90e54a45faa1ef4e09e7443e049705261921aed39)
+[CONFORME] nucleo: overlay completo motor+frontend de esta tanda (tgd_proceso herencia_hijo+dataset_vigente); hijo real sin encender (orden expresa)
+BATERIA sandbox molde34: hijo-73/73

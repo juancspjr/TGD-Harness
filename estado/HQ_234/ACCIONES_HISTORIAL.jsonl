@@ -14,3 +14,5 @@
 {"ts":"2026-12-12T23:30:24.886Z","accion":"paquete","rc":1,"duracion_s":610}
 {"ts":"2026-12-12T23:36:46.292Z","accion":"paquete","rc":null,"duracion_s":0}
 {"ts":"2026-12-12T23:47:57.939Z","accion":"paquete","rc":0,"duracion_s":672}
+{"ts":"2026-12-13T01:48:40.578Z","accion":"paquete","rc":null,"duracion_s":0}
+{"ts":"2026-12-13T02:01:43.741Z","accion":"paquete","rc":0,"duracion_s":783}

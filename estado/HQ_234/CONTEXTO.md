@@ -247,3 +247,14 @@ intacta 118/118 y -56.5% de wall; hijo en molde29 sin heredar aun la optimizacio
 validate propio 73/73); limpieza sandbox segura ejecutada (50 hoy, validate+git limpios tras ella);
 dataset v8 sirve como corpus pero congelado 05:53 y sin entrenar (NO_MEDIDO); deuda nueva declarada
 (techos, wrappers, complejidad del pool); cero podas ejecutadas).
+
+## Actualizacion 2026-12-13 (tarde 11) ? herencia siempre + dataset vivo (#2591-#2592, FINAL44)
+
+GSH vivo: `f5f9e3849ced724263e4d4ab898f805860904398d21a91d6701d570b0cfe50e4` (changeset 2592) ? validate **73/73 VERDE** ? paquete FINAL44
+**118/118 por boton en 783s** ? zip `27752659B` sha `9a255b9a8640dfdedefa0e00218a37c311b01be5e6b3601e41af5769d5c2f8be` (posterior a molde34 #2592).
+
+- **DATASET_v9 exportada** (accion existente): 2397 specs unicas (split 1917/480 corte 2111), rutas 8->0, registrada en ssot_meta. Ya no congela sin avisar:
+- **HERENCIA #2591**: tgd_proceso suma herencia_hijo (sha hijo vs nucleo: nacio PENDIENTE 92/101) y dataset_vigente (rezago >10 specs unicas -> PENDIENTE reexportar).
+- **Molde34 #2592** (genesis REAL40 73/73).
+- **Hijo real reinstalado a molde34**: respaldo prev_molde29 intacto (y prev_20261212/prev_molde26 anteriores), INSTALAR rc=0, microtest ok, **validate hijo 73/73 VERDE en su raiz (gsh fef7f4f4...)**, NO encendido (7432/7434 sin listener).
+- **Cierre del ciclo verificado**: proceso del padre muestra herencia_hijo OK 101/101 y dataset_vigente OK (v9, ?2 por los slices 2591-2592).

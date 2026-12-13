@@ -18,12 +18,12 @@ ANTES de hacer NADA:
 
 ## Estado vivo (medido al cierre 2026-12-12 tarde)
 
-- GSH `c5687f98f58d14b1afdcc5e17f29b659d40f30be7b7e7ac154260734a2b40fb6`
-  (changeset 2590) · validate **73/73 VERDE** · batería **118/118** en el
-  paquete completo FINAL43 (**672 s**; FINAL40 905 s, FINAL39 1.546 s).
-- Molde vigente: **molde33** (#2589, génesis REAL39 73/73). Zip instalable
-  listo en disco: `TGD_Audit_Package_v6.zip` (27.704.516 B, sha256
-  `35e3d0befbb0…`), posterior al último molde — `paquete_listo` en OK.
+- GSH `f5f9e3849ced724263e4d4ab898f805860904398d21a91d6701d570b0cfe50e4`
+  (changeset 2592) · validate **73/73 VERDE** · batería **118/118** en el
+  paquete completo FINAL44 (**783 s**; FINAL43 672 s, FINAL39 1.546 s).
+- Molde vigente: **molde34** (#2592, génesis REAL40 73/73). Zip instalable
+  listo en disco: `TGD_Audit_Package_v6.zip` (27.752.659 B, sha256
+  `9a255b9a8640…`), posterior al último molde — `paquete_listo` en OK.
   Toda actualización de motor/frontend exige molde + reempaquetado.
 - Checklist del proceso (`01_Motor_SSoT\tgd_proceso.py`): incluye
   `paquete_listo`, `herencia_molde` (97/97) y **`cotejo_registro`** —
@@ -87,9 +87,12 @@ ANTES de hacer NADA:
 ## Diferidos por orden expresa (no tocar sin orden nueva)
 
 - Hijo real (`C:\Users\juancarlos\TGD_NUEVO_PROYECTO`) **actualizado al
-  molde29** (validate 73/73 en su raíz, llave nueva en destino; respaldos
-  `TGD_NUEVO_PROYECTO_prev_20261212` y `TGD_NUEVO_PROYECTO_prev_molde26`
-  intactos) pero **sin encender**: arrancarlo espera orden expresa.
+  molde34** (validate 73/73 en su raíz, llave nueva en destino; respaldos
+  prev_20261212 / prev_molde26 / prev_molde29 intactos) pero **sin
+  encender**: arrancarlo espera orden expresa. El proceso lo vigila
+  (`herencia_hijo` OK 101/101) y avisa si vuelve a atrasarse.
+- Dataset: **DATASET_v9 vigente y acumulando** (2397 únicas al exportar;
+  `dataset_vigente` avisa si el rezago supera 10 specs).
 - Drill de custodia H-G5 y triage del git-tree sucio (~7.600 entradas
   fuera de `taller\`).
 - Hijos existentes no heredan solos: nacen actualizados solo los nuevos

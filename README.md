@@ -1,6 +1,6 @@
 # TGD — Gobernanza de datos para talleres auditables
 
-> **Generado el 2026-12-12** por `estado/HQ_234/regenerar_readme.py` desde la BD viva.
+> **Generado el 2026-12-13** por `estado/HQ_234/regenerar_readme.py` desde la BD viva.
 > Si cualquier cifra diverge de la BD, manda la BD: re-corre el script.
 
 TGD es un taller gobernado: una sola base SQLite es la fuente de verdad, todo
@@ -9,14 +9,14 @@ y cada changeset deja spec, veredicto y prueba encadenados por hash.
 
 ## Estado vivo (al generar)
 
-- **GSH**: `82edc9da587de5c371d48a074fe74e5b13ecddfda4d51f30ac02961f4a24c5d7`
-- **Changesets**: 2589 (2436 aplicados)
-- **Decisiones aceptadas**: 620 (219 pre-firma, marcadas — ver ventana B2)
+- **GSH**: `f5f9e3849ced724263e4d4ab898f805860904398d21a91d6701d570b0cfe50e4`
+- **Changesets**: 2592 (2439 aplicados)
+- **Decisiones aceptadas**: 623 (219 pre-firma, marcadas — ver ventana B2)
 - **Deudas declaradas abiertas**: 15
 - **Revisiones B3 registradas**: 110 hallazgos revisados uno a uno (con JEV)
-- **Dataset vigente registrado**: DATASET_v8 (formato jsonl, gsh af3779960ff1…)
+- **Dataset vigente registrado**: DATASET_v9 (formato jsonl, gsh c5687f98f58d…)
 - **Molde vigente**: ADR-HQ-MOLDE-SYNC-V62
-- **Ultima bateria FINAL**: `BATERIA_V62_FINAL43.log` en `estado/HQ_234/`
+- **Ultima bateria FINAL**: `BATERIA_V62_FINAL44.log` en `estado/HQ_234/`
 
 ## Como se trabaja aqui
 

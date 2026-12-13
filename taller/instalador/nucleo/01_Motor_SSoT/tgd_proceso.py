@@ -304,6 +304,54 @@ def resumen(conn=None, raiz_temp=None, archivos=()):
             + (f"; SIN excepcion: {cot['sin_excepcion']}" if cot["sin_excepcion"] else "") + ")")
     except Exception as e:
         add("cotejo_registro", "PENDIENTE", f"cotejo no ejecutable: {type(e).__name__}")
+    # HERENCIA-HIJO (ADR-HQ-HERENCIA-SIEMPRE): el hijo junto al workspace debe
+    # llevar el mismo motor que el nucleo vigente del molde; si va atras, el
+    # proceso lo declara PENDIENTE en cada corrida hasta reinstalarlo.
+    try:
+        import hashlib as _hh
+        _ws3 = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        _hijo3 = os.path.join(os.path.dirname(_ws3), "TGD_NUEVO_PROYECTO", "01_Motor_SSoT")
+        _nuc3 = os.path.join(_ws3, "taller", "instalador", "nucleo", "01_Motor_SSoT")
+        if not os.path.isdir(_hijo3):
+            add("herencia_hijo", "INFO", "sin hijo junto al workspace: nada que heredar todavia")
+        else:
+            def _hs3(d):
+                return {f: _hh.sha256(open(os.path.join(d, f), "rb").read()).hexdigest()
+                        for f in os.listdir(d) if f.endswith(".py")} if os.path.isdir(d) else {}
+            _hv, _hn = _hs3(_hijo3), _hs3(_nuc3)
+            _dif3 = [k for k in _hn if _hv.get(k) != _hn[k]]
+            add("herencia_hijo", "OK" if not _dif3 and set(_hv) == set(_hn) else "PENDIENTE",
+                f"hijo==nucleo en {len(_hn) - len(_dif3)}/{len(_hn)} modulos"
+                + ("" if not _dif3 else f"; atras en {len(_dif3)} (ej. {_dif3[:4]}): reinstalar el hijo desde el zip vigente para que herede"))
+    except Exception as e:
+        add("herencia_hijo", "PENDIENTE", f"herencia no verificable: {type(e).__name__}")
+    # DATASET-VIVO (ADR-HQ-DATASET-VIVO): el exportado no se congela — si la
+    # BD acumula >10 specs unicas nuevas desde la version vigente, el proceso
+    # lo declara PENDIENTE hasta reexportar (boton de la Vista Motor).
+    try:
+        _ws4 = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        _vers = []
+        try:
+            _vers = sorted(f for f in os.listdir(os.path.join(_ws4, "estado"))
+                           if f.startswith("DATASET_v") and f[len("DATASET_v"):].isdigit())
+        except OSError:
+            _vers = []
+        _filas_exp = 0
+        _ver_exp = "ninguna"
+        if _vers:
+            _ver_exp = _vers[-1]
+            try:
+                _man = json.loads(open(os.path.join(_ws4, "estado", _ver_exp, "manifiesto.json"), encoding="utf-8-sig").read())
+                _filas_exp = int(_man.get("archivos", {}).get("specs.jsonl", {}).get("filas", 0))
+            except Exception:
+                _filas_exp = 0
+        _live_uni = n("SELECT COUNT(DISTINCT spec_sha256) FROM changeset_spec")
+        _lag = _live_uni - _filas_exp
+        add("dataset_vigente", "OK" if _vers and _lag <= 10 else "PENDIENTE",
+            f"exportado {_ver_exp} con {_filas_exp} specs unicas; BD viva con {_live_uni} (Δ{_lag})"
+            + ("" if _vers and _lag <= 10 else "; reexportar dataset depurado (Vista Motor) para acumular lo nuevo"))
+    except Exception as e:
+        add("dataset_vigente", "PENDIENTE", f"dataset no verificable: {type(e).__name__}")
     if propia:
         try:
             C.cerrar_lector(conn)
