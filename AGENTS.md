@@ -18,12 +18,12 @@ ANTES de hacer NADA:
 
 ## Estado vivo (medido al cierre 2026-12-12 tarde)
 
-- GSH `8045cbdc33083c09879f59eefe16029aaa2f5d292eb3e67cb1b7323eee193c3b`
-  (changeset 2604) · validate **73/73 VERDE** · batería **118/118** en el
-  paquete completo FINAL49 (**692 s**; FINAL47 702 s, FINAL39 1.546 s).
-- Molde vigente: **molde39** (#2604, génesis REAL46 73/73). Zip instalable
-  listo en disco: `TGD_Audit_Package_v6.zip` (27.920.759 B, sha256
-  `2646ea81d371…`), posterior al último molde — `paquete_listo` en OK.
+- GSH `5220ddbe75e098f63b78d987fe1aa7c7fa308d2b0b6a1ce20b030b9bb8090e04`
+  (changeset 2606) · validate **73/73 VERDE** · batería **118/118** en el
+  paquete completo FINAL50 (**1060 s** con varianza; FINAL49 692 s).
+- Molde vigente: **molde40** (#2606, génesis REAL47 73/73). Zip instalable
+  listo en disco: `TGD_Audit_Package_v6.zip` (27.949.378 B, sha256
+  `dcbe1a1e3fdd…`), posterior al último molde — `paquete_listo` en OK.
   Toda actualización de motor/frontend exige molde + reempaquetado.
 - Checklist del proceso (`01_Motor_SSoT\tgd_proceso.py`): incluye
   `paquete_listo`, `herencia_molde` (97/97) y **`cotejo_registro`** —

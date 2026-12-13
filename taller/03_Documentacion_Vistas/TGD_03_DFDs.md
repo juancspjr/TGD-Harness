@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010). Las figuras .mermaid acompañan a este documento en `mermaid/` (junto a esta vista) y su render exitoso valida que cada fuente parsea y cierra.
 >
-> GLOBAL_STATE_HASH: `8045cbdc33083c09879f59eefe16029aaa2f5d292eb3e67cb1b7323eee193c3b` · 101 rutas activas en figuras · 101 rutas activas en diccionario · 170 átomos · 87 registros de almacén
+> GLOBAL_STATE_HASH: `5220ddbe75e098f63b78d987fe1aa7c7fa308d2b0b6a1ce20b030b9bb8090e04` · 101 rutas activas en figuras · 101 rutas activas en diccionario · 170 átomos · 87 registros de almacén
 
 ## Nivel 0 — el taller y su contexto
 
@@ -724,7 +724,7 @@ flowchart TB
 | tgd_taller_write | `file:10_Frontend/gateway/needs_state.mjs` | `{"sha256": "0db49db4dc3ad91fdf5fe688aa6f0ec050780aa54cc643c9785a252a597c5515", "changeset_id": 2022, "motivo": "historial usa sha de la evidencia de cada necesidad (o del changeset), no el sha global del plan; expone edge y evidencia", "ref_decision": "ADR-HQ-DRILL-FRESH"}` |
 | tgd_taller_write | `file:10_Frontend/gateway/registry.mjs` | `{"sha256": "c270cf96631d83ddee2c7cae7d9bd290cf3eec6ec2590a3c6d51d9ae8a22889b", "changeset_id": 2064, "motivo": "/api/proposals deriva solo campos declarados; ausencia = sin dato declarado", "ref_decision": "ADR-HQ-FRONTEND-CICLO"}` |
 | tgd_taller_write | `file:10_Frontend/gateway/server.mjs` | `{"sha256": "f8ceec0d3e559be345e6b4b6d3c013eef5c03079ff0d27c5d6d2f473ad9bfd04", "changeset_id": 0, "motivo": "dataset vigente por numero de version (v10 > v9) en el gateway", "ref_decision": "ADR-HQ-DATASET-VIGENTE"}` |
-| tgd_taller_write | `file:10_Frontend/gateway/session.mjs` | `{"sha256": "ecec1b64a42bb063adf76a0f3c753ab3d9f367e43c5be3c04e4c19053e75a82c", "changeset_id": 0, "motivo": "cache TTL 2s de collectSession por (scope,limit)", "ref_decision": "ADR-HQ-RESPIRA"}` |
+| tgd_taller_write | `file:10_Frontend/gateway/session.mjs` | `{"sha256": "5098d969397fa14c6dc68e2fa3d8c0cf924a480c1dfda97ab00094577de7aaf6", "changeset_id": 0, "motivo": "cache de sesion por huella BD/WAL/outbox (tope 30s) en vez de TTL fijo 2s", "ref_decision": "ADR-HQ-RESPIRA2"}` |
 | tgd_taller_write | `file:10_Frontend/package.json` | `{"sha256": "c042add1371dd288374b685d60e4808e2df122540a3fa59392c35aaecf35fa2f", "changeset_id": 2059, "motivo": "quitar script fixtures.mjs inexistente", "ref_decision": "ADR-HQ-AUDIT-FIX"}` |
 | tgd_taller_write | `file:10_Frontend/tools/audit_measure.mjs` | `{"sha256": "35dcfa304ad6dc1dda598498698dad5b080226b27491505873ee76f10db4f6db", "changeset_id": 2269, "motivo": "raiz del workspace derivada sin literal de maquina (B7)", "ref_decision": "ADR-HQ-CHECK54-TOTAL"}` |
 | tgd_taller_write | `file:10_Frontend/tools/encoding_scan.mjs` | `{"sha256": "9339372715edb27fb3a0ebd2f033bf0714da284878fa9c799776bf891b6a8f76", "changeset_id": 2269, "motivo": "raiz del workspace derivada sin literal de maquina (B7)", "ref_decision": "ADR-HQ-CHECK54-TOTAL"}` |
@@ -739,7 +739,7 @@ flowchart TB
 | tgd_taller_write | `file:10_Frontend/tools/style_audit.mjs` | `{"sha256": "28a1970e01ae24c0a7a6858be3493c977fb7c409bc525df3e820a3892aba16af", "changeset_id": 2269, "motivo": "raiz del workspace derivada sin literal de maquina (B7)", "ref_decision": "ADR-HQ-CHECK54-TOTAL"}` |
 | tgd_taller_write | `file:10_Frontend/tools/upload_negative.mjs` | `{"sha256": "6228594fa57f0933b923b6dff0a13d2f6a19dd9ee198e794c9812ac423b6c1d2", "changeset_id": 2269, "motivo": "raiz del workspace derivada sin literal de maquina (B7)", "ref_decision": "ADR-HQ-CHECK54-TOTAL"}` |
 | tgd_taller_write | `file:10_Frontend/ui/api.mjs` | `{"sha256": "a64487762df6fe63a7b7786c9f04c7eba2556ba9966e73724105b89916ac852a", "changeset_id": 0, "motivo": "timeout por defecto 25s en api.get", "ref_decision": "ADR-HQ-RESPIRA"}` |
-| tgd_taller_write | `file:10_Frontend/ui/app.mjs` | `{"sha256": "ae23395b819e6c17a79521602a46f5f195aaa22f7d6d1d191fa738b40a297e85", "changeset_id": 0, "motivo": "tour solo en Atlas y salto automatico al navegar fuera (persistido)", "ref_decision": "ADR-HQ-TOUR-VISTA"}` |
+| tgd_taller_write | `file:10_Frontend/ui/app.mjs` | `{"sha256": "bed6ca30b614dd8f028b85b7b85789ffadc6b6cc7cef39acf54b825a8406f9ca", "changeset_id": 0, "motivo": "chrome sin vivo reintentando hace Xs aun sin primer status (no 'conectando...' eterno)", "ref_decision": "ADR-HQ-RESPIRA2"}` |
 | tgd_taller_write | `file:10_Frontend/ui/glossary.mjs` | `{"sha256": "8f5eafb4aba655c0f08d4be278dbb5f6e0c19b662a90aadead4559bf99304fac", "changeset_id": 2104, "motivo": "baseline correcta: glosario sin denominador congelado", "ref_decision": "ADR-HQ-FLOW-BASELINE"}` |
 | tgd_taller_write | `file:10_Frontend/ui/graph.mjs` | `{"sha256": "122569aecdd337407a3e61c0a3f04a8c8af808e4bf1bb3967e8e41cd1ada4291", "changeset_id": 2064, "motivo": "hit-test de aristas en Atlas", "ref_decision": "ADR-HQ-FRONTEND-CICLO"}` |
 | tgd_taller_write | `file:10_Frontend/ui/help.mjs` | `{"sha256": "5233b65f6625d40ce4a39fe93d25126409ca3986927501f7f5d859aba48f7246", "changeset_id": 2146, "motivo": "ejemplos Bueno/Malo de bateria con denominador vigente 100 (100/100 y 99/100)", "ref_decision": "ADR-HQ-BATOPT-FRONTEND"}` |

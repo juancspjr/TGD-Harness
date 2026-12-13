@@ -108,7 +108,7 @@ function renderChrome() {
   const _hace = state.lastLoadAt ? `${Math.max(0, Math.round((Date.now() - state.lastLoadAt) / 1000))}s` : '—';
   document.getElementById('rail-status').textContent = state.lastStatus
     ? `${getSimple() ? 'fuente' : 'SSoT'} ${shortHash(state.lastStatus.gsh, 8)} · ${state.lastStatus.at?.slice(11, 19) || '—'} · datos ${_horaDatos}${state.streamOk ? '' : ` · SIN VIVO — hace ${_hace} (reconectando)`}`
-    : 'conectando…';
+    : (state.streamOk ? 'conectando…' : `sin vivo · reintentando hace ${_hace}`);
 }
 
 async function loadScope(scope, rerender = false) {

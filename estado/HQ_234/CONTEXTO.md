@@ -299,3 +299,17 @@ GSH vivo: `8045cbdc33083c09879f59eefe16029aaa2f5d292eb3e67cb1b7323eee193c3b` (ch
 - **FIXVIG #2603**: vigente de dataset por numero de version en gateway y proceso (v10 ya no queda tapada por v9 lexicografico); la exportacion v10 fuera de TX dejo H01/NEW-02 interim que el govern re-anclo a 73/73.
 - **Molde37 #2600 + Molde38 #2602 + Molde39 #2604** (genesis REAL44/45/46 73/73). FINAL49 rc=0 692s.
 - **Hijo reinstalado a molde39** (respaldo prev_molde34 intacto; validate hijo 73/73 VERDE gsh 0f7a8e06; SIN encender). herencia_hijo OK 101/101 verificado desde el padre tras el cambio de proceso; dataset_vigente OK v10 ?2.
+
+## Actualizacion 2026-12-13 (tarde 16) ? el gateway respira de verdad (#2599-#2606, FINAL50)
+
+GSH vivo: `5220ddbe75e098f63b78d987fe1aa7c7fa308d2b0b6a1ce20b030b9bb8090e04` (changeset 2606) ? validate **73/73 VERDE** ? paquete FINAL50
+**118/118 por boton en 1060s** (varianza de maquina entre corridas con pool: 672-1060s) ?
+zip `27949378B` sha `dcbe1a1e3fdd0236172ea9491e1113bb75442d520fd5aa9adfc278505e755956` (posterior a molde40 #2606).
+
+- **Causa raiz del 'todo esperando' (medida)**: collectSession ~950ms sincronicos por llamada (limit 600), invocado por poll UI 5s + push SSE 10s + broadcasts: bloqueaba el bucle del gateway en cascada; sin timeout en la mayoria de fetches, la espera era muda e infinita percibida.
+- **GRAFO #2599**: /api/graph cacheado por GSH exacta + timeout/aviso/reintentar en Atlas.
+- **RESPIRA #2601**: cache TTL 2s de sesion + timeout cliente 25s en api.get + anti-solape en Sesion.
+- **RESPIRA2 #2605**: la cache de sesion pasa a huella de cambio (BD+WAL size@mtime + outbox; tope 30s): sin cambios se reutiliza entre polls (medido caliente ~0.29s vs ~1.0s recalculando; la serializacion del payload de 2.5MB domina el hit) y con cambios recalcula al instante. Chrome sin status inicial declara 'sin vivo reintentando hace Xs' en vez de 'conectando...' eterno.
+- **FIXVIG #2603**: vigente de dataset por numero en gateway+proceso+README (v10 exportada 2409 unicas registrada; su registro fuera de TX dejo H01/NEW-02 interim re-anclado por el govern, patron v9).
+- **Molde37 #2600, Molde38 #2602, Molde39 #2604, Molde40 #2606** (genesis REAL44-47 73/73). FINAL50 rc=0.
+- Verificado en navegador: Atlas/Flujo/Sesion pueblan sin 'cargando/leyendo' eterno, 0 errores de consola. Hijo en molde39 sin encender (herencia_hijo OK 101/101; dataset ?4).

@@ -1,0 +1,5 @@
+[CONFORME] causa raiz medida: collectSession ~950ms sincronicos por llamada (limit 600) invocados por poll UI 5s + push SSE 10s + broadcasts bloquee el bucle del gateway en cascada (snapshot/graph/metrics en cola); actividad del propio gateway: el resto de endpoints responde en ms en reposo
+[CONFORME] la cache por huella (BD+WAL size@mtime + mtime del outbox, tope 30s) sustituye al TTL 2s: sin cambios en disco se reutiliza entre polls/pushes; con cambios la clave cambia y se recalcula al instante
+[CONFORME] la chrome ya no dice 'conectando...' para siempre: sin vivo muestra reintentando hace Xs aunque aun no haya llegado el primer status; node --check en ambos archivos
+[CONFORME] ensayo en copia del slice RESP2 (lane frontend)
+BATERIA sandbox RESP2: 3/3 conformes

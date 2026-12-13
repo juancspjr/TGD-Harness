@@ -5,7 +5,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { execFile } from 'node:child_process';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { all, one, tableExists, dbAvailable, WORKSPACE_ROOT, TALLER_ROOT, PROFILE } from './db.mjs';
+import { all, one, tableExists, dbAvailable, dbPath, WORKSPACE_ROOT, TALLER_ROOT, PROFILE } from './db.mjs';
 import { zipFiles, unzipFiles } from './zip.mjs';
 
 const PROPOSALS = path.join(WORKSPACE_ROOT, 'estado', 'PROPUESTAS_FRONTEND');
@@ -630,14 +630,30 @@ function processLiveness(adapterId) {
 
 let _sesCache = { at: 0, clave: '', data: null };
 
+function _huellaSesion(scope) {
+  // Huella barata de cambio (ADR-HQ-RESPIRA2): BD+WAL (size@mtime) y el
+  // directorio de propuestas. Sin cambios en disco la proyección es la
+  // misma; con cambios, la clave cambia sola y se recalcula al instante.
+  try {
+    const _db = dbPath(scope);
+    const _s = statSync(_db);
+    let _wal = 'sinwal';
+    try { const _w = statSync(`${_db}-wal`); _wal = `${_w.size}@${Math.round(_w.mtimeMs)}`; } catch { /* sin WAL */ }
+    let _prop = 'sinprop';
+    try { _prop = String(Math.round(statSync(PROPOSALS).mtimeMs)); } catch { /* sin outbox */ }
+    return `${_s.size}@${Math.round(_s.mtimeMs)}|${_wal}|${_prop}`;
+  } catch { return ''; }
+}
+
 export function collectSession(scope = 'parent', { limit = DEFAULT_LIMIT, activity = [], activityTotal = activity.length, liveNegatives = [] } = {}) {
-  // TTL 2s (ADR-HQ-RESPIRA): collectSession es síncrono y caro (~950ms con
-  // limit 600 medido); lo llaman el poll de la UI (5s), el push SSE (10s) y
-  // los broadcasts por actividad. Sin caché, cada llamada bloquea el bucle
-  // del gateway y en cascada todas las vistas esperan. 2s de coalescencia
-  // es invisible para el ojo (el poll es de 5s) y corta la tormenta.
-  const _claveSes = `${scope}|${limit}`;
-  if (_sesCache.clave === _claveSes && _sesCache.data && (Date.now() - _sesCache.at) < 2000) return _sesCache.data;
+  // Caché por huella (ADR-HQ-RESPIRA2, sustituye al TTL 2s de RESPIRA):
+  // collectSession es síncrono y caro (~950ms con limit 600 medido); lo llaman
+  // el poll de la UI (5s), el push SSE (10s) y los broadcasts. Repetirlo sin
+  // cambios en la BD bloqueaba el bucle en cascada (todo el frontend
+  // esperando). Con la huella, las llamadas repetidas reutilizan hasta 30s
+  // (tope para refrescar proceso/actividad); si la BD cambia, recalcula ya.
+  const _claveSes = `${scope}|${limit}|${_huellaSesion(scope)}`;
+  if (_claveSes && _sesCache.clave === _claveSes && _sesCache.data && (Date.now() - _sesCache.at) < 30000) return _sesCache.data;
   const _out = _collectSessionInner(scope, { limit, activity, activityTotal, liveNegatives });
   _sesCache = { at: Date.now(), clave: _claveSes, data: _out };
   return _out;

@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `8045cbdc33083c09879f59eefe16029aaa2f5d292eb3e67cb1b7323eee193c3b` · 369 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `5220ddbe75e098f63b78d987fe1aa7c7fa308d2b0b6a1ce20b030b9bb8090e04` · 371 registros · 199 criterios verificables
 
 ## Índice
 
@@ -260,6 +260,7 @@
 | ADR-HQ-MOLDE-SYNC-BATOPT38 | Molde38 nucleo resincronizado con respira-cache-sesion (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT39 | Molde39 nucleo resincronizado con dataset-vigente-por-numero (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT40 | Molde40 nucleo resincronizado con sesion-por-huella (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT5 | Molde re-sincronizado tras JEV-CFG/honestidad (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT6 | Molde re-sincronizado tras flujo/auditoria accionable (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT7 | Molde re-sincronizado tras patrones/JEV visible (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
@@ -304,6 +305,7 @@
 | ADR-HQ-PYCACHE-HASH | Batería: snapshot con bytecode hash-validado (PEP 552), nunca por timestamp | accepted | 0 |
 | ADR-HQ-REGISTRO-DATASET | Registro de patrones con recomendacion y seleccion, dataset visible en Auditoria y endpoint de exportacion | accepted | 0 |
 | ADR-HQ-RESPIRA | El frontend respira: cache TTL de sesion, timeout por defecto y cargas sin solape | accepted | 0 |
+| ADR-HQ-RESPIRA2 | El gateway respira de verdad: sesion cacheada por huella de la BD (no por reloj) y chrome honesta | accepted | 0 |
 | ADR-HQ-RETIRE | Retiro event-sourced de declaraciones redundantes y escritor del check de escritura | accepted | 0 |
 | ADR-HQ-RETIRO-CYCLE-AUDIT | Retiro de tgd_cycle_audit: huerfano real verificado por AST (0 usos vivos) | accepted | 0 |
 | ADR-HQ-RUST-EXTRACTOR | Extractor Rust stdlib en canary: items/use/hash de superficie para dominios no-Python | accepted | 0 |
@@ -2369,6 +2371,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** El nucleo de taller/instalador se re-sincroniza con el motor vivo tras deps/atlas/arbiter (#2148 tgd_deps, #2150 OBS-2 truncado, #2151-2154 revalidacion PATTERN, #2155 Atlas) (incluye lo de BATOPT #2138-#2146 y #2141 hardcopy+guardian, #2142 deriva, #2144 casos P37/P38, #2145 P38 sin-diario, #2146 frontend): los 93 modulos vivos + los 4 de genesis con sus parches de la genesis v2 intactos + frontend vivo (77 archivos). Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT5_REAL, nunca el hijo real): instalacion fresca rc=0, micro-test 9/9, refuerzos R1-R8 VERDE y validate del hijo fresco 72/72 VERDE (dominio NO_APLICA declarado por perfil, exigible con PERFIL_EXIGIR_DOMINIO=1). Asi todo proyecto hijo nuevo nace con el motor actual y puede trabajar su propio dominio (p. ej. Rust) sin sembrar el del taller. Hijos existentes sin cambios: no heredan solos. El hijo real NO fue arrancado (orden expresa).
 
+## ADR-HQ-MOLDE-SYNC-BATOPT40 — Molde40 nucleo resincronizado con sesion-por-huella (hijo fresco 73/73, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo se re-sincroniza tras RESPIRA2 (#2605): el frontend entero se quedaba esperando (Atlas en 'tardando >8s', Motor en 'consultando', Sesion en 'cargando', chrome en 'conectando...') porque collectSession es sincrono y caro (~950ms medido con limit 600) y lo invocan el poll de 5s, el push SSE de 10s y cada broadcast: sin cambios en la BD se recalculaba igual, bloqueando el bucle del gateway en cascada bajo carga. Ahora la proyeccion se cachea por huella de cambio (BD+WAL size@mtime + outbox, tope 30s): sin cambios se reutiliza entre polls/pushes y con cambios se recalcula al instante; y la chrome declara 'sin vivo reintentando hace Xs' aun sin primer status. Overlay completo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT47_REAL): instalacion fresca rc=0, hijo fresco 73/73 VERDE (gsh hijo a1a76cece7c6...). El hijo real queda en molde39 sin encender.
+
 ## ADR-HQ-MOLDE-SYNC-BATOPT5 — Molde re-sincronizado tras JEV-CFG/honestidad (hijo fresco 72/72, sin encender hijos)
 
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
@@ -2632,6 +2640,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** Reportado: todo el frontend se queda esperando (Atlas en 'tardando >8s', Motor en 'consultando', Sesion en 'cargando sesion...'). Medido: /api/session cuesta ~950ms SINCRONICOS por llamada (limit 600) y lo invocan el poll de la UI cada 5s, el push SSE cada 10s y cada broadcast por actividad: bloquea el bucle del gateway en cascada y, bajo la carga de una bateria, todas las vistas esperan minutos sin timeout. Este slice respira en tres capas: collectSession cachea 2s por (scope,limit) en el gateway coalesciendo polls/push/broadcasts; api.get gana timeout por defecto de 25s (error TIMEOUT que los catch existentes ya pintan, sin tocar los POST de acciones largas); y la vista Sesion no solapa cargas y declara el fallo con reintento por pulso en vez de 'cargando' eterno.
+
+## ADR-HQ-RESPIRA2 — El gateway respira de verdad: sesion cacheada por huella de la BD (no por reloj) y chrome honesta
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Reportado: el frontend entero se queda esperando ('leyendo el grafo... tardando >8s' en Atlas, todo en cola, 'conectando...' perpetuo en la chrome). Causa raiz medida: collectSession es sincrono y caro (~950ms con limit 600 en reposo; los demas endpoints responden en 15-70ms segun el propio registro de actividad del gateway) y lo disparan el poll de la UI cada 5s, el push SSE cada 10s, los broadcasts por actividad y cada navegacion - bajo la carga de una bateria cada calculo se estira a segundos y bloquea el bucle en cascada. El TTL de 2s de RESPIRA coalescia solo dentro de su ventana. Este slice cachea la proyeccion por HUELLA de cambio (BD+WAL size@mtime + mtime del outbox de propuestas, tope 30s para refrescar proceso): sin cambios en disco se reutiliza entre polls/pushes; si la BD cambia, la clave cambia y se recalcula al instante. Y la chrome, sin primer status todavia, declara 'sin vivo reintentando hace Xs' en vez de un 'conectando...' infinito.
 
 ## ADR-HQ-RETIRE — Retiro event-sourced de declaraciones redundantes y escritor del check de escritura
 

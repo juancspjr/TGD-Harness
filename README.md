@@ -9,14 +9,14 @@ y cada changeset deja spec, veredicto y prueba encadenados por hash.
 
 ## Estado vivo (al generar)
 
-- **GSH**: `8045cbdc33083c09879f59eefe16029aaa2f5d292eb3e67cb1b7323eee193c3b`
-- **Changesets**: 2604 (2451 aplicados)
-- **Decisiones aceptadas**: 635 (219 pre-firma, marcadas — ver ventana B2)
+- **GSH**: `5220ddbe75e098f63b78d987fe1aa7c7fa308d2b0b6a1ce20b030b9bb8090e04`
+- **Changesets**: 2606 (2453 aplicados)
+- **Decisiones aceptadas**: 637 (219 pre-firma, marcadas — ver ventana B2)
 - **Deudas declaradas abiertas**: 15
 - **Revisiones B3 registradas**: 110 hallazgos revisados uno a uno (con JEV)
 - **Dataset vigente registrado**: DATASET_v10 (formato jsonl, gsh 04be84a5c380…)
 - **Molde vigente**: ADR-HQ-MOLDE-SYNC-V62
-- **Ultima bateria FINAL**: `BATERIA_V62_FINAL49.log` en `estado/HQ_234/`
+- **Ultima bateria FINAL**: `BATERIA_V62_FINAL50.log` en `estado/HQ_234/`
 
 ## Como se trabaja aqui
 
