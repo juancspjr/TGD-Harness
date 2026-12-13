@@ -346,6 +346,10 @@ SLICES = {
 
 def run(cmd, cwd=TALLER, env_extra=None):
     env = dict(os.environ); env['TGD_RAIZ'] = str(TALLER)
+    # Atribucion en origen (BATOPT JEV-CFG/D3): todo amend del tooling nace
+    # con agente_id firmado del entorno; sin esto, el 99% de los changesets
+    # historicos quedaron sin actor (hueco de dataset medido).
+    env.setdefault('TGD_AGENTE_ID', 'agente-hq62@fase62')
     if env_extra: env.update(env_extra)
     r = subprocess.run(cmd, cwd=str(cwd), env=env, capture_output=True, text=True)
     print(' '.join(cmd[-3:]), 'rc', r.returncode, flush=True)
@@ -368,7 +372,7 @@ def build_spec(key, cid, gsh, cfg):
         "expect_hash": gsh, "impacto": impacto, "motivo": cfg['motivo'],
         "operations": [
             {"decision_txt": cfg['txt'], "domain": "arquitectura", "estado": "accepted",
-             "evaluador_id": "auditor-dominio@fase236", "fecha": "2026-12-10", "id": cfg['decision_id'],
+             "evaluador_id": "auditor-dominio@fase236", "fecha": __import__("datetime").date.today().isoformat(), "id": cfg['decision_id'],
              "op": "decision_upsert", "proponente_id": "auditor-hq@fase62", "title": cfg['title']},
             {"edges": [{"destino": "tgd_taller_write", "origen": cfg['decision_id'], "tipo_arista": "autoriza"}], "op": "dependency_add"},
             {"op": "contract_sync"},
@@ -384,6 +388,37 @@ def build_spec(key, cid, gsh, cfg):
     # no solo la operacion. cfg["contract_sync_root"]=true la declara (patron #2100).
     if cfg.get("contract_sync_root"):
         spec["contract_sync"] = True
+    # Sustitucion de decision (correcciones de identidad, patron BATOPT10B):
+    # cfg["supersedes_decision"]={id, nota} anade supersedes+nota a la decision
+    # que build_spec inserta, para que la via de retiro tenga sustituta valida.
+    if cfg.get("supersedes_decision"):
+        _sd = cfg["supersedes_decision"]
+        spec["operations"][0]["supersedes arm"] = None
+        del spec["operations"][0]["supersedes arm"]
+        spec["operations"][0]["supersedes"] = _sd["id"]
+        spec["operations"][0]["nota_enmienda"] = _sd["nota"]
+    # Capacidad opcional (extractores canary, patron spec_2157 Rust): el cfg
+    # trae {"capability": {archivo,name,descripcion,autoriza}} y la op entra
+    # tras la arista de autorizacion de la decision.
+    if cfg.get("capability"):
+        spec["operations"].insert(2, {"op": "capability_declare",
+                                      "capabilities": [cfg["capability"]]})
+    # Ops extra del slice (p. ej. capability_rewire): entran antes de la tarea.
+    for _op in cfg.get("extra_ops") or []:
+        spec["operations"].insert(-1, _op)
+    # C6 (plan adaptativo 2026-12-11): toda spec del tooling declara su
+    # ocupacion firmada (lane motor, conjunto = primeros nodos del impacto
+    # ya citado, vence en 7 dias). El registro nace con historia sin que
+    # cada slice tenga que acordarse; el solape lo juzga la pared (F6).
+    import datetime as _dt
+    _actor = os.environ.get('TGD_AGENTE_ID') or 'agente-hq62@fase62'
+    # Conjunto por slice (extras propios, no los primeros 10 globales): la
+    # variedad de lanes puede nacer sin colisionar con la declaracion
+    # vigente de otro lane (C6 madurado 2026-12-12, medido en FRONT).
+    _conj = cfg.get("ocupacion_conjunto") or sorted(set(cfg.get('extras_nodos') or []))[:10] or impacto["nodos"][:10]
+    spec["ocupacion"] = {"actor": _actor, "lane": cfg.get("lane", "motor"),
+                         "conjunto": _conj,
+                         "vence_ts": (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(days=7)).isoformat()}
     return spec
 
 

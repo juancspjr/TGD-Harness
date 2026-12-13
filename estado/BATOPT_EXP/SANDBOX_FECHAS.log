@@ -1,0 +1,4 @@
+[CONFORME] FECHAS ensayo: decisiones inmutables (op_decision_upsert DECISION_INMUTABLE) exigen sustitutas con supersedes; patron aplicado en slices de correccion de identidad (BATOPT16A/SUP)
+[CONFORME] Medido en BD viva: 650 decisiones, 0 sin fecha; 3 con fecha erronea de tooling 2026-12-10 (ADR-HQ-DSH-DETECTION, ADR-HQ-DSHDET-GOBIERNO, ADR-HQ-FIX-P2711-HERMETICO) aplicadas el 2026-12-13 en changesets #2607/#2608/#2610
+[CONFORME] govern_slice.py (tooling en estado/, fuera de taller) ya corregido: fecha dinamica datetime.date.today() en vez de fija 2026-12-10
+[CONFORME] Correccion por sustitutasaccepted con fecha 2026-12-13, mismo texto tecnico, nota_enmienda de correccion; las viejas pasan a superseded con replaced_by (sin reescribir contenido)

@@ -1,0 +1,22 @@
+{
+  "name": "@local/dsh-opencode-go-local",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Adds the opencode-go local proxy route and the subq-savant-1.4-free model to DeepSeek Harness.",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "exports": {
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ]
+}

@@ -255,14 +255,16 @@
     },
     {
       "id": "dsh",
-      "name": "dsh",
+      "name": "DeepSeek Harness (dsh)",
       "confidence": "media",
       "level": 0.7,
       "harness_ids": [
         "dsh"
       ],
       "log_globs": [
-        "{home}/.dsh/**/*.log"
+        "{home}/.dsh/*.log",
+        "{home}/.dsh/sessions/**/*.jsonl.zstd",
+        "{home}/.dsh/profiles/desktop/.plugin-manager/logs/**/*.log"
       ],
       "simple": "El reloj reconoce a dsh por su proceso y por su carpeta de registros.",
       "why": "El reloj debe funcionar igual aunque cambie el agente que lo usa.",

@@ -1,0 +1,4 @@
+[CONFORME] BATERIA_V62_DSHDET slice ADR-HQ-DSH-DETECTION: 4/4 escenarios de deteccion en sandbox desechable (opencode_only huerfano=opencode 7>3; dsh_only=dsh 24>1; both=dsh 15>7; configs DSH reales sin alerta)
+[CONFORME] node --check harness.mjs+adapters.mjs rc=0; adapters.json 6 adaptadores valido
+[CONFORME] collectLogSignals dsh 48ms vivo (antes >120s timeout con expand viejo); opencode 0ms sin cambio de resultado
+[CONFORME] Sandbox completo: estado/BATOPT_EXP/SANDBOX_DSHDET.log

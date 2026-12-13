@@ -1,0 +1,3 @@
+[CONFORME] BATERIA_V62_DSHDET2 slice correctivo ADR-HQ-DSHDET-GOBIERNO: gobierna los 3 archivos del slice DSHDET (#2607) en store_records tgd_taller_write (file:10_Frontend/adapters.json d6fc7940..., file:10_Frontend/gateway/adapters.mjs d17a58dc..., file:10_Frontend/gateway/harness.mjs 61f7d990...) para cerrar TALLER_WRITE_GOVERNED medido ROJO 72/73 post-#2607
+[CONFORME] Ensayo en snapshot: preflight+amend en copia; validate --solo TALLER_WRITE_GOVERNED en copia NO_APLICA por diseno (copia de bateria) y en vivo debe dar 0 deltas
+[CONFORME] Sin cambio de codigo: los archivos no se tocan en este slice; solo se ancla su sha ya aplicado y ensayado en SANDBOX_DSHDET.log

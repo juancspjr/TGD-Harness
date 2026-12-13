@@ -1,0 +1,3 @@
+[CONFORME] BATERIA_V62_PLUGINS slice ADR-HQ-DSH-PLUGINS-SCAN: deteccion escanea los 29 bundles del perfil DSH (bundles:29) y la vista los refleja en el detalle por harness; sandbox espejo rc=0 en node --check x2
+[CONFORME] Medido contra el perfil real: plugins_count 29 == PROFILE_BUNDLES 29 en ~/.dsh/profiles/desktop/package.json
+[CONFORME] Sandbox completo: estado/BATOPT_EXP/SANDBOX_PLUGINS.log

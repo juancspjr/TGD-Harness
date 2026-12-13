@@ -1,0 +1,66 @@
+{
+ "archivos": {
+  "ejemplos_adjudicacion.jsonl": {
+   "filas": 2421,
+   "sha256": "953d3172d70679a578979ff0b7f3af7e249ead2d0342a682b5769e7fd02eca0c"
+  },
+  "evaluaciones_jev.jsonl": {
+   "filas": 6,
+   "sha256": "1bdde8362fe418c64de522ae393a88bb0059600f63fdc699f75a14a0ec9fca10"
+  },
+  "hallazgos.jsonl": {
+   "filas": 2805,
+   "sha256": "50e27c92e6a37e0dbc8e1afd6fb38e48d0ebe8ae632b16aed6019e47a80e8d6d"
+  },
+  "propuestas_patron.jsonl": {
+   "filas": 572,
+   "sha256": "ee6c054f1d331fb3a5503b2a72bc28adc5301a937e9eb7f024e4a1a6e0825711"
+  },
+  "razonamiento.jsonl": {
+   "filas": 2145,
+   "sha256": "314414b9ec85118bee672f2d4fa0d7695c11fde51f38e4d24233df89310d38d8"
+  },
+  "rechazos_preflight.jsonl": {
+   "filas": 371,
+   "sha256": "da56a0ec109718786ea28f60d3bad4e7f81e701a5b740bc967fd6b955c48bcc2"
+  },
+  "recibos_jev.jsonl": {
+   "filas": 192,
+   "sha256": "2be07abe78355a3b87fbe45336ec96e32578c7167561cf66b494e001295f3391"
+  },
+  "specs.jsonl": {
+   "filas": 2421,
+   "sha256": "33fe01aa51574ed3b82b89a03dbd4433f8177293e636f36b8a61e9bb25a723fc"
+  }
+ },
+ "filtros_ruido": [
+  {
+   "conteo": 110,
+   "detalle": "hallazgo sin veredicto: no es etiqueta usable",
+   "fuente": "audit_findings",
+   "tipo": "veredicto_vacio"
+  }
+ ],
+ "formato": "jsonl",
+ "generado": "2026-12-13T14:32:53.599454+00:00",
+ "gsh": "aebae40b6ffd1d157797d5e6174f18e41c850aac2b605abb9910c56cc26f87cd",
+ "jev_sin_score_excluidos": 7,
+ "rango_ts_specs": [
+  "2026-11-05 19:57:48",
+  "2026-12-13 14:13:40"
+ ],
+ "rutas_post_redaccion": 0,
+ "rutas_redactadas": 8,
+ "specs_con_ruta_maquina": 4,
+ "specs_duplicadas_excluidas": 29,
+ "split_temporal": {
+  "corte_changeset_id": 2130,
+  "test": 485,
+  "train": 1936
+ },
+ "ventana_prefirma": {
+  "criterio": "proponente_id o evaluador_id vacio (era pre-firma; no se rellena)",
+  "decisiones_sin_firma": 219,
+  "ejemplos_sin_firma": 206
+ }
+}

@@ -108,24 +108,44 @@ export function classifyProcesses(adapterId, procs = [], prev = new Map(), ownPi
   return { matched, running, stale, nextPrev, signals: signals.slice() };
 }
 
-function expand(pattern, root, depth = 0) {
-  if (depth > 4) return [];
-  const star = pattern.search(/[*?]/);
-  if (star < 0) return existsSync(pattern) && statSync(pattern).isFile() ? [pattern] : [];
-  const cut = pattern.lastIndexOf('/', star);
-  const parent = cut < 0 ? root : pattern.slice(0, cut);
-  const rest = pattern.slice(cut + 1);
-  if (!existsSync(parent)) return [];
-  let entries = [];
-  try { entries = readdirSync(parent, { withFileTypes: true }); } catch { return []; }
-  const re = new RegExp('^' + rest.split(/[*?]/).map((x) => x.replace(/[.+^${}()|[\]\\]/g, '\\$&')).join('.*') + '$', 'i');
-  const out = [];
-  for (const e of entries) {
-    const p = path.join(parent, e.name);
-    if (e.isFile() && re.test(e.name)) out.push(p);
-    if (e.isDirectory() && rest.includes('**')) out.push(...expand(pattern, p, depth + 1));
+function expand(pattern, root) {
+  const norm = (p) => String(p).replaceAll('\\', '/');
+  if (!/[*?]/.test(pattern)) return existsSync(pattern) && statSync(pattern).isFile() ? [pattern] : [];
+  const np = norm(pattern);
+  const esc = (c) => /[.+^${}()|[\]\\]/.test(c) ? '\\' + c : c;
+  let src = '^';
+  for (let k = 0; k < np.length; k++) {
+    const ch = np[k];
+    if (ch === '*') {
+      if (np[k + 1] === '*') { src += '.*'; k++; if (np[k + 1] === '/') k++; }
+      else src += '[^/]*';
+    } else if (ch === '?') src += '[^/]';
+    else src += esc(ch);
   }
-  return out.slice(0, 300);
+  src += '$';
+  const re = new RegExp(src, 'i');
+  const parts = np.split('/');
+  const baseParts = [];
+  let bi = 0;
+  while (bi < parts.length && !/[*?]/.test(parts[bi])) { baseParts.push(parts[bi]); bi++; }
+  const base = baseParts.join('/');
+  if (!base || !existsSync(base)) return [];
+  const descend = np.includes('**');
+  const out = [];
+  const stack = [[base, 0]];
+  let dirs = 0;
+  while (stack.length && out.length < 300 && dirs < 3000) {
+    const [d, dep] = stack.pop();
+    let entries = [];
+    try { entries = readdirSync(d, { withFileTypes: true }); } catch { continue; }
+    dirs++;
+    for (const e of entries) {
+      const p = d + '/' + e.name;
+      if (e.isFile()) { if (re.test(norm(p))) out.push(p); }
+      else if (e.isDirectory() && descend && e.name !== 'node_modules' && dep < 6) stack.push([p, dep + 1]);
+    }
+  }
+  return out;
 }
 
 export function collectLogSignals(adapterId, now = Date.now()) {

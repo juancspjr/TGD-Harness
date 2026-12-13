@@ -1,0 +1,10 @@
+[CONFORME] Slice DSHDET ensayo en copia desechable TEMP\SBX_DSHDET_20261213 (espejo minimo 10_Frontend/gateway + adapters.json)
+[CONFORME] node --check harness.mjs rc=0; node --check adapters.mjs rc=0; adapters.json valido 6 adaptadores
+[CONFORME] Escenario opencode_only huerfano (sin cadena): detected=opencode score=7 evidence=[env:OPENCODE_SESSION_ID, env:OPENCODE, config:~/.config/opencode, config:~/.local/share/opencode] ; dsh score=3 -> OpenCode NO degradado
+[CONFORME] Escenario dsh_only (env DSH_* completo + cadena DeepSeek): detected=dsh score=24 confidence=0.99 ; opencode score=1
+[CONFORME] Escenario both (env OPENCODE_* + DSH_HOME/DSH_PROFILE + cadena DeepSeek): detected=dsh score=15 ; opencode score=7 -> caso gateway relanzado desde shell DSH con entorno heredado
+[CONFORME] Captura en vivo previa (gateway 7433 PID 3876): detected=opencode score=8 conf=0.99 por env heredado OPENCODE_SESSION_ID+OPENCODE del lanzador; cadena sin harness (padre muerto)
+[CONFORME] collectLogSignals dsh ANTES (expand viejo, glob ~/.dsh/**/*.log): >50s en sandbox, >120s timeout en vivo
+[CONFORME] collectLogSignals dsh DESPUES (expand acotado + globs concretos): 63ms sandbox / 48ms vivo, encuentra sesion viva age=1s; opencode 0-1ms mismo archivo que antes
+[CONFORME] configs DSH sandbox: ~/.dsh/profiles/desktop/package.json exists=true, cordis.patch.yml exists=true -> alerta CONFIG_DECLARADA_AUSENTE desaparece (antes 1/1 por ~/.dsh/config.json inexistente)
+[CONFORME] Equivale a comportamiento OpenCode intacto: mismo score por env (6) + root/marker; solo se anade peso de cadena (simetrico para todos los harnesses) y baja el peso de procesos sueltos en maquina de 2 a 1

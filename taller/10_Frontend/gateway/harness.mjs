@@ -90,9 +90,9 @@ const HARNESSES = [
     markers: ['.windsurfrules'],
   },
   {
-    id: 'dsh', name: 'dsh', kind: 'agent-harness',
-    env: ['DSH_SESSION', 'DSH_HOME'],
-    proc: /^(dsh|dsh\.exe)$/i,
+    id: 'dsh', name: 'DeepSeek Harness (dsh)', kind: 'agent-harness',
+    env: ['DSH_SESSION', 'DSH_HOME', 'DSH_PROFILE', 'DSH_PROFILE_DIR', 'DSH_INSTALL_DIR', 'DSH_NODE_EXECUTABLE'],
+    proc: /^(?:dsh|DeepSeek Harness|dsh-desktop-host)(?:\.exe)?$/i,
     roots: [path.join(HOME, '.dsh')],
     markers: ['.dsh'],
   },
@@ -113,7 +113,7 @@ function processChain(pid) {
 }
 
 function processList() {
-  const script = `Get-Process | Where-Object { $_.ProcessName -match 'OpenCode|Code|Cursor|Windsurf|claude|codex|gemini|idea|pycharm|node' } | Select-Object -First 40 ProcessName,Id | ConvertTo-Json -Compress`;
+  const script = `Get-Process | Where-Object { $_.ProcessName -match 'OpenCode|Code|Cursor|Windsurf|claude|codex|gemini|idea|pycharm|node|DeepSeek|dsh' } | Select-Object -First 40 ProcessName,Id | ConvertTo-Json -Compress`;
   const r = run('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', script], 6000);
   if (!r.ok) return [];
   const parsed = safe(() => JSON.parse(r.out), []);
@@ -166,7 +166,7 @@ const CONFIG_CANDIDATES = {
   codex: ['~/.codex/config.toml'],
   gemini: ['~/.gemini/settings.json'],
   windsurf: ['~/.windsurf/mcp.json'],
-  dsh: ['~/.dsh/config.json'],
+  dsh: ['~/.dsh/profiles/desktop/package.json', '~/.dsh/profiles/desktop/cordis.patch.yml'],
 };
 
 function configsFor(harnessId) {
@@ -174,6 +174,14 @@ function configsFor(harnessId) {
     const p = raw.startsWith('~') ? path.join(HOME, raw.slice(2)) : raw;
     return { path: p.replaceAll('\\', '/'), exists: existsSync(p), group: harnessId };
   });
+}
+
+function dshPlugins() {
+  const profile = process.env.DSH_PROFILE || 'desktop';
+  const dir = process.env.DSH_PROFILE_DIR || path.join(HOME, '.dsh', 'profiles', profile);
+  const pkg = readJson(path.join(dir, 'package.json'));
+  const bundles = (pkg?.dsh?.profile?.bundles || []).map(String);
+  return { profile: dir.replaceAll('\\', '/'), bundles, count: bundles.length };
 }
 
 export function assessStabilizers({ agents, handoff, budget, context, configs = [], detected } = {}) {
@@ -278,24 +286,26 @@ export function detectHarness(force = false) {
 
   const envSignals = {};
   for (const [k, v] of Object.entries(env)) {
-    if (/OPENCODE|CLAUDE|CURSOR|VSCODE|CODEX|GEMINI|WINDSURF|TERM_PROGRAM|SHELL|COMSPEC/i.test(k)) {
+    if (/OPENCODE|CLAUDE|CURSOR|VSCODE|CODEX|GEMINI|WINDSURF|DSH|TERM_PROGRAM|SHELL|COMSPEC/i.test(k)) {
       envSignals[k] = /SESSION|PID|PORT|THREAD|TRACE/i.test(k) ? sha(String(v)).slice(0, 12) : String(v).slice(0, 120);
     }
   }
 
+  const dshBundles = dshPlugins().bundles;
   const harnesses = HARNESSES.map((h) => {
     const envHit = h.env.filter((k) => !!env[k]);
     const procHit = procs.filter((p) => h.proc.test(String(p.ProcessName || '')));
     const chainHit = chain.filter((p) => h.proc.test(String(p.name || '')));
     const roots = h.roots.map((r) => ({ path: r.replaceAll('\\', '/'), exists: existsSync(r), entries: existsSync(r) ? list(r).length : 0 }));
     const markers = h.markers.map((m) => ({ marker: m, exists: existsSync(path.join(WORKSPACE_ROOT, m)) || existsSync(path.join(HOME, m)) }));
-    const score = envHit.length * 3 + Math.min(procHit.length, 2) * 2 + (roots.some((r) => r.exists) ? 1 : 0) + (markers.some((m) => m.exists) ? 1 : 0);
+    const score = envHit.length * 3 + (chainHit.length ? 6 : 0) + Math.min(procHit.length, 1) + (roots.some((r) => r.exists) ? 1 : 0) + (markers.some((m) => m.exists) ? 1 : 0);
     const evidence = [
       ...envHit.map((k) => `env:${k}`),
       ...procHit.slice(0, 3).map((p) => `proc:${p.ProcessName}#${p.Id}`),
       ...chainHit.slice(0, 3).map((p) => `ppid:${p.name}#${p.pid}`),
       ...roots.filter((r) => r.exists).map((r) => `config:${r.path}`),
       ...markers.filter((m) => m.exists).map((m) => `marker:${m.marker}`),
+      ...(h.id === 'dsh' && dshBundles.length ? [`bundles:${dshBundles.length}`] : []),
     ];
     return {
       id: h.id, name: h.name, kind: h.kind, score, confidence: Math.min(0.99, score / 6),
@@ -317,6 +327,7 @@ export function detectHarness(force = false) {
     return {
       id: h.id, name: h.name, kind: h.kind, installed: h.installed, used: h.used,
       configs: configsFor(h.id),
+      plugins: h.id === 'dsh' ? dshBundles : [],
       skills: sk.filter((s) => String(s.root).toLowerCase().includes(token)).map((s) => s.id),
       mcp: mcps.filter((m) => String(m.config).toLowerCase().includes(token)).map((m) => m.name),
       cli: ad.map((a) => ({ id: a.id, installed: a.installed, used: a.probe?.ok === true })),
@@ -342,6 +353,7 @@ export function detectHarness(force = false) {
       installed: harnesses.filter((h) => h.installed).map((h) => h.name),
       used: harnesses.filter((h) => h.used).map((h) => h.name),
       mcp: mcps.length, skills: sk.length, cli_adapters: ad.filter((a) => a.installed).length,
+      dsh_plugins: dshBundles.length,
       alerts: stab.alerts.length,
       handoff: handoff.vigente ? 'vigente' : 'ausente',
       context_tokens: contextTokens,

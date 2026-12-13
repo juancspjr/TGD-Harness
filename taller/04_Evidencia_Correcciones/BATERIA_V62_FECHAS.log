@@ -1,0 +1,3 @@
+[CONFORME] BATERIA_V62_FECHAS slice ADR-HQ-FECHAS-DECISIONES: sustitutas con fecha corregida 2026-12-13 para ADR-HQ-DSH-DETECTION, ADR-HQ-DSHDET-GOBIERNO, ADR-HQ-FIX-P2711-HERMETICO (fecha de tooling erronea 2026-12-10); viejas a superseded con replaced_by
+[CONFORME] Medido: 650 decisiones con 0 sin fecha antes del slice; el defecto era fecha pasada/fija del tooling govern_slice, ya corregido a dinamica
+[CONFORME] Sandbox completo: estado/BATOPT_EXP/SANDBOX_FECHAS.log

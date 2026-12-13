@@ -1,0 +1,20 @@
+# Configuration-only bundle: adds one pi-ai provider route served by the
+# local OmniRoute proxy. No credential value is stored here; apiKeyEnv names
+# the existing DSH credential reference.
+- insert:
+    - id: llm-pi-ai-opencode-go-local
+      name: '@deepseek-ai/dsh-llm-pi-ai/provider'
+      config:
+        provider: opencode-go-local
+        displayName: opencode-go (local proxy)
+        api: openai-completions
+        apiKeyEnv: OPENCODE_GO_API_KEY
+        baseURL: http://localhost:20128/v1
+        models:
+          - id: subq-savant-1.4-free
+            name: Subq Savant 1.4 Free
+            contextWindow: 200000
+            maxTokens: 32768
+            input:
+              - text
+              - image

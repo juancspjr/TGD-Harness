@@ -16,15 +16,27 @@ ANTES de hacer NADA:
    previo en copia (sandbox por slice). Nada a mano. Los checks y
    anclas abortan el atajo.
 
-## Estado vivo (medido al cierre 2026-12-12 tarde)
+## Estado vivo (medido al cierre 2026-12-13, sesión DSH)
 
-- GSH `5220ddbe75e098f63b78d987fe1aa7c7fa308d2b0b6a1ce20b030b9bb8090e04`
-  (changeset 2606) · validate **73/73 VERDE** · batería **118/118** en el
-  paquete completo FINAL50 (**1060 s** con varianza; FINAL49 692 s).
-- Molde vigente: **molde40** (#2606, génesis REAL47 73/73). Zip instalable
-  listo en disco: `TGD_Audit_Package_v6.zip` (27.949.378 B, sha256
-  `dcbe1a1e3fdd…`), posterior al último molde — `paquete_listo` en OK.
-  Toda actualización de motor/frontend exige molde + reempaquetado.
+- GSH `aebae40b6ffd1d157797d5e6174f18e41c850aac2b605abb9910c56cc26f87cd`
+  (changeset 2614) · validate **73/73 VERDE** · batería **118/118** en el
+  paquete completo serial (workers=1, determinista; el paralelo midió
+  interferencia del snapshot compartido: 117/118 y 107/118).
+- Molde vigente: **molde43** (#2614, génesis REAL50 73/73 sin encender
+  hijos). Zip instalable listo en disco: `TGD_Audit_Package_v6.zip`
+  (28.090.727 B, sha256 `a20737de6a4e…`), posterior al último molde —
+  `paquete_listo` en OK. Toda actualización de motor/frontend exige
+  molde + reempaquetado.
+- **Detección DSH incorporada** (#2607-#2614): la vista Harness reconoce
+  DeepSeek Harness (dsh) con sus 29 plugins del perfil escaneados
+  (`bundles:N`), sin degradar OpenCode (cadena de procesos simétrica);
+  `expand()` acotado eliminó el bloqueo >120 s de logs DSH (48 ms).
+  La batería P27.11 quedó hermética a la llave ambiental (#2610) y las
+  decisiones con fecha fija errónea se corrigieron por sustitutas
+  (#2612; 650 decisiones, 0 sin fecha). JEV: `OPENROUTER_API_KEY` se
+  propaga solo en memoria al relanzar el gateway (panel sin cuelgue:
+  `/api/status` 148 ms en caliente; `/api/session` ~3 s sigue como
+  deuda nombrada de pintura progresiva). Dataset vigente: **DATASET_v11**.
 - Checklist del proceso (`01_Motor_SSoT\tgd_proceso.py`): incluye
   `paquete_listo`, `herencia_molde` (97/97) y **`cotejo_registro`** —
   el punto único que coteja todo cambio visible contra su registro
@@ -85,16 +97,17 @@ ANTES de hacer NADA:
   **declarados por archivo** en `tgd_contract_scan.py` y F09 verifica
   cada módulo contra su techo declarado — excepción declarada no es
   pase silencioso (medido: 6 sobre el default, 6 declarados, 0 sin declarar).
-- Dataset vigente registrado: `DATASET_v8` en `ssot_meta`.
+- Dataset vigente registrado: `DATASET_v11` en `ssot_meta` (2421 specs únicas, Δ0 al cierre 2026-12-13).
 
 ## Diferidos por orden expresa (no tocar sin orden nueva)
 
-- Hijo real (`C:\Users\juancarlos\TGD_NUEVO_PROYECTO`) **actualizado al
-  molde39** (validate 73/73 en su raíz, llave nueva en destino; respaldos
-  prev_20261212 / prev_molde26 / prev_molde29 / prev_molde34 intactos) pero
-  **sin encender**: arrancarlo espera orden expresa. El proceso lo vigila
-  (`herencia_hijo` OK 101/101) y avisa si vuelve a atrasarse.
-- Dataset: **DATASET_v10 vigente y acumulando** (2409 únicas al exportar;
+- Hijo real (`C:\Users\juancarlos\TGD_NUEVO_PROYECTO`) **en molde39**
+  (validate 73/73 en su raíz, llave nueva en destino; respaldos
+  prev_20261212 / prev_molde26 / prev_molde29 / prev_molde34 intactos) y
+  **sin encender**: reinstalarlo a molde43 y arrancarlo esperan orden expresa
+  (al cierre 2026-12-13 el proceso lo vigila en `herencia_hijo` 100/101:
+  atrás solo `tgd_battery_f11d.py`, declarado).
+- Dataset: **DATASET_v11 vigente** (2421 únicas al exportar 2026-12-13;
   `dataset_vigente` avisa si el rezago supera 10 specs).
 - Drill de custodia H-G5 y triage del git-tree sucio (~7.600 entradas
   fuera de `taller\`).

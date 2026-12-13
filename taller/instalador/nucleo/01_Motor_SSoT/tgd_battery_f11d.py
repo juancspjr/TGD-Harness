@@ -348,6 +348,7 @@ def _p27_11():
             "sys.path.insert(0, '01_Motor_SSoT')\n"
             "import tgd_jev_api as J\n"
             "cfg = J.cargar_env()\n"
+            "cfg['TGD_JEV_API_KEY'] = cfg.get('TGD_JEV_API_KEY') or 'bateria-mock-sin-red'\n"
             "conn = J.C.connect(readonly=True)\n"
             "try:\n"
             "    # interceptar el transporte: la API 'responde' un score 7.5 fuera\n"

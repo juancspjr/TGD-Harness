@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "opencode-go local proxy",
+    "description": "Adds the opencode-go provider route served by the local OmniRoute proxy and the subq-savant-1.4-free model."
+  }
+}

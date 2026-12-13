@@ -2,7 +2,7 @@
 
 > Este documento describe `tgd_core.db`, la fuente única de verdad del Taller 3.0. Se genera desde la propia base (ADR-010): el esquema se lee con PRAGMA, no se recuerda de memoria.
 >
-> GLOBAL_STATE_HASH: `5220ddbe75e098f63b78d987fe1aa7c7fa308d2b0b6a1ce20b030b9bb8090e04`
+> GLOBAL_STATE_HASH: `aebae40b6ffd1d157797d5e6174f18e41c850aac2b605abb9910c56cc26f87cd`
 
 ## El paradigma
 
@@ -21,7 +21,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 
 ## Esquema — tablas y columnas
 
-### `audit_findings` — 2907 fila(s)
+### `audit_findings` — 2915 fila(s)
 
 
 
@@ -53,7 +53,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | contenido | TEXT | — |
 | referencia | TEXT | — |
 
-### `audit_sessions` — 3312 fila(s)
+### `audit_sessions` — 3328 fila(s)
 
 
 
@@ -93,7 +93,7 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | pasada | INTEGER | — |
 | id_padre | INTEGER | — |
 
-### `cache_access` — 32 fila(s)
+### `cache_access` — 37 fila(s)
 
 
 
@@ -185,11 +185,11 @@ Los documentos estáticos fracasaron como fuente de verdad: la tríada 2.0 decla
 | capability_id | TEXT | PK |
 | op | TEXT | PK |
 
-### `changeset_outcome` — 2524 fila(s) al render de esta vista
+### `changeset_outcome` — 2532 fila(s) al render de esta vista
 
 denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin consulta de memoria (ADR-019; diario del juez). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
-### `changeset_spec` — 2442 fila(s)
+### `changeset_spec` — 2450 fila(s)
 
 
 
@@ -200,7 +200,7 @@ denominador de telemetría Fase 8: una fila por changeset cerrado, con o sin con
 | spec_json | TEXT | — |
 | ts | TEXT | — |
 
-### `changesets` — 2606 fila(s) al render de esta vista
+### `changesets` — 2614 fila(s) al render de esta vista
 
 transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -219,7 +219,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | bytes | INTEGER | — |
 | finding_id | TEXT | — |
 
-### `checkpoint_blocks` — 6255 fila(s)
+### `checkpoint_blocks` — 6285 fila(s)
 
 
 
@@ -239,7 +239,7 @@ transacciones aplicadas y abortadas (diario). Contador vivo recalculado en el in
 | policy_ref | TEXT | — |
 | created_at | TEXT | — |
 
-### `checkpoint_coverage` — 6261 fila(s)
+### `checkpoint_coverage` — 6291 fila(s)
 
 
 
@@ -303,7 +303,7 @@ criterios verificables con código estable, por decisión
 | firma | TEXT | — |
 | firmada_en | TEXT | — |
 
-### `decisions` — 645 fila(s)
+### `decisions` — 655 fila(s)
 
 Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 
@@ -321,7 +321,7 @@ Nivel 1 completo: ADRs y PDRs con plantilla canónica (ADR-001)
 | proponente_id | TEXT | — |
 | evaluador_id | TEXT | — |
 
-### `defect_log` — 79794 fila(s) al render de esta vista
+### `defect_log` — 80232 fila(s) al render de esta vista
 
 observaciones del juez (diario; crece con cada validación). Contador vivo recalculado en el instante del render (H09), no congelado en un estado anterior a la publicación.
 
@@ -341,7 +341,7 @@ observaciones del juez (diario; crece con cada validación). Contador vivo recal
 | recibo | TEXT | — |
 | estado | TEXT | — |
 
-### `dependencies` — 2112 fila(s)
+### `dependencies` — 2122 fila(s)
 
 grafo de impacto: aristas tipadas autoriza/implementa/valida/afecta/deriva; decaen con estado/motivo (event sourcing, ADR-015), jamás DELETE físico
 
@@ -451,7 +451,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | estado | TEXT | — |
 | motivo | TEXT | — |
 
-### `graph_derivations` — 316 fila(s)
+### `graph_derivations` — 321 fila(s)
 
 
 
@@ -465,7 +465,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | detalle | TEXT | — |
 | ts | TEXT | — |
 
-### `impact_analyses` — 70623 fila(s)
+### `impact_analyses` — 72500 fila(s)
 
 
 
@@ -559,7 +559,7 @@ entradas del diccionario por nivel (etiqueta + composición + ruta)
 | scope | TEXT | — |
 | proyecto_id | TEXT | — |
 
-### `preflight_rejects` — 366 fila(s)
+### `preflight_rejects` — 371 fila(s)
 
 
 
@@ -590,7 +590,7 @@ procesos del DFD por nivel (P1–P9, P2.x, P6.x, P4.x)
 | description | TEXT | — |
 | rol | TEXT | — |
 
-### `ssot_meta` — 120 fila(s)
+### `ssot_meta` — 121 fila(s)
 
 metadatos del SSoT (versión, hash global publicado, fundación)
 
@@ -599,7 +599,7 @@ metadatos del SSoT (versión, hash global publicado, fundación)
 | key | TEXT | PK |
 | value | TEXT | — |
 
-### `store_records` — 87 fila(s)
+### `store_records` — 90 fila(s)
 
 registros de almacén §9 con su composición gramatical
 
@@ -696,7 +696,7 @@ almacenes D1–D9 y particiones de D4, con escritor único
 | motivo | TEXT | — |
 | fecha | TEXT | — |
 
-### `tasks` — 2423 fila(s)
+### `tasks` — 2431 fila(s)
 
 
 
@@ -2262,6 +2262,11 @@ erDiagram
 | ADR-HQ-DICT-JSON | tgd_dict_check.py | autoriza | active |
 | ADR-HQ-DRILL-FRESH | N-DRILL-EDAD | autoriza | active |
 | ADR-HQ-DRILL-FRESH | tgd_taller_write | autoriza | active |
+| ADR-HQ-DSH-DETECTION | tgd_taller_write | autoriza | active |
+| ADR-HQ-DSH-DETECTION-FECHA | tgd_taller_write | autoriza | active |
+| ADR-HQ-DSH-PLUGINS-SCAN | tgd_taller_write | autoriza | active |
+| ADR-HQ-DSHDET-GOBIERNO | tgd_taller_write | autoriza | active |
+| ADR-HQ-DSHDET-GOBIERNO-FECHA | tgd_taller_write | autoriza | active |
 | ADR-HQ-ENCODING-CHECK | tgd_taller_write | autoriza | active |
 | ADR-HQ-ENLACE-PROCEDENCIA | tgd_taller_write | autoriza | active |
 | ADR-HQ-EVENTOS-VIVOS | tgd_taller_write | autoriza | active |
@@ -2269,6 +2274,8 @@ erDiagram
 | ADR-HQ-EXTRAER-TREE | tgd_taller_write | autoriza | active |
 | ADR-HQ-FAM-OVERLAP | tgd_taller_write | autoriza | active |
 | ADR-HQ-FAM-PARALELAS | tgd_taller_write | autoriza | active |
+| ADR-HQ-FIX-P2711-FECHA | tgd_taller_write | autoriza | active |
+| ADR-HQ-FIX-P2711-HERMETICO | tgd_taller_write | autoriza | active |
 | ADR-HQ-FIXH9-CANCELAR | tgd_taller_write | autoriza | active |
 | ADR-HQ-FIXLIB-POOL | tgd_taller_write | autoriza | active |
 | ADR-HQ-FIXLIB2-POOL | tgd_taller_write | autoriza | active |
@@ -2347,6 +2354,9 @@ erDiagram
 | ADR-HQ-MOLDE-SYNC-BATOPT39 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT40 | tgd_taller_write | autoriza | active |
+| ADR-HQ-MOLDE-SYNC-BATOPT41 | tgd_taller_write | autoriza | active |
+| ADR-HQ-MOLDE-SYNC-BATOPT42 | tgd_taller_write | autoriza | active |
+| ADR-HQ-MOLDE-SYNC-BATOPT43 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT5 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT6 | tgd_taller_write | autoriza | active |
 | ADR-HQ-MOLDE-SYNC-BATOPT7 | tgd_taller_write | autoriza | active |
@@ -6840,6 +6850,14 @@ erDiagram
 | 2604 | BATOPT molde39: nucleo con FRONT (#2551); genesis REAL29 73/73 | 3 | aplicado | `5682289ed2… → 8045cbdc33…` |
 | 2605 | RESPIRA2: cache de collectSession por huella BD/WAL/outbox (30s) + chrome sin-vivo honesta sin status inicial | 7 | aplicado | `8045cbdc33… → c2689459cb…` |
 | 2606 | BATOPT molde40: nucleo con FRONT (#2551); genesis REAL29 73/73 | 3 | aplicado | `c2689459cb… → 5220ddbe75…` |
+| 2607 | DSHDET: deteccion DSH en gateway (sin degradar OpenCode) + expand acotado 48ms (era >120s) | 5 | aplicado | `5220ddbe75… → cb32bdca12…` |
+| 2608 | DSHDET2: ancla file: sha de los 3 archivos DSHDET en tgd_taller_write (cierra TALLER_WRITE_GOVERNED 72/73 post-#2607) | 8 | aplicado | `cb32bdca12… → 3e69ea1dd4…` |
+| 2609 | BATOPT molde41: nucleo con FRONT (DSHDET #2607/#2608); genesis REAL48 73/73 | 3 | aplicado | `3e69ea1dd4… → 8eff3c5485…` |
+| 2610 | FIXP2711: caso P27.11 hermetico (llave mock sin red) tras 117/118 en FINAL52 y paquete abortado fail-closed | 5 | aplicado | `8eff3c5485… → 326622e9b7…` |
+| 2611 | BATOPT molde42: nucleo con FRONT (DSHDET #2607/#2608); genesis REAL49 73/73 | 3 | aplicado | `326622e9b7… → 78fb9af9bc…` |
+| 2612 | FECHAS: sustitutas con fecha real 2026-12-13 para las 3 decisiones con fecha fija erronea 2026-12-10 del tooling | 12 | aplicado | `78fb9af9bc… → 341c808d67…` |
+| 2613 | PLUGINS: escaneo de bundles del perfil DSH en deteccion + reflejo en la vista (29 medidos en sandbox) | 7 | aplicado | `341c808d67… → ef354231cc…` |
+| 2614 | BATOPT molde43: nucleo con FRONT (FECHAS #2612 + PLUGINS #2613); genesis REAL50 73/73 | 3 | aplicado | `ef354231cc… → aebae40b6f…` |
 
-Contadores al render: changesets **2606** · defect_log **79794** · views **16** · changeset_outcome **2524** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
+Contadores al render: changesets **2614** · defect_log **80232** · views **16** · changeset_outcome **2532** (recalculados en tiempo real; las corridas de aceptación posteriores añaden filas al diario del juez, que está fuera del hash de estado).
 

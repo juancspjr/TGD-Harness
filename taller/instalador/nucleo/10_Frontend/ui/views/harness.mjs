@@ -116,6 +116,7 @@ function body(h) {
       <div class="harness-tools">${(h.per_harness || []).map((x) => `<details class="harness-tool" ${x.installed ? 'open' : ''}><summary><strong>${esc(x.name)}</strong><span class="mono-s dim">${x.installed ? 'instalado' : 'no instalado'} · ${x.used ? 'en uso' : 'sin uso'} · configs ${(x.configs || []).filter((c) => c.exists).length}/${(x.configs || []).length}</span></summary>
         <div class="kv"><dt>skills</dt><dd>${x.skills?.length ? x.skills.map((s) => `<span class="badge">${esc(s)}</span>`).join(' ') : '—'}</dd>
         <dt>mcp</dt><dd>${x.mcp?.length ? x.mcp.map((s) => `<span class="badge">${esc(s)}</span>`).join(' ') : '—'}</dd>
+        ${x.plugins?.length ? `<dt>plugins</dt><dd>${x.plugins.map((p) => `<span class='badge green'>${esc(p)}</span>`).join(' ')}</dd>` : ''}
         <dt>cli</dt><dd>${x.cli?.filter((a) => a.installed).map((a) => `<span class="badge ${a.used ? 'green' : ''}">${esc(a.id)}</span>`).join(' ') || '—'}</dd>
         <dt>configs</dt><dd>${(x.configs || []).map((c) => `<span class="badge ${c.exists ? 'green' : 'red'}">${esc(c.path.split('/').pop())} ${c.exists ? 'ok' : 'ausente'}</span>`).join(' ') || '—'}</dd></div>
         ${x.alerts?.length ? `<ul class="err-list">${x.alerts.map((a) => `<li><code>${esc(a.code)}</code> ${esc(a.detail)}</li>`).join('')}</ul>` : '<p class="tiny dim" style="margin-top:6px">sin alertas de config</p>'}

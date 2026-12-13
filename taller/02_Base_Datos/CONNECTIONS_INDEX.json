@@ -1884,6 +1884,13 @@
    "alimenta_gate": false,
    "lectores": {},
    "lectores_gate": [],
+   "productor": "dataset:DATASET_v11",
+   "tipo": "clave_ssot_meta"
+  },
+  {
+   "alimenta_gate": false,
+   "lectores": {},
+   "lectores_gate": [],
    "productor": "dataset:DATASET_v8",
    "tipo": "clave_ssot_meta"
   },
@@ -1924,8 +1931,8 @@
  "generado_por": "tgd_connections_index.py",
  "resumen": {
   "alimenta_gate": 39,
-  "productores": 169,
-  "sin_gate": 130
+  "productores": 170,
+  "sin_gate": 131
  },
  "umbral_grandfathering": {
   "changeset_id": 257,

@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `5220ddbe75e098f63b78d987fe1aa7c7fa308d2b0b6a1ce20b030b9bb8090e04` · 371 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `aebae40b6ffd1d157797d5e6174f18e41c850aac2b605abb9910c56cc26f87cd` · 381 registros · 199 criterios verificables
 
 ## Índice
 
@@ -178,6 +178,11 @@
 | ADR-HQ-DEPS-CLI | tgd_deps: dependencias superiores/inferiores/horizontales para el agente antes de la spec | accepted | 0 |
 | ADR-HQ-DICT-JSON | Registros JSON estructurados fuera de la amnistía de tokens del diccionario | accepted | 0 |
 | ADR-HQ-DRILL-FRESH | Frescura visible del drill de restauración con alerta a 90 días | accepted | 0 |
+| ADR-HQ-DSH-DETECTION | Deteccion DSH incorporada en el gateway sin degradar OpenCode (expand acotado) | superseded | 0 |
+| ADR-HQ-DSH-DETECTION-FECHA | Deteccion DSH incorporada en el gateway sin degradar OpenCode (expand acotado) — fecha corregida | accepted | 0 |
+| ADR-HQ-DSH-PLUGINS-SCAN | Deteccion DSH escanea los plugins del perfil y la vista los refleja | accepted | 0 |
+| ADR-HQ-DSHDET-GOBIERNO | Gobierno de archivos DSHDET: ancla sha de los 3 archivos del slice en tgd_taller_write | superseded | 0 |
+| ADR-HQ-DSHDET-GOBIERNO-FECHA | Gobierno de archivos DSHDET: ancla sha de los 3 archivos del slice en tgd_taller_write — fecha corregida | accepted | 0 |
 | ADR-HQ-ENCODING-CHECK | Detector de encoding en el arbol: caza UTF-16/mojibake antes del falso negativo | accepted | 0 |
 | ADR-HQ-ENLACE-PROCEDENCIA | Enlaces profundos evento->procedencia: Auditor?a e Atlas abren el origen exacto | accepted | 0 |
 | ADR-HQ-EVENTOS-VIVOS | Eventos vivos de decisiones y checks en Sesion (sin retirarlos: alimentarlos) | accepted | 0 |
@@ -185,6 +190,8 @@
 | ADR-HQ-EXTRAER-TREE | extraer_contrato reusa el árbol AST cacheado (sin re-parsear) | accepted | 0 |
 | ADR-HQ-FAM-OVERLAP | Batería: familias f15/f16 solapadas con el pool (worker por PID) | accepted | 0 |
 | ADR-HQ-FAM-PARALELAS | Batería: familias f15/f16 en paralelo entre sí (solape con pool descartado por medido) | accepted | 0 |
+| ADR-HQ-FIX-P2711-FECHA | Bateria P27.11 hermetico: llave mock del caso sin depender del entorno — fecha corregida | accepted | 0 |
+| ADR-HQ-FIX-P2711-HERMETICO | Bateria P27.11 hermetico: llave mock del caso sin depender del entorno | superseded | 0 |
 | ADR-HQ-FIXH9-CANCELAR | FIXH9: cancelar el paquete con guarda de plataforma (check54 limpio) | accepted | 0 |
 | ADR-HQ-FIXLIB-POOL | FIXLIB: wrappers _liberar_copia por modulo en f10/f11 (FINAL41 cazado en seco, nada roto en vivo) | accepted | 0 |
 | ADR-HQ-FIXLIB2-POOL | FIXLIB2: wrappers _liberar_copia en f8/f9 (mismo patron perezoso, FINAL42 cazado en seco) | accepted | 0 |
@@ -261,6 +268,9 @@
 | ADR-HQ-MOLDE-SYNC-BATOPT39 | Molde39 nucleo resincronizado con dataset-vigente-por-numero (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT40 | Molde40 nucleo resincronizado con sesion-por-huella (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT41 | Molde40 nucleo resincronizado con deteccion DSH incorporada (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT42 | Molde40 nucleo resincronizado con deteccion DSH y bateria hermetica (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT43 | Molde40 nucleo resincronizado con escaneo de plugins DSH (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT5 | Molde re-sincronizado tras JEV-CFG/honestidad (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT6 | Molde re-sincronizado tras flujo/auditoria accionable (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT7 | Molde re-sincronizado tras patrones/JEV visible (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
@@ -1871,6 +1881,40 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** El drill de restauración se muestra con días transcurridos desde el artefacto HG_DRILL_*.json más nuevo (mtime declarado), alerta ROJA si supera 90 días y ámbar entre 61 y 90, siempre con el sha256 del artefacto. La función drillState es pura para que el umbral se verifique con fecha simulada sin tocar la evidencia real.
 
+## ADR-HQ-DSH-DETECTION — Deteccion DSH incorporada en el gateway sin degradar OpenCode (expand acotado)
+
+**Estado:** superseded · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Auditoria en vivo (capturas del Propietario, 2026-12-13): la vista Harness declaraba OpenCode 99% (score 8: env OPENCODE_SESSION_ID+OPENCODE, configs y marker) mientras la sesion activa corre en DeepSeek Harness, y la vista Sesion cargaba lento. Causa medida: el gateway (127.0.0.1:7433, PID 3876, hijo de start.mjs 13524 con el lanzador ya muerto) heredo al arrancar el entorno OPENCODE_* de su shell; su cadena de procesos ya no contiene a ningun harness y el score por entorno (x3) dominaba. Ademas, collectLogSignals con el adaptador dsh tardaba >50s en sandbox y >120s (timeout) en vivo: expand() reescaneaba el directorio base en cada recursion sobre ~/.dsh. Este slice (una preocupacion: deteccion DSH viable) suma las senales reales de DSH en harness.mjs (env DSH_PROFILE/PROFILE_DIR/INSTALL_DIR/NODE_EXECUTABLE, proceso DeepSeek Harness/dsh-desktop-host en cadena y en lista, candidatos de config reales del perfil desktop en vez del inexistente ~/.dsh/config.json) y reparte el peso: la cadena de ancestros vale 6 (simetrico para todos los harnesses; OpenCode intacto donde se lanza desde OpenCode), los procesos sueltos en maquina bajan de 2 a 1. En adapters.json la entrada dsh se renombra DeepSeek Harness (dsh) y sus log_globs pasan a rutas concretas poco profundas (sesiones .jsonl.zstd y logs del plugin-manager). En adapters.mjs, expand() hace una sola caminata acotada (profundidad 6, 3000 dirs, sin node_modules) con regex de ruta completa: dsh 48ms en vivo (antes >120s) y opencode 0ms con el mismo resultado. Ensayo en copia desechable (SANDBOX_DSHDET.log): opencode_only huerfano detecta opencode 7>3 (sin degradacion), dsh_only detecta dsh 24>1, ambos entornos con cadena DSH detecta dsh 15>7 (relanzamiento del gateway desde shell DSH con entorno heredado). Ningun adaptador se elimina ni se degrada: los 6 (opencode, claude-code, codex, cursor, dsh, generic) permanecen; el hijo hereda via molde.
+
+## ADR-HQ-DSH-DETECTION-FECHA — Deteccion DSH incorporada en el gateway sin degradar OpenCode (expand acotado) — fecha corregida
+
+**Estado:** accepted · **Fecha:** 2026-12-13 · **Dominio:** arquitectura
+
+**Decisión.** Auditoria en vivo (capturas del Propietario, 2026-12-13): la vista Harness declaraba OpenCode 99% (score 8: env OPENCODE_SESSION_ID+OPENCODE, configs y marker) mientras la sesion activa corre en DeepSeek Harness, y la vista Sesion cargaba lento. Causa medida: el gateway (127.0.0.1:7433, PID 3876, hijo de start.mjs 13524 con el lanzador ya muerto) heredo al arrancar el entorno OPENCODE_* de su shell; su cadena de procesos ya no contiene a ningun harness y el score por entorno (x3) dominaba. Ademas, collectLogSignals con el adaptador dsh tardaba >50s en sandbox y >120s (timeout) en vivo: expand() reescaneaba el directorio base en cada recursion sobre ~/.dsh. Este slice (una preocupacion: deteccion DSH viable) suma las senales reales de DSH en harness.mjs (env DSH_PROFILE/PROFILE_DIR/INSTALL_DIR/NODE_EXECUTABLE, proceso DeepSeek Harness/dsh-desktop-host en cadena y en lista, candidatos de config reales del perfil desktop en vez del inexistente ~/.dsh/config.json) y reparte el peso: la cadena de ancestros vale 6 (simetrico para todos los harnesses; OpenCode intacto donde se lanza desde OpenCode), los procesos sueltos en maquina bajan de 2 a 1. En adapters.json la entrada dsh se renombra DeepSeek Harness (dsh) y sus log_globs pasan a rutas concretas poco profundas (sesiones .jsonl.zstd y logs del plugin-manager). En adapters.mjs, expand() hace una sola caminata acotada (profundidad 6, 3000 dirs, sin node_modules) con regex de ruta completa: dsh 48ms en vivo (antes >120s) y opencode 0ms con el mismo resultado. Ensayo en copia desechable (SANDBOX_DSHDET.log): opencode_only huerfano detecta opencode 7>3 (sin degradacion), dsh_only detecta dsh 24>1, ambos entornos con cadena DSH detecta dsh 15>7 (relanzamiento del gateway desde shell DSH con entorno heredado). Ningun adaptador se elimina ni se degrada: los 6 (opencode, claude-code, codex, cursor, dsh, generic) permanecen; el hijo hereda via molde.
+
+**Nota de enmienda.** Correccion de fecha: el tooling de gobierno fijo 2026-12-10 en vez de la fecha real de aplicacion (2026-12-13); contenido tecnico intacto, correccion solo de fecha via sustituta porque la decision es inmutable.
+
+## ADR-HQ-DSH-PLUGINS-SCAN — Deteccion DSH escanea los plugins del perfil y la vista los refleja
+
+**Estado:** accepted · **Fecha:** 2026-12-13 · **Dominio:** arquitectura
+
+**Decisión.** Pedido del Propietario tras DSHDET: DSH trabaja con plugins y, cuando se detecta DSH, el sistema debe escanear los plugins que usa y reflejarlos, sin degradar a OpenCode ni a los demas harnesses (sus caracteristicas agnosticas se conservan). En gateway/harness.mjs, detectHarness ahora lee el perfil activo (DSH_PROFILE_DIR o ~/.dsh/profiles/<DSH_PROFILE|desktop>/package.json, via el readJson existente, sin red) y publica sus bundles en tres sitios: la evidencia del harness dsh como bundles:N, per_harness[dsh].plugins con la lista, y summary.dsh_plugins con el conteo. En ui/views/harness.mjs, el detalle por harness pinta una fila plugins solo cuando la lista no esta vacia; OpenCode y el resto quedan visualmente igual. Medido en espejo desechable (SANDBOX_PLUGINS.log): detectado dsh con bundles:29, plugins 29 == los 29 bundles del perfil real medidos por separado, node --check 0 en ambos archivos. Sin perfil legible, la lista sale vacia y declarada (sin inventar plugins).
+
+## ADR-HQ-DSHDET-GOBIERNO — Gobierno de archivos DSHDET: ancla sha de los 3 archivos del slice en tgd_taller_write
+
+**Estado:** superseded · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** El slice ADR-HQ-DSH-DETECTION (#2607) aplico por la puerta con COMMIT y dejo validate ROJO 72/73 por TALLER_WRITE_GOVERNED: 3 archivos con delta sin changeset (10_Frontend/adapters.json, 10_Frontend/gateway/adapters.mjs, 10_Frontend/gateway/harness.mjs). Causa medida en tgd_taller_write_gate: el esperado sale de la BASELINE (cs 1988) mas los registros file:<ruta> de store_records tgd_taller_write; el slice #2607 no escribio esos registros. Este slice correctivo no toca codigo: ancla con store_record_upsert el sha256 ya ensayado en sandbox de los tres archivos (adapters.json d6fc7940d18f8b1d7878ded213cef2fbe8882a664f2660e6b93c48c345adc18c; adapters.mjs d17a58dcfbcf2282931081a661507ad6fc84e5e92c2a52ca7006075288062dca; harness.mjs 61f7d99083dada3c9fdb8a6196d983d4e9e323e79550f388f3c232980b654454), con ref_decision a esta decision. Sin amnistia: el delta se gobierna declarandolo, no se oculta; si un sha difiriera del archivo vivo, el check seguiria ROJO.
+
+## ADR-HQ-DSHDET-GOBIERNO-FECHA — Gobierno de archivos DSHDET: ancla sha de los 3 archivos del slice en tgd_taller_write — fecha corregida
+
+**Estado:** accepted · **Fecha:** 2026-12-13 · **Dominio:** arquitectura
+
+**Decisión.** El slice ADR-HQ-DSH-DETECTION (#2607) aplico por la puerta con COMMIT y dejo validate ROJO 72/73 por TALLER_WRITE_GOVERNED: 3 archivos con delta sin changeset (10_Frontend/adapters.json, 10_Frontend/gateway/adapters.mjs, 10_Frontend/gateway/harness.mjs). Causa medida en tgd_taller_write_gate: el esperado sale de la BASELINE (cs 1988) mas los registros file:<ruta> de store_records tgd_taller_write; el slice #2607 no escribio esos registros. Este slice correctivo no toca codigo: ancla con store_record_upsert el sha256 ya ensayado en sandbox de los tres archivos (adapters.json d6fc7940d18f8b1d7878ded213cef2fbe8882a664f2660e6b93c48c345adc18c; adapters.mjs d17a58dcfbcf2282931081a661507ad6fc84e5e92c2a52ca7006075288062dca; harness.mjs 61f7d99083dada3c9fdb8a6196d983d4e9e323e79550f388f3c232980b654454), con ref_decision a esta decision. Sin amnistia: el delta se gobierna declarandolo, no se oculta; si un sha difiriera del archivo vivo, el check seguiria ROJO.
+
+**Nota de enmienda.** Correccion de fecha: el tooling de gobierno fijo 2026-12-10 en vez de la fecha real de aplicacion (2026-12-13); contenido tecnico intacto, correccion solo de fecha via sustituta porque la decision es inmutable.
+
 ## ADR-HQ-ENCODING-CHECK — Detector de encoding en el arbol: caza UTF-16/mojibake antes del falso negativo
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -1912,6 +1956,20 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** Corrección del solape de #2092, descartado por medido: en la batería final completa la familia f16, compitiendo con 8 workers sobre 4 núcleos, superó su timeout de 900 s y la corrida murió sin veredicto (rc=1). La forma segura conserva la mitad del ahorro: f15 y f16 corren en hilos concurrentes ENTRE SÍ antes del pool (ahorro: la más corta deja de sumar en serie), con la máquina dedicada a ellas como hasta ahora, y los tests de familia entran al pool con la cache lista (H11 intacto). Sandbox en copia: subconjunto de 5 tests 5/5 en 212s. El worker por PID de #2092 se conserva.
+
+## ADR-HQ-FIX-P2711-FECHA — Bateria P27.11 hermetico: llave mock del caso sin depender del entorno — fecha corregida
+
+**Estado:** accepted · **Fecha:** 2026-12-13 · **Dominio:** arquitectura
+
+**Decisión.** La bateria serial FINAL52 (117/118, unico fallo P27.11) y la corrida del paquete (117/118 fail-closed) midieron la misma causa: el caso P27.11 intercepta J.llamar_endpoint con un score 7.5 fuera de rango, pero evaluar_spec corta a jev_sin_configurar cuando cfg[TGD_JEV_API_KEY] esta vacia, antes de llamar al transporte interceptado. El caso dependia asi de que el proceso lanzador tuviera una llave ambiental (en el entorno OpenCode del operador FINAL50 la habia; en DSH no). Fix de una linea en el propio caso: cfg[TGD_JEV_API_KEY] se completa con un valor mock sin red (bateria-mock-sin-red) solo si falta. Cero semantica JEV nueva: el rango [0,1] se valida en el extractor y en evaluar_spec igual que antes; P27.9 (sin --api) y P27.1 (mock por respuesta) verificados vecinos en verde (aislados 3/3 sobre copias). La bateria deja de heredar secretos del entorno: la llave real sigue viviendo solo fuera del repo cuando se usa de verdad.
+
+**Nota de enmienda.** Correccion de fecha: el tooling de gobierno fijo 2026-12-10 en vez de la fecha real de aplicacion (2026-12-13); contenido tecnico intacto, correccion solo de fecha via sustituta porque la decision es inmutable.
+
+## ADR-HQ-FIX-P2711-HERMETICO — Bateria P27.11 hermetico: llave mock del caso sin depender del entorno
+
+**Estado:** superseded · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** La bateria serial FINAL52 (117/118, unico fallo P27.11) y la corrida del paquete (117/118 fail-closed) midieron la misma causa: el caso P27.11 intercepta J.llamar_endpoint con un score 7.5 fuera de rango, pero evaluar_spec corta a jev_sin_configurar cuando cfg[TGD_JEV_API_KEY] esta vacia, antes de llamar al transporte interceptado. El caso dependia asi de que el proceso lanzador tuviera una llave ambiental (en el entorno OpenCode del operador FINAL50 la habia; en DSH no). Fix de una linea en el propio caso: cfg[TGD_JEV_API_KEY] se completa con un valor mock sin red (bateria-mock-sin-red) solo si falta. Cero semantica JEV nueva: el rango [0,1] se valida en el extractor y en evaluar_spec igual que antes; P27.9 (sin --api) y P27.1 (mock por respuesta) verificados vecinos en verde (aislados 3/3 sobre copias). La bateria deja de heredar secretos del entorno: la llave real sigue viviendo solo fuera del repo cuando se usa de verdad.
 
 ## ADR-HQ-FIXH9-CANCELAR — FIXH9: cancelar el paquete con guarda de plataforma (check54 limpio)
 
@@ -2376,6 +2434,24 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
 
 **Decisión.** El nucleo se re-sincroniza tras RESPIRA2 (#2605): el frontend entero se quedaba esperando (Atlas en 'tardando >8s', Motor en 'consultando', Sesion en 'cargando', chrome en 'conectando...') porque collectSession es sincrono y caro (~950ms medido con limit 600) y lo invocan el poll de 5s, el push SSE de 10s y cada broadcast: sin cambios en la BD se recalculaba igual, bloqueando el bucle del gateway en cascada bajo carga. Ahora la proyeccion se cachea por huella de cambio (BD+WAL size@mtime + outbox, tope 30s): sin cambios se reutiliza entre polls/pushes y con cambios se recalcula al instante; y la chrome declara 'sin vivo reintentando hace Xs' aun sin primer status. Overlay completo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT47_REAL): instalacion fresca rc=0, hijo fresco 73/73 VERDE (gsh hijo a1a76cece7c6...). El hijo real queda en molde39 sin encender.
+
+## ADR-HQ-MOLDE-SYNC-BATOPT41 — Molde40 nucleo resincronizado con deteccion DSH incorporada (hijo fresco 73/73, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-13 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo se re-sincroniza tras DSHDET (#2607) y su gobierno (#2608): la vista Harness declaraba OpenCode 99% mientras la sesion activa corre en DeepSeek Harness, porque el gateway heredo el entorno OPENCODE_* de su lanzador y collectLogSignals(dsh) bloqueaba mas de 120s con el expand recursivo viejo. Ahora harness.mjs suma las senales reales de DSH (env DSH_PROFILE/PROFILE_DIR/INSTALL_DIR/NODE_EXECUTABLE, proceso DeepSeek Harness en cadena y lista, configs reales del perfil desktop), reparte el peso hacia la cadena de ancestros (simetrico; OpenCode intacto desde OpenCode) y adapters.mjs expande con una sola caminata acotada (dsh: 48ms medidos en vivo; opencode 0ms, mismo resultado). Overlay completo de los 3 archivos. Medido antes de gobernar en staging temporal (estado/MOLDE_BATOPT48_REAL): instalacion fresca rc=0 en 108s, micro-test ok, hijo fresco 73/73 VERDE (gsh hijo 4da33494bdff...). El hijo real queda en molde39 sin encender (orden expresa).
+
+## ADR-HQ-MOLDE-SYNC-BATOPT42 — Molde40 nucleo resincronizado con deteccion DSH y bateria hermetica (hijo fresco 73/73, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-13 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo se re-sincroniza tras FIXP2711 (#2610), que sigue a DSHDET (#2607/#2608) y molde41 (#2609): la bateria completa media 117/118 en serial (FINAL52) con unico fallo P27.11, porque el caso dependia de una llave ambiental para ejercitar el rechazo de score malformado sobre un transporte interceptado. Ahora el caso inyecta su propia llave mock sin red solo si falta (cero semantica JEV nueva; P27.11/P27.9/P27.1 aislados 3/3) y la bateria vuelve a ser hermetica al entorno. Overlay completo (tgd_battery_f11d). Medido antes de gobernar en staging temporal (estado/MOLDE_BATOPT49_REAL): instalacion fresca rc=0 en 102s, micro-test ok, hijo fresco 73/73 VERDE (gsh hijo 20e528d187b9...). El hijo real queda en molde39 sin encender (orden expresa).
+
+## ADR-HQ-MOLDE-SYNC-BATOPT43 — Molde40 nucleo resincronizado con escaneo de plugins DSH (hijo fresco 73/73, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-13 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo se re-sincroniza tras FECHAS (#2612) y PLUGINS (#2613), que siguen a FIXP2711 (#2610) y molde42 (#2611): cuando el sistema detecta DSH, ahora escanea los plugins del perfil activo (bundles de package.json: bundles:29 medidos en sandbox y en vivo) y la vista Harness los refleja en el detalle por harness, sin degradar a OpenCode ni a los demas adaptadores. Las decisiones viejas con fecha fija erronea de tooling quedan corregidas por sustitutas con fecha real (las decisiones son inmutables) y govern_slice ya usa fecha dinamica. Overlay completo (gateway/harness.mjs + ui/views/harness.mjs). Medido antes de gobernar en staging temporal (estado/MOLDE_BATOPT50_REAL): instalacion fresca rc=0 en 118s, micro-test ok, hijo fresco 73/73 VERDE (gsh hijo 179ed2b0446c...). El hijo real queda en molde39 sin encender (orden expresa).
 
 ## ADR-HQ-MOLDE-SYNC-BATOPT5 — Molde re-sincronizado tras JEV-CFG/honestidad (hijo fresco 72/72, sin encender hijos)
 

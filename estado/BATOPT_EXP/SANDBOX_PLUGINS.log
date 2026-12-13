@@ -1,0 +1,4 @@
+[CONFORME] PLUGINS ensayo en espejo desechable TEMP\SBX_PLUGINS_20261213: node --check gateway/harness.mjs + ui/views/harness.mjs rc=0
+[CONFORME] detectHarness(true) en sandbox: detected=dsh, evidence incluye bundles:29, per_harness[dsh].plugins=29 (== bundles del perfil desktop en package.json, medido aparte 29), summary.dsh_plugins=29; opencode score=1 sin degradar (sin env de OpenCode en este proceso)
+[CONFORME] Fuente del escaneo: ~/.dsh/profiles/<DSH_PROFILE|desktop>/package.json dsh.profile.bundles (lectura readJson existente, sin red, sin escribir nada); si el perfil no existe, lista vacia declarada
+[CONFORME] Vista: fila plugins condicional en el detalle por harness (solo se pinta si plugins no vacio; OpenCode y demas quedan como estaban)
