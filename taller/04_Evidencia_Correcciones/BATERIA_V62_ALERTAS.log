@@ -1,0 +1,4 @@
+[CONFORME] la evidencia historica de checks (ej. CHECK.json del 2026-12-06 con fallo por puertos ocupados) ya no pinta rojo eterno: severidad red solo si el fichero tiene menos de 48h y el detalle lo declara historico
+[CONFORME] la UI solo alerta por check rojo fresco (<24h) y rotula las negativas PREFLIGHT_* como rechazo esperado de la puerta al iterar (no como error de escritura); el guard read-only conserva su texto y su conversion a propuesta
+[CONFORME] node --check en ambos session.mjs; ensayo en copia del slice ALERTAS (lane frontend)
+BATERIA sandbox ALERTAS: 2/2 conformes

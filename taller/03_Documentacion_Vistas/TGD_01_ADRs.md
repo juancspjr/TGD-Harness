@@ -2,7 +2,7 @@
 
 > Vista generada automáticamente desde `tgd_core.db` (ADR-010: SSoT). Prohibido editar a mano: la vista se regenera.
 >
-> GLOBAL_STATE_HASH: `f5f9e3849ced724263e4d4ab898f805860904398d21a91d6701d570b0cfe50e4` · 357 registros · 199 criterios verificables
+> GLOBAL_STATE_HASH: `be2bdee399f4fc2628b6b131a66db4e66dd00a46839f81f9dd880128ef2f540e` · 360 registros · 199 criterios verificables
 
 ## Índice
 
@@ -108,6 +108,7 @@
 | ADR-HQ-ACTUALIZACION-AUTO | Actualizacion automatica de las vistas (refresco suave + ventana de Sesion ampliable) | accepted | 0 |
 | ADR-HQ-ADV-LOADONCE | Conteo de hallazgos test en memoria con equivalencia total | accepted | 0 |
 | ADR-HQ-ADV-MUTA | ADV mide mutación de motor por contratos, no por menciones del grafo | accepted | 0 |
+| ADR-HQ-ALERTAS-HONESTAS | Alertas honestas: evidencia historica no pinta rojo eterno y la puerta no alarma por iterar | accepted | 0 |
 | ADR-HQ-AMEND-PRELOAD | Amend sin triple trabajo: F16 combinado, sincronizar y derivacion con preloads | accepted | 0 |
 | ADR-HQ-ANCLA-DOMINIO | Ancla de dominio por perfil: contratos .rs/.go derivados al grafo (puerta abierta a otros lenguajes) | accepted | 0 |
 | ADR-HQ-ARBOL-COMPARTIDO | Árbol AST compartido: preflight/diagnostic/arbiter consumen arbol_cacheado | accepted | 0 |
@@ -177,6 +178,7 @@
 | ADR-HQ-DICT-JSON | Registros JSON estructurados fuera de la amnistía de tokens del diccionario | accepted | 0 |
 | ADR-HQ-DRILL-FRESH | Frescura visible del drill de restauración con alerta a 90 días | accepted | 0 |
 | ADR-HQ-ENCODING-CHECK | Detector de encoding en el arbol: caza UTF-16/mojibake antes del falso negativo | accepted | 0 |
+| ADR-HQ-ENLACE-PROCEDENCIA | Enlaces profundos evento->procedencia: Auditor?a e Atlas abren el origen exacto | accepted | 0 |
 | ADR-HQ-EVENTOS-VIVOS | Eventos vivos de decisiones y checks en Sesion (sin retirarlos: alimentarlos) | accepted | 0 |
 | ADR-HQ-EXTRAER-HASH | extraer_contrato reusa el hash AST cacheado (sin re-hashear) | accepted | 0 |
 | ADR-HQ-EXTRAER-TREE | extraer_contrato reusa el árbol AST cacheado (sin re-parsear) | accepted | 0 |
@@ -249,6 +251,7 @@
 | ADR-HQ-MOLDE-SYNC-BATOPT32 | Molde32 nucleo resincronizado con fixlib-pool (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT33 | Molde33 nucleo resincronizado con fixlib2-pool (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT34 | Molde34 nucleo resincronizado con vigias herencia/dataset (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
+| ADR-HQ-MOLDE-SYNC-BATOPT35 | Molde35 nucleo resincronizado con alertas-honestas y enlaces (hijo fresco 73/73, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT4 | Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT5 | Molde re-sincronizado tras JEV-CFG/honestidad (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
 | ADR-HQ-MOLDE-SYNC-BATOPT6 | Molde re-sincronizado tras flujo/auditoria accionable (hijo fresco 72/72, sin encender hijos) | accepted | 0 |
@@ -1437,6 +1440,12 @@ CREATE TABLE pattern_absorptions (
 
 **Decisión.** Un changeset que solo añade aristas o metadatos no muta el código del motor: ADV y ADVERSARIAL solo exigen battery_proof cuando la spec trae contract_sync, capability_declare o capability_retire. Las menciones de módulos en impacto por aristas de grafo no cuentan como mutación.
 
+## ADR-HQ-ALERTAS-HONESTAS — Alertas honestas: evidencia historica no pinta rojo eterno y la puerta no alarma por iterar
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** La Sesion disparaba 'check rojo' por CHECK.json del 2026-12-06 (fallo por puertos ocupados de su propia corrida, 165h viejo) pintado rojo para siempre por el gateway, y trataba cada PREFLIGHT_IMPACTO_INCOMPLETO de la iteracion de specs como un error de escritura. Este slice honesta ambas: un evento check solo es rojo si su evidencia tiene menos de 48h (si no, se declara historico en el detalle), la UI solo alerta por rojos de menos de 24h, y las negativas PREFLIGHT_* se rotulan como rechazo esperado de la puerta al iterar (queda registrado y al completar la spec entra). Nada se oculta: los eventos siguen visibles en la lista con su gravedad historica declarada.
+
 ## ADR-HQ-AMEND-PRELOAD — Amend sin triple trabajo: F16 combinado, sincronizar y derivacion con preloads
 
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
@@ -1850,6 +1859,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
 
 **Decisión.** Un falso negativo real de esta jornada (marcador con acento buscado como texto sobre un artefacto leido con otro codec) concluyo ?no esta? cuando si estaba: la comprobacion miente y nadie la nota. Nuevo modulo tgd_encoding_check.py que escanea el arbol (texto: BOM UTF-16, UTF-8 invalido, nulos, reemplazos U+FFFD y patrones de mojibake construidos por codepoints para no auto-detectarse) y sale con codigo 1 si hay hallazgos. Baseline medida en el arbol vivo: 13 hallazgos preexistentes declarados (mojibake historico en tgd_battery_f16 y su copia del molde, vistas generadas desde textos de decisiones con mojibake, measure_cwv y text.mjs) ? el detector los nombra; limpiarlos es slice posterior por archivo con su equivalencia. Caso de bateria P41 permanente (denominador 102->103, re-claveo de seleccion en tgd_testsel) y orden en la tarjeta de arranque: correrlo ANTES de afirmar un verificado por texto. contract_sync raiz para derivar la arista usa a tgd_common (canon de rutas).
+
+## ADR-HQ-ENLACE-PROCEDENCIA — Enlaces profundos evento->procedencia: Auditor?a e Atlas abren el origen exacto
+
+**Estado:** accepted · **Fecha:** 2026-12-10 · **Dominio:** arquitectura
+
+**Decisión.** Reportado por el Propietario: desde el detalle de un evento, 'ver checks y procedencia en Auditoria' solo cambiaba de modulo y 'ver en el Atlas' perdia el nodo (la regex de refs solo capturaba ADR-<digitos>, nunca ADR-HQ-*). Este slice cablea el destino exacto: incidente o changeset enlazan a #/audit?incidente=<finding o su HQ-ADV-<cs>> y Auditoria abre ese expediente; negativa enlaza a #/audit?negativa=<codigo> con scroll a la seccion de negativas; check enlaza a #/audit?metrica=battery abriendo el drawer de esa metrica; y el Atlas recibe ?nodo=<id> desde refs completas o desde artifact decisions#<id>. La procedencia deja de ser un indirecto generico.
 
 ## ADR-HQ-EVENTOS-VIVOS — Eventos vivos de decisiones y checks en Sesion (sin retirarlos: alimentarlos)
 
@@ -2290,6 +2305,12 @@ CREATE TABLE pattern_absorptions (
 **Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
 
 **Decisión.** El nucleo se re-sincroniza tras HERENCIA (#2591): el hijo debe heredar siempre y el dataset no congelarse sin avisar. tgd_proceso suma dos vigias medidas en cada corrida: herencia_hijo compara por sha el motor del hijo junto al workspace contra el nucleo vigente (medido PENDIENTE 92/101 al nacer el slice: el hijo estaba en molde29) y dataset_vigente compara specs unicas exportadas vs vivas (PENDIENTE si el rezago pasa de 10). DATASET_v9 exportada en esta tanda (2397 unicas, split 1917/480, delta 0). Overlay completo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT40_REAL): instalacion fresca rc=0, hijo fresco 73/73 VERDE (gsh hijo 350d4f93fb...). Tras el paquete FINAL44 se reinstala el hijo real desde este molde (con respaldo del molde29) y herencia_hijo debe pasar a OK; el hijo sigue sin encenderse.
+
+## ADR-HQ-MOLDE-SYNC-BATOPT35 — Molde35 nucleo resincronizado con alertas-honestas y enlaces (hijo fresco 73/73, sin encender hijos)
+
+**Estado:** accepted · **Fecha:** 2026-12-11 · **Dominio:** arquitectura
+
+**Decisión.** El nucleo se re-sincroniza tras dos correcciones reportadas por el Propietario en el frontend: ALERTAS (#2593: la evidencia historica de checks ya no pinta rojo eterno - severidad solo si el artefacto tiene menos de 48h, p.ej. el CHECK.json del 2026-12-06 con fallo por puertos ocupados; banner de check rojo solo si es fresco <24h; negativas PREFLIGHT_* rotuladas como rechazo esperado de la puerta al iterar, no como error de escritura) y ENLACE (#2594: el drawer de un evento enlaza al origen exacto - incidente/HQ-ADV en Auditoria con expediente abierto, negativa a su seccion, check a la metrica de bateria, y nodo ADR-HQ-* al Atlas con la regex completa y artifact decisions#; Auditoria honra los parametros del hash al montar). Overlay completo. Medido ANTES de gobernar en staging temporal (estado/MOLDE_BATOPT41_REAL): instalacion fresca rc=0, hijo fresco 73/73 VERDE (gsh hijo 40e81c27c864...). El hijo real queda en molde34 sin encender; reinstalarlo a molde35 espera orden.
 
 ## ADR-HQ-MOLDE-SYNC-BATOPT4 — Molde re-sincronizado tras Go/ancla/MWG (hijo fresco 72/72, sin encender hijos)
 

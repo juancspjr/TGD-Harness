@@ -246,6 +246,13 @@ export function mount(host, ctx) {
     const first = host.querySelector('[data-inc]');
     if (first) select(first.dataset.inc);
   }
+  const _q = new URLSearchParams((location.hash.split('?')[1] || ''));
+  const _incP = _q.get('incidente');
+  if (_incP) { select(_incP); host.querySelector('#incidents-section')?.scrollIntoView({ block: 'start' }); }
+  const _metP = _q.get('metrica');
+  if (_metP) { const _m = (ctx.metrics || []).find((x) => x.id === _metP); if (_m) { metricDrawer(_m); host.querySelector('#metric-grid')?.scrollIntoView({ block: 'start' }); } }
+  const _negP = _q.get('negativa');
+  if (_negP) { host.querySelector('#neg-section')?.scrollIntoView({ block: 'start' }); }
   host.querySelector('#jump-incidents')?.addEventListener('click', () => {
     host.querySelector('#incidents-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });

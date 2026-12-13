@@ -1,0 +1,4 @@
+[CONFORME] el drawer de evento enlaza al origen exacto: incidente/changeset -> #/audit?incidente=<finding|HQ-ADV-cs> (abre el expediente), negativa -> #/audit?negativa=<code> (seccion de negativas), check -> #/audit?metrica=battery (drawer de la metrica)
+[CONFORME] el Atlas recibe el nodo: refs con regex ADR/PDR de segmentos completos (ADR-HQ-* ya no se pierde) y artifact decisions#<id> como nodo directo; Auditora lee los parametros del hash al montar
+[CONFORME] node --check en session.mjs y audit.mjs; ensayo en copia del slice ENLACE (lane frontend)
+BATERIA sandbox ENLACE: 2/2 conformes

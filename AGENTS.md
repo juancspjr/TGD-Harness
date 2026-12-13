@@ -18,12 +18,12 @@ ANTES de hacer NADA:
 
 ## Estado vivo (medido al cierre 2026-12-12 tarde)
 
-- GSH `f5f9e3849ced724263e4d4ab898f805860904398d21a91d6701d570b0cfe50e4`
-  (changeset 2592) · validate **73/73 VERDE** · batería **118/118** en el
-  paquete completo FINAL44 (**783 s**; FINAL43 672 s, FINAL39 1.546 s).
-- Molde vigente: **molde34** (#2592, génesis REAL40 73/73). Zip instalable
-  listo en disco: `TGD_Audit_Package_v6.zip` (27.752.659 B, sha256
-  `9a255b9a8640…`), posterior al último molde — `paquete_listo` en OK.
+- GSH `be2bdee399f4fc2628b6b131a66db4e66dd00a46839f81f9dd880128ef2f540e`
+  (changeset 2595) · validate **73/73 VERDE** · batería **118/118** en el
+  paquete completo FINAL45 (**721 s**; FINAL44 783 s, FINAL39 1.546 s).
+- Molde vigente: **molde35** (#2595, génesis REAL41 73/73). Zip instalable
+  listo en disco: `TGD_Audit_Package_v6.zip` (27.792.267 B, sha256
+  `f58494d71a1d…`), posterior al último molde — `paquete_listo` en OK.
   Toda actualización de motor/frontend exige molde + reempaquetado.
 - Checklist del proceso (`01_Motor_SSoT\tgd_proceso.py`): incluye
   `paquete_listo`, `herencia_molde` (97/97) y **`cotejo_registro`** —
@@ -53,6 +53,9 @@ ANTES de hacer NADA:
 - **Eventos vivos**: decisiones y checks vuelven a aparecer en Sesión y
   Flujo — se alimentan de la tabla `decisions` y del último `FINAL*.log`
   real, con representantes garantizados en la ventana (nada retirado).
+  Alertas honestas (#2593): la evidencia vieja no pinta rojo eterno y los
+  `PREFLIGHT_*` se rotulan rechazo esperado al iterar. Enlaces profundos
+  (#2594): desde un evento se llega al expediente/nodo exacto.
 - **Sesión/Auditoría**: denominadores siempre visibles. Sesión declara
   visibles/ventana/construidos frente al histórico en BD (`totales_db`);
   Auditoría declara reconstruibles visibles, total en BD (2.855+) y

@@ -96,13 +96,14 @@ function checkEvents() {
     const fail = j.ok === false || j.auto_rejected === true || j.results?.ok === false
       || (Array.isArray(j.checks) && j.checks.some((c) => c && c.ok === false));
     const verdict = j.veredicto || j.resultado || (j.results?.ok === true ? 'OK' : '');
-    const severity = fail || /ROJO|NO_VERIFICADO/i.test(String(verdict)) ? 'red' : 'info';
+    const _fresca = (Date.now() - statSync(p).mtimeMs) < 48 * 3600 * 1000;
+    const severity = (fail || /ROJO|NO_VERIFICADO/i.test(String(verdict))) && _fresca ? 'red' : 'info';
     const alerts = Array.isArray(j.alerts) ? j.alerts.map((a) => a.code || a).filter(Boolean).join(' · ') : '';
     const f = fileInfo(p);
     events.push({
       id: `check:${path.basename(p)}:${(f.sha256 || '').slice(0, 8)}`, kind: 'check', severity,
       ts: f.mtime || nowIso(), title: `check · ${path.basename(p)}`,
-      detail: `${fail ? 'check con fallo visible' : 'check legible; sin fallo'}${alerts ? ` · ${alerts}` : ''}`,
+      detail: `${fail ? (_fresca ? 'check con fallo visible' : 'check con fallo visible entonces (evidencia histórica de hace más de 48 h; no es el estado actual)') : 'check legible; sin fallo'}${alerts ? ` · ${alerts}` : ''}`,
       module: 'frontend', source: 'evidencia',
       artifact: { type: 'file', ref: path.relative(WORKSPACE_ROOT, p).replaceAll('\\', '/'), sha256: f.sha256 },
       sha: f.sha256, before: null, after: null, checks: [], has_diff: false,

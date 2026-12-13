@@ -258,3 +258,13 @@ GSH vivo: `f5f9e3849ced724263e4d4ab898f805860904398d21a91d6701d570b0cfe50e4` (ch
 - **Molde34 #2592** (genesis REAL40 73/73).
 - **Hijo real reinstalado a molde34**: respaldo prev_molde29 intacto (y prev_20261212/prev_molde26 anteriores), INSTALAR rc=0, microtest ok, **validate hijo 73/73 VERDE en su raiz (gsh fef7f4f4...)**, NO encendido (7432/7434 sin listener).
 - **Cierre del ciclo verificado**: proceso del padre muestra herencia_hijo OK 101/101 y dataset_vigente OK (v9, ?2 por los slices 2591-2592).
+
+## Actualizacion 2026-12-13 (tarde 12) ? alertas honestas + enlaces profundos (#2593-#2595, FINAL45)
+
+GSH vivo: `be2bdee399f4fc2628b6b131a66db4e66dd00a46839f81f9dd880128ef2f540e` (changeset 2595) ? validate **73/73 VERDE** ? paquete FINAL45
+**118/118 por boton en 721s** ? zip `27792267B` sha `f58494d71a1d528ff9173bc9b28058f5385e2dab4b1e9970f65dfe5d5926947a` (posterior a molde35 #2595).
+
+- **ALERTAS #2593**: CHECK.json historico (2026-12-06, fallo por puertos) ya no pinta rojo eterno (severidad solo <48h, detalle lo declara historico); banner check-rojo solo fresco <24h; PREFLIGHT_* rotulado rechazo esperado de la puerta al iterar. Verificado en vivo: CHECK.json sale info/historico.
+- **ENLACE #2594**: drawer de evento -> origen exacto (incidente/HQ-ADV en Auditoria con expediente abierto; negativa a su seccion; check a metrica battery; nodo ADR-HQ-* al Atlas con regex completa + artifact decisions#). Verificado clicando: cs:2595 -> #/audit?incidente=HQ-ADV-2595 abre el expediente; atlas?nodo= fija el buscador en el nodo. 0 errores de consola.
+- **Molde35 #2595** (genesis REAL41 73/73). FINAL45 rc=0 721s. TEMP tras el pool: 622 copias (antes 2708) ? reutilizar ademas deja menos residuo.
+- El hijo sigue en molde34 (validado, sin encender) correctamente al dia en motor (herencia_hijo OK mide .py); la UI nueva del molde35 llega al reinstalarlo o a hijos nuevos.

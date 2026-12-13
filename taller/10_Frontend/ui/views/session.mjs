@@ -396,7 +396,8 @@ export function mount(host, ctx) {
   function showBanner(e, why) {
     banner.hidden = false;
     const guard = /READONLY|GUARD/i.test(`${e.title || ''} ${e.code || ''} ${e.detail || ''}`);
-    banner.innerHTML = `<div><p class="eyebrow">${guard ? 'guard read-only (esperado) · no es un error de escritura' : `alerta · ${esc(why)}`}</p><strong>${esc(e.title_simple || e.title || e.id)}</strong><p class="small muted">${esc(e.detail || '')} · ${esc(e.artifact?.ref || 'sin artefacto')}</p></div><div class="row">${guard ? '<button type="button" class="chip-btn" id="banner-convert">convertir en propuesta</button><span class="mono-s dim" id="banner-convert-state"></span>' : ''}<button type="button" class="chip-btn" id="banner-open">ver</button><button type="button" class="icon-btn" id="banner-close" aria-label="Cerrar alerta">cerrar</button></div>`;
+    const puerta = /PREFLIGHT_/i.test(`${e.title || ''} ${e.code || ''} ${e.detail || ''}`);
+    banner.innerHTML = `<div><p class="eyebrow">${guard ? 'guard read-only (esperado) · no es un error de escritura' : puerta ? 'puerta · rechazo esperado al iterar una spec (queda registrado; al completarla, entra por la puerta)' : `alerta · ${esc(why)}`}</p><strong>${esc(e.title_simple || e.title || e.id)}</strong><p class="small muted">${esc(e.detail || '')} · ${esc(e.artifact?.ref || 'sin artefacto')}</p></div><div class="row">${guard ? '<button type="button" class="chip-btn" id="banner-convert">convertir en propuesta</button><span class="mono-s dim" id="banner-convert-state"></span>' : ''}<button type="button" class="chip-btn" id="banner-open">ver</button><button type="button" class="icon-btn" id="banner-close" aria-label="Cerrar alerta">cerrar</button></div>`;
     banner.querySelector('#banner-close').addEventListener('click', () => { banner.hidden = true; });
     banner.querySelector('#banner-open').addEventListener('click', () => { selectedId = e.id; renderAll(); });
     banner.querySelector('#banner-convert')?.addEventListener('click', async () => {
@@ -415,7 +416,7 @@ export function mount(host, ctx) {
   function maybeAlert(e) {
     if (!e || seen.has(e.id)) return;
     if (e.kind === 'negative' && alerts.negative) showBanner(e, 'negativa');
-    if (e.kind === 'check' && e.severity === 'red' && alerts.check) showBanner(e, 'check rojo');
+    if (e.kind === 'check' && e.severity === 'red' && alerts.check && (Date.now() - new Date(e.ts).getTime() < 24 * 3600 * 1000)) showBanner(e, 'check rojo');
     if ((e.kind === 'check' || e.kind === 'incident') && /HANDOFF_AUSENTE|HANDOFF/i.test(`${e.title} ${e.detail}`) && alerts.handoff) showBanner(e, 'handoff');
     if (e.kind === 'decision' && e.branch?.needs_reason && alerts.decision) showBanner(e, 'decisión sin justificación');
   }
@@ -549,7 +550,7 @@ export function mount(host, ctx) {
         <div class="row" style="justify-content:space-between"><span class="badge red">${esc(e.kind === 'decision' ? 'decisión sin justificación' : 'rechazo')}</span><span class="mono-s dim">${esc(shortDate(e.ts))} · ${inSession ? 'última sesión' : 'histórico'}</span></div>
         <strong>${esc(e.title || e.id)}</strong>
         <p class="tiny dim">${esc((e.detail || e.artifact?.ref || 'sin detalle').slice(0, 180))}</p>
-        ${(() => { const refs = [...new Set(`${e.title || ''} ${e.detail || ''}`.match(/\b(ADR|PDR)-\d{3,4}\b/g) || [])]; return (refs.length || e.artifact?.ref) ? `<p class="tiny dim">${e.artifact?.ref ? '<a href="#/audit">procedencia</a>' : ''}${refs.map((r) => ` · <a href="#/atlas?nodo=${esc(r)}">${esc(r)} en el Atlas</a>`).join('')}</p>` : ''; })()}
+        ${(() => { const refs = [...new Set(`${e.title || ''} ${e.detail || ''}`.match(/\b(?:ADR|PDR)(?:-[A-Z0-9]+)+\b/g) || [])]; return (refs.length || e.artifact?.ref) ? `<p class="tiny dim">${e.artifact?.ref ? '<a href="#/audit?negativa=' + encodeURIComponent(e.title || '') + '">procedencia</a>' : ''}${refs.map((r) => ` · <a href="#/atlas?nodo=${esc(r)}">${esc(r)} en el Atlas</a>`).join('')}</p>` : ''; })()}
         <div class="recovery-chain"><p class="eyebrow">cadena de recuperación del agente · sin camino de escape</p>
           <ol class="flow-steps">${chain.map((x) => `<li><span class="mono-s">${esc(shortDate(x.ts))}</span> · ${esc(KIND[x.kind] || x.kind)} · ${esc(x.title || x.id)} <span class="mono-s dim">${esc(x.sha ? shortHash(x.sha, 10) : 'sin sha')}</span></li>`).join('') || '<li class="dim">sin pasos registrados en los 10 min siguientes</li>'}</ol>
         </div>
@@ -1191,7 +1192,11 @@ export function mount(host, ctx) {
     diffEl.innerHTML = `<h2 class="h-serif h-l">Antes / después</h2>${e ? diffHTML(e, snap) : '<div class="empty">Evento no visible con el filtro actual.</div>'}`;
     if (e) {
       const stage = (snap.flow?.stages || []).find((s) => s.id === stageOf(e));
-      const refs = [...new Set(`${e.title || ''} ${e.detail || ''}`.match(/\b(ADR|PDR)-\d{3,4}\b/g) || [])];
+      const refs = [...new Set(`${e.title || ''} ${e.detail || ''}`.match(/\b(?:ADR|PDR)(?:-[A-Z0-9]+)+\b/g) || [])];
+      const _fid = e.kind === 'incident' ? String(e.id || '').replace(/^fnd:/, '') : (e.kind === 'changeset' ? `HQ-ADV-${String(e.id || '').replace(/^cs:/, '')}` : null);
+      const _auditHref = _fid ? `#/audit?incidente=${encodeURIComponent(_fid)}` : e.kind === 'negative' ? `#/audit?negativa=${encodeURIComponent(e.title || '')}` : e.kind === 'check' ? '#/audit?metrica=battery' : '#/audit';
+      const _nodo = String(e.artifact?.ref || '').startsWith('decisions#') ? String(e.artifact.ref).slice('decisions#'.length) : (refs[0] || '');
+      const _atlasHref = _nodo ? `#/atlas?nodo=${encodeURIComponent(_nodo)}` : '#/atlas';
       openDrawer({
         kicker: `evento · ${KIND[e.kind] || e.kind}`,
         title: e.title || e.id,
@@ -1204,7 +1209,7 @@ export function mount(host, ctx) {
           <div class="item"><div class="k">fuente</div><div class="v">${esc(e.source || 'monitor')}</div></div>
           ${e.before || e.after ? `<div class="item"><div class="k">antes / después registrado</div><p class="mono-s">${esc(String(e.before || 'sin registro').slice(0, 400))} → ${esc(String(e.after || 'sin registro').slice(0, 400))}</p></div>` : ''}
           ${refs.length ? `<div class="item"><div class="k">leyes citadas</div><div class="v">${refs.map((r) => `<a href="#/atlas?nodo=${esc(r)}">${esc(r)}</a>`).join(' · ')}</div></div>` : ''}
-          <div class="item"><div class="k">seguir</div><p><a href="#/audit">ver checks y procedencia en Auditoría</a> · <a href="#/atlas">ver en el Atlas</a></p></div>
+          <div class="item"><div class="k">seguir</div><p><a href="${_auditHref}">ver checks y procedencia en Auditoría</a> · <a href="${_atlasHref}">ver en el Atlas</a></p></div>
         </div>`,
       });
     }
